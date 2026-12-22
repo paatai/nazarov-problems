@@ -1,54 +1,54 @@
-"""Nonlinear pair for given d by direct collocation of M_{K_zeta} = M_{K_1}; the functional equation of the paper is NOT used here.
-zeta(y) = phi(y) * (Chebyshev series), phi = exp(-kap/(w-1)), w = y^2/y0^2, on [y0,1]; p_zeta^(d-1) = p_1^(d-1) +- zeta at +-y."""
+"""Nonlinear pair by direct collocation of M_{K_zeta} = M_{K_1}; the functional equation of the paper is NOT used here.
+zeta(y) = phi(s) s^(-2(m+1)) * (Chebyshev series), s=(y-y0)/(1-y0), phi = exp(-kap(1/s-1)); p_zeta^(d-1) = p_1^(d-1) +- zeta at +-y."""
 import numpy as np
 from numpy.polynomial import polynomial as P, chebyshev as C
 from lin import *
-from t3_A4 import profile, a_poly
+from profile_lp import choose
 
 
-def double_zero(d, delta, y0, eps, verbose=False):
-    """(mu,lam) such that y_+ - y_- has a double zero in x where y_- = y0; returns H_1 (coefficients), x0"""
-    be = profile(d, delta)[0]
-
+def exact_contact(d, al, y0, eps):
+    """H_1 = 1+eps*a, a' = sum al_j y^(2j) + v0 y^2 + v1 y^4, v such that y_+ - y_- has a double zero at the x with y_-(x)=y0"""
     def F(v):
-        H = P.polyadd([1.0], eps*a_poly(be, y0, v[0], v[1])); L = Lin(H, d)
-        x0 = L.x_of(y0); h = 2e-3
+        A = np.zeros(2*len(al)+1); A[2::2] = al; A[2] += v[0]; A[4] += v[1]
+        H = P.polyadd([1.0], eps*P.polyint(A)); L = Lin(H, d); x0 = L.x_of(y0); h = 2e-3
         g = lambda x: (lambda r: r[1]-r[2])(L.at_x(x))
         return np.array([g(x0), (8*(g(x0+h)-g(x0-h))-(g(x0+2*h)-g(x0-2*h)))/(12*h)])/eps, H, x0
     v = np.zeros(2)
-    for it in range(12):
+    for it in range(15):
         f, H, x0 = F(v)
-        if verbose: print('   ', it, v, f)
-        if np.max(np.abs(f)) < 1e-13: break
-        J = np.empty((2, 2)); e = 1e-5
+        if np.max(np.abs(f)) < 2e-12: break
+        J = np.empty((2, 2)); e = 1e-4
         for k in range(2):
             w = v.copy(); w[k] += e; w2 = v.copy(); w2[k] -= e
             J[:, k] = (F(w)[0]-F(w2)[0])/(2*e)
         v = v-np.linalg.solve(J, f)
-    return H, x0, v
+    return H, x0, v, f
 
 
 class Pair:
-    def __init__(self, coef, d, y0, kap, J=40, ng=140, nq=500):
+    def __init__(self, coef, d, y0, kap, J=40, ng=160, nq=500):
         self.L = Lin(coef, d, n=nq); self.b = self.L.b; self.d = d; self.m = (d-2)/2; self.y0 = y0; self.kap = kap; self.J = J
-        k = np.arange(ng); self.xi = np.cos(np.pi*(k+.5)/ng)[::-1]; self.g = y0+(1-y0)*(1+self.xi)/2     # grid in (y0,1)
+        k = np.arange(ng); self.xi = np.cos(np.pi*(k+.5)/ng)[::-1]; self.g = y0+(1-y0)*(1+self.xi)/2
         self.bw = ((-1.0)**k*np.sin(np.pi*(k+.5)/ng))[::-1]
         V = C.chebvander(self.xi, ng-1); Vi = np.linalg.inv(V)
         I = np.zeros((ng, ng))
         for j in range(ng):
             e = np.zeros(ng); e[j] = 1; I[:, j] = C.chebval(self.xi, C.chebint(e, lbnd=-1))
-        self.Int = I@Vi*(1-y0)/2                         # integral from y0
-        w = self.g**2/y0**2; wm = 1/y0**2
-        self.phi = np.exp(-kap/(w-1)+kap/(wm-1)); dphi = self.phi*kap*(2*self.g/y0**2)/(w-1)**2
+        self.Int = I@Vi*(1-y0)/2
+        s = (self.g-y0)/(1-y0); r = 2*(self.m+1)
+        ph = np.exp(-kap*(1/s-1))*s**(-r); dph = ph*(kap/s**2-r/s)/(1-y0)
         T = C.chebvander(self.xi, J-1)
         dT = np.array([C.chebval(self.xi, C.chebder(np.eye(J)[j])) if j else 0*self.xi for j in range(J)]).T*2/(1-y0)
-        self.Phi = self.phi[:, None]*T; self.dPhi = dphi[:, None]*T+self.phi[:, None]*dT
-        self.end = C.chebvander(np.array([1.0]), J-1)[0]        # zeta(1) = sum c_j
+        self.Phi = ph[:, None]*T; self.dPhi = dph[:, None]*T+ph[:, None]*dT
+        self.end = np.ones(J)                                  # zeta(1) = sum c_j
+        self.setq(nq); self.set(np.zeros(J))
+
+    def rowscale(self, z): return np.exp(-self.kap*((1-self.y0)/(z-self.y0)-1))
+
+    def setq(self, nq):
         self.xa, self.wa = roots_jacobi(nq, self.m, self.m); self.xd, self.wd = roots_jacobi(nq, self.m-1, self.m-1)
-        self.set(np.zeros(J))
 
     def interp(self, y):
-        """barycentric interpolation matrix from the grid"""
         D = y[:, None]-self.g[None, :]; D[np.abs(D) < 1e-15] = 1e-15
         W = self.bw/D
         return W/W.sum(1)[:, None]
@@ -64,7 +64,7 @@ class Pair:
             dX = sg*(g*dH+(1-g*g)*(dH-dlt)/g)
             dp = (p1**(n-1)*dp1+dz/n)/p**(n-1)
             q = p-(1-g*g)*dp/(sg*g)
-            self.tab[sg] = (dlt, q-q1, dX, dH, p)
+            self.tab[sg] = (dlt, q-q1, dX, dH, p, q)
 
     def pqX(self, y):
         y = np.atleast_1d(y); p, q, X = [np.array(v, float) for v in pqX(self.b, y)]

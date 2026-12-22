@@ -9,9 +9,9 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 67 (citations in the README).
 - **Solved in this repository:** 78 (63 answered positively or constructively, 15 disproved).
-- **Partially solved in this repository:** 81 (the question itself remains open).
-- **Open, with no verified result of this project:** 11 (4 still open in the literature, 3 partially solved by others, 4 of unclear status).
-- **Papers:** 121 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Partially solved in this repository:** 82 (the question itself remains open).
+- **Open, with no verified result of this project:** 10 (3 still open in the literature, 3 partially solved by others, 4 of unclear status).
+- **Papers:** 122 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -21,8 +21,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 67 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 78 | answered by this project (63 solved, 15 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 81 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
-| OPEN — literature status STILL OPEN | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| PARTIALLY SOLVED IN THIS REPO | 82 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| OPEN — literature status STILL OPEN | 3 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 3 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
@@ -90,6 +90,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N084 | partial | The positivity set of harmonic functions and eigenfunctions in dimension n ≥ 3 - the sharp bound (log)^(1−n), for real-analytic metrics | partial: part (a) is answered, and part (b) for real-analytic metrics. (a) For a harmonic function u in a ball of R^n, n ≥ 3, with u(0) = 0 and doubling exponent β the positivity set has relative volume at least c_n (log(3 + β))^(1−n), and the order is sharp. … | [The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three](paper/positivity-volume-analytic/main.pdf) |
 | N087 | partial | Exponential concentration of the number of nodal domains of random spherical harmonics | partial: c(ε) = c_γ ε^{3+γ} for every γ > 0 (the power 15 reduced to 3 + γ; first step ε⁹/log²); the optimal exponent remains open; paper final | [Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^(3+γ)](paper/nodal-concentration/main.pdf) |
 | N089 | partial | Nodal components of spherical harmonics - more than n²/4, Leydold's nonsingular conjecture fails | partial (substantial): the limsup of n^-2 times the maximal number of nodal components is at least 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28: the separable harmonic of order n/2, plus n^-6 times a sectorial term that … | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) |
+| N091 | partial | Mean number of large nodal components of random spherical harmonics (diameter about n^(−α)): a power below the bound from the nodal length | partial: a power saving over the bound from the nodal length. Let f_n be the Gaussian random spherical harmonic of degree n. There are absolute constants C and c > 0 such that for all 1 ≤ R ≤ πn and all levels u the number N_R of components of {f_n = u} of … | — |
 | N092 | partial | Nodal components on a perturbed sphere — for an open cone of small potentials a positive proportion of eigenfunctions violates the random-wave count; for random combinations the count holds | partial: reading (ii) (individual eigenfunctions) has a negative answer for an open cone of small smooth potentials; perturbations of the metric are open, and the version “at least some portion of them” of 2020 is not decided. Theorem: let d₁ < d₂ < d₃ and … | [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) |
 | N094 | partial | Variance of the number of nodal components — asymptotic formula for Kostlan's ensemble and on every real projective manifold; lower bound of volume order for the trigonometric ensembles, sharp up to logarithms for the cube cutoff; power-saving upper bound for band-limited ensembles | partial: for Kostlan's ensemble on S^m, lim n^{−m/2} Var N(f_n) = 2\|S^m\| σ²_BF(m) for every m ≥ 2, where σ²_BF(m) > 0 is the Bargmann–Fock constant of Beliaev–McAuley–Muirhead and McAuley, so Var N ≍ L^m (the natural guess) with an asymptotic formula; the … | — |
 | N095 | partial | Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan's ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold | partial: exponential concentration at the natural speed for the main examples in dimension two; in dimension m >= 3 the lower tail is at the natural speed and the upper tail at speed R^2; for fields with C^2 paths and a power-law spectral density both tails … | [The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed](paper/nodal-concentration-bf/main.pdf); [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf); [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) |
@@ -106,7 +107,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N113 | partial | The eighth Busemann-Petty problem - bodies of revolution in every dimension n ≥ 3 are ellipsoids | partial: in every dimension n ≥ 3 an origin-symmetric convex body of revolution that solves the eighth Busemann–Petty problem is an ellipsoid, with no smoothness assumption and no closeness to the ball. More generally this holds for all bodies invariant under … | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) |
 | N114 | partial | Constant perimeters of central sections - rigidity in C^2 near the ball, bodies of revolution, non-convex examples | partial: an origin-symmetric body whose radial function is C^2-close to a constant (\|∇ρ\|, \|∇²ρ\| ≤ 0.1 min ρ) and whose central sections all have the same perimeter is a ball, via an integration by parts along great circles and a half-derivative smoothing … | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) |
 | N115 | partial | Uniqueness from perimeters of central sections - local uniqueness in C^2 near the ball | partial (modest): the local version is settled in C^2: two origin-symmetric bodies whose radial functions satisfy \|∇ρ\|, \|∇²ρ\| ≤ 0.1 min ρ and whose central sections have equal perimeters coincide, with a stability estimate (new as far as we can tell; shared … | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) |
-| N116 | disproved | Two different convex bodies in the plane, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle (planar Barker–Larman conjecture disproved) | disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide. So the answer to the question as worded in the source (do two such bodies with K₁ ≠ K₂ … | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) (in preparation); [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) |
+| N116 | disproved | Two different convex bodies in the plane, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle (planar Barker–Larman conjecture disproved) | disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide. So the answer to the question as worded in the source (do two such bodies with K₁ ≠ K₂ … | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf); [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) |
 | N118 | partial | Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k | partial: the conjecture \|I_k K\| ≤ \|I_k B_K\| holds for all origin-symmetric star bodies K for which I_k K exists, when k < n/2 divides n, with equality only for centred ellipsoids (examples: k = 2 and every even n ≥ 6; k = 3 and n = 9, 12, 15, …); if n − k … | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf) |
 | N120 | solved | Sharp constant in the Nazarov–Ryabogin–Yaskin auxiliary inequality | answer: the best constant in the auxiliary inequality of the source, an upper bound for the distance, in one direction, from the centroid of a normalized planar convex set to the centroid of its boundary, is κ = 0.0902865829…, the positive root of an explicit … | [The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass](paper/nry-constant/main.pdf) |
 | N121 | partial | Sharp distances between centres of convex bodies (Steiner point, centroids, mean width) | partial: for the Steiner point s and the centroid c, sup ⟨s(K) − c(K), u⟩/w_K(u) = (d−1)/d in every dimension d ≥ 2, not attained, with thin wedges extremal (new as far as we can tell); for the Steiner point and the boundary centroid the sharp constant is 1/2 … | [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) |
@@ -195,9 +196,9 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-4 problems are still open in the literature as of December 2026 and have no verified result here; 3 are partially solved by others; 4 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+3 problems are still open in the literature as of December 2026 and have no verified result here; 3 are partially solved by others; 4 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
-- **Still open:** N088, N091, N164, N183
+- **Still open:** N088, N164, N183
 - **Partially solved:** N093, N122, N203
 - **Unclear:** N028, N038, N058, N101
 
@@ -219,7 +220,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/endotactic-planar/`
 - `targets/gef-linear-statistics-critical/`
 - `targets/hadamard-log-power/`
-- `targets/halasz-gap-inequality/`
 - `targets/hciz-stable-nonvanishing/` — N125: Zeros of exponential sums in discs of radius δl
 - `targets/homogeneous-czo-wolff/` — N056: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
 - `targets/jacobi-higher-order-criterion/`
@@ -233,7 +233,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-domain-bounded/`
 - `targets/nodal-domain-tail/`
 - `targets/nodal-half-plane/`
-- `targets/nodal-large-components/`
 - `targets/nodal-slit-plane/`
 - `targets/nodal-small-components-clt/`
 - `targets/nodal-variance-cubic/`
@@ -256,7 +255,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-121 final papers (each passed two independent paper audits), 2551 pages in total.
+122 final papers (each passed two independent paper audits), 2571 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -265,7 +264,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) | N013 | 16 | final |
 | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) | N231 | 16 | final |
 | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) | N182 | 21 | final |
-| [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | N116 | 20 | in preparation |
+| [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | N116 | 20 | final |
 | [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) | N116 | 15 | final |
 | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) | N066 | 13 | final |
 | [Improved Beckner inequalities on the Hamming cube for all exponents between 1 and 2](paper/beckner-cube/main.pdf) | N204 | 13 | final |

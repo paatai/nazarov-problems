@@ -93,3 +93,11 @@ Proc. Amer. Math. Soc. 134 (2006), 3243–3246, for $p\in(0,2]$), and the one-si
 (Acta Math. Hungar. 119 (2008)), with constants improved by Erdélyi and Denisov. The two-sided form with the factor $e^{Cna}$ for complex
 exponents: NEW AS FAR AS WE CAN TELL (same searches as in §6 of `constructor_A.md`). Corollary 6 is a direct consequence of Theorem 2
 (low novelty). Proposition 7 is an elementary remark.
+
+## Errata after the audit (added by the recorder, 01:40 PT, 22 December 2026)
+
+The text above is unchanged (md5 of the audited text ead8326b2ca207152d994083cb2ded4e). Required by `audit_hostile_A.md`; no proof changes.
+
+- **F6 (Proposition 7).** Assume q ≥ 2; for q = 1 no lattice point is left. In the last sentence take K ≥ 8q, as Theorem 2 needs K ≥ 8n.
+- **F1 ("Two further related results", item 2).** With the usual lattice this theorem of Halász gives |f(0)| ≤ (8e(a+1))^n max_{a≤|x|≤a+1}|f| for all complex exponents; see E1 in Section 11 of `constructor_A.md`.
+- **O3 (Corollary 6, optional).** A shorter proof (audit, Section 5) gives more: |f(0)| ≤ √(8n/3) sup_{[−1,1]∖E}|f| for |E| ≤ 1/(32n).

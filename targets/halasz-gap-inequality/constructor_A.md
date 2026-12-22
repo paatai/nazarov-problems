@@ -333,3 +333,16 @@ To the Memory of Paul Tur\'an, Birkh\"auser, Basel, 1983, 259--269, DOI 10.1007/
 \bibitem{BE06} P.~Borwein, T.~Erd\'elyi, \emph{Nikolskii-type inequalities for shift invariant function spaces}, Proc.\ Amer.\ Math.\ Soc.\
 \textbf{134} (2006), 3243--3246.
 ```
+
+## 11. Errata after the audit (added by the recorder, 01:40 PT, 22 December 2026)
+
+Sections 1–10 are unchanged (md5 of the audited text 4553209bc16b85808a5c841e6dcafdf5). Required by `audit_hostile_A.md` (F1–F5) and by `blind_reconstruction_A.md` (E6). No proof changes.
+
+- **E1 (F1; §5, §6, §7).** The footnote on p. 260 of Halász (1983) was not quoted: "For this case of two intervals it was only shown by the author that Turán type inequalities hold without any condition on λ_j. This will appear in [2]" ([2] is Turán's book of 1984). So it was known that no condition on the exponents is needed. A theorem of Halász quoted in the Encyclopedia of Mathematics ("Turán theory", item F) gives |f(0)| ≤ (8e(a+1))^n max_{a≤|x|≤a+1}|f|; Nazarov 1993, Proposition 4.4, is of the same kind. New is the exponent na, not the absence of conditions (§7, second item).
+- **E2 (F2; title, status line, §5, §10).** The source states an expectation ("can probably be replaced"), not a question. Read "expected by" for "asked for by" and "confirms" for "answers".
+- **E3 (F3; §6, item 1).** Borwein–Erdélyi 2000 is Theorem 2.1 there, has the bound exp(c·ns), and concerns sums with real coefficients and a constant term. The form with min{ns,(ns)²} is in Erdélyi's later survey (arXiv:1602.02315v1, Theorem 14.5).
+- **E4 (F4; §5, §10).** "A linear rate whenever the maximum of |P| is the centre of a window whose outer part avoids E" is not precise, because the constant depends on the radius of the window and on the width of its free part. The correct statement is Corollary K in `AUDIT.md`.
+- **E5 (F5; §6).** For na ≤ 1/8 Theorem 1, with √n in place of n, follows from Borwein–Erdélyi 2006.
+- **E6 (Proposition 4).** f ≢ 0 and 0 < ε < 1 are needed in (a). The function in (b) satisfies more: f(0) ≥ ½exp(π(n−1)a/(1+a)).
+- **E7 (O1, optional).** By uniform limits on [−1,1] all results hold for exponential polynomials Σ P_j(x)e^{λ_jx} with Σ(deg P_j + 1) ≤ n.
+- The text proposed in §10 is replaced by item (vii) of the sheet N234.

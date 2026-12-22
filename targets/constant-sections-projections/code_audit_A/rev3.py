@@ -66,65 +66,70 @@ class Weight:
     def E0(S, u):
         k = np.clip(np.searchsorted(S.ub, u, side='right') - 1, 0, len(S.hl) - 1); ok = u >= S.ub[0]; uu = np.where(ok, u, S.ub[0])
         return np.where(ok, (S.y0 + uu)*np.exp(clen(S.G[:, k], (uu - S.mid[k])/S.hl[k])), 0)
-    def W(S, u):
-        """W and W'/W"""
-        ok = u >= S.ub[0]; uu = np.where(ok, u, S.u1); g, dg = S.gm(uu); z = S.y0 + uu; g = g + 1/z; dg = dg - 1/z**2
-        return np.where(ok, g*np.sqrt(g)*S.E0(uu)*S.u1**3, 0), LD(1.5)*dg/g + g
+    def log_derivs(S, u):
+        """g=E0'/E0 and g'"""
+        g, dg = S.gm(u); z = S.y0 + u; return g + 1/z, dg - 1/z**2
+
+class Grid:
+    """panels on [y0,1], nodes, and the basis  E_j=E0(z) T_j(v(z)),  zeta_j=D^{3/2}E_j=(1/sqrt pi) int_0^U (U-s)^{-1/2} E_j''(s) ds  (y=y0+U)"""
+    def __init__(S, wt, vmap=0.15):
+        S.wt = wt; S.y0 = wt.y0; S.u1 = wt.u1; S.b = LD(vmap); ub = [LD(0), wt.ub[0]]
+        while ub[-1]*LD(1.35) < S.u1*LD(0.9): ub.append(ub[-1]*LD(1.35))
+        last = ub[-1]; k = 3; ub += [last + (S.u1 - last)*LD(i)/k for i in range(1, k + 1)]
+        S.ub = np.array(ub, LD); S.br = S.y0 + S.ub; S.br[-1] = LD(1); S.mid = (S.ub[1:] + S.ub[:-1])/2; S.hl = (S.ub[1:] - S.ub[:-1])/2
+        S.U = S.mid[None, :] + S.hl[None, :]*_th[:, None]; S.T = S.y0 + S.U; S.cache = {}
+    def vv(S, u): return 2*np.log1p(u/(S.b*S.u1))/np.log1p(1/S.b) - 1
+    def uofv(S, v): return S.b*S.u1*np.expm1((v + 1)/2*np.log1p(1/S.b))
+    def cheb(S, v, n):
+        T = np.zeros((n, len(v)), LD); U = np.zeros((n, len(v)), LD); d1 = np.zeros((n, len(v)), LD); d2 = np.zeros((n, len(v)), LD); T[0] = 1
+        if n > 1: T[1] = v; d1[1] = 1
+        for j in range(2, n): T[j] = 2*v*T[j-1] - T[j-2]; d1[j] = 2*T[j-1] + 2*v*d1[j-1] - d1[j-2]; d2[j] = 4*d1[j-1] + 2*v*d2[j-1] - d2[j-2]
+        return T, d1, d2
+    def E(S, u, n, der=False):
+        ok = u > S.wt.ub[0]; uu = np.where(ok, u, S.wt.ub[0]*LD(1.0001)); e0 = np.where(ok, S.wt.E0(uu), 0); v = np.clip(S.vv(uu), -1, 1); T, d1, d2 = S.cheb(v, n)
+        if not der: return e0*T
+        g, dg = S.wt.log_derivs(uu); L = np.log1p(1/S.b); v1 = 2/L/(S.b*S.u1 + uu); v2 = -v1/(S.b*S.u1 + uu)
+        return e0*((g*g + dg)*T + 2*g*d1*v1 + d2*v1*v1 + d1*v2)
+    def zeta_nodes(S, n):
+        if n in S.cache: return S.cache[n]
+        out = np.zeros((n,) + S.U.shape, LD); spi = 1/np.sqrt(ld(mp.pi))
+        for ip in range(1, S.U.shape[1]):
+            for ik in range(S.U.shape[0]):
+                U = S.U[ik, ip]; ed = np.concatenate([S.ub[1:ip + 1], [U]])                          # s-panels; s=U(1-xi^2)
+                xi = np.sqrt(np.maximum(1 - ed/U, 0)); lo, hi = xi[1:], xi[:-1]; h = (hi - lo)/2; md = (hi + lo)/2
+                t = (md[:, None] + h[:, None]*GX[None, :]).ravel(); w = (h[:, None]*GW[None, :]).ravel()
+                out[:, ik, ip] = 2*np.sqrt(U)*spi*(S.E(U*(1 - t*t), n, True)@w)
+        S.cache[n] = out; return out
+
+def cheb_der(c):          # derivative coefficients on [-1,1], axis 0
+    n = c.shape[0]; d = np.zeros((n + 1,) + c.shape[1:], LD)
+    for j in range(n - 1, 0, -1): d[j - 1] = (d[j + 1] if j + 1 < n else 0) + 2*j*c[j]
+    d[0] = d[0]/2; return d[:n]
 
 class Body:
-    """K2 = K1 + corrections by zeta(y)=W(y) P(v(y)), y0<=y<=1; zeta=None: K1 itself"""
-    def __init__(S, H1, wt=None, coef=None, vmap=None):
-        S.H1 = np.asarray(H1, LD); S.D1 = pder(S.H1); S.D2 = pder(S.D1); S.wt = wt; S.y0 = None if wt is None else wt.y0; S.coef = coef
-        if wt is None: return
-        y0 = wt.y0; S.u1 = wt.u1; S.b = LD(vmap if vmap else 0.15)
-        ub = [LD(0), wt.ub[0]]
-        while ub[-1]*LD(1.45) < S.u1*LD(0.93): ub.append(ub[-1]*LD(1.45))
-        # refine the last panels
-        last = ub[-1]; k = 3
-        ub = ub + [last + (S.u1 - last)*LD(i)/k for i in range(1, k + 1)]
-        S.br = y0 + np.array(ub, LD); S.br[-1] = LD(1)
-        S.mid = (S.br[1:] + S.br[:-1])/2; S.hl = (S.br[1:] - S.br[:-1])/2
-        T = S.mid[None, :] + S.hl[None, :]*_th[:, None]                      # nodes (ND+1, panels)
-        S.J = {}
+    """K2: p2(+-y)^2=p1(+-y)^2 +- zeta(y) on y0<=y<=1, zeta=sum coef_j zeta_j (piecewise Chebyshev on the panels of the grid); coef=None: K1"""
+    def __init__(S, H1, gr=None, coef=None):
+        S.H1 = np.asarray(H1, LD); S.D1 = pder(S.H1); S.D2 = pder(S.D1); S.gr = gr; S.coef = coef; S.y0 = None
+        if gr is None: return
+        S.y0 = gr.y0
         if coef is None: return
+        Z = np.tensordot(np.asarray(coef, LD), gr.zeta_nodes(len(coef)), axes=(0, 0)); S.Z = _C@Z; S.dZ = cheb_der(S.Z)/gr.hl[None, :]; S.J = {}
         for sg in (1, -1):
-            f = S.dp(T.ravel(), sg).reshape(T.shape)/T**2
-            co = cheb_int(np.einsum('jk,kp->jp', _C, f))*S.hl[None, :]
-            tot = co.sum(axis=0); off = np.concatenate([[LD(0)], np.cumsum(tot)[:-1]]); co[0] += off; S.J[sg] = co
-    def vv(S, u): return 2*np.log1p(u/(S.b*S.u1))/np.log1p(1/S.b) - 1       # map [0,u1] -> [-1,1], finer near y0
-    def basis(S, y, n, der=False):
-        """W(y) T_j(v(y)), j<n; and derivatives"""
-        u = y - S.y0; pos = u > 0; uu = np.where(pos, u, S.u1)
-        W, dl = S.wt.W(np.where(pos, u, 0)); v = np.clip(S.vv(uu), -1, 1)
-        T = np.zeros((n, len(y)), LD); T[0] = 1
-        if n > 1: T[1] = v
-        for j in range(2, n): T[j] = 2*v*T[j - 1] - T[j - 2]
-        if not der: return W*T
-        U = np.zeros((n, len(y)), LD); dT = np.zeros((n, len(y)), LD); U[0] = 1
-        if n > 1: U[1] = 2*v; dT[1] = 1
-        for j in range(2, n): U[j] = 2*v*U[j - 1] - U[j - 2]; dT[j] = j*U[j - 1]
-        dv = 2/np.log1p(1/S.b)/(S.b*S.u1 + uu)
-        return W*T, W*(dT*dv + T*dl)
-    def zeta(S, y, der=False):
-        n = len(S.coef)
-        if der:
-            B, dB = S.basis(y, n, True); return S.coef@B, S.coef@dB
-        return S.coef@S.basis(y, n)
+            p1 = S.base(sg*gr.T.ravel())[1].reshape(Z.shape); f = sg*Z/(np.sqrt(p1*p1 + sg*Z) + p1)/gr.T**2
+            co = cheb_int(_C@f)*gr.hl[None, :]; tot = co.sum(axis=0); co[0] += np.concatenate([[LD(0)], np.cumsum(tot)[:-1]]); S.J[sg] = co
+    def loc(S, a):
+        k = np.clip(np.searchsorted(S.gr.br, a, side='right') - 1, 0, len(S.gr.hl) - 1); return k, np.clip((a - S.gr.y0 - S.gr.mid[k])/S.gr.hl[k], -1, 1)
     def base(S, y):
         H = pval(S.H1, y); h1 = pval(S.D1, y); h2 = pval(S.D2, y); return H, H - y*h1, h2
-    def dp(S, y, sg):
-        """p2(sg*y)-p1(sg*y) for y>=y0"""
-        p1 = S.base(sg*y)[1]; z = S.zeta(y); return sg*z/(np.sqrt(p1*p1 + sg*z) + p1)
     def pqX(S, y):
         H, p, h2 = S.base(y); q = p + (1 - y*y)*h2; X = y*H + (1 - y*y)*pval(S.D1, y)
         if S.coef is None: return p, q, X
         for sg in (1, -1):
             i = sg*y > S.y0
             if not i.any(): continue
-            a = np.minimum(sg*y[i], LD(1)); p1 = p[i]; z, dz = S.zeta(a, True); d = sg*z/(np.sqrt(p1*p1 + sg*z) + p1); p2 = p1 + d
-            k = np.clip(np.searchsorted(S.br, a, side='right') - 1, 0, len(S.hl) - 1); J = clen(S.J[sg][:, k], (a - S.mid[k])/S.hl[k])
-            H2 = H[i] - a*J                                       # H2(+-y)=H1(+-y)-y int dp(+-t)/t^2
-            dp1 = -y[i]*h2[i]; dp2 = (2*p1*dp1 + dz)/(2*p2)         # d/dy p2 at sg*a:  p2^2=p1^2+sg*zeta(sg*y)
+            a = np.minimum(sg*y[i], LD(1)); k, t = S.loc(a); z = clen(S.Z[:, k], t); dz = clen(S.dZ[:, k], t); J = clen(S.J[sg][:, k], t)
+            p1 = p[i]; p2 = p1 + sg*z/(np.sqrt(p1*p1 + sg*z) + p1); H2 = H[i] - a*J             # H2(+-y)=H1(+-y)-y int dp(+-t)/t^2
+            dp1 = -y[i]*h2[i]; dp2 = (2*p1*dp1 + dz)/(2*p2)
             p[i] = p2; q[i] = p2 - (1 - a*a)*dp2/y[i]; X[i] = (H2 - (1 - a*a)*p2)/y[i]
         return p, q, X
     def N(S, x, tau, y):
@@ -144,7 +149,7 @@ class Body:
         ym, yp = S.ends(x, tau); c = (yp - ym)/2; h = (yp + ym)/2
         pts = [-h + c, h + c]
         if S.y0 is not None:
-            g = [t for t in S.br if t < yp]; g2 = [-t for t in S.br if t < ym]; pts += g + g2
+            g = [t for t in S.gr.br if t < yp]; g2 = [-t for t in S.gr.br if t < ym]; pts += g + g2
         pts = np.unique(np.array(pts, LD)); ph = np.arcsin(np.clip((pts - c)/h, -1, 1)); ph[0] = -np.arcsin(LD(1)); ph[-1] = np.arcsin(LD(1))
         # split long panels
         q = [ph[0]]
@@ -169,16 +174,15 @@ class Body:
     def lin(S, x, tau, n):
         """derivative of M at this body in the directions zeta -> W T_j (Lemma 1.5): 2 int N^{-1/2} p q G_j dy, separately for y>0 and y<0"""
         y, w, cs = S.nodes(x, tau); p, q, X = S.pqX(y); R = np.sqrt((x*(1 - y*y)*p*p - (1 - x)*(tau - X)**2)/cs**2); g = 2*w*p*q/R
-        out = np.zeros((2, n), LD); T = S.mid[None, :] + S.hl[None, :]*_th[:, None]
+        out = np.zeros((2, n), LD); gr = S.gr
         for i, sg in enumerate((1, -1)):
             if (sg, n) not in S.__dict__.setdefault('_G', {}):
-                tt = T.ravel(); B = S.basis(tt, n); pp = S.pqX(sg*tt)[0]; f = (B/(2*pp*tt**2)).reshape((n,) + T.shape)
-                co = cheb_int(np.einsum('jk,nkp->jnp', _C, f))*S.hl[None, None, :]; tot = co.sum(axis=0)
+                Zn = gr.zeta_nodes(n); pp = S.pqX(sg*gr.T.ravel())[0].reshape(gr.T.shape); f = Zn/(2*pp*gr.T**2)
+                co = cheb_int(np.einsum('jk,nkp->jnp', _C, f))*gr.hl[None, None, :]; tot = co.sum(axis=0)
                 co[0] += np.concatenate([np.zeros((n, 1), LD), np.cumsum(tot, axis=1)[:, :-1]], axis=1); S._G[(sg, n)] = co
             co = S._G[(sg, n)]; j = sg*y > S.y0
             if not j.any(): continue
-            a = np.minimum(sg*y[j], LD(1)); k = np.clip(np.searchsorted(S.br, a, side='right') - 1, 0, len(S.hl) - 1); t = (a - S.mid[k])/S.hl[k]
-            b1 = np.zeros((n, len(a)), LD); b2 = np.zeros((n, len(a)), LD)
+            a = np.minimum(sg*y[j], LD(1)); k, t = S.loc(a); b1 = np.zeros((n, len(a)), LD); b2 = np.zeros((n, len(a)), LD)
             for m in range(co.shape[0] - 1, 0, -1): b1, b2 = 2*t*b1 - b2 + co[m][:, k], b1
             I = t*b1 - b2 + co[0][:, k]; out[i] = -sg*(I*a)@g[j]
         return out

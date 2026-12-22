@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target square-function-sio-direct (N058), constructor A. Written 01:38 PT, 22 December 2026, after a line-by-line re-reading.
+Status: PROVED for 0 < s <= 1, all d >= 2 (not audited by anybody else). Nothing is claimed for s > 1.
+
+1. (iii) => (i), direct: mu non-atomic, locally finite, square function of the source bounded on L^2(mu) => all odd smooth s-dimensional kernels bounded on L^2(mu) (quantitative testing inequality on cubes; then the non-homogeneous T1 theorem, the only quoted theorem).
+2. With the trivial (i) => (ii) and the random sign argument (ii) => (iii) this gives (iii) => (ii) and (ii) => (i), the two implications asked for, without the energies (iv).
+3. For finite nu with growth Lambda: int |T_{K,delta} nu|^2 d nu <= C ( int S_nu^2 d nu + Lambda^2 nu(R^d) ).
+4. s = 1: int |T_{K,delta} nu|^2 d nu <= C ( int |R^1_delta nu|^2 d nu + Lambda^2 nu(R^d) ); so R^1 (Cauchy transform for d = 2) bounded => all odd kernels bounded; new proof of Tolsa's theorem of 2004, without corona decomposition.
+
+md5 of constructor_A.md: fb9292ea41215b405debbfa1c20e5274

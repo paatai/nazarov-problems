@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 50, UNCLEAR: 25, SOLVED: 71 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -67,7 +67,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 | P064-Q3 | / P067-Q3: Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$ | STILL OPEN | N072: answered |
 | P067-Q10 | Zeros as weakly correlated perturbations of the lattice | STILL OPEN | N073: answered |
 | P067-Q14 | Sharp asymptotic upper bound for the number of nodal components of spherical harmonics | STILL OPEN | N089: partial |
-| P067-Q18 | (Question 6.2): Mean number of large nodal components (diameter $\asymp n^{-\alpha}$) | STILL OPEN | — |
+| P067-Q18 | (Question 6.2): Mean number of large nodal components (diameter $\asymp n^{-\alpha}$) | STILL OPEN | N091: partial |
 | P067-Q7 | Tsirelson's moderate deviations under the natural condition $t/r\to0$ | STILL OPEN | N077: answered |
 | P067-Q8 | Large and huge deviations for smooth linear statistics ($t\gtrsim r$) | STILL OPEN | N078: partial |
 | P068-Q2 | / P076-Q2: fixed points of the projection body operator | STILL OPEN | N108: partial |
@@ -3101,6 +3101,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 - Searches done: arXiv `all:"nodal" AND all:"large components" AND all:random` 0, `all:"one-arm" AND all:"random plane wave"` 0, `all:"Russo-Seymour-Welsh" AND all:"random plane wave"` 1, plus the three random-plane-wave queries listed in P067-Q17; zbMATH "random plane wave percolation" 10; WebSearch "random plane wave nodal lines bounded 'no percolation at criticality' proof" (5); P067 citing works (38). Dec 6, 2026.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=needs crossing estimates at the critical level for a field with oscillating, non-integrable correlations;
   suggested angle=an unconditional $o(n^{1+\alpha})$ via a Kac–Rice lower bound on the length of mesoscopic components (critical clusters should be long), or $n^{2\alpha+o(1)}$ conditional on a polynomial one-arm bound.
+- 2026-12-22: partial result of this project (sheet N091, `targets/nodal-large-components/AUDIT.md`; hostile audit and blind reconstruction VALID): the number $N_R$ of components of $\{f_n=u\}$ of diameter $\ge R/n$ satisfies $(\mathbb E N_R^2)^{1/2}\le Cn^2R^{-1-c}$ for all $1\le R\le\pi n$ and all levels $u$, with absolute $C$ and $c>0$; so the mean number of nodal components of diameter $\ge n^{-\alpha}$ is $\le Cn^{1+\alpha-c(1-\alpha)}$. The status stays STILL OPEN (order and lower bounds). Corrections to the lines above: Vernotte's Theorem 1.13 needs no positive correlations; for a fixed level $u\ne0$ of the random plane wave polynomial arm decay is known (Muirhead, Electron. J. Probab. 28 (2023), Example 3.9), and see Muirhead–Wigman (2025), Theorem 1.6, for spherical harmonics. Searches of 2026-12-22 (arXiv, citing works, web, HAL, Zenodo, DataCite) found no bound better than the one from the length at $u=0$.
+- Our progress (verified, from `problems.yaml`): N091 — partial; see [sheet](problems/N091-mean-number-of-large-nodal-components-diameter-n/problem.pdf), `targets/nodal-large-components/AUDIT.md`.
 
 ### P067-Q19: Nodal components of high-energy eigenfunctions on a perturbed sphere
 - Statement: For a generic metric $g$ on $\mathbb S^2$ close to the round one (or $-\Delta+V$ with small generic $V$), show that "most" eigenfunctions $\varphi_j$ satisfy $N(\varphi_j)\sim a\lambda_j$ with the Nazarov–Sodin constant $a$. "Most" can mean a density-one set of indices, or random combinations within clusters of eigenvalues.

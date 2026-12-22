@@ -1,0 +1,56 @@
+Curated by Paata Ivanisvili
+
+# Revisions: paper/barker-larman-counterexample
+
+Response to `AUDIT_paper_1.md` and `AUDIT_paper_2.md`, both ACCEPT WITH FIXES (fatal 0, major 0) for draft 2, and the promotion of Remark 11.1 to the main theorem (decision of the coordinator, 22 December 2026). No proof step of draft 2 changed; the proofs were already written for general N and p.
+
+| | `main.tex` (md5, lines) | `main.pdf` (md5, pages) |
+|---|---|---|
+| audited (draft 2) | cb33d1031f1ee5b1569c01d0ace60dc4, 914 | 40058b7e8ad30b28f9774a31d67ce3ca, 20 pp. |
+| final | c9571e2afa4d85a2b49484b9a7139d30, 912 | 0c39572c4ef41225209043b8bc735abe, 20 pp. |
+
+Method: `code_audit1/fixes.diff` was applied without changes (`patch -p1`, result md5 90134a063d6c14aa8f20758771fa1ce4). Then the fixes of audit 2 and the points of the section "Deviations" were merged by hand. Apart from the entries below the final text is that version.
+
+## 1. The promotion (audit 1, Section 1; audit 2, Section 6)
+
+Exact old and new texts: `code_audit1/fixes.diff`.
+
+- **Theorem 1** is stated for all even N ≥ 4 and all p < N/2 coprime to N (draft 2: N = 4, p = 1 only). New **Corollary 1**, with proof: every radius r ≥ 1, centrally symmetric bodies, also near the unit disc.
+- **Theorem 2** (reduction to a twist map) is stated for all N and p. Its proof is the former proof of Lemma 2.2, which disappears; so Section 2 has only Lemma 2.1, and (1.2) replaces (2.4) of draft 2.
+- Section 10: the proof of Theorem 1 for general N and p.
+- Section 11, "Remarks": the former Remark 11.1 is replaced by three short remarks (the role of the disc; the case N ≡ 2 mod 4, where the rotated body is −K; the number of common boundary points).
+- Abstract, Sections 1.2–1.4, Organization, first lines of Section 2: adapted. Section 1.4 explains the case N = 4, and says so.
+
+## 2. Fixes of audit 1
+
+| | Place | Change |
+|---|---|---|
+| M1 | Proposition 7.1(c) | only the points that start in [X+0.4, X+2.6] |
+| M2 | Section 3.3 | decreasing curves on an interval in (0,∞), not only near 0 |
+| M3 | (4.3) | punctuation |
+| M4 | Section 1.3 | Theorems 1, 2, 4 and Lemma 2 of [BL01] by number; their remark on several invariant curves of one map |
+| M5 | Section 1.3 | the unrefereed manuscript of October 2026 on all dimensions n ≥ 4 is mentioned (see deviation 1) |
+
+## 3. Fixes of audit 2
+
+| | Place | Change |
+|---|---|---|
+| M1 | Theorem 1(2) and its proof | B ⊂ int K for every ε; contained in the promoted theorem |
+| M2 | Section 10.2 | one sentence: why the curve is a graph between X_∘ and X₀ (verbatim) |
+| M3 | Conventions | constants depend at most on N and p (see deviation 2) |
+| M4 | Lemma 9.2 | ε₁ ≤ min{c₀, c₁/8} (verbatim) |
+
+## 4. Deviations from the audits, all in wording
+
+1. **M5 of audit 1.** "contains exact counterexamples in every dimension" → "claims exact counterexamples of this kind in every dimension". The manuscript is unrefereed, and its proof was not checked here. That it exists and claims this was checked in the text (abstract and Theorem 1.1).
+2. **Conventions.** The two audits propose different sentences; the clause of audit 2 on N = 4, p = 1 is obsolete after the promotion. New: "Constants are *absolute* if they depend at most on the integers N and p in Theorem 1, which are fixed throughout the proof."
+3. **Abstract.** Added: "with the closed unit disc in its interior". The abstract of `fixes.diff` did not say this, and near r = 1 it matters.
+4. **Section 1.5, first sentence.** "We do not know whether there are two different bodies with real-analytic boundaries and equal tangent chords." → "This paper does not decide whether …". Reason: `code_audit2/optional_analytic.diff` contains a proposed proof that such bodies exist. It is unchecked, so the paper neither claims it nor says that nothing is known.
+5. **Remark 11.3.** "If r = sec(πp₀/q₀) with q₀ odd and ε is small" → "… with q₀ odd in Corollary 1 and ε is small" (r is defined only there).
+6. **Layout.** One line more on page 1, so that Theorem 1 is not split between two pages.
+
+## 5. Optional suggestions, not applied
+
+- Audit 1: a remark on inner bodies that are not discs (a different question).
+- Audit 2: Section 6, remark (c) (p odd but not coprime to N); `code_audit2/optional_general.diff` (another version of the promotion).
+- Audit 2: `code_audit2/optional_analytic.diff`, a new section with a second construction that would give real-analytic boundaries. **This would be a new theorem. It is not mentioned in the audit report, was still being edited at 01:28 PT, and nobody has checked it.** It needs its own hostile audit before any use.

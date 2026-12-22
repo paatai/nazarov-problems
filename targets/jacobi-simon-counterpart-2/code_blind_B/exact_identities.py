@@ -7,14 +7,17 @@ cyclic sums, i.e. of local densities modulo telescoping terms.
 
 (J)  Jacobi case, A = x^4: Phi(x) = x^6/6 - x^4/2 - x^2, K = J^2 - 2,
      tr Phi(J) = tr(K^3/6 + K^2/2 - K - 8/3)  and the decomposition of section 2.
-(C)  circle case, W = (1-cos)^2 (1+cos): K = C + C^*, decomposition of section 5,
+     Sign convention in jacobi_identity(): K = J^2 - 2 itself is used, so k_n and X_n have the
+     opposite sign to those of the report (there K = -D(J^2-2)D) and Z_n = m_n + m_{n+1} with
+     m_n = p_{n+1}(q_n+q_{n+1}) replaces m_{n+1} - m_n with the factor (-1)^n; the squares agree.
+(C)  circle case, W = (1-cos)^2 (1+cos): K = C + C^*, decomposition of section 4,
      for complex Verblunsky coefficients.
+(T)  the identities of Sections 3 and 4 used to translate X, Y, Z in l^2 into (N2), (N3),
+     in the sign convention of the report.
 """
-import itertools
-import sys
 import time
 
-from sympy import QQ, Rational, symbols
+from sympy import QQ
 from sympy.polys.rings import ring
 
 
@@ -212,7 +215,55 @@ def circle_identity(L=8):
     print("(C) 8*functional = sum X^2+Y^2+|Z|^2 + cubic + 2g(l), exactly:", red(lhs - tot) == 0)
 
 
+def translation_identities():
+    """Identities of Sections 3 and 4 that translate X, Y, Z into the conditions of (N2), (N3)."""
+    idx = list(range(-2, 5))
+    names = ["P_%d" % (i + 2) for i in idx] + ["q_%d" % (i + 2) for i in idx]
+    R, *g = ring(names, QQ)
+    P = {i: g[i + 2] for i in idx}
+    q = {i: g[i + 2 + len(idx)] for i in idx}
+    p = {i: 1 + P[i] for i in idx}
+    l = lambda n: p[n + 1] * p[n + 2] - 1
+    k = lambda n: 2 - p[n] ** 2 - p[n + 1] ** 2 - q[n] ** 2
+    sg = lambda n: 1 if n % 2 == 0 else -1
+    m = lambda n: sg(n) * p[n + 1] * (q[n] + q[n + 1])
+    X = lambda n: k(n) - l(n) - l(n - 2)
+    Y = lambda n: l(n) - l(n - 2)
+    Z = lambda n: m(n + 1) - m(n)
+    U = lambda n: P[n - 1] + 2 * P[n] + P[n + 1]
+    d4 = lambda n: (p[n] - p[n + 1]) ** 2 + q[n] ** 2
+    n = 1
+    ok33 = -sg(n) * Z(n) == (q[n] + 2 * q[n + 1] + q[n + 2] + P[n + 1] * (q[n] + q[n + 1])
+                             + P[n + 2] * (q[n + 1] + q[n + 2]))
+    okk = k(n) == -d4(n) - 2 * l(n - 1)
+    ok22 = 2 * (l(n - 1) + l(n)) == -d4(n) + Y(n) - X(n)
+    Rn = 2 * P[n] * U(n) - 4 * P[n] * (P[n] + P[n + 1]) + (P[n] + P[n + 1]) ** 2
+    ok34 = -(X(n) + Y(n)) == 2 * U(n) + q[n] ** 2 + Rn
+    okl = l(n - 2) + l(n - 1) == U(n) - 2 * P[n] ** 2 + P[n] * U(n)
+    okY = Y(n) == (U(n + 1) - U(n) - 2 * (P[n + 1] - P[n]) * (P[n + 1] + P[n])
+                   + P[n + 1] * U(n + 1) - P[n] * U(n))
+    hat = lambda i: P[i] + q[i] ** 2 / 8
+    okh = hat(n - 1) + 2 * hat(n) + hat(n + 1) == (
+        U(n) + q[n - 1] ** 2 / 2
+        + (2 * (q[n] ** 2 - q[n - 1] ** 2) + (q[n + 1] ** 2 - q[n - 1] ** 2)) / 8)
+    print("(T) (3.3):", ok33, " k_n:", okk, " (2.2):", ok22, " (3.4):", ok34,
+          " l_{n-2}+l_{n-1}:", okl, " Y_n:", okY, " P^:", okh)
+    # circle: -2Re(conj(a_j)a_{j-1}) + (|a_j|^2+|a_{j+1}|^2+|a_{j-2}|^2+|a_{j-1}|^2)/2
+    #         = |a_j-a_{j-1}|^2 + Re(conj(a_{j-1})d_j - conj(a_j)d_{j-1}) + (|d_j|^2+|d_{j-1}|^2)/2
+    R2, *h = ring(["x%d" % i for i in range(4)] + ["y%d" % i for i in range(4)], QQ)
+    x, y = h[:4], h[4:]     # indices j-2, j-1, j, j+1  ->  0, 1, 2, 3
+    ab = lambda i: x[i] ** 2 + y[i] ** 2
+    re = lambda i, u, v: x[i] * u + y[i] * v
+    dj = (x[3] - x[1], y[3] - y[1])
+    dm = (x[2] - x[0], y[2] - y[0])
+    lhs = -2 * (x[2] * x[1] + y[2] * y[1]) + (ab(2) + ab(3) + ab(0) + ab(1)) / 2
+    rhs = ((x[2] - x[1]) ** 2 + (y[2] - y[1]) ** 2 + re(1, *dj) - re(2, *dm)
+           + (dj[0] ** 2 + dj[1] ** 2 + dm[0] ** 2 + dm[1] ** 2) / 2)
+    print("(T) expansion of X_j on the circle (4.3)/(4.4):", lhs == rhs)
+
+
 if __name__ == "__main__":
+    translation_identities()
     t = time.time()
     jacobi_identity(9)
     print("   time %.1f s" % (time.time() - t))

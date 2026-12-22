@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): the uncentered maximal function over Euclidean balls, sharp lower bounds in every dimension
 
-First version 22 December 2026, before the literature search. Statements: `blind_statements_A.md`, read at 01:01 PT.
+22 December 2026. Statements: `blind_statements_A.md`, read at 01:01 PT. First version at 01:32 PT, before the literature search (01:37–01:39 PT); this final version at @END@ PT.
 
 **Disclosure.** The command that opened the statements file also listed the target folder, before I had read the rule against this. I saw file names, sizes and times (`constructor_A.md`, `constructor_A2.md`, `code_A`), nothing else. No other file of the folder was opened. All proofs below were found and written before any search in the literature.
 
@@ -17,7 +17,12 @@ First version 22 December 2026, before the literature search. Statements: `blind
 | Theorem 3(b) | **VALID**, complete proof | Sections 4, 5 |
 | Theorem 3(c) | **VALID**, complete proof | Section 5 |
 
-Corrections to the statements: none. Additions that are not claimed in the statements file, with proofs: Theorem 1 holds for every open set U ≠ ∅ with bounded distance function, in particular for every open set of finite measure (Section 2); the inequality of Theorem 2 is strict whenever 0 < |{Mf > t}| < ∞, so the infima in Theorem 3(a) and (b) are not attained (Section 7).
+Corrections to the statements: none.
+
+Additions that are not claimed in the statements file, with complete proofs (one check only, mine):
+- Theorem 1 holds for every open set U, ∅ ≠ U ≠ R^n, with bounded distance function, in particular for every non-empty open set of finite measure (Section 2).
+- The inequality of Theorem 2 is strict whenever 0 < |{Mf > t}| < ∞. So the infima in Theorem 3(a) and (b) are not attained (Section 7).
+- For the maximal function over all parallelepipeds with sides parallel to n fixed vectors, the constant (p/(p−1))^{1/p} is the best possible in every dimension (Section 5.1). This answers a question asked after Corollary 1 of [IJN].
 
 **The idea in two sentences.** Let d be the distance to the complement of U. The function u = d^{2−n}/(n−2) (u = −log d for n = 2, u = −d for n = 1) is a supremum of fundamental solutions with poles outside U, hence subharmonic, and its Laplacian ν ≥ 0, a measure on centres a ∈ U, satisfies ν({a : y ∈ B(a,d(a))}) = |S^{n−1}| for almost every y ∈ U; this gives Theorem 1 with dm = (d^n/n) dν.
 
@@ -35,7 +40,7 @@ Corrections to the statements: none. Additions that are not claimed in the state
 
 ## 1. The measure ν
 
-Let h(x) = |x|^{2−n}/(n−2) for n ≥ 3, h(x) = −log|x| for n = 2, h(x) = −|x| for n = 1. It is harmonic in R^n∖{0} (affine on each half-line for n = 1), it is a decreasing function of |x|, and ∇h(x) = −x|x|^{−n}. Put
+(This section does not use D_0 < ∞.) Let h(x) = |x|^{2−n}/(n−2) for n ≥ 3, h(x) = −log|x| for n = 2, h(x) = −|x| for n = 1. It is harmonic in R^n∖{0} (affine on each half-line for n = 1), it is a decreasing function of |x|, and ∇h(x) = −x|x|^{−n}. Put
 
 u(x) := sup_{z∈F} h(x−z), x ∈ U.
 
@@ -136,7 +141,7 @@ limsup |{M1_{G_δ} ≥ θs}| ≤ |{M1_G ≥ s}|.
 
 {M1_{G_δ} ≥ θs} ⊂ {x : dist(x,\bar G) ≤ ε} ∪ {M1_G ≥ s − Lδ/(θκε^n)}.
 
-The sets {M1_G ≥ s'}, s' > 0, are bounded, because M1_G(x) ≤ |G|/|S| for some S that contains x and meets G. Let δ → 0 and then ε → 0. By continuity of the measure from above, the limsup is at most |\bar G ∪ {M1_G ≥ s}| = |{M1_G ≥ s}|, because M1_G ≥ 1 ≥ s on G and |\bar G∖G| = 0. ∎
+The sets {M1_G ≥ s'}, s' > 0, are bounded: if S contains x and meets G, then |S| ≥ κ dist(x,G)^n, so M1_G(x) ≤ |G|/(κ dist(x,G)^n). Let δ → 0 and then ε → 0. By continuity of the measure from above, the limsup is at most |\bar G ∪ {M1_G ≥ s}| = |{M1_G ≥ s}|, because M1_G ≥ 1 ≥ s on G and |\bar G∖G| = 0. ∎
 
 **Lemma 6.** Let θ ∈ (0,1), N ≥ 1 and τ > 0. There is E ∈ 𝒢 with |{M1_E ≥ θ^k}| ≤ (1+τ)θ^{−k}|E| for k = 0,1,…,N.
 
@@ -154,6 +159,22 @@ This is possible by Lemma 5 with s = θ^{k−1}, since the right sides are at le
 
 Choose first θ close to 1, then N large, then τ small. The right side is as close to p/(p−1) as we like. So c_K(n,p) ≤ p/(p−1). This proves (c), and with Section 4 also (a) and (b). ∎
 
+### 5.1. Addition (not claimed in the statements file): parallelepipeds
+
+Let v_1,…,v_n be a basis of R^n, let 𝒬 be the family of all parallelepipeds with sides parallel to v_1,…,v_n, and M_𝒬f(x) = sup{⟨f⟩_R : x ∈ R ∈ 𝒬}. By [IJN, Corollary 1], ||M_𝒬f||_p ≥ (p/(p−1))^{1/p}||f||_p for f ≥ 0, and the authors ask whether this constant is the best possible.
+
+**Proposition.** It is, for every n and every p ∈ (1,∞). Moreover inf_E |{M_𝒬1_E > t}|/|E| ≤ 1/t for 0 < t < 1.
+
+*Proof.* By a linear change of variables let v_i = e_i. The strips x_1 ∈ δ(k,k+θ) are not good here, because a thin box inside a strip can leave the unit cube. We use oblique strips, P_δ := {x : x_1+…+x_n ∈ δ(k,k+θ) for some k ∈ Z}, and we replace 𝒢 by the class of non-empty finite unions G of disjoint open convex polytopes C_1,…,C_L ⊂ (0,1)^n; it is stable under G ↦ G∩P_δ. Only three points of the proof above have to be checked.
+
+(i) *Instead of (5.1).* Let R be a box with side lengths a_1,…,a_n and let a_i be the largest. A line parallel to e_i meets every R∩C_l in an interval, and on it 1_{P_δ}−θ is periodic with period δ, has mean 0 and is bounded by 1. So | |R∩G∩P_δ| − θ|R∩G| | ≤ Lδ|R|/a_i. If R contains x with dist(x,\bar G) > ε and meets G, then a_i ≥ ε/√n. Hence M_𝒬1_{G∩P_δ}(x) ≤ θM_𝒬1_G(x) + Lδ√n/ε for these x.
+
+(ii) *Boundedness of {M_𝒬1_G ≥ s'}, s' > 0.* If dist(x_j,[0,1]) = D > 0 and the box R contains x and meets G, then its j-th side I contains x_j and a point of (0,1), so |I∩(0,1)|/|I| ≤ 1/(1+D). So M_𝒬1_G(x) ≤ 1/(1+D).
+
+(iii) *Lemma 4.* Let dist(x,\bar G) > ε, 0 < ε ≤ 1. If x ∉ [0,1]^n, then M_𝒬1_G(x) < 1 by (ii). Let x ∈ [0,1]^n, let R be a box that contains x and meets G, and r = ε/√n. If some a_i > 2, then |R∩G|/|R| ≤ 1/a_i < 1/2. Otherwise R∩(x+[−r,r]^n) does not meet G, and its sides are at least min(a_i,r), so |R∩G|/|R| ≤ 1−(r/2)^n. Hence M_𝒬1_G(x) < 1, and {M_𝒬1_G ≥ 1} ⊂ \bar G.
+
+With these facts Lemmas 4, 5, 6 and the end of the proof hold word for word, since |\bar G∖G| = 0 and M_𝒬 is bounded on L^q for 1 < q < ∞ (it is dominated by the composition of the one-dimensional maximal operators in the n directions). ∎
+
 ## 6. A second proof of Theorem 1 (elementary, by reflection)
 
 This proof uses no wave-type identity. It is independent of Section 2 except for Lemma 1.
@@ -162,7 +183,7 @@ This proof uses no wave-type identity. It is independent of Section 2 except for
 
 *Claim.* If y ∉ F and Ω_y = {a : |a−y| < d(a)} is bounded, then ν(Ω_y) = σ_n.
 
-*Proof.* Ω_y is the intersection of the open half-spaces {|a−y| < |a−z_i|}; it is an open convex polytope that contains y, and its closure is {|a−y| ≤ d(a)}. Let D_i = \bar Ω_y∩C_i, a convex polytope with z_i ∉ D_i. The field w_i(a) = (a−z_i)|a−z_i|^{−n} is divergence-free on D_i, so its flux through ∂D_i is 0. The boundary of D_i consists of parts of the facets C_i∩C_j, where the outward flux density is ½|z_i−z_j|d^{−n}, and of T_i := D_i∩{|a−y| = |a−z_i|}, where the outward normal is N = (z_i−y)/|z_i−y| and w_i·N = −½|z_i−y||a−z_i|^{−n}. On T_i the field w_y(a) = (a−y)|a−y|^{−n} has w_y·N = +½|z_i−y||a−y|^{−n}, which is −w_i·N. So the flux of w_y through T_i is the sum over j of the integrals of ½|z_i−z_j|d^{−n} over \bar Ω_y∩C_i∩C_j. Sum over i: the sets T_i cover ∂Ω_y up to a set of dimension n−2, every facet is counted twice, and the flux of w_y through ∂Ω_y is σ_n. The boundary ∂Ω_y carries no ν-mass, because the hyperplanes {|a−y| = |a−z_i|} and {|a−z_i| = |a−z_j|} are different. ∎
+*Proof.* Ω_y is the intersection of the open half-spaces {|a−y| < |a−z_i|}; it is an open convex polytope that contains y, and its closure is {|a−y| ≤ d(a)}. Let D_i = \bar Ω_y∩C_i, a convex polytope with z_i ∉ D_i. We consider only those i for which D_i has interior points; the other D_i meet ∂Ω_y and the facets C_i∩C_j in sets of dimension at most n−2, for the following reason. A point a ∈ ∂Ω_y that lies on only one of the hyperplanes {|·−y| = |·−z_i|} has |a−z_i| < |a−z_j| for j ≠ i, and a point of Ω_y in the relative interior of a facet C_i∩C_j has interior points of D_i and of D_j in every neighbourhood. The field w_i(a) = (a−z_i)|a−z_i|^{−n} is divergence-free on D_i, so its flux through ∂D_i is 0. The boundary of D_i consists of parts of the facets C_i∩C_j, where the outward flux density is ½|z_i−z_j|d^{−n}, and of T_i := D_i∩{|a−y| = |a−z_i|}, where the outward normal is N = (z_i−y)/|z_i−y| and w_i·N = −½|z_i−y||a−z_i|^{−n}. On T_i the field w_y(a) = (a−y)|a−y|^{−n} has w_y·N = +½|z_i−y||a−y|^{−n}, which is −w_i·N. So the flux of w_y through T_i is the sum over j of the integrals of ½|z_i−z_j|d^{−n} over \bar Ω_y∩C_i∩C_j. Sum over i: the sets T_i cover ∂Ω_y up to a set of dimension n−2, every facet is counted twice, and the flux of w_y through ∂Ω_y is σ_n. The boundary ∂Ω_y carries no ν-mass: a point of ∂Ω_y∩C_i∩C_j lies on the bisector of y and z_i and on the bisector of y and z_j, and these are different hyperplanes because z_i ≠ z_j. ∎
 
 (In words: a ray from z_i that enters Ω_y∩C_i enters through the bisector of y and z_i and leaves through a facet of C_i; the first kind of face is seen from z_i and from y under the same solid angle.)
 
@@ -170,7 +191,7 @@ This proof uses no wave-type identity. It is independent of Section 2 except for
 
 ## 7. Addition (not claimed in the statements file): strict inequality, no extremizers
 
-**Theorem 7.** Let 0 ≤ f ∈ L^1_loc and t > 0 with 0 < |{Mf > t}| < ∞. Then ∫_{{Mf>t}} f < t|{Mf > t}|. Consequently, for Euclidean balls the infima in Theorem 3(a) and (b) are not attained.
+**Theorem 7.** Let 0 ≤ f ∈ L^1_loc and t > 0 with 0 < |{Mf > t}| < ∞. Then ∫_{{Mf>t}} f < t|{Mf > t}|. Consequently, for Euclidean balls the infima in Theorem 3(a) and (b) are not attained. (M is the maximal function over Euclidean balls, n ≥ 1.)
 
 *Step 1: a second identity.* Let U be open with D_0 = sup_U d < ∞ and λ = d^nν = (n−1)da − dΔd ≥ 0. Then, for almost every y ∈ U,
 
@@ -194,22 +215,43 @@ First let φ ∈ C_c^∞(U). By (2.2), PV = 0. We have wPV − VP*w = ∂_ρ(wV_
 
 The function w̃ is Lipschitz with compact support in U, and Δd is a Radon measure on U, so ∫w̃∇d·∇v da = −∫v w̃ d(Δd) − ∫v∇w̃·∇d da. So the right side of (7.2) is an integral of v against a finite signed measure with compact support in U that depends only on w and U. Both sides are continuous in φ for the norm of L^1, since |V| ≤ ||φ||_1. Therefore (7.2), in this form, holds for all φ ∈ L^1(U).
 
-If v = 0, then ∫_ΓVP*w = 0 for all w. So Ṽ := V1_Γ, a bounded function that vanishes for ρ > D_0, satisfies PṼ = 0 in the sense of distributions in R^n×(0,∞). The equation is invariant under translations in a. For η ∈ C_c^∞(R^n) the convolution g = Ṽ*_aη is therefore a solution that is smooth in a, and by the equation ∂_ρ(ρ^{1−n}∂_ρg) = ρ^{1−n}Δ_ag it is of class C^1 in ρ with a locally Lipschitz derivative. Fix (a_0,ρ_0) and for ρ_0 ≤ ρ ≤ D_0+1 let e(ρ) be the integral of g_ρ²+|∇_ag|² over B(a_0,ρ−ρ_0). Then
+If v = 0, then ∫_ΓVP*w = 0 for all w. So Ṽ := V1_Γ, a bounded function that vanishes for ρ > D_0, satisfies PṼ = 0 in the sense of distributions in R^n×(0,∞). The equation is invariant under translations in a. Moreover, Ṽ is continuous in ρ for fixed a, because V = v = 0 at ρ = d(a). For η ∈ C_c^∞(R^n) the convolution g = Ṽ*_aη is therefore a solution that is smooth in a, and all its derivatives in a are continuous. By the equation, ∂_ρ(ρ^{1−n}∂_ρg) = ρ^{1−n}Δ_ag, so g is of class C² in (a,ρ). Fix (a_0,ρ_0) and for ρ_0 ≤ ρ ≤ D_0+1 let e(ρ) be the integral of g_ρ²+|∇_ag|² over B(a_0,ρ−ρ_0). Then
 
 e'(ρ) = ∫_{∂B(a_0,ρ−ρ_0)} (g_ρ²+|∇_ag|²+2g_ρ∂_Ng) dσ + (2(n−1)/ρ)∫_{B(a_0,ρ−ρ_0)} g_ρ² da ≥ 0
 
-for almost every ρ, and e(D_0+1) = 0. So e = 0, g is constant on the cone |a−a_0| < ρ−ρ_0, ρ < D_0+1, and equal to 0 there because it vanishes for ρ > D_0; hence g(a_0,ρ_0) = 0. As η, a_0, ρ_0 are arbitrary, V = 0 on Γ, and φ(a) = lim_{ρ→0}V(a,ρ)/|B(a,ρ)| = 0 for almost every a ∈ U. ∎
+for ρ_0 < ρ < D_0+1, and e(D_0+1) = 0. So e = 0, g is constant on the cone |a−a_0| < ρ−ρ_0, ρ < D_0+1, and equal to 0 there because it vanishes for ρ > D_0; hence g(a_0,ρ_0) = 0. As η, a_0, ρ_0 are arbitrary, V = 0 on Γ, and φ(a) = lim_{ρ→0}V(a,ρ)/|B(a,ρ)| = 0 for almost every a ∈ U. ∎
 
 *Step 4: conclusion.* If equality holds in Theorem 2 for a set U = {Mf > t} with 0 < |U| < ∞, then f = t almost everywhere on U by Steps 2 and 3, and f ≤ Mf ≤ t almost everywhere outside U. So f ≤ t almost everywhere, Mf ≤ t everywhere and U = ∅, a contradiction. For (b) apply this to f = 1_E: {M1_E > t} has positive and finite measure for 0 < t < 1. For (a): if 0 ≤ f ∈ L^p, f ≠ 0, then 0 < |{Mf > t}| < ∞ for 0 < t < ||Mf||_∞, so the first inequality in Section 4 is strict. ∎
 
 ## 8. Checks
 
-*Special cases.* n = 1: Theorem 1 is trivial (each component is a ball that touches the complement), and the proof gives this measure. U a ball, a square, a punctured disc: see the formulas in Section 2. U = R^n∖{0}, n ≥ 2: d = |x| is unbounded, ν = 0, and the identity fails; so the hypothesis sup_U d < ∞ (here: U bounded) cannot be dropped completely. U a half-space: the identity holds by scaling although d is unbounded.
+*Special cases.* n = 1: Theorem 1 is trivial (each component is a ball that touches the complement), and the proof gives this measure. U a ball, a square, a punctured disc: see the formulas in Section 2. U = R^n∖{0}, n ≥ 2: d = |x| is unbounded, ν = 0, and the identity fails; so the hypothesis sup_U d < ∞ (here: U bounded) cannot be dropped completely. U a half-space: d is unbounded, but the identity holds; for y = (0,…,0,1) both sides are (n−1)|B_1^{n−1}|∫_{1/2}^∞ s^{−n}(2s−1)^{(n−1)/2} ds = σ_n.
 
-*Numerics* (`code_blind_A/`, one process, `nice -n 10`).
+*Numerics* (`code_blind_A/`, one process, `nice -n 10`; evidence only, not used in the proofs).
 - `check_thm1.py`: ν(Ω_y)/σ_n for random finite sets F in dimensions 2, 3, 4, 5: exactly 1.00000 in dimension 2, and 1 within the statistical error (0.002) in dimensions 3–5. Square, unit ball (n = 2, 3, 5) and punctured disc with the explicit measures: 1 up to the quadrature error (at most 0.0006 for the square near its boundary, 10^{−6} for the others).
 - `check_thm2_3.cpp`: for sums of point masses in the plane μ(U)/(t|U|) ≤ 1 in 155 configurations; for lattice patches with 7, 19, 37, 91, 241 points the ratio increases (0.45, 0.57, 0.64, 0.74, 0.82). For the sets of Lemma 6 in dimension 1, |{M1_E ≥ θ^k}|θ^k/|E| lies between 1.000 and 1.017, and ||M1_E||_p^p/|E| approaches p/(p−1) as N → ∞, θ → 1 as predicted.
+- `check_extra.py`: (7.1) for random finite sets in dimensions 2, 3, 4 (1.0000 in dimension 2, 1 within the statistical error otherwise); Theorem 3(b) for discs in the plane and t = ½, unit square with strips of period 1/8, 1/16, 1/32: 2.285, 2.148, 2.076, so the ratio decreases to 2.
+- `check_strong.cpp`: Section 5.1 in the plane, t = ½, all rectangles with sides parallel to the axes: oblique strips of period 1/4, 1/8, 1/16 give 2.402, 2.202, 2.101; strips parallel to an axis give about 5.
 
 ## 9. Literature
 
-To be added after the search.
+Searched 01:37–01:39 PT, after the proofs had been written down: web search, the arXiv interface (nine queries, newest first) and a second preprint server. No text from a copy of this repository appeared.
+
+- **n = 1.** A. K. Lerner, *Some remarks on the Fefferman–Stein inequality*, J. Anal. Math. 112 (2010), Section 4: ||Mf||_p ≥ (p/(p−1))^{1/p}||f||_p on R, by the rising sun lemma. (Read on the author's page.)
+- **All n, not sharp for balls.** [IJN] P. Ivanisvili, B. Jaye, F. Nazarov, *Lower bounds for uncentered maximal functions in any dimension*, Int. Math. Res. Not. 2017, no. 8, 2464–2479, arXiv:1602.05895. Theorem 1: for every centrally symmetric convex body some constant A(p,n) > 1; the proof for the uncentered operator gives (1+1/((p−1)B(n)))^{1/p} with the Besicovitch constant B(n), and "we do not know what the true dependence should be". Corollary 1: the constant (p/(p−1))^{1/p} for the family of all parallelepipeds with parallel sides; the question whether it is the best possible is asked there (see Section 5.1).
+- *Lower bounds for uncentered maximal functions on metric measure space*, arXiv:2210.00526: general measures, again with covering constants, for example (1+1/(5(p−1)))^{1/p} for measures in the plane.
+- arXiv:2609.07880 studies the supremum, not the infimum, of |{M1_E > α}|/|E| for Euclidean balls. arXiv:2610.10247 studies upper bounds.
+- **The measure ν.** That d^{2−n} (or −log d) is subharmonic is elementary. The analogous measure for the distance to the farthest point has been studied, also with solid angles for polytopes: R. S. Laugesen, I. E. Pritsker, Canad. Math. Bull. 46 (2003), 373–387; S. J. Gardiner, I. Netuka, J. Anal. Math. 101 (2007), 163–177. I found no source for ν(Ω_y) = σ_n, for Theorem 1 or for Theorem 2 in dimension n ≥ 2.
+
+**Verdict:** for n ≥ 2 I found neither the sharp constant for Euclidean balls nor Theorems 1 and 2 in the literature. They are new as far as I can tell. For n = 1 the lower bound in Theorem 3(a) is Lerner's.
+
+## 10. What a second reader should check first
+
+1. The identity ∂_sf_s = div X_s and the compact support (D3) in the proof of Proposition 2, and |∇d| = 1 in its last step.
+2. The sign in Lemma 1: u is a supremum of harmonic functions, so Δu ≥ 0, and ∇u = −d^{1−n}∇d.
+3. In Lemma 5, the order of the limits (δ → 0 first, then ε → 0).
+4. In Section 7, that the right side of (7.2) depends on φ only through v.
+
+## Files
+
+`code_blind_A/`: `check_thm1.py` (with `check_thm1_lib.py`), `check_thm2_3.cpp`, `check_extra.py`, `check_strong.cpp`, each with its output in a file `.out`.

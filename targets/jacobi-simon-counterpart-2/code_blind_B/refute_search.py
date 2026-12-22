@@ -148,7 +148,7 @@ def examples():
 
 def flat_top():
     print("(d) long flat-top profiles, sup norm delta; predicted limits of F/N2: 1/16 = 0.0625 (pure q),"
-          " 4 (pure p);\n    of Q/N3: 8 (slowly varying alpha), 16 / 17 = 0.941 (alternating alpha: |2 eta|^4 = 16 eta^4)")
+          " 4 (pure p);\n    of Q/N3: 8 (slowly varying alpha), 1 (alternating alpha: Q = 16 eta^4, N3 = (2 eta)^4 + eta^6)")
     for delta in (0.2, 0.1, 0.05):
         for L in (200, 2000, 20000, 200000):
             t = np.linspace(0, 1, L)

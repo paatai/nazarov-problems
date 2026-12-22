@@ -95,8 +95,56 @@ Let q = P(−f) = d+2f³ = q_1+iq_2; q_2 = d_2 < 0. Put ω′ = arg q ∈ (−π
 
 ## 5. Theorem 2
 
-(See the final version.)
+**5.1. The other critical points, seen from s.** Let s be a nondegenerate saddle with (1.3). For c = re^{iφ} ∈ ℂ∖{0} put C = cos2φ and h = 2C+g(2−r^{−2}). The equation N(c) = 0 means d = (c/|c|²)(c²−g+2g|c|²), and with cos3φ = cosφ(2C−1), sin3φ = sinφ(2C+1) this is
+ (5.1) d_1 = r cosφ·(h−1), d_2 = r sinφ·(h+1).
+So for d_1, d_2 < 0 no critical point lies on the axes or in Q_2, and a critical point lies in Q_1 iff h < −1, in Q_3 iff h > 1, in Q_4 iff |h| < 1. Moreover
+ (5.2) r² = g/(2g+2C−h), hence 2g+2C−h > 0.
+*Type.* ∂N/∂w = 2w+2gw̄, ∂N/∂w̄ = 2gw−d, and w̄(2gw−d) = g−w² at a critical point. By Section 2, c is a nondegenerate saddle iff det DN = |∂N/∂w|²−|∂N/∂w̄|² > 0, i.e. iff |g−c²|² < 4|c|²|c+gc̄|². Divide by r⁴ and insert g/r² = 2g+2C−h:
+ (5.3) c is a nondegenerate saddle ⟺ 4g(h+C) > h²−2hC−3; a nondegenerate maximum ⟺ 4g(h+C) < h²−2hC−3.
+
+**Lemma 10.** There are at most four critical points in ℂ. Q_1 contains exactly one, the maximum c_1. Q_3 contains exactly one, c_3, and c_3 is a nondegenerate saddle. All the others are in Q_4.
+*Proof.* Q_1: Lemma 3. Let a = |d_1|, b = |d_2| and x = −ξ, y = −η in (2.4). The second equation is η(2ξ+a) = bξ; here 2ξ+a ≠ 0. Insert η = bξ/(2ξ+a) in the first equation and multiply by (2ξ+a)²:
+ 4(2g+1)ξ⁴+8agξ³+[(2g−3)(a²+b²)−4g]ξ²−a(a²+b²+4g)ξ−a²g = 0. (5.4)
+So there are at most four critical points in ℂ. Whatever the sign of the bracket, the coefficients have exactly one change of sign; by Descartes' rule there is exactly one root ξ > 0, and then η > 0. This is the only critical point c_3 in Q_3. For it h > 1, so h+C > 0, and 4g > 2h−4C by (5.2). Hence 4g(h+C)−(h²−2hC−3) > (2h−4C)(h+C)−h²+2hC+3 = h²−4C²+3 > 0, and c_3 is a nondegenerate saddle by (5.3). ∎
+
+**Lemma 11 (the third saddle).** If c ∈ Q_4 is a nondegenerate saddle, then a_2 is the point of A farthest from c: |c−a_2| > |c−a_1| and |c−a_2| > |c−a_3|.
+*Proof.* Let 𝒮 be the set of all pairs (g,c), g > ½, c ∈ Q_4, for which d := (5.1) satisfies d_1, d_2 < 0 and c is a nondegenerate saddle. On 𝒮 the points a_1, a_2, a_3 depend continuously on (g,c), because they are simple zeros of P in different quadrants.
+
+*Step 1: 𝒮 is connected.* By (5.1)–(5.3) the map (g,c) ↦ (C,h,g) is a homeomorphism of 𝒮 onto
+ T = {|C| < 1, |h| < 1, g > ½, 2g+2C−h > 0, 4g(h+C) > h²−2hC−3}.
+Fix (C,h) in the open square. We have h²−2hC−3 < 1+2−3 = 0. If h+C ≥ 0, the last condition is always true and the section of T is the half-line g > m := max(½, h/2−C). If h+C < 0, the section is the interval m < g < M := (3+2hC−h²)/(4|h+C|). It is not empty iff m < M. Here ½ < M always holds, since it means (1+h)(3−h+2C) > 0; and h/2−C < M means 4C²−h² < 3. So the projection of T to the square is B = {h+C ≥ 0 or 4C²−h² < 3}. If C and h+C do not have the same strict sign, i.e. if C ≤ 0 ≤ h+C or h+C ≤ 0 ≤ C, then h² ≥ C², so 4C²−h² ≤ 3C² < 3. Therefore B = {|h| < 1, −½(3+h²)^{1/2} < C < 1}, which is connected. T is open, the projection T → B is open and continuous, and its fibres are intervals; so T is connected.
+
+*Step 2: no ties.* Suppose that (g,c) ∈ 𝒮 and |c−a_2| = |c−a_j|, {j,k} = {1,3}. By Lemma 1(a), applied to the critical point c, there is a reflection ρ of S² that fixes c and a_k and interchanges a_2 and a_j. Then U∘ρ = U, so ρ(s) is a nondegenerate saddle; ρ(s) ≠ c, and ρ(s) ≠ s because |s−a_2| ≠ |s−a_j|. If ρ(s) were in Q_4, then by Lemma 10 the critical points would be s, c_1, c_3, c, ρ(s), i.e. four saddles and one maximum. But the sum of the indices of X on S² is 2, the points of A have index 1, maxima 1 and saddles −1, so #saddles = #maxima+1 if all critical points are nondegenerate, a contradiction. So ρ(s) = c_3. By Propositions 7 and 9 (which use only (1.3)) the descending separatrices of c_3 end at ρ(a_1) and ρ(a_2). One of these points is a_1: it is ρ(a_2) if j = 1 and ρ(a_1) if j = 3. But c_3 lies in the half-plane {Re w < 0}, which its descending separatrices cannot leave by (2.3), and a_1 does not lie there. This is a contradiction.
+
+*Step 3.* By Step 2, 𝒮 is the disjoint union of the open sets where |c−a_2| > max(|c−a_1|,|c−a_3|) and where |c−a_2| < max(|c−a_1|,|c−a_3|). The first set is not empty: let (C,h) → (1,1) in the open unit square with g = 1; then c → 1/√3, d → 0, (w_1,w_2,w_3) → (√3,−√3,0) and (|c−a_1|,|c−a_2|,|c−a_3|) → (1,2,1). By Step 1 the second set is empty. ∎
+
+**5.2. Pairs.** Call A *generic* if its three mutual distances are different, A is not contained in a great circle, and all critical points of U are nondegenerate. Let A be generic. For a saddle t let e*(t) be the pair of end points of its descending separatrices, two different points by Theorem 1.
+
+**Proposition 12.** Let A be generic. Then U has one maximum and two saddles, or two maxima and three saddles. If s is a saddle and a_1, a_2, a_3 are numbered by increasing distance from s, then e*(s) = {a_1,a_2}, there is a saddle c_3 with e*(c_3) = {a_2,a_3}, and in the second case the third saddle c_4 has e*(c_4) = {a_1,a_3}.
+*Proof.* U has a maximum and #saddles = #maxima+1 ≥ 2. Take a saddle s and normalize. By Lemma 10 the critical points are s, c_1, c_3 and at most two points in Q_4; by the index formula there are none, or there are two, one maximum and one saddle c_4. e*(s) is given by Theorem 1. The descending separatrices of c_3 stay in {Re w < 0} by (2.3) and end at two different points; so e*(c_3) = {a_2,a_3}. By Lemma 11 and Theorem 1, applied to the saddle c_4, e*(c_4) = {a_1,a_3}. ∎
+
+**5.3. Proof of Theorem 2.** *Types.* The type of K_A and the number of maxima do not change under small perturbations of a Morse–Smale configuration (accepted fact), and generic configurations are dense: see "positive probability" below. So let A be generic.
+ *One maximum m, two saddles.* K_A consists of m and two edges, whose closures are Jordan curves J_1, J_2 with J_1∩J_2 = {m}. J_2∖{m} is connected, so it lies in one component of S²∖J_1; the other component is a disc bounded by J_1 without J_2. The same holds with 1 and 2 interchanged. This is the figure-eight.
+ *Two maxima, three saddles.* Suppose that an edge e_t is a loop at a vertex m, and let J = e_t∪{m}, a Jordan curve. The two descending separatrices of t leave t to different sides of J and do not meet J again. So the two points of e*(t) lie in different components of S²∖J. By Proposition 12 the pairs of the two other saddles t′, t″ are the two other pairs of points of A; so t′, t″ and their descending separatrices form a path between the two points of e*(t). This path does not meet J, a contradiction. So no edge is a loop, all three edges join the two maxima, and K_A is the theta graph.
+ *Positive probability.* (I) Let g = 1, d = −10−10i. In Q_4 a critical point has x > ½|d_1| = 5, and there (2g+1)x²+(2g−1)y²+10x−10|y| ≥ 75+50−25 > g. So (2.4) has no solution in Q_4, U has exactly three critical points, and they are nondegenerate. (II) Let g = 1, d = 0 (three equidistant points on a great circle). The critical points are ∞, ±1/√3 (nondegenerate saddles) and ±i (nondegenerate maxima), by 3x²+y² = 1, xy = 0 and det DN = |2w+2w̄|²−|2w|². Nondegenerate critical points and their number persist under small perturbations; so there are open sets of triples with one and with two maxima. Almost every triple is generic: two equal distances, or three points on a great circle, are conditions of measure zero; and if A has a degenerate critical point, then after a rotation Σw_j = 0 and Σw_j² = 3. These (w_1,w_2) ∈ ℂ² form a smooth complex curve M, and the triples in question lie in the image of a smooth map SO(3)×M → (S²)³ from dimension 5 to dimension 6, a set of measure zero. So almost surely K_A is the figure-eight or the theta graph, and both have positive probability. ∎
 
 ## 6. The Lemma on one-way lines
 
-(See the final version.)
+Let p be critical and project from p: the point at angular distance θ from p in the direction v goes to cot(θ/2)v. Identify T_pS² with ℂ by e ↦ 1, n ↦ i (this may reverse the orientation; that is harmless). Then w_k = γ > 0, x(t) goes to the real point y = cot(t/2) = 1/T, and the differential of the projection maps n at x(t) to a positive multiple of i. As p is critical, w_k+w_i+w_j = 0: w_i = u+iv, w_j = −γ−u−iv, and v has the sign of n·a_i. On the real axis the second term of (2.1) and the contribution of w_k are real, so
+ Im X(y) = Im[1/(y−w_i)+1/(y−w_j)] = v(|y−w_j|²−|y−w_i|²)/(|y−w_i|²|y−w_j|²) = v(γ+2u)(2y+γ)/(|y−w_i|²|y−w_j|²).
+γ(γ+2u) = |w_j|²−|w_i|² has the sign of |p−a_i|−|p−a_j|, and 2y+γ = (γ/T)(T+2/γ) has the sign of T(T+2/γ); for t = π, y = 0 and 2y+γ = γ > 0; for t = 0 both sides vanish. If n·a_i = 0, then v = 0 and Im X = 0. ∎
+*Meaning.* p is the point at infinity and −p the centroid of the triangle w_1w_2w_3; the great circles of the Lemma are its medians, and the direction of the crossing changes at the midpoint of the side w_iw_j (T = −2/γ) and at p.
+
+## 7. The excluded cases (remarks)
+
+1. *All points on a great circle through s* (d_2 = 0, all w_j real). ℝ is invariant and σ_± run along it to the largest and to the smallest w_j. As Σw_j = 0, these are the two with the largest modulus; so the statement of Theorem 1 remains true. If A lies in a great circle K and s is a nondegenerate saddle, then s ∈ K: otherwise K is a circle |w|²+2Re(κ̄w) = 1, and summation over w_j gives |S_2| ≤ Σ|w_j|² = 3. So every A on a great circle with nondegenerate critical points is Morse–Smale.
+2. *Two equal sides.* If d_2 = 0 and only one w_j is real, i.e. d_1 < −2f³ after a reflection, then σ_− runs along the negative real axis, on which P has no zero, and ends at a critical point. So the hypothesis on the distances cannot be omitted. This happens exactly when A has a symmetry great circle that contains s and the descending separatrices of s.
+3. *No assumption on the other critical points* is needed in Theorem 1′; a degenerate critical point may exist in Q_4.
+
+## 8. Numerical checks (`code_blind_A/`, evidence only)
+
+NUMERICS_PLACEHOLDER
+
+## 9. The question on the sheet
+
+For N = 3 Theorem 2 answers Question 12.6 of Nazarov–Sodin–Volberg completely: the skeletons that are realized with positive probability are the figure-eight and the theta graph, i.e. the type is determined by the number (one or two) of local maxima. LITERATURE_PLACEHOLDER

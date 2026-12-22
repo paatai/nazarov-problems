@@ -191,12 +191,16 @@ def positive_tensor(pol,x0,maxdepth=40):
 
 # ---------- all real x beyond the last critical point: the number of zeros of p(x,.) in [0,inf) is constant where lc_e, p(x,0), disc_e do not vanish
 def largest_root_bound(f):
-    """smallest integer N>=0 such that the univariate polynomial f has no zero in [N,infinity) (Sturm)"""
-    N=0
-    while True:
-        g=f(fmpq_poly([fmpq(N),fmpq(1)]))
-        if g[0]!=0 and (g.degree()==0 or sturm_count_nonneg(g)==0): return N
-        N+=1
+    """an integer N>=0 such that the univariate polynomial f has no zero in [N,infinity): certified isolation of all complex zeros in ball arithmetic"""
+    if f.degree()==0: return 0
+    den=fmpz(1)
+    for c in f.coeffs(): den=den.lcm(c.q)
+    g=flint.fmpz_poly([(c*den).p for c in f.coeffs()]); N=0
+    rts=g.complex_roots(); assert sum(m for r,m in rts)==g.degree()
+    for r,m in rts:
+        z=flint.acb(r)
+        if z.imag.contains(0): N=max(N,int(float(z.real.mid())+float(z.real.rad()))+2) if float(z.real.mid())>-1 else N
+    return N
 def uni_x(pol): 
     c={i:v for (i,j),v in pol.to_dict().items()}; assert all(j==0 for (i,j) in pol.to_dict()); return fmpq_poly([c.get(k,fmpq(0)) for k in range(max(c)+1)])
 def positive_all_n(Pi):

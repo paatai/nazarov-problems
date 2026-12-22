@@ -1,0 +1,4 @@
+N K | ||A_S(1_H sigma)||, ||A_S|| | dyadic paraproduct (T1 in BMO, T*1 = 0): on sigma, norm | sup over Haar multipliers (lower bounds, several starts)
+3 2 | 2.169 2.688 | 1.473 1.747 | 1.021 1.136 1.135 1.065 1.167
+3 4 | 2.986 3.364 | 1.936 2.225 | 1.056 1.320 1.382 1.337 1.366
+3 6 | 3.489 3.855 | 2.226 2.564 | 1.079 1.501 1.545 1.500 1.515

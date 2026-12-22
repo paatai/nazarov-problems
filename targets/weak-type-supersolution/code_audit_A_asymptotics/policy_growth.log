@@ -1,0 +1,4 @@
+r at a = theta*, b = 2 theta*, sigma_0 = theta*/2: 0.7573293141;  4/(8-e) = 0.7573293141
+maximum over (a,b,sigma_0): 0.7573293141 at a = 0.757329, b = 1.514659, sigma_0 = 0.378665  (theta* = 0.757329, 2 theta* = 1.514659, theta*/2 = 0.378665)
+quadrature for the optimal beta: 0.757345
+3000 random perturbations of beta, of the switching point and of sigma_0: largest increase of r = -2.39e-05 (claim <= 0 up to quadrature)

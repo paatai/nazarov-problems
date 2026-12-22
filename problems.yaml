@@ -2777,8 +2777,27 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a power saving over the bound from the nodal length. Let f_n be the Gaussian random spherical harmonic of degree n. There are absolute constants C and c > 0 such that for all 1 ≤ R ≤ πn and all levels u the number N_R of components of {f_n = u} of diameter at least R/n satisfies (𝔼N_R²)^{1/2} ≤ C n² R^{−1−c}. So the mean number of nodal components of diameter at least n^{−α}, 0 < α < 1, is at most C n^{1+α−c(1−α)}; the length gives only C n^{1+α}. The same holds in the plane for the random plane wave and for isotropic Gaussian fields with spectral measure in an annulus: the largest number of disjoint level arcs that start in a disc of radius R and whose endpoints have distance R has second moment at most C R^{2−2c}, and unbounded nodal lines, if there are any, have superlinear length. New at the nodal level u = 0 and uniformly in u as far as we can tell; for a fixed level u ≠ 0 of the plane wave a bound with an explicit exponent follows from Muirhead (2023). No positive correlations and no crossing estimates are used; two different proofs. The exponent c is tiny and not explicit. Also: a lower bound of the conjectured order would follow from a weak one-arm estimate, which is not known. Open: the order (conjecturally n^{2α+o(1)}), every nontrivial lower bound, a realistic exponent'
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: S. Muirhead, Electron. J. Probab. 28 (2023) — for the random plane wave and each fixed level u ≠ 0, polynomial decay of connection probabilities; this gives a power saving at these levels, but not for the nodal set (u = 0)
+    url: https://arxiv.org/abs/2302.06309
+    locator: Example 3.9
+  target: nodal-large-components
+  progress: partial
+  result: partial
+  short_title: 'Mean number of large nodal components of random spherical harmonics (diameter about n^(−α)): a power below the bound from the nodal length'
+  keywords:
+  - random spherical harmonics
+  - random plane wave
+  - nodal components
+  - nodal lines
+  - level sets of Gaussian fields
+  - percolation at criticality
+  - Wiener chaos
+  - tortuosity of random curves
+  - isotropy
+  recorded: '2026-12-22 01:40 PT'
 - id: N092
   slug: nodal-components-of-high-energy-eigenfunctions-o
   title: Nodal components of high-energy eigenfunctions on a perturbed sphere

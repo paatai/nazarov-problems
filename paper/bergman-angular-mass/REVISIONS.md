@@ -32,7 +32,10 @@ The Question was open when this paper was written. The answer is yes \cite[Theor
 
 \bibitem[Liu15]{Liu15}`
 7. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+8. (01:41 PT) Section 1.4, last sentence on the literature search.
+   - Old: `None of them treats non-univalent $f$, states an explicit range of sectors, or improves $C_0<7$.`
+   - New: `As far as we saw, none of them states an explicit range of sectors or improves $C_0<7$. Two results of P\'erez-Gonz\'alez and Ramos Fern\'andez for functions that are not univalent were missed in version~1; they are described in \cite[Section~1.3]{Iv26}.`
 
 No theorem, proof or number of a statement changed.
 
-md5: `main.tex` cf5b481513b24cc4bb4581ed39f45e4b, `main.pdf` df39acf2cdfda6b14cced67e166e1426. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; two slightly underfull lines in the list of programs in Section 9, the same as in version 1; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+md5: `main.tex` 9fe749ffc4b53bb34a7482da0e6eaeee, `main.pdf` a630f1bd845ce5b3ffbdc4c14472a5b3 (before item 8: cf5b481513b24cc4bb4581ed39f45e4b, df39acf2cdfda6b14cced67e166e1426). Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; two slightly underfull lines in the list of programs in Section 9, the same as in version 1; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

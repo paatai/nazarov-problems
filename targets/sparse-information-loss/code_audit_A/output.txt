@@ -1,0 +1,20 @@
+== ntv_check.py 11
+Two weights (sigma_N, w_N): all entries are constants for norm^2; the last two are the sparse operator
+N= 3  A2 1.000 | square functions 0.417 3.672 | T0 testing 4.080 1.670 || sparse testing 5.80 (dual 4.95), /(N+1)^2: 0.363
+N= 4  A2 1.000 | square functions 0.419 3.836 | T0 testing 4.535 0.943 || sparse testing 9.35 (dual 5.66), /(N+1)^2: 0.374
+N= 5  A2 1.000 | square functions 0.421 3.918 | T0 testing 4.791 0.501 || sparse testing 13.51 (dual 5.97), /(N+1)^2: 0.375
+N= 6  A2 1.000 | square functions 0.421 3.959 | T0 testing 4.927 0.258 || sparse testing 18.26 (dual 6.08), /(N+1)^2: 0.373
+N= 7  A2 1.000 | square functions 0.422 3.979 | T0 testing 4.997 0.131 || sparse testing 23.58 (dual 6.10), /(N+1)^2: 0.368
+N= 8  A2 1.000 | square functions 0.422 3.990 | T0 testing 5.032 0.066 || sparse testing 29.48 (dual 6.08), /(N+1)^2: 0.364
+N= 9  A2 1.000 | square functions 0.422 3.995 | T0 testing 5.050 0.033 || sparse testing 35.98 (dual 6.06), /(N+1)^2: 0.360
+N=10  A2 1.000 | square functions 0.422 3.997 | T0 testing 5.059 0.017 || sparse testing 43.10 (dual 6.04), /(N+1)^2: 0.356
+N=11  A2 1.000 | square functions 0.422 3.999 | T0 testing 5.063 0.008 || sparse testing 50.83 (dual 6.03), /(N+1)^2: 0.353
+One weight (Section 8.3), w=1/sigma: everything divided by K^2=4^N (the size of [w]_{A_2})
+N= 3  A2 0.258 | square functions 2.510 1.646 | T0 testing 7.663 5.020 || sparse testing 2.28 (dual 1.26), /(N+1)^2: 0.142
+N= 4  A2 0.252 | square functions 2.805 1.721 | T0 testing 8.738 5.497 || sparse testing 4.13 (dual 1.38), /(N+1)^2: 0.165
+N= 5  A2 0.250 | square functions 2.959 1.932 | T0 testing 9.232 5.704 || sparse testing 6.31 (dual 1.45), /(N+1)^2: 0.175
+N= 6  A2 0.250 | square functions 3.038 2.079 | T0 testing 9.465 5.973 || sparse testing 8.74 (dual 1.51), /(N+1)^2: 0.178
+N= 7  A2 0.250 | square functions 3.077 2.253 | T0 testing 9.576 6.116 || sparse testing 11.39 (dual 1.58), /(N+1)^2: 0.178
+N= 8  A2 0.250 | square functions 3.097 2.360 | T0 testing 9.630 6.199 || sparse testing 14.28 (dual 1.66), /(N+1)^2: 0.176
+N= 9  A2 0.250 | square functions 3.107 2.468 | T0 testing 9.657 6.309 || sparse testing 17.45 (dual 1.74), /(N+1)^2: 0.174
+N=10  A2 0.250 | square functions 3.112 2.528 | T0 testing 9.670 6.366 || sparse testing 20.91 (dual 1.80), /(N+1)^2: 0.173

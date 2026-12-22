@@ -1,0 +1,37 @@
+# Curated by Paata Ivanisvili
+# Audit A (d=3), own code: nonlinear pair K1, K2 with P_{K1}=P_{K2} (exactly, by construction) and M_{K1}=M_{K2} (solved numerically),
+# in the situation of the theorem: exact double zero of T(z)-z at y0, zeta flat at y0, one-dimensional kernel.
+# usage: pair.py y0 profile amp n zeta_size [vmap]
+import sys, time, pickle
+from rev3 import *
+from design import design, track, prof
+y0 = sys.argv[1]; pr = sys.argv[2]; amp = sys.argv[3]; n = int(sys.argv[4]); size = float(sys.argv[5]); vmap = float(sys.argv[6]) if len(sys.argv) > 6 else 0.15
+t0 = time.time(); key = '/tmp/work/n109_design_%s_%s_%s.pkl' % (y0, pr.replace(':', '_'), amp)
+try: r = pickle.load(open(key, 'rb'))
+except Exception:
+    r = design(float(y0), pr if pr.startswith('lp') else float(pr), float(amp)); pickle.dump(r, open(key, 'wb'))
+de, be0 = prof(pr if pr.startswith('lp') else float(pr), float(y0)**-2)
+wt = Weight(ld(mpf(y0)), de, be0); gr = Grid(wt, vmap); K1 = Body(r['H1'], gr); yy = np.linspace(-1, 1, 801).astype(LD); p, q, X = K1.pqX(yy)
+print('K1: y0=%s amp=%s  min p %.3f  min q %.3f  x0=%.8f  nu0-1=%.4e t2=%.4e flat exponent %.5f (first order %.5f)  [%.0fs]' % (y0, amp, p.min(), q.min(), r['x0'], r['n0'] - 1, r['t2'], r['c'], wt.c0, time.time() - t0), flush=True)
+nx = int(2.2*n); v = np.array([ld(mp.cos(mp.pi*(2*i + 1)/(2*nx))) for i in range(nx)])[::-1]; zc = gr.y0 + gr.uofv(v); xc = np.minimum(zc**2, LD(1) - LD('1e-6'))
+M1 = [K1.M(x) for x in xc]; eps = float(amp)
+scale = np.array([1/(eps*float(1 - x)*(float(wt.E0(np.array([z - gr.y0]))[0]) + 1e-7)) for x, z in zip(xc, zc)])
+def jac(K, taus): return np.array([K.lin(x, t, n).sum(axis=0) for x, t in zip(xc, taus)])
+J = jac(K1, [m[1] for m in M1]); L = np.asarray(J*scale[:, None], float); U, S, V = np.linalg.svd(L, full_matrices=False)
+print('linearized operator (%d directions, %d unknowns): singular values: max %.2e, ..., %.2e, %.2e, smallest %.2e   [%.0fs]' % (nx, n, S[0], S[-3], S[-2], S[-1], time.time() - t0), flush=True)
+c0 = V[-1]; B = gr.zeta_nodes(n).reshape(n, -1); yg = gr.T.ravel(); z0 = c0@np.asarray(B, float); im = np.argmax(abs(z0)); c0 = c0*size/z0[im]; print('coefficients of P=E/E0 in the kernel (every 4th):', ' '.join('%.1e' % abs(v/c0[0]) for v in c0[::4]))
+nf = np.asarray(B[:, im], float); fac = S[0]/np.linalg.norm(nf); Li = np.linalg.pinv(np.vstack([L, nf*fac]), rcond=1e-15)
+print('kernel element: max |zeta| at y=%.4f, zeta(1)/max=%.4f' % (yg[im], (c0@np.asarray(B[:, np.argmax(yg)], float))/size))
+def resid(c): 
+    K2 = Body(r['H1'], gr, np.asarray(c, LD)); return K2, np.array([K2.M(x, m[1])[0] - m[0] for x, m in zip(xc, M1)])
+c = np.asarray(c0, LD)
+for it in range(9):
+    K2, R = resid(c); print('   Newton %d: max |M2-M1| at the collocation directions %.3e   weighted %.2e  [%.0fs]' % (it, abs(R).max(), abs(R*scale).max(), time.time() - t0), flush=True)
+    c = c - np.asarray(Li@np.concatenate([np.asarray(R*scale, float), [float(np.sum(LD(1)*nf*c) - LD(size))*fac]]), LD)
+K2, R = resid(c); pickle.dump(dict(H1=r['H1'], c=c, y0=y0, pr=pr, vmap=vmap, x0=r['x0'], amp=amp, de=de, be0=be0), open('/tmp/work/n109_pair_%s_%s_%s_%d_%g.pkl' % (y0, pr.replace(':', '_'), amp, n, size), 'wb'))
+p, q, X = K2.pqX(yy); print('K2: min p %.3f min q %.3f' % (p.min(), q.min()))
+print('test at other directions: x=1-<u,e>^2, M1, M2-M1, linear contribution of one cap alone, |M2-M1| if only zeta is scaled by 1/2 (not a solution)')
+Kh = Body(r['H1'], gr, c/2)
+for f in (0.004, 0.03, 0.08, 0.15, 0.25, 0.37, 0.5, 0.63, 0.76, 0.88, 0.96, 0.995):
+    x = r['x0'] + (1 - r['x0'])*LD(f); m1, t1 = K1.M(x); m2 = K2.M(x, t1)[0]; mh = Kh.M(x, t1)[0]; l = K1.lin(x, t1, n)@c
+    print('   %.5f  %.12f  %+.3e  %+.3e  %+.3e' % (x, m1, m2 - m1, l[0], mh - m1), flush=True)

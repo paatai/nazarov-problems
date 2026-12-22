@@ -146,3 +146,145 @@ in increasing order, are 1-separated; apply Theorem 1 with a_j = 1 and use H_{|A
 `code_A/dual_positive_check.py` computes F and φ on a grid (L = 1, ε = 0.1; analytic completions by FFT on the circle) for N = 64: integers,
 the dilation by 1.97, the dyadic chain with junction gaps 3/2, random gaps in [1, 1.5], and clusters separated by large random gaps
 (N = 128 for the integers). In all cases sup|F| ≤ 4.4, min_k k·Re P_k ≥ 0.88 and max_k k|P_k - M_k| ≤ 0.54, so already ε = 0.1 works there.
+
+## 4. Two complements
+
+### 4.1 Proof of Proposition 2
+Let h(t) = sign(t)(1 - 2|t|) on [-1/2, 1/2]. For μ ≠ 0, integrating by parts,
+  ∫_{-1/2}^{1/2} h(t)e(μt)dt = 2i∫_0^{1/2}(1-2t)sin(2πμt)dt = 2i[ (1-cos πμ)/(2πμ) + cos(πμ)/(2πμ) - sin(πμ)/(2π²μ²) ]
+  = (i/(πμ))(1 - sinc μ),
+and the integral is 0 for μ = 0. Put T(t) = -i h(t)e(-λ_1 t), so |T| ≤ 1. Then
+  ∫_{-1/2}^{1/2} f T dt = Σ_{j=2}^N a_j (1 - sinc(λ_j - λ_1))/(π(λ_j - λ_1)) ≥ 0,
+since a_j ≥ 0 and |sinc| ≤ 1; and |∫fT| ≤ ∫|f|. This is the first statement. If 1 ≤ λ_{j+1} - λ_j ≤ G, then for j ≥ 2
+1 ≤ λ_j - λ_1 ≤ G(j-1), and 1 - sinc x ≥ κ_0 := 1 - max_{x≥1} sinc x for x ≥ 1. On [1, 2] sinc ≤ 0, and for x ≥ 2, |sinc x| ≤ 1/(πx) < 0.16;
+the maximum over x ≥ 1 is attained at the root x ≈ 2.4590 of tan(πx) = πx in (2, 3) and is < 0.13, so κ_0 > 0.87. Hence the sum is at least
+(κ_0/(πG)) Σ_{j=2}^N 1/(j-1). ∎
+
+*Comment.* This is elementary (a windowed sign test, i.e. a discrete Hilbert transform of the coefficients) and probably folklore. It
+gives explicit constants for bounded gaps but weights by frequency, 1/(λ_j - λ_1), and gives nothing when Σ 1/(λ_j - λ_1) is bounded;
+Theorem 1 gives the rank weights 1/j for all 1-separated sets. (Example: for the numerical extremals of the project, tapered dilations with
+gaps in [1, 2], it gives ∫|f| ≥ 0.138 H_{N-1}; the measured values are ≈ 0.203 log N + 0.9.)
+
+### 4.2 Proof of Proposition 3
+Let f_m(t) = Σ_{j∈J_m}(u_j/j)e(-λ_jt), and define h_m, H_m, G_m, S_m from these f_m as in §3.3. The proofs of (a), (b), (3.4) use only |u_j| = 1,
+so they hold verbatim. Put F_* := Σ_m φ_m f_m G_m. As in (3.5), |F_*| ≤ Σ_m‖φ_m‖_∞|f_m|e^{-εS_m} ≤ 2A/ε a.e. on I_L. For 1 ≤ k ≤ N,
+  ∫_{I_L} e(λ_k t)F_* dt = M_k + E_k,  M_k = Σ_j (u_j/j) φ̂_{m(j)}(λ_k - λ_j),  E_k = Σ_m ∫_{I_L} e(λ_k t)φ_m f_m(G_m - 1)dt.
+The estimates of §3.5 for E_k use only ‖φ_m‖_∞ ≤ A and |φ̂_m(y)| ≤ B|y|^{-3/2}, so |E_k| ≤ Dε/k with D depending only on L, A, B. With
+ε = min{1, η/(2D)} and a_k = |a_k|ū_k, the hypothesis gives Re a_k(M_k + E_k) = |a_k|Re(ū_kM_k) + Re(a_kE_k) ≥ |a_k|η/(2k). Summing and
+using |∫fF_*| ≤ (2A/ε)∫_{I_L}|f| gives the claim. ∎
+
+For φ_m = φ_L (all m) and u_j = 1 the hypothesis holds with η = 1 by (3.6); this is Theorem 1 with α = 0. For u_j = e(λ_jτ),
+|τ| < L/2, one may take φ_m(t) = φ_{L-2|τ|}(t - τ); this is Corollary 2 with α = 0.
+
+## 5. What this settles and what stays open
+
+**Settled.** The "in particular" question of the sheet (is ∫_{-1/2}^{1/2}|Σe(λ_jt)|dt ≥ c log N for all 1-separated λ_j?) has the answer
+yes, with an absolute c; previously not even divergence was known for general 1-separated sets. In the notation of the paper
+(`paper/mps-inequality/`), L_N(1) ≥ c H_N; this answers both parts of its Question 9.6 and, with L_N(1) ≤ (2/π²)log N + O(log log N)
+(Theorem 1.2(b) there), determines the order of L_N(1). The same holds
+with coefficients in a common half-plane, with rank weights, and on intervals of any fixed length. The critical length matters only for
+other phases: a sum with nonnegative coefficients is positive definite, its largest value is at t = 0 (inside every interval I_L), and
+the dual function can be localized near t = 0 by a window of positive type. The general question is about phases for which the relevant
+concentration is near the endpoints ±1/2.
+
+**Not a consequence of the known cases.** For nonnegative coefficients one could hope to derive the case of length 1 from Nazarov's theorem
+on a longer interval by comparing ∫_{I_1}|f| with ∫_{I_Δ}|f| for positive definite f. Such a Wiener-type comparison fails for p = 1, even for
+1-separated frequencies: by Bonami and Révész (arXiv:0711.0676, Theorem 5) there are, for every ε > 0, nonnegative coefficients and integer
+frequencies n_j with gaps ≥ 3 with ∫_{|s|≤1/4}|Σa_je(n_js)|ds ≤ ε∫_{T}|Σa_je(n_js)|ds; for λ_j = n_j/2 (gaps ≥ 3/2) this reads
+∫_{I_1}|f| ≤ ε∫_{I_2}|f|.
+
+**Open: C(1) > 0 for general phases.** By Corollary 2 the open cases have phases that are not "centred" at any τ in the open interval up to a
+common sector. Two facts about this:
+
+### 5.1 The method of §3 cannot reach the endpoint phases [proved]
+**Proposition 4.** Let L = 1 and A, B, η > 0. There is N_0(A, B, η) such that for N ≥ N_0, λ_j = j (1 ≤ j ≤ N) and u_j = (-1)^j the
+hypothesis of Proposition 3 fails for every choice of windows φ_0, φ_1, … ∈ 𝒲(A, B).
+
+*Proof.* Let φ ∈ 𝒲(A, B). Since |φ̂| ≤ min(A, B|y|^{-3/2}), φ̂ ∈ L¹(R), so φ is a.e. equal to a continuous function φ_c, and φ_c(±1/2) = 0
+because supp φ ⊂ [-1/2, 1/2]. The periodization Σ_nφ_c(t+n) is continuous with Fourier coefficients φ̂(-n) at e(nt), absolutely summable,
+so at t = 1/2
+  Σ_{n∈Z} (-1)^n φ̂(n) = φ_c(1/2) + φ_c(-1/2) = 0,  hence |Σ_{|n|≤R}(-1)^nφ̂(n)| ≤ 2BΣ_{n>R}n^{-3/2} ≤ 6BR^{-1/2} (R ≥ 4).
+Let k = 3·2^{p-1} with p ≥ 4 and N ≥ 2k; then m(j) = p for all j with |k-j| ≤ k/4. With n = k - j, the left side of the hypothesis is
+Re Q_k, Q_k = Σ_{1≤k-n≤N} (-1)^n (k-n)^{-1} φ̂_{m(k-n)}(n). Let R = √k ≤ k/4. For |n| ≤ R, |1/(k-n) - 1/k| ≤ (4/3)k^{-3/2}, so these terms
+contribute at most k^{-1}·6BR^{-1/2} + (4/3)k^{-3/2}(A + 2ζ(3/2)B) in modulus (|φ̂(0)| ≤ A). For |n| > R: the terms with j ≤ k/2
+contribute at most B(k/2)^{-3/2}(1 + log k), and those with j > k/2 at most (2/k)·2B·3R^{-1/2}. So k|Q_k| ≤ C(A, B)(k^{-1/4} + k^{-1/2}log k), which is < η
+for large p, uniformly in the windows. ∎
+
+The inequality itself holds for this set (McGehee–Pigno–Smith), so Proposition 4 concerns the method: windows with uniform decay annihilate
+the alternating targets, which are concentrated at t = ±1/2. The project's own proofs for lattice runs avoid windows and use endpoint cutoffs
+whose decay constants grow with the scale; constructor_D.md describes what then goes wrong for chains of half-integer junctions.
+
+### 5.2 Exact dual constants for more phase patterns [numerical]
+With Lawson's method (`code_A/parity_dual.py`; solver of `targets/mps-inequality/code_D`) the exact dual constant ν(Λ, u) of
+constructor_D.md (Claim 1) was bracketed on the dyadic chains of constructor_D.md, §5 (blocks θ_i + {2^i, …, 2^{i+1}-2}, θ_i = 0 or ½
+alternately, i ≤ m, N points) for u_λ = φ_i e(λ/2) on block i:
+| m (N) | φ = 1 (odd i), i (even i) | φ = 1 (even i), i (odd i) | φ = ++-- pattern |
+|---|---|---|---|
+| 4 (26) | 1.491–1.497 | 1.483–1.488 | 1.520–1.525 |
+| 5 (57) | 1.487–1.493 | 1.551–1.556 | 1.551–1.556 |
+| 6 (120) | 1.512–1.519 | 1.553–1.557 | 1.564–1.569 |
+| 7 (247) | 1.508–1.513 | 1.580–1.585 | 1.574–1.581 |
+These phases were chosen because the far fields of all coarser blocks add up with one sign, which breaks every choice of the cutoff scale in
+the project's global dual; the exact dual is not affected. As in constructor_D.md, nothing points to a counterexample.
+
+## 6. Literature
+
+*Read:* Nazarov's archived English draft (smith.tex, §1, lines 68–276: the statement of the question and the full proof for Δ > 1); Jaming–Saba,
+arXiv:2311.17714 (§4.2, the quantitative proof, and §5, open problems); Jaming–Kellay–Saba, arXiv:2303.10919 (introduction and Theorems A–E,
+1.1); Jaming–Kellay–Saba–Wang, arXiv:2409.07093 (abstract, Theorems 1.4, 1.5); Bonami–Révész, arXiv:0711.0676 (Theorems 2 and 5); the
+project's papers, sheets and reports on N138. *Searched* (22 December 2026, web): Littlewood conjecture and L¹ norms with non-integer or
+1-separated frequencies, nonnegative coefficients, critical length; L¹ norms of idempotents near 0. The survey and the two papers of 2023–2025
+state the case T = 1 as open without singling out nonnegative coefficients or the Littlewood case; I found no statement of Theorem 1 or
+Corollary 1.
+
+Verdicts: Theorem 1, Corollaries 1–3: **NEW AS FAR AS WE CAN TELL** (for integer frequencies and L = 1 the statement is contained in
+McGehee–Pigno–Smith; the localized form for L < 1 I did not find). Proposition 2: elementary, probably folklore. Propositions 3, 4: new as far
+as I can tell; Proposition 3 is Nazarov's proof with block-dependent windows, stated as a criterion.
+
+*Credit.* The construction is due to Nazarov (after McGehee–Pigno–Smith); the exposition of §3 follows the structure of the quantitative
+version by Jaming and Saba. The new ingredient is the use of a window of positive type together with constant targets, which replaces the
+diagonal-dominance lemma (Lemma 4.4 of the survey).
+
+## 7. Steps an auditor should attack hardest
+
+1. **§3.3, locality.** The analytic completion h_m is taken on the circle of length L from |f_m| restricted to I_L, so that ‖h_m‖ is controlled
+   by the local norm ‖f_m‖_{L²(I_L)}; the frequencies of G_m - 1 are then s/L, s ≥ 0, not integers. Check (3.3), (3.4) and that Re H_m = S_m a.e.
+2. **§3.5, (3.7).** One-sidedness enters as λ_k - λ_j + s/L ≥ λ_k - λ_j ≥ k - j for the low blocks. Check the interchange of the sum over s with
+   the integral, and the bound of Σ_s φ̂(y_j + s/L)² with its dependence on L.
+3. **§3.5, (3.6).** The main term must contain all j (all blocks) and the targets must be 1/j; positivity of φ̂ = ψ̂² uses that ψ is even and real.
+4. **§3.6.** The order of choices: D_L depends on L only; ε is then fixed; the final constant does not depend on N, Λ or a.
+5. The L² bound (b) for intervals of any length L (constant L + 1) and any 1-separated real frequencies.
+6. Is the claim consistent with known examples? (Integer Dirichlet kernels; dilations λ_j = gj with 1 < g < 2; Bonami–Révész concentration: the
+   theorem bounds the mass near 0 from below by c Σ a_j/j, not by a fraction of the total mass.)
+7. Proposition 4: the uniformity in the windows, and the sign convention for φ̂ at t = 1/2.
+
+## 8. Proposed sheet text (LaTeX)
+
+For the paragraph "Our progress" (new first item; the summary line should read: "the Littlewood part of the question is answered
+positively; the question for general coefficients remains open"):
+
+```latex
+\item[(0)] \emph{The Littlewood part of the question has a positive answer.} There is an absolute constant $c>0$ such that
+\[
+\int_{-1/2}^{1/2}\Bigl|\sum_{j=1}^Na_je^{2\pi i\lambda_jt}\Bigr|\,dt\ \ge\ c\sum_{j=1}^N\frac{a_j}j
+\]
+for all $N$, all real $\lambda_1<\dots<\lambda_N$ with $\lambda_{j+1}-\lambda_j\ge1$ and all $a_j\ge0$; in particular
+$\int_{-1/2}^{1/2}|\sum_{j=1}^Ne^{2\pi i\lambda_jt}|\,dt\ge c\log N$ for all such $\lambda_j$. The same holds on $[-\frac L2,\frac L2]$ for
+every $L>0$ with a constant $c(L)>0$, and more generally when the arguments of all $a_j$ (or of $a_je^{2\pi i\lambda_j\tau}$ for a fixed
+$|\tau|<\frac L2$) lie in a common arc of length less than $\pi$. The proof is Nazarov's proof for intervals of length $\Delta>1$ with one
+change. His window must make a weighted matrix diagonally dominant, which forces $\Delta>1$. For coefficients in a common half-plane one can
+use targets equal to $1$ and a window $\varphi=\psi*\psi$ of positive type; then $\hat\varphi=\hat\psi^2\ge0$, all off-diagonal terms of the main
+part are nonnegative, and no dominance is needed. (Constructor A of the second 24-hour run; audit pending.)
+```
+
+What remains for general coefficients (add to "Open"):
+
+```latex
+For general coefficients the question remains open. The method of item (0) cannot handle phases concentrated near $t=\pm\frac12$: for
+$\lambda_j=j$ and $a_j=(-1)^j|a_j|$ no family of windows supported in $[-\frac12,\frac12]$ with uniformly bounded sup norms and uniform decay
+$|\hat\varphi(y)|\le B|y|^{-3/2}$ satisfies the one-sided condition that replaces diagonal dominance, because
+$\sum_n(-1)^n\hat\varphi(n)=\varphi(\frac12)=0$.
+```
+
+Bibliography additions (checked): A.~Bonami, Sz.~Gy.~R\'ev\'esz, \emph{Failure of Wiener's property for positive definite periodic functions},
+C.~R.~Math.\ Acad.\ Sci.\ Paris \textbf{346} (2008), 39--44, arXiv:0711.0676 (journal data to be confirmed before use).

@@ -194,19 +194,10 @@ class SignPolicy:
     def build(self, n, i, j, d, g, k, w, phi, eps):
         """write the strategy with start (i,j) on the k-th interval of generation g; 2^d cells"""
         N = self.N
-        cell = slice(k * 2**d, (k + 1) * 2**d)
-        x1, x2 = -1 + (i + j) / N, (i - j) / N
         if not (0 < i < N and 0 < j < N) or self.tab[n][i, j] <= self.tab[0][i, j]:
-            # concentrate the mass of phi on one cell where w is minimal (Lemma 3.2(C))
-            ww = expand(self.tree, d)
-            w[cell], phi[cell] = ww, 0.0
-            m = int(np.argmin(ww))
-            phi[k * 2**d + m] = 2**d * x1
-            th = 1 if x1 * x2 >= 0 else -1
-            for r in range(d):
-                eps[g + r][(k * 2**d + m) >> (d - r)] = -th
-            return
-        best = (-1.0,)
+            w[k * 2**d:(k + 1) * 2**d] = expand(self.tree, d)
+            return concentrate(-1 + (i + j) / N, (i - j) / N, d, g, k, w, phi, eps)
+        best = (-1e300,)
         for e in range(-2 * N, 2 * N + 1):
             for a, b, s in ((e, 0, 1), (0, e, -1)):
                 if e and 0 <= i + a <= N and 0 <= i - a <= N and 0 <= j + b <= N and 0 <= j - b <= N:
@@ -226,26 +217,37 @@ class SignPolicy:
         q.build(n - 1, i - a, j - b, d - 1, g + 1, 2 * k + 1, w, phi, eps)
 
 
-def random_multiplier_data(tree, N, D, rng):
-    """phi, eps in [-1,1] on the original weight: random moves of the cone on the lattice, inside the square"""
-    eps = [np.zeros(2**g) for g in range(D)]
-    phi = np.zeros(2**D)
-    start = (rng.randrange(2, N - 1), rng.randrange(2, N - 1))
+def concentrate(x1, x2, d, g, k, w, phi, eps):
+    """strategy of Lemma 3.2(C) on the k-th interval of generation g: phi lives on one cell where w is minimal"""
+    cell = slice(k * 2**d, (k + 1) * 2**d)
+    m = k * 2**d + int(np.argmin(w[cell]))
+    phi[cell] = 0.0
+    phi[m] = 2**d * x1
+    for r in range(d):
+        eps[g + r][m >> (d - r)] = -1 if x1 * x2 >= 0 else 1
 
-    def go(g, k, i, j):
-        if g == D:
-            phi[k] = -1 + (i + j) / N
-            return
-        a = b = 0
-        if 0 < i < N and 0 < j < N and rng.random() < 0.9:
-            s = rng.choice([-1, 1])
-            top = [min(i, N - i), min(j, N - j)]
-            a, b = (s * rng.choice([0, t // 2, t, t, rng.randint(0, t)]) for t in top)
-        eps[g][k] = (a - b) / (a + b) if a + b else 0.0
-        go(g + 1, 2 * k, i + a, j + b)
-        go(g + 1, 2 * k + 1, i - a, j - b)
 
-    go(0, 0, *start)
+def multiplier_data(node, w, D, rng, greedy):
+    """phi and eps in [-1,1] for the given weight w (no copies): moves with 0 < |eps| < 1 where possible, chosen
+    among the best ones for U_J (greedy = 1: the best one), then the strategy of Lemma 3.2(C) outside the square"""
+    N = node.N
+    eps, phi = [np.zeros(2**g) for g in range(D)], np.zeros(2**D)
+    start = (rng.randrange(1, N), rng.randrange(1, N))
+
+    def go(g, k, i, j, n):
+        if g == D or not (0 < i < N and 0 < j < N):
+            return concentrate(-1 + (i + j) / N, (i - j) / N, D - g, g, k, w, phi, eps)
+        p, q = n.kids if n.kids else (n, n)
+        moves = [((p.f[i + a, j + b] + q.f[i - a, j - b]) / 2, a, b) for s in (-1, 1)
+                 for a in range(0, s * (min(i, N - i) + 1), s) for b in range(0, s * (min(j, N - j) + 1), s) if a or b]
+        inner = [t for t in moves if t[1] and t[2]]
+        moves = sorted(inner if inner and rng.random() < 0.8 else moves, reverse=True)
+        v, a, b = moves[0 if rng.random() < greedy else rng.randrange(min(4, len(moves)))]
+        eps[g][k] = (a - b) / (a + b)
+        go(g + 1, 2 * k, i + a, j + b, p)
+        go(g + 1, 2 * k + 1, i - a, j - b, q)
+
+    go(0, 0, *start, node)
     return phi, eps, start
 
 
@@ -253,7 +255,7 @@ def main():
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 1
     rng = random.Random(seed)
     t0 = time.time()
-    print("seed", seed)
+    print("seed %d" % seed, flush=True)
 
     print("1. constant weight 1: error of the closed form (C <= 2: 1-C/2+(C/2)(x2^2-x1^2))")
     for C in (0.5, 1.0, 2.0):
@@ -293,27 +295,33 @@ def main():
     print("   " + "  ".join("%.3e" % x2_defect(Node(((1.0, 1.0), (1.0, 2.0)), 4.0, N)) for N in (40, 80, 160, 320)))
     print("   the same for the constant weight 1: " + "  ".join("%.1e" % x2_defect(Node(1.0, 4.0, N)) for N in (40, 80, 160)))
 
-    print("6. Theorem 5 from the definitions: random data with multipliers in [-1,1] and explicit sign data")
-    N, steps, D, worst, cnt = 8, 9, 14, -1e9, 0
+    print("6. Theorem 5 from the definitions: data with multipliers in [-1,1] and explicit sign data")
+    N, steps, D, D0, cnt, inner = 8, 9, 14, 10, 0, 0
+    gaps = []
     trees = [1.0, (1.0, 3.0), ((1.0, 1.0), (1.0, 2.0)), ((2.0, 5.0), (3.0, 1.0)), (((1.0, 4.0), 2.0), (6.0, (1.5, 3.0)))]
     for tr in trees:
-        for C in (0.8, 2.0, 3.0):
-            pol = SignPolicy(tr, C, N, steps)
-            w0 = expand(tr, 6)
-            for _ in range(6):
-                phi, eps, (i, j) = random_multiplier_data(tr, N, 6, rng)
+        w0, wD = expand(tr, D0), expand(tr, D)
+        for C in (0.8, 2.0, 3.0, 5.0):
+            pol, node = SignPolicy(tr, C, N, steps), Node(tr, C, N)
+            for r in range(8):
+                phi, eps, (i, j) = multiplier_data(node, w0, D0, rng, r % 2)
                 y0 = (i - j) / N
                 psi = y0 + transform(phi, eps)
-                P0 = (w0 * ((np.abs(psi) >= 1 - 1e-12) - C * np.abs(phi))).mean()
+                P0 = (w0 * ((np.abs(psi) >= 1 - 1e-9) - C * np.abs(phi))).mean()
+                inner += sum(int(((np.abs(e) > 0) & (np.abs(e) < 1)).sum()) for e in eps)
                 w, ph, ep = np.zeros(2**D), np.zeros(2**D), [np.ones(2**g) for g in range(D)]
                 pol.build(steps, i, j, D, 0, 0, w, ph, ep)
                 ps = y0 + transform(ph, ep)
                 P1 = (w * ((np.abs(ps) >= 1 - 1e-9) - C * np.abs(ph))).mean()
-                assert np.array_equal(np.sort(w), np.sort(expand(tr, D)))
-                assert a1_pairs(w) == a1_pairs(expand(tr, D))
+                assert np.array_equal(np.sort(w), np.sort(wD)) and a1_pairs(w) == a1_pairs(wD)
                 assert abs(ph.mean() - phi.mean()) < 1e-9 and all(set(np.unique(e)) <= {-1.0, 1.0} for e in ep)
-                worst, cnt = max(worst, P0 - P1), cnt + 1
-    print("   %d cases: (a) exact; largest payoff(multipliers)-payoff(signs) = %.1e (positive values only from the finite depth)" % (cnt, worst))
+                assert P1 <= node.f[i, j] + 1e-9
+                gaps.append((P0 - P1, node.f[i, j] - P1, node.f[i, j] - P0))
+                cnt += 1
+    g = np.array(gaps)
+    print("   %d cases, %d multipliers with 0 < |eps| < 1; distribution, A_1 data and mean of phi: exact" % (cnt, inner))
+    print("   largest payoff(multipliers)-payoff(signs): %.1e;  U_J-payoff(signs): max %.1e;  U_J-payoff(multipliers): min %.1e, median %.1e"
+          % (g[:, 0].max(), g[:, 1].max(), g[:, 2].min(), np.median(g[:, 2])))
     print("time %.0f s" % (time.time() - t0))
 
 
