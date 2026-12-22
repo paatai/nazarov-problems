@@ -32,3 +32,8 @@ A=20 base=3 s=3 q=1 n=3: max log(cost)/n 0.970 (greedy 0.970, log P/n 1.821, set
 A=20 base=3 s=3 q=2 n=6: max log(cost)/n 0.999 (greedy 0.999, log P/n 1.448, set 1); max log cost/log P 0.690, max log greedy/log P 0.946
 A=20 base=3 s=3 q=3 n=9: max log(cost)/n 0.963 (greedy 1.609, log P/n 2.831, set 3); max log cost/log P 0.639, max log greedy/log P 0.964
 A=20 base=3 s=3 q=4 n=12: max log(cost)/n 0.695 (greedy 1.083, log P/n 2.745, set 1); max log cost/log P 0.636, max log greedy/log P 0.964
+A=20 base=3 s=3 q=5 n=15: max log(cost)/n 0.591 (greedy 0.887, log P/n 0.950, set 2); max log cost/log P 0.622, max log greedy/log P 0.934
+A=20 base=3 s=4 q=1 n=4: max log(cost)/n 1.416 (greedy 1.416, log P/n 1.378, set 1); max log cost/log P 1.028, max log greedy/log P 1.028
+A=20 base=3 s=4 q=2 n=8: max log(cost)/n 1.547 (greedy 1.547, log P/n 1.489, set 1); max log cost/log P 1.039, max log greedy/log P 1.542
+A=20 base=3 s=4 q=3 n=12: max log(cost)/n 1.257 (greedy 1.257, log P/n 1.922, set 1); max log cost/log P 0.882, max log greedy/log P 1.279
+A=20 base=3 s=4 q=4 n=16: max log(cost)/n 1.136 (greedy 1.448, log P/n 2.631, set 1); max log cost/log P 0.821, max log greedy/log P 1.172

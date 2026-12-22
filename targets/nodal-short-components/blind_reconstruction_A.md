@@ -22,7 +22,7 @@ Curated by Paata Ivanisvili
  ν(x)/ν(0) = (1+x(K+1))^K/(1+xK)^{K+1} = 1 − ½K(K+1)x² + O(x³).
 It is < 1 for all x > 0 by Jensen's inequality, since 1+xK = 1/(K+1)·1+K/(K+1)·(1+x(K+1)). As E(ξ₁²+ξ₂²)² = 8, the coefficient of T⁴ is −K(K+1)/16, so **b_η ≈ −K(K+1)/6·ν_η(0)**. The term of order x vanishes; this is Berry's cancellation. The mechanism: the wave feeds the forbidden modes 1, …, K, which costs more than the gain from a larger a₀.
 
-**1.2 Test of the normalization.** For the number of *all* critical points (weight |a₀²−|a₂|²| instead of an oval condition) formula (10.2) below gives b = −1/(72√3π), so 576b² = 1/(27π²). This is the known constant in Var = n²log n/(27π²)+O(n²) for critical points of f_n (Section 12).
+**1.2 Two tests of the definition of b on known cases.** (i) *All critical points:* the weight is |a₀²−|a₂|²| without an oval condition, and (10.2) below gives b = −1/(72√3π), 576b² = 1/(27π²). (ii) *Nodal length:* the density of the length of {g+T cos(y₁+φ) = 0} is E_φ[(2π)^{−1/2}e^{−T²cos²φ/2}·½√π·₁F₁(−½;1;−T²sin²φ)] = (1/(2√2))(1−T⁴/128+O(T⁶)), so b = −1/(96√2). Both are the known coefficients of h_n/n(n+1), including the sign (Section 12).
 
 **1.3 Numbers.** (i) `model_b.py`: b_η/ν_η(0) in the quadratic model. (ii) `direct_b.py`: with the true length of the oval. (iii) `kacrice_T.py`: ν_η(T) from the Kac–Rice formula (8.1) by plain Monte Carlo. (iv) `grid_plane.py`: ν_η(T) straight from the definition: sums of 300 plane waves on a grid, all nodal domains found and measured, no local expansion. Standard errors in brackets.
 
@@ -242,4 +242,11 @@ In particular b_η < 0 and b_η ≤ −c(log(1/η)/loglog(1/η))²ν_η(0) for 0
 
 ## 12. Literature
 
-@@LIT@@
+Searched after the proofs were written (from 04:24 PT; arXiv, journal pages). No text from a copy of this repository appeared.
+
+- *The statistic h_n.* Var h_n ~ 576n²log n and the central limit theorem are known: D. Marinucci, I. Wigman, *On nonlinear functionals of random spherical eigenfunctions*, Comm. Math. Phys. 327 (2014), 849–872, Theorem 1.1 (stated for even degrees). Section 6 gives a short direct proof for all degrees.
+- *Local functionals dominated by the fourth chaos.* Nodal length: D. Marinucci, M. Rossi, I. Wigman, Ann. Inst. H. Poincaré Probab. Stat. 56 (2020), 374–390; the coefficient of ∫H₄(f_n) is −(1/4)(n(n+1)/2)^{1/2}/4!, in agreement with 1.2 (ii). Critical points: V. Cammarota, D. Marinucci, J. Theoret. Probab. 35 (2022), 2269–2303; the coefficient is −n(n+1)/(2³3²√3π) and the variance n²log n/(3³π²)+O(n²), in agreement with 1.2 (i).
+- *Number of all nodal components.* F. Nazarov, M. Sodin, J. Math. Phys. 61 (2020), 123302: n^σ ≲ Var N(f_n) ≲ n^{4−2/15}. D. Beliaev, M. McAuley, S. Muirhead, arXiv:1908.10708: lower bounds for the plane wave at nonzero levels; arXiv:2205.09085: a central limit theorem for fields with fast decay of correlations, which does not cover f_n. So for the number of all components neither the order of the variance nor a limit law is known.
+- *Size of components.* D. Beliaev, I. Wigman, Probab. Theory Related Fields 172 (2018), 453–492: law of large numbers for the areas of nodal domains; the limit law starts at the Faber–Krahn value πj². Fluctuations are not treated.
+- I found no result on the fluctuations of the number of nodal components selected by length, area or diameter, and nothing on the sign of b_η. So Theorem 1 seems to be new. The tools for (b), (c) are standard in this field; the new point is (a).
+- *Tools.* Bonnesen's inequality: R. Osserman, Amer. Math. Monthly 86 (1979), 1–29. Fourth moment theorem: D. Nualart, G. Peccati, Ann. Probab. 33 (2005), 177–193. Asymptotics of P_n: Szegő, *Orthogonal Polynomials*, Section 8.21.

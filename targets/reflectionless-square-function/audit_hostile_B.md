@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit B of `constructor_A.md` (reflectionless measures for the s-Riesz transform; N052(a), N055, N047)
 
-**Object:** `constructor_A.md`, md5 5b7bfee3ee863cacacdef634796fd4ee. Started 22 December 2026, 02:42 PT; first full version 04:15 PT.
+**Object:** `constructor_A.md`, md5 5b7bfee3ee863cacacdef634796fd4ee. Started 22 December 2026, 02:42 PT; first full version 04:07 PT; final version FINALTIME PT (second reading of all proofs; the changes are listed in Section 6).
 `audit_hostile_A.md` and all `blind_*` files were not opened.
 
 ## 1. Verdicts
@@ -16,7 +16,7 @@ Curated by Paata Ivanisvili
 | Theorem 5 (a) (s = 4/3 and 4/3 < s < 4/3+η_d), (b) (estimate with respect to 2-planes) | **VALID** |
 | Lemmas A, B, C; B.5 (the set of admissible s is open); Proposition 10.1 (conditional); 10.1, 10.2 (obstruction) | **VALID** |
 
-No gap and no wrong formula was found that touches a claim. The remarks in Section 6 are about wording and credit; none of them is needed for the truth of a theorem.
+No gap and no wrong formula was found that touches a claim. The two remarks in Section 6 are about credit and one sentence on a sheet; neither is needed for the truth of a theorem.
 All results rest on four facts from [JN18] and one lemma of [EN18]; these were compared with the sources (Section 5).
 
 ## 2. Theorem 4 and Section 3
@@ -28,21 +28,21 @@ Everything was derived again.
 - **(3.6), uniformity in κ:** the only dangerous point is l = 0, κ → 0, where a_0 → −1/2 and θ_0 → π. There 1−θ_0/π is of the exact order ξ, because E_0/η → Ψ(a_0+2)+Ψ(a_0+M+N)−Ψ(a_0+M)−Ψ(a_0+N), which is continuous and positive on the closed interval [0,κ_1]. At the other end a_0 ≤ −(2−κ_1)/4 stays away from the pole at 0. So c_l does not depend on κ. The constants c_l tend to 0 as l → ∞; this is harmless, since only finitely many ψ_i are used.
 
 *Own numerical tests* (`code_audit_B/`, own code):
-1. `multiplier_check.py`: (3.1) computed from the definition of α for 40 random (d,s,κ,l,ξ), d = 3,…,7: relative error at most 7·10^{−14}.
+1. `multiplier_check.py`: (3.1) computed from the definition of α for 40 random (d,s,κ,l,ξ), d in {3,4,5,7}: relative error at most 7·10^{−14}.
 2. `endtoend_nonradial.py`: Q_0(ρ) from its definition against the spectral formula, for sums of off-centre Gaussians in R^3 without symmetry, and for signed densities, five pairs (s,κ): relative difference at most 3·10^{−14}.
 3. `positivity_scan.py`: about 19 000 random triples (d,s,κ) in the ranges of (c), 16 values of l up to 80, 10^{−5} ≤ η ≤ 10^4: no violation; the smallest normalized value of π−θ_l for d ≤ 11 is 0.1048 = g(11), at d = 11, s = 5.5, κ = 0, l = 0, as the proof predicts. Control: for d = 12, s = 6, κ = 0 the sign is negative. (3.6) is uniform for κ = 10^{−8},…,κ_1.
 
 ## 3. Sections 4–7: Theorems 1 and 2
 
 - **4.2.** Symmetrization, the double mollification in F = K_{s′}*φ_ε*φ_ε*ν, the three regions. The Schur test: p_1 = 1/2−κ/4+λ > 0, p_1+p_2 = κ/2+2λ, 1−p_1 ≥ 1/4, 1+p_2 ≥ 1/2: right, and uniform for κ → 0. The decay exponent satisfies a_κ−κ ≥ 2λ > 0; this is what the induction needs. Atoms are excluded because μ is nice; ∬|a−b|^{1−s}dνdν < ∞ needs s > 1. Test: `firststep_and_lemmaA.py`, part (I): the quotient of the two sides of (4.3) stays below 0.08 for ε over more than four decades, for a sheet, a Cantor set of three levels and random masses, (s,κ) = (1.2,1.3), (1.2,0.05), (1.32,1.34), (1.6,0.7).
-- **4.3, (4.5).** This is the decisive step. V_δ(x)−V_δ(z) was computed again. The two terms with S_δ(z) cancel because ∫[K_δ−K_ϱ](z−y)dμ(y) = S_δ(z)−S_ϱ(z) and B(z,ϱ) ⊂ {|y−x| < 2ϱ}; what remains is S_ϱ(z), bounded by (F1), uniformly in δ. No cancellation is assumed. (F3) is applied to the components of χ_R²F, which is Lipschitz for fixed ε. The pairs with |x−z| < δ contribute O(δ^s log(1/δ)).
+- **4.3, (4.5).** This is the decisive step. V_δ(x)−V_δ(z) was computed again. The two terms with S_δ(z) cancel because ∫[K_δ−K_ϱ](z−y)dμ(y) = S_δ(z)−S_ϱ(z) and B(z,ϱ) ⊂ {|y−x| < 2ϱ}; what remains is S_ϱ(z), bounded by (F1), uniformly in δ. No cancellation is assumed. (F3) is applied to the components of χ_R²F, which is Lipschitz for fixed ε. The pairs with |x−z| < δ contribute O(δ^s log(1/δ)). Test: `commutator_check.py`. The proof of (4.5) uses only (F2), so (4.5) can be tested for every finite measure with S_δ = R^s_δμ + const. For four families of multi-scale point masses in R^3 (a plane, a line with a plane, a Cantor set, a random self-similar set), s = 1.05, 1.25, 1.6, 8400 pairs (x,z), δ/|x−z| from 1 down to 10^{−6} and |x−z|/R down to about 10^{−3}, the quotient of the two sides is at most 1.5 and does not grow as δ → 0 or |x−z|/R → 0.
 - **4.4, 4.5.** (b): both parts, exponents of η. (c): S_T → 0 along a sequence T_j of doubling radii, then for all radii; the two Hardy inequalities (weights r^{2−κ} and r^{−κ}, constants 2/(2−κ) and 2/κ, so C_κ depends on κ; this is stated); the powers of C_1 and R.
 - **5.1–5.4.** The composition D′D is the translation by (1−1/λ_0)(y′−y). Atoms: excluded in 5.1 by (5.1) itself, in 5.3 by the lower bad pairs (condition (iii)), and there only s > 1/4 is used. (NI) is used on the closed interval [0,κ_1], including κ = 0. The exponents ±1/4 of the bad pairs give convergent integrals, uniformly in κ. (5.2) is used with the right centre each time.
 - **6.2.** The integration of (6.1) against ε^{γ−1}dε: left side γ^{−1}[X+ε_2^γH(ε_2)], right side at most (2γ)^{−1}[…]; X < ∞ is the hypothesis, H(ε_2) > 0. The first step κ = γ_0/2 needs only Φ ≤ m, and it needs that C_0 does not depend on κ; this is the case (3.6, 4.1, 5.4). **No a priori information at small scales is hidden.**
 - **6.3, 7.1.** For s < κ_1 < 2(2−s): s+κ_1 < 4−s < 3 ≤ d, (P) by s ≤ 3, 1 < s+t/2 < 2 on [0,κ_1]. The lower bound (7.1) does not depend on R. The right side is O(R^{s−κ_1}). Right.
 - **7.2, 7.3.** The exponents g(κ), 2k/(3s+3−2k), 2k/3 and the three intervals (roots (1+√97)/6, (1+√17)/2, (5+√217)/6) were computed again; k ≥ 5 is impossible. For 3 < s < 3.288 the condition d ≤ 11 is needed, as stated.
 
-*Consistency.* For non-integer s Lemma 6.2 excludes AD-regular reflectionless measures; this is the known theorem of Vihtilä. For integer s the induction cannot start because of (NI), as it must be, since planes are reflectionless. For 2-planes and 1 < s < 2 the estimate of Proposition 6.3 is not contradicted: they violate only the growth condition at infinity.
+*Consistency.* For non-integer s in (1,d−1) with (P), Lemma 6.2 excludes AD-regular reflectionless measures; this is the known theorem of Vihtilä. For integer s the induction cannot start because of (NI), as it must be, since planes are reflectionless. For 2-planes and 1 < s < 2 the estimate of Proposition 6.3 is not contradicted: they violate only the growth condition at infinity.
 *Numerical attack on the lower bound* (`lowerbound_minimize.py`): J_κ/H_κ(0+) minimized over all non-negative masses on a grid of 75 Gaussians in R^3, s = 1.2, 1.3, 1.6, κ from 0.02 to 0.95κ_c: the minima are between 1.0 and 1.8. (Only one or two octaves of scales; evidence, not proof.)
 
 ## 4. Section 7B: Theorem 5
@@ -62,16 +62,18 @@ Everything was derived again.
 
 ## 6. Remarks (minor; no theorem depends on them)
 
-- **R1 (4.2 (i)).** The upper limit 10ϱ should be a larger multiple of ϱ (dyadic shells reach 20ϱ for the point b). The missing part is contained in the second integral. Replace "∫_ε^{10ϱ}" by "∫_ε^{20ϱ}".
-- **R2 (credit, Section 5).** The principle "for non-integer homogeneity densities are controlled by their differences" is due to Chousionis, Prat and Tolsa, *Square functions of fractional homogeneity and Wolff potentials*, Int. Math. Res. Not. IMRN 2016, no. 8, 2295–2319, arXiv:1410.5272, Theorem 1.1 (the Wolff energy is comparable to the square function of θ(x,r)−θ(x,2r) if s is not an integer; the proof uses a blow-up argument). It should be mentioned at 5.4 and on the sheet. The version with spherical harmonics, two exponents and good pairs is different.
-- **R3 (sheet text 14.2).** The sentence "An unaudited project note had the exponents …" does not belong on a sheet.
-- **R4 (table in Section 9, row N047).** "the other s in (4/3,d−1)" should be "s in [4/3+η_d,d−1)", as in 14.3.
+- **R1 (credit, Section 5).** The scheme of 5.3–5.4 is known for κ = 0 and should be credited: one removes the balls that are dominated from above or from below by balls of larger density, and treats the others by a blow-up to a measure for which the square functions vanish; such measures are described by planes, and for non-integer s this is a contradiction.
+  This is in B. Jaye and F. Nazarov, *On the boundedness of non-integer dimension Calderón–Zygmund operators with antisymmetric kernels*, arXiv:1604.02014 (Theorem 1.1, Sections 4–10), and in B. Jaye, F. Nazarov and X. Tolsa, *The measures with an associated square function operator bounded in L²*, Adv. Math. 339 (2018), 60–112, arXiv:1612.04754 (Theorem 1.1, Section 8). An earlier result of the same type is V. Chousionis, L. Prat and X. Tolsa, *Square functions of fractional homogeneity and Wolff potentials*, Int. Math. Res. Not. IMRN 2016, no. 8, 2295–2319, arXiv:1410.5272 (Theorem 1.1).
+  New in 5.4 are the weight r^{−κ}, the moment condition at the exponent σ = s+κ/2 (so the null measures are σ-homogeneous), all spherical harmonics, and the uniformity for κ → 0. The credit paragraph in Section 11 mentions only the choice of balls of almost maximal density. The coefficient δ_ν of Section 7B is of the type of Tolsa's α-coefficients.
+- **R2 (sheet text 14.2).** The sentence "An unaudited project note had the exponents …" does not belong on a sheet. Delete it.
+
+*Changes against the first version (04:07 PT).* Two remarks were withdrawn. (i) I had asked for a larger upper limit than 10ϱ in the bound of |Ψ(a+v)−Ψ(b−v)| in 4.2 (i). This was wrong: if |z−a| < 4ϱ then |z−b| < 5ϱ, and the ball B(b,5ϱ) is controlled by the integral over [5ϱ,10ϱ]; the formula is right as printed. (ii) A remark on the wording "the other s in (4/3,d−1)" in Section 9 was unnecessary. The credit in R1 now names the closest sources.
 
 ## 7. Novelty
 
-Searched on 22 December 2026 (arXiv: Riesz transform with non-integer, Wolff, maximum principle; reflectionless measures; authors Eiderman, Tolsa): nothing on N052(a) or N047 for 1 < s < d−1. Known: s ∈ (0,1) (Prat–Tolsa), s ∈ (d−1,d) (Jaye–Nazarov), AD-regular measures (Vihtilä), totally lower irregular measures in codimension less than one (Eiderman–Nazarov–Volberg).
+Searched on 22 December 2026 (arXiv: Riesz transform with non-integer, Wolff, maximum principle; reflectionless measures; authors Eiderman, Tolsa; OpenAlex: the works that cite [JN18], [JN19], [EN18], [PT15] and the paper of Chousionis, Prat and Tolsa; two duplicate preprint records could not be queried): nothing on N052(a) or N047 for non-integer s in (1,d−1). The newest related paper, arXiv:2609.32179 (September 2026, rigidity of reflectionless measures), treats only integer dimension. In arXiv:1604.02014 all odd kernels are used; for the Riesz transform alone the authors describe the questions as open. Known: s ∈ (0,1) (Prat–Tolsa), s ∈ (d−1,d) (Jaye–Nazarov), AD-regular measures (Vihtilä), totally lower irregular measures in codimension less than one (Eiderman–Nazarov–Volberg).
 **Theorems 1–5: NEW AS FAR AS WE CAN TELL.** Theorem 3 is a corollary of Theorem 1 by the argument of Eiderman and Nazarov; that the set of admissible s is open is a consequence of the lemmas of [JN18]. Both are said in the report.
 
 ## 8. Accepted wording for the sheets
 
-The texts 14.1–14.3 are accurate and do not overclaim, with R2 and R3. In particular: N052(a) is answered for 1 < s < 4/3+η_d, d ≥ 3, with a non-explicit η_d > 0; it stays open for the other non-integer s in (1,d−1). N047 the same. N055: positive answer for all large R only in the three ranges of s, and along a sequence of radii for the non-integer s with (P). After the blind reconstruction the label "claimed, audit pending" may be replaced by "verified — partial".
+The texts 14.1–14.3 are accurate and do not overclaim, with R1 and R2. For R1, add to "Novelty and credit" in 14.1: "The comparison of densities with square functions by compactness follows the scheme of Jaye and Nazarov (arXiv:1604.02014) and of Jaye, Nazarov and Tolsa (Adv. Math. 339 (2018)); see also Chousionis, Prat and Tolsa (IMRN 2016)." In particular: N052(a) is answered for 1 < s < 4/3+η_d, d ≥ 3, with a non-explicit η_d > 0; it stays open for the other non-integer s in (1,d−1). N047 the same. N055: positive answer for all large R only in the three ranges of s, and along a sequence of radii for the non-integer s with (P). After the blind reconstruction the label "claimed, audit pending" may be replaced by "verified — partial".

@@ -41,4 +41,6 @@ def run(d, mach, nx=400, L=30., n=60, m=16, steps=6000):
     print("d=%d Mach %.1f: steps %d, residual %.0e, flux variation %.0e, max increase of H %.0e, H: %.3f -> %.3f" % (d, mach, it + 1, res, max(np.ptp(q) / abs(q.mean()) for q in fl), max(0, np.max(np.diff(H))), H[0], H[-1]))
     print("      min rho a/j = %.4f, max |T_xi-u(a-u)| = %.0e, max T/(a^2/4) = %.4f, T_+/(a^2/4) = %.4f, min T/T_- = %.4f, max rho/rho_+ = %.4f" % ((rho * aa / j).min(), np.max(np.abs(Txi - u * (aa - u))), T.max() / (aa * aa / 4), T2 / (a * a / 4), T.min() / T1, rho.max() / r2), flush=True)
 if __name__ == "__main__":
-    for d, ma in ((1, 1.5), (1, 3.), (3, 1.5), (3, 3.)): run(d, ma)
+    sel = sys.argv[1] if len(sys.argv) > 1 else "1"
+    if sel == "1": [run(1, ma) for ma in (1.5, 3.)]
+    else: [run(3, ma, nx=160, L=12., n=36, m=9, steps=1500) for ma in (1.5, 3.)]

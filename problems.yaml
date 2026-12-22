@@ -1622,7 +1622,7 @@ problems:
   - Lipschitz graphs
   - flat chains modulo 2
   recorded: '2026-12-22 03:59 PT'
-  recorded_commit: '8aea3d1a'
+  recorded_commit: '07583bf0'
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
   title: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -1674,7 +1674,7 @@ problems:
   - rotation-invariant measures
   - Lipschitz graphs
   recorded: '2026-12-22 03:59 PT'
-  recorded_commit: '8aea3d1a'
+  recorded_commit: '07583bf0'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
@@ -3165,7 +3165,7 @@ problems:
   - variance asymptotics
   - Lebesgue constants
   recorded: '2026-12-22 03:06 PT'
-  recorded_commit: 'e4c971e3'
+  recorded_commit: '07583bf0'
 - id: N095
   slug: exponential-concentration-of-the-number-of-nodal
   title: Exponential concentration of the number of nodal components
@@ -3257,7 +3257,7 @@ problems:
   - upper bound for the variance
   - regular Gaussian ensembles
   recorded: '2026-12-22 03:06 PT'
-  recorded_commit: 'e4c971e3'
+  recorded_commit: '07583bf0'
 - id: N097
   slug: landis-conjecture-sharp-exponential-form-for-rea
   title: Landis' conjecture (sharp exponential form) for real potentials in the plane
@@ -3392,7 +3392,7 @@ problems:
   - modulus of continuity
   - counterexample
   recorded: '2026-12-22 02:49 PT'
-  recorded_commit: 'd960ec33'
+  recorded_commit: '07583bf0'
   paper: boundary-doubling-cones
 - id: N100
   slug: boundary-uniqueness-conjecture-lin-for-harmonic
@@ -7635,7 +7635,7 @@ problems:
   - long-range dependence
   - Kac–Rice formula
   recorded: '2026-12-22 03:06 PT'
-  recorded_commit: 'e4c971e3'
+  recorded_commit: '07583bf0'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies
