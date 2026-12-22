@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N223, target `quasiperiodic-halos`: hostile audit A
 
-Role: hostile auditor. Work 22:56 PT, 21 December 2026, to 23:33 PT.
+Role: hostile auditor. Work 22:56 PT, 21 December 2026, to 23:34 PT.
 Audited: `constructor_A.md`, md5 2ec452046a035422d101fe1449aaec2f, with the clarification `constructor_A2.md`, md5 0c4a9152e325d7f8a5097cf86984ce5d. No `blind_*` file was read. Code and output: `code_audit_A/`. Third-party papers were kept outside the repository.
 
 ## 0. Verdicts
@@ -42,7 +42,7 @@ No limit is interchanged with N; all constants are uniform in the height y of th
 
 ## 3. Sources
 
-* **Ph. Jaming, K. Kellay, C. Saba, arXiv:2303.10919v2, Theorem 1.1(iii)** (Math. Ann. 389 (2024), no. 2, 1939–1961). Quoted exactly: λ_1 < … < λ_N real, a_k complex, |λ_k−λ_l| ≥ |k−l|, T ≥ 72: (1/T)∫_{−T/2}^{T/2}|Σa_ke(λ_kt)|dt ≥ (1/122)Σ|a_k|/(k+1). No bound on N. With a constant C_T for every T > 1 this is F. L. Nazarov, Algebra i Analiz 7 (1995), no. 2, 106–120 (St. Petersburg Math. J. 7 (1996), 265–275), Theorem E in the paper above; it is the source of N138.
+* **Ph. Jaming, K. Kellay, C. Saba, arXiv:2303.10919v2, Theorem 1.1(iii)** (Math. Ann. 389 (2024), no. 2, 1939–1961). Quoted exactly: λ_1 < … < λ_N real, a_k complex, |λ_k−λ_l| ≥ |k−l|, T ≥ 72: (1/T)∫_{−T/2}^{T/2}|Σa_ke(λ_kt)|dt ≥ (1/122)Σ|a_k|/(k+1). There is no restriction on the number of terms. With a constant C_T for every T > 1 this is F. L. Nazarov, Algebra i Analiz 7 (1995), no. 2, 106–120 (St. Petersburg Math. J. 7 (1996), 265–275), Theorem E in the paper above; it is the source of N138.
 * **P. Ohrysko, arXiv:2610.14981v1** (10 October 2026, unrefereed; automated assistance disclosed by the author), Theorem 1.2. I read the proof (Sections 3–6). Comparison:
 
 | Step of the constructor | Ohrysko |
@@ -60,11 +60,11 @@ No limit is interchanged with N; all constants are uniform in the height y of th
 
 ## 4. What this settles, and what stays open
 
-* By item (i) of the sheet the conjecture for n = 2 is equivalent to: ‖R‖ ≥ c(C) ln²N whenever Q_N ⊂ R ⊂ [−CN,CN]². Theorem 1 proves this for the sets R_N(F,θ), with a constant that depends on F only through Λ, C_3, r_0, and on θ only through c_0, s. It answers, for profiles that are Lipschitz on the scale N and vanish at the edge, the test cases named in `paper/lattice-lebesgue`, Problem `prob:density`: non-concave profiles, and frequencies without condition (BA).
+* By item (i) of the sheet the conjecture for n = 2 is equivalent to: ‖R‖ ≥ c(C) ln²N whenever Q_N ⊂ R ⊂ [−CN,CN]². Theorem 1 proves this for the sets R_N(F,θ), with a constant that depends on F only through Λ, C_3, r_0, and on θ only through c_0, s. It answers, for profiles that are Lipschitz on the scale N and vanish at the edge, the test cases named in `paper/lattice-lebesgue`, Problem `prob:density`: non-concave profiles, and Diophantine frequencies without condition (BA).
 * It does **not** contain item (iv) of the sheet: there the profile is any concave function (no Lipschitz bound, cut off at the edge of a window) and the constant C_0²/12 does not depend on it.
-* **The Diophantine condition is essential.** For θ = 0, R_N is the set of lattice points of N{F > 0}. Every nonempty bounded open set W is {F > 0} for a Lipschitz F that is 1 on a disc (F = min(1, A dist(x, W^c))). So Theorem 1 with θ = 0 would be Nazarov's conjecture for all bounded open sets in the plane; for rational θ the same follows by restriction to a coset. The report does not mention this; it is the best explanation of what is *not* proved.
+* **The Diophantine condition is essential.** For θ = 0, R_N is the set of lattice points of N{F > 0}. Every nonempty bounded open set W is {F > 0} for a Lipschitz F that is 1 on a disc (F = min(1, A dist(x, W^c))). So Theorem 1 with θ = 0 would be Nazarov's conjecture for all bounded open sets in the plane. (For rational θ = p/q it would follow from that case: restrict to k ∈ qℤ², where {k·θ} = 0.) The report does not mention this; it is the best explanation of what is *not* proved.
 * **Still open:** the conjecture for general W, already for n = 2; frequencies that are not Diophantine; profiles with growing Lipschitz constant; several frequencies; halos that are not quasi-periodic. The bound comes from one line, so for n ≥ 3 the method gives ln²N, not ln^nN.
-* I do not know whether ln²N is the right order for some F. In my computations (N ≤ 512, F a truncated pyramid) ‖R_N‖/ln²N lies between 0.88 and 1.26 and does not decrease.
+* I do not know whether ln²N is the right order for some F. In my computations (32 ≤ N ≤ 512, F a truncated pyramid, two choices of θ) ‖R_N‖/ln²N lies between 0.88 and 1.26.
 
 ## 5. Novelty
 
@@ -121,5 +121,5 @@ A Beatty set is of this form with −γ in place of γ and ρ = γ = 1/α, up to
 
 `code_audit_A/`, output in `.out` files; evidence only, no proof depends on it.
 * `check_lemmas.py`: Lemma 2 evaluated directly for three θ, two profiles, N = 10³,…,10⁶ (error for m ≤ 20 at N = 10⁶: at most 0.0022); Lemma 1: Σ_{m≤M}|ν^(ξ+mθ)| ≤ 3.4 in all trials, also for M = N^{1/2}.
-* `growth.py`: Proposition 4 for four profiles, three of them chosen to keep the norm small; planar norms for N ≤ 512; Beatty sets for N ≤ 2^20.
+* `growth.py`: Proposition 4 for four profiles (trapezoid, very steep sides, staircase, smooth bump); planar norms for N ≤ 512; Beatty sets for N ≤ 2^20.
 * `pieces.py`, `pieces_window.py`: end-to-end test in dimension one, N = 2^20: the integral of |1̂_R| over |ξ+mθ| < r against the prediction of Lemma 2, m ≤ 40. The difference is 0.038, 0.006, 0.0003, 0.00002 for r = 1/512, 1/2048, 1/8192, 1/32768, so it is leakage of far frequencies into the window, and the pieces are as predicted. Also the numbers of Section 8, item 4: 6.81, 8.66, 10.59, 11.79, 10.95, 11.22.

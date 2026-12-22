@@ -227,3 +227,15 @@ the infinite limits cost $O(\tau^{-(d-2)/4})$, and $\tau\approx t^{4/(d+2)}$. Th
 
 \bibitem{Var06} V.~Vargas, \emph{A local limit theorem for directed polymers in random media: the continuous and the discrete case}, Ann.\ Inst.\ H.\ Poincar\'e Probab.\ Statist.\ \textbf{42} (2006), 521--534.
 ```
+
+---
+
+## Errata after the audit (21 December 2026, 23:40 PT)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found no mathematical error. The following corrections concern scope, credit and wording; the text above is otherwise unchanged.
+
+1. **Scope (Section 8, last sentence).** The theorems treat one non-Gaussian environment: the Poisson measure of unit intensity and the indicator of a ball of volume 1. So this settles the Poisson environment only. Other non-Gaussian fields that are independent in time (marked shot noise, Remark 9) should follow by the same proof but are not written out; they stay on the list of open points. Moreover ξ(x,t)dt = η(dt×U(x)) is a generalized field (a point measure in time), not a random function of t.
+2. **Credit (Section 10, "Not new", and Section 13, "Credit").** The statements without a rate do not depend on the unrefereed deposit: Theorem 2.9 of Vargas (2006), applied with y = x, the shear invariance of the Poisson measure (Comets–Cosco, (4.1.3)–(4.1.5)) and a Cameron–Martin estimate give the tilted factorization at all endpoints and the untilted one for |y−x| = o(t−s), in the whole L² region. A polynomial rate at the diffusive scale with an exponent that depends on β is implicit in the proof of Vargas (his inequality (3.15) and Hölder's inequality). New as far as we can tell are the rates with exponents independent of β, and Theorem 3; the step from the Gaussian case is routine, because all second moments coincide after β²R → λ²v.
+3. **Section 13, "Proof in brief".** O(τ^{−(d−2)/2}) is the square of the L² error, not the L² error.
+4. **Section 13, "Still open".** Replace "the optimal exponents" by "the exponents were not optimized".
+5. **A shorter Step (b) of Proposition 6** (from the blind reconstruction): for fixed paths the product of the two weights has mean 1, so ⟨|𝒴−Z(τ)Ẑ(τ)|⟩ ≤ E⊗E′|h(W_τ,W′_τ)−1| ≤ Cτ/T; Hölder's inequality is not needed there. (It is still needed in Lemma 8, or the symmetry X ↦ −X instead.)

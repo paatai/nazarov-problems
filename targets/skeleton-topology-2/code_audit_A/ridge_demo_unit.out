@@ -1,0 +1,17 @@
+unit zeros: polynomial of degree 40960, R^2 = 4000
+points 40960, total mass 10.2400 (r0^2 = 10.2400)
+critical points in the discs D(v,.95 rho) and in the strips |y| < .75 eta: 14
+  maximum -1.5658 -0.3178  |w| 0.012  (distance 0.0023 to v4)
+  maximum -1.0578 1.1973  |w| 0.018  (distance 0.0024 to v3)
+  maximum -0.5088 -1.5143  |w| 0.020  (distance 0.0027 to v5)
+  maximum 0.0023 0.0005  |w| 0.017  (distance 0.0023 to v7)
+  maximum 0.5072 1.5142  |w| 0.024  (distance 0.0032 to v2)
+  maximum 1.0579 -1.1977  |w| 0.017  (distance 0.0020 to v6)
+  maximum 1.5630 0.3166  |w| 0.002  (distance 0.0053 to v1)
+  saddle  -1.3129 0.4428  |w| 1.483  ascending separatrices end at: v4 (max distance to the edges 0.0019) v3 (max distance to the edges 0.0014)
+  saddle  -1.0379 -0.9183  |w| 1.463  ascending separatrices end at: v4 (max distance to the edges 0.0012) v5 (max distance to the edges 0.0011)
+  saddle  -0.2737 1.3583  |w| 1.468  ascending separatrices end at: v3 (max distance to the edges 0.0016) v2 (max distance to the edges 0.0015)
+  saddle  0.2767 -1.3590  |w| 1.470  ascending separatrices end at: v5 (max distance to the edges 0.0020) v6 (max distance to the edges 0.0017)
+  saddle  0.7834 0.1586  |w| 1.478  ascending separatrices end at: v7 (max distance to the edges 0.0004) v1 (max distance to the edges 0.0005)
+  saddle  1.0380 0.9176  |w| 1.473  ascending separatrices end at: v2 (max distance to the edges 0.0018) v1 (max distance to the edges 0.0042)
+  saddle  1.3147 -0.4386  |w| 1.478  ascending separatrices end at: v6 (max distance to the edges 0.0014) v1 (max distance to the edges 0.0040)
