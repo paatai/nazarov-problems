@@ -84,7 +84,8 @@ for all Lambda for ONE pair (p,q), then for every S there is a function F_S with
 constant (harmonic-analysis sense) at most S and all E with mu(E) > 0.
 *Proof.* Rudin's inequality: lambda_p(Lambda) <= C_0 S sqrt(p). By the finite form (sheet, item (1)), K_q(Lambda) <= Phi(S) =: K. If ||f||_2 = 1 and
 int_E|f|^2 = eta, then |f|^2 <= 2 eta/mu(E) on half of E, so K >= (mu(E)/2) log^{(q−2)/2}(1 + (mu(E)/(2 eta))^{1/2}), which bounds 1/eta. []
-For a quasi-independent set this is known (R <= 3, Nazarov's theorem). For general Sidon sets I found no such statement in the literature
+For a quasi-independent set this is known: two representations a−b = a'−b' of a nonzero integer force a = b' or a' = b, a third one is
+impossible, so R <= 2 and Nazarov's theorem applies. For general Sidon sets I found no such statement in the literature
 (brief search); the case of two quasi-independent sets is part of the open test case of N132. A Sidon set for which it fails would refute
 (i) for all pairs (p,q).
 

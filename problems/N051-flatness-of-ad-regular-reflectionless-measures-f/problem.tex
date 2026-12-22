@@ -37,7 +37,8 @@
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the answer is yes for $n=d-1$, for every $d\ge3$. Every
 $(d-1)$-AD-regular measure on $\R^d$ that is reflectionless for the $(d-1)$-Riesz transform is $c\,\mathcal H^{d-1}|_L$ for a hyperplane $L$ and a constant
 $c>0$; the $L^2(\mu)$ bound in the definition of a good measure is not needed. For $2\le n\le d-2$ the answer is yes if one blow-down of $\mu$ is close to an
-$n$-plane; without this assumption the case $2\le n\le d-2$ is open --- see the section \emph{Our progress} below.
+$n$-plane, if the support lies in an $(n+1)$-plane, if $\mu(B(x,r))/r^n$ is almost constant on the support, and, for $d\le11$ or $\min(n,d-n)\le3$, if $\mu$ is
+conical or its support is a $C^1$ submanifold. In general the case $2\le n\le d-2$ is open --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -67,7 +68,7 @@ By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for gener
 \item \emph{$n\ge2$:} open in the literature, \emph{including} the AD-regular codimension-one case $n=d-1$. That case is settled in the section \emph{Our progress} below.
 \item \emph{What the David--Semmes theorem gives for reflectionless measures, and what it does not give.} Let $2\le n\le d-1$, and let $\mu$ be $n$-AD-regular and reflectionless. Its truncated Riesz transforms are bounded uniformly \cite[Lemma~7.1 of the arXiv version]{JN18}, so by the $T(1)$ theorem $R_\mu$ is bounded on $L^2(\mu)$. By \cite{NToV14} ($n=d-1$) and \cite{UR26} ($2\le n\le d-2$) $\mu$ is therefore uniformly rectifiable. So at $\mu$-almost every point all tangent measures of $\mu$ are flat, and for every $\varepsilon>0$ every ball $B(x,R)$ with $x\in\operatorname{supp}\mu$ contains a ball $B(y,r)$, $y\in\operatorname{supp}\mu$, $r\ge c(\varepsilon)R$, in which $\operatorname{supp}\mu$ is $\varepsilon r$-close to an $n$-plane \cite{DS93}.
 
-It does not follow that $\mu$ is flat. The centre $y$ depends on $R$ and may run to infinity with $R$, and a uniformly rectifiable set need not be close to an $n$-plane at large scales around a fixed point: consider the cone over a smooth compact $(n-1)$-dimensional submanifold of the unit sphere that is not a great sphere. (This shows only that uniform rectifiability alone is not enough.) Compactness does not help either: the blow-downs of $\mu$ at a fixed point are again AD-regular, reflectionless and uniformly rectifiable, and nothing in this argument makes them flat. So the implication is known in one direction only. If all $n$-AD-regular reflectionless measures are flat, then the David--Semmes theorem holds for this $n$ \cite[Proposition~3.1]{JN19}; no argument is known that derives flatness from the David--Semmes theorem. By Theorem~\ref{thm:B} below it would be enough to know that $\mu$ is close to $n$-planes at arbitrarily large scales around one fixed point.
+It does not follow that $\mu$ is flat. The centre $y$ depends on $R$ and may run to infinity with $R$, and a uniformly rectifiable set need not be close to an $n$-plane at large scales around a fixed point: consider the cone over a smooth compact $(n-1)$-dimensional submanifold of the unit sphere that is not a great sphere. (This shows only that uniform rectifiability alone is not enough. If $d\le11$ or $\min(n,d-n)\le3$, a conical reflectionless measure is flat by Theorem~\ref{thm:C}(iv).) Compactness does not help either: the blow-downs of $\mu$ at a fixed point are again AD-regular, reflectionless and uniformly rectifiable, and nothing in this argument makes them flat. So the implication is known in one direction only. If all $n$-AD-regular reflectionless measures are flat, then the David--Semmes theorem holds for this $n$ \cite[Proposition~3.1]{JN19}; no argument is known that derives flatness from the David--Semmes theorem. By Theorem~\ref{thm:B} below it would be enough to know that $\mu$ is close to $n$-planes at arbitrarily large scales around one fixed point.
 \item \emph{A consequence of the preprint \cite{UR26}.} For $a\in\operatorname{supp}\mu$ and $r>0$ put
 \[
 e(a,r)=\Bigl(\inf_P\ r^{-n-2}\int_{B(a,r)}\operatorname{dist}(x,P)^2\,d\mu(x)\Bigr)^{1/2},
@@ -78,7 +79,7 @@ the infimum over affine $n$-planes $P$. By \cite[Theorem~6.4 and Lemma~3.3]{UR26
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result: the answer is yes for $n=d-1$. For $2\le n\le d-2$ it is yes for measures with one blow-down close to an $n$-plane, and open in general.
+verified (passed hostile audit and blind reconstruction) --- partial result: the answer is yes for $n=d-1$. For $2\le n\le d-2$ it is yes for the classes of measures in Theorems~\ref{thm:B} and~\ref{thm:C}, and open in general.
 
 \medskip\noindent In this section \emph{$n$-AD-regular} means only that $c_0r^n\le\mu(B(x,r))\le C_0r^n$ for all $x\in\operatorname{supp}\mu$ and $r>0$, with constants $0<c_0\le C_0$. No $L^2(\mu)$ bound is assumed. For such a measure $\mu$ and a compactly supported Lipschitz function $\varphi$ with $\int\varphi\,d\mu=0$ we use the pairing of \cite[\S2.3]{JN19},
 \[
@@ -100,7 +101,18 @@ for one $x_0\in\operatorname{supp}\mu$ \textup{(}infimum over affine $n$-planes 
 \end{theorem}
 \noindent A blow-down of $\mu$ is a weak limit of the measures $R_i^{-n}\mu(x_0+R_i\,\cdot\,)$ with $R_i\to\infty$. So it is enough that one blow-down is close to an $n$-plane.
 
-\medskip\noindent\emph{Outline of the proofs.} For fixed constants $c_0,C_0$ the class of $n$-AD-regular reflectionless measures is invariant under rigid motions and under the rescalings $\mu\mapsto r^{-n}\mu(x+r\,\cdot\,)$. It is compact for weak convergence as long as the supports meet a fixed ball. All constants depend only on $d,n,c_0,C_0$. The number $e(x,r)$ is as in Section~\ref{sec:prev}; so the hypothesis of Theorem~\ref{thm:B} is $\liminf_{R\to\infty}e(x_0,R)^2<\varepsilon$.
+\begin{theorem}[higher codimension]\label{thm:C}
+Let $1\le n<d$ be integers, let $\mu\ne0$ be reflectionless for the $n$-Riesz transform, let $G=\operatorname{supp}\mu$, and let $c_0r^n\le\mu(B(x,r))\le C_0r^n$ for all $x\in G$ and $r>0$. Let $S$ be the closed set of all points of $G$ near which $G$ is not an $n$-dimensional $C^1$ submanifold.
+\begin{enumerate}
+\item[\textup{(i)}] If $G$ lies in an $(n+1)$-dimensional affine subspace, then $\mu$ is flat. More generally, there is $\varepsilon=\varepsilon(d,n,c_0,C_0)>0$ such that $\mu$ is flat if for one $x_0\in G$, a sequence $R_i\to\infty$ and $(n+1)$-planes $H_i$ we have $\operatorname{dist}(y,H_i)\le\varepsilon|y-x_0|$ for all $y\in G$ with $\varepsilon R_i\le|y-x_0|\le R_i/\varepsilon$.
+\item[\textup{(ii)}] There is $\kappa=\kappa(d,n)>0$ such that $\mu$ is flat if $C_0\le(1+\kappa)c_0$. In particular $\mu$ is flat if $\mu(B(x,r))=c\,r^n$ for all $x\in G$ and $r>0$.
+\item[\textup{(iii)}] $G$ has no nonempty compact subset $Z$ that is relatively open in $G$ and satisfies $\mathcal H^{n-1}(Z\cap S)=0$. In particular no compact $n$-dimensional $C^1$ submanifold is a relatively open subset of $G$.
+\item[\textup{(iv)}] Let $n\ge2$, and let $d\le11$ or $\min(n,d-n)\le3$. Then $\mu$ is flat in each of the following cases: $\mu$ is conical, that is, $\mu(\lambda A)=\lambda^n\mu(A)$ for all $\lambda>0$ and all Borel sets $A$; the potential of $\mu$ is bounded below on $G$ by an affine function; $\mathcal H^{n-1}(S\cap B)<\infty$ for every ball $B$, in particular if $G$ is an $n$-dimensional $C^1$ submanifold.
+\end{enumerate}
+\end{theorem}
+\noindent Here the \emph{potential} of $\mu$ is the Lipschitz function $u$ on $\R^d$, unique up to an additive constant, whose gradient off $G$ is the Riesz transform of $\mu$, renormalized at infinity so that it vanishes on $G$ in the weak sense. By (i) and the half-space theorem below, the closed convex hull of the support of a measure that is not flat is an affine subspace of dimension at least $n+2$.
+
+\medskip\noindent\emph{Outline of the proofs of Theorems~\ref{thm:A} and~\ref{thm:B}.} For fixed constants $c_0,C_0$ the class of $n$-AD-regular reflectionless measures is invariant under rigid motions and under the rescalings $\mu\mapsto r^{-n}\mu(x+r\,\cdot\,)$. It is compact for weak convergence as long as the supports meet a fixed ball. All constants depend only on $d,n,c_0,C_0$. The number $e(x,r)$ is as in Section~\ref{sec:prev}; so the hypothesis of Theorem~\ref{thm:B} is $\liminf_{R\to\infty}e(x_0,R)^2<\varepsilon$.
 \begin{enumerate}
 \item \emph{An equation for the heights.} Let $\omega$ be a unit vector and $v(x)=\langle\omega,x\rangle$. The $\omega$-component of the kernel is $(v(x)-v(y))|x-y|^{-n-1}$. So the reflectionless condition says that every such $v$ solves
 \[
@@ -131,8 +143,29 @@ Let $\varepsilon_3=\min(\varepsilon_2,\sqrt{\varepsilon/2})$ with the $\varepsil
 \end{enumerate}
 \noindent\emph{Another proof of the last part.} The proof that was found first does not use the set $S$. If $|\nabla u|$ attains its supremum at a point of a component $O$ of the complement of the support, then $u$ is affine in $O$, and all nearest points of the support lie in the direction of $-\nabla u|_O$. So $O$ is a half-space, and the same argument applies on the other side of its boundary. In step~9 one then follows the distance of $u$ to the functions $c+m|\langle x,\omega\rangle-a|$ from scale to scale, instead of the flatness of the support.
 
+\medskip\noindent\emph{Outline of the proof of Theorem~\ref{thm:C}.} Let $g(z)=-\frac1{n-1}|z|^{1-n}$ for $n\ge2$ and $g(z)=\log|z|$ for $n=1$; so $\nabla g=z/|z|^{n+1}$ is the kernel. By steps~2--4 above, $G$ is an $n$-dimensional $C^1$ submanifold near every point at which it is sufficiently flat at one scale. On such a submanifold $u$ is constant, and near it $u$ is larger off $G$.
+\begin{enumerate}
+\item[(i)] The definitions involve only the points of $G$ and their differences. So a measure on an $(n+1)$-plane is a reflectionless measure of codimension one, and Theorem~\ref{thm:A} applies. The second statement follows by compactness and Theorem~\ref{thm:B}.
+\item[(ii)] By compactness and Theorem~\ref{thm:B} it is enough to treat measures with $\mu(B(x,r))=c\,r^n$. The support of such a measure is a real analytic variety (Kirchheim and Preiss \cite{KP02}). So there is a point $x_0$ near which $G$ is an analytic $n$-dimensional submanifold; let $T$ be its tangent plane and $H$ its mean curvature vector at $x_0$. Averages of $\mu$ about a point $x$ with radial weights do not depend on $x\in G$. Apply the Laplacian of $G$ at $x_0$ to the function $x\mapsto\int e^{-s|x-y|^2}d\mu(y)$, which is constant on $G$. This gives
+\[
+-2s\,H\cdot\int(x_0-y)\,e^{-s|x_0-y|^2}d\mu(y)=4s^2\int|\pi_{T^\perp}(x_0-y)|^2\,e^{-s|x_0-y|^2}d\mu(y)\ge0 .
+\]
+Multiply by $s^{(n-3)/2}$ and integrate in $s$ over $(\sigma,1/\sigma)$. The left side becomes a multiple of $H\cdot R_\sigma(x_0)$, where $R_\sigma$ is a truncated Riesz transform of $\mu$. By the reflectionless condition $R_\sigma$ becomes constant on $G$ near $x_0$ as $\sigma\to0$; since $R_\sigma(x)$ is normal to $G$ for each $x$, it follows that $H\cdot R_\sigma(x_0)\to0$. So the right side vanishes for all $s$, and $G\subset x_0+T$.
+\item[(iii)] For every $(n+1)$-dimensional subspace $E$ the trace of $D^2g(z)$ on $E$ is $(n+1)|\pi_{E^\perp}z|^2|z|^{-n-3}\ge0$. So $u$ is subharmonic on every $(n+1)$-dimensional plane, and therefore on every $(n+1)$-dimensional minimal surface, where the maximum principle holds. Suppose that $Z$ exists. Let $c$ be the value of $u$ at a point of $Z\setminus S$. The part of $Z\setminus S$ where $u=c$ is a cycle modulo $2$, because its boundary would be carried by $Z\cap S$, a set with $\mathcal H^{n-1}$-measure $0$. Span it by an area-minimizing surface $\Sigma$. By the maximum principle $u\le c$ on $\Sigma$. But $\Sigma$ contains points off $G$ near $Z\setminus S$, and there $u>c$, a contradiction.
+\item[(iv)] For these pairs $(n,d)$ there is an explicit symmetric kernel $B$, homogeneous of degree $-2n$, such that $Q_y(h)=\iint h(\log|x-y|)\,h(\log|z-y|)\,B(x-y,z-y)\,d\mu(x)d\mu(z)$ is a sum of squares of averages of $\mu$ about $y$ (steps~1--3 on the sheet of problem N041, which hold for integers as well). The reflectionless condition, tested with $h^2(\log|x-y|)\frac{x-y}{|x-y|^{n+1}}$, gives for $y\in G$
+\[
+Q_y(h)=-2(n-1)\int h(\log|x-y|)^2\,\frac{u(x)-u(y)}{|x-y|^{n+1}}\,d\mu(x)+\mathcal E,
+\]
+where the term $\mathcal E$ comes from the two ends of the support of $h$ and is bounded.
+So if $u-u(y)$ is not too negative on $G$ near $y$ (respectively, far away), then $Q_y(h)$ stays bounded, and all blow-ups (respectively, blow-downs) of $\mu$ at $y$ are conical.
+\emph{Conical measures.} Here $u$ is constant on $G$, and $\mathcal E$ vanishes in the limit. So $\mu$ is conical about every point of $G$, and $G$ is an affine subspace.
+\emph{Potentials bounded below by an affine function.} At a point $y\in G$ where the difference is almost minimal, the blow-downs are conical, hence flat, and Theorem~\ref{thm:B} applies.
+\emph{Small singular sets.} The argument in (iii) has a quantitative form: if $u$ is constant on a relatively open subset $M$ of $G\setminus S$, if $\Omega$ is a ball, and if $D$ is a chain modulo $2$ such that $M\cap\Omega$ and $D$ together form a cycle, then $\mathcal H^n(M\cap\Omega)\le C_1\mathcal H^n(D)$ with $C_1=C_1(d,n,c_0,C_0)$. Let $Z_c$ be the part of $G\setminus S$ where $u=c$. If $Z_c$ is a cycle modulo $2$, this inequality and the isoperimetric inequality give $\mathcal H^n(Z_c\cap B(y,r))\ge c_1r^n$ for all $y\in Z_c$ and $r>0$. By the upper mass bound there are only finitely many such values $c$. If all $Z_c$ are cycles, then $u$ takes only finitely many values on $G$, because $\mu(S)=0$, and the second case applies. This is so if $\mathcal H^{n-1}(S\cap\{u=c\})=0$ for every $c$. If $\mathcal H^{n-1}(S\cap B)<\infty$ for all balls $B$ and some $Z_c$ had a boundary, blow up at a typical point $y$ of this boundary, $y\in S$: in the limit all level sets but one are cycles. So the limit is flat, and $y$ is not in $S$, a contradiction.
+\end{enumerate}
+
 \medskip\noindent\emph{Novelty and credit.}
 \begin{itemize}
+\item Theorem~\ref{thm:C} is new for $2\le n\le d-2$ as far as we can tell; (i) is a corollary of Theorems~\ref{thm:A} and~\ref{thm:B}. The identity in (ii) is, in another form, the key identity of Engelstein and Guill\'en-Mola for uniform measures \cite[Lemma~3.1]{EGM25}. That $g(x-p)$ is subharmonic on $(n+1)$-dimensional minimal surfaces is classical (Beckenbach and Rad\'o \cite{BR33}, Choe \cite[Lemma~2]{Cho90}); for functions whose Hessian has a non-negative trace on all planes of a given dimension see Harvey and Lawson \cite{HL13}. We know of no earlier use of this maximum principle for reflectionless measures. The kernel $B$ and its positivity are from the solution of problem N041 for these pairs.
 \item Theorem~\ref{thm:A} is new for $d\ge3$ as far as we can tell. It answers \cite[Question~1.2(b)]{JN19} for $s=d-1$, and the Ahlfors regular case of \cite[Question~4.10]{Tol26} for $n=d-1$.
 \item The statement of Theorem~\ref{thm:B} is new as far as we can tell, but its mechanism is not. For reflectionless measures, step~3 is in essence \cite[Proposition~6.3 and Theorem~6.4]{UR26} (unrefereed; there for measures whose Riesz transform has small oscillation), and the consequence in step~2 is \cite[Lemma~3.3]{UR26}. The proofs outlined here are self-contained. The growing factor $2^{k/2}$ at large scales is a device from the regularity theory of nonlocal minimal surfaces \cite{CRS10}.
 \item Step~2 is a version of an argument of Vihtil\"a \cite[proof of Theorem~5]{Vih96}.
@@ -145,12 +178,12 @@ Let $\varepsilon_3=\min(\varepsilon_2,\sqrt{\varepsilon/2})$ with the $\varepsil
 \item For $n=d-1$, flatness was first proved under the assumption that the support bounds a uniformly rectifiable domain (item~(1) of the progress section of problem N052). For AD-regular measures this is contained in Theorem~\ref{thm:A}.
 \end{itemize}
 
-\medskip\noindent\emph{What remains open.} The case $2\le n\le d-2$ (so $d\ge4$), for measures without a blow-down close to an $n$-plane: for such a measure the lower limit in Theorem~\ref{thm:B} is at least $\varepsilon$ at every point of the support. Missing is an argument that produces one blow-down close to an $n$-plane. In codimension one it comes from the subharmonicity of $|\nabla u|^2$; for $n\le d-2$ the potential $|x|^{1-n}$ of the kernel is not harmonic. Measures with $\mu(B(x,r))\le C_0r^n$ but without a lower bound are not covered for any $n\ge2$; see problem N052.
+\medskip\noindent\emph{What remains open.} The case $2\le n\le d-2$ (so $d\ge4$), for measures without a blow-down close to an $n$-plane: for such a measure the lower limit in Theorem~\ref{thm:B} is at least $\varepsilon$ at every point of the support. Missing is an argument that produces one blow-down close to an $n$-plane. In codimension one it comes from the subharmonicity of $|\nabla u|^2$; for $n\le d-2$ the potential $|x|^{1-n}$ of the kernel is not harmonic. If $d\le11$ or $\min(n,d-n)\le3$, a measure that is not flat must have a very large singular set: $\mathcal H^{n-1}(S\cap B)=\infty$ for some ball $B$ (while $\mu(S)=0$), and $G\setminus S$ is not a cycle modulo $2$. For the other pairs, all with $d\ge12$, only (i)--(iii) of Theorem~\ref{thm:C} are known. Measures with $\mu(B(x,r))\le C_0r^n$ but without a lower bound are not covered for any $n\ge2$; see problem N052.
 
 \medskip
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-{\raggedright\noindent Audit records: \texttt{targets/constant-potential-flat/AUDIT.md} (Theorems~\ref{thm:A} and~\ref{thm:B}), \texttt{targets/reflectionless-liouville/AUDIT.md} and
+{\raggedright\noindent Audit records: \texttt{targets/constant-potential-flat/AUDIT.md} (Theorems~\ref{thm:A}--\ref{thm:C}; complete proof of Theorem~\ref{thm:C} there in two versions, \texttt{constructor\_A2.md} and \texttt{blind\_reconstruction\_A2.md}), \texttt{targets/reflectionless-liouville/AUDIT.md} and
 \texttt{targets/reflectionless-codim-one/AUDIT.md} (earlier results); hostile audits and blind reconstructions, December 2026.\\
 Paper: Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures of codimension one are flat}
 (\texttt{paper/flat-reflectionless-measures/main.pdf}, 16~pp.; paper final, passed two independent paper audits). It contains complete proofs of Theorems~\ref{thm:A} and~\ref{thm:B} (Theorems~1 and~3 there).\par}
@@ -170,6 +203,11 @@ Paper: Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless 
 \bibitem{Vih96} M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\R^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~12, 3797--3804.
 \bibitem{CRS10} L.~Caffarelli, J.-M.~Roquejoffre, O.~Savin, \emph{Nonlocal minimal surfaces}, Comm.\ Pure Appl.\ Math.\ \textbf{63} (2010), no.~9, 1111--1144.
 \bibitem{TT12} H.~Tavares, S.~Terracini, \emph{Regularity of the nodal set of segregated critical configurations under a weak reflection law}, Calc.\ Var.\ Partial Differential Equations \textbf{45} (2012), no.~3--4, 273--317; arXiv:1002.3822.
+\bibitem{KP02} B.~Kirchheim, D.~Preiss, \emph{Uniformly distributed measures in Euclidean spaces}, Math.\ Scand.\ \textbf{90} (2002), no.~1, 152--160.
+\bibitem{EGM25} M.~Engelstein, I.~Guill\'en-Mola, \emph{Unique continuation for locally uniformly distributed measures}, J.\ Geom.\ Anal.\ \textbf{35} (2025), no.~5, article~141; arXiv:2501.13869.
+\bibitem{BR33} E.~F.~Beckenbach, T.~Rad\'o, \emph{Subharmonic functions and minimal surfaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{35} (1933), no.~3, 648--661.
+\bibitem{Cho90} J.~Choe, \emph{The isoperimetric inequality for a minimal surface with radially connected boundary}, Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.\ (4) \textbf{17} (1990), no.~4, 583--593.
+\bibitem{HL13} F.~R.~Harvey, H.~B.~Lawson, Jr., \emph{$p$-convexity, $p$-plurisubharmonicity and the Levi problem}, Indiana Univ.\ Math.\ J.\ \textbf{62} (2013), no.~1, 149--169.
 \bibitem{Rod16} R.~Rodiac, \emph{Regularity properties of stationary harmonic functions whose Laplacian is a Radon measure}, SIAM J.\ Math.\ Anal.\ \textbf{48} (2016), no.~4, 2495--2531; arXiv:1504.07457.
 \end{thebibliography}
 \end{document}
