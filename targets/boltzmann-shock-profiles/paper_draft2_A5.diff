@@ -1,0 +1,357 @@
+Curated by Paata Ivanisvili
+Unified diff from paper/boltzmann-shock-profiles/main.tex, draft 1 (md5 eaa968fa52acedb366a12fa7c5580f9f), to a draft 2 with the results of constructor_A5.md. Use: patch -p1 in the paper folder.
+--- a/main.tex	2026-12-22 14:27:23.682412159 +0000
++++ b/main.tex	2026-12-22 14:27:23.686412164 +0000
+@@ -52,7 +52,7 @@
+ \keywords{Boltzmann equation, shock profile, travelling wave, hard spheres, cut-off potentials, entropy production, Rankine--Hugoniot conditions, discrete velocity models}
+ 
+ \begin{abstract}
+-We prove that the Boltzmann equation for hard spheres has a shock profile at every Mach number larger than one. That is, for every pair of Maxwellians that satisfies the Rankine--Hugoniot relations and the entropy condition there is a positive travelling wave that joins them. So far this was known only for weak shocks. The profile has constant fluxes, finite entropy production and moments of every order, and the bounds of the moments, in natural units, do not depend on the Mach number. We also show that its density is bounded, that it has Gaussian tails in velocity, and that it is continuous in space and converges to the two Maxwellians in $L^1$ with a Gaussian weight. The existence result extends to the kernels $|v-v_*|^\gamma\,b(\cos\theta)$ with $0\le\gamma\le1$ and bounded $b\ge0$, $b\not\equiv0$, that is, to hard potentials with angular cut-off and to Maxwell molecules with cut-off. The proof does not continue from weak shocks. We approximate the equation by finite systems with exact collisions, for which a topological argument gives an orbit between the two equilibria; we prove bounds for these orbits that depend only on the fluxes; and we pass to the limit by means of the entropy production.
++We prove that the Boltzmann equation for hard spheres has a shock profile at every Mach number larger than one. That is, for every pair of Maxwellians that satisfies the Rankine--Hugoniot relations and the entropy condition there is a positive travelling wave that joins them. So far this was known only for weak shocks. The profile has constant fluxes, finite entropy production and moments of every order, and the bounds of the moments, in natural units, do not depend on the Mach number. We also show that the profile is smooth in space and velocity and has Gaussian tails in velocity, and that it converges to the two Maxwellians exponentially, together with all its derivatives. The existence result extends to the kernels $|v-v_*|^\gamma\,b(\cos\theta)$ with $0\le\gamma\le1$ and bounded $b\ge0$, $b\not\equiv0$, that is, to hard potentials with angular cut-off and to Maxwell molecules with cut-off. The proof does not continue from weak shocks. We approximate the equation by finite systems with exact collisions, for which a topological argument gives an orbit between the two equilibria; we prove bounds for these orbits that depend only on the fluxes; and we pass to the limit by means of the entropy production.
+ \end{abstract}
+ 
+ \maketitle
+@@ -124,6 +124,15 @@
+ 
+ In particular $f$ is continuous in $x$ with values in $L^1((1+|v|^2)\,dv)$, has locally finite entropy, solves \eqref{eq:B} in the sense of distributions and converges to $M_\pm$ in $L^1((1+|v|^2)\,dv)$. This is the form in which the question is stated in \cite{AIM}; the kernel $|(v-v_*)\cdot\omega|\,d\omega$ that is used there is, in the variables \eqref{eq:post}, a constant multiple of $|v-v_*|\,d\sigma$.
+ 
++The third theorem says that strong profiles are as regular as weak ones.
++
++\begin{theorem}\label{thm:smooth}
++The solution $f$ in Theorems~\ref{thm:main} and~\ref{thm:structure} is, after a change on a null set, in $C^\infty(\R\times\R^3)$. For every $b<b_0$ there is $\delta>0$, and for all integers $i\ge0$ and multi-indices $\beta$ there is a constant $C_{i,\beta}$, such that
++\[
++\bigl|\partial_x^i\partial_v^\beta\bigl(f(x,v)-M_\pm(v)\bigr)\bigr|\le C_{i,\beta}\,e^{-\delta|x|-b|v|^2}\qquad(\pm x\ge0,\ v\in\R^3).
++\]
++\end{theorem}
++
+ The existence theorem is not restricted to hard spheres. Let $0\le\gamma\le1$, let $b:[-1,1]\to[0,\infty)$ be bounded and measurable and not equal to $0$ almost everywhere, and replace $|v-v_*|\,d\sigma$ in \eqref{eq:Q} and \eqref{eq:D} by
+ \begin{equation}\label{eq:kernel}
+ |v-v_*|^\gamma\,b(\cos\theta)\,d\sigma,\qquad\cos\theta=\sigma\cdot\frac{v-v_*}{|v-v_*|} .
+@@ -146,7 +155,7 @@
+ 
+ For large data the stationary Boltzmann equation has been solved in a bounded slab. Arkeryd, Cercignani and Illner \cite{ACI} found measure solutions. Arkeryd and Nouri \cite{AN1,AN2} proved the existence of $L^1$ solutions for Maxwellian, hard and soft forces, with given ingoing data or diffuse reflection and a prescribed weighted mass. In \cite{AN2} they use the space variable $y$ with $dy=\rho\,dx$, which goes back to Krook \cite{Kr}, and they obtain compactness from the entropy production. We use both of these tools. On the whole line there are no boundary data; the bounds have to be derived from the fluxes, and one has to exclude that the transition between the two states is lost in the limit.
+ 
+-As far as we know, Theorems~\ref{thm:main}--\ref{thm:kernels} are new.
++As far as we know, Theorems~\ref{thm:main}--\ref{thm:kernels} are new; for weak shocks statements like Theorem~\ref{thm:smooth} are known \cite{LY1,MZ}.
+ 
+ \subsection{Idea of the proof}\label{ss:idea}
+ \emph{Finite systems.} In the variables $(\xi,|v|^2)$ all conservation laws of a symmetric gas are linear. So a lattice in these variables has collisions that conserve mass, momentum and energy exactly, and the Boltzmann equation can be approximated by finite systems of the form $\xi_iF_i'=Q_i(F)+\kappa(M_i[F]-F_i)$, which have the correct invariants, an $H$-theorem and, for the given fluxes, exactly two equilibria (Sections~\ref{s:systems} and~\ref{ss:rest}). The set $\cK$ of nonnegative states with the given fluxes is a compact convex polytope. Orbits leave $\cK$ through the faces $F_i=0$ with $\xi_i<0$. This exit set is a deformation retract of $\cK$, and a topological argument in the spirit of Wa\.zewski and Conley \cite{Wa,Co} shows that the two equilibria are joined by an orbit in $\cK$ (Section~\ref{s:orbit}). Here no smallness is used, and nothing is continued from weak shocks.
+@@ -155,10 +164,12 @@
+ 
+ \emph{Compactness.} The fixed energy flux has to be carried through every point by particles whose speed is not small. In a dense gas with bounded energy density they would be fast particles in a cold gas, and this costs an entropy production of order $\rho\log\rho$. Since the total entropy production is fixed by the fluxes, the density is bounded in $L\log L$ (Section~\ref{s:dense}). A weak limit of velocity distributions with bounded entropy production is a Dirac mass or has a density; the first case is excluded by the fluxes. Therefore no mass concentrates on the plane $\xi=0$, and one can pass to the limit in the equation (Section~\ref{s:compact}). The approximating profiles could break into several pieces that move apart. Every piece costs a fixed amount of entropy, and all intermediate states are $M_-$ or $M_+$; so there are finitely many pieces, and one of them goes from $M_-$ to $M_+$ (Section~\ref{s:proof}).
+ 
++\emph{Smoothness and rate of convergence.} Since the rate at which particles with $\xi'$ near a given value are produced is bounded, the part $|\xi|<r$ of a difference quotient of $f$ in $x$ is at most $Cr$ times the whole, and the part $|\xi|\ge r$ is bounded by the equation. This gives derivatives of all orders in $x$, in spite of the degeneracy at $\xi=0$. If $f-M_+$ did not decay exponentially, we could normalize it near suitable points that tend to $+\infty$ and would get in the limit a nonzero solution of the linearized equation on the whole line that has zero fluxes and is bounded in an averaged sense. On the whole line there are no boundary data; therefore such a solution lies in $L^2(M_+^{-1}dv)$, and the entropy identity shows that it is $0$. This argument does not need any information on $f$ in $L^2(M_\pm^{-1}dv)$. Pointwise bounds follow from a closed inequality for $\sup_xf(x,v)$, and derivatives in $v$ from the smoothing of the gain term (Section~\ref{s:smooth}).
++
+ \emph{Other kernels.} For $\gamma<1$ fast particles have long free paths, and the argument for the energy and for the moments breaks down. In Section~\ref{s:kernels} we give different a priori bounds. They are proved separately for each dyadic shell $\{4^l\le|v|<4^{l+1}\}$ of speeds, on windows whose length is the free path of the shell, and then summed over all fast shells.
+ 
+ \subsection{What remains open}\label{ss:open}
+-We do not know whether the profile is unique up to translations, whether it is stable, whether $\rho$, $u$ and $T$ are monotone or how wide it is. We do not prove pointwise bounds, smoothness or a rate of convergence as $x\to\pm\infty$ for strong shocks. We do not know whether the profile converges to $M_+$ in the weighted $L^2$ space that is used in \cite{PZ1,NZ}. At the other end the corresponding statement is false for $\mathcal M>1.94$: then the profile is not in $L^2(M_-^{-1}dv)$ at any position (Proposition~\ref{p:upstream}). Kernels without angular cut-off, soft potentials and the limit $\mathcal M\to\infty$ are not treated.
++We do not know whether the profile is unique up to translations, whether it is stable, whether $\rho$, $u$ and $T$ are monotone or how wide it is, and our proof gives no value for the rate $\delta$ in Theorem~\ref{thm:smooth}. We do not know whether the profile converges to $M_+$ in the weighted $L^2$ space that is used in \cite{PZ1,NZ}. At the other end the corresponding statement is false for $\mathcal M>1.94$: then the profile is not in $L^2(M_-^{-1}dv)$ at any position (Proposition~\ref{p:upstream}). Smoothness and rates for the kernels \eqref{eq:kernel} with $\gamma<1$ are not studied here. Kernels without angular cut-off, soft potentials and the limit $\mathcal M\to\infty$ are not treated.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -817,6 +828,243 @@
+ \]
+ This completes the proof of Theorem~\ref{thm:structure}. \qed
+ 
++\section{Smoothness and exponential convergence: proof of Theorem~\ref{thm:smooth}}\label{s:smooth}
++
++In this section $f$ is the profile for hard spheres of Theorems~\ref{thm:main} and~\ref{thm:structure}, and $b_0$ is the number in Theorem~\ref{thm:structure}(b). $C,c$ denote positive constants that do not depend on $x$ and $v$; they may depend on $f$. For functions $g_1,g_2$ on $\R^3$ let
++\[
++Q^+(g_1,g_2)(v)=\iint|v-v_*|\,g_1(v')g_2(v_*')\,d\sigma\,dv_*,\qquad\nu(g_1)(v)=\int|v-v_*|\,g_1(v_*)\,dv_* ,
++\]
++$\langle v\rangle=(1+|v|^2)^{1/2}$ and $\nu(x,v)=\nu(f(x,\cdot))(v)$. By Theorem~\ref{thm:structure}, for all $x$,
++\begin{equation}\label{eq:sm0}
++\int e^{b_0|v|^2}f(x,v)\,dv\le C,\qquad c\langle v\rangle\le\nu(x,v)\le C\langle v\rangle .
++\end{equation}
++
++\subsection{Smoothness in \texorpdfstring{$x$}{x}}\label{ss:smx}
++For $0\le b<b_0$ let
++\[
++\|g\|_{(b)}=\int e^{b|v|^2}|g|\,dv,\qquad[g]_{(b)}=\operatorname*{ess\,sup}_{\xi\in\R}\int_{\R^2}e^{b|v|^2}|g(\xi,v_\pe)|\,dv_\pe .
++\]
++Since $e^{b|v'|^2}\le e^{b|v|^2}e^{b|v_*|^2}$, Lemma~\ref{l:coll}(i) gives for $g_1,g_2\ge0$
++\begin{equation}\label{eq:sm1}
++[Q^+(g_1,g_2)]_{(b)}\le\|g_1\|_{(b)}\|g_2\|_{(b)},\qquad\nu(g_1)\le C\langle v\rangle\int\langle v\rangle g_1\,dv .
++\end{equation}
++Powers of $\langle v\rangle$ can be absorbed by a slightly larger $b$. For a function $u$ on $\R\times\R^3$ let
++\begin{equation}\label{eq:sm2}
++\cT u(x,v)=\int_0^\infty u(x-\xi\tau,v)\exp\Bigl(-\int_0^\tau\nu(x-\xi\tau',v)\,d\tau'\Bigr)d\tau .
++\end{equation}
++\emph{If $\varphi$ is bounded in $x$ with values in $L^1(e^{b|v|^2}dv)$, $b>0$, and $\xi\partial_x\varphi+\nu\varphi=u$ for almost every $v$, then $\varphi=\cT u$.} Indeed, by Duhamel's formula it suffices that $e^{-cs}|\varphi(x-\xi s,v)|\to0$ along a sequence $s\to\infty$, for almost all $(x,v)$. For a bounded interval $I$ we have $\int_I\int|\varphi(x-\xi s,v)|\,dv\,dx\le\int_\R\int\one_{\{\dist(x',I)\le|\xi|s\}}|\varphi(x',v)|\,dv\,dx'\le C_I(1+s)$ because of the weight; so $\int_0^\infty e^{-cs}|\varphi(x-\xi s,v)|\,ds<\infty$ almost everywhere. Since $\nu\ge c$,
++\begin{equation}\label{eq:sm3}
++\sup_x[\cT u(x,\cdot)]_{(b)}\le C\sup_x[u(x,\cdot)]_{(b)} .
++\end{equation}
++In particular $f=\cT q$ with $q=Q^+(f,f)$, and $\sup_x[f(x,\cdot)]_{(b)}<\infty$ for $b<b_0$.
++
++\begin{proposition}\label{p:smx}
++For all integers $m\ge0$ and all $b<b_0$ the function $x\mapsto f(x,\cdot)$ is $m$ times continuously differentiable with bounded derivatives, with values in $L^1(e^{b|v|^2}dv)$, and $\sup_x[\partial_x^mf(x,\cdot)]_{(b)}<\infty$.
++\end{proposition}
++\begin{proof}
++\emph{$m=1$.} For $\delta\in(0,1]$ let $D_\delta u(x)=\delta^{-1}(u(x+\delta)-u(x))$. From $\xi\partial_xf+\nu f=q$ at $x$ and at $x+\delta$ we get
++\[
++\xi\partial_xD_\delta f+\nu D_\delta f=q_\delta:=Q^+(D_\delta f,f(x+\delta))+Q^+(f(x),D_\delta f)-\nu(D_\delta f)\,f(x+\delta).
++\]
++Let $0<b<b_0$ and $A=\sup_x\|D_\delta f(x)\|_{(b)}\le C/\delta<\infty$. By \eqref{eq:sm1} and $\sup_x[\langle v\rangle f]_{(b)}<\infty$ we have $[q_\delta(x)]_{(b)}\le CA$ with $C$ independent of $\delta$. So $[D_\delta f(x)]_{(b)}\le CA$ by \eqref{eq:sm3}, and for $r\in(0,1]$ the part $|\xi|<r$ of $\|D_\delta f(x)\|_{(b)}$ is at most $2rCA$. For $|\xi|\ge r$ we have $|D_\delta f(x,v)|\le\frac1{r\delta}\int_x^{x+\delta}(q+\nu f)(x',v)\,dx'$, so this part is at most $C/r$. Hence $A\le2rCA+C/r$, and with a small fixed $r$ we get $A\le C$, uniformly in $\delta$. So $f$ is Lipschitz continuous in $x$ with values in $L^1(e^{b|v|^2}dv)$ for every $b<b_0$, and so are $q$ and $\nu f$. Let $f_1=\xi^{-1}(q-\nu f)$ for $\xi\ne0$. In the region $|\xi|\ge r$ the $(b)$-norm of $D_\delta f(x)-f_1(x)=\frac1\delta\int_x^{x+\delta}(f_1(x')-f_1(x))\,dx'$ is at most $C\delta/r$; in the region $|\xi|<r$ the $(b)$-norms of $D_\delta f$ and, by Fatou's lemma, of $f_1$ are at most $Cr$. So $D_\delta f\to f_1$ in $L^1(e^{b|v|^2}dv)$, uniformly in $x$. This proves the case $m=1$.
++
++\emph{Induction.} Suppose that the assertion holds for some $m\ge1$, and let $f_i=\partial_x^if$. For almost every $v$
++\[
++\xi\partial_xf_m+\nu f_m=Q^+(f,f_m)+Q^+(f_m,f)-\nu(f_m)f+r_m,\qquad r_m=\sum_{i=1}^{m-1}\binom mi\bigl(Q^+(f_i,f_{m-i})-\nu(f_i)f_{m-i}\bigr).
++\]
++The difference quotient satisfies $\xi\partial_xD_\delta f_m+\nu D_\delta f_m=q_{m,\delta}$ with $[q_{m,\delta}]_{(b)}\le C(\sup_x\|D_\delta f_m\|_{(b)}+1)$, by \eqref{eq:sm1} and the induction hypothesis, and $|D_\delta f_m|\le\frac1{r\delta}\int_x^{x+\delta}|\xi\partial_xf_m|\,dx'$ for $|\xi|\ge r$. The proof for $m=1$ applies.
++\end{proof}
++
++\subsection{A Liouville theorem for the linearized equation}\label{ss:liouville}
++Let $M\in\{M_-,M_+\}$, $\nu_M=\nu(M)$, $\varphi=(1,\xi,|v|^2)$ and
++\[
++Kh=Q^+(h,M)+Q^+(M,h)-\nu(h)M,\qquad Lh=Kh-\nu_Mh,\qquad\mathsf H=L^2(M^{-1}dv).
++\]
++We use the following classical facts (Hilbert, Grad \cite{Gr2}; see \cite[Chapter~7]{CIP}). $K$ is an integral operator with a kernel $k(v,v_*)$, $|k(v,v_*)|\le C(|v-v_*|^{-1}+|v-v_*|M(v))$. The kernel $\tilde k(v,v_*)=k(v,v_*)(M(v_*)/M(v))^{1/2}$ is symmetric, $\int|\tilde k(v,v_*)|\,dv_*$ is bounded and tends to $0$ as $|v|\to\infty$, and the integral of $|\tilde k(v,\cdot)|$ over $\{|v-v_*|<R^{-1}\text{ or }|v-v_*|>R\}$ tends to $0$ as $R\to\infty$, uniformly in $v$. There is a spectral gap:
++\begin{equation}\label{eq:gap}
++-\langle Lh,h\rangle_{\mathsf H}\ge c\,\|\nu_M^{1/2}(h-\Pi h)\|_{\mathsf H}^2 ,
++\end{equation}
++where $\Pi$ is the orthogonal projection onto the collision invariants times $M$; for symmetric $h$ this is the span of $M$, $\xi M$ and $|v|^2M$. We write $\|h\|_k=\int\langle v\rangle^k|h|\,dv$.
++
++\begin{proposition}\label{p:liouville}
++There is $\delta_M>0$ such that for $0<\delta_0\le\delta_M$ the following holds. Let $h$ be a measurable function on $\R\times\R^3$, symmetric in $v$, with
++\begin{equation}\label{eq:li0}
++\sup_{x_0\in\R}\int_\R e^{-\delta_0|x-x_0|}\|h(x,\cdot)\|_4\,dx<\infty ,
++\end{equation}
++$\xi\partial_xh=Lh$ on $\R\times\{\xi\ne0\}$ in the sense of distributions, and $\int\xi\varphi h(x,v)\,dv=0$ for almost every $x$. Then $h=0$.
++\end{proposition}
++\begin{proof}
++Let $C_M$ be a constant with $|\xi|\le C_M\nu_M(v)$, and $\varepsilon_{x_0}(x)=e^{-\delta_0|x-x_0|}$.
++
++\emph{Step 1: splitting.} Let $A$ be the integral operator with the kernel $k(v,v_*)\one_{\{|v|\le R,\,|v_*|\le R,\,|v-v_*|\ge1/R\}}$ and $K_R=K-A$. (Such splittings are used in \cite{GMM} to transfer spectral gaps between function spaces.) We can fix $R$ such that
++\begin{equation}\label{eq:li1}
++\|K_Ru\|_3\le\tfrac{19}{20}\|\nu_Mu\|_3,\qquad\|\nu_M^{-1/2}K_Ru\|_{\mathsf H}\le\tfrac14\|\nu_M^{1/2}u\|_{\mathsf H}.
++\end{equation}
++The second inequality follows from Schur's test for the symmetric kernel $\tilde k$ and from $\nu_M\ge c$. For the first one we show $\int\langle v\rangle^3|k(v,v_*)|\one_{\{|v|>R\text{ or }|v_*|>R\text{ or }|v-v_*|<1/R\}}dv\le\frac{19}{20}\nu_M(v_*)\langle v_*\rangle^3$ for all $v_*$. The two gain terms in $K$ contribute at most
++\[
++\int|v_1-v_*|M(v_1)\int(\langle v'\rangle^3+\langle v_*'\rangle^3)\,d\sigma\,dv_1\le\frac45\int|v_1-v_*|M(v_1)\bigl(\langle v_1\rangle^2+\langle v_*\rangle^2\bigr)^{3/2}dv_1 ,
++\]
++as in Lemma~\ref{l:coll}(v) with $s=3$, and this is at most $\frac9{10}\nu_M(v_*)\langle v_*\rangle^3$ for large $|v_*|$; the loss term contributes at most $C\langle v_*\rangle$. For bounded $v_*$ the integral tends to $0$ uniformly as $R\to\infty$.
++
++\emph{Step 2: the equation $\xi\partial_xz+\nu_Mz=u$.} Let $\delta_0C_M\le\frac1{40}$. If $\sup_{x_0}\int\varepsilon_{x_0}\|\nu_Mz\|_3\,dx<\infty$, then as in Section~\ref{ss:smx}
++\[
++z(x,v)=\cT_0u(x,v):=\int_0^\infty(\nu_M^{-1}u)(x-\xi\tau,v)\,\nu_Me^{-\nu_M\tau}\,d\tau .
++\]
++This is a mean of $\nu_M^{-1}u$. Since $\varepsilon_{x_0}(x)\le\varepsilon_{x_0}(x-\xi\tau)e^{\delta_0|\xi|\tau}$ and $\int_0^\infty\nu_Me^{-(\nu_M-\delta_0|\xi|)\tau}d\tau\le1+2\delta_0C_M$, Jensen's inequality gives
++\begin{equation}\label{eq:li2}
++\int\varepsilon_{x_0}\|\nu_Mz\|_3\,dx\le\tfrac{21}{20}\int\varepsilon_{x_0}\|u\|_3\,dx,\qquad\int\varepsilon_{x_0}\|\nu_M^{1/2}z\|_{\mathsf H}^2\,dx\le2\int\varepsilon_{x_0}\|\nu_M^{-1/2}u\|_{\mathsf H}^2\,dx .
++\end{equation}
++Let $N_1(z)=\sup_{x_0}\int\varepsilon_{x_0}\|\nu_Mz\|_3dx$ and $N_2(z)^2=\sup_{x_0}\int\varepsilon_{x_0}\|\nu_M^{1/2}z\|_{\mathsf H}^2dx$. Then $N_1(\cT_0K_Ru)\le\frac{399}{400}N_1(u)$, $N_2(\cT_0K_Ru)\le\frac12N_2(u)$, and $N_1\le CN_2$ by the Cauchy--Schwarz inequality.
++
++\emph{Step 3: $N_2(h)<\infty$.} By \eqref{eq:li0} $N_1(h)<\infty$ and $h=\cT_0Kh$. Let $a_R(x)=\int_{|v|\le R}|h(x,v)|\,dv$. We claim that the $L^2$ norms of $a_R$ on intervals of length $1$ are bounded. The part $|\xi|\ge1$ is even bounded, since $|\partial_xh|\le|Lh|$ there. By \eqref{eq:sm1} for $Kh$ and the substitution $t=\xi\tau$ the part $|\xi|<1$ is at most
++\[
++\int_{|\xi|<1}\int_0^\infty\int_{\R^2}|Kh(x-\xi\tau,\xi,v_\pe)|\,dv_\pe\,e^{-c\tau}d\tau\,d\xi\le C\int_\R\|h(x-t)\|_1\,E_1(c|t|)\,dt,\qquad E_1(\tau)=\int_\tau^\infty e^{-s}\frac{ds}s .
++\]
++The function $E_1(c|\cdot|)$ has a logarithmic singularity and decays exponentially, and the $L^1$ norms of $\|h\|_1$ on intervals of length $1$ are bounded; this proves the claim. Since $|Ah(x,v)|\le C_R\one_{\{|v|\le R\}}a_R(x)$, $N_2(\cT_0Ah)<\infty$ by \eqref{eq:li2}. So $\tilde h=\sum_{n\ge0}(\cT_0K_R)^n\cT_0Ah$ converges with respect to $N_2$, and $\tilde h=\cT_0(K_R\tilde h+Ah)$. The difference $z=h-\tilde h$ satisfies $N_1(z)<\infty$ and $z=\cT_0K_Rz$, so $N_1(z)\le\frac{399}{400}N_1(z)$ and $z=0$.
++
++\emph{Step 4: the energy identity.} By Step 3 the function $\mathsf E(x)=\int\xi h(x,v)^2M(v)^{-1}dv$ is locally absolutely continuous, and by \eqref{eq:gap} $\mathsf E'=2\langle Lh,h\rangle_{\mathsf H}\le-c\|\nu_M^{1/2}(h-\Pi h)\|_{\mathsf H}^2$. Let $\Pi h=M\,q\cdot\varphi$ with $q=q(x)\in\R^3$. Then $\bigl(\int\xi\varphi\otimes\varphi M\,dv\bigr)q=-\int\xi\varphi(h-\Pi h)\,dv$, and the matrix is invertible, as we have seen in the proof of Proposition~\ref{p:rest}. So $\|\nu_M^{1/2}h\|_{\mathsf H}\le C\|\nu_M^{1/2}(h-\Pi h)\|_{\mathsf H}$, and with some $c_M>0$
++\[
++\mathsf E'\le-c\|\nu_M^{1/2}h\|_{\mathsf H}^2\le-c_M|\mathsf E| .
++\]
++If $\mathsf E(x_1)>0$ for some $x_1$, then $\mathsf E(x)\ge\mathsf E(x_1)e^{c_M(x_1-x)}$ for $x<x_1$; if $\mathsf E(x_1)<0$, then $|\mathsf E(x)|\ge|\mathsf E(x_1)|e^{c_M(x-x_1)}$ for $x>x_1$. For $\delta_0<c_M$ both contradict $\int e^{-\delta_0|x|}|\mathsf E|\,dx\le CN_2(h)^2<\infty$. So $\mathsf E=0$, hence $\|\nu_M^{1/2}h\|_{\mathsf H}=0$ almost everywhere, and $h=0$.
++\end{proof}
++
++\subsection{Exponential convergence in \texorpdfstring{$L^1$}{L1}}\label{ss:expo}
++
++\begin{proposition}\label{p:expo}
++For all $b<b_0$ and $m\ge0$ there are $C,\delta>0$ with $\|\partial_x^m(f(x,\cdot)-M_\pm)\|_{(b)}\le Ce^{-\delta|x|}$ for $\pm x\ge0$.
++\end{proposition}
++\begin{proof}
++We consider $x\to+\infty$; the other case is the same. Let $M=M_+$ and $h=f-M$. Then $\int\xi\varphi h(x,v)\,dv=0$ for all $x$, $h$ and its $x$-derivatives are bounded in $L^1(e^{b|v|^2}dv)$, and $\|h(x)\|_k\to0$ as $x\to+\infty$ for every $k$. Fix $\delta_0\le\delta_M$ and let
++\[
++Y(x)=\int_\R e^{-\delta_0|x-x'|}\,\|h(x')\|_4\,dx' .
++\]
++This is a bounded continuous function, $Y(x)\to0$ as $x\to+\infty$, and $Y>0$, since $h(x)\to M_--M_+\ne0$ as $x\to-\infty$. We show that $Y(x)\le Ce^{-\delta x}$ for $x\ge0$, for some $\delta>0$. Suppose that this is false.
++
++\emph{Step 1: contact points.} \emph{For every $m\in\mathbb N$ there is $x_m\ge m$ with $Y(x)\le e^{|x-x_m|/m}\,Y(x_m)$ for all $x\ge0$.} Let $U=-\log Y$; $U\to\infty$ at $+\infty$. For $x\ge0$ let $z(x)$ be a point where the function $z\mapsto U(z)+\frac1m|x-z|$ attains its minimum on $[0,\infty)$. Then $U(z')\ge U(z(x))-\frac1m|z'-z(x)|$ for all $z'\ge0$, so $z(x)$ has the desired property. If $z(x)\le m$ for all $x$, then $U(x)\ge U(z(x))+\frac1m|x-z(x)|\ge\min_{[0,m]}U+\frac1m(x-m)$ for all $x\ge m$, and $Y$ decays exponentially, which we have excluded.
++
++Let $\epsilon_m=Y(x_m)\to0$. Since $Y(0)\le e^{x_m/m}\epsilon_m$, we have for \emph{all} $x\in\R$
++\begin{equation}\label{eq:ex1}
++Y(x_m+x)\le C_*e^{|x|/m}\,\epsilon_m,\qquad C_*=\max(1,\sup Y/Y(0)) ;
++\end{equation}
++for $x<-x_m$ this holds because $Y(x_m+x)\le\sup Y\le C_*e^{x_m/m}\epsilon_m$.
++
++\emph{Step 2: normalization.} Let $h^{(m)}(x)=h(x_m+x)$ and $h_m=h^{(m)}/\epsilon_m$. By \eqref{eq:ex1} $\int_i^{i+1}\|h_m\|_4\,dx\le Ce^{|i|/m}$ for all $i\in\Z$. So for every $\delta>0$ and $m\ge2/\delta$
++\begin{equation}\label{eq:ex2}
++\int e^{-\delta|x|}\|h_m(x)\|_4\,dx\le C_\delta,\qquad\int e^{-\delta_0|x|}\|h_m(x)\|_4\,dx=1 .
++\end{equation}
++Let $B$ be the symmetric bilinear form of $Q$. Then $Q(f,f)-Q(M,M)=Lh+B(h,h)$, so
++\begin{equation}\label{eq:ex3}
++\xi\partial_xh_m=Lh_m+\mathsf e_m,\qquad\mathsf e_m=\epsilon_m^{-1}B(h^{(m)},h^{(m)}),\qquad\|\mathsf e_m(x)\|_0\le C\|h_m(x)\|_1\|h^{(m)}(x)\|_1 .
++\end{equation}
++As $\|h^{(m)}(x)\|_1$ is bounded and tends to $0$ uniformly for bounded $x$, $\int e^{-\delta|x|}\|\mathsf e_m\|_0\,dx\to0$ for every $\delta>0$.
++
++\emph{Step 3: higher moments.} \emph{For $p>2$ there is $\delta_p>0$ with $\int e^{-\delta_p|x|}\|h_m\|_{p+1}\,dx\le C_p$ for large $m$.} We have $\xi\partial_xh=B(h,f+M)$. With $F=f+M$ and Lemma~\ref{l:coll}(v), applied with $\langle v\rangle$ instead of $|v|$,
++\[
++\int\langle v\rangle^p\operatorname{sgn}(h)\,B(h,F)\,dv\le\frac12\iint g\,|h|\,F_*\Bigl\{\Ex_\sigma(\langle v'\rangle^p+\langle v_*'\rangle^p)-\langle v\rangle^p+\langle v_*\rangle^p\Bigr\}dv\,dv_*\le-c_p\|h\|_{p+1}+C_p\|h\|_1 ,
++\]
++since $\frac4{p+2}<1$ and $\int gF_*\,dv_*\ge c\langle v\rangle$. The left side is the derivative of $\int\xi|h|\langle v\rangle^p\,dv$, whose absolute value is at most $\|h\|_{p+1}$. Multiply by $e^{-\delta_p|x-x_m|}$ with $\delta_p=\frac12c_p$, integrate over $\R$, divide by $\epsilon_m$ and use \eqref{eq:ex2}.
++
++\emph{Step 4: compactness.} \emph{$(h_m)$ is relatively compact in $L^1((-S,S)\times\R^3)$ for every $S$.} The bounds below hold for large $m$. Large $|v|$ are controlled by Step 3.
++
++($\alpha$) \emph{Small $\xi$.} With $f^{(m)}=f(x_m+\cdot)$ we have $\xi\partial_xh_m+\nu(f^{(m)})h_m=\mathsf g_m:=Q^+(h_m,f^{(m)})+Q^+(M,h_m)-\nu(h_m)M$. By the representation in Section~\ref{ss:smx} and \eqref{eq:sm1}
++\[
++\int_{-S}^S\int_{|\xi|<r}|h_m|\,dv\,dx\le2r\int_0^\infty e^{-c\tau}\int_{|x|\le S+\tau}C\|h_m(x)\|_1\,dx\,d\tau\le C_Sr\qquad(0<r\le1).
++\]
++
++($\beta$) \emph{Translations in $x$.} For $|\xi|\ge r$, $|h_m(x+s,v)-h_m(x,v)|\le\frac1r\int_x^{x+s}|Lh_m+\mathsf e_m|\,dx'$. So the part $|\xi|\ge r$ of $\int_{-S}^S\|h_m(x+s)-h_m(x)\|_0\,dx$ is at most $C_Ss/r$ for $0<s\le1$.
++
++($\gamma$) \emph{Translations in $v$.} Let $\varsigma\in\R^3$, $|\varsigma|\le\frac r2$, $u^\varsigma(x,v)=u(x,v+\varsigma)$ and $z=(h_m^\varsigma-h_m)\one_{\{|\xi|\ge r\}}$. Then
++\[
++\xi\partial_xz+\nu_Mz=\one_{\{|\xi|\ge r\}}\bigl[(Kh_m)^\varsigma-Kh_m+\mathsf e_m^\varsigma-\mathsf e_m-\varsigma_1\partial_xh_m^\varsigma-(\nu_M^\varsigma-\nu_M)h_m^\varsigma\bigr],
++\]
++and $|\varsigma_1\partial_xh_m^\varsigma|\le\frac{2|\varsigma|}r|(Lh_m+\mathsf e_m)^\varsigma|$ on this set. As $v_*\mapsto k(\cdot,v_*)\in L^1(\R^3)$ is continuous and $\int|k(v,v_*)|\,dv\le C\langle v_*\rangle$, we have $\|(Kh)^\varsigma-Kh\|_0\le\omega_B(\varsigma)\|h\|_0+\frac CB\|h\|_2$ for every $B$, with $\omega_B(\varsigma)\to0$ as $\varsigma\to0$. As in \eqref{eq:li2} we get for small $\delta$
++\[
++\int e^{-\delta|x|}\|z\|_0\,dx\le C\Bigl(\omega_B(\varsigma)+\frac1B+\frac{|\varsigma|}r\Bigr)+o(1)\qquad(m\to\infty).
++\]
++Choose first $r$ small, then $B$ large, then $s$ and $|\varsigma|$ small, then $m$ large. The criterion of Fr\'echet and Kolmogorov gives the compactness.
++
++\emph{Step 5: the contradiction.} By Steps 3 and 4 a subsequence of $(h_m)$ converges in $L^1((-S,S);L^1(\langle v\rangle^4dv))$ for every $S$ to a function $h_\infty$. By the bounds for $\int_i^{i+1}\|h_m\|_4dx$, \eqref{eq:ex1} and \eqref{eq:ex2}
++\[
++\int e^{-\delta_0|x|}\|h_\infty(x)\|_4\,dx=1,\qquad\sup_{x_0}\int e^{-\delta_0|x-x_0|}\|h_\infty(x)\|_4\,dx\le C_* .
++\]
++By \eqref{eq:ex3} $\xi\partial_xh_\infty=Lh_\infty$, and $\int\xi\varphi h_\infty\,dv=0$ for almost every $x$. So $h_\infty=0$ by Proposition~\ref{p:liouville}. This is a contradiction.
++
++\emph{Step 6: norms.} We have shown that $\int_x^{x+1}\|h\|_0\,dx'\le Ce^{-\delta x}$ for $x\ge0$. Since $x\mapsto\|h(x)\|_0$ is Lipschitz continuous, $\|h(x)\|_0\le Ce^{-\delta x/2}$. For $b<b'<b_0$ use $\|h\|_{(b)}\le\|h\|_0^{1-b/b'}\|h\|_{(b')}^{b/b'}$, and for the derivatives the inequality of Landau and Kolmogorov between $h$, $\partial_x^mh$ and $\partial_x^{2m}h$ on the half-line $[x,\infty)$, together with Proposition~\ref{p:smx}.
++\end{proof}
++
++\subsection{Pointwise bounds}\label{ss:pointwise}
++For $g_1,g_2\ge0$ let $\mathcal B(g_1,g_2)(v)=\iint g_1(v')g_2(v_*')\,d\sigma\,dv_*$.
++
++\begin{lemma}\label{l:young}
++With the norms of $L^p(\R^3)$,
++\begin{gather*}
++\|\mathcal B(g_1,g_2)\|_1=\|g_1\|_1\|g_2\|_1,\qquad\|\mathcal B(g_1,g_2)\|_2\le C\min\bigl(\|g_1\|_1\|g_2\|_2,\|g_1\|_2\|g_2\|_1\bigr),\\
++\|\mathcal B(g_1,g_2)\|_\infty\le C\|g_1\|_2\|g_2\|_2 .
++\end{gather*}
++\end{lemma}
++\begin{proof}
++The first formula follows from the invariance of $dv\,dv_*\,d\sigma$. For $\psi\ge0$ we have $\int\mathcal B(g_1,g_2)\psi\,dv=\iint g_1(v)g_2(v_*)\Ex_\sigma\psi(v')\,dv\,dv_*$. Fix $v$, let $\theta$ be the angle between $\sigma$ and $v-v_*$. Then $|v'-v|=|v-v_*|\sin\frac\theta2$, and for fixed $\theta$ the mean over the azimuth is a Markov operator on functions on $\Sph$ that commutes with rotations. So the norm of $\Ex_\sigma\psi(v')$ in $L^2(dv_*)$ is at most $\frac12\int_0^\pi\sin\theta\,(\sin\frac\theta2)^{-3/2}d\theta\,\|\psi\|_2=C\|\psi\|_2$. This gives the first bound in $L^2$, and the second one by $\sigma\mapsto-\sigma$. For the last bound let $s=\sin\frac\theta2$ and $t=\cos\frac\theta2$. By the Cauchy--Schwarz inequality
++\[
++\mathcal B(g_1,g_2)(v)^2\le\iint g_1(v')^2\Bigl(\frac st\Bigr)^{3/2}d\sigma\,dv_*\cdot\iint g_2(v_*')^2\Bigl(\frac ts\Bigr)^{3/2}d\sigma\,dv_* .
++\]
++For fixed $\sigma$ the map $v_*\mapsto v'$ has the Jacobian $\frac18(1-\cos\theta)=\frac{s^2}4$, and $s$ is the cosine of the angle between $v'-v$ and $\sigma$. So the first integral is at most $\|g_1\|_2^2\int_0^14s^{-2}s^{3/2}(1-s^2)^{-3/4}ds=C\|g_1\|_2^2$. The second one is treated in the same way with $v_*\mapsto v_*'$, whose Jacobian is $\frac{t^2}4$.
++\end{proof}
++
++\begin{proposition}\label{p:pointwise}
++For all $i\ge0$ and $b<b_0$ there is $C$ with $|\partial_x^if(x,v)|\le Ce^{-b|v|^2}$ for all $x\in\R$ and almost every $v$.
++\end{proposition}
++\begin{proof}
++We may assume $b>0$. Let $f_i=\partial_x^if$ and $f_i^*(v)=\sup_x|f_i(x,v)|$, where we use the representatives that are continuous in $x$. By Proposition~\ref{p:expo} $\int_\R\|f_{i+1}(x)\|_{(b)}\,dx<\infty$ for all $i\ge0$. As $f(x,\cdot)\to M_+$ and $f_i(x,\cdot)\to0$ for $i\ge1$ as $x\to+\infty$, we have $f_0^*\le M_++\int_\R|f_1|\,dx$ and $f_i^*\le\int_\R|f_{i+1}|\,dx$ for $i\ge1$. So $\|f_i^*\|_{(b)}<\infty$ for all $i\ge0$ and $b<b_0$.
++
++\emph{$i=0$.} From $f=\cT Q^+(f,f)$ and $\nu\ge c\langle v\rangle$ we get $f_0^*\le C\langle v\rangle^{-1}Q^+(f_0^*,f_0^*)$. Let $F=e^{b|v|^2}f_0^*\in L^1(\R^3)$. Since $e^{b|v|^2}=e^{b|v'|^2}e^{b|v_*'|^2}e^{-b|v_*|^2}$ and $|v-v_*|e^{-b|v_*|^2}\le C\langle v\rangle$, $F\le C_1\mathcal B(F,F)$. Let $F=G+H$ with $G=F\one_{\{F\le\Lambda\}}$. By Lemma~\ref{l:young} the operator $\mathcal Mu=C_1\mathcal B(H,u)$ has norm at most $C\|H\|_1$ on $L^1$ and on $L^2$, which is at most $\frac12$ for large $\Lambda$. We have $F\le G_0+\mathcal MF$ with $G_0=C_1\mathcal B(G,F)\in L^1\cap L^2$. By iteration $F\le\sum_{j<n}\mathcal M^jG_0+\mathcal M^nF$ and $\|\mathcal M^nF\|_1\le2^{-n}\|F\|_1$. So $F\le\sum_j\mathcal M^jG_0\in L^2$, and then $F\le C_1\mathcal B(F,F)\in L^\infty$.
++
++\emph{$i\ge1$, by induction.} By the equation for $f_i$ in the proof of Proposition~\ref{p:smx}, $\Phi_i=e^{b|v|^2}f_i^*$ satisfies
++\[
++\Phi_i\le C\Bigl[\mathcal B(\Phi_0,\Phi_i)+\mathcal B(\Phi_i,\Phi_0)+\Phi_0+\sum_{l=1}^{i-1}\bigl(\mathcal B(\Phi_l,\Phi_{i-l})+\Phi_{i-l}\bigr)\Bigr].
++\]
++We know that $\Phi_i\in L^1$ and $\Phi_0,\dots,\Phi_{i-1}\in L^1\cap L^\infty$. So the right side is in $L^2$ by Lemma~\ref{l:young}; hence $\Phi_i\in L^2$, and then the right side is in $L^\infty$.
++\end{proof}
++
++\subsection{Smoothness in \texorpdfstring{$v$}{v}}\label{ss:smv}
++
++\begin{lemma}\label{l:gainreg}
++For every integer $k\ge0$, $\ \|\langle v\rangle^k\nabla_vQ^+(g_1,g_2)\|_{L^2}\le C_k\|\langle v\rangle^{k+3}g_1\|_{L^2}\|\langle v\rangle^{k+3}g_2\|_{L^2}$.
++\end{lemma}
++\begin{proof}
++This is the known smoothing property of the gain term \cite{Li,Wen,BD}. For hard spheres there is a short proof. Let $\hat u(\zeta)=\int e^{-\mathrm i\zeta\cdot v}u\,dv$ and $j_0(t)=\frac{\sin t}t$. Since $\Ex_\sigma e^{-\mathrm it\sigma\cdot\ax'}=j_0(t)$ for unit vectors $\ax'$,
++\[
++\widehat{Q^+(g_1,g_2)}(\zeta)=\iint g_1(v)g_2(v_*)\,g\,e^{-\mathrm i\zeta\cdot V}j_0\bigl(\tfrac{|\zeta|g}2\bigr)dv\,dv_*=\int\Phi(\zeta^+,\zeta^-)\,d\sigma,\qquad\zeta^\pm=\frac{\zeta\pm|\zeta|\sigma}2 ,
++\]
++where $\Phi(\alpha,\beta)=\iint g_1(v)g_2(v_*)\,g\,e^{-\mathrm i\alpha\cdot v-\mathrm i\beta\cdot v_*}dv\,dv_*$, because also $j_0(\frac{|\zeta|g}2)=\Ex_\sigma e^{-\mathrm i\frac{|\zeta|}2\sigma\cdot(v-v_*)}$. For fixed $\zeta$ the point $\alpha=\zeta^+$ is uniformly distributed on the sphere with diameter $[0,\zeta]$, whose area is $\pi|\zeta|^2$, and $\beta=\zeta-\alpha\perp\alpha$. The surface measure of this sphere is $|\zeta|\,\delta(\alpha\cdot(\alpha-\zeta))\,d\alpha$. Therefore
++\[
++\int|\zeta|^2\,|\widehat{Q^+(g_1,g_2)}|^2d\zeta\le\frac1\pi\iint|\Phi(\alpha,\beta)|^2\,|\alpha+\beta|\,\delta(\alpha\cdot\beta)\,d\alpha\,d\beta=\frac1\pi\int\int_{\beta\perp\alpha}|\Phi(\alpha,\beta)|^2\,\frac{|\alpha+\beta|}{|\alpha|}\,d\beta\,d\alpha .
++\]
++In the part $|\alpha|\ge|\beta|$ the quotient is at most $\sqrt2$. By the trace theorem for planes and Plancherel's formula this part is at most $C\int\|\Phi(\alpha,\cdot)\|_{H^1(\R^3)}^2d\alpha\le C\iint(1+|v_*|^2)\,g^2g_1(v)^2g_2(v_*)^2\,dv\,dv_*$. The part $|\alpha|<|\beta|$ is symmetric. This proves the lemma for $k=0$. For $k\ge1$ let $p$ be a monomial of degree at most $k$; the Fourier transform of $p\,Q^+(g_1,g_2)$ is obtained by differentiation with respect to $\zeta$. For $|\zeta|\ge1$ the derivatives of $e^{-\mathrm i\zeta\cdot V}j_0(\frac{|\zeta|g}2)$ are sums of terms $a(\zeta)P(V)\,g^le^{-\mathrm i\zeta\cdot V}j_0^{(l)}(\frac{|\zeta|g}2)$ with bounded functions $a$ and polynomials $P$ of degree at most $k-l$, and $g^lj_0^{(l)}(\frac{|\zeta|g}2)=\Ex_\sigma\bigl[(-\mathrm i\sigma\cdot(v-v_*))^le^{-\mathrm i\frac{|\zeta|}2\sigma\cdot(v-v_*)}\bigr]$. So this part is estimated as before, with weights of degree at most $k$. For $|\zeta|\le1$ the Fourier transform is at most $\|p\,Q^+(g_1,g_2)\|_{L^1}\le C\|\langle v\rangle^{k+1}g_1\|_{L^1}\|\langle v\rangle^{k+1}g_2\|_{L^1}$. Finally $p\nabla Q^+=\nabla(pQ^+)-(\nabla p)Q^+$, and the last term is estimated by Lemma~\ref{l:young}.
++\end{proof}
++
++\begin{proposition}\label{p:smv}
++For all $i\ge0$ and $\beta\in\mathbb N_0^3$ the distribution $\partial_x^i\partial_v^\beta f$ is a function, and there are $\delta>0$ and $G\ge0$, depending on $i$ and $\beta$, with $\int\langle v\rangle^kG^2\,dv<\infty$ for all $k$, such that $|\partial_v^\beta f(x,v)|\le G(v)$, and $|\partial_x^i\partial_v^\beta f(x,v)|\le e^{-\delta|x|}G(v)$ if $i\ge1$.
++\end{proposition}
++\begin{proof}
++Let $\mathsf P(s)$ be this statement for all $i\ge0$ and $|\beta|\le s$.
++
++\emph{$\mathsf P(0)$.} For $i=0$ use Proposition~\ref{p:pointwise}. Let $i\ge1$ and $x\ge0$. Then
++\[
++|\partial_x^if(x,v)|\le e^{-\delta x}\int_0^\infty e^{\delta x'}\,|\partial_x^{i+1}f(x',v)|\,dx' .
++\]
++By Propositions~\ref{p:pointwise} and~\ref{p:expo} the norm of $\partial_x^{i+1}f(x',\cdot)$ in $L^2(\langle v\rangle^kdv)$ decays exponentially for every $k$. So for small $\delta$ the last integral is in $L^2(\langle v\rangle^kdv)$ by Minkowski's inequality. For $x\le0$ integrate from $-\infty$.
++
++\emph{$\mathsf P(s)$ implies $\mathsf P(s+1)$.} Let $|\beta|\le s+1$. (1) For $|\beta|\ge1$ the function $\partial_x^i\partial_v^\beta Q^+(f,f)$ is, by translation invariance, a sum of terms
++\[
++\partial_{v_l}Q^+\bigl(\partial_x^{i_1}\partial_v^{\beta_1}f,\ \partial_x^{i_2}\partial_v^{\beta_2}f\bigr),\qquad|\beta_1|+|\beta_2|\le s,\quad i_1+i_2=i .
++\]
++By Lemma~\ref{l:gainreg} and $\mathsf P(s)$ its norm in $L^2(\langle v\rangle^kdv)$ is bounded, and it decays exponentially in $x$ if $i\ge1$. Integrating $\partial_x^{i+1}\partial_v^\beta Q^+(f,f)$ in $x$ as in the proof of $\mathsf P(0)$ we get for $q=Q^+(f,f)$ and $|\beta|\le s+1$ bounds of the form stated in the proposition. (2) $\partial_{v_l}\nu(x,v)=\int\frac{(v-v_*)_l}{|v-v_*|}f(x,v_*)\,dv_*$, and all further derivatives can be put on $f$. So for $|\beta|\le s+1$ $|\partial_v^\beta\nu|\le C\langle v\rangle$, and $|\partial_x^i\partial_v^\beta\nu|\le Ce^{-\delta|x|}\langle v\rangle$ if $i\ge1$. (3) We differentiate $f=\cT q$ in the form \eqref{eq:sm2} under the integral sign. A derivative with respect to $\xi$ also falls on the first argument of $q$ and $\nu$; it gives a factor $-\tau$ or $-\tau'$ and a derivative with respect to $x$. So $\partial_x^i\partial_v^\beta f$ is a finite sum of integrals over $\tau$ of $\partial_x^{i_0}\partial_v^{\beta_0}q(x-\xi\tau,v)$ times factors $\int_0^\tau\tau'^{l}\,\partial_x^{i_1}\partial_v^{\beta_1}\nu(x-\xi\tau',v)\,d\tau'$, powers of $\tau$ and the exponential, with $|\beta_0|,|\beta_1|\le s+1$; if $i\ge1$, at least one factor contains a derivative with respect to $x$. The exponential is at most $e^{-c\langle v\rangle\tau}$, and $e^{-\delta|x-\xi\tau|}\le e^{-\delta|x|}e^{\delta|\xi|\tau}$. So for small $\delta$ we get $\mathsf P(s+1)$. (The formulas hold in the sense of distributions, by approximation of $q$ and $\nu$ by smooth functions.)
++\end{proof}
++
++\subsection{Proof of Theorem~\ref{thm:smooth}}\label{ss:psmooth}
++By Proposition~\ref{p:smv} and Sobolev's inequality in $v$, $f$ is after a change on a null set in $C^\infty(\R\times\R^3)$, and all its derivatives are bounded. Let $h=f-M_\pm$ for $\pm x\ge0$, and let $b<b_1<b_2<b_0$. By Proposition~\ref{p:pointwise} $|h|\le Ce^{-b_2|v|^2}$. Since $\|h(x,\cdot)\|_\infty\le C\|h(x,\cdot)\|_{L^1}^{1/4}\|h(x,\cdot)\|_{C^1}^{3/4}$, Proposition~\ref{p:expo} gives $|h|\le Ce^{-\delta_2|x|}$ with some $\delta_2>0$. So $|h|\le Ce^{-\delta_1|x|-b_1|v|^2}$ with $\delta_1=(1-\frac{b_1}{b_2})\delta_2$. For a derivative $\partial^\alpha$ of order $|\alpha|$ use the interpolation inequality $|\partial^\alpha h(x,v)|\le C(\sup|h|)^{1-|\alpha|/n}(\|h\|_{C^n})^{|\alpha|/n}$, where the supremum and the $C^n$ norm are taken over the intersection of the unit ball around $(x,v)$ with $\{\pm x\ge0\}$ and $n>|\alpha|$ is large. This gives the bound of the theorem with $\delta=\frac12\delta_1$ for all $\alpha$. \qed
++
+ \section{Other kernels: proof of Theorem~\ref{thm:kernels}}\label{s:kernels}
+ 
+ \subsection{Setting}\label{ss:ksetting}
+@@ -1027,7 +1275,7 @@
+ The constants $C_s$ in Theorem~\ref{thm:main}(b) and the constants $c_0$ and $C$ in Theorem~\ref{thm:structure}(b) do not depend on the Mach number. The bounds of the density and the compactness do: if $\rho_-$ and $u_-$ are fixed and $T_-\to0$, then the number $\Delta$ in \eqref{eq:c0} tends to $0$ and the total entropy production $H_\infty$ in \eqref{eq:Hinf} tends to $\infty$. In this limit $M_-$ becomes a Dirac measure. Grad's question about the profile at infinite Mach number, see \cite{CFG}, is not covered.
+ 
+ \subsection{Upstream tails and \texorpdfstring{$L^2$}{L2} with a Maxwellian weight}\label{ss:upstream}
+-The results of Pogan and Zumbrun \cite[Corollary~1.4]{PZ1} and of Nazarov and Zumbrun \cite[Theorem~1.3]{NZ} on exponential decay and smoothness are formulated in a Hilbert space in which the linearized collision operator at the end state is self-adjoint. For the end state $M_\pm$ this is $L^2(M_\pm^{-1}dv)$, up to a power of $1+|v|$. The next statement shows that for strong shocks the profile is not in this space near $x=-\infty$. The reason is that $M_-$ is much colder than $M_+$, and particles with $\xi<0$ come from the hot side. The same threshold appears in the discussion of the convergence of Grad's moment expansion for shock profiles \cite{Ho,We,CT}. By \eqref{eq:RH}
++The results of Pogan and Zumbrun \cite[Corollary~1.4]{PZ1} and of Nazarov and Zumbrun \cite[Theorem~1.3]{NZ} on exponential decay and smoothness are formulated in a Hilbert space in which the linearized collision operator at the end state is self-adjoint. For the end state $M_\pm$ this is $L^2(M_\pm^{-1}dv)$, up to a power of $1+|v|$. The next statement shows that for strong shocks the profile is not in this space near $x=-\infty$, although by Theorem~\ref{thm:smooth} it is smooth and converges to $M_-$ exponentially. The reason is that $M_-$ is much colder than $M_+$, and particles with $\xi<0$ come from the hot side. The same threshold appears in the discussion of the convergence of Grad's moment expansion for shock profiles \cite{Ho,We,CT}. By \eqref{eq:RH}
+ \[
+ \frac{T_+}{T_-}=\frac{(5\mathcal M^2-1)(\mathcal M^2+3)}{16\mathcal M^2},\qquad\text{so}\qquad T_+>2T_-\iff\mathcal M^2>\frac{9+4\sqrt6}5,\ \text{ i.e. }\mathcal M>1.938\dots
+ \]
+@@ -1073,6 +1321,9 @@
+ \bibitem{AN2}
+ L.~Arkeryd and A.~Nouri, \emph{$L^1$ solutions to the stationary Boltzmann equation in a slab}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{9} (2000), no.~3, 375--413.
+ 
++\bibitem{BD}
++F.~Bouchut and L.~Desvillettes, \emph{A proof of the smoothing properties of the positive part of Boltzmann's kernel}, Rev. Mat. Iberoamericana \textbf{14} (1998), no.~1, 47--61.
++
+ \bibitem{BB}
+ N.~Bernhoff and A.~Bobylev, \emph{Weak shock waves for the general discrete velocity model of the Boltzmann equation}, Commun. Math. Sci. \textbf{5} (2007), no.~4, 815--832.
+ 
+@@ -1103,6 +1354,9 @@
+ \bibitem{CFG}
+ C.~Cercignani, A.~Frezzotti and P.~Grosfils, \emph{The structure of an infinitely strong shock wave}, Phys. Fluids \textbf{11} (1999), no.~9, 2757--2764.
+ 
++\bibitem{CIP}
++C.~Cercignani, R.~Illner and M.~Pulvirenti, \emph{The Mathematical Theory of Dilute Gases}, Applied Mathematical Sciences \textbf{106}, Springer, New York, 1994.
++
+ \bibitem{Co}
+ C.~Conley, \emph{Isolated Invariant Sets and the Morse Index}, CBMS Regional Conference Series in Mathematics \textbf{38}, Amer. Math. Soc., Providence, RI, 1978.
+ 
+@@ -1121,12 +1375,21 @@
+ \bibitem{Gr}
+ H.~Grad, \emph{The profile of a steady plane shock wave}, Comm. Pure Appl. Math. \textbf{5} (1952), no.~3, 257--300.
+ 
++\bibitem{Gr2}
++H.~Grad, \emph{Asymptotic theory of the Boltzmann equation. II}, Rarefied Gas Dynamics (Proc. 3rd Internat. Sympos., Paris, 1962), Vol.~I, Academic Press, New York, 1963, 26--59.
++
++\bibitem{GMM}
++M.~P. Gualdani, S.~Mischler and C.~Mouhot, \emph{Factorization of non-symmetric operators and exponential $H$-theorem}, M\'em. Soc. Math. Fr. (N.S.) \textbf{153} (2017), 137~pp.
++
+ \bibitem{Ho}
+ L.~H. Holway, \emph{Existence of kinetic theory solutions to the shock structure problem}, Phys. Fluids \textbf{7} (1964), no.~6, 911--913.
+ 
+ \bibitem{Kr}
+ M.~Krook, \emph{Continuum equations in the dynamics of rarefied gases}, J. Fluid Mech. \textbf{6} (1959), no.~4, 523--541.
+ 
++\bibitem{Li}
++P.-L. Lions, \emph{Compactness in Boltzmann's equation via Fourier integral operators and applications. I}, J. Math. Kyoto Univ. \textbf{34} (1994), no.~2, 391--427.
++
+ \bibitem{LY1}
+ T.-P. Liu and S.-H. Yu, \emph{Boltzmann equation: micro-macro decompositions and positivity of shock profiles}, Comm. Math. Phys. \textbf{246} (2004), no.~1, 133--179.
+ 
+@@ -1163,6 +1426,9 @@
+ \bibitem{We}
+ W.~Weiss, \emph{Comments on ``Existence of kinetic theory solutions to the shock structure problem''}, Phys. Fluids \textbf{8} (1996), no.~6, 1689--1690.
+ 
++\bibitem{Wen}
++B.~Wennberg, \emph{Regularity in the Boltzmann equation and the Radon transform}, Comm. Partial Differential Equations \textbf{19} (1994), no.~11--12, 2057--2074.
++
+ \bibitem{Wy}
+ D.~Wynter, \emph{Shock profiles for the non-cutoff Boltzmann equation with hard potentials}, preprint, 2024, arXiv:2411.00971.
+ 

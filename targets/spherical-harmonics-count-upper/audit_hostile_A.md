@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `spherical-harmonics-count-upper` (N089)
 
-Audited files: `constructor_A.md` (22 December 2026, 05:56 PT, md5 3d27bee5db7983b3058d04d1ff126034) and the supplement `constructor_A2.md` (06:09 PT, md5 2b04ed213471a15aec3cc5b109db25a0), all times Pacific. The supplement has its own section (Section 6) and its own verdict. Of the blind files only `blind_statements_A.md` was opened. Own code: `code_audit_A/`.
+Final version, 22 December 2026 (Pacific time). Audited files: `constructor_A.md` (05:56 PT, md5 3d27bee5db7983b3058d04d1ff126034) and the supplement `constructor_A2.md` (06:09 PT, md5 2b04ed213471a15aec3cc5b109db25a0). The supplement has its own section (Section 6) and its own verdict. Of the blind files only `blind_statements_A.md` was opened. Own code: `code_audit_A/`.
 
 Notation as in the constructor's file: $Z=Z(f)$, $N(f)$ components of $Z(f)$, $D(f)$ nodal domains, $j_1=j_{0,1}=2.40482\ldots$, $\theta_n$ the first zero of $P_n(\cos\theta)$, (FK) Faber–Krahn on the sphere, (I) the isoperimetric inequality on the sphere, (S) sign change near every zero.
 
@@ -10,7 +10,7 @@ Notation as in the constructor's file: $Z=Z(f)$, $N(f)$ components of $Z(f)$, $D
 
 | Claim | Verdict | Novelty |
 |---|---|---|
-| Theorem 1: $N(f)\le n/\sin\theta_n$; odd $n$: $N(f)\le1+(n-1)/\sin\theta_n$; $\kappa_N\le1/j_1=0.4158\ldots$ | **VALID** (every $n\ge1$, also for singular $f$) | new as far as we can tell |
+| Theorem 1: $N(f)\le n/\sin\theta_n$; odd $n$: $N(f)\le1+(n-1)/\sin\theta_n$; $\kappa_N\le1/j_1=0.4158\ldots$ | **VALID** (every $n\ge1$, also for singular $f$); credits F1–F4 | new as far as we can tell |
 | Corollary 2(a): $\kappa_N<\frac12\le\kappa_D$ | **VALID** | new as far as we can tell ($\kappa_D\ge\frac12$ is known) |
 | Corollary 2(b): maximisers of $D$ are singular, quantitative form | **VALID WITH FIXES** (credit: the formula is Leydold's Lemma 8) | new as far as we can tell for $n\ge7$; for $2\le n\le6$ it follows from Harnack's bound |
 | Corollary 2(c): $\max N=1,2,3,6$ for $n=1,2,3,4$ | **VALID WITH FIXES** (credit: Harnack for $n\le3$) | only the upper bound 6 for $n=4$ |
@@ -37,12 +37,12 @@ The parity of $N$ for non-singular $f$ is in A. Eremenko, D. Jakobson, N. Nadira
 
 **F3 (previous results, Harnack).** The zero set of $f$ is a double cover of a real projective curve of degree $n$. Harnack's theorem gives
 $$N\le n^2-3n+4\ (n\text{ even}),\qquad N\le n^2-3n+3\ (n\text{ odd}).$$
-(Leydold 1996, proof of Proposition 1, for irreducible curves. A generic $f\in\mathcal H_n$ defines a smooth complex curve, because $\mathcal H_n\otimes\mathbb C$ has no common zero in $\mathbb C^3\setminus\{0\}$; so by Lemma 2.1 the bound holds for all $f$.) This is better than the bounds $n^2-2n+2$, $(n-1)^2+3$ quoted on the sheet. Consequences to be stated:
+(Leydold 1996, proof of Proposition 1, for irreducible curves. The space $\mathcal H_n\otimes\mathbb C$ has no common zero in $\mathbb C^3\setminus\{0\}$: it contains $(a\cdot x)^n$ for all $a$ with $a\cdot a=0$. So by Bertini's theorem a generic $f\in\mathcal H_n$ defines a smooth, hence irreducible, complex curve, and by the proof of Lemma 2.1 the bound holds for all $f$.) This is better than the bounds $n^2-2n+2$, $(n-1)^2+3$ quoted on the sheet. Consequences to be stated:
 - (c): for $n\le3$ the values $1,2,3$ follow from Harnack's bound. For $n=4$ Harnack's bound is 8, Theorem 1 and parity give 6; that 6 is attained is Leydold's thesis (1993; $k^2+k$ components in degree $2k$).
 - (b): for $2\le n\le6$ it follows from Harnack's bound ($D=N+1\le3,4,9,14,23$ against $M_n=4,8,12,18,24$). For $n=7$ Harnack's bound allows $32=M_7$. So the new range is $n\ge7$.
-- Theorem 1 is better than Harnack's bound for every $n\ge4$ (checked for $n\le3000$; for $n\ge6$ from $1/\sin\theta_n\le0.4858(n+0.53)$).
+- Theorem 1 is better than Harnack's bound for every $n\ge4$ ($7.87<8$ for $n=4$, $10.46<13$ for $n=5$; for $n\ge6$ from $1/\sin\theta_n\le0.4858(n+0.53)$).
 
-**F4 (credit, Lemma 1.2).** For plane domains the step "(FK) and the isoperimetric inequality give perimeter $\ge2\pi j_1/\sqrt\lambda$ for every nodal domain" is in J. Brüning, D. Gromes, *Über die Länge der Knotenlinien schwingender Membranen*, Math. Z. 124 (1972), 79–82, and in P. Bérard, B. Helffer, *Remarks on the boundary set of spectral equipartitions*, Phil. Trans. R. Soc. A 372 (2014), 20120492, arXiv:1203.3566, formula (3.3). It is used there for lower bounds of the length, not for counting components.
+**F4 (credit, Lemma 1.2).** For plane domains the step "(FK) and the isoperimetric inequality give perimeter $\ge2\pi j_1/\sqrt\lambda$ for every nodal domain" is in J. Brüning, D. Gromes, *Über die Länge der Knotenlinien schwingender Membranen*, Math. Z. 124 (1972), 79–82, and in P. Bérard, B. Helffer, *Remarks on the boundary set of spectral equipartitions*, Phil. Trans. R. Soc. A 372 (2014), 20120492, arXiv:1203.3566, formula (3.3). It is used there for lower bounds of the length, not for counting components. The principle "a nodal domain costs length $\ge c/\sqrt\lambda$ by (FK) and the isoperimetric inequality, and the total length is at most $C\sqrt\lambda$" is also used, without constants, in D. Jakobson, D. Mangoubi, *Tubular neighborhoods of nodal sets and Diophantine approximation*, Amer. J. Math. 131 (2009), 1109–1135, arXiv:0707.4045, Section 10.3 (a proof communicated by M. Sodin), and in Nazarov–Sodin (2009), Claims 2.3 and 2.4. So the new points of Theorem 1 are the two sharp constants and the fact that an arc belongs to one component but to two nodal domains.
 
 **F5 (credit, Lemma 2.1).** This is Proposition 1 of `paper/spherical-harmonic-components` (folklore). Cite it.
 
@@ -57,7 +57,7 @@ $$N\le n^2-3n+4\ (n\text{ even}),\qquad N\le n^2-3n+3\ (n\text{ odd}).$$
 
 ## 3. What was checked, attack by attack
 
-**Length of $Z(f)$, also for singular $f$.** $\mathcal H^1(Z)\le2\pi n$ is V. M. Gichev, *Some remarks on spherical harmonics*, arXiv:0705.2547, Theorem 3, formulas (19) and (22), with Lemma 5 for the $2n$ zeros on a great circle. The proof given is complete: $Z$ is a compact real-analytic set of dimension 1, hence rectifiable of finite length; Crofton's formula holds for rectifiable sets and counts points without multiplicity; the at most $n$ great circles contained in $Z$ have measure 0. Sharp for $\sin^n\theta\cos n\varphi$ and for the zonal pattern in the limit of neither; equality is not needed.
+**Length of $Z(f)$, also for singular $f$.** $\mathcal H^1(Z)\le2\pi n$ is V. M. Gichev, *Some remarks on spherical harmonics*, arXiv:0705.2547, Theorem 3, formulas (19) and (22), with Lemma 5 for the $2n$ zeros on a great circle. The proof given is complete: $Z$ is a compact real-analytic set of dimension 1, hence rectifiable of finite length; Crofton's formula holds for rectifiable sets and counts points without multiplicity; the at most $n$ great circles contained in $Z$ have measure 0. Equality holds for $\sin^n\theta\cos n\varphi$ ($n$ great circles).
 
 **Lower bound for one component.** The components need not be simple closed curves, and the proof does not use that they are. $S^2\setminus K$ is disconnected (Mayer–Vietoris, correct for every component $K$ of $Z$, since $f$ has both signs near $K$ and $V\cap Z=K$). Let $U$ be a component of $S^2\setminus K$ with $|U|\le2\pi$: it exists since there are at least two. $\partial U\subset K$; $U$ contains a whole nodal domain, so $|U|\ge|B(\theta_n)|$. $U$ has finite perimeter and $P(U)\le\mathcal H^1(\partial U)\le\mathcal H^1(K)$. $a(4\pi-a)$ increases on $[0,2\pi]$ and $|U|\le2\pi$, so both sides of $K$ are taken into account correctly. $4\pi^2\sin^2\theta_n$ is the right value. Equality holds for the smallest circle of a zonal harmonic, so Lemma 1.2 is sharp for every $n$. The lengths of different components add up, because the components are disjoint and finite in number.
 
@@ -91,7 +91,7 @@ $$N\le n^2-3n+4\ (n\text{ even}),\qquad N\le n^2-3n+3\ (n\text{ odd}).$$
 
 ## 5. Literature and novelty
 
-Read for this purpose: Gichev (2009); Leydold (1996); Eremenko–Jakobson–Nadirashvili (2007), which quotes $n^2+O(n)$ and, for large $n$, Pleijel's $0.69n^2$ for the components; Nazarov–Sodin (2009, 2010), which quote $n^2$ and $0.69n^2$ for $N$; Bourgain and Steinerberger on Pleijel's theorem (domains only); Bérard–Helffer (2014, 2016); Buckley–Wigman (2016); Jung (2020); Jung–Zelditch; Badger–Jeznach (2026); Zelditch's survey arXiv:1205.2812, which derives an upper bound for the components from Pleijel's bound. The titles of all papers that cite Eremenko–Jakobson–Nadirashvili, Gichev, Leydold, Nazarov–Sodin or Jung were searched (about 330 entries), and arXiv and the web for components, ovals, length, Faber–Krahn and the constant $1/j_{0,1}$. V. N. Karpushkin's papers were seen only through reviews and quotations; his bounds have leading constant 1.
+Read in the relevant sections: Gichev (2009); Leydold (1996); Eremenko–Jakobson–Nadirashvili (2007), which quotes $n^2+O(n)$ and, for large $n$, Pleijel's $0.69n^2$ for the components; Nazarov–Sodin (2009, 2010), which quote $(n+1)^2$, $n^2$ and $0.69n^2$ for $N$; Jakobson–Mangoubi (2009); Bérard–Helffer (2014, 2016); Jung (2020); Zelditch's survey arXiv:1205.2812 (from Pleijel's bound: for large $n$ nodal sets are not M-curves). Searched for components, ovals, length and isoperimetric arguments: Bourgain and Steinerberger on Pleijel's theorem (domains only), Buckley–Wigman (2016), Jung–Zelditch, Bobkov (2018), Badger–Jeznach (2026). The titles of all papers which cite Eremenko–Jakobson–Nadirashvili, Gichev, Leydold, Nazarov–Sodin (2009) or Jung were checked (about 330 entries), and the arXiv titles on nodal sets and nodal domains from April to December 2026; also web searches with the statement in words and with the constant $1/j_{0,1}$. Nothing with a better bound for the components on the sphere was found. V. N. Karpushkin's papers were seen only through reviews and quotations; his bounds have leading constant 1.
 
 **Novelty verdict.** Theorem 1 with the constant $1/j_{0,1}$, Corollary 2(a), Corollary 2(b) for $n\ge7$, $\max N=6$ for $n=4$, Theorem 3, Theorem 4 and Theorem 5: **new as far as we can tell**. All ingredients of Theorem 1 are classical and the proof is half a page, so the sheet must not say more than this.
 
@@ -134,9 +134,19 @@ $|g|$. Harmonics with $\kappa(g)\le\log2$ (among them the zonal and the typical 
 $(0.387+o(1))n^2$ nodal components.
 ```
 
-Proof in brief: "Components are counted by length. A great circle meets $Z(g)$ in at most $2n$ points, so $Z(g)$ has length at most $2\pi n$ (Gichev). One side of a component has area at most $2\pi$ and contains a nodal domain; by the Faber–Krahn and the isoperimetric inequality the component has length at least $2\pi\sin\theta_n$, and $n\sin\theta_n\to j_{0,1}$. For the strict inequality: a component of almost minimal length is almost a circle of radius $j_{0,1}/n$, and inside it $g\approx cJ_0(n\,\cdot)$. On most great circles this persists outside, by a growth lemma for trigonometric polynomials; two such components at bounded distance would give $J_0(\sqrt{d^2+t^2})$ a real period."
+Proof in brief: "Components are counted by length. A great circle meets $Z(g)$ in at most $2n$ points, so $Z(g)$ has length at most $2\pi n$ (Gichev). Some component of the complement of a nodal component has area at most $2\pi$ and contains a nodal domain; by the Faber–Krahn and the isoperimetric inequality the component has length at least $2\pi\sin\theta_n$, and $n\sin\theta_n\to j_{0,1}$. For the strict inequality: a component of almost minimal length is almost a circle of radius $j_{0,1}/n$, and inside it $g\approx cJ_0(n\,\cdot)$. On most great circles this persists outside, by a growth lemma for trigonometric polynomials; two such components at bounded distance would give $J_0(\sqrt{d^2+t^2})$ a real period."
 
-Credit line: "Length: Gichev 2009. Counting components instead of domains by zeros on lines: Jung 2020 (square and some tori). Euler's formula for spherical harmonics and Harnack's bound: Leydold 1996. Faber–Krahn on the sphere: Sperner 1973. All ingredients of (4) are classical; the statements (4)–(7) are new as far as we can tell."
+Credit line: "Length: Gichev 2009. Lower bound for the perimeter of a nodal domain: Brüning–Gromes 1972; the comparison of this bound with the total length, without constants: Jakobson–Mangoubi 2009 (argument of Sodin). Counting components instead of domains, by zeros on lines: Jung 2020 (square and some tori). Euler's formula for spherical harmonics and Harnack's bound: Leydold 1996. Faber–Krahn on the sphere: Sperner 1973. All ingredients of (4) are classical; the statements (4)–(7) are new as far as we can tell."
+
+For "Previous results":
+
+```latex
+\item \emph{Harnack's bound.} $Z(g)$ is a double cover of a real projective curve of degree $n$. Harnack's theorem (see
+\cite{Ley96}, Section~2) gives $N(g)\le n^2-3n+4$ for even $n$ and $N(g)\le n^2-3n+3$ for odd $n$.
+\item \emph{Components on the square and on tori.} Jung \cite{Jun20} counts nodal components by their intersections with a mesh of
+lines. An eigenfunction of the unit square with number $j$ and without singular points has at most
+$(\frac2\pi+O(j^{-1/2}))\,j$ nodal domains; a similar bound holds on $\R^2/\Z^2$ if the frequencies avoid a sector.
+```
 
 Changes elsewhere on the sheet: head line and "Still open" ("any upper bound for $\kappa_N$ better than the Pleijel-type bound" is now done; open: the value of $\kappa_N\in[0.25108,\,0.41583)$, an explicit upper bound below $1/j_{0,1}$, the value of $\kappa_D$); "Previous results": add Harnack's bound and Jung; "Best known now": $\kappa_N\in[0.25108,\,1/j_{0,1})$.
 

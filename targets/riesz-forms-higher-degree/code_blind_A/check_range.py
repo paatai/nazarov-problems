@@ -1,0 +1,41 @@
+# Curated by Paata Ivanisvili
+# Evidence only, for the exact range of d-s in R2 (Section 3.7 of the report).
+# (1) V_{2j}(A,B) = sqrt(j) |alpha' ^ beta' ^ (abar - bbar)|, where (abar, alpha') is an orthonormal change of the coordinates of A = (a_1,...,a_j).
+# (2) Lemma 3.2: for psi(b) = det(Z^T b)^2, Z = (e_1+i e_2, e_3+i e_4, ...), and a standard Gaussian n x m matrix b,
+#     E[psi(b) |U ^ b|^{-e}] = c_0 m! prod_{i<m} (e-i)/(n-m-i) psi(U),  c_0 = E |U ^ b|^{-e}.
+# (3) For n = 4, m = 2 the quotient of the eigenvalues for (2,2) and 0 is e(e-1)/((4-e)(3-e)); compared with the computation on S^2 x S^2.
+import numpy as np
+from math import factorial, prod
+from scipy.integrate import quad
+rng = np.random.default_rng(3)
+gram = lambda M: abs(np.linalg.det(M.T @ M)) ** .5
+print('(1) largest relative error of the formula for V_{2j}')
+err = 0
+for d, j in [(3, 2), (5, 2), (5, 3), (7, 3), (8, 4)]:
+    for _ in range(20):
+        A = rng.normal(size=(j, d)); B = rng.normal(size=(j, d))
+        O = np.linalg.qr(np.column_stack([np.ones(j), rng.normal(size=(j, j - 1))]))[0].T; O[0] = 1 / j ** .5
+        a, b = O @ A, O @ B; X = np.vstack([A, B])
+        v = gram((X[1:] - X[0]).T); w = j ** .5 * gram(np.vstack([a[1:], b[1:], a[:1] - b[:1]]).T)
+        err = max(err, abs(v - w) / v)
+print('   %.1e' % err)
+print('(2) E[psi(b)|U^b|^{-e}] / (c_0 m! psi(U)): Monte Carlo (standard error), formula')
+def mc(m, n, e, N=400000, reps=40):
+    Z = np.zeros((n, m), complex)
+    for h in range(m): Z[2 * h, h] = 1; Z[2 * h + 1, h] = 1j
+    U = np.linalg.qr(np.eye(n)[:, [2 * h for h in range(m)]] + 0.25 * rng.normal(size=(n, m)))[0]
+    Q = np.eye(n) - U @ U.T; pU = np.linalg.det(Z.T @ U) ** 2; r = []; c0 = []
+    for _ in range(reps):
+        b = rng.normal(size=(N, n, m)); Pb = np.einsum('ij,ajk->aik', Q, b)
+        w = np.linalg.det(np.einsum('aji,ajk->aik', Pb, Pb)) ** (-e / 2)
+        r.append((np.linalg.det(np.einsum('ji,ajk->aik', Z, b)) ** 2 * w).mean()); c0.append(w.mean())
+    r = np.array(r) / np.mean(c0) / factorial(m) / pU
+    return r.mean(), r.real.std() / reps ** .5
+for m, n, e in [(1, 3, 0.7), (1, 3, -0.5), (2, 4, 0.5), (2, 5, 0.5), (2, 5, 1.5), (3, 7, 1.5), (3, 7, 0.5)]:
+    v, s = mc(m, n, e)
+    print('   m=%d n=%d e=%4.1f   %8.5f %+8.5fi (%.5f)   %8.5f' % (m, n, e, v.real, v.imag, s, prod((e - i) / (n - m - i) for i in range(m))))
+print('(3) quotient of eigenvalues, S^2 x S^2 by quadrature, and e(e-1)/((4-e)(3-e))')
+for e in (0.2, 0.5, 0.8):
+    g = lambda y: (1 + y) ** (1 - e) + (1 - y) ** (1 - e)
+    q = quad(lambda y: (3 * y * y - 1) / 2 * g(y), -1, 1)[0] / quad(g, -1, 1)[0]
+    print('   e=%.1f  %.8f  %.8f' % (e, q, e * (e - 1) / ((4 - e) * (3 - e))))

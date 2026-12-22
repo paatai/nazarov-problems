@@ -1,5 +1,5 @@
 # Independent check of Proposition 4.2 (existence of the sets R_k with property (P)).  Exact integer arithmetic.
-# Written without reading the program of the paper.  Usage: my_return_set.py {Q0|Q1|Q1big} {paper|dyadic}
+# Written without reading the program of the paper.  Usage: my_return_set.py {Q0|Q1} {paper|dyadic}; the sets are also saved to /tmp for orbit_test.py
 import sys, time
 from fractions import Fraction as Fr
 from bisect import bisect_left, bisect_right

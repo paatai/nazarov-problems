@@ -1770,27 +1770,39 @@ problems:
   year: 2014
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every finite complex measure ν, the points of zero linear density at which the principal-value Cauchy transform of ν exists and equals a given holomorphic function form a ν-null set, with no curvature or maximal-function hypothesis; so every complex solution is carried by a set of σ-finite length (no solution has dimension greater than one, which answers a question of Melnikov, Poltoratski and Volberg). Every finite positive measure without atoms whose principal-value Cauchy transform vanishes almost everywhere is carried by countably many rectifiable curves and is absolutely continuous with respect to arc length; the same holds for complex measures of finite upper linear density almost everywhere. Positive solutions without atoms are exactly the rectifiable measures whose potential has opposite one-sided gradients almost everywhere. Also: all complex solutions with a finite exceptional set. Main tools: a lower bound for the integral of log|C(ν)| dν for smooth positive ν, in the spirit of Carleson and Jones–Wolff, and a localized Radó theorem: if f is continuous and its ∂̄-derivative is a measure, then this measure does not charge the zero set of f. New as far as we can tell, except for the part of the measure that is absolutely continuous with respect to area. Open: complex solutions without atoms whose upper linear density is infinite, and an intrinsic description of the rectifiable solutions'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every solution, positive or complex, is rectifiable up to atoms. If the principal-value Cauchy transform of a finite complex measure ν vanishes |ν|-almost everywhere, then ν = Σ m_j δ_{z_j} + Σ g_i H¹|_{Γ_i} with countably many point masses and rectifiable curves Γ_i. This follows from a structure theorem for all complex measures at the points where the maximal Cauchy transform is finite: there |ν| is a sum of point masses, of a measure absolutely continuous with respect to arc length on countably many rectifiable curves, and of a part of zero linear density. For positive measures this is Tolsa''s theorem (2007), for complex measures on a line a theorem of Jones and Poltoratski (2004); new is the case of complex measures with infinite density. A second theorem says that no complex solution charges its points of zero linear density. A Borel set carries a non-zero complex solution without atoms if and only if it is not purely unrectifiable; there are explicit solutions with Cauchy transform 2 sinh(½∫_E dw/(z−w)), which are positive for every bounded set E of positive length on a line. For compact E without interior points these positive measures are not critical with respect to any compact polar set, so a question of Martínez-Finkelshtein and Rakhmanov has a negative answer (announced first, with other measures, in an unrefereed preprint of Koide). A measure without atoms is a solution if and only if it has the form g H¹ on a rectifiable set and the square of its Cauchy transform does not jump across this set. Also: all complex solutions with a finite exceptional set. New as far as we can tell. Open: a description of all weights g on a given rectifiable set, and of the sets that carry positive solutions.'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: M. Melnikov, A. Poltoratski, A. Volberg, Publ. Mat. 52 (2008); non-trivial examples and a uniqueness theorem
     url: https://doi.org/10.5565/PUBLMAT_52208_03
+  - label: X. Tolsa, Geom. Funct. Anal. 17 (2007); structure of positive measures with finite maximal Cauchy transform
+    url: https://doi.org/10.1007/s00039-007-0598-7
+    locator: Theorems 1.1, 1.3
+  - label: P. W. Jones, A. G. Poltoratski, Ann. Acad. Sci. Fenn. Math. 29 (2004); complex measures on a line
+    url: https://www.acadsci.fi/mathematica/Vol29/jones.html
+    locator: Theorem 1.1
   - label: W. Van Assche (ed.), list of open problems of a workshop of 2008; the positive solutions with critical measures as conjectured description (Martínez-Finkelshtein, Rakhmanov)
     url: https://wis.kuleuven.be/analyse/members/walter/jatopen-problems.pdf
     locator: Problem 5.1
   - label: A. Koide, preprint of December 2026 (unrefereed); announces a counterexample to that conjecture
     url: https://doi.org/10.6084/m9.figshare.35233315
-  target: cauchy-pv-zero-density
+  papers:
+  - cauchy-pv-zero-density
+  target: pv-cauchy-measures-2
   progress: partial
   result: partial
-  short_title: Principal-value Cauchy transform - complex measures vanish at zero linear density, and positive solutions are rectifiable
+  short_title: 'Principal-value Cauchy transform vanishing on the measure: every solution, positive or complex, is atoms plus a rectifiable part; the sets that carry solutions are known, the weights are open'
   keywords:
   - Cauchy transform
   - principal value
+  - maximal Cauchy transform
+  - complex measures
   - rectifiability
+  - purely unrectifiable sets
   - zero linear density
+  - T1 theorem
   - Radó theorem
-  - subharmonic functions
+  - reflectionless measures
   - critical measures
   - S-property
   recorded: '2026-12-21 16:38 PT'

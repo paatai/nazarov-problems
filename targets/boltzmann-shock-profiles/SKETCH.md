@@ -45,3 +45,13 @@ Started 02:44 PT, file created 03:25 PT, last change 05:10 PT, December 22, 2026
 * K6 (hard spheres) "frozen" states of the truncated equation, all speeds near the cut-off n: excluded by the energy flux (A2, Lemma 4.1).
 * K7 (hard spheres) loss of energy flux or concentration at v_1 = 0 in the limit: excluded (A2, Lemmas 5.1, 6.1, 6.2, Prop. 6.3).
 * K8 (hard spheres) the limit could be constant or homoclinic: excluded by counting pieces (A2, 8.2-8.3).
+
+## 4. Later reports (added 06:30 PT, 22 December 2026)
+
+* A3 (`constructor_A3.md`): kernels |v-v_*|^gamma b(cos theta), 0 <= gamma <= 1, b bounded, b >= 0, b not zero. Kill test: for gamma < 1 the
+  absorption does not control the flux of fast particles; settled shell by shell (Lemmas 4.2, 5.1, Proposition 5.2).
+* A4 (`constructor_A4.md`): bounded density, continuity in L^1((1+|v|^2)dv), convergence in this norm, locally finite entropy.
+* A5 (`constructor_A5.md`): smoothness in (x,v) and exponential convergence with Gaussian weight. Kill test: the linearized equation in L^1
+  could have bounded solutions on the whole line that are not in L^2(1/M); excluded by a splitting of the operator (Proposition 4.1).
+* Paper: `paper/boltzmann-shock-profiles` (draft 1); `paper_draft2_A5.diff` adds A5 to it.
+* Open: uniqueness, stability, monotonicity, explicit rates; smoothness for gamma < 1; gamma < 0; no cut-off; infinite Mach number.

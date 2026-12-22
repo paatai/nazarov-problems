@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `sparse-information-loss-2/constructor_A.md` (N028)
 
-Audited file: md5 12e5317187600cdd4a09f6a8d7edd6a6 (05:18 PT); statements: md5 5de09e9833d86dedd9d0656c278e6651. Tuesday 22 December 2026; final version, 06:35 PT. Of the `blind_*` files of the target only the statements were opened.
+Audited file: md5 12e5317187600cdd4a09f6a8d7edd6a6 (05:18 PT); statements: md5 5de09e9833d86dedd9d0656c278e6651. Tuesday 22 December 2026; final version, 06:27 PT. Of the `blind_*` files of the target only the statements were opened.
 Own programs: `code_audit_A/`. Notation as in the audited file: N = N_p(w), σ = w^{1−p′}, (E), (ND), (J), θ_p, λ_p.
 
 ## 0. Verdicts

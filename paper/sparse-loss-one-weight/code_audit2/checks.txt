@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+Output of: python3 checks.py
 ok   duality of lambda_p: (p'-1)/(p'+2) = 1/(3p-2)
 ok   proof of Thm 1(c): exponent of N cancels
 ok   Lemma 6.1(b): 1/2+(2-p)/(2(p-1)) = 1/(2(p-1))

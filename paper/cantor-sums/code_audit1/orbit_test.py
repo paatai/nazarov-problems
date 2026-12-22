@@ -15,7 +15,7 @@ for f in sys.argv[1:]:
         a = a0+(a1-a0)*Fr(random.randrange(10**6+1), 10**6); b = b0+(b1-b0)*Fr(random.randrange(10**6+1), 10**6)
         k = random.randrange(K); l, r = random.choice(R[k]); mu0 = mu = (M[k]+Fr(random.randrange(10**6+1), 10**6)*(M[k+1]-M[k]))/U; c0 = c = (l+Fr(random.randrange(10**6+1), 10**6)*(r-l))/U
         al, be = (1-a)/2, (1-b)/2; n = m = 0; s = Fr(0)
-        for step in range(60):
+        for step in range(27):                          # exact rationals grow quickly; 27 steps are enough
             opts = []
             for sg in (1, -1):
                 opts.append(('A', sg, mu/a, (c-sg*al)/a)); opts.append(('B', sg, b*mu, c-sg*be*mu))
@@ -26,7 +26,5 @@ for f in sys.argv[1:]:
             else: s += sg*mu0*be*b**m; m += 1
             mu, c = nmu, nc
             assert c0 == s+a**n*c and mu == mu0*b**m/a**n
-            if step > 25:                               # keep the numbers short: restart the exact comparison from a rounded state is not allowed, so stop here
-                break
         worst = max(worst, abs(float(c0-s))); 
-    print('%s: 300 orbits of 27 steps stay in R; largest |c - partial digit sum| = %.1e' % (f, worst))
+    print('%s: 300 random orbits of 27 steps stay in R; largest |c - partial digit sum| = %.1e' % (f.split('/')[-1], worst))

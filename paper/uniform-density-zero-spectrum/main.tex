@@ -40,7 +40,7 @@
 \keywords{uncertainty principle, support of finite measure, spectrum, uniform density, correction theorem, indicator function}
 
 \begin{abstract}
-Nazarov and Olevskii constructed a nonzero function on the real line that vanishes off a set of finite measure and whose spectrum $Q$ has density zero, in the sense that $|Q\cap(-R,R)|=o(R)$. They asked whether the spectrum can have uniform density zero, that is, whether $|Q\cap(x-R,x+R)|/R$ can tend to $0$ uniformly in $x$. We show that it can. More generally, every measurable function that vanishes off a set of finite measure can be changed on a set of arbitrarily small measure in such a way that the spectrum of the new function has uniform density zero. Let $\omega$ be any function with $\omega(R)\to\infty$ as $R\to\infty$. If the given function belongs to the Schwartz class, then the new function $F$ can be chosen such that $|\spec F\cap(x-R,x+R)|\le\omega(R)$ for all real $x$ and all $R\ge R_0$; for $\omega(R)=CR^\eps$ with $\eps>0$ it can also be chosen in the Schwartz class. If $F\ne0$ vanishes off a set of finite measure, then $\omega$ cannot be bounded, by a theorem of Benedicks. The main step is the construction of a function that is equal to $1$ off a set of small measure and has a very sparse spectrum. In this construction the error of each step is written as a sum of infinitely many pieces whose spectra lie in intervals of a fixed length, and every piece is corrected at a frequency of its own. The sizes of all pieces are fixed before the frequencies are chosen. Whether the indicator function of a set of finite positive measure can have a spectrum of uniform density zero remains open. We show that a construction of this kind cannot produce indicator functions, and we prove a rigidity property of their spectra.
+Nazarov and Olevskii constructed a nonzero function on the real line that vanishes off a set of finite measure and whose spectrum $Q$ has density zero, in the sense that $|Q\cap(-R,R)|=o(R)$. They asked whether the spectrum can have uniform density zero, that is, whether $|Q\cap(x-R,x+R)|/R$ can tend to $0$ uniformly in $x$. We show that it can. More generally, every measurable function that vanishes off a set of finite measure can be changed on a set of arbitrarily small measure in such a way that the spectrum of the new function $F$ has uniform density zero. If the given function belongs to the Schwartz class and $\omega$ is any function with $\omega(R)\to\infty$ as $R\to\infty$, then $F$ can be chosen such that $|\spec F\cap(x-R,x+R)|\le\omega(R)$ for all real $x$ and all $R\ge R_0$. By a theorem of Benedicks, $\omega$ cannot be bounded if $F\ne0$ vanishes off a set of finite measure. For $\omega(R)=CR^\eps$ with $\eps>0$ the function $F$ can be chosen in the Schwartz class. The main step is the construction of a function that is equal to $1$ off a set of small measure and has a very sparse spectrum. The error of each step is written as a sum of infinitely many pieces whose spectra lie in intervals of a fixed length, and every piece is corrected at a frequency of its own. The sizes of all pieces are fixed before the frequencies are chosen. Whether the indicator function of a set of finite positive measure can have a spectrum of uniform density zero remains open. We show that a construction of this kind cannot produce indicator functions, and we prove a rigidity property of their spectra.
 \end{abstract}
 
 \maketitle
@@ -85,6 +85,8 @@ If $f$ is real-valued, then $F$ can be chosen real-valued.
 
 Let $f\ne0$ have compact support and let $\delta<|\{f\ne0\}|$. Then the function $F$ in Theorem~\ref{thm:omega} is not zero and vanishes off a set of finite measure. By the theorem of Benedicks $|\spec F|=\infty$, so in this case $\omega$ cannot be bounded, and the order of growth in \eqref{eq:omega} is the best possible.
 
+Condition (iii) means that the low frequencies of $f$ are removed. In general this is possible only if $F$ is large on the exceptional set. If (iii) is dropped, then $F$ can be chosen uniformly close to $f$ in Theorem~\ref{thm:omega}, and also in Theorem~\ref{thm:main} if $f$ is continuous and has compact support (Proposition~\ref{prop:close}).
+
 The function $F$ in Theorem~\ref{thm:omega} decreases rapidly (Remark~\ref{rem:decay}), but it need not be smooth. If we ask for smoothness, we obtain a slightly larger spectrum.
 
 \begin{theorem}\label{thm:schwartz}
@@ -111,7 +113,7 @@ where $k_n$ grows fast. The spectrum of $F_n$ is contained in the union of $\spe
 Spectra contained in $\Lambda+[-W,W]$, where $\Lambda$ satisfies a separation condition, are studied in \cite{Iv}. The question of Nazarov and Olevskii was left open there. Theorem~\ref{thm:main} answers it, but it gives no information on the particular sets $\Lambda$ considered in \cite{Iv}. As far as we know, Theorems~\ref{thm:main}, \ref{thm:omega} and~\ref{thm:schwartz} are new.
 
 \subsection{Indicator functions}\label{ss:indicator}
-The function of Nazarov and Olevskii is an indicator function. By Theorem~\ref{thm:main} the indicator function of any set of finite measure can be changed on a set of small measure so that the spectrum has uniform density zero, but the new function is not an indicator function. The following problem remains open.
+The function of Nazarov and Olevskii is an indicator function. We come close to this: for every set $S$ of finite measure and every $\delta>0$ there is a function $F$ with values in $[-\delta,1+\delta]$ that is equal to $\one_S$ off a set of measure at most $\delta$ and satisfies $\Dstar(\spec F)=0$ (Proposition~\ref{prop:close}). But $F$ is continuous, so it is not an indicator function. The following problem remains open.
 
 \begin{problem}\label{prob:ind}
 Is there a set $S\subset\R$ with $0<|S|<\infty$ such that $\Dstar(\spec\one_S)=0$?
@@ -441,7 +443,7 @@ We choose $\lambda_1,\lambda_2,\dots$ one after the other in such a way that for
 |x-x'|&\ge2\pi+\rho_i&&\text{for }x,x'\in X_i,\ x\ne x'.
 \end{aligned}
 \end{equation}
-This holds if $\lambda_i\ge|\mu_i(\lambda_1,\dots,\lambda_{i-1})|+a+2\pi+\rho_i+\max\{|y|:y\in X_1\cup\dots\cup X_{i-1}\}$. By \eqref{eq:sep} the sets $X_i$ are pairwise disjoint, and different points of $X=\bigcup_iX_i$ have distances of at least $2\pi$. So the assumption in (c) is satisfied, and
+This holds if $\lambda_i\ge|\mu_i(\lambda_1,\dots,\lambda_{i-1})|+a+2\pi+\rho_i+\max\{|y|:y\in X_1\cup\dots\cup X_{i-1}\}$, where the maximum is $0$ for $i=1$. By \eqref{eq:sep} the sets $X_i$ are pairwise disjoint, and different points of $X=\bigcup_iX_i$ have distances of at least $2\pi$. So the assumption in (c) is satisfied, and
 \begin{equation}\label{eq:Q}
 \spec F\subset Q:=\bigcup_{x\in X}[x-\pi,x+\pi].
 \end{equation}
@@ -515,6 +517,35 @@ points of $Z$. The number $|Q\cap(x-R,x+R)|$ is at most $10$ times the number of
 \Dstar(Q)\le\frac{10}{\min(2^{n_0},\nu_0)}+\frac{10\,(2d_*+1)}{\nu_0}.
 \]
 We let first $\nu_0\to\infty$ and then $n_0\to\infty$, and obtain $\Dstar(Q)=0$. Since $\Dstar(Q\cup(-Q))\le2\Dstar(Q)$, the remark at the beginning of this section applies also for real-valued $f$. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\subsection{Small changes}\label{ss:close}
+\begin{proposition}\label{prop:close}
+Let $0<\delta\le1$.
+\begin{enumerate}
+\item[(a)] Let $f$ be a continuous function on $\R$ with compact support. There is a function $F\in C_0(\R)\cap L^1(\R)$ that satisfies \textup{(i)} and \textup{(ii)} of Theorem~\textup{\ref{thm:main}} and $|F(t)-f(t)|\le\delta$ for all $t\in\R$.
+\item[(b)] Let $f$ and $\omega$ be as in Theorem~\textup{\ref{thm:omega}}. There are a function $F\in C_0(\R)\cap L^1(\R)$ that satisfies \textup{(i)} and $|F(t)-f(t)|\le\delta$ for all $t\in\R$, and a number $R_0$, such that \eqref{eq:omega} holds.
+\item[(c)] Let $S\subset\R$ be a set of finite measure. There is a real-valued function $F\in C_0(\R)\cap L^1(\R)$ with values in $[-\delta,1+\delta]$ that is equal to $\one_S$ off a set of measure at most $\delta$ and satisfies $\Dstar(\spec F)=0$.
+\end{enumerate}
+In \textup{(a)} and \textup{(b)} the function $F$ can be chosen real-valued if $f$ is real-valued.
+\end{proposition}
+
+\begin{proof}
+(a) We repeat the proof of Theorem~\ref{thm:main} with $g=f$ and with two changes. In \eqref{eq:fn} we ask for $|f_n(t)|\le c\,\delta\,4^{-n}\delta_n^2(1+|t|)^{-6}$ with a small constant $c>0$, and we do not correct $f_1$, that is, we put
+\[
+F=f_1+\sum_{n\ge2}\sum_{l=0}^{D_n-1}f_{n,l}\,\Psi_{n,l}.
+\]
+Then $F=f$ off a set of measure at most $\delta/2$. For all $t\in\R$ we have $|f_{n,l}\Psi_{n,l}|\le C\,c\,\delta\,4^{-n}$ for $n\ge2$, and therefore
+\[
+|F(t)-f(t)|\le\sum_{n\ge2}\Bigl(|f_n(t)|+\sum_{l=0}^{D_n-1}|f_{n,l}(t)\Psi_{n,l}(t)|\Bigr)\le C\,c\,\delta\sum_{n\ge2}2^{-n}\le\delta
+\]
+if $c$ is sufficiently small. The spectrum of $F$ is contained in the union of the set $Q$ from the proof of Theorem~\ref{thm:main} and of the compact set $\spec f_1$. So its uniform density is zero.
+
+(b) Let $\varphi_\sigma$ be as in the proof of Theorem~\ref{thm:main}. The function $f*\varphi_\sigma$ is a Schwartz function with compact spectrum, and $N_{12}(f-f*\varphi_\sigma)\to0$ as $\sigma\to0$. We apply the construction in Section~\ref{ss:omega} to the function $f-f*\varphi_\sigma$, with $\frac12\omega$ in the place of $\omega$, and denote the result by $F_\sigma$. By \eqref{eq:coeff} the constants in \eqref{eq:Aomega} for the function $f-f*\varphi_\sigma$ are at most $C\,\delta^{-2}N_{12}(f-f*\varphi_\sigma)$. So Proposition~\ref{prop:tree}(b) shows that $|F_\sigma-(f-f*\varphi_\sigma)|\le\delta$ on $\R$ if $\sigma$ is sufficiently small. Then $F=f*\varphi_\sigma+F_\sigma$ has all the required properties, because $\spec(f*\varphi_\sigma)$ is a bounded set and $\omega(R)\to\infty$.
+
+(c) There is a continuous function $g$ with compact support and values in $[0,1]$ that is equal to $\one_S$ off a set of measure at most $\delta/2$. We apply (a) to $g$ with $\delta/2$ in the place of $\delta$.
+
+If $f$ is real-valued, we take $\Re F$ in the place of $F$, as at the beginning of this section.
+\end{proof}
 
 \section{Schwartz functions: proof of Theorem~\ref{thm:schwartz}}\label{s:schwartz}
 

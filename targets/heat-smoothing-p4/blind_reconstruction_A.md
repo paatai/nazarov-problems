@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): `heat-smoothing-p4`, problem N213, p > 2
 
-Statements file: `blind_statements_A.md`, md5 d2b31ac19eb6a55e4fb99e008f38b1e1. Started 22 December 2026, 05:47 PT; first full version (Sections 2–6) 05:53 PT.
+Statements file: `blind_statements_A.md`, md5 d2b31ac19eb6a55e4fb99e008f38b1e1. Started 22 December 2026, 05:47 PT; first full version (Sections 2–6) 05:53 PT; final version 06:27 PT.
 Level 1: the statements file is the only file of the target folder that was opened. `blind_hints_A.md` was **not** opened, for no statement. The proofs of all claims were on file before a source or the literature was opened.
 
 ## 1. Verdicts
@@ -188,14 +188,14 @@ sup{||S_tf||_p/||f||_p : 0 ≠ f in P_{[d,D]}(R^m)} ≤ sup{||S_{εt}f||_p/||f||
 
 *Proof.* (b) ⟹ (a): Proposition 9 and the density argument of Section 6. (a) ⟹ (b): let ε = min(c, 1); the supremum on the right is at least e^{−εdt} (f = h_d). (a) ⟺ (c): Proposition 8 for V = P_{[d,D]}(R^m), and density. ∎
 
-So the dimension-free question is the same as before; Theorem 1 does not reduce it to a hypothesis that could be true. What is unconditional is Proposition 9 (dimension one).
+So Theorem 1 does not reduce the dimension-free question to a hypothesis that could be true, and the weaker hypothesis (b) is equivalent to the question itself. What is unconditional is Proposition 9 (dimension one).
 On the cube Proposition 8 gives in the same way: for p > 2, (HS_p), (HS_p) with a constant factor in front, and "D||f||_p ≤ K||Nf||_p for all n ≥ D ≥ 1 and f in T_D" are equivalent, and by Theorem 2 they are equivalent to (N_p).
 
 ## 9. Further checks
 
 1. *Degenerate cases.* Theorem 2: D > n and k = 0 are treated; C ≥ 1 because c_0 ≤ 1. Theorem 1: t = 0 is trivial; d = D is exact (eigenspaces). Lemma 5 with k = 0 only needs d ≥ 1. All claims at p → 2 are consistent (R_2(f) = E fLf ≥ d||f||_2²).
 2. *Exact arithmetic* (`exact_checks.py`): Proposition 3; Proposition 4(a) for 200 random functions on Ω_1, …, Ω_5; Proposition 4(b) for p = 4, 6 and random polynomials in 1–3 variables; Lemmas 1 and 2 on 10^6 random pairs.
-3. *Search* (`test_1D.py`, exact quadrature, local optimization): for p = 4 and D ≤ 7, and p = 6 and D ≤ 5, the values in R² and R agree to 6 digits, except p = 4: (d,D) = (3,5), (3,6), (4,6), (4,7), (5,7); p = 6: (2,4), (2,5), (3,5). In these cases R² is strictly better, for small t, for t = 0.2 and for t = 1. In R³ (p = 4, D ≤ 4) no difference was seen.
+3. *Search* (`test_1D.py`, exact quadrature, local optimization): for p = 4 and D ≤ 7, and p = 6 and D ≤ 5, the values in R² and R agree to 6 digits, except p = 4: (d,D) = (3,5), (3,6), (4,6), (4,7), (5,7); p = 6: (2,4), (2,5), (3,5). In these cases the supremum in R² is strictly larger, for small t, for t = 0.2 and for t = 1. In R³ (p = 4, D ≤ 4) no difference was seen.
 4. For d = 1, D = ∞ and small t there should be no failure: Ehrhard's symmetrization keeps the law of u and does not increase E|∇u|², so the infimum of E|∇u|²/E u² under E M_{2/p}(u) = 0 is the same as on the line. This agrees with the search. It is not used above.
 5. *The range 1 < p < 2.* The statements say that (1D_p) must fail there, because the conclusion of Theorem 1 is false. This needs the implication of Theorem 1 for 1 < p < 2, which also holds. Lemmas 1, 3, 4, 6 and (2.1) are valid for p > 1. Lemma 7 follows for p < 2 by duality. In Lemma 5 one uses |M_{2/p}(a) − M_{2/p}(b)| ≤ (2/p)|a−b|(|a|+|b|)^{(2−p)/p} and Hölder's inequality: c^p(1 − w) ≤ (2/p)^p·2^{2−p}·w^{p/2}, so again w ≥ κ(p,c) > 0. So Propositions 8 and 9 hold for all 1 < p < ∞.
 
@@ -206,7 +206,7 @@ On the cube Proposition 8 gives in the same way: for p > 2, (HS_p), (HS_p) with 
 - The theorem of Stein is not used (Lemma 7).
 - For Theorem 11 only: DLMF 18.14.8 (e^{−x/2}|L_n^{(α)}(x)| ≤ L_n^{(α)}(0), x ≥ 0, α ≥ 0) and 18.14.9 ((2^nn!)^{−1/2}e^{−x²/2}|H_n(x)| ≤ 1), both read there; Laguerre's equation, the recurrence and the derivative formula.
 
-**Related work found.** M. Mendel and A. Naor (Publ. Math. IHES 119 (2014)) asked for the dimension-free inequality on the cube. The literature has it in two forms: with a constant factor in front (Eskenazis–Ivanisvili, *Polynomial inequalities on the Hamming cube*, arXiv:1902.02406, (16)) and without (S. Heilman, E. Mossel, K. Oleszkiewicz, *Strong contraction and influences in tail spaces*, arXiv:1406.7855, Conjecture 1.1, with a proof for D = 1). The equivalence of the two forms, and with ||Nf||_p ≥ cD||f||_p (Proposition 8), is not stated in the papers that I opened. The energy form of the inequality is standard (Theorem 1.6 there). A. Eskenazis and H. Zhang (arXiv:2311.09021) study the L^p distance of polynomials of low degree from tail spaces; (N_p) is about M_{2/p} of such polynomials, and I did not find it.
+**Related work found.** M. Mendel and A. Naor (*Nonlinear spectral calculus and super-expanders*, Publ. Math. IHES 119 (2014), 1–95; quoted through the papers below) asked for the dimension-free inequality on the cube. The literature has it in two forms: with a constant factor in front (Eskenazis–Ivanisvili, *Polynomial inequalities on the Hamming cube*, arXiv:1902.02406, (16)) and without (S. Heilman, E. Mossel, K. Oleszkiewicz, *Strong contraction and influences in tail spaces*, arXiv:1406.7855, Conjecture 1.1, with a proof for D = 1). The equivalence of the two forms, and with ||Nf||_p ≥ cD||f||_p (Proposition 8), is not stated in the papers that I opened. The energy form of the inequality is standard (Heilman–Mossel–Oleszkiewicz, Theorem 1.6, for D = 1). A. Eskenazis and H. Zhang (arXiv:2311.09021) study the L^p distance of polynomials of low degree from tail spaces; (N_p) is about M_{2/p} of such polynomials, and I did not find it.
 **Verdict on the literature.** I found none of Theorem 1, Theorem 2, Propositions 3, 4(a), 9 and Theorem 11. Proposition 4(b) and (1.1) are well known (Stroock–Varopoulos inequality). The search was short: arXiv queries between 06:23 and 06:26 PT (heat smoothing, tail spaces, hypercube, reverse Bernstein, Ornstein–Uhlenbeck, Laguerre L^p asymptotics) and four papers. I did not look for the note of 18 November 2026 that the statements mention.
 
 ## 11. Disclosures

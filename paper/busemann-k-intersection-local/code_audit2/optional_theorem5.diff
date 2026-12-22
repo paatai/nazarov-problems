@@ -1,0 +1,74 @@
+--- a/main.tex
++++ b/main.tex
+@@ -151,14 +151,14 @@
+ Let $k$ be real and let $n/k\ge3$ be an integer. If $n/k$ is even, then $V_k(K)\le V_k(B_K)$ holds for all star bodies $K$, and if $n/k$ is odd, it holds for all $K$ for which the Fourier transform in \eqref{eq:Vk} is nonnegative; this follows from \cite[Theorem~3.1]{Ivk}. For $0<k<1$ this Fourier transform is always positive, and in this case the result is due to Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorem~2.3]{APPS24}. The following theorem gives open intervals of real $k$.
+ 
+ \begin{lthm}{5}\label{thm:5}
+-Let $n\ge2$ and let $m\ge4$ be an even integer. There is $\eps>0$ such that for every real $k$ with $|k-\frac nm|\le\eps$ and every origin-symmetric star body $K\subset\R^n$
++Let $n\ge2$ and let $m\ge4$ be an even integer. There are $\eps,c>0$ such that for every real $k$ with $|k-\frac nm|\le\eps$ and every origin-symmetric star body $K\subset\R^n$
+ \[
+-V_k(K)\le V_k(B_K),
++V_k(K)\le e^{-c\,d(K)^2}\,V_k(B_K).
+ \]
+-with equality if and only if $K$ is a centred ellipsoid.
++So $V_k(K)=V_k(B_K)$ if and only if $K$ is a centred ellipsoid.
+ \end{lthm}
+ 
+-If $n$ is a power of $2$, the inequality is known for all $0<k<1$: for $n=2$ by Lieb's inequality on the circle \cite{Lie83}, and for the other powers by \cite[Remark~7.3]{Ivk}. In all other cases the numbers $k$ in Theorem~\ref{thm:5} with $n/k\notin\mathbb Z$ seem to be the first ones for which it is known for all star bodies. The proof has the same scheme as that of a theorem of Christ \cite[Theorem~2.6]{Chr17}, which says that for given $|A|$ the norm of $\widehat{\one_A}$ in $L^q(\R^n)$ is largest for ellipsoids, and only for them, if $q$ is close to an even integer $m\ge4$. It uses another theorem of Christ, on near equality in the Riesz--Sobolev inequality \cite[Theorem~1.1]{Chr15}, which has appeared only as a preprint. Since $\eps$ is not explicit, Theorem~\ref{thm:5} does not reach a pair of integers $(n,k)$ with $k\nmid n$.
++If $n$ is a power of $2$, the inequality is known for all $0<k<1$: for $n=2$ by Lieb's inequality on the circle \cite{Lie83}, and for the other powers by \cite[Remark~7.3]{Ivk}. In all other cases the numbers $k$ in Theorem~\ref{thm:5} with $n/k\notin\mathbb Z$ seem to be the first ones for which it is known for all star bodies. The proof has the same scheme as that of a theorem of Christ \cite[Theorem~2.6]{Chr17}, which says that for given $|A|$ the norm of $\widehat{\one_A}$ in $L^q(\R^n)$ is largest for ellipsoids, and only for them, if $q$ is close to an even integer $m\ge4$. Since $\eps$ is not explicit, Theorem~\ref{thm:5} does not reach a pair of integers $(n,k)$ with $k\nmid n$.
+ 
+ \begin{lthm}{6}\label{thm:6}
+ Let $n\ge2$ and let $k<n/2$ be a positive integer.
+@@ -431,31 +431,37 @@
+ \end{proof}
+ 
+ \begin{lemma}\label{lem:stab}
+-Let $m\ge4$ be an even integer and $k_0=n/m$. If star bodies $K_i$ satisfy $N_{k_0}(K_i)\to1$, then $d(K_i)\to0$.
++Let $m\ge4$ be an even integer and $k=n/m$. Then $N_k(K)\le1$ for all star bodies $K$. If star bodies $K_i$ satisfy $N_k(K_i)\to1$, then $d(K_i)\to0$.
+ \end{lemma}
+ 
+ \begin{proof}
+-We may assume $|K_i|=|B|$. For a star body $K$ let $F=\|\cdot\|_K^{-n+k_0}$ and $G=g(\|\cdot\|_K)$ with $g(s)=\min\{1,(2-s)_+\}$. By \cite[Lemma~2.3]{Ivk}, integration in polar coordinates, and approximation of $\rho_K$ by $C^\infty$ functions,
++Here $p=\frac n{n-k}$ and $q=m$. We may assume that all bodies have the volume $\omega_n$; so $\|f_K\|_p=1$. Let $F=\|\cdot\|_K^{-n+k}$, let $H=F*\dots*F$ with $m-2$ factors, $L=\{H>1\}$ and $|L|=\omega_n\ell^n$. As $jk<n$ for $j<m$, all convolutions converge, and $H$ is positive, continuous and homogeneous of degree $-2k$ on $\R^n\setminus\{0\}$. For $K=B$ we write $H(x)=(\ell_1/|x|)^{2k}$, so $L=\ell_1B$. Let $I(A_1,A_2,A_3)$ be as in Section~\ref{s:affine}.
++
++\emph{Step 1 (the inequality).} By \cite[Lemma~2.3]{Ivk}, approximation of $\rho_K$ by $C^\infty$ functions, integration in polar coordinates and the layer-cake formula,
+ \begin{equation}\label{eq:mform}
+-\int_{\sph}(T_{k_0}f_K)^m\,d\sigma=\int_{\sph}f_K\,(F*\dots*F)\,d\sigma=c\int_{\R^n}G\,(F*\dots*F)\,dx,
++\int_{\sph}(T_kf_K)^m\,d\sigma=\int_{\sph}f_K\,(F*H)\,d\sigma=c\int_KF*H\,dx=c'\int_0^\infty\!\!\int_0^\infty I(K,tK,rL)\,t^{-n+k-1}r^{-2k-1}\,dt\,dr,
+ \end{equation}
+-with $m-1$ factors $F$ and $c$ depending only on $n$ and $m$; the convolution converges because $jk_0<n$ for $j<m$. The layer-cake formula writes the right side as an integral, with a positive continuous weight, over $a\in(0,\infty)^{m-1}$ and $b\in(1,2)$ of
+-\[
+-Q_K(a,b)=\int\one_{a_1K}(x_1)\cdots\one_{a_{m-1}K}(x_{m-1})\one_{bK}(x_1+\dots+x_{m-1})\,dx_1\cdots dx_{m-1}.
+-\]
+-By the Brascamp--Lieb--Luttinger inequality \cite[Theorem~3.8]{LL01}, $Q_K\le Q_{B_K}$. Since $m$ is even, the left side of \eqref{eq:mform} is $\lambda_{k_0}^mN_{k_0}(K)^m\|f_K\|_p^m$. So $N_{k_0}(K)\le1$ for all $K$, and for $K_i$ the integral of $Q_B-Q_{K_i}$ tends to $0$. After passing to a subsequence, $Q_{K_i}(a,b)\to Q_B(a,b)$ for almost all $(a,b)$. Choose such $(a,b)$ with $a_1,a_2\in(1-\eta,1+\eta)$, $a_3,\dots,a_{m-1}\in(0,\eta)$ and $b\in(1,1+\eta)$, where $\eta$ is small. Let $\psi=\one_{a_1B}*\one_{a_2B}$, $H_i=\one_{bK_i}*\one_{a_3K_i}*\dots*\one_{a_{m-1}K_i}$ and $H$ the same function for $B$. Let $*$ also denote the symmetric decreasing rearrangement of functions. As all sets are symmetric,
+-\[
+-Q_{K_i}(a,b)=\int_0^\infty\bigl\langle\one_{a_1K_i}*\one_{a_2K_i},\one_{\{H_i>s\}}\bigr\rangle ds\le\int_0^\infty\bigl\langle\psi,\one_{\{H_i>s\}^*}\bigr\rangle ds=\int\psi H_i^*\,dx\le\int\psi H\,dx=Q_B(a,b).
+-\]
+-The second inequality holds because $\int_{rB}H_i^*=\sup_{|U|=|rB|}\int_UH_i\le\int_{rB}H$ for all $r$, by the Brascamp--Lieb--Luttinger inequality, and because $\psi$ is radially nonincreasing. So both gaps tend to $0$. The second gap is $\int_0^\infty D_i(r)\,(-d\psi(r))$ with $D_i(r)=\int_{rB}(H-H_i^*)\ge0$, and $-\psi'>0$ on $(|a_1-a_2|,a_1+a_2)$. The functions $D_i$ are Lipschitz, uniformly in $i$, so $D_i\to0$ uniformly on compact subsets of this interval, and since $H_i^*$ is radially nonincreasing and $H$ is continuous, $H_i^*\to H$ at every radius in it. For small $\eta$ the interval contains the radii of the balls $\{H>s\}$ for $0<s<\sup H$, and these radii depend continuously and strictly monotonically on $s$. Hence for these $s$ the radius of $\{H_i>s\}^*$ tends to the radius $\varrho(s)$ of $\{H>s\}$. By the first gap, after passing to a subsequence,
++where $c,c'>0$ depend only on $n$ and $m$; here we used $\{F>s\}=s^{-1/(n-k)}K$ and $\{H>s\}=s^{-1/(2k)}L$. By homogeneity $\int_LH\,dx=\frac n{n-2k}|L|$, and by the Brascamp--Lieb--Luttinger inequality \cite[Theorem~3.8]{LL01} this is at most $\int_{\ell B}(\ell_1/|x|)^{2k}dx=\frac n{n-2k}\omega_n\ell_1^{2k}\ell^{n-2k}$. So $\ell\le\ell_1$. By Riesz's inequality $I(K,tK,rL)\le I(B,tB,r\ell B)$, and the substitution $r\mapsto r/\ell$ shows that the right side of \eqref{eq:mform} is at most $(\ell/\ell_1)^{2k}$ times its value for $B$. As $m$ is even, the left side is $\lambda_k^mN_k(K)^m$. Hence $N_k(K)^m\le(\ell/\ell_1)^{2k}\le1$.
++
++Now let $N_k(K_i)\to1$, and let $L_i$, $\ell_i$ belong to $K_i$. Then $\ell_i\to\ell_1$, and the integral of the nonnegative function $D_i(t,r)=I(B,tB,r\ell_iB)-I(K_i,tK_i,rL_i)$ with the weight in \eqref{eq:mform} tends to $0$. Since $K_i$ and $L_i$ are star-shaped, $|tK_i\triangle t'K_i|=\omega_n|t^n-t'^n|$ and $|rL_i\triangle r'L_i|=\omega_n\ell_i^n|r^n-r'^n|$. So the functions $D_i$ are Lipschitz on compact subsets of $(0,\infty)^2$, uniformly in $i$, and $D_i\to0$ locally uniformly.
++
++\emph{Step 2 (tightness).} There are $R>0$ and $A_i\in\GL(n)$ with $|\det A_i|=1$ and $|A_iK_i\setminus RB|\to0$. To see this, let $t=\frac1{4n^2}$ and $N_i=\frac{1-t}{\ell_i}L_i$. If $z\in(1-t)B$ and $y\in tB$, then $z-y\in B$. So $I(B,tB,(1-t)B)=|tB|\,|(1-t)B|$, and by Step~1
+ \[
+-\bigl\langle\one_{a_1K_i}*\one_{a_2K_i},\one_{\{H_i>s\}}\bigr\rangle\Big/\bigl\langle\psi,\one_{\{H_i>s\}^*}\bigr\rangle\to1
++\eta_i:=|\{(y,z)\in tK_i\times N_i:\ z-y\notin K_i\}|=|tK_i|\,|N_i|-I(K_i,tK_i,N_i)\to0 .
+ \]
+-for almost every such $s$. The numbers $a_1$, $a_2$ and $\varrho(s)$ satisfy the strict triangle inequalities. So the theorem of Christ on near equality in the Riesz--Sobolev inequality \cite[Theorem~1.1]{Chr15} gives ellipsoids $E_i$ centred at $0$ and vectors $v_i$ with $|K_i\triangle(E_i+v_i)|\to0$. Since $K_i=-K_i$, also $|(E_i+v_i)\triangle(E_i-v_i)|\to0$, hence $|E_i\triangle(E_i+v_i)|\to0$ and $d(K_i)\to0$.
++We omit the index $i$. Let $Y=\{y\in tK:|N\setminus(K+y)|\le\sqrt\eta\}$. Then $|tK\setminus Y|\le\sqrt\eta$, and for $y\in Y$ we have $|N\triangle(K+y)|\le|K|-|N|+2\sqrt\eta\le nt\omega_n+2\sqrt\eta$. If $v$ is a sum of $n$ elements of $Y-Y$, then $|K\triangle(K+v)|\le2n(nt\omega_n+2\sqrt\eta)\le\omega_n$ for large $i$. So all these $v$ lie in the set $\{v:|K\cap(K+v)|\ge\frac12\omega_n\}$, whose measure is at most $2\omega_n$, because $\int|K\cap(K+v)|\,dv=\omega_n^2$.
++
++For $x\in tK$ let $\Lambda_x=\{\lambda\in(0,1]:\lambda x\in Y\}$. As $tK$ is star-shaped, $\int_{tK}(1-|\Lambda_x|)\,dx=\int_0^1|\{x\in tK:\lambda x\in tK\setminus Y\}|\,d\lambda\le\int_0^1\min\{\omega_n,\lambda^{-n}\sqrt\eta\}\,d\lambda\to0$. So the set $Y'=\{x\in tK:|\Lambda_x|\ge\frac78\}$ satisfies $|tK\setminus Y'|\to0$. Let $x\in Y'$ and $|s|\le\frac12$. The sets $\Lambda_x$ and $\Lambda_x+s$ lie in an interval of length at most $\frac32<\frac78+\frac78$, so they have a common point $\lambda$, and $sx=\lambda x-(\lambda-s)x\in Y-Y$. Hence for $x_1,\dots,x_n\in Y'$ the parallelepiped $\{\sum s_jx_j:|s_j|\le\frac12\}$ consists of vectors $v$ as above, and $|\det(x_1,\dots,x_n)|\le2\omega_n$. Choose $x_1,\dots,x_n\in Y'$ for which this determinant is at least half of its supremum over $Y'$, which is positive for large $i$. By Cramer's rule every $x\in Y'$ is $\sum c_jx_j$ with $|c_j|\le2$. Let $A$ be the linear map with $Ax_j=\beta e_j$, $\beta=|\det(x_1,\dots,x_n)|^{1/n}\le(2\omega_n)^{1/n}$. Then $|\det A|=1$ and $AY'\subset2\sqrt n\,\beta B$. With $R=2\sqrt n\,(2\omega_n)^{1/n}/t$ we get $|AK\setminus RB|=t^{-n}|A(tK)\setminus tRB|\le t^{-n}|tK\setminus Y'|\to0$.
++
++\emph{Step 3 (compactness).} Since $N_k$ and $d$ are invariant under $\GL(n)$, we may assume that $|K_i\setminus RB|\to0$. Let $g_i=\min\{f_{K_i},R^{n-k}\}$. As $(x-y)^p\le x^p-y^p$ for $x\ge y\ge0$, $\|f_{K_i}-g_i\|_p^p\le|K_i\setminus RB|/\omega_n\to0$. We pass to a subsequence for which $g_i$ converges weakly in $L^2(\sph)$ to a function $g\ge0$. The operator $T_k:L^2(\sph)\to L^q(\sph)$ is compact, because it maps $L^2(\sph)$ to the Sobolev space $H^{n/2-k}(\sph)$ and $\frac1q=\frac kn>\frac12-\frac{n/2-k}{n-1}$. With Lemma~\ref{lem:Lp} it follows that $T_kf_{K_i}\to T_kg$ in $L^q(\sph)$, so $\|\Lambda_kg\|_q=\lim N_k(K_i)=1$. By Step~1 and approximation $\|\Lambda_kg\|_q\le\|g\|_p$, and $\|g\|_p\le\liminf\|g_i\|_p=1$. So $\|g\|_p=1=\lim\|g_i\|_p$, and by the uniform convexity of $L^p(\sph)$, $g_i\to g$ and $f_{K_i}\to g$ in $L^p(\sph)$. Let $K_0=\{x\ne0:g_{[k]}(x)>1\}$. Then $K_0=-K_0$ and $|K_i\triangle K_0|=\omega_n\int|f_{K_i}^p-g^p|\,d\sigma\to0$.
++
++\emph{Step 4 (the limit).} By Step~1 with $t=1$ and $r=1/\ell_i$, $I(K_i,K_i,\ell_i^{-1}L_i)\to I(B,B,B)$, so $\int_{\ell_i^{-1}L_i}\one_{K_0}*\one_{K_0}\,dx\to I(B,B,B)$. Among all sets of measure $\omega_n$ there is one, $C$, for which $\int_C\one_{K_0}*\one_{K_0}\,dx$ is largest. Hence $I(K_0,K_0,C)=I(B,B,B)$, and by Burchard's theorem \cite{Bur96} and $K_0=-K_0$ the set $K_0$ is a centred ellipsoid up to a null set. So $d(K_i)\to0$ for the subsequence. As every subsequence of the original sequence has such a subsequence, the lemma follows.
+ \end{proof}
+ 
++Steps 2--4 can be replaced by a theorem of Christ on near equality in the Riesz--Sobolev inequality \cite[Theorem~1.1]{Chr15}.
++
+ \begin{proof}[Proof of Theorem~\ref{thm:5}]
+-Let $k_0=n/m$. If the theorem fails, there are $k_i\to k_0$ and star bodies $K_i$, not ellipsoids, with $N_{k_i}(K_i)\ge1$. By Lemma~\ref{lem:lip}, $N_{k_0}(K_i)\ge1-C|k_i-k_0|$, and by the proof of Lemma~\ref{lem:stab}, $N_{k_0}(K_i)\le1$. So $N_{k_0}(K_i)\to1$ and $d(K_i)\to0$. By Theorem~\ref{thm:loc}, whose constants can be chosen uniformly for $k$ near $k_0$, and the estimates in the proof of Theorem~\ref{thm:4}(a), $N_{k_i}(K_i)\le\exp(-c\,d(K_i)^2)$ for large $i$. Hence $d(K_i)=0$, and $K_i$ is an ellipsoid, a contradiction. (If $|K_i\triangle E_j|\to0$ for ellipsoids $E_j$, a limit ellipsoid $E$ agrees with $K_i$ up to a null set, and $\rho_{K_i}$ is continuous.)
++Let $k_0=n/m$. By Theorem~\ref{thm:loc}, whose constants can be chosen uniformly for $k$ near $k_0$, and the estimates in the proof of Theorem~\ref{thm:4}(a), there are $\eps_0,\delta,c>0$ such that $N_k(K)\le e^{-c\,d(K)^2}$ if $|k-k_0|\le\eps_0$ and $d(K)\le\delta$. By Lemma~\ref{lem:stab} there is $\zeta\in(0,1)$ with $N_{k_0}(K)\le1-\zeta$ for all $K$ with $d(K)>\delta$. If $|k-k_0|$ is small, then by Lemma~\ref{lem:lip} $N_k(K)\le1-\frac\zeta2\le e^{-\zeta d(K)^2/2}$ for these $K$, because $d(K)\le1$. This proves the inequality. If $V_k(K)=V_k(B_K)$, then $d(K)=0$, and $K$ is a centred ellipsoid: if $|K\triangle E_j|\to0$ for ellipsoids $E_j$, a limit ellipsoid $E$ agrees with $K$ up to a null set, and $\rho_K$ is continuous.
+ \end{proof}
+ 
+ \subsection{Proof of Theorem~\ref{thm:6}}
