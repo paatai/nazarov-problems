@@ -4989,7 +4989,7 @@ problems:
   - multi-scale sets
   - log-integrability
   recorded: '2026-12-22 04:02 PT'
-  recorded_commit: 'fd824792'
+  recorded_commit: '43ca016c'
 - id: N134
   slug: semi-one-sided-uniqueness-without-the-logarithmi
   title: Semi-one-sided uniqueness without the logarithmic factor
@@ -5172,7 +5172,7 @@ problems:
   - upper uniform density
   - Riesz sequences of exponentials
   recorded: '2026-12-22 04:10 PT'
-  recorded_commit: 'fc62c880'
+  recorded_commit: '43ca016c'
 - id: N139
   slug: is-u-large-for-bessel-systems-with-j
   title: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?
@@ -5616,7 +5616,7 @@ problems:
   - Verblunsky coefficients
   - Geronimus relations
   recorded: '2026-12-22 02:20 PT'
-  recorded_commit: '1ab4fa4b'
+  recorded_commit: '43ca016c'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
@@ -6166,7 +6166,7 @@ problems:
   - harmonic measure
   - doubling measures
   recorded: '2026-12-22 01:42 PT'
-  recorded_commit: '6929a0dc'
+  recorded_commit: '43ca016c'
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs
@@ -7820,7 +7820,7 @@ problems:
   - finite clusters
   - surface-order bound
   recorded: '2026-12-21 22:49 PT'
-  recorded_commit: '269294f9'
+  recorded_commit: '43ca016c'
 - id: N211
   slug: countable-value-sets-and-unbounded-weights
   title: Countable value sets and unbounded weights
@@ -8586,7 +8586,7 @@ problems:
   - Laurent polynomials on tori
   - unions of linearly independent sets
   recorded: '2026-12-06 23:07 PT'
-  recorded_commit: 'aaeca029'
+  recorded_commit: '43ca016c'
 - id: N234
   slug: tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h
   title: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
