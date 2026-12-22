@@ -26,10 +26,19 @@ def m_formula(n,tau):
     eta=mp.mpf(tau)/2; w=mp.mpc(mp.mpf(n-1)/2-2,eta); g=mp.gamma(w+.5)/mp.gamma(w); S=lambda T:sum(F(c)*mp.conj(w)**a*w**b for (a,b),c in T.items())
     return tau/mp.factorial(n)*abs(mp.gamma(w))**2*(mp.im(S(SA))+mp.im(S(SB)*g)/mp.sqrt(mp.pi))
 EB=np.array([[float(a),float(b),float(c)] for a,b,c in B]); CB=np.array([float(x) for x in B.values()])
-def m_quad(n,tau,N=64,h=1/16,T=26.):       # double precision; trapezoidal rule in t, integrand analytic and O(e^{-|t|})
-    t=np.arange(0,int(T/h)+1)*h; C=np.exp(2j*np.pi*(np.arange(N)+1/3)/N); R=2*np.cosh(t)[:,None]-C[None,:]; val=np.zeros(R.shape,complex); LR=np.log(R)
+def by_monomials(t,C):
+    R=2*np.cosh(t)[:,None]-C[None,:]; val=np.zeros(R.shape,complex); LR=np.log(R)
     for (a,b,c),x in zip(EB,CB): val+=x*np.exp((a-b)*t[:,None]+c*LR)
+    return val
+def by_ell(t,C):                               # d/dt of ell=sum_k (C^2-4)^k sum beta (e^{(1-2v)t}-e^{(1-2u)t}) f^{1-u-v}, f=1-C e^{-t}+e^{-2t}
+    x=np.exp(-t)[:,None]; f=1-C[None,:]*x+x*x; df=C[None,:]*x-2*x*x; T=t[:,None]; val=np.zeros(f.shape,complex)
+    for (k,u,v),be in beta.items():
+        u=float(u); v=float(v); c=1-u-v; e1,e2=np.exp((1-2*v)*T),np.exp((1-2*u)*T); val+=float(be)*(C[None,:]**2-4)**k*(((1-2*v)*e1-(1-2*u)*e2)*f**c+(e1-e2)*c*f**(c-1)*df)
+    return val
+def m_quad(n,tau,N=64,h=1/16,T=14.):           # double precision; trapezoidal rule in t, integrand analytic and O(e^{-|t|})
+    t=np.arange(0,int(T/h)+1)*h; C=np.exp(2j*np.pi*(np.arange(N)+1/3)/N); a=t<=2.; val=np.vstack([by_monomials(t[a],C),by_ell(t[~a],C)])
     bn=(val*C[None,:]**(-n)).mean(1).real; wt=np.full(len(t),2.*h); wt[0]=h; return float((wt*bn*np.cos(tau*t)).sum())
+t_=np.array([.3,1.,2.]); C_=np.exp(2j*np.pi*np.arange(5)/5+.1j); print('T1 the two expressions of B on the curve: relative difference %.1e'%(np.abs(by_monomials(t_,C_)-by_ell(t_,C_)).max()/np.abs(by_ell(t_,C_)).max()))
 print('T1 (n,tau): relative difference of quadrature and formula',[(n,tau,float('%.1e'%(m_quad(n,tau)/float(m_formula(n,tau))-1))) for n,tau in ((0,1.),(1,.5),(2,2.),(3,1.),(4,3.),(5,1.),(7,2.),(10,4.))],flush=True)
 r=[]; random.seed(2)
 for e in (1e-1,1e-2,1e-3,1e-4,1e-5):

@@ -1,0 +1,1 @@
+lambda= 0.400 period T=  6.0 cell=0.0500: J(1/|x|)/lambda = 4.722   min J/lambda = 0.618   min phi/max phi of the minimizer = 6.07e-05

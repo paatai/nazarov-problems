@@ -1,58 +1,56 @@
 Curated by Paata Ivanisvili
 
-# STATUS — *A function with support of finite measure and spectrum of uniform density zero*
+# Status — paper/uniform-density-zero-spectrum
 
-**Status: draft 1, before the paper audits.** DRAFT 1, waits for the checks and for two paper audits. (22 December 2026)
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Target: `targets/density-zero-spectrum-3` (problem N161). Paper: `main.tex` (md5 f62bc7b28ce7e754944c16a339c26422), `main.pdf` (18 pages, md5 3d9182e1ba69e16d223ec37feca721cd). It compiles without warnings and without overfull lines.
-- Sources: `blind_reconstruction_A.md` (md5 a9a6df81a8eb49b9e12fdcd86b668825), `AUDIT.md`, `audit_hostile_B.md` (credits B1), `constructor_A.md` (Remark 8.3 only), `constructor_A2_v2.md` with its errata (md5 5fa027772d16130ddcbd5c68307db2fa) and `audit_hostile_A2.md` (Section 7).
-- `blind_reconstruction_A2.md` was not opened.
+- **Title:** *A function with support of finite measure and spectrum of uniform density zero*. **Pages:** 19, 22 references. **Final version:** 22 December 2026, 09:00 PT.
+- **Problem:** N161 (target `density-zero-spectrum-3`). The question of Nazarov and Olevskii is answered as it is posed (F in L²(ℝ)). For indicator functions it stays open, and the paper says so in the abstract, in Section 1.4 and in Section 8.
+- **Paper audits** (both read draft 1, `main.tex` md5 f62bc7b28ce7e754944c16a339c26422): `AUDIT_paper_1.md` b9cb0ed3a7541feced6e0844aeb6a3b7 (ACCEPT WITH FIXES, 0 fatal, 0 major, 13 minor); `AUDIT_paper_2.md` e61bc11f56dfdce68164fc96dcefcfa6 (ACCEPT WITH FIXES, 0 fatal, 0 major, 6 minor).
+- **Checks of the target for the stronger statements** (Theorems 1, 2, 3, Proposition 5.1): `audit_hostile_A3.md` 7459119fbc780189c13afee248156799 (VALID, with the fixes F1–F4), `blind_reconstruction_A3.md` b3e7fad4c8e1812435dd8652a3e4fbca (VALID; Theorem 3(b) from the statement alone, the others with the file of the base theorem and a hint of one sentence). Record: third part of `AUDIT.md` of the target.
+- **Applied fixes:** nos. 1–13 of audit 1, M1–M6 of audit 2, F1, F2 and F4 of audit A3 (F3 concerns only a statement file of the target). Complete list: `REVISIONS.md`.
 
-## What is checked and what is new
+## Deviations from the audits
+1. Problem number in the companion paper: audit 1, Section 4, says that Problem 3 is right. The printed number is 2 (M2); checked in the PDF of the companion paper.
+2. Audit 1 no. 1 and M4 correct the same sentence. The final text is a shorter combination of both.
+3. Audit 1 no. 5: the words "but we do not need it" are omitted, because Section 6.1 uses that the function f in Theorem 3(a) is a Schwartz function.
+4. F1: one more sentence. In Kargaev's construction, too, the sizes and the numbers of points added to the spectrum are fixed before the frequencies. This was checked in his Section 6 (English translation, p. 137), and it is close to an idea on which our proof rests.
+5. Remark 8.4 is new. Both paper auditors proposed it independently of each other, each with a proof. The author of audit A3 read the final text of the remark and found it correct (record of the target, 09:02 PT). It can be removed without any other change.
+6. Not used: a further reference for Remark 8.2 that audit A3 calls optional (Olevskii–Ulanovskii, Israel J. Math. 246 (2021), Section 6).
 
-| In the paper | Status |
+`AUDIT_paper_2.md`, Section 7, speaks of "Problem 4"; this is Problem 3.
+
+## Statements and how they were checked
+
+| Item | Checked by |
 |---|---|
-| Theorem 2 for f ≠ 0 with compact support (this contains Theorem 1′ of the target) | **checked** twice in the form of Theorem 1′ (hostile audit B, blind reconstructions A and B) |
-| Theorem 2 for a general Schwartz function f (correction theorem) | same proof with more roots; also noted in `audit_hostile_B.md`, Section 8, item 2; **not yet formally checked** |
-| Theorem 1 (every measurable f with \|{f ≠ 0}\| < ∞) | **new, my check only**. Section 5.2; needs Corollary 4.4 |
-| Proposition 5.1 (small changes; almost indicator functions) | **new, my check only** |
-| Theorem 3(a) (Schwartz functions, power of log R) | **new, my check only**. Section 6.1 |
-| Theorem 3(b) (at least c·log R for smooth functions) | noted in `audit_hostile_B.md`, Section 8, item 4; proof in Section 6.2, from Nazarov's inequality; **one more reader needed** |
-| Theorem 4, Corollary 7.2, Proposition 7.1 (indicator functions) | **checked** twice (hostile audit A2, blind reconstruction A2). The fixes F1–F4 and F6 and the credits are in the text. F5 concerns a remark that is not in the paper. The last lines of the proof of Theorem 4 (every x ∈ Q instead of almost every x) and Remark 7.3(c) are in my words |
-| Remarks 7.3, 8.1, 8.2 | short proofs in the text, my check only |
-| Remark 8.3 (pulse trains) | description of `constructor_A.md` without proof; nothing depends on it |
+| Theorem 1 (every measurable f; statement A) | audit A3; blind reconstruction A3 (with a different proof); both paper audits |
+| Theorem 2 (Schwartz f, arbitrarily slow growth; statement B) | audit A3; blind reconstruction A3; both paper audits. For f ≠ 0 with compact support also `audit_hostile_B.md` and the blind reconstructions A and B |
+| Proposition 5.1 (small changes, almost indicator functions; statement C) | audit A3; blind reconstruction A3; both paper audits |
+| Theorem 3(a) (power of log R; statement D) | audit A3; blind reconstruction A3 (different bookkeeping, exponent 100); both paper audits |
+| Theorem 3(b) (lower bound; statement E) | audit A3; blind reconstruction A3; both paper audits. Direct consequence of Nazarov's inequality, and so credited |
+| Theorem 4, Corollary 7.2, Proposition 7.1 (indicator functions) | `audit_hostile_A2.md`; `blind_reconstruction_A2.md`; both paper audits |
+| Remarks 7.3, 8.1, 8.2 | both paper audits |
+| Remark 8.3 | a sketch without proof; nothing depends on it |
+| Remark 8.4(a) (f in C⁴ with compact support) | audit 2 (`code_audit2/optional_1.diff`). Second proof: Theorem MR in Section 4.2 of blind reconstruction A3 covers all f with Σ\|c_(j,m)(f)\|^(1/3) < ∞. Audit 1 has the case of 24 derivatives |
+| Remark 8.4(b), (c) (F̂ integrable; impossible for some continuous f) | proved independently by both paper auditors (`code_audit1/optional_which.diff`, `code_audit2/optional_1.diff`); third reading by the author of audit A3. (c) uses Olevskii 1985, Theorem 2.1; all three opened it |
 
-If a check of a new part fails, it can be removed without damage: Section 6.1 with Theorem 3(a); Section 5.2 and 5.3 with Theorem 1 and Proposition 5.1 (then Theorem 2 is the main theorem and answers the question alone).
+## Files
 
-## Differences from the checked proof (tree)
+| File | md5 |
+|---|---|
+| `main.tex` | 8b0baae7143930867a965993da13abd3 |
+| `main.pdf` | 888e8f94e70b3de1e4f77bd703da6211 (changes with every build) |
+| `REVISIONS.md` | 0e6008c5c5cafc7d7dec22c75d25ef9f |
 
-1. The tree has infinitely many roots instead of one. F = f − ΣB_p instead of ΣB_p. So F ≠ 0 is trivial, and the gap (−a,a) needs no dilation.
-2. The auxiliary functions have Fourier transforms of size exp(−c|t|^{1/2}) (Lemma 2.1), and the step (Lemma 3.1) has two free parameters η and T. The estimates of the coefficients use no derivatives any more. With T = C₁η^{−1/4} this is the checked step, with the exponent 5 in the place of 2 in the weighted sum (4.11).
-3. The construction is separated from the choice of the sizes (Propositions 4.1 and 4.3). The new choice in Section 6.1 gives polynomially many points in log R.
-4. Convergence in the sense of tempered distributions in Proposition 4.1, because the function Ψ (equal to 1 off a small set) grows like |t|⁴.
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. The PDF was read once completely, and all pages were looked at. The scripts in `code_audit1/` and `code_audit2/` are evidence only; the paper does not mention them.
 
-## Why the pulse trains are only a remark
-
-The tree gives more in every respect: arbitrarily slow growth, correction of a given function, smooth functions. The pulse trains give explicit frequencies and a spectrum in consecutive blocks, but only density zero, and their proof has about five pages. Remark 8.3 says what each method gives.
-
-## Points that a referee should check first
-
-1. Lemma 3.1: the bounds (3.5) for G_n and H_n, and that nothing depends on λ.
-2. Proposition 4.1: identity (4.10) and the passage to the limit in the sense of tempered distributions.
-3. Section 5.2, Step 1: (5.9) with a constant that does not depend on n and l; Step 2: the bound of Ψ is known before the functions f_n are chosen; Step 4: order of the limits ν₀ → ∞, n₀ → ∞.
-4. Lemma 6.1: the two inductions (exponents 43 and 177, growth S_{pq} ≥ c₃S_p⁶), and that S₀ depends only on f, δ, a.
-5. Section 6.2: the form of Nazarov's inequality (St. Petersburg Math. J. 5 (1994), 663–717), with an absolute constant.
-6. Theorem 4, Step 1: the case z ∉ Q.
-7. Section 1.3: the descriptions of [Al, Theorem 5.12], [KO, Theorem 1], [Ol, §1], [Ar], [Ki1], [IK], [Ki3], [KP].
-
-## Numerical sanity checks (not used in the paper, not in the repository)
-
-(2.2), (2.4) and the formula before (5.9) hold to 10^{−8} for a test function (22 December, 06:43 PT).
+Sources of draft 1: `blind_reconstruction_A.md` (md5 a9a6df81a8eb49b9e12fdcd86b668825), `AUDIT.md`, `audit_hostile_B.md` (credits), `constructor_A.md` (Remark 8.3), `constructor_A2_v2.md` with its errata (md5 5fa027772d16130ddcbd5c68307db2fa) and `audit_hostile_A2.md` (Section 7).
 
 ## Literature
+Opened by at least one auditor: 16 of the 21 references besides the companion paper. Not opened: Benedicks 1985, Amrein–Berthier 1977, Arutyunyan 1984, Kislyakov 1984, Kargaev 1982 (quoted after papers that were opened). Kargaev 1985 was read in the English translation by the auditor A3 and again at the merge.
 
-Opened today: Nazarov–Olevskii (arXiv:1701.09114), Jaming–Kolountzakis (arXiv:math/0207051; Lemma 2.1, Proposition 2.7, Problem 2), Kislyakov–Perstneva (arXiv:2006.02561), Kozma–Olevskii (arXiv:math/0510616), Aleksandrov 2008 (Theorem 5.12), Olevskii 1985 (Section 1). Quoted after `audit_hostile_A2.md`: Bourgain–Brezis–Mironescu, Theorem B.1. Only abstracts, reviews or descriptions in other papers: Kislyakov 1984 and 2018 (ℝⁿ), Ivanishvili–Kislyakov 2010 (review with the main theorem), Arutyunyan 1984 (quoted in Olevskii 1985 and Kozma–Olevskii). The other references are taken from `paper/density-zero-spectrum` (checked there). Bibliographic data of the new references: Crossref and Math-Net.Ru.
-
-## Dated note in `paper/density-zero-spectrum`
-
-The question that this paper leaves open is now answered. Proposed text and the places: `paper/density-zero-spectrum/REVISIONS.md`, section "Proposed dated note (22 December 2026)". Not applied: that paper is final, and the note should wait until this paper has passed its audits.
+## Changes elsewhere
+- **`paper/density-zero-spectrum`, version 2.2** (`main.tex` md5 20b905e00238bcbee22d275cbf3a9b2c, 22 pages): dated note that the question is answered, in the abstract and in Sections 1.1, 1.4 and 9. No theorem, proof or number changed.
+- **Sheet N161:** the two paper lines (this paper: 19 pages, final; the companion paper: version 2.2). `problem.tex` md5 42aca750da397922354f5bbf1c277e1f, 10 pages. The sheet does not contain Remark 8.4.
+- **`problems.yaml`:** field `papers`, see `/tmp/coord/yaml/N161_paper.yaml`.

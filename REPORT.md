@@ -9,9 +9,9 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 75 (citations in the README).
 - **Solved in this repository:** 98 (79 answered positively or constructively, 19 disproved).
-- **Partially solved in this repository:** 63 (the question itself remains open).
-- **Open, with no verified result of this project:** 1 (0 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 170 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Partially solved in this repository:** 64 (the question itself remains open).
+- **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
+- **Papers:** 171 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -21,9 +21,9 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 75 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 98 | answered by this project (79 solved, 19 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 63 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| PARTIALLY SOLVED IN THIS REPO | 64 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status PARTIALLY SOLVED | 1 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status PARTIALLY SOLVED | 0 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
@@ -172,6 +172,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N190 | partial | Sums C_a + λC_b of two Cantor sets: measure zero for a dense set of λ for infinitely many pairs of Pisot numbers 1/a, 1/b, not both integers; an explicit pair beyond Newhouse's thickness condition | partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If … | [Sums and convolutions of two central Cantor sets](paper/cantor-sums/main.pdf) |
 | N191 | partial | Positive packing measure of C_a + C_b for almost every pair and for generic b, also for very Liouville ratios | partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, … | — |
 | N196 | solved | A Cayley graph of an infinite group Γ has a factor-of-iid perfect matching if and only if Γ is not ℤ ⋉ (finite group of odd order) | solved: for an infinite finitely generated group Γ and every finite symmetric generating set S, the Cayley graph Cay(Γ,S) has an FIID perfect matching (a perfect matching that is an equivariant function of i.i.d. labels) if and only if Γ is not of the form ℤ … | [Factor of i.i.d.\ perfect matchings in Cayley graphs](paper/fiid-perfect-matchings/main.pdf) |
+| N203 | partial | Trace reconstruction: no bounded function of k letters of the trace separates all pairs of words by more than exp(−n^{1/(7k)}); order of the number of traces open | partial: lower bounds for a restricted class of estimators; nothing new on the order of T(n), the number of traces needed, for all estimators. For every fixed deletion probability q in (0,1), all large n and all 1 ≤ k ≤ log n/(100 log log n) there are two … | — |
 | N204 | solved | Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) | answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,\|∇f\|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2); paper final | [Improved Beckner inequalities on the Hamming cube for all exponents between 1 and 2](paper/beckner-cube/main.pdf) |
 | N205 | solved | The constant s_p' in the L^p Poincaré inequality on the cube is not sharp for any p in (1, 2); the sharp constant is 1 for 4/3 ≤ p ≤ 2, in every dimension | solved: the answer to the authors' question is no. For every p in [4/3, 2], every dimension n and every real f on the cube, E\|f\|^p − \|E f\|^p ≤ E\|∇f\|^p, with equality for p < 2 only for constants and multiples of a coordinate function. So the sharp constant is … | [The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2](paper/cube-poincare-duality/main.pdf); [On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for 1<p<2](paper/poincare-cube-lp/main.pdf) |
 | N207 | partial | Best constants c_p, T_p in the L^p Poincaré inequality on the discrete cube: 1 for 4/3 ≤ p ≤ 2; between (2/π)^((4−3p)/2) and 1 for 1 < p < 4/3 | partial: c_p = T_p = 1 for every p in [4/3, 2]; for these p, every dimension n and every real f on the cube, E\|f\|^p − \|E f\|^p ≤ E\|∇f\|^p, with equality for p < 2 only for constants and multiples of a coordinate function. For 1 ≤ p ≤ 4/3, every n and every real … | [The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2](paper/cube-poincare-duality/main.pdf) |
@@ -197,10 +198,10 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-0 problems are still open in the literature as of December 2026 and have no verified result here; 1 are partially solved by others; 0 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+0 problems are still open in the literature as of December 2026 and have no verified result here; 0 are partially solved by others; 0 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** 
-- **Partially solved:** N203
+- **Partially solved:** 
 - **Unclear:** 
 
 ## 4. What failed, or remains open after an attack
@@ -254,12 +255,8 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/scalar-to-convex-body/`
 - `targets/semi-one-sided-5/`
 - `targets/separated-bumps/`
-- `targets/sparse-information-loss-2/`
-- `targets/sparse-information-loss-3/`
-- `targets/sparse-information-loss-4/`
 - `targets/sqg-gradient-growth-3/`
 - `targets/sqg-gradient-growth-4/`
-- `targets/trace-reconstruction-order/`
 - `targets/trace-reconstruction-worst-case/`
 - `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets: yes for unions of o(1/\|E\|) intervals and for spread o(n/\|E\|²); open in general
 - `targets/u-large-bessel/` — N139: U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Nazarov's duality conjecture for large spaces is true in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general; N142: Finite subsystems decide Nazarov's coefficient problem in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general
@@ -267,7 +264,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-170 final papers (each passed two independent paper audits), 3571 pages in total.
+171 final papers (each passed two independent paper audits), 3590 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -448,7 +445,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Turán's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods](paper/turan-small-sets-2/main.pdf) | N234 | 14 | final |
 | [The two-point Bellman condition is not necessary for gradient estimates on the Hamming cube](paper/two-point-bellman/main.pdf) | N209 | 12 | final |
 | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) | N029 | 43 | final |
-| [A function with support of finite measure and spectrum of uniform density zero](paper/uniform-density-zero-spectrum/main.pdf) | — | 19 | in preparation |
+| [A function with support of finite measure and spectrum of uniform density zero](paper/uniform-density-zero-spectrum/main.pdf) | — | 19 | final |
 | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) | N166, N228 | 12 | final |
 | [The four weak boundedness conditions of Nazarov, Treil and Volberg are mutually independent](paper/weak-boundedness/main.pdf) | N036 | 21 | final |
 | [Martingale transforms by signs and by multipliers in (-1,1): the weighted weak-type constants coincide](paper/weak-type-multipliers/main.pdf) | N026 | 19 | final |

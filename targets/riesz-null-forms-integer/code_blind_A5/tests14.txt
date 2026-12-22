@@ -1,4 +1,5 @@
-T1 (n,tau): relative difference of quadrature and formula [(0, 1.0, 3.3e+42), (1, 0.5, -2.2e+43), (2, 2.0, 2.6e+44), (3, 1.0, -1.2e+44), (4, 3.0, 5.8e+44), (5, 1.0, 3.7e+44), (7, 2.0, 5.6e+43), (10, 4.0, -2.6e+43)]
+T1 the two expressions of B on the curve: relative difference 6.9e-09
+T1 (n,tau): relative difference of quadrature and formula [(0, 1.0, -9e-07), (1, 0.5, 2.4e-06), (2, 2.0, -6.9e-07), (3, 1.0, -1.6e-06), (4, 3.0, -8.3e-07), (5, 1.0, 1.7e-06), (7, 2.0, -8.5e-09), (10, 4.0, -3.1e-08)]
 T2 max of |B|M^15 mu^13 for mu/M=1e-1,...,1e-5: ['984.6', '371.0', '95.93', '271.4', '154.7']
 T3 I_2(box B)/(pi^2 B) at (1,1.3,0.9): 1.000000041093672
 T4 smallest normalized multiplier in 1500 random points: 0.045114 (3, 0.0027295919300992285)

@@ -1,0 +1,34 @@
+T3. max of |K||Gamma_p K|/(|B||Gamma_p B|)
+   n=3 p=-0.97: max 0.999820, centred ellipsoid 1.000000000, shifted ball 0.913648
+   n=3 p=-0.60: max 0.999178, centred ellipsoid 1.000000000, shifted ball 0.900445
+   n=3 p=-0.25: max 0.999127, centred ellipsoid 1.000000000, shifted ball 0.888748
+   n=3 p= 0.00: max 0.999827, centred ellipsoid 1.000000000, shifted ball 0.880860
+   n=3 p= 0.40: max 0.998892, centred ellipsoid 1.000000000, shifted ball 0.869028
+   n=3 p= 1.00: max 0.999662, centred ellipsoid 1.000000000, shifted ball 0.853012
+   n=3 p= 1.60: max 0.995516, centred ellipsoid 1.000000000, shifted ball 0.838904
+   n=3 p= 1.97: max 0.998280, centred ellipsoid 1.000000000, shifted ball 0.831064
+   n=4 p=-0.97: max 0.998315, centred ellipsoid 1.000000000, shifted ball 0.878142
+   n=4 p=-0.60: max 0.999240, centred ellipsoid 1.000000000, shifted ball 0.866738
+   n=4 p=-0.25: max 0.999534, centred ellipsoid 1.000000000, shifted ball 0.856649
+   n=4 p= 0.00: max 0.998644, centred ellipsoid 1.000000000, shifted ball 0.849843
+   n=4 p= 0.40: max 0.998064, centred ellipsoid 1.000000000, shifted ball 0.839613
+   n=4 p= 1.00: max 0.998062, centred ellipsoid 1.000000000, shifted ball 0.825690
+   n=4 p= 1.60: max 0.998172, centred ellipsoid 1.000000000, shifted ball 0.813310
+   n=4 p= 1.97: max 0.998652, centred ellipsoid 1.000000000, shifted ball 0.806365
+   n=7 p=-0.97: max 0.996530, centred ellipsoid 1.000000000, shifted ball 0.793230
+   n=7 p=-0.60: max 0.997065, centred ellipsoid 1.000000000, shifted ball 0.785651
+   n=7 p=-0.25: max 0.996956, centred ellipsoid 1.000000000, shifted ball 0.778889
+   n=7 p= 0.00: max 0.997535, centred ellipsoid 1.000000000, shifted ball 0.774287
+   n=7 p= 0.40: max 0.991238, centred ellipsoid 1.000000000, shifted ball 0.767296
+   n=7 p= 1.00: max 0.998119, centred ellipsoid 1.000000000, shifted ball 0.757600
+   n=7 p= 1.60: max 0.998128, centred ellipsoid 1.000000000, shifted ball 0.748760
+   n=7 p= 1.97: max 0.998594, centred ellipsoid 1.000000000, shifted ball 0.743693
+C4a. n = 2, unions of unit squares
+   p=0.3 ratio to the disc: square 0.9685, domino 0.9685, L 0.8849, [formula (i) at one angle: 20.247144 = 20.247111], two far squares 0.3861, 5 squares 0.3073
+   p=0.7 ratio to the disc: square 0.9726, domino 0.9726, L 0.9015, [formula (i) at one angle: 5.363987 = 5.363982], two far squares 0.4923, 5 squares 0.3801
+   p=1.0 ratio to the disc: square 0.9767, domino 0.9767, L 0.9172, [formula (i) at one angle: 2.688771 = 2.688771], two far squares 0.6016, 5 squares 0.4664
+C4b. n = 2, mixtures of Gaussians
+   p=0.3: max of 40 mixtures 0.989963, chi_0 as a mixture 0.999993
+   p=0.7: max of 40 mixtures 0.964037, chi_0 as a mixture 0.999981
+   p=1.0: max of 40 mixtures 0.964834, chi_0 as a mixture 0.999969
+a exit 0

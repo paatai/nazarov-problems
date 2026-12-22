@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 49, UNCLEAR: 14, SOLVED: 83 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -161,7 +161,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED | N093: partial |
 | P100-Q2 | Variance of the total number of nodal components for tame ensembles on manifolds | PARTIALLY SOLVED | N094: answered |
 | P100-Q3 | Exponential concentration of the number of nodal components | PARTIALLY SOLVED | N095: answered |
-| P112-Q1 | Sample complexity of worst-case trace reconstruction | PARTIALLY SOLVED | — |
+| P112-Q1 | Sample complexity of worst-case trace reconstruction | PARTIALLY SOLVED | N203: partial |
 | P120-Q2 | Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2 | PARTIALLY SOLVED | N207: partial |
 | P125-Q2 | Heat smoothing conjecture (Mendel–Naor), real-valued case | PARTIALLY SOLVED | N213: partial |
 | P129-Q1 | Lebesgue constants of Leja points in the complex plane | PARTIALLY SOLVED | N162: partial |
@@ -4210,6 +4210,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - 2026-12-22: status stays PARTIALLY SOLVED; remark of this project (verified; `targets/trace-reconstruction-worst-case/AUDIT.md`), nothing new for fixed q: for fixed n and retention probability p = 1 − q → 0 the number of traces is of the order p^{−κ(n)}, where κ(n) is the least k such that different words of length n have different k-decks; for p = n^{−a}, a > 0 fixed, it grows faster than every power of n.
 - 2026-12-22: status stays PARTIALLY SOLVED; **the upper bound now counts without the factor (log log n)⁶: log T(n) ≤ C(1−q)⁻¹(log n)³ for fixed q and large n.** *Uniform quasipolynomial-time trace reconstruction*, manuscript without named human authors (5 Oct 2026, version 1, DOI 10.83295/wutv-gb4e; not refereed; automated assistance disclosed). Its proof was read completely by two readers of this project, independently, no gap (`catalog/recheck/deep_check_N203_B.md`, Section 18; `catalog/recheck/deep_check_N203_C.md`). The manuscript states the bound with the sixth power of 1+log log n; a short change of its last comparison removes it (`deep_check_N203_C.md`, Section 3). Open: the order of log T(n) between (log n)(log log n) and (log n)³.
 - 2026-12-22: progress of this project on a restricted class (verified; `targets/trace-reconstruction-order/AUDIT.md`; N203 becomes partial), nothing new on T(n) for all estimators: for fixed q, large n and k ≤ log n/(100 log log n) there are two words of length n such that no [−1,1]-valued function of k letters of the trace, at arbitrary places, separates them by more than exp(−n^{1/(7k)}). For k = 2 this settles, in a strong form, a goal of Chen, De, Lee and Servedio (RANDOM 2024, LIPIcs 317, 52:1–52:24, Section 1.3).
+- Our progress (verified, from `problems.yaml`): N203 — partial; see [sheet](problems/N203-sample-complexity-of-worst-case-trace-reconstruc/problem.pdf), `targets/trace-reconstruction-order/AUDIT.md`.
 
 ### P113-Q1: Spectrum of uniform density zero for a function supported on a set of finite measure
 - Statement: Is there a nonzero F ∈ L²(ℝ), supported on a set S of finite measure, whose spectrum Q has uniform density zero: lim_{R→∞} sup_x |Q ∩ (x−R, x+R)|/(2R) = 0?

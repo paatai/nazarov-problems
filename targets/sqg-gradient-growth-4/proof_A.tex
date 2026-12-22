@@ -1,0 +1,943 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Gradient growth in the critical surface quasi-geostrophic equation: every exponent below 2/3},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem*{question*}{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\allowdisplaybreaks[1]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\Tp}{\Theta^{\perp}}
+\newcommand{\hX}{\widehat X}
+\newcommand{\hPhi}{\widehat\Phi}
+\newcommand{\hN}{\widehat N}
+\newcommand{\hz}{\widehat z}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[Gradient growth in the critical SQG equation]{Gradient growth in the critical surface quasi-geostrophic equation: every exponent below $\frac23$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Problem N165, proof for the report \texttt{constructor\_A.md} of the target \texttt{sqg-gradient-growth-4}, 22 December 2026. Not yet checked by anyone but the constructor.}
+\maketitle
+
+\section{Statement}\label{sec:intro}
+For the critical dissipative surface quasi-geostrophic (SQG) equation
+\begin{equation}\label{eq:sqg}
+\partial_t\theta+u\cdot\nabla\theta+\Lambda\theta=0,\qquad u=\nabla^\perp\Lambda^{-1}\theta,\qquad\theta(\cdot,0)=\theta_0,\qquad\Lambda=(-\Delta)^{1/2},\ \nabla^\perp=(-\partial_2,\partial_1),
+\end{equation}
+let $G_\T(M)$ be the supremum of $\sup_{t\ge0}\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty$ over all non-constant data (T): $\theta_0\in C^\infty(\T^2)$, $\T=\R/2\pi\Z$, with $\|\theta_0\|_\infty\le M$, and let $G_\R(M)$ be the same supremum over all non-zero data (R): $\theta_0\in\cS(\R^2)$ with $\|\theta_0\|_\infty\le M$.
+
+\begin{theorem}\label{thm:main}
+For every $\alpha<\frac23$ there are constants $c_\alpha,M_\alpha>0$ such that $G_\T(M)\ge c_\alpha M^\alpha$ and $G_\R(M)\ge c_\alpha M^\alpha$ for all $M\ge M_\alpha$.
+\end{theorem}
+
+For $\kappa>0$ consider the equation with small viscosity
+\begin{equation}\label{eq:visc}
+\partial_t\Theta+u\cdot\nabla\Theta+\kappa\Lambda\Theta=0,\qquad u=\nabla^\perp\Lambda^{-1}\Theta,\qquad\Theta(\cdot,0)=\Theta_0 .
+\end{equation}
+The function $\Theta$ solves \eqref{eq:visc} if and only if $\theta(x,t)=\kappa^{-1}\Theta(x,t/\kappa)$ solves \eqref{eq:sqg} with the datum $\kappa^{-1}\Theta_0$, and the quotients $\sup_t\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty$ and $\sup_t\|\nabla\Theta(t)\|_\infty/\|\nabla\Theta_0\|_\infty$ are equal.
+
+\begin{theorem}\label{thm:visc}
+For every $\eps\in(0,\frac1{500}]$ there are $\kappa_0,c,C>0$ with the following property. For every $\kappa\in(0,\kappa_0]$ there is $\Theta_0\in C^\infty(\T^2)$ with mean zero, $\|\Theta_0\|_\infty\le C$ and $\|\nabla\Theta_0\|_\infty\le C$, such that the solution of \eqref{eq:visc} satisfies $\sup_{0\le t\le\log(1/\kappa)}\|\nabla\Theta(t)\|_\infty\ge c\,\kappa^{-\frac23+10\eps}$.
+\end{theorem}
+
+\emph{The idea.} Near the origin $O$ the datum is a front: it is equal to $b=\kappa^{1/3+10\eps}$ for $y>0$ and to $-b$ for $y<0$, with a transition in a layer of width $b$. It is added to a steady state of size one, for which $O$ is a hyperbolic point with the strain $\lambda_0\approx\frac34$. The strain compresses the front to the width $\kappa$ in the time $T\approx\lambda_0^{-1}\log(b/\kappa)$, and the gradient becomes $b/\kappa=\kappa^{-2/3+10\eps}$. As in the proof for exponents below $\frac47$, the stability of the front is controlled by the functional $p$ in \eqref{eq:p}, which decays whatever the front does along itself (Sections~\ref{sec:fronts} and~\ref{sec:front}). The new point is the choice of the steady state. In the earlier proof the values $\pm b$ had to change the sign also on the line $y=\pi$, from which the fluid flows to $O$, and this second front limited the exponent. Here the period in $y$ is doubled. The value $b$ is constant for $0<y<2\pi$, and it is built into the steady state (Section~\ref{sec:steady}). The fluid that moves to $O$ comes from the point $O''=(0,\pi)$ in the middle of this plateau, and the fluid from the jumps on $y=0$ and $y=2\pi$ does not reach the vicinity of the line $x=0$ up to the time $T$, because $b^3\ll\kappa$ (Lemma~\ref{lem:plateau1}). The price is that in the larger symmetry class two modes are not controlled by the energy--Casimir functional. For the periods $\frac{8\pi}3$ and $4\pi$ an explicit computation shows that they grow at most like $e^{0.18\cdot\frac34t}$ (Lemma~\ref{lem:modes}), and this is slow enough (Proposition~\ref{prop:stability}).
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Conventions and solutions}\label{ss:conv}
+Functions on $\T^2$ are identified with functions on $\R^2$ that are $2\pi$-periodic in both variables. For $\xi\in\R^2$ let $\xi^\perp=(-\xi_2,\xi_1)$. The operators $\Lambda$ and $\nabla^\perp\Lambda^{-1}$ are the Fourier multipliers with the symbols $|\xi|$ and $i\xi^\perp/|\xi|$; the second symbol is $0$ at $\xi=0$. If $f$ is periodic with mean zero, $\Lambda^{-1}f$ is the periodic function with mean zero such that $\Lambda\Lambda^{-1}f=f$. We write $\|\cdot\|_p$ for the norm of $L^p(\T^2)$ if $p<\infty$, $\|\cdot\|_\infty$ for the supremum norm on either domain, $\langle f,h\rangle=\int_{\T^2}fh\dd x$, and $|E|$ for the Lebesgue measure of $E$. The letters $c,C,C_1,\dots$ denote positive absolute constants; $c$ and $C$ may change from line to line.
+
+By \cite{KNV} in case (T) and \cite[Theorem~1.1]{MX} in case (R), problem \eqref{eq:sqg} has a unique global smooth solution. In both cases $\theta\in C^1([0,t_0];H^r)$ for all $t_0>0$ and $r\ge0$; in case (R) the continuity in time with values in $H^r$ is part of \cite[Theorem~1.1]{MX}, and the equation gives the differentiability. Moreover $\|\theta(t)\|_\infty\le\|\theta_0\|_\infty$ \cite{CC}. On $\T^2$ the mean of $\theta(t)$ does not depend on $t$, and $\theta+a$ is a solution for every constant $a$ if $\theta$ is one.
+
+Let $\Theta$ be a solution of \eqref{eq:visc} on $\T^2$ with mean zero. Then $u=\nabla^\perp\psi$ with the \emph{stream function} $\psi=\Lambda^{-1}\Theta$, and
+\[
+u\cdot\nabla\Theta=\{\psi,\Theta\}:=\partial_1\psi\,\partial_2\Theta-\partial_2\psi\,\partial_1\Theta .
+\]
+Integration by parts gives $\langle\{\psi,\Theta\},\Theta\rangle=\langle\{\psi,\Theta\},\psi\rangle=0$.
+
+
+\subsection{Symmetries}\label{ss:sym0}
+Let $\mathsf R$ be an isometry of $\T^2$ whose linear part has the determinant $\varsigma=\pm1$. Then $\{\psi\circ\mathsf R,\Theta\circ\mathsf R\}=\varsigma\{\psi,\Theta\}\circ\mathsf R$, and $\Lambda^{\pm1}$ commutes with the composition with $\mathsf R$. So if $\Theta$ solves \eqref{eq:visc}, then so does $\varsigma\,\Theta\circ\mathsf R$, and by uniqueness the class of the functions $f$ with $\varsigma f\circ\mathsf R=f$ is preserved.
+
+\subsection{The operator \texorpdfstring{$\Lambda$}{Lambda} and the velocity}
+\begin{lemma}\label{lem:Lambda}
+Let $f$ be smooth and periodic, or $f\in\bigcap_rH^r(\R^2)$. Then
+\begin{equation}\label{eq:Lambda}
+\Lambda f(x)=\frac1{4\pi}\int_{\R^2}\frac{2f(x)-f(x+z)-f(x-z)}{|z|^3}\dd z ,
+\end{equation}
+and for $0<\delta\le\frac12$
+\begin{equation}\label{eq:Lsup}
+\|\Lambda f\|_\infty\le\tfrac12\delta\|\nabla^2f\|_\infty+\|\nabla f\|_\infty\log\tfrac1\delta+2\|f\|_\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The numerator in \eqref{eq:Lambda} is at most $\|\nabla^2f\|_\infty|z|^2$, $2\|\nabla f\|_\infty|z|$ and $4\|f\|_\infty$ in modulus. We use these bounds for $|z|<\delta$, $\delta<|z|<1$ and $|z|>1$. So the integral converges absolutely and its modulus is at most the right side of \eqref{eq:Lsup}. For $f(x)=e^{i\xi\cdot x}$ the right side of \eqref{eq:Lambda} is
+\[
+\frac{e^{i\xi\cdot x}}{2\pi}\int_{\R^2}\frac{1-\cos(\xi\cdot z)}{|z|^3}\dd z=\frac{|\xi|e^{i\xi\cdot x}}{2\pi}\int_{\R^2}\frac{1-\cos z_1}{|z|^3}\dd z=|\xi|e^{i\xi\cdot x},
+\]
+because $\int_\R(z_1^2+z_2^2)^{-3/2}\dd z_2=2z_1^{-2}$ and $\int_\R(1-\cos s)s^{-2}\dd s=\pi$. A smooth periodic function is the sum of its Fourier series, and a function in $\bigcap_rH^r(\R^2)$ is the integral of $(2\pi)^{-2}\hat f(\xi)e^{i\xi\cdot x}$ with $(1+|\xi|^2)|\hat f|\in L^1$. Since the right side of \eqref{eq:Lambda} is bounded by $C(\|\nabla^2f\|_\infty+\|f\|_\infty)$, \eqref{eq:Lambda} follows by linearity.
+\end{proof}
+
+Let $\beta\in C^\infty(\R)$ be convex. Then $\beta(f(x))-\beta(f(x'))\le\beta'(f(x))(f(x)-f(x'))$, and \eqref{eq:Lambda} gives the inequality $\Lambda\beta(f)\le\beta'(f)\Lambda f$ of C\'ordoba and C\'ordoba \cite{CC}. So solutions of \eqref{eq:visc} satisfy
+\begin{equation}\label{eq:convex}
+\partial_t\beta(\Theta)+u\cdot\nabla\beta(\Theta)+\kappa\Lambda\beta(\Theta)\le0 .
+\end{equation}
+By approximation the integral of $\beta(\Theta(t))$ does not increase for every convex $\beta$, in particular for $|r|$ and $r^2$.
+
+The kernel of $\nabla^\perp\Lambda^{-1}$ on $\T^2$ is odd, smooth away from $0$, and bounded by $C|\xi|^{-2}$ for $|\xi|\le4$. The Calder\'on--Zygmund theory \cite[Chapter~II]{St} gives
+\begin{equation}\label{eq:CZp}
+\|\nabla^\perp\Lambda^{-1}f\|_p\le Cp\,\|f\|_p\qquad(2\le p<\infty),
+\end{equation}
+where $C$ does not depend on $p$.
+
+\section{Viscous fronts in a strain}\label{sec:fronts}
+
+Points of $\R^2$ are written $z=(x,y)$ and $z'=(x',y')$, and $k(z)=\frac1{2\pi}|z|^{-3}$. So \eqref{eq:Lambda} reads
+\[
+\Lambda f(z)=\int_{\R^2}\bigl(f(z)-f(z')\bigr)k(z-z')\dd z' .
+\]
+Here and below an integral with a singularity at $z'=z$ is the limit of the integrals over $|z'-z|>r$ as $r\to0$. The formula makes sense for every bounded function $f$ that is smooth near $z$. If $f$ depends only on $y$, then $\Lambda f$ is the one-dimensional operator $|\partial_y|f$, because $\int_\R k(x,y)\dd x=\frac1{\pi y^2}$.
+
+\subsection{The functional}\label{ss:p}
+
+\begin{proposition}\label{prop:p}
+Let $\kappa\ge0$, let $\lambda$ be a continuous function on $[0,T]$, and let $B(y,t)$ be a smooth function on $\R\times[0,T]$ that is bounded together with its derivatives and satisfies
+\begin{equation}\label{eq:B}
+B_y>0,\qquad B_t-\lambda(t)\,yB_y+\kappa\Lambda B=0 .
+\end{equation}
+Let $u=(u_1,u_2)$ be a smooth vector field on $\R^2\times[0,T]$, and let $\Theta$ be a smooth function on $\R^2\times[0,T]$ that is bounded together with its derivatives and satisfies $\partial_t\Theta+u\cdot\nabla\Theta+\kappa\Lambda\Theta=0$. Let $D\subset\R^2$ be a closed set such that $\inf B(\cdot,t)<\Theta(z,t)<\sup B(\cdot,t)$ for $z\in D$ and $0\le t\le T$. Let $B^{-1}(\cdot,t)$ be the inverse function of $B(\cdot,t)$, let $w=\Theta-B$, and
+\begin{equation}\label{eq:p}
+Z(z,t)=B^{-1}(\Theta(z,t),t),\qquad p(z,t)=\int_{B(y,t)}^{\Theta(z,t)}\bigl(B^{-1}(q,t)-y\bigr)\dd q\qquad(z\in D),
+\end{equation}
+and $p(z,t)=0$ for $z\notin D$. Then $p\ge0$. If $p(\cdot,t)$ is bounded, then at every interior point $z$ of $D$
+\begin{equation}\label{eq:pineq}
+\partial_tp+u\cdot\nabla p+\kappa\Lambda p\le-\lambda p-w\,(u_2+\lambda y)+\kappa(Z-y)\int_{\R^2\setminus D}w(z',t)\,k(z-z')\dd z' .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $B^{-1}(q,t)-y$ has the sign of $q-B(y,t)$, we have $p\ge0$. We omit $t$ where possible. Let $\mathfrak B$ be a primitive of $B$. The substitution $q=B(y')$ and an integration by parts give for $z\in D$
+\begin{equation}\label{eq:p2}
+p=\int_y^Z(y'-y)B_y(y')\dd y'=(Z-y)\Theta-\mathfrak B(Z)+\mathfrak B(y).
+\end{equation}
+
+\emph{Transport.} In the interior of $D$ the function $p$ is a smooth function of $y$, $\Theta$ and $t$. Its partial derivatives are $\partial p/\partial\Theta=Z-y$, $\partial p/\partial y=-(\Theta-B)=-w$ and $\partial p/\partial t=\int_B^\Theta\partial_tB^{-1}\dd q$. Differentiating $B(B^{-1}(q,t),t)=q$ and using \eqref{eq:B} we get $\partial_tB^{-1}=-\lambda B^{-1}+\kappa(\Lambda B/B_y)(B^{-1})$. Hence $\partial p/\partial t=-\lambda(p+yw)+\kappa\int_y^Z\Lambda B(y')\dd y'$. Since $\partial_t\Theta+u\cdot\nabla\Theta=-\kappa\Lambda\Theta$, we obtain
+\begin{equation}\label{eq:ptransport}
+\partial_tp+u\cdot\nabla p=-\lambda p-w\,(u_2+\lambda y)-\kappa\Bigl[(Z-y)\Lambda\Theta-\int_y^Z\Lambda B(y')\dd y'\Bigr].
+\end{equation}
+
+\emph{Dissipation.} Let $\Theta^\flat=\Theta$, $Z^\flat=Z$ on $D$ and $\Theta^\flat(z')=B(y')$, $Z^\flat(z')=y'$ for $z'\notin D$. Then $\Theta^\flat=B(Z^\flat)$ and $p(z')=(Z^\flat(z')-y')\Theta^\flat(z')-\mathfrak B(Z^\flat(z'))+\mathfrak B(y')$ for all $z'\in\R^2$. Let $z$ be an interior point of $D$, $z'\in\R^2$ and $\sigma=y'-y$. We insert these formulas for $p(z)$ and $p(z')$; the terms with $\mathfrak B(y)$, $\mathfrak B(y')$ and $\mathfrak B(Z)$ cancel, and
+\begin{align*}
+(Z-y)\bigl(\Theta(z)-\Theta^\flat(z')\bigr)&-\int_y^Z\bigl(B(s)-B(s+\sigma)\bigr)\dd s-\bigl(p(z)-p(z')\bigr)\\
+&=\mathfrak B(Z+\sigma)-\mathfrak B(Z^\flat(z'))-B(Z^\flat(z'))\bigl(Z+\sigma-Z^\flat(z')\bigr)\ge0,
+\end{align*}
+because $\mathfrak B$ is convex. We multiply by $k(z-z')$ and integrate over $z'$. This gives
+\[
+(Z-y)\Lambda\Theta^\flat(z)-\int_y^Z\Lambda B(s)\dd s\ge\Lambda p(z).
+\]
+Since $\Lambda\Theta(z)-\Lambda\Theta^\flat(z)=-\int_{\R^2\setminus D}w(z')k(z-z')\dd z'$, \eqref{eq:pineq} follows from \eqref{eq:ptransport}.
+\end{proof}
+
+For $D=\R^2$ the last term in \eqref{eq:pineq} is absent. If $\kappa=\lambda=0$, $D=\R^2$ and $u=\nabla^\perp\Lambda^{-1}\Theta$, then \eqref{eq:ptransport} reads $\partial_tp+u\cdot\nabla p=-wu_2$, and since $u_2=\partial_x\Lambda^{-1}w$ and $\partial_x\Lambda^{-1}$ is antisymmetric, the integral of $p$ is formally conserved. The density $-p$ is the finite-amplitude wave activity of Killworth and McIntyre \cite{KM}, in the form of \cite[(7.11)]{McS}.
+
+\subsection{The comparison front}\label{ss:B}
+Let $0<\kappa\le h_0$ and $b_+>0$, and let $\lambda$ be continuous on $[0,T]$ with $\frac7{10}\le\lambda\le1$. Put
+\begin{equation}\label{eq:Rh}
+R(t)=\exp\int_0^t\lambda(t')\dd t',\qquad h(t)=\frac{h_0}{R(t)},\qquad\delta(t)=h(t)+\kappa ,
+\end{equation}
+and let $\widetilde\kappa$ be the solution of $\widetilde\kappa'=-\lambda\widetilde\kappa+\kappa$, $\widetilde\kappa(0)=\kappa$. Then $\frac12\kappa\le\widetilde\kappa\le2\kappa$. Fix once and for all an odd non-decreasing function $f_0\in C^\infty(\R)$ that is concave on $[0,\infty)$ and equal to $1$ on $[1,\infty)$. Let $P_a(y)=\frac a{\pi(y^2+a^2)}$ and
+\begin{equation}\label{eq:Bdef}
+B(y,t)=b_+\bigl(P_{\widetilde\kappa(t)}*f_0(\cdot/h(t))\bigr)(y).
+\end{equation}
+
+\begin{lemma}\label{lem:B}
+$B$ satisfies \eqref{eq:B}. It is odd in $y$ and $|B|<b_+$, and $B_y$ is even in $y$ and non-increasing in $|y|$. With absolute constants $c,C>0$ and $h=h(t)$, $\delta=\delta(t)$ we have
+\begin{enumerate}
+\item[(a)] $c\kappa b_+(|y|+\delta)^{-2}\le B_y(y,t)\le Cb_+(|y|+\delta)^{-1}$ for all $y$, and $B_y(y,t)\le C\kappa b_+y^{-2}$ for $|y|\ge2h$;
+\item[(b)] $c\kappa b_+y^{-1}\le b_+-B(y,t)\le C\kappa b_+y^{-1}$ for $y\ge2\delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $f=f_0(\cdot/h)$ we have $\partial_a(P_a*f)=-\Lambda(P_a*f)$ and $P_a*(yf')=y(P_a*f)'-a\Lambda(P_a*f)$, because $yP_a(y)$ is $a$ times the conjugate Poisson kernel. Since $h'=-\lambda h$, we have $\partial_tf=\lambda yf'$. So $B_t=-\widetilde\kappa'\Lambda B+\lambda(yB_y-\widetilde\kappa\Lambda B)=\lambda yB_y-\kappa\Lambda B$. Next, $B_y=b_+P_{\widetilde\kappa}*g_h$, where $g_h=h^{-1}f_0'(\cdot/h)$ is even, non-increasing in $|y|$, supported in $[-h,h]$ and has the integral $2$. The convolution of two even functions that are non-increasing in $|y|$ is again such a function.
+
+(a) For $|y'|\le h$ we have $P_{\widetilde\kappa}(y-y')\ge c\kappa(|y|+\delta)^{-2}$, and $P_{\widetilde\kappa}(y-y')\le C\kappa y^{-2}$ if moreover $|y|\ge2h$. This gives the lower bound and the last bound. Since $P_{\widetilde\kappa}\le C/\kappa$ and $g_h\le C/h$, we have $B_y\le Cb_+/\delta$; and $|y|B_y(y)\le\int_0^{|y|}B_y\le b_+$.
+
+(b) We have $b_+-B(y)=b_+\int\bigl(1-f_0(\frac{y-y'}h)\bigr)P_{\widetilde\kappa}(y')\dd y'$. The first factor vanishes for $y'\le y-h$, is at most $2$, and is at least $1$ for $y'\ge y$. So $b_+-B(y)$ lies between $b_+\int_y^\infty P_{\widetilde\kappa}$ and $2b_+\int_{y-h}^\infty P_{\widetilde\kappa}$.
+\end{proof}
+
+\begin{lemma}\label{lem:pineq}
+There are absolute constants $c,C>0$ such that the following holds for every $t\in[0,T]$. Let $|\theta|<b_+$, $y\in\R$, $Z=B^{-1}(\theta,t)$, $w=\theta-B(y,t)$, $p=\int_{B(y,t)}^\theta(B^{-1}(q,t)-y)\dd q$ and $a_y=|y|+\delta(t)$. Then
+\begin{enumerate}
+\item[(a)] $w^2\le Cb_+p/a_y$;
+\item[(b)] $|w||y|\le C(\kappa b_+p)^{1/2}+8p$ if $|y|\ge4h(t)$, and $|w||y|\le C(b_+h(t)p)^{1/2}$ if $|y|\le4h(t)$;
+\item[(c)] $p\ge c\kappa b_+\min\{1,(Z-y)^2/a_y^2\}$;
+\item[(d)] if $|y|\ge C\delta(t)$ and $|w|\le\frac12(b_+-B(|y|,t))$, then $p\le Cw^2y^2/(\kappa b_+)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By symmetry let $y\ge0$. We omit $t$. Since $|B^{-1}(q)-y|\ge|q-B(y)|/\sup B_y$, where the supremum is over the segment between $y$ and $Z$, we have
+\begin{equation}\label{eq:pquad}
+p\ge\frac{w^2}{2\sup B_y}.
+\end{equation}
+Let $Z<\frac y2$. Then $|y'-y|\ge\frac y4$ for $y'\in[Z,\frac34y]$, and $\int_{3y/4}^yB_y\le\int_{y/2}^{3y/4}B_y$, because $B_y$ is non-increasing on $[0,\infty)$. So by \eqref{eq:p2}
+\begin{equation}\label{eq:pfar}
+|w|=\int_Z^yB_y\le2\int_Z^{3y/4}B_y\le\frac8yp\qquad\text{if }Z<\tfrac y2 .
+\end{equation}
+
+(a) If $y\le\delta$, use \eqref{eq:pquad} and $B_y\le Cb_+/\delta$. If $y>\delta$ and $Z\ge\frac y2$, use \eqref{eq:pquad} and $B_y\le Cb_+/y$ on $[\frac y2,\infty)$. If $y>\delta$ and $Z<\frac y2$, use \eqref{eq:pfar} and $|w|\le2b_+$.
+
+(b) If $y\ge4h$ and $Z\ge\frac y2$, use \eqref{eq:pquad} and $B_y\le C\kappa b_+/y^2$ on $[\frac y2,\infty)$; if $Z<\frac y2$, use \eqref{eq:pfar}. If $y\le4h$, use (a) and $y^2/a_y\le y$.
+
+(c) For $|y'-y|\le m:=\min\{|Z-y|,a_y\}$ we have $B_y(y')\ge c\kappa b_+/a_y^2$ by Lemma~\ref{lem:B}. So \eqref{eq:p2} gives $p\ge c\kappa b_+m^2/a_y^2$.
+
+(d) The number $b_+-\theta=b_+-B(y)-w$ lies between $\frac12$ and $\frac32$ times $b_+-B(y)$, and $b_+-B(y)\le C\kappa b_+/y$. Since $b_+-B(2\delta)\ge c\kappa b_+/\delta$, we have $Z\ge2\delta$ if $y\ge C\delta$ with a large constant. Then Lemma~\ref{lem:B}(b) shows that $Z$ is comparable with $y$. So $B_y\ge c\kappa b_+/y^2$ between $y$ and $Z$, $|Z-y|\le C|w|y^2/(\kappa b_+)$, and $p\le|w||Z-y|$.
+\end{proof}
+
+
+\section{A steady state with a plateau}\label{sec:steady}
+
+\subsection{The torus and the symmetry class}
+Let $a=\frac34$, $\lambda_e=\frac54$ and $\T'=(\R/\tfrac{2\pi}a\Z)\times(\R/4\pi\Z)$. The facts in Section~\ref{sec:prelim} hold on $\T'$ with the same proofs, and functions on $\T'$ have the period $8\pi$ in both variables. The function $e(z)=\sin ax\,\sin y$ satisfies $\Lambda e=\lambda_ee$, because $a^2+1=\lambda_e^2$. Let $\cK$ be the set of all $f\in C^\infty(\T')$ with
+\begin{equation}\label{eq:K}
+f(x,-y)=-f(x,y),\qquad f(-x,2\pi-y)=f(x,y),
+\end{equation}
+and let $\mathcal X$ be its closure in $L^2(\T')$. For a function $f$ on $\T'$ let $f^o=\frac12(f-f(-x,y))$ and $f^e=\frac12(f+f(-x,y))$. If $f\in\mathcal X$, then $f(-x,y)=f(x,2\pi-y)$, so $f^o$ is odd in $x$ and odd with respect to $y=0$ and $y=\pi$, and $f^e$ is even in $x$, odd in $y$ and even with respect to $y=\pi$. An orthogonal basis of $\mathcal X$ consists of the functions
+\[
+\sin(jax)\sin(ky)\ \ (j,k\ge1),\qquad\cos(jax)\sin\tfrac{ky}2\ \ (j\ge0,\ k\ge1\text{ odd}).
+\]
+The squares of their frequencies are $\frac1{16}(9j^2+16k^2)$ and $\frac1{16}(9j^2+4k^2)$. So the frequencies below $\lambda_e=\frac54$ belong exactly to
+\begin{equation}\label{eq:badmodes}
+S_1=\sin\tfrac y2\ \ \bigl(\text{frequency }\tfrac12\bigr),\qquad N_1=\cos ax\,\sin\tfrac y2\ \ \bigl(\text{frequency }\tfrac{\sqrt{13}}4\bigr),
+\end{equation}
+the frequency $\frac54$ belongs only to $e$, and all other frequencies are at least $\frac32$.
+
+We call the set of the lines $x\in\frac\pi a\Z$ and $y\in\pi\Z$ the \emph{grid}. For $f\in\mathcal X$ the function $f^o$ vanishes on the grid if it is continuous. Let $d_1(x)=\operatorname{dist}(x,\frac\pi a\Z)$, $d(y)=\operatorname{dist}(y,\pi\Z)$ and $d_2(y)=\operatorname{dist}(y,2\pi\Z)$. Let $\sigma(y)=\operatorname{sgn}\sin\frac y2$. This function belongs to $\mathcal X$; it is $1$ for $0<y<2\pi$ and jumps at $y\in2\pi\Z$, but not at $y=\pi$. The function $\varsigma=\Lambda^{-1}\sigma$ depends only on $y$, and $\varsigma'(y)=\frac2\pi\log\cot\frac y4$ for $0<y<2\pi$. So
+\begin{equation}\label{eq:varsigma}
+|\varsigma'(y)|\le C\Bigl(1+\log\frac1{d_2(y)}\Bigr)\quad\text{if }d_2(y)\le1,\qquad|\varsigma'(y)|\le C\quad\text{otherwise}.
+\end{equation}
+
+\subsection{The steady state}
+For $0<s\le\frac1{10}$ let $f(r)=(|r|-s)_+\operatorname{sgn}r$ and $g(r)=r-f(r)$. Both are odd with the Lipschitz constant $1$, and $|g|\le s$. Let $\mathcal X'=\{h\in\mathcal X:\langle h,e\rangle=0\}$. In the next lemma $O(\cdot)$ stands for bounds with absolute constants, and $C_s$ for constants that depend on $s$.
+
+\begin{lemma}\label{lem:steady}
+If $s$ is small enough and $0<b\le b_0(s)$, there are a number $\mu=1+O(s)$ and a function $\psi=e+\varphi$, $\varphi\in\mathcal X'$, with
+\begin{equation}\label{eq:steady}
+\Lambda\psi=\lambda_e\mu f(\psi)-b\sigma ,
+\end{equation}
+such that the following holds with $\Psi=\psi+b\varsigma$, that is, $\Lambda\Psi=\lambda_e\mu f(\psi)$.
+\begin{enumerate}
+\item[(a)] $\|\varphi\|_\infty=O(s)$, $\|\Psi-e\|_{C^{1,1/4}}=O(s^{1/2})$, and $|\nabla\Psi|\le2$.
+\item[(b)] $\|\psi^e\|_\infty\le C_sb$. On $\{|\psi|\le\frac78s\}$ and on the set of the points with distance at most $\frac s8$ from the grid $\Psi$ is smooth, and its derivatives are bounded by constants that depend on $s$ and on the order. On the second set the derivatives of $\Psi^e$ are bounded by such constants times $b$.
+\item[(c)] $\partial_x\partial_y\psi^o=\partial_x\partial_ye+O(s^{1/4})$ on the grid.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Existence.} Let $P'$ be the orthogonal projection of $\mathcal X$ onto $\mathcal X'$. Since $f(r)=r-g(r)$ and $\sigma=\sigma^e$ is orthogonal to $e$, \eqref{eq:steady} is equivalent to
+\[
+\mu=\Bigl(1-\frac{\langle g(e+\varphi),e\rangle}{\|e\|_2^2}\Bigr)^{-1},\qquad\varphi=-(\Lambda-\lambda_e\mu)^{-1}\bigl(\lambda_e\mu P'g(e+\varphi)+b\sigma\bigr).
+\]
+The frequencies in $\mathcal X'$ have a distance at least $\frac14$ from $\lambda_e$ (note that $\frac{\sqrt{13}}4<0.91$). So for small $s$ and $b\le s$ the right side defines a continuous map of a ball $\{\|\varphi\|_2\le Cs\}$ of $\mathcal X'$ into a compact subset of this ball, and Schauder's theorem gives a solution.
+
+(a) We have $\Psi-e=\Lambda^{-1}\zeta$ with $\zeta=\lambda_e\mu f(\psi)-\lambda_ee=\lambda_e(\mu-1)e+\lambda_e\mu\varphi-\lambda_e\mu g(\psi)$, and $\varphi=\Psi-e-b\varsigma$. As $\|\zeta\|_2=O(s)$, we get successively $\|\varphi\|_4=O(s)$, $\|\zeta\|_4=O(s)$, $\|\varphi\|_\infty=O(s)$, $\|\zeta\|_\infty=O(s)$ and $\|\Psi-e\|_{C^{0,3/4}}=O(s)$. Since $\varsigma\in C^{0,3/4}$, the functions $\psi$, $g(\psi)$ and $\zeta$ are bounded in $C^{0,3/4}$. By interpolation $\|\zeta\|_{C^{0,1/4}}=O(s^{2/3})$, and $\|\Psi-e\|_{C^{1,1/4}}\le C\|\zeta\|_{C^{0,1/4}}$.
+
+(b) Let $\psi_\pm=\psi(\pm x,y)$. Then $\psi^e=\frac12(\psi_++\psi_-)$, and since $g$ is odd, $g(\psi)^e=\frac12(g(\psi_+)-g(-\psi_-))$. So $|g(\psi)^e|\le|\psi^e|$ and, in the same way, $|f(\psi)^e|\le|\psi^e|$. If $\psi_+\ge s$ and $\psi_-\le-s$ or conversely, then $g(\psi)^e=0$. By (a) $\psi_\pm=\pm e+O(s)$, so $g(\psi)^e$ is supported in $\{|e|\le Cs\}$, a set of measure $O(s\log\frac1s)$. Hence $\|g(\psi)^e\|_2\le Cs^{1/5}\|\psi^e\|_4\le Cs^{1/5}\|\psi^e\|_{H^1}$. The even part of \eqref{eq:steady} is $(\Lambda-\lambda_e\mu)\psi^e=-\lambda_e\mu g(\psi)^e-b\sigma$. For small $s$ this gives $\|\psi^e\|_{H^1}\le Cb$. Then $\Lambda\Psi^e=\lambda_e\mu f(\psi)^e$ with $\|f(\psi)^e\|_4\le\|\psi^e\|_4\le Cb$, so $\|\Psi^e\|_\infty\le Cb$ and $\|\psi^e\|_\infty\le Cb$.
+
+On the grid $\psi^o=0$ and $|\psi|=|\psi^e|\le Cb$. By (a) and \eqref{eq:varsigma} $|\psi|<\frac12s$ at all points with distance at most $\frac s5$ from the grid, if $b\le b_0(s)$. So the function $f(\psi)$, and with it $f(\psi)^e$, vanishes there. It also vanishes on $\{|\psi|<s\}$, whose complement has a positive distance from $\{|\psi|\le\frac78s\}$. The kernel of $\Lambda^{-1}$ is smooth away from the diagonal. This gives the claims about the derivatives.
+
+(c) We have $\varsigma^o=0$, so $\psi^o=\Psi^o$ and $\varphi^o=\psi^o-e=\Lambda^{-1}\zeta^o$. By (a) and because $\varphi^o$ vanishes on the grid,
+\[
+|\varphi^o|\le Cs^{1/2}d_1(x)d(y)^{1/4},\qquad|\partial_y\varphi^o|\le Cs^{1/2}d_1(x)^{1/4}.
+\]
+Let $z_0$ be a point of the grid with $x\in\frac\pi a\Z$; on the other lines exchange $x$ and $y$. Near $z_0$ we have $\zeta^o=-\lambda_ee$, so $\partial_x\partial_y\varphi^o(z_0)$ is the value of $\partial_x\Lambda^{-1}(\partial_y\zeta^o)$ at $z_0$, and the kernel of $\partial_x\Lambda^{-1}$ is at most $C(|\xi_1||\xi|^{-3}+1)$, $\xi=z_0-z$. Since $f(\psi)^o=\frac12(f(\psi^o+\psi^e)+f(\psi^o-\psi^e))$, we have almost everywhere $\partial_y\zeta^o=\lambda_e(\mu m\,\partial_y\psi^o-\partial_ye)+m'\partial_y\psi^e$ with $m\in\{0,\frac12,1\}$ and $|m'|\le1$. The last term vanishes near the grid, and $\|\partial_y\psi^e\|_2\le Cb$; so it contributes at most $C_sb$. Where $m=1$, the first term is at most $Cs^{1/2}d_1(x)^{1/4}$; this part contributes $O(s^{1/2})$, because $\int|\xi_1|^{5/4}|\xi|^{-3}\dd\xi$ converges at $0$. Where $m<1$, we have $|\psi^o|\le2s$, so $c\,d_1(x)d(y)\le|e|\le2s+Cs^{1/2}d_1(x)d(y)^{1/4}$, and $d_1(x)\le Cs^{1/2}$ or $d(y)\le Cs^{1/2}$. There the first term is at most $C(d_1(x)+s^{1/2}d_1(x)^{1/4})$. The strips $d_1(x)\le Cs^{1/2}$ contribute at most $C\int_{|\xi_1|\le Cs^{1/2}}\xi_1^2|\xi|^{-3}\dd\xi+Cs^{1/2}\le Cs^{1/2}$, and the strips $d(y)\le Cs^{1/2}$ at most $C\int(|\xi|^{-1}+1)\dd\xi\le Cs^{1/2}\log\frac1s$.
+\end{proof}
+
+Put
+\begin{equation}\label{eq:Thetab}
+\Theta_c=-\lambda_e\mu f(\psi),\qquad\Theta_b=b\sigma+\Theta_c=-\Lambda\psi,\qquad\mathcal N_r=\{z:|\psi(z)|<r\},
+\end{equation}
+and $u_b=\nabla^\perp\Lambda^{-1}\Theta_b=-\nabla^\perp\psi$, $u_c=\nabla^\perp\Lambda^{-1}\Theta_c=-\nabla^\perp\Psi=(\partial_y\Psi,-\partial_x\Psi)$. In each of the strips $0<y<2\pi$ and $-2\pi<y<0$ the function $\Theta_b$ is a function of $\psi$, and $\psi=0$ on $y\in2\pi\Z$. So $\Theta_b$ is a (weak) steady solution of the equation without dissipation. It is equal to $b\sigma$ on $\mathcal N_s$.
+
+\subsection{The flow near the grid}\label{ss:grid}
+Let $O=(0,0)$, $\lambda_0=\partial_x\partial_y\psi^o(O)$ and $V(y)=-\partial_x\psi^o(0,y)$ for $0\le y\le\pi$. By Lemma~\ref{lem:steady}(c)
+\begin{equation}\label{eq:V}
+|\lambda_0-a|\le Cs^{1/4},\qquad|V(y)+a\sin y|\le Cs^{1/4}\sin y .
+\end{equation}
+By Lemma~\ref{lem:steady}(b), (c) and the symmetries there is $r_1>0$, depending on $s$, such that the following holds for $b\le b_0(s)$. All points with $d_1(x)\le2r_1$ or $d(y)\le2r_1$ lie in $\mathcal N_{s/100}$, and there
+\begin{equation}\label{eq:psigrid}
+c\,d_1(x)d(y)\le|\psi^o(z)|\le2d_1(x)d(y),\qquad|\psi-\psi^o|\le C_sb .
+\end{equation}
+Indeed, for $|y|\le2r_1$ we have $\psi^o=y\,\partial_y\psi^o(x,0)+O(C_sd_1(x)|y|^3)$ and $\partial_y\psi^o(x,0)=\sin ax+O(s^{1/4}d_1(x))$, by integration of (c) from the nearest zero of $\sin ax$; the other lines are treated in the same way. Next, for $|x|\le2r_1$ and $0\le y\le\pi$
+\begin{equation}\label{eq:ucaxis}
+|u_{c,2}(z)-V(y)|\le C_s\bigl(x^2d(y)+b|x|\bigr),
+\end{equation}
+and for $|x|\le2r_1$, $|y|\le2r_1$
+\begin{equation}\label{eq:ucO}
+|u_{c,1}(z)-\lambda_0x|\le C_s(|x||z|^2+b),\qquad|u_{c,2}(z)+\lambda_0y|\le C_s|y|\bigl(|z|^2+b|x|\bigr),
+\end{equation}
+because $\Psi^e$ is even in $x$ and odd in $y$. If $r_1$ is small, then for $|x|\le2r_1$, $|y|\le2r_1$
+\begin{equation}\label{eq:small}
+xu_{c,1}(z)\ge\tfrac34\lambda_0x^2-C_sb|x|,\qquad yu_{c,2}(z)\le-\tfrac34\lambda_0y^2,
+\end{equation}
+and finally
+\begin{gather}
+|u_{c,2}(z)|\le(a+Cs^{1/4})d_2(y)\quad\text{if }d_2(y)\le2r_1,\label{eq:rate2}\\
+|u_{c,1}(z)|\le(a+Cs^{1/4})|x-\tfrac\pi a|+C_sb\quad\text{if }|x-\tfrac\pi a|\le2r_1 .\label{eq:rate1}
+\end{gather}
+
+So $O$ is a hyperbolic point of $u_b$. The fluid comes down the line $x=0$ from the point $O''=(0,\pi)$, which is also hyperbolic. It is a fixed point of the symmetry $z\mapsto(-x,2\pi-y)$, and the plateau $b\sigma$ is constant near it. The fluid near $O''$ comes along the line $y=\pi$ from $(\pm\frac\pi a,\pi)$, and there from $(\pm\frac\pi a,0)$ and $(\pm\frac\pi a,2\pi)$. The jumps of $b\sigma$ are on the lines $y=0$ and $y=2\pi$.
+
+We now fix $\eps\in(0,\frac1{500}]$, and then $s$, depending on $\eps$, so small that Lemma~\ref{lem:steady} holds, that the coefficients $a+Cs^{1/4}$ in \eqref{eq:rate2} and \eqref{eq:rate1} are at most $(1+\frac\eps4)\lambda_0$, that $a\le(1+\eps)\lambda_0$ and $\lambda_0\ge0.74$, that $(1-\frac\eps4)\lambda_0\sin y\le-V(y)\le(1+\frac\eps4)\lambda_0\sin y$, and that the smallness conditions in Section~\ref{sec:stab} hold. From now on $c$ and $C$ denote positive constants that depend only on $\eps$.
+
+\section{The datum and its stability}\label{sec:stab}
+
+\subsection{Parameters and datum}\label{ss:param}
+The viscosity $\kappa>0$ is smaller than a constant that depends only on $\eps$. Put $\cL=\log\frac1\kappa$ and
+\begin{equation}\label{eq:param}
+b=\kappa^{1/3+10\eps},\quad Y_0=b\cL^2,\quad Y=b\kappa^{-\eps},\quad\rho=\kappa^{1/5},\quad\omega=\kappa^{1/3+\eps},\quad b_+=b+2\kappa\omega .
+\end{equation}
+We write $A_1\ll A_2$ if $A_1\le\kappa^{c}A_2$ with a constant $c>0$ that depends only on $\eps$. For instance $\kappa\ll b^2$, $Y_0\ll Y\ll\rho\ll1$ and $b\ll\omega$. Let
+\begin{equation}\label{eq:T1}
+T_1=\frac{1+\eps}{\lambda_0}\log\frac b\kappa ,\qquad\text{so that}\qquad T_1\le\cL,\qquad e^{\frac9{50}aT_1}\le\Bigl(\frac b\kappa\Bigr)^{0.19}\le\kappa^{-0.127}.
+\end{equation}
+Let $f_0$ and $P_\kappa$ be as in Section~\ref{ss:B} and $Q=P_\kappa*f_0(\cdot/b)$. As in the proof of Lemma~\ref{lem:B}(b), $0\le1-Q(y)\le C\kappa/y$ for $y\ge2b$. Let $c_q=\frac s{100}$, let $\chi_0\in C^\infty(\R)$ with $0\le\chi_0\le1$, $\chi_0=1$ on $(-\infty,c_q]$, $\chi_0=0$ on $[2c_q,\infty)$, and let $q$ be the odd $4\pi$-periodic function with $q(2\pi-y)=q(y)$ and $q=1-(1-Q)\chi_0$ on $[0,\pi]$. Then $|q|\le1$, $|q'|\le C/b$, $q>0$ on $(0,2\pi)$, and
+\begin{equation}\label{eq:q}
+0\le1-q(y)\le\frac{C\kappa}{d_2(y)}\qquad\text{for }0<y<2\pi,\ d_2(y)\ge2b .
+\end{equation}
+The datum is
+\begin{equation}\label{eq:Theta0}
+\Theta_0=\Theta_b+b(q-\sigma)=\Theta_c+b\,q(y),
+\end{equation}
+convolved with a radial mollifier at the scale $\kappa^{10}$. Then $\Theta_0\in\cK$, and $\|\Theta_0\|_\infty+\|\nabla\Theta_0\|_\infty\le C$, since $\Theta_c$ is Lipschitz continuous. The mollification changes the quantities below by at most $C\kappa^9$; we do not mention it again.
+
+Let $\Theta$ be the solution of \eqref{eq:visc} on $\T'$ with the datum $\Theta_0$, and $u=(u_1,u_2)$ its velocity. By Section~\ref{ss:sym0} $\Theta(t)\in\cK$. So $\Theta=0$ and $u_2=0$ for $y\in2\pi\Z$. In Sections~\ref{sec:stab}--\ref{sec:front} we assume that
+\begin{equation}\label{eq:H0}
+\|\nabla\Theta(t)\|_\infty\le\kappa^{-1}\qquad\text{for }0\le t\le\cL .
+\end{equation}
+Let $D_t=\partial_t+u\cdot\nabla$, $\vartheta=\Theta-\Theta_b$ and $M(t)=\|\vartheta(t)\|_2$.
+
+\subsection{The functional}\label{ss:functional}
+For $F\in L^2(\T')$ let
+\begin{gather*}
+\cA(F)=\int_{\T'}\Bigl(s|F-b\sigma|+\frac{(F-b\sigma)^2}{2\lambda_e\mu}\Bigr)\dd z-\frac12\langle F,\Lambda^{-1}F\rangle,\qquad\cQ(F)=\frac{\|F\|_2^2}{2\lambda_e\mu}-\frac12\langle F,\Lambda^{-1}F\rangle,\\
+\cG(F)=\int_{\T'}\bigl(s|F-b\sigma|+g(\psi)(F-b\sigma)\bigr)\dd z\ge0 .
+\end{gather*}
+
+\begin{lemma}\label{lem:functional}
+\begin{enumerate}
+\item[(i)] $\cA(F)-\cA(\Theta_b)=\cG(F)+\cQ(F-\Theta_b)$ for all $F\in L^2(\T')$.
+\item[(ii)] For $0\le t\le\cL$: $\cA(\Theta(t))\le\cA(\Theta_0)+C\kappa\cL^2$ and $|\langle e,\vartheta(t)\rangle|\le CsM(t)+CM(t)^2+C\kappa\cL$.
+\item[(iii)] $\int_{\mathcal N_{s/5}}|\Theta(t)-b\sigma|\dd z\le C\bigl(b^2+M(t)^2\bigr)$ for $0\le t\le\cL$.
+\end{enumerate}
+In \textup{(ii)} the constant in front of $s$ is absolute.
+\end{lemma}
+
+\begin{proof}
+(i) Let $h=F-\Theta_b$. We have $\Lambda^{-1}\Theta_b=-\psi$ and $\frac1{\lambda_e\mu}(\Theta_b-b\sigma)=-f(\psi)=-\psi+g(\psi)$. So
+\[
+\cA(F)-\cA(\Theta_b)=\int\bigl(s|F-b\sigma|-s|\Theta_b-b\sigma|+g(\psi)h\bigr)\dd z+\cQ(h).
+\]
+If $\Theta_b-b\sigma\ne0$, then $|\psi|>s$ and $\Theta_b-b\sigma$ has the sign of $-g(\psi)=-s\operatorname{sgn}\psi$; so $s|\Theta_b-b\sigma|=-g(\psi)(\Theta_b-b\sigma)$.
+
+(ii) Let $\Phi$ be a smooth convex function on $\R$. In each of the two strips $\{0<y<2\pi\}$, $\{-2\pi<y<0\}$ the function $b\sigma$ is constant, and $u_2=0$ on their boundaries. So the transport does not change $\int\Phi(\Theta-b\sigma)$, and
+\[
+\frac d{dt}\int_{\T'}\Phi(\Theta-b\sigma)\dd z=-\frac\kappa2\int_{\T'}\int_{\R^2}\bigl(\Phi'(\Theta-b\sigma)(z)-\Phi'(\Theta-b\sigma)(z')\bigr)\bigl(\Theta(z)-\Theta(z')\bigr)k(z-z')\dd z'\dd z .
+\]
+If $\sigma(y)=\sigma(y')$, the integrand is non-negative. For a given $\xi=z-z'$ the set of the $z$ with $\sigma(y)\ne\sigma(y')$ has a measure at most $C\min\{|\xi|,1\}$, and by \eqref{eq:H0} the integrand without $k$ is at most $C\sup|\Phi'|\min\{\kappa^{-1}|\xi|,1\}$. So the right side is at most $C\kappa\int\min\{|\xi|,1\}\min\{\kappa^{-1}|\xi|,1\}|\xi|^{-3}\dd\xi\le C\kappa\cL$. By approximation we can take $\Phi(r)=s|r|+r^2/(2\lambda_e\mu)$. Moreover $\frac12\frac d{dt}\langle\Theta,\Lambda^{-1}\Theta\rangle=-\kappa\|\Theta\|_2^2$. This gives the first bound, and also
+\[
+2\langle\psi,\vartheta(0)\rangle-2\langle\psi,\vartheta(t)\rangle+\langle\vartheta(t),\Lambda^{-1}\vartheta(t)\rangle-\langle\vartheta(0),\Lambda^{-1}\vartheta(0)\rangle=O(\kappa\cL).
+\]
+The function $\vartheta(0)=b(q-\sigma)$ is odd in $y$, bounded by $2b$, at most $C\kappa b/|y|$ for $|y|\ge2b$, and vanishes for $d_2(y)\ge2c_q$. Since $|\psi|\le Cd_2(y)\cL$ if $d_2(y)\ge\kappa$, we get $|\langle\psi,\vartheta(0)\rangle|\le C\cL(b^3+\kappa b)\le C\kappa\cL$, and $\langle\vartheta(0),\Lambda^{-1}\vartheta(0)\rangle\le C\|\vartheta(0)\|_2^2\le Cb^3\le C\kappa$. As $\psi=e+\varphi$ with $\|\varphi\|_2\le Cs$, the second bound follows.
+
+(iii) On $\mathcal N_{s/5}$ the integrand of $\cG(\Theta)$ is at least $(s-|\psi|)|\Theta-b\sigma|\ge\frac45s|\Theta-b\sigma|$. By (i) and (ii) $\cG(\Theta(t))\le\cG(\Theta_0)+\cQ(\vartheta(0))-\cQ(\vartheta(t))+C\kappa\cL^2$. Here $\cQ(\vartheta(0))\le Cb^3$, $-\cQ(\vartheta(t))\le CM(t)^2$ and $\kappa\cL^2\le b^2$. Finally $\cG(\Theta_0)=s\int|b(q-\sigma)|\dd z+\int\psi b(q-\sigma)\dd z\le Cb^2$, because the integrand of $\cG(\Theta_0)$ vanishes where $q=\sigma$.
+\end{proof}
+
+\subsection{The two bad modes}\label{ss:modes}
+Besides $S_1$ and $N_1$ from \eqref{eq:badmodes} let
+\[
+S_3=\sin\tfrac{3y}2,\quad N_3=\cos ax\,\sin\tfrac{3y}2,\quad C_1=\cos2ax\,\sin\tfrac y2,\quad C_3=\cos2ax\,\sin\tfrac{3y}2 .
+\]
+The operator $L=1-\lambda_e\Lambda^{-1}$ multiplies a function with the frequency $r$ by $1-\frac5{4r}$. So it multiplies $S_1$, $N_1$, $S_3$, $N_3$, $C_1$ and $C_3$ by
+\begin{equation}\label{eq:ells}
+-\tfrac32,\qquad-\nu:=1-\tfrac5{\sqrt{13}},\qquad\tfrac16,\qquad\ell_N:=1-\tfrac{\sqrt5}3,\qquad\ell_1:=1-\tfrac{\sqrt{10}}4,\qquad\ell_3:=1-\tfrac{5\sqrt2}{12},
+\end{equation}
+where $0.3867<\nu<0.3868$, $0.2546<\ell_N<0.2547$, $0.2094<\ell_1<0.2095$ and $0.4107<\ell_3<0.4108$. It multiplies $e$ by $0$, and all frequencies of $\mathcal X$ other than those of $S_1$, $N_1$ and $e$ by at least $\frac16$. For $p,q$ on $\T'$ let $J(p,q)=\partial_xp\,\partial_yq-\partial_yp\,\partial_xq$. The addition theorems give
+\begin{equation}\label{eq:jac}
+J(e,S_1)=\tfrac a4(N_1+N_3),\qquad J(e,N_1)=\tfrac a8\bigl(3S_3-S_1-C_3+3C_1\bigr).
+\end{equation}
+For example $J(e,N_1)=\frac a2\cos^2ax\,\sin y\cos\frac y2+a\sin^2ax\,\cos y\sin\frac y2$, and one inserts $\cos^2ax=\frac12(1+\cos2ax)$, $\sin^2ax=\frac12(1-\cos2ax)$, $\sin y\cos\frac y2=\frac12(\sin\frac{3y}2+\sin\frac y2)$ and $\cos y\sin\frac y2=\frac12(\sin\frac{3y}2-\sin\frac y2)$.
+
+Let $q_1,n_1,q_3,n_3,w_1,w_3$ be the coefficients of $\vartheta(t)$ with respect to $S_1,N_1,S_3,N_3,C_1,C_3$, that is, $q_1=\langle\vartheta,S_1\rangle/\|S_1\|_2^2$ and so on. We have $\|S_1\|_2^2=\|S_3\|_2^2=2A_0$ and $\|N_1\|_2^2=\|N_3\|_2^2=\|C_1\|_2^2=\|C_3\|_2^2=A_0$, where $A_0$ is a quarter of the area of $\T'$. Let
+\[
+P=\frac3\nu q_1^2+n_1^2,\qquad D_+=\tfrac13q_3^2+\ell_Nn_3^2+\ell_1w_1^2+\ell_3w_3^2,\qquad E=\langle L\vartheta,\vartheta\rangle .
+\]
+By \eqref{eq:ells} the contribution of $S_1$ and $N_1$ to $E$ is $A_0(-3q_1^2-\nu n_1^2)=-A_0\nu P$. So
+\begin{equation}\label{eq:EPD}
+E=A_0(D_+-\nu P)+E_r,
+\end{equation}
+where $E_r\ge0$ is the contribution of the other modes. In particular
+\begin{equation}\label{eq:coerc}
+D_+\le\nu P+E_+/A_0,\qquad M^2\le C\bigl(P+E_++\langle e,\vartheta\rangle^2\bigr),\qquad E_+=\max\{E,0\}.
+\end{equation}
+
+\begin{lemma}\label{lem:modes}
+For $0\le t\le\cL$, as long as $M\le1$ and $P>0$,
+\[
+\frac d{dt}\sqrt P\le0.179\,a\sqrt P+C\sqrt{E_+}+CsM+CM^2+C\kappa ,
+\]
+where the constants in front of $\sqrt{E_+}$ and $sM$ are absolute.
+\end{lemma}
+
+\begin{proof}
+Let $\chi\in\{S_1,N_1\}$. Then $\frac d{dt}\langle\Theta,\chi\rangle=\int\Theta u\cdot\nabla\chi\dd z-\kappa\langle\Theta,\Lambda\chi\rangle$. We insert $\Theta=\Theta_b+\vartheta$ and $u=u_b+u'$, $u'=\nabla^\perp\Lambda^{-1}\vartheta$. Since $\Theta_b$ is a weak steady solution, $\int\Theta_bu_b\cdot\nabla\chi=0$. Moreover $|\int\vartheta u'\cdot\nabla\chi|\le CM^2$. By Lemma~\ref{lem:steady} $\|\Theta_b+\lambda_ee\|_2\le Cs$ and $\|u_b+\nabla^\perp e\|_2=\|\nabla\varphi\|_2\le Cs$. Hence
+\begin{align*}
+\frac d{dt}\langle\vartheta,\chi\rangle&=-\int\vartheta\nabla^\perp e\cdot\nabla\chi\dd z-\lambda_e\int e\,\nabla^\perp\Lambda^{-1}\vartheta\cdot\nabla\chi\dd z+O(sM+M^2+\kappa)\\
+&=-\langle\vartheta,J(e,\chi)\rangle+\lambda_e\langle\Lambda^{-1}\vartheta,J(e,\chi)\rangle+O(\cdot)=-\langle L\vartheta,J(e,\chi)\rangle+O(sM+M^2+\kappa).
+\end{align*}
+Here we used $\nabla^\perp p\cdot\nabla q=J(p,q)$ and $\int eJ(p,\chi)=-\int pJ(e,\chi)$. By \eqref{eq:ells} and \eqref{eq:jac}
+\begin{align*}
+2A_0q_1'&=-\tfrac a4A_0\bigl(-\nu n_1+\ell_Nn_3\bigr)+O(\cdot),\\
+A_0n_1'&=-\tfrac a8A_0\bigl(3\cdot2\cdot\tfrac16q_3+3q_1-\ell_3w_3+3\ell_1w_1\bigr)+O(\cdot).
+\end{align*}
+In $P'=\frac6\nu q_1q_1'+2n_1n_1'$ the two terms with $q_1n_1$ cancel, and
+\[
+P'=-\frac a4\Bigl[\frac{3\ell_N}\nu q_1n_3+n_1\bigl(q_3-\ell_3w_3+3\ell_1w_1\bigr)\Bigr]+O\bigl(\sqrt P(sM+M^2+\kappa)\bigr).
+\]
+By the Cauchy--Schwarz inequality the first term in the bracket is at most $\bigl(\frac{3\ell_N}\nu\bigr)^{1/2}\bigl(\frac3\nu\bigr)^{1/2}|q_1|\,\ell_N^{1/2}|n_3|$, and the second one is at most $(3+\ell_3+9\ell_1)^{1/2}|n_1|\bigl(\frac13q_3^2+\ell_3w_3^2+\ell_1w_1^2\bigr)^{1/2}$. Since $\frac{3\ell_N}\nu<2$ and $3+\ell_3+9\ell_1<5.2964$, the bracket is at most $\sqrt{5.2964}\,\sqrt P\sqrt{D_+}$. With \eqref{eq:coerc} we get
+\[
+\frac d{dt}\sqrt P=\frac{P'}{2\sqrt P}\le\frac a8\sqrt{5.2964}\bigl(\sqrt{\nu P}+\sqrt{E_+/A_0}\bigr)+C(sM+M^2+\kappa),
+\]
+and $\frac18\sqrt{5.2964\cdot0.3868}<0.179$.
+\end{proof}
+
+\subsection{The large values stay away from the grid}\label{ss:barrier}
+
+\begin{lemma}\label{lem:barrier}
+Let $0\le t_2\le\cL$ and $M(t)\le\kappa^{3/10}$ for $0\le t\le t_2$. Then for these $t$
+\begin{enumerate}
+\item[(i)] $|\Theta|\le Cb$ on $\mathcal N_{s/3}$;
+\item[(ii)] $|u-u_c|\le C(M+b\cL)$ and $|u\cdot\nabla\psi|\le C(M+b\cL)$ on $\mathcal N_{s/4}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $n=40$, $a_i=\frac34s-\frac i{4n}s$ for $0\le i\le n$, $a_{-1}=\frac78s$, and let $\chi_i\in C^\infty(\R)$ be non-increasing with $\chi_i(r)=1$ for $r\le a_i$ and $\chi_i(r)=0$ for $r\ge\frac12(a_i+a_{i-1})$. Put $\widetilde\chi_i=\chi_i(\psi)$ and
+\[
+v_i=\bigl(-\Theta-(2+i)b\bigr)_+,\qquad v_i^+=\bigl(\Theta-(2+i)b\bigr)_+,\qquad m_i(t)=\int_{\T'}\widetilde\chi_iv_i\dd z .
+\]
+The functions $\widetilde\chi_i$ are smooth: they are constant where $\psi\le\frac s2$ and where $\psi\ge\frac78s$, and between these sets $\psi=\Psi-b\varsigma$ is smooth. Let $t_*$ be the supremum of the $t\le t_2$ such that $-\Theta\le(n+4)b$ on $\{\psi\le\frac s4\}$ during $[0,t]$. Since $\Theta$ and $\psi$ are odd in $y$,
+\begin{equation}\label{eq:oneside}
+\Theta\le(n+4)b\quad\text{on }\{\psi\ge-\tfrac s4\}\qquad\text{for }0\le t<t_* .
+\end{equation}
+We claim that
+\begin{equation}\label{eq:mi}
+m_i'\le C\kappa^{1/5}(m_{i-1}+\kappa^5)\qquad(1\le i\le n,\ 0\le t<t_*).
+\end{equation}
+Let $A=\{-\Theta>(2+i)b\}$. Then $\partial_tv_i=-u\cdot\nabla v_i+\kappa\mathbf 1_A\Lambda\Theta$ almost everywhere. Note that $v_{i-1}\ge v_i$, that $v_{i-1}\ge b$ on $A$, and that $\widetilde\chi_{i-1}=1$ on a neighbourhood of $\operatorname{supp}\widetilde\chi_i$.
+
+\emph{Viscosity.} On $A$ we have $\Lambda\Theta(z)\le\int(v_i(z')-v_i(z))k(z-z')\dd z'$. Let $\zeta$ be a smooth function of $\psi$ that is $1$ on a neighbourhood of $\operatorname{supp}\widetilde\chi_i$ and vanishes where $\psi\ge a_{i-1}$. We write $v_i(z')=\zeta v_i(z')+(1-\zeta)v_i(z')$. The second part has a distance at least $c$ from $\operatorname{supp}\widetilde\chi_i$, so it contributes to $m_i'$ at most $C\kappa|A\cap\operatorname{supp}\widetilde\chi_i|\le C\frac\kappa bm_{i-1}$. The first part contributes
+\[
+-\kappa\int_A\widetilde\chi_i\Lambda(\zeta v_i)\dd z\le-\kappa\int_{\T'}\widetilde\chi_i\Lambda(\zeta v_i)\dd z=-\kappa\int_{\T'}\zeta v_i\Lambda\widetilde\chi_i\dd z\le C\kappa m_{i-1},
+\]
+because $\Lambda(\zeta v_i)\le0$ at the points of $\operatorname{supp}\widetilde\chi_i\setminus A$, where $\zeta v_i=0$.
+
+\emph{Transport.} Since $u_b\cdot\nabla\psi=0$, the transport contributes $\int v_i\,u\cdot\nabla\widetilde\chi_i=\int v_i\,(u-u_b)\cdot\nabla\widetilde\chi_i$. The integration is over $E_i=\operatorname{supp}\nabla\widetilde\chi_i\subset\{\frac s2\le\psi\le\frac34s\}$. Let $\bar\zeta$ be a smooth function of $|\psi|$ that is $1$ on $\mathcal N_{13s/16}$ and vanishes outside $\mathcal N_{7s/8}$, and let $\Theta^{(i)}$ be the truncation of $\Theta$ at the levels $\pm(2+i)b$. On $\mathcal N_{7s/8}$ we have $\vartheta=\Theta-b\sigma$. So
+\[
+\vartheta=(1-\bar\zeta)\vartheta+\bar\zeta\bigl(\Theta^{(i)}-b\sigma+\min\{v_i^+,(n+4)b\}\bigr)+\bar\zeta\bigl(v_i^+-(n+4)b\bigr)_+-\bar\zeta v_i ,
+\]
+and $u-u_b=\nabla^\perp\Lambda^{-1}\vartheta$ is the sum of four fields. The first and the third function have supports at a distance at least $c$ from $E_i$; for the third one this follows from \eqref{eq:oneside}. Both are at most $|\vartheta|$ in modulus. So the two fields are at most $CM\le C\kappa^{3/10}$ on $E_i$, and they contribute at most $C\kappa^{3/10}m_{i-1}$. The second function is bounded by $Cb$. By \eqref{eq:CZp} with $p=\cL$ and H\"older's inequality its field contributes at most $C\cL b\,\|v_i\mathbf 1_{E_i}\|_{p'}\le C\cL b\,m_{i-1}^{1-1/\cL}\le C\cL b\,(m_{i-1}+\kappa^5)$, since $m^{-1/\cL}\le e^5$ for $m\ge\kappa^5$. For the fourth function let $\mathbf k$ be the kernel of $\nabla^\perp\Lambda^{-1}$ on $\T'$; it is odd, and $|\mathbf k(\xi)|\le C|\xi|^{-2}$. Since $\bar\zeta=1$ on $E_i$, the contribution is
+\[
+-\frac12\iint\bar\zeta v_i(z)\,\bar\zeta v_i(z')\,\mathbf k(z-z')\cdot\bigl(\nabla\widetilde\chi_i(z)-\nabla\widetilde\chi_i(z')\bigr)\dd z\dd z'
+\le C\int_{E_i}v_i(z)\int\frac{\bar\zeta v_i(z')}{|z-z'|}\dd z'\dd z .
+\]
+Since $|\xi|^{-1}\in L^{3/2}(\T')$ and $\bar\zeta v_i\le|\vartheta|\le C$, the inner integral is at most $C\|\vartheta\|_3\le CM^{2/3}\le C\kappa^{1/5}$. This proves \eqref{eq:mi}.
+
+\emph{Conclusion.} At $t=0$ we have $-\Theta_0=\lambda_e\mu f(\psi)-bq\le b$ on $\{\psi\le s\}$, so $m_i(0)=0$. Moreover $m_0\le C$. So \eqref{eq:mi} gives $m_n\le C\kappa^5$ on $[0,t_*)$. Suppose that $-\Theta(z,t)\ge(n+3)b$ for some $t<t_*$ and some $z$ with $\psi(z)\le\frac s3$. By \eqref{eq:H0} $v_n\ge\frac b2$ in the disc of radius $\frac12b\kappa$ about $z$, and there $\psi\le\frac s2$. So $m_n\ge cb^3\kappa^2\ge c\kappa^{7/2}$, a contradiction. Hence $-\Theta\le(n+3)b$ on $\{\psi\le\frac s3\}$ for $t<t_*$, and by continuity $t_*=t_2$. Since $\Theta$ and $\psi$ are odd in $y$, also $\Theta\le(n+3)b$ on $\{\psi\ge-\frac s3\}$.
+
+(ii) We have $u-u_c=\nabla^\perp\Lambda^{-1}(\Theta-\Theta_c)$ and $\Theta-\Theta_c=b\sigma+\vartheta$. The part outside $\mathcal N_{s/3}$ has a distance at least $c$ from $\mathcal N_{s/4}$ and contributes at most $C(b+M)$. On $\mathcal N_{s/3}$ we have $\Theta-\Theta_c=\Theta$ and $|\Theta|\le Cb$. In the singular integral over this set the disc of radius $\kappa^3$ contributes at most $C\kappa^3\|\nabla\Theta\|_\infty\le C\kappa^2$, and the rest at most $Cb\cL$. This is the first bound. Next, $u_c\cdot\nabla\Psi=0$ and $\nabla\psi=\nabla\Psi-b\varsigma'(y)\nabla y$, so
+\[
+u\cdot\nabla\psi=(u-u_c)\cdot\nabla\Psi-b\varsigma'(y)u_{c,2}-b\varsigma'(y)(u_2-u_{c,2}).
+\]
+By \eqref{eq:varsigma} and $|u_{c,2}|\le Cd_2(y)$ the second term is $O(b)$. If $d_2(y)\ge\kappa^4$, then $|\varsigma'|\le C\cL$, and the third term is at most $Cb\cL(M+b\cL)$. The function $u_2-u_{c,2}$ vanishes for $y\in2\pi\Z$. By Morrey's inequality and \eqref{eq:H0} $u$ is H\"older continuous with the exponent $\frac12$ and the constant $C\|\nabla u\|_4\le C\|\nabla\Theta\|_4\le C\kappa^{-1}$. So for $d_2(y)<\kappa^4$ the third term is at most $Cb\,\kappa^{-1}d_2(y)^{1/2}(1+\log\frac1{d_2(y)})\le Cb$.
+\end{proof}
+
+\subsection{Stability}\label{ss:stability}
+
+\begin{proposition}\label{prop:stability}
+For $0\le t\le T_1$ we have $M(t)\le\kappa^{0.36}\le b$ and $\int_{\mathcal N_{s/5}}|\Theta-b\sigma|\dd z\le\kappa^{3/5}$.
+\end{proposition}
+
+\begin{proof}
+Let $M_*(t)=\kappa^{4/9}e^{\frac9{50}at}$. By \eqref{eq:T1} $M_*\le\kappa^{0.317}$ on $[0,T_1]$. Since $M(0)\le Cb^{3/2}\le C\kappa^{1/2}$, there is a maximal $t_2\in(0,T_1]$ with $M\le M_*$ on $[0,t_2]$. We consider $t\le t_2$. Lemma~\ref{lem:barrier} can be applied.
+
+\emph{A linear lower bound for $\cG$.} Let $j_1\in C^\infty(\R)$ be even with $0\le j_1\le1$, $j_1=1$ on $[-\frac s8,\frac s8]$ and $j_1=0$ outside $[-\frac s5,\frac s5]$, and let
+\[
+X=j_1(\psi)\bigl(-s\sigma+\psi\bigr),\qquad\ell(t)=\int_{\T'}X\,(\Theta(t)-b\sigma)\dd z .
+\]
+The integrand of $\cG$ is non-negative and $g(\psi)=\psi$ on $\mathcal N_s$. So $\cG(\Theta(t))\ge\ell(t)$. At $t=0$ we have $\Theta_0-b\sigma=b(q-\sigma)$ where $q\ne\sigma$, this function has the sign of $-\sigma$, and $j_1(\psi)=1$ there because $c_q=\frac s{100}$; where $q=\sigma$ the integrand of $\cG(\Theta_0)$ and the function $X(\Theta_0-b\sigma)$ vanish. So $\cG(\Theta_0)=\ell(0)$, and $\cG(\Theta_0)-\cG(\Theta(t))\le\ell(0)-\ell(t)$. In each of the strips $0<y<2\pi$, $-2\pi<y<0$ the function $X$ is a function of $\psi$, and $u_2=0$ on the boundaries of the strips. So
+\[
+\ell'=\int(\Theta-b\sigma)\,u\cdot\nabla X\dd z-\kappa\int X\Lambda\Theta\dd z ,
+\]
+where $\nabla X$ is the gradient in the strips. By Lemma~\ref{lem:barrier}(ii) $|u\cdot\nabla X|\le C(M+b\cL)$, and this function is supported in $\mathcal N_{s/5}$. By Lemma~\ref{lem:functional}(iii) the first integral is at most $C(b^2+M^2)(M+b\cL)$. The second term is $-\frac\kappa2\iint(X(z)-X(z'))(\Theta(z)-\Theta(z'))k(z-z')\dd z\dd z'$, and as in the proof of Lemma~\ref{lem:functional}(ii) it is at most $C\kappa\cL^2$; here one also uses that $|X(z)-X(z')|\le C|z-z'|(1+\log_+\frac1{|z-z'|})$ if $z$ and $z'$ lie in the same strip. Therefore
+\begin{equation}\label{eq:Gdiff}
+\cG(\Theta_0)-\cG(\Theta(t))\le C\cL^3\bigl(\kappa+(b^2+M_*(t)^2)(b+M_*(t))\bigr).
+\end{equation}
+
+\emph{Closing the estimate.} By Lemma~\ref{lem:functional}(i) and (ii), $\cQ(\vartheta(t))\le\cQ(\vartheta(0))+\cG(\Theta_0)-\cG(\Theta(t))+C\kappa\cL^2$ with $\cQ(\vartheta(0))\le Cb^3\le C\kappa$, and since $\mu=1+O(s)$, $E\le2\lambda_e\cQ(\vartheta)+CsM^2$. We have $\kappa^{1/2}\le\kappa^{0.05}M_*$, $bM_*^{1/2}\le b\kappa^{-2/9}M_*\le\kappa^{0.1}M_*$, $M_*^{3/2}\le\kappa^{0.15}M_*$ and $b^{1/2}M_*\le\kappa^{0.16}M_*$. So
+\begin{equation}\label{eq:Eplus}
+\sqrt{E_+}\le\kappa^{0.04}M_*(t)+Cs^{1/2}M(t).
+\end{equation}
+By \eqref{eq:coerc} and Lemma~\ref{lem:functional}(ii), $M\le C(\sqrt P+\sqrt{E_+}+sM+M^2+\kappa\cL)$, where the constant in front of $sM$ and that in front of $s^{1/2}M$ in \eqref{eq:Eplus} are absolute. For small $s$ this gives
+\begin{equation}\label{eq:MP}
+M\le C\bigl(\sqrt P+\kappa^{0.04}M_*(t)\bigr).
+\end{equation}
+We insert \eqref{eq:Eplus} and \eqref{eq:MP} in Lemma~\ref{lem:modes}. For small $s$ we obtain $\frac d{dt}\sqrt P\le0.1795\,a\sqrt P+C\kappa^{0.04}M_*(t)$. Moreover $\sqrt{P(0)}\le C(b^3+\kappa b)$, because $\vartheta(0)=b(q-\sigma)$ is odd in $y$ and concentrated near $y\in2\pi\Z$. By Gronwall's lemma $\sqrt{P(t)}\le e^{\frac9{50}at}\bigl(C\kappa+C\cL\kappa^{0.04+4/9}\bigr)$, and \eqref{eq:MP} gives $M(t)\le\kappa^{0.03}M_*(t)$. So $t_2=T_1$.
+
+\emph{The final bound.} We insert $M_*(t)=\kappa^{4/9}e^{\frac9{50}at}$ once more in \eqref{eq:Gdiff}. The terms in $\sqrt{E_+}$ are, up to powers of $\cL$, at most $\kappa^{1/2}$, $bM_*^{1/2}\le\kappa^{1/3+2/9}e^{\frac9{50}at}$, $M_*^{3/2}\le\kappa^{2/3-0.064}e^{\frac9{50}at}$ and $b^{1/2}M_*\le\kappa^{1/6+4/9}e^{\frac9{50}at}$, besides $Cs^{1/2}M$. So $\sqrt{E_+}\le\kappa^{0.49}e^{\frac9{50}at}+Cs^{1/2}M$, and the argument above gives $M(t)\le\kappa^{0.488}e^{\frac9{50}at}\le\kappa^{0.36}$. Since $\eps\le\frac1{500}$, $b\ge\kappa^{0.3534}$. The second claim is Lemma~\ref{lem:functional}(iii).
+\end{proof}
+
+From now on we use the bounds of Proposition~\ref{prop:stability} and Lemma~\ref{lem:barrier} with $M\le b$. In particular for $0\le t\le T_1$
+\begin{equation}\label{eq:uuc}
+|\Theta|\le Cb\ \text{ on }\mathcal N_{s/3},\qquad|u-u_c|+|u\cdot\nabla\psi|\le Cb\cL\ \text{ on }\mathcal N_{s/4}.
+\end{equation}
+
+\section{The plateau}\label{sec:plateau}
+
+\subsection{A maximum principle with cut-offs}\label{ss:max}
+
+\begin{lemma}\label{lem:max}
+Let $f$ be a smooth function on $\R^2\times[0,t_1]$ that is bounded together with its derivatives, and let $D_tf=-\kappa\Lambda f+G$. Let $\chi(z,t)$ take values in $[0,1]$, be smooth in $z$ and Lipschitz continuous and piecewise smooth in $t$, and let $D_t\chi\le0$. Suppose that $\chi$ has compact support in $z$, or that $\chi$ vanishes for large $|y|$ and $\chi$ and $f$ have a common period in $x$. Then $F(t)=\max\{0,\max_z\chi(z,t)f(z,t)\}$ is Lipschitz continuous. For almost every $t$ with $F(t)>0$ and for every point $z_0$ with $\chi(z_0,t)f(z_0,t)=F(t)$ we have $F'(t)\le|G(z_0,t)|+\kappa I(z_0,t)$, where
+\[
+I(z_0,t)=\int_{\R^2}\bigl(\chi(z_0,t)-\chi(z',t)\bigr)f(z',t)\,k(z_0-z')\dd z' .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $F$ and $\chi$ be differentiable at $t$, and let $z_0$ be a maximum point. Then $F'(t)=\partial_t(\chi f)(z_0,t)$ and $\nabla(\chi f)(z_0,t)=0$. So $F'(t)=fD_t\chi+\chi D_tf\le\chi(G-\kappa\Lambda f)$ at $(z_0,t)$, because $f(z_0,t)>0$. Moreover
+\[
+-\chi(z_0)\Lambda f(z_0)=\int\bigl(\chi(z')f(z')-\chi(z_0)f(z_0)\bigr)k(z_0-z')\dd z'+I(z_0)\le I(z_0).\qedhere
+\]
+\end{proof}
+
+Functions on $\T'$ are regarded as periodic functions on $\R^2$. We use the lemma with functions $f$ and $\chi$ for which $|\nabla f|+|\nabla^2\chi|\le\kappa^{-2}$ and $|\nabla\chi|\le\kappa^{-1}$. If $|f|\le m\le1$ in the disc of radius $r\le1$ about $z_0$, then this disc contributes to $I(z_0,t)$ at most
+\begin{equation}\label{eq:disc}
+C\cL\,m\,\|\nabla\chi(t)\|_\infty+\kappa .
+\end{equation}
+Indeed, for $|z'-z_0|<\kappa^4$ replace $f(z')$ by $f(z_0)$ and $\chi(z_0)-\chi(z')$ by $\nabla\chi(z_0)\cdot(z_0-z')$; the main term vanishes by symmetry, and the errors contribute at most $C\kappa^2(1+\|\nabla\chi\|_\infty)$. For $|z'-z_0|>\kappa^4$ integrate $m\|\nabla\chi\|_\infty|z'-z_0|^{-2}$.
+
+Let $\chi^0,\chi^1\in C^\infty(\R)$ take values in $[0,1]$. Let $\chi^0$ be even and non-increasing on $[0,\infty)$, $\chi^0=1$ on $[-1,1]$, $\chi^0=0$ outside $[-2,2]$. Let $\chi^1$ be non-decreasing, $\chi^1=0$ on $(-\infty,0]$, $\chi^1=1$ on $[1,\infty)$.
+
+\subsection{The strain at \texorpdfstring{$O$}{O}, the time \texorpdfstring{$T$}{T} and the front \texorpdfstring{$B$}{B}}\label{ss:strain}
+For $z'=(x',y')$ let $\bar z'=(x',-y')$. For $z=(x,y)$ and a bounded function $f$ on $\R^2$ that is odd in $y$ and Lipschitz continuous near $z$ let
+\begin{equation}\label{eq:u2}
+u_2[f](z)=\int_{y'>0}\mathbf K(z,z')f(z')\dd z',\qquad\mathbf K(z,z')=-\frac{x-x'}{2\pi}\Bigl(\frac1{|z-z'|^3}-\frac1{|z-\bar z'|^3}\Bigr).
+\end{equation}
+Since $|z-\bar z'|^2=|z-z'|^2+4yy'$, for $y,y'>0$ and $r=|z-z'|$
+\begin{equation}\label{eq:kernels}
+|\mathbf K(z,z')|\le C\min\Bigl\{\frac1{r^2},\frac{yy'}{r^4}\Bigr\},\qquad0\le k(z-z')-k(z-\bar z')\le C\min\Bigl\{\frac1{r^3},\frac{yy'}{r^5}\Bigr\}.
+\end{equation}
+So the integral in \eqref{eq:u2} converges absolutely at infinity. If $f$ depends only on $y$, then $u_2[f]=0$, because $\mathbf K$ is odd in $x-x'$. If also $f\in L^2(\R^2)$, then $u_2[f]=\partial_x\Lambda^{-1}f$. We have
+\begin{equation}\label{eq:u2per}
+u_2[\Theta]=\partial_x\Lambda^{-1}\Theta=u_2,\qquad u_2[\Theta_c]=\partial_x\Lambda^{-1}\Theta_c=u_{c,2}.
+\end{equation}
+To see this apply the formula to $\Theta\chi^0(|z|/R')$ and let $R'\to\infty$. The integrals converge by \eqref{eq:kernels}. On the other side we use the Fourier series of $\Theta$ and $\bigl(\partial_x\Lambda^{-1}(e^{i\xi\cdot z}\chi^0(|z|/R'))\bigr)(z)\to\frac{i\xi_1}{|\xi|}e^{i\xi\cdot z}$ for $\xi\ne0$, which holds because the symbol is bounded and continuous at $\xi$. This proves the first formula. The second one follows in the same way for mollifications of $\Theta_c$, and then for $\Theta_c$, which is Lipschitz continuous.
+
+Let $K_1(z')=\frac{3x'y'}{\pi|z'|^5}$. Expanding \eqref{eq:u2} we get
+\begin{equation}\label{eq:K1}
+\mathbf K(z,z')=yK_1(z')+O\bigl(|y||z||z'|^{-4}\bigr)\qquad(|z|\le\tfrac12|z'|,\ y,y'>0).
+\end{equation}
+For $0\le t\le\cL$ define
+\begin{equation}\label{eq:lambda}
+\lambda(t)=-\int_{\{y'>0,\ \max(|x'|,y')>r_1\}}K_1(z')\,\Theta(z',t)\dd z' .
+\end{equation}
+The function $\Theta_c$ vanishes if $\max(|x'|,|y'|)\le r_1$. By \eqref{eq:u2per}, \eqref{eq:K1} and \eqref{eq:ucO}, $\lambda_0=-\int_{y'>0}K_1\Theta_c$. So $\lambda(t)-\lambda_0$ is the integral of $-K_1(b\sigma+\vartheta)$ over the set in \eqref{eq:lambda}, and by Proposition~\ref{prop:stability}
+\begin{equation}\label{eq:lambdat}
+|\lambda(t)-\lambda_0|\le C(b+M(t))\le\kappa^{0.3}\qquad(0\le t\le T_1).
+\end{equation}
+Let $R(t)=\exp\int_0^t\lambda$ as in \eqref{eq:Rh}. Since $\frac1{2}e^{\lambda_0t}\le R(t)\le2e^{\lambda_0t}$ on $[0,T_1]$, there is a time $T\in(0,T_1)$ with
+\begin{equation}\label{eq:T}
+R(T)=\frac b\kappa=\kappa^{-2/3+10\eps}.
+\end{equation}
+Let $B$ be the front \eqref{eq:Bdef} for this function $\lambda$ on $[0,T]$, with $h_0=b$ and $b_+=b+2\kappa\omega$. Then $h(t)=b/R(t)$, $h(T)=\kappa$ and $B(\cdot,0)=b_+Q$. We regard $B$ as a function on $\R^2$ and put $w=\Theta-B$ on $\R^2\times[0,T]$. As $q=Q$ for $|y|\le c_q$ and $\Theta_c=0$ near the grid,
+\begin{equation}\label{eq:B0}
+w(z,0)=bq(y)-b_+Q(y)=-2\kappa\omega\,Q(y)\qquad\text{for }|x|\le r_1,\ |y|\le c_q ,
+\end{equation}
+and $|w(z,0)|\le3\kappa\omega$ for $|x|\le r_1$, $c_q\le|y|\le\pi+r_1$, because there $0\le1-q$, $1-Q\le C\kappa$ and $b\ll\omega$.
+
+\subsection{The plateau: first bound}\label{ss:plateau1}
+The next lemma says that up to the time $T_1$ the fluid from the jumps of $b\sigma$ does not come close to the line $x=0$, except along the line $y=0$. The reason is that it has to pass the hyperbolic points $(\frac\pi a,0)$ and $(\frac\pi a,\pi)$, and it needs the time $\lambda_0^{-1}\log\frac1b$ for each of them, up to small errors, while $e^{\lambda_0T_1}\approx b/\kappa\ll b^{-2}$.
+
+\begin{lemma}\label{lem:plateau1}
+For $0\le t\le T_1$ and $|x|\le r_1$
+\begin{enumerate}
+\item[(i)] $\Theta\le b+C\kappa\cL$ if $|y|\le2\pi-r_1$, and $|\Theta-b|\le C\kappa\cL$ if $Y_0\le y\le2\pi-r_1$;
+\item[(ii)] for $t\le T$: $|w|\le C\kappa\cL$ if $Y_0\le|y|\le\pi+r_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(ii) follows from (i): $|b-B(y,t)|\le2\kappa\omega+C\kappa b/y\le C\kappa$ for $y\ge Y_0$ by Lemma~\ref{lem:B}(b), and $\Theta$ and $B$ are odd in $y$.
+
+(i) \emph{The cut-off.} Let $a_0=b\cL^3$. For $0<y<2\pi$ we use the following functions. All of them have the period $\frac{2\pi}a$ in $x$; in $\chi_4$ this means that $x$ is the representative with $|x|\le\frac\pi a$. Let $X=\operatorname{dist}(x,\frac\pi a+\frac{2\pi}a\Z)$, and let $t_1$ be the time with $y_1(t_1)=\frac12r_1$, where $y_1(t)=Y_0e^{(1+\eps)\lambda_0t}$.
+\begin{align*}
+\chi_1&=1-\chi^0\bigl(\psi/a_1(t)\bigr),&a_1(t)&=(1+t/\cL)a_0,\\
+\chi_2&=\eta(t)\,\chi^1\bigl(2d_2(y)/y_1(t)-1\bigr),&&\text{$\eta=1$ on $[0,t_1]$, $\eta=0$ on $[t_1+1,\infty)$, $\eta'\le0$},\\
+\chi_3&=\chi^1\bigl(2X/x_1(t)-1\bigr)\chi^1\bigl(2d_2(y)/r_1-1\bigr),&x_1(t)&=C_2\frac{a_0}{r_1}\,e^{(1+\eps)\lambda_0(t-t_1)_+},\\
+\chi_4&=\chi^0(x/r_1)\,\chi^1\bigl(2y/Y_0-1\bigr)\chi^0(y/r_1),\\
+\chi_{out}&=\chi^0\bigl(\psi/a_2(t)\bigr),&a_2(t)&=(2-t/\cL)\tfrac s{64}.
+\end{align*}
+So $\chi_1=1$ where $|\psi|\ge4a_0$; $\chi_2=1$ where $d_2(y)\ge y_1(t)$, up to the time $t_1$; $\chi_3=1$ where $X\ge x_1(t)$ and $d_2(y)\ge r_1$; and $\chi_4=1$ where $|x|\le r_1$ and $Y_0\le y\le r_1$. The number $C_2$ is large and depends only on $\eps$. Put
+\[
+\chi=\chi_{out}\Bigl[1-\prod_{i=1}^4(1-\chi_i)\Bigr]\ \text{ for }0<y<2\pi,\qquad\chi=0\ \text{ for the other }y .
+\]
+All $\chi_i$ vanish near $y=0$ and $y=2\pi$, so $\chi$ is smooth in $z$. Since
+\[
+e^{(1+\eps)\lambda_0(T_1-t_1)}=\frac{2Y_0}{r_1}e^{(1+\eps)\lambda_0T_1}=\frac{2Y_0}{r_1}\Bigl(\frac b\kappa\Bigr)^{(1+\eps)^2},
+\]
+we have $x_1(t)\le C\cL^5b^2(b/\kappa)^{(1+\eps)^2}\le\kappa^{27\eps}$ for $t\le T_1$: the exponent of $b^2(b/\kappa)^{(1+\eps)^2}$ is $\frac23+20\eps-(\frac23-10\eps)(1+\eps)^2>28\eps$.
+
+\emph{$D_t\chi\le0$.} By \eqref{eq:uuc} $|u-u_c|$ and $|D_t\psi|$ are at most $Cb\cL$ on $\mathcal N_{s/4}$. We have
+\[
+D_t\chi=\Bigl[1-\prod_i(1-\chi_i)\Bigr]D_t\chi_{out}+\chi_{out}\sum_i(D_t\chi_i)\prod_{j\ne i}(1-\chi_j).
+\]
+We show that every term is $\le0$ on $\operatorname{supp}\chi_{out}$.
+
+$\chi_{out}$ and $\chi_1$: For $r=\psi/a_2(t)$ we have $D_tr=D_t\psi/a_2+rs/(64\cL a_2)$, which has the sign of $r$ for $|r|\ge1$; so $D_t\chi_{out}\le0$. For $r=\psi/a_1(t)$ we have $D_tr=D_t\psi/a_1-ra_0/(\cL a_1)$, which has the sign of $-r$ for $|r|\ge1$, because $a_0/\cL=b\cL^2$; so $D_t\chi_1\le0$.
+
+$\chi_2$: Let $t\le t_1+1$ and $\frac12y_1(t)\le d_2(y)\le y_1(t)\le2r_1$. By \eqref{eq:rate2} $|u_2|\le(1+\frac\eps4)\lambda_0d_2(y)+Cb\cL\le(1+\frac\eps2)\lambda_0d_2(y)$, since $d_2(y)\ge\frac12b\cL^2$. So $D_t(d_2(y)/y_1(t))\le0$ and $D_t\chi_2\le0$.
+
+$\chi_3$, first factor: Let $\frac12x_1(t)\le X\le x_1(t)$ and $d_2(y)\ge\frac12r_1$. If $t\le t_1$, then $d_2(y)\ge y_1(t)$ and $1-\chi_2=0$. If $t\ge t_1$, then by \eqref{eq:rate1} $|u_1|\le(1+\frac\eps4)\lambda_0X+Cb\cL\le(1+\frac\eps2)\lambda_0X$, because $X\ge\frac12C_2a_0/r_1$. So $D_t(X/x_1(t))\le0$.
+
+$\chi_3$, second factor: Let $\frac12r_1\le d_2(y)\le r_1$, $X\ge\frac12x_1(t)$ and $\chi_1\ne1$. Then $|\psi|\le4a_0$, and $d_1(x)d(y)\le C(a_0+b)$ by \eqref{eq:psigrid}. So $d_1(x)\le Ca_0/r_1<\frac12x_1(t)$ if $C_2$ is large. Hence $x$ is not near $\frac\pi a+\frac{2\pi}a\Z$, and the distance of $x$ from $\frac{2\pi}a\Z$ is at most $Ca_0/r_1$. There the fluid moves towards $y\in2\pi\Z$: by \eqref{eq:ucaxis} and \eqref{eq:V} $u_{c,2}\le-cr_1$ if $y\le r_1$ and $u_{c,2}\ge cr_1$ if $y\ge2\pi-r_1$. So $D_td_2(y)<0$, and the derivative of the second factor is $\le0$.
+
+$\chi_4$: Let $|x|\le2r_1$, $\frac12Y_0\le y\le2r_1$. By \eqref{eq:small} $u_2\le-\frac34\lambda_0y+Cb\cL<0$, and $xu_1\ge\frac34\lambda_0x^2-Cb\cL|x|>0$ for $|x|\ge r_1$. So the terms of $D_t\chi_4$ with the derivatives of $\chi^0(x/r_1)$ and of $\chi^1(2y/Y_0-1)$ are $\le0$. The term with the derivative of $\chi^0(y/r_1)$ is supported in $r_1\le y\le2r_1$; there $\chi_3=1$, because $X\ge\frac\pi a-2r_1\ge x_1(t)$. So this term is multiplied by $0$.
+
+\emph{Conclusion for $y\ge Y_0$.} The functions $\chi_i$ and $\chi_{out}$ vary at scales that are at least $cY_0$; here we use \eqref{eq:varsigma} for $\nabla\psi$. So $\|\nabla\chi\|_\infty\le C\cL/Y_0$. We apply Lemma~\ref{lem:max} to $f=\pm(\Theta-b)$, for which $G=0$. By \eqref{eq:uuc} $|f|\le Cb$ in the disc of radius $\frac s{50}$ about each point of $\operatorname{supp}\chi$, and $|f|\le C$ elsewhere. So $I\le C\cL^2b/Y_0+C\le C$ by \eqref{eq:disc}. At $t=0$ we have $\Theta_0=bq(y)$ on $\operatorname{supp}\chi$, and $d_2(y)\ge\frac12Y_0$ there; so $|f|\le C\kappa b/Y_0\le\kappa$ by \eqref{eq:q}. Hence $|\Theta-b|\le C\kappa\cL$ where $\chi=1$. For $|x|\le r_1$ and $Y_0\le y\le2\pi-r_1$ this holds: $\chi_{out}=1$ by the choice of $r_1$, $\chi_4=1$ if $y\le r_1$, and $\chi_3=1$ if $y\ge r_1$.
+
+\emph{The upper bound for all $y$.} For $|y|<2\pi$ let $\chi^+$ be the function that is obtained from $\chi$ if $\chi_4$ is replaced by $\chi^0(x/r_1)\chi^0(|y|/r_1)$ and $y$ by $|y|$ in the other functions. Since $|\psi|$, $u_1$ and $|u_2|$ are even in $y$ and $u_2$ is odd, the same proof gives $D_t\chi^+\le0$. We apply Lemma~\ref{lem:max} to $f=\Theta-b$ and $\chi^+$. Since $\Theta_0\le b$ on $\operatorname{supp}\chi^+$, $\Theta\le b+C\kappa\cL$ where $\chi^+=1$, in particular for $|x|\le r_1$, $|y|\le2\pi-r_1$.
+\end{proof}
+
+\subsection{The velocity in the box}\label{ss:velocity}
+Let $N$ be a large integer that depends only on $\eps$ and will be fixed in Section~\ref{ss:iteration}. For $-1\le i\le N$ let
+\[
+\rho_i=2\rho-\frac{i\rho}N,\qquad\rho_i^+=\rho_i+\frac\rho{2N};\qquad D_i=\{|x|\le\rho_{i-1},\ |y|\le2Y\}\quad(0\le i\le N),
+\]
+so $\rho=\rho_N\le\rho_i^+<\rho_{i-1}\le3\rho$ for $0\le i\le N$, and let
+\begin{equation}\label{eq:mm}
+\mathsf m_i(t)=\Bigl(\int_{|x|\le\rho_{i-1}}\Bigl(\int_0^{Y/8}y\,|w(x,y,t)|\dd y\Bigr)^2\dd x\Bigr)^{1/2}.
+\end{equation}
+
+\begin{lemma}\label{lem:velocity}
+Let $0\le t\le T$, $0\le i\le N$ and $|x|\le\rho_i^+$.
+\begin{enumerate}
+\item[(i)] For $|y|\le Y$ we have $u_2(z)+\lambda y=u_2[w\mathbf 1_{D_i}](z)+E(z)$ with $|E(z)|\le\omega|y|$.
+\item[(ii)] For $\frac14Y\le|y|\le\frac14r_1$ we have $|u_2(z)+\lambda y|\le\omega|y|+C|y|^3+C|y|^{-5/2}\mathsf m_i(t)$.
+\item[(iii)] For $|y|\le Y$ we have $\bigl|\int_{\R^2\setminus D_i}w(z')k(z-z')\dd z'\bigr|\le\Gamma|y|$ with $Y\Gamma\le\kappa^{1/10}\omega$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $y>0$. Since $u_2[B]=0$, we have $u_2=u_2[w]$. We split $\{y'>0\}\setminus D_i$ into the sets
+\begin{align*}
+\mathrm A&=\{|x'|\le\rho_{i-1},\ 2Y<y'\le r_1\},\qquad\mathrm B=\{\rho_{i-1}<|x'|\le r_1,\ y'\le r_1\},\\
+\mathrm C&=\{\max(|x'|,y')>r_1\}.
+\end{align*}
+On $\mathrm A$, and on $\mathrm B$ if $y'\ge Y_0$, we have $|w|\le C\kappa\cL$ by Lemma~\ref{lem:plateau1}. On $\mathrm B$ we have $|x-x'|\ge c\rho$, and $|w|\le Cb$ if $y'\le Y_0$. On $\mathrm C$ we write $w=\Theta_c+(\vartheta+b\sigma-B)$; the second function is the sum of $\vartheta$, with $M\le b$, and of a function that is bounded by $3b$.
+
+(i) By \eqref{eq:kernels} the set $\mathrm A$ contributes at most $Cy\kappa\cL/Y$, and $\mathrm B$ at most $Cy(bY_0^2\rho^{-3}+\kappa\cL\rho^{-1})$. On $\mathrm C$ we use \eqref{eq:K1}. The main term is $y\int_{\mathrm C}K_1w=y\int_{\mathrm C}K_1\Theta$, because $K_1$ is odd in $x'$ and $B$ does not depend on $x'$. By \eqref{eq:lambda} it is $-\lambda y$. The remainder that belongs to $\Theta_c$ is $u_{c,2}(z)+\lambda_0y=O(y(\rho^2+b\rho))$ by \eqref{eq:u2per} and \eqref{eq:ucO}. The remainder of the other functions is at most $Cy\rho b$. Altogether
+\[
+|E|\le Cy\bigl(\kappa\cL Y^{-1}+bY_0^2\rho^{-3}+\kappa\cL\rho^{-1}+\rho^2+\rho b\bigr)\le\omega y ,
+\]
+because $\kappa Y^{-1}=\kappa^{2/3-9\eps}$, $b^3\rho^{-3}=\kappa^{2/5+30\eps}$ and $\rho^2=\kappa^{2/5}$ are $\ll\omega=\kappa^{1/3+\eps}$.
+
+(ii) The disc $|z'-z|\le\frac12y$ lies in $\{y'\ge\frac18Y\}\cap\{|x'|,y'\le r_1\}$, where $|w|\le C\kappa\cL$. Since $|\nabla w|\le\kappa^{-2}$, it contributes at most $C\kappa\cL^2$. If $|x'|\le\rho_{i-1}$ and $y'\le\frac18Y$, then $|\mathbf K|\le Cy'(|x-x'|+y)^{-3}$; by the Cauchy--Schwarz inequality this set contributes at most $Cy^{-5/2}\mathsf m_i$. The points with $\rho_{i-1}<|x'|\le r_1$, $y'\le Y_0$ contribute at most $CybY_0^2\int_{|x-x'|\ge c\rho}(|x-x'|+y)^{-4}\dd x'\le CybY_0^2\rho^{-3}$. The other points with $|x'|,y'\le r_1$ contribute at most $C\kappa\cL\int_{|z-z'|>y/2}\min\{|z-z'|^{-2},yy'|z-z'|^{-4}\}\dd z'\le C\kappa\cL$. On $\mathrm C$ the main term is $-\lambda y$ as in (i), and the remainder is at most $Cy(|z|^2+b|z|)\le Cy(\rho^2+b+y^2)$. Finally $\kappa\ll\omega Y$ and $b\ll\omega$.
+
+(iii) Since $w$ is odd in $y'$, the integral is $\int_{\{y'>0\}\setminus D_i}w(z')(k(z-z')-k(z-\bar z'))\dd z'$. By the second bound in \eqref{eq:kernels} the set $\mathrm A$ contributes at most $Cy\kappa\cL Y^{-2}$ and the set $\mathrm B$ at most $Cy(bY_0^2\rho^{-4}+\kappa\cL\rho^{-2})$. The part of $\Theta_c$ is $-\Lambda\Theta_c(z)$. This function is smooth near $O$ and odd in $y$. The contribution of $\Theta_c^o$ to it is odd in $x$, and $\|\Theta_c^e\|_2\le Cb$. So it is at most $Cy(\rho+b)$. The rest of $\mathrm C$ contributes at most $Cyb$. The products of these coefficients with $Y$ are at most $\cL^4$ times $\kappa Y^{-1}=\kappa^{2/3-9\eps}$, $Yb^3\rho^{-4}=\kappa^{8/15+39\eps}$, $Y\kappa\rho^{-2}$, $Y\rho=\kappa^{8/15+9\eps}$ and $Yb$, and $\kappa^{1/10}\omega=\kappa^{13/30+\eps}$.
+\end{proof}
+
+\subsection{The plateau: sharp bound}\label{ss:plateau2}
+To improve the first bound we follow the fluid that enters the box back to $O''=(0,\pi)$. Let $\tau(y)=\int_y^{\pi/2}\frac{dy'}{|V(y')|}$ for $0<y<\pi$. This function decreases from $+\infty$ to $-\infty$. By the choice of $s$ we have $(1-\frac\eps4)\lambda_0\sin y\le|V(y)|\le(1+\frac\eps4)\lambda_0\sin y$. So
+\begin{equation}\label{eq:tau}
+\tau(y)\ge\frac{\log\frac1y-C}{(1+\frac\eps4)\lambda_0}\ \ (y\le\tfrac\pi2),\qquad\tau(y)\le-\frac{\log\frac1{\pi-y}-C}{(1+\frac\eps4)\lambda_0}\ \ (y\ge\tfrac\pi2).
+\end{equation}
+Let $\tau(-y)=\tau(y)$, $\tau(0)=+\infty$ and $\chi^1(+\infty)=1$.
+
+\begin{lemma}\label{lem:plateau2}
+Let $0\le t_1\le T$.
+\begin{enumerate}
+\item[(i)] $\Theta(\cdot,t_1)\le b+\kappa\omega$ on $\{|x|\le\rho_{-1},\ |y|\le4Y\}$.
+\item[(ii)] Let $0\le i\le N$, $|x_1|\le\rho_i$ and $\frac12Y\le|y_1|\le4Y$. Then at $z_1=(x_1,y_1)$
+\[
+|w(z_1,t_1)|\le4\kappa\omega+C\kappa\int_0^{t_1}y_b(t)^{-7/2}\,\mathsf m_i(t)\dd t,\qquad y_b(t)=\min\bigl\{\tfrac14r_1,\tfrac12Ye^{\lambda_0(t_1-t)/2}\bigr\}.
+\]
+\item[(iii)] For $z_1$ as in \textup{(ii)}, $|w(z_1,t_1)|\le\frac12\bigl(b_+-B(|y_1|,t_1)\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{The cut-off.} Let $a_0=b\cL^3$, $A=(1+\eps)t_1-\tau(4Y)+1$, and
+\[
+\chi_a=\chi^0\bigl(\psi/((2-t/\cL)a_0)\bigr),\qquad\chi_A=\chi^1\bigl(\tau(|y|)-(1+\eps)t+A\bigr).
+\]
+Let $\chi_X(x)$ be a smooth even function that is non-increasing in $|x|$, equal to $1$ for $|x|\le X$ and to $0$ for $|x|\ge X'$, where $X=\rho_{-1}$, $X'=3\rho$ in the proof of (i), and $X=\rho_i$, $X'=\rho_i^+$ in the proof of (ii). Let $\chi=\chi_a\chi_X\chi_A$ for $|y|\le\frac\pi2$ and $\chi=\chi_a\chi_A$ for $\frac\pi2\le|y|<\pi$, both for $|x|\le r_1$, and $\chi=0$ elsewhere.
+
+On $\operatorname{supp}\chi$ we have $|\psi|\le4a_0$, so $|x|d(y)\le Ca_0$ by \eqref{eq:psigrid}. On $\operatorname{supp}\chi_A(\cdot,t)$ we have $\tau(|y|)\ge(1+\eps)t-A\ge-A$. By \eqref{eq:tau} $\tau(4Y)\ge(\log\frac1Y-C)/((1+\frac\eps4)\lambda_0)$, and therefore
+\begin{equation}\label{eq:suppA}
+\pi-|y|\ge ce^{-(1+\frac\eps4)\lambda_0A}\ge cY^{-1}\Bigl(\frac{2b}\kappa\Bigr)^{-(1+\eps)(1+\frac\eps4)}\ge\kappa^{\frac13-18\eps}
+\end{equation}
+there; note that $e^{\lambda_0T}\le2b/\kappa$. Hence $|x|\le Ca_0\kappa^{-\frac13+18\eps}\le\kappa^{27\eps}$ if $|y|\ge\frac\pi2$, and $|x|\le Ca_0$ if $\frac\pi4\le|y|\le\frac{3\pi}4$. So $\chi$ is smooth and has compact support in $\{|x|<r_1,\ |y|<\pi\}$. At the time $t_1$ we have $\chi=1$ at the points in (i) and (ii), because there $|\psi|\le C\rho Y+Cb\le a_0$ and $\tau(|y|)\ge\tau(4Y)$.
+
+We have $D_t\chi\le0$: For $\chi_a$ this is the argument for $\chi_{out}$ in the proof of Lemma~\ref{lem:plateau1}. Where $\chi_X'\ne0$ and $\chi_a\ne0$, $|x|\ge\rho$ and $|y|\le Ca_0/\rho$, so $xu_1\ge\frac34\lambda_0x^2-Cb\cL|x|>0$ by \eqref{eq:small} and \eqref{eq:uuc}. For $\chi_A$ and $y>0$ we have by \eqref{eq:ucaxis} and \eqref{eq:uuc}
+\[
+D_t\tau(y)=-\frac{u_2}{|V(y)|}\le1+C\Bigl(x^2+\frac{b\cL}{d(y)}\Bigr).
+\]
+Where $\nabla\chi_A(\cdot,t)\ne0$, $\tau(|y|)\le1+(1+\eps)t-A\le\tau(4Y)$, so $|y|\ge4Y$ and $b\cL/d(y)\le\kappa^c$ by \eqref{eq:suppA}; moreover $|x|\le\kappa^c$. So $D_t\tau\le1+\eps$ there. For $y<0$ use that $u_2$ is odd in $y$. The functions $\chi_a$, $\chi_X$ and $\chi_A$ vary at scales that are at least $b$; so $\|\nabla\chi\|_\infty\le C/b$.
+
+\emph{Discs and far points.} Let $c_1=\frac18r_1$ and $z_0\in\operatorname{supp}\chi(\cdot,t)$. The disc of radius $c_1$ about $z_0$ lies in $\{|x'|\le r_1,\ |y'|\le\pi+r_1\}$. So by Lemma~\ref{lem:plateau1} in this disc
+\begin{equation}\label{eq:discs}
+\Theta\le b+C\kappa\cL,\qquad|w|\le C\kappa\cL\ \text{ if }|y'|\ge Y_0 .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:far}
+\int_{\mathcal N_{s/5}\setminus\{|z'-z_0|<c_1\}}|\Theta-b\sigma|\,k(z_0-z')\dd z'\le C\kappa^{3/5},\qquad\Bigl|\int_{\R^2\setminus\mathcal N_{s/5}}\Theta(z')\,k(z_0-z')\dd z'\Bigr|\le Cb\cL^3 .
+\end{equation}
+The first bound is Proposition~\ref{prop:stability}. In the second one $\Theta=\Theta_c+b\sigma+\vartheta$, and $b\sigma+\vartheta$ contributes at most $C(b+M)\le Cb$. The part of $\Theta_c$ is $-\Lambda\Theta_c(z_0)$. The contribution of $\Theta_c^e$ to it is at most $C\|\Theta_c^e\|_2\le Cb$. The contribution of $\Theta_c^o$ is a smooth function of $z_0$ near the grid that is odd in $x_0$ and in $y_0$ and odd with respect to $y_0=\pi$. So it is at most $C|x_0|d(y_0)\le Ca_0$.
+
+(i) Let $f=\Theta-b$ in Lemma~\ref{lem:max}, and $f_+=\max\{f,0\}$. Let $z_0$ be a maximum point of $\chi f$ with $\chi f(z_0)=F>0$. Since $\chi f_+\le F$ everywhere, for all $z'$
+\[
+\chi(z_0)f(z')-F\le\min\bigl\{(\chi(z_0)-\chi(z'))f_+(z'),\ \chi(z_0)f(z')\bigr\}.
+\]
+In the proof of Lemma~\ref{lem:max} we may therefore replace $I$ by the integral of $(\chi(z_0)-\chi(z'))f_+(z')k(z_0-z')$ over $\mathcal N_{s/5}$ plus the integral of $\chi(z_0)f(z')k(z_0-z')$ over $\R^2\setminus\mathcal N_{s/5}$. In the disc of radius $c_1$ we have $f_+\le C\kappa\cL$, and by \eqref{eq:disc} it contributes at most $C\kappa\cL^2/b+\kappa$. Outside this disc $f_+\le|\Theta-b\sigma|$, and we use \eqref{eq:far}. Hence $F'\le C\kappa(\kappa b^{-1}\cL^2+\kappa^{3/5}+b\cL^3)\ll\kappa\omega$. Since $\Theta_0=bq\le b$ on $\operatorname{supp}\chi(\cdot,0)$, (i) follows.
+
+(ii) Since $w$ is odd in $y$, let $y_1>0$. We apply Lemma~\ref{lem:max} to $f=\pm w$ and to the cut-off $\chi\chi_b$, $\chi_b=\chi^1(2y/y_b(t)-1)$ for $y>0$. We have $\chi_b(z_1,t_1)=1$. Where $\chi_b$ is not constant in $y$, $\frac12y_b\le y\le y_b\le\frac14r_1$ and $u_2\le-\frac58\lambda_0y$ by \eqref{eq:small} and \eqref{eq:uuc}, while $y_b'\ge-\frac12\lambda_0y_b$; so $D_t(y/y_b)<0$ and $D_t\chi_b\le0$. By \eqref{eq:B}
+\[
+D_tw=-\kappa\Lambda w-(u_2+\lambda y)B_y .
+\]
+Let $z_0=(x_0,y_0)$ be a point of the support of $\chi\chi_b$ at the time $t$. Then $y_0\ge\frac12y_b(t)\ge\frac14Y$.
+
+\emph{The source.} By Lemma~\ref{lem:B} $B_y\le C\kappa b/y_0^2$. If $y_0\le\frac14r_1$, then Lemma~\ref{lem:velocity}(ii) gives
+\[
+|(u_2+\lambda y_0)B_y|\le C\kappa b\bigl(\omega y_0^{-1}+y_0+y_0^{-9/2}\mathsf m_i\bigr)\le C\kappa^{1+\eps}\omega+C\kappa b+C\kappa y_0^{-7/2}\mathsf m_i .
+\]
+If $y_0\ge\frac14r_1$, then $|(u_2+\lambda y_0)B_y|\le C\kappa b$. Recall that $b\ll\omega$.
+
+\emph{Points near $z_0$.} In the disc of radius $r_0=\min\{\frac14y_0,c_1\}$ about $z_0$ we have $y'\ge\frac3{16}Y\ge Y_0$ and $|w|\le C\kappa\cL$ by \eqref{eq:discs}. By \eqref{eq:disc} it contributes to $\kappa I$ at most $C\kappa(\kappa\cL^2b^{-1}+\kappa)\ll\kappa\omega$.
+
+\emph{The square.} Let $y_0\le\frac12r_1$. We consider the points $z'$ with $|x'|,|y'|\le r_1$ and $|z'-z_0|\ge r_0$. If $|x'|\le\rho_{i-1}$ and $|y'|\le\frac18Y$, or if $|x'|>\rho_{i-1}$ and $|y'|\le Y_0$, then $\chi\chi_b(z')=0$. Both sets are symmetric in $y'$ and $w$ is odd in $y'$; so we can use the second bound in \eqref{eq:kernels}. The first set contributes to $I$ at most
+\begin{equation}\label{eq:mterm}
+C\int_{|x'|\le\rho_{i-1}}\frac{y_0}{(|x_0-x'|+y_0)^5}\int_0^{Y/8}y'|w(z')|\dd y'\dd x'\le Cy_0^{-7/2}\mathsf m_i ,
+\end{equation}
+and the second set at most $Cby_0Y_0^2\max\{\rho,y_0\}^{-4}\le CbY_0^2\rho^{-3}$. At the other points $|w|\le C\kappa\cL$, and they contribute at most $C\kappa\cL/Y$.
+
+\emph{The other points.} There remain the points outside the square $|x'|,|y'|\le r_1$ and, if $y_0>\frac12r_1$, all points with $|z'-z_0|\ge r_0=c_1$. Their distance from $z_0$ is at least $c_1$. We write $w=\Theta-B$ and $|b\sigma-B|\le3b$. By \eqref{eq:far} the points in $\mathcal N_{s/5}$ contribute at most $C(\kappa^{3/5}+b)$. Outside $\mathcal N_{s/5}$ we have $\chi=0$, and by \eqref{eq:far} the contribution is at most $Cb\cL^3$.
+
+All these contributions to $I$, except \eqref{eq:mterm}, are $\ll\omega$; the critical one is $b\cL^3$. At $t=0$ we have $|w|\le3\kappa\omega$ on the support of $\chi\chi_b$ by \eqref{eq:B0} and the line after it. Since $y_0\ge\frac12y_b(t)$ and $t_1\le\cL$, Lemma~\ref{lem:max} gives (ii).
+
+(iii) In the proof of (ii) we can estimate the integral over $x'$ in \eqref{eq:mterm}, and the corresponding one in Lemma~\ref{lem:velocity}(ii), by the supremum of the inner integral over $x'$. By Lemma~\ref{lem:plateau1} this supremum is at most $C(bY_0^2+\kappa\cL Y^2)\le CbY_0^2$. So $y_0^{-7/2}\mathsf m_i$ can be replaced by $CY^{-3}bY_0^2=C\kappa^{3\eps}\cL^4$, and $|w(z_1,t_1)|\le4\kappa\omega+C\kappa^{1+3\eps}\cL^5$. On the other hand $b_+-B(|y_1|,t_1)\ge c\kappa b/Y=c\kappa^{1+\eps}$, and $\omega\ll\kappa^\eps$.
+\end{proof}
+
+\section{The front}\label{sec:front}
+
+\subsection{The functional in the box}\label{ss:box}
+By Lemma~\ref{lem:plateau2}(i) and because $\Theta$ is odd in $y$, for $0\le t\le T$
+\begin{equation}\label{eq:strip}
+|\Theta|\le b+\kappa\omega=b_+-\kappa\omega\qquad\text{on }\{|x|\le\rho_{-1},\ |y|\le4Y\}.
+\end{equation}
+So on this set the functions $Z=B^{-1}(\Theta,t)$ and
+\[
+p=\int_{B(y,t)}^\Theta(B^{-1}(q,t)-y)\dd q=\Bigl|\int_y^Z|y'-y|B_y(y',t)\dd y'\Bigr|
+\]
+are defined, and Lemma~\ref{lem:pineq} holds for them. The function $p$ is even in $y$. By \eqref{eq:strip} and Lemma~\ref{lem:B}(b)
+\begin{equation}\label{eq:Zmax}
+|Z|\le Z_*:=Cb/\omega .
+\end{equation}
+
+\begin{lemma}\label{lem:apriori}
+For $0\le t\le T$ and $|x|\le\rho_{-1}$
+\[
+\int_{-2Y}^{2Y}p\dd y\le CbY_0^2,\qquad\Bigl(\int_0^{Y/8}y|w|\dd y\Bigr)^2\le CbY_0^2\int_0^{Y/8}p\dd y .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $0\le y\le Y_0$. By Lemma~\ref{lem:B}(b) $B(y,t)\le B(Y_0,t)\le b$, so $p\le\int_{|q|\le b+\kappa\omega}|B^{-1}(q,t)|\dd q+y|w|\le2\int_0^{Z_*}y'B_y(y',t)\dd y'+CbY_0\le CbY_0$, by Lemma~\ref{lem:B}(a). Let $Y_0\le y\le2Y$. By Lemma~\ref{lem:plateau1} $\Theta\ge b-C\kappa\cL$, so $Z>0$. If $Z\ge y$, then $p=\int_y^Z(\Theta-B(y'))\dd y'\le\int_y^{Z_*}(b_+-B)\le C\kappa b\cL$. If $Z<y$, then $p=\int_Z^y(B(y')-\Theta)\dd y'\le y(b_+-\Theta)\le C\kappa\cL y$. Hence $\int_0^{2Y}p\dd y\le C(bY_0^2+\kappa\cL Y^2)\le CbY_0^2$. For the second bound use Lemma~\ref{lem:pineq}(b) and the Cauchy--Schwarz inequality; with $h=h(t)\le b$ we get
+\[
+\Bigl(\int_0^{Y/8}y|w|\dd y\Bigr)^2\le C(\kappa bY+bh^2)\int_0^{Y/8}p\dd y+C\Bigl(\int_0^{Y/8}p\dd y\Bigr)^2\le CbY_0^2\int_0^{Y/8}p\dd y ,
+\]
+because $\kappa Y\le Y_0^2$, and by the first bound.
+\end{proof}
+
+For $0\le i\le N$ let $\chi_i(x)$ be a smooth even function that is non-increasing in $|x|$, with $\chi_i=1$ for $|x|\le\rho_i$ and $\chi_i=0$ for $|x|\ge\rho_i^+$. Let $\zeta(y)$ be smooth, even and non-increasing in $|y|$, $\zeta=1$ for $|y|\le\frac12Y$ and $\zeta=0$ for $|y|\ge Y$. The derivatives of order $m$ are at most $C\rho^{-m}$ and $CY^{-m}$. Let
+\begin{gather*}
+\cP_i(t)=\int_{\R^2}\chi_i\zeta p\dd z\quad(0\le i\le N),\qquad\cP_{-1}(t)=\int_{\{|x|\le\rho_{-1},\,|y|\le Y\}}p\dd z,\\
+\cI_i(t)=\int_{\{|x|\le\rho_i,\,Y/2\le|y|\le2Y\}}p\dd z\quad(0\le i\le N).
+\end{gather*}
+Then $\int_{D_i}p\dd z\le\cP_{i-1}+\cI_{i-1}$ for $1\le i\le N$.
+
+\begin{proposition}\label{prop:P}
+For $1\le i\le N$ and $0\le t\le T$, with $h=h(t)$,
+\[
+\cP_i'\le-(\lambda-C\kappa^\eps)\cP_i+C\kappa^\eps\cP_{i-1}+C\cI_{i-1}+C\kappa^{-\eps}\omega^2\rho b(\kappa Y+h^2)+C\kappa^{-\eps}\rho Y^3\,\frac{(\kappa\omega)^2}{\kappa b}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\Phi=\chi_i\zeta$. Its support lies in the interior of $D_i$. We have $\cP_i'=\int\Phi D_tp\dd z+\int p\,u\cdot\nabla\Phi\dd z$. We use Proposition~\ref{prop:p} with $D=D_i$ and denote by $p^\flat$ the function that is equal to $p$ on $D_i$ and to $0$ elsewhere. Together with Lemma~\ref{lem:velocity}(i) and (iii) this gives $\cP_i'\le-\lambda\cP_i+I_1+\dots+I_5$, where
+\begin{gather*}
+I_1=\int p\,u\cdot\nabla\Phi\dd z,\qquad I_2=\int\Phi|w||E|\dd z,\qquad I_3=-\int\Phi w\,u_2[w\mathbf 1_{D_i}]\dd z,\\
+I_4=-\kappa\int\Phi\Lambda p^\flat\dd z,\qquad I_5=\kappa\int\Phi|Z-y|\,\Gamma|y|\dd z .
+\end{gather*}
+
+$I_1$: For $\rho\le|x|\le3\rho$ and $|y|\le Y$ we have $xu_1\ge\frac34\lambda_0x^2-Cb\cL|x|>0$ by \eqref{eq:small} and \eqref{eq:uuc}. So $\int p\zeta u_1\chi_i'\le0$. Since $|u_2|\le C(|y|+b\cL)\le CY$, $\int p\chi_iu_2\zeta'\le C\cI_{i-1}$.
+
+$I_2$: By Lemma~\ref{lem:pineq}(b) and the Cauchy--Schwarz inequality $\int\Phi|w||y|\dd z\le8\cP_i+C\bigl(\rho b(\kappa Y+h^2)\bigr)^{1/2}\cP_i^{1/2}$; here we used that the set $\{|x|\le3\rho,|y|\le4h\}$ has the measure $C\rho h$. So $I_2\le C\kappa^\eps\cP_i+C\kappa^{-\eps}\omega^2\rho b(\kappa Y+h^2)$.
+
+$I_3$ (the velocity of the front itself): On $D_i$ the velocity $u_2[w\mathbf 1_{D_i}]$ is given by the odd kernel $-\xi_1/(2\pi|\xi|^3)$, $\xi=z-z'$. We antisymmetrize the integral over $D_i\times D_i$ and then fold it to $y,y'>0$; $w$ is odd and $\Phi$ is even in $y$. This gives
+\[
+I_3=-\iint_{\{z,z'\in D_i,\ y,y'>0\}}w(z)w(z')\,\mathbf K(z,z')\bigl(\Phi(z)-\Phi(z')\bigr)\dd z\dd z' .
+\]
+We have $|\Phi(z)-\Phi(z')|\le CY^{-1}|z-z'|$, and by \eqref{eq:kernels} $|z-z'||\mathbf K(z,z')|\le CH(z,z')$, where $H=\min\{r^{-1},yy'r^{-3}\}$, $r=|z-z'|$. By Lemma~\ref{lem:pineq}(a)
+\[
+|I_3|\le\frac{Cb}Y\iint p(z)^{1/2}p(z')^{1/2}\frac{H(z,z')}{(a_ya_{y'})^{1/2}}\dd z\dd z' ,\qquad a_y=|y|+\delta(t).
+\]
+The integral $\int_\R H\dd x'$ is at most $C(1+\log_+\frac y{|y-y'|})$ for $\frac12y\le y'\le2y$, and at most $C\min\{y,y'\}/\max\{y,y'\}$ otherwise. Therefore
+\[
+\int_{\{y'>0\}}\frac{H(z,z')}{(a_ya_{y'})^{1/2}}\dd z'\le\frac{Cy}{a_y}+C\int_0^{y/2}\frac{y'}y\frac{dy'}{(yy')^{1/2}}+C\int_{2y}^\infty\frac y{y'}\frac{dy'}{(yy')^{1/2}}\le C .
+\]
+By Schur's test $|I_3|\le CbY^{-1}\int_{D_i}p\le C\kappa^\eps(\cP_{i-1}+\cI_{i-1})$.
+
+$I_4$: Since $|\nabla^2\Phi|\le CY^{-2}$, $I_4=-\kappa\int p^\flat\Lambda\Phi\dd z\le C\kappa Y^{-1}\int_{D_i}p\le C\kappa^\eps(\cP_{i-1}+\cI_{i-1})$.
+
+$I_5$: On $\operatorname{supp}\Phi$ we have $\kappa\Gamma|y|\le\kappa Y\Gamma\le\kappa^{1/10}\kappa\omega$. Where $|Z-y|\le a_y$, Lemma~\ref{lem:pineq}(c) gives $|Z-y|\le Ca_y(p/(\kappa b))^{1/2}$, and so
+\[
+\kappa|Z-y|\Gamma|y|\le CY\kappa\omega\Bigl(\frac p{\kappa b}\Bigr)^{1/2}\le\kappa^\eps p+C\kappa^{-\eps}\frac{Y^2(\kappa\omega)^2}{\kappa b}.
+\]
+Where $|Z-y|\ge a_y$, we have $p\ge c\kappa b$, and $|Z-y|\le Z_*+Y\le Cb/\omega$ by \eqref{eq:Zmax}; so $\kappa|Z-y|\Gamma|y|\le C\kappa^{1/10}\kappa b\le C\kappa^{1/10}p$. Hence $I_5\le C\kappa^\eps\cP_i+C\kappa^{-\eps}\rho Y^3(\kappa\omega)^2/(\kappa b)$.
+\end{proof}
+
+\subsection{Iteration over the boxes}\label{ss:iteration}
+
+\begin{proposition}\label{prop:iter}
+If $N$ is large enough, depending on $\eps$, then
+\[
+\int_{\{|x|\le\rho,\ |y|\le Y/2\}}p(z,T)\dd z\le C\kappa^{2\eps}\,b\rho\kappa^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\Sigma(t)=\kappa^{2\eps}b\rho\kappa^2\,R(T)/R(t)$; then $R\Sigma$ does not depend on $t$. Let $\alpha_i=\sup_{0\le t\le T}\cP_i(t)/\Sigma(t)$. By Lemma~\ref{lem:apriori} $\cP_{-1}$ and $\cP_0$ are at most $C\rho bY_0^2$, so $\alpha_{-1},\alpha_0\le\kappa^{-2}$. We claim that
+\begin{equation}\label{eq:alpha}
+\alpha_i\le C+C\kappa^{\eps/2}(\alpha_{i-1}+\alpha_{i-2})\qquad(1\le i\le N).
+\end{equation}
+
+\emph{The top of the box.} Let $|x_1|\le\rho_{i-1}$ and $\frac12Y\le|y_1|\le2Y$. By Lemma~\ref{lem:plateau2}(iii) we can apply Lemma~\ref{lem:pineq}(d) at $z_1$, and by Lemma~\ref{lem:plateau2}(ii), with $i-1$ in place of $i$, and Lemma~\ref{lem:apriori}
+\[
+\cI_{i-1}(t)\le\frac{C\rho Y^3}{\kappa b}\Bigl[(\kappa\omega)^2+\kappa^2bY_0^2\Bigl(\int_0^ty_b(t')^{-7/2}\cP_{i-2}(t')^{1/2}\dd t'\Bigr)^2\Bigr],\qquad y_b(t')=\min\bigl\{\tfrac14r_1,\tfrac12Ye^{\lambda_0(t-t')/2}\bigr\}.
+\]
+Here $\cP_{i-2}(t')\le\alpha_{i-2}\Sigma(t)R(t)/R(t')\le4\alpha_{i-2}\Sigma(t)e^{\lambda_0(t-t')}$ and $y_b(t')^{-7/2}\le CY^{-7/2}e^{-7\lambda_0(t-t')/4}+C$. So the integral over $t'$ is at most $C(\alpha_{i-2}\Sigma(t))^{1/2}(Y^{-7/2}+R(T)^{1/2})\le C(\alpha_{i-2}\Sigma(t))^{1/2}Y^{-7/2}$, and
+\begin{equation}\label{eq:top}
+\cI_{i-1}(t)\le C\rho Y^3\frac{(\kappa\omega)^2}{\kappa b}+C\rho\kappa Y_0^2Y^{-4}\,\alpha_{i-2}\Sigma(t).
+\end{equation}
+
+\emph{Sizes.} By \eqref{eq:param} and \eqref{eq:T}
+\begin{gather*}
+\rho Y^3\frac{(\kappa\omega)^2}{\kappa b}=\kappa^{9\eps}\,b\rho\kappa^2,\qquad
+\kappa^{-\eps}\omega^2\rho b\,\kappa Y=\kappa^{10\eps}\,b\rho\kappa^2,\qquad
+\kappa^{-\eps}\omega^2\rho b\,h(t)^2=\kappa^{11\eps}\,b\rho\kappa^2\frac{R(T)}{R(t)^2},\\
+\rho\kappa Y_0^2Y^{-4}=\kappa^{8/15-16\eps}\cL^4\le\kappa^{1/5}.
+\end{gather*}
+For the third identity note that $h(t)=\kappa R(T)/R(t)$ and $\kappa^{2/3}=\kappa^{10\eps}/R(T)$. So the terms in Proposition~\ref{prop:P} that do not contain $\cP$ or $\cI$ are at most $C\kappa^{5\eps}\Sigma(t)$. At $t=0$ we have $\Theta_0=bQ=(b/b_+)B(\cdot,0)$ and $|w|\le2\kappa\omega$ for $|x|\le\rho_{-1}$, $|y|\le Y$. So $Z$ lies between $0$ and $y$, $B_y\ge c\kappa bY^{-2}$ there, $p\le|w||Z-y|\le Cw^2Y^2/(\kappa b)$, and $\cP_i(0)\le C\rho Y^3(\kappa\omega)^2/(\kappa b)\le\Sigma(0)$.
+
+\emph{Conclusion.} Since $R'=\lambda R$, Proposition~\ref{prop:P} and \eqref{eq:top} give
+\[
+(R\cP_i)'\le C\kappa^\eps R\cP_i+C\bigl(\kappa^\eps\alpha_{i-1}+\kappa^{1/5}\alpha_{i-2}+\kappa^{4\eps}\bigr)R\Sigma .
+\]
+As $T\le\cL$ and $R\Sigma$ is constant, Gronwall's lemma gives \eqref{eq:alpha}. By \eqref{eq:alpha}, $\max\{\alpha_{2m-1},\alpha_{2m}\}\le C+C\kappa^{\eps/2}\max\{\alpha_{2m-3},\alpha_{2m-2}\}$ for $1\le m\le\frac N2$. So for $N=2m$ and $m\ge7/\eps$ we get $\alpha_N\le C$, and $\Sigma(T)=\kappa^{2\eps}b\rho\kappa^2$.
+\end{proof}
+
+\subsection{End of the proof}\label{ss:end}
+By Lemma~\ref{lem:B}(b) there is a constant $C_2\ge4$ with $B(y,T)\ge\frac b2$ for $y\ge C_2\kappa$; recall that $h(T)=\kappa$. Suppose that
+\begin{equation}\label{eq:H}
+\|\nabla\Theta(t)\|_\infty\le\frac1{8C_2}\,\frac b\kappa\qquad\text{for }0\le t\le\cL .
+\end{equation}
+Then \eqref{eq:H0} holds, and all results of Sections~\ref{sec:stab}--\ref{sec:front} can be used. Since $\Theta(x,0,T)=0$, we have $\Theta(z,T)\le\frac b4$ for $0\le y\le2C_2\kappa$. So for $\frac32C_2\kappa\le y\le2C_2\kappa$ and $|x|\le\rho$ we have $Z<C_2\kappa$ and
+\[
+p(z,T)=\int_Z^y\bigl(B(y',T)-\Theta(z,T)\bigr)\dd y'\ge\int_{C_2\kappa}^y\frac b4\dd y'\ge cb\kappa .
+\]
+Hence $\int_{\{|x|\le\rho,\,|y|\le Y/2\}}p(z,T)\dd z\ge cb\rho\kappa^2$. For small $\kappa$ this contradicts Proposition~\ref{prop:iter}. So \eqref{eq:H} is false, that is,
+\[
+\sup_{0\le t\le\log(1/\kappa)}\|\nabla\Theta(t)\|_\infty>\frac1{8C_2}\,\frac b\kappa=c\,\kappa^{-2/3+10\eps}.
+\]
+The datum has mean zero and satisfies $\|\Theta_0\|_\infty+\|\nabla\Theta_0\|_\infty\le C$. This proves Theorem~\ref{thm:visc} on the torus $\T'$.
+
+
+\section{End of the proofs}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:visc}]
+Both periods $\frac{8\pi}3$ and $4\pi$ of $\T'$ divide $8\pi$. So the functions $\Theta$ of Section~\ref{sec:front} have the period $8\pi$ in both variables, and $\Theta(4z,4t)$ is a solution of \eqref{eq:visc} on $\T^2$ with the same $\kappa$. The supremum of $\|\nabla\Theta(4\,\cdot,4t)\|_\infty$ over $0\le t\le\frac14\cL$ is four times the supremum of $\|\nabla\Theta(t)\|_\infty$ over $0\le t\le\cL$, which was estimated in Section~\ref{sec:front}. The norms of the datum are changed by a factor at most $4$. The datum has mean zero, because $\Theta_0\in\cK$ is odd in $y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It is enough to consider $\frac23-\frac1{50}\le\alpha<\frac23$. Let $\eps=\frac1{10}(\frac23-\alpha)\in(0,\frac1{500}]$, let $C_0\ge1$ be the constant $C$ in Theorem~\ref{thm:visc} for this $\eps$, let $M\ge C_0/\kappa_0$ and $\kappa=C_0/M$. Let $\Theta_0$ be the datum in Theorem~\ref{thm:visc}. Then $\theta_0=\kappa^{-1}\Theta_0$ has mean zero and $\|\theta_0\|_\infty\le C_0/\kappa=M$, and the solution $\theta$ of \eqref{eq:sqg} satisfies
+\[
+\sup_{t\ge0}\frac{\|\nabla\theta(t)\|_\infty}{\|\nabla\theta_0\|_\infty}\ge\frac{c\,\kappa^{-\alpha}}{C_0}\ge c_\alpha M^\alpha .
+\]
+So $G_\T(M)\ge c_\alpha M^\alpha$. For the plane we use the comparison theorem \cite[Theorem~2]{P}: if $\theta_0\in C^\infty(\T^2)$ is not zero, has mean zero and $\|\theta_0\|_\infty\le M$, then the solution on $\T^2$ satisfies $\sup_t\|\nabla\theta(t)\|_\infty\le G_\R(M)\|\nabla\theta_0\|_\infty$. Hence $G_\R(M)\ge c_\alpha M^\alpha$.
+\end{proof}
+
+\begin{thebibliography}{McS}
+
+\bibitem[CC]{CC}
+A.~C\'ordoba and D.~C\'ordoba, \emph{A maximum principle applied to quasi-geostrophic equations}, Comm. Math. Phys. \textbf{249} (2004), no.~3, 511--528.
+
+\bibitem[KM]{KM}
+P.~D. Killworth and M.~E. McIntyre, \emph{Do Rossby-wave critical layers absorb, reflect, or over-reflect?}, J. Fluid Mech. \textbf{161} (1985), 449--492.
+
+\bibitem[KNV]{KNV}
+A.~Kiselev, F.~Nazarov and A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent. Math. \textbf{167} (2007), no.~3, 445--453; arXiv:math/0604185.
+
+\bibitem[McS]{McS}
+M.~E. McIntyre and T.~G. Shepherd, \emph{An exact local conservation theorem for finite-amplitude disturbances to non-parallel shear flows, with remarks on Hamiltonian structure and on Arnol'd's stability theorems}, J. Fluid Mech. \textbf{181} (1987), 527--565.
+
+\bibitem[MX]{MX}
+C.~Miao and L.~Xue, \emph{Global well-posedness for a modified critical dissipative quasi-geostrophic equation}, J. Differential Equations \textbf{252} (2012), no.~1, 792--818; arXiv:0901.1368.
+
+\bibitem[P]{P}
+Curated by Paata Ivanisvili, \emph{Lower bounds for gradient growth in the critical surface quasi-geostrophic equation}, version 2 (file \texttt{paper/sqg-gradient-growth/main\_v2.tex}).
+
+\bibitem[St]{St}
+E.~M. Stein, \emph{Singular Integrals and Differentiability Properties of Functions}, Princeton Mathematical Series \textbf{30}, Princeton University Press, Princeton, 1970.
+
+\end{thebibliography}
+
+\end{document}

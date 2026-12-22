@@ -7324,12 +7324,15 @@ problems:
   year: 2016
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'No progress by this project on the question, which is for a fixed deletion probability q. Literature: T(n) is not bounded by a polynomial. For every fixed deletion probability q in (0,1), every error probability δ in (0,1) and every c < 1/(4 log 2), T(n) ≥ n^{c log log n} for all large n (manuscript without named human authors, 24 September 2026, Theorem 1.1). In the other direction log T(n) ≤ C_q (log n)³ (log log n)⁶ for fixed q and large n: exp(C (1 − q)^{−1} (log n)³ (1 + log log(2n))⁶) traces suffice for every q < 1, with an absolute constant C (manuscript without named human authors, 5 October 2026, Theorem 1). Both manuscripts are not refereed, automated assistance is disclosed; both complete proofs were checked independently twice by this project, no gap. The first quasipolynomial upper bound, exp((1 − q)^{−7/3} (log₂ n)^C), is due to Burudgunte–Valiant–Wang (preprint of July 2026, Theorem 43; checked twice, correct up to routine additions). Open: the order of growth of log T(n), between a multiple of (log n)(log log n) and (log n)³ (log log n)⁶. A verified remark of this project (passed hostile audit and blind reconstruction) concerns another regime, small retention probability p = 1 − q; for fixed q it gives nothing new. Let κ(n) be the least k such that different words of length n have different k-decks (multisets of k-letter subsequences). For fixed n the number of traces is of the order p^{−κ(n)} as p → 0. For p = n^{−a} with fixed a > 0 it grows faster than every power of n. An upper bound exp(C p^{−α} (log 2n)^β) for all n and all p ≥ 1/n with some α < 1 would improve the bound κ(n) = O(√n) of Krasikov and Roditty by a power of n; one case of this relation was observed by Z. Chase (2022)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: lower bounds for a restricted class of estimators; nothing new on the order of T(n), the number of traces needed, for all estimators. For every fixed deletion probability q in (0,1), all large n and all 1 ≤ k ≤ log n/(100 log log n) there are two different words x, y of length n such that |E f(trace of x) − E f(trace of y)| ≤ exp(−n^{1/(7k)}) for every function f with values in [−1,1] that depends on at most k letters of the trace, at arbitrary places; for sums of such functions, with values in [−1,1], the bound is exp(−n^{1/(8k)}). So estimators that use only the letters at k fixed places of each trace need at least a constant times exp(n^{1/(7k)}) traces, and algorithms that use only approximate expectations of functions of k letters (statistical queries) need an accuracy below exp(−n^{1/(7k)}). For k = 2 this proves, in a strong form, a statement that Chen, De, Lee and Servedio (RANDOM 2024) had posed as a goal (accuracy n^{−ω(1)}). For k = 1 a stronger bound was known (Nazarov–Peres; De–O''Donnell–Servedio), and for consecutive letters as well (Chen–De–Lee–Servedio); for k ≥ 2 and arbitrary places the result is new as far as we can tell. In a simplified model of the construction behind the best lower bound for T(n), this construction gives nothing beyond C (log n) log log n for log T(n); this is a statement about the model, not about T(n). A second verified remark concerns small retention probability p = 1 − q. Let κ(n) be the least k such that different words of length n have different k-decks (multisets of k-letter subsequences). For fixed n the number of traces is of the order p^{−κ(n)} as p → 0, and for p = n^{−a} with fixed a > 0 it grows faster than every power of n. Literature on the question (not refereed; proofs checked twice by this project): T(n) ≥ n^{c log log n} for every fixed q, every c < 1/(4 log 2) and all large n, so T(n) is not bounded by a polynomial (manuscript of 24 September 2026); log T(n) ≤ C_q (log n)³ for fixed q and large n (by the proof in a manuscript of 5 October 2026, with a short change of its last estimate); the first quasipolynomial upper bound is due to Burudgunte–Valiant–Wang (July 2026). Open: the order of growth of log T(n) between (log n) log log n and (log n)³; the right accuracy for fixed k ≥ 2; the least k for which statistics of k letters suffice with accuracy exp(−(log n)^A), which lies between log n/log log n and (log n)², up to constants'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: 'Quantitative lower bounds for trace reconstruction, manuscript without named human authors (24 September 2026; not refereed; automated assistance disclosed; proof checked twice by this project): T(n) ≥ n^{c log log n} for every fixed q in (0,1) and every c < 1/(4 log 2), so T(n) is not polynomial'
     url: https://doi.org/10.83295/x4x9-capg
     locator: Thm 1.1
+  - label: 'Uniform quasipolynomial-time trace reconstruction, manuscript without named human authors (5 October 2026; not refereed; automated assistance disclosed; proof checked twice by this project): its proof gives log T(n) ≤ C_q (log n)³ for fixed q'
+    url: https://doi.org/10.83295/wutv-gb4e
+    locator: Thms 1.1 and 2.2, (4.23)
   - label: 'A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction, manuscript without named human authors (5 October 2026; not refereed; automated assistance disclosed; proof checked twice by this project): log T(n) ≤ C_q (log n)³ (log log n)⁶ for fixed q'
     url: https://doi.org/10.83295/argy-99np
     locator: Thm 1
@@ -7341,7 +7344,25 @@ problems:
     locator: Thm 1
   - label: Z. Chase, Proc. STOC 2021; best refereed upper bound exp(Õ(n^{1/5}))
     url: https://doi.org/10.1145/3406325.3451118
-  target: trace-reconstruction-worst-case
+  - label: X. Chen, A. De, C. H. Lee, R. A. Servedio, RANDOM 2024, LIPIcs 317, 52:1–52:24; lower bound for statistics of consecutive letters, and the goal for statistics of two letters at arbitrary places
+    url: https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2024.52
+    locator: Thm 6, Section 1.3
+  target: trace-reconstruction-order
+  progress: partial
+  result: partial
+  short_title: 'Trace reconstruction: no bounded function of k letters of the trace separates all pairs of words by more than exp(−n^{1/(7k)}); order of the number of traces open'
+  keywords:
+  - trace reconstruction
+  - deletion channel
+  - statistical queries
+  - sample complexity
+  - lower bounds
+  - vanishing moments
+  - Thue–Morse sequence
+  - negative binomial distribution
+  - k-decks
+  - quasipolynomial bounds
+  recorded: '2026-12-22 09:04 PT'
 - id: N204
   slug: improved-beckner-inequalities-on-the-hamming-cub
   title: Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2}
