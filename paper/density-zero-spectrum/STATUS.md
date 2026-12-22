@@ -1,3 +1,9 @@
+## Version 2.2 (09:03 PT, 22 December 2026): dated note, the question of Nazarov and Olevskii is answered; the paper stays FINAL
+
+The answer is positive: `paper/uniform-density-zero-spectrum` (final). For indicator functions the question remains open. The abstract, Sections 1.1, 1.4 and 9 say so now, with the date; one reference is added. The theorems and problems of this paper are not affected.
+No theorem, proof or number changed. **The new sentences were not read by the paper auditors of this paper.** Exact old and new text: `REVISIONS.md`, section "Version 2.2".
+22 pages. `main.tex` md5 `20b905e00238bcbee22d275cbf3a9b2c`, `main.pdf` md5 `5ae38a0b211192316b9862fa4f651015`. Clean build, no warnings. Version 2.1, the text before: `main.tex` md5 `9fc41f27f3705028423f866943501732`, `main.pdf` md5 `12bf664004504738c28e53d3ccb5a7a2`; its record follows. Where the records below say that N161 is partial or that the question remains open, they describe the state before 22 December 2026.
+
 ## Version 2.1 (01:02 PT, 22 December 2026): one item added to the known results (regular spectra); the paper stays FINAL
 
 B. Jaye and M. Mitkovski (Int. Math. Res. Not. IMRN 2022), Theorem 1.6, after J. Bourgain and S. Dyatlov (Ann. of Math. 2018), is cited: if the spectrum of a nonzero function in L^2(R) is regular in their sense, the function cannot vanish on intervals of a fixed length at bounded distances from each other. This restricts the support of examples with such spectra. Item added at the end of the list in Section 1.2; two references added.

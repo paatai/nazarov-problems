@@ -112,7 +112,7 @@ Let δ > 0 and a > 0. D*(Q) = lim_R sup_x|Q∩(x−R,x+R)|/(2R); spec F is the c
 | File | md5 | Remark |
 |---|---|---|
 | `MAIN_READY_A3.txt` | 583c93aa373cc8d02fd069b1fa6a9555 (checked), 3622240e3ba47058dd60e76897effa5f (now) | the statements; since the checks only the errata at the end were added |
-| `paper/uniform-density-zero-spectrum/main.tex` | f62bc7b28ce7e754944c16a339c26422 (checked) | first set of proofs: Theorem 1 (A), Theorem 2 (B), Proposition 5.1 (C), Theorem 3(a) (D), Theorem 3(b) (E). This is draft 1. The corrections of the paper audits are not yet in it; the md5 of the final version will be in the `STATUS.md` of the paper |
+| `paper/uniform-density-zero-spectrum/main.tex` | f62bc7b28ce7e754944c16a339c26422 (checked) | first set of proofs: Theorem 1 (A), Theorem 2 (B), Proposition 5.1 (C), Theorem 3(a) (D), Theorem 3(b) (E). This is draft 1, the version that was checked. The merged version (09:00 PT) contains the corrections of both paper audits and F1, F2, F4; for its md5 see the `STATUS.md` of the paper |
 | `audit_hostile_A3.md` | 7459119fbc780189c13afee248156799 | hostile audit of these proofs |
 | `blind_reconstruction_A3.md` | b3e7fad4c8e1812435dd8652a3e4fbca | second set of complete proofs; `code_blind_A3/` has numerical tests, no proof uses them |
 | `AUDIT_paper_1.md`, `AUDIT_paper_2.md` in the folder of the paper | b9cb0ed3a7541feced6e0844aeb6a3b7, e61bc11f56dfdce68164fc96dcefcfa6 | the two paper audits; each read every proof line by line |
@@ -142,6 +142,6 @@ F3 and F4 are the errata of `MAIN_READY_A3.txt`. For the paper: F1 and F2 are in
 
 **Open.** (1) Indicator functions. (2) Spectra in Λ+[−W,W] for a Riesz skeleton Λ. (3) The smallest growth of sup_x|spec F∩(x−R,x+R)| for Schwartz functions F ≠ 0 that vanish off a set of finite measure: faster than log R by (E); a power of log R is possible by (D).
 
-**Not part of this record.** The optional remarks of the two paper audits on (B) for functions f with compact support and finitely many derivatives, and on the limits of the method (`optional_which.diff`, `optional_1.diff` in the folder of the paper), need a second check of their own.
+**Not part of this record.** Remark 8.4 of the merged paper goes back to optional remarks of the two paper audits: (B) holds for every f of class C⁴ with compact support; the function F of this proof has an integrable Fourier transform, so the method does not apply to every continuous f with compact support. It is not on the sheet. The recorder read it (09:02 PT) and compared the quoted Theorem 2.1 of Olevskii 1985 with the source: correct.
 
 **Recorded** (08:59 PT): sheet N161 (item "Stronger forms" with the main ideas and a proof of (E); open question (3); one new reference, two references completed; 10 pages; `problem.tex` md5 3b1201b299d70dbce0f3c4cd535f7045, `problem.pdf` md5 750d19e4cf0cddc2cf93c03092e38951), `/tmp/coord/yaml/N161.yaml`, `/tmp/coord/log/N161.md`, `/tmp/coord/progress/N161.md`, `catalog/openness/E2_approx_fourier.md` (one line).

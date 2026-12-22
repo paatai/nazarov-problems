@@ -1,0 +1,10 @@
+1. formula (5.3), max error: 3.6638411145107034e-16
+2a. Cantor measure, level 7
+   scale 3^-1: 1 points, max sum |L_N(kappa)| = 0.1150 at (d, N) = (1.0, 3)
+   scale 3^-2: 2 points, max sum |L_N(kappa)| = 0.0316 at (d, N) = (1.0, 4)
+   scale 3^-3: 4 points, max sum |L_N(kappa)| = 0.0104 at (d, N) = (1.0, 14)
+   scale 3^-4: 8 points, max sum |L_N(kappa)| = 0.0039 at (d, N) = (1.0, 40)
+   scale 3^-5: 16 points, max sum |L_N(kappa)| = 0.0014 at (d, N) = (1.0, 121)
+2b. super-lacunary Bernoulli measure x = sum eps_k r_k
+   scale r_2 = 0.03: 2 points, max sum |L_N(kappa)| = 0.0102 at (d, N) = (1.0, 67)
+   scale r_3 = 0.0005: 4 points, max sum |L_N(kappa)| = 0.0002 at (d, N) = (1.0, 4000)

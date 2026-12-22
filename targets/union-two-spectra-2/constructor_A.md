@@ -346,3 +346,26 @@ $\kappa_0,\kappa>0$, and let $\Lambda=\{\sum k_jN_j:|k_j|\le D,\ \#\{j:k_j\ne0\}
 $\mu\{|f|\le e^{-t}\}\le C\exp(-ct^{\kappa/(d+\kappa)})$ for all $t\ge0$ and all $f$ with $\operatorname{spec}f\subset\Lambda$, $\|f\|_2=1$; so $\Lambda$ satisfies
 $(c)_p$ for every $p>2$. For $d\ge2$, $R(\Lambda)=\infty$.
 \end{quote}
+
+## Errata after the audit (22 December 2026; added by the recorder, nothing above was changed)
+
+The audited text has md5 0a53cba2602eeeda95ed7537b8cf1761. The fixes are those of `audit_hostile_A.md`, Section 2. They concern credits, one hypothesis and quantifiers; no proof changes.
+
+- **E1 (F1), Section 12, item "Theorem 2" (credit).** "A uniform measure on a product of circles is not log-concave" is misleading: in the angles θ_j it is the uniform measure on a cube,
+  which is log-concave; what fails is that f is not a polynomial in the θ_j. If the exponentials are replaced by Taylor polynomials, the inequality of Carbery and Wright (Math. Res. Lett. 8 (2001),
+  233–248, Theorem 2) gives P(|f| ≤ ε) ≤ C(log 1/ε)^{−c}. This is weaker than Theorem 2, but enough for the qualitative parts of Theorems 3 and 4 (audit, Section 4, item 2). To be cited as well:
+  - G. I. Zelenov, Izv. Irkutsk. Gos. Univ. Ser. Mat. 31 (2020), 78–95, Proposition 3 (the analogue for trigonometric polynomials in Gaussian variables), and 37 (2021), 77–92, Remarks 3 and 4, where he
+    restricts it to sums with a bounded number of terms, because the proof used Turán's lemma.
+  - For linear sums Σa_jz_j (found by the blind reader): D. C. Ullrich, Bull. Amer. Math. Soc. 18 (1988), 52–54 (logarithmic form, vectors a_j), and S. Yu. Favorov, Studia Math. 130 (1998), 101–107
+    (negative moments). Ullrich's inequality (5) is the logarithmic form for sums over two or more independent sequences. He applies the inequality for vectors in a space of random variables; this is the
+    idea of Lemma D.
+  - For polynomials without negative exponents a logarithmic bound also follows from the hypercontractive inequalities for Hardy spaces (Weissler 1980; Bayart 2002; Defant and Mastyło 2016). For product
+    measures with bounded densities on ℝⁿ see E. Kosov, arXiv:2608.03922, Corollary 3.4.
+- **E2 (F2), Theorem 1.** "Finite graph" means finite simple graph.
+- **E3 (F3), Corollary 6 and the last sentence of item (xi) in Section 14.** The statement is for a fixed number n of digits and a fixed level p of P(E): for all n, d, p there is c_0(n,d,p) > 0 with
+  ∫_E|f|²dP ≥ c_0‖f‖² for all r, all E with P(E) ≥ p and all f whose frequencies lie in {0,…,n−1}^r and in one Hamming ball of radius d. So for fixed n and p a family of unions with unbounded constants is not
+  contained in Hamming balls of bounded radius.
+- **E4 (F4, optional), Corollary 5(i).** The statement on anchorings holds for every decomposition Λ = Λ′_1 ⊔ Λ′_2 with R(Λ′_i) ≤ R, not only for the given pair.
+- **E5 (blind reconstruction, Section 9), Theorem 4 and Proposition 7.** The hypothesis N_{j+1} ≥ (2D+2)N_j is not needed; the growth of log(N_{j+1}/N_j) is enough.
+
+The text proposed in Section 14 was used in the wording of the audit, with small changes. The optional text for N127 was not entered.

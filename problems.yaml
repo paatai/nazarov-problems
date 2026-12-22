@@ -4207,34 +4207,45 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture |I_k K| ≤ |I_k B_K| holds for all origin-symmetric star bodies K for which I_k K exists, when k < n/2 divides n, with equality only for centred ellipsoids (examples: k = 2 and every even n ≥ 6; k = 3 and n = 9, 12, 15, …); if n − k divides n and k > n/2, the reversed inequality holds. For every 1 ≤ k < n/2: (a) |I_k K| ≤ exp(−c·d(K)²)·|I_k B_K| if d(K) = inf |K △ E|/|K| over centred ellipsoids E is at most some δ(n, k) > 0; so the conjecture holds near the ellipsoids in the volume metric, and for all K whose isotropic constant is close to that of the ball (for k = 1 the inequality in (a) is known, for all star bodies: Drouot 2015, as an inequality for the Radon transform); (b) for all K it holds up to a factor 1 + O((log n/n)^(2/3)) in the volume radius; (c) (|I_k K|/|I_k B_K|)^(2k/n) is at most the minimum over A ∈ SL(n) of ∫_K |Ax|^(n−2k) dx, divided by ∫ |x|^(n−2k) dx over B_K; for even n and k = n/2 − 1 this quotient is (L_K/L_B)², L the isotropic constant; (d) the body I_{n−2k}(I_k K) exists, and its volume is at most the value for B_K. For n = 2k + 1, for example (n, k) = (5, 2): (|I_k K|/|I_k B_K|)^(n−1) ≤ |Γ°B_K|/|Γ°K| for all K, where Γ°K = {y : ∫_K |x·y| dx ≤ 1} is a dilate of the polar centroid body; this is sharp, but weaker than the conjecture. Equality in (a), (c), (d) and in the last inequality only for centred ellipsoids. For real parameters k (Yaskin''s form of the question, with |I_k K| replaced by the volume of the set where the Fourier transform of ‖x‖_K^(k−n) exceeds 1 in modulus) the inequality holds for all star bodies K if |k − n/m| ≤ ε(n, m) for an even integer m ≥ 4, and for odd m ≥ 3 if this Fourier transform is nonnegative; ε is not explicit, and no new pair of integers is obtained; for n a power of 2 and 0 < k < 1 the inequality was known before. The quotient |I_k K|/|K|^((n−k)/k) does not decrease under K → I_k K (an instance of the class reduction of Schneider and Lutwak). A version of the first result for several bodies with k_1 + … + k_l = n, l ≥ 3. For even n = 2N and bodies with a symmetry group that acts transitively on the spheres of both halves, the conjecture holds for every k < N, also when k does not divide n. Methods: a multilinear Fourier identity and rearrangement inequalities; the affine fractional L² argument of Haddad and Ludwig on the Fourier side; for (c) the sharp Hardy–Littlewood–Sobolev inequality on the sphere (Lieb, Beckner); for (a) and for real k near n/m stability arguments in the style of Bianchi–Egnell and Christ. New as far as we can tell for integers k ≥ 2, except for the known classes with complex (k = 2) and quaternionic (k = 4) symmetry of Saroglou and Wannerer, and for real k near n/m if n ≥ 3, except for k < 1 with n a power of 2; Yaskin had proved the conjecture near the ball in the Banach–Mazur distance. Open: k < n/2 not dividing n, first case n = 5, k = 2'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, the conjecture is true. For all integers 1 ≤ k < n/2, whether or not k divides n, and all origin-symmetric star bodies K ⊂ ℝⁿ for which the k-intersection body I_k K exists, |I_k K| ≤ |I_k B_K|, where B_K is the centred ball with |B_K| = |K|, and equality holds only for centred ellipsoids; for k = 1 this is Busemann''s intersection inequality, and the first open case was n = 5, k = 2. For n/2 < k < n the reversed inequality holds, with the same equality cases. Both follow from a sharp inequality for functions: let 0 < k < n/2 be real, p = n/(n − k), q = n/k, and let F ∈ L^p(S^(n−1)) be complex-valued, extended to ℝⁿ as a homogeneous function of degree −n + k; then the L^q(S^(n−1)) norm of the Fourier transform of F is at most A times the L^p(S^(n−1)) norm of F, where A is the constant that gives equality for |x|^(−n+k), and equality holds only for F(x) = c⟨Mx, x⟩^(−(n−k)/2) with a positive definite matrix M. This is the Hausdorff–Young inequality of Gressman and Stein for homogeneous functions with the best constant. It also gives the answer yes to Yaskin''s question, in which I_k K is replaced by the Fourier transform of ‖x‖_K^(k−n) and k is any real number in (0, n), for all origin-symmetric star bodies; for 0 < k < 1 this is an inequality of Adamczak, Paouris, Pivovarov and Simanjuntak, now without their condition that n/k is an integer. There are two different complete proofs, found independently; both use the sharp Hausdorff–Young inequality of Babenko and Beckner for all exponents and the positivity of one quadratic form. New as far as we can tell, except for the known cases: k = 1 (Busemann), 0 < k < 1 with integer n/k (Adamczak et al.), bodies close to a ball (Yaskin), k = 2 and k = 4 for bodies with complex and quaternionic symmetry (Saroglou and Wannerer), and the inequality for functions without the best constant (Gressman and Stein; Yaskin; Rubin). Earlier results of this project stay on the sheet as a summary; not contained in the theorem are a quadratic remainder term near the ellipsoids, a version for several bodies in which one of the parameters is larger than n/2, and the monotonicity of |I_k K|/|K|^((n−k)/k) under K → I_k K. Nothing in the statement of the problem remains open'
   openness_file: catalog/openness/D_convex.md
   status_refs:
+  - label: V. Yaskin, J. Funct. Anal. 287 (2024) — the question for real k, the conjecture for star bodies close to the ball in the Banach–Mazur distance, and a bound for all star bodies
+    url: https://doi.org/10.1016/j.jfa.2024.110561
+    locator: Question 1, Thms 5 and 3 (arXiv:2208.03882)
+  - label: R. Adamczak, G. Paouris, P. Pivovarov, P. Simanjuntak, J. Eur. Math. Soc. (2024) — the inequality for 0 < k < 1 if n/k is an integer; on p. 9 they ask for the other values
+    url: https://doi.org/10.4171/jems/1570
+    locator: Thm 2.3 (arXiv:2211.16263)
+  - label: P. T. Gressman, E. M. Stein, J. Anal. Math. 100 (2006) — the Hausdorff–Young inequality for homogeneous functions, without the best constant
+    url: https://doi.org/10.1007/BF02916761
+    locator: Thm 1
+  - label: B. Rubin, Forum Math. (2023) — the same exponents for fractional derivatives of the Radon transform, without the best constant
+    url: https://doi.org/10.1515/forum-2023-0188
+    locator: Thms 1.1 and 6.1 (arXiv:2208.09080)
   - label: D. Langharst, A. Manui, A. Zvavitch, arXiv preprint (2026) — a neighbouring sharp inequality for Fourier mean bodies, for 0 < p ≤ 1 proved only when n/p is an integer
     url: https://arxiv.org/abs/2601.20117
     locator: Thm 15
-  - label: V. Yaskin, J. Funct. Anal. 287 (2024) — the conjecture for star bodies close to the ball in the Banach–Mazur distance, and a bound for all star bodies
-    url: https://doi.org/10.1016/j.jfa.2024.110561
-    locator: Thms 5 and 3 (arXiv:2208.03882)
   papers:
   - busemann-k-intersection
   - busemann-k-intersection-local
-  target: busemann-k-intersection-2
-  progress: partial
-  result: partial
-  short_title: 'Busemann''s inequality for k-intersection bodies: true if k divides n; for all k < n/2 near ellipsoids (in volume) and asymptotically; a sharp centroid-body bound for n = 2k + 1'
+  target: busemann-k-intersection-52
+  progress: full
+  result: solved
+  short_title: 'Busemann''s inequality for k-intersection bodies: true for all k < n/2 and all star bodies, equality only for ellipsoids (from a sharp Hausdorff–Young inequality for homogeneous functions)'
   keywords:
   - k-intersection bodies
   - Busemann inequality
-  - rearrangement inequalities
+  - sharp Hausdorff–Young inequality
   - Fourier transform of homogeneous functions
   - star bodies
-  - Hardy–Littlewood–Sobolev inequality
+  - affine isoperimetric inequalities
+  - equality cases
+  - spherical Radon transform
+  - L_p Blaschke–Santaló inequality
   - polar centroid bodies
-  - isotropic constant
+  - rearrangement inequalities
   - stability of sharp inequalities
-  recorded: '2026-12-21 14:40 PT'
-  recorded_commit: 'cc1701c6'
+  recorded: '2026-12-22 09:02 PT'
 - id: N119
   slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
   title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions

@@ -39,7 +39,7 @@ If all zeros have multiplicity 4, then b_2 = b_A and the third condition follows
 
 **Corollary 2.** Let 2c, −1 < c < 1, be the only zero of A in [−2,2], of multiplicity 4. For J ∈ 𝒥, Λ_A(J) < ∞ if and only if dj ∈ ℓ⁶ and y_{j+4}−4cy_{j+3}+(4c²+2)y_{j+2}−4cy_{j+1}+y_j ∈ ℓ², where
  y_{2n} = 2(p_n−1)+\frac{1+c²}{4(1−c²)²}(q_n−2c(p_n−1))², y_{2n+1} = q_n+\frac{c}{2(1−c²)²}(2(p_{n+1}−1)−cq_n)².
-For c = 0 this is condition of Theorem 8 of the sheet.
+For c = 0 this is the condition of Theorem 8 of the sheet.
 
 ---
 
@@ -78,7 +78,7 @@ For finitely supported α: ℤ → 𝔻 let (φ_n,g_n) be the solution, |z| = 1,
 
 Then |g_n|²−|φ_n|² = 1. Put H(α) = ∫V·2log|g_{−∞}|dm = ∫V log(1+|φ_{−∞}|²)dm ≥ 0. With f_n = z^{−n}φ_n/g_n we have
 
-(3.3) f_n = (α_n+zf_{n+1})/(1+\bar α_nzf_{n+1}), 1−|f_n|² = ρ_n²(1−|f_{n+1}|²)/|1+\bar α_nzf_{n+1}|², H(α) = −∫V log(1−|f_{−∞}|²)dm (up to the unimodular factor z^{−n}, |f_{-∞}| = |φ_{−∞}/g_{−∞}|).
+(3.3) f_n = (α_n+zf_{n+1})/(1+\bar α_nzf_{n+1}), 1−|f_n|² = ρ_n²(1−|f_{n+1}|²)/|1+\bar α_nzf_{n+1}|², H(α) = −∫V log(1−|f_{−∞}|²)dm (|f_n| = |φ_n/g_n| does not depend on n for n near −∞).
 
 log(1+\bar α_nzf_{n+1}) = Σ_{j≥1}E_{n,j}z^j in the disc, and E_{n,j} is a polynomial in α_n,…,α_{n+j} and their conjugates. So with h(α_n,…,α_{n+M}) = −c_0log(1−|α_n|²)+2ReΣ_{j=1}^M\bar c_jE_{n,j}
 
@@ -115,7 +115,7 @@ because φ_3+d ≡ φ_4, φ_3+d' ≡ φ_2, φ_3+d+d' ≡ φ_1. The four indicato
 
 ## 4. Slow waves at the critical frequencies
 
-C denotes constants that depend only on V (or on A), C_κ may also depend on κ. Choose κ_0 ∈ (0,1/100) so small that for every sum s of at most 8 terms ±ω_k: s ∈ 2πℤ or dist(s,2πℤ) ≥ 32κ_0, and that the power series below converge for |ξ_j| ≤ 16κ_0. Let ϑ ∈ C_c^∞(ℝ) be even, 0 ≤ ϑ ≤ 1, ϑ = 1 on [−½,½], ϑ = 0 outside [−1,1]. For α ∈ ℓ¹ and 0 < κ ≤ κ_0 let
+C denotes constants that depend only on V (or on A), C_κ may also depend on κ. Choose κ_0 ∈ (0,1/100) so small that for every sum s of at most 8 terms ±ω_k: s ∈ 2πℤ or dist(s,2πℤ) ≥ 32κ_0, and that the power series at the critical frequencies used below (and, for the line, in Lemma 8) converge for |ξ_j| ≤ 16κ_0; these are finitely many analytic functions. Let ϑ ∈ C_c^∞(ℝ) be even, 0 ≤ ϑ ≤ 1, ϑ = 1 on [−½,½], ϑ = 0 outside [−1,1]. For α ∈ ℓ¹ and 0 < κ ≤ κ_0 let
 
 (4.1) z_k(t) = (1/2π)∫ϑ(ξ/κ)α̂(ω_k+ξ)e^{iξt}dξ (t ∈ ℝ), X_n = Σ_kz_k(n)e^{iω_kn}, v = α−X,
  N = N(α) = Σ_{k∈K_1}(‖z_k'‖_2²+‖z_k‖_4^4)+Σ_{k∈K_2}(‖z_k''‖_2²+‖z_k‖_6^6) (norms of L^p(ℝ)).
@@ -293,7 +293,7 @@ For α ∈ 𝓛, ‖α‖_∞ ≤ ½·(small), let 𝒢(α) = ∇H_A(Γ(α)), i.
 
 (9.2) ‖𝒢(α)‖_2 ≤ C_κ(N+‖v‖_2²)^{1/2}, ‖ψ̃(D)(𝒢(α)−𝒢_1(α))‖_2 ≤ C_κδ(N+‖v‖_2²)^{1/2}.
 
-*Proof.* *Step 1: relations for the symbols.* Differentiate Lemma 6 in the direction β (real, finitely supported): ⟨𝒢(α),Γ'(α)β⟩ = ½⟨∇H(α),β⟩, Γ'(α)β = Γ_1β+2Γ_2(α,β)+3Γ_3(α,α,β)+…. H has only terms of even degree, so ½∇H has the terms V(D)α, ½∇T_4(α) of degrees 1 and 3 and no term of degree 2. Hence
+*Proof.* *Step 1: relations for the symbols.* ⟨x,y⟩ = Σx_jy_j is the real pairing and * the adjoint with respect to it. Differentiate Lemma 6 in the direction β (real, finitely supported): ⟨𝒢(α),Γ'(α)β⟩ = ½⟨∇H(α),β⟩, Γ'(α)β = Γ_1β+2Γ_2(α,β)+3Γ_3(α,α,β)+…. H has only terms of even degree, so ½∇H has the terms V(D)α, ½∇T_4(α) of degrees 1 and 3 and no term of degree 2. Hence
 
 (9.3) Γ_1*𝒢_2(α) = −2Γ_2(α,·)*𝒢_1(α), (9.4) Γ_1*𝒢_3(α) = ½∇T_4(α)−2Γ_2(α,·)*𝒢_2(α)−3Γ_3(α,α,·)*𝒢_1(α).
 
@@ -372,7 +372,7 @@ For c = 0: y_{2n} = 2(p_n−1)+¼q_n², y_{2n+1} = q_n, and the condition is q_n
 *What is settled.* All A with A(±2) ≠ 0 and zeros of multiplicity ≤ 4 in (−2,2), all J ∈ 𝒥. This contains Theorem 8 of the sheet, Theorem 2 of the sheet for A(±2) ≠ 0, and it proves for these A and all J ∈ 𝒥 what the sheet suggests in "What remains" (i): dj has to be replaced in (r2) by dj plus a quadratic correction. On the circle Theorem C contains Theorem 9 of the sheet (critical points 0, π with multiplicities 2, 1) and Theorem 4 (all multiplicities 1).
 *What is not covered.* (1) Zeros at ±2: then 0 or π is a critical frequency of V with m ≥ 3 on the circle, and the part r of dj no longer decouples. (2) Multiplicity ≥ 6: then products of three waves are not in ℓ², cubic corrections are needed (the term 𝒩_3 of the sheet), and the effective energy at a single zero is the next NLS integral, whose coercivity (in a form that is stable under localization) I have not studied. In case (ii) of Lemma 3 and for the quartic term nothing changes, but the sextic terms with two derivatives have no obvious sign.
 *The opposite direction* (no finite set of local conditions): false for all weights covered here, by Theorem D′.
-*Literature.* The question on the circle: B. Simon (OPUC 1, §2.8), modified by M. Lukic (Constr. Approx. 38 (2013)). Known before for multiplicities (1,…,1) (Theorem 4 of the sheet; Simon, Simon–Zlatoš for one and two points), (2) for one point (Simon–Zlatoš), (2,1) at opposite points (Theorem 9 of the sheet; Breuer–Simon–Zeitouni for one half and real α); counterexamples with multiplicity 3 (Yan 2026; Theorem 10 of the sheet). The method of test sequences (Lemma 4) is that of the recorded proof of Theorems 2 and 4, which goes back to an idea of Lukic (2016). The nonnegativity in Lemma 3 (iii) is the known form of the third conserved energy of the defocusing nonlinear Schrödinger equation. The Geronimus relations are classical. New as far as I can tell: the closed symbol (3.7) in this use, Theorem C for general points and multiplicities ≤ 2, Lemma 8 and Theorems D, D′.
+*Literature.* The question on the circle: B. Simon (OPUC 1, §2.8), modified by M. Lukic (Constr. Approx. 38 (2013)). Known before for multiplicities (1,…,1) (Theorem 4 of the sheet; Simon, Simon–Zlatoš for one and two points), (2) for one point (Simon–Zlatoš), (2,1) at opposite points (Theorem 9 of the sheet; Breuer–Simon–Zeitouni for one half and real α); counterexamples with multiplicity 3 (Yan 2026; Theorem 10 of the sheet). The method of test sequences (Lemma 4) is that of the recorded proof of Theorems 2 and 4, which goes back to an idea of Lukic (2016). The density |z''|²+6|z|²|z'|²+((|z|²)')²+2|z|⁶, which appears here for m = 2, is that of a known conserved energy of the defocusing nonlinear Schrödinger equation. (A 2026 preprint that claimed the modified conjecture for all multiplicities was withdrawn by its author; it is not used.) The Geronimus relations are classical. New as far as I can tell: the closed symbol (3.7) in this use, Theorem C for general points and multiplicities ≤ 2, Lemma 8 and Theorems D, D′.
 
 ## 13. Steps an auditor should attack hardest
 

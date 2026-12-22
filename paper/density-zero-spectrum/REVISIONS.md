@@ -102,13 +102,35 @@ No theorem, proof or number changed.
 
 md5: `main.tex` 9fc41f27f3705028423f866943501732, `main.pdf` 12bf664004504738c28e53d3ccb5a7a2. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
 
-## Proposed dated note (22 December 2026) — NOT APPLIED
+## Version 2.2 (09:03 PT, 22 December 2026): dated note, the question is answered; the paper stays FINAL
 
-The question of Nazarov and Olevskii has been answered since version 2.1 was finished: see `paper/uniform-density-zero-spectrum` (draft 1; the core result, Theorem 1′ of `targets/density-zero-spectrum-3`, is verified). The theorems of this paper and its Problems 1, 1′ and 3 are not affected. Its sentences that call the question open (abstract, l. 53; §1.1; §1.4, l. 144; §9, l. 799 and l. 811) describe the state before 22 December 2026. This paper is final; `main.tex` was not changed. When the new paper has passed its audits, the following three replacements are sufficient (every old text occurs exactly once).
+Reason: the question of Nazarov and Olevskii has a positive answer, see `paper/uniform-density-zero-spectrum` (final since 22 December 2026, both paper audits passed). For indicator functions the question remains open. The sentences of version 2.1 that called the question open are replaced. This version contains the proposal of 06:48 PT in a shorter form and, in addition, the places in the abstract, in Section 1.4 and in Section 9.
 
-1. §1.1, after Question 1.
+No theorem, proof, problem or number changed (the numbers of all 69 labels were compared). Every old text occurred exactly once.
+
+1. Date line.
+   Old: `\date{Version 2.1, 22 December 2026}`
+   New: `\date{Version 2.2, 22 December 2026}`
+2. Abstract, third sentence.
+   Old: `We do not answer this question. We study spectra`
+   New: `We do not answer this question here. (Note added on 22 December 2026: the answer is positive; see the companion paper \emph{A function with support of finite measure and spectrum of uniform density zero}.) We study spectra`
+3. Abstract, last sentence.
+   Old: `The question remains open; our results are partial.`
+   New: `Our results on the question are partial. For indicator functions it remains open.`
+4. Section 1.1, after Question 1.
    Old: `We do not answer Question~\ref{q:NO}. This paper proves two new restrictions`
-   New: `We do not answer Question~\ref{q:NO}. (Note added on 22 December 2026: the answer is positive. For every set $S$ of finite measure and every $\delta>0$ there is a function that is equal to $\one_S$ off a set of measure at most $\delta$ and has a spectrum of uniform density zero \cite{UD}. The sentences below that call the question open describe the state before this date. The theorems and problems of this paper are not affected, and for indicator functions the question remains open. A shorter proof of Theorem~\ref{thm:B} is given in \cite{UD}.) This paper proves two new restrictions`
-2. Bibliography, before `\bibitem[Zy]{Zy}`.
-   New item: `\bibitem[UD]{UD}` / `Curated by Paata Ivanisvili, \emph{A function with support of finite measure and spectrum of uniform density zero}, companion preprint, 2026.`
-3. Date line. Old: `\date{Version 2.1, 22 December 2026}` New: `\date{Version 2.2, 22 December 2026}`
+   New: `We do not answer Question~\ref{q:NO} here. (Note added on 22 December 2026: the answer is positive. For every set $S$ of finite measure and every $\delta>0$ there is a function that is equal to $\one_S$ off a set of measure at most $\delta$ and has a spectrum of uniform density zero \cite{UD}. For indicator functions the question remains open. The theorems and problems of this paper are not affected; \cite{UD} contains a shorter proof of Theorem~\ref{thm:B}.) This paper proves two new restrictions`
+5. Section 1.4, first sentence.
+   Old: `Question~\ref{q:NO} remains open, and our results are partial. Theorem~\ref{thm:B} shows`
+   New: `Our results on Question~\ref{q:NO} are partial. (Note added on 22 December 2026: the question is answered in \cite{UD}; for indicator functions it remains open.) Theorem~\ref{thm:B} shows`
+6. Section 9, first sentence.
+   Old: `Question~\ref{q:NO} remains open, and the results of this paper are partial. For spectra`
+   New: `The results of this paper on Question~\ref{q:NO} are partial. (Note added on 22 December 2026: the answer is positive \cite{UD}, but this does not settle the problems below.) For spectra`
+7. Section 9, after Problem 1.
+   Old: `A positive answer for one such skeleton answers Question~\ref{q:NO} positively, by Lemma~\ref{lem:S}(b).`
+   New: `A positive answer for one such skeleton gives another example, by Lemma~\ref{lem:S}(b).`
+8. Bibliography, new item before [Zy].
+   Old: `\bibitem[Zy]{Zy}`
+   New: `\bibitem[UD]{UD} Curated by Paata Ivanisvili, \emph{A function with support of finite measure and spectrum of uniform density zero}, companion preprint, 2026.  \bibitem[Zy]{Zy}`
+
+md5: `main.tex` 20b905e00238bcbee22d275cbf3a9b2c, `main.pdf` 5ae38a0b211192316b9862fa4f651015. 22 pages. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

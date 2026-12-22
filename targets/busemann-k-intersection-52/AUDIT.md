@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Question.** Koldobsky, Paouris, Zymonopoulou (J. Funct. Anal. 261 (2011), Section 6, Question 3), stated as a conjecture by Alfonseca, Nazarov, Ryabogin and Yaskin (survey of 2023, Section 4, inequality (5)): let 1 ≤ k < n/2, let K ⊂ ℝⁿ be an origin-symmetric star body whose k-intersection body I_kK exists, and let B_K be the centred ball with |B_K| = |K|. Is |I_kK| ≤ |I_kB_K|? Yaskin (J. Funct. Anal. 287 (2024), Question 1): the same for real 0 < k < n, with the reversed inequality for k > n/2.
 
-## Verdict (22 December 2026, 09:05 PT): VERIFIED — solved, the answer is **yes**
+## Verdict (22 December 2026, 09:02 PT): VERIFIED — solved, the answer is **yes**
 
 **Theorem 1.** Let n ≥ 2, 0 < k < n/2 real, p = n/(n−k), q = n/k, S = S^{n−1}. For every complex F ∈ L^p(S), extended to ℝⁿ∖{0} with the degree −n+k, the distribution F̂ is a locally integrable function, homogeneous of degree −k, and ‖F̂‖_{L^q(S)} ≤ A_{n,k}‖F‖_{L^p(S)}, where A_{n,k} is the constant that gives equality for |x|^{−n+k}. For F ≠ 0 equality holds if and only if F(x) = c⟨Mx,x⟩^{−(n−k)/2} almost everywhere, c ∈ ℂ∖{0}, M positive definite.
 **Corollary 2** (the conjecture). |I_kK| ≤ |I_kB_K| for all integers 1 ≤ k < n/2, whether or not k divides n; the first open case was (n,k) = (5,2).
@@ -65,4 +65,4 @@ Nothing in the statement of N118.
 - `targets/busemann-k-intersection/AUDIT.md` and `targets/busemann-k-intersection-2/AUDIT.md` (state before this target).
 
 ## Recorded
-22 December 2026, 09:05 PT: sheet N118 (theorem, corollary and full proof first; the earlier results as a short summary; new references; `problem.tex` md5 22fb8b1eaf015e73398ce4fd24d68008, 9 pages), `/tmp/coord/log/N118.md`, `/tmp/coord/progress/N118.md`, `/tmp/coord/yaml/N118.yaml`, `catalog/openness/D_convex.md` (one line in P137-Q7). The paper `paper/busemann-k-intersection-full` is in preparation; the sheet does not name it yet.
+22 December 2026, 09:02 PT: sheet N118 (theorem, corollary and full proof first; the earlier results as a short summary; new references; `problem.tex` md5 22fb8b1eaf015e73398ce4fd24d68008, 9 pages), `/tmp/coord/log/N118.md`, `/tmp/coord/progress/N118.md`, `/tmp/coord/yaml/N118.yaml`, `catalog/openness/D_convex.md` (one line in P137-Q7). The paper `paper/busemann-k-intersection-full` is in preparation; the sheet does not name it yet.

@@ -40,7 +40,7 @@ DOI 10.1016/j.aim.2010.07.018, \S1, p.~2631 \cite{FNRZ11}.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: in $\R^3$ every solution of $\Pi^2K=cK$ that is not strictly convex is a linear image of a
 prism $C\times[-1,1]$ ($C=-C$ a planar convex body), and all other solutions are strictly convex and smooth. This covers all fixed points $\Pi K=TK$, since then $\Pi^2K=|\det T|\,K$. In every dimension $d\ge3$ the
 solutions of revolution are exactly the ellipsoids and the circular cylinders. Every convex body in $\R^3$ close to an ellipsoid has iterates $\Pi^mK$ that converge to
-the ball, and is an ellipsoid if $\Pi^2K=cK$; no regularity is assumed. Open: whether every strictly convex solution in $\R^3$ is an ellipsoid; for $d\ge4$, the classification beyond polytopes and bodies of revolution.
+the ball, and is an ellipsoid if $\Pi^2K=cK$. Every solution in $\R^3$ close to a prism whose base $C$ is not a parallelogram is a prism. No regularity is assumed. Open: whether every strictly convex solution in $\R^3$ is an ellipsoid; for $d\ge4$, the classification beyond polytopes and bodies of revolution.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -86,7 +86,7 @@ have equal volumes).
 body $K\subset\R^3$ (Theorem~1.4), and $\Pi^2K\subset8|K|\,K$ for every zonoid $K\subset\R^3$, with equality if and only if $K$ is a
 centrally symmetric cylinder (Theorem~1.2). Every solution of $\Pi^2K=cK$ is a zonoid. So in $\R^3$ solutions have $6|K|\le c\le8|K|$, and
 $c=8|K|$ exactly for the linear images of the bodies $C\times[-1,1]$, $C$ a centrally symmetric planar body. Since
-$c=|\Pi K|/|K|$ for a solution, Petty's conjectured inequality in $\R^3$ (see ``Related problems'' below) would give the lower bound
+$c=|\Pi K|/|K|$ for a solution, Petty's inequality in $\R^3$, which is proved in a preprint (see ``Related problems'' below), gives the better lower bound
 $c\ge\frac{3\pi^2}4|K|$, with equality exactly for ellipsoids.
 \item \textbf{Local results near the ball.}
  \begin{itemize}
@@ -104,9 +104,9 @@ $c\ge\frac{3\pi^2}4|K|$, with equality exactly for ellipsoids.
  \end{itemize}
 \item \textbf{Related problems.} Y.~Zhang \cite{Zha26} treats Petty's polar projection problem ($\Pi K=cK^\circ$ forces an
 ellipsoid), a different equation. Proofs of Petty's conjectured projection inequality, whose minimizers satisfy $\Pi^2K=cK$ after a translation, are given
-in unrefereed preprints of 2026 (not checked by us): for $n=3$ by Chen, Feng, Li, Xi and Xu (DOI 10.5281/zenodo.21828435; automated assistance disclosed by the authors; see also
+in unrefereed preprints of 2026: for $n=3$ by Chen, Feng, Li, Xi and Xu (DOI 10.5281/zenodo.21828435; automated assistance disclosed by the authors; see also
 \cite{Gar26}), for bodies of revolution by Mielke-Sulz \cite{MS26}, and for all $n\ge4$ in a preprint of September 2026 with the
-title ``Petty's projection-volume conjecture in dimensions at least four''. None of these results classifies the
+title ``Petty's projection-volume conjecture in dimensions at least four''. For $n=3$ two readers of this project checked the proof of the inequality and of its case of equality and found no gap; the other two preprints were not checked by us. None of these results classifies the
 fixed points; the cube is a fixed point that is not a minimizer.
 \item \textbf{Best known now:} complete classification for polytopes \cite{Wei71}; near the ball (in the
 curvature-function or $C^2$ sense) the only solutions of $\Pi^2K=cK$ are ellipsoids \cite{SZ17,Iva18}. Since
@@ -137,7 +137,7 @@ their supports are the whole sphere.
 \end{itemize}
 \end{theorem*}
 \noindent Nothing is assumed about the number of faces of $K$ or of its segment summands. All prisms are solutions. So in $\R^3$ the description of all fixed points is reduced to one question: is every strictly convex solution
-an ellipsoid? This is true for bodies of revolution, by (ix), and for all bodies close to an ellipsoid (see below).
+an ellipsoid? This is true for bodies of revolution, by (ix), and for all bodies close to an ellipsoid; and no strictly convex solution is close to a prism whose base is not a parallelogram (see below).
 
 \smallskip
 \noindent\emph{Proof.} We call the pairs $\pm v$ of opposite points of $S^2$ points and the great circles lines, and identify a line with its normal $\pm n$. The numbers $|x\times y|$, $|x\cdot n|$ and $|\det(x,y,z)|$ are well defined;
@@ -223,6 +223,43 @@ $5\|\nabla f\|$, and $|\varphi(x)-\varphi(y)|\le|x-y|\,\Phi(x)$ with $\|\Phi\|\l
 If $\Pi^2K=cK$, then all $\Pi^{2m}K$ are dilates of $K$, and $K$ is an ellipsoid.
 
 \smallskip
+\noindent\emph{Solutions close to a prism (tenth pass).} \emph{Let $C=-C\subset\R^2$ be a convex body that is not a parallelogram. There is $\varepsilon>0$ such that every convex body $K\subset\R^3$ with $\Pi^2K=cK$ for some $c>0$ whose
+Banach--Mazur distance to $C\times[-1,1]$ is less than $1+\varepsilon$ is a prism.} No regularity is assumed. By the theorem above this means that strictly convex solutions cannot converge, modulo linear maps, to such a prism. The origin-symmetric convex bodies
+modulo linear maps form a compact space, and limits of solutions are solutions; so, by the result on bodies close to an ellipsoid, \emph{if there are solutions that are neither ellipsoids nor prisms, then every limit of such solutions modulo linear maps
+is again such a solution or a parallelepiped.} We do not know whether strictly convex solutions can be close to a parallelepiped.
+
+\emph{Main steps.} Let $h_K(x)=\int|x\cdot v|\,d\mu(v)$ with an even measure $\mu$ on $S^2$. Then $\Pi^2K=cK$ if and only if
+\begin{equation}\label{eq:four}
+c\int\varphi\,d\mu=8\int\varphi\bigl((v_1\times v_2)\times(v_3\times v_4)\bigr)\,d\mu(v_1)\,d\mu(v_2)\,d\mu(v_3)\,d\mu(v_4)
+\end{equation}
+for all even Borel functions $\varphi\ge0$ that are homogeneous of degree one. Suppose that solutions $K_j$ that are not prisms converge, after linear maps, to $C\times[-1,1]$. Their measures $\mu_j$ converge to $\nu+\frac12(\delta_{e_3}+\delta_{-e_3})$, where $\nu$ lives on the equator and generates $C$; and they
+have no atoms, since the $K_j$ are strictly convex. For $v=(v',v_3)$ near the poles $\pm e_3$ put $a=v'/v_3\in\R^2$. The part of $\mu_j$ near the poles becomes a measure in the plane whose mass is close to $1$ and which shrinks to the point $0$ as $j\to\infty$. We rescale the plane such that some disc of radius $2$ contains a fixed
+proportion of this mass, close to $1$, and no disc of radius less than $1$ does. In the limit this gives a probability law $\alpha$ in the plane that is not a point mass. If we keep in \eqref{eq:four} only the quadruples for which exactly one of $v_1,v_2$ and exactly one of $v_3,v_4$ is near a pole, we find in
+the limit: choose $(w,\hat w)$ with density proportional to $|\det(w,\hat w)|$ with respect to $\nu\times\nu$, and independently $a=xw+y\hat w$ and $b=x'w+y'\hat w$ with the law $\alpha$; then $x'w+y\hat w$ has the law $\alpha$ as well. If $\alpha$ has a finite covariance of rank two, we take coordinates in which it is a multiple
+of the identity. For given $w,\hat w$ the covariance of $x'w+y\hat w$ then has a trace that is larger by the factor $1/\sin^2\angle(w,\hat w)$. So $w$ and $\hat w$ are orthogonal for almost all pairs, $\nu$ is concentrated on two directions, and $C$ is a parallelogram, a contradiction. In general one truncates the second
+moments, in coordinates adapted to $\nu$, and a similar argument shows that no mass escapes to infinity.
+
+A second proof does not use the theorem above. It tests \eqref{eq:four} with $\varphi(v)=\min(|v_3|,H(v'))$, $H(p)=\int|\det(p,u)|\,d\nu(u)$; this function vanishes only on the plane of $C$ and on the axis, and the contradiction comes from $c\le8|K|$.
+
+\smallskip
+\noindent\emph{Two formulas (tenth pass).} For $v_1,\dots,v_4\in S^2$ and $x\in\R^3$ let $q_1=(x\cdot v_1)\det(v_2,v_3,v_4)$, $q_2=-(x\cdot v_2)\det(v_1,v_3,v_4)$, $q_3=(x\cdot v_3)\det(v_1,v_2,v_4)$ and $q_4=-(x\cdot v_4)\det(v_1,v_2,v_3)$; by Cramer's rule
+$q_1+q_2+q_3+q_4=0$. \emph{For every zonoid $K=-K\subset\R^3$, with $\mu$ as above,}
+\begin{equation}\label{eq:hlawka}
+8|K|\,h_K(x)-h_{\Pi^2K}(x)=\tfrac{16}3\int m\,d\mu(v_1)\,d\mu(v_2)\,d\mu(v_3)\,d\mu(v_4),
+\end{equation}
+\emph{where $m=\min|q_i|$ if two of the $q_i$ are positive and two are negative, and $m=0$ otherwise.} Indeed, $8|K|\,h_K(x)$ and $h_{\Pi^2K}(x)$ are $\frac83$ times the integrals of $\sum|q_i|$ and of $|q_1+q_2|+|q_1+q_3|+|q_1+q_4|$. So Saroglou's inclusion $\Pi^2K\subset8|K|\,K$ is Hlawka's
+inequality for real numbers, integrated, and \eqref{eq:hlawka} is its exact remainder; the reduction to four vectors is in \cite[Lemma~4.1]{Sar15}. \emph{For every convex body $K=-K\subset\R^3$ and $x\in S^2$, $h_{\Pi^2K}(x)$ is four times the area of the Minkowski integral
+$\int K_x(t)\,dt$, where $K_x(t)\subset x^\perp$ is the projection of the section $\{y\in K:y\cdot x=t\}$ to $x^\perp$}: this planar body, multiplied by $2$ and rotated by a right angle, is $\Pi K|x^\perp$. With the Brunn--Minkowski inequality this gives at once
+$h_{\Pi^2K}(x)\ge4\bigl(\int|K_x(t)|^{1/2}dt\bigr)^2$, which Saroglou \cite[Corollary~5.5]{Sar15} proved by symmetrization.
+
+\smallskip
+\noindent\emph{Local attraction would be enough (tenth pass).} \emph{Suppose that every strictly convex solution $K\subset\R^3$ has a neighbourhood, in the space of zonoids modulo linear maps, whose points all converge to $K$ under the iteration of $\Pi^2$. Then every strictly convex solution is an ellipsoid.}
+For ellipsoids there is such a neighbourhood, see above. \emph{Proof.} Let $P(K)=|\Pi K|\,|K|^{-2}$. It is invariant under linear maps, and $P(\Pi K)\le P(K)$ with equality only for solutions, see (i) below. If the generating measure of a zonoid $K$ has full support, then $P(K)<8$, as one sees by integrating \eqref{eq:hlawka}
+with respect to $S_K$; and $P=8$ for prisms. Let $K_1$ be a strictly convex solution and $K_t=(1-t)B+tK_1$, $0\le t\le1$. By part (b) of the theorem the generating measure of $K_t$ has full support; so $P(K_t)<8$. The space of zonoids modulo linear maps is compact, $\Pi^2$ maps the set of limit points of
+the sequence $\Pi^{2m}K_t$, $m\to\infty$, into itself, and $P$ is constant on this set. So all limit points are solutions with $P<8$, hence strictly convex solutions, and by hypothesis the sequence converges to one of them. For each solution the set of all $t$ for which it is the limit is open. As $[0,1]$ is connected, the limit does
+not depend on $t$. It is $B$ for $t=0$ and $K_1$ for $t=1$. \hfill$\square$
+
+\smallskip
 \noindent\emph{Comparison of two solutions (ninth pass).} \emph{If $\Pi^2K=c_KK$ and $\Pi^2N=c_NN$ in $\R^3$, then}
 \[
 \int\log\frac{h_N}{h_K}\;h_K\,dS_K\;\ge\;|K|\log\frac{c_N}{c_K},
@@ -263,20 +300,21 @@ radius of $\Pi K$. The two applications of $\Pi$ give $c\,\delta=2\kappa_{d-2}\k
 the unit ball in $\R^m$. So $R'=2\kappa_{d-2}\delta^{d-2}Z$, which is the volume of the shadow on $e_1^\perp$ of the cylinder $\{|x'|\le\delta,|x_d|\le Z\}\subset K$; hence $K$ is this
 cylinder.
 \end{itemize}
-\noindent\emph{Still open.} In $\R^3$: whether every strictly convex solution of $\Pi^2K=cK$ is an ellipsoid. This is known for bodies of revolution and for bodies that are close to an ellipsoid in the Banach--Mazur distance; for other bodies without symmetry we only know that such a
+\noindent\emph{Still open.} In $\R^3$: whether every strictly convex solution of $\Pi^2K=cK$ is an ellipsoid. This is known for bodies of revolution and for bodies that are close to an ellipsoid in the Banach--Mazur distance, and no strictly convex solution is close to a prism whose base is not a parallelogram; for other bodies without symmetry we only know that such a
 solution is smooth and that $S_K$ and $S_{\Pi K}$ have full support and vanish on great circles. For (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. In $\R^d$, $d\ge4$: the classification beyond polytopes \cite{Wei71} and bodies of revolution.
 
 \noindent\emph{Credits.} For polytopes the theorem is due to Weil \cite{Wei71}. The scheme of proof for bodies close to an ellipsoid is that of \cite{FNRZ11,SZ17}; new as far as we can tell are the theorem without regularity assumptions and the
-estimate of $G$. The comparison of two solutions is new as far as we can tell; its method is known, as explained there. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
+estimate of $G$. New as far as we can tell are also the result on solutions close to a prism and the remainder in \eqref{eq:hlawka}; the argument on local attraction is elementary. The comparison of two solutions is new as far as we can tell; its method is known, as explained there. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
 Weil's theorem is known in substance (Weil also counts facets). The theorem for general bodies, the entropy inequality, the normal form and the items (iii), (iv), (v), (ix) are new as far as we can tell; the entropy inequality and the normal form are elementary. In (v) the curvature
 tensor of a zonoid and the principal radii of bodies of revolution are known in substance (Weil 1976; Mielke-Sulz 2026).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/projection-body-fixed-points-3d/AUDIT.md} (eighth and ninth pass, dimension three);\\
+Audit records: \texttt{targets/projection-fixed-points-petty/AUDIT.md} (tenth pass, dimension three);\\
+\texttt{targets/projection-body-fixed-points-3d/AUDIT.md} (eighth and ninth pass, dimension three);\\
 \texttt{targets/projection-body-fixed-points/AUDIT.md} (first to sixth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (seventh pass, item (ix)).\\
-Papers: Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in dimension three that are not strictly convex}
+Papers (they do not contain the tenth pass): Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in dimension three that are not strictly convex}
 (\texttt{paper/\allowbreak projection-body-fixed-points-3d/\allowbreak main.pdf}, 17~pp.; final, two independent paper audits; it contains the eighth and the ninth pass; its Section~9, the ninth pass, was added after the paper audits and has the two checks named in the audit record);\\
 \emph{Fixed points of the projection body operator in $\R^3$: finitely many atoms, bodies of revolution and a scalar equation}
 (\texttt{paper/\allowbreak projection-body-fixed-points/\allowbreak main.pdf}, version~4.1, 41~pp.; final, two independent paper audits for each of versions~1--4; it contains the first to sixth passes, and version~4.1 adds a note on
