@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target spherical-harmonics-count-upper (N089), constructor A. Main result ready: 22 December 2026, 05:56 PT.
+md5 constructor_A.md: 3d27bee5db7983b3058d04d1ff126034
+
+Theorem 1: a spherical harmonic f of degree n has at most n/sin(theta_n) nodal components (theta_n = first zero of P_n(cos theta)); so limsup max N(f)/n^2 <= 1/j_{0,1} = 0.4158... (before: 0.6916..., the bound for nodal domains). Odd n: at most 1+(n-1)/sin(theta_n).
+Corollary 2: kappa_N < 1/2 <= kappa_D; for n >= 2 the maximal number of nodal domains is attained only by singular harmonics (quantitative form); max N = 1,2,3,6 for n = 1,2,3,4.
+Theorem 3: almost minimal components are rare (at most eta n^2 of them); hence kappa_N < 1/j_{0,1} strictly (no explicit gain claimed).
+Theorem 4: the same bound on S^d (better than the bound for domains for d <= 12) and on flat tori.
+Not claimed: the value of kappa_N (still open, now 0.2510 <= kappa_N < 0.4159), existence of the limit.

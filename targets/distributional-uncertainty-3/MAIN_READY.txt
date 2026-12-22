@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+MAIN READY (PARTIAL result for N131; main problem N130(a) is BLOCKED), 05:56 PT, 22 December 2026.
+Re-read once as a hostile referee. Not audited.
+
+N130(a), both conditions in distribution: obstruction report NOTE.md. A positive answer with any finite C would answer N134 (removal
+of the logarithm in Nazarov's Theorem 2.4) positively with the same C; no proof and no counterexample was found.
+
+Claims (constructor_A.md), for N131 (exponent in the Amrein-Berthier-Nazarov inequality for two general sets):
+- Theorem A. If one set lies in at most q intervals of length at most b with mutual distances at least K(q,eta) b, then
+  C(E,Sigma) <= C(q,eta) exp((pi+eta) b |E|) for every measurable E; exponent pi b|E| is optimal if the set contains an interval of
+  length b. So boundedly many far-separated pieces never beat one interval, for every measurable set on the other side.
+- Theorem B. If one set lies in at most q intervals of length at most b (arbitrary positions), any measurable E can be replaced by a union of
+  at most Q_0(q,eta,kappa) intervals of total length at most |E|/(1-kappa) at the cost of a factor C exp(eta b|E|).
+Both also with E and Sigma exchanged. Open: gaps comparable to b (the K from the proof is enormous) and unboundedly many pieces.
+Uses: the verified one-interval theorem of sheet N131, Nazarov's Turan lemma and Nazarov's theorem (N93).
+
+md5 constructor_A.md        576f67edd8b385f55605b57dbf0d65a6
+md5 blind_statements_A.md   4b861fcd3720977ba87f7ce6a994469b

@@ -116,7 +116,7 @@ Every great circle meets $K_0$: otherwise the connected set $K_0$ would lie in a
 
 *Non-singular $f$.* Then $D(f)=N(f)+1$, and it remains to see that $N(f)+1<M_n$ for $n\ge2$. We need a lower bound for $\theta_n$. The function $y=\sqrt{\sin\theta}\,P_n(\cos\theta)$ satisfies $y''+q_yy=0$ with $q_y=(n+\frac12)^2+\frac1{4\sin^2\theta}$, and $w=\sqrt\theta\,J_0(k\theta)$ satisfies $w''+q_ww=0$, $q_w=k^2+\frac1{4\theta^2}$. On $(0,\frac\pi2]$ the function $\sin^{-2}\theta-\theta^{-2}$ increases to $1-\frac4{\pi^2}<0.595$, so $q_y<q_w$ for $k^2=n^2+n+\frac25$. If $\theta_n<j_1/k$, then $y,w>0$ on $(0,\theta_n)$, $(yw'-y'w)'=(q_y-q_w)yw<0$ there, and $yw'-y'w\to0$ at $0$; hence $-y'(\theta_n)w(\theta_n)<0$, while $y'(\theta_n)<0<w(\theta_n)$, a contradiction. So
 $$\theta_n\ge\frac{j_1}{\sqrt{n^2+n+2/5}}.\tag{2.1}$$
-For $n\ge2$ the right-hand side is at most $0.951$, and $\sin x\ge0.856x$ for $0\le x\le0.951$; also $\sqrt{n^2+n+2/5}\le n+0.53$. Hence $\frac1{\sin\theta_n}\le0.4858(n+0.53)$. For even $n$
+For $n\ge2$ the right-hand side is at most $\frac{j_1}{\sqrt{6.4}}<0.9507$, and $\sin x\ge0.856x$ for $0\le x\le0.9507$; also $\sqrt{n^2+n+2/5}\le n+0.53$. As $\theta_n\le\frac\pi2$, $\sin\theta_n\ge\frac{0.856\,j_1}{n+0.53}$ and $\frac1{\sin\theta_n}\le0.4858(n+0.53)$. For even $n$
 $$M_n-1-\frac n{\sin\theta_n}\ge0.0142n^2+0.742n-1>0,$$
 and for odd $n\ge3$
 $$M_n-2-\frac{n-1}{\sin\theta_n}\ge0.0142n^2+1.228n-1.243>0.$$

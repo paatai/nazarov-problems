@@ -104,3 +104,12 @@ position shows L_K >= L_B with equality only for ellipsoids.) []
 
 `code_A2/check_spikes.py`: zonal f = 1 + M 1_{cap} and f = 1 + M 1_{band}, M up to 300, (n,k) = (5,2), (7,3), (8,3), 500 even harmonics. For small ||h||_p (tall thin spikes, not close to 1 uniformly) R(f) < 1 in every case, and
 (1 - R(f))/D lies between 0.31 and 0.60 when D is small (here D is computed for f/||f||_p - 1 with tau = 1/2, without the normal form of Lemma 3).
+
+## Errata after the audit (22 December 2026, 05:55 PT)
+
+The text above is unchanged (md5 without this section: 10cbe15ab5498b9b090df5bc4bcdce1c). Corrections required by `audit_hostile_A2.md`.
+1. Section 3, proof of C: "||f_K - a f_E||_p <= 2 dist(f_K) ||f_K||_p" is not possible in general if dist(f_K) = 0. Take (dist(f_K) + e) ||f_K||_p with e > 0 and let e -> 0.
+2. Lemma 2(a), proof: the function with a positive infimum on |t| >= tau is phi(t)/|t|^p.
+3. Credits: Christ, arXiv:1406.1210, Theorem 1.1 (the same form of the remainder for the Hausdorff-Young inequality); Figalli and Zhang, Duke Math. J. 171 (2022), arXiv:2003.04037 (elementary inequalities for p < 2).
+4. Addition: Corollary D has a direct proof with an explicit rate, d(K)^2 <= C_n ((L_K/L_B)^2 - 1) (Section 4.1 of the audit; Section 7 of the blind reconstruction). Among the bodies for which I_kK exists there are bodies
+   with arbitrarily long thin spikes and d(K) arbitrarily small (Section 4.2 of the audit).

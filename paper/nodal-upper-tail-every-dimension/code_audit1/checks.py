@@ -5,7 +5,7 @@ Evidence only.  The checks concern the places where the paper differs from the
 report (N1, N3, N5) and the two basic lemmas.
 
 1. Lemma 2.1 and Lemma 2.3 (m = 1, 2), clustered nodes, 60 digits.
-2. Estimate (4.8), case (B): sup of |psi(z)| B_D(z/4rho) exp(v^2/2).
+2. Estimate (4.5), case (B): sup of |psi(z)| B_D(z/4rho) exp(v^2/2).
 3. Case (A) of Proposition 4.2: the norm identity and (W2), one variable.
 4. Section 7: windows in the rational charts, m = 2 (values, degrees, norms).
 5. Section 7: Lagrange functions for (K) at a level l != 0.
@@ -96,7 +96,7 @@ def check_psi():
                 v = max(x - 2.5 * rho, 0)
                 q = abs(psi) * BD * mp.exp(mp.mpf(v) ** 2 / 2) / mp.exp(delta1 * h * b / b0)
                 worst = max(worst, q)
-    print("2. (4.8): largest quotient %.3f, bound exp(b^2) = %.3f" % (float(worst), math.exp(b * b)))
+    print("2. (4.5): largest quotient %.3f, bound exp(b^2) = %.3f" % (float(worst), math.exp(b * b)))
 
 
 # ---------------------------------------------------------------- 3

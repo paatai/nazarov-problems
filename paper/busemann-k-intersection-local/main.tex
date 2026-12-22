@@ -325,3 +325,94 @@ g^\eps\to\rho_L^{2k}=\rho_L^{n-m},\qquad T_mg^\eps=\bigl(\tfrac k{n-k}\bigr)^2(F
 \]
 uniformly on $\sph$. By \cite[Lemma~2.4(b)]{Ivk}, $I_mL$ exists and $\rho_{I_mL}^m=\frac m{n-m}(\frac k{n-k})^2(F*F)|_{\sph}$. Hence $|I_m(I_kK)|=c\,|\{F*F>1\}|$ with a constant $c$ that depends only on $n$ and $k$, and the same holds for $B_K$. The first statement follows from Lemma~\ref{lem:conv}. For $n=2k+1$ we have $m=1$ and $I_1L=\frac12IL$.
 \end{proof}
+
+\section{Proof of Theorem~\ref{thm:4}}\label{s:local}
+Let $0<k<n/2$, $p=\frac n{n-k}$, $q=\frac nk$, $\Lambda=T_k/\lambda_k$ and $R(f)=\|\Lambda f\|_q/\|f\|_p$. For $f\in L^p(\sph)$, $f\ne0$, let
+\[
+\dist(f)=\inf\bigl\{\|f-af_E\|_p/\|f\|_p:\ a\in\R,\ E\text{ a centred ellipsoid}\bigr\}.
+\]
+By \eqref{eq:GL}, $R(f^A)=R(f)$ and $\dist(f^A)=\dist(f)$ for $A\in\GL(n)$, and $R(af_E)=1$.
+
+\begin{theorem}\label{thm:loc}
+Let $n\ge2$ and $0<k<n/2$. There are $\delta,c>0$ such that the following holds for every $f\in L^p(\sph)$, $f\ne0$, with $\dist(f)\le\delta$.
+\begin{enumerate}
+\item[(a)] $R(f)\le\exp(-c\dist(f)^2)$, and $R(f)=1$ only if $f=af_E$ for some $a\ne0$ and some centred ellipsoid $E$.
+\item[(b)] There are $A\in\GL(n)$, $a\ne0$ and $\ph\in L^p(\sph)$, orthogonal to $\cH_0$ and $\cH_2$, such that $f^A=a(1+\ph)$ and
+\[
+\log R(f)\le-c\int_{\sph}\min\{\ph^2,|\ph|^p\}\,d\sigma .
+\]
+\end{enumerate}
+For $k$ in a compact subset of $(0,n/2)$ one can take $\delta$ and $c$ independent of $k$.
+\end{theorem}
+
+\begin{lemma}\label{lem:normal}
+There are $\eps_0,C_0>0$ such that for every $g\in L^p(\sph)$ with $\|g-1\|_p\le\eps_0$ there are $A\in\GL(n)$, $a>0$ and $\ph$, orthogonal to $\cH_0$ and $\cH_2$, with $g^A=a(1+\ph)$ and $\|\ph\|_p\le C_0\|g-1\|_p$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathrm{Sym}_0$ be the space of symmetric matrices of trace $0$; $X\mapsto\theta^TX\theta$ is an isomorphism $\mathrm{Sym}_0\to\cH_2$. For $X\in\mathrm{Sym}_0$ near $0$ let $A=I+X$. The integral over $\sph$ of a function of degree $-n$ changes by the factor $|\det A|^{-1}$ under composition with $A$. So for $Y\in\cH_2$, regarded as a quadratic form,
+\begin{equation}\label{eq:kernel}
+\int g^AY\,d\sigma=|\det A|^{-1}\int g(\omega)|A^{-1}\omega|^{-k-2}Y(A^{-1}\omega)\,d\sigma(\omega),\qquad\int g^Ad\sigma=|\det A|^{-1}\int g(\omega)|A^{-1}\omega|^{-k}d\sigma(\omega).
+\end{equation}
+The kernels are smooth in $(X,\omega)$. Hence the projection $\Pi_2(g^{I+X})$ onto $\cH_2$ is a $C^\infty$ function of $X$ and linear in $g\in L^p(\sph)$. For $g=1$ it vanishes at $X=0$, and since $1^{I+X}=1-(n-k)\theta^TX\theta+O(|X|^2)$, its derivative in $X$ at $X=0$ is $X\mapsto-(n-k)\theta^TX\theta$, an isomorphism $\mathrm{Sym}_0\to\cH_2$. By the implicit function theorem, for small $\|g-1\|_p$ there is $X$ with $\Pi_2(g^{I+X})=0$ and $|X|\le C\|g-1\|_p$. Let $a=\int g^Ad\sigma$. By \eqref{eq:kernel}, $|a-1|\le C\|g-1\|_p$. Then $\ph=g^A/a-1$ is orthogonal to $\cH_0$ and $\cH_2$, and $\|\ph\|_p\le C\|g^A-1\|_p+C|a-1|\le C(\|(g-1)^A\|_p+\|1^A-1\|_p+|a-1|)\le C_0\|g-1\|_p$.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+There are $\eps_1,c_1>0$ such that for every $\ph\in L^p(\sph)$, orthogonal to $\cH_0$ and $\cH_2$, with $\|\ph\|_p\le\eps_1$,
+\[
+\log R(1+\ph)\le-c_1\int\min\{\ph^2,|\ph|^p\}\,d\sigma\qquad\text{and}\qquad\log R(1+\ph)\le-\tfrac{c_1}2\|\ph\|_p^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\vartheta=(m_2/m_1)^2=(\frac{2+k}{2+n-k})^2<1$ and $\eps=\frac{1-\vartheta}4\in(0,\frac14)$. Since $|m_1|=\frac k{n-k}$ and $(q-1)m_1^2=\frac{n-k}k\cdot\frac{k^2}{(n-k)^2}=p-1$, we have $(q-1)m_2^2=(1-4\eps)(p-1)$.
+
+\emph{Two elementary inequalities.} There are $\kappa\in(0,1)$, $c_\kappa>0$ and $C$ with
+\begin{align}
+|1+t|^p&\ge1+pt+(1-\eps)\tfrac{p(p-1)}2t^2\ \ (|t|\le\kappa),\qquad|1+t|^p\ge1+pt+c_\kappa|t|^p\ \ (|t|>\kappa),\label{eq:lower}\\
+|1+t|^q&\le1+qt+(1+\eps)\tfrac{q(q-1)}2t^2+C|t|^q\qquad(t\in\R).\label{eq:upper}
+\end{align}
+For small $|t|$ all three follow from Taylor's formula. The function $h(t)=|1+t|^p-1-pt$ is strictly convex with $h(0)=h'(0)=0$; so $h>0$ for $t\ne0$, and $h(t)/|t|^p$ is continuous and positive for $|t|\ge\kappa$ with limit $1$ as $|t|\to\infty$. For $|t|$ away from $0$ the left side of \eqref{eq:upper} minus $1+qt$ is $O(|t|^q)$, because $q>2$.
+
+\emph{Splitting.} Let $\ph_1=\ph\one\{|\ph|\le\kappa\}$, $\ph_2=\ph-\ph_1$, $a=\int\ph_1^2d\sigma$ and $b=\int|\ph_2|^pd\sigma$. Then $b\le\|\ph\|_p^p$ and $a\le\kappa^{2-p}\|\ph\|_p^p$, so $a$ and $b$ are small if $\eps_1$ is small. In what follows $C$ depends on $n$, $k$ and $\eps$.
+
+\emph{The denominator.} As $\int\ph\,d\sigma=0$, \eqref{eq:lower} gives $\|1+\ph\|_p^p\ge1+x$ with $x=(1-\eps)\frac{p(p-1)}2a+c_\kappa b$. By $\log(1+x)\ge x-\frac{x^2}2$,
+\begin{equation}\label{eq:denominator}
+\log\|1+\ph\|_p\ge(1-\eps)\tfrac{p-1}2a+\tfrac{c_\kappa}pb-C(a^2+b^2).
+\end{equation}
+
+\emph{The numerator.} We have $\Lambda(1+\ph)=1+\Lambda\ph$ and $\int\Lambda\ph\,d\sigma=\int\ph\,d\sigma=0$. By \eqref{eq:upper} and $\log(1+y)\le y$,
+\[
+\log\|\Lambda(1+\ph)\|_q\le(1+\eps)\tfrac{q-1}2\|\Lambda\ph\|_2^2+C\|\Lambda\ph\|_q^q .
+\]
+By Lemma~\ref{lem:Lp}, $\|\Lambda\ph_2\|_2\le\|\ph_2\|_p=b^{1/p}$. The components of $\ph_1$ in $\cH_0$ and $\cH_2$ are the negatives of those of $\ph_2$, and their $L^2$ norms are at most $C\|\ph_2\|_1\le Cb^{1/p}$. Since $|m_j|\le|m_2|$ for $j\ge2$, $\|\Lambda\ph_1\|_2^2\le m_2^2a+Cb^{2/p}$. Together, $\|\Lambda\ph\|_2^2\le(1+\eps)m_2^2a+Cb^{2/p}$. Moreover $\|\Lambda\ph\|_q^q\le C(\|\ph_1\|_2^q+\|\ph_2\|_p^q)=C(a^{q/2}+b^{q/p})$ by Lemma~\ref{lem:Lp}. As $(1+\eps)^2(1-4\eps)\le1-2\eps$, we get
+\begin{equation}\label{eq:numerator}
+\log\|\Lambda(1+\ph)\|_q\le(1-2\eps)\tfrac{p-1}2a+C\bigl(b^{2/p}+a^{q/2}+b^{q/p}\bigr).
+\end{equation}
+
+\emph{Conclusion.} Subtracting \eqref{eq:denominator} from \eqref{eq:numerator},
+\[
+\log R(1+\ph)\le-\tfrac{(p-1)\eps}2a-\tfrac{c_\kappa}pb+C\bigl(a^2+b^2+a^{q/2}+b^{2/p}+b^{q/p}\bigr).
+\]
+All exponents in the error terms are larger than $1$, because $p<2<q$. So $\log R(1+\ph)\le-c_1(a+b)$ if $\eps_1$ is small. Since $\min\{\ph^2,|\ph|^p\}\le|\ph|^p$ where $|\ph|>\kappa$, $a+b\ge\int\min\{\ph^2,|\ph|^p\}d\sigma$. Finally $\|\ph\|_p\le\|\ph_1\|_2+\|\ph_2\|_p=a^{1/2}+b^{1/p}$ gives $\|\ph\|_p^2\le2a+2b^{2/p}\le2(a+b)$, as $b\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:loc}]
+Let $\delta\le\frac18$ and $\dist(f)\le\delta$. Choose $E=\{|Mx|\le1\}$, $M\in\GL(n)$, and $a\in\R$ with $\|f-af_E\|_p\le2\delta\|f\|_p$. Then $a\ne0$. Let $g=(f/a)^{M^{-1}}$. As $f_E=1^M$, we have $g-1=((f-af_E)/a)^{M^{-1}}$, and by \eqref{eq:GL} $\|g-1\|_p=\|f-af_E\|_p/\|af_E\|_p\le\frac{2\delta}{1-2\delta}\le4\delta$. If $4\delta\le\eps_0$ and $4C_0\delta\le\min\{\eps_1,\frac12\}$, Lemma~\ref{lem:normal} gives $g^{A'}=a'(1+\ph)$ with $\|\ph\|_p\le4C_0\delta$; so $f^A=aa'(1+\ph)$ with $A=A'M$. By Lemma~\ref{lem:local}, $\log R(f)=\log R(1+\ph)\le-c_1\int\min\{\ph^2,|\ph|^p\}d\sigma$, which is (b), and $\log R(f)\le-\frac{c_1}2\|\ph\|_p^2$. Also $\dist(f)=\dist(1+\ph)\le\|\ph\|_p/\|1+\ph\|_p\le2\|\ph\|_p$. This gives (a). If $R(f)=1$, then $\ph=0$ and $f$ is a multiple of $1^{A^{-1}}=f_{E'}$. The constants in Lemmas~\ref{lem:Lp}, \ref{lem:normal} and~\ref{lem:local} depend continuously on $k$, in particular through $p$, $q$, $\lambda_k$, $m_1$ and $m_2$; so for $k$ in a compact subset of $(0,n/2)$ the constants can be chosen independently of $k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:4}]
+(a) Let $f=f_K$, so that $V_k(K)/V_k(B_K)=R(f)^q$ by \eqref{eq:VR}. For $x,y\ge0$ we have $|x-y|^p\le|x^p-y^p|$. With $x=f_K$ and $y=f_E$ this gives $\|f_K-f_E\|_p^p\le\int|\rho_K^n-\rho_E^n|d\sigma=|K\triangle E|/\omega_n$, and hence $\dist(f_K)^p\le d(K)$. So Theorem~\ref{thm:loc} applies if $d(K)$ is small. Conversely, let $\dist(f_K)<\tau\le\frac14$ and $\|f_K-af_E\|_p\le\tau\|f_K\|_p$. Then $a>0$, since otherwise the left side is at least $\|f_K\|_p$, and $af_E=f_{E'}$ with $E'=a^{1/(n-k)}E$. By $|x^p-y^p|\le p|x-y|(x+y)^{p-1}$ and Hölder's inequality,
+\[
+\frac{|K\triangle E'|}{\omega_n}\le p\|f_K-f_{E'}\|_p\|f_K+f_{E'}\|_p^{p-1}\le3^{p-1}p\,\tau\|f_K\|_p^p=3^{p-1}p\,\tau\,\frac{|K|}{\omega_n}.
+\]
+Letting $\tau\to\dist(f_K)$ we get $d(K)\le C\dist(f_K)$. By Theorem~\ref{thm:loc}(a), $V_k(K)/V_k(B_K)\le\exp(-qc\dist(f_K)^2)\le\exp(-c'd(K)^2)$. If $V_k(K)=V_k(B_K)$, then $f_K=af_E$ with $a>0$, and $K$ is a centred ellipsoid; for ellipsoids there is equality by Section~\ref{ss:linear}.
+
+\emph{The exponent.} Let $Y\in\cH_4$, $\|Y\|_2=1$, and let $K_\eps$ be the body with $\rho_{K_\eps}^{n-k}=1+\eps Y$, $\eps>0$ small. By Taylor's formula and \eqref{eq:lower}, \eqref{eq:upper} with $C^\infty$ functions, $\log R(1+\eps Y)=-\frac{\eps^2}2\bigl((p-1)-(q-1)m_2^2\bigr)+O(\eps^3)$. On the other hand, $d(K_\eps)\ge c\eps$. Indeed, let $E=\{\langle Nx,x\rangle\le1\}$ with $N=I+X$ and $\int|\rho_{K_\eps}^n-\rho_E^n|d\sigma\le\eta\eps$. Then $X$ is small for small $\eps$, $\rho_E^n=1-\frac n2\langle X\theta,\theta\rangle+O(|X|^2)$ and $\rho_{K_\eps}^n=1+\frac n{n-k}\eps Y+O(\eps^2)$. The projection onto $\cH_0\oplus\cH_2$ gives $|X|\le C(\eta\eps+\eps^2)$, and the projection onto $\cH_4$ gives $\eta\eps\ge c\eps-C(|X|+\eps^2)$. So $\eta\ge c$ if $\eps$ is small. If (a) held with an exponent $s<2$ in place of $2$, we would have $c\,\eps^s\le C\eps^2$ for all small $\eps$, which is false.
+
+(b) Both sides are invariant under $\GL(n)$. So we may assume that $|K|=\omega_n$ and that $\int_Kxx^Tdx$ is a multiple of the identity. Then $L_K^2/L_B^2=\int_K|x|^2dx/\int_B|x|^2dx$ and $\int_B|x|^2dx=\frac{n\omega_n}{n+2}$. Let $m=|K\setminus B|=|B\setminus K|$. We have $\int_K|x|^2-\int_B|x|^2\ge\int_{B\setminus K}(1-|x|^2)dx$, and among all subsets of $B$ of volume $m$ this integral is smallest for the outer shell. With $v=1-|x|^n$ and $(1-v)^{2/n}\le1-\frac{2v}n$ it is at least
+\[
+\omega_n\int_0^{m/\omega_n}\bigl(1-(1-v)^{2/n}\bigr)dv\ge\frac{m^2}{n\omega_n}.
+\]
+Hence $L_K^2/L_B^2-1\ge\frac{n+2}{n^2}(m/\omega_n)^2$. As $d(K)\le|K\triangle B|/|K|=2m/\omega_n$, the claim follows.
+\end{proof}

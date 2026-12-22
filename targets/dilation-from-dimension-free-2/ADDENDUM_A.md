@@ -4,6 +4,9 @@ Curated by Paata Ivanisvili
 
 The audited files `constructor_A.md` (md5 e7ab5448...) and `blind_statements_A.md` (md5 2ab261a4...) are unchanged. **Nothing in this file has been checked by a second reader.** Notation as there; (FG) is the localization theorem of Fradelizi and Guédon.
 
+## 0. Withdrawn wording
+The headings "WITH (E): YES" in `MAIN_READY.txt` and "B. With (E): yes" in `constructor_A.md`, and the phrase "one property decides", say too much (audit, Sections 2.3 and 2.5, fix 3). Correct: for n = 1 there is a derivation, but (1.3) is elementary there; for n >= 2 an operation with (E) that satisfies (1.1) for intervals is contained in A -> A_delta, so that (1.3) holds by the known theorem. This is not a derivation. The result is partial. The two files were not edited, because the checks refer to them.
+
 ## 1. Proposition 6 for n >= 2: what was found
 
 **No direct derivation.** Tried without success: liftings (K x simplex, K x [0,1]^m, cones over K), extensions of K beyond core points in R^n and in R^(n+m), tensor powers K^m.

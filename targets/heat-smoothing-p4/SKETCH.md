@@ -47,3 +47,17 @@ Dead ends for proving (1D_p):
   with R_4 = 89/27 > 49/15 (checked by hand). Also false at p = 2 (exact certificate, projection_exact.py).
 Norming form (N_p) (cube, proved equivalent to the conjecture): signed powers sgn(g)|g|^{2/p} of polynomials g of degree <= k stay at L^p distance
   >= c |g|_2^{2/p} from the tail space T_{Ck}.
+
+## 06:00 PT. Dimension-free sum-of-squares certificates (p = 4, Gauss space) - main lead now
+f = sum f_n <-> symmetric tensors A_n; E f_a f_b f_c f_e = sum over pairing patterns k = (k_ij) of N(k) C_k, C_k = contraction of the four tensors.
+E f^3 Lf - lambda E f^4 has weights (K/2 - lambda) N(k), K = number of pairings. A PSD form in the "s-channel" (vertices 1,2 | 3,4):
+|| sum_I beta_I Pi_{l,j}(A_a x_k A_b) ||^2, Pi_{l,j} = projection on the Young shape (l-j, j) (kernel on subsets, exact formula in code_A/sos_young.py).
+Matching coefficients orbit by orbit (S_4) gives certificates valid in EVERY dimension m. Numerical SDP (Clarabel):
+  window [d,D]:       [1,3]    [1,5]    [1,7]    [2,4]    [2,6]    [3,5]    [3,7]    [4,6]
+  lambda_dimfree:     0.92091  0.89257  0.86776  1.76407  1.68622  2.57382  2.43328  3.36736
+  one-variable inf:   0.92226  0.89402  0.87482  1.76625  1.68920  2.59101  2.45583  3.42039
+  (only symmetric channel j=0: 0.784, 0.637, -, 1.436, 1.056, 1.871, 1.275, 2.137: too weak, decays with d.)
+In the plane the full SOS (all channels) is tight at the one-variable value for [1,3], [2,4] (code_A/sos_pairing.py, sos_test.py).
+In dimensions 3, 4 the true infimum for [1,3], [2,4] is still the one-variable value (dim_check.py).
+=> A uniform analytic certificate with lambda >= c d for all d and D would prove the heat smoothing conjecture for p = 4 in Gauss space, all dimensions.
+To do: structure of the certificates; exact rational certificates for small windows.

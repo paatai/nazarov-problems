@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction B, level 1 — spectra of arbitrarily slow uniform growth (N161)
 
-22 December 2026, Pacific time. Started 05:30.
+22 December 2026, Pacific time. Started 05:30; all proofs of Sections 1–5 were on file at 05:40; literature search from 05:47; final version 05:56.
 Read: `blind_statements_B.md` (md5 `f58fde78bd4faad7eaded487dc4b4f88`) and the common rules. No other file of the target folder, of the earlier targets, of the paper or of the problem sheet was opened.
 
 ## Verdict
@@ -13,7 +13,7 @@ Read: `blind_statements_B.md` (md5 `f58fde78bd4faad7eaded487dc4b4f88`) and the c
 | "Moreover": F real-valued, spec F ∩ (−X, X) = ∅ | **VALID** | Section 4 |
 | Remark: ω cannot be bounded | **VALID** | Section 5 |
 
-No extra hypothesis is needed. ω need not be monotone or measurable; only ω(R) → ∞ is used.
+No extra hypothesis and no correction of the statement is needed. ω need not be monotone or measurable; only ω(R) → ∞ is used. The proof uses no imported theorem, except the theorem of Benedicks for the remark, and its proof is included. A slightly stronger statement with a sharp condition on R_0 is in Section 6.
 
 ## 0. Idea
 
@@ -146,3 +146,33 @@ Let F be the function of Section 3 for ω/2 in place of ω. By (3.1) the open in
 Let F ∈ L¹(ℝ) vanish off a set of finite measure, and suppose that |spec F ∩ (−R, R)| does not tend to ∞. This function of R is nondecreasing, so it is bounded, and |spec F| < ∞. So {F ≠ 0} and {F̂ ≠ 0} have finite measure. By the theorem of Benedicks (M. Benedicks, On Fourier transforms of functions supported on sets of finite Lebesgue measure, J. Math. Anal. Appl. 106 (1985), 180–183) F = 0 almost everywhere. For completeness, here is his argument in dimension one.
 
 Replacing F(t) by F(at) with a large a we may assume |{F ≠ 0}| < 2π. Since ∫_0^1Σ_{k∈ℤ}1_{{F̂≠0}}(ξ+k)dξ = |{F̂ ≠ 0}| < ∞, for almost every ξ only finitely many of the numbers F̂(ξ+k), k ∈ ℤ, are different from zero. Since ∫_0^{2π}Σ_k1_{{F≠0}}(t+2πk)dt < 2π, there is a set W ⊂ [0, 2π) of positive measure with F(t+2πk) = 0 for all t ∈ W and k ∈ ℤ. For fixed ξ let P_ξ(t) = Σ_kF(t+2πk)e^{−iξ(t+2πk)}; this is a 2π-periodic function, integrable over a period, and its Fourier coefficients are F̂(ξ+k)/2π, k ∈ ℤ. For almost every ξ it is a trigonometric polynomial that vanishes on W, hence P_ξ = 0 and F̂(ξ+k) = 0 for all k. So F̂ = 0 almost everywhere, and F = 0. ∎
+
+## 6. By-products (not part of the task)
+
+**6.1. The exact condition for a given R_0.** *Let R_0 > 0 and let ω : [R_0, ∞) → (0, ∞) be any function. There is F ∈ L¹(ℝ), F ≢ 0, that vanishes off a set of finite measure and satisfies |spec F ∩ (x−R, x+R)| ≤ ω(R) for all x ∈ ℝ and all R ≥ R_0, if and only if ω(R) → ∞ and inf_{R≥R_0} ω(R) > 0. In this case, for all X > 0 and ε > 0, F can be chosen real-valued, in C_0(ℝ) ∩ L¹(ℝ), with |{F ≠ 0}| < ε and spec F ∩ (−X, X) = ∅.*
+
+*Proof.* Necessity: if ω does not tend to ∞, then |spec F| < ∞, and F = 0 by Section 5. If inf ω = 0, there are R_n ≥ R_0 with ω(R_n) → 0, so |spec F ∩ (x−R_0, x+R_0)| = 0 for all x, F̂ = 0 almost everywhere, and F = 0.
+
+Sufficiency: let 0 < s ≤ 1 with 8πs ≤ inf ω, and ω_s(R) = ω(sR)/s for R ≥ R_0/s. Then ω_s(R) → ∞ and ω_s/2 ≥ 4π. We repeat Sections 3 and 4 for ω_s and R_0/s in place of ω and R_0, with two changes. We start with H_0 = au, 0 < a ≤ 1, so that H_K ∈ 𝒜(4^{−K}a^{1/4}) and |S| ≤ 2Ba^{1/4}; and we choose N_1 ≥ 4X/s. By (3.1) E does not meet (π, π+N_1/2), so with −y = π+N_1/4 the gap in Section 4 is at least (−N_1/4, N_1/4). Let F_s be the function that we obtain and F(t) = F_s(st). Then spec F = s·spec F_s does not meet (−X, X), |{F ≠ 0}| ≤ 2Ba^{1/4}/s < ε for small a, and |spec F ∩ (x−R, x+R)| ≤ sω_s(R/s) = ω(R) for R ≥ R_0. The function is in C_0(ℝ) because ΣG_K is a uniformly convergent series of functions in C_c^∞(ℝ). ∎
+
+**6.2. Dimension d.** The theorem holds in ℝ^d with balls B(x, R) in place of intervals. The changes: the atoms are e^{ij·t}∏u(t_i−l_i) with j, l ∈ ℤ^d; r_T(t) = (1−∏χ(t_i/T))∏u(t_i) belongs to 𝒜(CT^{−2d}) (integrate by parts 8 times in every variable); T_λ = A|c_λ|^{−1/(4d)}; the periodic factors are p_λ(N_λt_1), functions of the first coordinate only. Then |S_λ| ≤ CT_λ^dδ_λ = CA^d|c_λ|^{1/4}, and the spectrum lies in cubes of side 2π with centres j_i + mN_ie_1. The count of Section 3 does not change.
+
+**6.3. Not considered.** Indicator functions F = 1_S. The method does not give them: the pieces of an error term are complex-valued, and the sum of the corrected pieces has no reason to take only the values 0 and 1.
+
+## 7. Consistency checks
+
+* *Where unboundedness of ω is used.* Only in (3.2). The numbers D_i are at least of the order 1/δ_i, and the construction needs infinitely many steps with δ_i → 0; so D_1 + D_2 + … = ∞, as it must be by Section 5.
+* *S is unbounded.* F has a gap in its spectrum, so by analyticity F cannot have a bounded support. In the construction T_λ → ∞.
+* *No contradiction to independence.* If all frequencies N_i are replaced by independent variables θ_i ∈ 𝕋, F becomes a function Φ(t, θ), and for every character m of 𝕋^∞ the coefficient Φ̂(t, m) has its t-spectrum in an interval of length 2π. If all these intervals were [−π, π], then Φ(·, θ) would be analytic in t for almost every θ, and the support would have infinite measure. Here the centre j_i of the interval depends on the character and is unbounded. This is what makes a small support possible.
+* *Why one frequency for each piece.* If a whole error term H_K were multiplied by one function p(Nt), the spectrum near mN would contain translates of spec H_K, that is, intervals or clusters whose length tends to ∞ with K. Then |E ∩ (x−R, x+R)| would not be bounded by a slowly increasing function uniformly in x; for intervals centred at 0 this does no harm.
+
+**Numerical control** (evidence only; one process, no file kept in the repository). With explicit functions η, ζ, φ, χ: the expansion (1.2) reproduces two test functions with an error below 10^{−10}; δ[p_δ] is between 13.6 and 13.8 for δ = 1, 0.5, 0.2, 0.1, 0.05; for one step with H = u, δ = 0.3, T = 8, N = 37, D = 12 the identity 1 of Proposition 4 holds with the error 3·10^{−16}, and the representation of H′ by atoms from the proof of 4. reproduces H′ (size 1.3·10^{−2}) with the error 8·10^{−7}.
+
+## 8. Literature (searched after the proofs were written)
+
+* *Source.* F. Nazarov, A. Olevskii, A function with support of finite measure and "small" spectrum, in: 50 Years with Hardy Spaces, Oper. Theory Adv. Appl. 261, Birkhäuser, 2018 (DOI 10.1007/978-3-319-59078-3_19; arXiv:1701.09114), read completely. Their theorem: there is a set S of finite measure such that Q = spec 1_S satisfies |Q ∩ (−R, R)| = o(R). Their final remark: this function of R cannot be bounded, but "it may increase arbitrarily slowly. It remains an open question, however, if Q can have uniform density 0", that is, whether sup_x|Q ∩ (x−R, x+R)|/(2R) → 0 is possible.
+* *Comparison.* So the centred case (x = 0) of Theorem 1′ is known, even for indicator functions, and also the remark. The uniform statement answers their question for general F, in a stronger form (any ω → ∞ in place of o(R)). Their proof does not give it: the spectrum of their n-th correction lies in intervals ±k_n + 2Q_{n−1} whose lengths increase to ∞.
+* *Later works that cite the source* (two citation indices): T. Amit, A. Olevskii, arXiv:1711.04131 (introduction and theorems read: if S has periodic gaps and Q has density zero, then only F = 0 is possible); S. V. Kislyakov, P. S. Perstneva, J. Fourier Anal. Appl. 27 (2021), arXiv:2006.02561 (introduction and definitions read: indicator functions with spectrum in a compact set and intervals ±I_k with |I_k| → ∞; no uniform density 0 follows); S. V. Kislyakov, J. Math. Sci. 243 (2019), 895–899 (known to me only from the description in the previous paper: a result of the same type); A. Olevskii, Around uncertainty principle, 2021 (four pages; only the abstract was accessible); papers of I. Vasilyev and D. Faifman (titles only, other subjects). I saw no uniform result in them.
+* *Searches:* arXiv (18 queries), Crossref, zbMATH, DataCite with Zenodo, a server for preprints of machine-assisted papers and a title index of such papers. Nothing on the uniform question was found. No general web search was made, and no text from a public copy of this repository was shown.
+
+**Literature verdict:** new as far as I can tell for general F; the question for indicator functions is not touched.

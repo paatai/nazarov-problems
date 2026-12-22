@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): dissipative SQG with a force (problem N164)
 
-Statements: `blind_statements_A.md`, md5 afd57ce3cc98366bdff839ce6f517315. First version, 22 December 2026, 05:45 Pacific time.
+Statements: `blind_statements_A.md`, md5 afd57ce3cc98366bdff839ce6f517315. Final version, 22 December 2026 (first version saved 05:41, final 06:05 Pacific time).
 
 ## 0. Verdicts
 
@@ -12,7 +12,7 @@ Statements: `blind_statements_A.md`, md5 afd57ce3cc98366bdff839ce6f517315. First
 | Theorem 1, addition (θ(0,·) = 0 without the condition on κ) | **VALID** | Section 6 |
 | Lemma R (global regularity implies uniform H^m bounds) | **VALID** | Section 7 |
 
-The proofs are complete and elementary. The manuscript of Silvestre (permitted black box 2) is **not used**: the permitted sections were read, but the route below does not need any instability of shear flows. Only item 1 of the permitted list is used, and only in Lemma R.
+The proofs are complete and elementary. The manuscript of Silvestre (permitted black box 2) is **not used**: its permitted Sections 6, 7.1–7.4 and 8 were read, but the route below does not need any instability of shear flows. Only item 1 of the permitted list is used, and only in Lemma R.
 
 **Route for Theorem 1.** θ = Σ_jθ_j, where θ_j lives at frequency N_j = N_1^{2^{j−1}} and has gradient H_j = N_j^β, β small. θ_j is a plane wave packet a_jχ_j cos(ξ_j·x) minus a much weaker wave a_jc_j cos(ξ_j^⊥·x) with the *same* wave number. The sum of two waves with |ξ| = |η| is a steady state of SQG and an eigenfunction of Λ, so neither the self-interaction nor the dissipation destroys it. The weak wave makes the origin a hyperbolic point with rate √c_j·H_j. It is so small that its C^{1,ϵ} norm is N_j^{−β+…}: it can be created, kept orthogonal to ξ_j and of equal wave number by a small force. During the time τ_j = N_j^{−y} the hyperbolic flow multiplies the wave number of the packet θ_{j+1} by at least N_j^{3.5β}. This is enough: the packet can be inserted by a force that is small in C^{1,ϵ}, and at the end it has gradient H_{j+1}. All errors are small in C^{1,ϵ} and are put into f. Dissipation is harmless since N_j^{2α}τ_{j−1} ≪ 1.
 
@@ -175,10 +175,40 @@ The sum of (1)–(5) is ≤ C(log N_j)^4N_j^{−7β/40} ≤ N_j^{−β/10} for N
 
 **Lemma R is VALID**, for every α > 0. Norms are those of H^m on functions with mean value 0 (the mean value is preserved). Let A, T > 0.
 
-*(a) Local bound.* For smooth solutions, the commutator estimate and H²(𝕋²) ⊂ L^∞ give (d/dt)‖θ‖²_{H^m}+2‖Λ^αθ‖²_{H^m} ≤ C(‖∇θ‖_∞+‖∇𝒰θ‖_∞)‖θ‖²_{H^m} ≤ C‖θ‖³_{H^m}, as m ≥ 3. So there is T_1 = T_1(A) ∈ (0,T] with ‖θ(t)‖_{H^m} ≤ 2A for t ≤ T_1 if ‖θ₀‖_{H^m} ≤ A.
+*(a) Local bound.* For smooth solutions, the commutator estimate ‖∂^γ(u·∇θ)−u·∇∂^γθ‖_2 ≤ C(‖∇u‖_∞‖θ‖_{H^m}+‖∇θ‖_∞‖u‖_{H^m}), |γ| ≤ m, with u = 𝒰θ, and H²(𝕋²) ⊂ L^∞ give (d/dt)‖θ‖²_{H^m}+2‖Λ^αθ‖²_{H^m} ≤ C(‖∇θ‖_∞+‖∇𝒰θ‖_∞)‖θ‖²_{H^m} ≤ C‖θ‖³_{H^m}, as m ≥ 3. So there is T_1 = T_1(A) ∈ (0,T] with ‖θ(t)‖_{H^m} ≤ 2A for t ≤ T_1 if ‖θ₀‖_{H^m} ≤ A.
 
 *(b) Smoothing.* Let s > m be an integer and Y := ‖θ‖²_{\dot H^s}. On [0,T_1], as in (a), Y'+2‖Λ^{s+α}θ‖² ≤ C_sA Y. By interpolation between \dot H^m and \dot H^{s+α}, ‖Λ^{s+α}θ‖² ≥ Y^{1+δ}(2A)^{−2δ} with δ := α/(s−m). So Y' ≤ C_sAY−2(2A)^{−2δ}Y^{1+δ}, hence Y(T_1) ≤ C(s,A,α,T_1): the bound does not depend on Y(0).
 
 *(c) Stability.* Let Ψ ∈ C^∞([0,T]×𝕋²) be a solution, K := sup_t‖Ψ(t)‖_{H^{m+1}}, θ a smooth solution, w := θ−Ψ. Then w_t+𝒰θ·∇w+𝒰w·∇Ψ+Λ^{2α}w = 0, and by the same estimates (d/dt)‖w‖_{H^m} ≤ C(K+‖w‖_{H^m})‖w‖_{H^m}. So if ‖w(0)‖_{H^m} ≤ e^{−2C(K+1)T}, then ‖w‖_{H^m} ≤ 1 on [0,T]. The case w(0) = 0 (more simply in L²) shows that smooth solutions are unique.
 
 *(d) Conclusion.* Suppose that the supremum is infinite: there are smooth data with ‖θ₀^n‖_{H^m} ≤ A, mean value 0, and t_n ∈ [0,T] with ‖θ^n(t_n)‖_{H^m} → ∞. By (a) t_n > T_1 for large n. By (b) and Rellich's theorem a subsequence of θ^n(T_1) converges in every H^s to some Ψ₀ ∈ C^∞(𝕋²) with mean value 0. By hypothesis there is a solution Ψ ∈ C^∞([0,∞)×𝕋²) with Ψ(0) = Ψ₀. By (c), applied to θ^n(T_1+·) and Ψ, ‖θ^n(T_1+t)‖_{H^m} ≤ 1+sup_{[0,T]}‖Ψ‖_{H^m} for 0 ≤ t ≤ T and large n. This contradicts ‖θ^n(t_n)‖_{H^m} → ∞. ∎
+
+## 8. Checks
+
+*Exponents.* `code_blind_A/check_exponents.py` verifies all power counts of Sections 3–6 in exact rational arithmetic (all hold; the smallest margin is the final one, −7β/40 < −β/10).
+
+*Signs and error sizes* (`check_fft.py`, FFT on the torus): (2.1) holds to 5·10^{−14} for ξ = (3,4), with eigenvalues ±√c|ξ|; 𝒰θ·∇θ = 0 for two waves of equal wave number (7·10^{−13}) and not for different ones; the interaction term of (4) in Lemma 4, divided by c|ξ|, decreases like 1/(|ξ|λ) while the single terms stay of size 1; the self-interaction of a packet decreases at least like 1/(|ξ|ℓ). For a packet χcos(mx_1) in the flow of cos x_1−¼cos x_2 (linearized SQG) the local wave vector at 0 follows m(cosh(t/2), ½sinh(t/2)): growth 1.049, 1.204, 1.392, 1.590 against 1.039, 1.157, 1.358, 1.651 at t = 0.5,…,2 for m = 40, with larger deviations for m = 20. This confirms the direction of the hyperbolic stretching.
+
+*Lemma 3* (`check_ode.py`): the cascade of the equations (3.5), four levels, for larger toy exponents (the true ones need log N_1 of order 10^7). The slope σ stays in [0,√c̄_j], log(N_{j+1}/P_{j+1}) and log‖Φ_{j+1}‖ lie in the proved ranges, |ξ_{j+1}| is constant after t_{j+1} up to 2·10^{−3} for j = 1 and 3·10^{−8} for j = 2.
+
+*Special cases.* (i) If the weak wave is omitted (c_j = 0), the flow of θ_j is a pure shear; it stretches only linearly, by a factor ≤ CH_jτ_j, and the insertion of the next packet would need a force of C^{1,ϵ} norm at least cH_{j+1}N_{j+1}^ϵ/(τ_j(H_jτ_j)^{1+ϵ}), which is at least c if H_{j+1} ≥ H_j. So the weak wave is essential for this scheme. (ii) The force cannot create the packet with its final wave number: ‖θ_j‖_{C^{1,ϵ}} is of size H_jN_j^ϵ → ∞. (iii) Conservation laws are not violated: ‖θ_j‖_∞ ≤ 2H_j/N_j is created by the force and never grows; only the wave number grows.
+
+## 9. Remarks
+
+(a) *Black boxes.* Theorem 1 is proved here without any result of the manuscript of Silvestre and without Lemma R. So it does not depend on unrefereed work.
+
+(b) *Where α < α₀ is used.* Only in Lemma 3(vi) (the packet must not be damped while it is stretched, N_{j+1}^{2α}τ_j ≪ 1) and in the term N_j^{2α} of Lemma 4(3), which is smaller than N_j^y.
+
+(c) *Corrections to the statements:* none are needed. In Lemma R the restriction α < 1/2 is not needed (the proof works for every α > 0).
+
+(d) *Not claimed.* Nothing follows for f = 0: the force is used at every step (insertion of the packets, upkeep of the weak waves).
+
+## 10. Literature (searched after the proofs were written, from 05:54 Pacific time)
+
+arXiv searches for SQG or quasi-geostrophic with force, blow-up, singularity, supercritical, hypodissipative, and for the authors of the multi-layer constructions. I found no paper with Theorem 1. Closest:
+
+* Córdoba–Martínez-Zoroa–Zheng, arXiv:2407.06776: blow-up for the 3D hypodissipative Navier–Stokes equations, dissipation of small order, with a force in L^1_tC_x^{1,ϵ} ∩ L^∞_tL^2_x (Theorem 1). Same type of statement for another equation.
+* Córdoba–Domínguez–Lucas-Manchón–Martínez-Zoroa, arXiv:2608.17192: blow-up for the inviscid generalized SQG equation with velocity more singular than θ by γ ∈ (0,1) derivatives and a force in L^1_tH^κ. The authors state that SQG itself (γ = 0) is out of the scope of their approach: they use the linear stretching by a shear, and "at γ = 0 the growth becomes too slow to give finite time blow-up". This agrees with item (i) of Section 8; the weak orthogonal wave used here turns the shear into a hyperbolic flow and gives exponential growth.
+* L. Silvestre's manuscript (December 2026; home page file, md5 bac21976bf7f10e9092c22ad02768911): only the permitted Sections 6, 7.1–7.4 and 8 were read; not used.
+
+I did not find any discussion of forced dissipative SQG with a force in C([0,T];C^{1,ϵ}). No text from an older copy of this repository was met. No hints or roadmap file was opened.

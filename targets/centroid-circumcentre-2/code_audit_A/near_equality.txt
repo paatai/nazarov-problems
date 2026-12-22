@@ -1,0 +1,20 @@
+Lemma 2, n=1: wedges give 1.000000000..1.000000000 (equality 1); perturbed wedges: min 1.000000000
+Lemma 2, n=2: wedges give 1.000000000..1.000000000 (equality 1); perturbed wedges: min 1.000000000
+Lemma 2, n=3: wedges give 1.000000000..1.000000000 (equality 1); perturbed wedges: min 1.000010335
+Lemma 2, n=4: wedges give 0.999999999..1.000000000 (equality 1); perturbed wedges: min 1.000016439
+d=3: 2(d-1) b_1 for wedges, N=3,10,30,100,1000: [np.float64(1.28297), np.float64(1.09396), np.float64(1.03293), np.float64(1.00993), np.float64(1.001)]
+   local search from N=30: min 1.016117
+d=4: 2(d-1) b_1 for wedges, N=3,10,30,100,1000: [np.float64(1.35314), np.float64(1.09097), np.float64(1.03342), np.float64(1.0084), np.float64(0.99951)]
+   local search from N=30: min 1.017010
+d=3 random polytopes: min((1+T)/2-s_1)=0.00140, min(b_1-T/4)=0.09282, max(s_1-b_1)=0.44945 (bound 0.75)
+d=3 wedges V_N, N=3,10,30,100,300: s_1-b_1 = [np.float64(0.47346), np.float64(0.66304), np.float64(0.72064), np.float64(0.74115), np.float64(0.74705)]
+d=3 local search for s_1-b_1 from V_10 and V_100: 0.747362, 0.748926
+d=3 local search from a random polytope: 0.68681
+d=3 local search from a random polytope: 0.67546
+d=3 local search from a random polytope: 0.73232
+d=3 local search from a random polytope: 0.72156
+d=3 bodies with T<1: min of 2(d-1) b_1/T = 1.019592 (claim >= 1)
+d=4 bodies with T<1: min of 2(d-1) b_1/T = 1.023010 (claim >= 1)
+d=2, D_d=0.1666667: (6.1) random 0.14747, flat bodies 0.0833333, local search 0.1664693;  |b_1-c_1| random 0.16314, flat 0.1641792, local search 0.1666666
+d=3, D_d=0.1835034: (6.1) random 0.13259, flat bodies 0.0346154, local search 0.1730148;  |b_1-c_1| random 0.11025, flat 0.1822045, local search 0.1835034
+d=4, D_d=0.1893457: (6.1) random 0.11342, flat bodies 0.0250000, local search 0.1420378;  |b_1-c_1| random 0.09169, flat 0.1873089, local search 0.1892939

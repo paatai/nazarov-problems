@@ -21,3 +21,16 @@ for _ in range(20000):
     r=1.; d=rng.uniform(.01,.5); w=rng.normal(size=3); w*=rng.uniform(0,1)/np.linalg.norm(w); w2=rng.normal(size=3); w2*=rng.uniform(0,1)/np.linalg.norm(w2); S=w@w+w2@w2; k=math.sqrt(2*(1-d)*r*r/S)*rng.uniform(0,1)**.1; w*=k;w2*=k; S*=k*k; R=np.linalg.norm(w+w2)*np.linalg.norm(w-w2)/2; lo=min(lo,min(1,(r*r-S/2)/max(R,1e-300))/d)
 print(f'(4) min of probability/d = {lo:.3f} (>=1)')
 M=brentq(lambda M:(5*M*M-1)*(M*M+3)/(16*M*M)-2,1.1,5); print(f'(5) T_+=2T_- at M={M:.6f}, sqrt((9+4 sqrt6)/5)={math.sqrt((9+4*math.sqrt(6))/5):.6f}')
+# (6) S2(B): Q^+(M 1_{|w|<=r},M 1_{|w|<=r})(v)/(M(v)<v>) against d, for |w|^2=2(1-d)r^2-1 (M standard Maxwellian, w=v): the quotient by d stays bounded below
+# (7) S2(B): the recursion r_{n+1}^2=2(1-2^{-n-2})r_n^2-1, a_{n+1}=c 2^{-2n-3}a_n^2, a_0=1/2: log(1/a_n) R^2/r_n^2 is bounded independently of n and R
+m=400000
+for r in (3.,6.,12.):
+    out=[]
+    for d in (.5,.1,.02,.004):
+        W=math.sqrt(2*(1-d)*r*r-1); q=rng.normal(size=(m,3)); z=2*rng.random(m)-1; ph=2*math.pi*rng.random(m); s=np.stack([z,np.sqrt(1-z*z)*np.cos(ph),np.sqrt(1-z*z)*np.sin(ph)],1); v0=np.array([W,0,0]); gn=np.linalg.norm(v0-q,axis=1); a=((v0+q)/2+gn[:,None]/2*s); b=((v0+q)/2-gn[:,None]/2*s); out.append(np.mean(gn*(((a**2).sum(1)<=r*r)&((b**2).sum(1)<=r*r)))/math.sqrt(1+W*W)/d)
+    print(f'(6) r={r}: quotient/d for d=.5,.1,.02,.004:',np.round(out,3))
+for R in (4.,20.,100.):
+    for c in (.1,1e-3):
+        x,L=R*R,math.log(2); best=0
+        for n_ in range(60): x,L=2*(1-2.**(-n_-2))*x-1,2*L+(2*n_+3)*math.log(2)+math.log(1/c); best=max(best,L*R*R/x)
+        print(f'(7) R={R}, c={c}: sup_n log(1/a_n) R^2/r_n^2 = {best:.2f}; r_n^2/(2^n R^2) >= {x/2.**60/R**2:.3f}')

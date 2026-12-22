@@ -4097,16 +4097,19 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture |I_k K| ≤ |I_k B_K| holds for all origin-symmetric star bodies K for which I_k K exists, when k < n/2 divides n, with equality only for centred ellipsoids (examples: k = 2 and every even n ≥ 6; k = 3 and n = 9, 12, 15, …); if n − k divides n and k > n/2, the reversed inequality holds. A version for several bodies with k_1 + … + k_l = n, l ≥ 3. For every k < n/2 the inequality holds up to a factor 1 + O((log n/n)^(2/3)) in the volume radius, uniformly in K and k. For even n = 2N and bodies with a symmetry group that acts transitively on the spheres of both halves, the sharp inequality holds for every k < N, also when k does not divide n. Method: a multilinear Fourier identity and the Brascamp–Lieb–Luttinger rearrangement inequality. New as far as we can tell for k ≥ 2, except for the known classes with complex (k = 2) and quaternionic (k = 4) symmetry of Saroglou and Wannerer. Open: k < n/2 not dividing n, first case n = 5, k = 2'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture |I_k K| ≤ |I_k B_K| holds for all origin-symmetric star bodies K for which I_k K exists, when k < n/2 divides n, with equality only for centred ellipsoids (examples: k = 2 and every even n ≥ 6; k = 3 and n = 9, 12, 15, …); if n − k divides n and k > n/2, the reversed inequality holds. For every 1 ≤ k < n/2: (a) |I_k K| ≤ exp(−c·d(K)²)·|I_k B_K| if d(K) = inf |K △ E|/|K| over centred ellipsoids E is at most some δ(n, k) > 0; so the conjecture holds near the ellipsoids in the volume metric, and for all K whose isotropic constant is close to that of the ball; (b) for all K it holds up to a factor 1 + O((log n/n)^(2/3)) in the volume radius; (c) (|I_k K|/|I_k B_K|)^(2k/n) is at most the minimum over A ∈ SL(n) of ∫_K |Ax|^(n−2k) dx, divided by ∫ |x|^(n−2k) dx over B_K; for even n and k = n/2 − 1 this quotient is (L_K/L_B)², L the isotropic constant; (d) the body I_{n−2k}(I_k K) exists, and its volume is at most the value for B_K. For n = 2k + 1, for example (n, k) = (5, 2): (|I_k K|/|I_k B_K|)^(n−1) ≤ |Γ°B_K|/|Γ°K| for all K, where Γ°K = {y : ∫_K |x·y| dx ≤ 1} is a dilate of the polar centroid body; this is sharp, but weaker than the conjecture. Equality in (a), (c), (d) and in the last inequality only for centred ellipsoids. A version of the first result for several bodies with k_1 + … + k_l = n, l ≥ 3. For even n = 2N and bodies with a symmetry group that acts transitively on the spheres of both halves, the conjecture holds for every k < N, also when k does not divide n. Methods: a multilinear Fourier identity and rearrangement inequalities; the affine fractional L² argument of Haddad and Ludwig on the Fourier side; for (c) the sharp Hardy–Littlewood–Sobolev inequality on the sphere (Lieb, Beckner); for (a) a stability argument in the style of Bianchi–Egnell and Christ. New as far as we can tell for k ≥ 2, except for the known classes with complex (k = 2) and quaternionic (k = 4) symmetry of Saroglou and Wannerer; Yaskin had proved the conjecture near the ball in the Banach–Mazur distance. Open: k < n/2 not dividing n, first case n = 5, k = 2'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: D. Langharst, A. Manui, A. Zvavitch, arXiv preprint (2026) — a neighbouring sharp inequality for Fourier mean bodies, for 0 < p ≤ 1 proved only when n/p is an integer
     url: https://arxiv.org/abs/2601.20117
     locator: Thm 15
-  target: busemann-k-intersection
+  - label: V. Yaskin, J. Funct. Anal. 287 (2024) — the conjecture for star bodies close to the ball in the Banach–Mazur distance, and a bound for all star bodies
+    url: https://doi.org/10.1016/j.jfa.2024.110561
+    locator: Thms 5 and 3 (arXiv:2208.03882)
+  target: busemann-k-intersection-2
   progress: partial
   result: partial
-  short_title: Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k
+  short_title: 'Busemann''s inequality for k-intersection bodies: true if k divides n; for all k < n/2 near ellipsoids (in volume) and asymptotically; a sharp centroid-body bound for n = 2k + 1'
   keywords:
   - k-intersection bodies
   - Busemann inequality
@@ -4114,6 +4117,9 @@ problems:
   - Fourier transform of homogeneous functions
   - star bodies
   - Hardy–Littlewood–Sobolev inequality
+  - polar centroid bodies
+  - isotropic constant
+  - stability of sharp inequalities
   recorded: '2026-12-21 14:40 PT'
   recorded_commit: 'aaeca029'
 - id: N119

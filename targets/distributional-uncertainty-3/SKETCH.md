@@ -2,7 +2,9 @@ Curated by Paata Ivanisvili
 
 # N130, form (a) with both conditions in distribution: sketch
 
-Started 04:17 PT, 22 December 2026. Last change 04:30 PT. Nothing in this file is a claim.
+Started 04:17 PT, 22 December 2026. Nothing in this file is a claim.
+Result (05:55 PT): form (a) is blocked, see `NOTE.md` (it contains the open problem N134); by-product for N131 in `constructor_A.md`.
+The text below is the state at 04:30 PT.
 
 Question. R_- = (-infinity,0), alpha_f(a) = inf { int_{R_- \ E} |f|^2 : E in R_-, |E| <= a }, beta_f(b) = the same for the
 Fourier transform. Is there a finite C such that, for every f != 0, liminf_{a,b -> infinity} exp(C a b) (alpha_f(a)+beta_f(b)) > 0?

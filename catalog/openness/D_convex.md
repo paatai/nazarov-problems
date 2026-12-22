@@ -380,6 +380,7 @@ New findings that change catalogue assessments:
   - MathOverflow "k-intersection body" (33, none relevant by title); MSE (43, irrelevant).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=it is a reverse-type volume bound for an implicitly defined body L, and only k = 1 has a symmetrization proof;
   suggested angle=an absolute-constant isomorphic bound, removing the logarithm, would already be new; try MSY-type continuous Steiner symmetrization for the functional vol(I_kK)^k / vol(K)^{n−k}.
+- 2026-12-22 (05:56 PT): **own partial results extended; the question stays open for k ∤ n** (sheet N118; `targets/busemann-k-intersection-2/AUDIT.md`; hostile audits and blind reconstructions VALID). For every k < n/2 the inequality holds for all star bodies K with small inf |K △ E|/|K| over centred ellipsoids E, and for all K with isotropic constant close to that of the ball; for n = 2k + 1 there is a sharp inequality between |I_kK| and the polar centroid body for all K. First open case (n, k) = (5, 2).
 
 ### P139-Q1: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions
 - Statement: For n ≥ 3, is the supremum over convex bodies Ω ⊂ R^n and directions θ of |⟨c(Ω) − c(∂Ω), θ⟩| / w_Ω(θ) equal to the Myroshnychenko–Tatarko–Yaskin constant D_n?

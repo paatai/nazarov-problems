@@ -1,0 +1,39 @@
+Curated by Paata Ivanisvili
+
+# AUDIT — target `busemann-k-intersection-2` (N118; second constructor, 22 December 2026, PT)
+
+Problem N118: is |I_kK| ≤ |I_kB_K| for origin-symmetric star bodies K, 1 ≤ k < n/2? Known in the project (target `busemann-k-intersection`): yes if k divides n; asymptotically for all k.
+Notation: B_K = centred ball with |B_K| = |K|, V_k(K) = |{|(‖·‖_K^{−n+k})^| > 1}| (a constant times |I_kK| if I_kK exists), d(K) = inf |K △ E|/|K| over centred ellipsoids E.
+
+## Parts 1 and 2: VERIFIED (recorded 05:56 PT)
+
+| File | md5 | |
+|---|---|---|
+| `constructor_A.md` (part 1; frozen 05:13 PT) | 8f9791760284d94a0505cd8af79c22b7 | with errata: c750ae5ececf5966e0d8c2249447266f |
+| `constructor_A2.md` (part 2; frozen 05:34 PT) | 10cbe15ab5498b9b090df5bc4bcdce1c | with errata: 76794ceaf3ca176c059f210f7dd2c3ce |
+| `audit_hostile_A.md` (05:51 PT) | 4b0e91cc01660e046073d99dd4947dfc | VALID WITH FIXES (text only) |
+| `audit_hostile_A2.md` (05:51 PT) | b3ccb99a8778a742f1a4f16d20313e7c | VALID WITH FIXES (text only) |
+| `blind_reconstruction_A.md` (level 1; 05:23 PT) | ee4f43c4555e8f8303271fd15406ebc6 | C1–C5 PROVED, no correction |
+| `blind_reconstruction_A2.md` (level 1; 05:44 PT) | 4e8fc53e9dec9bc89d71590244833256 | C1–C3 PROVED, exponent 2 optimal, no correction |
+
+**Part 1.**
+- *Theorem A* (0 < β < 2, k = (n−β)/2, n ≥ 2): V_k(K)^{2k}·|{y : ∫_K|x·y|^βdx ≤ 1}|^β is largest for centred ellipsoids, and only for them. For n = 2k+1, in particular (5,2): (|I_kK|/|I_kB_K|)^{n−1} ≤ |Γ°B_K|/|Γ°K|, Γ°K the polar centroid body.
+  Two proofs: a localized fractional energy (constructor); translations y ∈ Γ°K and Plancherel's formula (blind; this short proof is on the sheet).
+- *Moment bound for all 0 < k < n/2* (extends A2 and A3): (V_k(K)/V_k(B_K))^{2k/n} ≤ min_{A∈SL(n)}∫_K|Ax|^{n−2k}/∫_{B_K}|x|^{n−2k}, equality only for centred ellipsoids; for k = n/2−1 this is (L_K/L_B)². Audit and blind reader, independently, from the sharp inequality on the sphere (Lieb, Beckner).
+- *Theorem B for all 1 ≤ k < n/2*: I_{n−2k}(I_kK) exists and has at most the volume for B_K, equality only for centred ellipsoids. Constructor: n = 2k+1. Audit and blind reader, independently: all k.
+
+**Part 2.**
+- *Theorem C, C′*: V_k(K) ≤ exp(−c·d(K)²)·V_k(B_K) if d(K) ≤ δ(n,k), all n ≥ 2, 0 < k < n/2; the same for functions in L^{n/(n−k)}(S^{n−1}), also signed. The exponent 2 is optimal.
+- *Corollary D*: the conjecture holds if L_K ≤ (1+η)L_B, η = η(n,k) > 0. Direct proof with d(K)² ≤ C_n((L_K/L_B)²−1) (audit and blind reader).
+
+**Fixes** (all applied: `Errata after the audit` in both constructor files; the sheet uses the corrected statements). Part 1: A3 and the right half of A2 are consequences of a known inequality; the last remark of Section 6 needed another argument; n ≥ 2 and equality without smoothness; two credits; one wrong lemma number.
+Part 2: the case dist = 0; one phrase in Lemma 2; two credits.
+
+**Known and new.** Known: the polar centroid inequality (Lutwak–Zhang), the affine fractional L² argument (Haddad–Ludwig), the sharp inequality on the sphere (Lieb, Beckner), the local theorem in the Banach–Mazur distance (Yaskin), the scheme of the stability proof (Bianchi–Egnell, Christ). New as far as two readers can tell (searches of 22 December 2026):
+Theorem A for k ≥ 2, the moment bound as a statement on I_kK, Theorem B for k ≥ 2, Theorem C, Corollary D.
+
+**Open.** The conjecture for k < n/2, k ∤ n, first case (5,2). Theorem C is local; δ and η are not explicit.
+
+**Numerics (evidence only).** Three independent sets of programs (`code_A2/`, `code_audit_A/`, `code_audit_A2/`, `code_blind_A/`, `code_blind_A2/`): no violation of any claim, nor of the conjecture.
+
+## Part 3 (`constructor_A3.md`): in audit, not recorded here.

@@ -479,3 +479,213 @@ Both values of $\xi$ are allowed. Now $y>0$ and $\cK\ge\frac12\kappa\min(y,1)\ge
 So $\I\le-1.6\kappa\frac{a^2}b$, while $\II\le2a^2b+6=2b^2\frac{a^2}b+6\le\frac\kappa{11}\frac{a^2}b+6$. Hence $F_\xi<0$.
 
 The regimes A, A', B and C cover all $a,b\ge0$, and Lemma~\ref{l:pointwise} is proved. \qed
+
+\section{The comparison functional}\label{s:functional}
+
+The parameters $\kappa$, $\Lambda$ and $B$ are those of \eqref{e:params}. For $\ell$ large, $\kappa\ge\kappa_0$, $\Lambda_0\le\Lambda\le\kappa^{1/2}$ and $B\ge4$, so Lemma~\ref{l:pointwise} applies.
+
+Let $I\subset[0,t_0]$ be an interval, let $0\le k_1\le k_2$ be integers and let $\xi_k\in\{1,-9\}$ for $k_1\le k\le k_2+1$. Put $\nu=-1$ if all $\xi_k=1$ and $\nu=1$ otherwise. Let $C_6=\max(200,C_5)$ and
+\begin{equation}\label{e:sigma}
+m(s)=\max\{v_k(s):k_1\le k\le k_2+1\},\qquad\sigma(s)=C_6\Lambda^\nu+182\,\Lambda\,m(s)\,\one_{\{m(s)\ge B\}} .
+\end{equation}
+The function $\sigma$ is bounded and measurable. Let $\zeta_k\colon I\to\R$, $k_1-1\le k\le k_2+1$, be absolutely continuous with
+\begin{equation}\label{e:zeta}
+\zeta_k-\zeta_{k-1}=\xi_k\quad(k_1\le k\le k_2+1),\qquad\zeta_k'=-2-\sigma\quad\text{a.e.},
+\end{equation}
+and put
+\[
+\vp_k=\exp\Bigl(-\frac{Q_k-\zeta_k}\kappa\Bigr),\qquad\Phi=\sum_{k=k_1}^{k_2}\vp_k,\qquad J=\sum_{k=k_1}^{k_2}\vp_k\bigl[1+\Lambda(1-S(v_k))\bigr].
+\]
+The function $\zeta$ is a plane with slope $1$ or $-9$ in $k$; it decreases at the rate $2$ of the state $v\equiv1$, plus the slack $\sigma$.
+
+\begin{lemma}\label{l:functional}
+For $\ell$ large we have, a.e.\ on $I$,
+\begin{equation}\label{e:Jgrowth}
+\kappa J'\le\ell^5(\vp_{k_1-1}+\vp_{k_1}+\vp_{k_2+1}),
+\end{equation}
+and on $I$
+\begin{equation}\label{e:Jlower}
+J\ge\Phi-\ell^2\vp_{k_1-1} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{e:Q} and \eqref{e:zeta}, with $y_k=(v_k^2-\xi_k)/\kappa$,
+\begin{equation}\label{e:phirel}
+\vp_k=\vp_{k-1}e^{-y_k}\quad(k_1\le k\le k_2+1),\qquad\kappa\vp_k'=\vp_k(2\Pi_k-2-\sigma).
+\end{equation}
+
+\emph{Proof of \eqref{e:Jlower}.} By \eqref{e:Sbounds}, $1-S(v_k)\ge\frac12(1-v_k^2)\ge\frac12(\xi_k-v_k^2)=-\frac\kappa2y_k$. By \eqref{e:phirel} and $y\le e^y-1$,
+\[
+\sum_{k=k_1}^{k_2}\vp_ky_k\le\sum_{k=k_1}^{k_2}\vp_k(e^{y_k}-1)=\sum_{k=k_1}^{k_2}(\vp_{k-1}-\vp_k)\le\vp_{k_1-1}.
+\]
+So
+\begin{equation}\label{e:Jlower2}
+J\ge\Phi-\tfrac12\Lambda\kappa\,\vp_{k_1-1},
+\end{equation}
+and $\Lambda\kappa\le\ell^2$.
+
+\emph{Proof of \eqref{e:Jgrowth}, first step: an exact formula.} All sums run over $k_1\le k\le k_2$. $S$ is $C^1$ and the functions $v_k$ are Lipschitz in time. By \eqref{e:v} and \eqref{e:phirel},
+\[
+\kappa J'=\sum\vp_k(2v_k^2v_{k+1}-2-\sigma)\bigl[1+\Lambda(1-S(v_k))\bigr]+\kappa\Lambda\sum\vp_kS'(v_k)(v_kv_{k+1}-v_{k-1}^2).
+\]
+In the last term we shift the index and use $\vp_{k+1}=\vp_ke^{-y_{k+1}}$:
+\[
+-\sum\vp_kS'(v_k)v_{k-1}^2=-\sum\vp_ke^{-y_{k+1}}S'(v_{k+1})v_k^2-\vp_{k_1}S'(v_{k_1})v_{k_1-1}^2+\vp_{k_2+1}S'(v_{k_2+1})v_{k_2}^2 .
+\]
+For $\mathcal H(v)=\Lambda\kappa(q(v)-\frac32)-3\kappa+g(v)$ we have the telescoping identity
+\[
+0=\sum\vp_k\bigl[\mathcal H(v_k)-e^{-y_{k+1}}\mathcal H(v_{k+1})\bigr]-\vp_{k_1}\mathcal H(v_{k_1})+\vp_{k_2+1}\mathcal H(v_{k_2+1}).
+\]
+We add it. Comparing with \eqref{e:F} for $(a,b,\xi)=(v_k,v_{k+1},\xi_{k+1})$, we get
+\begin{equation}\label{e:exact}
+\kappa J'=\sum\vp_kF_{\xi_{k+1}}(v_k,v_{k+1})-\sigma J+\cB,
+\end{equation}
+\[
+\cB=-\kappa\Lambda\vp_{k_1}S'(v_{k_1})v_{k_1-1}^2+\kappa\Lambda\vp_{k_2+1}S'(v_{k_2+1})v_{k_2}^2-\vp_{k_1}\mathcal H(v_{k_1})+\vp_{k_2+1}\mathcal H(v_{k_2+1}).
+\]
+Since $0\le v_k\le(2\ell)^{1/2}$, $\kappa,\Lambda\le\ell$ and $q(v)\le4v$, all coefficients in $\cB$ are at most $\ell^4$ in absolute value for $\ell$ large, so $\cB\le\ell^4(\vp_{k_1}+2\vp_{k_2+1})$.
+
+\emph{Second step: the pointwise inequality.} With $\cK_{k+1}=\kappa(1-e^{-y_{k+1}})$ we have $\vp_k\cK_{k+1}=\kappa(\vp_k-\vp_{k+1})$. Lemma~\ref{l:pointwise} and $v_{k+1}\le m$ give
+\[
+\sum\vp_kF_{\xi_{k+1}}(v_k,v_{k+1})\le C_6\Lambda^\nu\Phi+91\Lambda\,m\,\one_{\{m\ge B\}}\sum_{v_{k+1}\ge B}\vp_k\cK_{k+1};
+\]
+if some $\xi_k=-9$, we use $200/\Lambda\le C_6\Lambda$ for the sites with $\xi_{k+1}=1$. A term $\cK_{k+1}$ is negative only if $\xi_{k+1}=1$ and $v_{k+1}<1$, and then $\cK_{k+1}\ge-\kappa(e^{1/\kappa}-1)\ge-2$. Therefore
+\begin{equation}\label{e:large}
+\sum_{v_{k+1}\ge B}\vp_k\cK_{k+1}\le\sum\vp_k\cK_{k+1}+2\Phi=\kappa(\vp_{k_1}-\vp_{k_2+1})+2\Phi\le\kappa\vp_{k_1}+2\Phi,
+\end{equation}
+and by \eqref{e:sigma}, $\sum\vp_kF_{\xi_{k+1}}(v_k,v_{k+1})\le\sigma\Phi+91\Lambda m\kappa\vp_{k_1}$.
+
+\emph{Third step.} By \eqref{e:Jlower2}, $-\sigma J\le-\sigma\Phi+\frac12\sigma\Lambda\kappa\vp_{k_1-1}$. We insert this and the second step in \eqref{e:exact}. The terms $\sigma\Phi$ cancel, and
+\[
+\kappa J'\le91\Lambda m\kappa\vp_{k_1}+\tfrac12\sigma\Lambda\kappa\vp_{k_1-1}+\cB .
+\]
+As $m\le(2\ell)^{1/2}$ and $\sigma\le\ell^2$ for $\ell$ large, the right-hand side is at most $\ell^5(\vp_{k_1-1}+\vp_{k_1}+\vp_{k_2+1})$.
+\end{proof}
+
+\begin{remark}
+Inequality \eqref{e:large} is the reason why large values do no harm. A site whose right neighbour satisfies $v_{k+1}\ge B$ loses the factor $e^{-y_{k+1}}$ in the next weight, so all such sites together carry a small part of $\Phi$. The remaining factor $m(s)$ is paid for by the slack $\sigma$, whose integral is controlled by \eqref{e:grad2}.
+\end{remark}
+
+\section{The main stage}\label{s:main}
+
+Fix integers $i\ge-1$ and $\ell\le n\le2\ell$, and put $X=i+n\ge\ell-1$. For $-1\le k\le X$ and $0\le s\le t_0$ let
+\begin{equation}\label{e:G}
+G(k,s)=Q_k(s)-Q_X(t_0)+(X-k)-2(t_0-s).
+\end{equation}
+This is $Q_k(s)$ minus the value at $(k,s)$ of the plane solution of the constant state $1$ through $(X,t_0)$. Since $\sum_{k=i+1}^{i+n}v_k(t_0)^2=Q_X(t_0)-Q_i(t_0)=n-G(i,t_0)$, Proposition~\ref{p:onescale} is the lower bound
+\begin{equation}\label{e:goal}
+G(i,t_0)\ge-C_1\ell^{99/100}.
+\end{equation}
+
+\subsection{Elementary facts}
+For $s\in[0,t_0]$ the following hold.
+\begin{enumerate}
+\item[(G1)] $G(k,s)\ge G(k',s)$ if $-1\le k\le k'-2\ell$ and $k'\le X$, because $Q_{k'}-Q_k\le k'-k$ by (H2).
+\item[(G2)] $s\mapsto G(-1,s)$ is nondecreasing, because its derivative is $2-2v_{-1}^2v_0\ge2-\frac32$ by (H3).
+\item[(G3)] $G(k,s)\ge-2(t_0-s)$ if $-1\le k\le X-2\ell$, by (G1) and $G(X,s)=Q_X(s)-Q_X(t_0)-2(t_0-s)\ge-2(t_0-s)$.
+\item[(G4)] $G(k,s)\ge-2\ell+(X-k)-2(t_0-s)$ if $\max(-1,X-2\ell)\le k\le X$, because $Q_k(s)\ge Q_X(s)-2\ell\ge Q_X(t_0)-2\ell$ by \eqref{e:short}.
+\item[(G5)] $G(k+1,s)\ge G(k,s)-1$, because $Q_{k+1}\ge Q_k$.
+\end{enumerate}
+
+\subsection{The backward characteristic}
+Let $y_R(s)=\lfloor X-3(t_0-s)\rfloor$. It is nondecreasing and right-continuous in $s$ and jumps by $1$. If $h_1\le t_0-s\le T$ and $y_R(s)\ge-1$, then
+\begin{equation}\label{e:char}
+G(y_R(s),s)\ge-C_4\ell^{23/25}-2 .
+\end{equation}
+Indeed, let $\tau=t_0-s$. Then $X-y_R(s)=3\tau+\vartheta$ with $0\le\vartheta<1$, which lies in $[2.9\tau,4\tau]$, and Proposition~\ref{p:cone} gives $Q_X(t_0)\le Q_{y_R(s)}(s)+\tau(1+\frac\vartheta{3\tau})^3+C_4\ell^{23/25}$ with $\tau(1+\frac\vartheta{3\tau})^3\le\tau+2$. So $G(y_R(s),s)\ge-\tau-2-C_4\ell^{23/25}+3\tau-2\tau$.
+
+\subsection{The starting time}
+In this section we assume $t_0\ge h_1$; the case $t_0<h_1$ is treated in Section~\ref{s:last}. Put
+\[
+s_1=t_0-h_1,\qquad s_0=\max\Bigl\{0,\ t_0-T,\ t_0-\frac{X+1}3\Bigr\}.
+\]
+Then $t_0-s_0=\min(t_0,T,\frac{X+1}3)\ge h_1$ for $\ell$ large, so $s_0\le s_1$; and $y_R(s)\ge-1$ for $s\ge s_0$. There is an absolute constant $C_7$ such that, with $E_1=C_7\ell^{49/50}$,
+\begin{equation}\label{e:start}
+G(k,s_0)\ge-E_1\qquad\text{for all }-1\le k\le y_R(s_0).
+\end{equation}
+To prove this, let $y=y_R(s_0)$.
+
+\emph{(i) $s_0=t_0-T$.} For $k\ge-1$ with $y-2\ell\le k\le y$ write $X-k=3T+x$, $0\le x\le2\ell+1$. As $T\ge2\ell+1$ for $\ell$ large, $X-k\in[3T,4T]$, and Proposition~\ref{p:cone} with $\tau=T$ gives
+\[
+Q_X(t_0)\le Q_k(s_0)+T\Bigl(1+\frac x{3T}\Bigr)^3+C_4\ell^{23/25}\le Q_k(s_0)+T+x+C\frac{\ell^2}T+C_4\ell^{23/25}.
+\]
+So $G(k,s_0)\ge-C\ell^2/T-C_4\ell^{23/25}\ge-C\ell^{49/50}$. For $-1\le k<y-2\ell$ use (G1) with $k'=y$.
+
+\emph{(ii) $s_0=t_0-\frac{X+1}3$.} Then $y=-1$, and \eqref{e:start} is \eqref{e:char}.
+
+\emph{(iii) $s_0=0$.} For $-1\le k\le y$, (H1) gives $Q_y(0)-Q_k(0)\le y-k$, so $G(k,0)\ge G(y,0)$, and \eqref{e:char} applies to $G(y,0)$ because $h_1\le t_0\le T$.
+
+We may and do assume $E_1\ge C_4\ell^{23/25}+2$.
+
+\subsection{The moving functional}
+For $s\in[s_0,s_1]$ let $K(s)=\{k\in\Z:k\ge0,\ y_R(s)-2\ell\le k\le y_R(s)\}$. If $y_R(s)\ge0$, this is $\{k_1,\dots,k_2\}$ with $k_2=y_R(s)$ and $k_1=\max(0,k_2-2\ell)$; if $y_R(s)=-1$, it is empty. In all cases $k_2+1\le X$, because $3(t_0-s)\ge1$.
+
+\emph{Weights at the ends.} For $s\in[s_0,s_1]$ with $K(s)\ne\emptyset$,
+\begin{equation}\label{e:ends}
+G(k,s)\ge-E_1-1\qquad\text{for }k\in\{k_1-1,\ k_1,\ k_2,\ k_2+1\}.
+\end{equation}
+For $k_2$ this is \eqref{e:char}, and for $k_2+1$ it follows from (G5). If $k_2-2\ell\ge0$, then $k_1-1$ and $k_1=k_2-2\ell$ are $\ge-1$ and $\le k_2-2\ell$, and (G1) with $k'=k_2$ applies. If $k_2-2\ell<0$, then $k_1=0$, $G(-1,s)\ge G(-1,s_0)\ge-E_1$ by (G2) and \eqref{e:start}, and $G(0,s)\ge-E_1-1$ by (G5).
+
+\emph{The functional.} Let $m(s)=\max\{v_k(s):k\in K(s)\text{ or }k=y_R(s)+1\}$, $\sigma=C_6\Lambda^{-1}+182\Lambda m\one_{\{m\ge B\}}$, $\Sigma(s)=\int_{s_0}^s\sigma\,dr$ and
+\[
+\zeta_k(s)=Q_X(t_0)-(X-k)+2(t_0-s)-\Sigma(s),\qquad\vp_k(s)=\exp\Bigl(-\frac{Q_k-\zeta_k}\kappa\Bigr)=\exp\Bigl(-\frac{G(k,s)+\Sigma(s)}\kappa\Bigr).
+\]
+On every time interval on which $y_R$ is constant this is the setting of Section~\ref{s:functional} with all $\xi_k=1$ and $\nu=-1$. Let $J(s)=\sum_{k\in K(s)}\vp_k[1+\Lambda(1-S(v_k))]$ and $\Phi(s)=\sum_{k\in K(s)}\vp_k$, with value $0$ if $K(s)=\emptyset$. We claim
+\begin{equation}\label{e:Jbound}
+J(s)\le\ell^8e^{(E_1+1)/\kappa}\qquad(s_0\le s\le s_1).
+\end{equation}
+\emph{Initial value.} As $S\ge0$ and $\Sigma(s_0)=0$, \eqref{e:start} gives $J(s_0)\le(2\ell+1)(1+\Lambda)e^{E_1/\kappa}$. \emph{Between jumps of $y_R$}, \eqref{e:Jgrowth} and \eqref{e:ends} give $J'\le\kappa^{-1}3\ell^5e^{(E_1+1)/\kappa}$; the total contribution is at most $3T\ell^5e^{(E_1+1)/\kappa}$. \emph{At a jump}, $y_R$ increases by one; this happens at most $3T+1$ times. The functions $\Sigma$ and $v_k$ are continuous. One site $k_2=y_R(s)$ is added, which contributes at most $(1+\Lambda)\vp_{k_2}$. Possibly one site $k_1-1$ (with the new $k_1$) is removed, which contributes at most $\Lambda\vp_{k_1-1}(S(v_{k_1-1})-1)\le\Lambda(2\ell)^{1/2}\vp_{k_1-1}$. By \eqref{e:ends} for the new $K(s)$, each jump adds at most $\ell^2e^{(E_1+1)/\kappa}$. For $\ell$ large the sum of these contributions is at most $\ell^8e^{(E_1+1)/\kappa}$.
+
+\emph{Conclusion.} By \eqref{e:Jlower}, \eqref{e:ends} and \eqref{e:Jbound}, $\Phi(s)\le J(s)+\ell^2\vp_{k_1-1}(s)\le2\ell^8e^{(E_1+1)/\kappa}$. So for every $k\in K(s)$ we have $-(G(k,s)+\Sigma(s))/\kappa\le\log\Phi(s)$, that is,
+\begin{equation}\label{e:Gmain}
+G(k,s)\ge-E_1-1-\kappa\log(2\ell^8)-\Sigma(s_1)\qquad(s\in[s_0,s_1],\ k\in K(s)).
+\end{equation}
+
+\emph{The slack.} Let $p(s)=X-3(t_0-s)$. All sites in the definition of $m(s)$ satisfy $|k-p(s)|\le2\ell+2\le7\ell$, so $m\le m_p$ (there is always such a site with $k\ge0$). By Lemma~\ref{l:gradient} on $[s_0,s_1]$, an interval of length at most $T$,
+\begin{equation}\label{e:slack}
+\Sigma(s_1)\le C\frac T\Lambda+C\Lambda B^{-3}\ell(\ell+T)\le C\ell^{49/50}+C\ell^{0.74}\le C\ell^{49/50},
+\end{equation}
+because $T/\Lambda=\ell^{49/50}$ and $B^3=\kappa^{27/20}=\ell^{1.323}$.
+
+\emph{Result.} If $t_0\ge h_1$, then with an absolute constant $C_8$ and $E_2=C_8\ell^{49/50}\log\ell$
+\begin{equation}\label{e:mainresult}
+G(k,s_1)\ge-E_2\qquad\text{for all }-1\le k\le y_R(s_1).
+\end{equation}
+For $k\in K(s_1)$ this is \eqref{e:Gmain} and \eqref{e:slack}. We have $y_R(s_1)=\lfloor X-3h_1\rfloor\ge0$. For $-1\le k\le y_R(s_1)-2\ell$ use (G1) with $k'=y_R(s_1)$. The only remaining case is $k=-1$ with $y_R(s_1)<2\ell-1$; then $G(-1,s_1)\ge G(-1,s_0)\ge-E_1$ by (G2) and \eqref{e:start}.
+
+\section{The last stage}\label{s:last}
+
+We now pass from the time $s_1=t_0-h_1$ to $t_0$, and treat the case $t_0<h_1$. Put $s_2=\max(0,t_0-h_1)$. If $t_0\ge h_1$, then $s_2=s_1$. If $t_0<h_1$, then $s_2=0$, and (H1) and $Q_X(t_0)\le Q_X(0)$ give
+\begin{equation}\label{e:early}
+G(k,0)\ge Q_k(0)-Q_X(0)+(X-k)-2t_0\ge-2h_1\qquad(-1\le k\le X).
+\end{equation}
+Let
+\[
+k_1=\max(0,X-2\ell),\qquad k_2=\lfloor X-3h_1\rfloor,\qquad Y=\lfloor X-\ell/2\rfloor .
+\]
+For $\ell$ large, $0\le Y\le k_2<X$ and $k_1\le Y$. By \eqref{e:mainresult} or \eqref{e:early}, with $E_3=E_2+2h_1$,
+\begin{equation}\label{e:startlast}
+G(k,s_2)\ge-E_3\qquad(-1\le k\le k_2).
+\end{equation}
+
+\emph{The functional.} On $[s_2,t_0]$ we use Section~\ref{s:functional} with these fixed $k_1,k_2$ and with $\xi_k=1$ for $k\le Y$ and $\xi_k=-9$ for $k>Y$, so $\nu=1$. With $\sigma$ as in \eqref{e:sigma} and $\Sigma(s)=\int_{s_2}^s\sigma\,dr$ put
+\[
+\zeta_k(s)=Q_X(t_0)-(X-k)+2(t_0-s)-\Sigma(s)-10(k-Y)_+ .
+\]
+Then \eqref{e:zeta} holds and $\vp_k(s)=\exp(-[G(k,s)+\Sigma(s)+10(k-Y)_+]/\kappa)$. The steeper slope to the right of $Y$ makes the right end negligible, and it costs only a slack of size $C\Lambda$ on a short time interval.
+
+\emph{Left end.} For $s\in[s_2,t_0]$ and $k\in\{k_1-1,k_1\}$ we have $G(k,s)\ge-E_3-1$. If $X\ge2\ell$, then $k_1=X-2\ell$, both sites lie in $[-1,X-2\ell]$, and (G3) gives $G\ge-2h_1$. If $X<2\ell$, then $k_1=0$, $G(-1,s)\ge G(-1,s_2)\ge-E_3$ by (G2) and \eqref{e:startlast}, and $G(0,s)\ge-E_3-1$ by (G5).
+
+\emph{Right end.} By (G4) for $k=k_2+1\le X$, $G(k_2+1,s)\ge-2\ell-2h_1$. Moreover $k_2+1\ge X-3h_1$ and $Y\le X-\ell/2$, so $10(k_2+1-Y)\ge5\ell-30h_1$. Hence $\vp_{k_2+1}(s)\le\exp(-(3\ell-32h_1)/\kappa)\le1$ for $\ell$ large.
+
+\emph{Growth of $J$.} By \eqref{e:startlast}, $J(s_2)\le(2\ell+1)(1+\Lambda)e^{E_3/\kappa}$. By \eqref{e:Jgrowth}, $J'\le\kappa^{-1}3\ell^5e^{(E_3+1)/\kappa}$ on $[s_2,t_0]$, an interval of length at most $h_1$. So $J(t_0)\le\ell^7e^{(E_3+1)/\kappa}$, and by \eqref{e:Jlower}, $\Phi(t_0)\le2\ell^7e^{(E_3+1)/\kappa}$. For $k_1\le k\le Y$ this means
+\begin{equation}\label{e:Glast}
+G(k,t_0)\ge-E_3-1-\kappa\log(2\ell^7)-\Sigma(t_0).
+\end{equation}
+By \eqref{e:sigma} and Lemma~\ref{l:gradient} with the constant function $p\equiv X$ on $[s_2,t_0]$ (all sites $k_1\le k\le k_2+1$ satisfy $|k-X|\le2\ell$),
+\[
+\Sigma(t_0)\le C\Lambda h_1+C\Lambda B^{-3}\ell(\ell+h_1)\le C\ell^{47/50}+C\ell^{0.72}\le C\ell^{47/50} .
+\]
+
+\emph{End of the proof of Proposition~\ref{p:onescale}.} Recall $i=X-n$ with $\ell\le n\le2\ell$. If $i\ge0$, then $k_1\le i\le X-\ell\le Y$, and \eqref{e:Glast} gives $G(i,t_0)\ge-C\ell^{49/50}\log\ell$. If $i=-1$, then $G(-1,t_0)\ge G(-1,s_2)\ge-E_3$ by (G2) and \eqref{e:startlast}. As $E_3\le C\ell^{49/50}\log\ell$ and $\ell^{49/50}\log\ell\le100\,\ell^{99/100}$, \eqref{e:goal} holds with an absolute constant $C_1$. This proves Proposition~\ref{p:onescale} and, with Section~\ref{s:reduction}, Theorem~\ref{t:main}. \qed

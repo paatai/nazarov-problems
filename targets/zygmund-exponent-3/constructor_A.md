@@ -31,6 +31,7 @@ Problem N133 (F. L. Nazarov, Algebra i Analiz 5 (1993), no. 4, §3.4, remark aft
 > for all Λ with R(Λ) ≤ R, all f ∈ L²_Λ and all arc-sets F.
 > Quantitatively: (i) implies (ii) with A_R = B_R; (ii) implies (i) with B_R = (C₂/θ)(A_R + R), C₂ absolute. The same holds for the uniform forms B(R/|E|)^β and A(R/|F|)^β. Consequently, for every fixed θ ∈ (0, 1/16],
 >  β* = inf{β ≥ 1 : THL_β holds}.
+> (Here β* ≥ 1 is the known lower bound from arcs; (i) for some β implies (i) for every larger β.)
 >
 > **Corollary 3 (known instances of THL).** THL_2 holds. For arc-sets F with at most K components, ∫_{cl_θ(F)}|f|² ≤ exp(C(R/|F|) log 2K)∫_F|f|². For the periodic Swiss-cheese sets F of `targets/zygmund-exponent/constructor_B.md`, Theorem B9 (under its hypotheses, with at most n = [8R/|F|] levels), ∫_{cl_θ(F)}|f|² ≤ exp(C(R/|F|) log(CR/|F|))∫_F|f|². In particular β* = 1 would follow from THL_1, and β* < 2 from THL_β for one β < 2.
 
@@ -87,7 +88,7 @@ As n + 1 > 16R/|G| ≥ 16/|G|, κ² ≤ (n+1)³I/2.
 - h_c ≤ ℓ_c/32, so [a_c, a_c + h_c] ⊂ c and [b_c − h_c, b_c] ⊂ c, whence |J_c^± ∩ G| ≥ ½|J_c^±|.
 - J_c⁻ ∩ J_c⁺ = ∅, because ℓ_c > 2h_c.
 - If g is the gap between c and the next component c′ (c′ = c if there is one component), then J_c⁺ and J_{c′}⁻ meet only if |g| ≤ h_c + h_{c′} ≤ (θ/2)(ℓ_c + ℓ_{c′}). This is impossible, since g is not θ-thin.
-- Arcs of non-adjacent components are separated by at least one whole gap, and h_c < |g| for the gaps next to c.
+- Let g be a gap next to c with other neighbour c′. Then h_c ≤ (θ/2)ℓ_c < |g|/2, so J_c^± reaches less than half way into g. Hence J_c^± lies in c together with parts of the two gaps next to c, and arcs of two different components can meet only in a common gap, which the previous point excludes.
 So the 2·#components arcs J_c^± are pairwise disjoint.
 
 *Applying (F2).* First let f be a trigonometric polynomial in L²_Λ, f ≠ 0. (Then I(f) > 0, since a trigonometric polynomial that vanishes on a set of positive measure is 0.) By (F2) with F = G, δ = δ* and this n and κ,
@@ -145,7 +146,7 @@ For exact n-term exponential sums thin gaps should be cheap. For polynomials of 
 
 ## 6. Numerics (evidence only)
 
-Scripts in `code_A/` (double precision, grid of 2^14 or 2^15 points, one process with `nice -n 10`). For a fixed B₂-set Λ and a measure μ, we minimize λ_min(T_E) over sets E of measure μ by alternating between the lowest eigenvector f of T_E = (\hat{1_E}(λ−λ′)) and the sublevel set of |f|² of measure μ (bathtub). Each alternation does not increase λ_min. Starts: an arc, random unions of 2–12 arcs, thick Cantor sets with random hole positions, random sets. We report μ·(−log λ_min).
+Scripts in `code_A/` (double precision, grid of 2^14 or 2^15 points, one process with `nice -n 10`). For a fixed B₂-set Λ and a measure μ, we minimize λ_min(T_E) over sets E of measure μ by alternating between the lowest eigenvector f of T_E = (\hat{1_E}(λ−λ′)) and the sublevel set of |f|² of measure μ (bathtub). Each alternation does not increase λ_min. Starts: an arc, random unions of 2 to 11 arcs, thick Cantor sets with random hole positions, random sets. We report μ·(−log λ_min).
 
 - *Mian–Chowla prefixes* (the greedy B₂ sequence, 20, 24 and 28 elements). At μ = 0.1 and 0.05 the descent started at the arc gave 1.553 and 1.440 (for 24 elements at μ = 0.05 it stayed at one arc). Every set with several components that was found from 14 to 30 random starts gave less: 1.202 and 1.188 for 20 elements, 1.410 and 1.322 for 28 elements, 1.163 for 24 elements at μ = 0.05. (`arcs_vs_others.txt`, `run_0.05.txt`.)
 - *Erdős–Turán blocks* S_p. Near their natural scale (S₂₃ at μ = 0.016, S₃₁ at μ = 0.012) no set with several components beat the arc. At μ = 0.05, above the natural scale of S₂₃, unions of 10 to 32 short arcs gave up to 0.566 against 0.170 for the arc (`run_0.05.txt`, `structure_et.txt`). The same happened for a random greedy B₂ set of 20 elements: 0.924 against 0.779 at μ = 0.1 and 0.600 against 0.550 at μ = 0.05. This is a finite-size effect: a block of p frequencies can only make arcs of length ≍ 1/p small, so a longer arc is wasted. For the same μ the Mian–Chowla arc gives a much larger value (1.440).

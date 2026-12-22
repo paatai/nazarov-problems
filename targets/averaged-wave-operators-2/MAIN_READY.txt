@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+N013, averaged wave operators, second pass. Main proofs complete and re-read: 05:54 PT, 22 December 2026.
+Claims:
+1. Theorem A (item (a) of the sheet, answer NO, with an exact criterion). For a finite measure mu on the circle and U = multiplication by z on L^2(mu):
+   the averages of the past and of the future are asymptotically equal for every X with a commutator of finite rank (already rank <= 5 is enough to
+   test) if and only if mu(B(x,2r))/mu(B(x,r)) -> 1 in mu-measure as r -> 0; then this holds for every bounded X. Version for pairs of unitary operators.
+   Examples of singular continuous measures of both kinds.
+2. Theorem B (item (b) of the sheet, answer YES). There are a singular measure without atoms and X with rank(XU-UX) = r, for every r >= q with some
+   q in {3,4,5}, such that the averages of the past tend weakly to I and those of the future to 0.
+3. Rank <= 2: known (Bessonov 2012); no counterexample of rank 2 exists.
+md5 constructor_A.md: cf789aa6bf67470e4f9640b16f43627b

@@ -107,9 +107,9 @@ A single operator is a family with $M=1$. Examples are the Hilbert transform $H$
 \item[\tJ] For every unit vector $\xi$ there is an index $j$ such that $m_j(\xi)\ne m_j(-\xi)$.
 \end{enumerate}
 
-For one operator, \ND{} is the non-degeneracy condition of Stein \cite[p.~210]{Ste93}. It implies that every weight $w$ with $\|\cT\|_{L^p(w)}<\infty$ belongs to $A_p$ (see Lemma~\ref{l:Ap}). Clearly \tEE{} implies \ND. Condition \tJ{} comes from the theory of $H^1$. Janson \cite[Theorem~5]{Jan77} proved that it is necessary for the inequality
+For one operator, \ND{} is the non-degeneracy condition of Stein \cite[p.~210]{Ste93}. It implies that every weight $w$ with $\|\cT\|_{L^p(w)}<\infty$ belongs to $A_p$ (see Lemma~\ref{l:Ap} and Section~\ref{ss:rot}). Clearly \tEE{} implies \ND. Condition \tJ{} comes from the theory of $H^1$. Janson \cite[Theorem~5]{Jan77} proved that it is necessary for the inequality
 \begin{equation}\label{e:H1}
-\|h\|_{H^1(\R^n)}\le C\Bigl(\|h\|_{L^1}+\sum_{j=1}^M\|T_jh\|_{L^1}\Bigr)\qquad(h\in H^1(\R^n)),
+\|h\|_{H^1(\R^n)}\le C\Bigl(\|h\|_{L^1}+\sum_{j=1}^M\|T_jh\|_{L^1}\Bigr)\qquad(h\in H^1(\R^n))
 \end{equation}
 to hold with a constant $C$. For the analogous multipliers on local fields he proved that the condition is also sufficient \cite[Corollary~3]{Jan77}, and he wrote \cite[p.~150]{Jan77}: ``It may be conjectured that the condition in Corollary~3 applies on $\mathbf R^n$ also. We will prove that it is necessary.'' The conjecture was proved by Uchiyama \cite[Corollary~2]{Uch82}. So \tJ{} means that the identity and the operators $T_j$ characterize $H^1(\R^n)$. For the Riesz transforms, and for $H$ if $n=1$, \eqref{e:H1} is the theorem of Fefferman and Stein \cite{FS72}.
 
@@ -182,7 +182,7 @@ Let $n\ge2$, $1<p<\infty$, and let $R$ be one of the Riesz transforms. For every
 \]
 \end{theorem}
 
-By Theorem~\ref{t:sharp}(a) the exponent $2$ cannot be lowered. We do not know whether the logarithm is needed. For $p=2$ and $\|R\|_{L^2(w)}$ large, Theorems~\ref{t:up}(a) and~\ref{t:char}(a) alone would only give the exponent~$3$.
+By Theorem~\ref{t:sharp}(a) the exponent $2$ cannot be lowered. We do not know whether the logarithm is needed; it can be replaced by its square root (Remark~\ref{r:log}). In Theorem~\ref{t:char}(b), (c) the logarithms can be omitted (Remark~\ref{r:nolog}). For $p=2$ and $\|R\|_{L^2(w)}$ large, Theorems~\ref{t:up}(a) and~\ref{t:char}(a) alone would only give the exponent~$3$.
 
 \subsection{What was known}\label{ss:known}
 \emph{One operator.} For $n=1$, $p=2$ and $\cT=\{H\}$ Theorems~\ref{t:up}(c) and~\ref{t:sharp}(b) are \eqref{e:SIL}. The example in \cite{SIL} develops an idea of Lacey, Sawyer and Uriarte-Tuero \cite{LSU12} and of Reguera and Scurry \cite{RS}, who put mass at the zeros of the Hilbert transform of a Cantor measure in order to separate $H$ from the maximal function in two-weight inequalities; our example for $p\ne2$ is a further modification. For all Calder\'on--Zygmund operators together nothing is lost, and for all martingale transforms, or for all operators with $T1=T^*1=0$, at most one logarithm; see \cite{SIL} and the references given there.
@@ -1010,6 +1010,20 @@ Both functions vanish at $\pm e_2$, and $\Omega_1(\pm e_1)\ne0$. With $u=(\cos\v
 \]
 For odd $k$ the multiplier of the kernel with $\Omega=\cos k\varphi$ or $\Omega=\sin k\varphi$ is $c(-1)^{(k-1)/2}k^{-1}\Omega$ with a constant $c\ne0$ that does not depend on $k$ \cite[Chapter~III, \S3]{Ste70}. So $m_1=c(\frac34\cos\varphi-\frac1{12}\cos3\varphi)=c\cos\varphi\,(1-\frac13\cos^2\varphi)$ and $m_2=c(\frac14\sin\varphi-\frac1{12}\sin3\varphi)$. The function $m_1$ vanishes only for $\cos\varphi=0$, and there $m_2=\pm\frac c3$. Since $m_1$ and $m_2$ are odd, \tJ{} holds. The single operator with $\Omega=\Omega_1+\sqrt{-1}\,\Omega_2$ also satisfies \tJ{} and \ND{} but not \tEE, because $m_1/c$ and $m_2/c$ are real. \qed
 
+\begin{remark}[without logarithms]\label{r:nolog}
+In \eqref{e:half} one can take $B=\delta^{-1/2}$. Then \eqref{e:normw} becomes $\|\cT\|_{L^2(w)}^2\le C/\delta$, and the logarithms in Theorem~\ref{t:char}(b) and~(c) disappear: for the weights $w$ constructed above $[w]_{A_2}\ge c\|\cT\|_{L^2(w)}^4$, and some averaging operators $f\mapsto\av fQ\one_Q$ have norms at least $c\|\cT\|_{L^2(w)}^2$.
+
+To prove this let $v=\min(1,\delta+d)^n$ as in Step~1, and let $T$ be one of the operators $T_j,T_j^t$. By duality it is enough to show that $\|T\|_{L^2(v)}\le C\delta^{-1/2}$. For $i\ge0$ let $r_i=2^i\delta$, and let $D_0=\{d\le\delta\}$ and $D_i=\{r_{i-1}<d\le r_i\}$, $i\ge1$. On $D_i$ the weight $v$ is comparable to $\min(1,r_i)^n$. Let $E$ be the union of the sets $D_i$ with $r_i\ge1$. The operator $\one_ET\one_E$ is bounded on $L^2(v)$ by a constant, and so is $\one_{D_k}T\one_{D_i}$ if $|i-k|\le3$. Let $i<k-3$ and $r_i<1$. For $x\in D_k$ and $y\in D_i$ we have $|x-y|\ge cr_k$, and $D_i$ lies in the $r_i$-neighbourhood of a half-line. So
+\[
+\int_{D_i}\frac{dy}{|x-y|^n}\le Cr_i^{n-1}\int_\R\frac{ds}{(r_k+|s|)^n}\le C\Bigl(\frac{r_i}{r_k}\Bigr)^{n-1}\ (x\in D_k),\qquad\int_{D_k}\frac{dx}{|x-y|^n}\le C\ (y\in D_i).
+\]
+By Schur's test $\one_{D_k}T\one_{D_i}$ and $\one_{D_i}T\one_{D_k}$ have norms at most $C(r_i/r_k)^{(n-1)/2}$ on $L^2(dx)$. We insert the weights and use that $n\ge2$. On $L^2(v)$ the norm of $\one_{D_k}T\one_{D_i}$ is at most
+\[
+C\Bigl(\frac{\min(1,r_k)}{r_i}\Bigr)^{n/2}\Bigl(\frac{r_i}{r_k}\Bigr)^{(n-1)/2}\le Cr_i^{-1/2}\min\Bigl(r_k,\frac1{r_k}\Bigr)^{1/2},
+\]
+and the norm of $\one_{D_i}T\one_{D_k}$ is at most $C(r_i/r_k)^{1/2}$. For fixed $i$ the sums of these numbers over $k$ are at most $C\delta^{-1/2}$, and so are the sums over $i$ for fixed $k$. By Schur's test for matrices $\|T\|_{L^2(v)}\le C\delta^{-1/2}$.
+\end{remark}
+
 \section{One Riesz transform}\label{s:riesz}
 
 In this section we prove Theorem~\ref{t:riesz}. We may assume that $n\ge2$ and $R=R_1$, with the kernel $K(x)=c_nx_1|x|^{-n-1}$, $c_n>0$. We write $N=\|R_1\|_{L^p(w)}$, and $R$ denotes cubes from now on. The constants $C$, $c$ depend only on $n$ and $p$, unless other parameters are indicated.
@@ -1130,16 +1144,34 @@ Let $m$ be the smallest integer with $m\ge(2p+2)\log_2(e+N)$. We take $p$-th roo
 \end{equation}
 The estimates \eqref{e:bad}, \eqref{e:sum1} and \eqref{e:sum3} prove \eqref{e:absorb}, and hence Theorem~\ref{t:riesz}. \qed
 
+\begin{remark}[a smaller power of the logarithm]\label{r:log}
+In Theorem~\ref{t:riesz} the logarithm can be replaced by its power with the exponent $\max(\frac1p,\frac1{p'})$. Indeed, for the family $\cU$ of the cubes of type~2 let $x_g=\sum_{R\in\cU,\,g(R)=g}a_R^pw(R)$. The function $\sum_{R\in\cU,\,g(R)=g}a_R\one_R$ has norm at most $4x_g^{1/p}$ in $L^p(w)$, and $\sum_gx_g\le CN^{2p}\sigma(Q)$ by \eqref{e:sum2}. So by H\"older's inequality
+\[
+\sum_{g<m}x_g^{1/p}\le m^{1/p'}\Bigl(\sum_gx_g\Bigr)^{1/p}\le C\,m^{1/p'}N^2\,\sigma(Q)^{1/p} .
+\]
+The terms with $g\ge m$ are estimated as before. This gives \eqref{e:absorb} with $(\log(e+N))^{1/p'}$ in place of $\log(e+N)$, and the dual statement has $(\log(e+N))^{1/p}$. In particular the exponent is $\frac12$ for $p=2$, and by Remark~\ref{r:bfs} the exponent $\frac12$ is possible for all $p$.
+\end{remark}
+
 \begin{remark}\label{r:sign}
 Besides the smoothness and the homogeneity of the kernel we have used only that $\Omega(u)u_1>0$ for $u_1\ne0$. So Theorem~\ref{t:riesz} holds for all operators with this property, and for all rotations of such operators; for instance for $a_1R_1+\dots+a_nR_n$ with $a\in\R^n\setminus\{0\}$.
+\end{remark}
+
+\begin{remark}[Banach function spaces]\label{r:bfs}
+Let $X$ be an order-continuous Banach function space over $\R^n$ with the Fatou property, and let $\cT$ be a family of singular integrals that are bounded on $X$, one of which satisfies \ND. Let $N_X$ be the largest of their norms on $X$. Then for all $\Lambda$-Carleson families $\cS$
+\[
+\|\cA_\cS\|_{X\to X}\le C\,\Psi(N_X),
+\]
+where one can take $\Psi(t)=t^3$ in general, $\Psi(t)=t^2$ if $\cT$ satisfies \tEE, $\Psi(t)=t^{3/2}$ if $\cT$ satisfies \tEE{} and \tJ, and $\Psi(t)=t^2(\log(e+t))^{1/2}$ if $n\ge2$ and $\cT$ consists of one Riesz transform. So all bounds of this paper in terms of the norm alone pass from $L^2(w)$ to $X$. For instance, $\|\cA_\cS\|_{X\to X}\le C\|H\|_{X\to X}^{3/2}$ if $n=1$.
+
+This follows from the proof of Theorem~A in \cite{Nie}, if the last step is replaced by our bounds for $p=2$. By Grothendieck's theorem each $T_j$ is bounded on $X[\ell^2]$ with norm at most $CN_X$. So condition (i) of \cite[Theorem~3.26]{Nie}, which is a theorem of Kalton, Lorist and Weis, holds for $\Gamma=\{T_1,\dots,T_M\}$ with a constant $C_1\le CN_X$. Let $\cS$ be finite and $0\le f\in X$. By \cite[Proposition~3.4]{Nie}, applied to the operator with \ND, the operators $f\mapsto\av fQ\one_Q$ are bounded on $X$; so $\cA_\cS f\in X$. By \cite[Theorem~3.26]{Nie} there is a weight $v$ such that $\|T_j\|_{L^2(v^2)}\le CN_X$ for all $j$, $\|f\|_{L^2(v^2)}\le C\|f\|_X$ and $\|\cA_\cS f\|_X\le C\|\cA_\cS f\|_{L^2(v^2)}$. Again by \cite[Proposition~3.4]{Nie} we have $v^2\in A_2$. So $\|\cA_\cS f\|_X\le C\|\cA_\cS\|_{L^2(v^2)}\|f\|_X$, and we use Theorems~\ref{t:up} and~\ref{t:char}(a), or Remark~\ref{r:log}, for $p=2$ and the weight $v^2$. For infinite families $\cS$ we use the Fatou property.
 \end{remark}
 
 \section{Open questions}\label{s:open}
 
 \begin{enumerate}
 \item[1.] \emph{Families with \tJ{} and \ND{} but without \tEE.} The best exponent of $[w]_{A_p}$ is not known for them. Let $p=2$. By \eqref{e:Jmix}, Lemma~\ref{l:good} and Theorem~\ref{t:char}(a) we have $\|\cA_\cS\|\le C[w]_{A_2}^{1/2}\|\cT\|^{1/2}\le C[w]_{A_2}^{3/8}\|\cT\|$ on $L^2(w)$. So by Theorem~\ref{t:sharp}(b) the best exponent lies in $[\frac14,\frac38]$. By Theorem~\ref{t:char}(c) the first inequality in Theorem~\ref{t:up}(c) is false for such families.
-\item[2.] \emph{The logarithm.} Can the logarithm in Theorem~\ref{t:riesz} be omitted? For other single operators with \ND{} whose kernel vanishes on a line, Theorems~\ref{t:up}(a) and~\ref{t:char}(a) give $\|\cA_\cS\|_{L^2(w)}\le C\|T\|_{L^2(w)}^3$. The exponent cannot be smaller than $2$, by Theorem~\ref{t:char}(c).
-\item[3.] \emph{Banach function spaces.} Does $\sup_\cS\|\cA_\cS\|_{X\to X}\le C\|R\|_{X\to X}^2$ hold for one Riesz transform $R$ in dimension $n\ge2$ and all order-continuous Banach function spaces $X$ with the Fatou property? See Section~\ref{ss:nie}.
+\item[2.] \emph{The logarithm.} Can the logarithm in Theorem~\ref{t:riesz} be omitted? By Remark~\ref{r:bfs} it is enough to consider $p=2$; a positive answer for $p=2$ would give the exponent $2$ in Theorem~A of \cite{Nie} for one Riesz transform on all spaces $X$.
+\item[3.] \emph{Other operators with zeros.} For other single operators $T$ with \ND{} whose kernel vanishes on a line, Theorems~\ref{t:up}(a) and~\ref{t:char}(a) give $\|\cA_\cS\|_{L^2(w)}\le C\|T\|_{L^2(w)}^3$. The exponent cannot be smaller than $2$, by Theorem~\ref{t:char}(c). We do not know the best one, except for the operators in Remark~\ref{r:sign}.
 \item[4.] \emph{Other operators.} We have used that the kernels are smooth and homogeneous. For general Calder\'on--Zygmund operators we do not know what takes the place of condition \tJ. For degenerate operators the loss can be larger; for one-sided operators on the line the norms of the sparse operators are not bounded by any nondecreasing function of $\|T\|_{L^2(w)}$ alone \cite[Remark~9.4]{SIL}.
 \item[5.] \emph{Two weights.} For two weights and one operator the loss can be infinite. For the Hilbert transform this was shown in \cite{RS}, with two measures; see also \cite[Theorem~2]{SIL}. For matrix weights we do not know analogues of the results of this paper.
 \end{enumerate}

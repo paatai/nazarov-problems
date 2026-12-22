@@ -180,3 +180,16 @@ F_K^ >= 0: the ratio never exceeded 1 (maximum 1.000000, reached in the limit), 
 Open: the conjecture for k not dividing n, first case (5,2). For (5,2) two unconditional sharp inequalities are now known: |I_2K|^4 |Gamma_1^o K| <= the value of B_K, and
 |I(I_2K)| <= |I(I_2B_K)|. Each follows from the conjecture together with a known inequality (the first with Petty's polar centroid inequality, the second with Busemann's inequality), so both are
 necessary for the conjecture and are now proved without it.
+
+## Errata after the audit (22 December 2026, 05:55 PT)
+
+The text above is unchanged (md5 without this section: 8f9791760284d94a0505cd8af79c22b7). Corrections required by `audit_hostile_A.md`; the blind reconstruction `blind_reconstruction_A.md` found the same facts independently.
+1. **A3 is not new in substance.** It follows from the sharp Hardy-Littlewood-Sobolev inequality on the sphere (Lieb 1983; in spectral form Beckner, Ann. of Math. 138 (1993)), for all 0 < k < n/2, with equality only
+   for constants: the multipliers satisfy gamma_2j m_j^2 < 1 for j >= 1. The remark in brackets at the end of A3 in Section 5 is withdrawn. The right inequality of **A2** is A3 for k = n/2 - 1 after a linear map to isotropic
+   position; so it follows from the same known inequality, with equality only for centred ellipsoids. For all 0 < k < n/2 the same argument gives (V_k(K)/V_k(B_K))^{2k/n} <= min_{A in SL(n)} int_K |Ax|^{n-2k} dx / int_{B_K} |x|^{n-2k} dx.
+2. **Section 6, last remark.** Theorem 2 of the paper cannot be applied as stated if n - 2k >= 2. The remark is true for all integers 1 <= k < n/2, and I_{n-2k}(I_kK) exists whenever I_kK exists: its radial function to the power
+   n - 2k is a multiple of F_K*F_K > 0. Proof: Section 4.3 of the audit, Section 8 of the blind reconstruction.
+3. **Theorem A:** n >= 2. Equality holds only for centred ellipsoids for all star bodies (no smoothness), and in Theorem A' only for f = c rho_E^{n-k} for all f in L^2(S).
+4. **Credits.** The identity between the affine fractional L^2 energy of u and the centroid functional of |u^|^2 is recorded in arXiv:2605.03732, (2.3), and arXiv:2612.30263, Proposition 5. For 0 < beta < 1 the polar
+   L_beta-centroid inequality is Theorem 2.2 of arXiv:2211.16263; so the conjecture for real k implies Theorem A for all 0 < beta < 2.
+5. Parseval's formula on S is Lemma 2.3(b) of `paper/busemann-k-intersection`, not Lemma 2.2(b).

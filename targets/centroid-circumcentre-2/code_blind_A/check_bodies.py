@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""Checks of Theorems 1, 1', 2 and of the two propositions about chords parallel to e_1 on convex polytopes in R^d, d = 2, 3, 4.
+"""Checks of Theorems 1, 1', 2 and of Propositions 2.1 and 5.1 of the report on convex polytopes in R^d, d = 2, 3, 4.
 Floating point, evidence only.  For a polytope with projection [0,1] to the first axis:
   c1 = <c(bd K), e_1>, v1 = <c(K), e_1>, s1 = <s(K), e_1> (d = 2: exact, exterior angles; d >= 3: random directions, error about 0.002),
   M = mean over the shadow K|e_1^perp of the midpoint of the chord parallel to e_1 (exact, from the facets),
@@ -20,13 +20,15 @@ def directions(d, n):
 def data(P, nw=400, ns=60000):
     P = np.asarray(P, float); d = P.shape[1]; P = P.copy()
     P[:, 0] = (P[:, 0] - P[:, 0].min()) / (P[:, 0].max() - P[:, 0].min())
-    H = ConvexHull(P); V = P[H.vertices]; o = V.mean(0)
-    X = P[H.simplices]; E = X[:, 1:] - X[:, :1]
-    area = np.sqrt(np.maximum(np.linalg.det(E @ E.transpose(0, 2, 1)), 0)) / factorial(d - 1)
-    cen = X.mean(1); n1 = np.abs(H.equations[:, 0])
+    sc = np.ptp(P, axis=0); Q = (P - P.mean(0)) / sc            # hull and determinants in scaled coordinates (stable for thin bodies)
+    H = ConvexHull(Q); V = P[H.vertices]; o = V.mean(0)
+    X = P[H.simplices]; Y = Q[H.simplices]; E = Y[:, 1:] - Y[:, :1]
+    mi = np.array([np.abs(np.linalg.det(np.delete(E, j, axis=2))) * np.prod(np.delete(sc, j)) for j in range(d)]) / factorial(d - 1)
+    area = np.sqrt((mi ** 2).sum(0)); proj = mi[0]                # areas (Cauchy-Binet) and areas of the projections along e_1
+    cen = X.mean(1)
     c1 = (area @ cen[:, 0]) / area.sum()
-    M = (area * n1 @ cen[:, 0]) / (area * n1).sum()
-    vol = np.abs(np.linalg.det(X - o)); v1 = (vol @ ((X[:, :, 0].sum(1) + o[0]) / (d + 1))) / vol.sum()
+    M = (proj @ cen[:, 0]) / proj.sum()
+    vol = np.abs(np.linalg.det(Y - (o - P.mean(0)) / sc)); v1 = (vol @ ((X[:, :, 0].sum(1) + o[0]) / (d + 1))) / vol.sum()
     th = directions(d, ns); th[:, 0] = np.abs(th[:, 0]); tm = th * np.r_[-1, np.ones(d - 1)]
     s1 = d * np.mean(th[:, 0] * ((V @ th.T).max(0) - (V @ tm.T).max(0))) / 2 / (d * np.mean(th[:, 0] ** 2))
     if d == 2:                                   # exact: exterior angles
@@ -35,7 +37,7 @@ def data(P, nw=400, ns=60000):
     ts = np.unique(V[:, 0]); T = Tp = 0.0
     A = V[:, 0]
     for w in om:
-        z = V[:, 1:] @ w; f = []
+        z = V[:, 1:] @ w
         hu = hull_eval(A, z, ts); hl = -hull_eval(A, -z, ts); f = hu - hl
         i = np.where(f >= f.max() - 1e-10)[0]; T = max(T, ts[i[0]]); Tp = max(Tp, ts[i[-1]])
     return dict(d=d, c1=c1, v1=v1, s1=s1, M=M, T=T, Tp=Tp)
@@ -75,14 +77,15 @@ if __name__ == '__main__':
         for r0, R in [(3, 1e3), (30, 1e8)]:
             Y = np.array([[-1.0], [1.0]]) if d == 3 else np.array([[np.cos(a), np.sin(a)] for a in np.arange(40) * np.pi / 20])
             P = [np.r_[0, y * r0, z * R / 2] for y in Y for z in (-1, 1)] + [np.r_[1, np.zeros(d - 2), z * R / 2] for z in (-1, 1)]
-            x = data(P, nw=10, ns=1000); print(f"  d={d} r={r0} R={R:.0e}: c1 = {x['c1']:.4f} (1/(2(d-1)) = {1 / (2 * d - 2):.4f})", flush=True)
+            x = data(P, nw=10, ns=1000); rho = r0 if d == 3 else r0 * np.cos(np.pi / 40); q = np.hypot(1, rho)
+            c = q / (rho + q) / (d - 1)                           # exact: boundary of the cone over a polytope with inradius rho, base measure A
+            A = 2 * r0 if d == 3 else 20 * r0 ** 2 * np.sin(np.pi / 20); side = R * A * (1 + q / rho); ends = 2 * A / (d - 1)
+            ex = (side * c + ends / d) / (side + ends)
+            print(f"  d={d} r={r0} R={R:.0e}: c1 = {x['c1']:.7f}, exact {ex:.7f} (1/(2(d-1)) = {1 / (2 * d - 2):.7f})", flush=True)
     print('extremal family for Theorem 3: K = {y in e l(t) A, 0 <= z <= e dl t}')
     for d in [2, 3, 4]:
         Dd, k = D(d); e, dl = 1e-3, 1e-2
         A = {2: np.zeros((1, 0)), 3: np.array([[-.5], [.5]]), 4: np.array([[-.5, -.5], [-.5, .5], [.5, -.5], [.5, .5]])}[d]
         P = np.array([np.r_[t, a * e * ((1 - t) + k * t), z * e * dl * t] for t in (0, 1) for a in A for z in (0, 1)]); P = np.unique(P, axis=0)
-        x = data(P * np.r_[1, np.full(d - 1, 1.0)], nw=10, ns=1000) if d == 2 else None
-        X = P.copy(); H = ConvexHull(X, qhull_options='QJ' if d == 4 else 'Qt'); S = X[H.simplices]; E = S[:, 1:] - S[:, :1]
-        ar = np.sqrt(np.maximum(np.linalg.det(E @ E.transpose(0, 2, 1)), 0)); c1 = (ar @ S.mean(1)[:, 0]) / ar.sum(); o = X.mean(0)
-        vo = np.abs(np.linalg.det(S - o)); v1 = (vo @ ((S[:, :, 0].sum(1) + o[0]) / (d + 1))) / vo.sum()
+        x = data(P, nw=10, ns=1000); c1, v1 = x['c1'], x['v1']
         print(f"  d={d}: |c1 - v1| = {abs(c1 - v1):.5f}, D_d = {Dd:.5f}", flush=True)

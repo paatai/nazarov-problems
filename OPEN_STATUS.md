@@ -4924,7 +4924,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
   - MathOverflow "k-intersection body" (33, none relevant by title); MSE (43, irrelevant).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=it is a reverse-type volume bound for an implicitly defined body L, and only k = 1 has a symmetrization proof;
   suggested angle=an absolute-constant isomorphic bound, removing the logarithm, would already be new; try MSY-type continuous Steiner symmetrization for the functional vol(I_kK)^k / vol(K)^{n−k}.
-- Our progress (verified, from `problems.yaml`): N118 — partial; see [sheet](problems/N118-the-koldobsky-paouris-zymonopoulou-conjecture-bu/problem.pdf), `targets/busemann-k-intersection/AUDIT.md`.
+- 2026-12-22 (05:56 PT): **own partial results extended; the question stays open for k ∤ n** (sheet N118; `targets/busemann-k-intersection-2/AUDIT.md`; hostile audits and blind reconstructions VALID). For every k < n/2 the inequality holds for all star bodies K with small inf |K △ E|/|K| over centred ellipsoids E, and for all K with isotropic constant close to that of the ball; for n = 2k + 1 there is a sharp inequality between |I_kK| and the polar centroid body for all K. First open case (n, k) = (5, 2).
+- Our progress (verified, from `problems.yaml`): N118 — partial; see [sheet](problems/N118-the-koldobsky-paouris-zymonopoulou-conjecture-bu/problem.pdf), `targets/busemann-k-intersection-2/AUDIT.md`.
 
 ### P138-Q1: Schwartz-convergent interpolation formula for supercritical pairs
 - Statement: Let (Λ, M) be supercritical: limsup |λ_j|^{p−1}(λ_{j+1}−λ_j) < 1/2 and limsup |μ_j|^{q−1}(μ_{j+1}−μ_j) < 1/2, with 1/p + 1/q = 1. Is there a formula f = Σ f(λ)a_λ + Σ \hat f(μ)b_μ, with a_λ, b_μ ∈ 𝒮 independent of s, that converges in the Schwartz topology for every f ∈ 𝒮?
