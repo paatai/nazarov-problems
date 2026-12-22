@@ -212,11 +212,11 @@ Let $0<k<n/2$. Then $T_k$ extends to a bounded operator $L^p(\sph)\to L^q(\sph)$
 \begin{proof}
 Since $|\{|f_{[k]}|>t\}|=\omega_nt^{-p}\|f\|_p^p$, the function $f_{[k]}$ belongs to $L^{p,\infty}(\R^n)$. By real interpolation between $L^1\to L^\infty$ and $L^2\to L^2$ the Fourier transform maps $L^{p,\infty}(\R^n)$ to $L^{q,\infty}(\R^n)$, as $1<p<2$. Here $\widehat{f_{[k]}}$ is homogeneous of degree $-k=-n/q$, and its quasi-norm in $L^{q,\infty}(\R^n)$ is $\omega_n^{1/q}$ times the $L^q(\sigma)$ norm of its restriction to $\sph$. This gives the first bound and the first formula.
 
-For the second statement, let $N=n-1$, $s=k/n\in(0,\frac12)$ and $\gamma_l=\prod_{i<l}\frac{i+k-s}{i+n-k-1+s}$. By the sharp Hardy--Littlewood--Sobolev inequality on the sphere, \cite{Lie83}, in the form of \cite[Theorem~1]{Bec93},
+For the second statement, let $N=n-1$, $s=k/n\in(0,\frac12)$ and $\gamma_l=\prod_{i<l}\frac{i+k-s}{i+n-k-1+s}$. By the sharp Hardy--Littlewood--Sobolev inequality on $\sph$ \cite{Lie83}, written in terms of spherical harmonics as in \cite{Bec93},
 \begin{equation}\label{eq:beckner}
 \sum_l\gamma_l\,\|g_l\|_2^2\le\|g\|_p^2\qquad\text{for }g=\sum_lg_l\in L^p(\sph),\ g_l\in\cH_l ,
 \end{equation}
-since the exponent $\frac{2N}{2N-\mu}$ with $\mu=2k-2s$ equals $p$. We claim that $m_j^2<\gamma_{2j}$ for $j\ge1$. The factors $i=2r$ and $i=2r+1$ of $\gamma_{2j}$ give together $\frac{(x-s)(x+1-s)}{(y-1+s)(y+s)}$ with $x=2r+k$ and $y=2r+n-k$, and
+since the kernel $|x-y|^{-\mu}$ on $\sph$ with $\mu=2(k-s)$ is mapped to the exponent $\frac{2N}{2N-\mu}=p$ and has the eigenvalues $\gamma_l$ times the eigenvalue on $\cH_0$. We claim that $m_j^2<\gamma_{2j}$ for $j\ge1$. The factors $i=2r$ and $i=2r+1$ of $\gamma_{2j}$ give together $\frac{(x-s)(x+1-s)}{(y-1+s)(y+s)}$ with $x=2r+k$ and $y=2r+n-k$, and
 \[
 y^2(x-s)(x+1-s)-x^2(y-1+s)(y+s)=(x+y)(1-2s)\Bigl(xy-\frac{k(n-k)}n\Bigr)>0,
 \]
@@ -233,3 +233,95 @@ For $A\in\GL(n)$ let $f^A(\theta)=|A\theta|^{-n+k}f(A\theta/|A\theta|)$, so that
 \|f^A\|_p^p=|\det A|^{-1}\|f\|_p^p,\qquad\widehat{(f^A)_{[k]}}=|\det A|^{-1}\widehat{f_{[k]}}\circ A^{-T},\qquad\|T_kf^A\|_q^q=|\det A|^{1-q}\|T_kf\|_q^q .
 \end{equation}
 So $R(f^A)=R(f)$. If $E=\{|Ax|\le1\}$ is an ellipsoid, then $f_E=1^A$, and $f_{MK}=(f_K)^{M^{-1}}$. Since $R(1)=1$, $V_k(E)=V_k(B_E)$ for every centred ellipsoid $E$, and $V_k(MK)/V_k(B_{MK})=V_k(K)/V_k(B_K)$ for $M\in\GL(n)$.
+
+\section{Proof of Theorem~\ref{thm:2} and Corollary~\ref{cor:2}}\label{s:moment}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2}]
+Let $\gamma=n-2k>0$. For a star body $M$, $\|f_M\|_2^2=\int\rho_M^{n+\gamma}d\sigma=\frac{n+\gamma}{n\omega_n}\int_M|x|^\gamma dx$. Let $A\in\SL(n)$. Then $V_k(AK)=V_k(K)$ and $B_{AK}=B_K$. Since $f_{B_K}$ is constant, Lemma~\ref{lem:Lp} gives
+\[
+\Bigl(\frac{V_k(K)}{V_k(B_K)}\Bigr)^{2k/n}=\frac{\|T_kf_{AK}\|_q^2}{\|T_kf_{B_K}\|_q^2}\le\frac{\|f_{AK}\|_2^2}{\|f_{B_K}\|_2^2}=\frac{\int_K|Ax|^\gamma dx}{\int_{B_K}|x|^\gamma dx}.
+\]
+The minimum over $A$ is attained, because $\int_K|Ax|^\gamma dx\to\infty$ as $\|A\|\to\infty$ in $\SL(n)$. If there is equality for a minimizing $A$, then $f_{AK}$ is constant by Lemma~\ref{lem:Lp}, so $AK$ is a ball and $K$ is an ellipsoid. If $K$ is a centred ellipsoid, the left side is $1$, and the right side is $1$ for the $A\in\SL(n)$ that maps $K$ to a ball.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:2}]
+For $n-2k=2$ and $S_K=\int_Kxx^Tdx$ we have $\min_{A\in\SL(n)}\int_K|Ax|^2dx=\min_A\operatorname{tr}(A^TAS_K)=n(\det S_K)^{1/n}$ by the inequality between the arithmetic and the geometric mean. As $|K|=|B_K|$, the right side in Theorem~\ref{thm:2} is $(\det S_K/\det S_{B_K})^{1/n}=(L_K/L_B)^2$. By \eqref{eq:ratio} this is the upper bound, with equality only for centred ellipsoids. The lower bound is \cite[Theorem~1.3]{KPZ11}, with its equality cases.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:1}}\label{s:affine}
+Let $0<\beta<2$, $\beta<n$ and $k=(n-\beta)/2$, so that $2(n-k)=n+\beta$ and $2k+\beta=n$. For a measurable set $A$ of finite measure, $A^*$ is the centred ball with $|A^*|=|A|$. For a measurable function $w$ with $|\{|w|>s\}|<\infty$ for all $s>0$, $|w|^*$ is the symmetric decreasing rearrangement of $|w|$, so $\{|w|^*>s\}=\{|w|>s\}^*$.
+
+\begin{lemma}\label{lem:modulus}
+For $f\in L^2(\sph)$ let $u=\widehat{f_{[k]}}$. For every $y\in\R^n$
+\[
+\int_{\R^n}|u(x+y)-u(x)|^2dx=c_\beta\int_{\sph}f(\theta)^2|\langle\theta,y\rangle|^\beta d\sigma(\theta),\qquad c_\beta=4n\omega_n\int_0^\infty r^{-1-\beta}\sin^2(\pi r)\,dr<\infty .
+\]
+\end{lemma}
+
+\begin{proof}
+The function $u(\cdot+y)-u$ is the Fourier transform of $f_{[k]}(\eta)(e^{-2\pi i\langle\eta,y\rangle}-1)$. Since $f_{[k]}(\eta)^2=|\eta|^{-n-\beta}f(\eta/|\eta|)^2$, the square of the modulus of this function has the integral
+\[
+n\omega_n\int_{\sph}f(\theta)^2\int_0^\infty r^{-1-\beta}\,4\sin^2(\pi r\langle\theta,y\rangle)\,dr\,d\sigma(\theta)=c_\beta\int_{\sph}f(\theta)^2|\langle\theta,y\rangle|^\beta d\sigma(\theta)<\infty .
+\]
+Now use Plancherel's formula.
+\end{proof}
+
+For a set $\Gamma$ with $0<|\Gamma|<\infty$ let $\mathcal E_\Gamma(w)=\int_\Gamma\int_{\R^n}|w(x+y)-w(x)|^2dx\,dy\in[0,\infty]$, and for sets of finite measure let $I(A_1,A_2,A_3)=\iint\one_{A_1}(y)\one_{A_2}(x)\one_{A_3}(x+y)\,dx\,dy$. Riesz's inequality \cite{LL01} says that $I(A_1,A_2,A_3)\le I(A_1^*,A_2^*,A_3^*)$.
+
+\begin{lemma}\label{lem:rearr}
+If $|\{|w|>s\}|<\infty$ for all $s>0$, then $\mathcal E_\Gamma(w)\ge\mathcal E_\Gamma(|w|)\ge\mathcal E_{\Gamma^*}(|w|^*)$. If $\mathcal E_\Gamma(w)=\mathcal E_{\Gamma^*}(|w|^*)<\infty$, then
+\begin{enumerate}
+\item[(a)] $w(x)w(x+y)\ge0$ for almost all $(x,y)\in\R^n\times\Gamma$, and
+\item[(b)] for almost all $0<t<s$, $I(\Gamma,A_t,A_s)=I(\Gamma^*,A_t^*,A_s^*)$ and $I(\Gamma,A_s,A_t)=I(\Gamma^*,A_s^*,A_t^*)$, where $A_s=\{|w|>s\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first inequality and (a) hold because $|a-b|\ge\bigl||a|-|b|\bigr|$ with equality only if $ab\ge0$. For $a,b\ge0$ we have $(a-b)^2=2\iint_{0<t<s}(\one\{a>s,b\le t\}+\one\{b>s,a\le t\})\,dt\,ds$. So by Tonelli's theorem
+\[
+\mathcal E_\Gamma(|w|)=2\iint_{0<t<s}\bigl(|\Gamma||A_s|-I(\Gamma,A_t,A_s)+|\Gamma||A_s|-I(\Gamma,A_s,A_t)\bigr)\,dt\,ds .
+\]
+The same formula holds for $\Gamma^*$ and $|w|^*$. Riesz's inequality gives the second inequality and (b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+Let $u$ be the Fourier transform of $\|\cdot\|_K^{-n+k}$ and $L=\{|u|>1\}$, so $|L|=V_k(K)$. By homogeneity $\{|u|>s\}=s^{-1/k}L$. Let $u_0$, $L_0$ be the corresponding objects for $B_K$. Then $u_0(x)=c|x|^{-k}$ with $c>0$, and hence $|u|^*=(|L|/|L_0|)^{k/n}u_0$. Let $G(y)=\int_K|\langle x,y\rangle|^\beta dx$ and $\Gamma=\Gamma_\beta^\circ K=\{G\le1\}$; $G$ is continuous, positive on $\R^n\setminus\{0\}$ and homogeneous of degree $\beta$, so $\Gamma$ is a star body. Let $G_0$, $\Gamma_0$ be the corresponding objects for $B_K$. Since $\int f_K^2|\langle\theta,y\rangle|^\beta d\sigma=\frac{n+\beta}{n\omega_n}G(y)$, Lemma~\ref{lem:modulus} gives, with a constant $c'>0$ that depends only on $n$ and $\beta$,
+\[
+\mathcal E_\Gamma(u)=c'\int_\Gamma G\,dy,\qquad\mathcal E_{\Gamma^*}(|u|^*)=\Bigl(\frac{|L|}{|L_0|}\Bigr)^{2k/n}c'\int_{\Gamma^*}G_0\,dy .
+\]
+Integrals of functions of degree $\beta$ over their sublevel sets are easy: $\int_\Gamma G=\frac n{n+\beta}|\Gamma|$. As $\Gamma^*=t\Gamma_0$ with $t=(|\Gamma|/|\Gamma_0|)^{1/n}$, also $\int_{\Gamma^*}G_0=t^{n+\beta}\frac n{n+\beta}|\Gamma_0|$. By Lemma~\ref{lem:rearr},
+\[
+|\Gamma|\ \ge\ \Bigl(\frac{|L|}{|L_0|}\Bigr)^{2k/n}\Bigl(\frac{|\Gamma|}{|\Gamma_0|}\Bigr)^{(n+\beta)/n}|\Gamma_0|,
+\]
+that is, $(|L|/|L_0|)^{2k/n}(|\Gamma|/|\Gamma_0|)^{\beta/n}\le1$. The $n$-th power is \eqref{eq:thm1}.
+
+\emph{Equality.} For $A\in\GL(n)$ we have $\Gamma_\beta^\circ(AK)=|\det A|^{-1/\beta}A^{-T}\Gamma_\beta^\circ K$, and by \eqref{eq:GL}, $V_k(AK)=|\det A|^{n/k-1}V_k(K)$. As $2n-2k-n-\beta=0$, the left side of \eqref{eq:thm1} does not change under linear maps; so there is equality for all centred ellipsoids. Conversely, let equality hold in \eqref{eq:thm1}. Then $\mathcal E_\Gamma(u)=\mathcal E_{\Gamma^*}(|u|^*)<\infty$. Let $r$ and $R$ be the radii of $L^*$ and $\Gamma^*$. The set of all $0<t<s$ for which $R$, $t^{-1/k}r$ and $s^{-1/k}r$ satisfy the three strict triangle inequalities is open and not empty. By Lemma~\ref{lem:rearr}(b) and Burchard's theorem \cite{Bur96}, $L$ is, up to a null set, a translate of a centred ellipsoid $D$. As $L=-L$, we have $L=D$ up to a null set, and since both sets are star-shaped with respect to $0$, $|u|=\|\cdot\|_D^{-k}$ almost everywhere. If $\{u>0\}$ and $\{u<0\}$ both had positive measure, let $x_+$, $x_-$ be points of density of these two cones. For small $\eps>0$ the point $\eps(x_--x_+)$ is in the interior of $\Gamma$, and $u$ takes both signs on sets of positive measure near $\eps x_+$ and $\eps x_-$. This contradicts Lemma~\ref{lem:rearr}(a). So $u=\pm\|\cdot\|_D^{-k}$ almost everywhere. Let $D=\{|A^{-1}x|\le1\}$. The Fourier transform of $\|\cdot\|_D^{-k}$ is a multiple of $|A^T\eta|^{-n+k}$. Hence $\|\cdot\|_K^{-n+k}$ is a positive multiple of $|A^T\eta|^{-n+k}$, and $K$ is a centred ellipsoid.
+\end{proof}
+
+Corollary~\ref{cor:1} is the case $\beta=1$ of Theorem~\ref{thm:1}, by \eqref{eq:ratio}.
+
+\section{Proof of Theorem~\ref{thm:3}}\label{s:conv}
+
+\begin{lemma}\label{lem:conv}
+Let $0<k<n/2$, $m=n-2k$, let $F=\|\cdot\|_K^{-n+k}$ and $F_0=\|\cdot\|_{B_K}^{-n+k}$. Then $F*F$ is positive, continuous and homogeneous of degree $-m$ on $\R^n\setminus\{0\}$, and
+\[
+|\{F*F>1\}|\le|\{F_0*F_0>1\}|,
+\]
+with equality if and only if $K$ is a centred ellipsoid.
+\end{lemma}
+
+\begin{proof}
+As $n-k<n$ and $2(n-k)>n$, the integral $(F*F)(\xi)=\int F(z)F(\xi-z)\,dz$ converges for $\xi\ne0$, is continuous there, and has the degree $n-2(n-k)=-m$. Let $M=\{F*F>1\}$. By homogeneity $\int_MF*F\,d\xi=\frac n{n-m}|M|$. We have $\{F>s\}=s^{-1/(n-k)}K$ up to null sets, so $F^*=F_0$. As $F$ is even, $(F*F)(\xi)=\int F(x)F(x+\xi)\,dx$, and the layer-cake formula and Riesz's inequality give
+\[
+\frac n{n-m}|M|=\int_0^\infty\!\!\int_0^\infty I(M,\{F>s\},\{F>t\})\,ds\,dt\le\int_{M^*}F_0*F_0\,d\xi .
+\]
+Let $F_0*F_0=c_0|\xi|^{-m}$ and let $R$ be the radius of $M^*$. The right side is $c_0\frac n{n-m}\omega_nR^{n-m}$, so $R^m\le c_0$, that is, $|M|\le|\{F_0*F_0>1\}|$. If there is equality, then Riesz's inequality is an equality for almost all $(s,t)$. For $(s,t)$ in a nonempty open set the radii of $M^*$, $s^{-1/(n-k)}B_K$ and $t^{-1/(n-k)}B_K$ satisfy the strict triangle inequalities, and by Burchard's theorem and $K=-K$, $K$ is a centred ellipsoid. If $K=AB_K$ with $|\det A|=1$, then $(F*F)(\xi)=(F_0*F_0)(A^{-1}\xi)$, and there is equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}]
+Let $L=I_kK$. By \cite[Lemma~2.4(a)]{Ivk} there are positive even $f^\eps\in C^\infty(\sph)$, $0<\eps<1$, with $f^\eps\to\rho_K^{n-k}$ and $T_kf^\eps\to\frac{n-k}k\rho_L^k$ uniformly on $\sph$ as $\eps\to0$. Let $F^\eps=(f^\eps)_{[k]}$. Then $F^\eps*F^\eps\to F*F$ uniformly on $\sph$, because $|F^\eps*F^\eps-F*F|\le|F^\eps-F|*(F^\eps+F)$. The Fourier transform of $F^\eps*F^\eps$ is $(\widehat{F^\eps})^2$: write $F^\eps=F_1+F_2$ with $F_1=F^\eps\one_B\in L^1$ and $F_2\in L^2(\R^n)$, which is possible since $2(n-k)>n$. Then $F_1*F_1\in L^1$, $F_1*F_2\in L^2$, and $F_2*F_2$ is the Fourier transform of the integrable function $\widehat{F_2}^{\,2}$. So with $g^\eps=(\frac k{n-k})^2(T_kf^\eps)^2$ we have
+\[
+g^\eps\to\rho_L^{2k}=\rho_L^{n-m},\qquad T_mg^\eps=\bigl(\tfrac k{n-k}\bigr)^2(F^\eps*F^\eps)|_{\sph}\to\bigl(\tfrac k{n-k}\bigr)^2(F*F)|_{\sph}>0
+\]
+uniformly on $\sph$. By \cite[Lemma~2.4(b)]{Ivk}, $I_mL$ exists and $\rho_{I_mL}^m=\frac m{n-m}(\frac k{n-k})^2(F*F)|_{\sph}$. Hence $|I_m(I_kK)|=c\,|\{F*F>1\}|$ with a constant $c$ that depends only on $n$ and $k$, and the same holds for $B_K$. The first statement follows from Lemma~\ref{lem:conv}. For $n=2k+1$ we have $m=1$ and $I_1L=\frac12IL$.
+\end{proof}

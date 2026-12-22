@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N013: averaged wave operators on the singular spectrum; for which measures does Kapustin's conjecture hold, and can the past and the future differ?
 
-Problem: N013 (Nazarov–Volberg 2002, §7, item 1), items (a) and (b) of the list "Open" on the sheet. Role: constructor A. Started 03:54 PT, 22 December 2026.
+Problem: N013 (Nazarov–Volberg 2002, §7, item 1), items (a) and (b) of the list "Open" on the sheet. Role: constructor A. Started 03:54 PT, 22 December 2026; report complete 05:55 PT.
 
 **Status: PROVED (constructor's claim; not yet audited).** Two of the open items are settled.
 
@@ -40,7 +40,7 @@ $$W_N^-(X)=\frac1N\sum_{n=1}^NU^nXU^{-n}\ (\text{past}),\qquad W_N^+(X)=\frac1N\
 | C3 | Corollaries A′, A″ | [proved], §11 |
 | C4 | Theorem B | [proved], §§7–10 |
 | C5 | Rank $\le2$: the difference of the averages tends to zero | known (Bessonov; Bessonov–Kapustin); proofs read |
-| C6 | Numerical check of the construction in Theorem B on finite trees (`code_A/check_theorem_B.py`, `.txt`) | [numerical] |
+| C6 | Numerical checks: building blocks of Theorem A for very different masses (`code_A/check_theorem_A.py`, `.txt`); construction of Theorem B on finite trees (`code_A/check_theorem_B.py`, `.txt`) | [numerical] |
 
 **Idea for Theorem A.** At the scale $1/N$ only the pairs of points at distances comparable with $1/N$ matter for $D_N$. If (c) holds, there are almost no such pairs: up to a small part the measure consists of clusters that are much shorter than $1/N$ and whose distances are much larger than $1/N$. Inside a cluster $U^n$, $n\le N$, is almost a scalar, so both averages reproduce the block diagonal part of $X$; between the clusters both averages are small, by a Schur multiplier argument. So the two averages are asymptotically equal, although they need not converge.
 If (c) fails, there are arbitrarily small scales $s$ at which a fixed part of $\mu$ is contained in intervals $J$ of length $s$ that split into two separated parts $A_J$, $B_J$ of comparable measure. The operator with the kernel $\frac{b(x)a(y)}{z_y-z_x}$, $b=\sum\pm(s/\mu(J))^{1/2}\mathbf 1_{B_J}$, $a=\sum\pm(s/\mu(J))^{1/2}\mathbf 1_{A_J}$, is bounded *for every measure*, because after the normalization it is the discrete Hilbert transform on a subset of a grid. It makes a contribution of fixed size to $D_N$ for $N\approx1/s$. Infinitely many such operators can be added only if they are almost orthogonal, and for this their action on constants, $h=T1$ and $h'=T^{\mathsf t}1$, has to be cancelled. For a singular measure the field $\int\frac{\alpha(y)}{z_y-z_x}d\mu(y)$ of a small function $\alpha$ can be very large. Two more pairs of functions, $-h/(\text{field})$ and $-h'/(\text{field})$, cancel $h$ and $h'$, and they are small in $L^2$. This gives a kernel $c(y)-c(x)+b(x)\cdot(a(y)-a(x))$ with $a,b$ in $\mathbb C^3$, of rank at most five.

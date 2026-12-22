@@ -63,11 +63,11 @@ Let a = √D/20. The number C_0 is chosen at the end; it is so large that a ≥ 
 
 *Step 1: discs.* Suppose that 𝒦 is as in the lemma. Let P, Q ∈ 𝒦, |P−Q| ≥ L. The orthogonal projection of 𝒦 to the line PQ contains the segment PQ. So with n = ⌊L/(40a)⌋+1 there are points P_1,…,P_n ∈ 𝒦 whose projections have the distances 0, 40a, …, 40a(n−1) from P. Since diam 𝒦 ≥ L ≥ 20a, 𝒦 is not contained in the closed disc D̄(P_j,a/2), and by the boundary bumping theorem (Nadler, *Continuum Theory*, Theorem 5.4) the component E_j of 𝒦 ∩ D̄(P_j,a/2) that contains P_j meets the circle |z−P_j| = a/2. So diam E_j ≥ a/2. Let w_j be a point of the lattice Λ = (a/2)(ℤ+iℤ) with |w_j−P_j| ≤ a/2. Then E_j ⊂ D̄(w_j,a), w_j ∈ D(0,R+a), and |w_i−w_j| ≥ 40a|i−j| − a ≥ 20a|i−j|.
 
-*Step 2: small values in the discs.* Suppose in addition that U ≤ D/200 on D(0,2R). This disc contains the discs D(w_j,5a), since R + a + 5a ≤ 1.6R. Let h(z) = log|T_{w_j}f(z)| = U(w_j+z) + |z|²/2. For |z| ≤ 4a (and a little more) h ≤ D/200 + 9a² ≤ D/36, and on E_j − w_j we have h ≤ −D + a²/2 ≤ −0.99D. By Lemma 2.4, h ≤ D/36 − 0.99D/8 ≤ −D/12 for |z| ≤ a. So |T_{w_j}f| ≤ e^{−D/12} on {|z| ≤ a}, and Cauchy's estimate gives for 0 ≤ k ≤ a²
+*Step 2: small values in the discs.* Suppose in addition that U ≤ D/200 on D(0,2R). This disc contains the discs D(w_j,5a), since R + a + 5a ≤ 1.6R. Let h(z) = log|T_{w_j}f(z)| = U(w_j+z) + |z|²/2. For |z| ≤ 4.2a we have h ≤ D/200 + 9a² = D/200 + 9D/400 ≤ D/36, and on E_j − w_j we have h ≤ −D + a²/2 ≤ −0.99D. By Lemma 2.4, h ≤ D/36 − 0.99D/8 ≤ −D/12 for |z| ≤ a. So |T_{w_j}f| ≤ e^{−D/12} on {|z| ≤ a}, and Cauchy's estimate gives for 0 ≤ k ≤ a²
 
 |ξ_k^{w_j}| ≤ √k! a^{−k} e^{−D/12} ≤ e^{−D/12}.
 
-*Step 3: probability.* For fixed w_1,…,w_n, Lemma 2.2 with t = e^{−D/12} bounds the probability of these inequalities by (2e^{−D/6})^{na²} ≤ exp(−naD²·… ), precisely by exp(−(D/7)·nD/400) = exp(−c_2 n D²), c_2 = 1/2800, if D ≥ 42 log 2. The number of points of Λ in D(0,R+a) is at most C(R/a+1)² ≤ CR². So the sum over all choices of w_1,…,w_n is at most (CR²)^n exp(−c_2 n D²) ≤ exp(−c_2 n D²/2), if log(CR²) ≤ c_2D²/2. This holds for D ≥ C_0 log R, R ≥ 2, if C_0 is large. Finally n ≥ L/(40a) = L/(2√D), so the bound is exp(−c L D^{3/2}).
+*Step 3: probability.* For fixed w_1,…,w_n, Lemma 2.2 with t = e^{−D/12} bounds the probability of these inequalities by (2e^{−D/6})^{na²}. As a² = D/400, this is at most exp(−(D/7)·nD/400) = exp(−c_2 n D²), c_2 = 1/2800, if D ≥ 42 log 2. The number of points of Λ in D(0,R+a) is at most C(R/a+1)² ≤ CR². So the sum over all choices of w_1,…,w_n is at most (CR²)^n exp(−c_2 n D²) ≤ exp(−c_2 n D²/2), if log(CR²) ≤ c_2D²/2. This holds for D ≥ C_0 log R, R ≥ 2, if C_0 is large. Finally n ≥ L/(40a) = L/(2√D), so the bound is exp(−c L D^{3/2}).
 
 *Step 4: the exceptional event.* By Lemma 2.3 the probability that U > D/200 somewhere in D(0,2R) is at most CR² exp(−c e^{D/100}). If C_0 is large, then e^{D/100} ≥ R^{C_0/100} ≥ R^{10}, while L D^{3/2} ≤ 2R(2R)³ = 16R⁴. So this probability is at most C exp(−L D^{3/2}). ∎
 
@@ -133,9 +133,7 @@ By Rouché's theorem f has exactly one zero a in Ω̄, it is simple, and |a − 
 
 Write z = a + X + iY, r = |z−a|, and note |Im a| ≤ κ. The equation Ż = −∇U becomes
 
-(5.2) Ẋ = s − X/r² + E_1, Ẏ = 2Y − Y/r² + E_2, |E| ≤ 3κ + 1.1κ + 2κ ≤ θ/10 in Ω′.
-
-Here θ ≤ min(1,s) and θ ≤ 1/(1+s)·max(1,…) are used only through |E| ≤ min(1,s)/10.
+(5.2) Ẋ = s − X/r² + E_1, Ẏ = 2Y − Y/r² + E_2, |E| ≤ 3κ + 1.1κ + 2κ ≤ θ/10 ≤ min(1,s)/10 in Ω′.
 
 ### 5.4. The flow
 *(i) A disc in the basin.* Let r_0 = 1/(4(1+s)). For 0 < r ≤ r_0, (5.2) gives
@@ -193,10 +191,37 @@ This proves the bound for z = 0. *Other z:* let f̃(ζ) = f(ζ+z)e^{−ζz̄−|
 *Without Fact 5* the proof of Theorem 1 gives a weaker bound: the backward curves of Section 5.4 pass through N cells of a straight channel of length 2N; with T = N^{6/5} one gets P{X_z ≥ N} ≥ c exp(−CN^{11/5}).
 
 ## 7. Questions for the match
-To be completed.
+
+### (a) The exponents of [NSV]
+*An identity.* P{|z − a_z| > R} = π^{−1} E|B_z ∖ D(a_z,R)|. Indeed, let z = 0. By translation invariance
+
+E|B_0 ∖ D(a_0,R)| = ∫ P{y ∈ B_0, |y−a_0| > R} dy = ∫ P{0 ∈ B_y, |y−a_y| > R} dy = ∫ P{−y ∈ B_0, |a_0| > R} dy = E(1_{|a_0|>R}|B_0|) = π P{|a_0| > R}.
+
+Write T = R^γ. Theorem 1 says that −log P is of the order R^{4−3γ/2} for 0 ≤ γ < 2. This function connects the three exponents:
+- *Exponent 4* ([NSV], Theorem 1.6): γ = 0. For fixed ε ≤ 1/e Theorem 1 with T = log(1/ε) contains Theorem 1.6 and gives the dependence on ε, namely R⁴(log(1/ε))^{−3/2}.
+- *Exponent 8/5* (Theorem 1.5): by the identity and Theorem 1, P{|z−a_z| > R} is of the order of the largest e^{−T}·exp(−CR⁴T^{−3/2}). The two terms are equal for T = R^{8/5}; 8/5 is the solution of 4 − 3γ/2 = γ. In detail: the lower bound is π^{−1}e^{−T}P{|B_z∖D(a_z,R)| ≥ e^{−T}}, the upper bound is π^{−1}(e^{−T} + πP{|B_z∖D(a_z,R)| ≥ e^{−T}}), both with T = R^{8/5} ≤ R²/log R. So Theorem 1 implies both bounds of Theorem 1.5.
+- *Exponent 1* (Theorem 1.3): at the end T = R²/log R of the range the exponent is R(log R)^{3/2}. If B_z ∖ D(a_z,R) has a positive area, then diam B_z ≥ R; so Theorem 1 implies the lower bound of Theorem 1.3. The upper bound of Theorem 1.3 is used in the proof of Theorem 1.
+
+*All T.* By monotonicity in T, P{|B_z∖D(a_z,R)| ≥ e^{−T}} lies between two bounds of the form exp(−R(log R)^{3/2}) for all T ≥ R²/log R. So for all R ≥ 2, T ≥ 1 the order of −log P is R⁴T^{−3/2} + R(log R)^{3/2}.
+
+### (b) X_z as a model for N_z
+N_z is the number of saddle points of U that are connected with a_z by a gradient curve ([NSV], Section 12.3). A saddle p is counted if one of its two descending separatrices ends at a_z, that is, if a point p′ on this separatrix close to p lies in B_z. In X_z there is one such point in every unit cell, and p′ is replaced by a point u_m that is uniform in its cell and independent of f and of the other points. Then the conditional probability to hit B_z is the area |B_z ∩ Q_m|. In this sense X_z is N_z with refreshed saddle points. The exponent 7/5 is the balance of two costs: exp(−cN²T^{−3/2}) for a basin with area e^{−T} at the distance √N from its sink, and e^{−TN} for N hits.
+
+Missing for N_z:
+1. *Upper bound.* A decoupling estimate: for n saddles in different cells the probability that all of them are connected with the same sink should be at most about E Π_i C|B_z ∩ Q_{m_i}|. But the saddles and the basins are functions of the same analytic f, which cannot be refreshed in one cell only. A change of f near one saddle moves the other separatrices and the basin. One needs a change of variables in about N directions that controls the N positions of the separatrices with the precision e^{−N^{2/5}}. Without it one gets only what follows from the diameter: N_z ≥ N forces diam B_z ≥ c√N (up to an overcrowding estimate for saddles), so the exponent 1/2 instead of 7/5.
+2. *Lower bound.* In Fact 5 the basin has area in N places, but the statement does not say that N saddles are connected with a; in principle one unbranched tentacle could visit all points P_k. One has to force the connections. Each is one condition with the precision e^{−CN^{2/5}}, so the expected total cost is again exp(−CN^{7/5}). A proof has to use the structure of F, not only Fact 5.
+
+So Theorem 2 supports the conjecture that −log P{N_z ≥ N} is of the order N^{7/5}, but it does not prove either bound.
 
 ## 8. Tests
-To be completed.
+Programs and outputs in `code_blind_A/`; no proof uses them.
+- `check_channel.py`: the construction of Section 5 for 42 pairs (R,T), 2 ≤ R ≤ 400, 1 ≤ T ≤ R²/log R, with a random g_1, |g_1| ≤ κ. All inequalities hold: the zero, ṙ ≤ −3/(4r) on the disc, the flux ≥ π/2, |Y| ≤ 1, |X| ≥ R for t_1 ≤ t ≤ t_2, the rectangle, |Σ| ≥ e^{−T}. The area formula agrees with the area of the polygon through the end points.
+- `check_lemmas.py`: the covariance formula (error 10^{−13}), Lemma 2.1, the function v of Lemma 2.4 for random segments (minimum 0.187 on |z| ≤ a, required 1/8), the numbers in Section 3.
+- `check_basins.py`: simulation, see the output file. @SIM@
 
-## 9. Literature
-To be completed.
+*Special cases.* (i) At T = 1 the slope is s = 8R, the depth of the channel is of the order R², and one basin is a strip of width about 2π/s; its far part has the area of order one. (ii) For T = R²/log R the slope is (8 log R)/R, the depth is of the order log R. (iii) For T > R²/log R the probability does not grow any more in this scale, see Section 7(a). (iv) In Lemma 3 the case L = √D is a single disc of radius of order √D: probability exp(−cD²). (v) If one drops √D ≤ L in Lemma 3, the bound is false for small L: D(0,1) contains a zero with a positive probability, and U ≤ −D on a disc of radius ce^{−D} around it.
+
+## 9. Literature (searched after the proofs were written)
+- [NSV] = arXiv:math/0510654v3; Theorems 1.2, 1.3, 1.5, 1.6 and Section 12.3 are quoted correctly in the statements. Theorem 4.3 there is Lemma 3 for L ≥ βR and log²R ≤ D ≤ R² (their proof uses almost independent copies of f); Lemma 3 has the larger range D ≥ C_0 log R and all L. Proposition 8.2 there is the length and area estimate that corresponds to the claim in Section 4.
+- S. Chatterjee, R. Peled, Y. Peres, D. Romik, *Phase transitions in gravitational allocation*, Geom. Funct. Anal. 20 (2010), 870–917 (arXiv:0903.4647), Theorem 1.2: the analogous statement for the allocation to Poisson points in ℝ^d, d ≥ 3: P{volume of the cell outside the ball of radius R > exp(−R^γ)} = exp(−R^{f_d(γ)+o(1)}) with explicit f_d. The question answered by Theorem 1 is the same for the Gaussian entire function; here f(γ) = 4 − 3γ/2 for 0 ≤ γ ≤ 2 and f(γ) = 1 for γ ≥ 2, with bounds up to constants. This paper should be cited.
+- Theorem 1 for the Gaussian entire function, X_z and the exponent 7/5 were not found (arXiv: seven queries; one web search). New as far as I can tell. No result showed text from this repository.

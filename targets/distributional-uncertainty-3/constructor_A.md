@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N131: spectral pieces far apart decouple; fragmentation of one set is harmless when the other has few pieces
 
-Constructor A, 22 December 2026, 05:30-06:20 PT. By-product of the work on N130 (form (a) is blocked, see `NOTE.md`), found with
+Constructor A, 22 December 2026, 05:30-05:55 PT. By-product of the work on N130 (form (a) is blocked, see `NOTE.md`), found with
 the fallback problem N131 (exponent in the Amrein-Berthier-Nazarov inequality for two general sets).
 **Status: PROVED (partial result for N131; structural, constants not optimized); not yet audited.**
 
@@ -28,9 +28,9 @@ C = 1/(1 - ||P_Sigma P_E||), so 1/C <= delta <= 2/C.
 > By the symmetry between f and f^ (Section 1) both theorems hold with the roles of E and Sigma exchanged.
 
 In particular, if Sigma is a union of q intervals J_1,...,J_q whose distances are at least K max|J_j|, then the best exponent over all
-measurable E is that of the longest piece: log C(E,Sigma) <= (pi+eta)|E| max|J_j| + O_{q,eta}(1), and there is equality up to eta
-for intervals E. So in this class of pairs, in which neither set need be an interval, intervals are the worst case at the exponential
-level, and splitting Sigma into separated pieces strictly lowers the exponent.
+measurable E is that of the longest piece: log C(E,Sigma) <= (pi+eta)|E| max|J_j| + O_{q,eta}(1) for every E, while for intervals E
+log C(E,Sigma) >= pi|E| max|J_j| - O(log(2 + |E| max|J_j|)). So in this class of pairs, in which neither set need be an interval, intervals are the worst case at the exponential
+level, and splitting Sigma into separated pieces lowers the exponent from pi|E||Sigma| to pi|E| max|J_j|.
 
 ## Claim ledger
 
@@ -94,14 +94,14 @@ Summing over all cells outside E*, int_{R \ E*} |f|^2 <= 4B int_{R \ E} |f|^2 + 
 
 ## 3. Proof of Theorem B
 
-Let T = b|E|; |Sigma| <= qb. P_Sigma P_E is a Hilbert-Schmidt operator, so there is f with spectrum in Sigma, ||f|| = 1 and
+If |Sigma| = 0, both sides are 1. Otherwise let T = b|E|; |Sigma| <= qb. P_Sigma P_E is a Hilbert-Schmidt operator, so there is f with spectrum in Sigma, ||f|| = 1 and
 int_{R \ E} |f|^2 = delta(E,Sigma) =: delta. Apply Lemma 1 with the given kappa and eta and R = 66q. Then, for the set E* of the lemma,
 delta(E*,Sigma) <= int_{R \ E*} |f|^2 <= C_1 (e^{eta T} delta + e^{-66qT}). By (T3), delta >= (1/130) e^{-66|E||Sigma|} >= (1/130) e^{-66qT},
 so e^{-66qT} <= 130 delta and delta(E*,Sigma) <= 131 C_1 e^{eta T} delta. []
 
 ## 4. Proof of Theorem A
 
-We may assume |E| > 0. Fix kappa = eta/128, eta_1 = eta/8, eta_2 = eta/4, and let Q_0, C_1 be the constants of Lemma 1 for
+We may assume |E|, |Sigma| > 0 (otherwise delta(E,Sigma) = 1). Fix kappa = eta/128, eta_1 = eta/8, eta_2 = eta/4, and let Q_0, C_1 be the constants of Lemma 1 for
 (q, kappa, eta_2, R = pi+2). Put K = max(1, 8Q_0/kappa). Let J_1,...,J_{q'} (q' <= q) be the given intervals, |J_j| <= b, with pairwise
 distances >= d, where d >= Kb. Let a = |E|, T = ab, and let f be extremal for delta = delta(E,Sigma) as in Section 3. By Lemma 1,
   (4)  int_{R \ E*} |f|^2 <= C_1 ( e^{eta_2 T} delta + e^{-(pi+2)T} ),
@@ -140,13 +140,13 @@ delta(E,Sigma) <= C(1+b|E|)^{1/2} e^{-pi b|E|}. []
 
 N131 asks for the optimal exponent kappa* in C(E,Sigma) <= A e^{(kappa*+o(1))|E||Sigma|} over all pairs of sets; intervals give pi, and it
 is conjectured (corrected form on the sheet) that they are the worst case. Known before: one of the two sets an interval (project
-theorem with exponent pi+eta; exactly, in an unrefereed preprint of Abreu and Speckbacher). Theorem A adds the first pairs in which
+theorem with exponent pi+eta; exactly, in an unrefereed preprint of Abreu and Speckbacher). Theorem A covers pairs in which
 neither set need be an interval: one set lies in boundedly many windows of length b, pairwise separated by K b, and the other is
 arbitrary; then the exponent is pi times |E| times the window length, so such pairs never beat intervals. Theorem B says that,
 against a set with boundedly many pieces at arbitrary positions, an arbitrary measurable set can be replaced by a union of boundedly
 many intervals at the cost of an arbitrarily small exponential factor. So for sets Sigma with at most q pieces, N131 is a problem
 about pairs of finite unions of intervals with a bounded number of parameters. Open: gaps comparable to b (Theorem A needs K, which
-the proof makes enormous: log_10 K is about 218 for q = 2, eta = 1), and unboundedly many pieces (the Turan constant grows with q).
+the proof makes enormous: about 3 * 10^218 for q = 2, eta = 1), and unboundedly many pieces (the Turan constant grows with q).
 
 *Numerics* (`code_A/two_intervals.py`): Sigma = two intervals of length 1/2 with gap g, E optimised over all grid sets by
 alternating maximisation. -log of the smallest leakage outside E:
@@ -157,8 +157,9 @@ alternating maximisation. -log of the smallest leakage outside E:
 | 4 | 9.79 | 6.03 | 4.90 | 4.80 | 4.70 |
 | 5 | 12.42 | 6.78 | 6.68 | 6.07 | 6.00 |
 
-Already for gaps between 0.1 and 4 times the piece length the rate is close to that of one piece (for |E| = 4 and one interval of
-length 1/2 it is 3.97) and far below that of one interval of total length 1. [numerical, small |E|; a guide only]
+For one interval of length 1/2 the values are 1.53, 3.97 and 5.37. So for gaps of at least the piece length (g >= 0.5) the two pieces
+do better than one piece by less than 0.9 in all three cases, a bounded factor, and stay far below one interval of total length 1.
+For smaller gaps the values lie in between. [numerical, small |E|; a guide only]
 
 ## 6. Literature and credit
 

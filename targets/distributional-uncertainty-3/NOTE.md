@@ -2,12 +2,11 @@ Curated by Paata Ivanisvili
 
 # N130, form (a) with both conditions in distribution: obstruction report (with a by-product for N131)
 
-Constructor, 22 December 2026, 04:17-05:50 PT.
+Constructor, 22 December 2026, 04:17-05:55 PT.
 **Status for N130(a): OBSTRUCTION.** The question "is there a finite C such that the two conditions in distribution force
 f = 0?" is not decided here, in either direction. Facts 1-3 below are short and serve only to locate the difficulty.
-By-product for N131: Proposition 4 (Section 5, complete proof, not yet audited): if one of the two sets is a union of two
-intervals that are exponentially far apart, the best exponent over all measurable sets of the other kind is that of the longer
-interval alone.
+By-product for the fallback problem N131: two structural theorems with complete proofs in `constructor_A.md` (not yet audited):
+spectral pieces that are far apart decouple, and fragmentation of one set is harmless when the other has few pieces.
 
 ## Claim ledger
 
@@ -16,8 +15,8 @@ interval alone.
 | Fact 1: form (a) with a finite C implies a positive answer to N134 with the same C | [proved, elementary] |
 | Fact 2: necessary size of the far tails in a counterexample to (a) | [proved, from Theorem 1 of `distributional-uncertainty-2`] |
 | Fact 3: (a) with C > 8 pi^4/c under Gaussian decay e^{-c x^2} of f and f^ on R_- | [proved, from Theorem 1] |
-| Proposition 4 (N131): two far-separated spectral intervals | [proved, from the one-interval theorem on the sheet N131] |
-| Tables in Sections 3 and 5 | [numerical, guide only] |
+| N131: Theorems A and B | [proved], see `constructor_A.md` |
+| Table in Section 3 | [numerical, guide only] |
 | (a) itself; N131 for two general sets | [open] |
 
 Notation. f^(xi) = int f(x) e^{-2 pi i x xi} dx, R_- = (-infinity,0), alpha_f(a) = inf { int_{R_- \ E} |f|^2 : E in R_-,
@@ -107,67 +106,15 @@ substitute), for exceptional sets that are far and fragmented in both variables.
 I do not know whether (a) holds. The finite model gives no sign of a counterexample, and Theorem 1 makes 4 pi^2 the natural guess
 for the threshold; but by Fact 1 a proof has to settle N134 first.
 
-## 5. By-product for N131: two far-separated intervals
+## 5. By-product for N131
 
-P_E = multiplication by 1_E, P_Sigma = Fourier multiplier by 1_Sigma. For f with spectrum in Sigma and ||f|| = 1,
-int_E |f|^2 <= ||P_Sigma P_E||^2, with equality of suprema; so 1 - ||P_Sigma P_E||^2 = inf int_{R \ E} |f|^2 over such f.
-Input (sheet N131, verified): if J is an interval and |B| < infinity, then C(B,J) <= (2 pi/eta + 3/2) e^{(pi+eta)|B||J|} for every
-eta > 0, where C = 1/(1 - ||P_J P_B||). Since 1 - t^2 >= 1 - t on [0,1], every G with spectrum in an interval of length <= b
-satisfies
-  (1)  int_{R \ B} |G|^2 >= kappa e^{-(pi+eta) b |B|} ||G||^2,   kappa = kappa_eta = (2 pi/eta + 3/2)^{-1}.
+See `constructor_A.md`. In short: let Sigma lie in at most q intervals of length at most b. (B) Every measurable E can be replaced by a
+union of boundedly many intervals of total length at most |E|/(1-kappa), at the cost of a factor C e^{eta b|E|}. (A) If the q intervals
+are at mutual distance at least K(q,eta) b, then C(E,Sigma) <= C e^{(pi+eta) b|E|} for every measurable E, and pi b|E| is the right exponent
+when Sigma contains an interval of length b. So widely separated pieces never beat one interval. Open for N131: gaps comparable to b,
+and unboundedly many pieces.
 
-**Proposition 4.** Let eta > 0 and kappa as in (1). Let Sigma = J_1 union J_2 with disjoint intervals J_1, J_2,
-b = max(|J_1|,|J_2|), and let nu be the distance between their left endpoints. If a > 0 and
-nu >= 2 pi b (8/kappa)^{1/2} e^{(pi+eta) a b/2}, then for every measurable E with |E| = a,
-  1 - ||P_Sigma P_E||^2 >= (kappa/8) e^{-(pi+eta) a b}.
-Conversely, for an interval E of length a, 1 - ||P_Sigma P_E||^2 <= 1 - ||P_J P_E||^2 with J the longer of J_1, J_2, and this is
-O((1+ab)^{1/2} e^{-pi a b}). So, for far-separated intervals, the exponent is pi |E| max(|J_1|,|J_2|): the shorter interval does
-not help, and such sets never beat one interval of length |Sigma|. By the symmetry between f and f^ the same holds with the
-roles of E and Sigma exchanged.
-
-*Proof.* Translating Sigma changes neither side, so let J_1 = [0,b_1], J_2 = [nu, nu+b_2], nu > b_1. Let f have spectrum in Sigma,
-||f|| = 1, and delta = int_{R \ E} |f|^2. Then f(t) = g_1(t) + e^{2 pi i nu t} g_2(t), g_j with spectrum in [0,b_j], and
-||g_1||^2 + ||g_2||^2 = 1. For theta in [0,1) let G_theta = g_1 + e^{2 pi i theta} g_2, which has spectrum in [0,b], and
-t_k = t_k(theta) = (k+theta)/nu, k in Z. Since e^{2 pi i nu t_k} = e^{2 pi i theta},
-  (2)  f(t_k(theta)) = G_theta(t_k(theta)) for all k and theta.
-Let m(theta) = (1/nu) #{k : t_k(theta) in E} and n(theta) = ||G_theta||^2. Changing variables t = t_k(theta) in each cell
-[k/nu,(k+1)/nu) gives int_0^1 m dtheta = |E| = a and
-  (3)  delta = int_0^1 (1/nu) sum_{k : t_k(theta) not in E} |f(t_k(theta))|^2 dtheta.
-Also n(theta) = 1 + 2 Re(e^{-2 pi i theta} <g_1,g_2>) = 1 + rho cos(2 pi (theta - theta_0)) with 0 <= rho <= 2 ||g_1|| ||g_2|| <= 1,
-so int_0^1 n = 1 and int_0^1 log n = log((1 + (1-rho^2)^{1/2})/2) >= -log 2.
-Fix theta with m(theta) < infinity and let B_theta be the union of the intervals [t_k, t_k + 1/nu) with t_k in E; |B_theta| = m(theta).
-If t is not in B_theta, then t lies in [t_k, t_k + 1/nu) with t_k not in E, and by Cauchy's inequality
-|G_theta(t)|^2 <= 2 |G_theta(t_k)|^2 + 2 (1/nu) int_{t_k}^{t_k+1/nu} |G_theta'|^2. Integrating over these t, using (2) and
-Bernstein's inequality ||G_theta'|| <= 2 pi b ||G_theta||,
-  int_{R \ B_theta} |G_theta|^2 <= (2/nu) sum_{k : t_k not in E} |f(t_k)|^2 + 2 (2 pi b/nu)^2 n(theta).
-By (1) with B = B_theta the left side is >= kappa e^{-(pi+eta) b m(theta)} n(theta). Integrate over theta in [0,1) and use (3) and
-Jensen's inequality for the exponential function:
-  2 delta + 2 (2 pi b/nu)^2 >= kappa int_0^1 e^{log n - (pi+eta) b m} dtheta >= kappa exp(int_0^1 log n dtheta - (pi+eta) a b)
-                            >= (kappa/2) e^{-(pi+eta) a b}.
-By the condition on nu, (2 pi b/nu)^2 <= (kappa/8) e^{-(pi+eta) a b}, so delta >= (kappa/8) e^{-(pi+eta) a b}. []
-
-*Remarks.* (i) With the theorem of Abreu and Speckbacher (sheet N131; unrefereed) in place of (1), the same proof gives
-1 - ||P_Sigma P_E||^2 >= c e^{-pi a b} for nu >= C b e^{pi a b/2}, with absolute c, C > 0.
-(ii) Numerics (`code_A/two_intervals.py`; E optimised over all grid sets by alternating maximisation, Sigma of total length 1):
--log of the smallest leakage outside E:
-
-| |E| | one interval of length 1 | two of length 1/2, gap 0.05 | gap 0.5 | gap 2 |
-|---|---|---|---|---|
-| 2 | 3.97 | 2.32 | 2.29 | 2.19 |
-| 4 | 9.79 | 6.03 | 4.80 | 4.70 |
-| 5 | 12.42 | 6.78 | 6.07 | 6.00 |
-
-For gap 2 the values are close to log 2 plus the value for one interval of length 1/2 (2.23 for |E| = 2 and 4.67 for |E| = 4), as
-the limiting problem in the proof suggests. Already gaps of 0.1 b to 4 b give rates near that of one piece and far below that
-of one interval of length |Sigma|. [numerical]
-(iii) What is missing for all gaps nu >= C_eta b: the argument in the proof works with the sampled sequences
-x_k = G_theta(t_k(theta)) themselves (no upsampling, hence no exponential condition on nu) if the following discrete analogue of
-(1) holds: for every eta > 0 there are beta_0, c > 0 such that, for sequences x in l^2(Z) with spectrum in an arc of length
-beta <= beta_0 and every finite A in Z, sum_{k not in A} |x_k|^2 >= c e^{-(pi+eta) beta |A|} sum_k |x_k|^2. By duality this is a sharp
-concentration bound on short arcs for trigonometric polynomials with |A| arbitrary frequencies. I did not find it in the
-literature or in this project (the exponential rate with an unspecified constant is Nazarov's complete Turan lemma).
-
-## 6. Proposed sheet text (after an audit where marked)
+## 6. Proposed sheet text
 
 Sheet N130, end of "Our progress" (no audit needed, elementary):
 
@@ -177,10 +124,6 @@ logarithm in Nazarov's Theorem~2.4; conversely, a negative answer to N134 would 
 
 Sheet N134, end of "Our progress": the same sentence with the roles exchanged.
 
-Sheet N131, "Our progress" (after an audit of Proposition 4):
-
-\item (Not yet audited.) If $\Sigma$ is a union of two intervals $J_1,J_2$ whose left endpoints are at distance
-$\nu\ge C_\eta b\,e^{(\pi+\eta)|E|b/2}$, $b=\max|J_i|$, then $C(E,\Sigma)\le C'_\eta e^{(\pi+\eta)|E|b}$ for every measurable $E$: the exponent
-is that of the longer interval alone. The same holds with $E$ and $\Sigma$ exchanged.
+Sheet N131: see `constructor_A.md`, Section 8 (after an audit).
 
 References: N93 = F. L. Nazarov, St. Petersburg Math. J. 5 (1994), 663-717. Sheets N130, N131, N134.

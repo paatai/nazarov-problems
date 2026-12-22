@@ -1,0 +1,4 @@
+(1) n-point identity, relative error: 1.7e-16
+(2) line symbol, relative error: 2.1e-14
+(3) period formula, relative error (discretised): 6.3e-15
+(4) K*sigma = C + 2iy C' on R, relative error: 1.3e-15

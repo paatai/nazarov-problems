@@ -119,7 +119,7 @@ The set $\cW$ is open even in the $C^j$ topology for some finite $j$. For generi
 Let $0<\delta<a/2$, and let $f$, $\eps_0$ and $\cW$ be as in Theorem~\ref{t:open}, where $\eps_0$ and $\cW$ are so small that $\Area(g)\ge2\pi$ for all $g\in\cW$. Then the law \eqref{eq:law} is false, for every choice of the basis $(\varphi_j)$, for $g=g_\eps$ for almost every $\eps\in(0,\eps_0)$, and also for generic $g\in\cW$. In particular, there is no neighbourhood $\cU$ of $g_0$ in $\cM$ such that \eqref{eq:law} holds for generic $g\in\cU$.
 \end{corollary}
 
-The exceptional sets in these statements have the following probabilistic version. Let $Y_{lm}$, $|m|\le l$, be an orthonormal basis of the real spherical harmonics of degree $l$, let $\xi_{lm}$ be independent standard Gaussian variables, and let $a_l\ne0$, $l\ge0$, be real numbers that decrease faster than every power of $l$. Then the series $F=\sum_{l\ge0}a_l\sum_{|m|\le l}\xi_{lm}Y_{lm}$ converges in $C^\infty(\sph)$ almost surely.
+There is also a version for random metrics. Let $Y_{lm}$, $|m|\le l$, be an orthonormal basis of the real spherical harmonics of degree $l$, let $\xi_{lm}$ be independent standard Gaussian variables, and let $a_l\ne0$, $l\ge0$, be real numbers that decrease faster than every power of $l$. Then the series $F=\sum_{l\ge0}a_l\sum_{|m|\le l}\xi_{lm}Y_{lm}$ converges in $C^\infty(\sph)$ almost surely.
 
 \begin{corollary}\label{c:random}
 Let $\delta$ and $\cW$ be as in Theorem~\ref{t:open}, and let $g=e^{2F}g_0$ be the random metric with the Gaussian series $F$. Then $g\in\cW$ with positive probability, and almost surely on this event $\liminf_{X\to\infty}\fp_\delta(g;X)\ge1-\delta$.
@@ -144,7 +144,7 @@ Let $\delta\in(0,1)$. The polynomial $f$ and the number $\eps_0$ in Theorem~\ref
 The theorems on nodal domains follow from a criterion. For $\zeta\in\sph$ let $C_\zeta=\{x\in\sph:x\cdot\zeta=0\}$ be the great circle orthogonal to $\zeta$, and let $\partial_\tau$ be the derivative with respect to arc length along a great circle; only its modulus will matter. For $f\in C^\infty(\sph)$ let $\bar f(\zeta)$ be the mean of $f$ over $C_\zeta$ with respect to arc length. The function $\bar f$ is smooth and even on $\sph$. Let $f\in C^\infty(\sph)$ be real and put $b=\bar f$. Let $\cE=\cE_1\cup\dots\cup\cE_L$ be a union of disjoint compact intervals of positive length, let $\cG$ be a non-empty subset of $\{1,\dots,L\}$, and let $\cK\subset\sph$ be compact. We consider the following conditions.
 \begin{itemize}
 \item[(H1)] For all $E$ in a neighbourhood of $\cE$ we have $\nabla b\ne0$ on $\{b=E\}$ and $\{b=E\}=\Gamma_E\cup(-\Gamma_E)$, where $\Gamma_E$ is a connected closed smooth curve with $\Gamma_E\cap(-\Gamma_E)=\emptyset$.
-\item[(H2)] For all $E$ in a neighbourhood of $\cE$ we have $\varpi'(E)\ne0$, where $\varpi(E)=\oint_{\Gamma_E}\frac{d\ell}{|\nabla b|}$ and $d\ell$ is the arc length.
+\item[(H2)] For all $E$ in a neighbourhood of $\cE$ we have $\varpi'(E)\ne0$, where $\varpi(E)=\oint_{\Gamma_E}\frac{d\ell}{|\nabla b|}$ and $d\ell$ is the arc length. (This is the period of the Hamiltonian flow of $b$ on $\Gamma_E$.)
 \item[(H3)] For all $x\in\cK$ and all $E\in\cE_i$, $i\in\cG$, the set $C_x\cap\{b=E\}$ consists of exactly four points $\pm\zeta_1,\pm\zeta_2$, and $|\partial_\tau b(\zeta_1)|$ and $|\partial_\tau b(\zeta_2)|$ are different and not zero.
 \end{itemize}
 Let

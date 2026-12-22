@@ -88,7 +88,7 @@ def check_psi():
         for y in np.linspace(0, b, 5):
             for x in np.concatenate([np.linspace(0, 3 * rho, 25), np.linspace(3 * rho * 1.0001, 12 * rho, 40)]):
                 z = mp.mpc(x, y)
-                psi = (mp.erf(z + 2.5 * rho) - mp.erf(z - 2.5 * rho)) / 2
+                psi = (mp.erfc(z - 2.5 * rho) - mp.erfc(z + 2.5 * rho)) / 2
                 if x <= 3 * rho:
                     BD = mp.exp(2 * D * y / (4 * rho))
                 else:
@@ -103,15 +103,21 @@ def check_psi():
 def check_case_A():
     """p = exp(-alpha xi^2), one variable: |g|_H^2 = int |ghat|^2 / p.
     For g = exp(-z^2/4alpha) sum Q_k z^k the paper has |g|_H^2 = C sum |Q_k|^2 (2 alpha)^k k!."""
-    mp.mp.dps = 30
+    mp.mp.dps = 45
     alpha = mp.mpf('0.7')
     ratios = []
+    st = mp.mpf(1) / 5            # trapezoidal sums, exponentially accurate for these functions
+    xs = [st * i for i in range(-90, 91)]
+    xis = [st * i for i in range(-40, 41)]
+    gauss = [mp.exp(-x * x / (4 * alpha)) for x in xs]
+    co = [[mp.cos(xi * x) for x in xs] for xi in xis]
+    si = [[mp.sin(xi * x) for x in xs] for xi in xis]
     for k in range(7):
-        def ghat(xi):
-            # Fourier transform (2pi)^{-1} int g e^{-i xi x} dx by quadrature
-            f = lambda x: x ** k * mp.exp(-x * x / (4 * alpha)) * (mp.cos(xi * x) if k % 2 == 0 else mp.sin(xi * x))
-            return mp.quad(f, mp.linspace(-14, 14, 15)) / (2 * mp.pi)
-        n2 = mp.quad(lambda xi: ghat(xi) ** 2 * mp.exp(alpha * xi ** 2), mp.linspace(-9, 9, 7), maxdegree=5)
+        n2 = 0
+        for xi, c, s in zip(xis, co, si):
+            tr = c if k % 2 == 0 else s
+            gh = st * mp.fsum(x ** k * w * t for x, w, t in zip(xs, gauss, tr)) / (2 * mp.pi)
+            n2 += st * gh ** 2 * mp.exp(alpha * xi ** 2)
         ratios.append(n2 / ((2 * alpha) ** k * mp.factorial(k)))
     dev = max(abs(r / ratios[0] - 1) for r in ratios)
     print("3. case (A): |z^k e^{-z^2/4a}|_H^2 / ((2a)^k k!) is constant for k <= 6, relative deviation %.1e" % float(dev))
@@ -271,7 +277,13 @@ def check_lower_bound():
     alpha = mp.mpf(1) / 2
     for d in (8, 12, 16):
         sigma = mp.mpf(C13) ** (-d) / mp.sqrt(mp.factorial(d))
-        T = mp.taylor(lambda x: mp.chebyt(d, x), 0, d)
+        t0, t1 = [mp.mpf(1)], [mp.mpf(0), mp.mpf(1)]        # coefficients of T_0, T_1, ...
+        for _ in range(d - 1):
+            t2 = [mp.mpf(0)] + [2 * v for v in t1]
+            for q, v in enumerate(t0):
+                t2[q] -= v
+            t0, t1 = t1, t2
+        T = t1
         P = {}
         for k in range(d + 1):
             v = T[k] * (mp.sqrt(m) / r0) ** k
@@ -294,7 +306,7 @@ def check_lower_bound():
             x = (r * mp.cos(ang), r * mp.sin(ang))
             v = (x[0] ** 2 + x[1] ** 2) / (4 * alpha)
             gg = mp.exp(-v) * sum(v ** i / mp.factorial(i) for i in range(2 * d + 1))
-            Px = sum(mp.chebyt(d, mp.sqrt(m) * t / r0) for t in x) - (m - mp.mpf(1) / 2)
+            Px = sum(mp.polyval(T[::-1], mp.sqrt(m) * t / r0) for t in x) - (m - mp.mpf(1) / 2)
             dev = max(dev, abs(gg * (l + sigma * Px) - l - sigma * Px) / sigma)
         out.append((d, float(dev), float(n2 / d ** m)))
     print("6. case (A): (d, sup|g-l-sigma P|/sigma, |g|^2/d^m):", ["(%d, %.1e, %.3f)" % o for o in out])

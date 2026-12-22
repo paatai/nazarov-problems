@@ -27,7 +27,7 @@ W_N^- = (1/N) sum_{n<=N} U^n X U^{-n} (past), W_N^+ = (1/N) sum_{n<=N} U^{-n} X 
 
 Order of work: 2 (complete characterization), then 3.
 
-## State at 05:0x PT
+## State at 05:26 PT
 Question 2 is solved on paper (proof complete in my notes, being written): for every finite measure mu on the circle the following are
 equivalent: (1) D_N(X) -> 0 weakly for every bounded X on L^2(mu); (2) the same for all X with rank(XU-UX) <= 5;
 (3) mu(B(x,2r))/mu(B(x,r)) -> 1 in mu-measure as r -> 0.
