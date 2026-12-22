@@ -1,0 +1,20 @@
+--- a/main.tex	2026-12-22 11:52:06.539146426 +0000
++++ b/main.tex	2026-12-22 11:53:44.127227355 +0000
+@@ -640,8 +640,16 @@
+ 
+ Suppose that (i) does not hold. Let $\mu=\delta_0$, $\eta_k=1/\theta(2^{kn})$ and $\nu=\nu_\eta$ as in \eqref{eq:nu}. Let $Q$ be a cube with $\mu(Q)\nu(Q)>0$, and let $k$ be as in \eqref{eq:aver}. Then $\ave\mu_Q\le2^{kn}$, $\ave\nu_Q\le\frac43\,2^{-kn}\le1$ and $\ave\mu_Q\ave\nu_Q\le\frac43\eta_k$. So $\ave\mu_Q\ave\nu_Q\,\theta(\max\{\ave\mu_Q,\ave\nu_Q\})\le\frac43\eta_k\theta(2^{kn})=\frac43$, and \eqref{eq:theta} holds. By monotonicity $\sum_k\eta_k=\sum_{k\ge1}1/\theta(2^{kn})=\infty$, and by Theorem~\ref{thm:point}(a) statement (ii) does not hold.\qed
+ 
++\begin{remark}\label{rem:union}
++\emph{One condition for all cases.} The proofs of Proposition~\ref{prop:sep} and Theorem~\ref{thm:joint}(a) use the conditions only for the cubes of $\cS$. So one can split a sparse family into parts and use different conditions for them. Let $\theta\colon(0,\infty)\to[1,\infty)$ be nondecreasing with $\int_1^\infty\frac{dt}{t\,\theta(t)}<\infty$, let $\psi$ and $A$ be as in \eqref{eq:psi}, and suppose that there is a constant $C$ such that every cube $Q$ with $\mu(Q)\nu(Q)>0$ satisfies
++\[
++\ave\mu_Q\ave\nu_Q\,\theta\bigl(\max\{\ave\mu_Q,\ave\nu_Q\}\bigr)\le C\qquad\text{or}\qquad\ave\mu_Q\ave\nu_Q\,\Lambda_Q(\mu)\Lambda_Q(\nu)\le C .
++\]
++Then $T_\mu$ is bounded from $L^2(\mu)$ to $L^2(\nu)$ for every Calder\'on--Zygmund operator $T$. Indeed, for the cubes with the first property the numbers $\ave\mu_Q\ave\nu_Q\,\psi_1(\ave\mu_Q)$ and $\ave\mu_Q\ave\nu_Q\,\psi_1(\ave\nu_Q)$ are bounded for some function $\psi_1$ with the properties of $\psi$, see the proof of Proposition~\ref{thm:theta}; so Proposition~\ref{prop:sep} and Lemma~\ref{lem:testing} can be applied. For the other cubes we use the proof of Theorem~\ref{thm:joint}(a). This condition contains both \eqref{eq:orlicz} and the condition $K_\eps(\mu,\nu)<\infty$, $\eps>0$.
++\end{remark}
++
+ \begin{remark}\label{rem:combine}
+-\emph{Combination with separated Orlicz bumps.} The proof of Proposition~\ref{prop:sep} uses the finiteness of $M_1$ only for the cubes of $\cS$. So one can split a sparse family into parts and use different conditions for them. For a measure $\mu$ with density $w$ and singular part $\mu_\sing$ let $\|\mu\|_{\Phi,Q}=\|w\|_{\Phi,Q}$ if $\mu_\sing(Q)=0$, and $\|\mu\|_{\Phi,Q}=\infty$ otherwise. Let $\Phi$ be a Young function with $\int^\infty dt/\Phi(t)<\infty$. For densities, Pavlov \cite[Theorem~1.2]{Pa} proved an analogue of \eqref{eq:sep} for $p=2$ with $\sup_Q\|\mu\|_{\Phi,Q}\ave\nu_Q$ in place of $M_1$. His proof, too, uses this condition only for the cubes of the sparse family, and it uses $\nu$ only through the numbers $\nu(Q)$, $Q\in\cS$. Therefore
++\emph{Combination with separated Orlicz bumps.} The argument of the preceding remark can also be used for separated conditions. For a measure $\mu$ with density $w$ and singular part $\mu_\sing$ let $\|\mu\|_{\Phi,Q}=\|w\|_{\Phi,Q}$ if $\mu_\sing(Q)=0$, and $\|\mu\|_{\Phi,Q}=\infty$ otherwise. Let $\Phi$ be a Young function with $\int^\infty dt/\Phi(t)<\infty$. For densities, Pavlov \cite[Theorem~1.2]{Pa} proved an analogue of \eqref{eq:sep} for $p=2$ with $\sup_Q\|\mu\|_{\Phi,Q}\ave\nu_Q$ in place of $M_1$. His proof, too, uses this condition only for the cubes of the sparse family, and it uses $\nu$ only through the numbers $\nu(Q)$, $Q\in\cS$. Therefore
+ \[
+ \sup_Q\,\ave\nu_Q\min\bigl\{\|\mu\|_{\Phi,Q},\,\ave\mu_Q\psi(\ave\mu_Q)\bigr\}<\infty\qquad\text{and}\qquad\sup_Q\,\ave\mu_Q\min\bigl\{\|\nu\|_{\Phi,Q},\,\ave\nu_Q\psi(\ave\nu_Q)\bigr\}<\infty
+ \]

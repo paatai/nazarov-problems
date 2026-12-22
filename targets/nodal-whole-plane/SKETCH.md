@@ -28,6 +28,9 @@ Weak positive association for connection events in rectangles (uniform lower bou
 | (4) exact alternative on $\mathbb{RP}^2$ | dead alone: a spanning tree of a graph on $\mathbb{RP}^2$ and its dual satisfy the alternative (one of them has exactly one cycle, and it is non-contractible). It gives circuits at the largest scale only; nothing is transported to smaller scales |
 | level shift (spectral mass near $0$) | not available for the plane wave (no positive function solves $\Delta h=-h$ on $\mathbb R^2$). For other fields it gives four-arm exponent $\ge1$; the criterion needs $>1$ |
 
+## 3a. Added at 03:50 PT: finite range
+For colourings of the triangular lattice with finite range of dependence, self-duality, lattice symmetries and bounded conditional probabilities, box crossing holds WITHOUT positive association: explore the first crossing from one side, take the second path from an independent copy and use only its last part, join by a bounded number of vertices. So positive association is not the point; for the plane wave there is no unexplored independent region. Numerically the four-arm exponent of the plane wave is close to 5/4.
+
 ## 4. What a proof for the plane wave must use
 A property that fails for the UST. Candidates: (i) four-arm bound $o(1/K)$ at infinitely many scales; (ii) weak positive association of connection events at level $0$.
 

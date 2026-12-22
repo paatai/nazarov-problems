@@ -1,0 +1,165 @@
+--- a/main.tex	2026-12-22 11:54:08.227247398 +0000
++++ b/main.tex	2026-12-22 11:54:08.227247398 +0000
+@@ -46,7 +46,7 @@
+ \keywords{Sparse domination, Calder\'on--Zygmund operators, Hilbert transform, martingale transforms, two-weight inequalities, $A_2$ weights, $A_\infty$ constants, $T1$ theorem, paraproducts}
+ 
+ \begin{abstract}
+-Lerner and Nazarov asked how much information is lost when Calder\'on--Zygmund operators are replaced by sparse operators in the theory of weighted norm inequalities. The question is informal. We answer four precise versions of it. (1) For all Calder\'on--Zygmund operators together nothing is lost: an inequality that depends only on $|f|$ and monotonically on $|Tf|$ holds uniformly for all normalized operators if and only if it holds uniformly for all sparse operators. This is known in substance. (2) For the operators with $T1=T^*1=0$ and two weights there is a loss: for one pair of weights all these operators, and all martingale transforms, are bounded on $L^2$ with one constant, while a sparse operator is unbounded. With the usual normalization by the Dini integral of the kernel the loss is at most of order $r$ for sparse families in which consecutive cubes have ratio of sides at most $2^r$, and this order is attained. (3) On $L^2(w)$ the loss against the operators with $T1=T^*1=0$, or against the martingale transforms, is at most of order $1+\log[w]_{A_2}$, and the logarithm is attained. (4) For the Hilbert transform $H$ alone the norm of a sparse operator on $L^2(w)$ is at most a multiple of $[w]_{A_2}^{1/4}\|H\|_{L^2(w)}$ and of $\|H\|_{L^2(w)}^{3/2}$, and neither exponent can be lowered.
++Lerner and Nazarov asked how much information is lost when Calder\'on--Zygmund operators are replaced by sparse operators in the theory of weighted norm inequalities. The question is informal. We answer four precise versions of it. (1) For all Calder\'on--Zygmund operators together nothing is lost: an inequality that depends only on $|f|$ and monotonically on $|Tf|$ holds uniformly for all normalized operators if and only if it holds uniformly for all sparse operators. This is known in substance. (2) For the operators with $T1=T^*1=0$ and two weights there is a loss: for one pair of weights all these operators, if they are normalized, and all martingale transforms are bounded on $L^2$ with one constant, while a sparse operator is unbounded. With the usual normalization by the Dini integral of the kernel the loss is at most of order $r$ for sparse families in which consecutive cubes have ratio of sides at most $2^r$, and this order is attained. (3) On $L^2(w)$ the loss against the operators with $T1=T^*1=0$, or against the martingale transforms, is at most of order $1+\log[w]_{A_2}$, and the logarithm is attained. (4) For the Hilbert transform $H$ alone the norm of a sparse operator on $L^2(w)$ is at most a multiple of $[w]_{A_2}^{1/4}\|H\|_{L^2(w)}$ and of $\|H\|_{L^2(w)}^{3/2}$, and neither exponent can be lowered.
+ \end{abstract}
+ 
+ \maketitle
+@@ -58,7 +58,7 @@
+ \[
+ \cA_{\cS,m}[f_1,\dots,f_m]=\sum_{Q\in\cS}\prod_{i=1}^m\av{f_i}Q\one_Q,\qquad\cA_\cS=\cA_{\cS,1}.
+ \]
+-Lerner and Nazarov \cite[Theorem~13.2]{LN} proved that an $m$-linear Calder\'on--Zygmund operator $T$ satisfies the pointwise bound $|T[f_1,\dots,f_m]|\le C(T)\sum_{j=1}^{3^n}\cA_{\cS_j,m}[|f_1|,\dots,|f_m|]$ with sparse families $\cS_j$ that depend on the functions. The next section of \cite{LN} begins as follows.
++Lerner and Nazarov \cite[Theorem~13.2]{LN} proved that an $m$-linear Calder\'on--Zygmund operator $T$ satisfies the pointwise bound $|T[f_1,\dots,f_m]|\le C(T)\sum_{j=1}^{3^n}\cA_{\cS_j,m}[|f_1|,\dots,|f_m|]$ with sparse families $\cS_j$ that depend on the functions. The next section of \cite{LN} (Section~14, p.~42 of the arXiv version) begins as follows.
+ \begin{quote}
+ The result of the previous section shows that, when building the theory of weighted norm inequalities for Calder\'on-Zygmund operators, we can (at least, as a first approximation) forget about the Calder\'on-Zygmund theory altogether and just consider sparse operators ${\mathcal A}_{\mathcal S,m}$ instead. How much information will be lost on this way? This question is still awaiting its answer because the fit is pretty tight but not perfectly tight. At this point we prefer to abstain from discussing this issue in the hope that more light will be shed on it in the near future.
+ \end{quote}
+@@ -69,7 +69,7 @@
+ \item[(3)] The same classes in one-weight $L^2$ inequalities. The largest loss has the order $\log[w]_{A_2}$ (Theorem~\ref{t:one}).
+ \item[(4)] The Hilbert transform alone in one-weight $L^2$ inequalities. The largest loss has the order $[w]_{A_2}^{1/4}$ (Theorem~\ref{t:H}).
+ \end{enumerate}
+-Other precise versions are possible, and some of them are open; see Section~\ref{s:open}.
++Version (1) covers $m$-linear operators; versions (2)--(4) are for linear operators, and all weights are scalar. Other precise versions are possible, and some of them are open; see Section~\ref{s:open}.
+ 
+ \subsection{Definitions}\label{ss:def}
+ We use the norm $|x|=\max_i|x_i|$ on $\R^n$. Cubes are half-open and have sides parallel to the axes; $\ell_Q$ is the side of $Q$, $c_Q$ its centre, and $tQ$ the concentric cube of side $t\ell_Q$. Dyadic lattices $\cD$ are understood as in \cite[Definition~2.1]{LN}; in particular every cube of $\cD$ is divided into $2^n$ cubes of $\cD$, two cubes of $\cD$ are nested or disjoint, and every compact set is contained in a cube of $\cD$. A family $\cS\subset\cD$ is \emph{$\Lambda$-Carleson} if
+@@ -146,7 +146,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-By (c), in (a) it is not enough that $T1\in BMO$. If $T1$ and $T^*1$ are bounded, there are sharper sparse bounds in which the averages are replaced by the mean oscillations $\Omega(u;Q)=\av{|u-\av uQ|}Q$: one has $|(Tf_1,f_2)|\le C\sum_{Q\in\cS}|Q|\,\Omega(f_1;Q)\,\Omega(f_2;Q)$ with a sparse family that depends on $f_1,f_2$ \cite[Theorem~1.2]{Li26}. They do not repair the loss.
++By (c), in (a) it is not enough that $T1\in BMO$. If $T1$ and $T^*1$ are bounded, there are sharper sparse bounds in which the averages are replaced by the mean oscillations $\Omega(u;Q)=\av{|u-\av uQ|}Q$: one has $|(Tf_1,f_2)|\le C\sum_{Q\in\cS}|Q|\,\Omega(f_1;Q)\,\Omega(f_2;Q)$ with a sparse family that depends on $f_1,f_2$, if the kernel has a H\"older modulus of continuity \cite[Theorem~1.2]{Li26}. They do not repair the loss.
+ 
+ \begin{proposition}\label{p:osc}
+ For every integer $N\ge4$ there are bounded weights $\sigma,w$ with bounded support, a $\frac38$-sparse family $\cS$ of dyadic cubes and $f,g\in L_0^\infty$ with $\|f\|_{L^2(\sigma)}=\|g\|_{L^2(w)}=1$ such that $\nw T\le C_n$ for all $T\in\cK_0$, but
+@@ -173,7 +173,7 @@
+ \cA_\cS h\le\sum_{k=1}^M\one_{E_k}T_k(\one_{E_k}h)\qquad\text{for all }0\le h\in L^1_{\mathrm{loc}} .
+ \end{equation}
+ \item[(b)] The order $r$ is sharp: for every integer $N\ge4$ there are a $\frac38$-sparse family that satisfies \textup{(i)} with $r=N+3$ and \textup{(ii)} with $r=n(N+1)$, and bounded weights $\sigma,w$, such that $\nw T\le C_n$ for all $T\in\cK_0$ and $\nw{\cA_\cS}\ge c_nN$.
+-\item[(c)] The order $r$ belongs to the normalization by the Dini integral. Let $0<\delta\le1$, and let $\cK_\delta$ be the set of all $T$ with $T1=T^*1=0$, $\|T\|_{L^2\to L^2}\le1$, $C_K\le1$ and the modulus of continuity $\delta t^\delta$. If \textup{(i)} or \textup{(ii)} holds, then
++\item[(c)] The order $r$ belongs to the normalization by the Dini integral. Let $0<\delta\le1$, and let $\cK_\delta$ be the set of all $T$ with $T1=T^*1=0$, $\|T\|_{L^2\to L^2}\le1$, $C_K\le1$ and the modulus of continuity $\delta t^\delta$. If \textup{(i)} or \textup{(ii)} holds, then for all weights $\sigma,w$
+ \[
+ \nw{\cA_\cS}\le C(n,\delta,\Lambda)\,2^{C(\Lambda)\delta r}\sup_{T\in\cK_\delta}\nw T .
+ \]
+@@ -181,7 +181,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-\emph{One weight.} By the $A_2$ theorem both $\nw T$ for $T\in\cK_0$, $\sigma=w^{-1}$, and $\nw{\cA_\cS}$ are at most $C[w]_{A_2}$, and the first power is sharp for both \cite{Hyt12,Ler13a,Pet07}. For an individual weight they can be different, but the largest loss is only a logarithm.
++\emph{One weight.} By the $A_2$ theorem both $\nw T$ for $T\in\cK_0$, $\sigma=w^{-1}$, and $\nw{\cA_\cS}$ are at most $C[w]_{A_2}$, and the first power is sharp for both \cite{Hyt12,Ler13a,Pet07}; for the bound with one constant for all $T\in\cK_0$ see \cite[Theorem~1.3]{HRT}. For an individual weight they can be different, but the largest loss is only a logarithm.
+ 
+ \begin{theorem}\label{t:one}
+ \begin{enumerate}
+@@ -228,14 +228,16 @@
+ The same statements hold for the maximal function $M$ in place of $\cA_\cS$, without the factor $\Lambda$.
+ \end{theorem}
+ 
+-So neither the exponent $\frac14$ nor the exponent $\frac32$ can be lowered.
++So neither the exponent $\frac14$ nor the exponent $\frac32$ can be lowered. For $H$ on $L^2(w)$ the second inequality in (a) improves the exponent $2$ in the general bound of \cite[Theorem~A]{Nie}, see Section~\ref{ss:known}.
+ 
+ \subsection{What was known}\label{ss:known}
+ \emph{All operators.} Theorem~\ref{t:class} is known in substance. The first inequality is a formal consequence of \cite[Theorem~13.2]{LN}; for the second one it suffices to note that a sparse operator with smooth bumps in place of the indicators is a Calder\'on--Zygmund operator. For the two-weight strong type inequality the equivalence is stated by Lacey \cite[Theorem~D]{Lac13}, who attributes it to Lerner \cite[Theorem~1.1]{Ler13b}. For a Banach function space $X$ with the Fatou property Rutsky \cite{Rut16} and Nieraeth \cite[Theorem~1.2]{Nie} proved that all Calder\'on--Zygmund operators are bounded on $X$ if and only if all sparse operators are uniformly bounded on $X$; if $X$ is order-continuous, then $\sup_\cS\|\cA_\cS\|_{X\to X}\le C\|T\|_{X\to X}^2$ for every non-degenerate linear operator $T$ \cite[Theorem~A]{Nie}. Proposition~\ref{p:para} is an immediate consequence of \cite{DJ84}. Its dyadic analogue is due to Fragkiadaki and Holmes Fay \cite[Section~2.3]{FHF}: a sparse operator is the sum of a dyadic paraproduct, its adjoint and a martingale transform. They suggest to separate these three parts by showing that each of them is equivalent to the norms of sparse operators. Theorem~\ref{t:one} shows how far this is possible on $L^2(w)$: the martingale transforms alone control the sparse operators up to one logarithm, and not without it.
+ 
+ \emph{Two weights.} That the Hilbert transform can be bounded for two weights when the maximal function, and hence some sparse operators, are not was shown by Reguera and Scurry \cite[Theorem~1.9]{RS} with measures of Lacey, Sawyer and Uriarte-Tuero \cite[Section~10]{LSU12}: a Cantor measure and point masses at the zeros of its Hilbert transform. These measures are adapted to one operator. By Theorem~\ref{t:max} such an example is impossible for the class $\cK_0$. In the other direction, Hoang and Moen \cite{HM} found weights for which $M$ is bounded in both directions and an explicit sparse operator is not. Two-weight bounds for all sparse square functions do not imply the boundedness of $H$ (Kakaroumpas \cite[Proposition~1.8]{Kak22}). A characterization of the pairs of weights on the line for which all martingale transforms are uniformly bounded is due to Nazarov, Treil and Volberg \cite{NTV99}; for comparisons with paraproducts and the maximal function see \cite{BCMP}. Sparse bounds with mean oscillations go back to Benea and Bernicot \cite{BB18}; for recent results see Lerner \cite{Ler26}, Li \cite{Li26} and Di Plinio \cite{DiP26}, and see Conde-Alonso, Lorist and Rey \cite{CLR} for sparse bounds adapted to Hardy spaces (these four papers are unrefereed preprints).
+ 
+-\emph{One weight.} Hyt\"onen and P\'erez \cite[Theorem~1.3]{HP13} proved mixed bounds in terms of $[w]_{A_2}$ and the $A_\infty$ constants of $w$ and $w^{-1}$, and deduced that for every fixed Calder\'on--Zygmund operator $T$ the inequality $[w]_{A_2}\le C\|T\|_{L^2(w)}$ is false \cite[(1.5)]{HP13}. Their argument is the last step in the proof of Theorem~\ref{t:H}(a). It is combined there with the inequality $\int_IM(w\one_I)\le C\|H\|_{L^2(w)}w(I)$ for all intervals $I$. A form of this inequality, with an integral of $|H(w\one_I)|$ over $2I$ on the right side, is due to Fujii \cite{Fuj78}, see \cite[Remark~2.3]{Tsu14}. The example in Theorem~\ref{t:H}(b) uses the idea of \cite{LSU12,RS} to put mass at the zeros of the Hilbert transform of a Cantor measure; the new point is that it can be carried out with one $A_2$ weight and with control of all constants. Logarithmic losses of a different kind, between the norm of $H$ and characteristics of the weight, are studied in \cite{Cen26}. For matrix weights a loss in the power of the characteristic is known: compare \cite{DP26} with \cite{NPTV,DPTV}. (The papers \cite{Cen26,DP26} are unrefereed preprints.)
++\emph{One weight.} Hyt\"onen and P\'erez \cite[Theorem~1.3]{HP13} proved mixed bounds in terms of $[w]_{A_2}$ and the $A_\infty$ constants of $w$ and $w^{-1}$, and deduced that for every fixed Calder\'on--Zygmund operator $T$ the inequality $[w]_{A_2}\le C\|T\|_{L^2(w)}$ is false \cite[(1.5)]{HP13}. Their argument is the last step in the proof of Theorem~\ref{t:H}(a). It is combined there with the inequality $\int_IM(w\one_I)\le C\|H\|_{L^2(w)}w(I)$ for all intervals $I$. A form of this inequality, with an integral of $|H(w\one_I)|$ over $2I$ on the right side, is due to Fujii \cite{Fuj78}, see \cite[Remark~2.7]{Tsu14}. The example in Theorem~\ref{t:H}(b) uses the idea of \cite{LSU12,RS} to put mass at the zeros of the Hilbert transform of a Cantor measure; the new point is that it can be carried out with one $A_2$ weight and with control of all constants.
++
++\emph{Other single operators on one weight.} Here larger losses are known. Let $n=1$, and let $T$ be a one-sided Calder\'on--Zygmund operator, that is, $K(x,y)=0$ for $y>x$; there are nonzero convolution operators of this kind \cite[Lemma~1.4]{AFM}, and they have nonzero multiples in $\cK_0$. If $w$ is positive and nonincreasing, or more generally if $w$ belongs to the one-sided class $A_2^-$, then $T$ is bounded on $L^2(w)$ (\cite[Theorem~2.1]{AFM} for convolution operators; \cite[Theorem~1.1]{Ler26b} and \cite{WX} with the sharp dependence on the weight). Lerner \cite[Section~1]{Ler26b} notes that a single average over an interval is not controlled in this way. So the loss can be infinite for one operator in $\cK_0$ and one weight outside $A_2$: for $w(x)=e^{-x}$ the norm of $f\mapsto\av fI\one_I$ on $L^2(w)$ tends to infinity with $|I|$. For homogeneous singular integrals $T_\Omega$ with a rough $\Omega$, where sparse forms with larger averages take the place of the pointwise bound, Honz\'ik and Lerner \cite{HL26} proved $\|T_\Omega\|_{L^2(w)}\le C_n\|\Omega\|_\infty[w]_{A_2}^{3/2}$, while for some $\Omega$ the best bound that follows from the sparse forms is quadratic in $[w]_{A_2}$; for Dini continuous $\Omega$ with $\|\Omega\|_\infty=1$ they replace the Dini integral in the $A_2$ theorem by its square root. Logarithmic losses of a different kind, between the norm of $H$ and characteristics of the weight, are studied in \cite{Cen26}. For matrix weights a loss in the power of the characteristic is known: compare \cite{DP26} with \cite{NPTV,DPTV}. (The papers \cite{Cen26,DP26,HL26,Ler26b,WX} are unrefereed preprints.)
+ 
+ As far as we know, Theorems~\ref{t:two}--\ref{t:H} and Proposition~\ref{p:osc} are new.
+ 
+@@ -466,7 +468,7 @@
+ \[
+ \int\theta_j(x,y)\,dx=\int_{|x-c_P|\ge\ell_P}\widetilde\omega\Bigl(\frac{\ell_P}{|x-c_P|}\Bigr)\frac{dx}{|x-c_P|^n}=C_n\int_0^1\widetilde\omega(t)\frac{dt}t\le C_n .
+ \]
+-For the second integral we first show that for every cube $R\in\cR_i$, $i<K$, and every $x\in\R^n$
++For the second integral we first show that for every cube $R\in\bigcup_{k<K}\cR_k$ and every $x\in\R^n$
+ \begin{equation}\label{e:IR}
+ I_R(x):=\sum_{P\in\cP(R),\ |x-c_P|\ge\frac12\ell_P}|P|\,\widetilde\omega\Bigl(\frac{\ell_P}{|x-c_P|}\Bigr)\frac1{|x-c_P|^n}\le C_n\kappa .
+ \end{equation}
+@@ -548,7 +550,7 @@
+ \end{equation}
+ Indeed, $\|h\|_p^p+\|h^*\|_p^p\le2X^p\sum_{\cR_j}|R|(\av{|f|}R^\sigma)^p\le Cx_j^{p-1}\|f\|^p_{L^p(\sigma)}$. So by \eqref{e:h} the integral of $|Th|^p+(\Theta_j^0h^*)^p$ over $F_j$ with the weight $w$ is at most $C\kappa^p\eps\|f\|^p_{L^p(\sigma)}$, and the sum over the $K$ values of $j$ is at most $C\kappa^p\|f\|^p_{L^p(\sigma)}$.
+ 
+-\emph{Proof of \eqref{e:h}.} Let $R\in\cR_j$ have the centre $q$. We have $F(R)\subset\frac12R$ and $|F(R)|\le\eps|R|$. \emph{The part of $h$ and $h^*$ on $R$.} These functions are constant on $R$. By Lemma~\ref{l:T1} $|T\one_R|\le C$ on $\frac12R$; this is the only place where the condition on $T1$ is used. By Lemma~\ref{l:schur} $\Theta_j\one_R\le C_n\kappa$. So $\int_{F(R)}(|T(h\one_R)|^p+(\Theta_j(h^*\one_R))^p)\le C\kappa^p\eps\int_R(h^*)^p$. \emph{The part of $h$ off $R$.} Let $u=T(h\one_{\R^n\setminus R})$. If $x\in\frac12R$ and $y\notin R$, then $|x-q|\le\frac14\ell_R\le\frac12|y-q|$. So for $x,x'\in\frac12R$
++\emph{Proof of \eqref{e:h}.} Let $R\in\cR_j$ have the centre $q$. We have $F(R)\subset\frac12R$ and $|F(R)|\le\eps|R|$. \emph{The part of $h$ and $h^*$ on $R$.} These functions are constant on $R$. By Lemma~\ref{l:T1} $|T\one_R|\le C$ on $\frac12R$; this bound, which is used once more below, is the only place where the condition on $T1$ enters. By Lemma~\ref{l:schur} $\Theta_j\one_R\le C_n\kappa$. So $\int_{F(R)}(|T(h\one_R)|^p+(\Theta_j(h^*\one_R))^p)\le C\kappa^p\eps\int_R(h^*)^p$. \emph{The part of $h$ off $R$.} Let $u=T(h\one_{\R^n\setminus R})$. If $x\in\frac12R$ and $y\notin R$, then $|x-q|\le\frac14\ell_R\le\frac12|y-q|$. So for $x,x'\in\frac12R$
+ \[
+ |u(x)-u(x')|\le2\int_{|y-q|\ge\ell_R/2}\omega\Bigl(\frac{\ell_R}{4|y-q|}\Bigr)\frac{|h(y)|}{|y-q|^n}dy\le C_n\inf_RMh,
+ \]
+@@ -590,7 +592,7 @@
+ 
+ \emph{(a), (b).} Let $\sigma=w=1$ on $V$ and $(\sigma,w)=(\sigma_1,w_2)$ on every $Q^{(N)}$. These weights are strictly positive, and they are locally bounded, since only finitely many of the cubes $Q^{(N)}$ meet a given bounded set. (a) is Lemma~\ref{l:glue}. For (b) let $A_N=\{x\in Q^{(N)}:\sigma_0>0\}$ and $f=\sum_NN^{-1}\one_{A_N}$. Then $\|f\|^2_{L^2(\sigma)}=\sum_NN^{-2}<\infty$ by \eqref{e:sumF}, and by the proof of Lemma~\ref{l:lower} $\int_{Q^{(N)}}\cA_\cS(f\sigma)^2w\ge N^{-2}\int(\cA_{\cS^{(N)}}\sigma_0)^2w_2\ge c_n$ for every $N$. So $\cA_\cS(f\sigma)\notin L^2(w)$.
+ 
+-\emph{(c).} Let $T_\cS$ be the operator of Lemma~\ref{l:pos} with $m=1$ for the family \eqref{e:S}, without the factor $c$. By Lemma~\ref{l:smooth} $\tn{T_\cS}\le C_n$, and $T_\cS\ge\cA_\cS$ on nonnegative functions. So $\nw{T_\cS}=\infty$ by (b). The kernel of $T_\cS$ is symmetric; let $b=T_\cS1=T_\cS^*1\in BMO$. By (F3) the operators $\Pi_b$, $\Pi_b^*$ and $T_0=T_\cS-\Pi_b-\Pi_b^*$ satisfy $\tn{\,\cdot\,}<\infty$, $T_01=0$ and $\Pi_b^*1=0$. So $\nw{T_0}<\infty$ and $\nw{\Pi_b^*}<\infty$ by (a). Hence $\nw{\Pi_b}=\infty$, and $T=\Pi_b$ has the properties in (c).
++\emph{(c).} Let $T_\cS$ be the operator of Lemma~\ref{l:pos} with $m=1$ for the family \eqref{e:S}, without the factor $c$. By Lemma~\ref{l:smooth} $\tn{T_\cS}\le C_n$, and $T_\cS\ge\cA_\cS$ on nonnegative functions. So $\nw{T_\cS}=\infty$ by (b); note that the function $f$ in (b) is bounded, and its support can be cut off. The kernel of $T_\cS$ is symmetric; let $b=T_\cS1=T_\cS^*1\in BMO$. By (F3) the operators $\Pi_b$, $\Pi_b^*$ and $T_0=T_\cS-\Pi_b-\Pi_b^*$ satisfy $\tn{\,\cdot\,}<\infty$, $T_01=0$ and $\Pi_b^*1=0$. So $\nw{T_0}<\infty$ and $\nw{\Pi_b^*}<\infty$ by (a). Hence $\nw{\Pi_b}=\infty$, and $T=\Pi_b$ has the properties in (c).
+ 
+ \emph{(d).} Let $\sigma=w=1$ on $V$, $(\sigma,w)=(\sigma_1,w_2)$ on $Q^{(N)}$ for odd $N$, and $(\sigma,w)=(w_2,\sigma_1)$ on $Q^{(N)}$ for even $N$. Let $V_{\mathrm{odd}}$ and $V_{\mathrm{ev}}$ be the unions of $V$ with the cubes $Q^{(N)}$ for odd and for even $N$. Let $T\in\cK_0\cup\cM_\cD$. By Lemma~\ref{l:glue}, for functions supported in $V_{\mathrm{odd}}$ the norm of $T(f\sigma)$ in $L^2(w\one_{V_{\mathrm{odd}}})$ is at most $C_n\|f\|_{L^2(\sigma)}$. By Lemma~\ref{l:glue} for the pair $(w,\sigma)$ on $V_{\mathrm{ev}}$, for $T^*$ and by (F5), the same is true with $V_{\mathrm{ev}}$ in place of $V_{\mathrm{odd}}$. If $N\ne M$, then the distance of $Q^{(N)}$ and $Q^{(M)}$ is at least $c4^{\max(M,N)}$. By the size of the kernel or by (F2) and since $\sigma(Q^{(N)}),w(Q^{(M)})\le2$, the norm of $f\mapsto T(f\sigma\one_{Q^{(N)}})$ from $L^2(\sigma)$ to $L^2(w\one_{Q^{(M)}})$ is at most $C_n4^{-n\max(M,N)}$, and the sum over $M\ne N$ is finite. Together $\nw T\le C_n$, and $\|T\|_{w\to\sigma}=\nw{T^*}\le C_n$. By Lemma~\ref{l:lower} the norm of $f\mapsto\cA_\cS(fw)$ from $L^2(w)$ to $L^{2,\infty}(\sigma)$ is at least $c_nN$ for every odd $N$, and the norm of $f\mapsto\cA_\cS(f\sigma)$ from $L^2(\sigma)$ to $L^{2,\infty}(w)$ is at least $c_nN$ for every even $N$.
+ 
+@@ -704,7 +706,7 @@
+ For integers $i_0<i_1$ and $u\in[0,2^{i_1})^n$ let $\cD_u$ be the set of all cubes $u+2^i(z+[0,1)^n)$, $z\in\Z^n$, $i_0\le i\le i_1$. These cubes are nested or disjoint.
+ 
+ \begin{lemma}\label{l:shift}
+-For every $u\in[0,2^{i_1})^n$ let $T^u=\sum_{I\in\cD_u,\,\ell_I>2^{i_0}}\eps_I(u)\Delta_I$ with real numbers $|\eps_I(u)|\le1$ that depend measurably on $u$. Then the average $\overline T$ of $T^u$ over $u\in[0,2^{i_1})^n$ belongs to $C_n\cK_0$.
++For every $u\in[0,2^{i_1})^n$ let $T^u=\sum_{I\in\cD_u,\,\ell_I>2^{i_0}}\eps_I(u)\Delta_I$ with real numbers $|\eps_I(u)|\le1$, where for all $i$ and $z$ the number $\eps_{I}(u)$ with $I=u+2^i(z+[0,1)^n)$ is a measurable function of $u$. Then the average $\overline T$ of $T^u$ over $u\in[0,2^{i_1})^n$ belongs to $C_n\cK_0$.
+ \end{lemma}
+ 
+ \begin{proof}
+@@ -913,18 +915,20 @@
+ \section{Remarks and open questions}\label{s:open}
+ 
+ \begin{enumerate}
+-\item[1.] \emph{Other single operators.} Theorem~\ref{t:H} concerns the Hilbert transform. We do not know the largest loss on one weight for other single operators, for instance for one Riesz transform in $\R^n$, $n\ge2$, and for $p\ne2$. For two weights and one operator the loss can be infinite \cite{RS}.
++\item[1.] \emph{Other single operators.} Theorem~\ref{t:H} concerns the Hilbert transform, and its bounds do not hold for every single operator: for one-sided operators the loss on one weight can be infinite, see Section~\ref{ss:known}. We do not know the largest loss on one weight in $A_2$ for other single operators, for instance for one Riesz transform in $\R^n$, $n\ge2$, and for $p\ne2$. For two weights and one operator the loss can be infinite \cite{RS}.
+ \item[2.] \emph{The exponent $p$.} The two-weight results hold for $1<p<\infty$: this is Theorem~\ref{t:two}(e), and \eqref{e:dom} gives the upper bound in Theorem~\ref{t:size}(a) for all norms $\|\cdot\|_{p;\sigma\to w}$ and for weak type norms. We do not know the analogues of Theorems~\ref{t:one} and~\ref{t:H} for $p\ne2$.
+ \item[3.] \emph{The class $\cK_0$.} We do not know a description of the pairs of weights for which all operators in $\cK_0$ are bounded, nor a family of positive operators that is equivalent to $\cK_0$ in two-weight inequalities. For all martingale transforms on the line see \cite{NTV99}.
+ \item[4.] \emph{Fixed moduli of continuity.} In Theorem~\ref{t:size}(c) the exponents $\delta r$ and $C(\Lambda)\delta r$ are different. The exact exponential rate is open.
+ \item[5.] \emph{Families that depend on the function.} We compare operators with the supremum over all sparse families, or with one given family. The pointwise bound allows a family that depends on $f$. So it contains more information than the uniform bounds for all $\cA_\cS$, and we do not measure this difference.
+-\item[6.] \emph{Inequalities that use cancellation.} Condition (M2) cannot be omitted in Theorem~\ref{t:class}. Let $n=1$, $f=\one_{[0,1)}-\one_{[-1,0)}$ and $\cS=\{[0,2^k):0\le k\le M\}$, a $2$-Carleson family. Then $\|\cA_\cS f\|_1=M+1$, while $\|Tf\|_1\le C_\delta$ for all $T\in\cT^\delta$, since $f$ is a multiple of an atom of $H^1(\R)$. For sparse bounds adapted to such inequalities see \cite{CLR}.
++\item[6.] \emph{Inequalities that use cancellation.} Condition (M2) cannot be omitted in Theorem~\ref{t:class}. Let $n=1$, $f=\one_{[0,1)}-\one_{[-1,0)}$ and $\cS=\{[0,2^k):0\le k\le M\}$, a $2$-Carleson family. Then $\|\cA_\cS f\|_1=M+1$, while $\|Tf\|_1\le C_\delta$ for all $T\in\cT^\delta$, since $f$ is a multiple of an atom of $H^1(\R)$. So the comparison fails for the functional that is equal to $\|g\|_1$ for this $f$ and to $0$ for all other functions; it has the properties (M1) and (M3). For sparse bounds adapted to such inequalities see \cite{CLR}.
++\item[7.] \emph{Multilinear operators and matrix weights.} The question in \cite{LN} is asked for all $m$. Theorems~\ref{t:two}--\ref{t:H} are for $m=1$; for $m\ge2$ we have only Theorem~\ref{t:class}. We do not consider matrix weights, for which a loss in the power of the characteristic is known, see Section~\ref{ss:known}.
+ \end{enumerate}
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 
+ \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
++\bibitem{AFM} H.~Aimar, L.~Forzani and F.~J. Mart\'in-Reyes, \emph{On weighted inequalities for singular integrals}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{125} (1997), no.~7, 2057--2064.
+ \bibitem{BB18} C.~Benea and F.~Bernicot, \emph{Conservation de certaines propri\'et\'es \`a travers un contr\^ole \'epars d'un op\'erateur et applications au projecteur de Leray--Hopf}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{68} (2018), no.~6, 2329--2379.
+ \bibitem{BCMP} O.~Beznosova, D.~Chung, J.~C. Moraes and M.~C. Pereyra, \emph{On two weight estimates for dyadic operators}, in: Harmonic analysis, partial differential equations, Banach spaces, and operator theory, Vol.~2, Assoc.\ Women Math.\ Ser.\ \textbf{5}, Springer, 2017, pp.~135--169.
+ \bibitem{Cen26} X.~Cen, \emph{A counterexample to the one-supremum conjecture and sharp logarithmic weighted bounds for Calder\'on--Zygmund operators}, unrefereed preprint (2026), arXiv:2611.22097.
+@@ -932,11 +936,12 @@
+ \bibitem{DJ84} G.~David and J.-L. Journ\'e, \emph{A boundedness criterion for generalized Calder\'on--Zygmund operators}, Ann.\ of Math.\ (2) \textbf{120} (1984), no.~2, 371--397.
+ \bibitem{DiP26} F.~Di Plinio, \emph{Sparse domination modulo polynomials}, unrefereed preprint (2026), arXiv:2610.09771.
+ \bibitem{DP26} K.~Domelevo and S.~Petermichl, \emph{A surprising bound for the $2\times2$ matrix weighted martingale multiplier}, unrefereed preprint (2026), arXiv:2611.29784.
+-\bibitem{DPTV} K.~Domelevo, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The matrix $A_2$ conjecture fails, i.e.\ $3/2>1$}, Invent.\ Math.\ (2026), DOI 10.1007/s00222-026-01466-w; arXiv:2402.06961.
++\bibitem{DPTV} K.~Domelevo, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The matrix $A_2$ conjecture fails}, Invent.\ Math.\ (2026), DOI 10.1007/s00222-026-01466-w; arXiv:2402.06961.
+ \bibitem{FS72} C.~Fefferman and E.~M. Stein, \emph{$H^p$ spaces of several variables}, Acta Math.\ \textbf{129} (1972), 137--193.
+ \bibitem{FHF} V.~Fragkiadaki and I.~Holmes Fay, \emph{Paraproducts, Bloom BMO and sparse BMO functions}, Rev.\ Mat.\ Iberoam.\ \textbf{39} (2023), no.~6, 2079--2118.
+ \bibitem{Fuj78} N.~Fujii, \emph{Weighted bounded mean oscillation and singular integrals}, Math.\ Japon.\ \textbf{22} (1977/78), no.~5, 529--534.
+-\bibitem{HM} C.~Hoang and K.~Moen, \emph{Muckenhoupt--Wheeden conjectures for sparse operators}, preprint (2016), arXiv:1609.03889.
++\bibitem{HM} C.~Hoang and K.~Moen, \emph{Muckenhoupt--Wheeden conjectures for sparse operators}, Arch.\ Math.\ (Basel) \textbf{109} (2017), no.~1, 49--58.
++\bibitem{HL26} P.~Honz\'ik and A.~K. Lerner, \emph{The sharp power of the $A_2$ characteristic for rough homogeneous singular integrals}, unrefereed preprint (2026), arXiv:2612.32143.
+ \bibitem{Hyt12} T.~P. Hyt\"onen, \emph{The sharp weighted bound for general Calder\'on--Zygmund operators}, Ann.\ of Math.\ (2) \textbf{175} (2012), no.~3, 1473--1506.
+ \bibitem{HP13} T.~Hyt\"onen and C.~P\'erez, \emph{Sharp weighted bounds involving $A_\infty$}, Anal.\ PDE \textbf{6} (2013), no.~4, 777--818.
+ \bibitem{HRT} T.~P. Hyt\"onen, L.~Roncal and O.~Tapiola, \emph{Quantitative weighted estimates for rough homogeneous singular integrals}, Israel J.\ Math.\ \textbf{218} (2017), no.~1, 133--164.
+@@ -949,6 +954,7 @@
+ \bibitem{Ler13b} A.~K. Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic positive operators}, J.\ Anal.\ Math.\ \textbf{121} (2013), 141--161.
+ \bibitem{Ler16} A.~K. Lerner, \emph{On pointwise estimates involving sparse operators}, New York J.\ Math.\ \textbf{22} (2016), 341--349.
+ \bibitem{Ler26} A.~K. Lerner, \emph{Sparse domination of Calder\'on--Zygmund operators by mean oscillations}, unrefereed preprint (2026), arXiv:2605.25919.
++\bibitem{Ler26b} A.~K. Lerner, \emph{The one-sided $A_2$ theorem via sparse domination}, unrefereed preprint (2026), arXiv:2612.03762.
+ \bibitem{LN} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; numbering of arXiv:1508.05639.
+ \bibitem{Li26} J.~Li, \emph{Local endpoint characterizations via oscillatory sparse domination}, unrefereed preprint (2026), arXiv:2611.33783.
+ \bibitem{NPTV} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306.
+@@ -960,6 +966,7 @@
+ \bibitem{Saw82} E.~T. Sawyer, \emph{A characterization of a two-weight norm inequality for maximal operators}, Studia Math.\ \textbf{75} (1982), no.~1, 1--11.
+ \bibitem{Tre15} S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators}, in: Operator-related function theory and time-frequency analysis, Abel Symp.\ \textbf{9}, Springer, 2015, pp.~185--195.
+ \bibitem{Tsu14} Y.~Tsutsui, \emph{$A_\infty$ constants between BMO and weighted BMO}, Proc.\ Japan Acad.\ Ser.\ A Math.\ Sci.\ \textbf{90} (2014), no.~1, 11--14.
++\bibitem{WX} L.~Wu and G.~Xie, \emph{Sharp $A_p$ bounds for one-sided Calder\'on--Zygmund operators}, arXiv:2612.10151, unrefereed preprint (2026).
+ \end{thebibliography}
+ 
+ \end{document}

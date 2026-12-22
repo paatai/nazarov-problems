@@ -22,7 +22,5 @@ random runs, blocks of 8                       N= 345 |S|= 96 K1,K2,K3=0.57 1.53
 E. dyadic runs with one defect block of K0 per dyadic scale, f=1/2
 runs 2^i, blocks of 1                          N=1023 |S|=  7 K1,K2,K3=0.50 0.50 0.50 | C1=1.00 Bessel=1.11 sup|Psi|=1.57 | biorth 5e-16 orth 2e-16 product 1e-12 | (2.5) 0.51 (2.6) 0.002 | max r|t|=4.30 | r*err R 0.099 S 0.027 (uncorrected 4.41) sup|F|=6.56
 runs 2^i, blocks of 4                          N=1044 |S|= 28 K1,K2,K3=0.50 1.00 1.50 | C1=2.17 Bessel=1.27 sup|Psi|=1.44 | biorth 5e-16 orth 2e-16 product 3e-12 | (2.5) 0.50 (2.6) 0.004 | max r|t|=4.07 | r*err R 0.092 S 0.032 (uncorrected 4.19) sup|F|=6.68
-
-real	4m40.095s
-user	0m54.555s
-sys	0m2.750s
+E. (continued; python3 dual_A4.py last)
+runs 2^i, blocks of 16                         N=1128 |S|=112 K1,K2,K3=0.50 4.00 7.50 | C1=36.88 Bessel=4.59 sup|Psi|=5.13 | biorth 7e-16 orth 5e-16 product 1e-12 | (2.5) 0.45 (2.6) 0.004 | max r|t|=3.82 | r*err R 0.082 S 0.075 (uncorrected 3.95) sup|F|=6.94

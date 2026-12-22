@@ -1,0 +1,4 @@
+sum a_j^2 (n<400) + bound of the tail = 0.376045518121 <= 7/16: True; the text's bound 1/4+3*sum 2^{-n-4} = 7/16
+sum over l of |x*_{n,l}(1,0)|^2 for n=1,2,3: [22.34375, 171.66796875, 769.0002893518518] (the sum over n diverges: no Bessel inequality)
+(i) F=(1,2,...,2,0,...): all values >= 1 for n<=4: True, norm 2
+(ii) 17700 exact tests with 1/2<=|t|<=n, |x_n|<|t|: 0 without a violated index; largest value of |t l/r_n+x_n|/e_n = 0.4999 (the text: <= 1/2)

@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 - Title: *Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order*, 12 pages.
 - Audited file: `main.tex`, md5 `db1e4327d24de3380870af47058557d9`, the same at the start and at the end; `main.pdf`, md5 `23c31dfd57dd4f25eca95d0ce391a52e`.
-- First version of this report: 22 December 2026, 03:52 PT. FINAL: see the last line.
+- Report of 22 December 2026, final version of 03:54 PT.
 - The report of the other auditor (`AUDIT_paper_4.md`) was not opened.
 
 ## 1. Verdict
@@ -104,7 +104,7 @@ The bibliographic data agree with the publishers' records.
 
 ## 6. Novelty
 
-New searches on 22 December 2026: arXiv (sublevel sets and capacity; logarithmic potential and lemniscates or level sets; Remez and capacity or potentials; two-constants theorem; spreading lemma), five web searches. Nearest hits: Andrievskii (one sublevel set), Zeriahi and Guedj–Zeriahi (one sublevel set, several variables), Benelkourchi–Guedj–Zeriahi (two sublevel sets, relative capacity), Krishnapur–Lundberg–Ramachandran, arXiv:2503.18270 (area of lemniscates), Kalaj, arXiv:2407.19539 (area of one sublevel set of a Blaschke product). None compares the logarithmic capacities of two sublevel sets. The sentence "As far as we know, the results … are new" is justified. The description of the first version of the paper in Section 1.6 is accurate (its Problems 1 and 2 are Corollary 1.3 and Theorem 1.2). No search showed a text that comes from this repository.
+New searches on 22 December 2026: arXiv (sublevel sets and capacity; logarithmic potential and lemniscates or level sets; Remez and capacity or potentials; two-constants theorem; spreading lemma) and three web searches for comparisons of two sublevel sets. Nearest hits: Andrievskii (one sublevel set), Zeriahi and Guedj–Zeriahi (one sublevel set, several variables), Benelkourchi–Guedj–Zeriahi (two sublevel sets, relative capacity), Krishnapur–Lundberg–Ramachandran, arXiv:2503.18270 (area of lemniscates), Kalaj, arXiv:2407.19539 (area of one sublevel set of a Blaschke product). None compares the logarithmic capacities of two sublevel sets. The sentence "As far as we know, the results … are new" is justified. The description of the first version of the paper in Section 1.6 is accurate (its Problems 1 and 2 are Corollary 1.3 and Theorem 1.2). No search showed a text that comes from this repository.
 
 ## 7. House style
 
@@ -145,4 +145,13 @@ Both files are made for the text after `fixes.diff`. With both of them the paper
 
 `../code/check_numbers.py` was run again; the output agrees with the stored one. My own script `code_audit3/check_audit3.py` (output in `check_audit3_output.txt`) uses potentials with up to 12 atoms near the circle.
 
-RESULTS_PLACEHOLDER
+| Test | Result |
+|---|---|
+| Theorem 1.4(a), 20,000 configurations with small sublevel sets | cap A_{cδ} ≥ 1.01·ε^cρ^{1−c} in all cases |
+| Theorems 1.2, 1.4(a), Proposition 1.6, 147 configurations with sublevel sets of the size of the distance to the circle (level curves on a grid, capacity by collocation) | smallest quotients 1.07, 1.04, 1.03 |
+| Proposition 3.3, random unions of discs K near the circle | smallest value of e^T·cap B: 0.22 (proved: 0.011) |
+| Proposition 1.7, 7,519 clusters of atoms with E ⊂ D(z₀, r), r = B/40 | no violation; in every case the claim held for all r up to at least 0.96·B, where B = (cap E)^c min{1, δ/log(1/cap E)}^{1−c} |
+| Section 6.3 | no violation |
+| the approximation in optional addition 2, four sets of parameters (`polynomial_approximation.py`) | the inequality u − θ ≤ v ≤ u is reached with n ≤ 2000 |
+
+FINAL VERSION, 22 December 2026, 03:54 PT. The md5 of `main.tex` is unchanged.

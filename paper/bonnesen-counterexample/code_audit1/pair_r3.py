@@ -160,7 +160,8 @@ def grid(B, x, tau, sgn, dd):
     ex = lambda v: DD(v.h[:, :, None], v.l[:, :, None]) if dd else v[:, :, None]
     m, h = ex((a + b) * 0.5), ex((b - a) * 0.5); t = m + h * gx; y = (DD(ye.h[:, None, None], ye.l[:, None, None]) if dd else ye[:, None, None]) - t * t
     p, X, q = B.pXq(y, sgn, inner, dd); xx = DD(x[:, None, None]) if dd else x[:, None, None]; ta = tau[:, None, None]
-    NN = xx * (1.0 - y * y) * p * p - (1.0 - xx) * (ta - X) * (ta - X); return ye, y, t * h * gw * 2.0, t, NN, p, X, q
+    NN = xx * (1.0 - y * y) * p * p - (1.0 - xx) * (ta - X) * (ta - X); lb = t * t * 0.1          # N = (y_end-y) Q with Q > 0.1: removes rounding errors at the end
+    NN = DD(np.where(NN.h > lb.h, NN.h, lb.h), np.where(NN.h > lb.h, NN.l, lb.l)) if dd else np.maximum(NN, lb); return ye, y, t * h * gw * 2.0, t, NN, p, X, q
 def Dval(B, x, tau, dd=False):
     D = 0.0
     for sgn in (1, -1):

@@ -18,7 +18,7 @@
  \[
  \|f\|_{\Phi,Q}=\inf\Bigl\{\lambda>0\colon\frac1{|Q|}\int_Q\Phi\Bigl(\frac{|f|}\lambda\Bigr)\,dx\le1\Bigr\}.
  \]
-@@ -163,15 +163,15 @@
+@@ -163,26 +163,26 @@
  \end{theorem}
  
  \subsection{Known results}\label{ss:known}
@@ -37,7 +37,11 @@
  
  \emph{Reduction to sparse forms.} Theorem~\ref{thm:transfer} rests on Lerner's pointwise sparse domination theorem \cite{Le16}. For weights, the equivalence of bounds for all Calder\'on--Zygmund operators and bounds for all sparse operators is stated in \cite[Theorem~D]{La}. For doubling measures the reduction is used in \cite[\S7.3]{ALSU}. The pointwise theorem holds almost everywhere with respect to the Lebesgue measure, so singular measures need an additional argument, which we give in Section~\ref{s:transfer}. With the theorem of Liaw and Treil \cite[Proposition~2.12 and Theorem~3.4]{LT} on regularizations of singular integrals this argument can be shortened.
  
-@@ -182,7 +182,7 @@
+-\emph{What is new.} As far as we know, the following is new: the bounds for $T_\mu$ and measures with a singular part; the condition \eqref{eq:joint}, which covers densities and singular parts at the same time; Theorem~\ref{thm:point}; and, in Section~\ref{s:exact}, the one-sided conditions and the exact condition on $\theta$. The inequality behind Proposition~\ref{thm:separated}(a) was conjectured by Lerner. The proofs combine known tools.
++\emph{What is new.} As far as we know, the following is new: the sufficiency of bumps by the averages for $T_\mu$ and measures with a singular part; the condition \eqref{eq:joint}, which covers densities and singular parts at the same time; Theorem~\ref{thm:point}; and, in Section~\ref{s:exact}, the one-sided conditions and the exact condition on $\theta$. The inequality behind Proposition~\ref{thm:separated}(a) was conjectured by Lerner. The proofs combine known tools.
+ 
+ \subsection{Idea of the proofs}\label{ss:idea}
+ Let $\cS$ be a sparse family and let $R$ be a cube. For every measure $\mu$, the sum of the numbers $\mu(Q)$ over all $Q\in\cS$ with $Q\subset R$ for which $\ave\mu_Q$ lies in a given dyadic interval is at most $4\mu(R)$ (Lemma~\ref{lem:packing}). This is the reason why functions of the averages can serve as bumps. For Theorem~\ref{thm:onelog} we sort the cubes of $\cS$ by the size of $\ave\mu_Q\ave\nu_Q$. If this product is about $2^{-m}K_\eps(\mu,\nu)$, then only about $2^{m/(1+\eps)}$ dyadic values of $\ave\mu_Q$ are possible. So the testing conditions for these cubes hold with a constant that decays geometrically in $m$. For Theorem~\ref{thm:joint} we use that the sequence $\mu(Q)/\Lambda_Q(\mu)$, $Q\in\cS$, satisfies a Carleson condition with respect to $\mu$. To pass from sparse forms to $T_\mu$ we replace $f\,d\mu$ and $g\,d\nu$ by their averages over the cubes of a fine grid. These are functions, so the sparse domination theorem can be applied. Before $\mu$ and $\nu$ are used again, the cubes of the sparse family are enlarged and moved to dyadic lattices.
  
  Section~\ref{s:dyadic} contains the dyadic tools. Theorems~\ref{thm:transfer}, \ref{thm:onelog}(a) and \ref{thm:joint} are proved in Sections~\ref{s:transfer}, \ref{s:onelog} and~\ref{s:joint}. Section~\ref{s:examples} contains the examples and the proofs of Theorems~\ref{thm:point} and~\ref{thm:onelog}(b). The complements in Sections~\ref{s:exact} and~\ref{s:converse} are not used for the theorems above.
  
@@ -46,6 +50,15 @@
  
  \section{Dyadic tools}\label{s:dyadic}
  
+@@ -357,7 +357,7 @@
+ By Lemma~\ref{lem:split} every $\cR^t$ is a union of at most $C(n)$ sparse families. So the right side of \eqref{eq:moved} is at most $C(n)\,N_p(\mu,\nu)\|f\|_{L^p(\mu)}\|g\|_{L^{p'}(\nu)}$, and \eqref{eq:sparse} gives \eqref{eq:B} for $B_\kappa$. This proves Theorem~\ref{thm:transfer}.\qed
+ 
+ \begin{remark}\label{rem:pq}
+-The proof does not use that the two exponents are equal. If $1<p,q<\infty$ and $N_{p,q}(\mu,\nu)$ is defined like $N_p(\mu,\nu)$, but with $\|g\|_{L^{q'}(\nu)}\le1$, then $\sup_{\delta>0}\|T_{\mu,\delta}\|_{L^p(\mu)\to L^q(\nu)}\le C(n,\chi)\,C_T\,N_{p,q}(\mu,\nu)$. So the theorems of Rahm \cite[Theorems~1.2 and~1.3]{Ra} for $p<q$, in the case of the usual sparse operators, carry over to $T_\mu$ and arbitrary measures.
++The proof does not use that the two exponents are equal. If $1<p,q<\infty$ and $N_{p,q}(\mu,\nu)$ is defined like $N_p(\mu,\nu)$, but with $\|g\|_{L^{q'}(\nu)}\le1$, then $\sup_{\delta>0}\|T_{\mu,\delta}\|_{L^p(\mu)\to L^q(\nu)}\le C(n,\chi)\,C_T\,N_{p,q}(\mu,\nu)$. So the theorems of Rahm \cite[Theorems~1.2 and~1.3]{Ra} for $p<q$, in the case of the usual sparse operators, carry over to $T_\mu$ and arbitrary measures. (Theorem~1.2 there is about entropy bumps, which are infinite for measures with a singular part, see Section~\ref{ss:known}.)
+ \end{remark}
+ 
+ \section{Bumping the averages: proof of Theorem \ref{thm:onelog}(a)}\label{s:onelog}
 @@ -538,7 +538,7 @@
  \end{example}
  

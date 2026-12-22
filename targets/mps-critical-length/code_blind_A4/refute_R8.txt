@@ -6,3 +6,4 @@ integers 1..96: 0.4720
 integers 1..160: 0.4556
 one exception n+1+0.02 between two runs of length L: L=6: 0.6085 L=12: 0.5577 L=24: 0.5174 L=48: 0.4851 L=80: 0.4661
 one exception n+1+0.25 between two runs of length L: L=6: 0.6041 L=12: 0.5528 L=24: 0.5130 L=48: 0.4822 L=80: 0.4640
+one exception n+1+0.50 between two runs of length L: L=6: 0.5917 L=12: 0.5400 L=24: 0.5016 L=48: 0.4728 L=80: 0.4561

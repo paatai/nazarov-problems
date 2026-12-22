@@ -33,6 +33,7 @@ Start 00:20 PT; this version: see the end of the file.
 | Theorem 1 (a), (b), (c) | [proved] |
 | Corollaries 2, 3 | [proved] |
 | Corollary 4 | [proved]; its last sentence uses Theorem B(i) of the sheet (proved in `targets/cantor-sums-pisot`) |
+| Remark (general homogeneous self-similar sets), Section 4 | [proved] |
 | Section 5.1: for 1/a = 1+√2, 1/b = 5 no recurrent family with margin ≥ 10^{−5} in a rational model | [numerical] |
 | Section 5.2: certificate search for three Pisot pairs with thickness products 0.994–0.998 | [numerical] |
 | Refined H-set criterion for ((3+√13)/2, 3) and for (1+√2, q), q = 5, 6, 7 | [failed] (numerically no gap; see SKETCH.md, K2, K3) |
@@ -88,13 +89,15 @@ For multiplicatively independent integers p, q ≥ 3 one of them is ≥ 4, so (p
 
 **Remark (what the corollaries are good for).** (1) The proof of the certificate theorem in `targets/cantor-sums-2` covers a range of s with ratio larger than max(1/a, 1/b), so that every λ can be moved into it. By Corollary 2 this is not needed: one row of cells of a recurrent set is enough. (2) By Corollary 2, positivity for λ in an arbitrarily short interval already gives Leb(C_a+C_b) > 0, that is, a positive answer to N190(a) for the pair. (3) Theorem 4.1 of the source gives a dense G_δ of λ with singular ν^λ for Pisot pairs; Theorem 1(c) shows that for this conclusion a single λ is enough.
 
+**Remark (more general sets).** Let A, B ⊂ ℝ be compact sets with A = ⋃_{i} (aA + u_i), B = ⋃_{j} (bB + v_j) (finite unions), 0 < a, b < 1, log b/log a ∉ ℚ. Then {λ > 0 : Leb(A+λB) = 0} is either empty or a dense G_δ in (0,∞), and the same holds in (−∞,0) and for "contains no interval" instead of "Leb = 0". *Proof.* A+λB = ⋃_j (A+bλB + λv_j) = ⋃_i (a(A+(λ/a)B) + u_i), so both sets are invariant under multiplication by a^{±1}, b^{±1} (finite unions of translates and dilates, as in Section 2), and the proof of Section 3 uses only that A and B are compact. Only the symmetry λ ↦ −λ is lost, so the two half-lines are treated separately. ∎ This covers the sets with integer digits in the recent preprints on zero-length projections; for them one null direction in a half-line gives a dense G_δ of null directions there.
+
 ---
 
 ## 5. Computations for the open Pisot pairs (floating point; nothing in this section is proved)
 
 **5.1. The pair 1/a = 1+√2, 1/b = 5** (the test case named on the sheet; thickness product 0.805).
  * Intervals for every λ look plausible: outer approximations of D(λ) at level (15,8) for 65 logarithmically spaced λ ∈ [1,5] have a component of length ≥ 0.146 (`code_A/survey.py`); for λ = 3.42885 this component is unchanged from level (25,14) to level (35,19), i.e. down to pieces of length about 10^{−13} (`code_A/deep_outer.py`). For q = 6, 7 the longest components are 0.0097 and 0.0035, and the sets fragment into tens of thousands of components.
- * But a recurrent-set proof is out of reach for q = 5: in the rational model b̃ = a^{42/23} (|b̃/0.2 − 1| < 3·10^{−5}), where the scales form finite cycles and the recurrence can be iterated with exact intervals, the largest family in which every point has a single move landing at distance ≥ ε inside the family is empty for ε = 10^{−5} (in each of the 4 scale classes tested) and for ε = 10^{−6} (one class); with words of length ≤ 24 and margin 10^{−3} it dies or keeps eroding (`code_A/robust_1d.py`, `code_A/robust_words_1d.py`; for Pourbarat's pair (1.0321^{−40}, 1.0321^{−31}) the word version finds a recurrent family at once). So a certificate for q = 5 would need a very fine resolution, if one exists at all.
+ * But a recurrent-set proof is out of reach for q = 5: in the rational model b̃ = a^{42/23} (|b̃/0.2 − 1| < 3·10^{−5}), where all scales s of an orbit lie in one discrete set s_0·(1/a)^{ℤ/23} and the recurrence can be iterated with exact intervals in the other coordinate, the largest family in which every point has a single move landing at distance ≥ ε inside the family is empty for ε = 10^{−5} (in each of the 4 scale classes tested) and for ε = 10^{−6} (one class); with words of length ≤ 24 and margin 10^{−3} it dies or keeps eroding (`code_A/robust_1d.py`, `code_A/robust_words_1d.py`; for Pourbarat's pair (1.0321^{−40}, 1.0321^{−31}) the word version finds a recurrent family at once). So a certificate for q = 5 would need a very fine resolution, if one exists at all.
 
 **5.2. Pisot pairs close to the thickness line.** [RESULTS TABLE]
 

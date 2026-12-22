@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # N093 (a) in the whole plane: circuits from a four-arm bound, and what is missing for the random plane wave
 
+*Changes after the version of 03:28 PT:* new are Corollary 7.4, Section 9 (Theorem G) and the numerical illustration in Section 11; the old Sections 9–13 are now 10–14; the proof of Lemma 3.1 has one clearer sentence. Theorems A–E and Proposition F and their proofs are otherwise unchanged.
+
 Problem: N093 (Nazarov–Sodin 2016, Section 1.1.3), part (a), $m=2$. Target `nodal-whole-plane`. Constructor A. Started 02:25 PT, 22 December 2026.
 
 **Status: CONDITIONAL for the random plane wave (part (a) itself stays OPEN); all theorems below are proved.**
@@ -10,6 +12,8 @@ Part (a) asks whether almost surely all nodal domains are bounded.
 1. *Criterion by four arms (Theorem B).* For every planar stationary Gaussian field there is a lower bound, at each scale $R$, for the probability of a circuit of $\{F>0\}$ around a disc of radius $R$ in terms of the four-arm probability at the same scale. So (a) holds if for one $K$ and infinitely many scales $R$ the probability that four nodal arcs cross $\{R\le|x|\le KR\}$ is below $c/K$. The conjectural value (critical percolation) is $K^{-5/4+o(1)}$. No positive association, no decay of correlations and no symmetry of the plane is used.
 2. *Criterion by weak association (Theorem C).* For fields with the symmetries of the square, a qualitative positive association of connection events in rectangles implies (a). Neither mixing nor uniqueness of unbounded domains is needed.
 3. *Unconditional, random plane wave (Theorem E).* A version of the slit-plane theorem that is uniform in the scale: either the probability that a nodal domain crosses $\{t\le|x|\le Kt\}$ inside the complement of a fixed sector tends to $0$ as $K\to\infty$ uniformly in $t\ge1$, or there are annuli of arbitrarily large ratio that are crossed by arbitrarily many nodal arcs with probability arbitrarily close to $1$.
+
+4. *What independence would give (Theorem G).* For colourings of the triangular lattice with finite range of dependence, bounded conditional probabilities, the symmetries of the lattice and exchangeable colours the box-crossing property holds without positive association. So for the random plane wave the missing ingredient is not positive association as such, but independence of unexplored regions.
 
 **Not claimed:** (a) for the random plane wave; the hypotheses of Theorems B and C for the random plane wave.
 
@@ -46,6 +50,8 @@ Here a *connection event at scale $s$* is an event $\{$a component of $\{F>0\}\c
 
 > **Proposition F (spherical harmonics).** Let $f_n$ be the random spherical harmonic of degree $n$ on $\mathbb S^2$. (i) Almost surely, for even $n$ exactly one component $\Omega_n$ of $\{f_n\ne0\}$ satisfies $-\Omega_n=\Omega_n$; it contains a simple closed curve $\gamma=-\gamma$, and $\gamma$ separates $p$ from $-p$ for every $p\notin\gamma$. For odd $n$ exactly one component of $\{f_n=0\}$ is invariant under $x\mapsto-x$. (ii) For the random plane wave, (a) holds if and only if $\lim_{R\to\infty}\limsup_{n\to\infty}\mathbb E\operatorname{area}\{x:\operatorname{diam}N_n(x)\ge R/n\}=0$, where $N_n(x)$ is the component of $\{f_n\ne0\}$ that contains $x$. So (a) implies that $\operatorname{area}(\Omega_n)\to0$ in probability.
 
+> **Theorem G (finite range, no positive association).** Let $\sigma$ be a random colouring of the triangular lattice $\mathbb T$ with two colours that is invariant under the isometries of $\mathbb T$ and under the exchange of the colours, $k$-dependent, and such that each vertex has each colour with conditional probability $\ge\delta>0$ given all other vertices. Then the box-crossing property holds, the cluster of $0$ has diameter $\ge R$ with probability $\le CR^{-c}$, and all clusters are finite almost surely. (Precise statement in Section 9.)
+
 ## 2. Claim ledger
 
 | Claim | Status |
@@ -56,7 +62,8 @@ Here a *connection event at scale $s$* is an event $\{$a component of $\{F>0\}\c
 | Proposition F | [proved], Section 8 |
 | four-arm bound of Theorem B, or (WA), for the random plane wave | [open] |
 | (a) for the random plane wave | [open] |
-| statements on the test model in Section 9 | [known], quoted from the literature |
+| Theorem G | [proved], Section 9; self-contained |
+| statements on the test model in Section 10 | [known], quoted from the literature |
 
 ## 3. Preliminaries
 
@@ -107,7 +114,7 @@ which is the inequality. If $a_4(2R_j,(K-1)R_j)\le\frac{1-\delta}m$ for a sequen
 **5.3 Proof of Theorem D.** By Theorem A $\sup_{n>R}p(R,n)\to0$ as $R\to\infty$. So (3.1) gives the first statement, and Theorem B gives $1-m\,a_4(2R,(K-1)R)\le(1+m)\,p(R,(2K+1)R)\to0$. The numbers of unbounded components of $\{F>0\}$ and of $\{F<0\}$ are translation-invariant and have the same law; so almost surely both are at least $1$. If there are unbounded components of both signs, two of different signs are separated by a component of $Z$ (Lemma 3.1 of `nodal-slit-plane`), which is not a loop. So
 almost surely there are unbounded nodal lines. The area of the unbounded components of $\{\pm F>0\}$ in a unit square and the length of the unbounded nodal lines in a unit square have positive means, which are finite, and the ergodic theorem gives the densities. $\square$
 
-*Remarks.* 1. *Why the exponent $1$.* $m\asymp2\pi K$ discs are needed to surround $\mathcal B(0,R)$ at distance $\asymp KR$ by discs of radius $R$. In the case of failure of (a) every such chain contains a disc with four arms. 2. *Critical percolation* has four-arm exponent $\frac54$ (Smirnov–Werner 2001), so the hypothesis of Theorem B is what one expects for the random plane wave. For the uniform spanning tree the exponent is $\frac34$, and (a) fails (Section 9). 3. The proof applies to every
+*Remarks.* 1. *Why the exponent $1$.* $m\asymp2\pi K$ discs are needed to surround $\mathcal B(0,R)$ at distance $\asymp KR$ by discs of radius $R$. In the case of failure of (a) every such chain contains a disc with four arms. 2. *Critical percolation* has four-arm exponent $\frac54$ (Smirnov–Werner 2001), so the hypothesis of Theorem B is what one expects for the random plane wave. For the uniform spanning tree the exponent is $\frac34$, and (a) fails (Section 10). 3. The proof applies to every
 ergodic random colouring of the plane with locally finite regular interfaces whose law is invariant under translations and under the exchange of colours.
 
 ## 6. Proof of Theorem C
@@ -212,9 +219,51 @@ disc $D_j$; its preimage consists of two components, exchanged by $x\mapsto-x$. 
 $$\{\operatorname{diam}N_n(p)\ge4R/n\}\subset\mathcal D_R(g_n)\subset\{\operatorname{diam}N_n(p)\ge R/2n\}.$$
 $\mathbb P(\mathcal D_R(F))$ decreases to $\mathbb P\{G_0\text{ is unbounded}\}$ as $R\to\infty$. So the iterated limit is $4\pi\,\mathbb P\{G_0\text{ is unbounded}\}$, and it vanishes if and only if (a) holds. If (a) holds and $n$ is even, then $\Omega_n\subset\{x:\operatorname{diam}N_n(x)\ge R/n\}$ for every $R$ and large $n$, because $\Omega_n$ contains two antipodal points. So $\mathbb E\operatorname{area}(\Omega_n)\to0$. $\square$
 
-*Remark.* So for even $n$ each of $\{f_n>0\}$ and $\{f_n<0\}$ has with probability exactly $\frac12$ a closed curve that separates $p$ from $-p$. This is a box-crossing statement at the largest scale only: nothing prevents $\Omega_n$ from coming close to every point. See Section 9.
+*Remark.* So for even $n$ exactly one of the sets $\{f_n>0\}$, $\{f_n<0\}$, each with probability $\frac12$, contains a simple closed curve $\gamma=-\gamma$. This is a box-crossing statement at the largest scale only: nothing prevents $\Omega_n$ from coming close to every point. See Section 10.
 
-## 9. The test model: what cannot suffice
+## 9. Finite range: box crossing without positive association
+
+This section shows what replaces positive association if distant regions are independent. It does not apply to the random plane wave. $\mathbb T$ is the triangular lattice with vertices $m+ne^{i\pi/3}$, $m,n\in\mathbb Z$, and $\operatorname{dist}$ its graph distance. Let $\sigma=(\sigma_v)_{v\in\mathbb T}$ be a random colouring with values in $\{+,-\}$ and:
+(T1) the law of $\sigma$ is invariant under all isometries of the plane that preserve $\mathbb T$; (T2) $-\sigma\sim\sigma$; (T3) $\sigma|_A$ and $\sigma|_B$ are independent if $\operatorname{dist}(A,B)>k$; (T4) almost surely $\mathbb P(\sigma_v=\pm\mid\sigma_u,u\ne v)\ge\delta$, with a constant $\delta>0$.
+Rows are the sets $\{\operatorname{Im}v=\frac{\sqrt3}2r\}$, $r\in\mathbb Z$. For $a\in\frac12\mathbb N$, $a\ge1$, $b\in\mathbb N$ let $Q(a,b)$ be the set of vertices with $0\le\operatorname{Re}v\le a$ in the rows $0,\dots,b$; its left and right sides are the vertices with $\operatorname{Re}v\le\frac12$ and $\operatorname{Re}v\ge a-\frac12$. $h(a,b)$ is the probability that a $+$ path in $Q(a,b)$ joins the left to the right side.
+
+> **Theorem G.** Assume (T1)–(T4). Then $\inf_{b\ge2}h(\varrho b,b)>0$ for every $\varrho$, and $\mathbb P\{\text{the cluster of }0\text{ has diameter}\ge R\}\le CR^{-c}$ with $C,c>0$; the constants depend only on $k,\delta$ (and $\varrho$). In particular all clusters of both colours are finite almost surely.
+
+*Example.* Let $F$ be an isotropic Gaussian field whose covariance is continuous with compact support, $\epsilon>0$, and $\eta_v$ independent signs with $\mathbb P(\eta_v=-1)=\delta\in(0,\frac12]$, independent of $F$. Then $\sigma_v=\eta_v\operatorname{sgn}F(\epsilon v)$ satisfies (T1)–(T4). The covariance of $F$ may be a finite-range approximation of $J_0(|x|)$; its sign is irrelevant.
+
+**9.1 Tools.** *Duality:* let the boundary of a finite simply connected set $D\subset\mathbb T$ be covered by four consecutive arcs $a_1,a_2,a_3,a_4$ (neighbouring arcs may share end vertices). Then $D$ contains a $+$ path from $a_1$ to $a_3$ or a $-$ path from $a_2$ to $a_4$.
+*Exploration:* let $V$ be a random finite set such that $\{V=v\}$ is determined by $\sigma|_v$, and $\sigma'$ a copy of $\sigma$ that is independent of $(V,\sigma|_V)$. By (T3) we may assume, after a change of the probability space that does not affect the law of $\sigma$, $V$ and $\sigma|_V$, that $\sigma=\sigma'$ at all vertices at distance $>k$ from $V$, and that given these colours and $\sigma|_V$ the rest of $\sigma$ is conditionally independent of $\sigma'$.
+*Joining:* by (T4), if a set $\eta$ of at most $l$ vertices at distances $1,\dots,k$ from $V$ is a function of $V,\sigma|_V,\sigma'$, then the conditional probability that $\sigma=+$ on $\eta$ is at least $\delta^{l}$.
+We also use that two vertices of $Q(a,b)$ are joined by a shortest path of $\mathbb T$ that stays in $Q(a,b)$.
+
+**Lemma 9.1.** $h(\frac b2,b)\ge\frac12$ for $b\ge2$.
+*Proof.* Let $\mathcal R=\{i+je^{i\pi/3}:0\le i,j\le b\}$. By duality there is a $+$ path in $\mathcal R$ from $\{i=0\}$ to $\{i=b\}$ or a $-$ path from $\{j=0\}$ to $\{j=b\}$. The reflection $i\leftrightarrow j$ and the exchange of colours show that both have the same probability, so it is $\ge\frac12$. On $\{i=0\}$ $\operatorname{Re}v\le\frac b2$, on $\{i=b\}$ $\operatorname{Re}v\ge b$. So the first path contains a crossing of $\{\frac b2\le\operatorname{Re}v\le b\}$ in the rows $0,\dots,b$. $\square$
+
+**Lemma 9.2.** $h(2a+2k+2,b)\ge\frac1{16}\delta^{3k}h(a,b)^2$.
+*Proof.* Let $Q=Q(a,b)$, $a'=a+k+1$, $\tilde Q=Q(2a',b)$, $s$ the reflection in $\{\operatorname{Re}v=a'\}$, which preserves $\mathbb T$.
+
+*Step 1: a path from the left side to the right side or to the right half of the top.* Suppose that $Q$ is crossed from left to right by $+$. Let $\gamma$ be the lowest crossing, $e$ its end on the right side of $Q$, and $V$ the set of vertices of $Q$ on or below $\gamma$. $\{V=v\}$ is determined by $\sigma|_v$. Let $\gamma^+$ be the union of $\gamma$ and of the horizontal segment from $e$ to the axis of $s$, and $D$ the set of vertices of $\tilde Q$ on or above $\gamma^+\cup s\gamma^+$. $D$ is simply connected and $sD=D$. Its boundary is covered by $a_1=\gamma^+$, $a_2=s\gamma^+$,
+$a_3=$ the part of the right side of $\tilde Q$ above $s\gamma^+$ and of the top row with $\operatorname{Re}v\ge a'$, and $a_4=s\,a_3$. Given $V$, by duality for $\sigma'$, the symmetry $s$ and (T2), with probability $\ge\frac12$ there is a $\sigma'$-$+$ path $\pi$ in $D$ from $a_1$ to $a_3$. If some vertex of $\pi$ has distance $\le k$ from $V$, let $z$ be the last one; let $\eta$ be a shortest path from $z$ to $V$ in $\tilde Q$, without its last vertex. After $z$ the path $\pi$ is at distance $>k$ from $V$, so $\sigma=\sigma'=+$ there.
+The first vertex of $V$ met from $z$ can be taken on $\gamma$: for $\operatorname{Re}z\le a$ the shortest path may be chosen in $Q$, and in $Q$ all neighbours of a vertex below $\gamma$ belong to $V$; for $a<\operatorname{Re}z<a'$, $z$ lies on or above the row of $e$, and $e$ is at least as close to $z$ as the lower vertices of the right side of $Q$; $\operatorname{Re}z\ge a'$ is impossible because then $\operatorname{dist}(z,V)>k$. If no vertex of $\pi$ has distance $\le k$ from $V$, then $\pi$ starts at the end of $\gamma^+$ on the axis, and $\eta$ is the
+rest of the segment from $e$. In both cases $\eta$ has at most $k$ vertices. If $\sigma=+$ on $\eta$, then $\gamma$ is joined to $a_3$. So the event $H$ that a $+$ path in $\tilde Q$ joins the left side of $\tilde Q$ to its right side or to the top row at $\operatorname{Re}v\ge a'$ satisfies $\mathbb P(H)\ge\frac12\delta^kh(a,b)$.
+
+*Step 2.* Let $H_1$ be the event that $\tilde Q$ is crossed from left to right by $+$, and $H_2$ the event that a $+$ path in $\tilde Q$ joins the left side to the top row at $\operatorname{Re}v\ge a'$. If $\mathbb P(H_1)\ge\frac12\mathbb P(H)$, we are done. Otherwise $\mathbb P(H_2)\ge\frac12\mathbb P(H)$. On $H_2$ let $\theta$ be the path of this kind that is closest to the upper left corner, and $V_2$ the set of the vertices of $\theta$ and of those between $\theta$ and this corner; $\{V_2=v\}$ is determined by $\sigma|_v$. Let $\sigma'$ be independent of $(V_2,\sigma|_{V_2})$. With probability $\mathbb P(H_2)$ there is, by the
+symmetry $s$, a $\sigma'$-$+$ path $\pi$ in $\tilde Q$ from a vertex $t$ of the top row with $\operatorname{Re}t\le a'$ to the right side. $t\in V_2$. Let $z$ be the last vertex of $\pi$ with $\operatorname{dist}(z,V_2)\le k$. After $z$ we have $\sigma=\sigma'=+$ on $\pi$. A shortest path from $z$ to $V_2$ in $\tilde Q$ meets $V_2$ first on $\theta$, because all neighbours in $\tilde Q$ of vertices of $V_2\setminus\theta$ belong to $V_2$. So, joining $z$ to $\theta$ by at most $k$ vertices, $\mathbb P(H_1)\ge\delta^k\mathbb P(H_2)^2\ge\delta^k\bigl(\frac14\delta^kh(a,b)\bigr)^2$. $\square$
+
+**9.2 Proof of Theorem G.** $h(a,b)$ is non-increasing in $a$. By Lemma 9.1 and repeated use of Lemma 9.2, $h(2^jb/2,b)\ge c_j>0$ for all $b\ge2$, where $c_0=\frac12$, $c_{j+1}=\frac1{16}\delta^{3k}c_j^2$. This is the first statement.
+
+*Circuits.* Let $\Delta$ be an equilateral triangle with side $10b$, sides parallel to directions of $\mathbb T$, and $R_1,R_2,R_3$ translated and rotated copies of $Q(20b,b)$ whose long axes contain the sides of $\Delta$ up to $O(1)$ and whose centres are the midpoints of the sides. $R_i$ and $R_j$ cross near a corner $C_{ij}$ of $\Delta$, and each strip continues by more than $3b$ beyond the corners. Let $c_*=\inf_bh(20b,b)$, and let $b$ be large (depending on $k$).
+(1) Let $\theta_1$ be the $+$ crossing of $R_1$ in the long direction that is farthest from the centre of $\Delta$, and $V$ the set of vertices of $R_1$ on $\theta_1$ or beyond it. With probability $\ge c_*$ the copy $\sigma'$ has a $+$ path $\pi$ in $R_2$ from its short side near $C_{12}$ to its other short side. $\pi$ crosses $R_1$ from the outer to the inner side, so it meets $V$. After its last vertex $z$ with $\operatorname{dist}(z,V)\le k$ it does not cross $R_1$ again, so $z$ is on the inner side of $\theta_1$, and it can be joined to
+$\theta_1$ by at most $k$ vertices. So with probability $\ge\delta^kc_*^2$ there is a $+$ path in $R_1\cup R_2$ from the short side $e_1$ of $R_1$ near $C_{13}$ to the short side $e_2$ of $R_2$ near $C_{23}$.
+(2) Let $\Lambda$ be the outermost $+$ path in $R_1\cup R_2$ from $e_1$ to $e_2$ (the closest one to the outer of the two boundary arcs between $e_1$ and $e_2$), $V$ the set of vertices on $\Lambda$ or beyond it. With probability $\ge c_*$ the copy $\sigma'$ has a $+$ crossing $\pi$ of $R_3$ in the long direction. It meets $V$ near $C_{13}$ and near $C_{23}$. So it contains a sub-path from a vertex $z_1$ near $C_{13}$ to a vertex $z_2$ near $C_{23}$ such that $\operatorname{dist}(z_i,V)\le k$ and all its other vertices have distance $>k$ from $V$. As before
+$z_1,z_2$ are on the inner side of $\Lambda$, and both can be joined to $\Lambda$ by at most $k$ vertices. The result is a $+$ circuit in the $k$-neighbourhood of $R_1\cup R_2\cup R_3$ around the centre of $\Delta$. Its probability is at least $\delta^{3k}c_*^3$.
+
+So there are $c_3>0$, $C_3$ and $b_0$ such that for $b\ge b_0$, with probability $\ge c_3$, a $+$ circuit surrounds $\{|x|\le b\}$ inside $\{|x|\le C_3b\}$; the same holds for $-$. The events for the scales $b_j=(2C_3)^jb_0$ are independent for $j\geq j_0$ by (T3), if the circuits are taken in $\{b_j\le|x|\le C_3b_j\}$. So the cluster of $0$ reaches distance $R$ with probability at most $2(1-c_3)^{c\log R-C}$. $\square$
+
+*Remarks.* 1. Positive association is used in the classical proofs only to glue crossing paths. Here the first path is explored from one side, the second path is taken from an independent copy, and only its last part, which lies in the unexplored region, is used. 2. Klausen and Kravitz (2026) ask whether $k$-dependence and finite energy exclude the coexistence of infinite primal and dual clusters on $\mathbb Z^2$. Theorem G answers the analogous question on $\mathbb T$ if the law is also self-dual and invariant under the symmetries of
+$\mathbb T$. 3. For smooth Gaussian fields with a covariance of compact support the same scheme applies; what is missing is a joining step with a constant that does not depend on the scale, because the conditional probabilities in (T4) are not bounded below. [open here] 4. For the random plane wave the exploration step fails: the field in any open set determines the field everywhere.
+
+## 10. The test model: what cannot suffice
 
 All facts in this section are quoted from the literature (from memory: Pemantle, Ann. Probab. 19 (1991); Benjamini, Lyons, Peres, Schramm, Ann. Probab. 29 (2001); Kenyon, Acta Math. 185 (2000)). Let $T$ be the uniform spanning tree of $\mathbb Z^2$, $T^*$ the dual tree. Thicken $T$ (colour $+$) and $T^*$ (colour $-$) so that they are separated by one smooth curve, and apply a uniform random translation. This colouring of $\mathbb R^2$ is stationary, mixing, invariant under the symmetries of the square and under the exchange of
 colours; its interface is smooth and locally finite. Both colours have exactly one unbounded component. So (a) fails.
@@ -223,7 +272,7 @@ colours; its interface is smooth and locally finite. Both colours have exactly o
 bi-infinite curve. If one puts $2j$ parallel strips of alternating colours along it, one gets $j+1$ unbounded components of each colour. So uniqueness cannot follow from the soft properties either. 4. *Projective plane.* A spanning tree $T$ of a graph that is embedded in $\mathbb{RP}^2$ with disc faces, and its dual complement $T^*$, satisfy the alternative of Proposition F: by Euler's formula $T^*$ is connected with exactly one cycle, and this cycle is one-sided. So the exact alternative for $f_n$, $n$ even, gives a circuit at
 the largest scale, but no information on smaller scales.
 
-## 10. Bearing on the question, and what stays open
+## 11. Bearing on the question, and what stays open
 
 *Random plane wave.* (a) is reduced to one of the following statements.
 - [open] **Four arms.** For some $K>3$: $\liminf_{R\to\infty}a_4(2R,(K-1)R)<1/\lceil2\pi(K+1)\rceil$.
@@ -231,12 +280,14 @@ the largest scale, but no information on smaller scales.
 
 By Theorem D the first statement is false if (a) fails; so what is missing is a proof that the four-arm probability at ratio $K$ is at most $c/K$ at infinitely many scales. We do not know any upper bound for $a_4(R,KR)$ for the random plane wave that is uniform in $R$, not even $\limsup_Ra_4(R,KR)<1$. By Theorem E the latter would give the slit-plane theorem at all scales.
 
+*Numerical illustration (no part of a proof;* `code_A/four_arms.py`*, 669 samples).* For the random plane wave $a_4(4,R)\approx0.357,\ 0.208,\ 0.151$ for $R=32,48,64$ (two standard errors $0.012$–$0.016$), so $a_4(4,R)(R/4)^{5/4}\approx4.8,\ 4.6,\ 4.8$; and $\{F>0\}$ crosses $A(0;4,R)$ with probability $0.944,\ 0.906,\ 0.879$, close to $(R/4)^{-5/48}$. Both agree with critical percolation. So the hypothesis of Theorem B is plausible, but only for very large $K$.
+
 *Ideas of the task.* (1) Compactness and winding: Theorem E is the result of this idea; it does not give circuits. (2) Box crossing with gluing by topology: Theorem B; the gluing step uses uniqueness of the crossing component instead of positive association, and its price is the four-arm bound. (3) Finiteness and uniqueness: no proof; the test model shows that soft arguments are not enough. (4) Projective plane: Proposition F; nothing is transported to smaller scales. The equation $\Delta F=-F$ has been used only through the
 band limitation in Theorem E.
 
 *A special feature of the plane wave.* For fields with spectral mass near $0$ one can raise the level by $\eta/R$ on a disc of radius $R$ at bounded cost. For the plane wave there is no monotone perturbation at all in the Cameron–Martin space, because no $h\ge0$, $h\ne0$, on $\mathbb R^2$ satisfies $\Delta h=-h$.
 
-## 11. Literature and verdict
+## 12. Literature and verdict
 
 Read: S. Muirhead, A. Rivera, H. Vanneuville (with an appendix by L. Köhler-Schindler), *The phase transition for planar Gaussian percolation models without FKG*, Ann. Probab. 51 (2023), no. 5, 1785–1829, arXiv:2010.11770 (introduction, Sections 1.5, 4.2): at levels $\ne0$ they replace positive association by sprinkling and the union bound; at level $0$ they state (a) as a conjecture and say that there is no finite-size criterion. Theorem B is such a criterion at each scale, in terms of four arms, but not at one single scale. V. Tassion,
 Ann. Probab. 44 (2016), 3385–3398 (Sections 1–3). F. R. Klausen, N. Kravitz, arXiv:2602.12261 (2026); Á. Timár, arXiv:2603.13642 (2026): half-planes. V. Beffara, D. Gayet, *Percolation without FKG*, arXiv:1710.10644, version 3 (2026) (introduction). From memory: S. Smirnov, W. Werner, *Critical exponents for two-dimensional percolation*, Math. Res. Lett. 8 (2001), 729–744 (four-arm exponent $\frac54$).
@@ -246,9 +297,10 @@ Searched on arXiv (22 December 2026): "four-arm" with "Russo-Seymour-Welsh" (0),
 - Theorem B: **NEW AS FAR AS WE CAN TELL.** The proof is short; gluing of arms by uniqueness is a standard device where positive association is available, the point here is that it replaces it.
 - Theorem C: the geometry is Tassion's; new is that a weak association of connection events is enough without mixing and without uniqueness.
 - Theorem E: **NEW AS FAR AS WE CAN TELL.**
+- Theorem G: **NEW AS FAR AS WE CAN TELL**; the symmetric-domain argument and the exploration of extremal crossings are classical for independent percolation. Searches: "k-dependent" with percolation and planar (0), "finite range" with "box-crossing" (0), "dependent percolation" with "self-dual" (0), "box-crossing property" with dependent (2, with positive association).
 - Theorem A, Proposition F: elementary; Theorem A is the observation made in the task.
 
-## 12. Steps an auditor should attack hardest
+## 13. Steps an auditor should attack hardest
 
 1. Lemma 5.1: the sub-paths of $\gamma_i$ and $\gamma_{i+1}$ in $A_i'$; the winding number, in particular that every piece $\Gamma_i$ stays in the disc $D_i$.
 2. (3.1): the probability that $\{F>0\}$ does not cross is $p(r,R)$; both signs.
@@ -257,8 +309,9 @@ Searched on arXiv (22 December 2026): "four-arm" with "Russo-Seymour-Welsh" (0),
 5. Lemma 7.1 (b): Lemma 4.2 of `nodal-large-components` is applied to an indicator, with constants independent of the scale $\ell$; the order of the choices $\delta$, $M$, $\psi$, $\kappa_1$, $N$, $t_0$.
 6. (7.1), (7.2): the order of the paths is preserved. (7.3): alternation in the rectangle.
 7. Lemma 6.3, Case 2: all events used are connection events at scale $s$ in the sense of (WA).
+8. Theorem G: the coupling with the independent copy $\sigma'$ (what is conditionally independent of what); Lemma 9.2, Step 1, the choice of $z$ and $\eta$ near the axis (this is why the axis is shifted by $k+1$); the inner and outer sides in the construction of the circuit.
 
-## 13. Proposed text for the sheet
+## 14. Proposed text for the sheet
 
 ```latex
 \begin{quote}

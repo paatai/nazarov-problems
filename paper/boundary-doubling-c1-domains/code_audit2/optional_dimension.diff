@@ -1,0 +1,164 @@
+--- a/main.tex	2026-12-22 11:55:51.283333332 +0000
++++ b/main.tex	2026-12-22 11:55:51.291333338 +0000
+@@ -130,7 +130,7 @@
+ Let $f\in C^1$. Every $p\in\partial\Omega\cap B_{1/4}$ with $\limsup_{r\to0}N_h(p,r)=\infty$ belongs to $\cZ(h)$. So the set of these points has upper Minkowski dimension at most $d-2$.
+ \end{corollary}
+ 
+-The function $h=y_1y_d$ in a half-space shows that the bound in Theorem~\ref{thm:dim}(a) is sharp. As far as we know, Theorems~\ref{thm:main}, \ref{thm:dich}, \ref{thm:bdd} and~\ref{thm:dim} are new.
++The function $h=y_1y_d$ in a half-space shows that the bound in Theorem~\ref{thm:dim}(a) is sharp. The bound in Corollary~\ref{cor:bad} is sharp as well (Proposition~\ref{prop:many}). As far as we know, Theorems~\ref{thm:main}, \ref{thm:dich}, \ref{thm:bdd} and~\ref{thm:dim} are new.
+ 
+ \subsection{What was known}
+ Bounded doubling at the boundary is known for $C^{1,\mathrm{Dini}}$ domains (Adolfsson and Escauriaza \cite{AE}, Kukavica and Nystr\"om \cite{KN}, Banerjee and Garofalo \cite{BG}) and for convex domains (Adolfsson, Escauriaza and Kenig \cite{AEK}). For quasiconvex Lipschitz domains, a class that contains all $C^1$ domains and all convex domains, Zhu and Zhuge \cite{ZZ} proved almost monotonicity of the doubling index, and they note that it is bounded if the modulus in their one-sided condition is of Dini type. Kriventsov and Li \cite[Theorem~1.3]{KL} proved that at a conical boundary point the doubling index, which they define by means over spheres, has a limit, which is either one of the values of homogeneous solutions in the tangent cone or $+\infty$, and they noted that their theorem does not exclude the second case. Theorem~\ref{thm:main} shows that it occurs, with a half-space as the tangent cone. In Step~1 of their proof they show, by compactness, that the index cannot pass a value which is not attained by homogeneous solutions, below a scale that depends on this value and on the domain. Lemma~\ref{l:nocross} below is a quantitative version for flat boundary points, uniform in the degree.
+@@ -153,7 +153,7 @@
+ For Theorem~\ref{thm:dim} consider a set $E$ of boundary points at which the doubling index has nearly the same large value $2n\log2$ on a long range of scales. After a normalization $|h(x)|\le|x-w|^ne^{o(n)}$ for all $w\in E$, and for $q\in E$ and every large $\rho$ there is a point $x_*$ with $|x_*-q|=\rho$ and $|h(x_*)|\ge\rho^ne^{-o(n)}$. So $q$ is almost the point of $E$ nearest to $x_*$. If the projection of $q$ to $\R^{d-1}$ lies well inside the convex hull of the projection of $E$, then $x_*$ must lie almost vertically above $q$, far from the boundary, and near $x_*$ the function $h$ is concentrated near the vertical axis in all horizontal directions. This is impossible for a harmonic function that grows like $|x-q|^n$ in the vertical direction, by a Carleman inequality. So $E$ lies near the boundary of a convex set in $\R^{d-1}$, a set of dimension $d-2$. As the doubling index is almost monotone, it is nearly constant on long ranges of scales at most scales, and a counting argument gives the theorem.
+ 
+ \subsection{Open questions}
+-What is the optimal condition on $\omega$ for $d\ge3$? By Corollary~\ref{cor:log} the modulus $c/\log(1/r)$ is safe if $c$ is small. The proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$, and we do not know any explicit modulus for which the doubling index can be unbounded, for instance $C/\log(1/r)$ with a large $C$; see also Remark~\ref{rem:W}. What is the largest possible dimension of the set of boundary points with unbounded doubling index in a $C^1$ domain? By Corollary~\ref{cor:bad} and Remark~\ref{rem:set} it lies between $d-3$ and $d-2$. Is the bound $d-2$ in Theorem~\ref{thm:dim} true for Lipschitz domains with a fixed small constant? Is the $(d-2)$-dimensional measure of $\cZ(h)$ finite for $C^1$ domains?
++What is the optimal condition on $\omega$ for $d\ge3$? By Corollary~\ref{cor:log} the modulus $c/\log(1/r)$ is safe if $c$ is small. The proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$, and we do not know any explicit modulus for which the doubling index can be unbounded, for instance $C/\log(1/r)$ with a large $C$; see also Remark~\ref{rem:W}. The set of boundary points with unbounded doubling index in a $C^1$ domain can have the upper Minkowski dimension $d-2$ (Proposition~\ref{prop:many}), but its Hausdorff dimension is $d-3$ in our examples. What is the largest possible Hausdorff dimension? It lies between $d-3$ and $d-2$. Is the bound $d-2$ in Theorem~\ref{thm:dim} true for Lipschitz domains with a fixed small constant? Is the $(d-2)$-dimensional measure of $\cZ(h)$ finite for $C^1$ domains?
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -809,6 +809,143 @@
+ Let $p\in(\partial\Omega\cap B_{1/4})\setminus\cZ(h)$. For small $r$ the set $\Omega\cap B(p,r)$ is contained in one component of $\Omega\cap B(p,2r)$. So $h$ has one sign in $\Omega\cap B(p,r)$ for some $r>0$, say $h>0$. By the Carleson estimate and Harnack's inequality for positive harmonic functions that vanish on the boundary of a Lipschitz domain, $\sup_{\Omega\cap B(p,2s)}h\le C\inf_{B(p+\frac s2e_d,c_Ls)}h$ for small $s$, where $c_L>0$ is so small that the last ball lies in $\Omega\cap B(p,s)$. So $N_h(p,s)\le C$ for small $s$.
+ \end{proof}
+ 
++\section{Many points with unbounded doubling index}\label{s:many}
++
++The bound in Corollary~\ref{cor:bad} cannot be improved.
++
++\begin{proposition}\label{prop:many}
++Let $d\ge3$ and $\eps>0$. There are a function $f\in C^1(\R^{d-1})$ with $f(0)=0$, $\nabla f(0)=0$ and $|\nabla f|\le\eps$, and a function $h\in C(\overline{\Omega_f})$, $h\not\equiv0$, harmonic in $\Omega_f$, with $h=0$ on $\overline{S_f}$, such that the set of all $p\in S_f\cap B_{1/4}$ with $\lim_{r\to0}N_h(p,r)=\infty$ has upper Minkowski dimension $d-2$.
++\end{proposition}
++
++For $d=3$ the set in our example is countable. We raise the degree at one boundary point at a time. The behaviour of $h$ at finitely many other points is preserved by an additional small change of the boundary in a fixed ring. New points are created in clusters near $0$, at scales where $h$ is very close to a function that vanishes to high order along a line.
++
++\subsection{Several vertices}
++Until the last paragraph of this section $d=3$. Let $U=\{\frac38<|y'|<\frac7{16}\}\subset\R^2$. Let $\cF_*$ be the set of Lipschitz functions $f:\R^2\to\R$ with $f=0$ for $|y'|\ge\frac12$ for which there is a finite set $Q_f\subset\{|y'|<\frac18\}$ of \emph{vertices} such that $f$ is smooth and $|\nabla f|<\frac12$ on $\R^2\setminus Q_f$ and such that for every $q\in Q_f$ there are $\gamma_q\in J_0$ and $\rho_q\in(0,\frac18)$ with
++\[
++f(y')=\cot\gamma_q\,|y'-q|\qquad\text{for }|y'-q|\le\rho_q .
++\]
++We write $q$ also for the point $(q,0)\in S_f$. The data are given by $G(y)=\xi(|y|)u_1(y)$ with a fixed harmonic polynomial $u_1\not\equiv0$ that is odd in $y_3$, and $h_f\in G+H_0^1(\Omega_f)$ is defined as in Section~\ref{s:step}. Lemma~\ref{l:exp}, applied to $h_f(q+\cdot)$ in $K_{\gamma_q}\cap B_{\rho_q}$, gives coefficients $c_Y^q(h_f)$. Let $\nu_q(f)$, the \emph{degree} of $h_f$ at $q$, be the smallest number $\nu_Y(\gamma_q)$ with $c_Y^q(h_f)\ne0$. We call $\sum c_Y^q(h_f)\,u_Y^{\gamma_q}$, where the sum is over all $Y$ with $\nu_Y(\gamma_q)=\nu_q(f)$, the \emph{leading part} of $h_f$ at $q$. By $C_f\ge1$ and $c_f>0$ we denote constants that depend on $f$ and on finitely many other data that are fixed before the scale $s$ (or $t$) and the parameters $\pi$, $P$ are chosen.
++
++\begin{lemma}\label{l:control}
++Let $f\in\cF_*$, let $\cL_q\subset\cM$, $q\in Q_f$, be finite and $m=\sum_q\#\cL_q$. There are $\zeta_1,\dots,\zeta_m\in C_c^\infty(U)$, $\pi_0>0$ and an invertible matrix $D$ such that for $|\pi|\le\pi_0$ the function $f_\pi=f+\sum_l\pi_l\zeta_l$ belongs to $\cF_*$ and
++\begin{gather*}
++\bigl|\bigl(c_Y^q(h_{f_\pi})-c_Y^q(h_f)\bigr)_{q\in Q_f,\,Y\in\cL_q}-D\pi\bigr|\le C_f|\pi|^2,\\
++\|h_{f_\pi}-h_f\|_{L^2(B_1)}+\|\nabla(h_{f_\pi}-h_f)\|_{L^2(B_{0.3})}\le C_f|\pi| .
++\end{gather*}
++\end{lemma}
++\begin{proof}
++Since $|f|\le\frac1{16}$ on $U$, the part of $S_f$ over $U$ lies in $\{\frac38<|y|<0.45\}$. Let $\eta\in C_c^\infty(\{0.3<|y|<0.55\})$ with $\eta=1$ for $\frac38\le|y|\le0.45$, and let $V_l(y)=\zeta_l(y')\eta(y)e_3$. We use the maps $T=\mathrm{id}+\sum_l\pi_lV_l$ as in Step~2 of the proof of Lemma~\ref{l:step}. They are the identity on the support of $G$ and in $B_{0.3}$. As there, $w_\pi=h_{f_\pi}\circ T-h_f\in H_0^1(\Omega_f)$ satisfies $\|\nabla w_\pi\|_{L^2}\le C_f|\pi|$ and $\|\nabla(w_\pi-w_\pi^\lin)\|_{L^2}\le C_f|\pi|^2$, where $w_\pi^\lin\in H_0^1(\Omega_f)$ depends linearly on $\pi$ and $\int\nabla w_\pi^\lin\cdot\nabla\phi=-\int\sB[\pi]\nabla h_f\cdot\nabla\phi$ for $\phi\in H_0^1(\Omega_f)$. This gives both estimates, with $D\pi=(c_Y^q(w_\pi^\lin))_{q,Y}$. For $q\in Q_f$ and $Y\in\cL_q$ let $W_Y^q$ be the function $W$ of Step~4 for the vertex $q$. It is harmonic in $\Omega_f$ and zero on $\partial\Omega_f\setminus\{q\}$, and near $q$ it differs from $u_Y^{\gamma_q,*}(\cdot-q)$ by a function in $H^1$. As in Step~4,
++\[
++(2\nu_Y(\gamma_q)+1)\,c_Y^q(w_\pi^\lin)=-\int_{\Omega_f}\sB[\pi]\nabla h_f\cdot\nabla W_Y^q=\sum_l\pi_l\int_{S_f}\zeta_l\,(e_3\cdot n)\,\partial_nh_f\,\partial_nW_Y^q\,dS .
++\]
++So we can choose the $\zeta_l$ with $D$ invertible if the $m$ linear forms $\zeta\mapsto\int_{S_f}\zeta(e_3\cdot n)\partial_nh_f\,\partial_nW_Y^q\,dS$ on $C_c^\infty(U)$ are linearly independent. Suppose that they are not. Then there is a nontrivial linear combination $W$ of the functions $W_Y^q$ with $\partial_nh_f\,\partial_nW=0$ on the part of $S_f$ over $U$. As $h_f=0$ on $S_f$ and $h_f\not\equiv0$, $\partial_nh_f$ does not vanish identically on any open part of $S_f$ over $U$, by uniqueness in the Cauchy problem. So $W=\partial_nW=0$ on an open part of $S_f$, and therefore $W\equiv0$. By the behaviour of $W$ near the vertices all coefficients are zero, a contradiction.
++\end{proof}
++
++\begin{lemma}\label{l:step2}
++Let $\Gamma\subset J_0$ be a compact interval, $\cL\subset\cM$ finite and $0<\eps\le\frac1{10}$. There is $\vartheta\in(0,\frac1{100})$, depending only on $\Gamma,\cL,\eps$, with the following property. Let $f\in\cF_*$, $h=h_f$, $p\in Q_f$, $\gamma=\gamma_p\in\Gamma$, $\gamma'\in\Gamma$ and $|\gamma-\gamma'|\le\vartheta$, let the leading part of $h$ at $p$ be a multiple of $v=\sum_{Y\in\cL}v_Yu_Y^\gamma$ with $\sum v_Y^2=1$, and let $|\tau_Y|\le\vartheta$ for $Y\in\cL$. Let $0<\rho\le\rho_p$ and $\eta>0$. If $s>0$ is small enough, depending on all these data, there are $\beta\ne0$ and $\hat f\in\cF_*$ with $Q_{\hat f}=Q_f$ such that, with $\hat h=h_{\hat f}$,
++\begin{enumerate}
++\item[(i)] $\hat f(y')=\cot\gamma'|y'-p|$ for $|y'-p|\le\frac s2$; $\hat f=f$ outside $U$ and $\{|y'-p|<2s\}$; $|\nabla(\hat f-f)|\le\eps$ for $0<|y'-p|<2s$; and $\|\hat f-f\|_{C^2(U)}\le\eta$;
++\item[(ii)] $c_Y^p(\hat h)=\beta s^{-\nu_Y(\gamma')}(v_Y+\tau_Y)$ for all $Y\in\cL$;
++\item[(iii)] $h$ and $\hat h$ have the same leading part at every $q\in Q_f\setminus\{p\}$;
++\item[(iv)] $\|\hat h-h\|_{L^2(B(q,r))}\le\eta\|h\|_{L^2(B(q,r))}$ for $q\in Q_f\setminus\{p\}$, $0<r\le\frac12$, and for $q=p$, $\frac\rho2\le r\le\frac12$; $\|\hat h-h\|_{L^2(B(p,r))}\le\eps\|h\|_{L^2(B(p,r))}$ for $\frac s4\le r\le\frac12$; $\|\hat h-h\|_{L^2(B_1)}\le\eta$.
++\end{enumerate}
++\end{lemma}
++\begin{proof}
++$C$ denotes constants that depend only on $\Gamma$ and $\cL$.
++
++\emph{The matrix.} Let $\sM_Y^{\gamma,v}[\psi]$ be the right side of \eqref{eq:M} with $\sum_{X\in\cL}v_X\,\partial_\theta P_X^\gamma(\gamma)\,r^{\nu_X(\gamma)}t_X(\varphi)$ in place of $\partial_\theta P_X^\gamma(\gamma)\,r^{\nu_X(\gamma)}t_X(\varphi)$. This sum is a real-analytic function of $(r,\varphi)$ and not identically zero, so it is different from zero almost everywhere. Hence the argument of Step~1 shows that the functionals $\sM_Y^{\gamma,v}$, $Y\in\cL$, are linearly independent. The set of all $(\gamma,v)$ is compact. So for every $(\gamma,v)$ we can fix $\psi_1,\dots,\psi_{\#\cL}\in C_c^\infty(\cA)$ with $\|\psi_i\|_{C^2}\le C$ such that the matrix $\sM=(\sM_Y^{\gamma,v}[\psi_i])_{Y,i}$ satisfies $\|\sM^{-1}\|\le C$.
++
++\emph{The equations.} Let $c_pv$ be the leading part of $h$ at $p$, $\nu=\nu_p(f)$, $\beta=c_ps^\nu$ and $b=|\beta|s^{1/2}$. As in Lemma~\ref{l:wait}, $\|\beta^{-1}h(p+s\,\cdot)-v\|_{L^2(K_\gamma\cap B_{16})}\to0$ as $s\to0$. Let $\cL_p=\emptyset$ and, for $q\in Q_f\setminus\{p\}$, let $\cL_q$ be the set of all $Y$ with $\nu_Y(\gamma_q)\le\nu_q(f)$. We use Lemma~\ref{l:control} and write $h_\pi=h_{f_\pi}$. Let $|\pi|\le K_fb$, where $K_f$ is chosen below. Let $a_0>0$ be the minimum of $\nu_Y(\gamma)$ over $Y\in\cM$ and $\gamma\in J_0$. The function $h_\pi-h$ is harmonic in $\Omega_f\cap B(p,\rho_p)$ with zero boundary values. So by \eqref{eq:pars}
++\begin{equation}\label{eq:hpi}
++\|h_\pi-h\|_{L^2(B(p,r))}\le C_fK_fb\,r^{a_0+3/2}\qquad(0<r\le\rho_p),
++\end{equation}
++and $\|\beta^{-1}h_\pi(p+s\,\cdot)-v\|_{L^2(K_\gamma\cap B_{16})}\to0$ as $s\to0$, uniformly in $\pi$. So for small $s$ we can use Steps~0 to~6 of the proof of Lemma~\ref{l:step} for the function $f_\pi$ and the vertex $p$, with $h_\pi$, $v$, $\cL$, $\rho_p$ in place of $h$, $u_X^\gamma$, $\cS$, $r_0$. For $P\in\R^{\#\cL}$, $|P|\le\frac{q_0}2$, let $f_{\pi,P}(y')=f_\pi(y')+s\,\zeta_{(\kappa,P)}((y'-p)/s)$ with $\kappa=\cot\gamma'-\cot\gamma$. Steps~2 to~4 give for $E(P,\pi)=(\beta^{-1}s^{\nu_Y(\gamma')}c_Y^p(h_{f_{\pi,P}}))_{Y\in\cL}$
++\[
++E(P,\pi)=v+\sM P+e(P,\pi),\qquad|e(P,\pi)|\le C\bigl(|P|^2+|P|\,\vartheta^{1/2}+\vartheta+\varpi(\vartheta)\bigr)
++\]
++if $s$ is small. Moreover, by \eqref{eq:wq2} the function $w=h_{f_{\pi,P}}\circ T-h_\pi$ satisfies $\|\nabla w\|_{L^2}\le Cb$. Since $T$ is the identity near the other vertices, $|c_Y^q(h_{f_{\pi,P}})-c_Y^q(h_\pi)|=|c_Y^q(w)|\le C_fb$ for $q\ne p$, $Y\in\cL_q$. So the vector $F(P,\pi)$ of the numbers $c_Y^q(h_{f_{\pi,P}})-c_Y^q(h)$, $q\ne p$, $Y\in\cL_q$, satisfies $|F(P,\pi)-D\pi|\le C_f(|\pi|^2+b)$.
++
++Choose $p_*$ and then $\vartheta$ as in Step~5, and let $K_f=1+2\|D^{-1}\|C_f$. For small $s$ the continuous map
++\[
++(P,\pi)\mapsto\bigl(\sM^{-1}(\tau-e(P,\pi)),\ \pi-D^{-1}F(P,\pi)\bigr)
++\]
++sends $\{|P|\le p_*\}\times\{|\pi|\le K_fb\}$ into itself. At a fixed point $E=v+\tau$ and $F=0$. Let $\hat f=f_{\pi,P}$. This gives (ii) and (iii), and (i) if $s$ is small.
++
++\emph{The change of $h$.} We have $\|\hat h-h\|_{L^2(B_1)}\le C_fK_fb\to0$ as $s\to0$. Let $q\ne p$. In $\Omega_f\cap B(q,\rho_q)$ the expansion of $\hat h-h$ contains only exponents larger than $\nu_q=\nu_q(f)$. So for $r\le\rho_q$ the norm of $\hat h-h$ in $L^2(B(q,r))$ is at most $(r/\rho_q)^{\nu_q+3/2}\|\hat h-h\|_{L^2(B_1)}$, and the norm of $h$ is at least $c_f(r/\rho_q)^{\nu_q+3/2}$, because of the leading part. For $r\ge\rho_q$ the norm of $h$ is at least $c_f$. This proves (iv) for $q\ne p$. At $p$, Step~6 gives $\|\hat h-h_\pi\|_{L^2(B(p,r))}\le\frac\eps2\|h_\pi\|_{L^2(B(p,r))}$ for $\frac s4\le r\le\frac12$, and for $r\ge\frac\rho2$ this holds with the factor $C_fs^{1/2}$ in place of $\frac\eps2$. It also gives $\|h\|_{L^2(B(p,r))}\ge c_f|\beta|r^{3/2}$ for $\frac s4\le r\le\rho_p$. By \eqref{eq:hpi} the quotient of the norms of $h_\pi-h$ and $h$ in $L^2(B(p,r))$ is at most $C_fK_fs^{1/2}$ for these $r$, and at most $C_fK_fb$ for $\rho_p\le r\le\frac12$. This proves (iv) for $q=p$.
++\end{proof}
++
++\subsection{Clusters}
++\begin{lemma}\label{l:cluster}
++Let $N\ge2$ and $A\ge N$ be integers, $N_*=N(1+6A)+A$ and $u(y)=\operatorname{Im}(y_1+iy_3)^N$. Let $f\in\cF_*$, $h=h_f$, $0\in Q_f$ and $\gamma_0=\frac\pi2$, let the leading part of $h$ at $0$ be a multiple of $u$, and let $c_Y^0(h)=0$ whenever $N<\nu_Y(\frac\pi2)\le N_*$. Let $\eta>0$. For $t>0$ let $M=\lfloor t^{-A}\rfloor$ and $q_i=(0,\frac t2+\frac{it}{2M})\in\R^2$, $1\le i\le M$. If $t$ is small enough, there are $s\in(0,t)$ and $\hat f\in\cF_*$ with $Q_{\hat f}=Q_f\cup\{q_1,\dots,q_M\}$ such that, with $\hat h=h_{\hat f}$,
++\begin{enumerate}
++\item[(i)] $\hat f=f$ outside $U$ and the discs $\{|y'-q_i|<2s\}$; $f=0$ and $|\nabla\hat f|\le\eta$ in these discs; $\hat f=0$ for $|y'|\le\frac t4$ and for $|y'-q_i|\le\frac s2$; and $\|\hat f-f\|_{C^2(U)}\le\eta$;
++\item[(ii)] the leading part of $\hat h$ at every $q_i$ is a multiple of $u$;
++\item[(iii)] $h$ and $\hat h$ have the same leading part at every $q\in Q_f$;
++\item[(iv)] $\|\hat h-h\|_{L^2(B(q,r))}\le\eta\|h\|_{L^2(B(q,r))}$ for $q\in Q_f$ and $0<r\le\frac12$, and $\|\hat h-h\|_{L^2(B_1)}\le\eta$.
++\end{enumerate}
++\end{lemma}
++\begin{proof}
++All statements hold for small $t$. $C$ denotes constants that depend only on $N$. Let $s=t^{1+6A}$, and let $R_0=\rho_0$ be the radius that belongs to the vertex $0$. Let $\cL$ be the set of all $Y$ with $\nu_Y(\frac\pi2)\le N$, and let $v=\sum_{Y\in\cL}v_Yu_Y^{\pi/2}$ be the positive multiple of $u$ with $\sum v_Y^2=1$. In $\HH\cap B_{R_0}$ we have $h=c'v+g$ with $c'\ne0$, and $|g(y)|\le C_f|y|^{N_*+1}$ for $|y|\le\frac12R_0$. Let $\beta=c's^N$ and $b=|\beta|s^{1/2}$. As $v$ is homogeneous of degree $N$ and invariant under translations in the direction $e_2$,
++\begin{equation}\label{eq:clos}
++|\beta^{-1}h(q_i+sz)-v(z)|=|\beta^{-1}g(q_i+sz)|\le C_fs^{-N}t^{N_*+1}=C_ft^{A+1}\qquad(z\in\HH\cap B_{16}).
++\end{equation}
++Let $\rho'=\frac t{8M}$. The balls $B(q_i,\rho')$ are disjoint and contained in $\{\frac t4<|y|<2t\}$, and $\frac s{\rho'}\le8t^{5A}$.
++
++\emph{The equations.} Let $\cL_0=\cL$ and let $\cL_q$, $q\in Q_f\setminus\{0\}$, be as in the last proof. We use Lemma~\ref{l:control} and write $h_\pi=h_{f_\pi}$. Let
++\[
++\iota=M^{1/2}\,b\,t^{-N-1/2}\le C_ft^{6AN+2A},\qquad|\pi|\le K_f\iota .
++\]
++In $\HH\cap B_{R_0/2}$ we have $|\nabla(h_\pi-h)|\le C_fK_f\iota$, and $h_\pi-h=0$ on $\partial\HH$. So $|\beta^{-1}(h_\pi-h)(q_i+sz)|\le C_fK_f\iota s^{1-N}\le C_fK_ft^{8A+1-N}\le C_fK_ft^{A+1}$ for $z\in\HH\cap B_{16}$, and \eqref{eq:clos} holds for $h_\pi$ in place of $h$, with $C_fK_f$ in place of $C_f$. In particular, $\|\nabla h_\pi\|_{L^2(B(q_i,9s))}\le Cb$.
++
++Let $\psi_1,\dots,\psi_{\#\cL}$ and $\sM$ be as in the last proof for $\gamma=\frac\pi2$ and $v$. For $P=(P_1,\dots,P_M)$, $P_i\in\R^{\#\cL}$, $|P|=\max_i|P_i|\le\frac{q_0}2$, let $f_{\pi,P}(y')=f_\pi(y')+\sum_is\,\zeta_{(0,P_i)}((y'-q_i)/s)$. The maps $T$ of Step~2 for the points $q_i$ differ from the identity in disjoint balls. So as in Step~2 the function $w=h_{f_{\pi,P}}\circ T-h_\pi$ and the linear parts $w_i$ that belong to the changes at $q_i$ satisfy
++\[
++\|\nabla w\|_{L^2}\le CM^{1/2}|P|b,\qquad\|\nabla w_i\|_{L^2}\le C|P|b,\qquad\Bigl\|\nabla\Bigl(w-\sum_iw_i\Bigr)\Bigr\|_{L^2}\le CM^{1/2}|P|^2b .
++\]
++If $F\in H_0^1(\Omega_{f_\pi})$ is harmonic in $\HH\cap B(q_i,\sigma)$, $s\le\sigma\le\rho'$, then \eqref{eq:pars} and Sobolev's inequality give $|c_Y^{q_i}(F)|\le C\sigma^{-\nu_Y-1/2}\|\nabla F\|_{L^2}$, where $\nu_Y=\nu_Y(\frac\pi2)\ge1$, and so
++\[
++|\beta^{-1}s^{\nu_Y}c_Y^{q_i}(F)|\le Cb^{-1}\Bigl(\frac s\sigma\Bigr)^{\nu_Y+1/2}\|\nabla F\|_{L^2}\qquad(Y\in\cL).
++\]
++We use this for $w-\sum_iw_i$ with $\sigma=s$ and for $w_j$, $j\ne i$, with $\sigma=\rho'$. For $w_i$ we use \eqref{eq:lin}, with $\frac{\rho'}s$ in place of $\rho$ and with $v$ in place of $u_X^\gamma$. For $E_i(P,\pi)=(\beta^{-1}s^{\nu_Y}c_Y^{q_i}(h_{f_{\pi,P}}))_{Y\in\cL}$ this gives $E_i(P,\pi)=v+\sM P_i+e_i(P,\pi)$ with
++\[
++|e_i(P,\pi)|\le C_fK_ft^{A+1}+C|P|\Bigl(C_fK_ft^{A+1}+\Bigl(\frac s{\rho'}\Bigr)^{1/2}+M\Bigl(\frac s{\rho'}\Bigr)^{3/2}\Bigr)+CM^{1/2}|P|^2 .
++\]
++If $|P|\le t^A$, the right side is $o(t^A)$ as $t\to0$, because $M\le t^{-A}$.
++
++For $q\in Q_f\setminus\{0\}$ and $Y\in\cL_q$ we have $|c_Y^q(w)|\le C_f\|\nabla w\|_{L^2}\le C_f\iota$. The function $w$ is harmonic in $\HH\cap B_{t/4}$; so $|c_Y^0(w)|\le Ct^{-N-1/2}\|\nabla w\|_{L^2}\le C\iota$ for $Y\in\cL$. So the vector $F(P,\pi)$ of the numbers $c_Y^q(h_{f_{\pi,P}})-c_Y^q(h)$, $q\in Q_f$, $Y\in\cL_q$, satisfies $|F(P,\pi)-D\pi|\le C_f(|\pi|^2+\iota)$. As in the last proof, with $K_f=1+2\|D^{-1}\|C_f$, Brouwer's theorem on the set $\{|P|\le t^A\}\times\{|\pi|\le K_f\iota\}$ gives $P$ and $\pi$ with $E_i=v$ for all $i$ and $F=0$. Let $\hat f=f_{\pi,P}$. Then (ii) and (iii) hold, and also (i), since $|\nabla\hat f|\le C|P|\le Ct^A$ in the discs.
++
++\emph{The change of $h$.} As $\|\hat h-h\|_{L^2(B_1)}\le C_fK_f\iota\to0$, (iv) for $q\ne0$ follows as in the last proof. Let $q=0$. For $r\le R_0$ we have $\|h\|_{L^2(B_r)}\ge c_fr^{N+3/2}$, and in $\HH\cap B_{t/4}$ the expansion of $\hat h-h$ contains only exponents larger than $N$. So it is enough to show that $\|\hat h-h\|_{L^2(B_r)}\le o(1)\,r^{N+3/2}$, uniformly for $\frac t4\le r\le R_0$; for $r\ge R_0$ the claim is clear. Now $\|h_\pi-h\|_{L^2(B_r)}\le C_fK_f\iota\,r^{5/2}\le C_fK_f\iota\,t^{1-N}r^{N+3/2}$, and, as in Step~6, $\|\hat h-h_\pi\|_{L^2(B_r)}\le Cr\|\nabla w\|_{L^2}+CsM^{1/2}b\le CrM^{1/2}b\le C\iota\,r^{N+3/2}$. Since $\iota\,t^{1-N}\to0$, this proves (iv).
++\end{proof}
++
++\subsection{Proof of Proposition~\ref{prop:many}}
++Let $d=3$ and $\eps\le1$. Let $\delta_1=\min(\frac\eps4,\frac1{10})$, let $j_1=j(\delta_1)$ be the number of Lemma~\ref{l:swap}, and for $k\ge1$ let $j_k=j_1+k-1$, $N_k=2j_k+1$ and $\delta_k=\delta_1/l_k$, where $l_k$ is the largest $l\le k$ with $j(\delta_1/l)\le j_k$. So $\delta_k\to0$, and \textup{(a)} and \textup{(b)} of Lemma~\ref{l:swap} hold for $\delta=\delta_k$ and $j=j_k$. We may assume that $j_1\ge1$. Let $\Theta_k(y)=\operatorname{Im}(y_1+iy_3)^{N_k}$. We start with $f_0=0$, $Q_{f_0}=\{0\}$ and $u_1=\Theta_1$; then $h_{f_0}=\Theta_1$.
++
++We make steps $n=1,2,\dots$ and write $f_n\in\cF_*$, $h_n=h_{f_n}$ for the functions after step $n$. The steps are grouped into rounds $k=1,2,\dots$. Each step is an application of Lemma~\ref{l:step2} with $\eps=\delta_k$ or of Lemma~\ref{l:cluster}, in both cases with $\eta=2^{-n-10}\delta_k$ and with $s=s_n\le2^{-n}$. We use the following two procedures at a vertex $p$ with $\gamma_p=\frac\pi2$.
++
++\emph{Turning.} Let $E_N$ be the span of the functions $u_Y^{\pi/2}$ with $\nu_Y(\frac\pi2)=N$; these are the harmonic polynomials of degree $N$ that are odd in $y_3$. Let the leading part at $p$ lie in $E_N$, $N\ge2$, and let $v'\in E_N\setminus\{0\}$. Finitely many steps with $\Gamma=\{\frac\pi2\}$ and $\cL=\{Y:\nu_Y(\frac\pi2)\le N\}$ change the leading part into a multiple of $v'$: we go along a path on the unit sphere of $E_N$ in pieces that are not longer than $\vartheta$. If we then make one more step with $\tau=0$ and $\cL=\{Y:\nu_Y(\frac\pi2)\le N'\}$, $N'>N$, we have in addition $c_Y^p=0$ for $N<\nu_Y(\frac\pi2)\le N'$.
++
++\emph{Raising the degree.} Let the leading part at $p$ be a multiple of $u_X^{\pi/2}$, where $X=Z_{j_k}$ and $X'=S_{j_k}$, or $X=S_{j_k}$ and $X'=Z_{j_k+1}$. By the proof of Lemma~\ref{l:stage}, with Lemma~\ref{l:step2} in place of Lemma~\ref{l:step} and with $|\gamma_*-\frac\pi2|=\delta_k$, finitely many steps change the leading part into a multiple of $u_{X'}^{\pi/2}$ and lead back to $\gamma_p=\frac\pi2$. After each of these steps the degree at $p$ is at least $\mu_k$, the minimum of $\nu_Y(\gamma)$ over $Y\in\{Z_{j_k},S_{j_k},Z_{j_k+1}\}$ and $|\gamma-\frac\pi2|\le\delta_k$.
++
++\emph{Round $k$.} At the beginning all angles are $\frac\pi2$, the leading part at $0$ is a multiple of $\Theta_k$, and at every other vertex it is a multiple of $u_{Z_{j_k}}^{\pi/2}$. Let $A_k=N_k+k$.
++\begin{enumerate}
++\item[(1)] By the last remark on turning we achieve that $c_Y^0=0$ for $N_k<\nu_Y(\frac\pi2)\le N_k(1+6A_k)+A_k$.
++\item[(2)] We apply Lemma~\ref{l:cluster} with $N=N_k$, $A=A_k$ and some $t=t_k\le\frac1{10k}$. Let $Q^{(k)}$ be the set of the $M_k=\lfloor t_k^{-A_k}\rfloor$ new vertices.
++\item[(3)] At every vertex in $Q^{(k)}$ we turn the leading part into a multiple of $u_{Z_{j_k}}^{\pi/2}$.
++\item[(4)] At every vertex except $0$ we raise the degree twice, from $Z_{j_k}$ to $S_{j_k}$ and to $Z_{j_{k+1}}$.
++\item[(5)] At $0$ we turn the leading part into a multiple of $u_{Z_{j_k}}^{\pi/2}$, raise the degree twice, and turn the leading part into a multiple of $\Theta_{k+1}$.
++\end{enumerate}
++
++\emph{The domain.} Let $Q_\infty=\{0\}\cup\bigcup_kQ^{(k)}$. As $Q^{(k)}$ is finite and contained in $\{\frac{t_k}2<|y'|\le t_k\}$, and $t_k\to0$, the set $Q_\infty$ is closed. Outside $U$ the functions $f_n$ and $f_{n-1}$ differ only in discs of radius $2s_n$ about points of $Q_\infty$. There $|\nabla f_{n-1}|\le\tan\delta_k$ and $|\nabla f_n|\le\tan\delta_k+\delta_k\le3\delta_k$, where $k$ is the round of step $n$. So $f=\lim f_n$ exists, every compact subset of $\R^2\setminus Q_\infty$ meets only finitely many of these discs, and the sum of all changes in $U$ converges in $C^2(\R^2)$. Hence $f\in C^1(\R^2\setminus Q_\infty)$ and $|\nabla f|\le3\delta_1+\sum_n2^{-n-10}\delta_1\le\eps$. Let $q\in Q_\infty$ and let $n_0$ be a step after which $q$ is a vertex, in round $k$. In a small disc about $q$ we have $|\nabla f_{n_0}|\le\tan\delta_k$, and so $|\nabla f|\le3\delta_k$ on this disc without the points of $Q_\infty$. As $n_0$ can be taken arbitrarily large, $f\in C^1(\R^2)$ and $\nabla f=0$ on $Q_\infty$. Also $f=0$ on $Q_\infty$.
++
++\emph{The function.} The domains $\Omega_{f_n}$ satisfy an exterior cone condition uniformly in $n$. So the functions $h_n$, extended by $0$, are equicontinuous on $\overline{B_1}$. By (iv) they converge in $L^2(B_1)$, hence uniformly, to a function $h\in C(\overline{B_1})$. It is harmonic in $\Omega_f$, zero on $\overline{S_f}$ and equal to $\Theta_1$ on $\partial\Omega_f\cap\{|y|=1\}$.
++
++\emph{The doubling index.} Let $q\in Q_\infty$ and let $n_1<n_2<\cdots$ be the steps in which Lemma~\ref{l:step2} is applied with $p=q$. There are infinitely many. Let $r_i=\frac12s_{n_i}$. In step $n_i$, $i\ge2$, we use Lemma~\ref{l:step2} with $\rho=\min(\rho_q,r_{i-1})$; so $r_i<r_{i-1}$. Let $\frac{r_{i+1}}2\le r\le r_i$. By (iv) of the two lemmas, $\|h_n-h_{n-1}\|_{L^2(B(q,r))}$ is at most $\frac1{10}\|h_{n-1}\|_{L^2(B(q,r))}$ for $n=n_{i+1}$ and at most $2^{-n-10}\|h_{n-1}\|_{L^2(B(q,r))}$ for all other $n>n_i$. As in Section~\ref{s:proof} we get $\|h-h_{n_i}\|_{L^2(B(q,r))}\le\frac18\|h_{n_i}\|_{L^2(B(q,r))}$, and for $\frac{r_{i+1}}2\le r\le\frac{r_i}2$
++\[
++N_h(q,r)\ge N_{h_{n_i}}(q,r)-1\ge(2\nu_q(f_{n_i})+3)\log2-1 .
++\]
++In round $k$ the degree $\nu_q(f_{n_i})$ is at least $\min(\mu_k,N_k)$, and this tends to infinity as $k\to\infty$ by (C3). So $N_h(q,r)\to\infty$ as $r\to0$ for every $q\in Q_\infty$.
++
++\emph{The dimension.} The mutual distances of the $M_k$ points of $Q^{(k)}$ are at least $\frac{t_k}{2M_k}$, and $\frac12t_k^{-A_k}\le M_k\le t_k^{-A_k}$. So the upper Minkowski dimension of $Q_\infty$ is at least $\limsup_{k\to\infty}\log M_k/\log\frac{4M_k}{t_k}=\limsup_k\frac{A_k}{A_k+1}=1$. By Corollary~\ref{cor:bad} it is not larger than $1$. This proves Proposition~\ref{prop:many} for $d=3$. For $d\ge4$ we use $\tilde f$ and $\tilde h$ as in Section~\ref{ss:high}. By the computation there, $N_{\tilde h}(p,r)\to\infty$ as $r\to0$ for all $p=(q,x,0)$ with $q\in Q_\infty$ and $x\in\R^{d-3}$, $|x|<\frac18$. The upper Minkowski dimension of the set of these points is $1+(d-3)=d-2$. \qed
++
+ \section{The plane}\label{s:plane}
+ 
+ \begin{proposition}\label{prop:plane}

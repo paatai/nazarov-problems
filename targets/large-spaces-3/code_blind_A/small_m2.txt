@@ -5,3 +5,17 @@ m=2, 28 runs; largest L*d:
   L*d=1.198  d=0.910  L=1.317  L*d^2=1.090  vertices 2*3
   largest L*d^2=1.091 at d=0.908, L=1.323
   smallest d met: 0.372 with L*d=1.000
+m=3, 14 runs; largest L*d:
+  L*d=1.446  d=0.820  L=1.763  L*d^2=1.186  vertices 2*6
+  L*d=1.241  d=0.749  L=1.656  L*d^2=0.930  vertices 2*6
+  L*d=1.224  d=0.830  L=1.475  L*d^2=1.015  vertices 2*7
+  L*d=1.188  d=0.829  L=1.433  L*d^2=0.984  vertices 2*7
+  largest L*d^2=1.186 at d=0.820, L=1.763
+  smallest d met: 0.414 with L*d=1.000
+m=4, 8 runs; largest L*d:
+  L*d=1.273  d=0.653  L=1.949  L*d^2=0.831  vertices 2*7
+  L*d=1.242  d=0.707  L=1.757  L*d^2=0.877  vertices 2*6
+  L*d=1.237  d=0.720  L=1.719  L*d^2=0.890  vertices 2*7
+  L*d=1.233  d=0.764  L=1.613  L*d^2=0.942  vertices 2*6
+  largest L*d^2=0.942 at d=0.764, L=1.613
+  smallest d met: 0.488 with L*d=1.227

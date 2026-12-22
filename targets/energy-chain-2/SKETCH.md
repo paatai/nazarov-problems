@@ -7,7 +7,7 @@ Outcome: the uniform bound is proved with an absolute (not explicit) constant; s
 
 ## Idea 1 (integrability): fails, for a structural reason
 On a ring sum u_k^2 is conserved and sum u_k increases strictly (rate (1/2) sum (u_k-u_{k+1})^2) unless u is constant. So every solution on a ring converges to a constant and every closed orbit is a point (Proposition 3 of the report).
-A Volterra or Toda type lattice has nonconstant periodic orbits, so there is no substitution. The chain is a *dissipative*, non-monotone scheme with one conserved density and one entropy, not a dispersive one (the theory of Goodman and Lax does not apply).
+A Volterra or Toda type lattice has nonconstant periodic orbits, so there is no substitution. The chain is a *dissipative*, non-monotone scheme with a conserved density and entropies whose production has a sign, not a dispersive one (the theory of Goodman and Lax does not apply).
 
 ## Idea 2 (maximum principle for combinations): works, for averages, scale by scale
 - A(l) = sup over all times and all windows of length >= l of the average of u^2. A(infinity) <= 1 and u^2 <= l A(l).

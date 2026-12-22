@@ -1,5 +1,0 @@
-runs 2^i, blocks of 16                         N=1128 |S|=112 K1,K2,K3=0.50 4.00 7.50 | C1=36.88 Bessel=4.59 sup|Psi|=5.13 | biorth 7e-16 orth 5e-16 product 1e-12 | (2.5) 0.45 (2.6) 0.004 | max r|t|=3.82 | r*err R 0.082 S 0.075 (uncorrected 3.95) sup|F|=6.94
-
-real	0m41.405s
-user	0m6.368s
-sys	0m0.414s

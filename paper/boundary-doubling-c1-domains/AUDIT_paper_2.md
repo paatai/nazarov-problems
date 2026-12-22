@@ -3,12 +3,12 @@ Curated by Paata Ivanisvili
 # Paper audit 2 — paper/boundary-doubling-c1-domains
 
 - Audited: `main.tex`, draft 1, 934 lines, 21 pages, md5 `8929cf5d96ba83a3176627ad617bea13` (unchanged when this version was written).
-- Tuesday 22 December 2026, PT. Start 03:10; first full version 03:42.
+- Tuesday 22 December 2026, PT. Start 03:10; first full version 03:39; second version, with F10 and the optional additions, 04:00.
 - `AUDIT_paper_1.md` was not opened. `main.tex` was not edited. No git command that writes was run.
 
-## Verdict: ACCEPT WITH FIXES (0 FATAL, 0 MAJOR, 9 MINOR)
+## Verdict: ACCEPT WITH FIXES (0 FATAL, 0 MAJOR, 10 MINOR)
 
-I read the paper line by line twice and derived every inequality again. All statements are correct as printed and all proofs are complete. The nine minor points concern one sentence of a proof (F1), wording (F2, F3, F8), precision of credits (F4–F7) and bibliographic data (F9). No statement and no constant changes. All replacements together: `code_audit2/fixes.diff` (md5 `6e1cdee1964959b30929186d847e1447`), tested with `patch -p1` on a copy; three runs, no warnings, no overfull boxes.
+I read the paper line by line twice and derived every inequality again. All statements are correct as printed and all proofs are complete. The ten minor points concern one sentence of a proof (F1), wording (F2, F3, F8), precision of credits (F4–F7), bibliographic data (F9) and three phrases of the abstract (F10). No statement and no constant changes. All replacements together: `code_audit2/fixes.diff` (md5 `3ffcd2efdcbd346ebe28f83e2702e278`), tested with `patch -p1` on a copy; three runs, no warnings, no overfull boxes.
 
 ## Findings (all MINOR; every old text occurs exactly once)
 
@@ -52,15 +52,23 @@ I read the paper line by line twice and derived every inequality again. All stat
 - [Vi]: `no.~5, DOI 10.1112/blms.70356.` → `no.~5, Paper No.~e70356.` (Crossref).
 - [KT]: `\textbf{54} (2001), no.~3, 339--360.` → `\textbf{54} (2001), no.~3, 339--360. (We quote the numbers of the version on the web page of the second author.)` I could read only this version (Theorem 1, Proposition 5.1), not the journal version.
 
+**F10. Abstract, three phrases.** A harmonic function that vanishes on the whole boundary is zero, and the index is bounded uniformly only for centres in compact parts of the piece (the theorems have centres in B_{1/4} and radii below 1/16).
+- Old: `the doubling index of $h$ over balls centred on this piece is uniformly bounded.`
+- New: `the doubling index of $h$ over small balls centred on this piece is locally uniformly bounded.`
+- Old: `and harmonic functions vanishing on the boundary whose doubling index at a boundary point tends to infinity at small scales.`
+- New: `and nonzero harmonic functions vanishing on an open piece of the boundary whose doubling index at a point of this piece tends to infinity at small scales.`
+- Old: `and it is uniformly bounded if $\omega(r)\log(1/r)$ is smaller than`
+- New: `and it is locally uniformly bounded if $\omega(r)\log(1/r)$ is smaller than`
+
 ## Proofs, statement by statement
 
 | Statement | Proof complete and correct | What was recomputed |
 |---|---|---|
 | (C1)–(C3), Lemma 2.1 | yes | sign and factor of the derivative of ν_{m,j}(γ), also numerically; number of zeros; c′ = 0 |
 | Lemma 2.2 | yes | (i)–(iv), θ_1 ≥ 1/(ν+1), Q ≤ 2(ν+1)²; both comparisons at the end; numerically for δ = 0.1 the order changes between j = 10 and j = 14 |
-| Lemma 3.1 (STATUS point 3) | yes | Step 1 independence; Step 2 (T_q, A_q, B[p]); Step 3; Step 4: Green's identity with the factor 2ν_Y+1, ‖g‖_{6/5} ≤ Cρ^{-1/2}, divergence identity, flux, V·n = −sin γ Σp_iψ_i, dS = r sin γ dr dφ; Step 5: order p_*, then ϑ, bound (1/4+3/4)p_*; Step 6: all quotients, both lines of (3.5) |
+| Lemma 3.1 (STATUS point 3) | yes | Step 1 independence; Step 2 (T_q, A_q, B[p]); Step 3; Step 4: Green's identity with the factor 2ν_Y+1, ‖g‖_{6/5} ≤ Cρ^{-1/2}, divergence identity, flux, V·n = −sin γ Σp_iψ_i, dS = r sin γ dr dφ; Step 5: order p_*, then ϑ, bound (1/4+3/4)p_*; Step 6: all quotients, both lines of (3.4) |
 | Lemmas 4.2, 4.3 (point 4) | yes | domination by X′ right after the creation step; item (c); monotonicity of the hypotheses in ϑ |
-| Theorem 1, Section 5 (point 5) | yes | choice of l_n; |∇f| ≤ 3δ; Ω_{f_i} = Ω_{f_l} outside B_ϱ (√48 > 6); 1.1·∏(1+2^{-l-11}) − 1 ≤ 1/8; 2 log(9/7) < 1; the intervals [r_{i+1}/2, r_i/2] cover (0, r_1/2]; infinite order; formula for d ≥ 4 |
+| Theorem 1, Section 5 (point 5) | yes | choice of l_n; \|∇f\| ≤ 3δ; Ω_{f_i} = Ω_{f_l} outside B_ϱ (√48 > 6); 1.1·∏(1+2^{-l-11}) − 1 ≤ 1/8; 2 log(9/7) < 1; the intervals [r_{i+1}/2, r_i/2] cover (0, r_1/2]; infinite order; formula for d ≥ 4 |
 | Lemma 6.1 | yes | sign of F, Lip g ≤ ω/(1−ω) |
 | Theorem A | quoted correctly | Lemma 3 in the source paper, Lemma 3.1 of Kukavica–Nyström, both read |
 | Lemmas 6.2, 6.3 | yes, with F1 | k(t) ≤ 2τR(1−t); radii; 1 + 7v, C_1 = 224 |
@@ -69,7 +77,7 @@ I read the paper line by line twice and derived every inequality again. All stat
 | Theorem 3, Corollary 4 | yes | C_* = 2C_1/log 2; choice of r_1; the three ranges of ρ |
 | Lemmas 7.1–7.3 | yes | mean slopes with 5a; exit probabilities; iteration in 8^{-j}; compactness |
 | Lemma 7.4 | yes | commutator, integration by parts with b, absorption |
-| Proposition 7.5 (point 7) | yes | all numbers; (7.6)–(7.12); position of x_*; Hessian of the weight, also numerically; exponent (3d+8)σ − 8/ρ² = −7/ρ²; compactness for bounded N, including E_* spanning or not |
+| Proposition 7.5 (point 7) | yes | all numbers; (7.6)–(7.13); position of x_*; Hessian of the weight, also numerically; exponent (3d+8)σ − 8/ρ² = −7/ρ²; compactness for bounded N, including E_* spanning or not |
 | Lemmas 7.6–7.8 (point 8) | yes | ball of radius 3, projection onto K; (1−3η′), (1+η′)²(1−3η′)^{-1}; residue classes modulo m |
 | Theorem 5, Corollary 6 | yes | covering claim; the constant C_d comes from Lemma 7.6 and from covering a ball, so it does not depend on c; order of the constants in (b) |
 | **Proposition 8.1 (point 1; not covered by the target checks)** | **yes, with F3 and F8** | see below |
@@ -87,7 +95,7 @@ A cross-check of formula (3.6): for a change of the angle on a long range of sca
 
 ### Remark 9.1
 
-If (1.2) fails, then (d/ds)e^{C_*W} ≥ C_*c with s = log(1/r). Conversely W(r_j′) ≤ W(r_j) + 1 because ω is nondecreasing, and log log(1/r_j′) ≥ log(1/ω(r_j)) = C_*W(r_j) + log(1/ε_j). The conclusion for a single point p follows from (6.10) at p and from Theorem 2. Complete.
+If (1.2) fails, then (d/ds)e^{C_*W} ≥ C_*c with s = log(1/r). Conversely W(r_j′) ≤ W(r_j) + 1 because ω is nondecreasing, and log log(1/r_j′) ≥ log(1/ω(r_j)) = C_*W(r_j) + log(1/ε_j). The conclusion for a single point p follows from (6.9) at p and from Theorem 2. Complete.
 
 ## Comparison with the sheet N099 and the targets
 
@@ -106,7 +114,7 @@ If (1.2) fails, then (d/ds)e^{C_*W} ≥ C_*c with s = log(1/r). Conversely W(r_j
 | [Ga] Theorem 1.1, Proposition 1.9, Further questions, d = 2 | arXiv:2201.12307v3 | correct, see F4 |
 | [Cai] | arXiv:2405.05044v3, Crossref | correct |
 | [ZZ] almost monotonicity, Dini-type remark | arXiv:2303.02046 | correct |
-| [KT] Theorem 1, Proposition 5.1 | version of the second author | correct: |x||∇g| ≤ ε/log(1/|x|) gives a small weak ℓ¹ norm; perturbations ≪ 1/κ; see F9 |
+| [KT] Theorem 1, Proposition 5.1 | version of the second author | correct: \|x\|\|∇g\| ≤ ε/log(1/\|x\|) gives a small weak ℓ¹ norm; perturbations ≪ 1/κ; see F9 |
 | [JW] Theorems 3.8, 4.8 | arXiv:2609.17224v1 | correct: θ(κr_0) ≤ C^{-Λ}ε^{CΛ}; strata for 0 ≤ k ≤ n−2 under a bound for the index |
 | [To] theorem and remark | arXiv:2004.10721 | correct ("not … locally uniformly bounded (or even pointwise bounded!)") |
 | [KZ1] Theorem 1.1, [KZ] Theorem 1.2, [KZ3] Section 4 | arXiv:2102.07281, 2212.01541, 2402.08881 | correct, see F6 |
@@ -116,6 +124,16 @@ If (1.2) fails, then (d/ds)e^{C_*W} ≥ C_*c with s = log(1/r). Conversely W(r_j
 
 Search for earlier work: six arXiv queries and three web queries (doubling index, boundary, C¹, infinite order, singular set). Nothing that contains Theorems 1, 2, 3 or 5. A preprint of December 2025 (arXiv:2512.07297) still calls the boundedness in Lipschitz domains unknown. "As far as we know … new" is said once.
 
+## Optional additions (new results of this audit; each needs a second check before it is used)
+
+Both diffs are to be applied after `fixes.diff`; they can be applied together, in any order (26 pages, no warnings). Nothing in the paper depends on them.
+
+**O1. `code_audit2/optional_plane.diff` (a remark at the end of the section on the plane, about half a page).** Proposition 8.1 (b) needs L ≤ 1. The new remark shows that for large L there is no bound of this kind: for L = 150 there are one domain Ω ⊂ ℝ² above the graph of an L-Lipschitz function and harmonic functions h_n, zero on ∂Ω ∩ B_1, with N_{h_n}(p,r) ≤ C for all p ∈ ∂Ω ∩ B_{1/4} and 1/64 ≤ r < 1/16, but sup_r N_{h_n}(0,r) ≥ (2n+2) log 2. The point 0 lies in a narrow wedge between two thin teeth of height 1/2; every ball of radius 1/64 about a boundary point also sees the region outside the teeth. The functions are Im P_n(Φ), Φ a conformal map onto a half-disc, P_n a polynomial with a zero of order n at Φ(0) that is close to z on the image of the outer region (Runge). So the open question on the sheet N099 on a quantitative bound in the plane has the answer yes for L ≤ 1 and no for L ≥ 150. For every L part (a) gives a bound if the scales between c_L and 1/16 are used.
+
+**O2. `code_audit2/optional_dimension.diff` (new Section 8, about three pages).** Proposition: for every d ≥ 3 and ε > 0 the functions f ∈ C¹, |∇f| ≤ ε, and h can be chosen such that the set of p ∈ S_f ∩ B_{1/4} with N_h(p,r) → ∞ has upper Minkowski dimension d − 2. So the bound in Corollary 6 is sharp, and the open question of Section 1.5 on the largest possible dimension is answered for the Minkowski dimension; for the Hausdorff dimension it stays open (the set is countable for d = 3). Proof: (1) a small change of the boundary in a fixed ring prescribes finitely many coefficients at finitely many vertices (linear independence as in Step 1 of Lemma 3.1); so Lemma 3.1 can be used at one point while the leading parts at finitely many other points are kept. (2) If h agrees near 0 with a multiple of Im(y_1+iy_3)^N up to high order, then for small t a change of the boundary of size t^A at the scale t^{1+6A} makes h vanish to the order N at ⌊t^{-A}⌋ points of the line {y_1 = y_3 = 0} with distances about t^{1+A}. (3) The degrees at all points are raised one after the other as in Section 5, and the clusters accumulate only at 0. The exponents 1/(1+1/A) tend to 1.
+
 ## Form
 
 Author line and pdfauthor exactly as required; the disclosure sentence occurs once, in the unnumbered Acknowledgments subsection; no other names of tools or companies, no e-mail addresses; no unused references, no undefined labels; clean compilation (21 pages; 22 with the fixes). `code_audit2/checks.py` with `checks_out.txt`: numerical sanity checks; no proof uses them.
+
+Files in `code_audit2/`: `fixes.diff` (md5 3ffcd2efdcbd346ebe28f83e2702e278), `optional_plane.diff` (md5 c7907c609a42eee3e81a154929282faf), `optional_dimension.diff` (md5 1d2f9c6d321bf90e75a90eb7453254b8), `checks.py`, `checks_out.txt`.

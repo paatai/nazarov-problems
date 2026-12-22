@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 81 (65 answered positively or constructively, 16 disproved).
 - **Partially solved in this repository:** 79 (the question itself remains open).
 - **Open, with no verified result of this project:** 4 (2 still open in the literature, 2 partially solved by others, 0 of unclear status).
-- **Papers:** 124 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 125 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -164,7 +164,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N182 | disproved | Failure of backward uniqueness for Lipschitz 𝒢 | answer: backward uniqueness can fail. For all γ, ε > 0 there are a bounded, self-adjoint, injective operator A on ℓ² without bounded inverse, a map 𝒢 with 𝒢(0) = 0 and Lipschitz constant at most γ, and a solution of (Ax)′ = −x + 𝒢(x) with sup norm at most ε … | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) |
 | N185 | solved | Bernoulli factories at the rate Δ_n^α for integer α (Zygmund case) | answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}; paper final | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) |
 | N186 | partial | Moments of Bernoulli factories are not determined by polynomial approximation | partial: for the uniform version (a factory whose number of tosses has an α-th moment bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition ∑_k k^{2α−1} E_k(f) < ∞ on best polynomial approximation is sufficient (a routine … | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) |
-| N187 | solved | Every space of N exponentials has an orthonormal basis in L²(3I) that is bounded on I by an absolute constant | solved, in the strongest form: yes. There is an absolute constant C such that for every finite set of real frequencies ξ_1, …, ξ_N the space H = span{e^{iξ_j x}}, with the inner product of L²(3I) itself, has an orthonormal basis u_1, …, u_N with \|u_j\| ≤ … | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) |
+| N187 | solved | Every space of N exponentials has an orthonormal basis in L²(3I) that is bounded on I by an absolute constant | solved, in the strongest form: yes. There is an absolute constant C such that for every finite set of real frequencies ξ_1, …, ξ_N the space H = span{e^{iξ_j x}}, with the inner product of L²(3I) itself, has an orthonormal basis u_1, …, u_N with \|u_j\| ≤ … | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf); [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) |
 | N188 | disproved | Convolutions of self-similar measures: the correlation dimension can be smaller than expected although all quotients of logarithms of contraction ratios are irrational | disproved: for the correlation dimension the answer is no under the usual non-resonance condition. Let D be the correlation dimension, and let μ and μ′ be self-similar measures of two systems of affine maps of the line with contraction ratios λ_i and λ′_j. … | [Non-homogeneous self-similar measures whose convolutions lose correlation dimension](paper/correlation-dimension-nonhomogeneous/main.pdf) |
 | N189 | partial | Convolutions of two Cantor measures of total dimension above 1: a computable contraction ratio for which absolute continuity is proved, for example with the middle-thirds Cantor measure | partial: two computable examples. (A) There is an algorithm that computes a real number a* between 0.4608 and 0.4832 outside the exceptional set E of Shmerkin's theorem (Geom. Funct. Anal. 24 (2014)). So for every λ ≠ 0 the convolution of μ_{a*} with the … | — |
 | N190 | partial | Sums C_a + λC_b of two Cantor sets: measure zero for a dense set of λ for infinitely many pairs of Pisot numbers 1/a, 1/b, not both integers; an explicit pair beyond Newhouse's thickness condition | partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If … | — |
@@ -215,6 +215,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-k-intersection-2/` — N118: Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k
 - `targets/cantor-sums-pisot-2/`
+- `targets/central-section-perimeters-2/`
 - `targets/centroid-circumcentre-2/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/constant-width-minimal/`
@@ -268,7 +269,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-124 final papers (each passed two independent paper audits), 2646 pages in total.
+125 final papers (each passed two independent paper audits), 2668 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -298,7 +299,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 21 | in preparation |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
 | [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
-| [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | — | 20 | in preparation |
+| [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | N187 | 22 | final |
 | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) | N187 | 29 | final |
 | [Bump conditions for arbitrary measures in the two-weight problem](paper/bumps-for-measures/main.pdf) | N019 | 18 | in preparation |
 | [On a question of Kiselev, Nazarov and Shterenberg: continuity in H^r, 0<r<1/2, for the critical fractal Burgers equation](paper/burgers-continuity/main.pdf) | N171 | 14 | final |

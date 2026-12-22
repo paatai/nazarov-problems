@@ -72,3 +72,14 @@ Condition D(Z,Z) <= 2  <=>  E (tau'(xi)-tau'(xi~))^2 <= J, xi~ = antimonotone co
 CLAIM TO PROVE: 4N/J >= 0.89071^2 under this condition; the extremal tau is one-sided quadratic (the source), tau = 0 gives nothing, tau = x^2/2 is the ball (r=1).
 If true: 0.89071... is the exact exponential rate among all S_n-invariant bodies (and all bodies with the symmetries of a regular simplex).
 Family test a_s = phi(s): phi = t (source) is best among 10 trial functions phi.
+
+## 04:00 PT (approx.). PROOF for permutation-invariant bodies (second main result)
+K in R^n, S_n-invariant, constant width 2. E(x) = sum_{i<n} log(x_{i+1}-x_i) on the chamber x_1<...<x_n. Phi(K) = max_{K} exp E.
+CLAIM: Phi(K) >= Phi(M_n) for every n, M_n = body of the source {|v|^2+(|w|+sqrt2)^2 <= 4}.
+Proof. X = maximizer on K, N = grad E(X), w = N/|N| normal at X, sum w_i = 0, w increasing; Z = X-2w in K, P = -Z increasing, X+P = 2w. |P-rev P| <= 2 since rev Z in K.
+ If |P+Q-c1| <= 2 for an increasing Q, then <Q,w> <= <X,w>, so E(Q) <= E(X) (concavity).
+ Pairs (up j, lo j): s = (P_up-P_lo)/2, a = (P_up+P_lo)/2, |da| <= ds, so a = A(s) with A 1-Lipschitz on R (extension). |s|^2 <= 1/2.
+ Let y in M_n, increasing, sigma = (y_up-y_lo)/2, alpha = (y_up+y_lo)/2. Put Q_up = sigma-A(alpha), Q_lo = -sigma-A(alpha).
+ Gaps: paired products (d sigma)^2-(dA)^2 >= (d sigma)^2-(d alpha)^2, so E(Q) >= E(y).
+ |P+Q|^2 = 2 sum (s+sigma)^2 + (A(s)-A(alpha))^2 <= 2 sum (s+sigma)^2+(s-alpha)^2 = |y|^2+4|s|^2+4 sum s(-y_lo) <= |y_+|^2+(|y_-|+sqrt2)^2 <= 4.  QED
+ Volume: Vol K = e^{n+o(n)} n! Phi(K), uniformly in K. So Vol K >= e^{-o(n)} Vol M_n: 0.89071... is the exact rate among S_n-invariant bodies; same for the symmetries of a regular simplex (U_n).

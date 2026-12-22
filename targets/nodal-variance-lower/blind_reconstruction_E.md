@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction E (level 1): a linear lower bound for the variance of the number of nodal components
 
-Work started 22 December 2026, 01:51 PT. From this repository only `blind_statements_E.md` was read. Sections 1-7 (all proofs) were on file at 03:19 PT, before any literature was opened; the literature search (Section 10) began at 03:23 PT. Later changes in Sections 1-7: the list of imported facts in 2.6, and small clarifications. No search result came from a copy of this repository.
+Work started 22 December 2026, 01:51 PT. From this repository only `blind_statements_E.md` was read. Sections 1-7 (all proofs) were on file at 03:19 PT, before any literature was opened; the literature search (Section 10) began at 03:23 PT. Later changes in Sections 1-7: the list of imported facts in 2.6, and small clarifications. No search result came from a copy of this repository. A status listing shown to me at the start of the session contained names of some other files of this folder (names only); I opened none of them.
 
 ## 1. Verdicts
 
@@ -226,7 +226,7 @@ Another choice of the directions does not help in this argument: among all $h\in
 Programs and outputs are in `code_blind_E/`.
 - `check_formula.py`: formula (4.4) with $\Omega=X$, $n=5$, for five test functions $v$ with the symmetries (4.1), which are not concentrated (the formula does not need this). $60000$ samples for each side; $N$ and the jumps $\sigma(f,p)$ are counted on a grid of $81\times160$ points. Left side $\mathbb E[NT]$ against right side: $0.481\pm0.015$ and $0.500\pm0.035$; $0.599\pm0.023$ and $0.613\pm0.054$; $0.727\pm0.019$ and $0.704\pm0.049$; $1.180\pm0.030$ and $1.132\pm0.077$; $1.318\pm0.040$ and $1.268\pm0.098$. This confirms the formula with its constant and signs, and that the covariance with $N$ is positive.
 - `check_loop.py`: an explicit function $g_0$ as in Lemma 3.2, Step 1 ($\lambda=0.15$), and its Bessel expansions with $M=6,9,\dots,20$: for $g+0.02$ the component $\mathcal D$ is detached and stays in $|y|<5.9$, for $g-0.02$ it is joined to the opposite sector.
-- `check_second_moments.py`: the scaling in Lemma 5.6 and Lemma 6.1, with $\varepsilon=1/n$ and a Gaussian version of $v$. SECONDMOMENTS
+- `check_second_moments.py`: the scaling in Lemma 5.6 and Lemma 6.1, with $\varepsilon=1/n$ and a Gaussian version of $v$. For $n=6,10,15$ (300 samples) and $n=20$ (150 samples), with $V_{\rm far}$ the part of $V(p)$ from $d(x,p)>2\pi$: $\mathbb E_p[V_{\rm far}^2]/(\varepsilon n)=0.060\pm0.006,\ 0.179\pm0.018,\ 0.196\pm0.018,\ 0.330\pm0.044$; divided by the contribution of the pairs $x,y$ near the diagonal: $0.58\pm0.06,\ 0.92\pm0.09,\ 0.78\pm0.07,\ 1.15\pm0.15$, so there is no sign of a contribution of distant pairs; $\varepsilon\,\mathbb E[T^2]/|\Omega|=0.025,\ 0.030,\ 0.030,\ 0.035$ with errors $0.002$ to $0.004$. This agrees with the two lemmas; the values of $n$ are too small to see the limits.
 
 ## 10. Literature
 

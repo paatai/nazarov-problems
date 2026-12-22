@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Paper audit 2: "Large spaces and the coefficient problem for uniformly convergent Fourier series"
 
 **Audited file.** `paper/coefficient-problem-u/main.tex`, md5 `de680d32e9b07348304bdd64c14ab4c6` (17 pages), read from 03:21 PT, 22 December 2026. The file did not change during the audit.
-**This version of the report.** First version, 03:55 PT.
+**This version of the report.** Final version, 03:57 PT. The report of the first auditor was not opened.
 
 ## Verdict: ACCEPT WITH FIXES
 
@@ -88,18 +88,20 @@ Seen in the original (or in the author's version named in the bibliography) and 
 
 Seen only as quoted in other papers: Davis–Garling–Tomczak-Jaegermann, Corollary 4.2 and Theorem 4.3; Lee, Corollary 4.2 (both in arXiv:1701.03823 and Bourgain–Davis). Not opened: de Leeuw–Katznelson–Kahane, Kislyakov 1981, Ekeland, Borwein–Preiss, Yosida–Hewitt (standard facts).
 
-Bibliographic data: compared with Crossref for all items that are there, and with the reference lists of Kislyakov 1988 and Nazarov for [dLKK] and [Ki81]; no error found.
+Bibliographic data: compared with Crossref for all items that are recorded there, and with the reference lists of Kislyakov 1988 and Nazarov for [dLKK] and [Ki81], which are not; no error found.
 
 ## 5. Novelty
 
-Searched on 22 December 2026, 02:50–03:50 PT:
+Searched on 22 December 2026, 03:21–03:56 PT:
 - arXiv, Crossref (including posted content), zbMATH, HAL, DataCite (Zenodo), the preprint server Hexagon: coefficient problem with Bang, large spaces with Bessel systems, uniformly convergent Fourier series with coefficients or majorants, plank problem with cotype 2, de Leeuw–Kahane–Katznelson. No competing result.
-- World Research State: full text of its two public indexes (12195 papers, 17678 questions) for the same terms. No relevant hit.
+- World Research State: the two public index files (titles of 12195 papers; 17678 questions with short answers) for the same terms; the full texts of its papers were not searched. No relevant hit.
 - The project's own sweeps of the same day (`catalog/recheck/sweep3_F.md`, `sweep3_G_he.md`) also report nothing for N139, N141, N142.
 
 Recent papers near the subject, none of which treats general Bessel families in U(𝕋) or the two general questions: M. Saucedo, S. Tikhonov, J. Anal. Math. 158 (2025), 779–800, arXiv:2503.14133 (the theorem of de Leeuw, Kahane and Katznelson for smoothness spaces); L. Liehr, M. Taylor, P. Yu, arXiv:2608.12280 (inner products of Bessel sequences as correlations of bounded functions).
 
-The words "as far as we know … new, except for the special cases that we have mentioned" are justified.
+*Not seen:* S. V. Kislyakov, Banach spaces and classical harmonic analysis, Handbook of the Geometry of Banach Spaces, Vol. 1 (2001), 871–898 (no access; the hostile audit of the target had none either). It appeared four years after Nazarov's paper and is the one place in the literature where a remark on this question could still be hidden. The survey of 2025 (§5.3), which is later, reports nothing.
+
+With this reservation the words "as far as we know … new, except for the special cases that we have mentioned" are justified.
 
 ## 6. Claims and house style
 

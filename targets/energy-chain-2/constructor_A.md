@@ -42,9 +42,9 @@ astronomically large, because the proof starts to work only at a very large scal
 
 Put $w_k=u_k^2$ and let $Q_k$ be the "height": $Q_k-Q_{k-1}=w_k$ and $Q_k'=-2u_k^2u_{k+1}$. On large scales $Q$ solves the Hamilton–Jacobi equation
 $Q_t+2Q_x^{3/2}=0$, whose Hamiltonian is convex, and for this equation the averages of $Q_x$ over long windows obey a maximum principle.
-The chain is not a monotone scheme, so there is no comparison principle for single sites, and fronts overshoot. But it has one more law,
+The chain is not a monotone scheme, so there is no comparison principle for single sites, and fronts overshoot. But it has an entropy law,
 $$u_k'=\mu_{k-1}-\mu_k+\tfrac12(u_{k-1}-u_k)^2,\qquad \mu_k=\tfrac12u_k^2+u_ku_{k+1},$$
-that is, a single entropy with a production of one sign. For a convex conservation law one uniformly convex entropy is enough (Panov; De Lellis, Otto and
+with a production of one sign. For a convex conservation law one uniformly convex entropy is enough (Panov; De Lellis, Otto and
 Westdickenberg). We make the second of these proofs quantitative for the chain, with an error $O(\ell^{-1/100})$ relative to the scale $\ell$ of the window.
 
 Let $\mathcal A(\ell)$ be the supremum, over all times up to $t_*$ and all windows of at least $\ell$ consecutive sites, of the average of $u_k^2$. Trivially $\mathcal A(\infty)\le1$ and
@@ -227,6 +227,9 @@ $$\mathcal D(a,b)\le-\frac{(a-b)^2}{\max(3,b)}\qquad(a,b\ge0). \tag{8.3}$$
 - $a\le2<b$: write $a=2-x$, $b=2+z$, $0\le x\le2$, $z>0$. Then $\mathcal D=ab-\frac2ba^2+\frac12a^2-4b+6$, and expanding in $x$,
 $$\mathcal D=-\frac{2z^2}{z+2}-\frac{xz(z+6)}{z+2}+\frac{x^2(z-2)}{2(z+2)} .$$
 So $\mathcal D+\frac{2z^2}{z+2}+xz+\frac12x^2=\frac{xz(x-4)}{z+2}\le0$. Since $b=z+2\ge2$, $\frac{2z^2}b+xz+\frac{x^2}2\ge\frac{z^2+2xz+x^2}b=\frac{(a-b)^2}b$. ∎
+
+*Remark (not used).* The sign in (8.3) has a general reason. Let $p\ge0$ be nonincreasing on $(0,\infty)$ with $vp(v)$ nondecreasing, and $q'(v)=vp(v)-v^2p'(v)$. Then $p(a)ab-p(b)a^2+q(a)-q(b)$ vanishes at $b=a$, and its derivative in $b$, $[ap(a)-bp(b)]-p'(b)(a^2-b^2)$, has the sign of $a-b$; so it is $\le0$. Here $p=S'$.
+Thus every $g$ with $g'=p$ of this kind (for instance $u$, $\log(1+u)$, $u^r$ with $0<r\le1$) has a production of one sign.
 
 **8.3 Decomposition.** Let $E(a,b):=S'(a)ab+q(a)-\frac32$. Then $S'(b)a^2+q(b)-\frac32=E-\mathcal D$, and (8.2) becomes
 $$F_\xi=\Lambda\,\mathrm I+\mathrm{II},\qquad\mathrm I=(2a^2b-2)(1-S(a))+\mathcal KE+\kappa e\,\mathcal D,\qquad\mathrm{II}=2a^2b-2-3\mathcal K+g(a)-e\,g(b). \tag{8.4}$$
@@ -426,7 +429,7 @@ and $\sum_ku_k\le(N\sum_ku_k^2)^{1/2}$ is bounded. So $\int_0^\infty D\,dt<\inft
 $\min_ku_k(t)\le c\le\max_ku_k(t)$, so $u_k(t)\to c$. A recurrent orbit that converges is constant. ∎
 
 *Consequence for the integrability question.* Periodic Volterra and Toda lattices have nonconstant periodic orbits. A homeomorphism that maps orbits to orbits maps closed orbits to closed orbits, and by Proposition 3 every closed orbit of our chain on a ring (nonnegative states) is a single point. So the flow is not conjugate to such a lattice, not even
-after a change of time along the orbits: there is no substitution of that type. The chain is a dissipative scheme (one conserved density, one entropy with production of one sign), not a dispersive one in the sense of Goodman and Lax, for which an additional conservation law is present.
+after a change of time along the orbits: there is no substitution of that type. The chain is a dissipative scheme (a conserved density and an entropy with production of one sign), not a dispersive one in the sense of Goodman and Lax, for which an additional conservation law is present.
 
 ## 13. Numerical checks (evidence only; nothing in the proof depends on them)
 
@@ -461,7 +464,7 @@ $u_k'=u_{k-1}u_k-au_{k+1}^2$ with $a<1$, a different chain with a different mech
 
 *Credit for the method.*
 - One uniformly convex entropy suffices for a scalar convex conservation law: E. Yu. Panov, Mat. Zametki 55 (1994), no. 5, 116–129; Math. Notes 55 (1994), 517–525 (data taken from the citations in the next two papers). Second proof: C. De Lellis, F. Otto, M. Westdickenberg, *Minimal entropy conditions for Burgers equation*, Quart. Appl. Math. 62 (2004), 687–700, DOI 10.1090/qam/2104269
-  (read: Sections 1–5 in the authors' version). Our proof follows the structure of their Section 4: the primitive is a subsolution by convexity; it is a supersolution because the single entropy, tested with $\min\{h-\zeta-\delta,0\}$, controls the fourth central moment of $u$ (their Proposition 3.2). New here: the exponential weights
+  (read in the authors' version: introduction and Sections 2–4). Our proof follows the structure of their Section 4: the primitive is a subsolution by convexity; it is a supersolution because the single entropy, tested with $\min\{h-\zeta-\delta,0\}$, controls the fourth central moment of $u$ (their Proposition 3.2). New here: the exponential weights
   $\varphi_k$ in place of that test function, the modified entropy $S$ and the inequality of Section 8 for the discrete chain, where neighbouring values are not close, the treatment of large values by (9.8) and the slack $\sigma$, and the quantitative version with errors summable over dyadic scales.
 - A proof of the one-entropy theorem without Hamilton–Jacobi equations: S. G. Krupa, A. F. Vasseur, J. Hyperbolic Differ. Equ. 16 (2019), 157–191, DOI 10.1142/S0219891619500061 (abstract and introduction read).
 - Dispersive schemes, for contrast: J. Goodman, P. D. Lax, Comm. Pure Appl. Math. 41 (1988), 591–613, DOI 10.1002/cpa.3160410506; C. D. Levermore, J.-G. Liu, Physica D 99 (1996), 191–216, DOI 10.1016/S0167-2789(96)00157-1 (bibliographic data and abstracts only).
@@ -481,11 +484,11 @@ $u_k'=u_{k-1}u_k-au_{k+1}^2$ with $a<1$, a different chain with a different mech
 \noindent\textbf{Our progress:} the question is answered in the affirmative: there is an absolute constant $C$ with
 $\sup_{j\ge0,\,t\ge0}u_j(t)\le C$. The constant is not explicit in a useful sense; the literal value $100$ is not proved.
 
-\begin{theorem*}
-There is an absolute constant $C$ such that for every measurable $f:[0,\infty)\to[0,1]$ and all data $u_j(0)\in[0,1]$ the
+\begin{quote}
+\textbf{Theorem.} There is an absolute constant $C$ such that for every measurable $f:[0,\infty)\to[0,1]$ and all data $u_j(0)\in[0,1]$ the
 solution of $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ $(j\ge1)$ satisfies $u_j(t)\le C$ for all $j\ge0$ and $t\ge0$. By
 scaling, $0\le f\le M^2$ and $0\le u_j(0)\le M$ imply $u_j(t)\le CM$; the same bound holds for the two-sided chain on $\Z$.
-\end{theorem*}
+\end{quote}
 \noindent\emph{Proof in brief.} Let $\mathcal A(\ell)$ be the largest average of $u_k^2$ over windows of at least $\ell$ sites, over all
 times up to $t_*$. Then $\mathcal A(\ell)\to$ a limit $\le1$ as $\ell\to\infty$ and $\sup u^2\le\ell\mathcal A(\ell)$, so it is enough to show
 \[
@@ -493,7 +496,7 @@ times up to $t_*$. Then $\mathcal A(\ell)\to$ a limit $\le1$ as $\ell\to\infty$ 
 \]
 with absolute constants, and to multiply over dyadic scales. The heights $Q_k$, $Q_k-Q_{k-1}=u_k^2$, $Q_k'=-2u_k^2u_{k+1}$, solve a
 discrete form of $Q_t+2Q_x^{3/2}=0$. Convexity gives a cone estimate $Q_X(t_0)\le Q_y(s)+(X-y)^3/(27(t_0-s)^2)+{}$error. The
-opposite comparison with the plane solution of the constant state $1$ uses the only entropy of the chain,
+opposite comparison with the plane solution of the constant state $1$ uses the entropy law
 $u_k'=\mu_{k-1}-\mu_k+\frac12(u_{k-1}-u_k)^2$ with $\mu_k=\frac12u_k^2+u_ku_{k+1}$: the functional
 $\sum_k\varphi_k[1+\Lambda(1-S(u_k))]$, $\varphi_k=\exp(-(Q_k-\mathrm{plane})/\kappa)$, $S(u)=u$ for $u\le2$ and
 $2+2\log(u/2)$ for $u>2$, can grow only slowly, because $(2a^3-2)(1-a)+(a^2-1)(\frac32a^2-\frac32)=-\frac12(a-1)^4$.

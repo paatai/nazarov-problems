@@ -59,17 +59,24 @@ for n in (2, 3, 4, 5, 6):
     ts = np.array([-1, -.8, -.4, 0.0, .3, .6, .9]); g = np.array([G(t, n) for t in ts]); kk = np.array([(n - 1) * k(t, n) for t in ts])
     print(f"3. n={n}: max |G-(n-1)k| = {np.abs(g - kk).max():.1e}   (G = {np.round(g, 4)})")
 
-# 4. y = (a,0,..), z = y + r*omega in the plane, x = 0 at height h=1; radial/angular quadrature, a, r = exp-type variables
+# 4. y = (a,0,..), z = y + r*omega in the plane, x = 0 at height 1.  The integral over z in P is taken first (r up to e^17, a up to e^7):
+#    int int |B| diverges logarithmically at infinity, the iterated integral is the one in (6.3) with f = 1.
+#    Nodes are refined near z = foot of the perpendicular (scale 1/a); the contribution of a > e^7 (geometric tail) is added.
+def leg(cuts, m=10):
+    x, w = np.polynomial.legendre.leggauss(m)
+    return (np.concatenate([(u + v) / 2 + (v - u) / 2 * x for u, v in zip(cuts[:-1], cuts[1:])]), np.concatenate([(v - u) / 2 * w for u, v in zip(cuts[:-1], cuts[1:])]))
+
+
 for n in (2, 3):
-    lx = np.linspace(-9, 9, 721); w = lx[1] - lx[0]; a = np.exp(lx)[:, None, None]; r = np.exp(lx)[None, :, None]
-    m = 200; ph = (np.arange(m) + .5) * pi / m; co = np.cos(ph)[None, None, :]
-    p2 = 1 + a * a; q2 = 1 + a * a + r * r + 2 * a * r * co; p, q = np.sqrt(p2), np.sqrt(q2)
-    # K(y).K(y-z) with 3d positions: y.(y-z) = (p^2+r^2-q^2)/2, z.(z-y) = (q^2+r^2-p^2)/2
-    P, Q = p ** (-n - 1.), q ** (-n - 1.)
-    # stable form: multiply by r^n (from r^{n-1} dr = r^n dlog r)
-    rB = r * (P + Q) - r ** float(n) * (P * q ** (1. - n) + Q * p ** (1. - n)) + (n - 1) / 2 * (r * (P + Q) + (p2 - q2) / r * (P - Q))
-    ang = (2 * pi / m) * rB.sum(-1) if n == 2 else (2 * pi * pi / m) * (rB * np.sin(ph)[None, None, :]).sum(-1)
-    area = 2 * pi if n == 2 else 4 * pi
-    val = area * (np.exp(n * lx) * (ang.sum(1) * w)).sum() * w
+    la, wa = leg(np.arange(-7, 7.01, 1.0)); parts = []
+    for t, w in zip(la, wa):
+        A = np.exp(t); s0 = .5 / np.sqrt(1 + A * A); e = [0] + [s0 * 2 ** j for j in range(40) if s0 * 2 ** j < 20]
+        lr, wr = leg(sorted({t - x for x in e if t - x > -12} | {t + x for x in e if t + x < 17} | {-12., 17.}))
+        ph, wp = leg(sorted({pi - x for x in e if x < pi} | {0.}))
+        r = np.exp(lr)[:, None]; p2 = 1 + A * A; q2 = 1 + (A - r) ** 2 + 4 * A * r * np.sin((pi - ph) / 2)[None, :] ** 2; d2 = q2 - p2
+        p, q = p2 ** .5, np.sqrt(q2); P, Q = p ** (-n - 1.), q ** (-n - 1.)
+        rB = r * (P + Q) - r ** float(n) * (P * q ** (1. - n) + Q * p ** (1. - n)) + (n - 1) / 2 * (r * (P + Q) - d2 / r * (P - Q))
+        parts.append(w * A ** n * (rB * wr[:, None] * (2 * wp if n == 2 else 2 * pi * wp * np.sin(ph))[None, :]).sum())
+    parts = (2 * pi if n == 2 else 4 * pi) * np.array(parts).reshape(-1, 10).sum(1)
     bn = pi ** (n / 2) * gamma(.5) / gamma((n + 1) / 2)
-    print(f"4. n={n}: Q_0(H^n|_P) = {val:.4f},  2(n-1)b^2 = {2 * (n - 1) * bn ** 2:.4f}")
+    print(f"4. n={n}: iterated Q_0(H^n|_P) = {parts.sum():.3f} + tail {parts[-1] / (np.e - 1):.3f},  2(n-1)b^2 = {2 * (n - 1) * bn ** 2:.3f}")

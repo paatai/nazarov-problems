@@ -349,3 +349,83 @@ The $\omega$-limit set of $f$ consists of solutions $g$ in $\mathcal K_J$ with $
 **9.4. Remarks.** 1. *A correction of the first plan.* It is not true in general that nonnegative nontrivial solutions of a normal discrete Boltzmann equation are strictly positive: every single velocity, and every pair of velocities that has no other pair with the same sum and the same energy, is a proper closed set $A$, and Maxwellians on $A$ are boundary equilibria for the corresponding $J$. This is why (E) is there. If (E) fails, the proof still gives for every $c\in(h(M_+),h(M_-))$ a solution or a boundary equilibrium on the level $h=c$; the profile may break into a chain $M_-\to E\to M_+$.
 2. *Lattices.* Let $V_N=\{(i+\frac12)/N\}^d\cap(-N,N)^d$ and let $J=(j,P,0,E)$ be the flux (of $1,\xi,v',|v|^2$) of the shock of Theorem 1. For $N$ large there are exactly two Maxwellians on $V_N$ with flux $J$, they are nondegenerate, and Theorem 3 applies: the lattice BGK model has the shock profile. (A Maxwellian on $V_N$ is a product of discrete Gaussians with the same parameter $\kappa=1/T\in\mathbb R$; $\sum\xi_iM_iv_i'=0$ and $j\ne0$ make the factors in the transverse directions symmetric. By (5.3) the longitudinal variance is at most $a^2/4$, so $0<T<\Theta$ for large $N$ by monotonicity, and the proofs of Lemmas 6.1, 6.2, 6.3 for constant orbits and of Lemma 7.1 apply, with $\delta T$ replaced by the transverse energy $\int|\zeta|^2$ of the discrete Gaussians, which converges to $(d-1)T$ and is at most $C(T+\varepsilon^2)$.)
 3. For weak shocks of discrete velocity models see Bose–Illner–Ukai and Bernhoff–Bobylev (Section 11); the count $\dim W^u(M)=n^--k^-$, $\dim W^s(M)=n^+-k^+$ ($n^\pm$ = number of the $i$ with $\xi_i\gtrless0$, $(k^+,k^-)$ the signature of $\sum\xi_iM_i\varphi_i\otimes\varphi_i$) is theirs; it is not needed here.
+
+---
+
+## 10. Bearing on the question of the sheet, and what stays open
+
+The question asks for shock profiles of the *Boltzmann* equation (hard spheres or hard cut-off potentials) at every Mach number, and for a description of their structure. Theorem 1 answers it completely (existence) for the BGK collision term, the standard model with the same conservation laws, the same Maxwellians, the same jump conditions and the H-theorem, with genuine continuous velocities. For the Boltzmann collision term nothing is claimed for strong shocks. The parts of the proof and what happens to them:
+
+| step | BGK | Boltzmann, hard spheres |
+|---|---|---|
+| nonnegative states with given fluxes, exit set | Section 3, 5 | same (finite velocity sets), but boundary equilibria exist (9.4) |
+| $\sup T<\infty$ | maximum principle for $\int\lvert v'\rvert^2f/\rho$ along free flights | *missing.* The gain term does not factorize in $\xi$ and $v'$; the momentum flux $P$ controls the energy only on average over a mean free path |
+| tail of the energy flux $\int\xi\lvert v\rvert^2f$ | Gaussian comparison (Lemma 6.1) | *missing* without the bound for $T$; with it one could use moment production for hard spheres |
+| $\rho T\ge c>0$ | identity (6.2) and the tail estimate | follows in the same way from the tail estimate |
+| $\sup\rho<\infty$ | Proposition 6.3; uses $M\le C\rho^{3/2}$ for slow particles and $D\ge$ relative entropy | *missing.* The entropy production of the Boltzmann operator does not control the relative entropy uniformly, and there is no pointwise bound for the gain near $\xi=0$ |
+| limit in the collision term | strong compactness of $(\rho,u,T)$ | weak compactness by entropy production and averaging lemmas |
+
+So for the Boltzmann equation the first missing estimate is a bound, uniform in the approximation, for the transverse energy $\int|v'|^2f\,dv$ and for the density of the particles with small $|\xi|$, in terms of the three fluxes and the total entropy production.
+
+*Structure.* For BGK we get the bounds (c) of Theorem 1. In particular the temperature never exceeds $\frac14\big(u_-+\frac{T_-}{u_-}\big)^2$; for infinite Mach number and $d=3$ this is $\frac43T_+$. So the overshoot of the temperature, if there is one, is at most one third. We do not know whether $\rho$ is monotone.
+
+---
+
+## 11. Literature
+
+Searches (22 December 2026, web and arXiv): existence of shock profiles for the BGK equation at large or arbitrary Mach number; for discrete velocity models at every amplitude; Conley index for kinetic models; large-amplitude relaxation profiles; stationary BGK and Boltzmann equations in a slab.
+
+*Boltzmann equation, weak shocks.* R. Caflisch, B. Nicolaenko, Comm. Math. Phys. 86 (1982) 161–194; T.-P. Liu, S.-H. Yu, Comm. Math. Phys. 246 (2004) 133–179; G. Métivier, K. Zumbrun, Kinet. Relat. Models 2 (2009); A. Pogan, K. Zumbrun, J. Differential Equations 264 (2018); non-cutoff and Landau: arXiv:2411.00971, arXiv:2402.01581. That profiles of large amplitude are open is said, e.g., in A. Pogan, K. Zumbrun, arXiv:1607.03028, Section 1.3 ("one of the fundamental open problems in the theory"), and in F. Nazarov, K. Zumbrun, Kinet. Relat. Models 15 (2022) 729–752.
+
+*Every amplitude, before this note:* Broadwell model (R. Caflisch, Comm. Pure Appl. Math. 32 (1979) 521–554, explicit solutions); kinetic models of *scalar* conservation laws (F. Golse 1998; C. Cuesta, C. Schmeiser 2007). The review of C. Cuesta, S. Hittmeir, C. Schmeiser, "Kinetic shock profiles for nonlinear hyperbolic conservation laws" says: "For systems of nonlinear conservation laws only results for small amplitude shock waves are available."
+
+*BGK equation and shocks.* Numerical: H. Liepmann, R. Narasimha, M. Chahine, Phys. Fluids 5 (1962) 1313–1324, and many later papers. L. Holway, "Existence of kinetic theory solutions to the shock structure problem", Phys. Fluids 7 (1964) 911–913, is about the convergence of Grad's moment expansion at large Mach number (see W. Weiss, Phys. Fluids 8 (1996) 1689–1690, and arXiv:1909.06157), not about existence for the kinetic equation. A. Kh. Khachatryan, Kh. A. Khachatryan, "Solvability of a nonlinear model Boltzmann equation in the problem of a plane shock wave", Theoret. and Math. Phys. 189 (2016) 1609–1623, study the integral equations of the BGK shock. They say in the introduction that the problem of the shock structure has not been solved so far, and they construct an approximate solution: outside an interval $[-r,r]$ the unknowns are replaced by constants, in the equation for $T$ the velocity is frozen, and the resulting *decoupled* scalar equations are solved (Theorems 1–4 there); the coupled system on the line is not treated. Stationary BGK equation in a slab with large boundary data: S. Ukai, Transport Theory Statist. Phys. 21 (1992) 487–500, and later papers; there the lower bound for the energy at fixed fluxes plays a role similar to Lemma 6.2.
+
+*Discrete velocity models.* R. Gatignol, Phys. Fluids 18 (1975) 153–161 (six coplanar velocities); C. Bose, R. Illner, S. Ukai, Transport Theory Statist. Phys. 27 (1998) 35–66, and N. Bernhoff, A. Bobylev, Commun. Math. Sci. 5 (2007) 815–832: weak shocks for general models, dimensions of the stable and unstable manifolds. B. Kaźmierczak, K. Piechór, Math. Comput. Modelling 31 (2000), no. 13, 77–92 (Part I) and Part II (2002): Conley index for a four-velocity model of a van der Waals gas. H. Cornille (1991) and others: explicit special solutions.
+
+*Method.* Existence of shock structure by index and isolating blocks: C. Conley, J. Smoller; D. Gilbarg (1951) for the Navier–Stokes profile. T. Ważewski's principle and C. Conley, "Isolated invariant sets and the Morse index", CBMS 38 (1978).
+
+*Verdict.* Theorem 1: NEW AS FAR AS WE CAN TELL. Theorems 3 and 4 (every amplitude, general models): NEW AS FAR AS WE CAN TELL; the count of dimensions and the weak case are known. Theorem 2: the index argument is standard; the computation of the exit set by visibility from a point of the flux leaf, without continuation, was not found.
+
+---
+
+## 12. Steps that an auditor should attack hardest
+
+1. Section 3.2–3.5: the visibility argument, (3.4), the splitting (3.5) under the assumption that $M$ is not connected, and the claim $\Phi^{-1}(0)=A$ near $A$.
+2. Lemma 5.3 and Lemma 5.4: that $T<\Theta$ on the whole polytope and that (5.5) keeps $0\le G\le\delta\Theta F$.
+3. Lemma 6.1: it must not use a bound for $\rho$. Lemma 6.2: the sign of the part $\xi<0$.
+4. Proposition 6.3: the choice $r_0\sim R^{-1/2}$, the point $x_1$, the use of the entropy production (6.3), and uniformity in $N$ in the regime $T\lesssim\varepsilon^2$, where the discrete Gaussians are not close to Gaussians.
+5. Lemma 7.1: no spurious Maxwellians in $\mathcal K_N$ for large $N$.
+6. Section 8.4: the limit is not constant because of (8.1).
+
+## 13. Proposed text for the sheet (LaTeX)
+
+```latex
+\paragraph{Known results and partial progress.}
+For the BGK model of the Boltzmann equation the question has a positive answer.
+
+\begin{theorem}
+Let $d\ge1$, let $\nu(\rho,u,T)>0$ be continuous, and let $M_-$, $M_+$ be Maxwellians on $\mathbb R^d$ whose
+parameters satisfy the jump conditions, with $u_->0$ and $u_-^2>\frac{d+2}dT_-$. Then the equation
+$v_1\partial_xf=\nu(\rho,u,T)\,(M[f]-f)$ has a solution $f>0$ on $\mathbb R\times\mathbb R^d$ with
+$f(x,\cdot)\to M_\pm$ as $x\to\pm\infty$. There is no restriction on the Mach number. Moreover
+$T(x)\le\frac14\bigl(u_-+T_-/u_-\bigr)^2$ for all $x$.
+\end{theorem}
+
+\emph{Idea of the proof.} The equation is discretized in $v_1$ so that the fluxes of mass, momentum and energy are
+conserved. For fixed fluxes the nonnegative states form a compact polytope. The flow leaves it exactly through the facets
+that are visible from a point of the flux space, so the exit set is a deformation retract of the polytope, and by an
+index argument the two Maxwellians must be joined by an orbit, without any smallness. The temperature is bounded by a
+maximum principle for the transverse temperature, the pressure is bounded below by the flux of energy, and the density is
+bounded above by the entropy production near a point of maximal density. These bounds do not depend on the
+discretization.
+
+The same index argument gives shock profiles of every amplitude for discrete velocity models with the BGK collision term,
+and for the discrete Boltzmann equation if no boundary equilibrium has an entropy flux between those of the two Maxwellians.
+
+\emph{What remains.} Existence for the Boltzmann equation (hard spheres, hard cut-off potentials) at large Mach number.
+Missing are bounds for the energy of the transverse motion and for the density of slow particles in terms of the fluxes and
+of the entropy production.
+```
+
+Bibliography for the sheet: the entries of Section 11 (Caflisch 1979; Caflisch–Nicolaenko 1982; Cuesta–Hittmeir–Schmeiser; Bose–Illner–Ukai 1998; Bernhoff–Bobylev 2007; Kaźmierczak–Piechór 2000; Ukai 1992; Khachatryan–Khachatryan 2016).

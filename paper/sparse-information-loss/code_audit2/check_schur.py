@@ -1,4 +1,5 @@
-# Lemma 5.2: sup_x int theta_j(x,y) dy / kappa for n = 1 (exact recursion over the tree, random and adversarial points x).
+# Lemma 5.2: sup_x int theta_j(x,y) dy / kappa for n = 1. Recursion over the tree; cells far from x are replaced by an upper
+# bound, so the printed numbers are upper bounds for the sampled points x (random points and points near the centre).
 import math, random
 random.seed(7)
 def cells(a,l,N,r):
@@ -9,8 +10,6 @@ def cells(a,l,N,r):
     return out
 def theta(x,j,N,r,om):
     omt=lambda t: om(min(2*t,0.5)); eps=2.0**-(N-1)
-    # returns the exact contribution of S_i's cells P with x not in P by the bound of the proof is NOT used: the sum over
-    # descendants of P is replaced by an exact recursion only for the nearest ones, and by its upper value (3 x) far away.
     def rec(a,l,d):   # integral over the cells of the cubes of generation d below (a,l) (d=0: cells of this cube)
         tot=0.0
         for (b,s) in cells(a,l,N,r):
@@ -21,7 +20,7 @@ def theta(x,j,N,r,om):
             else:
                 pb,ps=b+s/4,s/4; D=abs(x-(pb+ps/2))
                 if D<4*s: tot+=rec(pb,ps,d-1)
-                else: # all descendants have the relative size at most 2^{-r-1} ps/D
+                else: # all cells below P' have side at most 2^{-r-1} ps and distance at least D-ps/2 from x
                     tot+=ps*(1-eps)**1*4.0**-(d-1)*omt(2.0**(-r-1)*ps/D*2)/ (D-ps)
         return tot
     return rec(0.0,1.0,j)

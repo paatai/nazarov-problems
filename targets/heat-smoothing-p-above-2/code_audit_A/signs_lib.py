@@ -23,3 +23,13 @@ def solve(sig, x, low, rng):
         J = np.array([low.T @ (sig * np.prod(1 + np.delete(a, i) * np.delete(x, i, 1), axis=1) * x[:, i]) / len(x) for i in range(n)]).T
         a = np.clip(a - np.linalg.lstsq(J, F, rcond=None)[0], -1, 1)
     f = sig * np.prod(1 + a * x, axis=1); return a if np.abs(low.T @ f).max() / len(x) < 1e-11 and np.abs(f).max() > 1e-6 else None
+
+
+def is_tensor(f, n):
+    """f = g(x_A) h(x_B) with E g = E h = 0 for some partition A, B?"""
+    F = f.reshape((2,) * n)
+    for r in range(1, n // 2 + 1):
+        for A in itertools.combinations(range(n), r):
+            B = [i for i in range(n) if i not in A]; M = F.transpose(list(A) + B).reshape(2 ** r, -1); s = np.linalg.svd(M, compute_uv=False)
+            if s[1] < 1e-7 * s[0] and abs(M.sum(0)).max() < 1e-7 * s[0] and abs(M.sum(1)).max() < 1e-7 * s[0]: return True
+    return False

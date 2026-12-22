@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# More scales for the perpendicular-segment set of covariance.py (N = 4): max of |h_Q| by generation of Q, for 6 and 7 levels.
+# More scales for the perpendicular-segment set of covariance.py (N = 4): max of |h_Q| by generation of Q.  usage: python3 covariance_deep.py 4 5 6
 import sys, numpy as np
 src = open("covariance.py").read(); src = src[:src.index("rng = ")].replace("hermgauss(6)", "hermgauss(4)"); exec(src)
 def huov(k, N=4):

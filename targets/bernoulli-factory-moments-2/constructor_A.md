@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N186. Bernoulli factories with a finite α-th moment: a complete characterization by local approximation
 
-Constructor A, 22 December 2026, started 02:46 PT, this version @@TIME@@ PT. Problem: Holtz–Nazarov–Peres, *New coins from old, smoothly*, Section 7, last paragraph.
+Constructor A, 22 December 2026, started 02:46 PT, this version 03:57 PT. Problem: Holtz–Nazarov–Peres, *New coins from old, smoothly*, Section 7, last paragraph.
 
 **Status: PROVED (needs hostile audit and blind reconstruction).** For every $\alpha>0$ and every continuous $f:[0,1]\to(0,1)$ it is characterized when $f$ has a factory with $\sup_p\mathbf E_pN^\alpha<\infty$, and when it has one with $\mathbf E_pN^\alpha<\infty$ for every $p\in[0,1]$. The condition involves only the errors $b_n(f;p)$ of local approximation of $f$ by polynomials on the intervals $[p-\Delta_n(p),p+\Delta_n(p)]$ with the step $\Delta_n$ of the source, and the behaviour of $f$ at the two end points. It is none of the natural conditions $B^{2\alpha}_{\infty,1}$, $B^{2\alpha}_{\infty,\infty}$, $F^{2\alpha}_{\infty,1}$. The conjectured atomic condition of type $L^\infty(\ell^1)$ is necessary, but it is not sufficient, not even for the pointwise property (Theorem 2). With tails of order $2\alpha$ and an additional iterated-logarithm factor it is sufficient (Corollary E). Not claimed: values of constants, a formula for the best funnels in Theorem 1.
 
@@ -46,7 +46,7 @@ $$\sup_{0<p<1}\ \sum_{n\in\mathbb D,\ nv(p)\ge1}n^\alpha\,W_n(p)<\infty .$$
 
 **The same is true for (P)**: replace "$\sup_{p\in[0,1]}\mathbf E_pN^\alpha<\infty$" by "$\mathbf E_pN^\alpha<\infty$ for every $p\in[0,1]$" in 1, and "$\sup_{0<p<1}\sum\dots<\infty$" by "$\sum\dots<\infty$ for every $p\in(0,1)$" in 2 and 3.
 
-(In the uniform version with $\alpha>1$ the condition $(\partial)$ follows from the rest of 3; see 7.2.)
+(In the uniform version with $\alpha>1$ the condition $(\partial)$ follows from the rest of 3; see 7.2. The continuity of $f$ is no restriction: if $f$ has a factory, then $f=\sum_n\mathbf P_p(N=n,Y=1)$ and $1-f=\sum_n\mathbf P_p(N=n,Y=0)$ are sums of nonnegative polynomials, so both are lower semicontinuous.)
 
 ## 1.3 Theorem 2 (bounded atomic sums do not suffice)
 
@@ -81,8 +81,8 @@ then $f$ has (U); if the sum is finite for every $p\in(0,1)$, then $f$ has (P). 
 | Theorem 1, (U) and (P), all $\alpha>0$ | [proved], Sections 2–7 |
 | Theorem 2 | [proved], Section 8, uses Theorem 1 |
 | Corollaries A–E | [proved], Section 9 |
-| Elementary inequalities (2.1), (2.3), Lemma 2.1, Lemma 2.2, Lemma 3.1, Lemma 3.4 | [proved]; also tested numerically (random points on the logistic scale), [numerical] control only |
-| Lemma 3.2 and (3.2) for adversarial rules, also near an end point and with $\beta>0$: 45 rules with 11 dyadic scales, critical rules with 14 scales and in the self-similar Gaussian limit with 60 scales | [numerical] control only: the constants stay bounded |
+| Elementary inequalities (2.1), (2.3), Lemma 2.1, Lemma 2.2, Lemma 3.1, Lemma 3.4 | [proved]; also tested at random points on the logistic scale, [numerical] control only (`code_A/`) |
+| Lemma 3.2 and (3.2) for 15 adversarial rules with $\beta=0,1,2$ on 11 dyadic scales, also near an end point; (R2) for critical rules in the self-similar Gaussian limit on 61 scales | [numerical] control only (`code_A/`): the constants stay bounded |
 
 ---
 

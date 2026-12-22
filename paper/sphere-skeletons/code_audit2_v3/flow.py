@@ -13,9 +13,14 @@ def to_sphere(z):
     return np.stack([2 * z.real / n, 2 * z.imag / n, (np.abs(z) ** 2 - 1) / n], -1)
 
 
+def dist2(x, A):
+    """1 - x.a = |x-a|^2/2, computed from the difference to avoid cancellation near the points of A."""
+    return 0.5 * ((x[..., None, :] - A) ** 2).sum(-1)
+
+
 def field(x, A):
     """X_A(x) = (1/2) sum P_x(a)/(1 - x.a), formula (10.1); x has shape (..., 3)."""
-    d = 1 - x @ A.T
+    d = dist2(x, A)
     v = 0.5 * (1 / d) @ A
     return v - (v * x).sum(-1, keepdims=True) * x
 
@@ -47,7 +52,7 @@ def critical_points(A, rng, starts=4000, near=-3):
     # Newton's method in the tangent plane with a limited step
     for _ in range(60):
         F = -field(x, A)
-        d = 1 - x @ A.T
+        d = dist2(x, A)
         t = np.where(np.abs(x[:, [2]]) < 0.9, np.array([[0, 0, 1.0]]), np.array([[1.0, 0, 0]]))
         e1 = np.cross(t, x)
         e1 /= np.linalg.norm(e1, axis=1, keepdims=True)

@@ -1,0 +1,10 @@
+singular values of the six functionals: [3.366 2.32  2.314 2.044 1.516 1.207]  residual 7.216449660063518e-16
+b_0,b_1 = 6.974028020628067e-17 1.0741967575122969e-16
+|b_m|, m=2..8: [2.1192 0.173  0.1025 0.1211 1.9306 0.1211 0.1025]
+g_0        | tau=+0.02: max|y| on D, joined to the opposite sector: (5.87, False) | tau=-0.02: (9.0, True)
+M=6 sup|g_M-g_0| on B(0,9): 6.5e-01  g_M | tau=+0.02: max|y| on D, joined to the opposite sector: (5.87, False) | tau=-0.02: (9.0, True)
+M=9 sup|g_M-g_0| on B(0,9): 5.0e-01  g_M | tau=+0.02: max|y| on D, joined to the opposite sector: (5.83, False) | tau=-0.02: (9.0, True)
+M=12 sup|g_M-g_0| on B(0,9): 1.6e-02  g_M | tau=+0.02: max|y| on D, joined to the opposite sector: (5.87, False) | tau=-0.02: (9.0, True)
+M=14 sup|g_M-g_0| on B(0,9): 6.1e-04  g_M | tau=+0.02: max|y| on D, joined to the opposite sector: (5.87, False) | tau=-0.02: (9.0, True)
+M=16 sup|g_M-g_0| on B(0,9): 1.5e-04  g_M | tau=+0.02: max|y| on D, joined to the opposite sector: (5.87, False) | tau=-0.02: (9.0, True)
+M=20 sup|g_M-g_0| on B(0,9): 4.5e-07  g_M | tau=+0.02: max|y| on D, joined to the opposite sector: (5.87, False) | tau=-0.02: (9.0, True)

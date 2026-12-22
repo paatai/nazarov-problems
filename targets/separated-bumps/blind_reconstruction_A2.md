@@ -26,7 +26,7 @@ No correction of the statements is needed. The only imported theorem is the poin
 
 𝒟 is a dyadic lattice. ⟨f⟩_Q^u = u(Q)^{-1}∫_Q fu (0 if u(Q) = 0). A_Sf = Σ_{Q∈S}⟨f⟩_Q1_Q. A family S ⊂ 𝒟 is Λ-Carleson if Σ_{Q'∈S,Q'⊂Q}|Q'| ≤ Λ|Q| for Q ∈ S. It is *ε-thin* if Σ_{Q'∈S,Q'⊊Q}|Q'| ≤ ε|Q| for Q ∈ S. Subfamilies inherit both properties. **We fix ε = 2^{-9}.** log is natural, log_2 has base 2. C_p depends only on p.
 
-**1.1 Sparse domination.** The one imported theorem is [L, Theorem 3.1]. *Let T be bounded on L², Tf(x) = ∫K(x,y)f(y)dy for x ∉ supp f, |K(x,y)| ≤ C_K|x−y|^{−n}, and |K(x,y)−K(x′,y)| + |K(y,x)−K(y,x′)| ≤ ω(|x−x′|/|x−y|)|x−y|^{−n} for |x−y| > 2|x−x′|, where ω: [0,1] → [0,∞) is increasing and subadditive, ω(0) = 0 and ∫_0^1ω(t)dt/t < ∞. Then for every F ∈ L^1(R^n) with compact support there is a family 𝒮 of cubes with pairwise disjoint sets E_Q ⊂ Q, |E_Q| ≥ η_n|Q| (Q ∈ 𝒮), such that |TF| ≤ C_TΣ_{Q∈𝒮}⟨|F|⟩_Q1_Q a.e.* We use it for F = fu, which is integrable with compact support.
+**1.1 Sparse domination.** The one imported theorem is [L, Theorem 3.1]. *Let T be bounded on L², Tf(x) = ∫K(x,y)f(y)dy for x ∉ supp f, |K(x,y)| ≤ C_K|x−y|^{−n}, and |K(x,y)−K(x′,y)| + |K(y,x)−K(y,x′)| ≤ ω(|x−x′|/|x−y|)|x−y|^{−n} for |x−y| > 2|x−x′|, where ω: [0,1] → [0,∞) is increasing and subadditive, ω(0) = 0 and ∫_0^1ω(t)dt/t < ∞. Then for every F ∈ L^1(R^n) with compact support there is a family 𝒮 of cubes with pairwise disjoint sets E_Q ⊂ Q, |E_Q| ≥ η_n|Q| (Q ∈ 𝒮), such that |TF| ≤ C_TΣ_{Q∈𝒮}⟨|F|⟩_Q1_Q a.e.* (So “Dini modulus of continuity” in the statement is read as in [L].) We use the theorem for F = fu, which is integrable with compact support.
 
 *Dyadic form* ([L, Remark 4.3]). By [LN, Remark 3.2 with m = 1] there are 3^n dyadic lattices 𝒟_i such that every cube Q is contained in a cube of one of them of measure at most 3^n|Q|; we choose one such cube R_Q for every Q ∈ 𝒮. Then ⟨|F|⟩_Q ≤ 3^n⟨|F|⟩_{R_Q}. Let S_i ⊂ 𝒟_i be the set of the cubes R_Q in 𝒟_i, and let N_R be the number of Q ∈ 𝒮 with R_Q = R. The sets E^R = ∪_{R_Q=R}E_Q ⊂ R are disjoint for different R ∈ S_i, and |R| ≥ |E^R| ≥ N_Rη_n3^{−n}|R|. So N_R ≤ Λ_n := 3^n/η_n, and Σ_{R'∈S_i,R'⊂R}|R'| ≤ Λ_nΣ|E^{R'}| ≤ Λ_n|R|. Hence |TF| ≤ C'_TΣ_{i≤3^n}A_{S_i}|F| a.e., and every S_i is Λ_n-Carleson.
 
@@ -211,6 +211,8 @@ Searched after the proofs were complete; only abstracts, listings and bibliograp
 - **Theorem A with arbitrary growth functions** (no convexity, no doubling, explicit dependence on I_1, I_2) and the weak type part (b): no source found in the abstracts.
 - **Theorem C** must be compared with the condition of [RS], which was improved in [Ler], and with [Ra]; the abstracts do not state the conditions.
 - [W] (abstract, 15 December 2026) disproves a conjecture of Li on quotients of local Lebesgue and Orlicz norms. It also says that each of two logarithmic exponents is sharp regardless of the size of the other one, which agrees with 8.2.
+- [C] (abstract, 17 November 2026) states for all 1 < p < ∞ that the one-supremum conjecture for A_p weights fails by a power of a logarithm, and that a bound with logarithmic corrections of powers 1/p' and 1/p holds. This fits Theorem B: if sup_Qρ_Q(u) ≤ A_0, then α(t) = max(1, t/A_0) is admissible with ∫_1^∞dt/(tα(t)) = 1 + log A_0, so the first term of the bound is C(2 + log A_0)^{1/p}(sup_Q⟨u⟩_Q^{p−1}⟨v⟩_Qρ_Q(u))^{1/p}. For p ≠ 2 the reader of [Z] should also compare [C].
+- Titles of the papers since 2018 that cite [Lac], [TV], [Ler], [RS], [NRV], [CRV] or [Z] were checked in a citation database; no other title announces the separated bump theorem.
 
 **References.** Statements checked in the text (arXiv version):
 [L] A. K. Lerner, On pointwise estimates involving sparse operators, New York J. Math. 22 (2016), 341–349, arXiv:1512.07247 (Theorem 3.1, Remark 4.3).
@@ -220,6 +222,7 @@ Searched after the proofs were complete; only abstracts, listings and bibliograp
 
 Known to us only through abstract and bibliographic data:
 [ACM] T. C. Anderson, D. Cruz-Uribe, K. Moen, Publ. Mat. 59 (2015), 17–43, arXiv:1308.2026.
+[C] X. Cen, A counterexample to the one-supremum conjecture and sharp logarithmic weighted bounds for Calderón–Zygmund operators, arXiv:2611.22097.
 [CRV] D. Cruz-Uribe, A. Reznikov, A. Volberg, Adv. Math. 255 (2014), 706–729, arXiv:1112.0676.
 [Lac] M. T. Lacey, On the separated bumps conjecture for Calderón–Zygmund operators, Hokkaido Math. J. 45 (2016), 223–242, arXiv:1310.3507.
 [Ler] A. K. Lerner, On separated bump conditions for Calderón–Zygmund operators, Proc. Amer. Math. Soc. 150 (2022), 1197–1208, arXiv:2008.05866.
@@ -235,5 +238,5 @@ Known to us only through abstract and bibliographic data:
 
 - Times are Pacific time, 22 December 2026. The first version with the verdict table was saved at 03:26, not at 03:00 as asked, because a first attempt was interrupted.
 - The proofs (1.2–7) were complete before the first look at any source (03:36). After that only 1.1 (exact statement of [L] and the dyadic form), one sentence in Section 2 (“We may take K > 0”) and Sections 8–11 were written.
-- 03:36–03:44: the four sources of the first list were downloaded, and only definitions, statements and the text next to them were read; listings and abstracts were searched on arXiv, and bibliographic data in a public database. No text with a proof of a separated bump theorem was opened. The abstract of [Z] names its tools in one sentence; it was read after our proofs were complete.
+- 03:36–03:54: the four sources of the first list were downloaded, and only definitions, statements and the text next to them were read; listings and abstracts were searched on arXiv, and bibliographic and citation data in public databases. No text with a proof of a separated bump theorem was opened. The abstract of [Z] names its tools in one sentence; it was read after our proofs were complete.
 - No search result came from a public copy of this repository.

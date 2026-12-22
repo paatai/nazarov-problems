@@ -1,0 +1,65 @@
+--- a/main.tex	2026-12-22 11:50:28.075065210 +0000
++++ b/main.tex	2026-12-22 11:50:28.083065216 +0000
+@@ -543,7 +543,7 @@
+ 
+ \section{The exact condition on the averages, and other exponents}\label{s:exact}
+ 
+-In this section we improve Theorem~\ref{thm:onelog}. For $p=2$ we determine the functions that can replace the power in \eqref{eq:onelog}, and we show that it is enough to bump one of the two measures. Let $\psi$ be as in Theorem~\ref{thm:joint}, that is, $\psi\colon(0,\infty)\to[1,\infty)$ is nonincreasing on $(0,1]$, nondecreasing on $[1,\infty)$, and
++In this section we improve Theorem~\ref{thm:onelog}. We determine the functions that can replace the power in \eqref{eq:onelog}, for all exponents, and we show that it is enough to bump one of the two measures. Let $\psi$ be as in Theorem~\ref{thm:joint}, that is, $\psi\colon(0,\infty)\to[1,\infty)$ is nonincreasing on $(0,1]$, nondecreasing on $[1,\infty)$, and
+ \begin{equation}\label{eq:H}
+ H_\psi=\sum_{k\in\Z}\frac1{\psi(2^k)}<\infty .
+ \end{equation}
+@@ -566,18 +566,18 @@
+ For example, if $1<p\le2$ and the numbers $\ave\mu_Q^{p-1}\ave\nu_Q(1+|\log\ave\mu_Q|)^{1+\eps}$ are bounded for some $\eps>0$, then all $T_\mu$ are bounded from $L^p(\mu)$ to $L^p(\nu)$.
+ 
+ \begin{proposition}\label{thm:theta}
+-Let $\theta\colon(0,\infty)\to[1,\infty)$ be nondecreasing. The following are equivalent.
++Let $1<p<\infty$, and let $\theta\colon(0,\infty)\to[1,\infty)$ be nondecreasing. For measures $\mu$, $\nu$ and a cube $Q$ put $a_Q=\ave\mu_Q^{p-1}\ave\nu_Q$ if $p\le2$ and $a_Q=\ave\nu_Q^{p'-1}\ave\mu_Q$ if $p>2$. The following are equivalent.
+ \begin{enumerate}
+ \item[(i)] $\displaystyle\int_1^\infty\frac{dt}{t\,\theta(t)}<\infty$.
+ \item[(ii)] For all measures $\mu$ and $\nu$ on $\R^n$ with
+ \begin{equation}\label{eq:theta}
+-\sup_Q\,\ave\mu_Q\ave\nu_Q\,\theta\bigl(\max\{\ave\mu_Q,\ave\nu_Q\}\bigr)<\infty
++\sup_Q\,a_Q\,\theta\bigl(\max\{\ave\mu_Q,\ave\nu_Q\}\bigr)<\infty
+ \end{equation}
+-and for all Calder\'on--Zygmund operators $T$, the operator $T_\mu$ is bounded from $L^2(\mu)$ to $L^2(\nu)$.
++and for all Calder\'on--Zygmund operators $T$, the operator $T_\mu$ is bounded from $L^p(\mu)$ to $L^p(\nu)$.
+ \end{enumerate}
+ \end{proposition}
+ 
+-For $\theta(t)=(1+\log^+t)^{1+\eps}$ condition \eqref{eq:theta} follows from $K_\eps(\mu,\nu)<\infty$. So Proposition~\ref{thm:theta} contains the qualitative part of Theorem~\ref{thm:onelog}.
++If $p=2$, then $a_Q=\ave\mu_Q\ave\nu_Q$, and for $\theta(t)=(1+\log^+t)^{1+\eps}$ condition \eqref{eq:theta} follows from $K_\eps(\mu,\nu)<\infty$. So Proposition~\ref{thm:theta} contains the qualitative part of Theorem~\ref{thm:onelog}.
+ 
+ For densities, the testing inequality behind Proposition~\ref{thm:separated}(a), which is Proposition~\ref{prop:sep} below, was conjectured by Lerner \cite[(6.4)]{Le22}. He proved it for the cubes with $\ave\mu_Q\ge1$ if $\psi(t)\le Ce^{\sqrt t}$, and with an additional factor for the other cubes \cite[Theorem~4.1]{Le22}. Before, Rahm and Spencer \cite[Theorem~1.2]{RS} proved it under the stronger assumption $\sum_k\psi(2^k)^{-1/p}<\infty$. For sparse operators and general measures, Proposition~\ref{thm:separated}(a) is the case $\alpha=0$ of \cite[Conjecture~2.1]{Ra}. A different proof for densities is contained in the companion paper \cite{Sep}.
+ 
+@@ -636,9 +636,9 @@
+ Put $\tilde\psi(b)=\psi((M/b)^r)$ for $b>M$, $\tilde\psi(b)=1$ for $1\le b\le M$, and $\tilde\psi(b)=\min\{\psi(b^{-r/2}),b^{-r/2}\}$ for $b<1$. This function is nonincreasing on $(0,1]$, nondecreasing on $[1,\infty)$, and at least $1$. The sum of $1/\tilde\psi(2^k)$ over $k<0$ is at most $\sum_{k\ge1}(1/\psi(2^{kr/2})+2^{-kr/2})$. This is finite, because every interval $[2^i,2^{i+1})$ contains at most $1+2/r$ of the numbers $2^{kr/2}$. The sum over $k\ge0$ is finite for the same reason. It remains to show that $b^ra\,\tilde\psi(b)\le M^r$. For $1\le b\le M$ this is \eqref{eq:ab}. Let $b>M$. By \eqref{eq:ab}, $a\le(M/b)^r<1$. So $\psi(a)\ge\psi((M/b)^r)=\tilde\psi(b)$, and the claim follows from \eqref{eq:ab}. Let $b<1$. If $a\ge b^{-r/2}$, then $\psi(a)\ge\psi(b^{-r/2})\ge\tilde\psi(b)$, and we can use \eqref{eq:ab} again. If $a<b^{-r/2}$, then $b^ra\,\tilde\psi(b)<b^{r/2}\,b^{-r/2}=1$.\qed
+ 
+ \subsection{Proof of Proposition \ref{thm:theta}}
+-Let (i) hold and let $M$ be the supremum in \eqref{eq:theta}. Put $\psi(t)=\theta(t)$ for $t>1$ and $\psi(t)=\min\{\theta(t^{-1/2}),t^{-1/2}\}$ for $t\le1$. This function is nonincreasing on $(0,1]$, nondecreasing on $[1,\infty)$, and at least $1$, and (i) implies \eqref{eq:H}. Let $a=\ave\mu_Q$ and $b=\ave\nu_Q$. We claim that $ab\,\psi(a)\le\max\{M,1\}$. This is clear if $a>1$, because then $\psi(a)=\theta(a)\le\theta(\max\{a,b\})$. Let $a\le1$. If $b\ge a^{-1/2}$, then $\theta(\max\{a,b\})\ge\theta(a^{-1/2})\ge\psi(a)$. If $b<a^{-1/2}$, then $ab\,\psi(a)<a^{1/2}a^{-1/2}=1$. So $M_1<\infty$ for $p=2$, and Proposition~\ref{thm:separated}(b) gives (ii).
++If we exchange $\mu$ and $\nu$ and replace $p$ by $p'$ and $T$ by its adjoint, then neither (i) nor (ii) changes. So we may assume that $p\le2$. Let (i) hold, let $M$ be the supremum in \eqref{eq:theta}, and let $\kappa=(p-1)/2$. Put $\psi(t)=\theta(t)$ for $t>1$ and $\psi(t)=\min\{\theta(t^{-\kappa}),t^{-\kappa}\}$ for $t\le1$. This function is nonincreasing on $(0,1]$, nondecreasing on $[1,\infty)$, and at least $1$, and (i) implies \eqref{eq:H}. Let $a=\ave\mu_Q$ and $b=\ave\nu_Q$. We claim that $a^{p-1}b\,\psi(a)\le\max\{M,1\}$. This is clear if $a>1$, because then $\psi(a)=\theta(a)\le\theta(\max\{a,b\})$. Let $a\le1$. If $b\ge a^{-\kappa}$, then $\theta(\max\{a,b\})\ge\theta(a^{-\kappa})\ge\psi(a)$. If $b<a^{-\kappa}$, then $a^{p-1}b\,\psi(a)<a^{2\kappa}a^{-\kappa}a^{-\kappa}=1$. So $M_1<\infty$, and Proposition~\ref{thm:separated}(b) gives (ii).
+ 
+-Suppose that (i) does not hold. Let $\mu=\delta_0$, $\eta_k=1/\theta(2^{kn})$ and $\nu=\nu_\eta$ as in \eqref{eq:nu}. Let $Q$ be a cube with $\mu(Q)\nu(Q)>0$, and let $k$ be as in \eqref{eq:aver}. Then $\ave\mu_Q\le2^{kn}$, $\ave\nu_Q\le\frac43\,2^{-kn}\le1$ and $\ave\mu_Q\ave\nu_Q\le\frac43\eta_k$. So $\ave\mu_Q\ave\nu_Q\,\theta(\max\{\ave\mu_Q,\ave\nu_Q\})\le\frac43\eta_k\theta(2^{kn})=\frac43$, and \eqref{eq:theta} holds. By monotonicity $\sum_k\eta_k=\sum_{k\ge1}1/\theta(2^{kn})=\infty$, and by Theorem~\ref{thm:point}(a) statement (ii) does not hold.\qed
++Suppose that (i) does not hold. Let $\mu=\delta_0$, $\eta_k=1/\theta(2^{kn})$ and $\nu=\sum_{k\ge1}2^{-knp}\eta_k\,\delta_{2^{-k}e_1}$. Let $Q$ be a cube with $\mu(Q)\nu(Q)>0$, and let $k$ be the least index with $2^{-k}e_1\in Q$. Then $|Q|>2^{-kn}$, and $\nu(Q)\le\eta_k\sum_{j\ge k}2^{-jnp}\le2\cdot2^{-knp}\eta_k$, because $\eta_j\le\eta_k$ for $j\ge k$ and $np>1$. So $\ave\mu_Q\le2^{kn}$, $\ave\nu_Q\le2\le2^{kn}$ and $a_Q=|Q|^{-p}\nu(Q)\le2\eta_k$. Therefore $a_Q\,\theta(\max\{\ave\mu_Q,\ave\nu_Q\})\le2\eta_k\theta(2^{kn})=2$, and \eqref{eq:theta} holds. The kernel of the first Riesz transform is $c_n|x|^{-n}$ at the points $x=2^{-k}e_1$, $y=0$. If it defined a bounded operator from $L^p(\mu)$ to $L^p(\nu)$, then $\int|x|^{-np}\,d\nu=\sum_k\eta_k$ would be finite. But by monotonicity $\sum_k\eta_k=\sum_{k\ge1}1/\theta(2^{kn})=\infty$. So (ii) does not hold.\qed
+ 
+ \begin{remark}\label{rem:combine}
+ \emph{Combination with separated Orlicz bumps.} The proof of Proposition~\ref{prop:sep} uses the finiteness of $M_1$ only for the cubes of $\cS$. So one can split a sparse family into parts and use different conditions for them. For a measure $\mu$ with density $w$ and singular part $\mu_\sing$ let $\|\mu\|_{\Phi,Q}=\|w\|_{\Phi,Q}$ if $\mu_\sing(Q)=0$, and $\|\mu\|_{\Phi,Q}=\infty$ otherwise. Let $\Phi$ be a Young function with $\int^\infty dt/\Phi(t)<\infty$. For densities, Pavlov \cite[Theorem~1.2]{Pa} proved an analogue of \eqref{eq:sep} for $p=2$ with $\sup_Q\|\mu\|_{\Phi,Q}\ave\nu_Q$ in place of $M_1$. His proof, too, uses this condition only for the cubes of the sparse family, and it uses $\nu$ only through the numbers $\nu(Q)$, $Q\in\cS$. Therefore
+@@ -707,15 +707,13 @@
+ So Theorem~\ref{thm:onelog}(a) holds for all measures if $K_\eps(\mu,\nu)$ is replaced by the supremum of $K_\eps(\mu|_Y,\nu|_Z)$ over all pairs of Borel sets $Y$, $Z$ for which $\mu|_Y$ and $\nu|_Z$ have no common atoms.
+ 
+ \subsection{Open points}\label{ss:open}
+-(1) If the condition of Theorem~\ref{thm:onelog}, Theorem~\ref{thm:joint} or Proposition~\ref{thm:theta} holds, then $\ave\mu_Q\ave\nu_Q$ tends to $0$ along the dyadic cubes $Q$ that shrink to $x$, for almost every $x$ with respect to $\mu_\sing$ and $\nu_\sing$. By Corollary~\ref{cor:testing}, a pair without common atoms for which all Calder\'on--Zygmund operators are bounded from $L^2(\mu)$ to $L^2(\nu)$ satisfies
++(1) If the condition of Theorem~\ref{thm:onelog}, Theorem~\ref{thm:joint} or, for $p=2$, Proposition~\ref{thm:theta} holds, then $\ave\mu_Q\ave\nu_Q$ tends to $0$ along the dyadic cubes $Q$ that shrink to $x$, for almost every $x$ with respect to $\mu_\sing$ and $\nu_\sing$. By Corollary~\ref{cor:testing}, a pair without common atoms for which all Calder\'on--Zygmund operators are bounded from $L^2(\mu)$ to $L^2(\nu)$ satisfies
+ \[
+ \sum_{Q\in\cS,\,Q\subset R}\ave\mu_Q\ave\nu_Q\,\mu(Q)\le C\,\mu(R)
+ \]
+-for all sparse families $\cS$ and $R\in\cS$, and the same with $\nu(Q)$ and $\nu(R)$. Between this necessary condition and \eqref{eq:theta} there is a gap. Treil and Volberg \cite[\S1]{TV} ask for a simple sufficient condition that is also necessary for the boundedness of all Calder\'on--Zygmund operators. We do not know whether there is a natural condition that involves one cube at a time and is weaker than those in this paper.
++for all sparse families $\cS$ and $R\in\cS$, and the same with $\nu(Q)$ and $\nu(R)$. Between this necessary condition and \eqref{eq:theta} for $p=2$ there is a gap. Treil and Volberg \cite[\S1]{TV} ask for a simple sufficient condition that is also necessary for the boundedness of all Calder\'on--Zygmund operators. We do not know whether there is a natural condition that involves one cube at a time and is weaker than those in this paper.
+ 
+-(2) For $p\ne2$ we do not know the exact analogue of Proposition~\ref{thm:theta}.
+-
+-(3) The conditions in this paper are for all Calder\'on--Zygmund operators at the same time. It would be interesting to have a condition for a single operator, for instance for the Hilbert transform, that is as simple as a bump condition and holds for critical pairs such as those of \cite[\S10]{LSU}.
++(2) The conditions in this paper are for all Calder\'on--Zygmund operators at the same time. It would be interesting to have a condition for a single operator, for instance for the Hilbert transform, that is as simple as a bump condition and holds for critical pairs such as those of \cite[\S10]{LSU}.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.

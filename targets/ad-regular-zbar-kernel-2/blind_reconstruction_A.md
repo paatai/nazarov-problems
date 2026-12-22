@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) — AD-regular measures and the kernel K(z) = z̄/z² (ad-regular-zbar-kernel-2)
 
-Protocol. From the target folder only `blind_statements_A.md` was read (md5 b208c6ef8d27370248403f9b9bc85c1d). No other file on this topic, no sheet and no git history was read; no hint was asked for or received. The proofs below were written before any literature search. Times are Pacific time, 22 December 2026. First version with all proofs: 03:18 PT.
+Protocol. From the target folder only `blind_statements_A.md` was read (md5 b208c6ef8d27370248403f9b9bc85c1d). No other file on this topic, no sheet and no git history was read; no hint was asked for or received. The proofs below were written before any literature search. Times are Pacific time, 22 December 2026. First version with all proofs: 03:18 PT. Literature: 03:22–03:26 PT. Final version: 03:54 PT. Changes since the first version: a badly written display in the proof of Lemma 6 and small clarifications in Lemmas 7, 9, 10 and Section 7.6; the wording correction for Corollary E with the proof for Huovinen's own sets; Sections 10 and 11. The argument of every proof is unchanged.
 
 ## 0. Verdicts
 

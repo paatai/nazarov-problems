@@ -6246,6 +6246,7 @@ problems:
     url: https://arxiv.org/abs/2608.12280
   papers:
   - bounded-onb-exponentials
+  - bounded-onb-all-frequencies
   target: flat-orthonormal-bases
   progress: full
   result: solved

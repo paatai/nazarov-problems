@@ -11,7 +11,3 @@ m = floor, (M2) violated:
 gaps 1+U(0,.5), scale 1                        N= 112 |S|= 50 K1,K2,K3=0.97 24.20 3.36 | C1=7.81 Bessel=1.42 sup|Psi|=1.62 | biorth 1e-15 orth 2e-16 product 1e-13 | (2.5) 0.43 (2.6) 0.003 | max r|t|=1.91 | r*err R 0.082 S 0.067 (uncorrected 2.45) sup|F|=5.35
 gaps 1+U(0,.5), scale 2                        N= 224 |S|=100 K1,K2,K3=0.97 48.09 3.70 | C1=14.43 Bessel=1.42 sup|Psi|=1.71 | biorth 9e-16 orth 2e-16 product 3e-13 | (2.5) 0.46 (2.6) 0.003 | max r|t|=2.42 | r*err R 0.090 S 0.065 (uncorrected 2.73) sup|F|=5.89
 gaps 1+U(0,.5), scale 4                        N= 448 |S|=200 K1,K2,K3=0.98 95.28 3.42 | C1=20.53 Bessel=1.48 sup|Psi|=1.87 | biorth 2e-15 orth 2e-16 product 2e-12 | (2.5) 0.48 (2.6) 0.003 | max r|t|=2.62 | r*err R 0.096 S 0.075 (uncorrected 2.97) sup|F|=6.42
-
-real	2m23.552s
-user	0m20.110s
-sys	0m0.206s

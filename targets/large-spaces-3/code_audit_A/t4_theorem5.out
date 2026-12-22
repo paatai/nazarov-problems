@@ -1,0 +1,10 @@
+l_1^n, complex: smallest value of (mean ||z+e^{it}h||^2-||z||^2)/||h||^2 in 4000 tests: 0.5614; k = 1/2 is used
+characters           a flat : N=[35, 40] beta=0.772 sum a^2 d^-4=1.375 (<=2) |y|/|b|=0.899  min |y*(u_j)|/bound=5.77  min |F_j|/a_j=5.77  ||F||=7.85, 3/(k beta^2)=10.06
+characters           a fast : N=[2, 4, 5, 7, 8, 9, 11, 12, 14, 15, 17, 18, 20, 21, 23, 24, 26, 27, 29, 30, 32, 33, 35, 36, 38, 39, 40] beta=0.999 sum a^2 d^-4=1.324 (<=2) |y|/|b|=0.995  min |y*(u_j)|/bound=4.09  min |F_j|/a_j=4.09  ||F||=4.61, 3/(k beta^2)=6.01
+characters           a spike: N=[1, 2, 36, 40] beta=0.988 sum a^2 d^-4=1.301 (<=2) |y|/|b|=0.963  min |y*(u_j)|/bound=4.19  min |F_j|/a_j=4.19  ||F||=4.68, 3/(k beta^2)=6.15
+random orthonormal   a flat : N=[35, 40] beta=0.873 sum a^2 d^-4=1.375 (<=2) |y|/|b|=0.934  min |y*(u_j)|/bound=4.08  min |F_j|/a_j=4.08  ||F||=6.15, 3/(k beta^2)=7.87
+random orthonormal   a fast : N=[2, 4, 5, 7, 8, 9, 11, 12, 14, 15, 17, 18, 20, 21, 23, 24, 26, 27, 29, 30, 32, 33, 35, 36, 38, 39, 40] beta=0.873 sum a^2 d^-4=1.324 (<=2) |y|/|b|=0.912  min |y*(u_j)|/bound=4.69  min |F_j|/a_j=4.69  ||F||=6.04, 3/(k beta^2)=7.87
+random orthonormal   a spike: N=[1, 2, 36, 40] beta=0.873 sum a^2 d^-4=1.301 (<=2) |y|/|b|=0.926  min |y*(u_j)|/bound=4.70  min |F_j|/a_j=4.70  ||F||=5.98, 3/(k beta^2)=7.87
+products with signs  a flat : N=[35, 40] beta=1.000 sum a^2 d^-4=1.375 (<=2) |y|/|b|=0.989  min |y*(u_j)|/bound=3.25  min |F_j|/a_j=3.25  ||F||=4.69, 3/(k beta^2)=6.00
+products with signs  a fast : N=[2, 4, 5, 7, 8, 9, 11, 12, 14, 15, 17, 18, 20, 21, 23, 24, 26, 27, 29, 30, 32, 33, 35, 36, 38, 39, 40] beta=1.000 sum a^2 d^-4=1.324 (<=2) |y|/|b|=0.996  min |y*(u_j)|/bound=4.08  min |F_j|/a_j=4.08  ||F||=4.60, 3/(k beta^2)=6.00
+products with signs  a spike: N=[1, 2, 36, 40] beta=1.000 sum a^2 d^-4=1.301 (<=2) |y|/|b|=0.978  min |y*(u_j)|/bound=3.96  min |F_j|/a_j=3.96  ||F||=4.56, 3/(k beta^2)=6.00

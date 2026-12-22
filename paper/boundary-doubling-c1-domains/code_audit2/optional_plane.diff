@@ -1,0 +1,30 @@
+--- a/main.tex	2026-12-22 11:55:51.267333318 +0000
++++ b/main.tex	2026-12-22 11:55:51.279333328 +0000
+@@ -83,7 +83,7 @@
+ Moreover, $\sup_{\Omega_f\cap B_r}|h|=O(r^K)$ as $r\to0$ for every $K$. If $d=3$, then $f$ can be chosen in $C^\infty(\R^2\setminus\{0\})$ and equal to $0$ for $|y'|\ge\frac12$.
+ \end{theorem}
+ 
+-So the answer to the question above is negative in every dimension $d\ge3$, for Lipschitz domains, for Lipschitz domains with small constant, for the quasiconvex Lipschitz domains of \cite{ZZ} and for $C^1$ domains. Also, strong unique continuation at boundary points fails for $C^1$ domains: a nonzero harmonic function that vanishes on an open piece of the boundary can vanish to infinite order at a point of this piece. Gallegos \cite[Further questions]{Ga} asked whether this is possible in Lipschitz domains. In the plane the doubling index is bounded for every Lipschitz domain, by a conformal map and reflection; compare \cite{Vi}. In Section~\ref{s:plane} we give a proof, and for Lipschitz constants at most $1$ a bound in terms of the doubling index at large scales. By Theorem~\ref{thm:main} there is no such bound for $d\ge3$.
++So the answer to the question above is negative in every dimension $d\ge3$, for Lipschitz domains, for Lipschitz domains with small constant, for the quasiconvex Lipschitz domains of \cite{ZZ} and for $C^1$ domains. Also, strong unique continuation at boundary points fails for $C^1$ domains: a nonzero harmonic function that vanishes on an open piece of the boundary can vanish to infinite order at a point of this piece. Gallegos \cite[Further questions]{Ga} asked whether this is possible in Lipschitz domains. In the plane the doubling index is bounded for every Lipschitz domain, by a conformal map and reflection; compare \cite{Vi}. In Section~\ref{s:plane} we give a proof, and for Lipschitz constants at most $1$ a bound in terms of the doubling index at large scales; for large Lipschitz constants there is no such bound (Remark~\ref{rem:comb}). By Theorem~\ref{thm:main} there is no such bound for $d\ge3$.
+ 
+ The next results show that the Dini condition, which is known to be sufficient, is not necessary. In this part $\Omega\subset\R^d$, $d\ge2$, is a domain with
+ \begin{equation}\label{eq:omega}
+@@ -855,6 +855,18 @@
+ By continuity $N_h(p,\frac1{16})\le M$. So by \eqref{eq:pl1} and the definition of $M$, $m(B(p,\frac19))^2\le CH_h(p,\frac18)\le Ce^{3M}H_h(p,\frac1{64})\le Ce^{3M}m(B(p,\frac1{64}))^2$. With \eqref{eq:pl3} we get $\log\frac{m(B(p,1/9))}{m(B(p,c_L))}\le C(1+M)$. By (a) this proves (b) for $r\le c_L$. For $c_L\le r<\frac1{64}$ we use $N_h(p,r)\le\log\frac{H_h(p,1/32)}{H_h(p,c_L)}$ and $H_h(p,c_L)\ge c\,m(B(p,\frac{c_L}2))^2$; the estimate \eqref{eq:pl3} holds with $\frac{c_L}2$ in place of $c_L$ as well.
+ \end{proof}
+ 
++\begin{remark}\label{rem:comb}
++For every $L$, part (a) and \eqref{eq:pl1} give $N_h(p,r)\le C_L(1+M_L)$ for $p\in\partial\Omega\cap B_{1/4}$ and $0<r<\frac1{16}$, where $M_L$ is the supremum of $N_h(p,\rho)$ over $p\in\partial\Omega\cap B_{1/4}$ and $c_L\le\rho<\frac1{16}$. In part (b) the interval of scales does not depend on $L$. This is not possible for large $L$. Let $w=\frac1{300}$ and $L=150$, let
++\[
++f(y_1)=L|y_1|\ \ (|y_1|\le w),\qquad f(y_1)=L(2w-|y_1|)\ \ (w\le|y_1|\le2w),\qquad f(y_1)=0\ \ (|y_1|\ge2w),
++\]
++and $\Omega=\{|y|<1,\ y_2>f(y_1)\}$. We show: \emph{there are functions $h_n\in C(\overline\Omega)$, harmonic in $\Omega$ and zero on $\partial\Omega\cap B_1$, such that for all large $n$ we have $N_{h_n}(p,r)\le C$ for $p\in\partial\Omega\cap B_{1/4}$ and $\frac1{64}\le r<\frac1{16}$, but $\sup_{0<r<1/16}N_{h_n}(0,r)\ge(2n+2)\log2$.} Here $C$ does not depend on $n$.
++
++Let $V=\overline\Omega\cap\overline{B_{3/8}}$. Since $f(\pm w)=\frac12$, there are no points with $|y_1|=w$ in $V$. So $V$ is the disjoint union of the compact sets $V_0=V\cap\{|y_1|<w\}\ni0$ and $V_1=V\cap\{|y_1|>w\}$. Let $\Phi$ be a homeomorphism of $\overline\Omega$ onto the closed half-disc $\overline{D^+}$ that is conformal in $\Omega$ and maps the closure of $\partial\Omega\cap B_1$ onto $[-1,1]$. Put $x_0=\Phi(0)$, and let $K_i$ be the union of $\Phi(V_i)$ and its complex conjugate. The set $\{y\in\Omega:|y|>\frac38\}$ is connected, and its closure contains the arc $\partial\Omega\cap\{|y|=1\}$. So the complement of $K_0\cup K_1$ in the plane is connected. The function that is equal to $(z-x_0)^{-n}z$ near $K_1$ and to $0$ near $K_0$ is holomorphic near $K_0\cup K_1$. By Runge's theorem there is a polynomial $Q_n$, with real coefficients by symmetry, such that $P_n(z)=(z-x_0)^nQ_n(z)$ satisfies $|P_n(z)-z|\le\frac1n$ on $K_1$ and $|P_n|\le\frac1n$ on $K_0$. Let $h_n=\operatorname{Im}P_n(\Phi)$. This function is harmonic in $\Omega$, continuous on $\overline\Omega$ and zero on $\partial\Omega\cap B_1$; $h_n\to\operatorname{Im}\Phi$ uniformly on $V_1$ and $h_n\to0$ uniformly on $V_0$.
++
++Let $p\in\partial\Omega\cap B_{1/4}$ and $\frac1{64}\le r<\frac1{16}$. As $B(p,2r)\subset B_{3/8}$, $H_{h_n}(p,2r)\le C$. The distance from $p$ to $V_1$ is at most $2w<\frac1{64}$, because the point $(s,L|s|)$, $|s|\le w$, has the distance $2w-2|s|$ to one of the points $(\pm(2w-|s|),L|s|)$. So $B(p,\frac1{64})$ meets the interior of $V_1$, and by compactness $\int_{B(p,1/64)\cap V_1}(\operatorname{Im}\Phi)^2\ge c>0$ for all these $p$. Hence $H_{h_n}(p,r)\ge\frac c2$ for large $n$, which gives the bound for $N_{h_n}(p,r)$. Near $0$ the domain is a sector with an opening $\theta_0<\pi$. By reflection, $\Phi-x_0$ is there a holomorphic function of $(e^{-i(\pi-\theta_0)/2}(y_1+iy_2))^{\pi/\theta_0}$ that vanishes at $0$. So $|\Phi(y)-x_0|=O(|y|)$ and $h_n(y)=O(|y|^n)$ as $y\to0$, and $h_n\not\equiv0$. If $N_{h_n}(0,r)\le S$ for $0<r<\frac1{16}$, then $H_{h_n}(0,2^{-j-5})\ge e^{-jS}H_{h_n}(0,2^{-5})$ for $j\ge0$, while $H_{h_n}(0,r)=O(r^{2n+2})$. So $S\ge(2n+2)\log2$.
++\end{remark}
++
+ \section{Remarks}
+ 
+ \begin{remark}\label{rem:W}

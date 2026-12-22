@@ -1,0 +1,21 @@
+--- a/main.tex	2026-12-22 11:54:08.251247418 +0000
++++ b/main.tex	2026-12-22 11:54:08.255247422 +0000
+@@ -912,6 +912,18 @@
+ For the weight in Theorem~\ref{t:H}(b) the supremum of $\|T\|_{L^2(w)}$ over $T\in\cK_0$ is at least $cN^{3/2}$, by Theorem~\ref{t:max}. So the Hilbert transform is far from being extremal in $\cK_0$ for this weight, in accordance with Theorem~\ref{t:one}(a).
+ \end{remark}
+ 
++\begin{remark}[one-sided operators]\label{r:onesided}
++The exponents in Theorem~\ref{t:H} are not those of every single operator. Let $n=1$, and let $T$ be a Calder\'on--Zygmund operator with $K(x,y)=0$ for $y>x$; for nonzero multiples of such operators in $\cK_0$ see \cite[Lemma~1.4]{AFM}. For $A\ge1$ let $w=A$ on $(-\infty,0)$ and $w=1$ on $[0,\infty)$; this weight is used in \cite[Section~1]{Ler26b}. Then
++\[
++[w]_{A_2}=\frac{(A+1)^2}{4A},\qquad\|T\|_{L^2(w)}\le\sqrt2\,\|T\|_{L^2\to L^2},\qquad\|\cA_\cS\|_{L^2(w)}=[w]_{A_2}^{1/2}\quad\text{for }\cS=\{[-1,1)\} .
++\]
++So for one-sided operators the factor $[w]_{A_2}^{1/4}$ in Theorem~\ref{t:H}(a) has to be replaced by at least $c_T[w]_{A_2}^{1/2}$, and no power of $\|T\|_{L^2(w)}$ alone bounds the sparse operators. To prove the three relations let $f=f_-+f_+$ with $f_-=f\one_{(-\infty,0)}$. Since $K(x,y)=0$ for $x<0\le y$, the function $Tf_+$ vanishes almost everywhere on $(-\infty,0)$. Hence
++\[
++\|Tf\|_{L^2(w)}\le A^{1/2}\|Tf_-\|_2+\|Tf_+\|_2\le\|T\|_{L^2\to L^2}\bigl(A^{1/2}\|f_-\|_2+\|f_+\|_2\bigr)\le\sqrt2\,\|T\|_{L^2\to L^2}\|f\|_{L^2(w)} .
++\]
++If $s$ is the proportion of an interval $I$ that lies in $(-\infty,0)$, then $\av wI\av{w^{-1}}I=1+s(1-s)(A+A^{-1}-2)$, which is largest for $s=\frac12$. Finally the norm of $f\mapsto\av fI\one_I$ on $L^2(w)$ is $(\av wI\av{w^{-1}}I)^{1/2}$.
++\end{remark}
++
+ \section{Remarks and open questions}\label{s:open}
+ 
+ \begin{enumerate}
