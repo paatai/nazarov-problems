@@ -2019,6 +2019,7 @@ problems:
   - real-analytic metrics
   - frequency function
   recorded: '2026-12-21 16:12 PT'
+  recorded_commit: '2c199678'
 - id: N085
   slug: sharp-exponent-k-in-the-local-courant-donnelly-f
   title: Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound
@@ -2641,6 +2642,7 @@ problems:
   - bodies of revolution
   - Petty projection inequality
   recorded: '2026-12-21 16:12 PT'
+  recorded_commit: '2c199678'
 - id: N109
   slug: bonnesen-klee-uniqueness-from-maximal-sections-a
   title: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions
@@ -2766,6 +2768,7 @@ problems:
   - ellipsoids
   - Petty projection inequality
   recorded: '2026-12-21 16:12 PT'
+  recorded_commit: '2c199678'
 - id: N114
   slug: gardner-s-problem-7-6-existence-constant-perimet
   title: 'Gardner''s Problem 7.6 (existence): constant perimeters of central sections'
@@ -3124,6 +3127,7 @@ problems:
   - Hilbert cubes
   - random sets
   recorded: '2026-12-21 16:12 PT'
+  recorded_commit: '2c199678'
 - id: N128
   slug: havin-s-question-log-integrability-for-zygmund-l
   title: 'Havin''s question: log-integrability for Zygmund-lacunary spectra'
@@ -3157,6 +3161,7 @@ problems:
   - cyclic vectors
   - finite fields
   recorded: '2026-12-21 16:12 PT'
+  recorded_commit: '2c199678'
 - id: N129
   slug: sharp-constant-in-tur-n-s-lemma
   title: Sharp constant in Turán's lemma
@@ -3870,6 +3875,7 @@ problems:
   - asymptotic expansions
   - integral operators
   recorded: '2026-12-21 16:12 PT'
+  recorded_commit: '2c199678'
 - id: N157
   slug: radial-l-p-multiplier-characterization-for-all-d
   title: Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1)
@@ -5570,6 +5576,7 @@ problems:
   - doubling exponent
   - frequency function
   recorded: '2026-12-21 16:12 PT'
+  recorded_commit: '2c199678'
 - id: N228
   slug: joel-shapiro-s-question-z-n-f-z-n-0-for-self-map
   title: 'Joel Shapiro''s question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0)'
