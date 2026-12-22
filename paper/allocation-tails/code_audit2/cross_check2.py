@@ -1,3 +1,4 @@
+# Section 4.7: the part |y|<=sqrt(h) of the cross, and |y|>=sqrt(h) on the curve U_x=0 (complement of cross_check.py). Evidence only.
 import numpy as np
 exec(open('cross_check.py').read().split("R=12.0")[0]); R=12.0
 for kap in (1e-3,1e-4,1e-6):

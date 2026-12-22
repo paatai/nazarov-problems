@@ -24,7 +24,6 @@ def near0(d, k, m, T, s0):
     """upper bound of |F(s)-E1| for 0 < s <= s0 <= 1/e: with Z = N0 (1+z), N0 = k(k-1), mass of the pairs (x,x') not both constant = z/(1+z) <= z"""
     N0 = k * (k - 1); s = iv.mpf(s0); L = [t[0] for t in T]
     z = sum((iv.mpf(t[1] * t[2][j]) / N0 * s ** (t[0] + L[j]) for t in T for j in range(len(T)) if t[0] + L[j] > 0), iv.mpf(0))
-    zl = sum((iv.mpf(t[1] * t[2][j]) / N0 * (t[0] + L[j]) * s ** (t[0] + L[j]) * (-iv.log(s)) for t in T for j in range(len(T)) if t[0] + L[j] > 0), iv.mpf(0))
     eH = lambda q, r: q * iv.log(iv.mpf(r)) + (-q * iv.log(q) + q)     # |H - H_0| <= h(q) + q log(number of other states), h(q) <= -q log q + q
     st = sum(t[1] for t in T); pairs = k ** m * (k - 1) ** m
     return iv.mpf(d) / 2 * eH(z, pairs) + (d - 1) * eH(z, st), z

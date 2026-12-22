@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -32,7 +33,7 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406. Location: \S5 ``Concluding remarks and open problems'', \S5.1 ``One sided bumps'', p.~21 (arXiv PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); the literal question has a negative answer (folklore-level); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- the question as it is written has a negative answer: a bump on one of the two weights is never sufficient, whatever the Young function $\Phi$ is, already for the Hilbert transform. The example is elementary (folklore-level). The version with two one-sided conditions, the separated bump conjecture, is a different question; it is true, see problem N020. Paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -71,6 +72,8 @@ $I$ (so the one-sided bump condition holds for every Young function $\Phi$), whi
 transform): the tail $H(1_{[0,1]})(x)\sim1/(\pi x)$ is not square integrable against $v$. A single locally integrable pair supported in $[0,1]$
 also exists. This is a folklore-level observation. The separated (two-condition) bump conjecture is a different question. It is true for every
 convex increasing $\Phi$ with $\int^\infty dt/\Phi(t)<\infty$, in every dimension (problem N020). The first complete proof for all Young functions and all $1<p<\infty$ is due to M.~Pavlov \cite{Pa} (public since 20 December 2026). Before, Y.~Zhou \cite{Zh} (October and November 2026) proved the conjecture for a class of doubling $\Phi$ and outlined the general case. Both are unrefereed preprints. An independent and shorter proof of 21 December 2026 is on the sheet N020.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 Audit record: \texttt{targets/mini-observations/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and
 coauthors} (\texttt{paper/mini-observations/main.pdf}, version~2.2, 10~pp.; paper final, passed two independent paper audits; the later versions change sentences on the status of related questions).

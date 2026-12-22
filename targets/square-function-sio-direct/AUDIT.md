@@ -4,12 +4,14 @@ Curated by Paata Ivanisvili
 
 Problem: N058, the question after Theorem 1.3 of B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018), 60–112 (arXiv:1612.04754, Section 1.4): a proof of (iii) => (ii), or of (ii) => (i), that does not go through the energy conditions (iv). Here (i) = all singular integrals with smooth odd s-dimensional kernels are bounded in L^2(mu); (ii) = those with kernels x|x|^{-s-1} psi(|x|); (iii) = the square function S_mu is bounded; (iv) = Wolff energy (s not an integer), growth and Jones energy (s an integer).
 
-## Verdict (22 December 2026, updated 06:50 PT): VERIFIED — partial
+## Verdict (22 December 2026, updated 07:30 PT): VERIFIED — partial
 There are direct proofs of (iii) => (i), hence of (iii) => (ii), and of (ii) => (i),
 - for 0 < s <= 1 in every dimension d >= 2 (Part 1),
 - for 1 < s < d if the pair (s,d) is *positive* in the sense of `targets/riesz-null-forms-integer/AUDIT.md` (Part 2): every real 1 < s <= 13 and every d > s; every s in (1,d) if d <= 50; d-s <= 3; the 14 further families in Theorem 1(d) of that file. By the duality s <-> d-s (Part 3) also: every real s > 1 with d-s <= 13; every s in (1,d) if d = 51; the families of the 14 dual pairs.
 
 Together: every s in (0,d) if d <= 51 (every integer s if d <= 53); in every dimension s <= 13 and s >= d-13. In (ii) => (i) the s-Riesz transform alone suffices. Open: the other pairs with d >= 52, s > 13, d-s > 13. The source fixes an arbitrary s in (0,d), so N058 stays partial.
+
+Part 4 (07:30 PT) adds a new proof of a known theorem: for every s that is not an integer, in every dimension, (iii) => (iv) without compactness. It goes through the Wolff energy, that is, through (iv). So it is not a direct proof in the sense of the question, and neither the status nor the open range changes.
 
 Part 3 has the same consequences for N037, N041, N045, N050, N056: `targets/riesz-null-forms-integer/AUDIT.md` records what holds for every positive pair, and Part 3 adds the new pairs.
 
@@ -110,7 +112,7 @@ Recorded on 22 December 2026, 03:42 PT. Paper: `paper/square-function-direct` (0
 | `code_A2/`, `code_A3/`, `code_audit_A2/`, `code_audit_A3/`, `code_blind_A2/` | | exact checks of the algebraic identities; the rest is numerical evidence |
 
 *Input from other targets:* the explicit kernel and its multipliers for all 1 < s < d (`targets/riesz-square-function/`, Theorem 2) and the list of positive pairs (`targets/riesz-null-forms-integer/`, Theorem 1; for pairs that are not good it rests on finite exact computations). Both are verified there. Neither uses energies, planes or compactness.
-Not part of Part 2: `constructor_A4.md` (duality s <-> d-s, see Part 3) and `constructor_A5.md` (later work, not recorded).
+Not part of Part 2: `constructor_A4.md` (duality s <-> d-s, see Part 3) and `constructor_A5.md` (s not an integer, see Part 4).
 
 ## Independence
 The author of the blind reconstruction had read the paper for 0 < s <= 1. The general plan (averages with cancellation, two scales, absorption) comes from there. The new points for s > 1 (which forms at one scale are harmless; both factors moved to a common scale) were found without help. The auditor, the third reader and the recorder are the same person.
@@ -205,3 +207,76 @@ s > 13, d-s > 13, d >= 52 (d >= 54 for integers; the first open integers are d =
 
 ## Record of Part 3
 Recorded on 22 December 2026, 06:50 PT: sheets N037, N041, N045, N050, N056, N058 (all partial, larger range); one line in each of the six blocks of `catalog/openness/B_riesz.md`. The five sheets N037, N041, N045, N050, N056 also got the text of `targets/riesz-forms-higher-degree/SHEET_TEXT.tex` (complete on N041, a short version with a reference to N041 on the other four). Paper `paper/riesz-square-function`: no theorem changes; the sentences on the larger range in the abstract, in Section 1.8 and in its STATUS can be updated.
+
+---
+
+# Part 4: s not an integer, every dimension: (iii) => (iv) without compactness (verified 22 December 2026, 07:30 PT)
+
+A known theorem with a new proof. No change of the status of N058 and none of the open range.
+
+| Statement | Hostile audit A5 (final 07:15 PT) | Blind reconstruction A5 (level 1; final 07:11 PT) |
+|---|---|---|
+| Theorem K: for 0 < s < d, s not an integer, and every finite measure nu with growth Lambda, int int_0^infty (nu(B(x,t))/t^s)^2 dt/t dnu(x) <= C(d,s,phi) (int S_nu^2 dnu + Lambda^2 nu(R^d)) | VALID | VALID, own complete proof by a different route |
+| Corollary L (a): the same bound for int \|T_(K,delta) nu\|^2 dnu, for all odd K with \|K\| <= \|u\|^(-s), \|grad K\| <= \|u\|^(-s-1) | VALID | VALID, own proof |
+| Corollary L (b): if S_mu is bounded on L^2(mu) with norm N, then (iv) holds with the constant C N^2, and these operators are bounded with norm <= C N | VALID (add "locally finite") | VALID; the exact form of the T1 theorem is supplied |
+| Credit; meaning for N058; sheet text | VALID WITH FIXES (K1-K6) | not part of the statements |
+
+## Files of Part 4
+| File | md5 | Remarks |
+|---|---|---|
+| `constructor_A5.md` | 2acdc3cb2967325891db2a7430ef11c9 | audited version 0f88cce21c0b36e630a6e317fb546969; after that only "Errata after the audit" was added |
+| `audit_hostile_A5.md` | 1d8d18b118c3f09389e9e3d5b131d8c0 | final |
+| `blind_statements_A5.md` | 480963df5013eaab17eba3d0efa4bc4b | level 1: definitions and statements only. It describes the cited T1 theorem inexactly (see "Third reading", last line) |
+| `blind_reconstruction_A5.md` | 80228ecfb6c9f3329c0edb34966879fd | no other file of the target and no hints were opened |
+| `code_A5/`, `code_audit_A5/`, `code_blind_A5/` | | numerical evidence; no proof depends on it |
+
+`MAIN_READY_A5.txt` is the hand-over file of the author; its sentence on what is open is withdrawn (K3).
+
+## The checks
+- **Hostile audit A5.** Every step again by hand: the averages with polynomial tails, the exponent d+1 in the lemma on points of fast growth, the order of the constants, the count of the exceptional scales, the three kinds of beginnings of a run. Own programs: the identities; the bookkeeping of the runs on 60000 random and adversarial sequences (no violation, with equality in one estimate); measures on which almost all scales are quiet (the quotient of the two sides does not grow).
+- **Blind reconstruction A5.** The same basic fact, found from the statement alone, in a different and shorter proof. Growth of mu for every s > 0 and the hypotheses of the T1 theorem are derived in full.
+- **Third reading** of the blind reconstruction (22 December 2026, 07:21-07:24 PT; the reader is the auditor and the recorder; he had no part in Parts 1-3): all sections, every step once. **No gap and no error.**
+
+| Step | What was checked | Result |
+|---|---|---|
+| (1.1)-(1.3), doubling scales | derivative of the vector average; covering by balls of radius r/2; the density grows by the factor 10 at scales that are not doubling | correct |
+| Lemma 1 | second derivatives of the kernel; only nu(B(x,4 tau)) enters, and tau is doubling; W is invariant under I-B | correct |
+| Lemma 2 | the largest u with the linear lower bound; c/2 <= 1/2; short intervals | correct |
+| Section 3 | case beta: a window of scales around tau and the radii 2^i t; case alpha_1: the exponent (j-1)/2-s >= 2; case alpha_2: 2T <= rho < 4T, the count of dimensions, the exponent with J | correct |
+| Lemmas 3, 4 | the number of balls is at most C_lambda kappa^(-n) with C_lambda independent of kappa; choice of the points x_Q; bounded overlap | correct |
+| Section 5 | order lambda, kappa, epsilon; the growth enters only at the lower end of the scales | correct |
+| Section 6 | symmetrization over the three points; both terms at the shortest side | correct |
+| Section 7 | growth for every s > 0; weak boundedness and the BMO condition of Tolsa, Adv. Math. 164 (2001), Theorem 1.3, from testing on cubes, growth and oddness | correct |
+
+## How the two proofs differ
+Both use that a direction in which nu extends near x at a small scale is, where the square function is small, almost an eigenvector with eigenvalue 1 of a second moment matrix at larger scales.
+1. *Scales.* First proof: the number of large eigenvalues at all scales, a monotone integer; the scales split into boundedly many runs on which the density decays or grows geometrically. Second proof: only the number n of eigenvalues near 1 at the first doubling scale above a large multiple of t.
+2. *Low dimension, n < s.* First proof: decay of the density in t at the point x itself. Second proof: a covering count in the ball B(x,2t); at most points of the ball the density is larger at a smaller scale.
+3. *Fast growth.* First proof: a maximal function and a lemma of weak type. Second proof: scales that are not doubling are absorbed at once.
+
+## Fixes required by the audit
+| No. | Fix | Where it is done |
+|---|---|---|
+| K1 | the estimate is known, even without the last term: Jaye-Nazarov-Tolsa, Theorem 3.1 with (2.3) | sheet (Theorem 4, "Meaning"); errata 1 |
+| K2 | credit to Ruiz de Villa-Tolsa 2010, Mayboroda-Volberg 2009 and to Lemma 8.1 of the source | sheet (Theorem 4, "Credits", new reference); errata 2 |
+| K3 | the proof goes through (iv): the question stays open for integers and non-integers in the same range | sheet (head, overview, "Meaning"); errata 3; `NOTE.md` |
+| K4 | "computable constants" | errata 4; not on the sheet |
+| K5 | small points and references | errata 5 |
+| K6 | sheet text | sheet, with the second proof added |
+
+The fixes were also given to the author of the paper in preparation: `paper/square-function-riesz-all-odd-kernels/NOTES_FROM_AUDIT_A5.md`.
+
+## Known and new
+- **Known:** the theorem, in a stronger form (Jaye-Nazarov-Tolsa, Theorem 3.1; by contradiction, with weak limits); (iv) => (i) (Mateu-Prat-Verdera; Jaye-Nazarov, arXiv:1507.08329, Appendix A); the formula of Mattila and Preiss; the trace argument at one scale for measures with positive and finite upper density (Ruiz de Villa-Tolsa, Mayboroda-Volberg); domination from above (source, Lemma 8.1).
+- **New as far as we can tell:** the two proofs without compactness, that is, the comparison of the scales through the number of large eigenvalues without a condition on the density.
+
+## Literature (22 December 2026, 07:03-07:11 PT)
+Read: the source, Sections 1-8; arXiv:0812.2421, 0906.2666, 1604.02014 (structure), 1507.08329 (Appendix A). Titles of the works that Semantic Scholar lists as citing the source (8) and three related papers (1, 17, 11); seven arXiv queries; three web searches. A short search of the author of the blind reconstruction. No proof of (iii) => (iv) without compactness was found.
+
+**One check only, not on the sheet:** the constant must tend to infinity when s approaches an integer, at least like 1/dist(s,Z), and with a small change in the first proof it is at most a power of 1/dist(s,Z) (audit, Section 2); the last term of the estimate can be removed at the end of the proof (audit, Section 3).
+
+## What remains open
+As in Part 3.
+
+## Record of Part 4
+Recorded on 22 December 2026, 07:30 PT: sheet N058 (Theorem 4 with two ideas of proof and credits; one new reference; status, literature status and the macros for the range unchanged), one line in `catalog/openness/B_riesz.md` (block P110-Q3).

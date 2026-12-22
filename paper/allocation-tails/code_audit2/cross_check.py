@@ -38,7 +38,7 @@ for kap in (1e-3,1e-4,1e-5,1e-6):
         if f(-yb)*f(yb)<0:
             y=brentq(f,-yb,yb,xtol=1e-15); u=float(grad(x+1j*y)[0]); mr=min(mr,-u/(kap*np.exp(-x*x/10)/np.sqrt(10*np.pi))); bad+=u>=0
         else: bad+=1
-    for y in np.concatenate([-np.linspace(np.sqrt(h)-.3,R,900),np.linspace(np.sqrt(h)-.3,R,900)]):
+    for y in np.concatenate([-np.linspace(np.sqrt(h)+1e-9,R,900),np.linspace(np.sqrt(h)+1e-9,R,900)]):
         xb=beta/abs(y); f=lambda x:float(grad(x+1j*y)[0])
         if f(-xb)*f(xb)<0:
             x=brentq(f,-xb,xb,xtol=1e-15); u=float(grad(x+1j*y)[1])*np.sign(y); mi=min(mi,-u/(kap**1.5*np.exp(-(abs(y)-2)**2/10)/np.sqrt(10*np.pi))); bad+=u>=0

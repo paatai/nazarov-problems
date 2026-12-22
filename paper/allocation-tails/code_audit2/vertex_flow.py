@@ -2,7 +2,9 @@
 # exit abscissa, and the exit of the ascending separatrix when |ytilde| > lambda0/4. Evidence only.
 import numpy as np
 from scipy.integrate import solve_ivp
-from model_checks import P,dP,grad,saddle,r,xs
+import contextlib,io
+with contextlib.redirect_stdout(io.StringIO()):
+    from model_checks import P,dP,grad,saddle,r,xs
 X1,Y1,X2=6.0,6.0,30.0
 def flow(w0,l,ig2,sgn=1,T=60):
     f=lambda t,v: (lambda g:[sgn*g.real,sgn*g.imag])(grad(v[0]+1j*v[1],l,ig2))

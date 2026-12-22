@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2: `fiid-colouring-2`, second report on N193 (invariant colourings, coupled copies)
 
-Statements file: `blind_statements_A2.md`, md5 2790e8882fb53b336957511571891ad5. Started 22 December 2026, 07:21 PT.
+Statements file: `blind_statements_A2.md`, md5 2790e8882fb53b336957511571891ad5. Started 22 December 2026, 07:21 PT; final version 07:26 PT.
 Only this file and the rules were opened: no other file of the target folder, no `paper/fiid-*`, not the sheet N193, no git history. The proofs and programs were finished before the one source (Section 5) was opened.
 
 ## 1. Verdicts
