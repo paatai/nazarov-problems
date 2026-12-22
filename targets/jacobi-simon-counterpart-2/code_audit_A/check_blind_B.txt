@@ -1,0 +1,21 @@
+(1) Lemma 1, 12 random matrices (complex m as on the circle, real m as on the line), exact, failures: 0
+(2) Lemma 4, (2.2), (3.3), (3.4), formula for Y_n, formula for b_n, exact, failures: [0, 0, 0, 0, 0, 0]
+(3) entries of E + E^*, largest error 2.5e-16;  (4.2) against (1.1), largest error 7.1e-15
+    -8 int W log w^[N] against the traces of the truncated CMV matrix, complex coefficients, largest error 4.0e-15
+(4) complex random coefficients of size n^-0.3 (first 4 fixed): -8 int W log w^[N] - Q(alpha^{N})
+    N =  25:   4.02835   (Q =   5.15761)
+    N =  50:   4.02835   (Q =   8.18936)
+    N = 100:   4.02852   (Q =  13.63994)
+    N = 200:   4.03014   (Q =  20.63369)
+    N = 400:   4.02594   (Q =  29.29278)
+(5) Lemma 6: min of int W log w^[N] - int W log w + max W = 1.147 (>= 0), max of int u_N = 1.000000 (<= 1)
+(6) Theorem B for complex sequences: Q(alpha^{N}) for N = 2^12, 2^14, 2^16, 2^18; predicted
+    0.5 n^-0.20 e^{i log^2 n}                        2.25854   2.27940   2.29667   2.31059   finite
+    0.5 n^-0.15 e^{i log^2 n}                        4.02718   4.44023   4.92170   5.47934   infinite (not in l^6)
+    0.3 (-1)^n n^-0.30 e^{i log^2 n}                 2.11490   2.14295   2.16464   2.18133   finite
+    0.3 (-1)^n n^-0.20 e^{i log^2 n}                 5.32613   6.41196   7.84887   9.74832   infinite ((S-1)alpha not in l^4)
+    0.4 n^-0.2 e^{i log n} + 0.3i (-1)^n n^-0.3      1.21384   1.24414   1.26872   1.28813   finite
+    0.4 n^-0.25 e^{i n^0.7}                          0.61451   0.61479   0.61477   0.61469   finite
+    0.4 n^-0.20 e^{i n^0.9}                         10.37794  14.32817  19.43171  26.04375   infinite (third condition only)
+    0.3 (-1)^n n^-0.30 e^{i n^0.7}                   2.52334   2.71238   2.85653   2.96612   finite
+    0.3 (-1)^n n^-0.30 e^{i n^0.9}                  19.96202  29.07405  41.32156  57.70874   infinite (third condition only)

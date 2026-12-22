@@ -1910,19 +1910,28 @@ problems:
   source: Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654
   source_short: Nazarov–Sodin–Volberg
   year: 2005
-  literature_status: PARTIALLY SOLVED
-  solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes in all three parts. There are a translation-invariant matching between the lattice √π Z² and the zeros of the Gaussian entire function, and a transportation of the measure m/π to the zeros, with tails C exp(−cR⁴), and the same holds for the infinite Ginibre process. By the hole probabilities the exponent R⁴ is optimal. The same tails are possible for every translation-invariant simple process of this intensity whose smooth linear statistics are sub-Gaussian at all scales ≥ 1. The known bound for the zeros was exp(−cR⁴/log R); for the Ginibre process only polynomial moments were known. The matching with the zeros is a quasi-local function of independent labels with exponentially decaying correlations (sheet N073). For Gaussian perturbations of the lattice the question was answered by Elboim, Spinka and Yakir. New as far as we can tell, except that a manuscript of December 2026, which was removed from its repository, claimed both matchings by a different argument; so no priority is claimed for the statements. A talk of October 2026 (G. Pete, joint work with Á. Timár) announced a general criterion for factor matchings with the lattice; no text is available, and we do not know whether it covers these two processes. Open: a matching with these tails that is a function of the point set alone'
+  literature_status: SOLVED
+  solution_citation: 'Z. He, Signed flux and invariant matchings at the scale of holes, version 1.0 (15 December 2026), DOI 10.5281/zenodo.25225186, Theorem 1.1 (zeros of the Gaussian entire function, infinite Ginibre process); unrefereed manuscript; the repository removed the record on 18 December 2026 and names no mathematical reason; proof checked independently by two readers of this project, in a copy that lacks about one page of standard estimates, which they supplied. Gaussian perturbations of the lattice: D. Elboim, Y. Spinka, O. Yakir, Int. Math. Res. Not. IMRN 2026, DOI 10.1093/imrn/rnag034, Theorem 1.1'
+  our_status: 'found already solved in the literature (unrefereed manuscript; proof checked independently twice by this project): yes in all three parts. Z. He, manuscript of 15 December 2026, Theorem 1.1, constructed translation-invariant matchings of the lattice √π Z² with the zeros of the Gaussian entire function and with the infinite Ginibre process, with tails C exp(−cR⁴); a transportation of the measure m/π with these tails follows at once. For Gaussian perturbations of the lattice the question was answered by Elboim, Spinka and Yakir. By the hole probabilities the order R⁴ is optimal. On the sheet: a different proof, verified (passed hostile audit and blind reconstruction), found later, on 21 December 2026; the flows are integer-valued, and Hall’s theorem is not used. The matching with the zeros is there a quasi-local function of independent labels with exponentially decaying correlations (sheet N073). The same tails hold for every translation-invariant simple process of this intensity whose smooth linear statistics are sub-Gaussian at all scales ≥ 1; this criterion is not stated in the manuscript, but the method of the manuscript gives it. Open: a matching with these tails that is a translation-equivariant function of the point set alone. A talk of October 2026 (G. Pete, joint work with Á. Timár) announced a general criterion for such matchings; no text is available, and we do not know whether it covers these two processes'
   openness_file: catalog/openness/C1_random_zeros.md
-  status_refs:
-  - label: D. Elboim, Y. Spinka, O. Yakir, Optimal matchings of randomly perturbed lattices, Int. Math. Res. Not. IMRN 2026 — solves the part on Gaussian perturbations of the lattice (matching tails exp(−cr⁴)); the parts on GEF zeros and the Ginibre process are posed there as open questions
+  solution_refs:
+  - label: Z. He, Signed flux and invariant matchings at the scale of holes, unrefereed manuscript, version 1.0 (15 December 2026; record removed by the repository on 18 December 2026) — first translation-invariant matchings of the lattice with the GEF zeros and with the Ginibre process with tails C exp(−cr⁴)
+    url: https://doi.org/10.5281/zenodo.25225186
+    locator: Thm 1.1
+  - label: D. Elboim, Y. Spinka, O. Yakir, Optimal matchings of randomly perturbed lattices, Int. Math. Res. Not. IMRN 2026 — the part on Gaussian perturbations of the lattice
     url: https://doi.org/10.1093/imrn/rnag034
-    locator: §1 (displayed statement after (1.1)) and Theorem 1.1; open parts in §4.2
-  papers: [gef-zeros-weakly-correlated-lattice]
+    locator: Thm 1.1
+  status_refs:
+  - label: 'F. Nazarov, M. Sodin, Proc. ICM 2010, vol. III — the best bound for the zeros before: tails exp(−cR⁴/log R)'
+    url: https://doi.org/10.1142/9789814324359_0106
+    locator: Thm 2.1
+  - label: 'R. Butez, S. Dallaporta, D. García-Zelada, arXiv:2404.09549v4 — the best result for the Ginibre process before: matchings with finite moments of any given order'
+    url: https://arxiv.org/abs/2404.09549
+    locator: Prop. 8
+  papers:
+  - gef-zeros-weakly-correlated-lattice
   target: weakly-correlated-lattice
-  progress: full
-  result: solved
-  short_title: 'Matching and transport to the GEF zeros and to the Ginibre process with tails exp(−cR⁴)'
+  short_title: Matching and transport to the GEF zeros and to the Ginibre process with tails exp(−cR⁴)
   keywords:
   - Gaussian entire function
   - random zeros
@@ -2262,13 +2271,14 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved, for two explicit notions of weak correlation (the source fixes none). There is a field ξ on the lattice Λ = √π Z², invariant in law under shifts, such that λ + ξ_λ runs through the zeros of the Gaussian entire function (a bijection), P(|ξ_λ| > R) ≤ C exp(−cR⁴) (optimal; the known bound had an additional logarithm), and ξ is a quasi-local function of independent labels: up to exp(−cr²), ξ_λ depends only on the labels within distance r outside an event of probability C exp(−cr). Moreover, covariances of bounded Lipschitz functions of ξ_A and ξ_B, and, for finite sets, the total variation distance between the joint law and the product law, are at most C(|A| + |B|) exp(−c dist(A, B)). Method: the quotient of F and the Weierstrass sigma function is equivariant under Λ, the increments of its argument along the sides of the cells give an integer-valued local flow, and random blocks exchange their surplus of zeros. The upper bounds of the Jancovici–Lebowitz–Manificat law for α > 1 can be read off from the field. New as far as we can tell. Not covered: Gaussian perturbations (Section 1.4.2 of the source), the JLM law for α < 1 and its lower bounds. Open: the best rate of decorrelation; a matching that is a function of the zero set alone and has a rate'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved, for two explicit notions of weak correlation (the source fixes none). There is a field ξ on the lattice Λ = √π Z², invariant in law under shifts, such that λ + ξ_λ runs through the zeros of the Gaussian entire function (a bijection), P(|ξ_λ| > R) ≤ C exp(−cR⁴) (the optimal order), and ξ is a quasi-local function of independent labels: up to exp(−cr²), ξ_λ depends only on the labels within distance r outside an event of probability C exp(−cr). Moreover, covariances of bounded Lipschitz functions of ξ_A and ξ_B, and, for finite sets, the total variation distance between the joint law and the product law, are at most C(|A| + |B|) exp(−c dist(A, B)). Method: the quotient of F and the Weierstrass sigma function is equivariant under Λ, the increments of its argument along the sides of the cells give an integer-valued local flow, and random blocks exchange their surplus of zeros. The upper bounds of the Jancovici–Lebowitz–Manificat law for α > 1 can be read off from the field. Credit: an invariant matching with the tail exp(−cR⁴), without a statement on correlations, was constructed before by Z. He (unrefereed manuscript of 15 December 2026, see N063); our construction was found later and is different. New as far as we can tell: the integer flow, the quasi-local dependence on independent labels and the decay of correlations. Not covered: Gaussian perturbations (Section 1.4.2 of the source), the JLM law for α < 1 and its lower bounds. Open: the best rate of decorrelation; a matching that is a function of the zero set alone and has a rate'
   openness_file: catalog/openness/C1_random_zeros.md
-  papers: [gef-zeros-weakly-correlated-lattice]
+  papers:
+  - gef-zeros-weakly-correlated-lattice
   target: weakly-correlated-lattice
   progress: full
   result: solved
-  short_title: 'GEF zeros as a perturbed lattice with exponentially decaying correlations'
+  short_title: GEF zeros as a perturbed lattice with exponentially decaying correlations
   keywords:
   - Gaussian entire function
   - random zeros
@@ -2278,8 +2288,7 @@ problems:
   - total variation mixing
   - Weierstrass sigma function
   - Jancovici–Lebowitz–Manificat law
-  recorded: '2026-12-21 17:10 PT'
-  recorded_commit: 'd9bfc302'
+  recorded: '2026-12-22 02:17 PT'
 - id: N074
   slug: number-of-zeros-conditioned-on-the-hole-event
   title: Number of zeros conditioned on the hole event

@@ -81,7 +81,7 @@ if __name__ == "__main__":
     rng = np.random.default_rng(0)
     x = np.arange(n)-n/2+0.5
     X, Y, Z = np.meshgrid(x, x, x, indexing='ij')
-    for s, kap in [(1.6, 1.7)]:
+    for s, kap in [(1.4, 1.5), (1.6, 1.7)]:
         sp = s+kap
         for eps in [2.0, 4.0, 8.0]:
             form = Form(n, s, sp, eps)

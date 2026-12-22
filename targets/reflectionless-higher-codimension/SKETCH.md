@@ -38,3 +38,8 @@ In R^4 with n = 2 the orbits of the torus T^2 (|z_1|=a, |z_2|=b) are 2-dimension
 Look for a functional as in R7.
 
 ## Direction 3 (proof): exclude linear growth of U on Sigma.
+
+## Notes after 02:00 PT
+N1. Induction on the codimension: if measures in R^{d-1} are flat, then every point of Sigma touched by a ball of the complement (or by a paraboloid) is regular (Lemma 1.3 of the blind reconstruction: blow-ups lie in the tangent hyperplane).
+N2. P(x,r)=r int(|x-y|^2+r^2)^{-(n+1)/2}dmu(y)=d/dr u(x,r) (u extended to R^{d+1}). For every n-plane T of R^d: Delta_T P+P_rr=-(n+1)(n+3) r int |w_N|^2|w|^{-n-5} dmu <=0. So P has no interior minimum on T x (0,infty) unless mu is flat. On Sigma itself there is the extra term H.grad P (mean curvature). Question: is the minimum of P over the class (x in Sigma, r>0) attained at flat measures only? (R7 with minimum.)
+N3. General scheme ("dual certificate"): at a minimum point (0,1) of P over the class: sum of int(P_rho(y)-P_1(0))h(y,rho) + int V.Rmu dmu + Rmu(0).int z k dmu, h>=0; want this quadratic form to be <=0 on positive measures, =0 only for flat ones. Pointwise kernels are impossible for n>=2 (any 3 points lie in an n-plane).

@@ -1,0 +1,91 @@
+Curated by Paata Ivanisvili
+
+Output of audit2.c (paper audit 2, 22 December 2026). Arguments: test, seed, repetitions.
+Lines of the first run that were wrong because of two errors in the test program (rounding of Q in test 3; a maximum initialized with 0 in test 7) were replaced by those of the repaired program.
+
+== audit2 2 2 6000
+Lemma 3.1 p=2.05: largest quotient 0.973 (bound 8)
+Lemma 3.1 p=2.5: largest quotient 0.806 (bound 8)
+Lemma 3.1 p=3: largest quotient 0.683 (bound 8)
+Lemma 3.1 p=4: largest quotient 0.539 (bound 8)
+Lemma 3.1 p=8: largest quotient 0.664 (bound 8)
+Lemma 7.1 p=1.1: kappa needed in 6000 configurations: 4.90
+Lemma 7.1 p=1.25: kappa needed in 6000 configurations: 2.29
+Lemma 7.1 p=1.5: kappa needed in 6000 configurations: 0.55
+Lemma 7.1 p=1.8: kappa needed in 6000 configurations: 0.05
+Lemma 7.1 p=2: kappa needed in 6000 configurations: 0.01
+Lemma 7.1 p=2.5: kappa needed in 6000 configurations: 0.09
+Lemma 7.1 p=4: kappa needed in 6000 configurations: 0.66
+Lemma 7.1 p=8: kappa needed in 6000 configurations: 1.07
+== audit2 4 1 1
+path n=7 order random: tau/(n^3 log(1/eps)) = 1.094 (eps=1/2) ... 0.836 (eps~1e-6)
+path n=7 order cyclic from B: tau/(n^3 log(1/eps)) = 0.471 (eps=1/2) ... 0.406 (eps~1e-6)
+path n=7 order cyclic to B: tau/(n^3 log(1/eps)) = 0.623 (eps=1/2) ... 0.414 (eps~1e-6)
+path n=7 order greedy: tau/(n^3 log(1/eps)) = 0.429 (eps=1/2) ... 0.375 (eps~1e-6)
+path n=14 order random: tau/(n^3 log(1/eps)) = 1.092 (eps=1/2) ... 0.832 (eps~1e-6)
+path n=14 order cyclic from B: tau/(n^3 log(1/eps)) = 0.501 (eps=1/2) ... 0.409 (eps~1e-6)
+path n=14 order cyclic to B: tau/(n^3 log(1/eps)) = 0.589 (eps=1/2) ... 0.414 (eps~1e-6)
+path n=14 order greedy: tau/(n^3 log(1/eps)) = 0.427 (eps=1/2) ... 0.357 (eps~1e-6)
+path n=28 order random: tau/(n^3 log(1/eps)) = 1.066 (eps=1/2) ... 0.829 (eps~1e-6)
+path n=28 order cyclic from B: tau/(n^3 log(1/eps)) = 0.523 (eps=1/2) ... 0.411 (eps~1e-6)
+path n=28 order cyclic to B: tau/(n^3 log(1/eps)) = 0.571 (eps=1/2) ... 0.414 (eps~1e-6)
+path n=28 order greedy: tau/(n^3 log(1/eps)) = 0.419 (eps=1/2) ... 0.347 (eps~1e-6)
+path n=56 order random: tau/(n^3 log(1/eps)) = 1.090 (eps=1/2) ... 0.825 (eps~1e-6)
+path n=56 order cyclic from B: tau/(n^3 log(1/eps)) = 0.534 (eps=1/2) ... 0.412 (eps~1e-6)
+path n=56 order cyclic to B: tau/(n^3 log(1/eps)) = 0.559 (eps=1/2) ... 0.413 (eps~1e-6)
+path n=56 order greedy: tau/(n^3 log(1/eps)) = 0.417 (eps=1/2) ... 0.342 (eps~1e-6)
+== audit2 6 1 40
+p=2: E tau/(n(t_B log(1/eps)+log n)) <= 1.059;  E tau/(n(t_B+log n)/4) >= 1.726 (>= 1 claimed)
+== audit2 8 1 12
+p=inf, layered graphs, n=8: max E tau(1/2)/(n^3 log 2) = 1.076
+p=inf, layered graphs, n=16: max E tau(1/2)/(n^3 log 2) = 1.093
+p=inf, layered graphs, n=32: max E tau(1/2)/(n^3 log 2) = 1.089
+== PQ=5 audit2 1 2 60
+stability p=1.2: max (F-h)/bound without constant 0.211 (50 cases, 0 not solved)
+== PQ=6 audit2 1 2 60
+stability p=1.5: max (F-h)/bound without constant 0.402 (46 cases, 0 not solved)
+== PQ=7 audit2 1 2 60
+stability p=1.8: max (F-h)/bound without constant 0.839 (45 cases, 0 not solved)
+== audit2 5 1 24
+sweeps p=1.4: max (number of sweeps)/(bound without constant) = 0.354 (22 graphs)
+sweeps p=1.7: max (number of sweeps)/(bound without constant) = 0.410 (24 graphs)
+sweeps p=2: max (number of sweeps)/(bound without constant) = 1.443 (24 graphs)
+sweeps p=2.4: max (number of sweeps)/(bound without constant) = 0.721 (24 graphs)
+sweeps p=3: max (number of sweeps)/(bound without constant) = 0.721 (24 graphs)
+sweeps p=5: max (number of sweeps)/(bound without constant) = 0.801 (24 graphs)
+sweeps p=inf: max (number of sweeps)/(bound without constant) = 1.443 (24 graphs)
+== audit2 1 3 150 (p >= 2)
+stability p=2: max (F-h)/bound without constant 1.000 (150 cases, 0 not solved)
+stability p=2.3: max (F-h)/bound without constant 1.000 (150 cases, 0 not solved); (4.9) 0.500<=1, (4.12) error 4.4e-16, (4.15) 1.249<=5
+stability p=3: max (F-h)/bound without constant 1.000 (150 cases, 0 not solved); (4.9) 0.500<=1, (4.12) error 6.7e-16, (4.15) 1.241<=5
+stability p=4.5: max (F-h)/bound without constant 1.000 (150 cases, 0 not solved); (4.9) 0.541<=1, (4.12) error 5.6e-16, (4.15) 1.245<=5
+stability p=inf: max (F-h)/bound without constant 1.947 (150 cases, 0 not solved)
+== audit2 3 1 6000
+Lemma 8.1: largest (number of high vertices)/(m'/10) = 0.000 <= 1;  Lemma 8.2: largest (Y(t)-Y(t+b))/mu(t+b) = 0.348 <= 1
+== audit2 7 1 60
+one step p=1.3: max of (new value) - (1/k) log(weighted exponential mean), k=2,4,6,10: -0.986 -0.994 -0.997 -1.000 (<= -0.75 for k >= kappa(p))
+one step p=1.6: max of (new value) - (1/k) log(weighted exponential mean), k=2,4,6,10: -0.952 -0.977 -0.991 -1.000 (<= -0.75 for k >= kappa(p))
+one step p=2: max of (new value) - (1/k) log(weighted exponential mean), k=2,4,6,10: -1.000 -1.000 -1.000 -1.000 (<= -0.75 for k >= kappa(p))
+one step p=2.5: max of (new value) - (1/k) log(weighted exponential mean), k=2,4,6,10: -1.000 -1.000 -1.000 -1.000 (<= -0.75 for k >= kappa(p))
+one step p=3: max of (new value) - (1/k) log(weighted exponential mean), k=2,4,6,10: -0.953 -0.983 -0.990 -0.998 (<= -0.75 for k >= kappa(p))
+one step p=5: max of (new value) - (1/k) log(weighted exponential mean), k=2,4,6,10: -0.939 -0.997 -1.000 -1.000 (<= -0.75 for k >= kappa(p))
+== audit2 9 1 4
+p=2.5 n=6: E tau/(n^3 log(eta/eps)) = 0.345 0.324 0.323 (claimed >= 1/14); min w/mean = 0.9809 (claimed >= 0.9722); E tau/(|I||E| diam log(N/eps)) = 0.068, limit for eps -> 0 about 0.118
+p=2.5 n=12: E tau/(n^3 log(eta/eps)) = 0.266 0.255 0.256 (claimed >= 1/14); min w/mean = 0.9951 (claimed >= 0.9931); E tau/(|I||E| diam log(N/eps)) = 0.107, limit for eps -> 0 about 0.220
+p=2.5 n=24: E tau/(n^3 log(eta/eps)) = 0.234 0.229 0.229 (claimed >= 1/14); min w/mean = 0.9988 (claimed >= 0.9983); E tau/(|I||E| diam log(N/eps)) = 0.181, limit for eps -> 0 about 0.423
+p=3 n=6: E tau/(n^3 log(eta/eps)) = 0.345 0.328 0.327 (claimed >= 1/14); min w/mean = 0.9865 (claimed >= 0.9722); E tau/(|I||E| diam log(N/eps)) = 0.078, limit for eps -> 0 about 0.120
+p=3 n=12: E tau/(n^3 log(eta/eps)) = 0.271 0.261 0.259 (claimed >= 1/14); min w/mean = 0.9966 (claimed >= 0.9931); E tau/(|I||E| diam log(N/eps)) = 0.127, limit for eps -> 0 about 0.220
+p=3 n=24: E tau/(n^3 log(eta/eps)) = 0.241 0.233 0.231 (claimed >= 1/14); min w/mean = 0.9991 (claimed >= 0.9983); E tau/(|I||E| diam log(N/eps)) = 0.221, limit for eps -> 0 about 0.420
+p=4 n=6: E tau/(n^3 log(eta/eps)) = 0.334 0.333 0.325 (claimed >= 1/14); min w/mean = 0.9932 (claimed >= 0.9722); E tau/(|I||E| diam log(N/eps)) = 0.082, limit for eps -> 0 about 0.117
+p=4 n=12: E tau/(n^3 log(eta/eps)) = 0.288 0.270 0.263 (claimed >= 1/14); min w/mean = 0.9983 (claimed >= 0.9931); E tau/(|I||E| diam log(N/eps)) = 0.141, limit for eps -> 0 about 0.218
+p=4 n=24: E tau/(n^3 log(eta/eps)) = 0.249 0.236 0.232 (claimed >= 1/14); min w/mean = 0.9996 (claimed >= 0.9983); E tau/(|I||E| diam log(N/eps)) = 0.247, limit for eps -> 0 about 0.421
+== audit2 10 1 120
+h=0, p=2: max F/(r |E| lambda) = 1.680 (120 graphs)
+h=0, p=2.5: max F/(r |E| lambda) = 1.000 (120 graphs)
+h=0, p=3: max F/(r |E| lambda) = 1.004 (120 graphs)
+h=0, p=5: max F/(r |E| lambda) = 1.000 (120 graphs)
+h=0, p=8: max F/(r |E| lambda) = 1.000 (120 graphs)
+== audit2 11, seeds 2 3 4, 20000 repetitions
+p=inf, structured graphs: max (F-h)/(n^2 lambda) = 2.085 (bound 20); max (increment of F - beta)/(n lambda) = 4.090 (bound 20); 18534 graphs, 0 not solved
+p=inf, structured graphs: max (F-h)/(n^2 lambda) = 2.085 (bound 20); max (increment of F - beta)/(n lambda) = 4.090 (bound 20); 18607 graphs, 0 not solved
+p=inf, structured graphs: max (F-h)/(n^2 lambda) = 2.085 (bound 20); max (increment of F - beta)/(n lambda) = 4.090 (bound 20); 18527 graphs, 0 not solved

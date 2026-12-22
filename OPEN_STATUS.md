@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 47, UNCLEAR: 24, SOLVED: 75 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -224,7 +224,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P032-Q2 | how to use Burkholder's function without subordination | SOLVED | — |
 | P034-Q5 | Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound | SOLVED | — |
 | P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | SOLVED | — |
-| P037-Q1 | / P067-Q9: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$ | SOLVED | N063: answered |
+| P037-Q1 | / P067-Q9: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$ | SOLVED | — |
 | P044-Q3 | Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$? | SOLVED | — |
 | P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | SOLVED | — |
 | P048-Q2 | Error term below n^{1/2} in /L/ ≤ 2n + O(n^{7/8}) | SOLVED | — |
@@ -1583,6 +1583,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
   - WebSearch ×2 (paraphrased: "Simon higher order Szegő conjecture Jacobi matrices quadratic form sum rules"; "Lukic conjecture higher-order Szegő theorems resolved").
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=there is no well-defined target, because the OPUC model statement is false and a correct Jacobi version would need a Lukic-type decomposition at the band edges ±2; suggested angle=first formulate the Jacobi analogue of Lukic's decomposition conjecture for a single band edge (A = (2−x)^m-type), then test it with the Breuer–Simon–Zeitouni large-deviation sum rules.
 - Update 2026-12-22 (literature status PARTIALLY SOLVED since 2026-12-21: A = U_l², Theorem 6.4 of the source; A = (4−x²)², S. Kupin, Proc. Amer. Math. Soc. 132 (2004), Theorem 0.1). Results of this project, partial (sheet N149; `targets/jacobi-simon-counterpart/AUDIT.md`, `targets/jacobi-simon-counterpart-2/AUDIT.md`): if all zeros of A in [−2,2] are double, Λ_A(J) < ∞ ⇔ (r2) and dj ∈ ℓ⁴; for an interior zero of multiplicity ≥ 4 (one exceptional configuration apart) no condition "(r2) and dj ∈ ℓ^r" is a characterization; if the first differences of p_n, q_n are in ℓ², Λ_A(J) < ∞ ⇔ 2(p_n−1)±q_n ∈ ℓ^{μ(±2)+2}, μ the multiplicity; for bounded variation modulo a period an exact condition through the gaps of the local periodic matrices. Added to the references: Kupin, J. Funct. Anal. 227 (2005), Theorem 3 and Corollary 4 (sufficiency for A = (4−x²)^{2k} and differences in ℓ²; by Section 6.2 necessary and sufficient conditions were not known); Z. Du, arXiv:2312.01323, Theorem 4.19 (circle, multiplicities (2,1), equivalence if α ∈ ℓ⁶ and (S²−1)α ∈ ℓ³). A search on 2026-12-22 (arXiv, web, works citing the source, Kupin 2005, Lukic 2016 and Breuer–Simon–Zeitouni) found nothing new on the Jacobi side. Open: general J when A has a zero of multiplicity ≥ 4 in [−2,2].
+- Update 2026-12-22, 02:17 PT (literature status unchanged, PARTIALLY SOLVED). New results of this project (sheet N149, Theorems 8 and 9; `targets/jacobi-simon-counterpart-2/AUDIT.md`): if 0 is the only zero of A in [−2,2] and has multiplicity 4, then for all J in the class Λ_A(J) < ∞ ⇔ p_n−1, q_n ∈ ℓ⁶, q_{n−1}+2q_n+q_{n+1} ∈ ℓ², p_n+2p_{n+1}+p_{n+2}−4+½q_n² ∈ ℓ²; on the circle, for the critical points 0, π with multiplicities 2, 1 and complex Verblunsky coefficients, Lukic's conditions are necessary and sufficient (sufficiency for real coefficients: Breuer–Simon–Zeitouni 2018, Theorem 9.1). Not found in the literature (third search of the day). Open: general J for all other A with a zero of multiplicity ≥ 4 in [−2,2].
 - Our progress (verified, from `problems.yaml`): N149 — partial; see [sheet](problems/N149-jacobi-counterpart-of-simon-s-higher-order-szeg/problem.pdf), `targets/jacobi-simon-counterpart-2/AUDIT.md`.
 
 ### P030-Q1: Principal values for general CZOs on nonhomogeneous spaces
@@ -1818,7 +1819,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=ESY's compactness/Hall-type scheme needs near-independence of the perturbations (supplied for free in $\mathcal S$); for $\mathcal Z$ one needs large-deviation bounds for zero counts in all domains simultaneously, sharp to constants;
   suggested angle=feed GEF zero-count deviation bounds into ESY's multiscale scheme: Ghosh–Nishry's $Z_p$ asymptotics, and Nishry–Wennman for general domains. Find where the $\log R$ is lost; Sodin–Tsirelson's loss comes from a union bound over $\sim R^2$ squares.
 - **Update 2026-12-22 (02:12 PT): SOLVED (unrefereed manuscript).** Z. He, *Signed flux and invariant matchings at the scale of holes*, version 1.0 (15 December 2026), DOI 10.5281/zenodo.25225186, Theorem 1.1: translation-invariant perfect matchings of the lattice with $\mathcal Z$ and with $\mathcal G$, tails $Ce^{-cr^4}$; the transportation of $\frac1\pi m_2$ follows at once. The repository removed the record on 18 December 2026 and names no mathematical reason. Two readers of this project checked the proof independently (`catalog/recheck/sweep3_A.md`, Section 1.1; `catalog/recheck/deep_check_N063_B.md`), in a copy that lacks about one page of standard estimates, which they supplied. $\mathcal S$: Elboim–Spinka–Yakir, Theorem 1.1. Own results, found later (21 December 2026) by a different construction with integer-valued flows, stay on the sheet N063 (`targets/weakly-correlated-lattice/AUDIT.md`, `targets/ginibre-lattice-matching/AUDIT.md`). Open: a matching with these tails that is a translation-equivariant function of the point set alone.
-- Our progress (verified, from `problems.yaml`): N063 — answered; see [sheet](problems/N063-matching-or-transport-to-gef-zeros-and-to-s-g-wi/problem.pdf), `targets/weakly-correlated-lattice/AUDIT.md`.
 
 ### P037-Q2: Tail of the length of the gradient curve to the sink
 - Statement: determine the order of decay of $\mathbb P(\ell_z>R)$, where $\ell_z$ is the arclength of the gradient curve of $U$ from $z$ to its sink $a_z$.

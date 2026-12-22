@@ -1,0 +1,93 @@
+--- a/main.tex
++++ b/main.tex
+@@ -109,13 +109,13 @@
+ \]
+ \textup{(b)} Let $n\ge2$, let $G$ be the path with $n+1$ vertices, one end of which is the only boundary vertex, and let $f_0=1$ on $I$, $f_0=0$ on $B$. Then $\E\tau_p(\eps)\ge\frac12n^3\log\frac1\eps$ for every $1<p<\infty$ and every $\eps\in(0,1)$.
+ 
+-\textup{(c)} Let $1<p<2$. For every $n\ge24$ and every $\eps\in(0,\frac12]$ there are a graph with $n$ inner vertices and $|B|\le2$ and an $f_0\colon V\to[0,1]$ such that for every order of the updates
++\textup{(c)} Let $1<p<2$. For every $n\ge24$ there are a graph with $n$ inner vertices and $|B|=2$ and an $f_0\colon V\to[0,1]$ such that for every order of the updates and every $\eps\in(0,\frac12]$
+ \[
+ \tau_p(\eps)\ge c_p\,n^{\frac{2p}{p-1}}\,\eps^{-\frac{2-p}{p-1}} .
+ \]
+ \end{theorem}
+ 
+-Part (a) for $2\le p\le3$ and part (b) for $p\ge3$ show that the order $n^{\beta_p}\log\frac1\eps$ is attained for every $p\ge2$, on one graph for all $\eps\in(0,1)$ at the same time. By (c) the order in Theorem~\ref{thm:2} is attained for all $n\ge24$ and all $\eps\in(0,\frac12]$, and by (a) the same holds for constant boundary values. So for every $1<p<\infty$ the worst-case order of $\E\tau_p(\eps)$ over all graphs with $n$ inner vertices is known. The dependence on $D$ in Theorems~\ref{thm:1} and~\ref{thm:2} cannot be improved either (at $\eps=\frac12$ if $p\ge2$, and for all $\eps\in(0,\frac12]$ if $p<2$). Indeed, by \cite[Theorem~1.3]{GPZ} there are for all large $N$ and all $D_0\in[2,N]$ a graph with at most $N$ vertices and average degree at most $D_0$ and a profile $f_0$ such that $\tau_p(\eps)$ is at least $c_p$ times the bound of Theorem~\ref{thm:1} or~\ref{thm:2} with $N,D_0$ in place of $n,D$. For this graph we have $n\le N$ and $nD\le ND_0$. So our upper bounds imply that $n\ge c_pN$ and, if $p<3$, that $D\ge c_pD_0$.
++Part (a) for $2\le p\le3$ and part (b) for $p\ge3$ show that the order $n^{\beta_p}\log\frac1\eps$ is attained for every $p\ge2$, on one graph for all $\eps\in(0,1)$ at the same time. By (c) the order in Theorem~\ref{thm:2} is attained for all $n\ge24$ and all $\eps\in(0,\frac12]$, again on one graph for all $\eps$, and by (a) the same holds for constant boundary values. So for every $1<p<\infty$ the worst-case order of $\E\tau_p(\eps)$ over all graphs with $n$ inner vertices is known. The dependence on $D$ in Theorems~\ref{thm:1} and~\ref{thm:2} cannot be improved either. For $2\le p\le3$ the order $n^3D^{\theta_p}\log\frac1\eps$ is attained jointly in $n$, $D$ and $\eps\in(0,\frac12]$, for every order of the updates (Proposition~\ref{prop:acc}). For $p<2$ we use \cite[Theorem~1.3]{GPZ}: for all large $N$, all $D_0\in[2,N]$ and all $\eps\in(0,\frac12]$ there are a graph with at most $N$ vertices and average degree at most $D_0$ and a profile $f_0$ such that $\tau_p(\eps)$ is at least $c_p$ times the bound of Theorem~\ref{thm:2} with $N,D_0$ in place of $n,D$. For this graph we have $n\le N$ and $nD\le ND_0$. So our upper bound implies that $n\ge c_pN$ and $D\ge c_pD_0$.
+ 
+ For $p=2$ we have a more precise statement. Let $H_B$ be the hitting time of $B$ by simple random walk on $G$, let $\E_u$ be the expectation for the walk that starts at $u$, and let $t_B=\max_{u\in I}\E_uH_B$.
+ 
+@@ -151,7 +151,7 @@
+ In particular $\E T_p(\eps)\le C_pn^{\beta_p}\log\frac1\eps$ for every $1<p<\infty$.
+ \end{theorem}
+ 
+-For each fixed $\eps\in(0,\frac12]$ these bounds have the right order in $n$ and $D$, by the lower bounds in \cite[Theorem~1.9]{ANP}. (They are stated for graphs with at most $N$ vertices and average degree at most $D_0$. One compares $N,D_0$ with $n,D$ as after Theorem~\ref{thm:3}.)
++For each fixed $\eps\in(0,\frac12]$ these bounds have the right order in $n$ and $D$, by the lower bounds in \cite[Theorem~1.9]{ANP}. (They are stated for graphs with at most $N$ vertices and average degree at most $D_0$. As after Theorem~\ref{thm:3}, our upper bounds imply that $n\ge c_pN$ and, if $p<3$, that $D\ge c_pD_0$ for these graphs.)
+ 
+ \subsection{What was known}
+ Gan, Peres and Zuo \cite{GPZ} (an unrefereed preprint; we refer to version~2) studied the dynamics with boundary values in detail. In their paper the size of the graph is the number of \emph{all} vertices; we write $N=|I|+|B|$. They proved $\E\tau_p(\eps)\le C_pN^{\beta_p}\log\frac N\eps$ for $p\ge2$ and $\E\tau_p(\eps)\le C_pN^{\beta_p}\eps^{-(2-p)/(p-1)}$ for $1<p<2$, $\eps\in(0,\frac12]$ \cite[Theorem~1.2]{GPZ}, and refined bounds in terms of the average degree of $G$ \cite[Theorem~1.3]{GPZ}. They write: ``We do not claim an $|I|$-only bound when the boundary can be arbitrarily larger than the interior'', and that it is not settled whether the logarithmic factor for $p\ge2$ can be removed \cite[Remark~5.6]{GPZ}. For constant boundary values and $1<p<2$ they obtained the factor $\log\frac1\eps$ \cite[Corollary~1.4]{GPZ}. Their lower bounds hold for every order of the updates: $\tau_p(\frac12)\ge c_pN^{\beta_p}$ for $p\ge2$ \cite[Theorem~4.2]{GPZ}, which is deduced from \cite{ANP}, and $\tau_p(\eps)\ge c_pN^{\beta_p}\eps^{-(2-p)/(p-1)}$ for $1<p<2$ \cite[Theorem~4.8]{GPZ}, for suitable graphs with at most $N$ vertices. For $p=2$ they proved $\E\tau_2(\eps)\le4nt_B\log\frac N\eps$ and, up to a constant, the lower bound in Theorem~\ref{thm:4} \cite[Proposition~1.6]{GPZ}. For $p=\infty$, where the new value is the mean of the largest and the smallest value at the neighbours, the bound $1+2n^3\log\frac{ne}\eps$ with the number $n$ of inner vertices is in \cite[Theorem~1.7]{ANP}, and $n+2n^3\log\frac n\eps$ for the cyclic order is in \cite[Proposition~1.8]{ANP}.
+@@ -635,26 +635,46 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:3}\textup{(c)}]
+-Let $1<p<2$, $\rh=\frac{2-p}{p-1}$, so that $\frac1{p-1}=1+\rh$. If $\eps\in(\frac14,\frac12]$, then $\eps^{-\rh}\le4^\rh$, and part (a) gives the claim.
++Let $1<p<2$, $\rh=\frac{2-p}{p-1}$, so that $\frac1{p-1}=1+\rh$, and let $n\ge24$. We choose $m\in\{\lfloor\frac n2\rfloor,\lfloor\frac n2\rfloor-1\}$ such that $n-m$ is even, and $L=\frac{n-m}2+1$. Then $m\ge11$, $L\ge\frac n4$, and $\Gamma_2$ has $m+2L-2=n$ inner vertices. Let $f_0=1$ on $I$, $f_0(x_{-L})=0$ and $f_0(x_L)=\frac12$. The function with $h(x_j)=\frac14+\frac j{4L}$ and $h=\frac14$ on $K$ is the $p$-harmonic extension: at every inner vertex the terms of \eqref{eq:M} for $y=h(u)$ vanish or cancel in pairs. We have $f_t\ge h$. So by Lemma~\ref{lem:clique} $Y(t)\ge f_t(x_0)\ge\frac14$. Let $y(t)=Y(t)-\frac14\ge0$.
+ 
+-Let $\eps\in(0,\frac14]$ and $n\ge24$. We choose $m\in\{\lfloor\frac n2\rfloor,\lfloor\frac n2\rfloor-1\}$ such that $n-m$ is even, and $L=\frac{n-m}2+1$. Then $m\ge11$, $L\ge\frac n4$, and $\Gamma_2$ has $m+2L-2=n$ inner vertices. Let $f_0=1$ on $I$, $f_0(x_{-L})=0$ and $f_0(x_L)=1$. The function with $h(x_j)=\frac12+\frac j{2L}$ and $h=\frac12$ on $K$ is the $p$-harmonic extension: at every inner vertex the terms of \eqref{eq:M} for $y=h(u)$ vanish or cancel in pairs. We have $f_t\ge h$. So by Lemma~\ref{lem:clique} $Y(t)\ge f_t(x_0)\ge\frac12$. Let $y(t)=Y(t)-\frac12\ge0$.
+-
+-We omit $t$ and put $s=f(x_0)-\frac12\in[0,\frac12]$; so $s\le y$. We apply \eqref{eq:arm} to both paths. Since $\ph$ is increasing and odd,
++We omit $t$ and put $s=f(x_0)-\frac14\in[0,\frac34]$; so $s\le y$. We apply \eqref{eq:arm} to both paths. Since $\ph$ is increasing and odd,
+ \[
+-0\le Q\le\ph\Bigl(\frac{\frac12+s}L\Bigr)+\ph\Bigl(\frac{s-\frac12}L\Bigr)=L^{1-p}\bigl[(\tfrac12+s)^{p-1}-(\tfrac12-s)^{p-1}\bigr]\le C\,L^{1-p}s\le C\,L^{1-p}y .
++0\le Q\le\ph\Bigl(\frac{\frac14+s}L\Bigr)+\ph\Bigl(\frac{s-\frac14}L\Bigr)=L^{1-p}\bigl[\ph(s+\tfrac14)+\ph(s-\tfrac14)\bigr]\le C\,L^{1-p}s\le C\,L^{1-p}y .
+ \]
+-(For $s\le\frac14$ the bracket is at most $2(p-1)4^{2-p}s$ by the mean value theorem; for $s\ge\frac14$ it is at most $1\le4s$.) Therefore $\mu=(10Q/m'^2)^{1/(p-1)}\le\nu y^{1+\rh}$ with $\nu:=Cn^{-1-\frac2{p-1}}=Cn^{-\frac{p+1}{p-1}}$, and Lemma~\ref{lem:blockY} gives
++(For $s\le\frac18$ the bracket is at most $2(p-1)8^{2-p}s$ by the mean value theorem; for $s\ge\frac18$ it is at most $2\le16s$.) Therefore $\mu=(10Q/m'^2)^{1/(p-1)}\le\nu y^{1+\rh}$ with $\nu:=Cn^{-1-\frac2{p-1}}=Cn^{-\frac{p+1}{p-1}}$, and Lemma~\ref{lem:blockY} gives
+ \begin{equation}\label{eq:y}
+ y(t)\le y(t+b)\bigl(1+\nu\,y(t+b)^\rh\bigr).
+ \end{equation}
+-We have $y(0)=\frac12$, and by \eqref{eq:y} $y(kb)>0$ for all $k\ge0$. Since $(1+x)^{-\rh}\ge1-\rh x$ for $x\ge0$, \eqref{eq:y} implies
++We have $y(0)=\frac34$, and by \eqref{eq:y} $y(kb)>0$ for all $k\ge0$. Since $(1+x)^{-\rh}\ge1-\rh x$ for $x\ge0$, \eqref{eq:y} implies
++\[
++y(kb)^{-\rh}\ge y((k+1)b)^{-\rh}-\rh\nu,\qquad\text{hence}\qquad y(kb)^{-\rh}\le(\tfrac43)^\rh+\rh\nu k .
++\]
++Suppose that $\max_V|f_t-h|\le\eps\le\frac12$. As $f_0-h=\frac34$ on $K$, all vertices of $K$ have been updated, so $t\ge m\ge b$. Let $k=\lceil t/b\rceil$; then $t\ge\frac12kb$. We have $y(kb)\le y(t)\le\eps$, so $\eps^{-\rh}\le(\frac43)^\rh+\rh\nu k$. For $\eps\le\frac12$ we have $(\frac43)^\rh=(\frac23)^\rh2^\rh\le(\frac23)^\rh\eps^{-\rh}$. Thus
+ \[
+-y(kb)^{-\rh}\ge y((k+1)b)^{-\rh}-\rh\nu,\qquad\text{hence}\qquad y(kb)^{-\rh}\le2^\rh+\rh\nu k .
++k\ge\frac{1-(\frac23)^\rh}{\rh\nu}\,\eps^{-\rh}\qquad\text{and}\qquad t\ge\frac{kb}2\ge c\,n^{1+\frac{p+1}{p-1}}\eps^{-\rh}=c\,n^{\frac{2p}{p-1}}\eps^{-\rh}.\qedhere
+ \]
+-Suppose that $\max_V|f_t-h|\le\eps$. As $h=\frac12$ on $K$ and $\eps\le\frac14$, all vertices of $K$ have been updated, so $t\ge m\ge b$. Let $k=\lceil t/b\rceil$; then $t\ge\frac12kb$. We have $y(kb)\le y(t)\le\eps$, so $\eps^{-\rh}\le2^\rh+\rh\nu k$. For $\eps\le\frac14$ we have $2^\rh=2^{-\rh}4^\rh\le2^{-\rh}\eps^{-\rh}$. Thus
++\end{proof}
++
++\subsection{The dependence on \texorpdfstring{$D$ for $2\le p\le3$}{D for p between 2 and 3}}
++The following graph is one half of the accordion graph of Amir, Nazarov and Peres \cite[Section~5.4]{ANP}. Their proof gives the bound at $\eps=\frac12$; we add the dependence on $\eps$.
++
++\begin{proposition}\label{prop:acc}
++Let $2\le p\le3$, let $d\ge10$ and $m\ge12$ be integers, and let $N=md$. There is a graph with $n=4N+d$ inner vertices, $|B|=1$ and $\frac9{10}d\le D\le\frac65d$ such that for $f_0=1$ on $I$, $f_0=0$ on $B$, every order of the updates and every $\eps\in(0,\frac12]$
+ \[
+-k\ge\frac{1-2^{-\rh}}{\rh\nu}\,\eps^{-\rh}\qquad\text{and}\qquad t\ge\frac{kb}2\ge c\,n^{1+\frac{p+1}{p-1}}\eps^{-\rh}=c\,n^{\frac{2p}{p-1}}\eps^{-\rh}.\qedhere
++\tau_p(\eps)\ge c_p\,n^3D^{\theta_p}\log\tfrac1\eps .
+ \]
++\end{proposition}
++
++\begin{proof}
++Let $V_{-m},\dots,V_m$ be disjoint sets with $d$ elements each. For $-m\le k<m$ every vertex of $V_k$ is joined to every vertex of $V_{k+1}$. Let $z,w_1,\dots,w_N$ and $z,u_1,\dots,u_N$ be two paths that have only $z$ in common. Every vertex of $V_{-m}$ is joined to $w_N$, every vertex of $V_m$ is joined to $u_N$, and $B=\{z\}$. Then $n=2N+(2m+1)d=4N+d$ and $2|E_I|=4Nd+4d+4(N-1)$. As $d\le\frac N{12}$ and $d\ge10$, this gives the bounds for $D$.
++
++Let $H$ be the union of $\{w_N,u_N\}$ and all $V_k$. Let $g=1$ on $H$, $g(w_i)=g(u_i)=\frac iN$ for $1\le i\le N$ and $g(z)=0$. We claim that there is an integer $T\ge c\,N^3d^{\theta_p}$ such that for every order of the updates
++\begin{equation}\label{eq:acc}
++\text{the dynamics that start from $g$ have values $\ge\tfrac58$ on $H$ during the first $T$ updates.}
++\end{equation}
++Let $\lambda=16\,d^{-(p+1)/(p-1)}$; so $\lambda\le\frac4{25}$. In the proof of \cite[Theorem~5.13]{ANP} a function $\psi_0$ is constructed which is linear on the two paths, equal to $1$ at $z$, and which satisfies $0\le\psi_0\le\lambda(\frac12+\frac1{m^2})+\frac1Nd^{-1/(p-1)}\le\frac18$ on $H$. It is shown that the dynamics $\psi_t$ that start from $\psi_0$ satisfy $\psi_t\le\psi_0+\frac\lambda4$ for all $t\le t_*:=\lfloor\frac{d-1}{160}m^3\rfloor$, for every order of the updates; the value at $z$, where no updates take place, enters only through $\psi_t(z)\le1$. By monotonicity and Lemma~\ref{lem:M}(b), $\psi_t\le\psi_0+\frac14$ for $t\le T:=t_*\lfloor\frac1\lambda\rfloor$. We have $1-g\le\psi_0$. So by Lemma~\ref{lem:dyn}(a) the dynamics that start from $g$ are at least $1-\psi_t\ge\frac58$ on $H$ for $t\le T$. Finally, $T\ge c\,dm^3d^{(p+1)/(p-1)}=c\,N^3d^{\theta_p}$.
++
++Now let $f_t$ be the dynamics that start from $f_0$, and let $\mu_t=\min_Hf_t$. All $f_t$ are superharmonic, so they are concave along the two paths, and therefore $f_t\ge\mu_tg$ on $V$. By \eqref{eq:acc}, $\mu_{t+s}\ge\frac58\mu_t$ for $0\le s\le T$. As $\mu_0=1$, we get $\mu_{kT}\ge(\frac58)^k$ for all $k\ge0$. Suppose that $\max_Vf_t\le\eps\le\frac12$, and let $k=\lceil t/T\rceil$. Since $f_t$ is nonincreasing in $t$, $(\frac58)^k\le\mu_{kT}\le\mu_t\le\eps$. So $k\ge\log\frac1\eps/\log\frac85>1$, hence $k\ge2$ and $t>(k-1)T\ge\frac12kT\ge c\,N^3d^{\theta_p}\log\frac1\eps$.
+ \end{proof}
+ 
+ \subsection{A path}
+@@ -791,7 +811,7 @@
+ \end{remark}
+ 
+ \begin{remark}
+-For $1<p<2$ the power of $\eps$ comes from the boundary values. If they are constant, the dependence on $\eps$ is logarithmic (Theorem~\ref{thm:2}). In the example of Theorem~\ref{thm:3}(c) the function $h$ has the gradient $\pm\frac1{2L}$ on the two paths. Therefore the flow that leaves the clique is linear in the small number $s=f(x_0)-\frac12$, while the exchange inside the clique is of the order of the $(p-1)$-st power of the differences.
++For $1<p<2$ the power of $\eps$ comes from the boundary values. If they are constant, the dependence on $\eps$ is logarithmic (Theorem~\ref{thm:2}). In the example of Theorem~\ref{thm:3}(c) the function $h$ has the gradient $\pm\frac1{4L}$ on the two paths. Therefore the flow that leaves the clique is linear in the small number $s=f(x_0)-\frac14$, while the exchange inside the clique is of the order of the $(p-1)$-st power of the differences.
+ \end{remark}
+ 
+ \noindent\emph{Open questions.} (1) For $p\ne2$ no bounds are known that have the same order from above and from below for every graph. Gan, Peres and Zuo \cite[Question~6.2]{GPZ} ask for them, and in particular whether for $p>2$ there is a bound of the form $C\,|I|\,|E|\operatorname{diam}(G)\log\frac N\eps$, as for $p=2$. For $p=2$ the joint dependence on the graph and on $\eps$ is not determined by Theorem~\ref{thm:4}. For instance (see \cite[Remark~5.6]{GPZ}), let $B$ be the centre of a star and $I$ the set of its leaves. If $f_0=1$ on $I$ and $f_0=0$ on $B$, then $\E\tau_2(\eps)=n\sum_{i\le n}\frac1i$ for all $\eps\in(0,1)$. (2) How do the best constants behave as $p\to\infty$, $p\to2$ and $p\to1$? (3) For $p=\infty$, can the factor $\log n$ in \cite[Theorem~1.7]{ANP} be removed? Our proof does not apply, because its constants tend to infinity as $p\to\infty$.

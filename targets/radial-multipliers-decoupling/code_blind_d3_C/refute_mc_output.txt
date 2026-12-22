@@ -1,0 +1,10 @@
+ray        extra=None s=1.0 p=1.200 N=   8 #P=    8 L=   10.0  ratio(c=1)=  0.716+-0.002  ratio(signs)=  0.732+-0.002
+ray        extra=None s=1.0 p=1.200 N=  32 #P=   32 L=   32.0  ratio(c=1)=  0.647+-0.002  ratio(signs)=  0.700+-0.002
+ray        extra=None s=1.0 p=1.200 N= 128 #P=  128 L=  128.0  ratio(c=1)=  0.625+-0.002  ratio(signs)=  0.683+-0.002
+ray        extra=None s=1.0 p=1.200 N= 512 #P=  512 L=  512.0  ratio(c=1)=  0.612+-0.002  ratio(signs)=  0.687+-0.002
+ray        extra=none s=4.0 p=1.200 N=   8 #P=    8 L=   32.0  ratio(c=1)=  0.924+-0.002  ratio(signs)=  0.925+-0.002
+ray        extra=none s=4.0 p=1.200 N=  32 #P=   32 L=  128.0  ratio(c=1)=  0.904+-0.002  ratio(signs)=  0.915+-0.002
+ray        extra=none s=4.0 p=1.200 N= 128 #P=  128 L=  512.0  ratio(c=1)=  0.896+-0.002  ratio(signs)=  0.912+-0.002
+ray        extra=none s=4.0 p=1.200 N= 512 #P=  512 L= 2048.0  ratio(c=1)=  0.895+-0.002  ratio(signs)=  0.913+-0.002
+bundle     extra=9 s=1.0 p=1.200 N=   8 #P=   72 L=   10.0  ratio(c=1)=  0.282+-0.002  ratio(signs)=  0.301+-0.001
+bundle     extra=9 s=1.0 p=1.200 N=  32 #P=  288 L=   32.0  ratio(c=1)=  0.237+-0.002  ratio(signs)=  0.280+-0.001

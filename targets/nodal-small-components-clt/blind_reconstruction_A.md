@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): the number of nodal components of diameter at most $\rho/n$
 
-Started 2026-12-22, 01:06 PT. First version saved 01:28 PT. Input: `blind_statements_A.md` (md5 2314b349f85306564b16e86b2afad2c7) and nothing else of the target folder.
+Started 2026-12-22, 01:06 PT. First version saved 01:28 PT, completed 02:19 PT (§10.3 and §11 added; in §§1–9 only clarifications). Input: `blind_statements_A.md` (md5 2314b349f85306564b16e86b2afad2c7) and nothing else of the target folder.
 
 ## Verdict table
 
@@ -205,7 +205,17 @@ Here also $i,k\le3$. The exponents lie in the convex hull of the permutations of
 
 **10.2 Exact computations** (`code_blind_A/legendre_checks.py`, `.out`). $(\mathbb Eh_n^2-576n^2\log n)/n^2$ decreases from $2524$ ($n=2$) to $1533$ ($n=2560$). For the model functional with local density $n^2|\nabla f|^4/(n(n+1))^2$, where $\nu(T)=2+2T^2+\frac38T^4$ and the formula predicts $b=1$ for the fourth chaos, the variance of (fourth chaos $-h_n$) divided by $n^2$ is $360,348,343,342$ for $n=10,40,160,640$, while the two variances grow like $576\log n$. Lemma 2: $(1+m)\max_{r\le8m^2+4}|p_{n,m}(r/n)|$ is between $1$ and $3.4$ for $m\le10$, $n=4000$. Lemma 3: $n\sup_{r\le12}|p_{n,m}(r/n)-J_m(r)|\le1.4$ for $n=50,200,800$.
 
-**10.3 Simulation of $\nu_\rho(T)$ and of $N_\rho$ on the sphere.** To be added (programs `planar_nu.cpp`, `sphere_reg.cpp`).
+**10.3 Simulation of $\nu_\rho(T)$ in the plane and of $(N_\rho(f_n),h_n)$ on the sphere.** Two independent programs (`planar_nu.cpp`, `sphere_reg.cpp`; outputs `planar_nu.out`, `sphere_20.out`, `sphere_40.out`, `sphere_80.out`; comparison `fit_b.py`, `fit_b.out`), grid step $0.25$ in the scaled variable, linear interpolation of the nodal line. Plane: $20500$ windows of area $10^4$, the same $g$ for all $T\in\{0,0.4,0.55,0.7,0.85,1\}$, fit of $\nu_\rho(T)/\nu_\rho(0)-1$ by $T^4,T^6,T^8$. Sphere: $47800$, $16000$, $3600$ samples for $n=20,40,80$. Errors are one standard deviation (the fit ignores the correlation between different $T$).
+
+| $\rho$ | $\nu_\rho(0)$ | coefficient of a free $T^2$ term | $576\,b_\rho$ (plane) | slope of $\mathbb E[(N-\mathbb EN)h_n]/n^2$ in $\log n$ (sphere) | $\mathbb E[(N-\mathbb EN)h_n]/n^2-576b_\rho\log n$, $n=20,40,80$ | $\operatorname{Var}N/n^2-576b_\rho^2\log n$, $n=20,40,80$ |
+|---|---|---|---|---|---|---|
+| 5.5 | 8.12e-4 | −0.01 ± 0.05 | −0.79 ± 0.08 | −0.44 ± 0.12 | 0.36, 0.61, 0.79 | 0.037, 0.029, 0.025 |
+| 6 | 2.05e-3 | 0.00 ± 0.03 | −1.79 ± 0.14 | −1.49 ± 0.24 | 1.85, 2.07, 2.21 | 0.067, 0.060, 0.057 |
+| 7 | 3.04e-3 | 0.02 ± 0.02 | −2.35 ± 0.17 | −2.39 ± 0.28 | 2.85, 2.82, 2.81 | 0.081, 0.079, 0.079 |
+| 8 | 3.18e-3 | 0.02 ± 0.02 | −2.47 ± 0.17 | −2.52 ± 0.28 | 3.19, 3.16, 3.12 | 0.079, 0.078, 0.079 |
+| 12 | 3.43e-3 | 0.01 ± 0.02 | −2.57 ± 0.18 | −2.52 ± 0.29 | 3.53, 3.59, 3.57 | 0.080, 0.077, 0.076 |
+
+By (b), (c) and (8.1) the last two columns must stay bounded and the slope must tend to $576b_\rho$. For $\rho\ge7$ the agreement is within the errors. For $\rho=5.5$, close to $2j=4.81$, the slope is off by $2.4$ standard deviations; there the effects of finite $n$ are large (at $n=20$ the mean of $N_\rho/(4\pi n^2)$ is $1.58$ times its limit). The simulation suggests $b_\rho<0$ for these $\rho$ (about $-4.3\cdot10^{-3}$ for $\rho=8$). This is numerical evidence only and not part of the claim.
 
 ## 11. Sources and literature (searched after the proofs were saved at 01:28 PT)
 

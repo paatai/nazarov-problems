@@ -1,0 +1,176 @@
+--- a/main.tex	2026-12-22 10:08:36.140763691 +0000
++++ b/main.tex	2026-12-22 10:08:36.144763693 +0000
+@@ -42,7 +42,7 @@
+ \keywords{Asynchronous dynamics, graph $p$-Laplacian, $p$-harmonic extension, rate of convergence, coordinate minimization, effective resistance, hitting time, consensus}
+ 
+ \begin{abstract}
+-The interior vertices of a finite graph are updated one at a time, in random order. An update replaces the value at the vertex by the minimizer of the $\ell^p$-energy of the incident edges, and the values at the boundary vertices are kept fixed. The profile converges to the $p$-harmonic extension of the boundary values. Amir, Nazarov and Peres conjectured that for $p>2$ the expected time until the maximal error is at most $\eps$ is bounded by $C_pn^{\beta_p}\log\frac1\eps$, where $n$ is the number of interior vertices and $\beta_p=\max\{3,\frac{2p}{p-1}\}$. We prove this for $0<\eps\le\frac12$ and for all graphs, all boundary sets and all boundary values in $[0,1]$. The order $n^{\beta_p}\log\frac1\eps$ is attained for every $p\ge2$, jointly in $n$ and $\eps$. For $1<p<2$ the worst-case order is $n^{2p/(p-1)}\eps^{-(2-p)/(p-1)}$; here the upper bound was known with the number of all vertices in place of $n$. The same bounds hold if the vertices are updated in cyclic order. For $p=2$ and every graph we determine the order of the maximal expected time at fixed $\eps$, in terms of $n$ and of the maximal expected hitting time of the boundary by simple random walk. Without boundary we remove the factor $\log n$ from the bound of Amir, Nazarov and Peres for the time to consensus. The main step is an estimate, uniform in the boundary, for the distance of a $p$-superharmonic function to the $p$-harmonic function with the same boundary values.
++The interior vertices of a finite graph are updated one at a time, in random order. An update replaces the value at the vertex by the minimizer of the $\ell^p$-energy of the incident edges, and the values at the boundary vertices are kept fixed. The profile converges to the $p$-harmonic extension of the boundary values. Amir, Nazarov and Peres conjectured that for $p>2$ the expected time until the maximal error is at most $\eps$ is bounded by $C_pn^{\beta_p}\log\frac1\eps$, where $n$ is the number of interior vertices and $\beta_p=\max\{3,\frac{2p}{p-1}\}$. We prove this for $0<\eps\le\frac12$ and for all graphs, all boundary sets and all boundary values in $[0,1]$. The order $n^{\beta_p}\log\frac1\eps$ is attained for every $p\ge2$, jointly in $n$ and $\eps$. For $1<p<2$ the worst-case order is $n^{2p/(p-1)}\eps^{-(2-p)/(p-1)}$; here the upper bound was known with the number of all vertices in place of $n$. The same bounds hold if the vertices are updated in cyclic order. For $p=2$ and every graph we determine the order of the maximal expected time at fixed $\eps$, in terms of $n$ and of the maximal expected hitting time of the boundary by simple random walk. Without boundary we remove the factor $\log n$ from the bound of Amir, Nazarov and Peres for the time to consensus. We also remove it from their bound for $p=\infty$ with boundary values, and we answer a question of Gan, Peres and Zuo on bounds in terms of the number of edges and the diameter. The main step is an estimate, uniform in the boundary, for the distance of a $p$-superharmonic function to the $p$-harmonic function with the same boundary values.
+ \end{abstract}
+ 
+ \maketitle
+@@ -153,12 +153,24 @@
+ 
+ For each fixed $\eps$ these bounds have the right order in $n$ and $D$, by the lower bounds in \cite[Theorem~1.9]{ANP} and the same comparison.
+ 
++The dynamics with boundary values are also defined for $p=\infty$. Then an update replaces the value at $u_t$ by the mean of the largest and the smallest value at the neighbours. There is exactly one function $h$ with $h=f_0$ on $B$ that is not changed by any update, the \emph{infinity harmonic extension} \cite[Fact~1.6]{ANP}, and $\tau_\infty(\eps)$ is defined as before.
++
++\begin{theorem}\label{thm:7}
++Let $p=\infty$. There is an absolute constant $C$ such that for every graph as above, every $f_0\colon V\to[0,1]$ and every $\eps\in(0,\frac12]$
++\[
++\E\tau_\infty(\eps)\le C\,n^3\log\tfrac1\eps .
++\]
++If the inner vertices are updated in an arbitrary order, then $\max_V|f-h|\le\eps$ after $k\ge C\,n^2\log\frac1\eps$ consecutive disjoint sweeps, and at all later times.
++\end{theorem}
++
++This removes the factor $\log n$ from \cite[Theorem~1.7 and Proposition~1.8]{ANP}. The order $n^3\log\frac1\eps$ is attained on a path, by Theorem~\ref{thm:3}(b) and Proposition~\ref{prop:path}, since there the dynamics are the same for all $p\in(1,\infty]$.
++
+ \subsection{What was known}
+ Gan, Peres and Zuo \cite{GPZ} (an unrefereed preprint; we refer to version~2) studied the dynamics with boundary values in detail. In their paper the size of the graph is the number of \emph{all} vertices; we write $N=|I|+|B|$. They proved $\E\tau_p(\eps)\le C_pN^{\beta_p}\log\frac N\eps$ for $p\ge2$ and $\E\tau_p(\eps)\le C_pN^{\beta_p}\eps^{-(2-p)/(p-1)}$ for $1<p<2$, $\eps\in(0,\frac12]$ \cite[Theorem~1.2]{GPZ}, and refined bounds in terms of the average degree of $G$ \cite[Theorem~1.3]{GPZ}. They write: ``We do not claim an $|I|$-only bound when the boundary can be arbitrarily larger than the interior.'' They leave open whether the logarithmic factor for $p\ge2$ can be removed \cite[Remark~5.6]{GPZ}. For constant boundary values and $1<p<2$ they obtained the factor $\log\frac1\eps$ \cite[Corollary~1.4]{GPZ}. Their lower bounds hold for every order of the updates: $\tau_p(\frac12)\ge c_pN^{\beta_p}$ for $p\ge2$ \cite[Theorem~4.2]{GPZ}, which is deduced from \cite{ANP}, and $\tau_p(\eps)\ge c_pN^{\beta_p}\eps^{-(2-p)/(p-1)}$ for $1<p<2$ \cite[Theorem~4.8]{GPZ}, for suitable graphs with at most $N$ vertices. For $p=2$ they proved $\E\tau_2(\eps)\le4nt_B\log\frac N\eps$ and, up to a constant, the lower bound in Theorem~\ref{thm:4} \cite[Proposition~1.6]{GPZ}. For $p=\infty$, where the new value is the mean of the largest and the smallest value at the neighbours, the bound $1+2n^3\log\frac{ne}\eps$ with the number $n$ of inner vertices is in \cite[Theorem~1.7]{ANP}, and $n+2n^3\log\frac n\eps$ for the cyclic order is in \cite[Proposition~1.8]{ANP}. The iteration in cyclic order was studied before by Andersson \cite{And}, who proved its convergence and reported numerical experiments on its speed.
+ 
+ In \cite{I} we proved $\E\tau_p(\eps)\le C_pn^{\beta_p}\log\frac{2n}\eps$ for $p\ge2$, bounds without the factor $\log n$ for $p=2$ and for graphs whose inner vertices have degree at most~$2$, and a lower bound for $p\ge3$ jointly in $n$ and $\eps$, in a restricted range of $\eps$. Theorems~\ref{thm:1}--\ref{thm:4} answer the four questions in \cite[Section~9]{I}. Without boundary, a bound without $\log n$ was known for $p=2$ \cite[Theorem~2.1(b)]{EPP}. Gan \cite{Gan} studied the time to consensus on boxes, trees and expanders, up to logarithmic factors, and showed that for $p\ge2$ the largest expected time to consensus on a given graph is at most $C_p\log\frac n\eps$ times the one for $p=2$ \cite[Corollary~4.6]{Gan}.
+ 
+-So the following is new, as far as we know: Theorem~\ref{thm:1} for $p>2$; in Theorem~\ref{thm:2}, that $n$ and $D$ refer to the inner vertices only; Theorem~\ref{thm:3}(a) and (b) (jointly in $n$ and $\eps$); the upper bound in Theorem~\ref{thm:4}; Theorem~\ref{thm:5}; and Theorem~\ref{thm:6} for $p\ne2$. The statement of Theorem~\ref{thm:3}(c) is in substance \cite[Theorem~4.8]{GPZ}; our proof is different.
++So the following is new, as far as we know: Theorem~\ref{thm:1} for $p>2$; in Theorem~\ref{thm:2}, that $n$ and $D$ refer to the inner vertices only; Theorem~\ref{thm:3}(a) and (b) (jointly in $n$ and $\eps$); the upper bound in Theorem~\ref{thm:4}; Theorem~\ref{thm:5}; Theorem~\ref{thm:6} for $p\ne2$; Theorem~\ref{thm:7}; and Proposition~\ref{prop:diam}, except for part (b) with $p=2$. The statement of Theorem~\ref{thm:3}(c) is in substance \cite[Theorem~4.8]{GPZ}; our proof is different.
+ 
+ \subsection{The method}
+ The energy method of \cite{ANP,GPZ} controls the $\ell^p$-energy, and the passage from the energy to the maximum norm costs the factor $\log n$. We work with the maximum norm from the beginning. Let $\cM f(u)$ be the value which an update gives at $u$; so $h=\cM h$ on $I$.
+@@ -172,7 +184,7 @@
+ \emph{Lower bounds.} Let a clique with about $\frac n2$ vertices be joined to $B$ by a long path, and let $f$ be superharmonic, that is, $f\ge\cM f$ on $I$. Then at least $90$ percent of the values of $f$ on the clique are close to their minimum, and the distance is controlled by the flow that leaves the clique through the path (Lemma~\ref{lem:clique}). So a block of about $\frac n{10}$ updates cannot lower the minimum by more than this distance, in whatever order the vertices are updated. For $p\ge3$ we use a path, on which the dynamics are linear and do not depend on $p$, and the standard argument with the first eigenfunction.
+ 
+ \subsection{Organization}
+-Section~\ref{sec:prel} contains elementary facts. The counting lemma is in Section~\ref{sec:count}, the stability estimates are in Sections~\ref{sec:stab} and~\ref{sec:stab2}. Theorem~\ref{thm:5} is proved in Section~\ref{sec:barrier}, Theorems~\ref{thm:1} and~\ref{thm:2} in Section~\ref{sec:random}, Theorem~\ref{thm:3} in Section~\ref{sec:lower}, Theorem~\ref{thm:4} in Section~\ref{sec:p2} and Theorem~\ref{thm:6} in Section~\ref{sec:cons}. Section~\ref{sec:rem} contains remarks and open questions.
++Section~\ref{sec:prel} contains elementary facts. The counting lemma is in Section~\ref{sec:count}, the stability estimates are in Sections~\ref{sec:stab} and~\ref{sec:stab2}. Theorem~\ref{thm:5} is proved in Section~\ref{sec:barrier}, Theorems~\ref{thm:1} and~\ref{thm:2} in Section~\ref{sec:random}, Theorem~\ref{thm:3} in Section~\ref{sec:lower}, Theorem~\ref{thm:4} in Section~\ref{sec:p2} Theorem~\ref{thm:6} in Section~\ref{sec:cons} and Theorem~\ref{thm:7} in Section~\ref{sec:inf}. Section~\ref{sec:diam} contains the answer to the question of Gan, Peres and Zuo, and Section~\ref{sec:rem} remarks and open questions.
+ 
+ \section{Preliminaries}\label{sec:prel}
+ 
+@@ -784,6 +796,120 @@
+ By Lemma~\ref{lem:M}(b) the same holds after rescaling: if $\osc f_t\le\omega$ at some time $t$, then $\osc f_{t+T}\le\frac\omega2$ with conditional probability at least $\frac12$. As in Section~\ref{sec:random}, the expected time for each halving is at most $2T$, and $\E T_p(\eps)\le2T\lceil\log_2\frac1\eps\rceil\le Cn^2\Theta\log\frac1\eps$. For $p\ge2$ we have $n^2\Theta=n^3D^{\theta_p}\le n^{\beta_p}$, and for $p<2$ we have $n^2\Theta=n^{\frac{2p-1}{p-1}}D^{\frac1{p-1}}\le n^{\frac{2p}{p-1}}$.
+ \end{proof}
+ 
++\section{\texorpdfstring{The case $p=\infty$}{The case p = infinity}}\label{sec:inf}
++
++In this section $\cM f(u)=\frac12(\max_{N(u)}f+\min_{N(u)}f)$ for $u\in I$. This operator is continuous, $f\le g$ implies $\cM f\le\cM g$, and $\cM(\alpha f+c)=\alpha\cM f+c$ for $\alpha,c\in\R$. So Lemma~\ref{lem:M}(b) and Lemma~\ref{lem:dyn}(a), (b) hold. With $d_u=|N(u)\cap I|$ as before let
++\[
++\ell_u=1+\log(1+d_u),\qquad\text{so}\qquad1\le\ell_u\le1+d_u\le n .
++\]
++
++Let $I'\subset I$. Every function on $V\setminus I'$ has exactly one extension $h$ to $V$ with $h=\cM h$ on $I'$. This is \cite[Fact~1.6]{ANP}, applied to the connected components that meet $I'$ after the edges outside $I'$ are deleted; by \eqref{eq:F0} each of them contains a vertex outside $I'$. We need the following comparison principle:
++\begin{equation}\label{eq:comp8}
++\text{if $f\ge\cM f$ and $h=\cM h$ on $I'$, and $f\ge h$ on $V\setminus I'$, then $f\ge h$ on $V$.}
++\end{equation}
++To prove it, let $h'$ be the extension of $f|_{V\setminus I'}$. We apply the operation $g\mapsto\cM g$ on $I'$ repeatedly and keep the values outside $I'$ fixed. If we start with $f$, the functions are nonincreasing. If we start with $\max\{h,h'\}$, which is equal to $h'$ outside $I'$, they are nondecreasing, because $\cM\max\{h,h'\}\ge\max\{\cM h,\cM h'\}=\max\{h,h'\}$ on $I'$. Both sequences are bounded, and by continuity and uniqueness their limit is $h'$. So $h\le h'\le f$.
++
++\begin{lemma}\label{lem:greedy}
++Let $\lambda>0$ and let $F\colon V\to\R$ satisfy $0\le F(u)-\cM F(u)\le\lambda\ell_u$ for all $u\in I$. Let $k\ge1$, $x_1,\dots,x_k\in I$ and $x_0\in N(x_1)$, and for $1\le i\le k$ let $x_{i+1}\in N(x_i)$ with $F(x_{i+1})=\max_{N(x_i)}F$. Let $b_i=F(x_{i+1})-F(x_i)$ for $0\le i\le k$, and suppose that $b_0>0$. If $\frac12b_0\le b<b_0$, $b_i>b$ for $1\le i<k$ and $b_k\le b$, then $b_0-b\le10n\lambda$.
++\end{lemma}
++
++\begin{proof}
++Let $s_u=F(u)-\cM F(u)$. For $1\le i\le k$ and $y\in N(x_i)$ we have $2s_{x_i}\ge2F(x_i)-F(x_{i+1})-F(y)$, that is,
++\begin{equation}\label{eq:slope}
++F(x_i)-F(y)\le b_i+2s_{x_i},\qquad\text{in particular}\qquad b_{i-1}-b_i\le2s_{x_i} .
++\end{equation}
++Since $b_0,\dots,b_{k-1}>0$, the vertices $x_1,\dots,x_k$ are distinct. If $s_{x_i}>\frac18b_0$ for some $i\in\{1,\dots,k\}$, then $b_0-b\le\frac12b_0<4\lambda\ell_{x_i}\le4n\lambda$. So let $s_{x_i}\le\frac18b_0$ for all these $i$. Let $j$ be the largest index in $\{0,\dots,k-1\}$ with $b_j\ge b_0$, and let $P=\{x_{j+1},\dots,x_k\}$. Then $\frac12b_0<b_i<b_0$ for $j<i<k$, and $b_k<b_0$.
++
++We claim that every $y\in V$ has at most four neighbours in $P$. Let $x_i$ and $x_l$ be neighbours of $y$, $j<i<l\le k$. Then $F(y)\le F(x_{i+1})$, and by \eqref{eq:slope} for $x_l$
++\[
++\frac{l-i-1}2\,b_0\le\sum_{q=i+1}^{l-1}b_q=F(x_l)-F(x_{i+1})\le F(x_l)-F(y)\le b_l+2s_{x_l}\le\tfrac54b_0 .
++\]
++So $l-i\le3$, which proves the claim. Hence $\sum_{u\in P}d_u\le4n$. As $\ell_u\le1+d_u$ and $|P|\le n$,
++\[
++b_0-b\le b_j-b_k=\sum_{i=j+1}^k(b_{i-1}-b_i)\le2\sum_{u\in P}s_u\le2\lambda\sum_{u\in P}(1+d_u)\le10n\lambda .\qedhere
++\]
++\end{proof}
++
++\begin{proposition}\label{prop:stab8}
++Let $h=\cM h$ on $I$, let $F=h$ on $B$, and let $0\le F(u)-\cM F(u)\le\lambda\ell_u$ for all $u\in I$, with a number $\lambda>0$. Then $0\le F-h\le20n^2\lambda$ on $V$.
++\end{proposition}
++
++If $F-\cM F\le\lambda$, this is a consequence of \cite[Lemma~3.3]{ANP}. The proof is a refinement of the proof given there.
++
++\begin{proof}
++For $I'\subset I$ let $h_{I'}$ be the function with $h_{I'}=F$ on $V\setminus I'$ and $h_{I'}=\cM h_{I'}$ on $I'$. By \eqref{eq:comp8}, $F\ge h_{I'}$. We show by induction on $|I'|$ that $F-h_{I'}\le20n\lambda|I'|$; the case $I'=I$ is the assertion. Let $I'\ne\emptyset$ and $h'=h_{I'}$. Let $\beta\ge0$ be the maximum of $h'(y)-h'(x)$ over all pairs of neighbours $x,y$ that are not both outside $I'$.
++
++(i) \emph{If $x_0\in V$ and $x_1\in I'$ are neighbours, then $F(x_1)-F(x_0)\le\beta+20n\lambda$.} Suppose that $b_0:=F(x_1)-F(x_0)>\beta$, and let $b=\max\{\frac12b_0,\beta\}$; so $\frac12b_0\le b<b_0$. As long as $x_i\in I'$ we choose $x_{i+1}$ as in Lemma~\ref{lem:greedy}, and we stop as soon as $b_i\le b$ or $x_{i+1}\notin I'$. This happens after finitely many steps, since $F$ increases along the path. Suppose that $b_1,\dots,b_k>b$ and $x_{k+1}\notin I'$. Then $F(x_{k+1})=h'(x_{k+1})$ and $F(x_1)\ge h'(x_1)$, so $h'(x_{k+1})-h'(x_1)\ge F(x_{k+1})-F(x_1)>k\beta$. This contradicts the definition of $\beta$. Hence there is a $k\ge1$ with $x_1,\dots,x_k\in I'$, $b_i>b$ for $1\le i<k$ and $b_k\le b$, and $b_0-b\le10n\lambda$ by Lemma~\ref{lem:greedy}. If $b=\beta$, this proves (i). If $b=\frac12b_0$, then $b_0\le20n\lambda$.
++
++(ii) \emph{The case $\beta=0$.} Let $w\in I'$. By \eqref{eq:F0} there is a path $y_0,y_1,\dots,y_m=w$ with $y_0\notin I'$ and distinct $y_1,\dots,y_m\in I'$. The function $h'$ is constant on this path, and $F(y_0)=h'(y_0)$. So $F(w)-h'(w)=F(w)-F(y_0)\le20n\lambda m\le20n\lambda|I'|$ by (i).
++
++(iii) \emph{The case $\beta>0$.} Let $v,w$ be neighbours, not both outside $I'$, with $h'(w)-h'(v)=\beta$. If $w\in I'$, then $\max_{N(w)}h'-h'(w)=h'(w)-\min_{N(w)}h'\ge\beta$, so $w$ has a neighbour $w'$ with $h'(w')-h'(w)=\beta$. We continue in this way upwards from $w$, and downwards from $v$, until we leave $I'$. This gives a path $z_0,z_1,\dots,z_m$, $m\ge2$, with $z_0,z_m\notin I'$, distinct $z_1,\dots,z_{m-1}\in I'$ and $h'(z_i)-h'(z_{i-1})=\beta$ for all $i$. By (i), $F-h'$ increases by at most $20n\lambda$ from $z_{i-1}$ to $z_i$ if $1\le i<m$, and it vanishes at $z_0$ and $z_m$. So $F-h'\le\alpha:=20n\lambda(m-1)$ on the path. Let $I''=I'\setminus\{z_1,\dots,z_{m-1}\}$ and $h''=h_{I''}$. Outside $I''$ we have $h''=F\le h'+\alpha$, and so $h''\le h'+\alpha$ on $V$ by \eqref{eq:comp8}. By the induction hypothesis $F-h'\le(F-h'')+\alpha\le20n\lambda|I''|+20n\lambda(m-1)=20n\lambda|I'|$.
++\end{proof}
++
++\begin{proof}[Proof of Theorem~\ref{thm:7}]
++Let $0<\delta\le1$ and $\lambda=\delta/(80n^2)$. As in the proof of Lemma~\ref{lem:barrier}, with $\lambda\ell_u$ in place of $\lambda$ at the vertex $u$ and with Proposition~\ref{prop:stab8}, there is a function $F$ with
++\[
++F=h\ \text{ on }B,\qquad F(u)=\cM F(u)+\lambda\ell_u\ \text{ for }u\in I,\qquad h\le F\le h+\frac\delta4\ \text{ on }V .
++\]
++
++\emph{Arbitrary order.} If $f\le F+s$ with a number $s\ge0$, then an update at $u$ gives a value which is at most $\cM F(u)+s=F(u)+s-\lambda\ell_u\le F(u)+s-\lambda$. So the proof of Theorem~\ref{thm:5} applies: $\delta/\lambda=80n^2$ consecutive disjoint sweeps reduce the bound $\delta$ for $\max_V|f-h|$ to $\frac\delta4$.
++
++\emph{Random order.} We show that the conclusion of Proposition~\ref{prop:halve} holds for $t\ge160n^3$. As there we may assume that $f_0=F+\delta$ on $I$ and $f_0=h$ on $B$. Let $e_t(u)=\E\exp(\frac1\lambda(f_t(u)-F(u)))$ and $\mu_t=\max_Ve_t\ge1$. Suppose that $u\in I$ is updated at the time $t+1$. By Lemma~\ref{lem:M}(b), $\cM f_t(u)-\cM F(u)\le\max_{N(u)}(f_t-F)$, and $f_t=F$ on $B$. Therefore
++\[
++\exp\Bigl(\frac{f_{t+1}(u)-F(u)}\lambda\Bigr)\le e^{-\ell_u}\exp\Bigl(\max_{v\in N(u)}\frac{f_t(v)-F(v)}\lambda\Bigr)\le e^{-\ell_u}\Bigl(1+\sum_{v\in N(u)\cap I}\exp\Bigl(\frac{f_t(v)-F(v)}\lambda\Bigr)\Bigr).
++\]
++The expectation of the right-hand side is at most $e^{-\ell_u}(1+d_u)\mu_t=\mu_t/e$. As in the proof of Proposition~\ref{prop:halve} it follows that $e_{t+1}(u)\le(1-\frac1n)\mu_t+\frac1{en}\mu_t\le(1-\frac1{2n})\mu_t$ for $u\in I$, that $\mu_t=1$ for $t\ge2n\delta/\lambda=160n^3$, and that for these $t$
++\[
++\P\Bigl(\max_I(f_t-F)>\frac\delta4\Bigr)\le n\,e^{-\delta/(4\lambda)}=n\,e^{-20n^2}<\frac14 .
++\]
++The rest is the same as in the proof of Theorem~\ref{thm:1}, with $T(\delta)=160n^3$.
++\end{proof}
++
++\section{Bounds in terms of the number of edges and the diameter}\label{sec:diam}
++
++For $p=2$ one has $\E\tau_2(\eps)\le8|I||E|\operatorname{diam}(G)\log\frac N\eps$ with $N=|V|$, and Gan, Peres and Zuo ask whether a bound of this form holds for $p>2$ \cite[Question~6.2]{GPZ}. This is true if $f_0$ is constant on $B$, and also for the time to consensus, but it is false in general.
++
++\begin{proposition}\label{prop:diam}
++Let $2\le p<\infty$ and $\eps\in(0,\frac12]$.
++\begin{itemize}
++\item[(a)] If $f_0$ is constant on $B$, then $\E\tau_p(\eps)\le C_p\,|I||E|\,r\log\frac1\eps$, where $r$ is the largest distance of a vertex in $I$ from $B$.
++\item[(b)] If $B=\emptyset$, then $\E T_p(\eps)\le C_p\,n\,|E|\operatorname{diam}(G)\log\frac1\eps$.
++\item[(c)] Let $p>2$. For every $n\ge2$ there are a graph with $|I|=n+1$, $|E|=3n+3$, $|V|=2n+3$ and $\operatorname{diam}(G)\le4$, a function $f_0\colon V\to[0,1]$ and a number $\eta>0$ such that $\E\tau_p(\eps)\ge\frac1{14}n^3\log\frac\eta\eps$ for all $\eps\in(0,\eta)$.
++\end{itemize}
++\end{proposition}
++
++By (c) there is no constant $C$ such that $\E\tau_p(\eps)\le C\,|I||E|\operatorname{diam}(G)\log\frac N\eps$ for all graphs, all $f_0$ and all $\eps\in(0,\frac12]$. For the graphs in (c) the right-hand side is at most $12C(n+1)^2\log\frac{2n+3}\eps$. We divide by $\log\frac1\eps$, let $\eps\to0$ and then $n\to\infty$. For $p=2$, (b) is \cite[Theorem~2.1(b)]{EPP}; for $p>2$ it follows from this case and \cite[Corollary~4.6]{Gan} up to a logarithmic factor.
++
++\begin{proof}
++(a) We delete the edges inside $B$. As in the proof of Theorem~\ref{thm:2} for constant boundary values it suffices to consider $h=0$ and profiles with values in $[-1,1]$, and to find a time $T$ after which $|f|\le\frac12$ on $V$ with probability at least $\frac12$; then $\E\tau_p(\eps)\le2T\lceil\log_2\frac1\eps\rceil$. Let $F=0$ on $B$ and $0\le F-\cM F\le\lambda$ on $I$. We claim that $0\le F\le A_1r|E|\lambda$ with a constant $A_1=A_1(p)\ge1$. By Lemma~\ref{lem:comp}(a), $F\ge0$. Let $q_u=\cL F(u)\ge0$ and $Q=\sum_{u\in I}q_u$. For $s>0$, $s\notin F(V)$, the edges inside $\{F>s\}\subset I$ cancel in the sum of $q_u$ over this set, so
++\[
++\sum_{e\text{ crosses }s}|\na F_e|^{p-1}=\sum_{u:\,F(u)>s}q_u\le Q .
++\]
++Hence $|\na F_e|^{p-1}\le Q$ for every edge $e$. By \eqref{eq:qu2}, $q_u\le C\deg(u)(\lambda Q^\tht+\lambda^{p-1})$, and summation over $u$ gives $Q\le C|E|\lambda(Q^\tht+(\lambda^{p-1})^\tht)$. If $\lambda^{p-1}\le Q$, then $Q^{1/(p-1)}=Q^{1-\tht}\le2C|E|\lambda$; otherwise $Q^{1/(p-1)}<\lambda\le|E|\lambda$. As every $u\in I$ is joined to $B$ by a path with at most $r$ edges, $F(u)\le r\,Q^{1/(p-1)}$, and the claim follows. So the proof of Lemma~\ref{lem:barrier} gives, for $\delta=1$ and $\lambda=1/(4A_1r|E|)$, a function $F$ with $F=0$ on $B$, $F=\cM F+\lambda$ on $I$ and $0\le F\le\frac14$. By \eqref{eq:F0} the graph becomes connected if $B$ is identified to one point, so $|E|\ge n$ and $1/\lambda\ge4n$. Now the proof of Proposition~\ref{prop:halve} applies; the last bound there becomes $n\,e^{-\kappa/(4\lambda)}\le n\,e^{-2n}<\frac14$. We can take $T=\lceil2\kappa n/\lambda\rceil=\lceil8\kappa A_1n\,r|E|\rceil$.
++
++(b) We use the notation of Section~\ref{sec:cons}. By \eqref{eq:fluxc}, $|\na f_e|^{p-1}\le Q$ for every edge, so $\sum_uw_u\le2|E|Q^\tht$ if $p>2$. With this estimate in place of Lemma~\ref{lem:count} the proof of Lemma~\ref{lem:Edrop} gives $\sum_u\Delta_u\ge c\,|E|^{-1}\cE(f)^{p/(p-1)}$ if $\osc f\le1$; note that $(nD)^{1/(p-1)}=(2|E|)^{1/(p-1)}\le2|E|$. In the proof of Theorem~\ref{thm:6} we replace $\Theta$ by $|E|$, and we use $(\osc f_t)^p\le\operatorname{diam}(G)^{p-1}\cE(f_t)$. This gives $T=\lceil C'n|E|\operatorname{diam}(G)\rceil$ there.
++
++(c) Let $I=\{x_1,\dots,x_n,z\}$ and $B=\{b_0,\dots,b_{n+1}\}$. The edges are $\{x_i,x_{i+1}\}$ for $1\le i<n$, $\{x_i,b_i\}$ for $1\le i\le n$, $\{x_1,b_0\}$, $\{x_n,b_{n+1}\}$, and $\{z,b_i\}$ for $0\le i\le n+1$. Then $|E|=3n+3$, and any two vertices are joined by a path with at most $4$ edges through $z$. Let $a=\frac1{n+1}$ and $f_0(b_i)=ia$. The $p$-harmonic extension satisfies $h(x_i)=ia$: in \eqref{eq:M} the terms of the two neighbours with values $(i\pm1)a$ cancel, and the third term vanishes. Let
++\[
++\xi=\frac1{n^2}\le\frac14,\qquad\eta=\frac a2\min\bigl\{1,\,(2(p-1)\xi)^{1/(p-2)}\bigr\},
++\]
++and let $f_0(x_i)=ia+\eta$, $f_0(z)=h(z)$. As $\cM f_0\le\cM(h+\eta)=h+\eta$ on $I$, and all neighbours of $z$ are in $B$, $f_0$ is superharmonic. So the $f_t$ are superharmonic and nonincreasing in $t$, and $f_t\ge h$. Let $g_t(i)=f_t(x_i)-ia\in[0,\eta]$ for $1\le i\le n$ and $g_t(0)=g_t(n+1)=0$, and let $w_t(i)=\cM f_t(x_i)-ia$. We claim that
++\begin{equation}\label{eq:almost}
++\frac{1-\xi}2\bigl(g_t(i-1)+g_t(i+1)\bigr)\le w_t(i)\le g_t(i)\qquad(1\le i\le n).
++\end{equation}
++The second inequality holds because $f_t$ is superharmonic. By \eqref{eq:M}, $w_t(i)$ is the zero of the increasing function
++\[
++\Psi(y)=\ph(a+y-g_t(i-1))-\ph(a-y+g_t(i+1))+\ph(y).
++\]
++Let $m=\frac12(g_t(i-1)+g_t(i+1))\le\eta$ and $y=(1-\xi)m$. The arguments of the first two terms are at least $a-\eta\ge\frac a2$, and their difference is $-2\xi m$. So these terms contribute at most $-2\xi m(p-1)(\frac a2)^{p-2}$ to $\Psi(y)$. Since $\ph(y)\le\eta^{p-2}m$, the choice of $\eta$ gives $\Psi(y)\le0$. This proves \eqref{eq:almost}.
++
++Let $\chi(i)=\sin\frac{\pi i}{n+1}$, $\gamma=\cos\frac\pi{n+1}$ and $S_t=\sum_{i=1}^n\chi(i)g_t(i)$. As $\frac12(\chi(i-1)+\chi(i+1))=\gamma\chi(i)$ and $\chi(0)=\chi(n+1)=0$, summation by parts and \eqref{eq:almost} give
++\[
++\E[S_t-S_{t+1}\mid f_t]=\frac1{n+1}\sum_{i=1}^n\chi(i)(g_t(i)-w_t(i))\le\frac{1-(1-\xi)\gamma}{n+1}\,S_t\le\frac6{n^3}\,S_t,
++\]
++because $1-\gamma\le\frac{\pi^2}{2(n+1)^2}\le\frac5{n^2}$. If $i$ and $i'$ are neighbouring indices in $\{1,\dots,n\}$, then by \eqref{eq:almost} $w_t(i)\ge\frac{1-\xi}2g_t(i')\ge\frac{(1-\xi)^2}4g_t(i)\ge\frac9{64}g_t(i)$. Therefore $\frac9{64}S_t\le S_{t+1}\le S_t$, and $S_t>0$ for all $t$. As $\log(1-x)\ge-\frac73x$ for $0\le x\le\frac{55}{64}$, we get $\E[\log S_{t+1}-\log S_t\mid f_t]\ge-\frac{14}{n^3}$. Let $\tau=\tau_p(\eps)$ with $\eps\in(0,\eta)$. We have $\E\tau<\infty$ by Theorem~\ref{thm:1}, and optional stopping gives $\E\log S_\tau\ge\log S_0-\frac{14}{n^3}\E\tau$. As $S_0=\eta\sum_i\chi(i)$ and $S_\tau\le\eps\sum_i\chi(i)$, it follows that $\E\tau\ge\frac{n^3}{14}\log\frac\eta\eps$.
++\end{proof}
++
+ \section{Remarks and open questions}\label{sec:rem}
+ 
+ \begin{remark}
+@@ -794,7 +920,7 @@
+ For $1<p<2$ the power of $\eps$ comes from the boundary values. If they are constant, the dependence on $\eps$ is logarithmic (Theorem~\ref{thm:2}). In the example of Theorem~\ref{thm:3}(c) the function $h$ has the gradient $\pm\frac1{2L}$ on the two paths. Therefore the flow that leaves the clique is linear in the small number $s=f(x_0)-\frac12$, while the exchange inside the clique is of the order of the $(p-1)$-st power of the differences.
+ \end{remark}
+ 
+-\noindent\emph{Open questions.} (1) For $p\ne2$ no bounds are known that have the same order from above and from below for every graph. Gan, Peres and Zuo \cite[Question~6.2]{GPZ} ask for them, and in particular whether for $p>2$ there is a bound of the form $C\,|I|\,|E|\operatorname{diam}(G)\log\frac N\eps$, as for $p=2$. For $p=2$ the joint dependence on the graph and on $\eps$ is not determined by Theorem~\ref{thm:4}. For instance, let $B$ be the centre of a star and $I$ the set of its leaves. If $f_0=1$ on $I$ and $f_0=0$ on $B$, then $\E\tau_2(\eps)=n\sum_{i\le n}\frac1i$ for all $\eps\in(0,1)$. (2) How do the best constants behave as $p\to\infty$, $p\to2$ and $p\to1$? (3) For $p=\infty$, can the factor $\log n$ in \cite[Theorem~1.7]{ANP} be removed? Our proof does not apply, because its constants tend to infinity as $p\to\infty$.
++\noindent\emph{Open questions.} (1) For $p\ne2$ no bounds are known that have the same order from above and from below for every graph. Gan, Peres and Zuo \cite[Question~6.2]{GPZ} ask for them. The graphs in Proposition~\ref{prop:diam}(c) show that for $p>2$ such bounds have to take into account the boundary values and the size of $\eps$. For $p=2$ the joint dependence on the graph and on $\eps$ is not determined by Theorem~\ref{thm:4}. For instance, let $B$ be the centre of a star and $I$ the set of its leaves. If $f_0=1$ on $I$ and $f_0=0$ on $B$, then $\E\tau_2(\eps)=n\sum_{i\le n}\frac1i$ for all $\eps\in(0,1)$. (2) How do the best constants behave as $p\to\infty$, $p\to2$ and $p\to1$? (3) For $p=\infty$ and without boundary, can the factor $\log n$ in \cite[Theorem~1.3(a)]{ANP} be removed for graphs with a large diameter?
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.

@@ -1,0 +1,25 @@
+step 2.2                           N= 50 cond(G)=2e+00: avg_s 0.524, max_s 0.524; of sup_I |v_j(s)|^2: avg_s 0.356
+step 3.0                           N= 50 cond(G)=2e+00: avg_s 0.718, max_s 0.730; of sup_I |v_j(s)|^2: avg_s 0.497
+step 3.8                           N= 50 cond(G)=2e+00: avg_s 0.920, max_s 0.962; of sup_I |v_j(s)|^2: avg_s 0.642
+step 5.0                           N= 50 cond(G)=2e+00: avg_s 0.501, max_s 0.519; of sup_I |v_j(s)|^2: avg_s 0.415
+step 2.2                           N=100 cond(G)=2e+00: avg_s 0.525, max_s 0.525; of sup_I |v_j(s)|^2: avg_s 0.354
+step 3.0                           N=100 cond(G)=2e+00: avg_s 0.719, max_s 0.729; of sup_I |v_j(s)|^2: avg_s 0.490
+step 3.8                           N=100 cond(G)=2e+00: avg_s 0.926, max_s 0.962; of sup_I |v_j(s)|^2: avg_s 0.647
+step 5.0                           N=100 cond(G)=2e+00: avg_s 0.509, max_s 0.527; of sup_I |v_j(s)|^2: avg_s 0.415
+step 2.2                           N=200 cond(G)=2e+00: avg_s 0.525, max_s 0.526; of sup_I |v_j(s)|^2: avg_s 0.352
+step 3.0                           N=200 cond(G)=2e+00: avg_s 0.719, max_s 0.727; of sup_I |v_j(s)|^2: avg_s 0.486
+step 3.8                           N=200 cond(G)=2e+00: avg_s 0.922, max_s 0.952; of sup_I |v_j(s)|^2: avg_s 0.649
+step 5.0                           N=200 cond(G)=2e+00: avg_s 0.514, max_s 0.532; of sup_I |v_j(s)|^2: avg_s 0.415
+step 2.2                           N=400 cond(G)=2e+00: avg_s 0.525, max_s 0.526; of sup_I |v_j(s)|^2: avg_s 0.351
+step 3.0                           N=400 cond(G)=2e+00: avg_s 0.719, max_s 0.727; of sup_I |v_j(s)|^2: avg_s 0.483
+step 3.8                           N=400 cond(G)=2e+00: avg_s 0.922, max_s 0.951; of sup_I |v_j(s)|^2: avg_s 0.650
+step 5.0                           N=400 cond(G)=2e+00: avg_s 0.517, max_s 0.535; of sup_I |v_j(s)|^2: avg_s 0.415
+step 2.2                           N=800 cond(G)=2e+00: avg_s 0.525, max_s 0.526; of sup_I |v_j(s)|^2: avg_s 0.351
+step 3.0                           N=800 cond(G)=2e+00: avg_s 0.719, max_s 0.727; of sup_I |v_j(s)|^2: avg_s 0.481
+step 3.8                           N=800 cond(G)=2e+00: avg_s 0.921, max_s 0.949; of sup_I |v_j(s)|^2: avg_s 0.650
+step 5.0                           N=800 cond(G)=2e+00: avg_s 0.520, max_s 0.537; of sup_I |v_j(s)|^2: avg_s 0.415
+step 2.6, random half of 2N        N=100 cond(G)=2e+00: avg_s 0.601, max_s 0.635; of sup_I |v_j(s)|^2: avg_s 0.449
+step 3.4 with noise 0.3            N=100 cond(G)=2e+00: avg_s 0.796, max_s 0.849; of sup_I |v_j(s)|^2: avg_s 0.583
+step 2.6, random half of 2N        N=400 cond(G)=2e+00: avg_s 0.611, max_s 0.648; of sup_I |v_j(s)|^2: avg_s 0.455
+step 3.4 with noise 0.3            N=400 cond(G)=3e+00: avg_s 0.805, max_s 0.862; of sup_I |v_j(s)|^2: avg_s 0.588
+time 316 s

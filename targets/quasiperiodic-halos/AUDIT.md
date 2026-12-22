@@ -24,7 +24,7 @@ Both checks have passed, with two proofs (`lead_level_sets.md`, checked line by 
 | `audit_hostile_B.md` | 2fca1e19cbf4d4d2ce243c60931c4795 | hostile audit of Theorem L |
 | `blind_statements_B.md` | 227e5bde7d9961e41e79989f56e57cf4 | statement given to the blind reconstruction B |
 | `blind_reconstruction_B.md` | fbc5d194048e43224f8e9851861b1df4 | blind reconstruction B, level 1 |
-| `constructor_B.md` | 944351ed48c53fa08e178932573eec95 | **not checked**: Theorems A–F; see "Constructor B" |
+| `constructor_B.md` | 728a1c82ab97eb65684ccd790780d320 | **not checked**: Theorems A–F; see "Constructor B" |
 | `blind_statements_C.md` | cd0aae61abd9708a49feb07c19840c91 | statements of Theorems A–F for a blind reconstruction, level 1 |
 | `blind_hints_C.md` | aef4ba2dac82947d8a8d707babea1874 | hints, level 2 |
 

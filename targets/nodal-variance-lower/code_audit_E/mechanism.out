@@ -1,0 +1,3 @@
+n=24 c1=2.0 delta=0.0833 tau=0.144 seed=1: near-critical points (|f1|<6 delta, half sphere) 121, saddles in the window 13, marked k=5 (signs [-1, -1, -1, -1, 1]), rank P=5
+   predicted gain 2 sum(pi_p(1)-pi_p(0)) = 0.315; leading term 2 tau sum|theta|phi(theta) = 0.332
+   (0.93 s per sample)
