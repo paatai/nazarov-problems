@@ -1830,6 +1830,7 @@ problems:
     url: https://doi.org/10.1017/S1446788708000517
     locator: p. 234; Thm 1.2
   papers:
+  - bergman-angular-mass-sectors
   - bergman-angular-mass
   target: bergman-angular-mass-2
   progress: full
@@ -2407,6 +2408,7 @@ problems:
     locator: remark after the proof of Theorem 2
   papers:
   - rademacher-exponent
+  - rademacher-fourier-exponent-two
   target: rademacher-exponent-2
   progress: full
   result: solved
@@ -3407,31 +3409,44 @@ problems:
   year: 2021
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): every face of a convex body solving the fifth Busemann–Petty problem is a point or a strictly convex facet (a translate of an explicit zonoid), so no solution has faces of dimension 1 to n−2 (polytopes, double cones and cylinders were already excluded in the literature); solutions that are bodies of revolution are strictly convex for every n ≥ 4; in dimension 4 such bodies have the curvatures of the ellipse with the same axes at the pole and the equator and, if smooth there, contact of infinite order with it, so real-analytic bodies of revolution solving the problem in dimension 4 are ellipsoids (new as far as we can tell) Second pass: in every dimension n ≥ 3, a body of revolution solving the problem whose meridian is a Radon curve (twice differentiable at the equator) is an ellipsoid, and in even dimensions up to 122 no regularity is needed (up to 130 by one verification pass); the endpoint curvature radii always satisfy r_e r_p = RZ; in even dimensions n ≥ 6 the Taylor data at the poles and the equator leave dim − 3 over 2 free parameters, so the four-dimensional argument cannot be repeated (new as far as we can tell) Third pass: in every even dimension n ≥ 4, a body of revolution solving the problem whose radial function crosses that of the ellipsoid with the same axes only finitely often is that ellipsoid, with no smoothness assumption; in particular every solution of revolution in even dimensions with a real-analytic meridian is an ellipsoid; the key tool is a crossing lemma: for two planar convex bodies containing the origin in their interiors, the differences of the support functions and of the radial functions change sign equally often (new as far as we can tell) Fourth pass: in every even dimension n ≥ 6, every origin-symmetric convex body of revolution solving the problem is an ellipsoid, with no smoothness assumption (the crossings with the ellipsoid cannot accumulate; new as far as we can tell). Fifth pass: the same holds in R^4, with no smoothness assumption (at the pole and the equator a single vanishing factor suffices, because the equator is not a ridge; inside, a one-sided argument needs only one derivative), so every origin-symmetric convex body of revolution solving the problem in an even dimension n ≥ 4 is an ellipsoid (new as far as we can tell) Sixth pass: in every dimension n ≥ 3, odd dimensions included, every origin-symmetric convex body of revolution solving the problem is an ellipsoid, and so is every solution that is invariant under O(p) × O(q), p + q = n, with no smoothness assumption (a short proof: the equation is invariant under diagonal maps, and it turns monotonicity of the support function into strict monotonicity; new as far as we can tell). Open: bodies without such symmetries'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: in every dimension n ≥ 3 every origin-symmetric convex body of revolution that solves the problem is an ellipsoid, and so is every solution that is invariant under O(p) × O(q), p + q = n; no smoothness is assumed. Every face of a solution is a point or a strictly convex facet (polytopes, double cones and cylinders were already excluded in the literature). Latest addition (22 December 2026): an explicit polytope K in ℝ³ with 38 vertices satisfies h_K(u)·|K ∩ u^⊥| ≥ (2191455/2921182)·|K| > (3/4)·|K| for all unit vectors u, where h_K is the support function; for ellipsoids the product is exactly (3/4)·|K|. This answers, for dimension 3, a question of Mustafaev (2006), repeated by Martini and Mustafaev (2010) with the words “Our guess is that such a body does not exist”; it contradicts Theorem 4 of a paper of 2011 by the same two authors, and it closes a natural way to settle the problem in ℝ³. There the problem is equivalent to C ≤ (3/4)·|K| for all solutions, where C is the constant value of the product; the opposite inequality follows from an inequality of Fei (2026, unrefereed), whose proof we checked and for which we have a second proof. Facts about all solutions: with the projection body ΠK, an integral identity for the second derivatives of h_{ΠK} − C‖·‖_K; a solution is an ellipsoid if the Hessian of ‖x‖_K²/2 lies between G/θ and θG for a fixed positive definite form G and θ² < n/(n − 1); every solution lies between an ellipsoid E and √6·E in every dimension (Hensley’s theorem of 1980), and between E and 1.3·E in ℝ³. New as far as we can tell, except for the facts credited to others. Open: solutions without the symmetries above; Mustafaev’s question in dimensions d ≥ 4'
   openness_file: catalog/openness/D_convex.md
   status_refs:
-  - label: 'Y. Zhang, arXiv preprint (2026, unrefereed) — Petty’s polar projection problem: ΠK = λK° only for ellipsoids; hence a solution of the fifth problem is an ellipsoid if and only if IK = ΠK'
+  - label: H. Martini, Arch. Math. 52 (1989), 402–406 — for every origin-symmetric convex body IK ⊂ ΠK, with equality only for ellipsoids (n ≥ 3); hence a solution of the fifth problem is an ellipsoid if and only if ΠK = C·K°
+    url: https://doi.org/10.1007/BF01194418
+    locator: as quoted in Mustafaev 2006, (4.3)
+  - label: 'Y. Zhang, arXiv preprint (2026, unrefereed) — Petty’s polar projection problem: ΠK = λK° for some λ > 0 only for ellipsoids'
     url: https://arxiv.org/abs/2611.17926
     locator: Thm 1.1
   - label: F. D. Fei, Zenodo preprint (2026, unrefereed) — an inequality in ℝ³ (sixth Busemann–Petty problem) which gives C ≥ (3/4)vol(K) for every solution of the fifth problem, with equality only for ellipsoids
     url: https://doi.org/10.5281/zenodo.25217521
-    locator: Thm 2
+    locator: Thm 2; Prop. 3
+  - label: Z. Mustafaev, J. Inequal. Pure Appl. Math. 7 (2006), Art. 19 — the question that our polytope answers for d = 3
+    url: https://emis.de/ft/14341
+    locator: Problem 5.2 a)
+  - label: H. Martini, Z. Mustafaev, J. Inequal. Appl. 2010, Art. ID 697954 — the same question, with the guess that no such body exists
+    url: https://doi.org/10.1155/2010/697954
+    locator: Problem 5
   papers:
   - busemann-petty-5
   - busemann-petty-revolution
-  target: busemann-petty-8-revolution
+  target: busemann-petty-5-reductions
   progress: partial
   result: partial
-  short_title: The fifth Busemann-Petty problem - every solution of revolution is an ellipsoid, in every dimension n ≥ 3; faces of solutions
+  short_title: The fifth Busemann-Petty problem - every solution of revolution is an ellipsoid (n ≥ 3); a polytope in ℝ³ answers a question of Mustafaev (2006) on central sections and widths
   keywords:
   - Busemann-Petty problems
   - intersection bodies
+  - projection bodies
   - bodies of revolution
   - faces of convex bodies
+  - central sections
+  - inscribed cones
+  - isoperimetrix
   - zonoids
   - Santalo functional
-  recorded: '2026-12-21 16:25 PT'
-  recorded_commit: 'aaeca029'
+  - counterexample in dimension three
+  recorded: '2026-12-22 00:54 PT'
 - id: N113
   slug: the-eighth-busemann-petty-problem
   title: the eighth Busemann–Petty problem
@@ -3708,13 +3723,19 @@ problems:
   year: 2026
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. If K is an origin-symmetric convex body in the plane and K^D = lambda K for one D in (0, 1/2) and some lambda > 0, then K is an ellipse; no smoothness and no closeness to an ellipse is assumed. Proof: K^D = lambda K says that the chord with normal e at the level lambda h_K(e) has its midpoint at lambda X(e), where X(e) is the boundary point with normal e; hence for every quadratic form Q the derivative of Q along the boundary at X(e) is, up to a positive factor, the difference of the values of Q at the two ends of the chord. So the number of critical points of Q on the boundary cannot change when Q moves, and this forces an ellipse. Three independent proofs were found (constructor and two reconstructions). The same for the body of buoyancy: a planar convex body, symmetric or not, that is homothetic to its body of buoyancy for one density in (0, 1), with any centre of homothety and either sign of lambda, is an ellipse; this answers Question 2 of Zawalski in the plane. It is enough that for one density the body of buoyancy is an affine image of K. In dimension n = p + q >= 3 every convex body invariant under O(p) x O(q) (for q = 1: origin-symmetric bodies of revolution) that is homothetic to its body of flotation for one density is an ellipsoid; for the body of buoyancy this holds for all convex bodies in R^n with an unconditional linear image, and more generally for every K = −K such that the normals of the hyperplane reflections that preserve some linear image of K span R^n (for n >= 4: at least a hyperplane). New as far as we can tell, except for the body of buoyancy at density 1/2 (centroid body). The earlier partial results (rigidity in C^2 as D tends to 1/2, uniform C^3 rigidity near ellipses, with explicit constants) are special cases. Open: n >= 3 for other bodies; for the body of flotation, restricted versions for non-symmetric planar bodies'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. If K is an origin-symmetric convex body in the plane and K^D = lambda K for one D in (0, 1/2) and some lambda > 0, then K is an ellipse; no smoothness and no closeness to an ellipse is assumed. Proof: K^D = lambda K says that the chord with normal e at the level lambda h_K(e) has its midpoint at lambda X(e), where X(e) is the boundary point with normal e; hence for every quadratic form Q the derivative of Q along the boundary at X(e) is, up to a positive factor, the difference of the values of Q at the two ends of the chord. So the number of critical points of Q on the boundary cannot change when Q moves, and this forces an ellipse. Three independent proofs were found (constructor and two reconstructions). The same for the body of buoyancy: a planar convex body, symmetric or not, that is homothetic to its body of buoyancy for one density in (0, 1), with any centre of homothety and either sign of lambda, is an ellipse; this answers Question 2 of Zawalski in the plane. It is enough that for one density the body of buoyancy is an affine image of K. In dimension n = p + q >= 3 every convex body invariant under O(p) x O(q) (for q = 1: origin-symmetric bodies of revolution) that is homothetic to its body of flotation for one density is an ellipsoid; for the body of buoyancy this holds for all convex bodies in R^n with an unconditional linear image, and more generally for every K = −K such that the normals of the hyperplane reflections that preserve some linear image of K span R^n (for n >= 4: at least a hyperplane). New as far as we can tell, except for the body of buoyancy at density 1/2 (centroid body) and, for the body of flotation, the origin-symmetric bodies of revolution (in the plane: the symmetric bodies with an axis of symmetry). These were treated three days before our proof, by a different method, by A. Stancu (arXiv:2612.31613, 18 December 2026, unrefereed, Theorem 1); our proof is independent. Her theorem does not contain the planar symmetric bodies without an axis of symmetry, the case p, q >= 2, or the results on the body of buoyancy. The earlier partial results (rigidity in C^2 as D tends to 1/2, uniform C^3 rigidity near ellipses, with explicit constants) are special cases. Open: n >= 3 for other bodies; for the body of flotation, restricted versions for non-symmetric planar bodies'
   openness_file: catalog/openness/D_convex.md
-  papers: [flotation-homothety-symmetric, flotation-homothety]
+  status_refs:
+  - label: 'A. Stancu, arXiv preprint (18 December 2026, unrefereed) — one δ: centrally symmetric convex bodies of revolution in ℝⁿ, n ≥ 3, and centrally symmetric planar convex bodies with an axis of symmetry; proved three days before our (independent) proof'
+    url: https://arxiv.org/abs/2612.31613
+    locator: Thm 1
+  papers:
+  - flotation-homothety-symmetric
+  - flotation-homothety
   target: flotation-homothety-revolution
   progress: full
   result: solved
-  short_title: 'Origin-symmetric planar bodies homothetic to a body of flotation are ellipses'
+  short_title: Origin-symmetric planar bodies homothetic to a body of flotation are ellipses
   keywords:
   - convex bodies of flotation
   - homothety conjecture
@@ -3726,8 +3747,7 @@ problems:
   - outer billiards
   - planar convex geometry
   - Radon curves
-  recorded: '2026-12-21 18:50 PT'
-  recorded_commit: '05cc6a77'
+  recorded: '2026-12-22 00:54 PT'
 - id: N124
   slug: a-continuum-of-affinely-inequivalent-non-ellipti
   title: a continuum of affinely inequivalent non-elliptic solutions
@@ -4193,12 +4213,12 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the space U(𝕋) of functions with uniformly bounded partial sums is large, in the sense of the coefficient problem, for two classes of real Bessel systems with ∫|ψ_j| ≥ β: systems whose spectra lie in disjoint symmetric blocks, each a union of boundedly many intervals, with a bounded number of arbitrary functions per block (not orthogonal, almost parallel, unbounded in L^p for p > 2 are allowed); and systems that are uniformly minimal in L^q for some q < 2. Both follow from a general criterion with test functions that are bounded in L^p, p > 2. New as far as we can tell. Open: general Bessel systems, that is, a bound that does not depend on the number of functions per block'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the space U(𝕋) of functions with uniformly convergent Fourier series is large, in the sense of the coefficient problem, for two classes of real Bessel systems with ∫|ψ_j| ≥ β: systems whose spectra lie in disjoint symmetric blocks, each a union of boundedly many intervals, with a bounded number of arbitrary functions per block (not orthogonal, almost parallel, unbounded in L^p for p > 2 are allowed); and systems that are uniformly minimal in L^q for some q < 2. Both follow from a general criterion with test functions that are bounded in L^p, p > 2. New as far as we can tell. Second pass (also passed hostile audit and blind reconstruction): asked for all β > 0, the question is equivalent to its version for finite systems with a bound that depends only on β, and the answer does not change if U(𝕋) is replaced by the space of functions with bounded partial sums. Open: general Bessel systems, that is, a bound for finite systems that does not depend on the number of functions per block'
   openness_file: catalog/openness/E1_uncertainty.md
   target: u-large-bang
   progress: partial
   result: partial
-  short_title: 'U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems'
+  short_title: U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems
   keywords:
   - coefficient problem
   - Bang solution
@@ -4206,8 +4226,7 @@ problems:
   - uniformly convergent Fourier series
   - uniform minimality
   - large spaces
-  recorded: '2026-12-21 15:58 PT'
-  recorded_commit: 'a9cb0f4e'
+  recorded: '2026-12-22 00:54 PT'
 - id: N140
   slug: is-h-large-in-h
   title: Is H^∞(𝔻) large in H²(𝔻)?
@@ -4247,7 +4266,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is false; framework partly anticipated by Lust-Piquard (J. Funct. Anal. 1997); open; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is false; framework partly anticipated by Lust-Piquard (J. Funct. Anal. 1997); paper final. Second pass (also passed hostile audit and blind reconstruction): for complex scalars the dual condition implies largeness for every dual space X = Y* whose predual Y is 2-uniformly PL-convex, with the functions ψ_j represented in Y (L^p for 2 ≤ p ≤ ∞, all von Neumann algebras, annihilators in L^∞ of reflexive subspaces of L¹), by a short form of Bang''s argument; for real scalars if Y is 2-uniformly convex; for every Banach space the dual condition implies largeness outside a set of indices of arbitrarily small mass; for homogeneous Banach spaces on the circle only the finite-dimensional core is left. New as far as we can tell in this generality, with credits to Nazarov, Ball, Lust-Piquard, Davis–Garling–Tomczak-Jaegermann and Bourgain–Davis. Open: the finite-dimensional core, N142, hence the question itself'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: F. Lust-Piquard, J. Funct. Anal. 149 (1997) — restates the dual condition as ℓ² ⊂ E₀(X) and asks the per-space finite question; does not settle the conjecture
@@ -4256,7 +4275,10 @@ problems:
   - label: 'A. Kulikov, M. Saucedo, S. Tikhonov, arXiv preprint (2026) — decides which spaces of continuous functions with spectrum in ⋃[2ⁿ − rₙ, 2ⁿ + rₙ] are large for the characters: exactly those with rₙ > ε2ⁿ'
     url: https://arxiv.org/abs/2605.06025
     locator: Cor. 1.6
-  target: large-spaces
+  - label: K. M. Ball, Bull. London Math. Soc. 33 (2001) — complex plank theorem; it gives the finite-dimensional core for complex ellipsoids with the best constant
+    url: https://doi.org/10.1017/S002460930100813X
+    locator: Thm 2
+  target: large-spaces-2
   progress: partial
   result: partial
   short_title: Duality characterisation of large subspaces (Banach-space version)
@@ -4267,8 +4289,9 @@ problems:
   - duality
   - finite-dimensional convex bodies
   - Banach spaces
-  recorded: '2026-12-06 16:04 PT'
-  recorded_commit: 'aaeca029'
+  - complex convexity
+  - plank problems
+  recorded: '2026-12-22 00:54 PT'
 - id: N142
   slug: is-largeness-determined-by-finite-subsystems
   title: Is largeness determined by finite subsystems?
@@ -4280,13 +4303,13 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: yes for lattice norms, L²-closed unit balls, ℓ²-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections); for systems of characters in homogeneous spaces on the circle the answer is yes by a known convolution argument (de Leeuw, Katznelson and Kahane; Lust-Piquard); open in general; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: yes for lattice norms, L²-closed unit balls, ℓ²-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections); for systems of characters in homogeneous spaces on the circle the answer is yes by a known convolution argument (de Leeuw, Katznelson and Kahane; Lust-Piquard); paper final. Second pass (also passed hostile audit and blind reconstruction): for homogeneous Banach spaces on the circle, for example U(𝕋), finite largeness implies largeness if it is stable under small perturbations of the system. In particular, if one constant serves for all finite Bessel systems with ∫|ψ_j| ≥ β′, the space is large for all infinite ones with ∫|ψ_j| ≥ β > β′; the same holds for the classes given by the dual condition of N141. New as far as we can tell. For C(𝕋) and for the disc algebra the answer is yes for all Bessel systems (Nazarov; N140). Open: a single general system, already for U(𝕋), and general spaces'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: F. Lust-Piquard, J. Funct. Anal. 149 (1997) — the passage from bounded to continuous functions by convolution, for systems of characters
     url: https://doi.org/10.1006/jfan.1997.3111
     locator: Thm 3(d), Lemma 9
-  target: large-spaces
+  target: large-spaces-2
   progress: partial
   result: partial
   short_title: Is largeness determined by finite subsystems?
@@ -4297,8 +4320,9 @@ problems:
   - coefficient body
   - coordinate projections
   - Banach spaces
-  recorded: '2026-12-06 16:04 PT'
-  recorded_commit: 'aaeca029'
+  - homogeneous Banach spaces on the circle
+  - perturbation of Bessel systems
+  recorded: '2026-12-22 00:54 PT'
 - id: N143
   slug: bounding-the-bang-degree-by-the-degree-or-by-the
   title: Bounding the Bang degree by the degree or by the Bernstein degree
@@ -4498,7 +4522,7 @@ problems:
   year: 2003
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for weights A ≥ 0 whose zeros in [−2, 2] are at most double, the sum rule functional Λ_A(J) is finite if and only if the quadratic condition ⟨A(J_0)dj, dj⟩ < ∞ holds together with dj ∈ ℓ⁴. If A has an interior zero of multiplicity at least 4 (under a mild condition that holds for a single critical point), then no condition of this form is a characterization: the quadratic condition is not necessary, and together with dj ∈ ℓ^r, r > 4, it is not sufficient. For every A, if dj ∈ ℓ⁴, the functional is finite if and only if the quadratic condition holds. On the circle Simon''s conjecture is true when all multiplicities are 1. The case A = U_l² is Theorem 6.4 of the source. New as far as we can tell. Open: a characterization for zeros of higher multiplicity'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for weights A ≥ 0 whose zeros in [−2, 2] are at most double, the sum rule functional Λ_A(J) is finite if and only if the quadratic condition ⟨A(J_0)dj, dj⟩ < ∞ holds together with dj ∈ ℓ⁴. If A has an interior zero of multiplicity at least 4 (apart from one exceptional configuration of zeros), then no condition of this form is a characterization: the quadratic condition is not necessary, and together with dj ∈ ℓ^r, r > 4, it is not sufficient. For every A, if dj ∈ ℓ⁴, the functional is finite if and only if the quadratic condition holds. For zeros of every multiplicity there are exact conditions in two classes of slowly varying coefficients. If the first differences of p_n and q_n are in ℓ², then Λ_A(J) < ∞ if and only if 2(p_n − 1) + q_n ∈ ℓ^(μ₊ + 2) and 2(p_n − 1) − q_n ∈ ℓ^(μ₋ + 2), where μ₊ and μ₋ are the multiplicities of 2 and −2 as zeros of A; for A = (4 − x²)^(2k) this means dj ∈ ℓ^(2k+2), where the sufficiency is due to Kupin (2003, 2005). If the coefficients are of bounded variation modulo a period N, the condition is a sum over the gaps and the band edges of the local N-periodic matrices. If A vanishes at all points 2cos(πl/N), 0 ≤ l ≤ N, with multiplicities that are not all equal, for example A = x⁴(4 − x²)², then for no r is the quadratic condition together with dj ∈ ℓ^r a characterization. For A = x⁴, q = 0 and spectrum [−2, 2] the quadratic condition and dj ∈ ℓ⁶ suffice (a corollary of a theorem of Breuer, Simon and Zeitouni). On the circle Simon''s conjecture is true when all multiplicities are 1. Known before: A = U_l² (Theorem 6.4 of the source) and A = (4 − x²)² (Kupin 2004). New as far as we can tell. Open: a characterization for general J when A has a zero of multiplicity at least 4 in [−2, 2]'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
   - label: the source itself — A = U_l² (Chebyshev weights)
@@ -4510,24 +4534,34 @@ problems:
   - label: M. Lukic, Constr. Approx. 38 (2013) — disproves Simon's OPUC conjecture, which the question imitates
     url: https://doi.org/10.1007/s00365-013-9197-z
     locator: Thm 1.3, Cor. 1.4
-  - label: 'A. Laptev, S. Naboko, O. Safronov, Comm. Math. Phys. 241 (2003) — characterization for A = x², and for A = U_l² if dj ∈ ℓ³'
+  - label: A. Laptev, S. Naboko, O. Safronov, Comm. Math. Phys. 241 (2003) — characterization for A = x², and for A = U_l² if dj ∈ ℓ³
     url: https://doi.org/10.1007/s00220-003-0924-3
     locator: Thm 1.2, Thm 1.1
-  - label: S. Kupin, J. Funct. Anal. 227 (2005) — weights (4 − x²)^(m − 1/2), sufficient conditions
+  - label: S. Kupin, J. Funct. Anal. 227 (2005) — weights (4 − x²)^(m − 1/2), sufficient conditions; necessary and sufficient ones were not known
     url: https://doi.org/10.1016/j.jfa.2005.04.016
-  target: jacobi-simon-counterpart
+    locator: Thm 3, Cor. 4, Section 6.2
+  - label: M. Lukic, Constr. Approx. 44 (2016) — on the circle, one critical point of any order, if the differences of the coefficients are in ℓ²
+    url: https://doi.org/10.1007/s00365-015-9320-4
+    locator: Thm 1.1
+  - label: J. Breuer, B. Simon, O. Zeitouni, Duke Math. J. 167 (2018) — on the circle, one half of the case of multiplicities 2, 1 for real coefficients
+    url: https://doi.org/10.1215/00127094-2018-0027
+    locator: Thm 9.1
+  target: jacobi-simon-counterpart-2
   progress: partial
   result: partial
-  short_title: 'A Jacobi counterpart of Simon''s higher-order Szegő conjecture - weights with at most double zeros, and a counterexample for zeros of order 4'
+  short_title: 'A Jacobi counterpart of Simon''s higher-order Szegő conjecture: complete for weights with at most double zeros; for zeros of higher order, exact conditions if the coefficients vary slowly'
   keywords:
   - Jacobi matrices
   - sum rules
   - higher-order Szegő theorem
-  - 'Simon''s conjecture'
+  - Simon's conjecture
+  - Killip–Simon theorem
+  - periodic Jacobi matrices
+  - density of states
+  - Lyapunov exponent
   - orthogonal polynomials
   - spectral measures
-  recorded: '2026-12-21 16:28 PT'
-  recorded_commit: 'ff62b7f9'
+  recorded: '2026-12-22 00:54 PT'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
@@ -5045,26 +5079,37 @@ problems:
   year: 2006
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a lower bound beyond the trivial one: for an explicit datum of size M the gradient starts to grow at the exact rate M/8 - 4/3, so G(M) > 1 for M > 32/3 (on the torus and on the plane); for M below 0.0608 nothing grows (known in substance); and G(M) tends to infinity on the torus, without a rate, by rescaling to vanishing viscosity. For the last statement there are two independent routes: from the gradient growth theorem of Drivas, Elgindi and Jeong for the inviscid equation (this route depends on their corrected 2026 version, which is unrefereed), and from the finite-time blow-up theorem of Silvestre for the inviscid equation (N169; preprint of December 2026, unrefereed, proof checked twice by this project); a Type-I inviscid blow-up would give polynomial growth of G; open: the true growth of G'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: let G(M) be the largest factor by which ‖∇θ‖_∞ can grow for the critical SQG equation when ‖θ₀‖_∞ ≤ M. Then G(M) ≥ c(M/log M)^{1/2} for all large M, on the torus and on the plane (new as far as we can tell). With the known upper bound (Miao–Xue 2012 on ℝ²; from Dabkowski–Kiselev–Silvestre–Vicol 2014 on 𝕋², where it is not stated) this gives c(M/log M)^{1/2} ≤ G(M) ≤ Ce^{CM}: the double exponential of the source is not sharp (known), and G grows at least like a power of M. The mechanism, winding around a fixed point of a stable shear flow with two slits in the datum, is that of Drivas, Elgindi and Jeong for the inviscid equation; the treatment of the dissipation and the transfer to the plane are new as far as we can tell. That G is unbounded, without a rate, also follows from the estimates of Guo and Luo (2026). Earlier results of this project: an explicit datum with the exact initial rate M/8 − 4/3, so G(M) > 1 for M > 32/3; G(M) = 1 for M ≤ 0.112 (known in substance). Open: the true growth of G, in particular whether G is bounded by a power of M'
   openness_file: catalog/openness/F_operators_pde.md
   status_refs:
-  - label: H. Choi, Nonlinearity 36 (2023); single-exponential gradient bound on ℝ², so the double exponential is not sharp
-    url: https://doi.org/10.1088/1361-6544/acc2a6
-    locator: Main Theorem 2
-  target: sqg-gradient-growth
+  - label: C. Miao, L. Xue, J. Differential Equations 252 (2012); single-exponential bound G(M) ≤ C exp(CM) on ℝ², so the double exponential is not sharp
+    url: https://doi.org/10.1016/j.jde.2011.08.018
+    locator: Thm 1.1 (α = 1), Rem. 1.1
+  - label: M. Dabkowski, A. Kiselev, L. Silvestre, V. Vicol, Anal. PDE 7 (2014); the same bound on 𝕋² follows from the moduli of continuity there (not stated)
+    url: https://doi.org/10.2140/apde.2014.7.43
+    locator: Section 3 with m(r) = c/r
+  - label: T. D. Drivas, T. M. Elgindi, I.-J. Jeong, Invent. Math. 238 (2024), with a correction in arXiv v3; winding mechanism, linear growth of the gradient for the inviscid equation
+    url: https://arxiv.org/abs/2305.09582
+    locator: Thm 3.10; Thms A.8, A.9 of v3
+  - label: D. Guo, X. Luo, IMRN 2026; H¹ norm inflation for the critical equation; the estimates in the proof give G(M) → ∞ without a rate (not stated)
+    url: https://doi.org/10.1093/imrn/rnag108
+    locator: (3.28), (4.12)
+  papers:
+  - sqg-gradient-growth
+  target: sqg-gradient-growth-2
   progress: partial
   result: partial
-  short_title: Lower bounds for gradient growth in the critical SQG equation
+  short_title: 'Critical SQG equation: for data of size M the gradient can grow by a factor c(M/log M)^{1/2}, on the torus and on the plane'
   keywords:
   - surface quasi-geostrophic equation
   - critical dissipation
   - gradient growth
+  - lower bounds
+  - winding number
+  - shear flow
   - vanishing viscosity
   - small-scale creation
-  - nonlinear maximum principle
-  - lower bounds
-  recorded: '2026-12-22 00:19 PT'
-  recorded_commit: '64f1ae57'
+  recorded: '2026-12-22 00:54 PT'
 - id: N166
   slug: the-wat-conjecture
   title: The WAT conjecture
@@ -5759,7 +5804,7 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If 1/a and 1/b are Pisot numbers, log b/log a is irrational and Λ(1/a) + Λ(1/b) < 1, then C_a + λC_b has measure zero for a dense G_δ set of λ; this gives infinitely many pairs that are not both integers, also pairs without an integer, with d_a + d_b > 1, for example (3, α) with α the root > 1 of x^D − 5x^(D−1) ± 1, and ((3 + √13)/2, 2 + √5) (new as far as we can tell; for integers known from unrefereed preprints). If (1/a − 2)(1/b − 2) ≤ 1, then C_a + λC_b contains an interval for every λ ≠ 0 (Newhouse, Astels), for example for 1 + √2 and (3 + √5)/2, so the answer to (b) is negative for such pairs. Open: part (a), and part (b) for the Pisot pairs covered by neither criterion, for example (1 + √2, q) with q = 5, 6, 7'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If 1/a and 1/b are Pisot numbers, log b/log a is irrational and Λ(1/a) + Λ(1/b) < 1, then C_a + λC_b has measure zero for a dense G_δ set of λ; this gives infinitely many pairs that are not both integers, also pairs without an integer, with d_a + d_b > 1, for example (3, α) with α the root > 1 of x^D − 5x^(D−1) ± 1, and ((3 + √13)/2, 2 + √5) (new as far as we can tell; for integers known from unrefereed preprints). If (1/a − 2)(1/b − 2) ≤ 1, then C_a + λC_b contains an interval for every λ ≠ 0 (Newhouse, Astels), for example for 1 + √2 and (3 + √5)/2, so the answer to (b) is negative for such pairs. For part (a) only an explicit example, of a kind known from a theorem of Pourbarat (2015): for a = 0.2826 and b = 0.3755 the ratio log b/log a is irrational, d_a + d_b > 1 and Newhouse''s thickness condition fails, but C_a + C_b contains [0.0002, 1.9998], and C_a + λC_b contains an interval for every λ ≠ 0 (computer-assisted, exact arithmetic). Open: part (a) for pairs with a and b in Shmerkin''s exceptional set for which the thickness condition fails, for example (1/4, 1/3); part (b) for the Pisot pairs covered by neither criterion, for example (1 + √2, q) with q = 5, 6, 7'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: P. Shmerkin, Geom. Funct. Anal. 24 (2014); positive measure of C_a + λC_b for every λ ≠ 0 when a or b lies outside a zero-dimensional, non-explicit exceptional set; part (b) untouched
@@ -5768,6 +5813,9 @@ problems:
   - label: M. Pourbarat, Commun. Contemp. Math. 17 (2015), no. 5, 1550030; an open set of pairs (a, b), near (0.2826, 0.3755), beyond the thickness range for which C_a + C_b contains an interval
     url: https://doi.org/10.1142/S0219199715500303
     locator: Theorem 2, Proposition 3
+  - label: M. Pourbarat, Discrete Contin. Dyn. Syst. 38 (2018), after P. Mendes and F. Oliveira (1994); beyond the thickness range the sum is never the full interval if log b/log a is irrational, but it can be if log b/log a is rational
+    url: https://doi.org/10.3934/dcds.2018186
+    locator: Theorem 2, Corollary 3
   - label: G. Tsoukalas et al., Science 394 (2026), 234–239; the sums of an integer with digits 0, 1 in base 3 and one with digits 0, 1 in base 4 have lower density 0; implies part (b) for a = 1/4, b = 1/3
     url: https://doi.org/10.1126/science.aej2213
     locator: arXiv:2605.22763v2, Appendix B.4
@@ -5777,7 +5825,7 @@ problems:
   target: cantor-sums-pisot
   progress: partial
   result: partial
-  short_title: Null sums C_a + λC_b for infinitely many non-integer Pisot pairs
+  short_title: 'Sums C_a + λC_b of two Cantor sets: measure zero for a dense set of λ for infinitely many pairs of Pisot numbers 1/a, 1/b, not both integers; an explicit pair beyond Newhouse''s thickness condition'
   keywords:
   - Cantor sets
   - arithmetic sums
@@ -5786,8 +5834,11 @@ problems:
   - sets of type H
   - self-similar sets
   - projections of fractals
-  recorded: '2026-12-21 22:49 PT'
-  recorded_commit: '20496663'
+  - Newhouse thickness
+  - recurrent compact sets
+  - stable intersection
+  - Palis conjecture
+  recorded: '2026-12-22 00:54 PT'
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
   title: Packing measure of C_a + C_b in the subcritical case
@@ -5847,12 +5898,15 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact values for d = 4 and d = 6, and an explicit upper bound for all d. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift of the free group F₂ on [0,1]^{F₂} has measurable chromatic number 3 (colourings defined almost everywhere). This answers Problem 4.1 of R. Thornton (2024), "Does F2 have a measurable 3-coloring?", in the affirmative. By a theorem of L. Bowen on weak isomorphism of Bernoulli shifts it also answers Problem 1.1 of the AIM problem list "Descriptive graph theory", which asks for the measurable chromatic number of the shift of F₂ on 2^{F₂} with the coin-flip measure ("It is either 3 or 4"): it is 3. Moreover χ_IID(T_6) = 4, so the number for F₃ is 4 (Problem 6.61 of the Kechris–Marks survey asks for the number for every F_n), and χ_IID(T_5) ∈ {3, 4}. For all degrees: χ_IID(T_d) ≤ k whenever k ≥ 3 and 3 ≤ d ≤ 1 + k ln k; moreover χ_IID(T_d) ∈ {4, 5} for 7 ≤ d ≤ 9 and χ_IID(T_d) ∈ {5, 6} for 10 ≤ d ≤ 13. Method: the greedy rule with forced colours of Achlioptas–Moore, Shi–Wormald and Thornton, but with the vertices treated one after the other in the order of independent uniform times. On a tree this makes no errors, and it is well defined on the infinite tree if x·g′(x) < g(x) on (0,1] for an explicit polynomial g (for d = 4 and k = 3 this says 1 − 12x² + 20x³ > 0); the bound for d = 13 uses a second method with a certificate in exact arithmetic. Lower bounds: a factor-of-i.i.d. proper k-colouring of T_d, even an approximate one, needs k(1 − 1/k)^{d/2} ≥ 1, hence at least 4 colours for d ≥ 6, 5 for d ≥ 10 and 6 for d ≥ 15. This is the first moment bound of Molloy and Reed for random regular graphs (Shi–Wormald 2007, Theorem 1.3) in the setting of factors, and it is known in substance (for three colours: Aronesty, preprint of December 2026). The exact colourings are new as far as we can tell. Open: whether χ_IID(T_5) is 3 or 4, which of the two values is right for 7 ≤ d ≤ 13, and the exact values for d ≥ 14; asymptotically χ_IID(T_d) = (1 + o(1)) d/ln d is known (Bernshteyn; Rahman–Virág)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact values for d = 4 and d = 6, and an explicit upper bound for all d. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift of the free group F₂ on [0,1]^{F₂} has measurable chromatic number 3 (colourings defined almost everywhere). This answers Problem 4.1 of R. Thornton (2024), "Does F2 have a measurable 3-coloring?", in the affirmative. By a theorem of L. Bowen on weak isomorphism of Bernoulli shifts it also answers Problem 1.1 of the AIM problem list "Descriptive graph theory", which asks for the measurable chromatic number of the shift of F₂ on 2^{F₂} with the coin-flip measure ("It is either 3 or 4"): it is 3. Moreover χ_IID(T_6) = 4, so the number for F₃ is 4 (Problem 6.61 of the Kechris–Marks survey asks for the number for every F_n), and χ_IID(T_5) ∈ {3, 4}. For all degrees: χ_IID(T_d) ≤ k whenever k ≥ 3 and 3 ≤ d ≤ 1 + k ln k, an explicit form of an asymptotic bound of Bernshteyn (2019, 2023); moreover χ_IID(T_d) ∈ {4, 5} for 7 ≤ d ≤ 9 and χ_IID(T_d) ∈ {5, 6} for 10 ≤ d ≤ 13. Method: the greedy algorithm with forced colours of Achlioptas and Molloy (1997), used later by Achlioptas–Moore, Shi–Wormald and Thornton. Here the vertices of the infinite tree are treated in the order of independent uniform times. This makes no errors, and it is well defined if x·g′(x) < g(x) on (0,1] for an explicit polynomial g (for d = 4 and k = 3 this says 1 − 12x² + 20x³ > 0); the bound for d = 13 uses a second method with a certificate in exact arithmetic. Lower bounds: a factor-of-i.i.d. proper k-colouring of T_d, even an approximate one, needs k(1 − 1/k)^{d/2} ≥ 1, hence at least 4 colours for d ≥ 6, 5 for d ≥ 10 and 6 for d ≥ 15. This is the first moment bound of Molloy and Reed for random regular graphs (Shi–Wormald 2007, Theorem 1.3) in the setting of factors, and it is known in substance (for three colours: Aronesty, preprint of December 2026). The exact colourings and the explicit condition for every d are new as far as we can tell. Open: whether χ_IID(T_5) is 3 or 4, which of the two values is right for 7 ≤ d ≤ 13, and the exact values for d ≥ 14; asymptotically χ_IID(T_d) = (1 + o(1)) d/ln d is known (Bernshteyn; Rahman–Virág)'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: A. Bernshteyn, Adv. Math. 353 (2019); upper bound (1 + o(1)) d/ln d, answering a question of Lyons and Nazarov
     url: https://doi.org/10.1016/j.aim.2019.06.031
     locator: Thm 1.1, Cor. 1.2
+  - label: A. Bernshteyn, Invent. Math. 233 (2023); the same upper bound for Borel graphs without cycles of length at most four, hence for colourings equivariant under all automorphisms of the tree
+    url: https://doi.org/10.1007/s00222-023-01188-3
+    locator: Thm 3.9
   - label: M. Rahman, B. Virág, Ann. Probab. 45 (2017); FIID independent sets have density ≤ (1 + o(1)) ln d/d, giving the matching lower bound
     url: https://doi.org/10.1214/16-aop1094
     locator: Thm 2.1
@@ -5868,6 +5922,8 @@ problems:
   - label: E. Aronesty, preprint (4 December 2026; unrefereed); no factor-of-IID proper 3-colouring for d = 6
     url: https://arxiv.org/abs/2612.08173
     locator: Section 1
+  papers:
+  - fiid-three-colouring
   target: fiid-three-colouring
   progress: partial
   result: partial
@@ -5882,8 +5938,7 @@ problems:
   - greedy colouring algorithms
   - random regular graphs
   - entropy inequalities
-  recorded: '2026-12-21 23:33 PT'
-  recorded_commit: 'c1dd45b7'
+  recorded: '2026-12-22 00:54 PT'
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
@@ -6941,28 +6996,34 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): no new admissible n; in the unit triangular grid the triangle of side 7 cannot be cut into 7, 14 or 42 congruent tile-made pieces (unions of the six barycentric 30-60-90 triangles of each cell, moved by grid symmetries; 21 pieces checked by one verification pass) or into 7 congruent cell-made pieces, and the triangle of side 11 cannot be cut into 11 congruent cell-made pieces (certified SAT proofs, encodings verified); no grid-aligned heptiamond tiling of a triangle of side ≤ 42 exists, and 22 of the 24 heptiamonds tile no equilateral triangle; the question (e.g. n = 7) remains open; public unrefereed straight-heptiamond tilings give 7j² and 14j² in S for j ≥ 36. The side-7 and side-11 results are new as far as we can tell for tile-made pieces and for disconnected cell-made pieces; for connected cell-made pieces they are also contained in the computation of A. Ferudun (OEIS A397706, September 2026). According to a report of December 2026, of which we found no manuscript, every straight strip of an odd number of unit triangles tiles an equilateral triangle; this would give nk² in S for every n and some k'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every square class is attained: for every n ≥ 1 all but finitely many of the numbers n·j², j = 1, 2, …, are admissible, with convex pieces with at most four sides. This follows from a conjecture of M. Reid (2007), which is proved here: for every odd m ≥ 3 the trapezoid P_m formed by m unit triangles in a row tiles the equilateral triangle of side N for all large N with m | N² (and only for such N), every large trapezoid with integer sides and angles 60° and 120° whose area (in unit triangles) is a multiple of m, and all large scaled copies of itself. Hence there are infinitely many nonsimilar reptile trapezoids other than parallelograms (a question of Heo and Laczkovich, 2025). New as far as we can tell; Reid had the case m = 5 (unpublished), and a web page of December 2026 reports a proof by T. Chow that every P_m tiles some triangle (no manuscript found). Earlier results: in the unit triangular grid the triangle of side 7 cannot be cut into 7, 14 or 42 congruent pieces made of barycentric 30-60-90 tiles or into 7 congruent pieces made of cells, and the triangle of side 11 cannot be cut into 11 congruent pieces made of cells (certified computations; for connected pieces also contained in OEIS A397706). Open: the set of admissible n itself, in particular whether 7 is admissible (undecided for n ≤ 20: 7, 11, 13, 14, 17, 19), and explicit bounds'
   openness_file: catalog/openness/W001_unsolved_page.md
   status_refs:
-  - label: G. Sicherman, web page (17 December 2026) — tilings of triangles by polyiamonds; reports that T. Chow proved the statement on all odd straight polyiamonds (no manuscript found)
+  - label: T. Chow, answer on MathOverflow 267095 (2017, edited 2023) — reports M. Reid’s conjecture on straight polyiamonds and his unpublished results for m = 5
+    url: https://mathoverflow.net/questions/267095
+  - label: G. Sicherman, web page (17 December 2026) — tilings of triangles by polyiamonds; reports that T. Chow proved that every odd straight polyiamond tiles some triangle (no manuscript found)
     url: https://www.sicherman.net/mtriangle/index.html
+  - label: J. Heo, M. Laczkovich, Beitr. Algebra Geom. 66 (2025), 871–889 — reptile trapezoids; asks whether there are infinitely many
+    url: https://doi.org/10.1007/s13366-024-00771-w
   - label: 'A. Ferudun, OEIS A397706 (29 September 2026) — tilings of the triangle of side n by n congruent polyiamonds: none for n = 7 and n = 11'
     url: https://oeis.org/A397706
-  target: triangle-dissection
+  target: tiling-square-classes
   progress: partial
   result: partial
-  short_title: Triangle into n congruent pieces - certified impossibility for grid-aligned pieces at sides 7 and 11
+  short_title: 'Every n: a triangle can be cut into nj² congruent convex pieces for all large j; straight strips of m (odd) unit triangles tile all large triangles (Reid’s conjecture)'
   keywords:
   - equilateral triangle dissection
   - congruent pieces
-  - SAT solver
-  - DRAT certificates
-  - triangular grid
   - polyiamond tilings
+  - straight polyiamond
+  - reptile
+  - trapezoid tilings
+  - tile homotopy group
+  - triangular grid
   - heptiamond
+  - SAT solver
   - computer-assisted proof
-  recorded: '2026-12-10 04:30 PT'
-  recorded_commit: 'aaeca029'
+  recorded: '2026-12-22 00:54 PT'
 - id: N231
   slug: almost-periodicity-at-the-centre-from-almost-per
   title: Almost periodicity at the centre from almost periodicity on the circle
@@ -7052,7 +7113,7 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes whenever the spread of the frequencies times |E| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any fixed number of polynomial-like clusters at arbitrary positions, and for any number of bounded-size clusters on a lattice (every spacing); the sup form is equivalent to an L² concentration form. Second pass: the answer is yes for progressions of clusters of size s = o(n), dense and at any spacing, in particular for the configuration left open in the paper (about √n clusters of about √n terms, every spacing), and for groups at arbitrary positions separated by gaps of order their size; the key is a vector form of the zero-counting lemma, independent of the number of clusters (new as far as we can tell). Open in general (frequency sets without scale separation, e.g. quadratic or Cantor-type, and sparse clusters at intermediate spacing); paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes whenever the spread of the frequencies times |E| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any fixed number of polynomial-like clusters at arbitrary positions, and for any number of bounded-size clusters on a lattice (every spacing); the sup form is equivalent to an L² concentration form. Second pass: the answer is yes for progressions of clusters of size s = o(n), dense and at any spacing, in particular for the configuration left open in the paper (about √n clusters of about √n terms, every spacing), and for groups at arbitrary positions separated by gaps of order their size; the key is a vector form of the zero-counting lemma, independent of the number of clusters (new as far as we can tell). Yes also when E is a union of at most m intervals, m fixed: sup_I|P| ≤ 30n²·e^{6√η·n}·sup_{I∖E}|P| with η = 3(4|E|)^{1/m} ≤ 1/4 (an elementary deduction from the theorem of Halász of 1983). Open in general (frequency sets without scale separation, e.g. quadratic or Cantor-type, and sparse clusters at intermediate spacing); paper final'
   openness_file: catalog/openness/W001_unsolved_page.md
   status_refs:
   - label: 'G. Halász, in: Studies in Pure Mathematics (1983) — settles the case of an interval E, with B(x) = O(√x)'
@@ -7061,6 +7122,9 @@ problems:
   - label: R. Zhang, arXiv:2607.10501 (accepted at SODA 2027) — another proof for an interval E; extrapolation bound for k-term sums with real frequencies
     url: https://arxiv.org/abs/2607.10501
     locator: Thm 1.1
+  - label: 'L. Lorch, D. Russell, On some contributions of Halász to the Turán power-sum theory, II, in: Constructive Theory of Functions (Varna 1987), Sofia 1988 — for an interval E the best exponent found in print (3.3·n√a in place of 6·n√a), with a complete proof'
+    url: https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-1987/files_CTF-1987/CTF-1987-297-304.pdf
+    locator: Cor. 2.1
   target: turan-small-sets
   progress: partial
   result: partial
@@ -7073,8 +7137,7 @@ problems:
   - small exceptional sets
   - sharp constants
   - Chebyshev polynomials
-  recorded: '2026-12-06 18:34 PT'
-  recorded_commit: 'aaeca029'
+  recorded: '2026-12-22 00:54 PT'
 - id: N235
   slug: uniform-l-bound-for-the-forced-constant-coeffici
   title: Uniform L^∞ bound for the forced constant-coefficient dyadic chain

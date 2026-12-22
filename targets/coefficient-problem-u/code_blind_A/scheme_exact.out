@@ -1,0 +1,10 @@
+--- constants of Proposition A: 300 systems, 10 steps each
+largest measure of the set where a constraint is active: 0.000
+exact consequences of maximality, largest violation: second difference 3.3e-16, variation -2.9e-03 (rounding only)
+Step 1: max |h_k|/rho^k = 1.000 (must be <= 1)
+Step 2: max mu(T\E)/beta^2 = 0.0000 (must be <= 1/4); min |x_j|/(beta^2 a_j), small j = 1.058 (must be >= 1/16)
+Step 3: min |x_j|/(beta^2 a_j) over all steps = 1.058; at the last step = 1.058 (must be >= 1/20)
+--- tight balls: 300 systems, 10 steps each
+largest measure of the set where a constraint is active: 0.973
+exact consequences of maximality, largest violation: second difference 2.2e-16, variation -1.3e-02 (rounding only)
+PASS {'A': np.True_, 'maxFalse': np.True_, 'maxTrue': np.True_}

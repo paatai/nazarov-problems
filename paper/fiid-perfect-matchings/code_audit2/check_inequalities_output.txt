@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+Output of check_inequalities.py
+
+(1) 672 linear functions: largest |LP value - best k-matching| = 0.00e+00; without the inequalities with I nonempty the LP value is too large 5 times
+(2) largest defect of the identity: 3.55e-15; the parity (6.2) holds
+(3) torus 16 x 16 of the triangular lattice, d = 6
+  k=1 delta=0.35 R= 8 |U|=2: max|eta|*R=0.83, vertex sums off by 2e-16, min z=0.010, min over all odd cuts z(dA)=1.000000
+  k=1 delta=0.35 R= 8 |U|=2: max|eta|*R=0.83, vertex sums off by 2e-16, min z=0.006, min over all odd cuts z(dA)=1.000000
+  k=1 delta=0.35 R= 8 |U|=4: max|eta|*R=0.83, vertex sums off by 2e-16, min z=0.006, min over all odd cuts z(dA)=1.000000
+  k=1 delta=0.25 R=10 |U|=2: max|eta|*R=0.83, vertex sums off by 1e-16, min z=0.017, min over all odd cuts z(dA)=1.000000
+  k=1 delta=0.25 R=10 |U|=2: max|eta|*R=0.83, vertex sums off by 1e-16, min z=0.008, min over all odd cuts z(dA)=1.000000
+  k=1 delta=0.25 R=10 |U|=4: max|eta|*R=0.83, vertex sums off by 1e-16, min z=0.017, min over all odd cuts z(dA)=1.000000
+  k=2 delta=0.35 R= 8 |U|=2: vertex sums off by 4e-16, z in [0.042,0.792], min Psi over connected |A|<=6 and all I: 1.4667
+  k=2 delta=0.35 R= 8 |U|=2: vertex sums off by 2e-16, z in [0.083,0.792], min Psi over connected |A|<=6 and all I: 1.4667
+  k=2 delta=0.25 R=10 |U|=2: vertex sums off by 4e-16, z in [0.050,0.850], min Psi over connected |A|<=6 and all I: 1.3000
+  k=2 delta=0.25 R=10 |U|=2: vertex sums off by 4e-16, z in [0.067,0.850], min Psi over connected |A|<=6 and all I: 1.3667
+  k=3 delta=0.35 R= 8 |U|=2: vertex sums off by 0e+00, z in [0.125,0.875], min Psi over connected |A|<=6 and all I: 1.7000
+  k=3 delta=0.35 R= 8 |U|=2: vertex sums off by 0e+00, z in [0.112,0.875], min Psi over connected |A|<=6 and all I: 1.7000
+  k=3 delta=0.25 R=10 |U|=2: vertex sums off by 0e+00, z in [0.100,0.900], min Psi over connected |A|<=6 and all I: 1.6000
+  k=3 delta=0.25 R=10 |U|=2: vertex sums off by 0e+00, z in [0.100,0.900], min Psi over connected |A|<=6 and all I: 1.4500
+(4) unmatched points [0]: |dA|=6, z(dA)=0.1500  (6*delta/4=0.150, 6/4=1.5)
+(4) unmatched points [-201, 0, 201]: |dA|=6, z(dA)=1.4812  (6*delta/4=0.150, 6/4=1.5)
