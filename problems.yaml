@@ -5200,6 +5200,8 @@ problems:
     locator: Thm 4 (numbering of arXiv:1006.1840)
   - label: P. Koosis, Ukrainian Math. J. 46 (1994) — deduces the multiplier theorem from the estimate for logarithmic sums over the integers
     url: https://doi.org/10.1007/BF01062238
+  papers:
+  - bm-common-approach
   target: bm-common-approach
   progress: full
   result: solved

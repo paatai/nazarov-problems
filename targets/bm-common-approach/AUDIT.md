@@ -15,7 +15,7 @@ Notation: dP = dx/(π(1+x²)); Λ is a locally finite multiset of real numbers; 
 6. **Theorem E:** the common criterion for majorants on ℤ (exceptional set Z with D*(Z) ≤ σ′, convergent logarithmic sum off Z), with a direct proof.
 7. **Theorem F** (finite energy and prescribed zeros) and **Theorem G** (criterion by heavy cells): these are Theorems 2(b) and 3 of the parallel target, where both checks are complete.
 
-*Is the question answered?* The question asks for a method, so this is a judgement; reasons in Section 4 of the audit report. Theorem D adds that, up to an arbitrarily small increase of the spectrum, products of the two classes describe all admissible majorants.
+*Is the question answered?* The question asks for a method, so this is a judgement; reasons in Section 4 of the audit report. Theorem D adds a description of all admissible majorants, up to an arbitrarily small increase of the spectrum, by products of a positive majorant of the first class and an explicit factor that vanishes on Λ (not the indicator function of ℝ∖Λ, but a factor that tends to 0 at the points of Λ).
 *Not claimed:* novelty of the statements of A, B, H; anything for σ = D*(Λ).
 
 ## Files
@@ -48,11 +48,11 @@ Notation: dP = dx/(π(1+x²)); Λ is a locally finite multiset of real numbers; 
 | E8 | §10, Step 2: 1+c² in place of c² in one sum (noticed at the merge; no effect on the result) | errata; the paper uses another scale function |
 
 ## Known and new
-- *Known:* the statements of Theorems A (from BM1 and BM2 by multiplying two functions), B and H; the implication of Theorem C; the statement of Theorem E (from Poltoratski's solution of the type problem).
+- *Known:* the statements of Theorems A (from BM1 and BM2 by multiplying two functions), B and H, and of Theorem F (from the energy theorem and BM2 in the same way); the implication of Theorem C (stated by Khabibullin "with some reductions"); the statement of Theorem E (from Poltoratski's solution of the type problem).
 - *New as far as we can tell:* the proof of Theorem A, in particular a proof of the hard half of BM2 without the multiplier theorem (jointly with the parallel target); Theorem G (likewise); Theorem D; the proofs of Theorems C, E and H.
 
 ## What stays open
-Nothing of the question. Further questions: σ = D*(Λ); a criterion in terms of an arbitrary ω itself (Theorem D contains the existence of Λ and ℓ); model spaces and several variables.
+Nothing of the question. Further questions: σ = D*(Λ) (for Ω = 0 the dual criterion of Khabibullin, Talipova and Khabibullin includes this case, up to one point of Λ); a criterion in terms of an arbitrary ω itself (Theorem D contains the existence of Λ and ℓ); model spaces and several variables (several variables, positive majorants only: Cohen 2025, Vasilyev 2025).
 
 ## Record
-Sheet N150 (status solved; the printed proof of Theorem A is the one of this target; Theorems H, C, D, E were added on 22 December, 03:35 PT, as Theorems 4–7), openness file (P038-Q1), index entry N150. Paper: `paper/bm-common-approach` (draft 1, before the paper audits).
+Sheet N150 (status solved; the printed proof of Theorem A is the one of this target; Theorems H, C, D, E were added on 22 December, 03:35 PT, as Theorems 4–7), openness file (P038-Q1), index entry N150. Paper: `paper/bm-common-approach` (final, 22 December 2026, 04:41 PT; two paper audits, no error in a statement or a proof). The credit corrections of the paper audits are on the sheet and in this file: Redheffer had posed the problem of a direct proof of BM2 without the multiplier theorem (Khabibullin 2011, p. 41); the source is quoted from pp. 728–729.

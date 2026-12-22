@@ -39,6 +39,8 @@ inline Iv clamp0(const Iv& a) { Iv r = a; if (r.n > 0) r.n = 0; if (r.h < 0) r.h
 inline double clamp0(double a) { return a < 0 ? 0 : a; }
 inline double ratio(long a, long b, double) { return double(a) / double(b); }
 inline Iv ratio(long a, long b, Iv) { return Iv(double(a)) / Iv(double(b)); }
+inline double mk(double lo, double hi, double) { return 0.5 * (lo + hi); }
+inline Iv mk(double lo, double hi, Iv) { return Iv(lo, hi); }
 inline bool zero(double a) { return a == 0; }
 inline bool zero(const Iv& a) { return a.n == 0 && a.h == 0; }
 
@@ -51,7 +53,7 @@ static double binom(int n, int k) { double r = 1; for (int i = 0; i < k; i++) r 
 
 template <class T> struct Model {
   int d, J, K;                                   // K = 4J+1 classes: a_n=4(n-1), b_n=4(n-1)+1, c_n=+2, d_n=+3, L=4J
-  std::vector<std::vector<T>> pi, qi, p;         // pi_n(i), 1-pi_n(i), p_n(i)
+  std::vector<std::vector<T>> pi, qi;            // pi_n(i), 1-pi_n(i)
   std::vector<T> al, ga, be, si, de, ph, om, P;  // om = 1 - phi
   std::vector<T> H1;
   std::vector<std::vector<double>> C;
@@ -114,27 +116,27 @@ template <class T> struct Model {
     return H;
   }
 
-  Model(int d_, const std::vector<long>& c1000) : d(d_), J((int)c1000.size()), K(4 * (int)c1000.size() + 1) {
+  // al,ga,be,si,de,P come from constants.py (400-digit interval arithmetic, outward rounded to doubles, hexadecimal);
+  // computing them in double intervals is useless, since the normalization l_n = p_{n-1}/P_{n-1} amplifies widths in every round.
+  Model(int d_, const std::vector<long>& c1000, const char* file) : d(d_), J((int)c1000.size()), K(4 * (int)c1000.size() + 1) {
     C.assign(d + 1, std::vector<double>(d + 1, 0));
     for (int i = 0; i <= d; i++) for (int k = 0; k <= i; k++) C[i][k] = binom(i, k);
-    pi.assign(J + 1, std::vector<T>(d + 1, T(0.0))); qi = p = pi;
+    pi.assign(J + 1, std::vector<T>(d + 1, T(0.0))); qi = pi;
     al.assign(J + 1, T(0.0)); ga = be = si = de = ph = om = P = al;
-    p[0][d] = T(1.0); P[0] = T(1.0);
+    P[0] = T(1.0);
+    std::FILE* f = std::fopen(file, "r"); if (!f) { std::fprintf(stderr, "cannot open %s\n", file); std::exit(2); }
     for (int n = 1; n <= J; n++) {
       for (int i = 0; i <= d; i++) {
         long k = std::min(1000L, std::max(0L, c1000[n-1] - 1000L * i));
         pi[n][i] = ratio(k, 1000, T()); qi[n][i] = ratio(1000 - k, 1000, T());
       }
-      std::vector<T> l(d + 1, T(0.0));
-      for (int i = 1; i <= d; i++) l[i] = p[n-1][i] / P[n-1];
-      for (int i = 1; i <= d; i++) al[n] = al[n] + l[i] * pi[n][i];
-      T na = clamp0(T(1.0) - al[n]);
-      for (int i = 1; i <= d; i++) { ga[n] = ga[n] + l[i] * pi[n][i] * pw(na, i - 1); be[n] = be[n] + l[i] * pi[n][i] * powdiff(na, al[n], i - 1); }
-      T ng = clamp0(T(1.0) - ga[n]);
-      for (int i = 1; i <= d; i++) { si[n] = si[n] + l[i] * qi[n][i] * pw(ng, i - 1); de[n] = de[n] + l[i] * qi[n][i] * powdiff(ng, ga[n], i - 1); }
-      T bd = be[n] + de[n];
-      for (int k = 1; k <= d; k++) { for (int i = k; i <= d; i++) p[n][k] = p[n][k] + p[n-1][i] * qi[n][i] * T(C[i-1][k-1]) * pw(si[n], k - 1) * pw(bd, i - k); P[n] = P[n] + p[n][k]; }
+      int nn; long cc; double u[12];
+      if (std::fscanf(f, "%d %ld", &nn, &cc) != 2 || nn != n || cc != c1000[n-1]) { std::fprintf(stderr, "bad constants file\n"); std::exit(2); }
+      for (double& a : u) if (std::fscanf(f, "%la", &a) != 1) { std::fprintf(stderr, "bad constants file\n"); std::exit(2); }
+      al[n] = mk(u[0], u[1], T()); ga[n] = mk(u[2], u[3], T()); be[n] = mk(u[4], u[5], T());
+      si[n] = mk(u[6], u[7], T()); de[n] = mk(u[8], u[9], T()); P[n] = mk(u[10], u[11], T());
     }
+    std::fclose(f);
     for (int n = 1; n <= J; n++) om[n] = T(1.0);     // at y = 1 the numbers phi_n play no role: h_n = 1
     std::vector<T> one(K, T(1.0));
     T rt(0.0); H1 = eval<T>(one, &rt); root1 = rt;

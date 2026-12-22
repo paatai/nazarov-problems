@@ -14,10 +14,11 @@ typedef std::vector<double> V; typedef std::vector<Iv> VI;
 int main(int argc, char** argv) {
   int d = std::atoi(argv[1]), q = std::atoi(argv[2]);
   auto c = thresholds(d);
-  Model<double> F(d, c);
+  const char* file = d == 7 ? "constants_7.txt" : "constants_10.txt";
+  Model<double> F(d, c, file);
   std::fesetround(FE_UPWARD);
   { volatile double one = 1.0, tiny = 1e-30; if (!(one + tiny > 1.0)) { std::puts("rounding mode is not active"); return 1; } }
-  Model<Iv> M(d, c);
+  Model<Iv> M(d, c, file);
   const int K = M.K;
   double wmax = 0; int off = 0;
   for (int k = 0; k < K; k++) if (M.on[k]) { if (!(M.H1[k].lo() > 0)) { std::puts("H(1) not certified positive"); return 1; } wmax = std::max(wmax, (M.H1[k].hi() - M.H1[k].lo()) / M.H1[k].lo()); } else off++;

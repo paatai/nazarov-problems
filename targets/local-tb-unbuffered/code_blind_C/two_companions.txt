@@ -1,0 +1,15 @@
+p=1.10 q=2.20 1/p+1/q=1.364 theta=0.25 (allowed (0.091,0.455))
+   nu=10: sup F/Phi (b^1, L^p): 1.58  1.33  1.32   |   cost of an exit phase (b^2, L^q): 344  294  291
+   nu=20: sup F/Phi (b^1, L^p): 1.09  1.08  1.08   |   cost of an exit phase (b^2, L^q): 1.03e+04  1.03e+04  1.03e+04
+   nu=40: sup F/Phi (b^1, L^p): 1.11  1.01  1.01   |   cost of an exit phase (b^2, L^q): 2.1e+07  2.08e+07  2.08e+07
+   nu=60: sup F/Phi (b^1, L^p): 1  1.01  1   |   cost of an exit phase (b^2, L^q): 4.27e+10  4.27e+10  4.27e+10
+p=1.10 q=2.20 1/p+1/q=1.364 theta=0.35 (allowed (0.091,0.455))
+   nu=10: sup F/Phi (b^1, L^p): 1.24  1.13  1.13   |   cost of an exit phase (b^2, L^q): 5.68e+04  2.91e+05  1.46e+06
+   nu=20: sup F/Phi (b^1, L^p): 1.03  1.02  1.02   |   cost of an exit phase (b^2, L^q): 2.7e+05  2.7e+05  2.7e+05
+   nu=40: sup F/Phi (b^1, L^p): 1.1  1  1   |   cost of an exit phase (b^2, L^q): 9.46e+09  9.36e+09  9.36e+09
+   nu=60: sup F/Phi (b^1, L^p): 1  1.01  1   |   cost of an exit phase (b^2, L^q): 4.02e+14  4.02e+14  4.02e+14
+p=1.20 q=2.50 1/p+1/q=1.233 theta=0.30 (allowed (0.167,0.400))
+   nu=10: sup F/Phi (b^1, L^p): 1.67  1.39  1.37   |   cost of an exit phase (b^2, L^q): 2.97e+07  9.09e+14  1.54e+26
+   nu=20: sup F/Phi (b^1, L^p): 1.1  1.1  1.1   |   cost of an exit phase (b^2, L^q): 2.93e+05  2.93e+05  2.93e+05
+   nu=40: sup F/Phi (b^1, L^p): 1.09  1.01  1.01   |   cost of an exit phase (b^2, L^q): 7.59e+09  7.55e+09  7.55e+09
+   nu=60: sup F/Phi (b^1, L^p): 1  1.01  1   |   cost of an exit phase (b^2, L^q): 2.46e+14  2.46e+14  2.46e+14

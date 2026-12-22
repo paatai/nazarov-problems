@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 84 (68 answered positively or constructively, 16 disproved).
 - **Partially solved in this repository:** 77 (the question itself remains open).
 - **Open, with no verified result of this project:** 3 (2 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 141 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 142 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -141,7 +141,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N147 | solved | Capacity of sublevel sets of logarithmic potentials in the disc: the bound (cap E)^(c+ε) and its exact order | solved in the precise form: let u be the logarithmic potential of a positive measure of mass at most 1, minus a constant, with u ≤ 0 on the unit disc 𝔻 and u ≤ −δ on a Borel set E ⊂ 𝔻 of positive logarithmic capacity. Then cap{z ∈ 𝔻 : u(z) ≤ −cδ} ≥ k (cap … | [Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order](paper/disc-capacity/main.pdf) |
 | N148 | solved | Constructive proof and a quantitative form of Beurling's theorem | solved in the following sense: (a) a proof of Beurling's theorem by constructive function theory for arbitrary sequences (inequalities of Bernstein and Remez, Taylor's formula); (b) a quantitative version for arbitrary sequences, an inequality between two … | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) |
 | N149 | partial | A Jacobi counterpart of Simon's higher-order Szegő conjecture: complete for weights with double zeros only, or with one zero, of order 4, at 0; else exact conditions for slowly varying coefficients | partial: for weights A ≥ 0 whose zeros in [−2, 2] are at most double, the sum rule functional Λ_A(J) is finite if and only if the quadratic condition ⟨A(J_0)dj, dj⟩ < ∞ holds together with dj ∈ ℓ⁴. If A has an interior zero of multiplicity at least 4 (apart … | — |
-| N150 | solved | One formula for both Beurling–Malliavin theorems: majorants e^{−Ω} and majorants vanishing on a discrete set, without the multiplier theorem | solved: yes. One explicit formula treats both classes of majorants and their products. If Λ is a locally finite set of real numbers (repetitions allowed), Ω ≥ 0 is a Lipschitz function with ∫ Ω(x) dx/(1 + x²) < ∞, and σ > D*(Λ), the exterior … | [One construction for the two theorems of Beurling and Malliavin](paper/bm-common-approach/main.pdf) (in preparation) |
+| N150 | solved | One formula for both Beurling–Malliavin theorems: majorants e^{−Ω} and majorants vanishing on a discrete set, without the multiplier theorem | solved: yes. One explicit formula treats both classes of majorants and their products. If Λ is a locally finite set of real numbers (repetitions allowed), Ω ≥ 0 is a Lipschitz function with ∫ Ω(x) dx/(1 + x²) < ∞, and σ > D*(Λ), the exterior … | [One construction for the two theorems of Beurling and Malliavin](paper/bm-common-approach/main.pdf) |
 | N151 | solved | Real-variable proof of the Beurling–Malliavin energy theorem | solved: yes. The energy theorem of Beurling and Malliavin has a proof in the pattern of Mashreghi, Nazarov and Havin by real-variable means only. If Ω = \|log ω\| ≥ 0 has a finite logarithmic integral and Ω/x has finite energy, then for every σ > 0 and every q … | [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) |
 | N152 | solved | Respectable matrix functions have empty interior in L^p | answer NO: call a matrix function in L^p respectable if the norm of its Hankel operator is equal to its distance to H^p, and weird otherwise; then the weird functions are dense in L^p(M_{m,n}) for every 2 ≤ p < ∞ and m, n ≥ 2 (a Möbius-concentrated copy of a … | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) |
 | N155 | solved | Structure of the extremal entire function in Bernstein's problem for \|x\|^p | answer YES, with a corrected right-hand side: Conjecture 7.1 holds for every p > 0 that is not an even integer if the equation of the boundary curve is read as L sin v(x) sinh u(x) = sgn(x)\|x\|^p. For p = 1, the approximation of \|x\|, this is the printed … | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) |
@@ -222,6 +222,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/dense-random-spectra/`
 - `targets/density-zero-spectrum-3/`
+- `targets/dilation-from-dimension-free-2/`
 - `targets/distributional-uncertainty-3/`
 - `targets/endotactic-planar/`
 - `targets/energy-chain-2/`
@@ -274,7 +275,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-141 final papers (each passed two independent paper audits), 3024 pages in total.
+142 final papers (each passed two independent paper audits), 3048 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -296,7 +297,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) | N155 | 18 | final |
 | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) | N148 | 15 | final |
 | [The quasiconformal factorization of Nazarov–Polterovich–Sodin is not uniformly Lipschitz](paper/bilipschitz-factorization/main.pdf) | N082 | 20 | final |
-| [One construction for the two theorems of Beurling and Malliavin](paper/bm-common-approach/main.pdf) | N150 | 24 | in preparation |
+| [One construction for the two theorems of Beurling and Malliavin](paper/bm-common-approach/main.pdf) | N150 | 24 | final |
 | [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | N151 | 16 | final |
 | [A negative answer to Bonnesen's question on maximal sections and projections](paper/bonnesen-counterexample/main.pdf) | — | 19 | in preparation |
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 16 | final |
@@ -316,6 +317,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) | N121 | 18 | final |
 | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) | N114, N115 | 18 | final |
 | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) | N178, N179 | 72 | final |
+| [The coefficient problem in general Banach spaces](paper/coefficient-problem-banach/main.pdf) | — | 11 | in preparation |
 | [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) | N139, N141, N142 | 17 | final |
 | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) | N215 | 12 | final |
 | [On the dimension dependence of convex body domination](paper/convex-body-domination/main.pdf) | N032 | 17 | final |
@@ -339,7 +341,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The homothety conjecture for symmetric planar convex bodies and symmetric bodies of revolution](paper/flotation-homothety-symmetric/main.pdf) | N123 | 16 | final |
 | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) | N065, N067 | 23 | final |
 | [Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function](paper/gef-deviations/main.pdf) | N078 | 25 | final |
-| [Rate functions for smooth linear statistics of zeros of the Gaussian entire function](paper/gef-linear-statistics/main.pdf) | — | 25 | in preparation |
+| [Rate functions for smooth linear statistics of zeros of the Gaussian entire function](paper/gef-linear-statistics/main.pdf) | — | 26 | in preparation |
 | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) | N070, N071, N072 | 18 | final |
 | [Zeros of the Gaussian entire function as a weakly correlated perturbation of the lattice](paper/gef-zeros-weakly-correlated-lattice/main.pdf) | N063, N073 | 17 | final |
 | [One force, one solution in weak disorder: global solutions of the random Hamilton–Jacobi equation in dimensions three and higher](paper/global-solutions-weak-disorder/main.pdf) | N214 | 19 | final |

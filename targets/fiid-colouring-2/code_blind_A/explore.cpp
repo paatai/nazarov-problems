@@ -5,7 +5,7 @@
 int main(int argc, char** argv) {
   int d = std::atoi(argv[1]), q = std::atoi(argv[2]), N = std::atoi(argv[3]);
   auto c = thresholds(d);
-  Model<double> M(d, c);
+  Model<double> M(d, c, d == 7 ? "constants_7.txt" : "constants_10.txt");
   std::printf("d=%d q=%d J=%d  P(o in F)=%.6f  P_J=%.3e  min sigma=%.4f\n", d, q, M.J, M.root1, M.P[M.J], *std::min_element(M.si.begin() + 1, M.si.end()));
   int off = 0; for (char o : M.on) off += !o; std::printf("removed classes: %d of %d\n", off, M.K);
   std::vector<double> x(M.K, 1.0), v(M.K, 1.0);

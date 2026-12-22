@@ -151,7 +151,7 @@ Let $\kappa_+\in(0,\infty]$ be the left derivative of $P$ at the point $\frac4{A
 \begin{equation}\label{eq:criterion}
 \int_{\{\Delta h<-A_+/2\}}\log\frac{A_+}{A_++\Delta h}\,dA<\infty .
 \end{equation}
-This is so if there are $C$ and $\alpha>0$ with $|\{-\Delta h\ge A_+-\delta\}|\le C\delta^\alpha$ for all sufficiently small $\delta>0$, for example if $h\in C^4$ and all maximum points of $-\Delta h$ are non-degenerate. It is not so if $-\Delta h=A_+$ on a set of positive measure. In all cases
+This is so if there are $C$ and $\alpha>0$ with $|\{-\Delta h\ge A_+-\delta\}|\le C\delta^\alpha$ for all sufficiently small $\delta>0$, for example if $h\in C^4$ and all maximum points of $-\Delta h$ are non-degenerate, or if $\Delta h$ is real-analytic in a neighbourhood of the set $\{-\Delta h=A_+\}$. It is not so if $-\Delta h=A_+$ on a set of positive measure. In all cases
 \begin{equation}\label{eq:kappaplus}
 \kappa_+\ge\frac1{4\pi}\int_\C\Delta h\,\log\Bigl(1+\frac{\Delta h}{A_+}\Bigr)dA>0 .
 \end{equation}
@@ -179,7 +179,7 @@ Let $h:\C\to\R$ be a bounded Borel function with compact support that does not v
 \end{enumerate}
 \end{theorem}
 
-For lower deviations one applies the theorem to $-h$. If $\Delta h$ is bounded, for example if $h\in C^{1,1}$, then $h$ and $-h$ satisfy (A). For the indicator function of a disc and for $h(x)=\max(1-|x|,0)$ neither $h$ nor $-h$ satisfies (A), since $\Delta h$ is not a function.
+For lower deviations one applies the theorem to $-h$. If (A) holds, then the parts (a) and (b) of Theorem~\ref{thm:linear} remain true, see Remark~\ref{rem:linear}. If $\Delta h$ is bounded, for example if $h\in C^{1,1}$, then $h$ and $-h$ satisfy (A). For the indicator function of a disc and for $h(x)=\max(1-|x|,0)$ neither $h$ nor $-h$ satisfies (A), since $\Delta h$ is not a function.
 
 \subsection{Larger deviations, and one formula for all \texorpdfstring{$t$}{t}}
 Let $\cV$ be the set of all $v\in W^{1,2}(\C)$ with compact support such that $v\le0$, and $\Delta v\ge-2$ in the sense of distributions. For these $v$ the distribution $\Delta v$ is a signed measure. For a continuous function $h$ with compact support and $c>0$ let
@@ -236,10 +236,10 @@ As far as we know, Theorems~\ref{thm:p}--\ref{thm:all} are new, except for the f
 \subsection{On the proofs}
 For $s<0$ the exponential moments of $s\int_EU\,dA$ are supermultiplicative in the set $E$, so that $p(s)$ is a supremum. This is the simplest case of the first correlation inequality. It also shows that $\log|\cdot|$ can be replaced by $\frac12\log(|\cdot|^2+\eps^2)$, with $\eps\to0$ after the limit $L\to\infty$. For the regularized functionals the field in disjoint large squares can be replaced by independent fields. This gives large deviation lower bounds with rate functions that are finite on the whole line. We return to $\log|\cdot|$ by means of an independent copy $F'$ of $F$: the function $(F+\eta F')/\sqrt{1+\eta^2}$ has the law of $F$, and the average over $F'$ regularizes the logarithm. In this way we obtain the lower bound for the probabilities also for those $\kappa$ at which $J$ is affine.
 
-For the upper bound we split the weight $\theta\Delta h/2\pi$ into its positive and its negative part; by the second correlation inequality the two parts can be treated separately. For the negative part, which contains the singularity of the logarithm, we add the level sets of the weight one after the other, in the order of increasing level, and compare the increments with those for a constant weight. This is the only place where we need the first inequality in its general form. The critical value $-\frac2\pi$ comes from the fact that it costs about $2s$ to make a Taylor coefficient smaller than $e^{-s}$, while there is one coefficient per area $\pi$. The bound \eqref{eq:pupper} follows from an exact computation with the joint density of the zeros of a Taylor polynomial: at $s=-\frac2\pi$ the norm of the polynomial cancels, and what remains is a determinantal point process. The same process serves as a trial measure for the lower bounds near $-\frac2\pi$. The convexity of $p-q$ is seen in polar coordinates for the vector of the Taylor coefficients. The regularity of $p$ on $(-\frac2\pi,0)$ follows from a bound for the variance of $\int U\,dA$ under the law with the density proportional to $e^{s\int U\,dA}$. For this we use H\"ormander's theorem for the $\bar\partial$-operator together with an invariance argument of Berndtsson \cite{Be} and Cordero-Erausquin \cite{CE}.
+For the upper bound we split the weight $\theta\Delta h/2\pi$ into its positive and its negative part; by the second correlation inequality the two parts can be treated separately. For the negative part, which contains the singularity of the logarithm, we add the level sets of the weight one after the other, in the order of increasing level, and compare the increments with those for a constant weight. This is the only place where we need the first inequality in its general form. The critical value $-\frac2\pi$ comes from the fact that it costs about $2s$ to make a Taylor coefficient smaller than $e^{-s}$, while there is one coefficient per area $\pi$. The bound \eqref{eq:pupper} follows from an exact computation with the joint density of the zeros of a Taylor polynomial: at $s=-\frac2\pi$ the norm of the polynomial cancels, and what remains is a determinantal point process. The same process serves as a trial measure for the lower bounds near $-\frac2\pi$. The convexity of $p-q$ is seen in polar coordinates for the vector of the Taylor coefficients. The regularity of $p$ on $(-\frac2\pi,0)$ follows from a bound for the variance of $\int U\,dA$ under the law with the density proportional to $e^{s\int U\,dA}$. For this we use H\"ormander's theorem for the $\bar\partial$-operator together with an invariance argument of Berndtsson \cite{Be} and Cordero-Erausquin \cite{CE}; see also Chafa\"{\i} \cite{Cha}, where a similar argument is applied to the Ginibre gas.
 
 \subsection{What stays open}
-We do not know a closed formula or good numerical values for $p$, and we do not know whether $p$ is differentiable on $(0,\infty)$. The behaviour of the zeros under the condition that a deviation occurs, and the asymptotics of the probabilities themselves instead of their logarithms, are not studied here.
+We do not know a closed formula or good numerical values for $p$, and we do not know whether $p$ is differentiable on $(0,\infty)$. As $s\downarrow-\frac2\pi$, we know $p'(s)$ only up to a constant factor. The case $\pm h\le0$, $t/r^3\to\frac1\pi\|h\|_{L^1}$ is excluded in Theorem~\ref{thm:all}. The behaviour of the zeros under the condition that a deviation occurs, and the asymptotics of the probabilities themselves instead of their logarithms, are not studied here.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -668,7 +668,7 @@ For a finite set $S\subset\C$ the vector $(\Fh(l))_{l\in S}$ has under $\PP_s^{Q
 \end{equation}
 For $0<\alpha<2$ let $\Theta_Q^\alpha(S)=(1-\frac\alpha2)^{|S|}\,\E_s^{Q,\eps}\prod_{l\in S}|\Fh(l)|^{-\alpha}$. The inequality \eqref{eq:increments} for the values of $\Fh$ at the points of a fine grid and at the points of $S\cup S'$ gives \eqref{eq:theta} for $\Theta^\alpha$ in place of $\Theta$; here the numbers $\eps_i$ that belong to the points of $S\cup S'$ tend to $0$. If $\alpha$ increases to $2$, then the measures $(1-\frac\alpha2)|v|^{-\alpha}dA(v)$ tend to $\pi$ times the unit mass at $0$, and $\Theta_Q^\alpha(S)\to\pi^{|S|}\Theta_Q(S)$.
 
-\emph{Points of a sparse lattice.} We choose $H\ge3$ so large that $\delta:=1-\frac\pi{H^2}\ge\frac{\pi|s|}2$ for all $s\in I$. Let $S$ be a finite subset of $H\Z^2$, and let $Q'$ be a square of side $M$. We claim that
+\emph{Points of a sparse lattice.} We choose $H\ge3$ so large that $\delta:=1-\frac\pi{H^2}\ge\frac{\pi|s|}2$ for all $s\in I$. Let $S$ be a finite subset of $H\Z^2$, and let $Q'$ be a square of side $M\ge1$. We claim that
 \begin{equation}\label{eq:sparse}
 \Theta_{Q'}(S)\le e^{C(I)M^2} .
 \end{equation}
@@ -680,7 +680,7 @@ and the last expression without $C_H^2$ is the square of a norm with the reprodu
 \[
 \E\exp\Bigl(s\int_{Q'}\psi_\eps(\Fh_S)\,dA\Bigr)\le\exp\Bigl(s\int_{Q'}\log\frac{\sqrt\delta\,\varkappa}{C_H}\,dA\Bigr)\,\exp\bigl(\cL(\tfrac s\delta\one_{\sqrt\delta Q'})\bigr)\le e^{C(I)(M^2+1)},
 \]
-because $-\frac2\pi\le\frac s\delta<0$, and $\cL(\frac s\delta\one_{\sqrt\delta Q'})\le\delta M^2p(\frac s\delta)$ by \eqref{eq:sup}. The number $\Theta_{Q'}(S)$ is the left side of this inequality, divided by $\exp(\cL^\eps(s\one_{Q'}))\ge e^{sm_\eps M^2}$, and multiplied by the density of $(\Fh(l))_{l\in S}$ under $\PP$ at $0$, which is at most $1$ by Lemma~\ref{lem:lattice}. For $M\ge1$ this proves \eqref{eq:sparse}.
+because $-\frac2\pi\le\frac s\delta<0$, and $\cL(\frac s\delta\one_{\sqrt\delta Q'})\le\delta M^2p(\frac s\delta)$ by \eqref{eq:sup}. The number $\Theta_{Q'}(S)$ is the left side of this inequality, divided by $\exp(\cL^\eps(s\one_{Q'}))\ge e^{sm_\eps M^2}$, and multiplied by the density of $(\Fh(l))_{l\in S}$ under $\PP$ at $0$, which is at most $1$ by Lemma~\ref{lem:lattice}. This proves \eqref{eq:sparse}.
 
 \emph{Conclusion.} By \eqref{eq:theta} we can enlarge $Q$, and by the stationarity of $|\Fh|$ we may assume that $Q$ is centred at $0$ and $z=0$. Let $Q'$ be a square of side $M$ centred at $0$, and let $S$ be the set of all $l\in H\Z^2$ with $Q+l\subset Q'$. By stationarity, \eqref{eq:theta} and \eqref{eq:sparse}
 \[
@@ -815,14 +815,17 @@ P'_\pm(\theta)=\int_\C f\,m_\theta^\pm\,dA\quad(0<\theta<\theta_1),\qquad\kappa_
 \]
 So $\kappa_+<\infty$ if and only if \eqref{eq:criterion} holds. If $-\Delta h=A_+$ on a set of positive measure, the integral in \eqref{eq:criterion} is infinite. Let $v=A_++\Delta h$ and $|\{v\le\delta\}|\le C_1\delta^\alpha$ for small $\delta>0$. The integral in \eqref{eq:criterion} is at most $\int_0^\infty|\{v\le A_+e^{-y}\}\cap\supp h|\,dy$, and this is finite. If $h\in C^4$ and all maximum points of $-\Delta h$ are non-degenerate, then they are isolated, so there are finitely many of them, $x_1,\dots,x_k$, and $v(x)\ge c_1\min_i|x-x_i|^2$ in a neighbourhood of these points and $v\ge c_1$ outside, with some $c_1>0$. So we can take $\alpha=1$.
 
+Now let $\Delta h$ be real-analytic in a neighbourhood of the compact set $K=\{v=0\}$. Then $v$ does not vanish identically in a neighbourhood of a point of $K$; otherwise the interior of $K$ would be non-empty and, by analyticity, closed in $\C$. Let $x_0\in K$. By the preparation theorem of Weierstrass, after a rotation of the coordinates $(x,y)$, we have $v=gW$ in a neighbourhood of $x_0$, where $g$ is continuous and does not vanish and $W(x,y)$ is a monic polynomial in $y$ of a degree $m\ge1$. If $|W(x,y)|\le\delta$, then the distance of $y$ to one of the $m$ zeros of $W(x,\cdot)$ is at most $\delta^{1/m}$. So $|\{v\le\delta\}\cap O|\le C_2\,\delta^{1/m}$ for a neighbourhood $O$ of $x_0$. Finitely many of these neighbourhoods cover $K$, and $v$ has a positive minimum outside their union.
+
 (c) Let $0<\theta<\theta_1$. By \eqref{eq:Pprime}, $P'_+(\theta)-P'_-(\theta)$ is the integral of $|f|\,(p'_+-p'_-)(\theta f)$. Where $f<0$, we have $-\frac2\pi<\theta f<0$, and the integrand vanishes by Theorem~\ref{thm:p}(c). Where $f>0$, it vanishes unless $\theta f$ belongs to the set of the points at which the convex function $p$ is not differentiable. This set is at most countable, and by the hypothesis these $x$ form a set of measure $0$. So $P$ is differentiable on $(0,\theta_1)$. For $0<\kappa<\kappa_+$ we have $0<\theta(\kappa)<\theta_1$ by (a) and hence $P'(\theta(\kappa))=\kappa$. So $J'=\theta(\,\cdot\,)$ is strictly increasing on $(0,\kappa_+)$.
 
 (d) \emph{Lower bound.} Let $m$ and $\mu$ be as in \eqref{eq:spread} and $0\le\theta\le\theta_1$. Then $\theta\kappa=\int_D\theta fm\,dA+\theta\mu\le\int_D(p^*(m)+p(\theta f))\,dA+\theta_1\mu$. Since $f=0$ outside $D$ and $p(0)=0$, this says $\int_Dp^*(m)\,dA+\theta_1\mu\ge\theta\kappa-P(\theta)$. We take the maximum over $\theta$.
 
 \emph{Attainment.} Let $\theta_0=\theta(\kappa)$; then $\theta_0>0$, since $J(\kappa)>0$. Let first $\theta_0<\theta_1$, that is, $\kappa<\kappa_+$. Then $P'_-(\theta_0)\le\kappa\le P'_+(\theta_0)$, and by \eqref{eq:Pprime} we have $\kappa=\int fm\,dA$ for a convex combination $m$ of $m_{\theta_0}^-$ and $m_{\theta_0}^+$. This function is bounded. For every $x$ the number $m(x)$ is a subgradient of $p$ at $\theta_0f(x)$, so $p^*(m)=\theta_0fm-p(\theta_0f)$. Hence $\int_Dp^*(m)\,dA=\theta_0\kappa-P(\theta_0)=J(\kappa)$, and $\mu=0$. Now let $\kappa\ge\kappa_+$; so $\kappa_+<\infty$. We take $m=m_{\theta_1}^-$ and $\mu=\kappa-\kappa_+$. Since $\int fm\,dA=\kappa_+<\infty$, the function $m$ is finite almost everywhere. It is bounded on the set $\{\Delta h\ge-\frac12A_+\}$, and $|m|\le\frac{4\pi}{A_+}|fm|$ on the rest; so $m\in L^1(D)$. Again $p^*(m)=\theta_1fm-p(\theta_1f)$ almost everywhere, and
 \[
-\int_Dp^*(m)\,dA+\theta_1\mu=\theta_1\kappa_+-P(\theta_1)+\theta_1(\kappa-\kappa_+)=\theta_1\kappa-P(\theta_1)=J(\kappa).\tag*{\qed}
+\int_Dp^*(m)\,dA+\theta_1\mu=\theta_1\kappa_+-P(\theta_1)+\theta_1(\kappa-\kappa_+)=\theta_1\kappa-P(\theta_1)=J(\kappa).
 \]
+So the minimum in \eqref{eq:spread} is attained as stated. \qed
 
 \section{Bounded functions}\label{sec:bounded}
 We prove Theorem~\ref{thm:bounded}. Let $\Xi(x)=x\log(2+x)$ for $x\ge0$. This is a convex function, and $\Xi(2x)\le4\,\Xi(x)$.
@@ -898,6 +901,10 @@ Put $f_\delta=\frac1{2\pi}\Delta h_\delta$, so that $P_\delta(\theta)=\int p(\th
 (b) Suppose that (A) does not hold. \emph{We claim that $\sup_{0<\delta\le\delta_0}P_\delta(\theta)=\infty$ for all $\theta>0$ and $\delta_0>0$.} Suppose that $P_\delta(\theta)\le K<\infty$ for $0<\delta\le\delta_0$. Then $f_\delta\ge-\frac2{\pi\theta}$ everywhere. Since $p(s)\ge q(s)\ge\frac s4\log(2+s)$ for large $s$, the integrals of $\Xi((f_\delta)_+)$ are bounded. So the functions $f_\delta$ are uniformly integrable, and by the theorem of Dunford and Pettis a sequence $f_{\delta_i}$, $\delta_i\to0$, converges weakly in $L^1$ to a function $f$. As $\Delta h_\delta\to\Delta h$ in the sense of distributions, $\Delta h=2\pi f\in L^1$. Moreover $f\ge-\frac2{\pi\theta}$ almost everywhere, and $\int\Xi(f_+)\,dA\le\liminf\int\Xi((f_{\delta_i})_+)\,dA<\infty$, because $x\mapsto\Xi(x_+)$ is convex and continuous. So (A) holds, a contradiction.
 
 Now let $\kappa>0$ and $\eps>0$, and put $\theta_0=\frac\eps{2\kappa}$. By the claim there are arbitrarily small $\delta$ with $P_\delta(\theta_0)\ge\eps$. For $0\le\theta\le\theta_0$ we have $2\kappa\theta-P_\delta(\theta)\le\eps$. For $\theta\ge\theta_0$ convexity and $P_\delta(0)=0$ give $P_\delta(\theta)\ge\frac\theta{\theta_0}P_\delta(\theta_0)\ge2\kappa\theta$. So $J_\delta(2\kappa)\le\eps$, and by Lemma~\ref{lem:smoothing} the lower limit of $r^{-2}\log\PP\{\nbar(r,h)>\kappa\}$ is at least $-\eps$. \qed
+
+\begin{remark}[The linear part]\label{rem:linear}
+If (A) holds, then the parts (a) and (b) of Theorem~\ref{thm:linear} are true for $h$, with the proofs of Section~\ref{sec:linear}. There is one new point: the function $fm_{\theta_1}^-$ need not be bounded on the set $\{f>0\}$, but its integral over this set is finite. Indeed, by convexity and \eqref{eq:pgrowth} we have $p'_-(s)\le\frac1s\,p(2s)\le C\log(2+s)$ for $s>0$, and $\int\Xi(f_+)\,dA<\infty$.
+\end{remark}
 
 \section{Macroscopic deviations}\label{sec:macro}
 We prove Theorem~\ref{thm:macro}. In this section $h\not\equiv0$ is real and continuous with support in $D_{R_0}$, $R_0\ge1$. We write $\cl(v)=\frac1{2\pi}\int h\,d(\Delta v)$ for functions $v$ for which $\Delta v$ is a locally finite signed measure, and we put $c_*(h)=\infty$ if $h$ is positive somewhere. We always have $\int|v|\,dA\le\frac\pi2\cE(v)$.
@@ -1124,6 +1131,9 @@ R.~Butez, \emph{Large deviations for the empirical measure of random polynomials
 
 \bibitem{ButT}
 R.~Butez, \emph{Polyn\^omes al\'eatoires, gaz de Coulomb, et matrices al\'eatoires}, thesis, Universit\'e Paris-Dauphine, 2017, \url{https://theses.hal.science/tel-01827548}.
+
+\bibitem{Cha}
+D.~Chafa\"{\i}, \emph{An optimal Poincar\'e inequality for the complex Ginibre log-gas}, preprint, 2026, arXiv:2608.19358.
 
 \bibitem{CE}
 D.~Cordero-Erausquin, \emph{On Berndtsson's generalization of Pr\'ekopa's theorem}, Math. Z. \textbf{249} (2005), no.~2, 401--410.

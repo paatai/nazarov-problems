@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: *One construction for the two theorems of Beurling and Malliavin*. 24 pages, 37 references. Draft 1 written 22 December 2026, 02:50–03:35 PT; merged 04:36–04:45 PT.
+- Title: *One construction for the two theorems of Beurling and Malliavin*. 24 pages, 37 references. Draft 1 written 22 December 2026, 02:50–03:35 PT; merged 04:36–04:41 PT.
 - Paper audits of draft 1: `AUDIT_paper_1.md`, `AUDIT_paper_2.md` (code: `code_audit1/`, `code_audit2/`). FATAL 0, MAJOR 0; MINOR 8 and 8, about credits, references and wording, and one simpler normalization in the proof of Theorem 1.5. Every finding is answered in `REVISIONS.md`; the optional points are checked in `SECOND_CHECK_optional.md`.
 - Problem N150 (P038-Q1), solved. Targets: `bm-common-approach` (main source) and `beurling-malliavin-common-method` (the parallel target: Theorems 1.1, 1.2, 1.3).
 - Theorems: 1.1 (Lipschitz weight and prescribed zeros), 1.2 (finite energy and prescribed zeros), 1.3 (criterion for full admissibility by heavy dyadic intervals), 1.4 (multiplier theorem with prescribed zeros), 1.5 (BM2 implies BM1), 1.6 (all admissible majorants), 1.7 (majorants on the integers), Proposition 11.1 (easier half of BM2, in a more general form).

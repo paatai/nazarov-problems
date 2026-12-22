@@ -15,11 +15,11 @@ Curated by Paata Ivanisvili
 
 | File | md5 | Content |
 |---|---|---|
-| `constructor_A.md` | 35b5dd7962ad732486f97401bbbb2a16 as audited; 11c25b463c88063ed5854a7d1b0e4d39 with the appended errata | first proof |
+| `constructor_A.md` | 35b5dd7962ad732486f97401bbbb2a16 as audited; 69c5890f43a1b0deb6cabbb5739f720f with the appended errata | first proof |
 | `constructor_A2.md` | acc0841171b8365b24378ae874fd8983 | one slip; rectifiability in Corollary 4 |
 | `audit_hostile_A.md` | f64d40e2626b07aae746fc23a015a1e4 | hostile audit; Sections 6 and 7 contain a second route to Theorems 2, 3 and an optional stronger estimate |
 | `blind_statements_A.md` | fccffa8221422039935fa9d3a8138d7f | level 1: statements only |
-| `blind_reconstruction_A.md` | 27376ca9675f394e86e4e46f9015a79c | second complete proof |
+| `blind_reconstruction_A.md` | 2a075cd4589fe554e229d570c50cb7d3 (04:37 PT, final; the version of 04:30 PT had the md5 27376ca9675f394e86e4e46f9015a79c; since then three clarifications in Lemmas 2, 6 and Section 7, remarks and literature; the final version was read again by the author of the hostile audit) | second complete proof |
 | `code_audit_A/`, `code_blind_A/` | – | numerical tests; no proof uses a computation |
 
 ## 2. Checks
@@ -48,6 +48,7 @@ Curated by Paata Ivanisvili
 - Finite measure under the square Dini condition if the index is unbounded.
 - A constant in Theorem 3 that does not depend on the index.
 - Equations with variable coefficients.
+- Not on the sheet: the stronger form of Theorem 2 in the errata of `constructor_A.md`, item 8 (the points with unbounded index form a relatively closed set, and the measure is locally finite outside of it; this follows from both proofs).
 - Not recorded, needs a second check: Theorem U of the audit (Section 7), one covering estimate with the factor exp(C∫_t θ²ds/s) for all C¹ domains and small Lipschitz constants, which contains Theorems 1 and 3.
 
 ## 6. Record

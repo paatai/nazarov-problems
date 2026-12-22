@@ -393,6 +393,7 @@ bodies of revolution about $\mathbb Re_3$ with equal perimeters, and $K_1=K_2$ b
 
 `code_A/identities.py`: formula of Lemma 4.1 against finite differences of perimeters (agreement $10^{-8}$), the orthogonality relations of Lemma 8.1 (moments $10^{-8}$ against $10^{-3}$ for the integral of the absolute value; the next moment $i=2$ is $10^{-4}$), the identities before (5.2).
 `code_A/cylA.py`: the solutions $A_{(1,0)}$, $A_{(0,1)}$ on the infinite cylinder, $\mathsf m=0.8762$ and $0.3523$, and $A_*$.
+`code_A/wronskian_check.py`: $\int_0^\infty v^2A_*dv=-0.814$ against the value $-8/\pi^2=-0.8106$ that follows from (6.7).
 `code_A/capsule_det.py`: the determinant $c^4\det(D_iA_k)$ for exact spherical ends, $\psi=(1-w)e^{-v^2}+wv^2e^{-v^2}$; it vanishes at $w=0.609$ for $c=6$, at $w=0.859$ for $c=12$; the limit predicted by Lemma 9.2 is $0.919$.
 `code_A/capsule_eig.py`: an independent check of Sections 8 and 9. For the same bodies with $c=6$ the lowest eigenvalue of the full mode-4 block, computed by a Galerkin method on the sphere without any condition at the pole, changes sign at $w=0.607$, $0.610$, $0.608$ for spherical harmonics of degree up to $60$, $100$, $140$ (the determinant of the pole conditions vanishes at $w=0.6087$).
 `code_A/pair_aspect3.py`: an explicit example far from the asymptotic regime. For

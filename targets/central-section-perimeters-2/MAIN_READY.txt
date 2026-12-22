@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+MAIN READY: central-section-perimeters-2 (N115, constructor A)
+Time: 22 December 2026, 04:41 PT
+constructor_A.md md5 5dd7358867eaae64d3d3e33e6ea75544
+blind_statements_A.md md5 d7943205ea673e9b089f6fed209634d1
+The file constructor_A.md is frozen; corrections will go into constructor_A2.md.
+
+Claims
+1. N115 (Gardner, Problem 7.6, uniqueness; Alfonseca-Nazarov-Ryabogin-Yaskin 2023, Section 7, Problem 4): NO. There are an origin-symmetric convex body K_1 in R^3
+   with C^infinity boundary of positive curvature and a rotation U with K_2 = U K_1 different from K_1, such that all central sections of K_1 and K_2 have equal perimeters. [proved]
+2. There are such pairs with K_1 a body of revolution and K_2 not a body of revolution (so K_1, K_2 are not congruent). [proved]
+3. In both cases: uncountably many pairs, and K_1, K_2 arbitrarily close in C^m. [proved]
+Numerical example (not used in the proof): aspect ratio 3, distance 3.2e-3, perimeters equal up to 4e-9.
+Weakest steps to attack: Lemma 6.3 (uniform decay on the long side), Lemma 9.2 (limit c to infinity), the parity argument in Section 10, tame estimates in Proposition 3.1.
