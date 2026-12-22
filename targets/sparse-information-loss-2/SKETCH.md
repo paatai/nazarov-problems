@@ -15,3 +15,18 @@ Notation: N = norm of T on L^2(w), A_S sparse operator, sigma = 1/w, m = multipl
 5. **[w] against N (survives).** For H: [w] <= 4N^2. For one Riesz transform in n >= 2 only [w] <= C N^4 is true, because the kernel has zeros: weights (delta + distance)^{+-2} to two half-hyperplanes in the plane x_1 = 0.
 6. Opposite direction: "for n >= 2 less is lost than for H" fails by 1.
 7. Best power of N alone, norm of A_S <= C N^b for one Riesz transform: 2 <= b <= 3 from 1, 3, 5. Heuristics (cubes where w is spread or concentrated in the direction x_1) suggests 5/2. Not settled.
+
+## Second stage (after the first look at the literature, 04:40 PT)
+
+**A. The right general statement is a dichotomy for finite families.** Let T_1,…,T_m be homogeneous operators with smooth Omega_j and multipliers m_j, and N = max ||T_j|| on L^p(w).
+Condition (J): for every unit vector xi there is j with m_j(xi) != m_j(-xi). By Janson and Uchiyama (Acta Math. 148 (1982), Corollaries 1, 2) this holds if and only if
+{1, T_1,…,T_m} characterize H^1. Since m_j(xi)-m_j(-xi) = -2 pi i * integral of Omega_j over the half sphere around xi, (J) also says that some T_j 1_D has a logarithm at the boundary point with normal xi.
+* If (J) fails: weights of one variable; the loss is [w]^{1/2} (p = 2).
+* If (J) holds: int M(w 1_Q) <= C N w(2Q); random lattices (good cubes) give the packing Sum_{R in Q} w(R) <= C N w(Q); the loss is at most [w]^{1/4} (p = 2) when the Omega_j have no common zero.
+**B. One inequality behind both cases.** With m = the larger of the two packing constants of w and sigma: ||A_S|| <= C N m^{1/2} for every p. (J): m <= CN. Without (J): m <= CN^2.
+Proof idea for p < 2: principal cubes F of sigma; random signs on the cubes R; inside one F the averages of sigma are comparable, so the k-th generation has sigma-mass 2^{-k}, and one may take the coefficients
+2^{delta k}; they dominate the number of cubes R that contain a point. So only the number of generations of principal cubes is paid, and with the exponent 1/2.
+**C. p != 2 for H.** ||A_S|| <= C ||H||^{3/2} for every p, and the loss is [w]^{1/(p+2)} for p >= 2, [w]^{1/(3p-2)} for p <= 2. The example of the sheet has to be changed: with the weights scaled as for p = 2
+the martingale differences cost N^{1/q-1/2}, q = min(p,p'), so the mass at the zeros of H gamma must be smaller by the factor N^{q/2-1}.
+**D. To check.** Nieraeth's Theorem A claims sup ||A_S|| <= C||T||^2 for each non-degenerate T; in the proof [w]_2 <= C||T|| is used, the proposition quoted gives only [w]_2 <= C||T||^2, and for one Riesz transform
+the first inequality is false (idea 4 above). So for operators with zeros of Omega the quantitative part needs a proof.

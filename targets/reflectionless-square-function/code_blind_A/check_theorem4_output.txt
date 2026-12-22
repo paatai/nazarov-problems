@@ -1,3 +1,4 @@
 s=1.200 kappa=1.600: Q direct = 0.551422, Mellin sum (l<=12) = 0.550867, ratio 0.99899; first parts [0.21412 0.20377 0.08794 0.03165]
 s=1.300 kappa=1.000: Q direct = 0.579478, Mellin sum (l<=12) = 0.579475, ratio 0.99999; first parts [0.19487 0.25372 0.09096 0.02899]
 s=1.100 kappa=0.400: Q direct = 0.683196, Mellin sum (l<=11) = 0.683199, ratio 1.00000; first parts [0.21255 0.34704 0.0916  0.02423]
+s=1.250 kappa=1.450: Q direct = 0.554185, Mellin sum (l<=12) = 0.553988, ratio 0.99964; first parts [0.20663 0.21431 0.08898 0.03121]

@@ -36,13 +36,15 @@ Integers n with d ≥ 12: min(n,d−n) ≤ 3; or min(n,d−n) = 4 and d ≤ 15; 
 | Propositions A.1, A.2, Lemma A.4 | yes | no | yes, complete own derivation |
 
 Every statement on the sheets has at least two complete checks.
-**One check only, not on the sheets:** Section 7 of the audit (change of the kernel by null forms; numerical evidence that all pairs with d ≤ 22 can be reached), the series (2.3) of the audit, and the route to N046 through Chousionis–Garnett–Le–Tolsa (blind reconstruction, seen by the auditor as a remark). The work on the remaining pairs is in `targets/riesz-square-function-all-pairs/` and `targets/riesz-null-forms-integer/`.
+**One check only, not on the sheets:** Section 7 of the audit (change of the kernel by null forms; numerical evidence that all pairs with d ≤ 22 can be reached), the series (2.3) of the audit, and the route to N046 through Chousionis–Garnett–Le–Tolsa (blind reconstruction, seen by the auditor as a remark). The work on the remaining pairs is in `targets/riesz-null-forms-integer/` (recorded) and `targets/riesz-square-function-all-pairs/`.
 
 ## Required fixes and where they are applied
 Fixes 1 (Balodis–Córdoba) and 4 (Farag, wording): sheet N041. Fix 2 (Mayboroda–Volberg): sheet N050. Fix 3 (Lemma A.4 instead of Azzam–Tolsa, Theorem 7.1): sheet N050 and errata. Fix 5 ("for some constant C"): sheet N037. Fix 7 (range after every headline): all five sheets.
 Fix 6 (status of N046) is superseded: N046 is now recorded as solved in the literature for all pairs.
 
 ## Recorded (00:08 PT): all five as partial, with the range in the header
+**Later (22 December, 04:38 PT):** the sheets now contain the larger range of `targets/riesz-null-forms-integer/AUDIT.md` (d ≤ 50; s ≤ 13; d−s ≤ 3; further pairs). The table below is the state of 00:08 PT.
+
 | Problem | Answered completely | Open |
 |---|---|---|
 | N041 (Wolff energy, seven formulations) | non-integer s: d ≤ 11; d ≥ 12 with min(s,d−s) ≤ s_d | d ≥ 12, s_d < s < d−s_d |

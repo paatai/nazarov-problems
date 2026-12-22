@@ -3138,7 +3138,7 @@ problems:
   - FKG inequality
   - box-crossing property
   recorded: '2026-12-22 02:54 PT'
-  recorded_commit: '823c8e1f'
+  recorded_commit: 'e02b22db'
 - id: N094
   slug: variance-of-the-total-number-of-nodal-components
   title: Variance of the total number of nodal components for tame ensembles on manifolds
@@ -3415,7 +3415,7 @@ problems:
   - modulus of continuity
   - counterexample
   recorded: '2026-12-22 02:49 PT'
-  recorded_commit: '07583bf0'
+  recorded_commit: 'e02b22db'
   paper: boundary-doubling-cones
 - id: N100
   slug: boundary-uniqueness-conjecture-lin-for-harmonic

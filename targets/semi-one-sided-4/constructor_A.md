@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Constructor report A — N134: lacunary heads and lacunary spectral intervals without the logarithm (semi-one-sided-4)
 
-Tuesday 22 December 2026. Started 02:15 PT; this version 04:36 PT. "[SOS, …]" refers to the project paper
+Tuesday 22 December 2026. Started 02:15 PT; this version 04:38 PT. "[SOS, …]" refers to the project paper
 `paper/semi-one-sided/main.tex` (version 3), which contains the reduction and the earlier results; its numbering is used.
 
 **Status: PARTIAL (all claims below PROVED; not yet audited).** We prove the missing lemma (L*) of [SOS] for every lacunary head
