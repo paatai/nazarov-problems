@@ -775,7 +775,7 @@ problems:
   - tilings by cubes
   - Bennett-Sharpley problem
   recorded: '2026-12-09 13:51 PT'
-  recorded_commit: 'eab4d9c'
+  recorded_commit: 'aaeca029'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -1844,7 +1844,7 @@ problems:
   - Morse–Smale flows
   - embedded graphs
   recorded: '2026-12-07 11:07 PT'
-  recorded_commit: '731647a8'
+  recorded_commit: 'aaeca029'
 - id: N070
   slug: asymptotic-normality-of-n-r-h-for-every-h-c-1-0
   title: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
@@ -3002,7 +3002,7 @@ problems:
   - bodies of revolution
   - Petty projection inequality
   recorded: '2026-12-21 16:12 PT'
-  recorded_commit: '2c199678'
+  recorded_commit: 'aaeca029'
 - id: N109
   slug: bonnesen-klee-uniqueness-from-maximal-sections-a
   title: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions
@@ -3111,7 +3111,7 @@ problems:
   - zonoids
   - Santalo functional
   recorded: '2026-12-21 16:25 PT'
-  recorded_commit: 'e5b05560'
+  recorded_commit: 'aaeca029'
 - id: N113
   slug: the-eighth-busemann-petty-problem
   title: the eighth Busemann–Petty problem
@@ -3168,7 +3168,7 @@ problems:
   - local rigidity
   - bodies of revolution
   recorded: '2026-12-09 07:29 PT'
-  recorded_commit: '9266adf'
+  recorded_commit: 'aaeca029'
 - id: N115
   slug: gardner-s-problem-7-6-uniqueness
   title: Gardner's Problem 7.6 (uniqueness)
@@ -3198,7 +3198,7 @@ problems:
   - X-ray transform
   - geometric tomography
   recorded: '2026-12-09 07:29 PT'
-  recorded_commit: '9266adf'
+  recorded_commit: 'aaeca029'
 - id: N116
   slug: the-planar-barker-larman-problem
   title: the planar Barker–Larman problem
@@ -3235,7 +3235,7 @@ problems:
   - uniqueness
   - computer-assisted proof
   recorded: '2026-12-08 13:36 PT'
-  recorded_commit: '15ba3de'
+  recorded_commit: 'aaeca029'
 - id: N117
   slug: lutwak-s-question-ik-ck
   title: Lutwak's question IK = cK
@@ -3282,7 +3282,7 @@ problems:
   - star bodies
   - Hardy–Littlewood–Sobolev inequality
   recorded: '2026-12-21 14:40 PT'
-  recorded_commit: '5ee694c1'
+  recorded_commit: 'aaeca029'
 - id: N119
   slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
   title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions
@@ -3359,7 +3359,7 @@ problems:
   - sharp constants
   - wedges
   recorded: '2026-12-07 09:48 PT'
-  recorded_commit: '1151f2c'
+  recorded_commit: 'aaeca029'
 - id: N122
   slug: the-blaschke-lebesgue-problem-in-dimensions-n-3
   title: the Blaschke–Lebesgue problem in dimensions n ≥ 3
@@ -3477,7 +3477,7 @@ problems:
   - concentration of measure
   - HCIZ integral
   recorded: '2026-12-06 18:53 PT'
-  recorded_commit: 'c9eb1f8'
+  recorded_commit: 'aaeca029'
 - id: N126
   slug: level-sets-of-cauchy-integrals-of-measures-proje
   title: 'Level sets of Cauchy integrals of measures: projections and capacity'
@@ -3537,7 +3537,7 @@ problems:
   - Hilbert cubes
   - random sets
   recorded: '2026-12-21 17:59 PT'
-  recorded_commit: 'c182e80b'
+  recorded_commit: 'aaeca029'
 - id: N128
   slug: havin-s-question-log-integrability-for-zygmund-l
   title: 'Havin''s question: log-integrability for Zygmund-lacunary spectra'
@@ -3602,7 +3602,7 @@ problems:
   - extrapolation constants
   - uncertainty principle
   recorded: '2026-12-06 12:40 PT'
-  recorded_commit: 'da2ced9'
+  recorded_commit: 'aaeca029'
 - id: N130
   slug: one-sided-uncertainty-principle-for-decay-in-dis
   title: One-sided uncertainty principle for decay in distribution
@@ -3662,7 +3662,7 @@ problems:
   - sharp exponents
   - Remez inequality
   recorded: '2026-12-05 23:51 PT'
-  recorded_commit: 'fc14f00'
+  recorded_commit: 'aaeca029'
 - id: N132
   slug: quantitative-zygmund-theorem-for-a-union-of-two
   title: Quantitative Zygmund theorem for a union of two Zygmund spectra
@@ -3948,7 +3948,7 @@ problems:
   - finite-dimensional convex bodies
   - Banach spaces
   recorded: '2026-12-06 16:04 PT'
-  recorded_commit: '6c9a1f9'
+  recorded_commit: 'aaeca029'
 - id: N142
   slug: is-largeness-determined-by-finite-subsystems
   title: Is largeness determined by finite subsystems?
@@ -3978,7 +3978,7 @@ problems:
   - coordinate projections
   - Banach spaces
   recorded: '2026-12-06 16:04 PT'
-  recorded_commit: '6c9a1f9'
+  recorded_commit: 'aaeca029'
 - id: N143
   slug: bounding-the-bang-degree-by-the-degree-or-by-the
   title: Bounding the Bang degree by the degree or by the Bernstein degree
@@ -4042,7 +4042,7 @@ problems:
   - product rule
   - quasianalytic functions
   recorded: '2026-12-21 01:30 PT'
-  recorded_commit: '26e6b600'
+  recorded_commit: 'aaeca029'
 - id: N145
   slug: invariance-of-the-bang-degree-under-real-analyti
   title: Invariance of the Bang degree under real-analytic diffeomorphisms
@@ -4071,7 +4071,7 @@ problems:
   - composition
   - change of variables
   recorded: '2026-12-21 00:48 PT'
-  recorded_commit: 'b9032ddf'
+  recorded_commit: 'aaeca029'
 - id: N146
   slug: level-sets-of-logarithmic-potentials-and-the-ide
   title: Level sets of logarithmic potentials and the "ideal" bound |E|^c
@@ -4249,7 +4249,7 @@ problems:
   - Dirichlet energy
   - Paley-Wiener spaces
   recorded: '2026-12-08 15:54 PT'
-  recorded_commit: '996efcd'
+  recorded_commit: 'aaeca029'
 - id: N152
   slug: does-the-set-of-respectable-matrix-functions-hav
   title: Does the set of respectable matrix functions have nonempty interior in L^p?
@@ -4370,7 +4370,7 @@ problems:
   - asymptotic expansions
   - integral operators
   recorded: '2026-12-21 16:12 PT'
-  recorded_commit: '2c199678'
+  recorded_commit: 'aaeca029'
 - id: N157
   slug: radial-l-p-multiplier-characterization-for-all-d
   title: Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1)
@@ -4497,7 +4497,7 @@ problems:
   - indicator functions
   - zero divisors
   recorded: '2026-12-07 22:57 PT'
-  recorded_commit: '7d713ed'
+  recorded_commit: 'aaeca029'
 - id: N162
   slug: lebesgue-constants-of-leja-points-in-the-complex
   title: Lebesgue constants of Leja points in the complex plane
@@ -6213,7 +6213,7 @@ problems:
   - McGehee–Pigno–Smith inequality
   - non-convex domains
   recorded: '2026-12-07 06:52 PT'
-  recorded_commit: 'b363a01'
+  recorded_commit: 'aaeca029'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)
@@ -6405,7 +6405,7 @@ problems:
   - heptiamond
   - computer-assisted proof
   recorded: '2026-12-10 04:30 PT'
-  recorded_commit: 'd22ded5'
+  recorded_commit: 'aaeca029'
 - id: N231
   slug: almost-periodicity-at-the-centre-from-almost-per
   title: Almost periodicity at the centre from almost periodicity on the circle
@@ -6483,7 +6483,7 @@ problems:
   - Λ(p) sets
   - random Fourier spectra
   recorded: '2026-12-06 23:07 PT'
-  recorded_commit: 'b05aa61'
+  recorded_commit: 'aaeca029'
 - id: N234
   slug: tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h
   title: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
@@ -6517,7 +6517,7 @@ problems:
   - sharp constants
   - Chebyshev polynomials
   recorded: '2026-12-06 18:34 PT'
-  recorded_commit: 'd719cc7'
+  recorded_commit: 'aaeca029'
 - id: N235
   slug: uniform-l-bound-for-the-forced-constant-coeffici
   title: Uniform L^∞ bound for the forced constant-coefficient dyadic chain

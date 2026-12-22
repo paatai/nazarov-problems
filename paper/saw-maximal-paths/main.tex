@@ -51,6 +51,7 @@
 
 \title[Maximal self-avoiding paths]{Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 
 \subjclass[2020]{Primary 60K35; Secondary 82B43, 60K37}
 \keywords{last-passage percolation, self-avoiding paths, maximal paths, site percolation, multi-valued map principle, van den Berg--Kesten inequality}
@@ -159,7 +160,7 @@ The three theorems fit together as follows. Theorem~\ref{thm:A} is deduced from 
 Section~\ref{sec:transfer} records the parts of \cite{DKNPS} that transfer to self-avoiding paths with routine changes: maximal paths have a positive density of turns (Propositions~\ref{prop:S1}--\ref{prop:S2}, Corollary~\ref{cor:S3}), bifurcations produce exponentially many maximal paths (Lemma~\ref{lem:S4}), the counting lemma for local maps (Lemma~\ref{lem:S7}), and the reduction of nearly saturated paths to saturated ones (Lemma~\ref{lem:raise}, Corollary~\ref{cor:S8}). Section~\ref{sec:surgery} studies the local surgery of \cite{DKNPS} at a free turn: an explicit configuration shows that it can make the original maximal path non-maximal (Example~\ref{ex:E1}); a modified surgery keeps the useful properties (Lemma~\ref{lem:S10}) but creates new maximal paths that are not switches of old ones (Example~\ref{ex:E2}), and its success depends on a global condition that local hypotheses do not guarantee (Example~\ref{ex:H1}). Section~\ref{sec:obstructions} contains two obstructions: self-avoiding paths all of whose turns are blocked are exponentially numerous (Lemma~\ref{lem:combs}), and on the non-backtracking tree the conclusion of \QQ{} fails whenever $(2d-1)q<1$ (Proposition~\ref{prop:tree}), so that any proof must use the unit squares of $\Z^d$. Section~\ref{sec:gap} reduces \Sat{} in dimension two, $q\ge0.99$, to a statement about open paths inside large finite regions (Proposition~\ref{prop:B8}) and reports small exact enumerations in which two or three closed sites force a unique longest open path.
 
 \subsection{Related work and novelty}\label{subsec:related}
-In first-passage percolation, a minimisation problem without a constraint on the number of steps, Nakajima \cite{Nak19} proved that the number of optimal paths grows exponentially when the weight distribution is useful and has an atom, using the configuration-flipping argument of van den Berg and Kesten \cite{vdBK93}; Zhang \cite{Zha19} studies the number of optimal paths between two distant points on the square lattice and shows a phase transition between the subcritical and the critical case. For Bernoulli weights, the number $Z_N$ of self-avoiding paths of $N$ steps from the origin on the infinite cluster of supercritical percolation was studied by Lacoin \cite{Lac14a,Lac14b}: the quenched connective constant $\limsup_N Z_N^{1/N}$ is almost surely non-random, and it is strictly smaller than the annealed one, $\lim_N(\E Z_N)^{1/N}$, in the planar case \cite{Lac14a} and, in high dimensions, for parameters close to the critical point \cite{Lac14b}. For oriented percolation, Garet, Gou\'er\'e and Marchand \cite{GGM17} proved that the number of open paths of length $n$ satisfies $N_n^{1/n}\to\mu>0$ almost surely on the percolation event, and Fukushima and Junk \cite{FJ22} showed that the free energy of the directed polymer in a Bernoulli environment converges to this growth rate in the zero-temperature limit; their proof is based on rates of convergence that hold uniformly in the temperature. These works concern growth rates, or the first-passage problem; as far as we can tell, none gives a lower-tail bound for the number of open self-avoiding paths of the type of Theorem~\ref{thm:C} or \Sat{}, and none treats maximal self-avoiding paths for general weights. A companion paper \cite{Iva26} treats the other extension proposed in \cite{DKNPS}, to countable sets $\Theta$ and unbounded weights, for directed paths.
+In first-passage percolation, a minimisation problem without a constraint on the number of steps, Nakajima \cite{Nak19} proved that the number of optimal paths grows exponentially when the weight distribution is useful and has an atom, using the configuration-flipping argument of van den Berg and Kesten \cite{vdBK93}; Zhang \cite{Zha19} studies the number of optimal paths between two distant points on the square lattice and shows a phase transition between the subcritical and the critical case. Jacquet \cite[Theorem~1.4]{Jac23} has a stronger form of Nakajima's theorem, with the kind of probability bound that Question~\ref{q:Q1} asks for. Under mild conditions on the law and on a given local pattern there is $\alpha>0$ such that, outside an event whose probability is exponentially small in $\|x\|_1$, every optimal path from $0$ to $x$ crosses at least $\alpha\|x\|_1$ translates of the pattern; if the pattern is a unit square whose four edges have the same passage time, each crossing allows a switch. In \cite[Theorem~1.5]{Jac25} the moment condition on the passage times is removed, and infinite passage times are allowed. These theorems do not answer Question~\ref{q:Q1}: an optimal path of first-passage percolation has no prescribed number of steps and all its subpaths are optimal, whereas a maximal path in $\SAW_n$ has neither property. For Bernoulli weights, the number $Z_N$ of self-avoiding paths of $N$ steps from the origin on the infinite cluster of supercritical percolation was studied by Lacoin \cite{Lac14a,Lac14b}: the quenched connective constant $\limsup_N Z_N^{1/N}$ is almost surely non-random, and it is strictly smaller than the annealed one, $\lim_N(\E Z_N)^{1/N}$, in the planar case \cite{Lac14a} and, in high dimensions, for parameters close to the critical point \cite{Lac14b}. For oriented percolation, Garet, Gou\'er\'e and Marchand \cite{GGM17} proved that the number of open paths of length $n$ satisfies $N_n^{1/n}\to\mu>0$ almost surely on the percolation event, and Fukushima and Junk \cite{FJ22} showed that the free energy of the directed polymer in a Bernoulli environment converges to this growth rate in the zero-temperature limit; their proof is based on rates of convergence that hold uniformly in the temperature. These works concern growth rates, or the first-passage problem; as far as we can tell, none gives a lower-tail bound for the number of open self-avoiding paths of the type of Theorem~\ref{thm:C} or \Sat{}, and none treats maximal self-avoiding paths for general weights. A companion paper \cite{Iva26} treats the other extension proposed in \cite{DKNPS}, to countable sets $\Theta$ and unbounded weights, for directed paths.
 
 The results of Section~\ref{sec:transfer} are routine transfers of \cite{DKNPS}. Theorem~\ref{thm:B}(a) is proved with the van den Berg--Kesten inequality \cite{BK85} applied to disjoint closed cutsets, a standard device; its combination with the transfer of \cite[Lemma~10]{DKNPS} gives Theorem~\ref{thm:B}(b). Theorems~\ref{thm:A} and~\ref{thm:C}, the surgery lemmas and examples of Section~\ref{sec:surgery}, and the obstructions of Section~\ref{sec:obstructions} are new as far as we can tell, but each of them is modest.
 
@@ -857,7 +858,7 @@ Two or three holes can thus force a unique longest path. For the $5\times5$ box 
 \end{enumerate}
 
 \section*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{DKNPS}
 
@@ -920,6 +921,16 @@ J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
 Curated by Paata Ivanisvili,
 \emph{Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights},
 companion preprint, 2026.
+
+\bibitem[Jac23]{Jac23}
+A.~Jacquet,
+\emph{Geodesics in first-passage percolation cross any pattern},
+Electron. J. Probab. \textbf{28} (2023), 1--64; arXiv:2204.02021.
+
+\bibitem[Jac25]{Jac25}
+A.~Jacquet,
+\emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times},
+Stochastic Process. Appl. \textbf{179} (2025), 104496; arXiv:2310.04091.
 
 \bibitem[Lac14a]{Lac14a}
 H.~Lacoin,
