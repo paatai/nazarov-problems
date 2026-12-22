@@ -12,21 +12,7 @@ mp.mp.dps = 60
 random.seed(int(sys.argv[1])); CASES = int(sys.argv[2])
 
 
-def psi_coeffs(arcs, l, n):
-    # arcs: list of (a,b) in units of the circle; chi^(k) = sum (e^{-2 pi i k a}-e^{-2 pi i k b})/(2 pi i k)
-    c = [mp.mpc(0)]+[sum((mp.expjpi(-2*k*a)-mp.expjpi(-2*k*b)) for a, b in arcs)/(2j*mp.pi*k) for k in range(1, n+1)]
-    d = [mp.mpc(1)]
-    for k in range(1, n+1):
-        d.append(2*l*sum(j*c[j]*d[k-j] for j in range(1, k+1))/k)
-    return d
-
-
-def G(d, S):
-    return mp.matrix([[sum(mp.conj(d[s-m])*d[t-m] for m in range(min(s, t)+1)) for t in S] for s in S])
-
-
-def ld(d, S):
-    return mp.log(mp.re(mp.det(G(d, S)))) if S else mp.mpf(0)
+from check_psi_core import psi_coeffs, G, ld
 
 
 def eigs(A):
@@ -72,7 +58,7 @@ for case in range(CASES):
     Gr = G(d, [0]+A); e0 = mp.matrix(len(A)+1, 1); e0[0] = 1
     c = mp.lu_solve(Gr.T, e0); norm2 = mp.re(c[0])    # <v,v> = conj(c_0)<v,C_0>
     assert abs(mp.log(norm2)-lc(A)) < 1e-20
-    rec("(1.1)-type bound: log cost^2 >= 0", -lc(A))
+    rec("cost >= 1", -lc(A))
     npsi = 2*(1-nu)*l                                  # log of rho^{-2(1-nu)} >= log||psi||_2^2
     rec("||C_n||^2 <= rho^{-2(1-nu)}", mp.log(sum(abs(x)**2 for x in d))-npsi)
     if L:

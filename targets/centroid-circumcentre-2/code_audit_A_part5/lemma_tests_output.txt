@@ -1,0 +1,2 @@
+smallest differences (left side minus lower bound), must be >= 0 up to rounding errors:
+{'7': (-8.88e-16, 40000), '8i': (0.303, 8124), '8ii': (-2.47e-08, 36938), '9': (6.37e-07, 40000), '10': (6.35e-05, 40000), '10s': (0.00564, 569), 'thm': (0.0116, 19911)}

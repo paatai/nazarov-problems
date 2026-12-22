@@ -9,6 +9,8 @@ def rep(a, b):
 # m1: credit for pieces with five or more sides in a rectangle
 rep(r"Theorem~\ref{t:sides}(a) settles this for convex pieces of an equilateral triangle.",
     r"Theorem~\ref{t:sides}(a) settles this for convex pieces of an equilateral triangle. For rectangles in place of triangles, Rao, Ren and Wang \cite[Theorem~1.1]{RRW} proved that congruent convex $k$-gons with $k\ge6$ are impossible, and they announced the same for $k=5$, with the help of a computer.")
+# m2: where the companion paper can be found
+rep(r"certified impossibility for grid-aligned pieces}, preprint, 2026.", r"certified impossibility for grid-aligned pieces}, companion paper, 2026 (\path{paper/triangle-dissection/main.pdf} in the same repository).")
 open(W+'b/main.tex', 'w', encoding='utf8').write(t)
 d = subprocess.run(['diff', '-u', '--label', 'a/main.tex', '--label', 'b/main.tex', 'a/main.tex', 'b/main.tex'], cwd=W, capture_output=True, text=True).stdout; open(W+'fixes.diff', 'w', encoding='utf8').write(d)
 print(hashlib.md5(t.encode()).hexdigest(), hashlib.md5(d.encode()).hexdigest(), len(d))

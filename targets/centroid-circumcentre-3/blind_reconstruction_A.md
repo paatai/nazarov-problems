@@ -26,7 +26,7 @@ Both sides do not change under translations (s(K+z) = s(K)+z), so let x = 0 ∈ 
  (1) ⟨s(K),e⟩ = d∫h_K(u)⟨u,e⟩dσ(u) < (1/γ_d)∫h_Kdσ.
 With e in the direction of s(K) this is the claim.
 
-*Reduction.* Let k(θ), 0 ≤ θ ≤ π, be the mean of h_K over the unit vectors u with ⟨u,e⟩ = cos θ. It is the support function of the convex body K′ that is the mean of the images of K under the rotations that fix e. 0 ∈ K′, and K′ is invariant under these rotations. With W(θ) = (1 − dγ_dcos θ)(sin θ)^{d−2}, (1) is the same as ∫_0^πk(θ)W(θ)dθ > 0.
+*Reduction.* Let k(θ), 0 ≤ θ ≤ π, be the mean of h_K over the unit vectors u with ⟨u,e⟩ = cos θ. It is the support function of the convex body K′ that is the mean of the images of K under the orthogonal maps that fix e. 0 ∈ K′, and K′ is invariant under these maps. With W(θ) = (1 − dγ_dcos θ)(sin θ)^{d−2}, (1) is the same as ∫_0^πk(θ)W(θ)dθ > 0.
 
 *Monotonicity.* Let 0 ≤ θ < ψ < π/2, let ω ⊥ e be a unit vector, u = cos θ e + sin θ ω and v_± = cos ψ e ± sin ψ ω. Then u = α_+v_+ + α_−v_− with α_± = ½(cos θ/cos ψ ± sin θ/sin ψ) ≥ 0. As h_{K′} is sublinear and h_{K′}(v_+) = h_{K′}(v_−) = k(ψ), we get k(θ) ≤ (cos θ/cos ψ)k(ψ). So q(θ) = k(θ)/cos θ ≥ 0 is non-decreasing on [0,π/2).
 

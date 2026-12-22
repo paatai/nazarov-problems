@@ -12,3 +12,13 @@ Main problem: N112. The coordinator's candidates: S for all bodies; Problem 5 fo
    tangential scale 1. For O(k)×O(n−k)-symmetric limits this gives φ*(s) = σ²s²/2, that is Gaussian marginals. To be made quantitative.
 3. **Löwner position.** K ⊂ B with contact points x_i, Σc_i x_i⊗x_i = Id. For a solution A_K ≥ C on S with equality at the x_i. Use this extremality at all contact points at once.
 4. **B.3 by symmetrization**: |K| is fixed, |K°| grows; needed: max hA decreases enough.
+
+## Main line (found 11 PT): Problem 5 in every dimension n >= n_0
+Position (P): E[rho^{n-1} w⊗w] ∝ Id (kills the degree-2 part of r = rho^{n-1}/E rho^{n-1}); it is isotropic up to absolute constants. G = R r = A_K/mean.
+1. E|grad G|^2 = E_{w,w'} r r' K(<w,w'>), K(t) = c_n (1-t^2)^{-3/2}((n-3)t^2-1): all Taylor coefficients of order >= 1 are positive, so the part of degree >= k_0 is
+   <= C n E' t^{k_0}(1-t^2)^{-3/2} <= C n^{1-k_0/2} by log-concavity. Same for E|Delta G|^2.
+2. Degree 4: ||r_4||^2 <= C P^2 n, P = Poincare constant (<= C log n, Klartag); Stein kernel. So S := E|grad G|^2 <= C P^2/n^2 for EVERY K.
+3. For M with h_M = 1/G (a dilate of (IK)°), psi = log h, phi = log rho, d = psi-phi: pointwise 1-e^{-d} <= <grad psi, grad phi>. So E d <= C(S + E d Delta psi) and hence
+   E d <= C S + C (nS)^2 + tiny. Consequence for every K: D(IK) <= n E d <= C (log n)^4/n.
+4. Solution: K = const*M. Blaschke-Santalo: E|r-1| <= C (n E d)^{1/2} =: delta small. Reverse Hoelder for polynomials: ||r_k|| <= C delta^{1-1/q}; then delta <= C n^{-q}.
+5. A_K is then constant up to n^{-9} in the sup norm, K is n^{-9}-round, and the linear contraction (S <= C n^{-2} S) gives S = 0, K = ball.

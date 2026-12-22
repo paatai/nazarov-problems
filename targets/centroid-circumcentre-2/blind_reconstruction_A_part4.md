@@ -133,8 +133,8 @@ So π|s| ≤ 2 − J_K ≤ D/2, that is |s| ≤ D/(2π), and D ≤ 2R gives |s| 
 
 ## 8. Literature
 
-Searched after the proofs were on file, 11:07–11:10 PT: four web searches, eight queries to the arXiv interface. No result came from a copy of this repository. The search was short.
-- *Centroid and circumcentre.* H. G. Eggleston, Compositio Math. 21 (1969), 125–136: in the plane max |g−o| ≈ 0.214·diam K. P. R. Scott, Quart. J. Math. Oxford (2) 40 (1989), 111–117: the bound relative to R (0.4279…, quoted from OEIS A379565; the paper was not opened). I found no result for d ≥ 3 and no bound by the width in the direction of g−o.
+Searched after the proofs were on file, 11:07–11:09 PT: four web searches, eight queries to the arXiv interface. No result came from a copy of this repository. The search was short.
+- *Centroid and circumcentre.* H. G. Eggleston, Compositio Math. 21 (1969), 125–136: in the plane max |g−o| ≈ 0.214·diam K. P. R. Scott, Quart. J. Math. Oxford (2) 40 (1989), 111–117: the bound relative to R (0.42787…, quoted from OEIS A379565; the paper was not opened). I found no result for d ≥ 3 and no bound by the width in the direction of g−o.
 - *Boundary centroid.* F. Nazarov, D. Ryabogin, V. Yaskin (arXiv:2305.15646) and S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin (arXiv:2611.11635) compare c(∂K) with g, not with o.
 - *Steiner point, incentre.* I found no inequality for |s(K)−o| or |i−o|. One search summary attributed the bound R/π to arXiv:2010.06315; this is wrong, the Steiner point does not occur in that paper.
 - *Tools.* Lemma 1 is a variant of the usual computation with the contact points in John's theorem (weights λ_j(1+⟨u_j,x⟩)); I did not find it for the smallest enclosing ball in this form. The rest is standard.

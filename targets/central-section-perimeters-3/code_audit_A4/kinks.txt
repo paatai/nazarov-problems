@@ -1,0 +1,6 @@
+(a) first or last edge touches P: excess of the value inside a cell over the larger corner value (convention of lower_cells.c)
+   rho0: largest excess 0 (none found: the functional increases with rho0, derivative ln(2 rho0/z_1)+1+lam*sin m_1)
+   rho_e: largest excess 0.01359, cell [0.6683, 0.7183] (width .05), kink at 0.6945, V = (0.071, 1.147), P = (0.634, 0.111), |P| = 0.644, lambda = 1.54
+   It is absorbed if |P| is lowered by at least the change of the radius of the last edge over the cell in rho_e, in addition to the node distance.
+(b) one vertex at the corner of dR, nodes every 1 degree; loss when the vertex is moved to the better neighbouring node on dR
+   largest loss found 0.00934 (rho0 1.038, rho_e 0.673, R 1.158, slope 1.292, lambda 2.30, corner (0.090, 1.155)); slack SL of lower_cells.c for all errors: 0.002 for the sum of both halves

@@ -19,3 +19,9 @@ l1=1 l2=3: direct 6.95540, formula (3.4) 6.95577
 l1=2 l2=3: direct 6.95515, formula (3.4) 6.95577
 l1=1 l2=-1: direct 7.17766, formula (3.4) 7.17805
 x0(1,1)=6.35596 x0(2,2)=6.27884 x0(1,2)=6.76701, x0(1,1)x0(2,2)-x0(1,2)^2 = -5.88430
+== check_reduction.py ==
+(1) largest difference of the two sums over the base points: 1.8e-16
+(2) G_0>0: True; local exponents of phi: [-1.362 -1.41  -1.571 -1.801 -1.917 -1.944] (Lemma 3.1: -1.35 at 0, -1.95 at infinity)
+(3) a=1.0 b=2.5: Monte Carlo 0.219 +- 0.020, formula 0.232
+(3) a=1.0 b=-1.5: Monte Carlo 0.265 +- 0.016, formula 0.232
+(3) a=0.7 b=1.2: Monte Carlo 1.665 +- 0.045, formula 1.658

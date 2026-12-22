@@ -4067,7 +4067,7 @@ problems:
   year: 2021
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: in every dimension n ≥ 3 every origin-symmetric convex body of revolution that solves the problem is an ellipsoid, and so is every solution that is invariant under O(p) × O(q), p + q = n; no smoothness is assumed. Every face of a solution is a point or a strictly convex facet (polytopes, double cones and cylinders were already excluded in the literature). Latest addition (22 December 2026): an explicit polytope K in ℝ³ with 38 vertices satisfies h_K(u)·|K ∩ u^⊥| ≥ (2191455/2921182)·|K| > (3/4)·|K| for all unit vectors u, where h_K is the support function; for ellipsoids the product is exactly (3/4)·|K|. This answers, for dimension 3, a question of Mustafaev (2006), repeated by Martini and Mustafaev (2010) with the words “Our guess is that such a body does not exist”; it contradicts Theorem 4 of a paper of 2011 by the same two authors, and it closes a natural way to settle the problem in ℝ³. There the problem is equivalent to C ≤ (3/4)·|K| for all solutions, where C is the constant value of the product; the opposite inequality follows from an inequality of Fei (2026, unrefereed), whose proof we checked and for which we have a second proof. Facts about all solutions: with the projection body ΠK, an integral identity for the second derivatives of h_{ΠK} − C‖·‖_K; a solution is an ellipsoid if the Hessian of ‖x‖_K²/2 lies between G/θ and θG for a fixed positive definite form G and θ² < n/(n − 1); every solution lies between an ellipsoid E and √6·E in every dimension (Hensley’s theorem of 1980), and between E and 1.3·E in ℝ³. New as far as we can tell, except for the facts credited to others. Open: solutions without the symmetries above; Mustafaev’s question in dimensions d ≥ 4'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: in every dimension n ≥ 3 every origin-symmetric convex body of revolution that solves the problem is an ellipsoid, and so is every solution that is invariant under O(p) × O(q), p + q = n; no smoothness is assumed. Every face of a solution is a point or a strictly convex facet (polytopes, double cones and cylinders were already excluded in the literature). Additions of 22 December 2026: an explicit polytope K in ℝ³ with 38 vertices satisfies h_K(u)·|K ∩ u^⊥| ≥ (2191455/2921182)·|K| > (3/4)·|K| for all unit vectors u, where h_K is the support function; for ellipsoids the product is exactly (3/4)·|K|. This answers, for dimension 3, a question of Mustafaev (2006), repeated by Martini and Mustafaev (2010) with the words “Our guess is that such a body does not exist”; it contradicts Theorem 4 of a paper of 2011 by the same two authors, and it closes a natural way to settle the problem in ℝ³. There the problem is equivalent to C ≤ (3/4)·|K| for all solutions, where C is the constant value of the product; the opposite inequality follows from an inequality of Fei (2026, unrefereed), whose proof we checked and for which we have a second proof. In all dimensions n ≥ 3 the inequality |IK| |(IK)°| ≥ |K| |K°| for the intersection body IK and polar bodies, with equality only for ellipsoids, would settle the problem if it held for all K; it is now proved for all origin-symmetric convex bodies near an ellipsoid, without smoothness, in a stronger form: 𝒟(IK) ≤ c·𝒟(K) with 𝒟(K) = log(κ_n²/(|K| |K°|)), κ_n the volume of the unit ball, for every c > (3/(n+1))² and for no smaller c. This gives the known local theorem of Alfonseca, Nazarov, Ryabogin and Yaskin with a stability estimate. Facts about all solutions: with the projection body ΠK, an integral identity for the second derivatives of h_{ΠK} − C‖·‖_K; a solution is an ellipsoid if the Hessian of ‖x‖_K²/2 lies between G/θ and θG for a fixed positive definite form G and θ² < n/(n − 1); every solution lies between an ellipsoid E and √6·E in every dimension (Hensley’s theorem of 1980), and between E and 1.3·E in ℝ³. New as far as we can tell, except for the facts credited to others. Open: solutions without the symmetries above; the inequality for |IK| |(IK)°| for all bodies; Mustafaev’s question in dimensions d ≥ 4'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: H. Martini, Arch. Math. 52 (1989), 402–406 — for every origin-symmetric convex body IK ⊂ ΠK, with equality only for ellipsoids (n ≥ 3); hence a solution of the fifth problem is an ellipsoid if and only if ΠK = C·K°
@@ -4085,6 +4085,12 @@ problems:
   - label: H. Martini, Z. Mustafaev, J. Inequal. Appl. 2010, Art. ID 697954 — the same question, with the guess that no such body exists
     url: https://doi.org/10.1155/2010/697954
     locator: Problem 5
+  - label: A. Fish, F. Nazarov, D. Ryabogin, A. Zvavitch, Adv. Math. 226 (2011), 2629–2642 — the iterates of the intersection body operator converge to the ball near the ball; linearization with the factor 3/(n+1)
+    url: https://doi.org/10.1016/j.aim.2010.07.018
+    locator: Section 2
+  - label: 'Open math notes, public repository (16–18 December 2026, unrefereed; automated assistance disclosed by the author) — four partial results on solutions: regularity, ℓ_p-sums, section functions that are finite sums of spherical harmonics'
+    url: https://github.com/Destopirow/open-math-notes
+    locator: folders busemann-petty-fifth-* and bp5-complex-polarity-rigidity
   papers:
   - busemann-petty-5
   - busemann-petty-revolution
@@ -4102,6 +4108,7 @@ problems:
   - inscribed cones
   - isoperimetrix
   - zonoids
+  - volume product
   - Santalo functional
   - counterexample in dimension three
   recorded: '2026-12-22 00:54 PT'
@@ -4117,20 +4124,36 @@ problems:
   year: 2021
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: in every dimension n ≥ 3 an origin-symmetric convex body of revolution that solves the eighth Busemann–Petty problem is an ellipsoid, with no smoothness assumption and no closeness to the ball. More generally this holds for all bodies invariant under O(p) × O(q), p + q = n. The proof is elementary: the equation is invariant under diagonal maps, after a normalization the support function is monotone, so the sections are monotone, and a comparison with a ball finishes the argument. New as far as we can tell; in the plane the answer was announced by Petty (1955) and proved by Balestro, Martini and Shonoda (2019), and near the ball to Alfonseca, Nazarov, Ryabogin and Yaskin (2021). For every solution K, with no symmetry beyond K = −K, the intersection body satisfies |IK| |(IK)°| ≤ |K| |K°|, with equality only for ellipsoids (known in substance: Lutwak 1986, Ivaki 2020). Open: bodies without these symmetries'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the eighth Busemann–Petty problem has a positive answer in ℝ³. Every origin-symmetric convex body K ⊂ ℝ³ whose surface area measure has the density C·|K ∩ u^⊥|⁴, with a constant C, is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. This follows from a new inequality for all origin-symmetric convex bodies in isotropic position: S(K)³·(∫|K ∩ u^⊥|³du)⁴ ≥ 144π²·|K|²·(∫|K ∩ u^⊥|⁴du)³, with equality only for balls, where S(K) is the surface area; by the classical affine isoperimetric inequality a solution of the problem satisfies the opposite inequality in every position. The sheet contains a complete proof; it uses a spectral gap estimate on the sphere and ends with the positivity of one polynomial on an interval (a table with five rows). In every dimension n ≥ 3 every solution that is a body of revolution, or invariant under O(p) × O(q), p + q = n, is an ellipsoid. For every solution K the intersection body satisfies |IK| |(IK)°| ≤ |K| |K°|, with equality only for ellipsoids (known in substance: Lutwak 1986, Ivaki 2020); the opposite inequality for all convex bodies is a conjecture, which is proved near ellipsoids (problem N112). Known before: the plane (announced by Petty 1955; Balestro, Martini and Shonoda 2019) and bodies near the ball (Alfonseca, Nazarov, Ryabogin and Yaskin 2021). New as far as we can tell, except for the facts credited to others. Open: n ≥ 4, for bodies without these symmetries; there it is enough to prove the analogous inequality in isotropic position'
   openness_file: catalog/openness/D_convex.md
-  papers: [busemann-petty-revolution]
-  target: busemann-petty-8-revolution
+  status_refs:
+  - label: H. Busemann, C. M. Petty, Math. Scand. 4 (1956), 88–94 — the original ten problems; Problem 8 asks whether Gauss curvature proportional to |K ∩ u^⊥|^(−(n+1)) characterizes ellipsoids
+    url: https://doi.org/10.7146/math.scand.a-10457
+    locator: Problem 8, p. 92
+  - label: M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, Adv. Math. 390 (2021), 107920 — the answer is positive for bodies near the ball, n ≥ 3
+    url: https://doi.org/10.1016/j.aim.2021.107920
+    locator: Theorem in Section 1
+  - label: V. Balestro, H. Martini, E. Shonoda, Expo. Math. 37 (2019), 347–381 — the planar case
+    url: https://doi.org/10.1016/j.exmath.2018.04.002
+    locator: Thm 6.2
+  papers:
+  - busemann-petty-revolution
+  target: volume-product-intersection-body
   progress: partial
   result: partial
-  short_title: 'The eighth Busemann-Petty problem - bodies of revolution in every dimension n ≥ 3 are ellipsoids'
+  short_title: 'The eighth Busemann-Petty problem has a positive answer in ℝ³: only ellipsoids, no smoothness assumed; in higher dimensions solved for bodies of revolution'
   keywords:
   - Busemann-Petty problems
-  - bodies of revolution
   - curvature function
-  - intersection bodies
+  - surface area measure
+  - central sections
   - ellipsoids
-  - Petty projection inequality
+  - isotropic position
+  - affine isoperimetric inequality
+  - Blaschke-Santalo inequality
+  - intersection bodies
+  - spherical harmonics
+  - bodies of revolution
   recorded: '2026-12-21 16:12 PT'
   recorded_commit: '2c199678'
 - id: N114

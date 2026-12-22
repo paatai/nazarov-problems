@@ -9,3 +9,12 @@
  
  \emph{Five pieces.} For $n=5$ and convex pieces the question was asked in 2020 \cite{QA5}. The author of the question noted that the pieces are polygons, and proved in an answer that they are not pentagons. Z.~He \cite{He} (unrefereed preprint) excluded five congruent quadrilaterals by an enumeration.
  
+@@ -988,7 +988,7 @@
+ 
+ \bibitem{He} Z.~He, \emph{No equilateral triangle splits into five congruent convex pieces}, unrefereed preprint, version~1.0, 10~December 2026, DOI 10.5281/zenodo.25035492; now paper WRS-P006018 at \url{https://worldresearchstate.com/research/papers/WRS-P006018/v/1/}.
+ 
+-\bibitem{CPI} Curated by Paata Ivanisvili, \emph{Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces}, preprint, 2026.
++\bibitem{CPI} Curated by Paata Ivanisvili, \emph{Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces}, companion paper, 2026 (\path{paper/triangle-dissection/main.pdf} in the same repository).
+ 
+ \bibitem{Lac1} M.~Laczkovich, \emph{Tilings of triangles}, Discrete Math.\ \textbf{140} (1995), 79--94.
+ 

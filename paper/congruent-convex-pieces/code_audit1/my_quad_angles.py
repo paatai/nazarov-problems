@@ -1,7 +1,7 @@
 """Curated by Paata Ivanisvili
 Paper audit 1, check 3: Proposition 4.1 (angles of quadrilaterals) on grids of angles; evidence, the proof was read line by line.
 For all quadruples of multiples of a step (in degrees) with the sum 360 that allow a full vertex with exactly three corners and a corner of Delta: is there
-a vector w with sum w <= 0, w.m >= 0 for all half and full types and w.m > 0 for all corner types?  If not, the rule (2.7) is applied.  Linear program with cutting planes; the
+a vector w with sum w <= 0, w.m >= 0 for all half and full types and w.m > 0 for all corner types?  If not, the rule (2.5) is applied.  Linear program with cutting planes; the
 separation (the type with the smallest w.m) is an unbounded knapsack problem, solved by dynamic programming, so all types are covered."""
 import sys, time
 from fractions import Fraction as Fr
@@ -41,7 +41,7 @@ def balanced(al, u):
         if s <= 1e-9: return True
     return None
 def lowrule(al, u):
-    """(2.7): if every corner of Delta is filled by one piece, then two other corners of Q must be low"""
+    """(2.5): if every corner of Delta is filled by one piece, then two other corners of Q must be low"""
     if reach([a for a in al if a != u], u)[u] or u not in al: return True                 # another type of corner is possible
     low = lambda a: a <= 3 * u and reach(al, 3 * u - a)[3 * u - a]
     return any(sum(1 for i in range(len(al)) if i != j and low(al[i])) >= 2 for j in range(len(al)) if al[j] == u)
@@ -66,4 +66,4 @@ for step in [Fr(x) for x in (sys.argv[1:] or ["5", "3", "15/4", "20/7", "12/5", 
                 if (r is not False) and not allowed(deg): wrong.append(deg)
     sp = sorted({tuple(str(x) for x in f) for f in found if not (60 in f and 120 in f)})
     st = lambda L: [tuple(str(x) for x in f) for f in L]
-    print("step %s: %d angle sets tested; excluded only by (2.7): %s; possible: %d, of these without {60,120}: %s; NOT IN PROPOSITION 4.1: %s   (%.0f s)" % (step, n, st(byrule), len(found), sp, st(wrong), time.time() - t0), flush=True)
+    print("step %s: %d angle sets tested; excluded only by (2.5): %s; possible: %d, of these without {60,120}: %s; NOT IN PROPOSITION 4.1: %s   (%.0f s)" % (step, n, st(byrule), len(found), sp, st(wrong), time.time() - t0), flush=True)

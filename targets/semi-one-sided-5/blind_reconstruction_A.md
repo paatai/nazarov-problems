@@ -129,12 +129,19 @@ For k = 1 this is the classical sharp inequality |u'(0)| ≤ 2u(0)log(1/u(0)); f
 
 **(c)** *Maximizers have few atoms.* Let M > 0, K ≠ ∅, m = max K, and let μ be a maximizer of cost_μ(K) among the measures of mass M. *Then μ is a sum of at most m point masses.* By (1.3), t(ζ) = max|v|²−|v(ζ)|² is a nonnegative trigonometric polynomial of degree ≤ m, and supp μ ⊂ {t = 0} by (d). If t ≢ 0, it has at most 2m zeros on 𝕋 counted with multiplicity, and each of them has even multiplicity because t ≥ 0; so it has at most m zeros. If t ≡ 0, then the polynomial v has constant modulus on 𝕋, so v is a monomial, v = 1 (as v(0) = 1), and cost = 1 < (1+4M²)^{1/2}, a contradiction to 8.2(i). ∎ (For the linear functionals f ↦ f̂(m) on zero-free functions bounded by 1 the corresponding fact is known: the extremal functions are singular inner functions with at most m atoms, by the method of S. Ya. Khavinson, see [BK, Section 3].)
 
-### 8.4 One frequency: a sufficient condition
+### 8.4 One frequency: two sufficient conditions
 Comparing coefficients in zδ' = −zH_μ'δ, kδ̂(k) = −2Σ_{q=1}^kqμ̂(q)δ̂(k−q) = −2∫ζ̄^kΣ_{j<k}(k−j)δ̂(j)ζ^jdμ(ζ). With σ_k = Σ_{j<k}(1−j/k)δ̂(j)z^j = k^{−1}Σ_{i=1}^kδ_{<i} (a Fejér-type mean of the partial sums), δ̂(k) = −2M∫ζ̄^kσ_kdμ̄, so |δ̂(k)|² ≤ 4M²∫|σ_k|²dμ̄. Hence
 
 **(P')** ∫|σ_k|²dμ̄ ≤ Σ_{j<k}|δ̂(j)|²
 
-implies Conjecture X for K = {k} and this μ. (The same inequality with δ_{<k} instead of σ_k is false in general: for μ̄ = 0.55δ_1+0.45δ_{−1}, M = 75, k = 3 we have δ_{<3} = 1−15z−37.5z², ∫|δ_{<3}|²dμ̄ = 1666.75 > 1632.25 = ‖δ_{<3}‖².) No violation of (P') was found: `one_frequency.py` scans two-atom measures on a grid for 2 ≤ k ≤ 30, M ≤ 400 (maximal quotient 1, for two equal antipodal atoms and k = 2, where δ_{<2} = 1), and a random search with up to 4 atoms, k ≤ 14, gave quotients ≤ 1; the largest ones occurred at very small M, where both sides tend to 1, or at equality cases δ_{<k} = 1. We have no proof of (P').
+implies Conjecture X for K = {k} and this μ. (The same inequality with δ_{<k} instead of σ_k is false in general: for μ̄ = 0.55δ_1+0.45δ_{−1}, M = 75, k = 3 we have δ_{<3} = 1−15z−37.5z², ∫|δ_{<3}|²dμ̄ = 1666.75 > 1632.25 = ‖δ_{<3}‖².) No violation of (P') was found: `one_frequency.py` scans two-atom measures on a grid for 2 ≤ k ≤ 30, M ≤ 400 (maximal quotient 1, for two equal antipodal atoms and k = 2, where δ_{<2} = 1), and `pprime_random.py` (random search, up to 4 atoms, k ≤ 14) gave quotients ≤ 1; the largest ones occurred at very small M, where both sides tend to 1, or at equality cases δ_{<k} = 1.
+By convexity, |σ_k|² ≤ k^{−1}Σ_{i=1}^k|δ_{<i}|², so (P') follows from the stronger inequality
+
+**(P'')** Σ_{i=1}^k∫|δ_{<i}|²dμ̄ ≤ k Σ_{j<k}|δ̂(j)|².
+
+Differentiating δ_{Mμ̄} in M as in the proof of (c), d/dM‖δ_{<i}‖² = 2(‖δ_{<i}‖²−∫|δ_{<i}|²dμ̄), so (P'') is equivalent to
+ d/dM Σ_{i=1}^k‖δ_{<i}‖² ≥ −2J, J = Σ_{j<k}j|δ̂(j)|².
+In the search `convexity_condition.py` (up to 4 atoms, 3 ≤ k ≤ 10, M up to 1100) the left side was always ≥ −0.1J; so (P'') seems to hold with a large margin. This would prove Conjecture X for all K with |K| = 1. We have no proof of (P') or (P'').
 
 ### 8.5 Literature (searched after all proofs were written, 10:32–10:40 PT)
 * The coefficient problem for bounded functions without zeros and the Krzyż problem are surveyed in [BK] and [MSUV]; for |u'(0)| ≤ 2u(0)log(1/u(0)) (by subordination) see [KS, Section 1]. We did not find (8.1) for k ≥ 2, Conjecture X, or an equivalent statement. (One search summary attributes (8.1) to [MSUV]; a text search of that paper does not confirm it.)
@@ -146,5 +153,5 @@ implies Conjecture X for K = {k} and this μ. (The same inequality with δ_{<k} 
 [MSUV] M. J. Martín, E. T. Sawyer, I. Uriarte-Tuero, D. Vukotić, The Krzyż conjecture revisited, Adv. Math. 273 (2015), 716–745, DOI 10.1016/j.aim.2014.12.031, arXiv:1311.7668.
 
 ### 8.6 Disclosure
-Opened in the target folder: only `blind_statements_A.md` (09:35 PT). Opened after the proofs of Sections 2–6 were written (09:37 PT): the N134 sheet (09:38 and 10:11 PT) and parts of `paper/semi-one-sided/main.tex` (10:11 PT), both allowed. The level 2 hints were not needed and not opened. The web searches (10:32–10:40 PT) returned no copy of this repository. The counterexample of Section 7 was reported to the coordinator at 09:45 PT.
+Opened in the target folder: only `blind_statements_A.md` (09:35 PT). Opened after the proofs of Sections 2–6 were written (09:37 PT): the N134 sheet (09:38 and 10:11 PT) and parts of `paper/semi-one-sided/main.tex` (10:11 PT), both allowed. The level 2 hints were not needed and not opened. The web searches (10:32–10:40 PT) returned no copy of this repository. The counterexample of Section 7 was reported to the coordinator at 09:45 PT. At 11:11 PT, when the text was finished, the names of the files in the target folder were listed by mistake (with the md5 command); no other file of the folder was opened, and nothing was changed after that except this sentence.
 

@@ -1,0 +1,10 @@
+ok    corner types ['aa']  half types ['bb', 'aac', 'aaab', 'aaaaaa']
+ok    full types with d or e: ['bdd', 'aee', 'aade', 'aaadd']
+ok    abdec : |ca| > |ce| and |ab| > |ce|
+ok    abedc : |ca| > |cd| and |ab| > |cd|
+ok    abecd : |da| > |ec|, |ab| > |ec|, |ab| > |cd|
+ok    abdce : |ab| > |dc|, so the side of X' along cd is not ab
+ok    abdce : if |ea| = |dc|, then |ab| > |ea|
+ok    abcde : if |ea| = |de|, then |ab| > |de|
+ok    abced : |ab| > |ed|
+ALL OK

@@ -64,3 +64,34 @@ if __name__ == '__main__':
     rng = np.random.default_rng(1); M = float(sys.argv[1])
     for a in sys.argv[2:]:
         K = [int(x) for x in a.split(',')]; b, vals = maximize(K, M, rng); report(K, M, b, vals)
+
+# ---- better global search: periodic starts, perturbed starts, continuation in the mass ----
+def local(t, m, K, M):
+    """refinement with insertion of new atoms at the maximum of |v|"""
+    t, m = refine(np.asarray(t, float), np.asarray(m, float), K, M); N = max(K); g = np.arange(64 * N) / (64 * N)
+    for _ in range(4):
+        v = solve(t, m, K); a = np.abs(val(v, g)); i = a.argmax()
+        if a[i] ** 2 < (np.abs(val(v, t)) ** 2).max() * (1 + 1e-7): break
+        t = np.append(t, g[i]); m = np.append(m * .95, .05 * M); t, m = refine(t, m, K, M); t, m = merge(t, m, 1e-3 / N); k = m > 1e-8 * M; t, m = refine(t[k], m[k] * M / m[k].sum(), K, M)
+    return cost2(solve(t, m, K)), t, m
+def search(K, M, rng, prev=(), nrand=6):
+    N = max(K); cands = []
+    ps = sorted(set(list(range(1, min(N, 12) + 1)) + [k for k in K] + [d for k in K for d in range(1, k + 1) if k % d == 0]))
+    for p in ps:
+        t = (np.arange(p) / p + rng.random()) % 1; cands.append((t, np.full(p, M / p)))
+        if p > 1: cands.append((t + rng.normal(0, .02 / p, p), rng.dirichlet(np.full(p, 2.)) * M))
+    for (t, m) in prev: cands.append((t, m * M / m.sum()))
+    for _ in range(nrand):
+        J = rng.integers(1, min(N, 8) + 1); cands.append((rng.random(J), rng.dirichlet(np.ones(J)) * M))
+    best = None; vals = []
+    # cheap screening: cost of the starts, refine only the best third
+    sc = sorted(((cost2(solve(t % 1, m, K)), i) for i, (t, m) in enumerate(cands)), reverse=True)
+    for s, i in sc[:max(4, len(sc) // 3)]:
+        try: c, t, m = local(cands[i][0] % 1, cands[i][1], K, M)
+        except np.linalg.LinAlgError: continue
+        vals.append(c)
+        if best is None or c > best[0]: best = (c, t, m, solve(t, m, K))
+    return best, sorted(vals)[::-1]
+def stats(K, M, b):
+    c, t, m, v = b; q = np.arange(len(v)); freq = float((q * abs(v) ** 2).sum() / c); g = np.arange(512 * max(K)) / (512 * max(K)); a = abs(val(v, g)) ** 2; V2 = a.max()
+    W = float((a > V2 / 2).mean()); return V2 / c, freq, W
