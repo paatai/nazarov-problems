@@ -41,6 +41,9 @@ large $R$ (before: $R^\eta$ with a small unquantified $\eta>0$, and $R^{7/2}$), 
 \emph{(B) Every field whose spectral measure has an absolutely continuous part} (stationary Gaussian on $\R^d$, $d\ge2$, with $C^3$ paths): at every level the variance of both
 counts in a cube or ball of size $R$ is at least $c\,R^d$. So for integrable covariances the limiting variance of Beliaev, McAuley and Muirhead is always positive; this
 answers their Question~1 in \cite{BMM25}.
+\emph{(C) Fields with a bounded spectral density} $\rho$ (precisely: $\sum_{z\in\Z^d}\sup_{z+[0,1]^d}\rho<\infty$; the covariance need not be integrable): at every level the variance of both
+counts in a cube or ball of size $R$ has exactly the order $R^d$, and the counts are asymptotically normal. For the nodal set, and at every level if $\rho$ is continuous at $0$, the variance is
+$\sigma^2$ times the volume, up to $o(R^d)$, with $\sigma^2>0$. So for these fields Question~2 has the expected answer, and Question~1 of \cite{BMM25}, whether $\sigma^2>0$, is answered with yes.
 \emph{Further results:} for some non-isotropic plane waves the variance at the nodal level is at least $c\,R^3$, so the assumptions of Theorem~1 of \cite{Sod16} do not
 imply the volume order that Question~2 expects; for white-noise fields whose covariance is regularly varying with index $\alpha\in(0,d)$ the variance is at least
 $cR^{2d-\alpha}L(R)$, its exact order under mild extra conditions, at every sufficiently high level; for the number $N(R)$ of
@@ -164,7 +167,7 @@ every field in that theorem.
 \end{quote}
 
 \noindent\emph{What is settled and what is open.} For the fields in (b) the variance in cubes is of exact volume order at every level, including the
-nodal one, as expected in Question~2; for $d=2$ and squares this proves \cite[Conjecture~2.21]{BMM22} for all fields with integrable covariance. For balls, which \cite[Theorem~3]{BMM25} does not treat, we have the lower bound (a). If moreover $F$ has $C^4$ paths and
+nodal one, as expected in Question~2; for $d=2$ and squares this proves \cite[Conjecture~2.21]{BMM22} for all fields with integrable covariance. \cite[Theorem~3]{BMM25} does not treat balls; for them see (a) and Theorem~C. If moreover $F$ has $C^4$ paths and
 $\sup_{|y-x|\le1}|K(y)|$ is integrable in $x$, where $K$ is the covariance function, then the count in the cube satisfies a central limit theorem
 \cite[Theorem~2.3]{McA26}, and by (b) the limit law is non-degenerate at every level. If the covariance is not integrable, the variance can be larger
 than the volume, see (9) and (10). Some condition on the spectral measure is necessary: if $d=2$ and it is carried by four points $\pm\xi_1$, $\pm\xi_2$,
@@ -211,6 +214,61 @@ the level or, for the random plane wave, a change of the amplitude of the field.
 \item New as far as we can tell: (a) and (b) in this generality, the idea to resample only a piece of the field with a bounded spectral density, and the
 count with signs for a constant $\delta$. No values of the constants are given.
 \end{itemize}
+
+\begin{quote}
+\textbf{Theorem C (Q2, bounded spectral densities: asymptotic formula and central limit theorem at every level).} Let $d\ge2$, and let $F\not\equiv0$ be a
+stationary centred Gaussian field on $\R^d$ with $C^3$ paths whose spectral measure has a density $\rho$ with
+$\sum_{z\in\Z^d}\sup_{z+[0,1]^d}\rho<\infty$, for example a bounded density with compact support. (Instead of this one can assume that
+$\sup_{|y-x|\le1}|K(y)|$ is integrable in $x$, where $K$ is the covariance.) Let $D_R$ be the open cube of side $R$ or the open ball of radius $R$. For $\ell\in\R$ let $N_{\mathrm{LS}}(R)$ and
+$N_{\mathrm{ES}}(R)$ be the numbers of components of $\{F=\ell\}$ and of $\{F\ge\ell\}$ that are contained in $D_R$, and let $\nu_\star(\ell)$ be their mean number per unit volume.
+\begin{itemize}
+\item[(a)] There are $c=c_\star(\ell)\in\R$ and $\sigma_o^2=\sigma_{o,\star}^2(\ell)\ge0$, the same for cubes and balls, such that, as $R\to\infty$,
+\[
+\operatorname{Var}N_\star(R)=c^2\operatorname{Var}\int_{D_R}F\,dx+\sigma_o^2\,|D_R|+o(R^d),
+\]
+and there are positive constants $c_1,c_2,R_0$ with $c_1R^d\le\operatorname{Var}N_\star(R)\le c_2R^d$ for $R\ge R_0$.
+\item[(b)] $(N_\star(R)-\E N_\star(R))/(\operatorname{Var}N_\star(R))^{1/2}$ converges in law to $\mathcal N(0,1)$.
+\item[(c)] $c_{\mathrm{LS}}(0)=0$. If $c=0$, in particular for the nodal set, or if $\rho$ is continuous at $0$, then
+$\operatorname{Var}N_\star(R)/|D_R|$ converges to $\sigma^2=\sigma_o^2+(2\pi)^d\rho(0)c^2$ (without the last term if $c=0$), and $0<\sigma^2<\infty$. So Question~1 of \cite{BMM25}, which Theorem~B(b) answers for integrable covariances, has the
+answer yes for these fields too.
+\item[(d)] $c_\star(\ell)=-\nu_\star'(\ell)$ for almost every $\ell$. If $\rho$ is bounded below by a positive constant on some open set, then $\nu_\star\in C^1(\R)$, and this holds for every $\ell$.
+\end{itemize}
+\end{quote}
+
+\noindent\emph{What this says about Question~2.} In the setting of the question (nodal set, balls) $\operatorname{Var}N(R;F)\sim\sigma^2\operatorname{vol}B(R)$ with $\sigma^2>0$, and $N(R;F)$ is asymptotically normal, for all these fields. The covariance need
+not be integrable: for $\rho=\mathbf 1_{\{\alpha\le|\xi|\le1\}}$, $0\le\alpha<1$, it is of the order $|x|^{-(d+1)/2}$. For unbounded densities and for singular spectral measures
+the variance can be larger than the volume, see (9), (10), (13) and Theorem~A; so a condition of this kind is necessary for the volume order that the question expects.
+
+\smallskip\noindent\emph{Main steps of the proof} (for cubes and balls at the same time). Let $\mathcal H$ be the Cameron--Martin space of $F$, $F'$ an independent copy of $F$, $F^t=tF+\sqrt{1-t^2}\,F'$, and $v$ the Lebesgue measure on $D_R$ plus the surface
+measure on $\partial D_R$ (for the cube also plus the Lebesgue measures on the faces of the dimensions $1,\dots,d-2$). At a point $x$ of the sphere or of a face $\nabla_x$ and $\nabla_x^2$ are the gradient and the Hessian along it. $N$ is one of the two counts in $D_R$.
+\begin{itemize}
+\item \emph{Smoothing.} For $0<s<1$ let $N_s=\E[N(F^s)\,|\,F]$. Along a segment $F+uh$, $h\in\mathcal H$, the count changes only when a critical point of the field in $D_R$, or of its
+restriction to $\partial D_R$ or to a face, passes the level, each time by $-1$, $0$ or $1$. The Kac--Rice formula with these changes as marks gives the derivative of $N_s$ with values in $\mathcal H$:
+$\mathcal DN_s=s\int\theta_s(x)K(x-\cdot)\,dv(x)$. Here $\theta_s(x)$ is the conditional density, given $F$, of the critical points of $F^s$ at the level, each counted with the change that it causes.
+\item \emph{Role of the bounded density.} By the hypothesis on $\rho$ we have $\sum_a\sup_{Q_a}|h|^2\le C\|h\|^2$ for $h\in\mathcal H$, where $(Q_a)$ is a partition of $\R^d$ into cubes of diameter $\frac12$. By duality
+$\bigl\|\int\varphi(x)K(x-\cdot)\,dv(x)\bigr\|^2\le C\sum_a\bigl(\int_{Q_a}|\varphi|\,dv\bigr)^2$ for all $\varphi$.
+\item \emph{Error of the smoothing.} $\Phi(t)=\E[N(F)N(F^t)]$ is the power series in $t$ whose coefficients are the second moments of the chaos components of $N$. So
+$\Phi'(t)=\E\bigl\|\int\theta_{\sqrt t}(x)K(x-\cdot)\,dv(x)\bigr\|^2\le C\sum_a\iint_{Q_a\times Q_a}I_t(x,y)\,dv(x)dv(y)$, where $I_t(x,y)$ is the density of the pairs of a critical point of $F$ at $x$ and one of $F^t$ at $y$, both at the level.
+For $0<|x-y|\le\frac12$
+\[
+I_t(x,y)\le C(1-t)^{-1/2}\bigl(1-t+|x-y|^2\bigr)^{-k/2},
+\]
+where $k$ is the smaller one of the dimensions of the two pieces ($D_R$, sphere, faces) that contain $x$ and $y$. Indeed, the determinant of the covariance matrix of $(F(x),\nabla_xF(x),F^t(y),\nabla_yF^t(y))$ is at least
+$c\prod_{i\le k+1}(1-t^2r_i^2)$ with the canonical correlations $r_1\ge r_2\ge\dots$ of the vectors $(F(x),\nabla_xF(x))$ and $(F(y),\nabla_yF(y))$, and $1-r_2^2\ge c|x-y|^2$, because the paths are $C^3$. The conditional moments of the Hessians are bounded by the argument of
+\cite[Lemmas~10 and~11]{BMM25}. Hence $\E|N-N_s|^2\le\Phi(1)-\Phi(s)\le\delta(s)R^d$ for all $R\ge1$, with $\delta(s)\to0$ as $s\to1$. (For cubes this follows also from \cite[Theorem~2, Propositions~2 and~3]{BMM25}.)
+\item \emph{Locality.} When a non-degenerate critical point passes the level, only the components that pass near it change. Only components contained in $D_R$ are counted, and an unbounded component is contained in no bounded domain. So the change of
+the count is the same for all domains that contain the bounded ones among these components (for boxes this is \cite[Lemma~3]{BMM25}). No information about the number of unbounded components is needed. Therefore $\theta_s$ can be replaced by a stationary functional $\Theta_s$ of $F$, with an
+error $o(R^{d/2})$ in the $L^2$ norm of $\mathcal DN_s$. The mean $c=\E\Theta_s(0)$ does not depend on $s$. For the nodal set it is $0$, because $\Theta_s$ is odd in $F$.
+\item \emph{Variance.} $\operatorname{Var}N_s=\int_0^1\E\langle\mathcal DN_s(F),\mathcal DN_s(F^r)\rangle\,dr$. The constant $c$ gives the first term in (a). The functional $\Theta_s-c$ is close in $L^2$ to a smooth function of finitely many values of $F$, whose correlations are bounded by
+those of $F$. The convolution with $K$ is bounded on $L^2(\R^d)$, and $K$ is square integrable. So the part of $K$ far from $0$ contributes little, and the part near $0$ gives a limit per unit volume. Then let $s\to1$.
+\item \emph{Central limit theorem.} By Stein's method on the Gaussian space it is enough that $\int_0^1\langle\mathcal DN_s,\E[\mathcal DN_s(F^r)|F]\rangle\,dr$ differs from its mean by $o(R^d)$ in $L^1$. This follows from the ergodic theorem for the part of $K$ near $0$ and
+from $K\in L^2$ for the rest. A second proof shows by means of contractions that every chaos component of $N_s$ is asymptotically normal.
+\item \emph{Positivity} is Theorem~B(a). For (d) move the level and use the Kac--Rice formula. The continuity of $c_\star$ in the second part of (d) uses that almost surely a saddle point at the level does not join two unbounded components.
+\end{itemize}
+
+\noindent\emph{Novelty and credit for Theorem~C.} New as far as we can tell. For integrable covariance the limit of the variance in cubes is \cite[Theorem~3]{BMM25}; if $\sup_{|y-x|\le1}|K(y)|$ is integrable and the paths are $C^4$, the central limit theorem in cubes is
+\cite[Theorem~2.3]{McA26}. There it is said that for slower decay of the covariance ``precise asymptotics have not been established''. The covariance formula behind the first three steps, the bounds for the critical points and the lemma on locality are those of
+\cite{BMM25}. For local functionals such as the nodal volume, square integrable covariances are treated in \cite{Gas25}.
 
 \begin{quote}
 \textbf{Partial result (Q2, random plane wave, nodal level): concentration.}
@@ -787,8 +845,8 @@ $C\exp(-c\,\varepsilon^pR)$ for all $R\ge1$ and $\varepsilon\in(0,1)$ gives $\op
 \item For the waves $F_a$ in (13), the order of the variance; it is at least $R^3$, and for squares at most $R^{7/2}$.
 \item For the random plane wave at the levels $\ell\ne0$, the upper tail of $N_\ell(R)$ at speed $R$; by the example after
 (7), the cell-by-cell bounds behind (1) cannot give it.
-\item For the fields in Theorem~B(b), the asymptotics of the variance in balls (the theorem of \cite{BMM25} is about boxes).
-\item For the fields of Theorem~B whose covariance is not integrable, the order of the variance; in general we only have the lower bound $cR^d$. For
+\item For fields with integrable covariance that Theorem~C does not cover, the asymptotics of the variance in balls (the theorem of \cite{BMM25} is about boxes).
+\item For the fields of Theorem~B that neither Theorem~C nor \cite[Theorem~3]{BMM25} covers, for example those with an unbounded spectral density, the order of the variance; in general we only have the lower bound $cR^d$. For
 white-noise fields whose covariance is regularly varying with index $\alpha<d$, (10) gives a lower bound of order $R^{2d-\alpha}L(R)$ for the level-set count at every level $|\ell|>\ell_*$ and for the excursion-set count at every level
 $\ell>\ell_*$; for $\alpha<2$, (9) gives it on sets of levels of positive measure in every half-line. Under the additional hypotheses of (9) this
 is the exact order. Open: the remaining levels, including the nodal level of the level-set count and the low levels of the excursion-set
@@ -804,7 +862,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \texttt{targets/whitenoise-variance-lower/AUDIT.md}; items (5)--(7): \texttt{targets/plane-wave-level/AUDIT.md}; item (8):
 \texttt{targets/whitenoise-longrange/AUDIT.md}; item (9): \texttt{targets/longrange-variance-order/AUDIT.md}; item (10):
 \texttt{targets/highlevel-variance-order/AUDIT.md}; items (11)--(15): \texttt{targets/nodal-variance-lower/AUDIT.md}; item (16):
-\texttt{targets/nodal-variance-cubic/AUDIT.md}; items (17)--(18): \texttt{targets/plane-wave-concentration-exponent/AUDIT.md} (hostile audits and blind reconstructions, December 2026).\\
+\texttt{targets/nodal-variance-cubic/AUDIT.md}; items (17)--(18): \texttt{targets/plane-wave-concentration-exponent/AUDIT.md}; Theorem~C: \texttt{targets/nodal-variance-general/AUDIT.md}, part N225 (hostile audits and blind reconstructions, December 2026; in Theorem~C the case of balls, and the case of a density without a lower bound on an open set, have complete proofs in the audit report \texttt{audit\_hostile\_A3.md}, Section~6, that were checked by one person only).\\
 Paper on Theorem~B and items (11), (13) and (14): Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number of nodal components of Gaussian fields} (\texttt{paper/nodal-count-variance-lower/main.pdf}, 21~pp.; paper final, passed two independent paper audits). It proves Theorem~B for fields with $C^2$ paths, and (11) also for squares. For $d=1$ it refers to a theorem of E.~V.~Slud (Ann.\ Probab.\ \textbf{22} (1994), 1355--1380, Theorem~3.1), which contains the positivity of $\sigma^2$.\\
 Paper on Theorem~A and item~(16): Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics} (\texttt{paper/nodal-count-variance-upper/main.pdf}, 20~pp.; paper final, passed two independent paper audits). It proves Theorem~A without percolation theory and with an error term: the variance is $\frac{\ell^2\nu'(\ell)^2}{2\pi}R^3\iint_{\Omega\times\Omega}\frac{dx\,dy}{|x-y|}+O(R^{5/2}(\log R)^2)$. It also names two preprints of June 2026 in which the same scaling limit is found for local functionals of the random plane wave at levels $\ell\ne0$: L.~Gass, G.~Peccati, M.~Stecconi, arXiv:2606.07842 (area, length, critical points), and D.~Beliaev, A.~Hegde, arXiv:2606.15630 (area).\par}
 

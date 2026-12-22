@@ -186,3 +186,17 @@ examples are $\rho=\mathbf 1_{\{\alpha\le|\xi|\le1\}}$, $0\le\alpha<1$.
 As in [I] and [II], and
 - [BMM20] D. Beliaev, M. McAuley, S. Muirhead, *Smoothness and monotonicity of the excursion set density of planar Gaussian fields*, Electron. J. Probab. 25 (2020), paper no. 93; arXiv:1905.09759.
 - [NL6] `targets/nodal-variance-lower/constructor_A6.md` (Theorem B of the sheet N225).
+
+## Errata after the audit (22 December 2026, 05:34 PT)
+
+The hostile audit and the blind reconstruction found no error in the proofs; nothing above was changed.
+
+- **F1** (Lemma 2(b)). Assume also that $A\ne\ell$ at the vertices of $\Lambda_R$; this holds almost surely.
+- **F2** (Sections 5 and 8). Question 2 is about balls. Theorem 13 is about cubes. For balls see E1.
+- **F3** (Section 6). "Theorem 2.3" of [McA26] is the number in version 2; there $C^4$ paths and the integrability of $\tilde K$ are assumed.
+- **S1** (audit, Section 6; reconstruction, Section 5.4). Proposition 3, and with it Theorem 3 of [I], is not needed for Theorem 13(a)–(c). Only components contained in $\Lambda_R$ are counted, and an unbounded component is contained in no bounded domain. So a non-degenerate critical point of a fixed function at the level $\ell$ changes the count by the same number in all sufficiently large domains ([BMM25, Lemma 3] for boxes). This gives $\mathsf j_\infty$ and Lemma 6 directly.
+- **S2** (audit, Section 6). With S1 the hypothesis (O) is not needed in (a)–(c): (B) gives a density $\rho\ne0$, and a non-zero exponential polynomial does not vanish on a set of positive measure.
+- **R1** (audit, Section 6; reconstruction, Section 7). $c_\star(\ell)=-\nu_\star'(\ell)$ for almost every $\ell$, where $\nu_\star(\ell)$ is the mean number of components per unit volume; under (O) for every $\ell$, and $\nu_\star\in C^1(\mathbb R)$. So the expectation after Theorem 13 is true.
+- **E1** (audit, Section 6). Theorem 13(a)–(c) holds in the same form for balls, with the same constants.
+
+S2 and E1 were read by the auditor only.

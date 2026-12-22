@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target boltzmann-shock-profiles (problem N183), third report: hard cut-off potentials and Maxwell molecules.
+MAIN CLAIM (Theorem 7). For all kernels |v-v_*|^gamma b(cos theta) with 0 <= gamma <= 1 and b bounded, b >= 0, b not zero a.e., and for every pair of Maxwellians that satisfies the jump conditions with u_-^2 > (5/3) T_-, the Boltzmann equation has a mild solution f > 0 with constant fluxes, finite entropy production and f(x,.) -> M_-, M_+ (same sense as in Theorem 5). Moreover int |v|^2 f dv <= C_0(gamma,b) (P/j)^2 rho at every x, each dyadic shell of speeds carries at most C_0 P of energy, and all moments of order > 2 are bounded in x.
+Not claimed: gamma < 0, no cut-off, unbounded b, uniqueness, smoothness.
+Key new lemmas: 3.1 (b vanishing on large sets), 4.2 (energy shell by shell), 5.1 (fast shells are empty: windows of length |v|^{1-gamma}, summation over shells), 5.2 (uniform bounds), 6.0 (H-theorem when b has zeros).
+Uses constructor_A2.md (md5 c901abeb73a17991e7e731b71d69dcaa): Sections 6, 7, 8 with the listed changes.
+Needs hostile audit; suggested blind target: blind_statements_A3.md (Lemmas 4.2, 5.1, Proposition 5.2 as a separate target).
+Time: 05:33 PT, 22 December 2026
+md5 of constructor_A3.md: 7f5aa000f9332ac1f1e448bb27e1e33e

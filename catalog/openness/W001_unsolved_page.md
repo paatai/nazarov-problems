@@ -275,6 +275,7 @@
   - OpenAlex (u_{j-1}^2 OR "dyadic model" OR Obukhov) AND Nazarov → 188 (coordinator's log item 42; mostly dyadic harmonic analysis).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=bounding the overshoot of moving fronts uniformly in time, under arbitrary switching forcing and infinite-energy data;
   suggested angle=analyse the speed-2 travelling wave for $f\equiv1$, then look for an invariant region of the form $u_j\le\Phi(u_{j-1},u_{j+1})$, or a weighted local energy that moves with the front.
+- **Update 2026-12-22 (05:35 PT):** answered affirmatively by this project, with an absolute constant: $\sup_{j,t}u_j(t)\le C$ for every measurable $f$ with $0\le f\le1$ and all data in $[0,1]$ (two independent proofs; `targets/energy-chain-2/AUDIT.md`). The value 100 named by Nazarov is not proved; the constants of the proofs are astronomically large. No solution in the literature was found (searches of 22 December 2026: arXiv, DataCite with Zenodo, web). The method is a quantitative form of the theorem that one convex entropy suffices for a convex scalar conservation law (E. Yu. Panov, Math. Notes 55 (1994), 517–525; C. De Lellis, F. Otto, M. Westdickenberg, Quart. Appl. Math. 62 (2004), 687–700). Literature status unchanged: STILL OPEN.
 
 ### W001-Q8: Is every F_σδ subset of the circle a set of convergence of a power series?
 - Statement: Is every $F_{\sigma\delta}$ set $A\subset\mathbb T$ the set of convergence of some $\sum c_kz^k$ with $c_k\to0$?

@@ -32,16 +32,16 @@ I read every proof line by line and derived every estimate again.
 
 Points that I checked with special care:
 
-- *Lemma 3.1.* β exists because 2 is an interior point of [R,∞) (R < √2). β ≤ 1/(2−R) uses only v(R) ≥ 0. With t = nβ/4 the exponent is exactly −t(s−2)². 2(π/(2−√2))^{1/2} = 4.632 < 4.64, and 1 + 4.64√n ≤ 6√n for n ≥ 1.
-- *Lemma 4.1.* The coefficients in (4.5) are −16/5, 9/25, 76/15, −9/40. After multiplication by α the coefficient of s is exactly 0. In exact arithmetic the bound is 3.99532 for h = 0.99, and it decreases in h. (The true maximum for these α, β is 3.97827.)
+- *Lemma 3.1.* β exists because 2 is an interior point of [R,∞), as R < √2. β ≤ 1/(2−R) uses only v(R) ≥ 0. With t = nβ/4 the exponent is exactly −t(s−2)². 2(π/(2−√2))^{1/2} = 4.632 < 4.64, and 1 + 4.64√n ≤ 6√n for n ≥ 1.
+- *Lemma 4.1.* The coefficients in (4.4) are −16/5, 9/25, 76/15, −9/40. After multiplication by α the coefficient of s is exactly 0. In exact arithmetic the bound is 3.99532 for h = 0.99, and it decreases in h. (The true maximum for these α, β is 3.97827.)
 - *Proposition 4.3.* S is injective because the normal of L at S(u) is unique. The determinant of the differential is ⟨S(u),u⟩ times the determinant on u^⊥, because u^⊥ is mapped into u^⊥. E = −E is needed for the pairing of u and −u and holds.
 - *Lemma 5.1 (i).* The converse uses that K′ contains the arcs from x to a neighbourhood of o. This needs c ≥ 0, which holds, also for w = π/2.
-- *Lemma 5.2.* The right derivative t is a slope for s < 0 too. t + log(1/v) ≤ ℓ₀ gives both bounds in (5.4). In the range r > A the condition A ≥ 8t is all that is used. The sum of the three parts is at most 9(N+ℓ₀+1)²v.
-- *Proposition 6.2.* Step 2 does not need Q ∈ K or Q ∈ V, only the concavity of E on C ⊂ ℝⁿ. In Step 3 the Lipschitz function A is needed at the points α_j, which may lie outside the set {s_j}; the extension covers this. The estimate |s|² ≤ ½ comes from (6.4), because every pair is counted twice in |P − P̄|².
+- *Lemma 5.2.* The right derivative t is a slope for s < 0 too. t + log(1/v) ≤ ℓ₀ gives both bounds in (5.3). In the range r > A the condition A ≥ 8t is all that is used. The sum of the three parts is at most 9(N+ℓ₀+1)²v.
+- *Proposition 6.2.* Step 2 does not need Q ∈ K or Q ∈ V, only the concavity of E on C ⊂ ℝⁿ. In Step 3 the Lipschitz function A is needed at the points α_j, which may lie outside the set {s_j}; the extension covers this. The estimate |s|² ≤ ½ comes from (6.3), because every pair is counted twice in |P − P̄|².
 - *Lemma 6.3.* λ₀ = λ_{n_b} = 0 and the monotonicity of Λ give the concavity of the reciprocal gaps, so the largest gap is the first or the last one, and g_i ≥ g/i. The numbers of the groups and of the single positions, the count n_b!/∏m! and the bound for δ are right. The order of the choices (m, then M, then n) is legitimate, because the bounds depend only on n, k_n, ϱ, R.
 - *Section 6.4 (c).* K′ = K + [−1,1]e has the same Φ as K, because all coordinates of e are equal, and (2−√2)B ⊂ K′ ⊂ √3B.
 
-**All other statements:** Lemmas 2.1, 2.2, Proposition 3.2, Lemma 3.3, Theorems 1.1, 1.3, Lemma 4.2, Theorem 1.2, (5.6), Lemma 5.3, Theorem 1.4, Lemmas 6.1, 6.4, Theorem 1.5: complete and correct (one clause is missing in Proposition 3.2: m4).
+**All other statements:** Lemmas 2.1, 2.2, Proposition 3.2, Lemma 3.3, Theorems 1.1, 1.3, Lemma 4.2, Theorem 1.2, (5.4), Lemma 5.3, Theorem 1.4, Lemmas 6.1, 6.4, Theorem 1.5: complete and correct (one clause is missing in Proposition 3.2: m4).
 
 ## 3. The special points
 
@@ -57,7 +57,7 @@ Points that I checked with special care:
 ### MAJOR
 
 **M1. The first question in Section 7, item (4), is not open.**
-Old text: "Has $M_n$ the smallest volume among the bodies of constant width $2$ in $\R^n$ that are invariant under all permutations of the coordinates?" The answer is no. For n = 2 this class contains the Reuleaux triangles with the axis x₁ = x₂, and M₂ is not a Reuleaux triangle (|M₂| = 2.9819, Reuleaux triangle 2.8191). The same happens for n = 3 (|M₃| = 3.6843; Meissner bodies 3.3589; both types have a threefold axis with three mirror planes) and for n = 4 (|M₄| = 3.9686; U₄: 3.5494). In fact M_n is not even a local minimizer for any n ≥ 2 (Section 5).
+Old text: "Has $M_n$ the smallest volume among the bodies of constant width $2$ in $\R^n$ that are invariant under all permutations of the coordinates?" The answer is no. For n = 2 this class contains the Reuleaux triangles with the axis x₁ = x₂, and M₂ is not a Reuleaux triangle (|M₂| = 2.9819, Reuleaux triangle 2.8191). The same happens for n = 3 (|M₃| = 3.6843; Meissner bodies 3.3589; both types have a threefold axis with three mirror planes) and for n = 4 (|M₄| = 3.9686; U₄: 3.549). In fact M_n is not even a local minimizer for any n ≥ 2 (Section 5).
 *Fix:* the item now asks for the minimizers in the two classes and says what is known about M_n and U_n.
 
 ### MINOR

@@ -12,7 +12,7 @@ Task: prove or refute each statement with an own proof, without reading any othe
 - Int(μ) = sup_I ‖μ(Q_I)‖/|I|.
 - μ̄(E) is the operator whose matrix in a fixed orthonormal basis is the complex conjugate of the matrix of μ(E); μ^∨(E) = μ({z : z̄ ∈ E}).
 - For d < ∞ let J_μ : H²(ℂ^d) → L²(μ) be the embedding and (J_μ^*g)(ζ) = ∫(1−z̄ζ)^{-1} dμ(z)g(z). A(μ) is the least constant A such that ‖J_μ^*(1_{Q_I}x)‖²_{H²(ℂ^d)} ≤ A·(μ(Q_I)x,x) for all arcs I and all x ∈ ℂ^d.
-- For a finite positive measure ν on 𝔻², C₂(ν) = sup {∫|f|²dν : f ∈ H²(𝔻²), ‖f‖ ≤ 1}. For an open set U ⊂ 𝕋², S(U) is the union of the sets Q_I×Q_J over all I×J ⊂ U.
+- For a finite positive measure ν on 𝔻², C₂(ν) = sup {∫|f|²dν : f ∈ H²(𝔻²), ‖f‖ ≤ 1}; J_ν : H²(𝔻²) → L²(ν) is the embedding and (J_ν^*g)(ζ,ω) = ∫(1−z̄ζ)^{-1}(1−w̄ω)^{-1}g(z,w)dν(z,w). For an open set U ⊂ 𝕋², S(U) is the union of the sets Q_I×Q_J over all I×J ⊂ U.
 
 A set T in a metric space is *covered by M balls of radius r* if it is contained in the union of M balls of radius r.
 
@@ -43,3 +43,5 @@ F over all analytic F : 𝔻 → H with ‖F(z)‖ ≤ 1 for all z. The same wit
 **S8.** For every ε ∈ (0,1) there is c_ε > 0, and for every d ≥ 2 a finite set Z = Z(d,ε) ⊂ {|z| ≤ 1−e^{−d}}, such that: let T be as in S2, and let 𝒢 be a set of functions g : Z → ℂ^d for which there are s ≤ exp(exp(d^{1−ε})) functions g_1,…,g_s such that for every g ∈ 𝒢 there are i and c ∈ ℂ with |g(z)−cg_i(z)| ≤ d^{−1}|cg_i(z)| on Z. Then there is an M_d-valued measure μ on Z with ∫(dμ f,f) ≤ 1 for all f ∈ T, ‖J_μ^*g‖² ≤ ∫(dμ g,g) for all g ∈ 𝒢, and C(μ) ≥ c_ε log d. In particular the factor log(d+1) in S7 is sharp.
 
 **S9.** For every ε ∈ (0,1) there is c_ε > 0 such that for every D ≥ 2: (a) let T be a subset of the unit ball of L²(𝕋²) that is covered by exp(exp(D^{1−ε})) balls of radius 1 in the metric sup{|f(z,w)−g(z,w)| : |z|,|w| ≤ 1−e^{−D}}. Then there is a finite positive measure ν on {|z|,|w| ≤ 1−e^{−D}} with ∫|f|²dν ≤ 1 for all f ∈ T and C₂(ν) ≥ c_ε log D. (b) For every family 𝒰 of at most exp(exp(D^{1−ε})) open subsets of 𝕋² there is such a ν with ν(S(U)) ≤ |U| for all U ∈ 𝒰 and C₂(ν) ≥ c_ε log D.
+
+**S10.** For every D ≥ 2 there is a finite positive measure ν on {|z|,|w| ≤ 1−e^{−D}} with ‖J_ν^*1_{Q_I×Q_J}‖²_{H²(𝔻²)} ≤ C·ν(Q_I×Q_J) for all arcs I, J, and C₂(ν) ≥ c(log D)^{1/2}.

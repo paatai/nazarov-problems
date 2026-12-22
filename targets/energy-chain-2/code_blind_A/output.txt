@@ -34,3 +34,36 @@ mode 3 seed 3 T 300 max 1.4018 at j=827 t=10.32
 mode 4 seed 1 T 300 max 1.3884 at j=14 t=8.76
 mode 4 seed 2 T 300 max 1.4006 at j=255 t=152.28
 mode 4 seed 3 T 300 max 1.4005 at j=46 t=24.98
+
+== lemma1_solution.py
+zero data, f=1: A=1.401 lambda=0.5 d=0: gap = 2.176   (check H_j-H_j+1 = u_j^2/2: 2.0e-09)
+zero data, f=1: A=1.401 lambda=0.5 d=5: gap = 2.551   (check H_j-H_j+1 = u_j^2/2: 2.0e-09)
+zero data, f=1: A=1.401 lambda=1.0 d=0: gap = 3.379   (check H_j-H_j+1 = u_j^2/2: 2.0e-09)
+zero data, f=1: A=1.401 lambda=1.0 d=5: gap = 6.002   (check H_j-H_j+1 = u_j^2/2: 2.0e-09)
+zero data, f=1: A=1.401 lambda=1.4 d=0: gap = 5.606   (check H_j-H_j+1 = u_j^2/2: 2.0e-09)
+zero data, f=1: A=1.401 lambda=1.4 d=5: gap = 9.176   (check H_j-H_j+1 = u_j^2/2: 2.0e-09)
+random 0/1 blocks: A=1.393 lambda=0.5 d=0: gap = 1.754   (check H_j-H_j+1 = u_j^2/2: 9.2e-09)
+random 0/1 blocks: A=1.393 lambda=0.5 d=5: gap = 2.536   (check H_j-H_j+1 = u_j^2/2: 9.2e-09)
+random 0/1 blocks: A=1.393 lambda=1.0 d=0: gap = 3.365   (check H_j-H_j+1 = u_j^2/2: 9.2e-09)
+random 0/1 blocks: A=1.393 lambda=1.0 d=5: gap = 5.966   (check H_j-H_j+1 = u_j^2/2: 9.2e-09)
+random 0/1 blocks: A=1.393 lambda=1.4 d=0: gap = 5.584   (check H_j-H_j+1 = u_j^2/2: 9.2e-09)
+random 0/1 blocks: A=1.393 lambda=1.4 d=5: gap = 9.142   (check H_j-H_j+1 = u_j^2/2: 9.2e-09)
+random: A=1.204 lambda=0.5 d=0: gap = 1.481   (check H_j-H_j+1 = u_j^2/2: 5.6e-10)
+random: A=1.204 lambda=0.5 d=5: gap = 2.255   (check H_j-H_j+1 = u_j^2/2: 5.6e-10)
+random: A=1.204 lambda=1.0 d=0: gap = 3.200   (check H_j-H_j+1 = u_j^2/2: 5.6e-10)
+random: A=1.204 lambda=1.0 d=5: gap = 5.408   (check H_j-H_j+1 = u_j^2/2: 5.6e-10)
+random: A=1.204 lambda=1.4 d=0: gap = 5.376   (check H_j-H_j+1 = u_j^2/2: 5.6e-10)
+random: A=1.204 lambda=1.4 d=5: gap = 8.351   (check H_j-H_j+1 = u_j^2/2: 5.6e-10)
+  large block, t=  0.0: X(1.5) =  135.000, max u = 3.000
+  large block, t=  5.0: X(1.5) =  119.410, max u = 3.562
+  large block, t= 10.0: X(1.5) =  105.363, max u = 3.603
+  large block, t= 15.0: X(1.5) =   92.378, max u = 3.300
+  large block, t= 20.0: X(1.5) =   80.970, max u = 3.183
+  large block, t= 25.0: X(1.5) =   71.238, max u = 2.941
+  large block, t= 30.0: X(1.5) =   62.996, max u = 2.736
+  large block, t= 35.0: X(1.5) =   55.251, max u = 2.595
+  large block, t= 40.0: X(1.5) =   48.922, max u = 2.529
+  large block, t= 45.0: X(1.5) =   43.259, max u = 2.429
+  large block, t= 50.0: X(1.5) =   38.259, max u = 2.333
+  large block, t= 55.0: X(1.5) =   33.902, max u = 2.281
+  large block, t= 60.0: X(1.5) =   29.804, max u = 2.256

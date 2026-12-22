@@ -73,10 +73,10 @@ verified (passed hostile audit and blind reconstruction) --- partial result.
 Let $s\in(1,d-1)$ be not an integer, let $k=\lceil s\rceil$, and suppose that $s\le3$, or $s\ge d-3$, or $d\le11$. Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
 \begin{itemize}
 \item[\textup{(a)}] $\displaystyle\lim_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<\dfrac{2k}{3s+3-2k}$;
-\item[\textup{(b)}] $\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<\dfrac{2k}3$.
+\item[\textup{(b)}] $\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g\le\dfrac{2k}3$.
 \end{itemize}
 \end{theorem*}
-\noindent For $1<s<\frac43+\eta_d$ the theorem is empty: by Theorem~I on the sheet of problem N052 there is no such $\mu$. (Here $\eta_d>0$ is not explicit.) For $\frac43<s<2$ the exponents are $\frac4{3s-1}$ in (a) and $\frac43$ in (b). At small scales $\mu(B(x,r))=o(r^t)$ as $r\to0$ for $\mu$-almost every $x$ and every $t<k$ (Theorem~II on the sheet of problem N052).
+\noindent For $1<s<\frac43+\eta_d$ the theorem is empty: by Theorem~I on the sheet of problem N052 there is no such $\mu$. (Here $\eta_d>0$ is not explicit.) For $\frac43<s<2$ the exponents are $\frac4{3s-1}$ in (a) and $\frac43$ in (b). Theorems~II and~III on the sheet of problem N052 describe $\mu$ at small scales: for $\mu$-almost every $x$ we have $\mu(B(x,r))=o(r^t)$ as $r\to0$ for every $t<k$, and in the normalization $r^{-k}$ the measure approaches multiples of $\mathcal H^k$ on $k$-planes.
 
 \begin{corollary*}
 Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$, $d\ge3$.
@@ -87,7 +87,7 @@ Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz trans
 \end{corollary*}
 \noindent Indeed $\frac{2k}{3s+3-2k}>\frac s2$ if and only if $3s^2+(3-2k)s-4k<0$. For $k=2,3,4$ this gives the three intervals, and for $k\ge5$ no $s\in(k-1,k)$ satisfies it. Moreover $\frac{2k}3>\frac s2$ for all $s$, since $k>s$.
 
-\medskip\noindent\emph{Main ideas of the proof.} The method is explained in steps (i)--(v) on the sheet of problem N052. It uses an identity for $\int(K*\rho)\cdot(K'*\rho)\,\rho\,dx$, where $K(x)=x|x|^{-s-1}$, $K'(x)=x|x|^{-s-\kappa-1}$ and $0<\kappa<2(k-s)$: this integral is an average of non-negative quadratic forms. Let $M(R)=\mu(B(0,R))$, let $\nu=\chi_R\mu$ with a smooth cut-off $\chi_R$ ($\chi_R=1$ on $B(0,R)$, $\chi_R=0$ off $B(0,2R)$), and let
+\medskip\noindent\emph{Main ideas of the proof.} The method is explained in steps (i)--(vi) on the sheet of problem N052. It uses an identity for $\int(K*\rho)\cdot(K'*\rho)\,\rho\,dx$, where $K(x)=x|x|^{-s-1}$, $K'(x)=x|x|^{-s-\kappa-1}$ and $0<\kappa<2(k-s)$: this integral is an average of non-negative quadratic forms. Let $M(R)=\mu(B(0,R))$, let $\nu=\chi_R\mu$ with a smooth cut-off $\chi_R$ ($\chi_R=1$ on $B(0,R)$, $\chi_R=0$ off $B(0,2R)$), and let
 \[
 I(R)=\iint_0^\infty\Bigl(\frac{\nu(B(x,r))}{r^s}\Bigr)^2\frac{dr}{r^{1+\kappa}}\,d\nu(x) .
 \]
@@ -98,11 +98,16 @@ I(R)=\iint_0^\infty\Bigl(\frac{\nu(B(x,r))}{r^s}\Bigr)^2\frac{dr}{r^{1+\kappa}}\
 0<c\le I(R)\le C\,M(2R)\,R^{-\kappa}a^{\frac{2-\kappa}{s+1}}\Bigl(1+\log\frac1a\Bigr)^2,\qquad a=\min\Bigl\{1,\frac{M(2R)}{R^s}\Bigr\} .
 \]
 If $M(2R_j)\le CR_j^g$ for some $R_j\to\infty$, this is impossible for $g<\frac{\kappa+2s}{s+3-\kappa}$. As $\kappa\to2(k-s)$ the last number tends to $\frac{2k}{3s+3-2k}$.
-\item \emph{Part (b).} Suppose that $M(R)\le C_1R^g$ for all $R\ge1$, with $g<s$. Then $\int(1+|y|)^{-s}\,d\mu(y)<\infty$. So the Riesz transform of $\mu$ needs no renormalization at infinity, and it vanishes on $\mu$ in the weak sense. This improves the bound to
+\item \emph{Part (b), $g<\frac{2k}3$.} Suppose that $M(R)\le C_1R^g$ for all $R\ge1$, with $g<s$. Then $\int(1+|y|)^{-s}\,d\mu(y)<\infty$. So the Riesz transform of $\mu$ needs no renormalization at infinity, and it vanishes on $\mu$ in the weak sense. This improves the bound to
 \[
 I(R)\le C\eta^2I(4R)+C_\eta R^{3g-2s-\kappa}\qquad(R\ge1,\ 0<\eta\le1) .
 \]
 If $3g<2s+\kappa$, then iteration with a small fixed $\eta$ gives $I(R)\to0$, a contradiction. As $\kappa\to2(k-s)$ the condition becomes $g<\frac{2k}3$.
+\item \emph{Part (b), $g=\frac{2k}3$.} Let $M_*=\limsup_{R\to\infty}R^{-2k/3}M(R)$ and suppose that $M_*<\infty$. Let $\psi\in C_c^\infty(0,\infty)$ with $\int_0^\infty\psi(t)\,t^{k-1}dt=0$, and $U_r(x)=r^{-k}\int\psi\bigl(\frac{|y-x|}r\bigr)d\mu(y)$. For such square functions, in place of the densities in $I(R)$, the bounds stay finite as $\kappa\to2(k-s)$. For the growth exponent $\frac{2k}3$ they are invariant under scaling, and one gets
+\[
+\iint_0^\infty|U_r(x)|^2\,\frac{dr}r\,d\mu(x)\le C\,M_*^3 .
+\]
+Let $\Phi\ge0$ be a smooth function with compact support in $(0,\infty)$, $\Phi=1$ on $[1,2]$, and $\psi(t)=k\Phi(t)+t\Phi'(t)$. Then $U_r=-r\,\partial_rD_r$ with the densities $D_r(x)=r^{-k}\int\Phi\bigl(\frac{|y-x|}r\bigr)d\mu(y)$. Suppose that $M_*>0$. Then there are arbitrarily large $R$ and sets $E\subset B(0,R)$, outside any given ball, with $\mu(E)\ge cR^{2k/3}$, such that for every $x\in E$ we have $D_r(x)\ge cR^{-k/3}$ at some scale $r<R$, and at most half of this at the scale $C'R$. So every such set $E$ contributes at least a fixed positive amount to the integral, which is impossible, since the integral is finite. Hence $M_*=0$, so $U_r(x)=0$ for $\mu$-almost every $x$ and all $r$, and $\mu=0$ as in step (v) on the sheet of problem N052.
 \end{itemize}
 
 \noindent\emph{Novelty and credit.} The theorem and the corollary are new as far as we can tell. The theory of reflectionless measures used in the proof is due to Jaye and Nazarov \cite{JN18,JN19}; further credits for the method are on the sheets of problems N052 and N041.

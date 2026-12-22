@@ -88,7 +88,7 @@ upper densities, forces $s$ to be an integer.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result: the answer to (a) is yes for $1<s<\frac43+\eta_d$, and the answer to (b) is yes for $s=d-1$. Both parts remain open in general. Theorems~\ref{thm:I} and~\ref{thm:II} concern part (a), Theorems~\ref{thm:A}--\ref{thm:D} part (b).
+verified (passed hostile audit and blind reconstruction) --- partial result: the answer to (a) is yes for $1<s<\frac43+\eta_d$, and the answer to (b) is yes for $s=d-1$. Both parts remain open in general. Theorems~\ref{thm:I}--\ref{thm:III} concern part (a), Theorems~\ref{thm:A}--\ref{thm:D} part (b).
 
 \subsection*{Part (a): non-integer $s$}
 \begin{theoremR}[non-existence]\label{thm:I}
@@ -101,7 +101,20 @@ Let $s\in(1,d-1)$ be not an integer, let $k=\lceil s\rceil$, and suppose that $s
 \end{theoremR}
 \noindent For the same $s$ the sheet of problem N055 gives lower bounds for the growth of $\mu(B(0,R))$ as $R\to\infty$. By Theorem~\ref{thm:I} the maximum principle for the $s$-Riesz transform holds for $1<s<\frac43+\eta_d$; see the sheet of problem N047.
 
-\medskip\noindent\emph{Main ideas of the proofs of Theorems~\ref{thm:I} and~\ref{thm:II}.} Let $K(x)=x|x|^{-s-1}$, $0<\kappa<2$, $s'=s+\kappa<d$, $K'(x)=x|x|^{-s'-1}$ and $\sigma=s+\frac\kappa2$.
+\begin{theoremR}[planarity at small scales]\label{thm:III}
+Let $s$, $k$ and $\mu$ be as in Theorem~\ref{thm:II}. For a measure $\nu$ on $\R^d$, $x\in\R^d$ and $r>0$ let $\nu_{x,r}(A)=r^{-k}\nu(x+rA)$ and
+\[
+\delta_\nu(x,r)=\inf_{L,\,c}\ \sup_f\ \Bigl|\int f\,d\nu_{x,r}-c\int_Lf\,d\mathcal H^k\Bigr| ,
+\]
+where $L$ runs through the $k$-dimensional linear subspaces of $\R^d$, $c$ through $[0,\infty)$, and $f$ through the $C^2$ functions with $|\partial^\alpha f(y)|\le(1+|y|)^{-2k-6}$ for $|\alpha|\le2$. Let $R>0$ and $\nu=\chi(\cdot/R)\,\mu$, where $\chi$ is a fixed smooth function with $0\le\chi\le1$, $\chi=1$ on $B(0,1)$ and $\chi=0$ off $B(0,2)$. Then
+\[
+\iint_0^\infty\delta_\nu(x,r)^2\,\frac{dr}r\,d\nu(x)\le C(d,s,\chi)\,R^{-2(k-s)}\mu(B(0,2R)) .
+\]
+In particular $\delta_\mu(x,r)\to0$ as $r\to0$ for $\mu$-almost every $x$.
+\end{theoremR}
+\noindent So at almost every point, in the normalization $r^{-k}$, the measure $\mu$ approaches the set of multiples of $\mathcal H^k$ on $k$-planes as $r\to0$. The multiple depends on $x$ and $r$ and may tend to $0$; where it does, the last statement says nothing about the shape of $\mu$. By Theorem~\ref{thm:I}, Theorems~\ref{thm:II} and~\ref{thm:III} are empty for $s<\frac43+\eta_d$.
+
+\medskip\noindent\emph{Main ideas of the proofs of Theorems~\ref{thm:I}--\ref{thm:III}.} Let $K(x)=x|x|^{-s-1}$, $0<\kappa<2$, $s'=s+\kappa<d$, $K'(x)=x|x|^{-s'-1}$ and $\sigma=s+\frac\kappa2$.
 \begin{itemize}
 \item[(i)] \emph{An identity with two exponents.} Let $\rho\ge0$ be a bounded function with compact support and $w=(1-s')^{-1}|\cdot|^{1-s'}*\rho$, so that $\nabla w=K'*\rho$. Since $(w(y)-w(x))|y-x|^{-s-1}$ is antisymmetric in $x$ and $y$,
 \begin{gather*}
@@ -130,11 +143,12 @@ where $r$ runs through the powers of $2$ and $b=b(\kappa)>0$. The first two term
 \]
 with $C$ independent of $R$. For $1<s<\frac43$ we have $k=2$, and we can choose $\frac{3s}2<\sigma<2$. As $R\to\infty$ we get $S_r\mu(x)=0$ for $\mu$-almost every $x$ and all $r$. With $Y=1$ this means that $r^{-\sigma}\int\phi(|y-x|/r)\,d\mu(y)$ does not depend on $r$, for every $\phi\in C_c^\infty(0,\infty)$. Since $\sigma>s$, it tends to $0$ as $r\to\infty$. So it is $0$, that is, $\mu(\R^d\setminus\{x\})=0$. This is impossible, since $\mu\ne0$ has no atoms.
 \item[(vi)] \emph{The case $s=\frac43$ and larger $s$.} Let $1<s<2$. The constants above stay bounded as $\sigma\uparrow2$; only the argument in (iv), which gives no quantitative bound, needs $\sigma<2$. So the inequality in (v) holds for $\sigma=2$ too, with $CR^{-2(2-s)}\mu(B(0,2R))$ on the right side. For $s=\frac43$ the right side is bounded. Hence the integral on the left, taken for $\mu$ itself, is finite. So for every $A$ the part that belongs to $x\in B(0,R)$ and to the scales $r\ge R/A$ tends to $0$ as $R\to\infty$. The square functions with $Y=1$ control the changes of the density $r^{-2}\mu(B(x,r))$ between different scales, and this density tends to $0$ as $r\to\infty$. It follows that $R^{-4/3}\mu(B(0,R))\to0$. Therefore the right side tends to $0$, and $\mu=0$ as in (v). Finally, the set of all $s$ for which the conclusion of Theorem~\ref{thm:I} holds is open. Indeed, if $s_j\to s$ and there are nonzero reflectionless measures $\mu_j$ for $s_j$, normalized by $\mu_j(B(x,r))\le r^{s_j}$ and $\mu_j(B(0,1))\ge\frac12$, then a weak limit is a nonzero reflectionless measure for $s$, as in \cite[Lemmas~8.2 and~8.4 of the arXiv version]{JN18}. This gives $\eta_d$.
+\item[(vii)] \emph{Theorem~\ref{thm:III}.} As in (vi), for all $s$ in Theorem~\ref{thm:II} the inequality in (v) holds for $\sigma=k$ too, with $CR^{-2(k-s)}\mu(B(0,2R))$ on the right side. It remains to bound $\delta_\nu$ by the square functions with $\sigma=k$. If these are small near a point and a scale, then $\nu_{x,r}$ is close to a multiple of $\mathcal H^k$ on a $k$-plane $L$. To first order the difference is given by a density on $L$ and a height function $h:L\to L^\perp$. The square functions with harmonics $Y$ of degree at most $3$ vanish to first order only if the density is constant and $h$ is affine, that is, only for multiples of $\mathcal H^k$ on planes close to $L$. (With degree at most $2$ all harmonic functions $h$ would be left.) By compactness, $\delta_\nu(x,r)^2$ is at most a constant times averages of the squares of the square functions plus a small multiple of averages of $\delta_\nu^2$ over all scales, and the last term can be absorbed. A second proof, found independently, uses an inequality for the heat kernels of $k$-planes.
 \end{itemize}
 
-\noindent\emph{Where the method stops.} For $\sigma=k$ multiples of $\mathcal H^k$ on $k$-planes are not seen by the square functions. So (iv) needs $\kappa<2(k-s)$, whereas the contradiction in (v) needs $\kappa>s$. Both are possible only for $k=2$ and $s<\frac43$. For $\frac43<s<2$ one would have to control the scales at which $\mu$ looks like a multiple of $\mathcal H^2$ on a $2$-plane. The bound for $\sigma=2$ in (vi) gives some information on them. Let $1<s<2$, and measure the distance between two measures by means of $C^2$ functions that decay, with their derivatives, like $|y|^{-8}$. Then for $\mu$-almost every $x$ the distance between $r^{-2}\mu(x+r\,\cdot\,)$ and the set of all multiples of $\mathcal H^2$ on $2$-planes through $0$ tends to $0$ as $r\to0$.
+\noindent\emph{Where the method stops.} For $\sigma=k$ multiples of $\mathcal H^k$ on $k$-planes are not seen by the square functions. So (iv) needs $\kappa<2(k-s)$, whereas the contradiction in (v) needs $\kappa>s$. Both are possible only for $k=2$ and $s<\frac43$. For $\frac43<s<2$ one would have to control the scales at which $\mu$ looks like a multiple of $\mathcal H^2$ on a $2$-plane. Theorem~\ref{thm:III} gives some information on such scales.
 
-\medskip\noindent\emph{Novelty and credit for part (a).} Theorems~\ref{thm:I} and~\ref{thm:II} are new as far as we can tell. The theory of reflectionless measures that is used here is due to Jaye and Nazarov \cite{JN18,JN19}. The identity in (i) is new for $\kappa>0$ as far as we can tell; for $\kappa=0$ see problem N041. The scheme of (iii) and (iv) is known for $\kappa=0$: one absorbs the scales that are dominated by the density at other scales, and treats the remaining ones by a blow-up whose limits are classified. See Jaye--Nazarov \cite{JN16} and Jaye--Nazarov--Tolsa \cite{JNT18}, where the bounds for the square functions come from all odd kernels, or are assumed, and also Chousionis--Prat--Tolsa \cite{CPT16}. Here they come from the Riesz transform alone. That the set of admissible $s$ is open is a consequence of the compactness lemmas in \cite{JN18}.
+\medskip\noindent\emph{Novelty and credit for part (a).} Theorems~\ref{thm:I}--\ref{thm:III} are new as far as we can tell. The theory of reflectionless measures that is used here is due to Jaye and Nazarov \cite{JN18,JN19}. The identity in (i) is new for $\kappa>0$ as far as we can tell; for $\kappa=0$ see problem N041. The scheme of (iii) and (iv) is known for $\kappa=0$: one absorbs the scales that are dominated by the density at other scales, and treats the remaining ones by a blow-up whose limits are classified. See Jaye--Nazarov \cite{JN16} and Jaye--Nazarov--Tolsa \cite{JNT18}, where the bounds for the square functions come from all odd kernels, or are assumed, and also Chousionis--Prat--Tolsa \cite{CPT16}. Here they come from the Riesz transform alone. That the set of admissible $s$ is open is a consequence of the compactness lemmas in \cite{JN18}. Coefficients such as $\delta_\nu$, which measure the distance to multiples of $\mathcal H^k$ on planes, go back to Tolsa \cite{Tol09}. For AD regular measures their relation to square functions is studied in \cite{CGLT16}. For general measures of integer dimension a bound for $\beta$-coefficients by a square function is \cite[Theorem~3.2]{JNT18}. In Theorem~\ref{thm:III} there is no lower bound for $\mu$, and $r^{-k}\mu(B(x,r))$ may be unbounded.
 
 \subsection*{Part (b): integer $s$, AD regular measures}
 \noindent In Theorems~\ref{thm:A} and~\ref{thm:B}, as in the problem, no bound for the Riesz transform on $L^2(\mu)$ is assumed.
@@ -358,7 +372,7 @@ $x\in\operatorname{supp}\mu$ and $r>0$, the answer is yes (Section~\ref{sec:prev
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-{\raggedright\noindent Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (Theorems~\ref{thm:I} and~\ref{thm:II}), \texttt{targets/constant-potential-flat/AUDIT.md} (Theorems~\ref{thm:A}--\ref{thm:C} and the related statement),
+{\raggedright\noindent Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (Theorems~\ref{thm:I}--\ref{thm:III}), \texttt{targets/constant-potential-flat/AUDIT.md} (Theorems~\ref{thm:A}--\ref{thm:C} and the related statement),
 \texttt{targets/reflectionless-higher-codimension/AUDIT.md} (Theorem~\ref{thm:D}),
 \texttt{targets/reflectionless-codim-one/AUDIT.md} (items (1)--(3)) and
 \texttt{targets/reflectionless-liouville/AUDIT.md} (item (4)); hostile audits and blind reconstructions, December 2026.\\
@@ -392,6 +406,8 @@ and of the related statement (Theorems~1, 3 and~4 there).\par}
 \bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
 \bibitem{JN16} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, arXiv:1604.02014 (2016), preprint.
 \bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
+\bibitem{Tol09} X.~Tolsa, \emph{Uniform rectifiability, Calder\'on--Zygmund operators with odd kernel, and quasiorthogonality}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{98} (2009), no.~2, 393--426; arXiv:0805.1053.
+\bibitem{CGLT16} V.~Chousionis, J.~Garnett, T.~Le, X.~Tolsa, \emph{Square functions and uniform rectifiability}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), no.~9, 6063--6102; arXiv:1401.3382.
 \bibitem{CPT16} V.~Chousionis, L.~Prat, X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2016}, no.~8, 2295--2319; arXiv:1410.5272.
 \bibitem{Vih96} M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\R^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~12, 3797--3804; DOI 10.1090/S0002-9939-96-03522-8.
 \bibitem{UR26} \emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, DOI~10.83295/x64v-efgw (see problem N046).

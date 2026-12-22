@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: "from the dimension-free dilation inequality to the sharp one" (N104, second target)
 
-**STATUS: DRAFT, NOT FINAL (Section 5 is still missing). Do not record.**
+**STATUS: DRAFT, NOT FINAL. Do not record.** (05:37 PT: my test of the operation ♯ with 60 random sets gave a smallest quotient μ(A)/μ(A^♯)^δ of 0.985 < 1. It is not yet known whether this is an error of my discretization or a violation of Theorem 2, item 6. The verdict on Theorem 2 below is suspended until this is settled.)
 
 Audited version: `constructor_A.md`, md5 `e7ab5448481701650becb1291776c27c`, with `MAIN_READY.txt`. The proofs of Theorems 1 and 2 and of Proposition 3 were read first in the version d16db0fc… and compared with the audited one by a line-by-line comparison of the files; they are identical. Not opened: `blind_statements_A.md` (the audit rules forbid files `blind_*`), so the wording of the "items 1–7" was taken from §§6, 7, 12 of the constructor's file; the constructor's scripts were not used.
 
@@ -102,7 +102,13 @@ The proof of `t:ext` is that of Proposition 3 and Corollary 5 with the splitting
 
 ## 5. Numerical tests
 
-(pending)
+Own program: `code_audit_A/lp_and_sharp.py` (the constructor's scripts were neither used nor run). Nothing here is part of a proof.
+
+1. *Linear program* (minimize ∫α, 0 ≤ α ≤ 1, α = 1 on (0,u); 160 cells, 47 slopes, 26 right and 2 left end points of truncated exponentials). By localization it is enough to test truncated exponentials. The optimum agrees with u^δ in 6 digits for (δ,u) = (0.3,0.2), (0.5,0.05), (0.5,0.5), (0.7,0.2), (0.7,0.8).
+2. *Proposition 4.* The density has a closed form, which I found while checking it: substituting t = v/(1+v), y = uv in the definition gives α_δ(r) = I_τ(δ,1−δ), τ = u(1−r)/(r(1−u)) for r ≥ u, with the regularized incomplete beta function I. It agrees with the definition up to 2·10^{−12}. (4.1) was tested for 600 random log-concave f (minima of affine functions as logarithms, random supports) on grids with 2000, 8000 and 32000 points: smallest quotient 1.00000.
+3. *The sets of 5.1.* |A| = 0.5111, 0.2860, 0.8484 for the first three rows of the constructor's table: the same values. Over all slopes and right end points (grid and local optimization, z−u down to 10^{−10}) the relative margin (1−v^δ−ν(B))/(1−v^δ) for v = ν(D) ≥ ½ is ≥ 0.12, and log(ν(A)/v^δ) for v < ½ is ≥ 0.043, in four cases; no violation. (For u = 0.5, δ = 0.7, δ′ = 0.6, M = 40 the set has |A| = 0.662 > 0.650: here δ′ is too far from δ to beat (1.3). This is not a contradiction; the theorem lets δ′ → δ.)
+4. *The operation ♯, n = 1:* PART4
+5. *Failure of (E0) for ♯* (Section 2.5): for u = 0.2, δ = 0.5 and x = 0.15, 0.19 ∈ D the supremum of the left side of (6.1) is 1.0000 on (0,1), and 1.018, 1.029 after (0,1) is prolonged to (−10,1) by points of the set. So x is lost.
 
 ## 6. Literature
 

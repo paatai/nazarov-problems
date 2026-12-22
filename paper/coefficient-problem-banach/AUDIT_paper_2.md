@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Verdict: ACCEPT WITH FIXES.** FATAL 0, MAJOR 0, MINOR 8.
 
-- **Date:** 22 December 2026, first version 05:15 PT, final version 05:40 PT (new in it: Sections 6 and 7; the findings and `fixes.diff` are unchanged).
+- **Date:** 22 December 2026, first version 05:15 PT, final version 05:31 PT (new in it: Sections 6 and 7; the findings and `fixes.diff` are unchanged).
 - **Audited file:** `main.tex`, md5 d2abd1ff94f6b992b9758dc53a651364 (11 pages). The task named the md5 1b44b90d728235bd738328b63de855de; the file was replaced at 04:50:09 PT, before this audit began to read, and `STATUS.md` names the new md5. The whole new version was read.
 - **Patch:** `code_audit2/fixes.diff` (all MINOR fixes together). It applies with `patch -p1`; the patched file compiles three times without warnings, 11 pages.
 - **Optional:** `code_audit2/optional_shifts.diff` (Theorem 6 with arbitrary shifts, Section 5 below), and a remark on the loss in one stage (Section 6, no patch). Both need a second reader before they are used.

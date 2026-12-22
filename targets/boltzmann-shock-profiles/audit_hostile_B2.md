@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second hostile audit (B2) of `constructor_A2.md`: shock profiles of the Boltzmann equation for hard spheres at every Mach number (N183)
 
-**Status: first version, 22 December 2026 (started 05:08 PT).**
+**Status: FINAL, 22 December 2026, 05:35 PT (started 05:08 PT, first version 05:31 PT, then a second look at the critical steps: Lemmas 4.1, 5.1, 6.1, Proposition 6.3, 7.5, 7.6, 8.2–8.5).**
 
 **Objects.** `constructor_A2.md`, md5 c901abeb73a17991e7e731b71d69dcaa (as assigned), read completely, from Section 8 backwards. From `constructor_A.md`, md5 64828a200904bbf791d64a00c727ae0e: Section 3 (3.1–3.3, 3.5) and Lemma 4.1. No `blind_*` file, no other audit report and no `AUDIT.md` of the target was opened.
 
@@ -53,7 +53,7 @@ I looked for a fatal error in every step and found none. All displayed formulas 
 
 *7.6 (topology).* If $(E_n)$ had only constant orbits, then for large $N$ the finite system would have only the two rest points as orbits in $\mathcal K$. *Orbits that touch the boundary:* an orbit in $\mathcal K$ (for all times) lies in the interior: at a face $f_k=0$ with $\xi_k<0$ it would leave $\mathcal K$ immediately, at a face with $\xi_k>0$ it would come from outside. *More than two rest points* are excluded for large $N$ by the same compactness argument. *Exit set:* seen from the point $y=(g_k/\xi_k)$, which has the signs of $\xi_k$, the exit faces are exactly the visible ones; the retraction $r(z)=y+t(z)(z-y)$ is continuous, maps into the exit set and fixes it. So $H_*(\mathcal K,\mathcal K^-)=0$, and by Ważewski $H_*(\mathcal K,\mathcal K\setminus Z)=0$. The set $A$ of points attracted by $M_-^N$ is compact, and near it $\Phi=\pi\circ\phi^{t_0}$ vanishes exactly on $A$ and has degree $\pm1$ on a disc in the unstable space; so $H_k(O,O\setminus A)\ne0$. Contradiction. I checked in particular that $A$ and $Z'$ are closed (a limit of points of $A$ in $Z'$ would produce a third orbit in $\mathcal K$), and the degenerate cases $k=0$. Correct. In other words: the index of the pair is trivial, and it cannot be the sum of two spheres.
 
-*Test on a finite model* (`dvm_index.py`, hard discs on a velocity lattice, 120 random flux vectors): in the 112 cases in which hypothesis (3.1) holds there are exactly two Maxwellians, and $\dim W^u(M_-)-\dim W^u(M_+)=1$ in every case, for the collision operator and for the BGK term; in the 8 cases with one Maxwellian (3.1) fails. So the hypothesis is sharp, and the index count is what the argument requires.
+*Test on a finite model* (`dvm_index.py`, hard discs on a velocity lattice, 120 random flux vectors): in the 112 cases in which hypothesis (3.1) holds there are exactly two Maxwellians, and $\dim W^u(M_-)-\dim W^u(M_+)=1$ in every case, for the collision operator and for the BGK term; in the 8 cases with one Maxwellian (3.1) fails. So hypothesis (3.1) cannot be dropped, and the index count is what the argument requires.
 
 ---
 
@@ -108,7 +108,7 @@ The constant in $\int_0^\infty\beta\,dt\le\frac{10r}c$ was checked numerically: 
 
 ## 7. Numerical tests (evidence only; code in `code_audit_B2/`)
 
-*7.1 Inequalities* (`inequalities.py`): (3.7), (4.1), (4.3), the inequality behind Lemma 5.1, $3(A-B)^2\le(2A+4B)(A\log\frac AB-A+B)$ and the density bound in Lemma 6.6, on random and on extreme configurations ($|v|\approx n$, $|\xi|\approx\frac1n$). No violation.
+*7.1 Inequalities* (`inequalities.py`): (3.7), (4.1), (4.3), the inequality behind Lemma 5.1, $3(A-B)^2\le(2A+4B)(A\log\frac AB-A+B)$ and the density bound in Lemma 6.6, on random and on extreme configurations ($|v|\approx n$, $|\xi|\approx\frac1n$). No violation beyond the Monte Carlo error (in one of 4500 trials for (3.7) the sampled $p_n$ exceeds the band of $3.5$ standard deviations by $8\cdot10^{-5}$).
 
 *7.2 Entropy production* (`entropy_production.py`, Monte Carlo for $\mathcal D$): half of the mass in $|\xi|\lesssim\epsilon$: $1.47,\,2.71,\,3.84,\,5.05,\,6.11$ for $\epsilon=0.1,\,0.03,\,0.01,\,0.003,\,0.001$, i.e. like $\log\frac1\epsilon$; $5\%$ of the mass: $0.025$ to $0.358$; all mass: like $\epsilon^{-2}$. Cold gas of density $\epsilon^{-2}$ and temperature $\epsilon^2$ crossed by a fast beam of density 1: $D=11,\,28,\,46,\,58$ for $\epsilon=0.3,\,0.1,\,0.03,\,0.01$. This is what Lemmas 6.1 and 6.2 say.
 
@@ -116,19 +116,23 @@ The constant in $\int_0^\infty\beta\,dt\le\frac{10r}c$ was checked numerically: 
 
 | Mach number | rest points with flux $J$ | $\dim W^u(M_\mp)$ | profile | entropy flux | $\sup\int\lvert v\rvert^2f/P$ |
 |---|---|---|---|---|---|
-| 2.8 | 2 | 16, 15 | found, positive | $-4.690\to-6.022$, decreasing | 1.63 |
-| 4.5 | 2 | 25, 24 | found, positive | $-5.68\to-9.86$, decreasing | 1.67 |
-| 6.4 | 2 | 36, 35 | found, positive | $-6.52\to-14.37$, decreasing | 1.70 |
+| 2.8 | 2 | 16, 15 | found, positive | $-4.690\to-6.021$ | 1.63 |
+| 4.5 | 2 | 25, 24 | found, positive | $-5.68\to-9.86$ | 1.67 |
+| 6.4 | 2 | 36, 35 | found, positive | $-6.52\to-14.37$ | 1.70 |
 
-These Mach numbers are far outside of the range of weak-shock theory. The energy bound of Lemma 4.1 (here in dimension 2) holds with a constant that does not grow with the Mach number.
+The profiles are approximate: first order upwind differences on a finite interval, the iteration was stopped after 80 steps with residuals $2\cdot10^{-6}$, $1\cdot10^{-7}$, $3\cdot10^{-8}$, the fluxes are constant up to a relative error of $10^{-4}$, and the entropy flux is decreasing up to an error of $2\cdot10^{-5}$. These Mach numbers are far outside of the range of weak-shock theory. The energy bound of Lemma 4.1 (here in dimension 2) holds with a constant that does not grow with the Mach number.
 
 ---
 
 ## 8. Literature and novelty
 
-*Searches (05:17–05:30 PT):* arXiv (8 queries: Boltzmann, shock profile, large amplitude, strong shock, arbitrary Mach number, stationary Boltzmann equation in a slab, heteroclinic), OpenAlex by title and full text, works since 2022 that cite Caflisch–Nicolaenko 1982, Liu–Yu 2004 and Métivier–Zumbrun 2009. Existence papers of 2024–2026 (arXiv:2411.00971 non-cutoff kernels, arXiv:2402.01581 Landau equation, arXiv:2608.23056 mixtures) are for small amplitude. Two papers of December 2026 on strong shocks of hard spheres (arXiv:2612.19447; a preprint with DOI 10.21203/rs.3.rs-11882906/v1) are numerical and contain no existence statement. **Verdict: Theorem 5 is new as far as I can tell.**
+*Searches (05:17–05:30 PT):* arXiv (8 queries: Boltzmann, shock profile, large amplitude, strong shock, arbitrary Mach number, stationary Boltzmann equation in a slab, heteroclinic), OpenAlex by title and full text, works since 2022 that cite Caflisch–Nicolaenko 1982, Liu–Yu 2004 and Métivier–Zumbrun 2009. In addition the newest entries (June 2025 to 20 December 2026) of arXiv in math.AP on shocks, kinetic equations, stationary Boltzmann equation and travelling waves. Existence papers of 2024–2026 (arXiv:2411.00971 non-cutoff kernels, arXiv:2402.01581 Landau equation, arXiv:2608.23056 mixtures) are for small amplitude. The papers of November and December 2026 on strong shocks of hard spheres (arXiv:2611.20302, 2611.31996, 2612.01790, 2612.19447, and a preprint with DOI 10.21203/rs.3.rs-11882906/v1) are numerical; they contain no existence statement. **Verdict: Theorem 5 is new as far as I can tell.**
 
-*Known ingredients, to be credited:* mass coordinate and compactness from the entropy production for the stationary equation in a slab (Arkeryd, Nouri); moment gain for hard spheres (Povzner, Desvillettes, Wennberg, Bobylev); smoothing of the gain term (Lions); the topological argument (Ważewski, Conley). New: the energy bound of Lemma 4.1, the dichotomy of Lemma 6.1, the existence scheme with fixed fluxes on the whole line.
+*Known ingredients, to be credited:* mass coordinate and compactness from the entropy production for the stationary equation in a slab with hard forces and large data, without truncation of small $\xi$ (Arkeryd, Nouri, Ann. Fac. Sci. Toulouse Math. (6) 9 (2000), no. 3, 375–413; read: abstract, introduction, statement; the class of tools is the same, which supports the compactness part); moment gain for hard spheres (Povzner, Desvillettes, Wennberg, Bobylev); smoothing of the gain term (Lions); the topological argument (Ważewski, Conley). New: the energy bound of Lemma 4.1, the dichotomy of Lemma 6.1, the existence scheme with fixed fluxes on the whole line.
+
+---
+
+*Quotations checked:* arXiv:1607.03028, Section 1.3: "the 'structure problem' [...] of proving existence of large-amplitude Boltzmann shocks, is one of the fundamental open problems in the theory" (the text quotes this correctly). L. Arkeryd, *On the Boltzmann equation. I*, Arch. Rational Mech. Anal. 45 (1972), no. 1, 1–16 exists as cited; I could not check there the statement on the equality case, hence F3.
 
 ---
 
@@ -139,7 +143,7 @@ The source asks for "existence and structure of large-amplitude Boltzmann shocks
 **Required fixes**
 - **F1 (sheet text).** "$f(x,\cdot)\to M_\pm$ as $x\to\pm\infty$" needs its meaning: *in $L^1(\mathbb R^3)$, in measure with respect to $x$ (for every $\epsilon>0$ the measure of $\{x\in[y,y+1]:\|f(x,\cdot)-M_\pm\|_{L^1}>\epsilon\}$ tends to $0$ as $y\to\pm\infty$), and $\int\psi f\,dv\to\int\psi M_\pm dv$ for all $\psi\in C_c(\{v_1\ne0\})$*. "$\sup_x$" must be "for almost every $x$". The fluxes are constant for almost every $x$.
 - **F2 (sheet text, "What remains").** Add: a bound for the density $\rho(x)$ and pointwise bounds for $f$; convergence for every $x$; hard cut-off potentials other than hard spheres; the width and shape of the profile.
-- **F3 (Lemma 6.4).** Give a precise reference for the equality case for functions in $L^1$, or the short proof in 5.4.
+- **F3 (Lemma 6.4).** Give a precise reference (theorem and page) for the equality case for functions that are only in $L^1$, or add the short proof in 5.4. (No gap: the proof in 5.4 is complete, and it uses only the finite second moment.)
 
 **Optional**
 - O1. Step 3 of Proposition 6.3: add "so $(\rho_k)$ is a Cauchy sequence in measure".

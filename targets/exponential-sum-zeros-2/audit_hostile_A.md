@@ -112,14 +112,31 @@ Every line below was derived again on paper; the numbers were recomputed.
 
 # 6. Numerics
 
-NUMERICS_PLACEHOLDER
+All programs are mine and were written from the statement (or, for the first item, from the formulas of the lemmas). None of this is used in the verdict.
+
+1. **`code_audit_A/identity.py`** (output `identity_output.txt`). For random frequencies and zeros, simple and multiple, n = 1, 2, 3, 6, 12, 30, 60 and q = 0,…,3, 120 digits: both sides of (2.1), with p[z_1,…,z_N,w] on the left, agree up to a relative error 2·10^{−121}. The estimates for Q⁺/Q⁻, B⁺/ρ^N, Φ and the sum hold in every case. The true norm of the operator is between 10^{−10} and 10^{−5}, far below S.
+2. **`code_audit_A/extremal.py`** (output `extremal.txt`). Smallest radius r of a disc that contains n−1+q zeros of some sum of n exponentials with frequencies in the closed unit disc. Unknowns: all frequencies and all zeros; local optimization from random starts and from the example of item 4, multiple points allowed. The values are upper bounds for the true minimum. For n = 2 the exact values qπ/2 are found.
+
+   | n | q = 1 | q = 2 | q = 3 | q = n (item 4) |
+   |---|---|---|---|---|
+   | 2 | 1.5708 | 3.1416 | 4.7124 | 3.1416 |
+   | 3 | 1.8498 | 3.0167 | 4.2332 | 4.2332 |
+   | 4 | 2.2152 | 3.3446 | 4.2332 | 5.5531 |
+   | 5 | 2.5479 | 3.7382 | 4.6285 | 6.9487 |
+   | 6 | 2.8817 | 4.0962 | – | 8.3788 |
+   | 8 | 3.5073 | 4.7136 | – | 11.285 |
+ROW10
+
+   Theorem 1 says that q/r ≤ C. The largest quotient in the table is 0.72. For q = 1 the radius grows by about 0.3 when n grows by 1; so the numbers do not contradict (H), and they show that the interesting range of Theorem 1 is r comparable to n or larger.
+3. **`code_audit_A/many_frequencies.py`** (output `many_frequencies.txt`). n = 3, 6, 12, 24, 40; n−1 zeros prescribed (concentrated at a point, at two or three points, on a circle, on a grid, at random; at the scales 0.12n, 0.3n, 0.6n, n), frequencies on a circle, on a grid, on a segment, near two or three points, at random. The coefficients come from linear algebra with up to several thousand bits; all other zeros in |z| ≤ R (R between 1.2n and 3n) from certified root isolation; then all discs with centre 0 or at a zero are counted. The largest value of (number of zeros − (n−1))/r is 0.763, 0.819, 0.712, 0.690, 0.500 for n = 3, 6, 12, 24, 40 (168, 119, 167, 166, 61 configurations); it always occurs for the frequencies on the circle, near the example of item 4.
+4. **`code_audit_A/roots_of_unity.py`** (output `roots_of_unity.txt`). Σ_k ω^k e^{ω^k z}, ω = e^{2πi/n}: a zero of order n−1 at 0 and n zeros on each of a sequence of circles, the first one of radius 4.233, 5.553, 6.949, 8.379, 11.285, 17.153, 34.808 for n = 3, 4, 5, 6, 8, 12, 24. The excess divided by r is 0.69–0.72 at the first circle and increases to (n/π)·sin(π/n) as r → ∞ (0.975 reached for n = 12, r = 357). So C ≥ 1; no example with excess/r > 1 was found.
 
 ---
 
 # 7. Optional remarks
 
 R1. *Corollary 3.* Theorem 1 is stated for r > 0. If |z−z_j| = 0, then j ≤ n−1 (the order of a zero is at most n−1) and the inequality is trivial.
-R2. *Section 4.* A simple example shows C ≥ 1: for the frequencies ω^k, ω = e^{2πi/n}, and nonzero coefficients the number of zeros in |z| ≤ r is (n/π)·sin(π/n)·r + O(1) as r → ∞ with n fixed (one zero per π/sin(π/n) on each of n rays; perimeter of the convex hull divided by 2π). Letting n → ∞ after r → ∞ gives C ≥ 1.
+R2. *Section 4.* A simple example shows C ≥ 1: for the frequencies ω^k, ω = e^{2πi/n}, and nonzero coefficients the number of zeros in |z| ≤ r is (n/π)·sin(π/n)·r + O(1) as r → ∞ with n fixed (one zero per π/sin(π/n) on each of n rays; perimeter of the convex hull divided by 2π). Letting n → ∞ after r → ∞ gives C ≥ 1. In the form of Problem 1: δ ≤ 1 is necessary (the sheet has δ ≤ π/2 from n = 2).
 R3. *Section 7, last paragraph.* "its results are described in the survey of van der Poorten" (about the thesis of 1977) should be replaced by "not seen". The survey was submitted in October 1976 and does not mention the thesis.
 R4. *For the sheet.* Voorhoeve's bound 2(n−1)+(4/π)r (1976) belongs in the list of previous results; it is better than 3(n−1)+4r.
 

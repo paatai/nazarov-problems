@@ -34,9 +34,9 @@
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~7
 (anchor \texttt{\#pr7}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q7.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: global existence;
-$\sup_ju_j(t)\le3/4+\sqrt{9/16+1.122\,t}$; $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (so $\le100$ for $k\le6800$); the
-uniform bound remains open; paper final (passed two independent paper audits). See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: there is an absolute constant $C$ with
+$\sup_{j\ge0,\,t\ge0}u_j(t)\le C$ for every measurable $f\colon[0,\infty)\to[0,1]$ and all data $0\le u_j(0)\le1$. The constant that the proofs
+give is not explicit in a useful sense; the value $100$ named in the source is not proved. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -60,7 +60,7 @@ Is $\sup_{j\ge0,\,t\ge0}u_j(t)\le C$ for an absolute constant $C$ (Nazarov sugge
 \end{problem*}
 \noindent\emph{Basic facts.} The right-hand side is locally Lipschitz on $\ell^\infty$, so solutions exist
 locally; $u_j\ge0$ is preserved; formally $\frac{d}{dt}\sum_ju_j^2=2fu_0$, so the chain conserves energy when $f=0$; and
-$u\equiv\sqrt c$ is the equilibrium for $f\equiv c$. The data have infinite energy, so the energy identity gives no bound.
+$u\equiv\sqrt c$ is the equilibrium for $f\equiv c$. The data have infinite energy, so the energy identity alone gives no bound.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -83,7 +83,10 @@ the Katz-Pavlovich model.'' Tao \cite[footnote~13]{Tao} writes that the equation
 viscosity) are studied for $\lambda>1$: Katz--Pavlovi\'c \cite{KP}, Kiselev--Zlato\v s \cite{KZ},
 Cheskidov--Friedlander--Pavlovi\'c \cite{CFP1,CFP2} (forced inviscid model), Barbato--Flandoli--Morandin \cite{BFM},
 Cheskidov--Zaya \cite{CZ}. No work on the constant-coefficient chain ($\lambda=1$) with bounded, infinite-energy data was
-found (searches of December 2026).
+found (searches of December 2026). For $\lambda>1$ the substitution $v_j=\lambda^{j+2}u_j$ gives $v_j'=v_{j-1}^2-\lambda^{-2}v_jv_{j+1}$, in which the loss is
+weaker than the gain; there solutions with bounded data can blow up in finite time (for example if $v_j(0)=c>0$ for all $j$), so the exact balance at $\lambda=1$ is essential.
+Dai and Yang \cite{DY} (preprint, December 2026) treat the inviscid Obukhov model with $\lambda>1$, which has the rescaled form $v_k'=v_{k-1}v_k-\lambda^{-2}v_{k+1}^2$, also for
+bounded data. This is a different chain.
 \item \emph{Another quadratic chain with constant coefficients.} Sprenger, Chong, Okyere, Herrmann, Kevrekidis and Hoefer
 \cite{Spr} study the Riemann problem for $2u_n'+u_{n+1}^2-u_{n-1}^2=0$, $n\in\Z$, the centred discretization of the Burgers
 equation, and observe numerically a blow-up in finite time for some data of mixed sign. That chain conserves $\sum_nu_n$
@@ -94,14 +97,80 @@ settles at $1.3274$, and the overall supremum is $1.4007$, reached in an early t
 leaves a slowly decaying pulse (maximum $1.11$ at $t=1400$). Square-wave and feedback forcings, random initial data, and
 1,024 random switching forcings combined with random initial data never exceeded $1.4022$.
 \item \emph{Most recent confirmation of openness:} the page itself (2006--2010); no later mention was found.
-\item \emph{Best results in the literature:} only positivity and the energy identity; no uniform $\ell^\infty$ bound is known.
+\item \emph{Best results in the literature:} only positivity and the energy identity; no uniform $\ell^\infty$ bound was found.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction)
+verified (passed hostile audit and blind reconstruction) --- solved: the answer is yes, with an absolute constant.
 
 \begin{quote}
-\textbf{Partial results}, for every measurable $f:[0,\infty)\to[0,1]$ and all data $u_j(0)\in[0,1]$.
+\textbf{Theorem (uniform bound).} There is an absolute constant $C$ such that for every measurable $f\colon[0,\infty)\to[0,1]$ and all data
+$u_j(0)\in[0,1]$ the solution of $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ $(j\ge1)$ satisfies
+\[
+0\le u_j(t)\le C\qquad\text{for all }j\ge0,\ t\ge0 .
+\]
+By scaling, $0\le f\le M^2$ and $0\le u_j(0)\le M$ imply $u_j(t)\le CM$. The same bound holds for the two-sided chain $u_j'=u_{j-1}^2-u_ju_{j+1}$, $j\in\Z$, with data in $[0,M]$, because
+its solution is a limit of solutions of half-line chains with $f=0$.
+\end{quote}
+
+\noindent\emph{Outline of the proof.} Put $u_{-1}=\sqrt f$, $\Pi_k=u_k^2u_{k+1}$ and $\mu_k=\frac12u_k^2+u_ku_{k+1}$. Then
+\begin{equation}\label{eq:laws}
+(u_k^2)'=2\Pi_{k-1}-2\Pi_k,\qquad u_k'=\mu_{k-1}-\mu_k+\tfrac12(u_{k-1}-u_k)^2\qquad(k\ge0):
+\end{equation}
+the energy is conserved, and there is a second density whose production has a sign.
+
+\emph{Step 1 (scales).} Fix $t_*>0$, and let $\mathcal A(\ell)$ be the largest average of $u_k^2$ over windows of at least $\ell$ consecutive sites, over all times up to $t_*$. By
+\eqref{eq:laws} and $\Pi_k\ge0$ we have $\limsup_{\ell\to\infty}\mathcal A(\ell)\le1$, and trivially $\sup u_k^2\le\ell\,\mathcal A(\ell)$. So it is enough to show, with absolute constants $\ell_0$ and $C$, that
+\begin{equation}\label{eq:scale}
+\mathcal A(\ell)\le(1+C\ell^{-1/100})\max(\mathcal A(2\ell),2)\qquad(\ell\ge\ell_0),
+\end{equation}
+and to multiply over $\ell_0,2\ell_0,4\ell_0,\dots$; the product converges, and it does not depend on $t_*$. By the scaling $u\mapsto A^{-1/2}u(A^{-1/2}\,\cdot\,)$, \eqref{eq:scale} is the following
+statement: if $u_k(0)\le1$, if all windows of at least $2\ell$ sites have average at most $1$ for all times up to $t_0$, and if $u_{-1}^2\le\frac12$, $u_0\le\frac32$, then at the time $t_0$ each window of
+$\ell\le n\le2\ell$ sites has energy at most $n+C\ell^{99/100}$. (The hypothesis on $u_0$ comes from the bound $u_0\le3/\sqrt2$ in (iii) below and is the reason for the $2$ in \eqref{eq:scale}.)
+
+\emph{Step 2 (heights and gradients).} Let $Q_k-Q_{k-1}=u_k^2$, $Q_k'=-2\Pi_k\le0$; this is a discrete form of the Hamilton--Jacobi equation $Q_t+2Q_x^{3/2}=0$. The second law in \eqref{eq:laws}, summed
+with a cut-off, gives $\int\sum(u_{k-1}-u_k)^2\,dt\le C(\ell+T)$ over a window of $C\ell$ sites that moves with bounded speed, during any time $T$. Hence $\int\max_ku_k^4\,dt\le C\ell(\ell+T)$ over such a window: very large
+values are rare.
+
+\emph{Step 3 (estimate from above).} Average $Q$ over parallel space-time segments and use $qp-2p^{3/2}\le q^3/27$. By Step~2 this gives, for
+$\ell^{9/10}\le\tau=t_0-s\le T:=\ell^{51/50}$ and $2.9\,\tau\le X-y\le4\tau$,
+\[
+Q_X(t_0)\le Q_y(s)+\frac{(X-y)^3}{27\,\tau^2}+C\ell^{82/100}.
+\]
+Let $G_k(s)$ be the difference between $Q_k(s)$ and the plane solution of slope $1$ (the state $u\equiv1$) through $(X,t_0)$, where $X$ is the right end of the window. The claim of Step~1 is $G_{X-n}(t_0)\ge-C\ell^{99/100}$. The
+estimate shows $G_k(s)\ge-C\ell^{82/100}$ on the characteristic $k\approx X-3(t_0-s)$, and, because $T$ is much larger than $\ell$, $G_k(t_0-T)\ge-C\ell^{98/100}$ for all sites up to $2\ell$ to the left of it.
+
+\emph{Step 4 (comparison from below).} Let $\kappa=\ell^{49/50}$, $\Lambda=\ell^{1/25}$, $S(v)=v$ for $v\le2$, $S(v)=2+2\log\frac v2$ for $v>2$, $\varphi_k=e^{-G_k/\kappa}$, and
+\[
+J=\sum_k\varphi_k\bigl[1+\Lambda(1-S(u_k))\bigr],
+\]
+summed over the $2\ell$ sites to the left of the characteristic. Up to end terms $J\ge\sum\varphi_k$. By \eqref{eq:laws} and a telescoping sum, $\kappa J'\le C\Lambda^{-1}\sum\varphi_k$ up to end terms and terms with
+$u_k\ge\kappa^{9/20}$, which are small in the mean by Step~2. The reason is the identity
+\[
+(2v^3-2)(1-v)+\tfrac32(v^2-1)^2=-\tfrac12(v-1)^4
+\]
+for equal neighbours, and a loss of at least $\kappa(u_k-u_{k+1})^2/\max(u_{k+1},3)$, up to a constant factor, for different ones. The end terms are controlled by Step~3 on the right and by the hypothesis on long windows on the left. So
+$G_k\ge-C\ell^{98/100}\log\ell$ up to the time $t_0-\ell^{9/10}$. A second functional of the same kind, with a comparison plane whose slope changes near its right end, covers the remaining time. \hfill$\square$
+
+\smallskip\noindent\emph{A second proof} (found independently in the verification). Let $A\ge40$ be the supremum of all $u_j$ up to a time $T_0$, let $H_j-H_{j+1}=\frac12u_j^2$, $H_j'=u_{j-1}^2u_j$, and for a level
+$c\in[4,40]$ let $h_j=H_j+\frac12c^2j-c^3t$, which is constant for the state $u\equiv c$. (a) The sums $\sum_mp_m(H_m+3\lambda u_m)$ with exponential weights $p_m$ that move with the speed $3\lambda$ bound $H$
+from below along rays of this speed. (b) For $\kappa=1/(100A^2)$ the functional $\sum_je^{\kappa(h_j-h^*)}\eta(u_j)$, $\eta(u)\approx\frac12(u-c)^2$, decreases up to boundary terms, which (a) controls, and its rate of
+loss is at least $\frac c4\sum_je^{\kappa(h_j-h^*)}(u_j-u_{j+1})^2$. This gives $\sum_{i}(u_i^2-400)\le CA^2$ over every block of sites, and then the bound $CA^2$ for the integral of $\sum_j(u_j-u_{j+1})^2$, with these weights,
+before a time at which some $u_j$ is at least $A/2$. (c) For $\kappa=1/(100\,\ell^2)$ with $\ell$ much smaller than $A$, and with $\eta$ changed above $\ell$, the functional has bad terms only at the bonds with $u_{j+1}>\ell$, and
+the sum of these terms over all dyadic scales $\ell$ is at most $C\sum_j(u_j-u_{j+1})^2$. So for one of $I$ scales they contribute at most $CA^2/I$, and the functional gives $A^2\le CA^2/I+C\,4^I$. If $I$ is a large
+absolute constant, this bounds $A$. \hfill$\square$
+
+\smallskip\noindent\emph{Credit and novelty.} The first proof is a quantitative version, for the discrete chain, of the proof by De~Lellis, Otto and Westdickenberg \cite{DLOW} that one uniformly convex entropy suffices to
+characterize the entropy solutions of a convex scalar conservation law; this was first proved by Panov \cite{Pan}. The theorem and the inequalities for the chain in both proofs are new as far as we can tell.
+
+\smallskip\noindent\emph{Remark (finite ring).} If the indices are taken modulo $N\ge2$ and there is no forcing, every nonnegative solution converges to the constant $\bigl(\frac1N\sum_iu_i(0)^2\bigr)^{1/2}$, because $\sum u_k^2$ is conserved and
+$\frac{d}{dt}\sum u_k=\frac12\sum(u_k-u_{k+1})^2$. So the chain is dissipative although it conserves the energy; there are no nonconstant periodic solutions.
+
+\smallskip\noindent\emph{What remains open.} The value $100$, or any other explicit bound of moderate size: the constants of both proofs are astronomically large. In
+simulations of truncated chains with many forcings and data, also adversarially optimized ones, $\sup_{j,t}u_j(t)$ never exceeded about $1.45$ (largest value found $1.4461$; evidence only).
+
+\begin{quote}
+\textbf{Explicit bounds} (earlier results, for every measurable $f:[0,\infty)\to[0,1]$ and all data $u_j(0)\in[0,1]$). They grow, but their constants are small.
 \begin{itemize}
 \item[(i)] \emph{Existence.} There is a unique global solution that is bounded in $\ell^\infty$ on every finite time interval,
 and it is nonnegative.
@@ -109,31 +178,31 @@ and it is nonnegative.
 \[
 \sup_{j\ge0}u_j(t)\le\min\Bigl\{1+t,\ \tfrac34+\sqrt{\tfrac9{16}+1.122\,t}\Bigr\}.
 \]
-\item[(iii)] \emph{Every site is bounded for all time.} For all $k\ge0$ and $t\ge0$, $u_k(t)\le1+1.2\sqrt{k+5}$ and
+\item[(iii)] \emph{Every site.} For all $k\ge0$ and $t\ge0$, $u_k(t)\le1+1.2\sqrt{k+5}$ and
 $u_k(t)\le2^{-1/2}+2^{(k+1)/2}$ (so $u_0(t)\le3/\sqrt2$). In particular $u_k(t)\le100$ for all $t\ge0$ at every site
 $k\le6800$.
 \item[(iv)] \emph{Constant forcing $f\equiv c^2$, $0<c\le1$.} With $m=\sup_k|u_k(0)-c|$,
 \[
 \sum_{k\ge0}2^{-k}(u_k(t)-c)^2\le e^{-ct}\sum_{k\ge0}2^{-k}(u_k(0)-c)^2,
 \]
-hence $|u_j(t)-c|\le\sqrt2\,m\,2^{j/2}e^{-ct/2}$. So $u_j(t)\le c+\sqrt2\,m$ for $j\le ct/\ln2$, and $\sup_{j\le vt}|u_j(t)-c|\le\sqrt2\,m\,e^{-(c-v\ln2)t/2}$ for every
+hence $|u_j(t)-c|\le\sqrt2\,m\,2^{j/2}e^{-ct/2}$, and $\sup_{j\le vt}|u_j(t)-c|\le\sqrt2\,m\,e^{-(c-v\ln2)t/2}$ for every
 $v<c/\ln2$: the solution relaxes exponentially to the equilibrium $u\equiv c$ on every cone $j\le vt$. If $u(0)-c\in\ell^2$, then
 $\sup_{j,t}|u_j(t)-c|\le\|u(0)-c\|_{\ell^2}$.
 \item[(v)] \emph{Contraction.} For two solutions $u,v$ with the same forcing, $\sum_k2^{-k}(u_k(t)-v_k(t))^2$ is non-increasing
 in $t$.
 \end{itemize}
-\textbf{Open:} Nazarov's question itself, a bound uniform in $j$ and $t$ for general forcing and data. The bounds above grow
-like $\sqrt t$ in time and like $\sqrt k$ along the chain; for constant forcing, sites beyond the cone $j\le ct/\ln2$ are not
-controlled.
 \end{quote}
 Mechanism: (iii)--(v) come from an exact identity for weighted energies $\sum_k\chi_k(u_k-c)^2$ anchored at the forced end, in
 which every dissipation term is nonnegative as long as consecutive weights have ratios in $[\frac12,1]$; (ii) comes from
 windowed excess functionals such as $\Psi=\sup_{i\le j}\bigl[\sum_{k=i}^ju_k(u_k-1)-\frac12u_{j+1}\bigr]$, whose growth rate is
-at most $1.12187\ldots$ per unit time. Numerical simulations (evidence only, not proof) of truncated chains with many forcings and data,
-including adversarially optimized ones, never produced $\sup_{j,t}u_j(t)$ above about $1.45$ (largest value found $1.4461$).
+at most $1.12187\ldots$ per unit time.
 
-\noindent Audit record: \texttt{targets/energy-chain/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's $L^\infty$ problem for a forced energy-preserving chain} (\texttt{paper/energy-chain/main.pdf}, 23~pp.; paper final, passed two independent paper audits).
+\noindent Audit records: \texttt{targets/energy-chain-2/AUDIT.md} (uniform bound);\\
+\texttt{targets/energy-chain/AUDIT.md} (explicit bounds).
+
+\noindent Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's $L^\infty$ problem for a forced energy-preserving chain}
+(\texttt{paper/energy-chain/main.pdf}). Version~1 (23~pp.; passed two independent paper audits) contains the explicit bounds; it was written before the theorem above and calls the question open. Version~2, with the
+theorem, is in preparation.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
@@ -162,6 +231,12 @@ inviscid dyadic model}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{363} (2011), no.~4, 
 DOI~10.1090/S0002-9947-2010-05302-4; arXiv:0811.1689.
 \bibitem{CZ} A.~Cheskidov, K.~Zaya, \emph{Regularizing effect of the forward energy cascade in the inviscid dyadic
 model}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{144} (2016), no.~1, 73--85; DOI~10.1090/proc/12494; arXiv:1310.7612.
+\bibitem{DY} M.~Dai, X.~Yang, \emph{Global $H^1$ regularity for the inviscid Obukhov model}, preprint (14 December 2026), arXiv:2612.22930.
+\bibitem{DLOW} C.~De Lellis, F.~Otto, M.~Westdickenberg, \emph{Minimal entropy conditions for Burgers equation}, Quart.\ Appl.\
+Math.\ \textbf{62} (2004), no.~4, 687--700; DOI~10.1090/qam/2104269.
+\bibitem{Pan} E.~Yu.~Panov, \emph{Uniqueness of the solution of the Cauchy problem for a first order quasilinear equation with
+one admissible strictly convex entropy}, Mat.\ Zametki \textbf{55} (1994), no.~5, 116--129 (Russian); English transl.: Math.\
+Notes \textbf{55} (1994), no.~5, 517--525; DOI~10.1007/BF02110380.
 \bibitem{Spr} P.~Sprenger, C.~Chong, E.~Okyere, M.~Herrmann, P.~G.~Kevrekidis, M.~A.~Hoefer, \emph{Hydrodynamics of a
 discrete conservation law}, Stud.\ Appl.\ Math.\ \textbf{153} (2024), no.~4, e12767; DOI~10.1111/sapm.12767;
 arXiv:2404.16750.

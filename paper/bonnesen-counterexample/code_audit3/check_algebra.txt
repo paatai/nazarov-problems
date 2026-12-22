@@ -1,0 +1,15 @@
+a^n b^n=(ab)^n+y^2a'b': True
+((1-y^2)W/2)^n: True
+ODE for w=a'b': True
+log-derivative of y(1-y^2)^(-d/2) is (1+(d-1)y^2)/(y(1-y^2)): True
+direct values for d=3,4,5,8 at y=3/7: [True, True, True, True]
+bracket of (9.9), i=1 j=1: True
+bracket of (9.9), i=1 j=2: True
+bracket of (9.9), i=2 j=3: True
+bracket of (9.9), i=3 j=1: True
+d Psi/d r^2: True
+d=3: even part identity True, quotient at (1,0) = 1/2, (d-2)/2 = 1/2
+d=4: even part identity True, quotient at (1,0) = 1, (d-2)/2 = 1
+d=5: even part identity True, quotient at (1,0) = 3/2, (d-2)/2 = 3/2
+d=6: even part identity True, quotient at (1,0) = 2, (d-2)/2 = 2
+d=7: even part identity True, quotient at (1,0) = 5/2, (d-2)/2 = 5/2

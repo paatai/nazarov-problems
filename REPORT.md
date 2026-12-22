@@ -8,10 +8,10 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
-- **Solved in this repository:** 86 (69 answered positively or constructively, 17 disproved).
-- **Partially solved in this repository:** 75 (the question itself remains open).
+- **Solved in this repository:** 88 (71 answered positively or constructively, 17 disproved).
+- **Partially solved in this repository:** 73 (the question itself remains open).
 - **Open, with no verified result of this project:** 3 (2 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 146 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 147 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 86 | answered by this project (69 solved, 17 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 75 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 88 | answered by this project (71 solved, 17 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 73 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 2 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 1 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -74,7 +74,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N064 | solved | Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−Θ(R^(3/2) (log R)^(1/4))) | solved: the order of decay is exp(−Θ(R^(3/2) (log R)^(1/4))). Here ℓ_z is the length of the gradient curve from a point z to the zero (sink) at which it ends. With φ(R) = R^(3/2) (log(R+1))^(1/4) there are absolute constants C, c > 0 such that c exp(−Cφ(R)) ≤ … | [The length of the gradient curve to the sink for the Gaussian entire function: exact order of the tail](paper/gradient-curve-tail/main.pdf) |
 | N065 | disproved | Mean number of neighbouring basins (is it 8/3?) | answer: NO, the mean number of basins that are neighbours of a given basin is less than 8/3; the value 8/3 is the exact mean number of gradient curves from saddle points to the zero in the basin, counted with multiplicity. Open: the exact mean number of … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
 | N066 | partial | Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail lies between exp(−C N^(7/5)) and C exp(−cN) | partial: exp(−C N^(7/5)) ≤ P(N_z ≥ N) ≤ C exp(−cN) for all N ≥ 1, with absolute constants C, c > 0 that are not explicit. Both bounds are new (December 2026), each with two independent proofs. Lower bound (before: exp(−½N² log N − 4N²) for N ≥ 100, which is … | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) |
-| N067 | partial | Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exp(−m^(1+o(1))) | partial: (a) the expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 (paper final). (b) The exponent of the … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
+| N067 | solved | Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exponential | solved: both parts of the question are answered. (a) The expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
 | N068 | solved | Skeleton of the gradient flow of the Gaussian entire function: is there an almost sure topological restriction? (finite sets of basins: yes, no vertex of degree one; finite subgraphs alone: no) | solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log\|f\| − \|z\|²/2, has … | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) |
 | N069 | partial | Skeletons of gravitational allocation for N random points on the sphere: complete answer for N = 3 and for one local maximum (all plane trees); isthmuses and arbitrary subgraphs for large N | partial: complete answer for N = 3, and for every N the complete list of the skeletons with one vertex. N = 3: exactly two skeletons are realized with positive probability, the figure-eight (one vertex with two loops), when the potential has one local … | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) |
 | N070 | solved | Asymptotic normality of linear statistics of GEF zeros for C¹ test functions | answer YES: for every real Lipschitz function h with compact support that is not identically zero, in particular for h in C¹, the sum of h(a/R) over the zeros a of the Gaussian entire function is asymptotically normal as R → ∞ (proof by bounds for the … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
@@ -192,7 +192,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N231 | solved | Almost periodicity at the centre - the natural bounded version holds | solved: the literal question is false (limit-periodic construction), and the natural bounded version holds: if f_k are in the disc algebra (k in Z), sup_k \|f_k\|_inf < inf, and (f_k(zeta))_k is Bohr almost periodic for every zeta on the circle, then (f_k(0))_k … | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) |
 | N233 | partial | Uniform Zygmund-type inequality for random sparse spectra | partial: the question reduces to unions of at most n−1 arcs; arithmetic progressions in A_n force any admissible F to satisfy F(m) ≲ m^{2ℓ−1} (ℓ = ⌈2/(1−p)⌉ − 1 ≥ 4); with probability → 1 a uniform bound holds for every dilate of a union of up to ~n^{1−p−ε} … | [On Nazarov's question about polynomials with random sparse spectrum](paper/random-sparse-zygmund/main.pdf) |
 | N234 | partial | Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets | partial: the answer is yes whenever the spread of the frequencies times \|E\| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any fixed number of polynomial-like clusters at arbitrary positions, … | [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) |
-| N235 | partial | Uniform L^∞ bound for the forced dyadic chain | partial: global existence; sup u ≤ 3/4 + √(9/16 + 1.122t) (√t growth); every site bounded for all time, u_k ≤ 1 + 1.2√(k+5) for any forcing (≤ 100 at all sites k ≤ 6800); constant forcing: exponential relaxation on cones j ≤ vt, v < c/ln 2, and a weighted ℓ² … | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) |
+| N235 | solved | Nazarov's forced energy-preserving chain (dyadic model with ratio 1) is bounded in L^∞, uniformly in time, by an absolute constant; the value 100 is not proved | solved: yes, with an absolute constant. For the chain u_0′ = f(t) − u_0u_1, u_j′ = u_{j−1}² − u_ju_{j+1} (j ≥ 1) there is an absolute constant C such that u_j(t) ≤ C for all j ≥ 0 and t ≥ 0, for every measurable f with 0 ≤ f ≤ 1 and all data 0 ≤ u_j(0) ≤ 1. … | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) |
 | N237 | disproved | Weak (1,1) bound for the fancy maximal function | answer NO: let M(x) be the supremum over t > 0 of the sum over k of the averages of f_k ≥ 0 over the intervals (x − λ_k t, x + λ_k t); there is no absolute constant C with \|{M > y}\| ≤ C Σ‖f_k‖₁/y. For every A a partition of [0,1) into sets E_t with f_t = … | [The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov](paper/nazarov-q9/main.pdf) |
 
 ## 3. Confirmed open
@@ -228,7 +228,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/dilation-from-dimension-free-2/`
 - `targets/distributional-uncertainty-3/` — N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N134: Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances
 - `targets/endotactic-planar/`
-- `targets/energy-chain-2/`
 - `targets/exponential-sum-zeros-2/`
 - `targets/fiid-colouring-2/`
 - `targets/ginibre-lattice-matching/`
@@ -250,7 +249,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-concentration-log/` — N087: Exponential concentration of the number of nodal domains of random spherical harmonics: the optimal exponent of ε is 1; N225: Number of components of level sets of Gaussian fields: exact variance for the random plane wave off the nodal level; at least volume order for every field with a spectral density part
 - `targets/nodal-small-diameter-components/`
 - `targets/nodal-upper-tail-high-dimension/`
-- `targets/nodal-variance-general/`
 - `targets/nodal-whole-plane/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/operator-carleson-embedding-2/`
@@ -278,7 +276,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-146 final papers (each passed two independent paper audits), 3092 pages in total.
+147 final papers (each passed two independent paper audits), 3114 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -324,7 +322,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) | N178, N179 | 72 | final |
 | [The coefficient problem in general Banach spaces](paper/coefficient-problem-banach/main.pdf) | — | 11 | final |
 | [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) | N139, N141, N142 | 17 | final |
-| [The factorization formula for Brownian polymers in random fields correlated in time](paper/coloured-noise-factorization/main.pdf) | — | 20 | in preparation |
+| [The factorization formula for Brownian polymers in random fields correlated in time](paper/coloured-noise-factorization/main.pdf) | — | 21 | final |
 | [The smallest volume of bodies of constant width in high dimensions](paper/constant-width-minimal-volume/main.pdf) | — | 14 | in preparation |
 | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) | N215 | 12 | final |
 | [On the dimension dependence of convex body domination](paper/convex-body-domination/main.pdf) | N032 | 17 | final |
@@ -436,7 +434,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) | N234 | 30 | final |
 | [Turán's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods](paper/turan-small-sets-2/main.pdf) | — | 12 | in preparation |
 | [The two-point Bellman condition is not necessary for gradient estimates on the Hamming cube](paper/two-point-bellman/main.pdf) | N209 | 12 | final |
-| [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) | N029 | 42 | final |
+| [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) | N029 | 43 | final |
 | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) | N166, N228 | 12 | final |
 | [The four weak boundedness conditions of Nazarov, Treil and Volberg are mutually independent](paper/weak-boundedness/main.pdf) | N036 | 21 | final |
 | [Martingale transforms by signs and by multipliers in (-1,1): the weighted weak-type constants coincide](paper/weak-type-multipliers/main.pdf) | N026 | 19 | final |

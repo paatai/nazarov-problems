@@ -112,7 +112,7 @@ if __name__ == '__main__':
     rng = np.random.default_rng(0)
     r2 = np.sqrt(2)
     f, What = Wcoef([(r2, 6)])
-    a = rng.uniform(-.6, .6, 40)
+    a = rng.uniform(-.2, .2, 40)
     ell = local_seq(a, What); L = len(What) - 1
     t = 2 * np.pi * np.arange(4096) / 4096; z = np.exp(1j * t)
     ph, ps = np.ones_like(z), np.ones_like(z); I = [0.0]

@@ -55,7 +55,7 @@ for _ in range(12):
     a = rng.uniform(0, 1.2, 3)
     D = Phi(w + dw + a, Gam, eps) - Phi(w + dw, Gam, eps) - Phi(w + a, Gam, eps) + Phi(w, Gam, eps)
     worst = min(worst, D)
-print("   smallest second increment in (3.3) over 12 random cases (must be >= 0): %.5f" % worst)
+print("   smallest second increment in (3.2) over 12 random cases (must be >= 0): %.5f" % worst)
 one = Phi(np.array([1.0, 1.2, 0.9]), np.eye(3), np.array([.5, .7, .6]))
 sep = 0
 for wi, ei in zip((1.0, 1.2, 0.9), (.5, .7, .6)):
@@ -119,7 +119,7 @@ print("   p(-2/pi) = (log 2pi - gamma)/pi = %.6f,  q(-2/pi) + (log 2pi - 1 - gam
 
 # ---------------------------------------------------------------- 3
 head("3. Exponential moments of the integral of U over discs (simulation) against the bounds of Theorem 1")
-print("   s<0: L(s 1_D)/|D| increases with D to p(s), so it must stay below q(s)+0.13033|s|")
+print("   s<0: L(s 1_D)/|D| <= p(s) by Lemma 4.4, so it must stay below q(s)+0.13033|s|; the limit p(s) must be at least q(s)")
 NN = 34
 m = 80000
 z = (rng.normal(size=(m, NN)) + 1j*rng.normal(size=(m, NN)))/np.sqrt(2)
@@ -132,17 +132,20 @@ for i in range(0, m, 20000):
         vals[R].append(disc_integral(rt, al, R*R) + np.pi*R*R*G/2)
 for s in (-0.5, -0.35, -0.2, 0.2, 0.4):
     row = []
+    val = {}
     for R in vals:
         X = np.concatenate(vals[R])
         e = np.exp(s*X)
+        val[R] = np.log(e.mean())/(np.pi*R*R)
         row.append("%.4f+-%.4f" % (np.log(e.mean())/(np.pi*R*R), e.std()/e.mean()/np.sqrt(m)/(np.pi*R*R)))
-    print("   s=%5.2f  R=1.0, 1.7, 2.4: %s | q=%.4f  upper bound %s" %
-          (s, "  ".join(row), q(s), "%.4f" % (q(s) + C0*abs(s)/2) if s < 0 else "-"))
+    sl = (val[2.4] - val[1.7])/(1/1.7 - 1/2.4)
+    print("   s=%5.2f  R=1.0, 1.7, 2.4: %s | extrapolated in 1/R: %.3f | q=%.4f  upper bound %s | pi zeta(3)/8 s^2 = %.4f" %
+          (s, "  ".join(row), val[2.4] + sl/2.4, q(s), "%.4f" % (q(s) + C0*abs(s)/2) if s < 0 else "-", np.pi*1.2020569/8*s*s))
 X = np.concatenate(vals[2.4])
 print("   mean of the integral over D(0,2.4) (must be 0): %.3f +- %.3f" % (X.mean(), X.std()/np.sqrt(m)))
 
 # ---------------------------------------------------------------- 4
-head("4. The critical process of Section 4.6: (ii), (iii), (iv) and the comparison (4.14)")
+head("4. The critical process of Section 4.6: the estimates (ii), (iii) and (iv)")
 
 
 def crit(N):

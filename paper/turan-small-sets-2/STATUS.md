@@ -10,8 +10,8 @@ Status: draft 1, before the paper audits. Hostile audit A of the target has verd
 
 | File | md5 |
 |---|---|
-| `main.tex` | d14f929eab940034c932378400585a60 |
-| `main.pdf` | b8d313e562f0028b719f284f809617a8 |
+| `main.tex` | 097497b32b5975c1dbdb662133514ea2 |
+| `main.pdf` | 08d0d248ab8343269e19f33d851a90dc |
 
 | Source | md5 |
 |---|---|
@@ -67,4 +67,4 @@ Every item has a complete proof in the text. (T) means the bound e^{C_0 n} for a
 Audit A: F1 (N1), F2 (paragraph after Theorem 1.7 and problem (1) in Section 7.2: for quadratic and Cantor-type frequency sets only abs(E) = o((n/Lambda)^{1/2}) is covered), F3 (N3), F4 (Proposition 1.1 is proved for abs(X) <= 1, the large sets by (T)), recommended explanation of the number of lattice points (Section 1.4), O1–O3 and Remark S. Blind A: not available yet. See `REVISIONS.md`.
 
 ## 5. Checks of the writer
-All proofs were derived again after writing. Proposition 2.6 was tested with 60 digits for 300 random configurations (n <= 6, real, imaginary, complex and clustered exponents, random holes): no violation. Bibliographic data: Crossref and arXiv.
+All proofs were derived again after writing. Proposition 2.6 was tested with 60 digits for 300 random configurations (n <= 6, real, imaginary, complex and clustered exponents, random holes): no violation. (1.7) and the bound theta(E) <= 3(m·abs(E))^{1/3} in the proof of Corollary 1.4 were tested for 400 random unions of up to 200 intervals: no violation (largest quotient 2.52). Bibliographic data: Crossref and arXiv.

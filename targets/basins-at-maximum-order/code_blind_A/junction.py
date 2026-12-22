@@ -37,7 +37,7 @@ for kap in (1e-2, 1e-3, 1e-4):
         for _ in range(80): f, Q, W = field(x+1j*y, h, n, kap, k2); y = y+.45*np.clip(-f.imag, -.01, .01)       # solve U_y = 0 near the real axis
         f, Q, W = field(x+1j*y, h, n, kap, k2); a = np.max(f.real/(kap*et(x).real)); res = np.max(np.abs(f.imag))
         yy = np.linspace(np.sqrt(h)+.5/n, 8, 4001); xx = np.zeros_like(yy)
-        for _ in range(4000): f, Q, W = field(xx+1j*yy, h, n, kap, k2); xx = xx+(.2/n)*f.real                     # solve U_x = 0 near the imaginary axis
+        for _ in range(1500): f, Q, W = field(xx+1j*yy, h, n, kap, k2); xx = xx+(.2/n)*f.real                     # solve U_x = 0 near the imaginary axis
         f, Q, W = field(xx+1j*yy, h, n, kap, k2); b = np.max(-f.imag/(k2*et(yy-2).real)); res2 = np.max(np.abs(f.real))
         print("  kappa %.0e n %2d h %.0f : min inward/(2 beta) on the boundary %.3f ; ridge of parent: max U_x/(kappa e~) %.3f (res %.0e) ; ridge of child: max U_y/(kappa' e~(y-2)) %.3f (res %.0e)" % (kap, n, h, worst, a, res, b, res2))
 print("straight ridge: C(x) = 1 - kap*(Et(x-xi)+Et(-x-xi)) - eps*M(x), -C'/d on [1,60] and C'' on [-2,2] for the bump at 2")

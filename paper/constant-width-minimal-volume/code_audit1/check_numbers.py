@@ -7,7 +7,7 @@ from math import sqrt, pi, e, log
 a, b, z = F(14,25), F(7,25), F(9,40)
 assert a*a+2*a*b == 2*a*a
 h_c = -2 - F(16,3)*z; s_c = z + F(8,3)*z*z; c0 = F(3,2)+F(8,3)+4*z; b_c = -z
-print("(4.5): coefficients h, s, const, b:", h_c, s_c, c0, b_c)
+print("(4.4): coefficients h, s, const, b:", h_c, s_c, c0, b_c)
 print("sum: const", a*a+a*c0+4*b, float(a*a+a*c0+4*b), " h", 2*a*b+a*h_c, float(2*a*b+a*h_c), " s", b*b-b+a*s_c, " b", 1-b+a*b_c, float(1-b+a*b_c))
 tot = a*a+a*c0+4*b + 2*(1-b+a*b_c)
 print("bound at h=0.99:", float(tot + (2*a*b+a*h_c)*F(99,100)), " at h=1:", float(tot + (2*a*b+a*h_c)))

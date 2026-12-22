@@ -62,11 +62,11 @@
 +\end{proof}
 +
 +\begin{remark}[A condition on $G$ is needed]\label{rem:remaining}
-+Let $h(x)=-(1-4|x|^2)^2(1-|x|^2)^3$ for $|x|<1$ and $h(x)=0$ for $|x|\ge1$. Then $h\in C^2_0$, and $G$ is the disc $D_1$ without the circle $|x|=\frac12$. Almost surely $F$ has no zero $a$ with $|a|=\frac r2$. So for fixed $r$ the number $\PP\{r\,\nbar(r,h)>t\}$ decreases to $\PP\{F\text{ has no zeros in }D_r\}$ as $t\uparrow c_*r^3$. By a theorem of Nishry \cite{Nis} the latter probability is $\exp(-(\frac{e^2}4+o(1))r^4)$. Hence there are $t(r)<c_*r^3$ with $t(r)/r^3\to c_*$ and $-\log\PP\{r\,\nbar(r,h)>t(r)\}\ge(\frac{e^2}4-o(1))r^4$. On the other hand let $0<a\le\frac18$, let $M\in(1,e)$ be the solution of $M(1-\log M)=2a\log2$, and let $b(x)=0$ for $|x|\le\frac12$, $b(x)=a\log(2|x|)$ for $\frac12\le|x|\le1$, $b(x)=a\log2+M\log|x|$ for $1\le|x|\le\sqrt M$ and $b(x)=\frac12|x|^2$ for $|x|\ge\sqrt M$. This is a continuous subharmonic function, $b(x)\le\frac12|x|^2$, and the support of $\Delta b$ is contained in the set $\{h=0\}$. So $v=b-\frac12|x|^2$ belongs to $\cV$ and $\cl(v)=c_*$. With $b=b(\varrho)$, $\varrho=|x|$, we find
++Let $h(x)=-(1-4|x|^2)^2(1-|x|^2)^3$ for $|x|<1$ and $h(x)=0$ for $|x|\ge1$. Then $h\in C^2_0$, and $G$ is the disc $D_1$ without the circle $|x|=\frac12$. Almost surely $F$ has no zero $a$ with $|a|=\frac r2$. So for fixed $r$ the number $\PP\{r\,\nbar(r,h)>t\}$ decreases to $\PP\{F\text{ has no zeros in }D_r\}$ as $t\uparrow c_*r^3$. By a theorem of Nishry \cite{Nis} the latter probability is $\exp(-(\frac{e^2}4+o(1))r^4)$. Hence there are $t(r)<c_*r^3$ with $t(r)/r^3\to c_*$ and $-\log\PP\{r\,\nbar(r,h)>t(r)\}\ge(\frac{e^2}4-o(1))r^4$. On the other hand let $b(x)=0$ for $|x|\le\frac12$, $b(x)=\frac e4\log(2|x|)$ for $\frac12\le|x|\le1$, $b(x)=\frac e4\log2+\frac e2\log|x|$ for $1\le|x|\le\sqrt{e/2}$ and $b(x)=\frac12|x|^2$ for $|x|\ge\sqrt{e/2}$. This function is continuous and subharmonic, the support of $\Delta b$ is contained in the set $\{h=0\}$, and $b(x)\le\frac12|x|^2$, since $\log y\le y-1$ for $y>0$. So $v=b-\frac12|x|^2$ belongs to $\cV$, and $\cl(v)=c_*$. With $\varrho=|x|$ we find
 +\[
-+I_h(c_*-)\le\cE(v)=\int_0^{\sqrt M}\bigl(\varrho\,b'(\varrho)^2-\varrho^3\bigr)d\varrho=\frac{M^2}4-a(M-a)\log2<\frac{e^2}4 .
++I_h(c_*-)\le\cE(v)=\int_0^{\sqrt{e/2}}\bigl(\varrho\,b'(\varrho)^2-\varrho^3\bigr)\,d\varrho=\frac{e^2}{16}\,(1-\log2)<0.15,\qquad\text{while}\quad\frac{e^2}4>1.8 .
 +\]
-+So for this $h$ and $t=t(r)$ the inequality in Theorem~\ref{thm:all} is false if $\eps$ is small.
++So for this $h$ the inequality in Theorem~\ref{thm:all} is false for $t=t(r)$, all large $r$ and every $\eps\le10$.
 +\end{remark}
 +
  \subsection*{Acknowledgments}

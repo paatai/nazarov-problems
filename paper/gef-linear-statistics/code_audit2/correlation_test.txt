@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+
+check of the quadrature against direct sampling: 0.5621  0.5623 +- 0.0003
+(a) smallest value of Phi(w'+a)-Phi(w')-Phi(w+a)+Phi(w) in 240 random cases: -2.220e-16 (must be >= 0 up to rounding)
+    quadrature error for one variable of variance 1 and weights 0.05, 1.5 with eps = 0.3: 5.5e-06
+(b) largest value of log(left side/right side) in 200 random cases: -3.454e-02 (must be <= 0)

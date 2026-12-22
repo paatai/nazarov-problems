@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# Check of the optional additions (22 December 2026, 05:40 PT)
+# Check of the optional additions (22 December 2026, 05:35 PT)
 
 The checker is the author of paper audit 2 and of the merge. He did not write the two additions of paper audit 1.
 
@@ -23,10 +23,10 @@ The checker is the author of paper audit 2 and of the merge. He did not write th
 
 **Second part.** Real scalars; the hypothesis is the property with one constant C for all finite families with M = 2.
 - If Y fails to have cotype r for some r > 2, then Y has infinite dimension, and p = inf{s : Y has cotype s} lies in [r, ∞], because cotype s implies cotype s′ for s′ > s. So p > 2.
-- Theorem of Maurey and Pisier (Studia Math. 58 (1976), 45–90): ℓ^p is finitely representable in Y. So for every n and η > 0 there are y₁,…,y_n in Y with (1+η)⁻¹‖c‖_p ≤ ‖Σc_jy_j‖ ≤ ‖c‖_p. After normalization the y_j are unit vectors, and the upper bound is (1+η)‖c‖_p ≤ 2‖c‖_p ≤ 2‖c‖_2, since p ≥ 2.
+- Theorem of Maurey and Pisier (Studia Math. 58 (1976), 45–90; the text was opened): by Théorème 1.1 the injection ℓ^p → ℓ^∞ is "finiment factorisable" in Y for this p. By Définition 0.4 this means: for all n and δ ∈ (0,1) there are x₁,…,x_n in Y with (1−δ)max|c_j| ≤ ‖Σc_jx_j‖ ≤ ‖c‖_p for all real c_j. So 1−δ ≤ ‖x_j‖ ≤ 1. For δ = ½ the unit vectors y_j = x_j/‖x_j‖ satisfy ‖Σc_jy_j‖ ≤ 2‖c‖_p ≤ 2‖c‖_2, since p ≥ 2. (Krivine's theorem is not needed.)
 - For w_j = n^(−1/2) the hypothesis gives y* with ‖y*‖ ≤ C and |y*(y_j)| ≥ n^(−1/2). With the signs ε_j of y*(y_j): n^(1/2) ≤ Σ|y*(y_j)| = y*(Σε_jy_j) ≤ C·2n^(1/p) (for p = ∞: 2C). Since p > 2, this is false for large n.
 
-*Correct.* The remark claims no more than this: it does not say that cotype 2 follows. The bibliographic data of [14] agree with Crossref (10.4064/sm-58-1-45-90) and zbMATH. Both facts are elementary; the paper does not call them new.
+*Correct.* The remark claims no more than this: it does not say that cotype 2 follows. The reference is now "Theorem 1.1" of [14]. The bibliographic data of [14] agree with Crossref (10.4064/sm-58-1-45-90) and zbMATH. Both facts are elementary; the paper does not call them new.
 
 ## 2. One element for all levels (not in the final version)
 

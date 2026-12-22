@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+formula for U_x - i U_y against finite differences:
+   largest error 1.7e-09
+junction region |xy| < beta = 1/(8n), |x|,|y| <= R = 8:
+  kappa 1e-02 n 19 h 1 : min inward/(2 beta) on the boundary 0.784 ; ridge of parent: max U_x/(kappa e~) -0.992 (res 0e+00) ; ridge of child: max U_y/(kappa' e~(y-2)) -0.682 (res 3e-17)
+  kappa 1e-02 n 19 h 2 : min inward/(2 beta) on the boundary 0.465 ; ridge of parent: max U_x/(kappa e~) -0.995 (res 0e+00) ; ridge of child: max U_y/(kappa' e~(y-2)) -0.830 (res 6e-17)
+  kappa 1e-02 n 19 h 3 : min inward/(2 beta) on the boundary 0.002 ; ridge of parent: max U_x/(kappa e~) -0.995 (res 0e+00) ; ridge of child: max U_y/(kappa' e~(y-2)) -0.876 (res 9e-17)
+  kappa 1e-03 n 28 h 1 : min inward/(2 beta) on the boundary 0.968 ; ridge of parent: max U_x/(kappa e~) -0.998 (res 0e+00) ; ridge of child: max U_y/(kappa' e~(y-2)) -0.654 (res 9e-14)
+  kappa 1e-03 n 28 h 2 : min inward/(2 beta) on the boundary 0.920 ; ridge of parent: max U_x/(kappa e~) -0.999 (res 0e+00) ; ridge of child: max U_y/(kappa' e~(y-2)) -0.770 (res 2e-13)
+  kappa 1e-03 n 28 h 3 : min inward/(2 beta) on the boundary 0.848 ; ridge of parent: max U_x/(kappa e~) -1.000 (res 0e+00) ; ridge of child: max U_y/(kappa' e~(y-2)) -0.854 (res 3e-13)
+  kappa 1e-04 n 37 h 1 : min inward/(2 beta) on the boundary 0.996 ; ridge of parent: max U_x/(kappa e~) -0.999 (res 0e+00) ; ridge of child: max U_y/(kappa' e~(y-2)) -0.642 (res 2e-12)
+  kappa 1e-04 n 37 h 2 : min inward/(2 beta) on the boundary 0.989 ; ridge of parent: max U_x/(kappa e~) -1.000 (res 0e+00) ; ridge of child: max U_y/(kappa' e~(y-2)) -0.740 (res 4e-12)
+  kappa 1e-04 n 37 h 3 : min inward/(2 beta) on the boundary 0.980 ; ridge of parent: max U_x/(kappa e~) -1.000 (res 0e+00) ; ridge of child: max U_y/(kappa' e~(y-2)) -0.819 (res 6e-12)
+straight ridge: C(x) = 1 - kap*(Et(x-xi)+Et(-x-xi)) - eps*M(x), -C'/d on [1,60] and C'' on [-2,2] for the bump at 2
+   min of -C'/d = 0.551 (needed: > 0.5)
+   min of [(2-x)/5 e~(x-2)+(2+x)/5 e~(x+2)] on [-2,2] = 0.0288

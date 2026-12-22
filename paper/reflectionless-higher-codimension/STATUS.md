@@ -4,14 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: draft 1, before the paper audits
 
-- Title: "Ahlfors–David regular reflectionless measures in codimension at least two". @@PAGES@@ pages, `amsart`, @@REFS@@ references. Draft of @@TIME@@.
+- Title: "Ahlfors–David regular reflectionless measures in codimension at least two". 22 pages, `amsart`, 36 references. Draft of 22 December 2026, 05:34 PT.
 - Problems N051 and N052(b); both stay partial. Target: `targets/reflectionless-higher-codimension` (parts 1–3) and the second part of `targets/constant-potential-flat` (`constructor_A2.md`: uniform measures, pinching, conical measures).
 - The question (is every n-AD-regular reflectionless measure flat?) stays open for 2 ≤ n ≤ d−2. The paper says so in the abstract, in Section 1.1 and in Section 1.7.
 
 | file | md5 |
 |---|---|
-| `main.tex` | @@TEX@@ |
-| `main.pdf` (@@PAGES@@ pages) | @@PDF@@ |
+| `main.tex` | 3b7e3393ba3e3d3abb1ca33a76d35c85 |
+| `main.pdf` (22 pages) | 62157426b9e3880ed5bcd7814897fccc |
 
 Build: three runs of `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no warnings, no undefined references, no overfull or underfull boxes. Only `main.tex` and `main.pdf` were copied here. The md5 of the PDF changes with every build. No proof uses a computation; there is no code.
 
@@ -59,7 +59,7 @@ In the last column "both" means: hostile audit and blind reconstruction, both VA
 | Proposition 3.4, Proposition 3.5 | [C1] Theorems 3, 4 | [P1] Sections 4, 5 | both |
 | Lemma 5.2, Lemma 5.3, Lemma 5.4 | [D] Lemmas 6.1, 6.2, 7.1, 7.2 | [D] and [P1] 6.2, 6.3 | both |
 | Lemma 5.5 | [P1] Lemma 6.3 and Section 8(b) | same | both for the content |
-| Section 8 (pairs that are not good) | [P1] 7.4, end | – | one check; remark on the sheet N051 |
+| Section 8 (pairs that are not good) | [P1] 7.4, end | read off from the proofs | one check; remark on the sheet N051. That it also covers Theorem 5(i), (ii), (iv) was checked only by the writer |
 
 Fixes demanded by the hostile audits and where they are: F1 (stronger form) Theorems 1 and 3; F2 (definition of the mass of ∂[Σ]) Sections 1.4 and 6.1; F3 (credits for subharmonicity) Section 1.5; F4 (half-space) sentence after Proposition 3.5; F5 (H^n(S) = 0 not new) Section 1.5; F7 (references on chains) Section 2.5; F8, G3 (hypotheses on Y) Theorem 2(ii); G1 (credits for the dimension argument) Section 1.5; G4 (no "equivalence") Theorem 5; H1, H3 (λ₀ defined only if a non-flat measure exists) Theorem 5. G2, G5, G6, H4, H6 concern proofs that are not used.
 
@@ -70,11 +70,11 @@ Fixes demanded by the hostile audits and where they are: F1 (stronger form) Theo
 
 ## Points a referee should check first
 1. Section 3.3, Step 2: the slices of the minimizing chain by the distance from the tangent plane, and the case that Y meets Σ (general form of (1.5)).
-2. Proposition 2.1: independence of G in (2.3), the bound for V(δ), and the signs in (2.4), (2.5) and Lemma 5.2.
+2. Proposition 2.1: independence of G in (2.3), the bound for V(δ), and the signs in (2.4), (2.5) and Lemma 5.2. (Scratch check by the writer, not used in the paper: for n = 2, d = 3, a flat measure and a base point off the plane, the identity in the proof of Lemma 5.2 holds up to 6·10⁻¹¹.)
 3. Lemma 5.3: absolute convergence and the value J = 0.
 4. Lemma 6.1: vanishing of the slices by u; Proposition 6.2: blow-ups at typical points of β.
 5. Lemma 7.1(i) and Lemma 7.2: singular points of a limit are limits of singular points.
 6. Theorem 4(ii) in the uniform form; Section 7.4: λ₀ > 0 and the limits of the polygons.
 7. Citations used in proofs: Kirchheim–Preiss, Theorem 1.4; Fleming 1966, (7.4)–(7.6), (10.1); Federer 4.5.6, 4.5.11, 2.10.25; equality in the monotonicity formula of Alt, Caffarelli and Friedman; `riesz-square-function`, Corollary 1.3, Proposition 5.2, (5.10).
 
-Bibliographic data: all journal articles were compared with Crossref on 22 December 2026; arXiv numbers as on the sheets N051, N052 and in the two final papers.
+Bibliographic data: all journal articles were compared with Crossref on 22 December 2026; arXiv numbers as on the sheets N051, N052 and in the two final papers. The sentence on the maximum principle for 1 ≤ s < d−1 (Section 1.5, Eiderman–Nazarov 2018) follows the final paper `paper/riesz-max-principle`.

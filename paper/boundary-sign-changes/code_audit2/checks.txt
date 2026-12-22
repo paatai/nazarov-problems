@@ -1,0 +1,7 @@
+A. b=40: psi(p_i)/(tau sigma) = 0.01785, psi(m_i)/(tau sigma) = 3.65e-05, ratio 2.0e-03
+A. b=80: psi(p_i)/(tau sigma) = 0.01784, psi(m_i)/(tau sigma) = 4.61e-06, ratio 2.6e-04
+A. b=160: psi(p_i)/(tau sigma) = 0.01784, psi(m_i)/(tau sigma) = 5.79e-07, ratio 3.2e-05
+A. b=40: gain of length per unit length / tau^2 = 2.20e-06 > 0
+B. fact (b): violations 0 of 60; fact (a) at z=s'/2: 0.5528 >= 1/2; numerical 0.5528
+C. violations 0 of 20000
+D. True True True True True True

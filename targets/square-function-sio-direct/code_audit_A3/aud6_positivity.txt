@@ -1,0 +1,13 @@
+(i) s=2.0 d=3: constant 1.0000000 (from l=1, tau=1); largest |direct - constant*formula| over l in {0,1,2,3,6}, tau in {.3,1,2.7,6}: 6.0e-15; largest and smallest value of the multiplier there: 1.320, 6.72e-04; all ratios within 8.0e-13
+(i) s=1.5 d=3: constant 0.4431135 (from l=1, tau=1); largest |direct - constant*formula| over l in {0,1,2,3,6}, tau in {.3,1,2.7,6}: 1.8e-15; largest and smallest value of the multiplier there: 0.696, 1.71e-04; all ratios within 5.7e-13
+(i) s=2.5 d=4: constant 1.1618690 (from l=1, tau=1); largest |direct - constant*formula| over l in {0,1,2,3,6}, tau in {.3,1,2.7,6}: 2.0e-11; largest and smallest value of the multiplier there: 1.166, 4.78e-04; all ratios within 3.0e-08
+(i) s=3.5 d=5: constant 1.7724539 (from l=1, tau=1); largest |direct - constant*formula| over l in {0,1,2,3,6}, tau in {.3,1,2.7,6}: 4.2e-15; largest and smallest value of the multiplier there: 1.323, 7.34e-04; all ratios within 1.6e-13
+(ii) s=6 d=12: degrees l<80 with a negative value: [0];  Im log k_l * 2 tau/((d+1-s)(s+1)) at tau=1e5, l=0,1,2,5: [1. 1. 1. 1.]
+(ii) s=10 d=20: degrees l<80 with a negative value: [0, 1];  Im log k_l * 2 tau/((d+1-s)(s+1)) at tau=1e5, l=0,1,2,5: [1. 1. 1. 1.]
+(ii) s=25 d=50: degrees l<80 with a negative value: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];  Im log k_l * 2 tau/((d+1-s)(s+1)) at tau=1e5, l=0,1,2,5: [1. 1. 1. 1.]
+(ii) s=13 d=60: degrees l<80 with a negative value: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26];  Im log k_l * 2 tau/((d+1-s)(s+1)) at tau=1e5, l=0,1,2,5: [1. 1. 1. 1.]
+(ii) s=30 d=52: degrees l<80 with a negative value: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32];  Im log k_l * 2 tau/((d+1-s)(s+1)) at tau=1e5, l=0,1,2,5: [1. 1. 1. 1.]
+(iii) null form: max|sum over vertices| = 9.4e-11, max of one term = 8.0e-03
+(iii) d=12 s=d-s_d=6.64529: n_0(tau)/tau^2 at 0 = 5.584e-02 (> 0); b_0/min(tau^2,..): without N 2.48e-09, with eps N 7.12e-05; l=0..13 all >= b_l/2: True
+(iii) d=52 s=d-s_d=48.81307: n_0(tau)/tau^2 at 0 = 2.470e+11 (> 0); b_0/min(tau^2,..): without N 1.16e-10, with eps N 2.37e-05; l=0..13 all >= b_l/2: True
+(iii) d=60 s=d-s_d=56.84095: n_0(tau)/tau^2 at 0 = 6.429e+13 (> 0); b_0/min(tau^2,..): without N 7.69e-11, with eps N 1.61e-05; l=0..13 all >= b_l/2: True

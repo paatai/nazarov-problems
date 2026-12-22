@@ -21,6 +21,9 @@
 \newtheorem*{thmF}{Theorem F}
 \newtheorem*{corF1}{Corollary F.1}
 \newtheorem*{thmG}{Theorem G}
+\newtheorem*{thmH}{Theorem H}
+\newtheorem*{corH1}{Corollary H.1}
+\newtheorem*{thmI}{Theorem I}
 \theoremstyle{definition}
 \newtheorem{problem}[theorem]{Problem}
 \newtheorem*{problemQ}{Problem Q}
@@ -41,6 +44,7 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\cH}{\mathcal{H}}
 \newcommand{\cM}{\mathcal{M}}
+\newcommand{\cB}{\mathcal{B}}
 \newcommand{\far}{\mathrm{far}}
 \newcommand{\Sf}{\Sigma_{\mathrm{far}}}
 \DeclareMathOperator{\re}{Re}
@@ -56,7 +60,7 @@
 \keywords{Uncertainty principle, one-sided decay, distribution majorants, random periodization, Tur\'an lemma, Hardy space, Euler operator, lacunary spectrum}
 
 \begin{abstract}
-Nazarov proved that if $f\in L^2(\mathbb R)$, $\Phi$ majorizes $|f|$ in distribution on $\mathbb R$, $\Psi$ majorizes $|\hat f|$ in distribution on $(-\infty,0)$, and $\liminf_{a,b\to\infty}e^{97ab\log ab}(\int_a^\infty\Phi^2+\int_b^\infty\Psi^2)=0$, then $f\equiv0$, and he remarked that even the logarithmic factor might be superfluous. Whether $e^{Cab}$ suffices is open; we give a partial answer. After Nazarov's random periodization the problem becomes an estimate of one Taylor coefficient of an $H^2$ function that is small on a set $F$ of at least half the circle and has few nonzero earlier coefficients. We show that the logarithm can be removed when the large values of $\hat f$ on $(-\infty,0)$ stay within distance $O(b)$ of the origin up to an $L^2$-small error, a case close to classical pointwise results, and when they occupy boundedly many dyadic scales. It can be replaced by $\log\log ab$ when they stay within distance polynomial in $ab$. The main tool removes all earlier coefficients of one scale at once by a polynomial in $z\,d/dz$ conjugated by an outer function. We reduce the question to a Tur\'an-type lemma for $H^2$ functions and prove this lemma for every pattern of earlier coefficients when $F$ contains an arc of fixed length (with constants depending on its length) or a comb of equally spaced arcs (with absolute constants). Hence the logarithm can be removed, for every spectral set, when the large values of $f$ lie in boundedly many intervals up to an $L^2$-small error; for one interval this also follows from classical tools. For arbitrary $F$ we prove it when the earlier coefficients lie at distances $k_1<\dots<k_n$ from the estimated one and $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, for instance $k_j=2^j$; this gives no new case of the question. We also prove Nazarov's theorem with $64+\varepsilon$ in place of $97$ and show that no constant $C\le\pi$ works.
+Nazarov proved that if $f\in L^2(\mathbb R)$, $\Phi$ majorizes $|f|$ in distribution on $\mathbb R$, $\Psi$ majorizes $|\hat f|$ in distribution on $(-\infty,0)$, and $\liminf_{a,b\to\infty}e^{97ab\log ab}(\int_a^\infty\Phi^2+\int_b^\infty\Psi^2)=0$, then $f\equiv0$, and he remarked that even the logarithmic factor might be superfluous. Whether $e^{Cab}$ suffices is open; we give a partial answer. We show that the logarithm can be removed in each of the following cases, up to an $L^2$-small error: the large values of $\hat f$ on $(-\infty,0)$ stay within distance $O(b)$ of the origin, a case close to classical pointwise results; they occupy boundedly many dyadic scales; they lie in a window next to the origin and in any number of intervals of length at most $c/a$ at lacunary distances from it; the large values of $f$ lie in boundedly many intervals (for one interval this also follows from classical tools). The logarithm can be replaced by $\log\log ab$ when the large values of $\hat f$ on $(-\infty,0)$ stay within distance polynomial in $ab$. After Nazarov's random periodization the question reduces to a Tur\'an-type lemma: one Taylor coefficient of an $H^2$ function that is small on a subset $F$ of the circle has to be estimated when few of the earlier coefficients are nonzero. We prove this lemma for every pattern of earlier coefficients when $F$ contains an arc of fixed length (with constants depending on its length) or a comb of equally spaced arcs. For arbitrary $F$ of measure at least $\frac12$ we prove it when the earlier coefficients lie at distances $k_1<\dots<k_n$ from the estimated one and $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, for instance $k_j=2^j$. For $F$ of measure close to $1$, which is enough for the question, we prove it when $k_{j+1}/k_j$ is bounded below by a number larger than $1$, with a bound that does not depend on $n$. The last result also gives a uniqueness theorem for functions in $L^2$ of the circle whose negative frequencies form a Hadamard lacunary set. We also prove Nazarov's theorem with $64+\varepsilon$ in place of $97$ and show that no constant $C\le\pi$ works.
 \end{abstract}
 
 \maketitle
@@ -190,7 +194,7 @@ Corollary~D.1 is the weak form of Problem~Q with $e^{C_0ab\log\log ab}$ for func
 There are absolute constants $C\ge1$ and $\vartheta>0$ with the following property. Let $n\ge1$ and $N\ge0$ be integers, let $h\in H^2$ with $\|h\|_2\le1$ be such that its Taylor coefficients $\hat h(k)$, $0\le k<N$, vanish except for at most $n$ values of $k$, let $F\subset\T$ be measurable with $|F|\ge\frac12$, and let $0<\rho\le1$ with $\int_F|h|^2\le\rho^2$. Then $|\hat h(N)|\le C^n\rho^\vartheta$.
 \end{Lstar}
 
-The restriction $n\ge1$ is needed: for $n=0$, $N=0$, $h\equiv1$, $|F|=\frac12$ and $\rho=2^{-1/2}$ the inequality fails. Proposition~\ref{prop:Lstar} shows that (L$^*$) implies an affirmative answer to Problem~Q with every constant $C_Q>8\log C/\vartheta$. For an affirmative answer it is even enough to know (L$^*$) for the sets $F$ with $|F|\ge\nu$, where $\nu<1$ is fixed and may be as close to $1$ as we like. We call the set of positions $k<N$ with $\hat h(k)\ne0$ the \emph{head} of $h$. For every $F$, Statement (L$^*$) holds for fixed $n$ by Nazarov's Lemma~2.5, for heads in one block next to $N$ and for heads in boundedly many distance scales (Section~\ref{sec:Lstar}), and for heads with the arithmetic structure described in Theorem~G below, among them the \emph{lacunary head} $\{N-2^j:1\le j\le n\}$. For other heads spread over many scales it is open for general $F$.
+The restriction $n\ge1$ is needed: for $n=0$, $N=0$, $h\equiv1$, $|F|=\frac12$ and $\rho=2^{-1/2}$ the inequality fails. Proposition~\ref{prop:Lstar} shows that (L$^*$) implies an affirmative answer to Problem~Q with every constant $C_Q>8\log C/\vartheta$. For an affirmative answer it is even enough to know (L$^*$) for the sets $F$ with $|F|\ge\nu$, where $\nu<1$ is fixed and may be as close to $1$ as we like. We call the set of positions $k<N$ with $\hat h(k)\ne0$ the \emph{head} of $h$. For every $F$, Statement (L$^*$) holds for fixed $n$ by Nazarov's Lemma~2.5, for heads in one block next to $N$ and for heads in boundedly many distance scales (Section~\ref{sec:Lstar}), and for heads with the arithmetic structure described in Theorem~G below, among them the \emph{lacunary head} $\{N-2^j:1\le j\le n\}$. For sets $F$ of measure close to $1$ its inequality also holds, with constants that depend only on the ratio, for all heads whose distances from $N$ grow at least geometrically (Theorem~H below). For other heads spread over many scales it is open for general $F$.
 
 \emph{Arcs and combs.} For some sets $F$, Statement (L$^*$) holds for every head. For $M\in\N$ and $\alpha\in\R$ let
 \[
@@ -239,20 +243,59 @@ Thus (L$^*$) holds for these heads and every $F$, with $C=4$ and $\vartheta=\fra
 
 The condition forces $n\le1+\log_2k_n$, and the heads that the reduction to (L$^*$) produces from a general spectral set have no reason to satisfy it. We obtain no new case of Problem~Q from Theorem~G; it shows that a head with one term in each of many scales need not be an obstruction to (L$^*$). For sets $F$ with $|F|>\frac23$, which suffice for Problem~Q, the lacunary head can also be removed by averaging over three rotations (Remark~\ref{rem:residue}).
 
+\emph{Lacunary heads.} For sets $F$ of measure close to $1$ no arithmetic condition is needed when the distances of the head from $N$ grow at least geometrically. For $0<\eta<1$ let $R(\eta)$ be the least integer $r\ge1$ with $\eta^r<1-\eta$. So $R(\eta)=1$ for $\eta<\frac12$, $R(\frac12)=2$ and $R(\frac23)=3$.
+
+\begin{thmH}
+Let $0<\eta<1$ and $0<\nu<1$, and let $1\le k_1<\dots<k_n\le N$ be integers with $k_j\le\eta k_{j+1}$ for all $j<n$. Let $h\in H^2$ with $\|h\|_2\le1$ be such that $\hat h(k)=0$ for all $0\le k<N$ with $k\notin\{N-k_1,\dots,N-k_n\}$, let $F\subset\T$ be measurable with $|F|\ge\nu$, and let $0<\rho\le1$ with $\int_F|h|^2\le\rho^2$. Then
+\[
+|\hat h(N)|\le\sqrt2\,\rho^{\,\nu-R(\eta)(1-\nu)} .
+\]
+\end{thmH}
+
+The bound does not depend on $n$. If $\nu>R(\eta)/(R(\eta)+1)$, the exponent is positive, and the inequality of (L$^*$) holds for all these heads and all sets $F$ with $|F|\ge\nu$, with $C=\sqrt2$ and $\vartheta=\nu-R(\eta)(1-\nu)$. For example, the numbers $k_j=\lfloor(3/2)^j\rfloor$ satisfy $k_j\le\frac57k_{j+1}$, and $R(\frac57)=4$. So Theorem~H covers the head $\{N-\lfloor(3/2)^j\rfloor:1\le j\le n\}$ when $|F|>\frac45$, while the condition of Theorem~G fails for this head if $n\ge3$. In contrast to Theorem~G, Theorem~H has a consequence for Problem~Q.
+
+\begin{thmI}
+Let $0<\eta<1$, $R=R(\eta)$ and $0<c<\frac1{4(R+3)}$. Let $f\in L^2(\R)$, let $a_k\to\infty$ and $\Lambda_k\to\infty$, and for every $k$ let $\Sigma_k$ be the union of $[-\Lambda_k,0)$ and of finitely or infinitely many intervals $[-t_i-\ell_i,-t_i]$, $i=1,2,\dots$, where the numbers $t_i,\ell_i\ge0$ may depend on $k$ and satisfy
+\[
+\ell_i\le\frac c{a_k}\quad\text{and}\quad t_i+\ell_i\le\eta\,t_{i+1}\qquad\text{for all }i .
+\]
+If
+\[
+e^{Ca_k\Lambda_k}\Bigl(\alpha_f(a_k)+\int_{\Rm\setminus\Sigma_k}|\hat f|^2\Bigr)\to0\qquad\text{for some }C>16(R+3)\log2 ,
+\]
+then $f\equiv0$.
+\end{thmI}
+
+In the reduction to (L$^*$) an interval of length at most $c/a_k$ produces at most one head term. So the heads that occur here consist of a block next to $N$, which comes from the window $[-\Lambda_k,0)$, and of terms at lacunary distances from $N$. Theorem~C and Corollary~D.2 allow the far part to have any structure inside each scale, but the number of scales must be bounded. In Theorem~I the far part consists of single short intervals, but there is no bound on their number, on the number of scales or on $|\Sigma_k|$. In terms of Problem~Q, let $\kappa\ge1$, $K<\infty$ and $a_k,b_k\to\infty$ with $e^{Ca_kb_k}(\alpha_f(a_k)+\beta_f(b_k))\to0$ for some $C>16\kappa(R+3)\log2$. If for every $k$ there is a set $\Sigma_k$ as in Theorem~I with $\Lambda_k=\kappa b_k$ and $\int_{\Rm\setminus\Sigma_k}|\hat f|^2\le K\beta_f(b_k)$, then $f\equiv0$. For spectral sets that contain longer intervals in many scales our method gives nothing; Remark~\ref{rem:missing} describes what is missing.
+
+Because the bound in Theorem~H does not depend on $n$, it also applies to functions with infinitely many negative frequencies.
+
+\begin{corH1}
+Let $0<\eta<1$, and let $Q=\{q_1<q_2<\dots\}$ be a finite or infinite set of positive integers with $q_j\le\eta q_{j+1}$ for all $j$. Let $f\in L^2(\T)$ with $\hat f(-m)=0$ for every integer $m\ge1$ that is not in $Q$. If $f=0$ on a set of measure larger than $R(\eta)/(R(\eta)+1)$, then $f=0$ almost everywhere.
+\end{corH1}
+
+The condition on the measure is not necessary: Proposition~\ref{prop:allsets} gives the same conclusion for every set of positive measure, by a variant of the method in which the origin is replaced by another point of the disc.
+
 \subsection{Where the logarithm comes from}\label{sec:mechanism}
 Let $E$ and $\Sigma\subset\Rm$ be sets of measure $a$ and $b$ that carry most of the mass of $f$ and of $\hat f|_{\Rm}$. Nazarov's proof periodizes $f\chi_E$ at a random scale $\omega\asymp1/a$ \cite[\S2.1]{Na}. With positive probability this gives a function $h\in H^2$ with $\|h\|_2\le1$ that is small in $L^2(F)$ for a set $F\subset\T$ with $|F|\ge\frac12$, whose coefficient at some position $N$ equals $\int_Ef$ times a factor of order $a^{-1/2}$, and whose coefficients below $N$ vanish except at the positions $N+m$, $m<0$, $m\omega\in\Sigma$; there are $O(ab)$ such positions (Lemma~\ref{lem:reduction}), and they contain the head of $h$. Nazarov's Lemma~2.5 (quoted in Section~\ref{sec:block}) removes the head terms one at a time, and each step costs a factor $1+\log\frac1G$, where $G$ is the geometric mean of $|h|$. With $O(ab)$ head terms the total loss is $(1+\log\frac1G)^{O(ab)}$, and it is smaller than the gain, a power of $G$, only if $\log\frac1G\gtrsim ab\log ab$. This is the source of the factor $\log ab$ in Theorem~2.4. A single step of this kind must lose a logarithm (Remark~\ref{rem:sharp1}).
 
-The cost of a head depends on where it lies relative to $N$. If $\Sigma\subset[-\Lambda,0)$, the head is a block of at most $4a\Lambda$ consecutive positions just below $N$, and Cauchy's estimate on the circle of radius $\frac12$ removes it at the cost $2^{4a\Lambda}$; this gives Theorem~A. If the head lies in $[0,(1-\eta)N]$, one polynomial $p(\theta)=\prod_j(\theta-k_j)$ in the Euler operator $\theta=z\frac d{dz}$ kills all head terms $z^{k_j}$ at once and multiplies $z^N$ by $p(N)\ge(\eta N)^d$. After conjugation by an outer function and a dilation the cost is $(C/\eta)^d$ for $d$ head terms, without a logarithm (Lemma~\ref{lem:euler}); this gives Theorem~C. Iterating over the scales of the head costs about $n\log q$ for $n$ terms in $q$ scales (Proposition~\ref{prop:iter}); this gives Theorem~D. A head with one term in each of $n$ scales, such as $\{N-2^j\}$, is not covered by these operators. If $F$ contains an arc or a comb, Theorem~E removes every head without a logarithm: an average over small rotations replaces the derivative, and smallness on an arc survives small rotations. For the lacunary head and other heads with arithmetic structure, Theorem~G uses at most one rotation for each head term, and only the measure of the intersection of $F$ with its rotated copy matters.
+The cost of a head depends on where it lies relative to $N$. If $\Sigma\subset[-\Lambda,0)$, the head is a block of at most $4a\Lambda$ consecutive positions just below $N$, and Cauchy's estimate on the circle of radius $\frac12$ removes it at the cost $2^{4a\Lambda}$; this gives Theorem~A. If the head lies in $[0,(1-\eta)N]$, one polynomial $p(\theta)=\prod_j(\theta-k_j)$ in the Euler operator $\theta=z\frac d{dz}$ kills all head terms $z^{k_j}$ at once and multiplies $z^N$ by $p(N)\ge(\eta N)^d$. After conjugation by an outer function and a dilation the cost is $(C/\eta)^d$ for $d$ head terms, without a logarithm (Lemma~\ref{lem:euler}); this gives Theorem~C. Iterating over the scales of the head costs about $n\log q$ for $n$ terms in $q$ scales (Proposition~\ref{prop:iter}); this gives Theorem~D. A head with one term in each of $n$ scales, such as $\{N-2^j\}$, is not removed by these operators without a loss that grows with $n$. If $F$ contains an arc or a comb, Theorem~E removes every head without a logarithm: an average over small rotations replaces the derivative, and smallness on an arc survives small rotations. For the lacunary head and other heads with arithmetic structure, Theorem~G uses at most one rotation for each head term, and only the measure of the intersection of $F$ with its rotated copy matters.
+
+Theorem~H removes the head by duality. Let $\Omega$ be the outer function with $|\Omega|=\frac1\rho$ on $F$ and $|\Omega|=1$ off $F$. The estimate of $\hat h(N)$ is dual to the problem of finding a polynomial $v$ with $v(0)=1$ and with small norm such that $\Omega v$ has no Taylor coefficients at the distances $k_1,\dots,k_n$ of the head from $N$. We obtain $v$ by $n$ successive corrections. The $i$th correction uses only frequencies in the gap $(k_{i-1},k_i]$, so it does not disturb the conditions that are already satisfied, and it multiplies the norm by at most $\Gamma(k_i)/\Gamma(k_i-k_{i-1}-1)$, where $\Gamma(x)$ is the $\ell^2$ norm of the Taylor coefficients of $\Omega/\Omega(0)$ up to the position $x$. If the distances are lacunary, then all but a bounded number of the factors $\Gamma(k_i)$ cancel in the product of these quotients. Since $\Gamma\le\rho^{-(1-|F|)}$, the total cost is a fixed power of $\rho^{-(1-|F|)}$, and it is harmless when $|F|$ is close to $1$.
 
 \subsection{Known results and credit}\label{sec:known}
 For pointwise conditions the two-sided theory is classical: Hardy's theorem \cite{Ha}, Morgan's theorem \cite{Mo} (stated in \cite[\S2.3, l.~2140--2168]{Na}) and Beurling's theorem \cite{Ho}; see \cite{HJ} and \cite{FBM} for surveys. Nazarov's Theorem~2.2 and Corollary~2.3 \cite{Na} are the corresponding results for distribution majorants. One-sided uniqueness theorems under pointwise or weighted conditions are also classical: part (B) of Morgan's theorem, in which both $f$ and $\hat f$ decrease only as $x\to-\infty$, with a sharp constant \cite{Mo}, \cite[l.~2151--2168]{Na} (by the remark in \cite[l.~2159--2168]{Na}, the same constant is sharp when $f$ decreases on both sides, which is the pointwise analogue of our setting; for Gaussian decay it equals $\pi$); Dzhrbashyan's one-sided theorems, see \cite[\S2.2]{Hv}; and the one-sided Hardy and Morgan theorems for tempered distributions of Demange \cite[\S1.6]{De}. Pointwise conditions allow analytic continuation and Phragm\'en--Lindel\"of arguments; distribution majorants do not. Theorem~A and Corollaries~A.1 and A.2 are distribution analogues of these pointwise statements in the near-window case. We have not found them stated, but their proofs are short modifications of Nazarov's argument and their novelty is low. Corollary~B.1 only makes the constant of \cite[Theorem~2.4]{Na} explicit and smaller. Lemma~\ref{lem:euler} and the results that depend on it (Theorems~C and D and Corollaries~D.1 and D.2) are new as far as we can tell; annihilation by a polynomial in a differential operator is classical in Tur\'an-type arguments, and Nazarov uses $\prod_j(\cdot-\lambda_j)$ in \cite[introduction to Ch.~3, l.~2934--2945]{Na}. When $\hat f$ vanishes on a half-line, the log-integral theorem for $H^2$ of a half-plane gives uniqueness under much weaker conditions on $f$ \cite[Ch.~II]{Ga}. Later one-sided work concerns other conclusions, for example Malman's theorem on spectral clumping for functions decreasing rapidly on a half-line \cite{Mal}. As far as we know, no improvement of the logarithmic factor in Theorem~2.4 has been published.
 
 Theorem~E is a Tur\'an-type lemma for $H^2$ functions with a sparse head and an arbitrary $H^2$ tail. Nazarov's Tur\'an lemma for exponential sums \cite[Theorem~1.5, l.~1237--1246]{Na} concerns finite sums, which corresponds to a polynomial tail; Kovrijkine's local Remez inequality \cite[Lemma~1]{Ko} concerns analytic functions without a head; and the two-constants theorem is the case $n=0$. The statement of Theorem~E is natural, and the case of an arc may be known to experts, but we have not found it stated; it is new as far as we can tell, as is Theorem~F for $q\ge2$. Averaging over rotations with a measure whose Fourier coefficients vanish at prescribed points is an elementary device, and we do not claim it as new. For $q=1$, Theorem~F and Corollary~F.1 are partly known: we have not found them stated, but they follow in a few lines from the Paley--Wiener theorem and \cite[Lemma~1]{Ko} (Remark~\ref{rem:kovrijkine}), and their pointwise analogue, in which $f$ decreases on both sides and $\hat f$ on one side, is classical, as recalled above.
 
-The device in the proof of Theorem~G, a rotation that cancels the terms farthest from $N$, was used by Kozma and Olevskii, with small rotations, for exactly the lacunary spectrum. In \cite[end of \S4]{KO} they call $\Lambda\subset\Z$ a \emph{Privalov spectrum} if a series $\sum_{n\in\Lambda}c(n)e^{int}$ that converges to $0$ at every point of a set of positive measure must have $c(n)=0$ for all $n$; they show by such a rotation that $\{-2^n:n\ge1\}\cup\Z^+$ is a Privalov spectrum, and they ask: ``how sparse must $Q$ be in order to ensure that $-Q\cup\Z^+$ is a Privalov spectrum? This problem was considered by F.~Nazarov in the early 90s in an unpublished work (private communication).'' They add that small rotations also work when $Q$ increases very fast. Their question is a qualitative relative of Statement (L$^*$), and Theorem~G is a quantitative version of their argument for finite heads. The bounds, the condition on the greatest common divisors and the uniformity in $F$ are new as far as we can tell.
+The device in the proof of Theorem~G, a rotation that cancels the terms farthest from $N$, is known. Douglas, Shapiro and Shields \cite[Theorem~2.5.1]{DSS} use it, with roots of unity of order $2^k$, to show that a function $\sum_ka_kz^{2^k}$ in $H^2$ with infinitely many nonzero coefficients has no \emph{pseudocontinuation}: its boundary values do not coincide almost everywhere on $\T$ with those of a meromorphic function of bounded characteristic in $\{|z|>1\}$. J\"oricke \cite[Theorem~1]{Jo} uses it for power series in which every exponent is an integer multiple of the preceding one, and for coincidence on a set of positive measure. Kozma and Olevskii use small rotations. In \cite[end of \S4]{KO} they call $\Lambda\subset\Z$ a \emph{Privalov spectrum} if a series $\sum_{n\in\Lambda}c(n)e^{int}$ that converges to $0$ at every point of a set of positive measure must have $c(n)=0$ for all $n$; they show by such a rotation that $\{-2^n:n\ge1\}\cup\Z^+$ is a Privalov spectrum, and they ask: ``how sparse must $Q$ be in order to ensure that $-Q\cup\Z^+$ is a Privalov spectrum? This problem was considered by F.~Nazarov in the early 90s in an unpublished work (private communication).'' They add that small rotations also work when $Q$ increases very fast. Their question is a qualitative relative of Statement (L$^*$), and Theorem~G is a quantitative version of the rotation argument for finite heads. The bounds, the condition on the greatest common divisors and the uniformity in $F$ are new as far as we can tell.
+
+The extremal problem behind Theorem~H is known in prediction theory: its value is the error in the linear prediction of a stationary sequence from its past when the observations at the times $-k_1,\dots,-k_n$ are missing (Remark~\ref{rem:gram}). Bondon \cite{Bo} gives an explicit formula for this error; see also Nakazi \cite{Nk} for a block of missing observations, and Pourahmadi, Inoue and Kasahara \cite{PIK}. We have not found bounds for lacunary times there, and Theorems~H and~I are new as far as we can tell. If the whole spectrum of $f$ lies in short intervals at lacunary distances, there are inequalities of Logvinenko--Sereda type, due to Kovrizhkin \cite{Kv} and to Saucedo and Tikhonov \cite{ST}. In Theorem~I nothing is assumed about $\hat f$ on the positive half-line.
+
+Corollary~H.1 and Proposition~\ref{prop:allsets} belong to the circle of questions in \cite{DSS,Jo,KO}: a function $f$ as in the corollary vanishes on a set exactly if there the values of $\sum_{m\ge0}\hat f(m)z^m$ and of $-\sum_j\hat f(-q_j)z^{-q_j}$ coincide. If every $q_j$ divides $q_{j+1}$, the statement for all sets of positive measure is contained in J\"oricke's theorem. If $f$ vanishes on an interval, it is enough that $Q$ has density zero, by a theorem of Anderson and Clunie \cite[Theorem~3]{AC}. For general Hadamard lacunary sets $Q$, and even for finite unions of them and for all $\Lambda(1)$-sets, it is known that a power series with these exponents has no pseudocontinuation, that is, no coincidence almost everywhere on the whole circle \cite[Theorem~2.5.5]{DSS}, \cite{Ab}, \cite{Al}. For general lacunary $Q$ and sets of positive measure that contain no interval we have not found Corollary~H.1 or Proposition~\ref{prop:allsets} in the literature. They concern functions in $L^2(\T)$ and do not answer the question of Kozma and Olevskii, because the series in the definition of a Privalov spectrum need not have square summable coefficients.
 
 \subsection{Scope and organization}\label{sec:scope}
-We do not answer Problem~Q: this paper is a partial answer. Problem~Q is reduced to Statement (L$^*$), which remains open in general; we prove it when $F$ contains a comb, when $F$ contains an arc of length bounded below, with constants depending on that bound (Theorem~E), and for every $F$ when the head has the arithmetic structure of Theorem~G. Section~\ref{sec:prelim} collects the preliminaries and the common reduction (Lemma~\ref{lem:reduction}). Section~\ref{sec:gauss} proves Proposition~\ref{prop:gauss}, Section~\ref{sec:near} proves Theorem~A, Section~\ref{sec:block} proves Theorem~B, Section~\ref{sec:onescale} proves Lemma~\ref{lem:euler} and Theorem~C, Section~\ref{sec:scales} proves Theorem~D and its corollaries, Section~\ref{sec:Lstar} discusses Statement (L$^*$), Section~\ref{sec:arcs} proves Theorems~E and F, Section~\ref{sec:arith} proves Theorem~G, and Section~\ref{sec:open} summarizes the open questions.
+We do not answer Problem~Q: this paper is a partial answer. Problem~Q is reduced to Statement (L$^*$), which remains open in general; we prove it when $F$ contains a comb, when $F$ contains an arc of length bounded below, with constants depending on that bound (Theorem~E), and for every $F$ when the head has the arithmetic structure of Theorem~G. For sets $F$ of measure close to $1$, which suffice for Problem~Q, we prove its inequality for heads at lacunary distances from $N$ (Theorem~H). Section~\ref{sec:prelim} collects the preliminaries and the common reduction (Lemma~\ref{lem:reduction}). Section~\ref{sec:gauss} proves Proposition~\ref{prop:gauss}, Section~\ref{sec:near} proves Theorem~A, Section~\ref{sec:block} proves Theorem~B, Section~\ref{sec:onescale} proves Lemma~\ref{lem:euler} and Theorem~C, Section~\ref{sec:scales} proves Theorem~D and its corollaries, Section~\ref{sec:Lstar} discusses Statement (L$^*$), Section~\ref{sec:arcs} proves Theorems~E and F, Section~\ref{sec:arith} proves Theorem~G, Section~\ref{sec:lac} proves Theorem~H and Corollary~H.1, Section~\ref{sec:short} proves Theorem~I, and Section~\ref{sec:open} summarizes the open questions.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -732,6 +775,7 @@ By (b), Statement (L$^*$) concerns only the window $An\le\log\frac1\rho\le8n\log
 \item Heads in $q$ groups as in Proposition~\ref{prop:iter}: $C=2(4900q^2/\eta)^{3.05}$ and $\vartheta=\frac18$, which is uniform in $n$ for bounded $q$.
 \item Every head, if $F$ contains an open arc of length $\ell$ or a comb $A_{M,\alpha}$: Theorem~E gives $C=\sqrt2e/\ell$ and $\vartheta=\frac\ell2$, respectively $C=2\sqrt2e$ and $\vartheta=\frac14$ (Section~\ref{sec:arcs}).
 \item Heads $\{N-k_1,\dots,N-k_n\}$, $k_1<\dots<k_n$, such that $\gcd(k_{j+1},\dots,k_n)$ does not divide $k_j$ for any $j<n$: Theorem~G gives $C=4$ and $\vartheta=\frac1{64}$ (Section~\ref{sec:arith}).
+\item Heads $\{N-k_1,\dots,N-k_n\}$ with $k_j\le\eta k_{j+1}$ for all $j<n$, where $0<\eta<1$, for sets $F$ with $|F|\ge\nu$ and $\nu>R(\eta)/(R(\eta)+1)$: Theorem~H gives $C=\sqrt2$ and $\vartheta=\nu-R(\eta)(1-\nu)$ (Section~\ref{sec:lac}).
 \end{itemize}
 
 \begin{remark}[the lacunary head]\label{rem:lacunary}
@@ -746,7 +790,7 @@ For $n=1$ the factor $1+\log\frac1G$ in Nazarov's Lemma~2.5 cannot be replaced b
 The bound $|c_n|\le C^n(1+\log\frac1G)^nG/n!$ is false for every constant $C$. Let $h=N^{-1/2}\sum_{k<N}z^k$. Then $\|h\|_2=1$, and $G(h)=N^{-1/2}G(1-z^N)/G(1-z)=N^{-1/2}$, since $1-z^N$ and $1-z$ are outer with value $1$ at the origin. The coefficient $c_{N-1}=\hat h(N-1)$ equals $G(h)$, while $(C(1+\frac12\log N))^{N-1}/(N-1)!\to0$ as $N\to\infty$. Here $\log\frac1G=\frac12\log N$ is much smaller than $n=N-1$, so the example lies far below the critical window described after Proposition~\ref{prop:Lstar}.
 \end{remark}
 
-\emph{Heuristic.} If the scales of the head were infinitely far apart, the head terms would behave like independent unimodular factors, and iterating Jensen's inequality over the scales would lose nothing. This is our reason to expect (L$^*$), but it is not a proof.
+\emph{Heuristic.} If the scales of the head were infinitely far apart, the head terms would behave like independent unimodular factors, and iterating Jensen's inequality over the scales would lose nothing. This is our reason to expect (L$^*$), but it is not a proof. For lacunary heads and sets $F$ of measure close to $1$, Theorem~H confirms it: the bound there does not depend on the number of scales.
 
 \section{Arcs and combs: Theorems E and F}\label{sec:arcs}
 
@@ -862,7 +906,7 @@ Let $m_0=\min_\T\re W$, attained at $\zeta_1\in\T$, and let $\eps>0$. By continu
 
 The hypothesis $\rho>0$ is needed: if $\rho=0$, every admissible $h$ vanishes on $F$, hence $h\equiv0$ because $|F|>0$, and the supremum is $0$. Neither the head nor the condition $|F|\ge\frac12$ plays a role in the proof.
 
-\emph{The remaining case.} By Theorem~E, Statement (L$^*$) holds for every head when $F$ contains a comb or an arc of length bounded below. For every $F$ it holds when the head occupies boundedly many scales (Section~\ref{sec:Lstar}) or has the arithmetic structure of Theorem~G (Section~\ref{sec:arith}). For other heads spread over unboundedly many scales it remains open, in general, for sets $F$ that contain neither a comb nor an arc of length bounded below; Remark~\ref{rem:residue} covers some of these heads when $|F|$ is bounded below by a number larger than $\frac12$. The open case includes sets that are not thick by arcs at any single scale, that is, for which there is no $M$ such that every arc of length $\frac1M$ contains an arc of $F$ of length $\frac cM$ with a fixed $c>0$; nowhere dense sets of measure $\frac12$ are an example. For nowhere dense $F$, Proposition~\ref{prop:weights} excludes weights continuous up to $\T$, and the averaging argument of Theorem~E has no arc to work with. The head $\{N-\lfloor(3/2)^j\rfloor:1\le j\le n\}$, $n\to\infty$, with a nowhere dense set $F$ is an example that none of our results covers (Remark~\ref{rem:scope}). In terms of Problem~Q, the open case consists of functions whose spectral mass on $\Rm$ is spread over many scales and whose large values do not lie in boundedly many intervals.
+\emph{The remaining case.} By Theorem~E, Statement (L$^*$) holds for every head when $F$ contains a comb or an arc of length bounded below. For every $F$ it holds when the head occupies boundedly many scales (Section~\ref{sec:Lstar}) or has the arithmetic structure of Theorem~G (Section~\ref{sec:arith}), and its inequality holds for heads at lacunary distances from $N$ when $|F|$ is close to $1$ (Section~\ref{sec:lac}). For other heads spread over unboundedly many scales it remains open, in general, for sets $F$ that contain neither a comb nor an arc of length bounded below; Remark~\ref{rem:residue} covers some of these heads when $|F|$ is bounded below by a number larger than $\frac12$. The open case includes sets that are not thick by arcs at any single scale, that is, for which there is no $M$ such that every arc of length $\frac1M$ contains an arc of $F$ of length $\frac cM$ with a fixed $c>0$; nowhere dense sets of measure $\frac12$ are an example. For nowhere dense $F$, Proposition~\ref{prop:weights} excludes weights continuous up to $\T$, and the averaging argument of Theorem~E has no arc to work with. The head $\{N-\lfloor(3/2)^j\rfloor:1\le j\le n\}$, $n\to\infty$, with a nowhere dense set $F$ of measure at most $\frac45$ is an example that none of our results covers (Remark~\ref{rem:scope}). In terms of Problem~Q, where $|F|$ may be taken close to $1$, the open case consists of functions whose spectral mass on $\Rm$ is spread over many scales, and not only over single short intervals at lacunary distances as in Theorem~I, and whose large values do not lie in boundedly many intervals.
 
 \section{Heads with arithmetic structure: Theorem G}\label{sec:arith}
 
@@ -953,16 +997,248 @@ and \eqref{eq:gcd} is not needed. Indeed, the function $\frac1m\sum_{i=0}^{m-1}e
 
 (c) By \eqref{eq:gcd}, $n\le1+\log_2k_n$. In Lemma~\ref{lem:reduction} with $\Lambda=0$ the distances of the head from $N=D$ are the numbers $|m|$, $m\in\cM$, where $m\omega$ lies in the far part of the spectral set. For a general spectral set there is no reason for \eqref{eq:gcd} to hold, and we know no class of spectral sets for which Theorem~G gives a new case of Problem~Q.
 
-(d) Condition \eqref{eq:gcd} fails for lacunary heads with a small ratio. For $k_j=\lfloor(3/2)^j\rfloor$, $1\le j\le n$, it fails for every $n\ge3$, since $k_n\le(3/2)^n<2^{n-1}$. This head has at most two terms in each dyadic scale. For large $n$ Remark~\ref{rem:residue} does not cover it either, unless $|F|$ is very close to $1$: a computation in exact arithmetic shows that every integer $m$ with $2\le m\le3000$ divides one of the numbers $\lfloor(3/2)^j\rfloor$, $1\le j\le45259$. For general sets $F$, even of measure close to $1$, we do not know whether the inequality of (L$^*$) holds for it with constants independent of $n$.
+(d) Condition \eqref{eq:gcd} fails for lacunary heads with a small ratio. For $k_j=\lfloor(3/2)^j\rfloor$, $1\le j\le n$, it fails for every $n\ge3$, since $k_n\le(3/2)^n<2^{n-1}$. This head has at most two terms in each dyadic scale. For large $n$ Remark~\ref{rem:residue} does not cover it either, unless $|F|$ is very close to $1$: a computation in exact arithmetic shows that every integer $m$ with $2\le m\le3000$ divides one of the numbers $\lfloor(3/2)^j\rfloor$, $1\le j\le45259$. For $|F|>\frac45$ the inequality of (L$^*$) holds for this head by Theorem~H, with constants that depend only on $|F|$. For general sets $F$ with $\frac12\le|F|\le\frac45$ we do not know whether it holds with constants independent of $n$.
+\end{remark}
+
+\section{Lacunary heads: Theorem H}\label{sec:lac}
+
+\subsection{The dual extremal problem}\label{sec:dual}
+In Sections~\ref{sec:dual} and \ref{sec:separated} we fix $0<\nu<1$, a measurable set $F\subset\T$ with $|F|=\nu$, a number $0<\rho\le1$ and a function $h\in H^2$ with $\|h\|_2\le1$ and $\int_F|h|^2\le\rho^2$. Let $N\ge1$, $0\le L\le N$ and $n\ge0$ be integers, and let $L<k_1<\dots<k_n\le N$ be integers such that
+\begin{equation}\label{eq:lachead}
+\hat h(N-k)=0\qquad\text{for all integers $k$ with $L<k\le N$ and }k\notin\{k_1,\dots,k_n\}.
+\end{equation}
+So the head of $h$ is contained in the near block $[N-L,N-1]$ and in $\{N-k_1,\dots,N-k_n\}$. Let $\Omega$ be the outer function with $|\Omega|=\rho^{-1}$ on $F$, $|\Omega|=1$ on $\T\setminus F$ and $\Omega(0)>0$, that is, $\Omega=\exp(\log\frac1\rho\,\cH[\chi_F])$ in the notation of (H2). Then $\Omega(0)=\rho^{-\nu}$. We put $\psi=\Omega/\Omega(0)$ and
+\[
+\Gamma(x)=\Bigl(\sum_{0\le q\le x}|\hat\psi(q)|^2\Bigr)^{1/2}\qquad(x\ge0).
+\]
+The function $\Gamma$ is non-decreasing, $\Gamma(0)=\psi(0)=1$, and
+\begin{equation}\label{eq:growth}
+\Gamma(x)\le\|\psi\|_2=\rho^\nu\bigl(\nu\rho^{-2}+1-\nu\bigr)^{1/2}\le\rho^{-(1-\nu)} .
+\end{equation}
+
+\begin{lemma}\label{lem:dual}
+Let $v$ be a polynomial with $v(0)=1$ such that $\widehat{\psi v}(k)=0$ for $k=1,\dots,L$ and for $k=k_1,\dots,k_n$. Then $|\hat h(N)|\le\sqrt2\,\rho^\nu\|v\|_2$.
+\end{lemma}
+
+\begin{proof}
+We have $\int_\T\bar z^N h\,\psi v=\sum_{k=0}^N\widehat{\psi v}(k)\,\hat h(N-k)$. The term with $k=0$ is $\hat h(N)$. For $1\le k\le N$ one of the two factors is $0$, by the hypothesis on $v$ or by \eqref{eq:lachead}. Hence
+\[
+|\hat h(N)|\le\frac1{\Omega(0)}\int_\T|h|\,|\Omega|\,|v|\le\rho^\nu\|v\|_2\Bigl(\int_\T|h|^2|\Omega|^2\Bigr)^{1/2},
+\]
+and $\int_\T|h|^2|\Omega|^2=\rho^{-2}\int_F|h|^2+\int_{\T\setminus F}|h|^2\le2$.
+\end{proof}
+
+\begin{proposition}\label{prop:product}
+Put $k_0=L$, and let $S_L=1$ if $L=0$ and $S_L=2^L\rho^{-2(1-\nu)}$ if $L\ge1$. Then
+\begin{equation}\label{eq:product}
+|\hat h(N)|\le\sqrt2\,\rho^\nu\,S_L\prod_{i=1}^n\frac{\Gamma(k_i)}{\Gamma(k_i-k_{i-1}-1)} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We construct polynomials $v_0,\dots,v_n$ with the following properties for $0\le i\le n$.
+\begin{itemize}
+\item[(a)] The frequencies of $v_i$ lie in $[0,k_i]$, and $v_i(0)=1$.
+\item[(b)] $\widehat{\psi v_i}(k)=0$ for $k=1,\dots,L$ and for $k=k_1,\dots,k_i$.
+\item[(c)] $\|v_0\|_2\le S_L$, and $\|v_i\|_2\le\|v_{i-1}\|_2\,\Gamma(k_i)/\Gamma(k_i-k_{i-1}-1)$ if $i\ge1$.
+\end{itemize}
+Then Lemma~\ref{lem:dual} with $v=v_n$ gives \eqref{eq:product}.
+
+\emph{The polynomial $v_0$.} The function $\psi$ has no zeros in $\D$. Let $v_0=\sum_{k=0}^L\widehat{\psi^{-1}}(k)z^k$ be the partial sum of degree $L$ of the Taylor series of $\psi^{-1}$; so $v_0(0)=1$. For $1\le k\le L$ the coefficient $\widehat{\psi v_0}(k)$ contains only the first $k+1$ coefficients of $v_0$, so it is equal to the coefficient of $z^k$ in $\psi\psi^{-1}=1$, which is $0$. If $L=0$, then $v_0=1$. Let $L\ge1$. For $|z|\le\frac12$ the Poisson kernel $P_z$ is at most $3$, so
+\[
+\log|\psi(z)|=\Bigl(\int_FP_z-\nu\Bigr)\log\frac1\rho=\Bigl(1-\nu-\int_{\T\setminus F}P_z\Bigr)\log\frac1\rho\ge-2(1-\nu)\log\frac1\rho ,
+\]
+and Parseval's identity on the circle $|z|=\frac12$ gives $\sum_{k\ge0}4^{-k}|\widehat{\psi^{-1}}(k)|^2\le\rho^{-4(1-\nu)}$. Hence $\|v_0\|_2\le2^L\rho^{-2(1-\nu)}$.
+
+\emph{From $v_{i-1}$ to $v_i$.} Let $i\ge1$, $p_i=k_i-k_{i-1}-1\ge0$, $R_i=\widehat{\psi v_{i-1}}(k_i)$ and
+\[
+w_i=-\frac{R_i}{\Gamma(p_i)^2}\sum_{q=0}^{p_i}\overline{\hat\psi(q)}\,z^{k_i-q},\qquad v_i=v_{i-1}+w_i .
+\]
+The frequencies of $w_i$ lie in the gap $[k_{i-1}+1,k_i]$. This gives (a). It also shows that $\psi w_i$ has no frequencies below $k_{i-1}+1$, so the conditions in (b) at the positions $k\le k_{i-1}$ remain true. At $k_i$ we have $\widehat{\psi w_i}(k_i)=-R_i\,\Gamma(p_i)^{-2}\sum_{q\le p_i}|\hat\psi(q)|^2=-R_i$, and therefore $\widehat{\psi v_i}(k_i)=0$. To prove (c), note that every frequency $m$ of $v_{i-1}$ satisfies $m\le k_{i-1}$, that is, $k_i-m\ge p_i+1$. So only the coefficients $\hat\psi(q)$ with $p_i<q\le k_i$ occur in $R_i=\sum_m\hat v_{i-1}(m)\,\hat\psi(k_i-m)$, and $|R_i|^2\le\|v_{i-1}\|_2^2\,(\Gamma(k_i)^2-\Gamma(p_i)^2)$ by the Cauchy--Schwarz inequality. Since $v_{i-1}$ and $w_i$ have no common frequencies and $\|w_i\|_2=|R_i|/\Gamma(p_i)$,
+\[
+\|v_i\|_2^2=\|v_{i-1}\|_2^2+\frac{|R_i|^2}{\Gamma(p_i)^2}\le\|v_{i-1}\|_2^2\,\frac{\Gamma(k_i)^2}{\Gamma(p_i)^2}.\qedhere
+\]
+\end{proof}
+
+\begin{remark}[prediction with missing observations; Gram determinants]\label{rem:gram}
+Let $J=\{1,\dots,L\}\cup\{k_1,\dots,k_n\}$, and let $\mu_J$ be the least norm $\|v\|_2$ of a function $v\in H^2$ with $v(0)=1$ and $\widehat{\psi v}(k)=0$ for all $k\in J$. The substitution $u=\psi v$ shows that $\rho^{\nu}\mu_J$ is the least value of $(\int_\T|u|^2|\Omega|^{-2})^{1/2}$ over the $u\in H^2$ with $u(0)=1$ and $\hat u(k)=0$ for $k\in J$. So it is the error in the linear prediction of a stationary sequence with spectral density $|\Omega|^{-2}=\rho^2\chi_F+\chi_{\T\setminus F}$ from its past, when the observations at the times $-k$, $k\in J$, are missing. For general densities and finite sets $J$ it is given by a formula of Bondon \cite[Theorem~3.1]{Bo}. In our notation, let $C_j=\sum_{m=0}^j\overline{\hat\psi(j-m)}\,z^m$. Then $\widehat{\psi v}(j)=\langle v,C_j\rangle$ and $C_0=1$, so $\mu_J$ is the reciprocal of the distance of $1$ from the span of the $C_j$, $j\in J$, and
+\[
+\mu_J^2=\frac{D(C_j:j\in J)}{D(C_j:j\in J\cup\{0\})},
+\]
+where $D$ denotes the Gram determinant. This gives a second proof of \eqref{eq:product}. A Gram determinant is the product of the squared distances of each vector from the span of the preceding ones, in any order. The distance of $C_{k_i}$ from the polynomials of degree at most $k_{i-1}$ is $\Gamma(k_i-k_{i-1}-1)$, and $D(C_0,\dots,C_L)=1$ because $C_j$ has degree $j$ and leading coefficient $1$; so the denominator is at least $\prod_i\Gamma(k_i-k_{i-1}-1)^2$. Since $\|C_{k_i}\|_2=\Gamma(k_i)$, the numerator is at most $D(C_1,\dots,C_L)\prod_i\Gamma(k_i)^2$. Finally, $v_0$ is orthogonal to $C_1,\dots,C_L$, has degree at most $L$, and $\langle v_0,C_0\rangle=1$; so the distance of $C_0$ from the span of $C_1,\dots,C_L$ is $1/\|v_0\|_2$, and $D(C_1,\dots,C_L)=\|v_0\|_2^2\le S_L^2$.
+\end{remark}
+
+\subsection{Separated and lacunary distances}\label{sec:separated}
+
+\begin{proposition}\label{prop:separated}
+Let $r\ge1$ be an integer such that
+\begin{equation}\label{eq:separated}
+k_i-k_{i-1}>k_{i-r}\qquad\text{for all $i$ with }r<i\le n .
+\end{equation}
+Then $|\hat h(N)|\le\sqrt2\,\rho^{\nu-r(1-\nu)}$ if $L=0$, and $|\hat h(N)|\le\sqrt2\,2^L\rho^{\nu-(r+2)(1-\nu)}$ if $L\ge1$.
+\end{proposition}
+
+\begin{proof}
+For $r<i\le n$ we have $k_i-k_{i-1}-1\ge k_{i-r}$, because all these numbers are integers. So the denominators in \eqref{eq:product} are at least $\Gamma(k_{i-r})$ for $i>r$, and at least $1$ for $i\le r$. Hence the product in \eqref{eq:product} is at most
+\[
+\prod_{i=1}^n\Gamma(k_i)\Big/\prod_{i=1}^{n-r}\Gamma(k_i)\le\max_{i\le n}\Gamma(k_i)^{\min(r,n)}\le\rho^{-r(1-\nu)},
+\]
+by \eqref{eq:growth}, where the second product is $1$ if $n\le r$. The claim follows from \eqref{eq:product}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~H]
+The hypotheses remain true if $F$ is replaced by a subset, so we may assume that $|F|=\nu$. We are in the situation of Section~\ref{sec:dual} with $L=0$. Let $r=R(\eta)$ and $r<i\le n$. Then $k_{i-1}\le\eta k_i$ and $k_{i-r}\le\eta^rk_i$, so
+\[
+k_i-k_{i-1}\ge(1-\eta)k_i>\eta^rk_i\ge k_{i-r} ,
+\]
+and Proposition~\ref{prop:separated} applies.
+\end{proof}
+
+For $k_j=\lfloor(3/2)^j\rfloor$, $j\ge1$, we have $k_j\le\frac57k_{j+1}$ for all $j$. Indeed, $k_1,\dots,k_6=1,2,3,5,7,11$, and for $j\ge6$ we have $k_{j+1}/k_j>\frac32-(\frac23)^j>\frac75$. Since $(\frac57)^3>\frac27>(\frac57)^4$, $R(\frac57)=4$. So Theorem~H gives $|\hat h(N)|\le\sqrt2\,\rho^{5\nu-4}$ for the head $\{N-\lfloor(3/2)^j\rfloor:1\le j\le n\}$ and $|F|\ge\nu$.
+
+\begin{proof}[Proof of Corollary~H.1]
+Let $F$ be the set where $f=0$. If $Q$ is finite, then $z^mf\in H^2$ for some $m\ge0$, and $f=0$ by (H1), since $|F|>0$. Let $Q$ be infinite, and let $\|f\|_2\le1$ and $|F|<1$. We choose $\nu$ with $R(\eta)/(R(\eta)+1)<\nu\le|F|$; then $\vartheta:=\nu-R(\eta)(1-\nu)>0$. Fix $i\ge1$. For $n>i$ let
+\[
+T_n=\sum_{j>n}\hat f(-q_j)z^{-q_j},\qquad h=z^{q_n}(f-T_n),\qquad N=q_n-q_i .
+\]
+Since $f-T_n$ has no frequencies below $-q_n$, we have $h\in H^2$, and $\|h\|_2\le\|f\|_2\le1$. On $F$ we have $h=-z^{q_n}T_n$, so $\int_F|h|^2\le\|T_n\|_2^2$. If $0\le p<N$ and $\hat h(p)=\hat f(p-q_n)\ne0$, then $q_n-p>q_i$ and $q_n-p\in Q$, so $q_n-p=q_j$ and $N-p=q_j-q_i$ for some $j$ with $i<j\le n$. The numbers $q_j-q_i$, $i<j\le n$, satisfy
+\[
+q_j-q_i\le\eta q_{j+1}-q_i\le\eta(q_{j+1}-q_i) .
+\]
+So Theorem~H applies to $h$ with these distances and with every $\rho\in(0,1]$ such that $\rho\ge\|T_n\|_2$, and it gives $|\hat f(-q_i)|=|\hat h(N)|\le\sqrt2\,\rho^\vartheta$. The bound does not depend on the number $n-i$ of head terms, and $\|T_n\|_2\to0$ as $n\to\infty$. Hence $\hat f(-q_i)=0$. This holds for every $i$, so $f\in H^2$. Since $f=0$ on $F$ and $|F|>0$, (H1) gives $f=0$.
+\end{proof}
+
+\subsection{Zero sets of small measure}\label{sec:allsets}
+The condition on the measure in Corollary~H.1 comes from the method. The loss in Theorem~H is a power of $\rho^{-(1-\nu)}$, and $1-\nu=1-|F|$ is the harmonic measure of $\T\setminus F$ at the origin. We now replace the origin by a point near a density point of $F$, where the harmonic measure of $\T\setminus F$ is small. The resulting estimate depends on $F$ and not only on $|F|$, so it says nothing about Problem~Q, but it removes the condition in Corollary~H.1.
+
+\begin{proposition}\label{prop:allsets}
+Let $0<\eta<1$, and let $Q=\{q_1<q_2<\dots\}$ be a finite or infinite set of positive integers with $q_j\le\eta q_{j+1}$ for all $j$. Let $f\in L^2(\T)$ with $\hat f(-m)=0$ for every integer $m\ge1$ that is not in $Q$. If $f=0$ on a set of positive measure, then $f=0$ almost everywhere.
+\end{proposition}
+
+\begin{proof}
+Let $F$ be a set of positive measure on which $f=0$. As in the proof of Corollary~H.1 we may assume that $Q$ is infinite, $\|f\|_2\le1$ and $|F|<1$. Let
+\[
+\gamma=\min\bigl\{\eta^{-1}-1,(\eta^{-1}-1)^2\bigr\},\qquad r=\min\{j\ge1:3\eta^j\le1-\eta\} .
+\]
+By Fatou's theorem $\int_{\T\setminus F}P_{t\zeta}\to0$ as $t\to1$ for almost every $\zeta\in F$. So we can fix a point $z_0\in\D$, $z_0\ne0$, such that
+\[
+\eps:=\int_{\T\setminus F}P_{z_0}\quad\text{satisfies}\quad0<\eps\le\min\Bigl\{\frac1{2(r+1)},\frac\gamma2\Bigr\} .
+\]
+Let $s=|z_0|$ and $\alpha=\frac12(1-s^2)^{1/2}$. In this proof $C$ denotes constants that depend only on $\eta$, $s$ and $\eps$.
+
+\emph{Step 1 (the weight).} For $0<\rho\le1$ let $\Omega$ be the outer function with $|\Omega|=\rho^{-1}$ on $F$ and $|\Omega|=1$ on $\T\setminus F$. Then $|\Omega(z_0)|=\rho^{-(1-\eps)}$. Let $d_q=\hat\Omega(q)/\Omega(z_0)$ and $A(x)=(\sum_{0\le q\le x}|d_q|^2)^{1/2}$ for $0\le x\le\infty$. Since $\|\Omega\|_2\le\rho^{-1}$, we have $A(\infty)\le\rho^{-\eps}$. By the Cauchy--Schwarz inequality, applied to the terms with $q\le x$ and with $q>x$,
+\[
+1=\sum_{q\ge0}d_qz_0^q\le(1-s^2)^{-1/2}\bigl(A(x)+s^xA(\infty)\bigr),
+\]
+that is, $A(x)\ge2\alpha-s^xA(\infty)$. Hence
+\begin{equation}\label{eq:lower}
+A(x)\ge\alpha\qquad\text{if $x\ge0$ and }s^x\rho^{-\eps}\le\alpha .
+\end{equation}
+
+\emph{Step 2 (the dual function).} Let $1\le k_1<\dots<k_J$ be integers, $k_0=0$ and $p_i=k_i-k_{i-1}-1$. We construct $v\in L^2(\T)$ such that
+\begin{gather}
+\widehat{\Omega v}(-m)=z_0^m\quad(m\ge0),\qquad\widehat{\Omega v}(k_i)=0\quad(1\le i\le J),\label{eq:dualz}\\
+\|v\|_2\le\rho^{1-\eps}(1-s^2)^{-1/2}\prod_{i=1}^J\frac{A(2k_i)+s^{k_i}\rho^{-\eps}}{A(p_i)} .\label{eq:dualnorm}
+\end{gather}
+Let $v_0=\Omega(z_0)^{-1}\sum_{m\ge0}z_0^mz^{-m}$ on $\T$. Then $\|v_0\|_2=\rho^{1-\eps}(1-s^2)^{-1/2}$. As $\sum_{m\ge0}z_0^mz^{-m}=z/(z-z_0)$ on $\T$, we have
+\[
+\Omega v_0=\sum_{m\ge0}z_0^mz^{-m}+\frac z{\Omega(z_0)}\cdot\frac{\Omega-\Omega(z_0)}{z-z_0} ,
+\]
+and the last term belongs to $zH^2$. So $\widehat{\Omega v_0}(-m)=z_0^m$ for $m\ge0$. For $1\le i\le J$ let
+\[
+R_i=\frac{\widehat{\Omega v_{i-1}}(k_i)}{\Omega(z_0)}=\sum_{m\le k_{i-1}}\hat v_{i-1}(m)\,d_{k_i-m},\qquad
+w_i=-\frac{R_i}{A(p_i)^2}\sum_{q=0}^{p_i}\overline{d_q}\,z^{k_i-q},\qquad v_i=v_{i-1}+w_i ;
+\]
+here $A(p_i)\ge|d_0|>0$, and by induction $v_{i-1}$ has no frequencies above $k_{i-1}$. As in the proof of Proposition~\ref{prop:product}, the frequencies of $w_i$ lie in $[k_{i-1}+1,k_i]$, the functions $\Omega v_i$ and $\Omega v_{i-1}$ have the same coefficients at all positions up to $k_{i-1}$, and $\widehat{\Omega v_i}(k_i)=0$. So $v=v_J$ satisfies \eqref{eq:dualz}. In the sum for $R_i$ the terms with $m\ge-k_i$ contain only the $d_q$ with $p_i<q\le2k_i$. For $m<-k_i$ we have $\hat v_{i-1}(m)=\hat v_0(m)=\Omega(z_0)^{-1}z_0^{|m|}$, because $w_1,\dots,w_{i-1}$ have only positive frequencies. The Cauchy--Schwarz inequality gives
+\[
+|R_i|\le\|v_{i-1}\|_2\bigl(A(2k_i)^2-A(p_i)^2\bigr)^{1/2}+\|v_0\|_2\,s^{k_i}A(\infty) ,
+\]
+and $\|v_0\|_2\le\|v_{i-1}\|_2$, because $v_0,w_1,\dots,w_{i-1}$ are pairwise orthogonal. Since $w_i\perp v_{i-1}$ and $\|w_i\|_2=|R_i|/A(p_i)$, and since $b^2+((a^2-b^2)^{1/2}+t)^2\le(a+t)^2$ for $a\ge b\ge0$ and $t\ge0$, we obtain
+\[
+\frac{\|v_i\|_2^2}{\|v_{i-1}\|_2^2}\le1+\frac{\bigl((A(2k_i)^2-A(p_i)^2)^{1/2}+s^{k_i}\rho^{-\eps}\bigr)^2}{A(p_i)^2}\le\frac{(A(2k_i)+s^{k_i}\rho^{-\eps})^2}{A(p_i)^2} .
+\]
+This proves \eqref{eq:dualnorm}.
+
+\emph{Step 3 (decay of $\hat f(-q_l)$).} For $l\ge1$ let $B_l(z)=\sum_{m\ge0}\hat f(m-q_l)z^m\in H^2$. We claim that
+\begin{equation}\label{eq:Bl}
+|B_l(z_0)|\le C\,s^{q_l}\qquad\text{for all large }l .
+\end{equation}
+Let $k_i=q_{l+i}-q_l$ for $i\ge1$. As in the proof of Corollary~H.1, $k_i\le\eta k_{i+1}$, and $k_1\ge(\eta^{-1}-1)q_l$. Define $\rho$ by $s^{\gamma q_l-1}\rho^{-\eps}=\alpha$; for large $l$ this gives $0<\rho<1$. Choose $J\ge1$ with $\sum_{i>J}|\hat f(-q_{l+i})|^2\le\rho^2$, and let $h=z^{q_l}f-\sum_{i>J}\hat f(-q_{l+i})z^{-k_i}$. The frequencies of $h$ lie in $\{-k_1,\dots,-k_J\}\cup\Z_{\ge0}$, and its part with frequencies $\ge0$ is $B_l$. Moreover $\|h\|_2\le1$, and $\int_F|h|^2\le\rho^2$ because $f=0$ on $F$. So $\int_\T|h|^2|\Omega|^2\le2$, and with $v$ from Step~2, \eqref{eq:dualz} gives
+\[
+|B_l(z_0)|=\Bigl|\sum_{m\in\Z}\hat h(m)\widehat{\Omega v}(-m)\Bigr|=\Bigl|\int_\T h\,\Omega v\Bigr|\le\sqrt2\,\|v\|_2 .
+\]
+We estimate \eqref{eq:dualnorm}. First, $p_1=k_1-1\ge\gamma q_l-1$, and for $i\ge2$, $p_i\ge(\eta^{-1}-1)k_{i-1}-1\ge(\eta^{-1}-1)k_1-1\ge\gamma q_l-1$. By \eqref{eq:lower} and the choice of $\rho$, $A(p_i)\ge\alpha$ for all $i$. Next, $k_i\ge k_1+i-1\ge\gamma q_l-1+i$, so $s^{k_i}\rho^{-\eps}\le\alpha s^i\le s^iA(2k_i)$. These terms increase the product by a factor of at most $\prod_i(1+s^i)\le C$. Finally, for $i>r$,
+\[
+p_i\ge(1-\eta)k_i-1\ge(1-\eta)\eta^{-r}k_{i-r}-1\ge3k_{i-r}-1\ge2k_{i-r},
+\]
+so $A(p_i)\ge A(2k_{i-r})$. Therefore, in the product of the quotients $A(2k_i)/A(p_i)$, all numerators except the last $\min(r,J)$ cancel; the remaining numerators are at most $\rho^{-\eps}$ and the remaining $\min(r,J)$ denominators are at least $\alpha$. As $\rho^{-\eps}/\alpha\ge1$, the product is at most $(\rho^{-\eps}/\alpha)^r$. Altogether, $|B_l(z_0)|\le C\rho^{1-(r+1)\eps}\le C\rho^{1/2}$, and
+\[
+\rho^{1/2}=\bigl(\rho^\eps\bigr)^{1/(2\eps)}=\bigl(\alpha^{-1}s^{\gamma q_l-1}\bigr)^{1/(2\eps)}\le C\,s^{q_l} ,
+\]
+because $\gamma/(2\eps)\ge1$. This proves \eqref{eq:Bl}.
+
+\emph{Step 4 (conclusion).} For $z\ne0$ in $\D$ let $H_l(z)=z^{-q_l}B_l(z)=\sum_{m\ge-q_l}\hat f(m)z^m$. By \eqref{eq:Bl}, $|H_l(z_0)|\le C$ for all large $l$, and $\hat f(-q_l)z_0^{-q_l}=H_l(z_0)-H_{l-1}(z_0)$. Hence $|\hat f(-q_l)|\le C\,s^{q_l}$ for all large $l$. So $\Phi(z)=\sum_{m\in\Z}\hat f(m)z^m$ is analytic in the annulus $s<|z|<1$, and $H_l\to\Phi$ there. By Fatou's theorem there is a nonempty open set of points $z\in\D$ with $|z|>s^{1/2}$ and $w:=\int_FP_z>\frac12$. Fix such a point, and let $T_l(\zeta)=\sum_{j>l}\hat f(-q_j)\zeta^{-q_j}$ for $\zeta\in\T$. Then $B_l(\zeta)=\zeta^{q_l}(f(\zeta)-T_l(\zeta))$ on $\T$. So $\|B_l\|_2\le1$, and the norm of $B_l$ in $L^2(F)$ is at most $\|T_l\|_2\le C\,s^{q_{l+1}}$, which is at most $1$ for large $l$. By (H1) and Jensen's inequality, as in the proof of Lemma~\ref{lem:twoconst}, $|B_l(z)|\le(2\max_\T P_z)^{1/2}(C\,s^{q_{l+1}})^w$. Since $w>\frac12$ and $q_{l+1}>q_l$,
+\[
+|H_l(z)|=|z|^{-q_l}|B_l(z)|\le C_z\bigl(s^{1/2}/|z|\bigr)^{q_l}\longrightarrow0\qquad(l\to\infty)
+\]
+with a number $C_z$ that does not depend on $l$. So $\Phi=0$ on a nonempty open set, hence $\Phi\equiv0$, and $\hat f(m)=0$ for all $m$ by the uniqueness of the Laurent expansion.
+\end{proof}
+
+\section{Short spectral intervals at lacunary distances: Theorem I}\label{sec:short}
+
+\begin{proof}[Proof of Theorem~I]
+Let $M=R+3$ and $\nu=1-\frac1{2M}$. Since $\eta^R<1-\eta$, there is $\eta'\in(\eta,1)$ with $(\eta')^R<1-\eta'$. Suppose that $f\ne0$; we may assume that $\|f\|_2=1$. By Lemma~\ref{lem:rearr} there are sets $E_k$ with $|E_k|\le a_k$ and $\delta_{E_k}=\alpha_f(a_k)\to0$. By Lemma~\ref{lem:conclude} it is enough to show that $\hat f_{E_k}(\lambda)\to0$ for every $\lambda\in\R$. We fix $\lambda$. In what follows $k$ is sufficiently large, and $J_i=[-t_i-\ell_i,-t_i]$ are the intervals in the definition of $\Sigma_k$.
+
+\emph{Step 1 (reduction).} Let $a=Ma_k$ and $\Lambda=\Lambda_k+|\lambda|$. Choose $T>\Lambda$ such that $\int_{-\infty}^{-T}|\hat f(\xi+\lambda)|^2d\xi\le e^{-(C+1)a_k\Lambda_k}$, and let
+\[
+\Sf=(-T,-\Lambda)\cap\bigcup_i(J_i-\lambda),\qquad\delta=\alpha_f(a_k)+\int_{\Rm\setminus\Sigma_k}|\hat f|^2+e^{-(C+1)a_k\Lambda_k} .
+\]
+If $-T<\xi<-\Lambda$ and $\xi\notin\Sf$, then $\xi+\lambda<-\Lambda_k$ and $\xi+\lambda$ lies in none of the intervals $J_i$, so $\xi+\lambda\in\Rm\setminus\Sigma_k$. Hence $\delta_{E_k}+\int_{(-\infty,-\Lambda)\setminus\Sf}|\widehat{f^{(\lambda)}}|^2\le\delta$. By hypothesis $e^{Ca_k\Lambda_k}\delta\to0$; in particular $\delta\le e^{-Ca_k\Lambda_k}\le\frac12$. We apply Lemma~\ref{lem:reduction} to $f^{(\lambda)}$ and $E_k$ with these $a$, $\Lambda$, $\Sf$ and $\delta$, and with $u=u_3=\frac14$; this is possible because $|E_k|\le a_k\le a$. We obtain $\omega\in[\frac1{4a},\frac1{2a}]$, a set $F$ with
+\[
+|F|\ge1-\omega|E_k|\ge1-\frac{a_k}{2Ma_k}=\nu ,
+\]
+the number $L=\lfloor4a\Lambda\rfloor\ge1$, a finite set $\cM$ of integers $m\le-L-1$ with $m\omega\in\Sf$, and a function $h=\sum_{m\in\cM}c_mz^{D+m}+z^{D-L}B$ in $H^2$ with $\|h\|_2\le1$ and $\int_F|h|^2\le\rho^2:=\frac53\delta\le1$, such that $|\hat f_{E_k}(\lambda)|\le2\sqrt{9.6\,a}\,|\hat B(L)|$. We may replace $F$ by a subset of measure $\nu$.
+
+\emph{Step 2 (the head).} Let $N=D$, and let $k_1<\dots<k_n$ be the numbers $|m|$, $m\in\cM$, so that $L<k_1$ and $k_n\le N$. Then \eqref{eq:lachead} holds, and $\hat h(N)=\hat B(L)$. For every $j$ we have $k_j\omega>\Lambda$, and there is an index $i(j)$ with $t_{i(j)}\le k_j\omega-\lambda\le t_{i(j)}+\ell_{i(j)}$. Since $\ell_i\le c/a_k<\frac1{4Ma_k}=\frac1{4a}\le\omega$, an interval of length $\ell_i$ contains at most one point of the form $m\omega-\lambda$, $m\in\Z$. So the indices $i(j)$ are distinct, and they increase with $j$, because $t_{i+1}\ge t_i+\ell_i$ for all $i$. Therefore
+\[
+k_j\omega-\lambda\le t_{i(j)}+\ell_{i(j)}\le\eta\,t_{i(j)+1}\le\eta\,t_{i(j+1)}\le\eta(k_{j+1}\omega-\lambda) ,
+\]
+that is, $k_j\omega\le\eta k_{j+1}\omega+(1-\eta)\lambda$. As $k_{j+1}\omega>\Lambda\ge\Lambda_k$ and $\Lambda_k\to\infty$, we have $(1-\eta)|\lambda|\le(\eta'-\eta)k_{j+1}\omega$ for large $k$, and so $k_j\le\eta'k_{j+1}$ for all $j<n$. As in the proof of Theorem~H, for $R<i\le n$ this implies
+\[
+k_i-k_{i-1}\ge(1-\eta')k_i>(\eta')^Rk_i\ge k_{i-R} ,
+\]
+which is \eqref{eq:separated} with $r=R$.
+
+\emph{Step 3 (conclusion).} Since $\nu-(R+2)(1-\nu)=1-(R+3)(1-\nu)=\frac12$, Proposition~\ref{prop:separated} gives $|\hat B(L)|=|\hat h(N)|\le\sqrt2\,2^L\rho^{1/2}$. With $L\le4Ma_k(\Lambda_k+|\lambda|)$ and $\rho^{1/2}=(\frac53\delta)^{1/4}$ we get
+\[
+\log|\hat f_{E_k}(\lambda)|\le O(1)+\tfrac12\log a_k+4M\log2\;a_k(\Lambda_k+|\lambda|)-\tfrac C4a_k\Lambda_k\longrightarrow-\infty ,
+\]
+because $C>16M\log2$, $a_k\to\infty$ and $\Lambda_k\to\infty$.
+\end{proof}
+
+\begin{remark}[what is missing for general spectral sets]\label{rem:missing}
+(a) \emph{Long blocks.} The bound \eqref{eq:product} holds for every head, but we can estimate its right-hand side independently of $n$ only when the gaps between the distances are large, as in \eqref{eq:separated}. If $k_i=k_{i-1}+1$, then the $i$th factor is $\Gamma(k_i)$, and $\Gamma(k)$ increases to $\|\psi\|_2\ge\nu^{1/2}\rho^{-(1-\nu)}$ as $k\to\infty$. So, for small $\rho$, \eqref{eq:product} is trivial as soon as the head contains more than $\nu/(1-\nu)$ such pairs at sufficiently large distances from $N$. In Lemma~\ref{lem:reduction} heads of this kind occur when the spectral set contains intervals much longer than $1/a$, or several short intervals, in each of many scales. Lemma~\ref{lem:euler} removes any head that lies in one scale, but it cannot be iterated over an unbounded number of scales without loss (Remark~\ref{rem:loss}).
+
+(b) \emph{One step for a block.} The construction in the proof of Proposition~\ref{prop:product} can be carried out for blocks. For a polynomial $y$ let $\Gamma_y(x)=(\sum_{0\le q\le x}|\widehat{y\psi}(q)|^2)^{1/2}$. Let $\varkappa\ge0$, $A\ge\varkappa$ and $s\ge1$ be integers, and let $v$ be a polynomial of degree at most $\varkappa$ with $v(0)=1$. Then there is a polynomial $w$ with frequencies in $[\varkappa+1,A+s]$ such that $\widehat{\psi(v+w)}(A+j)=0$ for $1\le j\le s$ and
+\begin{equation}\label{eq:block}
+\|v+w\|_2\le\|v\|_2\,\sup_y\frac{\Gamma_y(A+s)}{\Gamma_y(A+s-\varkappa-1)} ,
+\end{equation}
+where $y$ runs over all polynomials $y\ne0$ of degree less than $s$. For $s=1$ this is the step in the proof of Proposition~\ref{prop:product}. To prove \eqref{eq:block}, write $y=\sum_{j=1}^sy_jz^{s-j}$. For every polynomial $g$ we have $\sum_jy_j\widehat{\psi g}(A+j)=\sum_m\hat g(m)\,\widehat{y\psi}(A+s-m)$. So, on the space of polynomials $w$ with frequencies in $[\varkappa+1,A+s]$, the linear functional $w\mapsto\sum_jy_j\widehat{\psi w}(A+j)$ has the norm $\Gamma_y(A+s-\varkappa-1)$. This is not $0$, because the lowest coefficient of $y\psi$ is that of $y$ and $A+s-\varkappa-1\ge s-1$. By duality the $s$ equations $\widehat{\psi w}(A+j)=-\widehat{\psi v}(A+j)$ have a solution $w$ with
+\[
+\|w\|_2=\sup_y\frac{|\sum_jy_j\widehat{\psi v}(A+j)|}{\Gamma_y(A+s-\varkappa-1)}\le\|v\|_2\,\sup_y\frac{\bigl(\Gamma_y(A+s)^2-\Gamma_y(A+s-\varkappa-1)^2\bigr)^{1/2}}{\Gamma_y(A+s-\varkappa-1)} ,
+\]
+and \eqref{eq:block} follows, since $v$ and $w$ are orthogonal. Suppose now that the $n$ distances of the head from $N$ form blocks at lacunary distances. If the product of the factors in \eqref{eq:block} over these blocks were at most $C^n\rho^{-\tau(1-\nu)}$ with absolute constants $C$ and $\tau$, then the inequality of (L$^*$) would hold for these heads when $|F|$ is close to $1$, and the logarithm could be removed in Problem~Q for spectral sets that consist of intervals of arbitrary length at lacunary distances from the origin. We do not know whether this is true.
+
+(c) \emph{The bound must depend on the lengths of the blocks.} For heads that consist of long blocks at lacunary distances no bound independent of $n$, as in Theorem~H, is possible, however close $|F|$ is to $1$ and however fast the distances grow. To see this, let $\cB\subset\N$ be a union of blocks $B_1,B_2,\dots$ of consecutive integers whose lengths tend to infinity, with $\max B_i\le\frac\eta4\min B_{i+1}$ for all $i$. By a theorem of Arutyunyan, quoted in \cite[Section~6]{OU}, every continuous function on $\T$ coincides, outside a set of arbitrarily small measure, with a function in $L^2(\T)$ whose spectrum lies in $\cB\cup(-\cB)$. If we start from a function that is supported in a short arc, we get $g\in L^2(\T)$, $g\ne0$, with spectrum in $\cB\cup(-\cB)$ that vanishes on a set of measure at least $\nu$. Let $\hat g(m_0)\ne0$ and $f=z^{-m_0}g$, so that $\hat f(0)\ne0$. The numbers $m\ge1$ with $\hat f(-m)\ne0$ lie in an interval $[1,L]$, where $L$ depends on $g$, and in translates $m_0+B_i$, which are blocks at lacunary distances from $0$ with a ratio at most $\eta$. If we had $|\hat h(N)|\le G_L(\rho)$ with $G_L(\rho)\to0$ as $\rho\to0$ for all heads of this kind and all $F$ with $|F|\ge\nu$, then the argument in the proof of Corollary~H.1 would give $\hat f(0)=0$. This does not contradict (L$^*$), where the factor $C^n$ is allowed.
 \end{remark}
 
 \section{Summary and open questions}\label{sec:open}
 
-This paper gives a partial answer to Nazarov's question; Problem~Q remains open. Our arguments need the logarithmic factor in \cite[Theorem~2.4]{Na} only when the spectral mass of $\hat f$ on $\Rm$ is spread over many distance scales and, at the same time, the large values of $f$ do not lie in boundedly many intervals. More precisely, the logarithm can be removed when that mass lies in a window of length $O(b)$ up to its $L^2$ tail (Theorem~A, of low novelty), when it occupies boundedly many scales (Theorem~C and Corollary~D.2), and when the large values of $f$ lie in at most $q$ intervals up to an $L^2$-small error (Theorem~F; for $q=1$ also Proposition~\ref{prop:classical}, by classical tools). It can be replaced by $\log\log ab$ when the spectral mass lies within distance polynomial in $ab$ (Corollary~D.1). In general Theorem~2.4 holds with every constant $C>16$ (Corollary~B.1 and Proposition~\ref{prop:better16}), and no constant $C\le\pi$ can work in Problem~Q (Proposition~\ref{prop:gauss}). Problem~Q follows from Statement (L$^*$) (Proposition~\ref{prop:Lstar}), which holds for every head when $F$ contains a comb, and when $F$ contains an arc of length bounded below, with constants depending on that bound (Theorem~E); it holds for every $F$ when the head occupies boundedly many scales, and when it has the arithmetic structure of Theorem~G.
+This paper gives a partial answer to Nazarov's question; Problem~Q remains open. Our arguments need the logarithmic factor in \cite[Theorem~2.4]{Na} only when the spectral mass of $\hat f$ on $\Rm$ is spread over many distance scales, and not only over single short intervals at lacunary distances from the origin, and, at the same time, the large values of $f$ do not lie in boundedly many intervals. More precisely, the logarithm can be removed when that mass lies in a window of length $O(b)$ up to its $L^2$ tail (Theorem~A, of low novelty), when it occupies boundedly many scales (Theorem~C and Corollary~D.2), when it lies in a window and in any number of intervals of length at most $c/a$ at lacunary distances (Theorem~I), and when the large values of $f$ lie in at most $q$ intervals up to an $L^2$-small error (Theorem~F; for $q=1$ also Proposition~\ref{prop:classical}, by classical tools). It can be replaced by $\log\log ab$ when the spectral mass lies within distance polynomial in $ab$ (Corollary~D.1). In general Theorem~2.4 holds with every constant $C>16$ (Corollary~B.1 and Proposition~\ref{prop:better16}), and no constant $C\le\pi$ can work in Problem~Q (Proposition~\ref{prop:gauss}). Problem~Q follows from Statement (L$^*$) (Proposition~\ref{prop:Lstar}), which holds for every head when $F$ contains a comb, and when $F$ contains an arc of length bounded below, with constants depending on that bound (Theorem~E); it holds for every $F$ when the head occupies boundedly many scales, and when it has the arithmetic structure of Theorem~G. For $|F|$ close to $1$, which is enough for Problem~Q, its inequality holds for all heads at lacunary distances from $N$ (Theorem~H).
 
 We list the questions that remain.
 \begin{enumerate}
-\item Prove or disprove Statement (L$^*$). By Theorems~E and G and Section~\ref{sec:Lstar}, it remains to treat heads spread over many scales without the arithmetic structure of Theorem~G, together with sets $F$ that contain neither a comb nor an arc of length bounded below (some of these cases with $|F|>\frac12$ are covered by Remark~\ref{rem:residue}); for example the head $\{N-\lfloor(3/2)^j\rfloor:1\le j\le n\}$ with a nowhere dense set $F$. For Problem~Q it suffices to prove the inequality of (L$^*$) for the sets $F$ with $|F|\ge\nu$, for one fixed $\nu<1$ (Proposition~\ref{prop:Lstar}(c)), and only for heads such that every integer $m$ with $2\le m<\frac1{1-\nu}$ divides one of their distances from $N$ (Remark~\ref{rem:residue}).
+\item Prove or disprove Statement (L$^*$). For Problem~Q it suffices to prove its inequality for the sets $F$ with $|F|\ge\nu$, for one fixed $\nu<1$ (Proposition~\ref{prop:Lstar}(c)), and only for heads such that every integer $m$ with $2\le m<\frac1{1-\nu}$ divides one of their distances from $N$ (Remark~\ref{rem:residue}). By Theorem~H and Section~\ref{sec:Lstar}, it remains to treat heads with several terms in each of many scales, for example heads that consist of blocks of consecutive positions at lacunary distances from $N$; Remark~\ref{rem:missing} describes a possible approach and its limits. By Theorem~E one may assume that $F$ contains neither a comb nor an arc of length bounded below. For (L$^*$) itself, lacunary heads with a small ratio are also open when $|F|$ is not close to $1$, for example the head $\{N-\lfloor(3/2)^j\rfloor:1\le j\le n\}$ and nowhere dense sets $F$ with $\frac12\le|F|\le\frac45$.
 \item Prove (L$^*$), with constants independent of $M$, for sets $F$ that are thick by arcs at one scale: every arc of length $\frac1M$ contains an arc of $F$ of length $\frac cM$, for a fixed $c>0$. Theorem~E(ii) covers combs.
 \item Determine the best constant in Theorem~A and in Theorem~F for $q=1$. They lie in $[\pi,32]$ and $[\pi,512/\pi^2]$, respectively; for the Gaussian of Proposition~\ref{prop:gauss}, the sets that attain $\alpha_f(a)$ are intervals.
 \item Prove Nazarov's claim that Theorem~2.4 holds with every constant $C>1$.
@@ -972,14 +1248,29 @@ We list the questions that remain.
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
-\begin{thebibliography}{FBM}
+\begin{thebibliography}{DSS}
 \raggedright
+
+\bibitem[Ab]{Ab}
+E.~V.~Abakumov, \emph{Cyclicity and approximation by lacunary power series}, Michigan Math. J. \textbf{42} (1995), no.~2, 277--299, \href{https://doi.org/10.1307/mmj/1029005229}{doi:10.1307/mmj/1029005229}.
+
+\bibitem[AC]{AC}
+J.~M.~Anderson and J.~Clunie, \emph{Characterizing sets in $L^p$-spaces}, Complex Variables Theory Appl. \textbf{3} (1984), no.~1--3, 33--44, \href{https://doi.org/10.1080/17476938408814061}{doi:10.1080/17476938408814061}.
+
+\bibitem[Al]{Al}
+A.~B.~Aleksandrov, \emph{Lacunary series and pseudocontinuations}, Zap. Nauchn. Sem. POMI \textbf{232} (1996), 16--32 (Russian); English transl. in J. Math. Sci. \textbf{92} (1998), no.~1, 3550--3559, \href{https://doi.org/10.1007/BF02440139}{doi:10.1007/BF02440139}.
+
+\bibitem[Bo]{Bo}
+P.~Bondon, \emph{Prediction with incomplete past of a stationary process}, Stochastic Process. Appl. \textbf{98} (2002), no.~1, 67--76, \href{https://doi.org/10.1016/S0304-4149(01)00116-8}{doi:10.1016/S0304-4149(01)00116-8}.
 
 \bibitem[Co]{Co}
 L.~Comtet, \emph{Advanced Combinatorics}, D.~Reidel, Dordrecht, 1974, \href{https://doi.org/10.1007/978-94-010-2196-8}{doi:10.1007/978-94-010-2196-8}.
 
 \bibitem[De]{De}
 B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em. Soc. Math. Fr. (N.S.) \textbf{119} (2009), \href{https://doi.org/10.24033/msmf.431}{doi:10.24033/msmf.431} (Zbl 1211.42010).
+
+\bibitem[DSS]{DSS}
+R.~G.~Douglas, H.~S.~Shapiro and A.~L.~Shields, \emph{Cyclic vectors and invariant subspaces for the backward shift operator}, Ann. Inst. Fourier (Grenoble) \textbf{20} (1970), no.~1, 37--76, \href{https://doi.org/10.5802/aif.338}{doi:10.5802/aif.338}.
 
 \bibitem[EV]{EV}
 M.~Egidi and I.~Veseli\'c, \emph{Scale-free unique continuation estimates and Logvinenko--Sereda theorems on the torus}, Ann. Henri Poincar\'e \textbf{21} (2020), no.~12, 3757--3790, \href{https://doi.org/10.1007/s00023-020-00957-7}{doi:10.1007/s00023-020-00957-7}.
@@ -1002,8 +1293,14 @@ V.~P.~Havin, \emph{On the uncertainty principle in harmonic analysis}, in: Twent
 \bibitem[H\"o]{Ho}
 L.~H\"ormander, \emph{A uniqueness theorem of Beurling for Fourier transform pairs}, Ark. Mat. \textbf{29} (1991), 237--240, \href{https://doi.org/10.1007/BF02384339}{doi:10.1007/BF02384339}.
 
+\bibitem[J\"o]{Jo}
+B.~J\"oricke, \emph{Pseudocontinuability and properties of analytic functions on boundary sets of positive measure}, Zap. Nauchn. Sem. LOMI \textbf{126} (1983), 88--96 (Russian); English transl. in J. Soviet Math. \textbf{27} (1984), no.~1, 2481--2486, \href{https://doi.org/10.1007/BF01474144}{doi:10.1007/BF01474144}.
+
 \bibitem[Ko]{Ko}
 O.~Kovrijkine, \emph{Some results related to the Logvinenko--Sereda theorem}, Proc. Amer. Math. Soc. \textbf{129} (2001), no.~10, 3037--3047, \href{https://doi.org/10.1090/S0002-9939-01-05926-3}{doi:10.1090/S0002-9939-01-05926-3}.
+
+\bibitem[Kv]{Kv}
+O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra}, in: Harmonic Analysis at Mount Holyoke, Contemp. Math. \textbf{320}, Amer. Math. Soc., Providence, RI, 2003, 249--257, \href{https://doi.org/10.1090/conm/320/05611}{doi:10.1090/conm/320/05611}.
 
 \bibitem[KzO]{KO}
 G.~Kozma and A.~Olevskii, \emph{Perturbing PLA}, J. Anal. Math. \textbf{121} (2013), 279--298, \href{https://doi.org/10.1007/s11854-013-0036-8}{doi:10.1007/s11854-013-0036-8}; \href{https://arxiv.org/abs/1202.5538}{arXiv:1202.5538} (quoted from this version).
@@ -1020,8 +1317,17 @@ F.~L.~Nazarov, \emph{Local estimates of exponential polynomials and their applic
 \bibitem[Nk]{Nk}
 T.~Nakazi, \emph{Two problems in prediction theory}, Studia Math. \textbf{78} (1984), no.~1, 7--14, \href{https://doi.org/10.4064/sm-78-1-7-14}{doi:10.4064/sm-78-1-7-14}.
 
+\bibitem[OU]{OU}
+A.~Olevskii and A.~Ulanovskii, \emph{On the Szeg\H{o}--Kolmogorov prediction theorem}, Israel J. Math. \textbf{246} (2021), no.~1, 335--351, \href{https://doi.org/10.1007/s11856-021-2248-4}{doi:10.1007/s11856-021-2248-4}; \href{https://arxiv.org/abs/1912.10665}{arXiv:1912.10665} (sections cited from this version).
+
+\bibitem[PIK]{PIK}
+M.~Pourahmadi, A.~Inoue and Y.~Kasahara, \emph{A prediction problem in $L^2(w)$}, Proc. Amer. Math. Soc. \textbf{135} (2007), no.~4, 1233--1239, \href{https://doi.org/10.1090/S0002-9939-06-08575-3}{doi:10.1090/S0002-9939-06-08575-3}.
+
 \bibitem[PW]{PW}
 R.~E.~A.~C. Paley and N.~Wiener, \emph{Fourier Transforms in the Complex Domain}, Amer. Math. Soc. Colloq. Publ. \textbf{19}, Amer. Math. Soc., New York, 1934, \href{https://doi.org/10.1090/coll/019}{doi:10.1090/coll/019}.
+
+\bibitem[ST]{ST}
+M.~Saucedo and S.~Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, J. Geom. Anal. \textbf{36} (2026), no.~9, Paper No.~308, \href{https://doi.org/10.1007/s12220-026-02555-1}{doi:10.1007/s12220-026-02555-1}.
 
 \end{thebibliography}
 

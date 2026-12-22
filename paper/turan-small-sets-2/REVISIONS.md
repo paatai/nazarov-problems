@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 ## Draft 1 (22 December 2026, 05:26 PT)
 
-`main.tex` d14f929eab940034c932378400585a60, 12 pages. First complete version.
+`main.tex` 097497b32b5975c1dbdb662133514ea2, 12 pages. First complete version.
 
 **Changes that hostile audit A of the target demands or recommends** (`targets/turan-small-sets-3/audit_hostile_A.md`, version of 05:12 PT; the audit changes no proof, its fixes concern the text of the sheet):
 

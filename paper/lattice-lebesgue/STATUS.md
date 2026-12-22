@@ -49,11 +49,11 @@ Not applied, because the audits call them optional:
 | `targets/quasiperiodic-halos/lead_level_sets.md`, `audit_hostile_B.md`, `blind_reconstruction_B.md` (= BB; Theorem L) | `a93b0c95fa08109b9019b1dd3ff103a6`, `2fca1e19cbf4d4d2ce243c60931c4795`, `fbc5d194048e43224f8e9851861b1df4` |
 | `targets/quasiperiodic-halos/AUDIT.md` | `93a5483e98d3370ea98345a963771fab` |
 | version 3.2 of this paper, Section 3 (lattice form, descent) | see above |
-| sheet N223, `problem.tex` | `03e1d330523fa5d00eb62b9a13cf121b` when draft 1 was written; later changes concern only the links to the paper and the credits |
+| sheet N223, `problem.tex` | `03e1d330523fa5d00eb62b9a13cf121b` when draft 1 was written; the later changes concern the links to the paper, credits and the description of known and open cases, no proof |
 
 ## Statements and how they were checked
 
-"Both" = hostile audit C and blind reconstruction C of `targets/quasiperiodic-halos` (for Theorem 1.9: audit B and blind reconstruction B). "v3" = both checks of `targets/lattice-lebesgue` and two paper audits of version 3.
+"Both" = hostile audit C and blind reconstruction C of `targets/quasiperiodic-halos` (for Theorem 1.9: audit B and blind reconstruction B). "v3" = both checks of `targets/lattice-lebesgue` and two paper audits of version 3. In addition both paper audits of version 4 checked all rows except the last one line by line; the two remarks in the last row were added in the merge.
 
 | In the paper | Source | Checks |
 |---|---|---|

@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+regularization 1e-06 : max error on the cross 2.2e-03 (|z| < 2), 1.3e-03 (2 < |z| < 4), 2.0e-04 (|z| > 4); norm of the correction 1.3e+04
+regularization 1e-08 : max error on the cross 1.8e-03 (|z| < 2), 1.1e-03 (2 < |z| < 4), 1.9e-04 (|z| > 4); norm of the correction 1.0e+06
+regularization 1e-10 : max error on the cross 1.7e-03 (|z| < 2), 1.1e-03 (2 < |z| < 4), 1.6e-04 (|z| > 4); norm of the correction 7.2e+06
+drift of the parent at the junction 0.054, of the child at y = 2, 4, 6: 0.048 0.043 0.027
+gradient against finite differences: 1.6e-10
+time 717, largest |grad U| at the end 1.0e-08
+maximum found: -5.1230+0.0000i, |grad U| there 2.4e-10
+   start +0.00+1.30i  ->  -5.1230+0.0000i   U: -1.485 -> 0.2915   reaches the maximum of the parent
+   start +0.00+1.80i  ->  -5.1230+0.0000i   U: -2.022 -> 0.2915   reaches the maximum of the parent
+   start +0.00+2.50i  ->  -5.1230+0.0000i   U: -2.087 -> 0.2915   reaches the maximum of the parent
+   start +0.00+3.50i  ->  -5.1230+0.0000i   U: -2.143 -> 0.2915   reaches the maximum of the parent
+   start +0.00+5.00i  ->  -5.1230+0.0000i   U: -2.214 -> 0.2915   reaches the maximum of the parent
+   start +0.00+6.50i  ->  -5.1230+0.0000i   U: -2.268 -> 0.2915   reaches the maximum of the parent
+   start +0.00-1.30i  ->  -5.1230+0.0000i   U: -1.485 -> 0.2915   reaches the maximum of the parent
+   start +0.00-1.80i  ->  -5.1230+0.0000i   U: -2.022 -> 0.2915   reaches the maximum of the parent
+   start +0.00-2.50i  ->  -5.1230+0.0000i   U: -2.087 -> 0.2915   reaches the maximum of the parent
+   start +0.00-5.00i  ->  -5.1230+0.0000i   U: -2.214 -> 0.2915   reaches the maximum of the parent
+   start +0.00-6.50i  ->  -5.1230+0.0000i   U: -2.268 -> 0.2915   reaches the maximum of the parent
+   start +0.01+4.00i  ->  -5.1230+0.0000i   U: -2.165 -> 0.2915   reaches the maximum of the parent
+   start -0.01-6.00i  ->  -5.1230+0.0000i   U: -2.252 -> 0.2915   reaches the maximum of the parent
+   start +3.00+0.00i  ->  -5.1230+0.0000i   U: -0.223 -> 0.2915   reaches the maximum of the parent
+   start +6.00+0.00i  ->  -5.1230+0.0000i   U: -0.338 -> 0.2915   reaches the maximum of the parent
+   start -1.00+0.00i  ->  -5.1230+0.0000i   U: 0.089 -> 0.2915   reaches the maximum of the parent
+   start -8.00+0.00i  ->  -5.1230+0.0000i   U: 0.211 -> 0.2915   reaches the maximum of the parent
+U along the child ridge: from 0.006 (y=.05) to -2.053 (y=2) to -2.299 (y=7.5); number of increasing steps: 0 of 1499

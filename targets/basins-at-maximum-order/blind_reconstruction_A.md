@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) of `basins-at-maximum-order` (problem N067, part (b))
 
-Written from `blind_statements_A.md` alone (md5 1fde65a89d15407a77d7e61112bc33cb). Started Tuesday 22 December 2026, 04:37 PT. First complete version 05:03 PT, this version 05:02 PT. No hints file exists.
+Written from `blind_statements_A.md` alone (md5 1fde65a89d15407a77d7e61112bc33cb). Started Tuesday 22 December 2026, 04:37 PT. First complete version 05:03 PT, this version 05:36 PT. No hints file exists.
 
 ## 0. Verdict table
 
@@ -16,7 +16,7 @@ No corrections to the statements are needed. Statement 1 follows from Statement 
 
 **Disclosure.** The file contains the three statements one after the other, and I read it in one piece at 04:37 PT. So I knew Statement 3 before I had solved Statement 1, although the file asks to read it later. The reduction to Statement 2, the tree and the balance of the costs in Section 1 do not use it. The function at a junction in Section 3 (an n-th root, corrected by a polynomial in z^2) is suggested by its formulation. The proof below needs more than Statement 3: control in a complex neighbourhood, and a drift that dominates the errors.
 
-**Outside results used:** Anderson's inequality, the Hahn-Banach and Riesz theorems, and the facts listed in the statements file (area pi of the basins, stationarity).
+**Outside results used:** the Brunn-Minkowski inequality, the Hahn-Banach and Riesz theorems, and the facts listed in the statements file (area pi of the basins, stationarity).
 
 ## 1. Statement 2 implies Statement 1
 
@@ -30,14 +30,17 @@ which is of the order of |V|. The total drop of U along a path from the root to 
 
 ## 2. The probability of a tube
 
-For entire g let [g](z) = |g(z)| e^{-|z|^2/2}, U_g = log[g], ||g||^2 = (1/pi) int [g]^2 dA. For w in C let (T_w g)(z) = e^{z conj(w) - |w|^2/2} g(z-w), and (R_t g)(z) = g(e^{-it} z). Then [T_w g](z) = [g](z-w), T_w T_v = (unimodular constant) T_{w+v}, R_t T_w = T_{e^{it}w} R_t. The law of f is invariant under T_w (compare covariances).
+EX is the expectation. For entire g let [g](z) = |g(z)| e^{-|z|^2/2}, U_g = log[g], ||g||^2 = (1/pi) int [g]^2 dA. For w in C let (T_w g)(z) = e^{z conj(w) - |w|^2/2} g(z-w), and (R_t g)(z) = g(e^{-it} z). Then [T_w g](z) = [g](z-w), T_w T_v = (unimodular constant) T_{w+v}, R_t T_w = T_{e^{it}w} R_t. The law of f is invariant under T_w (compare covariances).
 
 **Lemma 2.1 (Sidak).** For jointly Gaussian centred real X_1,...,X_N and c_i > 0: P(|X_i| <= c_i for all i) >= prod P(|X_i| <= c_i).
-*Proof.* Induction on N. Write X_j = alpha_j X_1 + Y_j, j >= 2, with (Y_j) independent of X_1. By Anderson's inequality (a centred Gaussian measure of a shifted symmetric convex set does not increase with the shift; Proc. Amer. Math. Soc. 6 (1955), 170-176) Phi(t) = P(|alpha_j t + Y_j| <= c_j, j >= 2) is even and non-increasing in |t|. So P(all) = E 1(|X_1| <= c_1) Phi(X_1) >= P(|X_1| <= c_1) E Phi(X_1) by Chebyshev's association inequality. QED
+*Proof.* Induction on N. Write X_j = alpha_j X_1 + Y_j, j >= 2, with (Y_j) independent of X_1, and Th(t) = P(|alpha_j t + Y_j| <= c_j, j >= 2). Th is even, and it does not increase with |t| (a case of Anderson's inequality). Indeed, the law of (Y_j) has a density on a linear space H, its support, and the density is an integral of indicators of ellipsoids L in H centred at 0. So it is enough to see that the volume |L n (K+tv)| in H does not increase for t >= 0, where K is the box {|y_j| <= c_j} and v = -(alpha_j). For 0 <= s <= 1,
+ L n (K+stv) contains (1+s)/2 (L n (K+tv)) + (1-s)/2 (L n (K-tv)),
+and the last two sets have the same volume by symmetry. So |L n (K+stv)| >= |L n (K+tv)| by the Brunn-Minkowski inequality.
+Now P(all) = EX 1(|X_1| <= c_1) Th(X_1) >= P(|X_1| <= c_1) EX Th(X_1) by Chebyshev's association inequality, because both factors are non-increasing functions of |X_1|; EX Th(X_1) = P(|X_j| <= c_j, j >= 2). QED
 
 **Lemma 2.2.** Let ||F|| < oo, let Z be a finite subset of Z[i] and t_z in (0,1] for z in Z. Then
  P( [f-F] <= t_z on the closed disc B(z,1) for all z in Z ) >= exp( -||F||^2 - C sum_{z in Z} (1 + log^2(1/t_z)) ).
-*Proof.* Let K be the symmetric set of the entire g with [g] <= t_z on B(z,1), z in Z, and F = sum alpha_k z^k/sqrt(k!), sum |alpha_k|^2 = ||F||^2. The density of the law of (xi_k - alpha_k) gives P(f-F in K) = E 1(f in K) exp(-||F||^2 - 2 Re sum xi_k conj(alpha_k)). Averaging over xi and -xi we get P(f-F in K) >= e^{-||F||^2} P(f in K).
+*Proof.* Let K be the symmetric set of the entire g with [g] <= t_z on B(z,1), z in Z, and F = sum alpha_k z^k/sqrt(k!), sum |alpha_k|^2 = ||F||^2. The density of the law of (xi_k - alpha_k) gives P(f-F in K) = EX 1(f in K) exp(-||F||^2 - 2 Re sum xi_k conj(alpha_k)). Averaging over xi and -xi we get P(f-F in K) >= e^{-||F||^2} P(f in K).
 For z in Z write T_{-z} f = sum_l eta_{z,l} w^l/sqrt(l!); for fixed z the eta_{z,l} are independent standard complex Gaussian variables, and all of them are jointly Gaussian. For |w| <= 1, [f](z+w) <= sum_l |eta_{z,l}|/sqrt(l!). Let c_0 = (sum_l 2^l/sqrt(l!))^{-1}. If |eta_{z,l}| <= c_0 t_z 2^l for all l, then [f] <= t_z on B(z,1). By Lemma 2.1 for real and imaginary parts (finitely many of them, then a limit), P(f in K) >= prod_{z,l} P(|Re eta| <= u_{z,l})^2 with u_{z,l} = c_0 t_z 2^l/sqrt(2). Here P(|Re eta| <= u) >= 0.4u for u <= 1 and >= 1-e^{-u^2} for u >= 1. The factors with u_{z,l} <= 1 are O(1+log(1/t_z)) in number and their product is >= exp(-C(1+log^2(1/t_z))); the product of the others is >= c. QED
 
 ## 3. The function at a junction; Statement 3
@@ -59,7 +62,7 @@ On the imaginary axis J(iy)e^{-y^2/2} = (e^{-ny^2}+e^{-nh})^{1/n} + (p-phi)(-y^2
 ## 4. The function F
 
 **4.1 Parameters.** C, c > 0 denote absolute constants that do not depend on any of the parameters. The parameters are chosen in the following order, each one depending only on the previous ones; in the end all of them are absolute constants.
-- r, a large integer; q = floor(r^2/6) - 1, b = 2q (so b >= r^2/4), kappa = 1/(4(q+1)), kappa' = kappa^{3/2}, n = ceil(4 log(1/kappa)), beta = 1/(8n). Large r means small kappa. We need finitely many inequalities of the form C kappa^{1/2} n <= 1/100, and 2e^4 r <= b/2.
+- r, a large integer; q = floor(r^2/6) - 1, b = 2q (so b >= r^2/4), kappa = 1/(4(q+1)), kappa' = kappa^{3/2}, n = ceil(4 log(1/kappa)), beta = 1/(8n). Large r means small kappa. We need finitely many inequalities of the form C kappa^{1/2} n <= 1/100, and n >= 4, 2e^4 r <= b/2 (the last one holds for r >= 16e^4).
 - The finite set of polynomials of Lemma 3.1 for this n and d = kappa^3; C_p >= 1 with [p(z^2)](z) <= C_p e^{-|z|^2/3} for all p in the set.
 - R, large;  w_0 = beta/R.
 - c_* in (0,1), small.
@@ -67,19 +70,19 @@ On the imaginary axis J(iy)e^{-y^2/2} = (e^{-ny^2}+e^{-nh})^{1/n} + (p-phi)(-y^2
 - a_i = e^{2i}.
 For i >= 1 let x_{i,j} = j s_i, 1 <= j <= q; so (q+1)s_i <= l_i. For i = 0 there are no points x_{0,j}. k >= 0 is the number of generations; no parameter depends on k.
 
-**4.2 Ridges.** Let g(z) = (2pi)^{-1/2} e^{-z^2/2}; let E and E~ be the distribution functions of the normal laws with mean 0 and variance 4 and 5, and e~ = E~', e~(z) = e^{-z^2/10}/sqrt(10 pi). For |s| <= 2l_i put
- c_i(s) = 1 - kappa sum_j [E(s-x_{i,j}) + E(-s-x_{i,j})] - kappa' [E(s-2)+E(-s-2)] - eps_i|s|,
- C_i(z) = int_{-2l_i}^{2l_i} c_i(s) g(z-s) ds,   B_i(z) = (2pi)^{-1/2} int c_i(s) e^{zs-s^2/2} ds = e^{z^2/2} C_i(z).
-As E(s-x)+E(-s-x) <= 1 for x >= 0, 1/2 <= c_i <= 1. C_i is entire, even, and real on both axes. From |e^{zs-s^2/2}| e^{-|z|^2/2} = e^{-|z-s|^2/2} we get
+**4.2 Ridges.** Let gam(z) = (2pi)^{-1/2} e^{-z^2/2}; let P4 and P5 be the distribution functions of the normal laws with mean 0 and variance 4 and 5, and p5 = P5', p5(z) = e^{-z^2/10}/sqrt(10 pi). For |s| <= 2l_i put
+ c_i(s) = 1 - kappa sum_j [P4(s-x_{i,j}) + P4(-s-x_{i,j})] - kappa' [P4(s-2)+P4(-s-2)] - eps_i|s|,
+ C_i(z) = int_{-2l_i}^{2l_i} c_i(s) gam(z-s) ds,   B_i(z) = (2pi)^{-1/2} int c_i(s) e^{zs-s^2/2} ds = e^{z^2/2} C_i(z).
+As P4(s-x)+P4(-s-x) <= 1 for x >= 0, 1/2 <= c_i <= 1. C_i is entire, even, and real on both axes. From |e^{zs-s^2/2}| e^{-|z|^2/2} = e^{-|z-s|^2/2} we get
  [B_i](z) <= exp(-dist(z,[-2l_i,2l_i])^2/2).   (4.1)
-Convolution of E(.-x) with g gives E~(.-x). So for |Re z| <= l_i+R+3, |Im z| <= R+3
- C_i'(z) = - kappa sum_j [e~(z-x_{i,j}) - e~(z+x_{i,j})] - kappa'[e~(z-2)-e~(z+2)] - eps_i m_0(z) + th_i(z),   (4.2)
-m_0(z) = int sgn(s) g(z-s) ds, m_0' = 2g, and th_i comes from the truncation: |th_i|, |th_i'| <= e^{-l_i} if X is large. Let
- d_i(x) = kappa sum_j e~(|x|-x_{i,j}) + kappa' e~(|x|-2) + eps_i   (the drift).
+The convolution of P4(.-x) with gam is P5(.-x). So for |Re z| <= l_i+R+3, |Im z| <= R+3
+ C_i'(z) = - kappa sum_j [p5(z-x_{i,j}) - p5(z+x_{i,j})] - kappa'[p5(z-2)-p5(z+2)] - eps_i m_0(z) + th_i(z),   (4.2)
+m_0(z) = int sgn(s) gam(z-s) ds, m_0' = 2gam, and th_i comes from the truncation: |th_i|, |th_i'| <= e^{-l_i} if X is large. Let
+ d_i(x) = kappa sum_j p5(|x|-x_{i,j}) + kappa' p5(|x|-2) + eps_i   (the drift).
 For |x| <= l_i+1, |y| <= 1, z = x+iy:
  0.45 <= |C_i(z)|, C_i(x) in [0.49,1], |C_i'(z)| <= 3 d_i(x), |C_i''(z)| <= C kappa;   (4.3)
  C_i'(x) <= -d_i(x)/2 for real x in [1,l_i+1].   (4.4)
-For (4.4) note that e~(x-t)-e~(x+t) = e~(x-t)(1-e^{-4xt/10}) >= 0.55 e~(x-t) for x >= 1, t >= 2, and m_0(x) >= 0.68 for x >= 1.
+For (4.4) note that p5(x-t)-p5(x+t) = p5(x-t)(1-e^{-4xt/10}) >= 0.55 p5(x-t) for x >= 1, t >= 2, and m_0(x) >= 0.68 for x >= 1.
 
 **4.3 The tree.** An edge e has a generation i(e) in {0,...,k}, a centre c_e and a direction t_e in {0, pi/2}. The root has generation k, centre 0 and direction 0. An edge e of generation i >= 1 has b children, of generation i-1, with the centres c_e +- e^{it_e} x_{i,j} and the direction orthogonal to t_e. So there are b^{k-i} edges of generation i. Let G_e = {c_e+e^{it_e}s: |s| <= 2l_{i(e)}} and G_e^0 the part |s| <= l_{i(e)}. e^- is the parent of e. Edges are adjacent if one is the parent of the other.
 *Geometry.* (a) In the coordinates c_e+e^{it_e}(s+iu) all G_f, f in the subtree of e, lie in the rectangle |s| <= 2l_i, |u| <= 2l_{i-1}, i = i(e) (for i = 0 in G_e). Induction: the rectangle of a child lies in |u| <= 2l_{i-1}, |s -+ x_{i,j}| <= 2l_{i-2}, and l_i+2l_{i-2} <= 2l_i.
@@ -113,11 +116,11 @@ Let V be the union of the strips {c_e+e^{it_e}(s+iu): |s| < l_{i(e)}, |u| < w_0}
 *Consequence:* V is contained in A(p). Indeed, a solution of z' = grad U_f(z) that starts in V stays in the closure of V, so it exists for all times, and U_f increases along it. Its limit points are critical points in the closure of V. So it converges to p. Hence |A(p)| >= |V|, and V contains for each of the b^k edges of generation 0 the two rectangles R < |s| < l_0, |u| < w_0 of its strip, all disjoint:
  |A(p)| >= c_V b^k,   c_V = 4w_0(l_0-R) > 0.   (5.2)
 
-**5.1 Straight parts.** In the frame of an edge e of generation i let Xi be the set of its junctions: the points +-x_{i,j}, and 0 if e != root. Let z = x+iy, |x| <= l_i, |y| <= w_0, |x-t| >= R for all t in Xi, and |x| >= 1. By symmetry let x >= 1. For |v-z| <= 1/2 we have f = om_e a_i S_e[e^{v^2/2}C_i(v)(1+E(v))] with an analytic E. The leading term has [ . ] >= 0.16 a_i. The children and their polynomials are at most e^{-2}a_i exp(-(Re v-t)^2/2) and a_i C_p exp(-(Re v-t)^2/3), t = +-x_{i,j}; the parent and the polynomial of e are at most e^2 a_i exp(-(Re v)^2/2) and e^2 a_i C_p exp(-(Re v)^2/3). With (4.7) and (5.1)
+**5.1 Straight parts.** In the frame of an edge e of generation i let Xi be the set of its junctions: the points +-x_{i,j}, and 0 if e != root. Let z = x+iy, |x| <= l_i, |y| <= w_0, |x-t| >= R for all t in Xi, and |x| >= 1. By symmetry let x >= 1. For |v-z| <= 1/2 we have f = om_e a_i S_e[e^{v^2/2}C_i(v)(1+E(v))] with an analytic E. The leading term has [ . ] >= 0.45 e^{-1} a_i >= 0.16 a_i. The children and their polynomials are at most e^{-2}a_i exp(-(Re v-t)^2/2) and a_i C_p exp(-(Re v-t)^2/3), t = +-x_{i,j}; the parent and the polynomial of e are at most e^2 a_i exp(-(Re v)^2/2) and e^2 a_i C_p exp(-(Re v)^2/3). With (4.7) and (5.1)
  |E(v)| <= 100 C_p sum_{t in Xi} exp(-(Re v-t)^2/3) + 3 eta_i.
 By Cauchy's estimate |E'(z)| <= C C_p sum_t e^{-(x-t)^2/4} + 6 eta_i. If R is large and c_* is small, then |E| <= 1/2 and
  |E'/(1+E)|(z) <= min(d_i(x)/25, w_0/4).   (5.3)
-Here we use e~(x-t) = c e^{-(x-t)^2/10}, 1/10 < 1/4, e~(x-2) >= e~(x) for x >= 1, 6 eta_i = 48 c_* eps_i <= d_i(x)/100, and eta_i <= c_*.
+Here we use p5(x-t) = c e^{-(x-t)^2/10}, 1/10 < 1/4, p5(x-2) >= p5(x) for x >= 1, 6 eta_i = 48 c_* eps_i <= d_i(x)/100, and eta_i <= c_*.
 Since (U_x - iU_y) = G'/G - conj z for U = log|G| - |z|^2/2,
  U_x = Re W,  U_y = -2y - Im W,  W = C_i'/C_i + E'/(1+E).   (5.4)
 C_i'/C_i is real on the real axis and its derivative is at most C kappa in modulus. So |Im(C_i'/C_i)(z)| <= C kappa |y|.
@@ -125,15 +128,15 @@ C_i'/C_i is real on the real axis and its derivative is at most C kappa in modul
 *No critical points.* If grad U = 0, then U_y = 0 gives |y| <= d_i(x)/25. So by (4.4) U_x <= C_i'(x)/C_i(x) + C kappa|y| + d_i(x)/25 <= -d_i(x)/2 + C kappa d_i(x) + d_i(x)/25 < 0, a contradiction.
 
 **5.2 The centre of the root.** Let e be the root, |x| <= 2, |y| <= w_0. There are no junctions within the distance s_k-2 (none at all for k = 0). As in 5.1, |E|, |E'|, |E''| <= C eta_k if X is large. From (5.4) U_xx = Re W', U_xy = -Im W', U_yy = -2 - Re W'. By (4.2), for real x in [-2,2]
- -kappa' [e~'(x-2)-e~'(x+2)] = -kappa' [ (2-x)/5 e~(x-2) + (2+x)/5 e~(x+2) ] <= -0.028 kappa',
-and -2 eps_k g(x) < 0; the terms with kappa and th_k are exponentially small in X. So Re C_k'' <= -0.02 kappa' for |y| <= w_0, if w_0 is small. As |C_k'| <= C kappa' here, Re W' <= -0.01 kappa' + C kappa'^2 + C eta_k <= -0.005 kappa' and |W'| <= C kappa'. Hence U_xx < 0, U_yy <= -1, and U_xxU_yy - U_xy^2 >= 0.005 kappa' - C kappa'^2 > 0. U is strictly concave on this rectangle. So it has at most one critical point there, a nondegenerate local maximum.
+ -kappa' [p5'(x-2)-p5'(x+2)] = -kappa' [ (2-x)/5 p5(x-2) + (2+x)/5 p5(x+2) ] <= -0.028 kappa',
+and -2 eps_k gam(x) < 0; the terms with kappa and th_k are exponentially small in X. So Re C_k'' <= -0.02 kappa' for |y| <= w_0, if w_0 is small. As |C_k'| <= C kappa' here, Re W' <= -0.01 kappa' + C kappa'^2 + C eta_k <= -0.005 kappa' and |W'| <= C kappa'. Hence U_xx < 0, U_yy <= -1, and U_xxU_yy - U_xy^2 >= 0.005 kappa' - C kappa'^2 > 0. U is strictly concave on this rectangle. So it has at most one critical point there, a nondegenerate local maximum.
 
 **5.3 Ends.** Let |s| = l_i, |y| <= w_0; by symmetry s = l_i. All junctions and the point 2 have a distance of at least min(s_i, l_i-2) from s (for i = 0: l_0-2). So for large X all terms in (4.2) except -eps_i m_0(z) are at most eps_i/100, and m_0(z) = 1+O(e^{-l_i^2/3}). By the bound for E' in 5.1, |E'/(1+E)| <= eps_i/50 if c_* is small and X is large. So U_s = Re W < 0 there: the gradient points into V.
 
 **5.4 Crosses.** Let e != root, i = i(e)+1 >= 1 the generation of e^-. We use the frame S'_e; replacing z by -z if necessary we may assume that c_e is at +x_{i,j} on e^-. So U decreases along the parent in the direction +x. By (4.5), 4.6 and (5.1), f = om_e A_e S'_e G with
  G(z) = e^{z^2/2}g_1(z) + e^{-h-z^2/2}g_2(z) + p(z^2) + e_0(z),   [e_0] <= eta := eta_{i-1} for |z| <= R+2.
-By (4.2), with kappa_1 = kappa/C_i(x_{i,j}) in [kappa, 2.1kappa], kappa_2 = kappa'/C_{i-1}(0) in [kappa', 2.1kappa'] and M(v) = E~(v-2)+E~(-v-2)-2E~(-2),
- g_1 = 1 - kappa_1(E~(z)-1/2) + r_1,   g_2 = 1 - kappa_2 M(-iz) + r_2,   r_1(0) = r_2(0) = 0,  |r_1'|, |r_2'| <= eta' for |z| <= R+2,
+By (4.2), with kappa_1 = kappa/C_i(x_{i,j}) in [kappa, 2.1kappa], kappa_2 = kappa'/C_{i-1}(0) in [kappa', 2.1kappa'] and M(v) = P5(v-2)+P5(-v-2)-2P5(-2),
+ g_1 = 1 - kappa_1(P5(z)-1/2) + r_1,   g_2 = 1 - kappa_2 M(-iz) + r_2,   r_1(0) = r_2(0) = 0,  |r_1'|, |r_2'| <= eta' for |z| <= R+2,
 where eta' -> 0 as X -> oo while the other parameters are fixed.
 
 *Notation.* Let D = {|z| <= R+2, |Im z^2| <= 1/n}, zeta = n(h+z^2), so |Im zeta| <= 1 in D, and
@@ -142,7 +145,7 @@ For |Im zeta| <= 1 we have |1+e^{+-zeta}| >= max(1, e^{+-Re zeta}/2). Therefore 
  |q_1| <= min(1, 2e^{h+x^2-y^2}), |q_2| <= min(1, 2e^{-h-x^2+y^2}), |Q| <= min(1, 2e^{Re zeta}), |1-Q| <= min(1, 2e^{-Re zeta}),   (5.5)
  q_1' = 2z q_1(1-Q),  q_2' = -2z q_2 Q,  Q' = 2nz Q(1-Q),
  0 < Q_r < 1, sgn Q_i = sgn(xy), Q_r >= cos(Im zeta)|Q|, and Q_r >= 1/2 if and only if Re zeta >= 0,   (5.6)
- [J_0] = e^{-y^2}|1+e^{-zeta}|^{1/n} >= max(e^{-y^2}, e^{-h-x^2}/2) >= 1/50   (because |xy| <= 1/2 in D).
+ [J_0] = e^{-y^2}|1+e^{-zeta}|^{1/n} >= max(e^{-y^2}, e^{-h-x^2}/2) >= 1/50   (in D we have |xy| <= 1/(2n) <= 1/8; so |y| <= 1, or |y| > 1 and |x| <= 1/8).
 Since e^{z^2/2}+e^{-h-z^2/2}+phi(z^2) = J_0(z), we have G = J_0(1+E) in D with
  E = q_1(g_1-1) + q_2(g_2-1) + P + e_0/J_0,   P = (p-phi)(z^2)/J_0,  |P| <= 50 kappa^3 e^{-3|z|^2/8},  |e_0/J_0| <= 50 eta.
 From J_0'/J_0 = z(2Q-1) we get U_x - iU_y = z(2Q-1) - conj z + W, W = E'/(1+E), that is
@@ -150,14 +153,14 @@ From J_0'/J_0 = z(2Q-1) we get U_x - iU_y = z(2Q-1) - conj z + W, W = E'/(1+E), 
 Without W the gradient points towards both axes, by (5.6).
 
 *Estimates in the closed cross* |xy| <= beta, |x|,|y| <= R. Here |Im zeta| <= 1/4, and either |y| <= 1, or |y| > 1 and |x| <= 1/8. We write E' = T_1+T_2+T_3,
- T_1 = [-kappa_1 q_1 (E~(z)-1/2)]' = -kappa_1 q_1 [2z(1-Q)(E~(z)-1/2) + e~(z)],
+ T_1 = [-kappa_1 q_1 (P5(z)-1/2)]' = -kappa_1 q_1 [2z(1-Q)(P5(z)-1/2) + p5(z)],
  T_2 = [-kappa_2 q_2 M(-iz)]' = kappa_2 q_2 [2zQ M(-iz) + i M'(-iz)],
  T_3 = [q_1r_1+q_2r_2+P+e_0/J_0]'.
 The disc of radius 1/(4n(1+|z|)) about z lies in D. So by Cauchy's estimate |P'| <= C n kappa^3 e^{-|z|^2/4}, and
- |T_3| <= C n kappa^3 e^{-|z|^2/4} + C n R^2(eta+eta') <= C kappa^2 e^{-|z|^2/4} + kappa^2 e~(R)/R,   (5.8)
-if c_* is small and X is large. For the others we use |e~(x+iy)| = e^{y^2/10}e~(x), |E~(z)-1/2| <= C(1+|y|)e^{y^2/10}, M'(v) = e~(v-2)-e~(v+2), and (5.5).
- If |y| <= 1: |z|^2|1-Q| <= C since h-y^2 >= 0, and |q_2| <= 2e^{-x^2}, |M(-iz)|+|M'(-iz)| <= C(1+|x|)e^{x^2/10}. So |T_1| <= C kappa e~(x) and |T_2| <= C kappa' e~(x).   (5.9)
- If |y| > 1: |q_1| <= C e^{-y^2}, |M(-iz)| <= C, |M'(-iz)| <= C e~(|y|-2). So |T_1| <= C kappa e^{-y^2/2} and |T_2| <= C kappa'(e~(|y|-2) + (1+|y|)|Q|).   (5.10)
+ |T_3| <= C n kappa^3 e^{-|z|^2/4} + C n R^2(eta+eta') <= C kappa^2 e^{-|z|^2/4} + kappa^2 p5(R)/R,   (5.8)
+if c_* is small and X is large. For the others we use |p5(x+iy)| = e^{y^2/10}p5(x), |P5(z)-1/2| <= C(1+|y|)e^{y^2/10}, M'(v) = p5(v-2)-p5(v+2), and (5.5).
+ If |y| <= 1: |z|^2|1-Q| <= C since h-y^2 >= 0, and |q_2| <= 2e^{-x^2}, |M(-iz)|+|M'(-iz)| <= C(1+|x|)e^{x^2/10}. So |T_1| <= C kappa p5(x) and |T_2| <= C kappa' p5(x).   (5.9)
+ If |y| > 1: |q_1| <= C e^{-y^2}, |M(-iz)| <= C, |M'(-iz)| <= C p5(|y|-2). So |T_1| <= C kappa e^{-y^2/2} and |T_2| <= C kappa'(p5(|y|-2) + (1+|y|)|Q|).   (5.10)
 In the same way |E| <= C kappa, and |E| <= C(kappa e^{-y^2/2}+kappa') if |y| > 1 (up to the small terms in P, e_0, r_1, r_2, which are at most kappa^2). As |z|^2|Q| <= C for |y| > 1, we get in the whole closed cross
  (1+|z|)|W| <= C_2 kappa,  C_2 absolute.   (5.11)
 
@@ -166,14 +169,14 @@ In the same way |E| <= C kappa, and |E| <= C(kappa e^{-y^2/2}+kappa') if |y| > 1
 because kappa n is small. The vector (|y|sgn x, |x|sgn y) is the outer normal. So the gradient points into V. At the corners |x| = R or |y| = R this and the estimate for the long sides hold together, so both one-sided conditions are satisfied.
 
 *No critical points.* Suppose grad U(z) = 0 in the closed cross. In (5.7) the terms xQ_i and y (and yQ_i and x) have the same sign.
- **Case I: Re zeta >= 0**, so Q_r >= 1/2. From U_y = 0: |y| <= |W| <= C_2 kappa. So Re zeta >= n(1+x^2)-1 and |1-Q| <= 6e^{-n}e^{-nx^2} <= 6 kappa^4 e^{-nx^2}. From U_x = 0, |Re W| <= 2(|x|+|y|)|1-Q| <= C kappa^4 e^{-x^2}. On the other hand |q_1-1| <= C kappa^4, and Re e~(z) = e~(x)e^{y^2/10}cos(xy/5) >= 0.9e~(x), so
- Re T_1 <= -0.9 kappa e~(x) + C kappa^5 e~(x),  |T_2| <= C kappa' e~(x),  |T_3| <= C kappa^2 e~(x),  |W-E'| <= 2|E||E'| <= C kappa^2 e~(x).
-Hence Re W <= -0.5 kappa e~(x), and |Re W| >= c kappa e^{-x^2/10}. This contradicts |Re W| <= C kappa^4 e^{-x^2}.
+ **Case I: Re zeta >= 0**, so Q_r >= 1/2. From U_y = 0: |y| <= |W| <= C_2 kappa. So Re zeta >= n(1+x^2)-1 and |1-Q| <= 6e^{-n}e^{-nx^2} <= 6 kappa^4 e^{-nx^2}. From U_x = 0, |Re W| <= 2(|x|+|y|)|1-Q| <= C kappa^4 e^{-x^2}. On the other hand |q_1-1| <= C kappa^4, and Re p5(z) = p5(x)e^{y^2/10}cos(xy/5) >= 0.9p5(x), so
+ Re T_1 <= -0.9 kappa p5(x) + C kappa^5 p5(x),  |T_2| <= C kappa' p5(x),  |T_3| <= C kappa^2 p5(x),  |W-E'| <= 2|E||E'| <= C kappa^2 p5(x).
+Hence Re W <= -0.5 kappa p5(x), and |Re W| >= c kappa e^{-x^2/10}. This contradicts |Re W| <= C kappa^4 e^{-x^2}.
  **Case II: Re zeta < 0**, so y^2 > h+x^2 >= 1 and 1-Q_r > 1/2. By the symmetry z -> conj z of all main terms we may assume y > 1. From U_x = 0: |x| <= |W| <= C_2 kappa/(1+|z|). We show Im W + 2yQ_r + 2xQ_i > 0, which contradicts U_y = 0. By (5.6) 2yQ_r + 2xQ_i >= 0.9(1+y)|Q|.
- *T_1.* On the imaginary axis zeta, q_1, Q and e~(iy) are real and E~(iy)-1/2 is purely imaginary. So T_1(iy) is real. Moreover |T_1'| <= C kappa n e^{-y^2/2} on the segment from iy to z (the factor n comes from Q'). Hence |Im T_1(z)| <= |x| C kappa n e^{-y^2/2} <= C kappa^2 n e~(y-2).
- *T_2.* |q_2-1| <= C|Q|, since |log(1+e^zeta)| <= |e^zeta| <= 2|Q|. So T_2 = i kappa_2 M'(y-ix) + O(kappa'(1+y)|Q|). Here M'(y) = e~(y-2)(1-e^{-0.8y}) >= 0.55e~(y-2) and |M''(y-ix')| <= C(1+y)e~(y-2) for |x'| <= |x|, so Re M'(y-ix) >= 0.5e~(y-2). Thus Im T_2 >= 0.5 kappa' e~(y-2) - C kappa'(1+y)|Q|.
- *The rest.* |T_3| <= C kappa^2 e~(y-2) by (5.8), and by (5.10) |W-E'| <= 2|E||E'| <= C kappa^2 e~(y-2) + C kappa kappa'(1+y)|Q|.
- Since kappa^2 n = kappa' kappa^{1/2} n and kappa^{1/2}n is small, Im W >= 0.4 kappa' e~(y-2) - C kappa'(1+y)|Q|. The sum in question is at least (0.9-C kappa')(1+y)|Q| + 0.4 kappa' e~(y-2) > 0.
+ *T_1.* On the imaginary axis zeta, q_1, Q and p5(iy) are real and P5(iy)-1/2 is purely imaginary. So T_1(iy) is real. Moreover |T_1'| <= C kappa n e^{-y^2/2} on the segment from iy to z (the factor n comes from Q'). Hence |Im T_1(z)| <= |x| C kappa n e^{-y^2/2} <= C kappa^2 n p5(y-2).
+ *T_2.* |q_2-1| <= C|Q|, since |log(1+e^zeta)| <= |e^zeta| <= 2|Q|. So T_2 = i kappa_2 M'(y-ix) + O(kappa'(1+y)|Q|). Here M'(y) = p5(y-2)(1-e^{-0.8y}) >= 0.55p5(y-2) and |M''(y-ix')| <= C(1+y)p5(y-2) for |x'| <= |x|, so Re M'(y-ix) >= 0.5p5(y-2). Thus Im T_2 >= 0.5 kappa' p5(y-2) - C kappa'(1+y)|Q|.
+ *The rest.* |T_3| <= C kappa^2 p5(y-2) by (5.8), and by (5.10) |W-E'| <= 2|E||E'| <= C kappa^2 p5(y-2) + C kappa kappa'(1+y)|Q|.
+ Since kappa^2 n = kappa' kappa^{1/2} n and kappa^{1/2}n is small, Im W >= 0.4 kappa' p5(y-2) - C kappa'(1+y)|Q|. The sum in question is at least (0.9-C kappa')(1+y)|Q| + 0.4 kappa' p5(y-2) > 0.
 
 **5.5 End of the proof of 5.1.** Every point of the closure of V is in one of the regions of 5.1, 5.2 and 5.4. (On an edge e != root the part |s| < R belongs to the cross at c_e.) So f has no zeros there, and critical points can lie only in the rectangle of 5.2, where there is at most one. Since the gradient points inwards on the boundary, the maximum of U_f over the closure of V is attained inside V, so there is one; |p| < 3. QED
 
@@ -182,10 +185,19 @@ Hence Re W <= -0.5 kappa e~(x), and |Re W| >= c kappa e^{-x^2/10}. This contradi
 Let Z be the set of the points z in Z[i] whose disc B(z,1) meets some N_e, and t_z the minimum of eta_{i(e)}/4 over these e. The discs cover all N_e. The number of the points that belong to e is at most C(R)l_{i(e)}. If [f-F] <= t_z on B(z,1) for all z in Z, then (5.1) holds for g = f-F. By Lemma 2.2 and (4.6) the probability of this event is at least
  exp( -C_1b^k - C(R) sum_i b^{k-i} l_i (1+log^2(4l_i/c_*)) ) >= exp(-C_3 b^k),   (6.1)
 because l_i = X r^{i+1}, log l_i <= C(X,r)(1+i), and r/b <= 1/2. C_3 depends only on the parameters, so it is absolute. On the event U_f has a local maximum p in [-3,3)^2 with |A(p)| >= c_V b^k. By stationarity
- 36 E #{p in [0,1)^2: p a local maximum, |A(p)| >= c_V b^k} = E #{p in [-3,3)^2: ...} >= exp(-C_3b^k),
+ 36 EX #{p in [0,1)^2: p a local maximum, |A(p)| >= c_V b^k} = EX #{p in [-3,3)^2: ...} >= exp(-C_3b^k),
 that is, P0{|A(p)| >= c_V b^k} >= (pi/12) exp(-C_3 b^k) for all k >= 0.
 Given a >= 1, let k >= 0 be the least integer with c_V b^k >= a. Then b^k <= 1 + ab/c_V <= (1+b/c_V)a, and P0{|A(p)| >= a} >= (pi/12) exp(-C_3(1+b/c_V)a) >= e^{-Ca}. QED
 
-## 7. Numerical checks, literature
+## 7. Remarks, numerical checks, literature
 
-(in progress)
+**7.1 Remarks.** (a) The constants are not effective, because the polynomials of Lemma 3.1 come from the Hahn-Banach theorem. (b) Why a tree is needed: on a single ridge of length m with U bounded, the drift is of order 1/m on most of the ridge, and f has to be controlled with this precision in m cells; this gives only exp(-C m log^2 m). In the tree most of the ridges are short. (c) Of the listed facts only the following are used: stationarity, the area pi of the basins, and that they cover the plane up to a null set.
+
+**7.2 Numerical checks** (`code_blind_A/`, evidence only; no step of the proof depends on them).
+- `junction.py`: formula (5.7) agrees with finite differences of U (error 2e-9). For the model of 5.4 without the terms T_3 and for kappa = 1e-2, 1e-3, 1e-4 and h = 1, 2, 3 the gradient points inwards on the hyperbolas; on the ridge of the parent U_x <= -0.99 kappa p5(x), and on the ridge of the child U_y <= -0.64 kappa' p5(y-2). For kappa = 1e-2, h = 3 the margin on the hyperbolas is almost 0, so kappa has to be small, as in the proof.
+- `one_junction.py`: an entire function with one junction, the correction found by least squares (errors at most 0.002, drifts between 0.03 and 0.05). All 17 ascending gradient curves that were followed, among them 13 from the two arms of the child, reach the maximum on the parent. In a first run, with other parameters, the drift of the child was smaller than the error on most of its length, and the curves stopped at false maxima on the child; so the condition "error small compared with the drift" is essential.
+- `statement3.py`: the weighted distance of phi from the polynomials of degree 10, 40, 160, 640 decreases for all tested h and n, slowly (for example 0.028, 0.016, 0.010, 0.005 for h = 2, n = 2).
+
+**7.3 Literature** (searched after the proofs were written down, 05:07-05:10 PT; no copy of this repository appeared).
+- The question is in F. Nazarov, M. Sodin, A. Volberg, Transportation to random zeroes by the gradient flow, Geom. Funct. Anal. 17 (2007), Section 12.3 (read in arXiv:math/0510654v3): "Another characteristic of the random partition is the number M of basins that meet at the same local maximum. [...] It is also interesting to look at the decay of the tails of M. Probably, some lower bound can be extracted from the analysis of perturbations of the polynomial z^n-1 similar to the one we did in Section 9."
+- I found no paper with a bound for the tail of M or of |A(p)|. Searched: arXiv, the works that cite the paper (as listed by an open index), a web search, and two preprint servers by titles and keywords. A preprint of December 2026 (doi 10.5281/zenodo.25026503) treats the mean number of distinct neighbours of a basin, Question 12.3 there; by its abstract it asserts nothing about tails or about maxima. I read only the abstract.

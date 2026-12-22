@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `targets/pv-cauchy-measures-2/constructor_A.md` (N054, second target)
 
-VERSION: FINAL, 05:29 PT, 22 December 2026 (work from 05:00 PT, first version 05:28 PT). Audited: `constructor_A.md` md5 d82e5553463f90e923d39fe1827f0c04; `blind_statements_A.md` md5 d5eeecfa65686b321bf21e904fd8be98. The hints file and the blind reconstruction were not opened. [P] = `paper/cauchy-pv-zero-density` (final). Scripts and outputs: `code_audit_A/`.
+VERSION: FINAL, 05:35 PT, 22 December 2026 (work from 05:00 PT, first version 05:28 PT). Audited: `constructor_A.md` md5 d82e5553463f90e923d39fe1827f0c04; `blind_statements_A.md` md5 d5eeecfa65686b321bf21e904fd8be98. The hints file and the blind reconstruction were not opened. [P] = `paper/cauchy-pv-zero-density` (final). Scripts and outputs: `code_audit_A/`.
 
 ---
 
@@ -20,15 +20,16 @@ VERSION: FINAL, 05:29 PT, 22 December 2026 (work from 05:00 PT, first version 05
 | Remarks 9.5 (a), (b) | **VALID** |
 | Novelty | new as far as I can tell, after two missing credits are added (F1, F2) |
 
-I found no error in a proof. The required fixes concern credit and wording only. **The status of N054 stays "partial"** (Section 7).
+I found no error in a proof. The required fixes concern credit, wording and citations only. **The status of N054 stays "partial"** (Section 7).
 
 # 1. Fixes
 
-**Required (credit and wording).**
+**Required (credit, wording, citations).**
 - **F1. Complex measures on a line.** For complex measures on ℝ Theorem 1 is known: P. W. Jones and A. G. Poltoratski, Ann. Acad. Sci. Fenn. Math. 29 (2004), 99–120, Theorem 1.1, is stated for complex μ on ℝ: if Qμ = o(Pμ) at μ_s-almost every point of a Borel set Σ, then μ_s|_Σ is discrete. (Where C_*μ(x) < ∞, Qμ(x+iy) is bounded, as an average of truncations, and |Pμ(x+iy)| → ∞ for μ_s-almost every x.) The text names only Tolsa's theorem for positive measures.
 - **F2. Complex measures of finite upper density.** The rectifiable part of Theorem 2 (Proposition 7.1) is known in substance: F. Nazarov, S. Treil, A. Volberg, *The Tb-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin*, arXiv:1401.2479 (a preprint of 2000), Theorems 2 and 3 (after localization at a Lebesgue point of dν/d|ν|), bounds the Cauchy operator on L² of a set of positive |ν|-measure if C_*ν < ∞ and the upper density is finite |ν|-almost everywhere; with the formula of Melnikov and Verdera and Léger's theorem one gets rectifiability. So the new part of Theorem 2 is the set of infinite density.
 - **F3. Tolsa's theorem.** The version with C_εμ = o(density) is Theorem 1.3 of [T], not a part of Theorem 1.1. And [T, Theorem 1.1] says more than Theorem 2 for the last part: μ₀ is a countable sum of measures of finite curvature. Either say this, or add S1 below.
 - **F4. Atoms do not "split off" as solutions** (Section 10: "Atoms can be allowed: they split off"). The structure theorem separates them, but the two parts need not be solutions. Example: Cν(z) = (z²−e)/(z√((z²−a²)(z²−b²))), 0 < e < a² < b²: a positive solution with an atom at 0 and a density on [−b,−a]∪[a,b]; the density alone is not a solution. The criterion (Theorem 4) is for measures without atoms; see S2.
+- **F5. Numbers.** In the final version of [P] the theorem on points of zero density is Theorem 1 (not 1.1), and the blow-up lemma is Lemma 8.1 (not 7.1).
 
 **Optional.**
 - **O1.** In Lemma 3.1(ii) one has S ≥ 0 for all δ ≤ 1/100, so the error term can be deleted everywhere (proof in Section 2).
@@ -61,7 +62,7 @@ Lemma 6.1: dominant points (total length of the steps ≤ 2l(y*)/δ); the disc B
 
 # 3. Theorems 2 and 3
 
-*Proposition 7.1.* [M, Theorem 6.9] gives H¹/(2M) ≤ μ ≤ MH¹ on K. (a), (b), (c) of Lemma 4.1 hold for Φ_t with constants that depend on M only; on F the function Φ_t is the constant t, so Lemma 3.1(i) applies to 1_Fμ₀, and Fatou's lemma gives finite curvature. Léger's theorem needs 0 < H¹(F′) < ∞: true. *Theorem 2:* for tame x with finite upper density C_*ν(x) < ∞: true; the exhaustion argument is standard. *Theorem 3:* [P, Theorem 1.1] is stated for finite complex measures and holomorphic h; it is applied to the constants α_k. Only at this point is the existence of the principal value used; for C_*ν < ∞ alone the part μ₀ can be different from 0 (area measure on a disc).
+*Proposition 7.1.* [M, Theorem 6.9] gives H¹/(2M) ≤ μ ≤ MH¹ on K. (a), (b), (c) of Lemma 4.1 hold for Φ_t with constants that depend on M only; on F the function Φ_t is the constant t, so Lemma 3.1(i) applies to 1_Fμ₀, and Fatou's lemma gives finite curvature. Léger's theorem needs 0 < H¹(F′) < ∞: true. *Theorem 2:* for tame x with finite upper density C_*ν(x) < ∞: true; the exhaustion argument is standard. *Theorem 3:* [P, Theorem 1] ("Theorem 1.1" in the text, F5) is stated for finite complex measures and holomorphic h; it is applied to the constants α_k. Only at this point is the existence of the principal value used; for C_*ν < ∞ alone the part μ₀ can be different from 0 (area measure on a disc).
 
 *S1 (mine, optional; one check only).* **In Theorem 2, μ₀ is a countable sum of measures of finite curvature**, as in [T, Theorem 1.1]. Proof: by exhaustion it is enough that every compact K with μ(K) > 0, C_*ν ≤ M on K, Θ(x,r) ≤ M (x ∈ K, r > 0) contains a compact F″ with μ(F″) > 0 and c²(μ|_{F″}) < ∞. For μ-almost every x₀ ∈ K there are arbitrarily small r₀ with μ(B(x₀,20r₀)) ≤ 20³μ(B(x₀,r₀)) (otherwise μ(B(x₀,r)) = O(r³)). Take such an x₀ that is a density point of K and a Lebesgue point of f, and define μ′, ν′, μ₀ as in the proof of 7.1.
 With m = μ′(B(0,1)) > 0 we have ∫_{B(0,20)}(1_{ℂ∖K′}+|f′−1|)dμ′ ≤ o(1)m, so the maximal inequality with the fixed level ε₁^{1/2}, ε₁ = ε₁(1/100), gives a compact F ⊂ K′∩B(0,3) with (c) and μ₀(ℂ∖F) ≤ m/2. The rest of the proof of 7.1 does not use the lower density and gives c²(μ₀|_F) < ∞. ∎
@@ -106,7 +107,7 @@ The script `code_A/check_solutions.py` of the constructor was run again: same ou
 
 **N054 stays partial.** Settled now: the first item of "What remains" on the sheet, completely; and which sets carry solutions without atoms. Not settled: a description of the weights g for a given rectifiable set (Theorem 4 only reformulates the condition; on a line Remark 9.5(a) describes all of them), and which sets carry positive solutions.
 
-*Accepted text for the sheet* (replaces (6)–(8) of Section 13; F1–F4 are included):
+*Accepted text for the sheet* (replaces (6)–(8) of Section 13; F1–F5 are included):
 
 > (6) *All complex solutions are rectifiable up to atoms.* Let ν be a finite complex measure. For |ν|-almost every z with C_*ν(z) < ∞, either ν({z}) ≠ 0 or limsup_{r→0}|ν|(B(z,r))/r < ∞. Hence |ν| restricted to {C_*ν < ∞} is the sum of point masses, of a measure Σg_iH¹|_{Γ_i} on rectifiable curves, and of a measure at whose points ν has zero linear density. For positive measures this is Tolsa's theorem [Tol07]; for complex measures on a line the first statement follows from [JP04, Theorem 1.1], and for complex measures of finite upper density the rectifiability follows from [NTV14] and Léger's theorem [Leg99]. With (1): if C(ν) = 0 |ν|-a.e., then ν = Σ_jm_jδ_{z_j}+Σ_ig_iH¹|_{Γ_i}. So the density hypothesis in (2′) is not needed. The first two statements also hold at the points where C_rν(z) = o(|ν|(B(z,r))/r) as r → 0.
 > (7) *Criterion.* A complex measure ν without atoms is a solution if and only if ν = gH¹|_E with a countably 1-rectifiable set E and (𝒞ν)² has an approximate limit at H¹-almost every point of E where g ≠ 0; the limit is then −π²g²τ^{−2}, τ the unit tangent. This is an elementary consequence of (6) and the jump relations.

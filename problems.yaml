@@ -2198,7 +2198,7 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (a) the expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 (paper final). (b) The exponent of the tail is settled up to a logarithm: exp(−C m log m) ≤ P⁰(M ≥ m) ≤ C exp(−c m) for all m ≥ 2, so −log P⁰(M ≥ m) = m^(1+o(1)) (new, December 2026; two independent proofs; before: exp(−C m²) and C exp(−c √m (log m)^(3/2))). Upper bound: the m gradient curves from the maximum to the zeros form a connected set; on every large cell that it crosses, the gradient of e^U is small along a long curve, which is unlikely, almost independently for separated cells. Lower bound: all basins have area π, so M is at least the area of the set of points whose gradient curve starts at the maximum, divided by π, and a flat crest of the potential makes this area large. New as far as we can tell, with credits to the long gradient curve theorem and the crest construction of the source, and to Gass and Stecconi for the second moment of the number of maxima. Open: the factor log m in the exponent'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: both parts of the question are answered. (a) The expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 (paper final). (b) The tail is exponential: exp(−C m) ≤ P⁰(M ≥ m) ≤ C exp(−c m) for all m ≥ 1, with absolute constants C, c > 0 that are not explicit, so −log P⁰(M ≥ m) is of order m (new, December 2026; two independent proofs of each bound; the lower bound was exp(−C m log m) before). The same holds for the area of the set of points whose gradient curve starts at the maximum. Upper bound: the m gradient curves from the maximum to the zeros form a connected set; on every large cell that it crosses, the gradient of e^U is small along a long curve, which is unlikely, almost independently for separated cells. Lower bound: all basins have area π, so M is at least the area of the set of points whose gradient curve starts at the maximum, divided by π; a tree of crests of the potential makes this area large at a cost proportional to the area, because almost all of the length of the tree is in short crests, and the few long and high crests cost little. New as far as we can tell, with credits to the long gradient curve theorem and the crest construction of the source, and to Gass and Stecconi for the second moment of the number of maxima. Not asked and open: whether (1/m) log P⁰(M ≥ m) has a limit; the exact value of E⁰M'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the mean-8 identity open
@@ -2209,10 +2209,10 @@ problems:
     locator: §3.1.2
   papers:
   - gef-basins
-  target: basin-counts-chains
-  progress: partial
-  result: partial
-  short_title: 'Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exp(−m^(1+o(1)))'
+  target: maxima-tail-exponential
+  progress: full
+  result: solved
+  short_title: 'Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exponential'
   keywords:
   - Gaussian entire function
   - gradient flow
@@ -2221,9 +2221,9 @@ problems:
   - Palm measure
   - random zeros
   - tail estimates
+  - large deviations
   - lattice animals
-  recorded: '2026-12-22 00:22 PT'
-  recorded_commit: '0c266332'
+  recorded: '2026-12-22 05:36 PT'
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
@@ -8019,21 +8019,30 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: global existence; sup u ≤ 3/4 + √(9/16 + 1.122t) (√t growth); every site bounded for all time, u_k ≤ 1 + 1.2√(k+5) for any forcing (≤ 100 at all sites k ≤ 6800); constant forcing: exponential relaxation on cones j ≤ vt, v < c/ln 2, and a weighted ℓ² contraction; uniform bound open; paper final'
-  progress: partial
-  result: partial
-  short_title: Uniform L^∞ bound for the forced dyadic chain
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, with an absolute constant. For the chain u_0′ = f(t) − u_0u_1, u_j′ = u_{j−1}² − u_ju_{j+1} (j ≥ 1) there is an absolute constant C such that u_j(t) ≤ C for all j ≥ 0 and t ≥ 0, for every measurable f with 0 ≤ f ≤ 1 and all data 0 ≤ u_j(0) ≤ 1. By scaling the bound is CM for 0 ≤ f ≤ M² and data in [0, M]; it holds also for the two-sided chain. Nazarov asks whether u_j(t) ≤ 100, "say". The value 100 is not proved: the constants of the two independent proofs are absolute but astronomically large (simulations never exceeded about 1.45). Method: the largest average A(ℓ) of u_k² over windows of at least ℓ sites satisfies A(ℓ) ≤ (1 + Cℓ^(−1/100)) max(A(2ℓ), 2) for large ℓ; this is a quantitative version, for the discrete chain, of the theorem that one convex entropy characterizes the entropy solutions of a convex scalar conservation law (Panov 1994; De Lellis, Otto, Westdickenberg 2004). New as far as we can tell. Earlier explicit bounds stay on the sheet: sup_j u_j(t) ≤ 3/4 + √(9/16 + 1.122t), and u_k(t) ≤ 1 + 1.2√(k+5) for all t, so u_k ≤ 100 at all sites k ≤ 6800. Open: an explicit bound of moderate size. The paper (version 1) contains the explicit bounds and calls the question open; version 2 is in preparation'
+  openness_file: catalog/openness/W001_unsolved_page.md
+  status_refs:
+  - label: C. De Lellis, F. Otto, M. Westdickenberg, Quart. Appl. Math. 62 (2004) — one convex entropy suffices for a convex scalar conservation law (the method)
+    url: https://doi.org/10.1090/qam/2104269
+    locator: Thm 2.3, Section 4
+  - label: E. Yu. Panov, Math. Notes 55 (1994) — the first proof of this theorem
+    url: https://doi.org/10.1007/BF02110380
+  papers:
+  - energy-chain
+  target: energy-chain-2
+  progress: full
+  result: solved
+  short_title: Nazarov's forced energy-preserving chain (dyadic model with ratio 1) is bounded in L^∞, uniformly in time, by an absolute constant; the value 100 is not proved
   keywords:
   - dyadic models
   - shell models
-  - nonlinear ODE systems
+  - infinite systems of ODEs
   - forced dynamics
-  - global existence
-  - growth bounds
-  openness_file: catalog/openness/W001_unsolved_page.md
-  target: energy-chain
-  recorded: 2026-12-06 02:49 PT
-  recorded_commit: f098716
+  - uniform bounds
+  - discrete conservation laws
+  - entropy conditions
+  - Hamilton–Jacobi equations
+  recorded: '2026-12-22 05:36 PT'
 - id: N236
   slug: is-every-f-subset-of-the-circle-a-set-of-converg
   title: Is every F_σδ subset of the circle a set of convergence of a power series?

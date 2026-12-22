@@ -1,0 +1,8 @@
+1. Energy of the function v of the remark: direct integration and M^2/4 - a(M-a) log 2; e^2/4 = 1.847264
+   a=0.010 M=2.70438: 1.809746 1.809746, max of v: 0.0e+00, jump of b at sqrt M: -6.7e-16
+   a=0.125 M=2.53894: 1.402408 1.402408, max of v: 0.0e+00, jump of b at sqrt M: -1.0e-14
+   a=0.680 M=1.35914: 0.141710 0.141710, max of v: 0.0e+00, jump of b at sqrt M: -2.2e-16
+   for a=e/4: M = e/2 = 1.35914, energy (e^2/16)(1-log 2) = 0.141710
+2. Radial minimum problem for I_h(c), c = (1-kappa) c_*, by a discretized quadratic program
+   G = disc: kappa = .5, .2, .05, .01, .001, .0001, 0: 0.3583  0.7940  1.2009  1.4667  1.6759  1.7924  1.8473
+   G = disc without the circle |x|=1/2: kappa = .5, .2, .05, .01, .001, .0001, 0: 0.0364  0.0762  0.1074  0.1246  0.1355  0.1407  0.1415

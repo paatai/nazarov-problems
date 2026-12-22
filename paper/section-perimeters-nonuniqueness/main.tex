@@ -1,0 +1,656 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Origin-symmetric convex bodies are not determined by the perimeters of their central sections},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sp}{S^2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cGr}{\mathcal{G}_{\mathrm{rev}}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\fG}{\mathfrak{G}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fB}{\mathfrak{B}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\US}{\mathsf{S}}
+\newcommand{\sm}{\mathsf{m}}
+\newcommand{\sL}{\mathsf{L}}
+\newcommand{\bb}{\mathsf{b}}
+\newcommand{\nn}{\mathbf{n}}
+\newcommand{\ee}{\mathbf{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\nr}[2]{\|#1\|_{#2}}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\supp}{supp}
+
+\begin{document}
+
+\title[Perimeters of central sections do not determine a convex body]{Origin-symmetric convex bodies are not determined\\ by the perimeters of their central sections}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A15; Secondary 44A12, 45D05, 47J15, 58C15}
+\keywords{Geometric tomography, central section, perimeter, intrinsic volume, body of revolution, Funk transform, weighted Radon transform, bifurcation, Nash--Moser theorem, Volterra equation}
+
+\begin{abstract}
+Gardner asked whether two origin-symmetric convex bodies in $\R^3$ coincide if their sections by every plane through the origin have equal perimeters. We show that the answer is negative. There are an origin-symmetric convex body $K$ with smooth boundary of positive curvature and a rotated copy $K'\ne K$ of $K$ such that $K\cap u^\perp$ and $K'\cap u^\perp$ have equal perimeters for every direction $u$. There are also such pairs in which one body is a body of revolution and the other one is not. The proof is a bifurcation argument. At a body of revolution the linearized problem is a weighted Funk transform, an elliptic operator that splits into Fourier modes with respect to the angle of rotation. We show that the determinant of the fourth mode can have either sign for long bodies of revolution, which look like a circular cylinder with spherical ends. The Nash--Moser theorem and a degree argument then give the pairs. The case in which one of the two bodies is a ball remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+A \emph{convex body} is a compact convex set with nonempty interior. A convex body $K\subset\R^3$ is \emph{origin-symmetric} if $K=-K$. For such a body and $u\in\Sp$ let $\per_K(u)$ be the perimeter of the central section $K\cap u^\perp$, that is, the length of its boundary curve in the plane $u^\perp$. Does the function $\per_K$ determine $K$?
+
+This is Problem~7.6 in Gardner's book \cite[p.~289]{Gar06}. Rusu quotes it as follows \cite[p.~1]{Rus08}:
+\begin{quote}
+Let $K_1$ and $K_2$ be centered convex bodies in $\R^3$ whose sections by any plane through the origin have equal perimeters. Is $K_1=K_2$? If the answer is positive, is the natural generalization to starlike bodies in $\R^n$ true?
+\end{quote}
+In the survey of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7]{ANRY23} the question is Problem~4:
+\begin{quote}
+Let $K_1$ and $K_2$ be two origin-symmetric convex bodies in $\R^3$ whose central sections have equal perimeters. Does it follow that $K_1=K_2$?
+\end{quote}
+It is also stated in \cite[\S1]{Yas10} and \cite[Question~1.1]{RY13}. Ryabogin, Yaskin and Zvavitch \cite[Question~1]{RYZ13} ask more generally whether two origin-symmetric convex bodies $K,L\subset\R^n$ coincide if
+\begin{equation}\label{e:RYZ}
+V_i(K\cap H)=V_i(L\cap H)\qquad\text{for every $k$-dimensional subspace $H$ of $\R^n$},
+\end{equation}
+where $1\le i\le k\le n-1$ and $V_i$ is the $i$-th intrinsic volume. The intrinsic volume $V_1$ of a planar convex body is half of its perimeter, so Gardner's question is the case $n=3$, $k=2$, $i=1$. For $i<k$ a positive answer was conjectured in \cite[Conjecture~1]{Rus08}. In September 2026 Gardner's update of the book \cite[p.~12]{Gar26} said about Problem~7.6: ``The problem as stated, in all its versions, is still open.''
+
+\subsection{Results}\label{ss:results}
+A \emph{body of revolution} is a convex body that is invariant under all rotations about some line.
+
+\begin{theorem}\label{t:main}
+\textup{(a)} There are an origin-symmetric convex body $K_1\subset\R^3$, whose boundary is of class $C^\infty$ and has positive Gauss curvature, and a rotation $U$ of $\R^3$ such that $K_2:=UK_1\ne K_1$ and
+\begin{equation}\label{e:equal}
+\per_{K_1}(u)=\per_{K_2}(u)\qquad\text{for every }u\in\Sp .
+\end{equation}
+
+\textup{(b)} There are origin-symmetric convex bodies $K_1,K_2\subset\R^3$, whose boundaries are of class $C^\infty$ and have positive Gauss curvature, such that \eqref{e:equal} holds, $K_1$ is a body of revolution, and $K_2$ is not a body of revolution.
+
+In both parts there are uncountably many such pairs, and for every $m\in\N$ the gauge functions of the two bodies can be taken as close to each other in $C^m(\Sp)$ as we like.
+\end{theorem}
+
+So Gardner's question has a negative answer. As far as we know, the theorem is new. The bodies in part (b) are not congruent. In terms of \eqref{e:RYZ}, the theorem gives a negative answer for $n=3$, $k=2$, $i=1$, and it disproves \cite[Conjecture~1]{Rus08} for $n=3$. In the remaining cases $i=k$ with $n=3$ the answer is positive \cite[Theorem~7.2.3]{Gar06}. So the question about \eqref{e:RYZ} is settled in dimension three.
+
+Uniqueness fails already at first order. The gauge function of $K$ is $\nr xK=\min\{\lambda\ge0:x\in\lambda K\}$.
+
+\begin{theorem}\label{t:first}
+There are an origin-symmetric convex body of revolution $K\subset\R^3$, whose boundary is of class $C^\infty$ and has positive Gauss curvature, and an even function $g\in C^\infty(\Sp)$, $g\not\equiv0$, with the following property. For small $|s|$ let $K_s$ be the convex body with gauge function $\nr xK+s|x|g(x/|x|)$. Then $\frac{\mathrm d}{\mathrm ds}\per_{K_s}(u)\big|_{s=0}=0$ for every $u\in\Sp$.
+\end{theorem}
+
+At the unit ball there is no such function $g$. There the derivative is $-\int_{\Sp\cap u^\perp}g$, and the Funk transform is injective on even functions.
+
+\subsection{What was known, and what remains true}\label{ss:known}
+\emph{Near the ball.} If two origin-symmetric bodies have radial functions that are close to constants in the sense that their gradients and Hessians on $\Sp$ are at most $\frac1{10}$ of their minima, then \eqref{e:equal} implies $K_1=K_2$ \cite[Theorem~A]{P1}. So the pairs in Theorem~\ref{t:main} are not close to balls in $C^2$; in our construction they are close to long cylinders. Rusu \cite[Theorem~7]{Rus08} proved earlier that analytic one-parameter families that start at the ball and keep the perimeters are constant.
+
+\emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved uniqueness in the class of origin-symmetric star bodies of revolution with $C^1$ radial functions; the preprint is unpublished, and we rely on the reports in \cite[\S3]{RYZ13} and \cite[p.~12]{Gar26}. For smooth bodies of positive curvature with the same axis there is a short proof in Lemma~\ref{l:mode0}. By Theorem~\ref{t:main}(b), a body of revolution is not determined among all origin-symmetric convex bodies.
+
+\emph{Polytopes.} Two origin-symmetric convex polytopes with \eqref{e:equal} coincide; this is a theorem of Yaskin \cite{Yas10}, who also proves the analogous statement for surface areas of central sections in $\R^n$.
+
+\emph{Areas.} An origin-symmetric convex body is determined by the areas of its central sections (Funk's theorem, \cite[Corollary~7.2.7]{Gar06}). So the areas of the central sections of the bodies $K_1$ and $K_2$ in Theorem~\ref{t:main} are not all equal.
+
+\emph{Without symmetry.} For convex bodies that contain the origin but are not symmetric the answer was known to be negative, also for \eqref{e:RYZ} with all $i\le k\le n-1$ \cite[Theorem~2.4]{RY13}. There the two bodies have the same pairs of values $\{\rho(\theta),\rho(-\theta)\}$ of the radial functions, a construction that gives nothing for symmetric bodies.
+
+\emph{Weighted transforms.} Weighted Radon transforms with smooth positive weights need not be injective; Boman \cite{Bom93} gave an example for lines in the plane. Theorem~\ref{t:first} shows that this happens on the sphere for weights that come from convex bodies.
+
+\subsection{Constant perimeters}\label{ss:constant}
+Let $K$ be an origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter. Must $K$ be a ball? This special case of Gardner's question is Problem~3 in \cite[\S7]{ANRY23}. It remains open. The answer is positive if $K$ is a body of revolution, or if the radial function of $K$ is $C^2$-close to a constant \cite[Corollaries~A.1 and~B.1]{P1}. Our method gives no counterexample near the ball: it needs a body at which the linearized problem has a nontrivial kernel, and at the ball this problem is the Funk transform. What Theorem~\ref{t:main} shows is that a positive answer cannot be obtained as a special case of a uniqueness theorem for pairs of convex bodies. A proof has to use that one of the bodies is a ball, and it has to use convexity, because there are non-convex star bodies with constant perimeters arbitrarily close to the ball \cite[Theorem~C]{P1}. Section~\ref{ss:numconst} describes a numerical experiment that points to a positive answer.
+
+\subsection{Higher dimensions}\label{ss:higher}
+Suppose that $n-1>k>i\ge1$ and that $K\ne L$ are origin-symmetric convex bodies in $\R^n$ with \eqref{e:RYZ}. There is a hyperplane $E$ through the origin with $K\cap E\ne L\cap E$, and \eqref{e:RYZ} holds for $K\cap E$ and $L\cap E$ in $E$. So a negative answer for $(n,k,i)$ implies a negative answer for $(n-1,k,i)$, and for given $k$ and $i$ the first case to study is $n=k+1$. Theorem~\ref{t:main} does not decide any case with $n\ge4$ and $i<k$; as far as we know, these cases are open. If $n=k+1$, then the first variation of $V_i(K\cap u^\perp)$ is again a weighted Funk transform with a positive weight, and we expect that the results of Section~\ref{s:bif} can be extended. It would then be sufficient to find a determinant that changes its sign. We have not studied these signs for $n\ge4$.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Let $\Gamma$ be the gauge function of an origin-symmetric body of revolution with the axis $\R e_3$, and let $g$ be a small perturbation of $\Gamma$. By a computation in Section~\ref{s:funk}, the perimeters change at first order by $-\T g$, where
+\[
+\T g(u)=\int_{\Sp\cap u^\perp}\omega\,g
+\]
+with a positive smooth weight $\omega$ that depends on the point, on the direction of the great circle, and on $\Gamma$. This operator is elliptic and has index $0$, like the Funk transform, and it maps functions of the form $h(z)\cos j\chi$ to functions of the same form; here $\chi$ is the angle of rotation. If the determinant of one of these blocks (suitably defined) changes its sign along a path of bodies of revolution, then the equation $\per_{\Gamma+g}=\per_{\Gamma-g}$ has small solutions $g\ne0$ for some body on the path. This is proved in Section~\ref{s:bif} with the Nash--Moser theorem, a Lyapunov--Schmidt reduction and the Brouwer degree. The function $g$ changes its sign under the rotation by $\pi/n$ for a suitable $n$, so the bodies with the gauge functions $\Gamma\pm g$ are rotated copies of each other. This is part (a); part (b) is similar.
+
+The change of sign happens for $j=4$. Let $(\rho,\chi,z)$ be cylindrical coordinates and $g=\rho\,a(z/\rho)\cos4\chi$. For the function $a$ we get a Volterra equation on the half-line $v=z/\rho>0$ (Section~\ref{s:rev}). Its solutions near the equator $v=0$ have two free parameters, namely $a(0)$ and $a''(0)$, because $1$ and $v^2$ are orthogonal to the Chebyshev polynomial $T_4$. On the other hand, the regularity of $g$ at the pole $v=\infty$ gives two conditions. So the block is singular if and only if a determinant of order two vanishes. We compute the limit of this determinant for long bodies: circular cylinders of length $2c$, $c\to\infty$, with spherical ends, whose side is slightly bent, so that near the equator
+\[
+\Gamma=\rho\,(1+c^{-2}q(z/\rho)),\qquad q''=\psi\ge0,
+\]
+where $\psi$ has compact support; see Figure~\ref{f:one}(a). On the infinite cylinder ($q=0$, $c=\infty$) the equation is
+\begin{equation}\label{e:cylinder}
+\int_0^P\frac{a(v)\,T_4(v/P)}{(1+P^2-v^2)^{3/2}}\,\frac{\dd v}{\sqrt{P^2-v^2}}=0\qquad(P>0).
+\end{equation}
+It has a two-dimensional space of solutions, and all of them are integrable (Section~\ref{s:cyl}). For spherical ends the two conditions at the pole can be written as two moment conditions, by the same computation that gives the moment conditions for the Radon transform (Section~\ref{s:bodies}). In the limit they become
+\[
+\int_0^\infty a(v)\dd v=0\qquad\text{and}\qquad\int_0^\infty\psi(v)\,a(v)\dd v=0 .
+\]
+Let $A_*\ne0$ be a solution of \eqref{e:cylinder} with $\int_0^\infty A_*=0$; see Figure~\ref{f:one}(b). It takes both signs. So $\int_0^\infty\psi A_*$ can be positive or negative with $\psi\ge0$, and this integral determines the sign of the determinant (Section~\ref{s:sign}). In Section~\ref{s:proof} we put the pieces together. The signs of the higher modes $8,12,\dots$ are not known, and a parity argument takes care of them.
+
+\begin{figure}[t]
+\begin{tikzpicture}[x=0.98cm,y=0.98cm,line cap=round,line join=round]
+\draw[->,gray] (-0.15,0)--(7.3,0) node[below,black]{\small$z$};
+\draw[->,gray] (0,-1.25)--(0,1.55) node[left,black]{\small$\rho$};
+\foreach \s in {1,-1}{
+\draw[thick,yscale=\s] plot coordinates {(0.000,1.0000) (0.167,0.9996) (0.333,0.9985) (0.498,0.9966) (0.663,0.9940) (0.826,0.9907) (0.987,0.9869) (1.146,0.9826) (1.304,0.9778) (1.459,0.9728) (1.613,0.9676) (1.764,0.9624) (1.915,0.9573) (6.028,0.8162)};
+\draw[thick,yscale=\s] plot[smooth] coordinates {(6.028,0.8162) (6.097,0.8109) (6.166,0.7996) (6.234,0.7825) (6.300,0.7597) (6.363,0.7314) (6.424,0.6978) (6.482,0.6590) (6.537,0.6155) (6.587,0.5675) (6.634,0.5154) (6.675,0.4595) (6.712,0.4002) (6.743,0.3381) (6.770,0.2735) (6.790,0.2069) (6.805,0.1388) (6.814,0.0696) (6.817,0.0000)};}
+\draw[dashed,thin] (0,0)--(2.60,1.30) node[above]{\small$z/\rho=Z$};
+\draw[dashed,thin] (0,0)--(6.80,0.9205) node[above]{\small$z/\rho=v_c$};
+\fill (6,0) circle (1pt) node[below]{\small$c$};
+\node at (0.62,1.28){\small bent};
+\node at (4.35,1.12){\small cone};
+\node at (3.4,-1.75){\small(a)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=1.12cm,y=2.0cm,line cap=round,line join=round]
+\draw[->,gray] (-0.1,0)--(6.3,0) node[below,black]{\small$v$};
+\draw[->,gray] (0,-0.45)--(0,1.12);
+\draw (0.06,1)--(-0.06,1) node[left]{\small$1$};
+\foreach \k in {1,2,3,4,5}{\draw (\k,0.03)--(\k,-0.03);}
+\node[below] at (2,-0.27){\small$2$};\node[below] at (4,-0.05){\small$4$};
+\draw[thick] plot[smooth] coordinates {(0.0,1.0000) (0.1,0.9753) (0.2,0.9035) (0.3,0.7910) (0.4,0.6480) (0.5,0.4871) (0.6,0.3214) (0.7,0.1632) (0.8,0.0224) (0.9,-0.0954) (1.0,-0.1875) (1.1,-0.2537) (1.2,-0.2965) (1.3,-0.3194) (1.4,-0.3263) (1.5,-0.3212) (1.6,-0.3076) (1.7,-0.2883) (1.8,-0.2660) (1.9,-0.2422) (2.0,-0.2183) (2.1,-0.1953) (2.2,-0.1736) (2.3,-0.1536) (2.4,-0.1354) (2.6,-0.1045) (2.8,-0.0803) (3.0,-0.0617) (3.2,-0.0475) (3.4,-0.0367) (3.6,-0.0285) (3.8,-0.0223) (4.0,-0.0175) (4.2,-0.0139) (4.4,-0.0111) (4.6,-0.0089) (4.8,-0.0072) (5.0,-0.0059) (5.2,-0.0048) (5.4,-0.0040) (5.6,-0.0033) (5.8,-0.0028) (6.0,-0.0023)};
+\node at (1.0,0.75){\small$A_*(v)$};
+\node at (3.1,-0.62){\small(b)};
+\end{tikzpicture}
+\caption{(a) One half of the meridian section of a long body as in Section~\ref{s:bodies}, for $c=6$, $Z=2$ and $\psi(v)=\exp(1-(1-v^2/4)^{-1})$, $|v|<2$. The side is bent for $z/\rho<Z$; then follow a cone and a part of a sphere with centre $(0,0,c)$. (b) The solution $A_*$ of \eqref{e:cylinder} with $\int_0^\infty A_*=0$, normalized by $A_*(0)=1$. It has one zero, at $v\approx0.82$. Both pictures are computed; the script is \texttt{code/figure\_data.py}.}\label{f:one}
+\end{figure}
+
+\subsection{Notation}\label{ss:notation}
+$C$ and $c_1,c_2,\dots$ denote positive constants; $C$ may change from line to line, and its dependence on parameters is stated. $\N=\{1,2,\dots\}$, $\log^+s=\max(\log s,0)$ and $L(s)=1+\log^+s$. For functions on $(0,\infty)$ we write $(f*h)(\sigma)=\int_0^\sigma f(\sigma-t)h(t)\dd t$ and $\hat h(\lambda)=\int_0^\infty e^{-\lambda t}h(t)\dd t$. $T_j$ is the Chebyshev polynomial with $T_j(\cos x)=\cos jx$. All functions on $\Sp$ in this paper are real.
+
+\section{The perimeter map and weighted Funk transforms}\label{s:funk}
+
+\subsection{Gauge functions}\label{ss:gauge}
+Let $\cG$ be the set of all even functions $\Gamma\in C^\infty(\R^3\setminus\{0\})$ that are positive, positively homogeneous of degree $1$, and satisfy
+\begin{equation}\label{e:pos}
+D^2\Gamma(\theta)[\eta,\eta]>0\qquad\text{for }\theta\in\Sp,\ \eta\perp\theta,\ \eta\ne0 .
+\end{equation}
+For $\Gamma\in\cG$ let $K_\Gamma=\{0\}\cup\{x\ne0:\Gamma(x)\le1\}$. This is an origin-symmetric convex body whose boundary is of class $C^\infty$ and has positive Gauss curvature, and each such body is $K_\Gamma$ for its gauge function $\Gamma\in\cG$. The set $\cG$ is convex. We identify a function on $\Sp$ with its extension to $\R^3\setminus\{0\}$ that is positively homogeneous of degree $1$. If $\Gamma\in\cG$ and if $g\in C^\infty(\Sp)$ is even and small in $C^2(\Sp)$, then $\Gamma+g\in\cG$. We write $\per_\Gamma$ for $\per_{K_\Gamma}$.
+
+For $u\in\Sp$ let $C_u=\Sp\cap u^\perp$, and let $t\mapsto\theta(t)$, $0\le t\le2\pi$, be a parametrization of $C_u$ by arc length, so that $\theta''=-\theta$. The boundary of $K_\Gamma\cap u^\perp$ is the curve $t\mapsto\theta(t)/\Gamma(\theta(t))$, and therefore
+\begin{equation}\label{e:per}
+\per_\Gamma(u)=\int_0^{2\pi}\frac{\sqrt{\Gamma^2+\Gamma_t^2}}{\Gamma^2}\dd t,\qquad\Gamma=\Gamma(\theta(t)),\quad\Gamma_t=\frac{\mathrm d}{\mathrm dt}\Gamma(\theta(t)).
+\end{equation}
+Let $\US=\{(\theta,\eta)\in\Sp\times\Sp:\theta\perp\eta\}$ be the unit tangent bundle of $\Sp$, and let $\cW$ be the space of all $\omega\in C^\infty(\US)$ with $\omega(\pm\theta,\pm\eta)=\omega(\theta,\eta)$ for all choices of the signs. For an even positive function $\Gamma\in C^\infty(\Sp)$ and for $\omega\in\cW$ put
+\begin{equation}\label{e:omega}
+\omega_\Gamma(\theta,\eta)=\frac{D^2\Gamma(\theta)[\eta,\eta]}{\big(\Gamma(\theta)^2+(\mathrm d\Gamma(\theta)\eta)^2\big)^{3/2}},\qquad
+\T_\omega g(u)=\int_0^{2\pi}\omega(\theta(t),\theta'(t))\,g(\theta(t))\dd t .
+\end{equation}
+Then $\omega_\Gamma\in\cW$. The integral does not depend on the orientation of $C_u$, and $\T_\omega g$ is an even function of $u$.
+
+\begin{lemma}\label{l:var}
+Let $\Gamma\in C^\infty(\Sp)$ be even and positive and let $g\in C^\infty(\Sp)$ be even.
+\begin{enumerate}
+\item[(i)] $\frac{\mathrm d}{\mathrm ds}\per_{\Gamma+sg}\big|_{s=0}=-\T_{\omega_\Gamma}g$, where $\per_\Gamma$ is defined by \eqref{e:per}. If $\Gamma+sg>0$ for $0\le s\le1$, then $\per_{\Gamma+g}-\per_\Gamma=-\int_0^1\T_{\omega_{\Gamma+sg}}g\dd s$.
+\item[(ii)] Consider the curve $\{\Gamma=1\}\cap u^\perp$. Let $\varkappa$ be its curvature and $\mathrm d\ell$ its length element, and let $\nu$ be the outward normal velocity at $s=0$ of the curves $\{\Gamma+sg=1\}\cap u^\perp$ in the plane $u^\perp$. Then $\omega_\Gamma(\theta,\theta')\,g(\theta)\dd t=-\varkappa\,\nu\dd\ell$ pointwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $E(y,p)=(y^2+p^2)^{1/2}y^{-2}$. Then $E_y=-(y^2+2p^2)y^{-3}(y^2+p^2)^{-1/2}$ and $E_p=p\,y^{-2}(y^2+p^2)^{-1/2}$, and at $y=\Gamma$, $p=\Gamma_t$ a direct computation gives
+\[
+E_y-\frac{\mathrm d}{\mathrm dt}E_p=-\frac{\Gamma+\Gamma_{tt}}{(\Gamma^2+\Gamma_t^2)^{3/2}} .
+\]
+Since $\theta''=-\theta$ and $\mathrm d\Gamma(\theta)\theta=\Gamma(\theta)$, we have $\Gamma_{tt}=D^2\Gamma(\theta)[\theta',\theta']-\Gamma$. An integration by parts gives the first formula, and the second one follows by integration in $s$.
+
+(ii) Let $r=1/\Gamma$. The radial velocity is $-g\Gamma^{-2}$, so $\nu\dd\ell=-r\,g\,\Gamma^{-2}\dd t=-g\Gamma^{-3}\dd t$. Moreover, $\varkappa=(r^2+2r_t^2-rr_{tt})(r^2+r_t^2)^{-3/2}$, where $r^2+2r_t^2-rr_{tt}=\Gamma^{-3}(\Gamma+\Gamma_{tt})$ and $r^2+r_t^2=\Gamma^{-4}(\Gamma^2+\Gamma_t^2)$. Hence $\varkappa=\Gamma^3(\Gamma+\Gamma_{tt})(\Gamma^2+\Gamma_t^2)^{-3/2}$, and the claim follows.
+\end{proof}
+
+\subsection{Mapping properties}\label{ss:mapping}
+Let $H^s$, $s\in\R$, be the Sobolev space of even functions on $\Sp$, with norm $\nr\cdot s$; so $H^0$ is the space of even functions in $L^2(\Sp)$. Let $R=\T_1$ be the Funk transform. If $Y$ is a spherical harmonic of degree $l$, then $RY=2\pi P_l(0)Y$ with the Legendre polynomial $P_l$. We have $P_l(0)=0$ for odd $l$, and $|P_l(0)|$ is comparable to $(1+l)^{-1/2}$ for even $l$. So $R$ is an isomorphism of $H^s$ onto $H^{s+1/2}$ for every $s$, and $R$ vanishes on odd functions.
+
+\begin{lemma}\label{l:bound}
+There is an integer $m_0$ such that $\nr{\T_\omega g}{1/2}\le C\nr\omega{C^{m_0}(\US)}\nr g0$ for all $\omega\in\cW$ and $g\in H^0$.
+\end{lemma}
+
+\begin{proof}
+The map $(\theta,\eta)\mapsto(\theta\times\eta,\theta)$ identifies $\US$ with the compact submanifold $\{(u,\theta):u\perp\theta\}$ of $\Sp\times\Sp$. We extend $\omega$ from this submanifold to a function $\tilde\omega$ on $\Sp\times\Sp$ with $\nr{\tilde\omega}{C^{m_0}}\le C\nr\omega{C^{m_0}}$, and we expand it into products of orthonormal spherical harmonics, $\tilde\omega(u,\theta)=\sum c_{\alpha\beta}Y_\alpha(u)Y_\beta(\theta)$. If $l_\alpha$ is the degree of $Y_\alpha$, then $|c_{\alpha\beta}|\le C\nr\omega{C^{m_0}}(1+l_\alpha+l_\beta)^{-m_0}$. Now $\T_\omega g=\sum c_{\alpha\beta}Y_\alpha R(Y_\beta g)$. The operator $R$ is bounded from $L^2(\Sp)$ to $H^{1/2}(\Sp)$. The multiplication by $Y_\alpha$ has a norm of at most $C\nr{Y_\alpha}{C^1}\le C(1+l_\alpha)^2$ on $H^{1/2}(\Sp)$, and $\nr{Y_\beta}\infty\le C(1+l_\beta)^{1/2}$. So the series converges in the operator norm if $m_0$ is large enough.
+\end{proof}
+
+We fix $m_0$ from now on.
+
+\begin{lemma}\label{l:elliptic}
+\begin{enumerate}
+\item[(i)] If $\omega\in\cW$ is positive, then $\T_\omega:H^0\to H^{1/2}$ is a Fredholm operator of index $0$, and $g\in H^0$, $\T_\omega g\in C^\infty(\Sp)$ imply $g\in C^\infty(\Sp)$.
+\item[(ii)] Let $\mathcal K\subset\cW$ be compact in $C^\infty(\US)$ and let all $\omega\in\mathcal K$ be positive. There are $C$ and a neighbourhood $\cU$ of $\mathcal K$ in the norm of $C^{m_0}(\US)$ such that
+\[
+\nr g0\le C\big(\nr{\T_\omega g}{1/2}+\nr g{-1}\big)\qquad\text{for all }\omega\in\cU\cap\cW,\ g\in H^0 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $g\in C^\infty(\Sp)$ be even and fix $w\in\Sp$. If $u$ runs over $C_w$ and $\theta$ over $C_u$, then $\theta=\cos t\,w+\sin t\,(u\times w)$ and $\mathrm d\sigma(\theta)=|\sin t|\dd t\dd u$, where $\sigma$ is the surface measure and $\mathrm du$ is arc length on $C_w$. Every $\theta\ne\pm w$ belongs to two pairs $(u,t)$ and $(-u,2\pi-t)$. Hence
+\begin{equation}\label{e:kernel}
+(R\T_\omega g)(w)=2\int_{\Sp}\frac{\omega(\theta,\eta_w(\theta))}{|w\times\theta|}\,g(\theta)\dd\sigma(\theta),
+\end{equation}
+where $\eta_w(\theta)$ is a unit vector that is tangent at $\theta$ to the great circle through $\theta$ and $w$; its sign does not matter. Even functions on $\Sp$ are functions on the projective plane $\Sp/\{\pm1\}$, and \eqref{e:kernel} is an integral operator on this surface. Its kernel is smooth off the diagonal, and for $w=\exp_\theta(x)$ with small $x\ne0$ in the tangent plane at $\theta$ it is equal to $4\,\omega(\theta,x/|x|)/\sin|x|$. So $R\T_\omega$ is a classical pseudodifferential operator of order $-1$ \cite[Chapter~18]{Hor85}, and its principal symbol is
+\[
+\int_{\R^2}\frac{4\,\omega(\theta,x/|x|)}{|x|}\,e^{-i\langle x,\xi\rangle}\dd x=\frac{8\pi}{|\xi|}\,\omega\Big(\theta,\frac{\xi^\perp}{|\xi|}\Big),
+\]
+where $\xi^\perp$ is $\xi$ rotated by a right angle; compare \cite[Theorem~2.1]{Qui80}. The symbol is positive, so $R\T_\omega$ is elliptic. Hence $R\T_\omega:H^0\to H^1$ is a Fredholm operator, $R\T_\omega g\in C^\infty$ implies $g\in C^\infty$, and $\nr g0\le C(\nr{R\T_\omega g}1+\nr g{-1})$. Since $R$ is an isomorphism of $H^s$ onto $H^{s+1/2}$, we get the statements on $\T_\omega$ except for the index, and also the estimate in (ii) for a single weight $\omega$. The operators $\T_{(1-s)+s\omega}$, $0\le s\le1$, are Fredholm operators and depend continuously on $s$ in the operator norm. So the index of $\T_\omega$ is equal to the index of $R$, which is $0$.
+
+(ii) Suppose that the estimate holds with the constant $C'$ for $\omega_0\in\mathcal K$. By Lemma~\ref{l:bound} it holds with the constant $2C'$ for all $\omega\in\cW$ in a $C^{m_0}$-neighbourhood of $\omega_0$. Finitely many of these neighbourhoods cover the compact set $\mathcal K$.
+\end{proof}
+
+\begin{lemma}\label{l:comm}
+Let $X_1,X_2,X_3$ be the vector fields on $\Sp$ and on $\US$ that generate the rotations about the three coordinate axes. Then $X_i\T_\omega g=\T_\omega X_ig+\T_{X_i\omega}g$ for $\omega\in\cW$ and $g\in C^\infty(\Sp)$.
+\end{lemma}
+
+\begin{proof}
+If $A$ is a rotation, then $(\T_\omega g)(Au)=\int_{C_u}\omega(A\theta,A\theta')\,g(A\theta)\dd t$. We differentiate this in $A$ at the identity.
+\end{proof}
+
+\subsection{Symmetric classes of functions}\label{ss:sym}
+Let $(\rho,\chi,z)$ be cylindrical coordinates with the axis $\R e_3$, $e_3=(0,0,1)$. Let $R_\beta$ be the rotation by the angle $\beta$ about this axis and let $\Sigma$ be the reflection $\chi\mapsto-\chi$. For even $j\ge0$ let
+\[
+\cM_j=\{g\in L^2(\Sp):g=h(z)\cos j\chi,\ h\text{ even}\}\subset H^0,
+\]
+and for even $n\ge2$ let
+\begin{align*}
+X_n^-&=\bigoplus_{m\ge0}\cM_{(2m+1)n}=\{g\in H^0:\ g\circ\Sigma=g,\ g\circ R_{\pi/n}=-g\},\\
+X_n^+&=\bigoplus_{m\ge0}\cM_{mn}=\{g\in H^0:\ g\circ\Sigma=g,\ g\circ R_{2\pi/n}=g\}
+\end{align*}
+(orthogonal sums of Hilbert spaces). Let $\cGr$ be the set of all $\Gamma\in\cG$ that are invariant under the rotations $R_\beta$. It is convex.
+
+Let $\omega\in\cW$ be positive and invariant under $\Sigma$ and all rotations $R_\beta$. This is the case for $\omega=\omega_\Gamma$, $\Gamma\in\cGr$. Then $\T_\omega$ maps $\cM_j$ to $\cM_j\cap H^{1/2}$. We call this operator the \emph{block} $\T_\omega|\cM_j$. Every block is a Fredholm operator of index $0$: it is a direct summand of the Fredholm operator $\T_\omega$, the index does not change along the path $(1-s)+s\omega$, and $R|\cM_j$ is bijective. The same holds for $\T_\omega|X_n^\pm$. Since the kernel of $\T_\omega$ has finite dimension, all but finitely many blocks are bijective.
+
+\section{Bifurcation from a change of sign}\label{s:bif}
+
+\subsection{Borderings}\label{ss:border}
+Let $\mathbf X$ and $\mathbf Y$ be Hilbert spaces and let $\mathbf A(\tau):\mathbf X\to\mathbf Y$ be bounded Fredholm operators of index $0$ that depend real-analytically on $\tau$ in an open interval $I$, in the operator norm. We say that $\mathbf A$ is \emph{singular} at $\tau$ if $\mathbf A(\tau)$ is not bijective. Suppose that $\mathbf A$ is singular at $\tau_1$ and let $d$ be the dimension of the kernel of $\mathbf A(\tau_1)$. A \emph{bordering} of $\mathbf A$ at $\tau_1$ consists of vectors $f_1,\dots,f_d\in\mathbf Y$ and bounded linear functionals $\ell_1,\dots,\ell_d$ on $\mathbf X$ such that the operator
+\begin{equation}\label{e:border}
+\mathbf B_\tau:\mathbf X\times\R^d\to\mathbf Y\times\R^d,\qquad\mathbf B_\tau(g,\mu)=\Big(\mathbf A(\tau)g+\sum_{k=1}^d\mu_kf_k,\ (\ell_k(g))_{k\le d}\Big)
+\end{equation}
+is bijective for $\tau=\tau_1$. For this it is sufficient that $f_1,\dots,f_d$ span a complement of the range of $\mathbf A(\tau_1)$ and that $\ell_1,\dots,\ell_d$ are linearly independent on the kernel; so the $f_k$ and $\ell_k$ can be taken from any given dense subspaces. Then $\mathbf B_\tau$ is bijective for all $\tau$ near $\tau_1$, and we define the $d\times d$ matrix $S(\tau)$ by
+\[
+\mathbf B_\tau(g,\mu)=(0,\ee)\quad\Longrightarrow\quad\mu=S(\tau)\ee\qquad(\ee\in\R^d).
+\]
+$S$ is a real-analytic function of $\tau$, and
+\begin{equation}\label{e:sing}
+\mathbf A\text{ is singular at }\tau\iff\det S(\tau)=0\qquad(\tau\text{ near }\tau_1).
+\end{equation}
+Indeed, if $S(\tau)\ee=0$ and $\ee\ne0$, then there is $g$ with $\mathbf A(\tau)g=0$ and $(\ell_k(g))_k=\ee\ne0$. If $\mathbf A(\tau)g=0$ and $g\ne0$, then $\mathbf B_\tau(g,0)=(0,(\ell_k(g))_k)$, so the vector $(\ell_k(g))_k$ is not zero and it is mapped to $0$ by $S(\tau)$.
+
+We draw two conclusions. First, \emph{if $\mathbf A$ is not singular at some point of $I$, then the singular points are isolated in $I$, and at each of them $\det S$ has a zero of finite order.} To see this, let $I_0$ be the interior of the set of singular points. By \eqref{e:sing} and by the analyticity of $\det S$, a limit point of $I_0$ in $I$ belongs to $I_0$. So $I_0$ is open and closed in $I$, and $I_0\ne I$. Hence $I_0=\emptyset$, and $\det S$ does not vanish identically near $\tau_1$. Second, if $\mathbf X=\bigoplus\mathbf X_j$ and $\mathbf Y=\bigoplus\mathbf Y_j$ are orthogonal sums and $\mathbf A(\tau)$ maps $\mathbf X_j$ to $\mathbf Y_j$ for all $j$, then the borderings of the finitely many blocks that are singular at $\tau_1$ form together a bordering of $\mathbf A$ at $\tau_1$. In this case $S$ is block diagonal, and $\det S$ is the product of the determinants of the blocks.
+
+\subsection{The bifurcation theorem}\label{ss:bif}
+Let $X$ be one of the spaces $X_n^-$ and $X_n^+$. For $\Gamma\in\cGr$ and small $g\in X\cap C^\infty(\Sp)$ let
+\begin{equation}\label{e:F}
+F_\Gamma(g)=
+\begin{cases}
+\frac12(\per_{\Gamma+g}-\per_{\Gamma-g})&\text{if }X=X_n^-,\\
+\per_{\Gamma+g}-\per_\Gamma&\text{if }X=X_n^+ .
+\end{cases}
+\end{equation}
+Then $F_\Gamma(g)\in X$. Indeed, $\per_{\Gamma\circ A}=\per_\Gamma\circ A$ for orthogonal maps $A$. If $X=X_n^-$, then $(\Gamma\pm g)\circ R_{\pi/n}=\Gamma\mp g$, and so $F_\Gamma(g)\circ R_{\pi/n}=-F_\Gamma(g)$. The other symmetries are obvious.
+
+Let $\Gamma_\tau=\Gamma^0+\tau Q$, $\tau\in I$, be functions in $\cGr$, where $I$ is an open interval. Then $\tau\mapsto\omega_{\Gamma_\tau}$ is a real-analytic function with values in $C^{m_0}(\US)$, and so, by Lemma~\ref{l:bound}, the operators $\mathbf A(\tau)=\T_{\omega_{\Gamma_\tau}}|X$ from $\mathbf X=X$ to $\mathbf Y=X\cap H^{1/2}$ depend real-analytically on $\tau$. We only use \emph{smooth} borderings: $f_k\in X\cap C^\infty(\Sp)$ and $\ell_k(g)=\int_{\Sp}g\psi_k$ with $\psi_k\in X\cap C^\infty(\Sp)$.
+
+\begin{proposition}\label{p:bif}
+Let $\mathbf A(\tau)=\T_{\omega_{\Gamma_\tau}}|X$ be singular at $\tau_1\in I$, and suppose that for a smooth bordering at $\tau_1$ the determinant $\det S$ has a zero of odd order at $\tau_1$. Let $I'\subset I$ be a neighbourhood of $\tau_1$. Then there are $\eps_0>0$ and constants $C_m$, $m\in\N$, such that for every $\eps\in(0,\eps_0)$ there are $\tau\in I'$ and $g\in X\cap C^\infty(\Sp)$ with
+\[
+F_{\Gamma_\tau}(g)=0,\qquad\big|(\ell_k(g))_{k\le d}\big|=\eps,\qquad\nr g{C^m(\Sp)}\le C_m\eps\quad(m\in\N).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a smooth tame map.} We use the terminology of \cite{Ham82}. The space $\cX=X\cap C^\infty(\Sp)$ with the norms $\nr\cdot k$, $k=0,1,2,\dots$, is a tame Fréchet space, because $C^\infty(\Sp)$ is tame \cite[Theorem~II.1.3.6]{Ham82} and the orthogonal projection to $X$, an average over a finite group, is a tame linear map onto $\cX$. Let $\cU$ be the set of all $(\tau,g,\mu)\in\R\times\cX\times\R^d$ with $|\tau-\tau_1|<\delta_1$, $\nr g{k_0}<\delta_1$ and $|\mu|<\delta_1$, where $k_0$ is large and $\delta_1$ is small. The map
+\[
+\Phi:\cU\to\R\times\cX\times\R^d,\qquad\Phi(\tau,g,\mu)=\Big(\tau,\ -F_{\Gamma_\tau}(g)+\sum_k\mu_kf_k,\ (\ell_k(g))_k\Big)
+\]
+is smooth and tame. Indeed, by \eqref{e:per} the function $\per_{\Gamma_\tau+g}$ is obtained from $\tau$ and $g$ in two steps. The first one is a nonlinear differential operator of order $1$ from functions on $\Sp$ to functions on $\US$, which is a smooth tame map \cite[Corollary~II.2.2.7]{Ham82}. The second one is the integration over the fibres of the map $\US\to\Sp$, $(\theta,\eta)\mapsto\theta\times\eta$, which is linear and tame. By Lemma~\ref{l:var}(i),
+\begin{equation}\label{e:DPhi}
+D\Phi(\tau,g,\mu)(\hat\tau,\hat g,\hat\mu)=\Big(\hat\tau,\ \T_\omega\hat g+\sum_k\hat\mu_kf_k-\hat\tau\,\partial_\tau F_{\Gamma_\tau}(g),\ (\ell_k(\hat g))_k\Big)
+\end{equation}
+with $\omega=\frac12(\omega_{\Gamma_\tau+g}+\omega_{\Gamma_\tau-g})$ if $X=X_n^-$, and $\omega=\omega_{\Gamma_\tau+g}$ if $X=X_n^+$. In both cases $\omega\in\cW$ has the symmetries which guarantee that $\T_\omega$ maps $X$ to $X$.
+
+\emph{Step 2: tame estimates for the inverses.} Let $\omega_1=\omega_{\Gamma_{\tau_1}}$, and for $\omega\in\cW$ with the symmetries just mentioned let $\mathbf B_\omega(g,\mu)=(\T_\omega g+\sum_k\mu_kf_k,(\ell_k(g))_k)$. The operator $\mathbf B_{\omega_1}:X\times\R^d\to(X\cap H^{1/2})\times\R^d$ is bijective. By Lemma~\ref{l:bound} there is $\delta_2>0$ such that $\mathbf B_\omega$ is bijective for $\nr{\omega-\omega_1}{C^{m_0}}<\delta_2$, and
+\begin{equation}\label{e:low}
+\nr g0+|\mu|\le C\big(\nr f{1/2}+|\ee|\big)\qquad\text{if }\mathbf B_\omega(g,\mu)=(f,\ee).
+\end{equation}
+We also assume that $\delta_2$ is so small that the estimate of Lemma~\ref{l:elliptic}(ii), with $\mathcal K=\{\omega_1\}$, holds for these $\omega$. If $f$ is smooth, then $g$ is smooth by Lemma~\ref{l:elliptic}(i). We claim that for every $k\in\N$ and smooth $f$
+\begin{equation}\label{e:tame}
+\nr gk+|\mu|\le C_k\Big(\nr f{k+1/2}+|\ee|+\nr\omega{C^{m_0+k}}\big(\nr f{1/2}+|\ee|\big)\Big).
+\end{equation}
+To prove this, let $X^J=X_{i_1}\cdots X_{i_k}$. By Lemma~\ref{l:comm},
+\[
+\T_\omega X^Jg=X^Jf-\sum_i\mu_iX^Jf_i-\sum\T_{X^{J'}\omega}X^{J''}g ,
+\]
+where the last sum is over all splittings of $J$ into two subsequences $J',J''$ with $|J''|<k$. The function $X^Jg$ is even. By Lemma~\ref{l:elliptic}(ii) and Lemma~\ref{l:bound}, and since the norm $\nr gk$ is equivalent to $\nr g0+\sum_{|J|=k}\nr{X^Jg}0$,
+\[
+\nr gk\le C_k\Big(\nr f{k+1/2}+|\mu|+\nr g{k-1}+\sum_{i<k}\nr\omega{C^{m_0+k-i}}\nr gi\Big).
+\]
+The norms $\nr\omega{C^{m_0}}$ are bounded. By the interpolation inequalities,
+\[
+\nr\omega{C^{m_0+k-i}}\nr gi\le C_k\big(\nr\omega{C^{m_0+k}}\nr g0\big)^{1-i/k}\big(\nr\omega{C^{m_0}}\nr gk\big)^{i/k}\le\delta\nr gk+C_{k,\delta}\nr\omega{C^{m_0+k}}\nr g0
+\]
+for every $\delta>0$ and $0\le i<k$, and $\nr g{k-1}\le\delta\nr gk+C_{k,\delta}\nr g0$. We choose $\delta$ small and use \eqref{e:low} to get \eqref{e:tame}.
+
+If $k_0$ is large and $\delta_1$ is small, then for $(\tau,g,\mu)\in\cU$ the weight $\omega$ in \eqref{e:DPhi} satisfies $\nr{\omega-\omega_1}{C^{m_0}}<\delta_2$ and $\nr\omega{C^{m_0+k}}\le C_k(1+\nr g{m_0+k+4})$. So for all $(\tau,g,\mu)\in\cU$ the operator $D\Phi(\tau,g,\mu)$ is a bijection of $\R\times\cX\times\R^d$, and the family of the inverses satisfies tame estimates. This family is also continuous. This follows from \eqref{e:tame} and from the identity $\mathbf B_\omega^{-1}-\mathbf B_{\omega'}^{-1}=\mathbf B_\omega^{-1}(\mathbf B_{\omega'}-\mathbf B_\omega)\mathbf B_{\omega'}^{-1}$. By \cite[Theorem~II.3.1.1]{Ham82} the family of the inverses is a smooth tame map. Now the Nash--Moser theorem \cite[Theorem~III.1.1.1]{Ham82} shows that $\Phi$ is a bijection of a neighbourhood of $(\tau_1,0,0)$ onto a neighbourhood of $\Phi(\tau_1,0,0)=(\tau_1,0,0)$, and that its inverse is a smooth tame map.
+
+\emph{Step 3: the reduced equation.} We write $\Phi^{-1}(\tau,0,\ee)=(\tau,\mathbf g(\tau,\ee),\mathbf m(\tau,\ee))$. The maps $\mathbf g$ and $\mathbf m$ are defined and smooth for $|\tau-\tau_1|\le\delta_3$ and $|\ee|\le\delta_3$, with values in $\cX$ and $\R^d$, and
+\begin{equation}\label{e:reduced}
+F_{\Gamma_\tau}(\mathbf g)=\sum_k\mathbf m_kf_k,\qquad(\ell_k(\mathbf g))_k=\ee,\qquad\mathbf g(\tau,0)=0,\quad\mathbf m(\tau,0)=0 .
+\end{equation}
+Differentiation at $\ee=0$ gives $\mathbf B_\tau\big(D_\ee\mathbf g(\tau,0)\ee,D_\ee\mathbf m(\tau,0)\ee\big)=(0,\ee)$, so $D_\ee\mathbf m(\tau,0)=S(\tau)$. If $\mathbf m(\tau,\ee)=0$, then $g=\mathbf g(\tau,\ee)$ satisfies $F_{\Gamma_\tau}(g)=0$ and $|(\ell_k(g))_k|=|\ee|$. Moreover, $\nr{\mathbf g(\tau,\ee)}{C^m}\le C_m|\ee|$, because $\mathbf g$ is smooth and $\mathbf g(\tau,0)=0$.
+
+\emph{Step 4: the degree.} Since $\det S$ has a zero of odd order at $\tau_1$, there are $\tau_-<\tau_1<\tau_+$ in $I'\cap[\tau_1-\delta_3,\tau_1+\delta_3]$ such that $\det S(\tau_-)$ and $\det S(\tau_+)$ have opposite signs. Choose $\eps_0<\delta_3$ such that $\ee=0$ is the only zero of $\mathbf m(\tau_-,\cdot)$ and of $\mathbf m(\tau_+,\cdot)$ in the ball $|\ee|\le\eps_0$. Let $0<\eps<\eps_0$ and suppose that $\mathbf m(\tau,\ee)\ne0$ for all $\tau\in[\tau_-,\tau_+]$ and $|\ee|=\eps$. Then the Brouwer degree of $\mathbf m(\tau,\cdot)$ on the ball $\{|\ee|<\eps\}$ with respect to the value $0$ does not depend on $\tau\in[\tau_-,\tau_+]$. But for $\tau=\tau_\pm$ it is equal to $\sgn\det S(\tau_\pm)$. This contradiction shows that $\mathbf m(\tau,\ee)=0$ for some $\tau\in[\tau_-,\tau_+]$ and some $\ee$ with $|\ee|=\eps$, and $g=\mathbf g(\tau,\ee)$ has all the required properties.
+\end{proof}
+
+\section{Bodies of revolution}\label{s:rev}
+
+\subsection{The equation for one mode}\label{ss:mode}
+Let $\Gamma\in\cGr$. For $\rho>0$ we have $\Gamma=\rho\,G(z/\rho)$ with an even function $G\in C^\infty(\R)$. Put $N=G-vG'$; the variable of $G$ is always denoted by $v$. In the orthonormal frame $(e_\rho,e_\chi,e_z)$ the matrix $D^2\Gamma$ at a point with $\rho=1$ and $z=v$ has the entry $N(v)$ in the direction $e_\chi$, and on the span of $e_\rho$ and $e_z$ it is $G''(v)\,(-v,1)\otimes(-v,1)$. So \eqref{e:pos} implies $N>0$ and $G''>0$. If $g\in\cM_j$ is smooth, then, in the homogeneous extension,
+\begin{equation}\label{e:mode}
+g=\rho\,a(z/\rho)\cos j\chi,\qquad a\in C^\infty(\R)\text{ even},\quad|a(v)|\le C(1+|v|).
+\end{equation}
+For an even function $G\in C^{1,1}_{\mathrm{loc}}(\R)$ with $G>0$ and $N=G-vG'>0$ let
+\begin{equation}\label{e:k}
+k_G(r;v)=\frac{N(v)+r\,G''(v)}{\big[G(v)^2+r\,(N(v)^2+G'(v)^2)\big]^{3/2}}\qquad(r\ge0),
+\end{equation}
+\begin{equation}\label{e:TG}
+\cT_{G,j}a(P)=\int_0^Pk_G(P^2-v^2;v)\,a(v)\,T_j\Big(\frac vP\Big)\frac{\dd v}{\sqrt{P^2-v^2}}\qquad(P>0).
+\end{equation}
+For $P>0$ and $\beta\in\R$ let $u_{P,\beta}\in\Sp$ be a unit normal vector of the plane $z=P(x\cos\beta+y\sin\beta)$.
+
+\begin{lemma}\label{l:mode}
+Let $\Gamma\in\cGr$, $\Gamma=\rho G(z/\rho)$, let $j\ge0$ be even and let $g\in\cM_j\cap C^\infty(\Sp)$ be given by \eqref{e:mode}. Then
+\[
+\T_{\omega_\Gamma}g(u_{P,\beta})=4(1+P^2)\cos(j\beta)\,\cT_{G,j}a(P)\qquad(P>0,\ \beta\in\R).
+\]
+More precisely, on the circle $C_u$, $u=u_{P,0}$, we have $\omega_\Gamma(\theta,\theta')g(\theta)\dd t=(1+P^2)\,k_G(P^2-v^2;v)\,a(v)\cos j\chi\dd\chi$ with $v=P\cos\chi$.
+\end{lemma}
+
+\begin{proof}
+We replace $\chi$ by $\chi+\beta$ and use $\cos j(\chi+\beta)=\cos j\chi\cos j\beta-\sin j\chi\sin j\beta$, where the second term is odd in $\chi$ and does not contribute to the integral. So we may assume that $\beta=0$. The directions in the plane $z=Px$ are parametrized by $\mathbf w(\chi)=(\cos\chi,\sin\chi,P\cos\chi)$. Let $l^2=1+P^2$ and let $\Pi$ be the restriction of $\Gamma$ to the plane, written in the orthonormal coordinates $\mathbf x=lx$ and $y$. Since $|\det(\mathbf w,\mathbf w')|=l$, we have $\mathrm dt=l|\mathbf w|^{-2}\mathrm d\chi$ on the circle, and by homogeneity $D^2\Pi(\mathbf w)[\mathbf w',\mathbf w']=l^2|\mathbf w|^{-3}D^2\Gamma(\theta)[\theta',\theta']$ for $\theta=\mathbf w/|\mathbf w|$. Moreover, $\Gamma(\theta)^2+(\mathrm d\Gamma(\theta)\theta')^2=|\nabla\Pi|^2$ and $g(\theta)=g(\mathbf w)/|\mathbf w|$. Hence
+\[
+\omega_\Gamma(\theta,\theta')\,g(\theta)\dd t=l^{-1}D^2\Pi(\mathbf w)[\mathbf w',\mathbf w']\,|\nabla\Pi(\mathbf w)|^{-3}g(\mathbf w)\dd\chi .
+\]
+Let $v=P\cos\chi$ and $r=P^2-v^2=P^2\sin^2\chi$. We have $\Gamma(\mathbf w(\chi))=G(P\cos\chi)$ and $\mathbf w''=-\mathbf w$, so
+\[
+D^2\Pi(\mathbf w)[\mathbf w',\mathbf w']=G+\frac{\mathrm d^2}{\mathrm d\chi^2}G(P\cos\chi)=G-vG'+rG''=N+rG'' .
+\]
+Next, $\partial_y\Pi=N\sin\chi$ and $l\,\partial_{\mathbf x}\Pi=N\cos\chi+PG'$. With $G=N+vG'$ we get
+\[
+l^2|\nabla\Pi|^2=(N\cos\chi+PG')^2+(1+P^2)N^2\sin^2\chi=N^2+2vNG'+P^2G'^2+rN^2=G^2+r(N^2+G'^2).
+\]
+This proves the second statement. The first one follows, because the four quarters of the circle give the same integral ($j$ is even) and $|\mathrm d\chi|=\mathrm dv/\sqrt{P^2-v^2}$.
+\end{proof}
+
+It is convenient to use the variables $t=v^2$ and $\sigma=P^2$. Put
+\begin{equation}\label{e:b}
+b(t)=\frac{a(\sqrt t)}{2\sqrt t},\qquad r=\sigma-t .
+\end{equation}
+Then $a(v)\dd v=b(t)\dd t$, and
+\begin{equation}\label{e:Tb}
+\cT_{G,j}a(\sqrt\sigma)=\int_0^\sigma b(t)\,k_G(\sigma-t;\sqrt t)\,T_j\big(\sqrt{t/\sigma}\,\big)\frac{\dd t}{\sqrt{\sigma-t}} .
+\end{equation}
+We shall need the polynomial $T_4(y)=8y^4-8y^2+1$, for which
+\begin{equation}\label{e:T4}
+T_4\big(\sqrt{t/\sigma}\,\big)=1-\frac{8rt}{\sigma^2}=\frac{t^2-6tr+r^2}{\sigma^2} .
+\end{equation}
+
+\subsection{The mode \texorpdfstring{$0$}{0}}\label{ss:mode0}
+
+\begin{lemma}\label{l:mode0}
+\begin{enumerate}
+\item[(i)] If $\Gamma,\Gamma'\in\cGr$ and $\per_\Gamma=\per_{\Gamma'}$, then $\Gamma=\Gamma'$.
+\item[(ii)] The block $\T_{\omega_\Gamma}|\cM_0$ is bijective for every $\Gamma\in\cGr$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma_s\in\cGr$ depend continuously on $s\in[0,1]$ in $C^2(\Sp)$, $\Gamma_s=\rho G_s(z/\rho)$, and let $g=\rho a(z/\rho)$ be a smooth function in $\cM_0$ with $\int_0^1\T_{\omega_{\Gamma_s}}g\dd s=0$. We show that $g=0$. By \eqref{e:Tb},
+\[
+\int_0^\sigma b(t)\,\bar k(\sigma-t;\sqrt t)\,(\sigma-t)^{-1/2}\dd t=0\quad(\sigma>0),\qquad\bar k=\int_0^1k_{G_s}\dd s>0 .
+\]
+To the left side we apply the operator $h\mapsto\frac{\mathrm d}{\mathrm d\sigma}\int_0^\sigma(\sigma-y)^{-1/2}h(y)\dd y$. By Fubini's theorem and the substitution $y=t+(\sigma-t)x$ we obtain
+\[
+\pi\,\bar k(0;\sqrt\sigma)\,b(\sigma)+\int_0^\sigma b(t)\,\partial_\varrho m(\sigma-t,t)\dd t=0,\qquad m(\varrho,t)=\int_0^1\frac{\bar k(\varrho x;\sqrt t)}{\sqrt{x(1-x)}}\dd x .
+\]
+The function $\partial_\varrho m$ is bounded on bounded sets, $\bar k(0;\cdot)$ has a positive lower bound there, and $|b(t)|\le Ct^{-1/2}$ for small $t$. By Gronwall's inequality $b=0$, and so $g=0$.
+
+(i) follows by Lemma~\ref{l:var}(i) with $\Gamma_s=\Gamma+s(\Gamma'-\Gamma)$ and $g=\Gamma'-\Gamma$. In (ii) the block has index $0$, its kernel consists of smooth functions by Lemma~\ref{l:elliptic}(i), and we can take $\Gamma_s=\Gamma$ for all $s$.
+\end{proof}
+
+\section{The solutions near the equator}\label{s:equator}
+
+From now on we consider the mode $j=4$ and write $\cT_G=\cT_{G,4}$. In this section we solve the equation $\cT_Ga=0$ on $(0,V)$, where $V>0$. We need this also for functions $G$ whose second derivative has jumps.
+
+For $V>0$, $v_0\in(0,V]$ and $C_*\ge1$ let $\fG(V,v_0,C_*)$ be the set of all even functions $G\in C^{1,1}([-V,V])$ with $G\ge C_*^{-1}$ and $N\ge C_*^{-1}$, with $C^{1,1}$ norm at most $C_*$, and with $G(v)=\gamma(v^2)$ for $|v|\le v_0$, where $\nr\gamma{C^4[0,v_0^2]}\le C_*$. We say that $G_n\to G$ in $\fG(V,v_0,C_*)$ if $G_n\to G$ in $C^1[0,V]$, $G_n''\to G''$ in $L^1(0,V)$ and $\gamma_n\to\gamma$ in $C^4[0,v_0^2]$. We say that a function $a\in C([0,V))$ \emph{has the data} $\alpha=(\alpha_0,\alpha_1)\in\R^2$ if
+\[
+a(v)=\alpha_0+\alpha_1v^2+O(v^4)\qquad(v\to0).
+\]
+A smooth even function $a$ has the data $(a(0),\frac12a''(0))$.
+
+\begin{lemma}\label{l:equator}
+Let $G\in\fG(V,v_0,C_*)$.
+\begin{enumerate}
+\item[(i)] For every $\alpha\in\R^2$ there is exactly one function $a\in C([0,V))$ that has the data $\alpha$ and satisfies $\cT_Ga=0$ on $(0,V)$. It depends linearly on $\alpha$, and $|a|\le C|\alpha|$ with $C=C(V,v_0,C_*)$.
+\item[(ii)] Let $G_n\to G$ in $\fG(V,v_0,C_*)$ and $\alpha_n\to\alpha$. Then the solutions $a_n$ for $G_n$ and $\alpha_n$ converge to the solution $a$ for $G$ and $\alpha$, uniformly on $[0,V)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $M(r,t)=(t^2-6tr+r^2)\,k_G(r;\sqrt t)$. By \eqref{e:Tb} and \eqref{e:T4} the equation $\cT_Ga=0$ on $(0,V)$ is equivalent to
+\begin{equation}\label{e:abel}
+\int_0^\sigma b(t)M(\sigma-t,t)\,(\sigma-t)^{-1/2}\dd t=0\qquad(0<\sigma<V^2).
+\end{equation}
+We apply the operator $h\mapsto\frac1\pi\frac{\mathrm d}{\mathrm d\sigma}\int_0^\sigma(\sigma-y)^{-1/2}h(y)\dd y$, which is injective on continuous functions that are integrable at $0$. As in the proof of Lemma~\ref{l:mode0}, \eqref{e:abel} is equivalent to $J_M[b]=0$ on $(0,V^2)$, where
+\begin{equation}\label{e:JM}
+J_M[b](\sigma)=M(0,\sigma)\,b(\sigma)+\int_0^\sigma b(t)\,\widetilde M(\sigma-t,t)\dd t,\qquad\widetilde M(\varrho,t)=\frac1\pi\int_0^1\partial_rM(\varrho x,t)\,\frac{x\dd x}{\sqrt{x(1-x)}} .
+\end{equation}
+Here $M(0,\sigma)=\sigma^2N(\sqrt\sigma)\,G(\sqrt\sigma)^{-3}$. The function $\widetilde M$ is bounded by $C(V,C_*)$ for $\varrho,t\ge0$, $\varrho+t\le V^2$, and it depends on $G''(\sqrt t)$ linearly.
+
+\emph{Three identities.} For $M=t^2-6tr+r^2$ we get $\widetilde M=-3t+\frac34\varrho$ and
+\[
+J_M[b](\sigma)=E[b](\sigma):=\sigma^2b(\sigma)-3\int_0^\sigma t\,b\dd t+\frac34\int_0^\sigma(\sigma-t)\,b\dd t .
+\]
+We have
+\begin{equation}\label{e:E0}
+E[t^{-1/2}]=\sigma^{3/2}(1-2+1)=0,\qquad E[t^{1/2}]=\sigma^{5/2}\big(1-\tfrac65+\tfrac15\big)=0 .
+\end{equation}
+For $M=(t^2-6tr+r^2)\,t$ we have $J_M[b]=E[tb]$, so $J_M[t^{-1/2}]=0$ by \eqref{e:E0}. For $M=(t^2-6tr+r^2)\,r$ we get $M(0,\sigma)=0$ and $\widetilde M=\frac12t^2-\frac92t\varrho+\frac{15}{16}\varrho^2$, and so
+\[
+J_M[t^{-1/2}]=\sigma^{5/2}\big(\tfrac15-\tfrac65+1\big)=0 .
+\]
+
+\emph{The data near $\sigma=0$.} For $t\le v_0^2$ we have $k_G(r;\sqrt t)=K(r,t)$ with $K\in C^2$, because $vG'=2t\gamma'(t)$, $G'^2=4t\gamma'(t)^2$ and $G''=2\gamma'(t)+4t\gamma''(t)$ at $v=\sqrt t$. Let $k_0=K(0,0)=N(0)G(0)^{-3}>0$ and
+\[
+K=k_0+k_1t+k_2r+K_2,\qquad|K_2|\le C(t+r)^2,\quad|\partial_rK_2|\le C(t+r).
+\]
+Let $b_\alpha(t)=(\alpha_0+\alpha_1t)/(2\sqrt t)$. By the three identities the contributions of $k_0$ to $J_M[b_\alpha]$ and those of $k_1t+k_2r$ to $J_M[\alpha_0/(2\sqrt t)]$ vanish. By homogeneity the remaining ones are $O(\sigma^{7/2})$, so
+\begin{equation}\label{e:data}
+\big|J_M[b_\alpha](\sigma)\big|\le C|\alpha|\,\sigma^{7/2}\qquad(0<\sigma\le v_0^2).
+\end{equation}
+
+\emph{Inversion of $E$.} For $\sigma_1>0$ let $\nr{\tilde b}*=\sup_{0<t\le\sigma_1}t^{-3/2}|\tilde b(t)|$. Let $h$ be continuous on $(0,\sigma_1]$ with $|h(\sigma)|\le H\sigma^{7/2}$. Then the equation $E[\tilde b]=h$ has exactly one solution with $\nr{\tilde b}*<\infty$, and it satisfies $\nr{\tilde b}*\le CH$. Indeed, for $\mathcal B(t)=\int_0^t(t-y)\,\tilde b(y)\dd y$ the equation is
+\[
+t^2\mathcal B''-3t\mathcal B'+\tfrac{15}4\mathcal B=h .
+\]
+The solutions of the homogeneous equation are $t^{3/2}$ and $t^{5/2}$, and they are excluded by $\nr{\tilde b}*<\infty$. So $\mathcal B(t)=t^{5/2}\int_0^ty^{-7/2}h\dd y-t^{3/2}\int_0^ty^{-5/2}h\dd y$ and $|\tilde b|=|\mathcal B''|\le CHt^{3/2}$.
+
+\emph{Solution near $\sigma=0$.} We look for $b=b_\alpha+\tilde b$ with $\nr{\tilde b}*<\infty$. Since $|K-k_0|\le C(t+r)$ and $|\partial_rK|\le C$,
+\[
+\big|J_M[\tilde b](\sigma)-k_0E[\tilde b](\sigma)\big|\le C\Big(\sigma^3|\tilde b(\sigma)|+\sigma^2\int_0^\sigma|\tilde b|\dd t\Big)\le C\sigma^{9/2}\nr{\tilde b}* .
+\]
+So, by \eqref{e:data} and the inversion of $E$, the equation $J_M[b_\alpha+\tilde b]=0$ on $(0,\sigma_1)$ is a fixed point equation for $\tilde b$, and the map is a contraction in the norm $\nr\cdot*$ if $\sigma_1=\sigma_1(V,v_0,C_*)$ is small. There is exactly one solution, and $\nr{\tilde b}*\le C|\alpha|$. The condition $\nr{\tilde b}*<\infty$ means that $a$ has the data $\alpha$.
+
+\emph{Continuation.} For $\sigma\ge\sigma_1$ we have $M(0,\sigma)\ge c_1>0$, and $J_M[b]=0$ is a Volterra equation of the second kind with a bounded kernel. This proves (i).
+
+(ii) Near $\sigma=0$ the functions $K$ converge in $C^2$, so the fixed points converge in the norm $\nr\cdot*$. For $\sigma\ge\sigma_1$ the functions $M(0,\cdot)$ converge uniformly. The function $\widetilde M$ depends linearly on $G''(\sqrt t)$, and $\int_0^{V^2}|G_n''-G''|(\sqrt t)\dd t=\int_0^V|G_n''-G''|(v)\,2v\dd v\to0$. So $\sup_\sigma\int_0^\sigma|\widetilde M_n-\widetilde M|(\sigma-t,t)\,|b(t)|\dd t\to0$, where for $t\le v_0^2$ we use the uniform convergence of the kernels and $|b|\le Ct^{-1/2}$. The Volterra equation for $b_n-b$ gives the uniform convergence.
+\end{proof}
+
+\section{Decay along the side of a long body}\label{s:decay}
+
+\subsection{The resolvent of the principal part}\label{ss:resolvent}
+Let
+\[
+\kappa(r)=r^{-1/2}(1+r)^{-3/2}\qquad(r>0).
+\]
+Then $\hat\kappa(0)=\int_0^\infty\kappa=2$, and $\hat\kappa(\lambda)$ is asymptotic to $\sqrt{\pi/\lambda}$ as $\lambda\to\infty$.
+
+\begin{lemma}\label{l:resolvent}
+There is a completely monotone function $\kappa^\sharp$ on $(0,\infty)$ with $\kappa*\kappa^\sharp=1$ and $\lim_{t\to\infty}\kappa^\sharp(t)=\frac12$. The function $\kappa_1=\kappa^\sharp-\frac12$ is nonnegative and completely monotone, and
+\begin{equation}\label{e:k1}
+\kappa_1(t)\le Ct^{-1/2}\ (0<t\le4),\qquad\kappa_1(t)\le C\,\frac{L(t)}t\ (t\ge1),\qquad|\kappa_1'(t)|\le\frac2t\,\kappa_1\Big(\frac t2\Big)\ (t>0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $\kappa$ is a product of completely monotone functions, so it is completely monotone, and $\hat\kappa$ is a Stieltjes function. Then $1/\hat\kappa$ is a complete Bernstein function \cite[Theorem~7.3]{SSV12}, and $1/(\lambda\hat\kappa(\lambda))$ is a Stieltjes function \cite[Theorem~6.2]{SSV12}. It tends to $0$ as $\lambda\to\infty$. So it is the Laplace transform of a completely monotone function $\kappa^\sharp$, and $\kappa*\kappa^\sharp=1$. The limit of $\kappa^\sharp$ at infinity is $\lim_{\lambda\to0}\lambda\,\widehat{\kappa^\sharp}(\lambda)=1/\hat\kappa(0)=\frac12$.
+
+If $h\ge0$ is nonincreasing, then $\hat h(1/t)\ge\int_0^te^{-y/t}h(y)\dd y\ge(1-e^{-1})\,t\,h(t)$. So $\kappa^\sharp(t)\le C/\hat\kappa(1/t)\le Ct^{-1/2}$ for $t\le4$. Next,
+\[
+\widehat{\kappa_1}(\lambda)=\frac{2-\hat\kappa(\lambda)}{2\lambda\hat\kappa(\lambda)},\qquad0\le2-\hat\kappa(\lambda)\le\int_0^\infty\min(1,\lambda r)\,\kappa(r)\dd r\le C\lambda L(1/\lambda)\quad(0<\lambda\le1),
+\]
+and therefore $\kappa_1(t)\le Ct^{-1}\,\widehat{\kappa_1}(1/t)\le C\,L(t)/t$ for $t\ge1$. Finally, $\kappa_1$ is convex and nonincreasing, so $\frac t2|\kappa_1'(t)|\le\kappa_1(\frac t2)-\kappa_1(t)$.
+\end{proof}
+
+For $\sigma_0\ge0$ and a function $h$ on $(\sigma_0,\sigma_*)$ put
+\[
+\cA h(\sigma)=\frac{\mathrm d}{\mathrm d\sigma}\int_{\sigma_0}^\sigma\kappa^\sharp(\sigma-y)\,h(y)\dd y .
+\]
+If $h(\sigma)=\int_{\sigma_0}^\sigma\kappa(\sigma-t)\beta(t)\dd t$, then $\cA h=\beta$ almost everywhere. If $h$ is absolutely continuous on $[\sigma_0,\sigma]$ for all $\sigma<\sigma_*$, then
+\begin{equation}\label{e:Ah}
+\cA h(\sigma)=\tfrac12h(\sigma)+\kappa_1(\sigma-\sigma_0)\,h(\sigma_0)+\int_{\sigma_0}^\sigma\kappa_1(\sigma-y)\,h'(y)\dd y .
+\end{equation}
+Let $\varrho=\sigma-\sigma_0\ge4$ and $\sigma'=\frac12(\sigma+\sigma_0)$. We insert $h(\sigma_0)=h(\sigma')-\int_{\sigma_0}^{\sigma'}h'$ in the second term. By \eqref{e:k1}, $|\kappa_1(\sigma-y)-\kappa_1(\varrho)|\le C(y-\sigma_0)\,\varrho^{-2}L(\varrho)$ for $\sigma_0\le y\le\sigma'$. Hence
+\begin{equation}\label{e:Abound}
+|\cA h(\sigma)|\le\tfrac12|h(\sigma)|+\kappa_1(\varrho)|h(\sigma')|+C\,\frac{L(\varrho)}{\varrho^2}\int_{\sigma_0}^{\sigma'}(y-\sigma_0)|h'(y)|\dd y+\int_{\sigma'}^\sigma\kappa_1(\sigma-y)|h'(y)|\dd y .
+\end{equation}
+We also note that $\int_0^\varrho\kappa_1\le CL(\varrho)^2$.
+
+\begin{lemma}\label{l:pert}
+Let $\varphi\in C^1[0,\infty)$, $|\varphi(r)|\le\epsilon(1+r)^{-3/2}$ and $|\varphi'(r)|\le\epsilon(1+r)^{-5/2}$ for $r\ge0$. Then
+\[
+\big(\kappa^\sharp*(r^{-1/2}\varphi)\big)(\varrho)=\varphi(0)+\int_0^\varrho e(y)\dd y,\qquad|e(\varrho)|\le C\epsilon\,(1+\varrho)^{-2}L(\varrho).
+\]
+\end{lemma}
+
+\begin{proof}
+We write $r^{-1/2}\varphi=\varphi(0)\kappa+h$ with $h(r)=r^{-1/2}\big(\varphi(r)-\varphi(0)(1+r)^{-3/2}\big)$. Then $h(0)=0$, $|h|\le C\epsilon\min(r^{1/2},r^{-2})$ and $|h'|\le C\epsilon\,r^{-1/2}(1+r)^{-5/2}$. So the first formula holds with $e=\cA h$ for $\sigma_0=0$. For $\varrho\le4$ we get $|e(\varrho)|\le\frac12|h(\varrho)|+\int_0^\varrho\kappa_1(\varrho-r)|h'(r)|\dd r\le C\epsilon$ from \eqref{e:Ah} and \eqref{e:k1}. For $\varrho\ge4$ the four terms in \eqref{e:Abound} are at most $C\epsilon\varrho^{-2}$, $C\epsilon\varrho^{-3}L(\varrho)$, $C\epsilon\varrho^{-2}L(\varrho)$ and $C\epsilon\varrho^{-3}L(\varrho)^2$.
+\end{proof}
+
+\subsection{The decay estimate}\label{ss:decay}
+Let $0<\sigma_*\le\infty$, $Z\ge1$, $C_0\ge1$ and $\epsilon\ge0$. We consider functions $G$ on $[0,\sqrt{\sigma_*})$ such that $k=k_G$ has the following two properties.
+\begin{enumerate}
+\item[(H1)] $|k(r;\sqrt t)|\le C_0(1+r)^{-3/2}$ and $|\partial_rk(r;\sqrt t)|\le C_0(1+r)^{-5/2}$ for $0\le t<\sigma_*$ and $0\le r<\sigma_*$.
+\item[(H2)] For $Z^2\le t<\sigma_*$ we have $k(r;\sqrt t)=(1+r)^{-3/2}+\varphi_t(r)$, $r\ge0$, where $\varphi_t\in C^1[0,\infty)$ depends continuously on $t$, $|\varphi_t(r)|\le\epsilon(1+r)^{-3/2}$ and $|\varphi_t'(r)|\le\epsilon(1+r)^{-5/2}$.
+\end{enumerate}
+
+\begin{lemma}\label{l:decay}
+There are $t_0\ge2Z^2$, $\epsilon_0>0$ and $C$, which depend only on $Z$ and $C_0$, with the following property. Let {\rm(H1)} and {\rm(H2)} hold with $\epsilon\le\epsilon_0$, and let $a\in C([0,\sqrt{\sigma_*}))$ satisfy $\cT_Ga=0$ on $(0,\sqrt{\sigma_*})$. Then
+\[
+|a(v)|\le\frac C{(1+v)^2}\,\sup\{|a(y)|:0\le y\le\sqrt{t_0},\ y<\sqrt{\sigma_*}\}\qquad(0\le v<\sqrt{\sigma_*}).
+\]
+If $G\equiv1$ and $\sigma_*=\infty$, then moreover $|a(v)|\le C(1+v)^{-3}L(v)^2\sup_{[0,\sqrt{t_0}]}|a|$.
+\end{lemma}
+
+\begin{proof}
+Let $t_0=2\sigma_0$ with a number $\sigma_0\ge\max(Z^2,4)$ to be chosen. If $\sigma_*\le t_0$, there is nothing to prove. Let $\sigma_*>t_0$ and normalize $\sup_{[0,\sqrt{t_0}]}|a|=1$; so $|b(t)|\le\frac12t^{-1/2}$ for $t\le t_0$. For $t_0<\sigma_1<\sigma_*$ let
+\[
+Q=\sup_{t_0\le t\le\sigma_1}t^{3/2}|b(t)|<\infty,\qquad Q'=Q+t_0 .
+\]
+Then $|b(t)|\le Q't^{-3/2}$ for $\sigma_0\le t\le\sigma_1$. Below, $C$ depends only on $Z$ and $C_0$. By \eqref{e:Tb} and \eqref{e:T4} the equation $\cT_Ga=0$ says that for $\sigma_0<\sigma<\sigma_1$, with $r=\sigma-t$ and $k=k(r;\sqrt t)$,
+\begin{equation}\label{e:split}
+\int_{\sigma_0}^\sigma b(t)\,k\,r^{-1/2}\dd t=h_1+h_2+h_3,
+\end{equation}
+\[
+h_1=-\int_0^{\sigma_0}b\,k\,r^{-1/2}\dd t,\qquad h_2=\frac8{\sigma^2}\int_0^{\sigma_0}t\,b\,k\,r^{1/2}\dd t,\qquad h_3=\frac8{\sigma^2}\int_{\sigma_0}^\sigma t\,b\,k\,r^{1/2}\dd t .
+\]
+We apply $\cA$ to \eqref{e:split}. On the left side we use (H2) and Lemma~\ref{l:pert} for each $t$, with a function $e_t$ in place of $e$. So for almost every $\sigma\in(\sigma_0,\sigma_1)$
+\begin{equation}\label{e:main}
+b(\sigma)\big(1+\varphi_\sigma(0)\big)+\int_{\sigma_0}^\sigma b(t)\,e_t(\sigma-t)\dd t=\cA(h_1+h_2+h_3)(\sigma),\qquad|e_t(\varrho)|\le C\epsilon\,(1+\varrho)^{-2}L(\varrho).
+\end{equation}
+
+\emph{Bounds for $h_1$ and $h_2$.} By (H1), $|\partial_r(kr^{-1/2})|\le Cr^{-3/2}(1+r)^{-3/2}$ and $|\partial_r(kr^{1/2})|\le Cr^{-1/2}(1+r)^{-3/2}$. If $\sigma\ge\frac32\sigma_0$ and $t\le\sigma_0$, then $r\ge\sigma/3$. So for $i=1,2$
+\[
+|h_i(\sigma)|\le C\sigma_0^{1/2}\sigma^{-2},\qquad|h_i'(\sigma)|\le C\sigma_0^{1/2}\sigma^{-3}\qquad(\sigma\ge\tfrac32\sigma_0).
+\]
+Near $\sigma_0$ we have
+\[
+\int_{\sigma_0}^{2\sigma_0}|h_1'|\dd\sigma\le\int_0^{\sigma_0}|b(t)|\int_{\sigma_0-t}^\infty|\partial_r(kr^{-1/2})|\dd r\dd t\le C\int_0^{\sigma_0}\frac{\mathrm dt}{t^{1/2}(\sigma_0-t)^{1/2}(1+\sigma_0-t)^{3/2}}\le C\sigma_0^{-1/2},
+\]
+and in the same way $\int_{\sigma_0}^{2\sigma_0}|h_2'|\dd\sigma\le C\sigma_0^{-1/2}$. In particular, $h_1$ and $h_2$ are absolutely continuous on $[\sigma_0,\sigma_1]$. Let $\sigma\ge t_0=2\sigma_0$. In \eqref{e:Abound} we then have $\varrho\ge\sigma/2$ and $\sigma'\ge\frac32\sigma_0$, and
+\[
+\int_{\sigma_0}^{\sigma'}(y-\sigma_0)|h_i'(y)|\dd y\le\sigma_0\cdot C\sigma_0^{-1/2}+C\sigma_0^{1/2}\int_{2\sigma_0}^\infty y^{-2}\dd y\le C\sigma_0^{1/2} .
+\]
+So \eqref{e:Abound} gives
+\begin{equation}\label{e:h12}
+|\cA h_i(\sigma)|\le C\sigma_0^{1/2}\sigma^{-2}L(\sigma)^2\qquad(i=1,2,\ \sigma\ge t_0).
+\end{equation}
+
+\emph{Bounds for $h_3$.} We have $h_3(\sigma_0)=0$ and
+\[
+|h_3(\sigma)|\le\frac{CQ'}{\sigma^2}\int_{\sigma_0}^\sigma\frac{\mathrm dt}{t^{1/2}(1+\sigma-t)}\le CQ'\sigma^{-5/2}L(\sigma).
+\]
+Since $kr^{1/2}\to0$ as $r\to0$,
+\[
+|h_3'(\sigma)|\le\frac2\sigma|h_3(\sigma)|+\frac{CQ'}{\sigma^2}\int_{\sigma_0}^\sigma\frac{\mathrm dt}{t^{1/2}\,r^{1/2}(1+r)^{3/2}}\le CQ'\sigma^{-5/2} .
+\]
+By \eqref{e:Abound},
+\begin{equation}\label{e:h3}
+|\cA h_3(\sigma)|\le CQ'\big(\sigma^{-5/2}L(\sigma)^2+\sigma_0^{-1/2}\sigma^{-2}L(\sigma)\big)\qquad(\sigma\ge t_0).
+\end{equation}
+
+\emph{Conclusion.} The integral on the left side of \eqref{e:main} is at most $C\epsilon Q'\int_{\sigma_0}^\sigma t^{-3/2}(1+\sigma-t)^{-2}L(\sigma-t)\dd t\le C\epsilon Q'\sigma^{-3/2}$. We multiply \eqref{e:main} by $\sigma^{3/2}$, where $t_0\le\sigma\le\sigma_1$, and use \eqref{e:h12}, \eqref{e:h3} and $\epsilon\le\frac12$. Then
+\[
+Q\le C\,L(t_0)^2+C\,(Q+t_0)\Big(\frac{L(t_0)^2}{t_0}+\epsilon\Big).
+\]
+We choose $t_0$ large and then $\epsilon_0$ small, depending on $Z$ and $C_0$ only, and get $Q\le C$. As $\sigma_1<\sigma_*$ is arbitrary, $|a(v)|=2v|b(v^2)|\le Cv^{-2}$ for $\sqrt{t_0}\le v<\sqrt{\sigma_*}$. If $G\equiv1$, then $\varphi_t=0$ and $e_t=0$, and \eqref{e:main}, \eqref{e:h12} and \eqref{e:h3} with $Q'\le C$ give $|b(\sigma)|\le C\sigma^{-2}L(\sigma)^2$ for $\sigma\ge t_0$.
+\end{proof}
+
+\section{The infinite cylinder}\label{s:cyl}
+
+For $G\equiv1$, that is, for the gauge function $\rho$ of the infinite cylinder $\{\rho\le1\}$, we have $k_1(r;v)=(1+r)^{-3/2}$, and $\cT_1a=0$ is the equation \eqref{e:cylinder}. The conditions (H1) and (H2) hold with $\sigma_*=\infty$ and $\epsilon=0$. Let $\cS$ be the set of all $a\in C([0,\infty))$ that have data and satisfy $\cT_1a=0$ on $(0,\infty)$. By Lemma~\ref{l:equator}, applied for all $V$, for every $\alpha\in\R^2$ there is exactly one function $A_\alpha\in\cS$ with the data $\alpha$. So $\cS$ has dimension two. By Lemma~\ref{l:decay},
+\begin{equation}\label{e:Sdecay}
+|a(v)|\le C_a(1+v)^{-3}L(v)^2\qquad(a\in\cS,\ v\ge0).
+\end{equation}
+Let $\sm(a)=\int_0^\infty a(v)\dd v$.
+
+\begin{lemma}\label{l:cyl}
+\begin{enumerate}
+\item[(i)] The functional $\sm$ does not vanish identically on $\cS$. So $\{a\in\cS:\sm(a)=0\}=\R A_*$ for some $A_*\ne0$.
+\item[(ii)] $A_*$ takes positive and negative values on $(0,\infty)$, and it is not an affine function on $(0,\infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $a\in\cS$ let $b$ be given by \eqref{e:b}. By \eqref{e:Sdecay}, $b\in L^1(0,\infty)$ and $b(t)=O(t^{-2}L(t)^2)$ as $t\to\infty$, and $\hat b(0)=\int_0^\infty b\dd t=\sm(a)$. By \eqref{e:Tb} and \eqref{e:T4} the equation $\cT_1a=0$ says that
+\[
+\kappa*(t^2b)-6\,(r\kappa)*(tb)+(r^2\kappa)*b=0\qquad\text{on }(0,\infty).
+\]
+We take Laplace transforms and get
+\begin{equation}\label{e:ode}
+\hat\kappa\,\hat b''-6\,\hat\kappa'\,\hat b'+\hat\kappa''\,\hat b=0\qquad(\lambda>0).
+\end{equation}
+Let $b_1,b_2$ belong to a basis of $\cS$. Then $\hat b_1$ and $\hat b_2$ are linearly independent solutions of the linear equation \eqref{e:ode}, whose leading coefficient $\hat\kappa$ is positive. So the Wronskian $W=\hat b_1\hat b_2'-\hat b_2\hat b_1'$ has no zeros. By \eqref{e:ode}, $W'=6(\hat\kappa'/\hat\kappa)W$, and therefore $W=c\,\hat\kappa^6$ with a constant $c\ne0$. As $\lambda\to0$, $W(\lambda)\to c\,\hat\kappa(0)^6=64c\ne0$.
+
+Suppose that $\sm=0$ on $\cS$. Then $\hat b_i(0)=0$, and for $0<\lambda\le1$
+\[
+|\hat b_i(\lambda)|\le\int_0^\infty\min(1,\lambda t)\,|b_i(t)|\dd t\le C\lambda L(1/\lambda)^3,\qquad|\hat b_i'(\lambda)|\le\int_0^\infty te^{-\lambda t}|b_i(t)|\dd t\le CL(1/\lambda)^3 .
+\]
+So $W(\lambda)\to0$ as $\lambda\to0$, a contradiction.
+
+(ii) $A_*$ is continuous and integrable on $(0,\infty)$, it does not vanish identically, and its integral is $0$. An affine function that is integrable on $(0,\infty)$ is $0$.
+\end{proof}
+
+\begin{remark}\label{r:two}
+The mode $j=4$ is the first even mode in which this can happen. For $j=2$ there is one free parameter at the equator, because $T_2$ is orthogonal to $1$ but not to $v^2$, and there is one condition at the pole. On the infinite cylinder the solution is $a_2(v)=(1+v^2)^{-3/2}$: with $v=P\cos\chi$ the integral over $0<\chi<\pi/2$ vanishes, because $\cos2\chi$ is odd and the other factors are even under $\chi\mapsto\frac\pi2-\chi$. Since $a_2>0$, the arguments of Section~\ref{s:sign} show no change of sign for $j=2$. We do not use this remark.
+\end{remark}

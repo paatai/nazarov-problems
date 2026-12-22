@@ -31,7 +31,7 @@
  (i) We have $\Sigma_N'=\pi^{-n}\prod_{k\le n}k!\,e^{N^2/2}\,n!\prod_{k<n}h_k'$. We insert the lower bound for $h_k'$ and compute as in Section~\ref{ssec:upper}.
  
 -(ii) By the orthogonality of the monomials $\E_\mu|T(z)|^2=h_n'\sum_{k\le n}|z|^{2k}/h_k'$. So $\E_\mu\|T\|^2=h_n'\sum_{k\le n}k!/h_k'\le CN\,N^Ne^{-N}h_n'$, and $h_n'\le\pi(e^NN^{-N}n!+\log4)$.
-+(ii) The product $\prod_{i<j}|z_i-z_j|^2\,|T(z)|^2$ is the square of the modulus of the Vandermonde determinant of $z_1,\dots,z_n,z$. So by the orthogonality of the monomials $\E_\mu|T(z)|^2=h_n'\sum_{k\le n}|z|^{2k}/h_k'$. So $\E_\mu\|T\|^2=h_n'\sum_{k\le n}k!/h_k'\le CN\,N^Ne^{-N}h_n'$, and $h_n'\le\pi(e^NN^{-N}n!+\log4)$.
++(ii) The product $\prod_{i<j}|z_i-z_j|^2\,|T(z)|^2$ is the square of the modulus of the Vandermonde determinant of $z_1,\dots,z_n,z$. By the orthogonality of the monomials this gives $\E_\mu|T(z)|^2=h_n'\sum_{k\le n}|z|^{2k}/h_k'$. So $\E_\mu\|T\|^2=h_n'\sum_{k\le n}k!/h_k'\le CN\,N^Ne^{-N}h_n'$, and $h_n'\le\pi(e^NN^{-N}n!+\log4)$.
  
  (iii) Let $y=|z|^2$. The sum of the densities of the points $w_k$, $k<n$, is the density of the expected number of the points $z_i$, and the mean of $\log|z-w|$ over the argument of $w$ is $\log\max(|z|,|w|)$. Hence, by \eqref{eq:gammacomp},
  \begin{align*}

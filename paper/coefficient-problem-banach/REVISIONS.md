@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/coefficient-problem-banach
 
-## Final version (22 December 2026, 05:40 PT)
+## Final version (22 December 2026, 05:35 PT)
 
 Two paper audits of draft 1 (`main.tex` md5 `d2abd1ff94f6b992b9758dc53a651364`), both ACCEPT WITH FIXES (FATAL 0, MAJOR 0; MINOR 6 and 8): `AUDIT_paper_1.md` (A1), `AUDIT_paper_2.md` (A2). All fixes are applied. No statement, no proof of a theorem and no constant has changed. 11 pages, 16 references (draft: 11 pages, 14 references).
 

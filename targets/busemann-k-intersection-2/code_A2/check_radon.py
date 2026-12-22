@@ -16,11 +16,11 @@ def chart_ratio(rho):
     g=lambda r:(1+r*r)**-1.5*rho(1/np.sqrt(1+r*r))**3
     Rg=lambda T: quad_log(lambda r:r*g(r),-14,14,400)
     G0=Rg(None)
-    x,w=leggauss(160)
+    x,w=leggauss(400)
     def W(tau):
         # r=tau sin(a): int_0^tau r g/sqrt(tau^2-r^2) dr = int_0^{pi/2} tau sin(a) g(tau sin a) da
         a=0.25*np.pi*(x+1); return 2*(G0-tau*0.25*np.pi*np.sum(w*tau*np.sin(a)*g(tau*np.sin(a))))
-    num=2*np.pi**2*quad_log(np.vectorize(lambda t:abs(W(t))**2.5),-14,7,600)
+    num=2*np.pi**2*quad_log(np.vectorize(lambda t:abs(W(t))**2.5),-14,7,1500)
     den=2*np.pi**2*quad_log(lambda r:g(r)**(5/3)*r**3,-14,14,400)
     # T_2 1 = lambda = pi^{1/2} Gamma(1)/Gamma(3/2) = 2;  chart: hat F(1,zeta)=rho^-2 W(1/rho)
     area=8*np.pi**2/3

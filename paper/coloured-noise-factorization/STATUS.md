@@ -2,35 +2,31 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/coloured-noise-factorization
 
-**Status: draft 1, before the paper audits** (04:49 PT, 22 December 2026).
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: "The factorization formula for Brownian polymers in random fields correlated in time". 20 pages, `amsart`, 24 references.
+22 December 2026, 05:32 PT.
+
+- Title: "The factorization formula for Brownian polymers in random fields correlated in time". 21 pages, `amsart`, 31 references.
 - Problem N215 (Hurth–Khanin–Navarro Lameda–Nazarov 2023, Section 1, remark 2). Target `factorization-coloured-noise`; Section 10: target `polymer-uniqueness-weak-disorder` (remark on L¹).
 
 | File | md5 |
 |---|---|
-| `main.tex` (856 lines) | 8176290b698af727b9c4374359c55021 |
-| `main.pdf` (20 pages) | de292b157ed3d4b9603e2d957e7255e8 |
+| `main.tex` (869 lines) | 93fd4180e389a2727be71b1db433a4fd |
+| `main.pdf` (21 pages) | 3038590165b078d9726c857665335984 |
+| `AUDIT_paper_1.md` (fatal 0, major 1, minor 15) | 5af24aba1751114fabe1bc10407522fe |
+| `AUDIT_paper_2.md` (fatal 0, major 2, minor 5) | 221a58b81146e949123b51f01b5d1d9a |
+| `code_audit1/fixes.diff` | 127ea98c30c5eba0392738002c12311c |
+| `code_audit2/fixes.diff` | 98c213d4a3f99648740265ac753eb5b5 |
 
-Compilation: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. Creator and Producer of the PDF are empty. No auxiliary files here.
+Both audits read draft 1 (`main.tex` 8176290b698af727b9c4374359c55021), derived every step again, and report that all proofs are complete and correct. The major points are two missing references and one sentence of the introduction that claimed more than the paper proves.
 
-## Sources
+Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. Creator and Producer of the PDF are empty. No auxiliary files here.
 
-| Short | File | md5 |
-|---|---|---|
-| C | `targets/factorization-coloured-noise/constructor_A.md` (with errata E1–E6) | eaac0ce51b9a8615466fec991429bdb4 |
-| C2 | `constructor_A2.md` there (class M) | 344fc597c47ae6d9879806c65708d341 |
-| H | `audit_hostile_A.md` there | 696bfacb4f966343679d174a8c216f0d |
-| B | `blind_reconstruction_A.md` there | 1406e9579c168961640f010c529cf1e8 |
-|  | `AUDIT.md` there | e89de8af2dcc2d937f3ec628adb5a33a |
-| R | `targets/polymer-uniqueness-weak-disorder/remark_L1_failure.md` | 03fd53f126d9137d914575757110327c |
-| R2 | `second_check_remark_L1.md` there | a3d31a373458786ee460216ebdb57e97 |
+## Theorems and their checks
 
-## Map: statements, sources, checks
+"Both" means: hostile audit and blind reconstruction of the target, both VALID, with complete proofs of their own. In addition both paper audits checked every line of the table.
 
-"Both" means: hostile audit and blind reconstruction, both VALID, with complete proofs of their own.
-
-| Paper | Source | Checked by |
+| Paper | Source | Checked before the paper audits by |
 |---|---|---|
 | Theorem 1 (mean, local limit theorem) | B Sections 3.1–3.5; C Section 4 | both |
 | Theorem 2, existence and rate T^(−γ/2) | B Sections 4, 5; C Section 5.2 | both |
@@ -42,57 +38,49 @@ Compilation: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstop
 | Proposition 9.3 (a), (b) (drift; no heat kernel) | H; sheet N215, remarks (i), (ii); E5 | constructor's errata and auditor |
 | Proposition 9.3 (c) (no Gaussian kernel beyond T^(3/4)) | B Section 8; C Section 7.1 with E2 | both |
 | Theorem 4 (failure in L¹) | R | R2 (VALID, step by step), and the recorder of N215 |
-| **Remark 10.1** (lattice model) | R2 Section 2 | recorder of N215; **the renewal argument is written out here in more detail** |
+| Remark 10.1 (lattice model), renewal argument written out here | R2 Section 2 | recorder of N215 |
 
-## Deviations from the sources
+| Short | File | md5 |
+|---|---|---|
+| C | `targets/factorization-coloured-noise/constructor_A.md` (with errata E1–E6) | eaac0ce51b9a8615466fec991429bdb4 |
+| C2 | `constructor_A2.md` there (class M) | 344fc597c47ae6d9879806c65708d341 |
+| H | `audit_hostile_A.md` there | 696bfacb4f966343679d174a8c216f0d |
+| B | `blind_reconstruction_A.md` there | 1406e9579c168961640f010c529cf1e8 |
+|  | `AUDIT.md` there | e89de8af2dcc2d937f3ec628adb5a33a |
+| R | `targets/polymer-uniqueness-weak-disorder/remark_L1_failure.md` | 03fd53f126d9137d914575757110327c |
+| R2 | `second_check_remark_L1.md` there | a3d31a373458786ee460216ebdb57e97 |
 
-1. The proof is that of B, for the three classes at once. The auxiliary exponent q̄ is always smaller than q (B allows q̄ = q in the classes (G) and (M)); nothing is lost, because γ < (q−2)/2.
-2. Lemma 5.1 (b) is stated with the factor exp(s₀(|ζ|+|ζ′|)), which covers the fourth powers and the exponential factor of B at once.
-3. The factors of B are called η, the functions ρ, ℓ, r are called a₀, a₋, a₊, the measures Λ_u are called μ_u, and I(v) is λ*(v).
-4. The moment bound for fields in class (M) and the continuity (3.11) are derived from the crude bound in Lemma 3.4.
-5. Proposition 9.3 is stated for one explicit field only.
-6. Not in the paper: that β_{L²} < β_c for the Gaussian model (Proposition S of R2 has had one check only); numerical tests.
+## Applied fixes
 
-## Points that a referee should check first
+All 16 points of audit 1 and all 7 points of audit 2; texts in `REVISIONS.md`.
 
-1. Lemma 3.1 and the definition of the covers, in particular independence in class (F) and paths that are present on a part of the blocks only. (The identities (3.3), (3.4), exactly as printed, were tested in rational arithmetic for ten small examples of the three classes.)
-2. Lemma 3.2: the second bound in (3.6), class (F) by interpolation and class (M) by replacing the factors one by one.
-3. Lemma 4.2: high frequencies, and the first factor p_h in (4.7).
-4. Lemma 5.2, last statement (paths that end inside the last cluster), and its use in Sections 6–8.
-5. Proposition 7.1: (7.1), (7.2), and the families that are not good, case (3).
-6. Section 8: the factor Φ(1)−Φ(0).
-7. Section 10, Step 3, and Remark 10.1.
-8. Credit: Dunlap–Gu–Ryzhik–Zeitouni for Theorem 2 with θ = 0; Boldrighini–Minlos–Pellegrinotti 2002 is known to us only through its abstract; Theorem 1.5 of [Sh26] is quoted through R2.
+**Deviations from the audits (wording only).**
+1. Five points were found by both audits (1-7 = M1, 1-9 = m2, 1-11 = M2, 1-13 = m4, 1-14 = m1); one wording each. For 1-9, 1-11 and 1-14 it is that of audit 1 (with "only" added in 1-11), for 1-7 and 1-13 that of audit 2.
+2. m5: "in the middle of the blocks of G_i between I_L and I_R" instead of "in the middle of these blocks".
+3. Three small changes that no audit asked for: Section 1.6 says "we do not treat the case β = β_{L²}" instead of "is open" (see the next section); one more credit to Mukherjee, Shamov and Zeitouni in Section 10; the corrigendum of [MV20].
 
-## Bibliography
+## Not in the paper: optional additions of the audits
 
-The data were compared on 22 December 2026 with Crossref, zbMATH and arXiv. Quotations and theorem numbers checked in the originals today: Hurth–Khanin–Navarro Lameda–Nazarov (remark 2), Hurth–Khanin–Navarro Lameda (both preprints), Junk–Lacoin (both), Comets–Cosco (Conjecture 4.3.2). The others are quoted through the reports above and the sheet N215.
+Both audits wrote additions with complete proofs. **None of them has had a second check, so none is in the paper.**
 
-## Patches for `paper/continuous-factorization`
+| Statement | Where |
+|---|---|
+| The limits of Theorem 2 are positive almost surely | `code_audit1/optional.diff`, Proposition 6.2 (zero–one law by mixing in time); `code_audit2/optional_additions.diff`, Proposition 6.2 (decorrelation in space). Two different proofs, found independently |
+| For m ≠ 0 the formula without tilts is false at y = x | audit 1: Proposition 9.3(d), for the fields ξ_w; audit 2: Proposition 8.1, for all fields that are not constant, and also: the range o(t−s) of Theorem 3 is optimal |
+| Model (1.9) with β = β_{L²} < β_c: the L¹ formula holds for d ≥ 4 and is false for d = 3 | audit 1: Proposition 10.1 |
 
-The outdated sentences (abstract, line 39; Section 1.3, line 80; Problem "Fields correlated in time", line 401) were already replaced in **version 1.3** of that paper (04:17 PT, 22 December 2026, `main.tex` md5 4b742d05d1cfae74d302b3421038d34f; exact texts in its `REVISIONS.md`). I compared the new sentences with Theorems 3 and 4 here: they are correct, and lines 39 and 80 need no further change. What is left is to cite this paper instead of the problem sheet, once it is final. Six replacements for version 1.3; each old text occurs exactly once; tested together on a copy: 12 pages, no warnings.
+The first diff applies after `code_audit1/fixes.diff`, the second one after `code_audit2/fixes.diff`; neither applies to the final text without changes.
 
-1. Version line.
-   - Old: `\date{Version 1.3, 22 December 2026}`
-   - New: `\date{Version 1.4, 22 December 2026}` (with the date of the change)
-2. Note after Problem "Fields correlated in time", beginning.
-   - Old: `\emph{Note added in version 1.3 (December 2026).} For small $\beta$ this has been answered \cite{N215}: the factorization holds,`
-   - New: `\emph{Note added in versions 1.3 and 1.4 (December 2026).} For small $\beta$ this has been answered \cite[Theorem~3]{CNF26}: the factorization holds,`
-3. The same note, near the end.
-   - Old: `The proof, of which \cite{N215} describes the idea, does not use shears; it uses tilts`
-   - New: `The proof does not use shears; it uses tilts`
-4. Note after Problem "Beyond the $L^2$ region", beginning.
-   - Old: `\emph{Note added in versions 1.2 and 1.3 (December 2026).} Below the critical value`
-   - New: `\emph{Note added in versions 1.2, 1.3 and 1.4 (December 2026).} Below the critical value`
-5. The same note, end.
-   - Old: `then $\la|\delta^{y,t}_{x,s}|\ra\to\infty$ as $t-s\to\infty$, already for $y=x$ \cite{N215}.`
-   - New: `then $\la|\delta^{y,t}_{x,s}|\ra\to\infty$ as $t-s\to\infty$, already for $y=x$ \cite[Theorem~4]{CNF26}.`
-6. Bibliography: insert before `\bibitem[CNN22]{CNN22}`
+## References
 
-```latex
-\bibitem[CNF26]{CNF26}
-Curated by Paata Ivanisvili, \emph{The factorization formula for Brownian polymers in random fields correlated in time}, companion preprint, 2026.
+- Not seen in the original by any auditor: Sinai, Finner, Betz–Spohn, Birkner–Sun, Berger–Toninelli, Ioffe–Velenik, Mukherjee 2022. Finner's inequality is proved in the paper; what is said about the others agrees with later papers that were opened.
+- Kifer 1997: the theorem number and the diffusive scale are quoted through Hurth–Khanin–Navarro Lameda–Nazarov. The abstract on the publisher's page (opened today) says that the potential is a white noise with spatial parameters; so the noise is independent on disjoint time intervals, as the paper says.
+- Boldrighini–Minlos–Pellegrinotti 2002: only the abstract is known; the paper says so.
+- [Sh26] and [Che24] are unrefereed preprints; the paper reports what they state.
 
-```
+## Corrections elsewhere (tested on copies, not applied)
 
-The other references to \cite{N215} in that paper (Poisson environment; factors on finite windows) stay.
+Both files are in `patches_elsewhere/`, for `patch -p1` in the folder of the file.
+
+1. **Sheet N215**, `sheet_N215_credits.diff` (md5 02eecc725ce1467e20efcd552cc3dde6), for `problem.tex` 57b6f9e44b0635cea463ff54533ee773. Six replacements: Gerolla–Hairer–Li (2026) in "Previous results", in "What is open in the literature" and in the credit of the Gaussian part; Junk (2025) as the first factorization beyond the L² region; Gu–Ryzhik–Zeitouni have a central limit theorem, too; two references. The status words do not change. Result: 14 pages, no overfull lines.
+2. **`paper/continuous-factorization`**, version 1.4, `continuous-factorization_v1.4.diff` (md5 20b2f0163c8347579b5af6a1bc50c411), for `main.tex` 4b742d05d1cfae74d302b3421038d34f (version 1.3). Nine replacements: the six that draft 1 of this file listed (this paper is cited in place of the problem sheet, Theorem 3 and Theorem 4), and three that audit 1 asks for in its Section 7 (Gerolla–Hairer–Li is cited, and "the polynomial rates for 3/4 ≤ σ < 1" are no longer called new without a restriction). The date in the version line has to be the date of the change. Result: 12 pages, no warnings.

@@ -3,7 +3,8 @@ L_N := -(1/pi) int_{-pi}^{pi} W log w_N dtheta, where w_N is the density for the
 log w_N = sum log(1-|alpha_n|^2) + 2 Re sum_m e^{im theta} conj(Tr C_N^m)/m, C_N the N x N cut-off CMV matrix (Phi_N(z) = det(z-C_N)); for a trigonometric polynomial W the sum
 is finite, and the traces are sums of local terms.  (a) L_N by quadrature of log|Phi*_N|^2 (8N points) must agree with (b) the trace formula.
 S_N: partial sums of the local terms (no cut-off at N).  D_N = S_N - (energies per period of the frozen periodic problem, computed exactly from its discriminant): must converge
-if the reduction to local periodic matrices is right.  'difference': L_N(alpha) - L_N(corrected), minus its first value; 'predicted' from the third-order gap alone.
+if the reduction to local periodic matrices is right; the error of a slowly varying amplitude c_n = c0 n^{-s} is a function of c_N^2, so 'extr.' removes the powers N^{-2s}, N^{-4s}.
+'incr.diff.': increment of L_N(alpha) - L_N(corrected) from N/2 to N; 'predicted': the same from the leading term of the third-order gap alone.
 Third run: critical points 0, pi/2 with multiplicities 3, 3 (complex coefficients), weight (1-cos)^3 (1-sin)^3."""
 import numpy as np, scipy.sparse as sp
 from scipy.interpolate import CubicSpline
@@ -40,7 +41,11 @@ def energy(a,W):                                          # per period P (even) 
         ph=G*np.pi/2; t=(x+y)/2+(y-x)/2*np.sin(ph); Dm=np.array([abs(np.prod(np.exp(1j*u)-h)) for u in t])/pr**2   # |Delta^2-4|
         tot+=(W(t)*np.arcsinh(np.sqrt(Dm)/2)*(y-x)/2*np.cos(ph)*GW).sum()*np.pi/2*2/np.pi
     return tot
-def run(name,W,D,P,f,g,pf,pg,third,Ns):
+def extr(D,ex):                                           # D_N = D + sum c_i N^{-e_i} + ...: remove the terms with exponents ex (N doubles)
+    D=np.array(D)
+    for e in ex: q=2.**-e; D=(D[1:]-q*D[:-1])/(1-q)
+    return D
+def run(name,W,D,P,f,g,pf,pg,third,Ns,ex):
     w=four(W,D); Nm=max(Ns)+64; n=np.arange(Nm); print("==",name)
     for N in (504,2016):
         x=[f(n[:N]),g(n[:N])]; print("   N=%d: quadrature %.8f %.8f | traces %.8f %.8f"%(N,quad(x[0],W),quad(x[1],W),local(x[0],w).sum(),local(x[1],w).sum()),flush=True)
@@ -50,17 +55,20 @@ def run(name,W,D,P,f,g,pf,pg,third,Ns):
         e=np.array([energy(pat(P*k),W) for k in ks]); c=np.concatenate([[0],np.cumsum(np.exp(CubicSpline(np.log(ks+1.),np.log(e))(np.log(K+1.))))])
         res.append((np.array(L),np.array([S[N]-c[N//P] for N in Ns])))
     th=np.concatenate([[0],np.cumsum(third(P*K))]); th=np.array([th[N//P] for N in Ns]); d=res[0][0]-res[1][0]
-    print("   %9s %11s %11s | %10s %10s | %11s %11s"%("N","L_N","L_N corr.","D_N","D_N corr.","difference","predicted"))
-    for i,N in enumerate(Ns): print("   %9d %11.5f %11.5f | %10.5f %10.5f | %11.5f %11.5f"%(N,res[0][0][i],res[1][0][i],res[0][1][i],res[1][1][i],d[i]-d[0],th[i]-th[0]),flush=True)
+    X=[extr(res[j][1],ex) for j in (0,1)]; k=len(ex)
+    print("   %9s %10s %10s | %9s %9s | %9s %9s | %9s %9s"%("N","L_N","corr.","D_N","corr.","D_N extr.","corr.","incr.diff.","predicted"))
+    for i,N in enumerate(Ns):
+        if i==0: continue
+        print("   %9d %10.5f %10.5f | %9.5f %9.5f | %s | %9.5f %9.5f"%(N,res[0][0][i],res[1][0][i],res[0][1][i],res[1][1][i],"%9.5f %9.5f"%(X[0][i-k],X[1][i-k]) if i>=k else " "*19,d[i]-d[i-1],th[i]-th[i-1]),flush=True)
 if __name__=="__main__":
     J=np.arange(8); Ns=[8*2**j for j in range(5,19)]; cos,pi=np.cos,np.pi
     W=lambda t:(2*cos(t)-2**.5)**6*np.sin(t)**2
     for s in (1/6,.14):
         c=lambda n:.25*(n+1.)**-s
         run("Theorem 1, A=(x-sqrt2)^6, c0=1/4, s=%.4f"%s,W,8,8,lambda n:2*c(n)*cos(pi*n/4),lambda n:2*c(n)*cos(pi*n/4)-c(n)**3*cos(3*pi*n/4),
-            lambda n:2*c(n)*cos(pi*J/4),lambda n:2*c(n)*cos(pi*J/4)-c(n)**3*cos(3*pi*J/4),lambda n:2048*c(n)**6,Ns)
+            lambda n:2*c(n)*cos(pi*J/4),lambda n:2*c(n)*cos(pi*J/4)-c(n)**3*cos(3*pi*J/4),lambda n:2048*c(n)**6,Ns,[2*s,4*s])
     H=lambda t:(1-cos(t))**3*(1-np.sin(t))**3; c=lambda n:.25*(n+1.)**-.14; I=np.array([1,-1j,-1,1j]); m1=np.array([1,-1,1,-1]); al=lambda c,n:c*(1+I[n%4]); co=lambda c,n:c*(1+I[n%4])-c**3/2*(m1[n%4]+np.conj(I[n%4]))
-    run("critical points 0, pi/2, multiplicities 3, 3: alpha = c r_n (1+(-i)^n), corrected: minus c^3 r_n^3 ((-1)^n + i^n)/2, c=1/4, s=0.14",H,6,8,lambda n:al(c(n),n),lambda n:co(c(n),n),lambda n:al(c(n),J),lambda n:co(c(n),J),lambda n:64*c(n)**6,Ns)
+    run("critical points 0, pi/2, multiplicities 3, 3: alpha = c r_n (1+(-i)^n), corrected: minus c^3 r_n^3 ((-1)^n + i^n)/2, c=1/4, s=0.14",H,6,8,lambda n:al(c(n),n),lambda n:co(c(n),n),lambda n:al(c(n),J),lambda n:co(c(n),J),lambda n:64*c(n)**6,Ns,[.28,.56])
     J6=np.arange(6); Ns=[6*2**j for j in range(5,19)]; b=lambda n:.2*(n+1.)**-.13; c2=lambda n:.2*(n+1.)**-.17; V=lambda t:(2-2*cos(t))**2*(2*cos(t)-1)**4*np.sin(t)**2
     run("Theorem 2, A=(2-x)^2(x-1)^4, s0=0.13, s1=0.17, b0=c0=0.2",V,8,6,lambda n:b(n)+2*c2(n)*cos(pi*n/3),lambda n:b(n)+2*c2(n)*cos(pi*n/3)-4*b(n)*c2(n)**2*cos(2*pi*n/3),
-        lambda n:b(n)+2*c2(n)*cos(pi*J6/3),lambda n:b(n)+2*c2(n)*cos(pi*J6/3)-4*b(n)*c2(n)**2*cos(2*pi*J6/3),lambda n:54*192*b(n)**2*c2(n)**4,Ns)
+        lambda n:b(n)+2*c2(n)*cos(pi*J6/3),lambda n:b(n)+2*c2(n)*cos(pi*J6/3)-4*b(n)*c2(n)**2*cos(2*pi*J6/3),lambda n:54*192*b(n)**2*c2(n)**4,Ns,[.26,.34,.52])
