@@ -54,7 +54,7 @@ I found no gap. The required fixes (Section 6) concern credits and one sentence 
 | Lemma 8.5(ii) | no exception | 130 vectors δ for each of the two orders, no exception |
 | Formulas of Sections 6–8 (`forms.py`, random parameters, 50 digits) | symbolic | all confirmed |
 | Certificates in 3.2, II.4 (`small_checks.py`, exact) | four | confirmed |
-| Props. 3.1, 3.2 (`scan34.py`; floating-point linear programs, a test and not a proof) | up to 120 | multiples of 180/N degrees, 3 ∣ N, N ≤ 180 (k = 3) and N ≤ 66 (k = 4): exactly the listed sets |
+| Props. 3.1, 3.2 (`scan34.py`; floating-point linear programs, a test and not a proof) | multiples of 180/N degrees: all N ≤ 120 with 3 ∣ N (k = 4), fifteen values N ≤ 60 (k = 3) | all N with 3 ∣ N, N ≤ 180 (k = 3) and N ≤ 66 (k = 4): exactly the listed sets |
 
 Claim 3 (`enum.cpp`: graphs from the generator plantri 5.5 instead of edge flips; unknown lengths for all segments; exact simplex method):
 
@@ -103,12 +103,13 @@ due to Beeson \cite{Bee2}, and for $p=5$ to Z.~He \cite{He5} (both unrefereed). 
 \noindent\emph{Idea of the proof.} Counting angles shows, for every number $n\ge2$ of pieces, that the pieces have at most five sides, and that their angles in degrees are
 $\{60,120,\theta,180-\theta\}$ or one of nine other sets for quadrilaterals, and $\{60,120,x,y,z\}$ with $x+y+z=360$ or one of two other sets for pentagons. Let $\chi$ be a
 homomorphism from the group of directions to the roots of unity with $\chi(-1)=-1$ and $\chi(e^{2\pi i/3})=1$. If we add $\chi(\text{direction})\cdot\text{length}$ over the
-boundaries of all pieces, everything inside cancels, and the sides of the triangle give $3L$. For the angles $60,\theta,120,180-\theta$ in this order this gives two integers
-$N_1,N_{-1}$, sums of $n$ signs, with $N_1N_{-1}=3n$. If $n=p$ is a prime, one of them is $p$, so all its signs are equal; then three angles $120$ meet at one inner vertex, all
-other vertices are of two kinds, and the lengths along the segments of the dissection contradict the shape of the pieces. For the special angles the equation
-$L^2=p\cdot\text{area}$ is used modulo $p$. It shows in most cases that all signs are equal, which is impossible, or that a non-trivial integer relation between the side lengths
-has too many terms to occur along a segment of the dissection. Then the shape of the pieces could be varied, and this is impossible by the equality case of Minkowski's
-inequality for mixed areas. Some orders of the angles need separate arguments. Three finite steps were done by exact computation, twice and independently. For $n=5$ and $n=7$ a
+boundaries of all pieces, everything inside cancels, and the sides of the triangle give $3L$. For the angles $60,\theta,120,180-\theta$ in this order,
+$\theta\le90$ and $\theta\ne30,60,80,90$, this gives two integers $N_1,N_{-1}$, sums of $n$ signs, with $N_1N_{-1}=3n$. If $n=p$ is a prime, one of them is $p$, so all its signs
+are equal; then three angles $120$ meet at one inner vertex, all other vertices except the corners of the triangle are of two kinds, and the lengths along the segments of the
+dissection contradict the shape of the pieces. For the remaining special angles the equation
+$L^2=p\cdot\text{area}$ is used modulo $p$. In most cases it shows that all signs are equal, which is impossible, or that a non-trivial integer relation between the side lengths
+has too many terms to occur along a segment of the dissection. In the second case only trivial relations occur, so the shape of the pieces could be varied, and this is
+impossible by the equality case of Minkowski's inequality for mixed areas. Some orders of the angles need separate arguments. Three finite steps were done by exact computation, twice and independently. For $n=5$ and $n=7$ a
 complete enumeration of the combinatorial types gives a second proof.
 
 \smallskip

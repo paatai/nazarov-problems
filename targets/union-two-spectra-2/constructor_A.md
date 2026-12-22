@@ -39,11 +39,6 @@ by a monomial z^a, a ∈ ℤⁿ; so it holds for spectra in a Hamming ball of ra
 **Theorem 4 (one sequence, all levels).** Let N_{j+1} ≥ (2D+2)N_j for all j and log(N_{j+1}/N_j)/j^d → ∞ (for example N_j = 2^{4^j} when D = 1).
 Then for every m ∈ (0,1] there is F(m) = F_{N,d,D}(m) < ∞ with C(E,Λ) ≤ F(m) for all s ∈ ℤ, all Λ ⊂ s + Σ_{d,D}(N) and all E with μ(E) ≥ m.
 
-**Proposition 7 (quantitative form of Theorem 4).** Let N_{j+1} ≥ (2D+2)N_j and log(N_{j+1}/N_j) ≥ κ_0j^{d+κ} for all j, with κ_0, κ > 0. There are C, c > 0,
-depending only on d, D, κ_0, κ, such that for all s ∈ ℤ and all f with spec f ⊂ s + Σ_{d,D}(N) and ‖f‖ = 1
-μ{|f| ≤ e^{−t}} ≤ C exp(−c t^{κ/(d+κ)}) for all t ≥ 0. Consequently C(E,Λ) ≤ (2/m)exp(C′log^{(d+κ)/κ}(C′/m)) for Λ ⊂ s+Σ_{d,D}(N), μ(E) ≥ m, and
-sup_f∫log^p(1+1/|f|)dμ < ∞ for every p > 0 (over the same f). For d ≥ 2 these sets satisfy R(Σ_{d,D}(N)) = ∞.
-
 **Corollary 5.** There are Λ_1, Λ_2 ⊂ ℕ with R(Λ_1) = R(Λ_2) = 1, Λ_2 lacunary (ratio ≥ 10), such that
 (i) for all R′, K, J the union Λ_1 ∪ Λ_2 has no partition as in Theorem 1(a), no anchoring map (in either direction) with multiplicity ≤ K, and is not
 contained in J translates of any G with R(G) ≤ R′; so Theorems 1.2, 1.3 and Lemma 5.1 of `paper/zygmund-union` with clusters of bounded R do not apply;
@@ -55,6 +50,11 @@ the graph.
 unions whose constants at a fixed measure level are unbounded cannot lie in Hamming balls of bounded radius: the number of coordinates in which the
 frequencies differ from any fixed point must be unbounded. (The sheet requires, for a counterexample, pairs of frequencies at small relative Hamming
 distance; both conditions are necessary.)
+
+**Proposition 7 (quantitative form of Theorem 4).** Let N_{j+1} ≥ (2D+2)N_j and log(N_{j+1}/N_j) ≥ κ_0j^{d+κ} for all j, with κ_0, κ > 0. There are C, c > 0,
+depending only on d, D, κ_0, κ, such that for all s ∈ ℤ and all f with spec f ⊂ s + Σ_{d,D}(N) and ‖f‖ = 1
+μ{|f| ≤ e^{−t}} ≤ C exp(−c t^{κ/(d+κ)}) for all t ≥ 0. Consequently C(E,Λ) ≤ (2/m)exp(C′log^{(d+κ)/κ}(C′/m)) for Λ ⊂ s+Σ_{d,D}(N), μ(E) ≥ m, and
+sup_f∫log^p(1+1/|f|)dμ < ∞ for every p > 0 (over the same f). For d ≥ 2 these sets satisfy R(Σ_{d,D}(N)) = ∞.
 
 ## 2. Claim ledger
 - Theorem 1 (a), (b), (c): [proved].
@@ -249,13 +249,15 @@ only on N, d, D, m. With this J, μ{|f| ≤ ε} ≤ m/2 where ε = ε(N,d,D,m) >
 4M_J ≤ C_5(1+t)^{d/(d+κ)}. Hence
 μ{|f| ≤ e^{−t}} ≤ C_1exp(−t/(4M_J)) + C(2e^{−t/2})^c + (2πdD)²e^{−2t} ≤ C_6exp(−c_6t^{κ/(d+κ)}) for t ≥ log 4, since t(1+t)^{−d/(d+κ)} ≥ ½t^{κ/(d+κ)}
 for t ≥ 1. All constants depend only on d, D, κ_0, κ; for t < log 4 the bound holds after enlarging the constant. Multiplying by e(−sx) covers
-s ≠ 0, and infinite spectra follow by approximation (μ{|f| < e^{−t}} ≤ liminf μ{|f_M| < e^{−t}} along a subsequence with f_M → f a.e.; then t ↦ t+0).
-The bound for C(E,Λ): for μ(E) ≥ m choose t with C_6exp(−c_6t^{κ/(d+κ)}) = m/2 (or t = 0 if this exceeds 1); then ∫_E|f|² ≥ (m/2)e^{−2t}. The integral bound:
+s ≠ 0. Infinite spectra: for partial sums f_M → f a.e. along a subsequence, Fatou's lemma gives μ{|f| < e^{−t}} ≤ liminf μ{|f_M| < e^{−t}}, and ‖f_M‖ → 1; so the
+bound holds for μ{|f| < e^{−t′}}, t′ < t, and t′ ↑ t gives it for μ{|f| ≤ e^{−t}}.
+The bound for C(E,Λ): for μ(E) ≥ m let t ≥ 0 satisfy C_6exp(−c_6t^{κ/(d+κ)}) = m/2 (possible, as C_6 ≥ 1); then ∫_E|f|² ≥ (m/2)e^{−2t}. The integral bound:
 ∫log^p(1+1/|f|)dμ = ∫_0^∞μ{|f| < 1/(e^u−1)} pu^{p−1}du, and 1/(e^u−1) ≤ e^{−(u−1)} for u ≥ 1. ∎
 
-*Remark (Λ(p) property).* If the ratios N_{j+1}/N_j tend to ∞, then Σ_{d,D}(N) is a Λ(p)-set for every p < ∞ (classical): for p = 2s and ratios
-> 2sD+1, (∗) with B = sD shows that ‖f‖_p = ‖f̃‖_p on 𝕋ⁿ, and ‖f̃‖_p ≤ (p−1)^{dD/2}‖f̃‖_2 by hypercontractivity of the Poisson semigroup on 𝕋ⁿ (Weissler);
-the finitely many digits before the ratios exceed 2sD+1 split f into boundedly many orthogonal pieces. For d ≥ 2, R(Σ_{d,D}(N)) = ∞, because
+*Remark (Λ(p) property).* If N_{j+1} ≥ (2D+2)N_j and the ratios tend to ∞, then Σ_{d,D}(N) is a Λ(p)-set for every p < ∞ (classical). For p = 2s and
+all ratios > 2sD+1, (∗) with B = sD, applied to sums k_1+…+k_s of digit vectors, shows that ‖f‖_p = ‖f̃‖_p on 𝕋ⁿ, and ‖f̃‖_p ≤ (p−1)^{dD/2}‖f̃‖_2 by
+hypercontractivity of the Poisson semigroup on 𝕋ⁿ (Weissler, J. Funct. Anal. 37 (1980)); if only the ratios from some index on are > 2sD+1, the earlier digits split
+f into boundedly many orthogonal pieces e((k′·N′)x)f_{k′} of this kind. Other p follow by monotonicity of the norms. For d ≥ 2, R(Σ_{d,D}(N)) = ∞, because
 N_1−N_2 = (N_1+N_j)−(N_2+N_j) for all j ≥ 3. So Proposition 7 gives sets that are not Zygmund spectra and satisfy (b)_p and (c)_p of sheet N127 for every p.
 
 ## 10. Proofs of the corollaries

@@ -29,7 +29,7 @@ if __name__ == '__main__':
     s = 1.4; k = 4-2*s; g = np.linspace(-8, 8, 41); R = Ray(s, k, g); psic = (1-k/2)/(s+k-1)*np.ones(41)
     print('check 1 (k=k_c): relative defects', ' '.join('%.1e' % ((A@psic-b)/b) for c in (-0.9, -0.3, 0.3, 0.9) for A, b in [R.row(c)]))
     if len(sys.argv) > 1:
-        k = float(sys.argv[1]); d = np.load(sys.argv[2]); R = Ray(s, k, d[:, 0]); th, wt = pan(np.concatenate([[0.], np.exp(np.linspace(np.log(1e-5), 0, 14)), np.linspace(1.5, np.pi, 5)])); x, w = np.cos(th), wt*np.sin(th); rows = [R.row(c) for c in x]
+        k = float(sys.argv[1]); d = np.load(sys.argv[2]); R = Ray(s, k, d[:, 0]); th, wt = pan(np.concatenate([np.exp(np.linspace(np.log(1e-4), 0, 24)), np.linspace(1.5, np.pi, 5)])); x, w = np.cos(th), wt*np.sin(th); rows = [R.row(c) for c in x]
         A = np.array([r[0] for r in rows]); b = np.array([r[1] for r in rows]); psican = (1-k/2)/(s+k-1)*np.ones(A.shape[1])
         for name, psi in (('correction of [A]', psican), ('solution', d[:, 1])):
             res = A@psi-b; print('check 2, k=%.2f, %s: Legendre coefficients of the defect:' % (k, name), ' '.join('%d:%.1e' % (l, (2*l+1)/2*np.sum(w*res*eval_legendre(l, x))) for l in (0, 1, 2, 3, 5, 8, 12, 16, 18, 20)))

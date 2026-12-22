@@ -10,7 +10,8 @@ def acs(x):          # enclosure of acos on the part of the ball x inside [-1,1]
     if hi>=1: return arb(0).union(lo.acos()) if lo<1 else arb(0)
     return x.acos()
 def le(a,b): return bool(a<=b)
-def low0(W): return W if W.is_finite() else arb(0)      # 1+<n,e> >= 0 always; the ball is not finite only near Y=1
+def low0(W,sg):       # W=1+<n,e> >= 1-|e_h| = 1-sqrt(1-sigma^2) always; the ball W is not finite only near Y=1
+    b=1-(1-sg*sg).sqrt(); return W.max(b) if W.is_finite() else b
 def pos(x): return x.max(arb(0))
 def cells(fn,nmax,n0=4):   # fn(xl,xh) certifies the cell [xl,xh]; adaptive bisection of [0,1]
     st=[(i,n0) for i in range(n0)]
@@ -46,7 +47,7 @@ class Far:
             if a.upper()<=0:      # left half: g(u) <= (Y-eta)(u-u1) cmax^m
                 cm=arb(1) if (u1.lower()<0 and u.upper()>0) else u1.cos().max(cu)
                 if le(pos(a+th)*cm**q.m*Kp, cu**(d-1)*Y): return True
-            uh=u0+aof(xh); al=aof(xl); gg=pos(dP(u1,uh)); w=(tau+sb*uh.tan())**(d-1)*fac*f*gg; Wu=low0(q.W(sb,rho*al.cos(),u0+al))
+            uh=u0+aof(xh); al=aof(xl); gg=pos(dP(u1,uh)); w=(tau+sb*uh.tan())**(d-1)*fac*f*gg; Wu=low0(q.W(sb,rho*al.cos(),u0+al),sb)
             if le(w,Wu): return True
             if le(gg*Kp,cu**(d-1)*Y*(Y-q.eta)): return True
             return le((w-Wu)*Kp,fac*Y**d*f*(Y-q.eta))
@@ -58,7 +59,7 @@ class Far:
         q=s.q; d=s.d
         def fn(xl,xh):          # w and W increase with u
             a=ua+xl.union(xh)*(ub-ua); u=u0+a; Y=rho*a.cos(); ah=ua+xh*(ub-ua); al=ua+xl*(ub-ua)
-            I=pos(q.dd/he*s.dL(sg,tau,rho,u0,u0+ua,u0+ah)); w=f-(f-w0)*(-I).exp(); Wu=low0(q.W(sg,rho*al.cos(),u0+al))
+            I=pos(q.dd/he*s.dL(sg,tau,rho,u0,u0+ua,u0+ah)); w=f-(f-w0)*(-I).exp(); Wu=low0(q.W(sg,rho*al.cos(),u0+al),sg)
             if le(w,Wu): return True
             if left:
                 du=pos(a-ua); cm=(u0+ua).cos().min(u.cos())
@@ -81,7 +82,7 @@ class Far:
             al=-thh+xl*(thh+amax); ah=-thh+xh*(thh+amax); w=win(al,ah)
             if plain: return le(w,arb(1))
             a=al.union(ah); u=u0+a; Y=rho*a.cos()
-            Wu=low0(q.W(sg,rho*al.cos(),u0+al)); xi=fac*Y**(d-1)*f*(Y-q.eta)-(d-1)*vs*w/Y
+            Wu=low0(q.W(sg,rho*al.cos(),u0+al),sg); xi=fac*Y**(d-1)*f*(Y-q.eta)-(d-1)*vs*w/Y
             if le(w,Wu) or le(w*Kp,xi*Y): return True
             if a.upper()<=0:
                 cm=u1.cos().min(u.cos()); B=q.dd/he*(Y/he).max(arb(1))**(d-1)*f*pos(a+th)/cm
