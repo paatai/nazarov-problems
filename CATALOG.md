@@ -6010,7 +6010,7 @@ A_K(e)=vol_{n-1}(K ∩ e^⊥) (central section), M_K(e)=max_t vol_{n-1}(K ∩ (e
   > We do not know the answer to any of these questions even in a small neighborhood of the unit ball.
 - Restatement: Let K_1, K_2 ⊂ R^2 be convex bodies with the closed unit disc in their interiors. If for every unit vector e the chords cut by the tangent line {x : ⟨x,e⟩ = 1} have equal lengths, must K_1 = K_2?
 - Known in the paper: nothing.
-- Assessment: precision=precise, difficulty=hard (globally); the local version (K_i close to a disc of radius R>1) may be more accessible, note=linearizing at the disc of radius R gives the operator h ↦ h(θ+β)+h(θ−β) with cos β = 1/R, i.e. Fourier multipliers 2cos(kβ): exact kernels when kβ ∈ π/2+πZ and small divisors otherwise — a bifurcation/small-divisor problem of the same flavour as P144 (cataloguer's remark, not in the paper). Note K_2 = −K_1 is a candidate whenever K_1 is non-symmetric with ℓ_{K_1}(e)=ℓ_{K_1}(−e).
+- Assessment: precision=precise, difficulty=hard (globally); the local version (K_i close to a disc of radius R>1) may be more accessible, note=linearizing at the disc of radius R gives the operator h ↦ h(θ+β)+h(θ−β) with cos β = 1/R, i.e. Fourier multipliers 2cos(kβ): exact kernels when kβ ∈ π/2+πZ and small divisors otherwise — a bifurcation/small-divisor problem of the same flavour as P144 (cataloguer's remark, not in the paper). Note K_2 = −K_1 is a candidate whenever K_1 is non-symmetric with ℓ_{K_1}(e)=ℓ_{K_1}(−e). SOLVED since (this project, 2026-12-22): yes, such bodies exist, near every disc of radius r ≥ 1, also near the unit disc; so K_1 = K_2 does not follow; see sheet N116.
 
 ##### P137-Q6: Lutwak's question — fixed points of the intersection body operator
 - Type: question (attributed to Lutwak, late 1980s), stated in §3 and answered there only near the ball
@@ -6062,7 +6062,7 @@ A_K(e)=vol_{n-1}(K ∩ e^⊥) (central section), M_K(e)=max_t vol_{n-1}(K ∩ (e
 
 #### Hints for openness check
 - Q6 (Lutwak): resolved — E. Milman, S. Shabelman, A. Yehudayoff, "Fixed and periodic points of the intersection body operator", Invent. Math. (2025), arXiv:2408.08171: for n ≥ 3, I^2K = cK iff K is a centered ellipsoid, hence IK = cK iff K is a centered ball. Periodic points with period m ≥ 3 reportedly still open (arXiv:2607.09412 discusses this; also Lin–Xiong arXiv:2510.26381 for lower-order operators).
-- Q5 (Barker–Larman): still described as open in Yaskin–Zhang arXiv:1509.08174 ("open even in R^2"; true for polytopes, for two discs, etc.) and in Haddad–Ryabogin arXiv:2605.00299 (May 2026: "remains open in general"; they prove a ball characterization for symmetric bodies of revolution in R^4 under arithmetic (small-divisor) conditions on the section area).
+- Q5 (Barker–Larman; settled by this project on 22 December 2026, see sheet N116): described as open in Yaskin–Zhang arXiv:1509.08174 ("open even in R^2"; true for polytopes, for two discs, etc.) and in Haddad–Ryabogin arXiv:2605.00299 (May 2026: "remains open in general"; they prove a ball characterization for symmetric bodies of revolution in R^4 under arithmetic (small-divisor) conditions on the section area).
 - Q1–Q4, Q7–Q9: no resolution noticed; check recent work of Ryabogin, Yaskin, Zvavitch, Myroshnychenko on Bonnesen/Klee/Gardner problems, and Yaskin's arXiv:2208.03882 follow-ups for KPZ.
 
 ## P138 — Fourier uniqueness and non-uniqueness pairs

@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 """Own numerics for the audit of gradient-curve-tail, version 3 (independent of code/check_spiral.py)."""
 import numpy as np
 from math import log, sqrt, pi, exp, e

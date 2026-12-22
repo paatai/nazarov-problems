@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction B (level 1): statements (N1), (N2), (N3), problem N149
 
-Started 22 December 2026, 01:02 PT. First version: 01:29 PT. Statements read: `blind_statements_A.md` of this folder (setting and black boxes) and the three claims of the task.
+Started 22 December 2026, 01:02 PT. First version: 01:29 PT. Final version: 01:52 PT. Statements read: `blind_statements_A.md` of this folder (setting and black boxes) and the three claims of the task.
 
 ## Verdicts
 
@@ -12,7 +12,7 @@ Started 22 December 2026, 01:02 PT. First version: 01:29 PT. Statements read: `b
 | (N2) only zero of A in [-2,2] is 0, multiplicity 4: finite iff p-1, q in l^6, q_{n-1}+2q_n+q_{n+1} in l^2, p_n+2p_{n+1}+p_{n+2}-4+q_n^2/2 in l^2 | **VALID** as stated (complete proof, both directions); the constant 1/2 and the exponent 6 are the only possible ones | Theorem A, Sections 3 and 5 |
 | (N3) circle, real coefficients, critical points 0 (mult. 2) and pi (mult. 1): Lukic's conditions are necessary | **VALID**, and more: they are necessary **and sufficient for all complex** Verblunsky coefficients; reality is not needed | Theorem B, Section 4 |
 
-No correction of the three statements is needed. Idea of the proof: for A = x^4 the functional is a cubic trace polynomial of the five-diagonal matrix J^2 - 2, and for the circle weight it is *the same* cubic trace polynomial of C + C^* (C the CMV matrix). For this polynomial there is an exact identity "sum of three squares + cubic terms", and the cubic terms have a sign.
+No correction of the three statements is needed. (Two remarks: in (N2) the term q_n^2/2 may be replaced by q_{n+1}^2/2, the index is immaterial; in (N3) the word "real" may be deleted and "necessary" replaced by "necessary and sufficient".) Idea of the proof: for A = x^4 the functional is a cubic trace polynomial of the five-diagonal matrix J^2 - 2, and for the circle weight it is *the same* cubic trace polynomial of C + C^* (C the CMV matrix). For this polynomial there is an exact identity "sum of three squares + cubic terms", and the cubic terms have a sign.
 
 Disclosure. At 01:02 PT, in the same command that printed the rules, the names of the files in the target folder were listed once. No file of the folder other than `blind_statements_A.md` was opened, neither then nor later.
 
@@ -224,13 +224,13 @@ This is coercive: |z|^2|z'|^2 dominates the fourth-order term of indefinite sign
 | 40, 0.2 | 0.369 | 4.91 | 0.865 | 8.63 |
 | 40, 0.1 | 0.416 | 2.37 | 0.957 | 5.06 |
 | 80, 0.1 | 0.397 | 5.15 | 0.956 | 8.67 |
-| 120, 0.05 | @A120@ | 0.987 | 7.47 |
+| 120, 0.05 | 0.432 | 2.17 | 0.987 | 7.47 |
 
 The random starts miss the worst case, long flat profiles, which were therefore tested separately. By (5.1) the ratio must tend to 1/16 = 0.0625 for q_n = (-1)^n delta (flat top, p corrected) and to 4 for p_n - 1 = (-1)^n delta. Computed for delta = 0.05 and length 200000: 0.06251 and 4.0012. Optimisation started from flat profiles (delta = 0.3, supports 60, 120, 200) gave the minima 0.0812, 0.0665, 0.0641, i.e. nothing below 1/16. For the circle the same test gives the ratios 8.002 (slowly varying) and 0.9990 (alternating), limits 8 and 1.
 
 **Files** (`code_blind_B/`): `exact_identities.py` (Lemmas 1 and 4, (2.2), (3.3), (3.4), the formulas of Step 4, the entries of E + E^*, the expansion behind (4.3); symbolic, exact), `leading_terms.py` (Section 5.1, exact), `spectral_side.py`, `refute_search.py` (numerical, evidence only), `outputs.txt` (their output).
 
-**Literature** (searched 22 December 2026, 01:40-01:46 PT, after Sections 1-6 had been written; no result came from a copy of this repository).
+**Literature** (searched 22 December 2026, 01:40-01:46 PT, after the proofs, Sections 1-5, had been written; Remarks 4 and 5 of Section 6 were added after the search, Remark 4 uses the paper of J. Yan; no search result came from a copy of this repository).
 - (N1), (N2): **not found.** For interior zeros the known explicit results concern multiplicity 2: Laptev-Naboko-Safronov (Comm. Math. Phys. 241 (2003)) and [NPVY], Theorem 6.4 (A = U_n^2). For A = (4-x^2)^m Kupin (J. Funct. Anal. 227 (2005)) has sufficient conditions and states the necessary and sufficient ones as open. [NPVY], Theorem 1.4, and Gamboa-Nagel-Rouault (arXiv:2004.13566, polynomial potentials) give criteria in terms of the trace functional only.
 - (N3): Lukic (arXiv:1210.6953), Theorem 1.3, has the equivalence under the additional assumption (S^2-1)alpha in l^2, alpha in l^6. Breuer-Simon-Zeitouni, Theorem 9.1: sufficiency for real alpha. **Necessity without extra assumptions, and the complex case, were not found in a valid form.** A proof of the general conjecture was announced in D. Piao, arXiv:2601.12332 (January 2026); the arXiv record of version 2 states that the proofs of Theorem 3.9 and Lemma 4.1 are incorrect, and indeed its Lemma 4.14 (beta bounded and (S - e^{-i theta})^m beta in l^2 imply beta in l^{2m+2}), on which the necessity part rests, fails for beta = 1, theta = 0. The general conjecture is false: J. Yan, arXiv:2607.26419 (July 2026), gives alpha satisfying Lukic's conditions for the angles 0, pi/2 with multiplicities (3,3) and with divergent integral; this does not concern multiplicities (2,1). For one critical point necessity is claimed in D. Piao, arXiv:2604.23032 (m <= 3) and arXiv:2605.06722 (all m); these proofs were not checked here.
 - So Theorem B, if confirmed by the audit, settles the case (2,1) at antipodal points completely, for complex coefficients.

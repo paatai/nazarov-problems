@@ -248,3 +248,14 @@ for $\mathbb E\ln Z$.
 \noindent\emph{What remains.} The critical point $\beta=\beta_c$; forcing that is correlated in time or not Gaussian; the lattice
 with $b\ne0$.
 ```
+
+## Errata after the audit (22 December 2026, 01:48 PT)
+
+The hostile audit (`audit_hostile_B.md`) and the blind reconstruction (`blind_reconstruction_A2.md`) found no error in a proof. The following corrections concern the text around the theorems. The labels F1–F8 are those of the audit.
+
+- **F1.** Title, Sections 1, 5, 8: instead of "the whole weak disorder phase" read "every β below the critical value β_c". The critical value itself is not covered (for discrete polymers weak disorder holds at β_c as well).
+- **F2.** Section 5: instead of "the critical point depends on the velocity" read "Junk and Lacoin (arXiv:2611.02998, Section 1.3) expect that in discrete time the critical point decreases under a tilt".
+- **F3.** Section 6, credits. (1) The strict inequality p*(β) > 1+2/d for β < β_c is known on Z^d: S. Junk, arXiv:2307.05097, Theorem 1.2(ii), by hypercontractivity, for weights of finite support; S. Junk and H. Lacoin, arXiv:2612.34815 (21 December 2026), Proposition 1.1, for general weights. The method used here is Junk's. (2) For the continuous model R. Bazaes, I. Lammers and C. Mukherjee (Probab. Theory Related Fields 190 (2024), 753–801), Theorem 2.3, prove for every β < β_c that the limit has a moment of some order p > 1 (so Lemma 1 is known) and one of some order −q < 0, and all negative moments in the L² region. (3) All negative moments on Z^d: S. Junk and S. Nakajima (Probab. Math. Phys. 6 (2025), 819–856), Theorem 1.2, if p* > 1+2/d and the environment has a concentration property; in the L² region D. Lygkonis and N. Zygouras, arXiv:2005.12706, Proposition 4.2. (4) New as far as we can tell: (W3), all negative moments for every β < β_c in the continuous Gaussian model. Remark 4 of Bazaes, Lammers and Mukherjee calls this an open problem.
+- **F4.** Section 8, item (4) of the theorem: the counterexample (D) of the sheet is proved only for 0 < β² < β²_{L²}.
+- **F5.** Section 4.5, first part of (4.4): the suprema are over r ∈ [k,k+1]∩[τ,T−τ]. Otherwise the two factors of w_r(Q_z) are not independent for the last k.
+- The sheet N214 uses its own text; it replaces Section 8.

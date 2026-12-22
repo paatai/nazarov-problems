@@ -446,3 +446,23 @@ $\mathcal P^{d_a+d_b}(C_a+C_b)=0$ exists; by (8) the latter means infinite overl
 
 ---
 Version 1, 2026-12-22 01:00 PT.
+
+## Errata after the audit (22 December 2026, 01:47 PT)
+
+This file is version 2 (Theorem 3 and the short proof of Theorem 1 were added at 01:14 PT; the last line above still names version 1). The hostile
+audit (`audit_hostile_A.md`) finds all statements valid and requires the following changes of wording and credit.
+
+- **R1.** §7, first item: "Theorem 1 and Corollary 2 are the analogue for the sums $C_a+\lambda C_b$" should read "Theorem 4 is the analogue, for
+  almost every dilation, for the sums $C_a+\lambda C_b$". Theorem 1 and Corollary 2 are standard consequences of the density theorem for packing measures
+  (Taylor–Tricot 1985, Theorem 5.4; Saint Raymond–Tricot 1988) and Lemma 1.1; no novelty is claimed for them.
+- **R2.** Theorem 4: by Peres–Simon–Solomyak, Proposition 1.3, the set $\mathcal B$ has Hausdorff dimension at most $s$. Its invariance under
+  $a^{\pm1}$, $b^{\pm1}$ is Remark 5.8 of `paper/packing-cantor-sums`.
+- **R3.** §9, item (10): "a pair with zero packing measure, if one exists" should read "a pair with irrational ratio and zero packing measure, if one
+  exists" (rational ratios give such pairs for a dense set of $b$).
+- **R4.** §9, item (9): the statement gives no information on $\lambda=1$.
+- **R5.** End of the proof of Theorem 3: instead of "by symmetry": for $\lambda'=\lambda a^ib^j$, $i,j\in\mathbb Z$, one has
+  $\lambda'_{n,m}=\lambda_{n-i,m+j}$ for all large $n,m$; so (ii) gives $c^*(\lambda')=c^*(\lambda)$.
+- **R6.** Version line: see above.
+
+The sheet N191 uses the wording of the audit. Theorem 3 (zero–one law) is not on the sheet: it was added after the statements for the blind
+reconstruction had been written, so it has only one independent check.

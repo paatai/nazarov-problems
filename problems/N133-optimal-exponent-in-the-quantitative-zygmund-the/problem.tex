@@ -7,6 +7,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -25,7 +26,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary spectra and quantitative uniqueness on the circle).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~3, \S3.4, Corollary~3.7 and the remark after it; Chapter~4, \S4.3 (``The Mandelbrojt theorem'').\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the power $1$ of $1/\mu(E)$, up to a logarithmic factor, holds for unions of $K$ arcs (factor $\log K$), for every measurable $E$ when $\Lambda$ lies in an interval of length $N$ (factor $\log N$), and uniformly on periodic Swiss-cheese sets, while the exceptional subspace in Nazarov's scheme cannot be made smaller; whether $\beta^*<2$ remains open; paper final --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a)~the power $2$ holds without loss, $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2/\mu(E)^2\}$ with an absolute constant $C$, and $4/p$ is admissible in place of $4/p+\varepsilon$ when the differences form a $\Lambda(p)$-set; (b)~the power $1$ of $1/\mu(E)$, up to a logarithmic factor, holds for unions of $K$ arcs (factor $\log K$), for every measurable $E$ when $\Lambda$ lies in an interval of length $N$ (factor $\log N$), and uniformly on periodic Swiss-cheese sets, while the exceptional subspace in Nazarov's scheme cannot be made smaller; whether $\beta^*<2$ remains open; paper on~(b) final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -46,16 +47,85 @@ The source shows $1\le\beta^*\le2$. Determine $\beta^*$; in particular, is $\bet
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{Upper bound $\beta^*\le2$.} \cite[Theorem~3.6]{N93}, with Corollary~3.7 ($s=\frac12-\varepsilon$) as a consequence.
+\item \textbf{Upper bound $\beta^*\le2$.} \cite[Theorem~3.6]{N93}, with Corollary~3.7 ($s=\frac12-\varepsilon$) as a consequence. A logarithm in place of the $\varepsilon$ is in print since 2003: Kovrizhkin \cite[Lemma~1]{Kov} states $C(E,\Lambda)\le(CR/\mu(E))^{(CR/\mu(E))^2}$, $R=R(\Lambda)\ge1$, with an absolute constant $C$, also for real frequencies (with a sketch of the changes in Nazarov's proof).
 \item \textbf{Lower bound $\beta^*\ge1$.} Mandelbrojt's theorem \cite{Man}, as stated in \cite[\S4.3]{N93}: for $0<\sigma<1$, ``at most $\mathrm{const}\,N^\sigma$ elements of $\Lambda$ among every $N$ successive integers'' is equivalent to $\|f\|_2^2\le\exp\{\mathrm{const}\,|\mathfrak L|^{-\sigma/(1-\sigma)}\}\int_{\mathfrak L}|f|^2d\mu$ for arcs $\mathfrak L$. The random set $\{n:\xi_n=1\}$ with independent $\P(\xi_n=1)=n^{-1/2-\varepsilon}$ satisfies (3.1) and $\operatorname{card}(\Lambda\cap[0,N])\ge cN^{1/2-\varepsilon}$, which gives the lower bound $\exp\{B/\mu(E)^{1-\varepsilon}\}$ on arcs \cite[\S4.3]{N93}.
 \item \textbf{Subclasses.} Nazarov's unpublished 1995 preprint \cite{N95}: if $R(\Lambda)<\infty$ and $D\Lambda=\{\lambda-\lambda'\}$ is a $\Lambda(p)$-set, the exponent is $4/p+\varepsilon$ (the author notes that the power $-4/p-\varepsilon$ ``cannot be replaced by $-1/(2p-1)+\varepsilon$''); for Hadamard gaps $C(E,\Lambda)\le\exp\{B\log^{10}(2/\mu(E))\}$, where ``the power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs $E$''. Sartori \cite{Sar} gives a refereed proof of the bound $\exp(C/\mu(E)^{4/p+\varepsilon})$ under the hypothesis on $D\Lambda$ (Theorem~4.3 and Appendix~A of arXiv v3, integer $p>2$).
-\item \textbf{Best known results now.} $1\le\beta^*\le2$ for the whole Zygmund class; $\beta\le4/p+\varepsilon$ when $D\Lambda$ is a $\Lambda(p)$-set; $\log^{10}$ for Hadamard gaps. No improvement of $\beta^*\le2$ was found.
+\item \textbf{Best known results now.} $1\le\beta^*\le2$ for the whole Zygmund class, with the explicit bound of \cite{Kov}; $\beta\le4/p+\varepsilon$ when $D\Lambda$ is a $\Lambda(p)$-set; $\log^{10}$ for Hadamard gaps. No improvement of $\beta^*\le2$ was found. (Here: the logarithm in the first bound and the $\varepsilon$ in the second can be dropped, see the next section.)
 \item \textbf{Most recent confirmation of openness.} No other paper states the problem (searches of December 2026). The latest related results concern subclasses: Sartori \cite{Sar} (2023), see above, and Saucedo and Tikhonov \cite[Theorem~1.4]{ST} (2026), who prove a Logvinenko--Sereda theorem on $\R$ for functions with spectrum in $\bigcup_k[\lambda_k,\lambda_k+1]$, $\lambda_k>0$, under a condition stronger than Zygmund's and without a stated dependence of the constant on the measure.
 \end{itemize}
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial result.
 
+\subsection*{The power $2$ without loss}
+\begin{theorem*}
+Let $\Lambda\subset\Z$ with $1\le R(\Lambda)<\infty$, and let $E\subset\mathbb T$ be measurable with $\mu(E)>0$. There is an absolute constant $C$ with
+\begin{equation}\label{eq:two}
+C(E,\Lambda)\le\exp\Bigl\{\frac{C\,R(\Lambda)^2}{\mu(E)^2}\Bigr\}.
+\end{equation}
+If moreover $p>2$, $K\ge1$ and $\|g\|_p\le K\|g\|_2$ for all $g\in L^2(\mathbb T)$ with spectrum in $\{\lambda-\lambda':\lambda,\lambda'\in\Lambda,\ \lambda\ne\lambda'\}$, then
+\begin{equation}\label{eq:lambdap}
+C(E,\Lambda)\le\exp\Bigl\{\frac{C(p)\,R(\Lambda)^2K^4}{\mu(E)^{4/p}}\Bigr\}.
+\end{equation}
+Consequently, if $\operatorname{spec}f\subset\Lambda$ and $\|f\|_2=1$, then $\mu\{|f|<e^{-t}\}\le C\,R(\Lambda)\,t^{-1/2}$ for all $t>0$, and $\mu\{|f|<e^{-t}\}\le C(p)\,(R(\Lambda)K^2)^{p/2}\,t^{-p/4}$ in the second case.
+\end{theorem*}
+
+So $\beta=2$ is admissible in the definition of $\beta^*$, the $\varepsilon$ in \cite[Theorem~3.6]{N93} and in the exponent $4/p+\varepsilon$ of \cite{N95,Sar} can be dropped, and $\log(1+1/|f|)$ belongs to weak $L^{1/2}$, which is the endpoint of Corollary~3.7. The infimum $\beta^*$ is not changed: $1\le\beta^*\le2$.
+
+\begin{proof}
+We write $|E|$ for $\mu(E)$, $\|\cdot\|$ for the norm of $L^2(\mathbb T)$, $L^2_\Lambda$ for the space of the $f\in L^2(\mathbb T)$ with $\operatorname{spec}f\subset\Lambda$, and $v_s=f(\cdot+s)$. Functions on $\mathbb T$ are $1$-periodic functions on $\R$. The letter $C>1$ stands for absolute constants. We use Nazarov's form of Tur\'an's lemma \cite[Theorem~1.5]{N93} in the following way: \emph{if $q$ is an exponential sum with at most $m$ real frequencies, $S$ is an interval, $G\subset S$ and $|G|\ge\frac14|S|$, then}
+\begin{equation}\label{eq:turan}
+\int_S|q|^2\le C^m\int_G|q|^2 .
+\end{equation}
+
+\emph{Step 1: a local estimate.} Let $f\in L^2(\mathbb T)$, $f\ne0$, $F\subset\mathbb T$, $n\ge1$, $\kappa\ge0$, $0<\delta\le1$. \emph{Suppose that for all $s_0,\dots,s_n\in[0,4\delta]$ there is a unit vector $a\in\C^{n+1}$ with $\|\sum_ka_kv_{s_k}\|\le\kappa$. Let $J_1,\dots,J_M$ be arcs of length at most $\delta$ with $|J_i\cap F|\ge\frac12|J_i|$, almost no point being in more than two of them. Then}
+\begin{equation}\label{eq:local}
+\int_{\bigcup J_i}|f|^2\le C^n\Bigl(\int_F|f|^2+\kappa^2\Bigr).
+\end{equation}
+Let $D_l(s_1,\dots,s_l)$ be the Gram determinant of $v_{s_1},\dots,v_{s_l}$. In the hypothesis some $|a_i|\ge(n+1)^{-1/2}$, so the distance of $v_{s_i}$ from the span of the other $v_{s_k}$ is at most $(n+1)^{1/2}\kappa$. Hence, if $m\le n$ is the largest number for which $D_m$ is not identically $0$ on $[0,4\delta]^m$, then
+\begin{equation}\label{eq:gram}
+D_{m+1}(s_0,\dots,s_m)\le(n+1)\kappa^2\max_iD_m(\dots,\widehat{s_i},\dots)\qquad(s_0,\dots,s_m\in[0,4\delta]);
+\end{equation}
+for $m<n$ the left-hand side is $0$. By the Cauchy--Binet formula $D_l(s_1,\dots,s_l)=\frac1{l!}\sum_{\lambda_1,\dots,\lambda_l}\prod_i|\widehat f(\lambda_i)|^2\,|\det(e^{2\pi i\lambda_is_k})|^2$. So \eqref{eq:turan} can be applied to $D_l$ as a function of each variable.
+
+Let $s^*$ be a maximum point of $D_m$ on $[0,4\delta]^m$, let $P$ be the orthogonal projection onto $W=\operatorname{span}\{v_{s^*_1},\dots,v_{s^*_m}\}$, and let $e_s=v_s-Pv_s$, so that $\|e_s\|^2=D_{m+1}(s,s^*)/D_m(s^*)\le(n+1)\kappa^2$. The elements of $W$ are defined at every point, as linear combinations of the functions $v_{s^*_k}$. If $w_1,\dots,w_m$ is an orthonormal basis of $W$ and $\rho=\sum|w_i|^2$, then $\int_{\mathbb T}\rho=m$ and $|w(y)|^2\le\|w\|^2\rho(y)$ for $w\in W$.
+
+Let $J=[a,a+l]$ be one of the arcs, $0\le r\le3\delta$, $y=a-r$ and $S=[r,r+l]\subset[0,4\delta]$; then $y+S=J$. Let $M_1=\frac1l\int_{J\cap F}|f|^2$ and $M_2=\frac1l\int_S|e_s(y)|^2ds$. The set $G$ of all $s\in S$ with $y+s\in F$, $|f(y+s)|^2\le8M_1$ and $|e_s(y)|^2\le8M_2$ has measure at least $\frac l4$. An exponential sum that vanishes on a set of positive measure is $0$, so $D_m$ does not vanish almost everywhere on $G^m$, and there is $\sigma\in G^m$ with $D_m(\sigma)\ge\frac12\sup_{G^m}D_m>0$. Let $\sum_jb_j(s)v_{\sigma_j}$ be the orthogonal projection of $v_s$ to the span of the $v_{\sigma_j}$, and let $\sigma^{j,s}$ be the point $\sigma$ with $\sigma_j$ replaced by $s$. By Cramer's rule and the Cauchy--Schwarz inequality for Gram determinants, then \eqref{eq:turan}, the choice of $\sigma$ and \eqref{eq:gram},
+\begin{gather*}
+\int_S|b_j(s)|^2ds\le\int_S\frac{D_m(\sigma^{j,s})}{D_m(\sigma)}\,ds\le C^n\int_G\frac{D_m(\sigma^{j,s})}{D_m(\sigma)}\,ds\le C^nl,\\
+\int_S\Bigl\|v_s-\sum_jb_j(s)v_{\sigma_j}\Bigr\|^2ds=\int_S\frac{D_{m+1}(s,\sigma)}{D_m(\sigma)}\,ds\le C^n\int_G\frac{D_{m+1}(s,\sigma)}{D_m(\sigma)}\,ds\le C^nl\,\kappa^2 .
+\end{gather*}
+With $u_s=P\bigl(v_s-\sum_jb_j(s)v_{\sigma_j}\bigr)\in W$ and $v_s=Pv_s+e_s$ we have
+\[
+f(y+s)=\sum_jb_j(s)f(y+\sigma_j)+u_s(y)+e_s(y)-\sum_jb_j(s)e_{\sigma_j}(y).
+\]
+Here $|f(y+\sigma_j)|^2\le8M_1$, $|e_{\sigma_j}(y)|^2\le8M_2$ and $|u_s(y)|^2\le\|v_s-\sum_jb_j(s)v_{\sigma_j}\|^2\rho(y)$. We square and integrate over $S$:
+\[
+\int_J|f|^2\le C^n\Bigl(\int_{J\cap F}|f|^2+l\,\kappa^2\rho(a-r)+\int_r^{r+l}|e_s(a-r)|^2ds\Bigr)\qquad(0\le r\le3\delta).
+\]
+We write this for every $J_i=[a_i,a_i+l_i]$, sum over $i$ and take the mean over $r\in[0,3\delta]$. The first terms give at most $2\int_F|f|^2$. For fixed $z$ the arcs $J_i$ with $a_i\in[z,z+3\delta]$ (on the line, translates counted separately) lie in $[z,z+4\delta]$, so their total length is at most $8\delta$; hence the second terms give at most $\frac{8\delta}{3\delta}\kappa^2\int\rho\le3n\kappa^2$. In the third terms we put $z=a_i-r+s\in J_i$; they give at most $\frac1{3\delta}\int_0^{4\delta}\sum_i\int_{J_i}|e_s(z-s)|^2dz\,ds\le\frac2{3\delta}\int_0^{4\delta}\|e_s\|^2ds\le3(n+1)\kappa^2$. This proves \eqref{eq:local}.
+
+\emph{Step 2: one step.} Let $N\colon(0,1]\to[1,\infty)$ be a non-increasing function such that for every $E'\subset\mathbb T$ with $|E'|>0$ there is a subspace $V\subset L^2_\Lambda$ with $\dim V\le N(|E'|)$ and $\int_{E'}|g|^2\ge\frac12|E'|\,\|g\|^2$ for all $g\in L^2_\Lambda$, $g\perp V$. Let $f\in L^2_\Lambda$, $f\ne0$, $I=\int_E|f|^2$ and $n=\lfloor N(|E|/2)\rfloor$. The function $\omega(s)=|\{x\in E:x+s\notin E\}|$ is continuous, $\omega(0)=0$ and $\omega(s+s')\le\omega(s)+\omega(s')$. Let $\delta$ be the largest number in $(0,1]$ with $\omega\le\frac{|E|}{16n}$ on $[0,\delta]$. Then $\omega\le\frac{|E|}{4n}$ on $[0,4\delta]$. So for $s_0,\dots,s_n\in[0,4\delta]$ the set $E'=\bigcap_k(E-s_k)$ has measure at least $|E|-(n+1)\frac{|E|}{4n}\ge\frac12|E|$, the subspace $V$ for $E'$ has dimension at most $n$, and there is a unit vector $a\in\C^{n+1}$ for which $g=\sum_ka_kv_{s_k}$ is orthogonal to $V$. Then
+\[
+\|g\|^2\le\frac2{|E'|}\int_{E'}|g|^2\le\frac4{|E|}\sum_{k=0}^n\int_{E'}|f(x+s_k)|^2dx\le\kappa^2:=\frac{4(n+1)}{|E|}\,I ,
+\]
+and we can use Step~1 with $F=E$.
+
+If $\delta=1$, then $|E|(1-|E|)=\int_0^1\omega\le\frac{|E|}{16n}$, so $|E|\ge\frac{15}{16}$, and \eqref{eq:local} with the one arc $[0,1]$ gives $\|f\|^2\le C^n(I+\kappa^2)$.
+
+Let $\delta<1$; then $\omega(\delta)=\frac{|E|}{16n}$. Let $U$ be the union of all open arcs $J$ with $|J|\le\delta$ and $|J\cap E|\ge\frac12|J|$. A compact subset of $U$ is covered by finitely many of these arcs, and if none of them can be omitted, no point lies in three of them. So $\int_U|f|^2\le C^n(I+\kappa^2)$ by \eqref{eq:local}. By Lebesgue's density theorem $|E\setminus U|=0$. We claim that $|U\setminus E|\ge\frac{|E|}{336n}$. For almost every $x\in E$ let $\delta(x)\in(0,\delta]$ be the largest number such that $|E\cap(x,x+s)|\ge\frac34s$ for $0<s\le\delta(x)$. Let $A=\{\delta(x)<\delta\}$ and $B=\{x\in E:x+\delta\notin E\}$, $|B|=\omega(\delta)$. If $x\in A$, then the arc $J_x=(x,x+\delta(x))$ is contained in $U$ and $|J_x\setminus E|=\frac14|J_x|$; by Vitali's covering lemma there are disjoint arcs of this kind with total length at least $\frac15|A|$, so $|U\setminus E|\ge\frac1{20}|A|$. If $x\in B\setminus A$, then $|E\cap(x,x+\delta)|\ge\frac34\delta$, so $x+\delta\in U\setminus E$ (move the arc a little); hence $|U\setminus E|\ge|B|-|A|$. Together $|U\setminus E|\ge\frac1{21}|B|$.
+
+\emph{Step 3: iteration.} So either $\|f\|^2\le C^n(I+\kappa^2)$, or $|U|\ge(1+\frac1{336n})|E|$ and $\int_U|f|^2\le C^n(I+\kappa^2)$, and $I+\kappa^2\le C^n|E|^{-1}I$. In the second case we continue with $E\cup U$ in place of $E$. While the measure is in $[\nu,2\nu)$, there are at most $CN(\nu/2)$ steps, and each costs a factor of at most $C^{N(\nu/2)}\nu^{-1}$. The measure cannot exceed $1$, so the first case occurs after finitely many steps. With $\nu_j=2^j|E|$ we obtain
+\begin{equation}\label{eq:general}
+\log C(E,\Lambda)\le C\sum_{j\ge0,\ \nu_j\le1}N(\nu_j/2)\Bigl(N(\nu_j/2)+\log\frac2{\nu_j}\Bigr).
+\end{equation}
+
+\emph{Step 4: the number of exceptional directions.} Let $R=R(\Lambda)$. In the basis of the exponentials the form $\int_{E'}|g|^2$ on $L^2_\Lambda$ has the matrix $(\widehat{\chi_{E'}}(\lambda-\lambda'))$ with the diagonal $|E'|$. The off-diagonal part has the squared Hilbert--Schmidt norm $H\le R\sum_{r}|\widehat{\chi_{E'}}(r)|^2$, where $r$ runs through the non-zero differences, so it has at most $4H/|E'|^2$ eigenvalues below $-\frac12|E'|$. Always $H\le R|E'|$, so $N(\nu)=4R/\nu$ is admissible, and \eqref{eq:general} gives \eqref{eq:two}. Under the second hypothesis the sum over $r$ is the supremum of $|\int_{E'}g|^2$ over the $g$ with $\|g\|_2\le1$ and spectrum in the set of these differences, hence at most $K^2|E'|^{2-2/p}$. So $N(\nu)=4RK^2\nu^{-2/p}$ is admissible, and \eqref{eq:general} gives \eqref{eq:lambdap}. The last statement follows with $E=\{|f|<e^{-t}\}$, because then $1\le C(E,\Lambda)e^{-2t}$.
+\end{proof}
+
+\emph{Credit.} The scheme (a finite number of exceptional directions, linear combinations of shifts, growth of the set $E$ in small steps) is that of Nazarov's proof of \cite[Theorem~3.6]{N93}. There one step costs $\exp(O(n\log\frac n{\mu(E)}))$ with $n\asymp R/\mu(E)$, which gives the bound of \cite{Kov} with the logarithm. The new point is a step that costs only $C^n$. A different proof of the theorem follows from Proposition~4.3, Lemma~4.5 and Proposition~5.2 of the second paper quoted at the end of this section, with other parameters; the covering argument in Step~2 is taken from there. As far as we can tell, \eqref{eq:two} and \eqref{eq:lambdap} are new.
+
+\subsection*{The power $1$ for classes of sets and spectra}
 \begin{quote}
 \textbf{Answer (partial).} Let $R\ge1$ be an integer with $R(\Lambda)\le R$, let $E\subset\mathbb T$ be measurable with $0<\mu=\mu(E)<1$, and put
 $n=[8R/\mu]$, $E_t=\bigcap_{k=0}^n(E-kt)$ and $\tau_E=\sup\{\tau\in(0,1]:\mu(E_t)\ge\frac\mu2\text{ for all }t\in(0,\tau)\}$ (the finest scale of $E$
@@ -86,7 +156,7 @@ at cost $\exp\{A\frac R\mu\log\frac{AR}\mu\}$ would give $\beta^*\le1+\alpha$.
 
 \emph{Proof in brief.} Nazarov's proof of \cite[Theorem~3.6]{N93} enlarges $E$ step by step: one step gains measure about $\mu^2/(32R)$ at a cost
 $\exp(O(n\log\frac n\mu))$, where $n=[8R/\mu]$ is the dimension of an exceptional subspace, and about $n$ steps are needed, which produces the
-power $2$. Here the periodic estimate (1) is used once, at the scale $\tau_E$, instead of iterating; this gives (2). A union of $K$ arcs has
+power $2$ and a logarithm. Here the periodic estimate (1) is used once, at the scale $\tau_E$, instead of iterating; this gives (2). A union of $K$ arcs has
 $\tau_E\ge\mu/(2Kn)$, which gives (3) for arcs; for spectra in an interval of length $N$, a bathtub argument replaces $E$ by a sublevel set of
 $|f|^2$ of the same measure, which is a union of at most $N$ arcs. For the Swiss-cheese sets, lattice shifts leave the finer holes invariant, and
 the holes are filled from coarse to fine scales. The lower bound in (5) is elementary.
@@ -98,19 +168,21 @@ of bounded span and for the Swiss-cheese sets are new. The lower bound $\beta^*\
 sharpness remark); (5) gives it with $R=1$ and an explicit constant. That the exceptional subspace cannot be made smaller is an instance of a known
 phenomenon for concentration operators.
 
-\noindent\emph{Still open:} whether $\beta^*<2$; the doubling lemma and the gain lemma of (6); sets with structure at many scales and no
+\noindent\emph{Still open:} whether $\beta^*<2$, that is, whether the power $2$ in \eqref{eq:two} can be lowered for general sets; the doubling lemma and the gain lemma of (6); sets with structure at many scales and no
 periodicity (``multi-scale dust''), for which a bound $\log C(E,\Lambda)=o(n^2)$ is necessary for $\beta^*<2$; and whether $\beta^*>1$.
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit record: \texttt{targets/zygmund-exponent/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{On the optimal exponent in Nazarov's quantitative Zygmund theorem} (\texttt{paper/zygmund-exponent/main.pdf}, version~1.1, 18~pp.; paper final, passed two independent paper audits).\par}
+Audit records: \texttt{targets/hadamard-log-power/audit\_hostile\_A.md} (Section~7, Proposition~B) and \texttt{targets/hadamard-log-power/second\_check\_proposition\_B.md} for the power~$2$; \texttt{targets/zygmund-exponent/AUDIT.md} for the power~$1$.\\
+Paper: Curated by Paata Ivanisvili, \emph{On the optimal exponent in Nazarov's quantitative Zygmund theorem} (\texttt{paper/zygmund-exponent/main.pdf}, version~1.1, 18~pp.; paper final, passed two independent paper audits).\\
+Paper used for the second proof: Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series} (\texttt{paper/rademacher-fourier-exponent-two/main.pdf}, 10~pp.; paper final).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint (1995), available on the author's preprint page.
+\bibitem{Kov} O.~Kovrizhkin, \emph{A version of the uncertainty principle for functions with lacunary Fourier transforms}, J.\ Math.\ Anal.\ Appl.\ \textbf{288} (2003), no.~2, 606--633, DOI 10.1016/j.jmaa.2003.09.015.
 \bibitem{Sar} A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm.\ Math.\ Phys.\ \textbf{402} (2023), no.~2, 1513--1549, DOI 10.1007/s00220-023-04752-3; arXiv:2101.06985.
 \bibitem{ST} M.~Saucedo, S.~Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, J.\ Geom.\ Anal.\ \textbf{36} (2026), no.~9, Paper No.~308, DOI 10.1007/s12220-026-02555-1; arXiv:2603.21950.
 \bibitem{Man} S.~Mandelbrojt, \emph{Quasianalytic classes of functions}, GIITL, Moscow--Leningrad, 1937 (Russian).

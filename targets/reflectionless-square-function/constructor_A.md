@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Reflectionless measures for the s-Riesz transform: N052(a), N055, N047 by a cubic identity with two exponents
 
-Constructor A. Started Monday 21 December 2026, 21:04 PT.
+Constructor A. Started Monday 21 December 2026, 21:04 PT. This version: Tuesday 22 December 2026, 01:47 PT.
 
 **Status: PARTIAL (complete proofs for the ranges stated).** Proved for the s-Riesz transform in R^d, d>=3 ("nice" means μ(B(x,r))<=Λr^s for all balls):
 1. *N052(a).* For 1<s<4/3 the only nice reflectionless measure is 0 (Theorem 1). By a separate argument the same holds for s=4/3 and for 4/3<s<4/3+η_d with some η_d>0 that is not explicit (Theorem 5, Section 7B). This answers Question 1.2(a) of Jaye–Nazarov 2019 for these s.
@@ -152,6 +152,8 @@ Proof. The factor c(d,s,κ) is bounded below. Let b(κ,ξ)=ξIm k_l(ξ)=ξ|k_l(�
 - all l: by (3.5) π-θ_l>=E_l, and E_l/η -> Ψ(a_l+2)+Ψ(a_l+M+N)-Ψ(a_l+M)-Ψ(a_l+N) uniformly in κ as η->0 (Ψ=Γ'/Γ; all arguments stay in a compact subset of (0,∞)). This limit L_l(κ) is continuous in κ on [0,κ_1], and positive for each κ: if M<=2 it is at least Ψ(a_l+M+N)-Ψ(a_l+N)>0, if N<=2 at least Ψ(a_l+M+N)-Ψ(a_l+M)>0 (Ψ is strictly increasing), and in the remaining case (M,N>2, d<=11) it is positive by (3.5a) and the Lemma, applied to Ψ'(u+l/2)/Ψ'(u) as in 3.3 (for l=0 it is >=g(11)). So L_l>=c>0 on [0,κ_1], and π-θ_l>=cη for small η.
 - l=0: a_0=-1/2+κ/4 lies in [-1/2,-(2-κ_1)/4], a compact subset of (-1,0), so A_η(a_0)=A_η(a_0+1)-T(a_0)->-π and θ_0->π uniformly in κ. In particular θ_0>=1 for small η.
 So sin θ_l>=cη for small η in all cases. This proves (3.6). QED
+
+*Remark.* (P) is used only through the following property: for every κ in [0,κ_1], M<=2, or N<=2, or Ψ(p)+Ψ(q)>Ψ(σ_1)+Ψ(σ_2). So Theorem 2 holds, with the same proof, for all (s,d) with this property for κ_1<2(⌈s⌉-s). For 3<s<3.288 this seems to be the case for all d<=36 [numerical].
 
 **3.5. Square functions.** For φ in C_c^∞(0,∞), a spherical harmonic Y of degree l, ψ(u)=φ(|u|)Y(u/|u|), and a measure ν let V^ψ_rν(x)=r^{-s}∫ψ((y-x)/r)dν(y).
 *Under the hypotheses of 3.4, if ∫_0^∞φ(t)t^{σ-1}dt=0, then for every x and every bounded ρ with compact support*
@@ -546,7 +548,8 @@ The proofs of [JN18, Lemmas 8.2 and 8.4] show that ν is reflectionless for the 
 
 **B.6. Proof of Theorem 5(a).** (1,4/3) is contained in 𝒮_d by Theorem 1, 4/3 is in 𝒮_d by B.4, and 𝒮_d is open by B.5. So (1,4/3+η_d) is contained in 𝒮_d for some η_d in (0,2/3). The proof of Theorem 3 in Section 8 uses Theorem 1 only for the given s, and s<2<=d-1; so it applies to these s. QED
 
-*Remark.* Let s_0(d)>4/3 be the supremum of all s_1 with (1,s_1) contained in 𝒮_d. If s_0(d)<2, then, as 𝒮_d is open, there is a non-zero nice reflectionless measure for s=s_0(d).
+*Remarks.* 1. The proofs of Lemmas A–C work for k-planes with k=⌈s⌉ instead of 2-planes, for all non-integer s in (1,d-1) with (P): one uses r^{-k}ν(x+r.), the heat kernel (4πt)^{-k/2}e^{-|v|^2/(4t)}, and larger powers of 1+|y|. This is not needed here and not written out. Since 2(k-s)>=s only for s<=2k/3, the argument of B.4 applies only to k=2, s=4/3.
+2. Let s_0(d)>4/3 be the supremum of all s_1 with (1,s_1) contained in 𝒮_d. If s_0(d)<2, then, as 𝒮_d is open, there is a non-zero nice reflectionless measure for s=s_0(d).
 
 ---
 
@@ -616,7 +619,7 @@ Fix y_0 in L. For y in supp f, |ψ_{N,y}(x)-ψ_{N,y_0}(x)|<=C/N, and this differ
 - *Mixtures of exponents* J=Σc_jJ_{κ_j}: each form has its own Mellin centre σ_j=s+κ_j/2, and the corresponding weights r^{-κ_j} differ, so the null measures of one form are not controlled by the other at small scales.
 - *Negative κ* (exponents s-κ' and s, 0<κ'<2): then (NI) asks for no integer in [s-κ'/2,s], but the scheme only gives ∫∫θ_ν^2r^{κ'}(dr/r)dν<=CmR^{κ'}, which already follows from θ_ν<=1.
 - *Adding other zero-sum terms* (v_b(y)-v_b(x))|x-y|^{-(2σ-b)} to Q_x so that 2-planes become null and the form stays positive: a linear program over the multipliers (`lp_flat_null.py`) gave no solution for most κ>κ_c, only near κ_c or with very large coefficients. [numerical, inconclusive]
-- *Positive forms that vanish on all 2-planes.* More generally one can look for forms Q'_x>=0 with ∫Q'_xdν=∫Q_xdν which vanish for every 2-plane through x; for the multipliers M_l of Q'_x this means M_l>=0 on the real line and M_l(i(σ-2))=0 for all even l. For d=3 linear programs with general three-point kernels gave no such form (the scripts are not kept); a form that seemed to work violated the second condition for large l. [numerical, inconclusive]
+- *Positive forms that vanish on all 2-planes.* More generally one can look for forms Q'_x>=0 with ∫Q'_xdν=∫Q_xdν which vanish for every 2-plane through x; for the multipliers M_l of Q'_x this means M_l>=0 on the real line and M_l(i(σ-2))=0 for all even l. For d=3 linear programs with general three-point kernels gave no such form (the scripts are not kept); forms that seemed to work violated the second condition for large l. The weaker requirement that Q'_x vanishes only on pairs of points of the plane and is >=0 on pairs (point off the plane, plane) did not help either: the forms found by the program became negative for very large l. [numerical, inconclusive]
 
 **10.5. A sufficient condition (conditional).** Let d>=3, 4/3<=s<3/2, κ_c=2(2-s) and κ in (s,3-s); so κ_c<=s<κ and s'=s+κ<3. For a finite measure ν, x in supp ν and r>0 let D_ν(x,r) be the infimum over c>=0 and affine 2-planes L of sup_f|∫f dλ-c∫_Lf dH^2|, where λ(F)=r^{-s}ν(x+rF) and f runs over the 1-Lipschitz functions supported in B(0,1). Let J^0(κ,ε;ν)=(1/2)∬K_s(a-b).[F(a)-F(b)]dν(a)dν(b), F=K_{s'}*φ_ε*φ_ε*ν, as in 4.2.
 
@@ -638,7 +641,8 @@ Lemmas A, B and C of Section 7B give an estimate of this kind for κ<κ_c, unifo
 
 **Verdicts.**
 - Theorem 1 (N052(a), 1<s<4/3): NEW AS FAR AS WE CAN TELL. Known: s in (0,1) [PT15]; s in (d-1,d) [JN19, Proposition 3.3]; AD-regular measures for all non-integer s (Vihtilä 1996, recorded on the sheet).
-- Theorem 2 (growth and dimension): NEW AS FAR AS WE CAN TELL. The best previous lower bounds known to us are those of the project (sheet N055, `targets/reflectionless-growth`): exponents below min{(s-1)/2,1/s} along a sequence of radii, and below (s-1)/(s+3) (s<=2) for all large R; both are smaller than s/2. The new exponents are larger for every non-integer s with (P), since 2k/(3s+3-2k)>2k/(k+3)>(s-1)/(s+3).
+- Theorem 2 (growth and dimension): NEW AS FAR AS WE CAN TELL. The best previous lower bounds known to us are those of the project. Sheet N055 (`targets/reflectionless-growth`): exponents below min{(s-1)/2,1/s} along a sequence of radii, and below (s-1)/(s+3) (s<=2) for all large R. Worker report `catalog/recheck/sweep2_B.md`, Section 0.3 (Proposition C; not audited), for non-integer s in the range of `targets/riesz-square-function`: exponents below 2s/(s+2) along a sequence of radii, which exceeds s/2 for s<2, and below s/(s+1) for all large R.
+  The new exponents 2k/3 (sequence) and 2k/(3s+3-2k) (all large R) are larger in all cases, because k>s. What is new for Question 10.4 itself: the answer for all large R in the three ranges of s, and the answer along a sequence for non-integer s>2.
 - Theorem 5 (1<s<4/3+η_d): NEW AS FAR AS WE CAN TELL. That non-existence is an open condition on s follows from the compactness lemmas of [JN18]; the new part is the endpoint s=4/3.
 - Theorem 3 (N047, 1<s<4/3): NEW AS FAR AS WE CAN TELL. The argument is Eiderman–Nazarov's; only Theorem 1 is new.
 - Theorem 4 (cubic identity): NEW AS FAR AS WE CAN TELL. The case κ=0 is the identity of `targets/riesz-square-function`; for s=d-1, κ=0 it is an integrated form of the Weiss monotonicity formula.
@@ -760,6 +764,7 @@ every non-integer $s$ if $s\le3$, or $s\ge d-3$, or $d\le11$.} For $1<s<\frac43$
 $\mu(B(0,R))\ge R^g$ for all large $R$ and every $g<\frac{2k}{3s+3-2k}$, which exceeds $\frac s2$ in the ranges above, and
 $\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<\frac{2k}3$, where always $\frac{2k}3>\frac s2$. For $d=3$ and
 $\frac43\le s<2$ the two exponents are $\frac4{3s-1}$ and $\frac43$.
+(An unaudited project note had the exponents $\frac{2s}{s+2}$ along a sequence and $\frac s{s+1}$ for all large $R$.)
 Open: all large $R$ for the other non-integer $s$, integer $s$, and the strong form $\varepsilon=\frac s2$.
 \end{quote}
 ```
@@ -784,5 +789,3 @@ Bibliography entries needed (data checked on arXiv and on the sheets): \cite{JN1
 
 [EN18] V. Eiderman, F. Nazarov, arXiv:1701.04500. [JN13] B. Jaye, F. Nazarov, arXiv:1309.6661. [JN18] B. Jaye, F. Nazarov, *Reflectionless measures for Calderón–Zygmund operators I: general theory*, J. Anal. Math. 135 (2018), 599–638, arXiv:1409.8556 (numbering of the arXiv version). [JN19] B. Jaye, F. Nazarov, *Reflectionless measures for Calderón–Zygmund operators II: Wolff potentials and rectifiability*, J. Eur. Math. Soc. 21 (2019), 549–583, arXiv:1507.08329.
 [PT15] L. Prat, X. Tolsa, *Non-existence of reflectionless measures for the s-Riesz transform when 0<s<1*, Ann. Acad. Sci. Fenn. Math. 40 (2015), 957–968, arXiv:1502.01483. [SW71] E. M. Stein, G. Weiss, *Introduction to Fourier analysis on Euclidean spaces*, Princeton, 1971. [Stein70] E. M. Stein, *Singular integrals and differentiability properties of functions*, Princeton, 1970.
-
-<!-- END-MARKER -->

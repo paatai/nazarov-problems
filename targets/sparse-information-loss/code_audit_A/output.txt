@@ -65,3 +65,20 @@ N=11  A2 0.250 | square functions 3.115 2.589 | T0 testing 9.677 6.395 || sparse
    3 scales: 0.176  1.340  0.0e+00
    4 scales: 0.165  1.642  0.0e+00
    5 scales: 0.153  1.818  0.0e+00
+   6 scales: 0.127  1.818  0.0e+00
+   7 scales: 0.113  1.784  0.0e+00
+   coefficients that depend on the interval only
+   3 scales: 0.328  1.538  0.0e+00
+   4 scales: 0.314  1.703  0.0e+00
+   5 scales: 0.340  1.818  0.0e+00
+   6 scales: 0.398  1.877  0.0e+00
+   7 scales: 0.348  1.907  0.0e+00
+(3) A_2 characteristic of the example of Section 8.3 divided by 4^N (all intervals between break points)
+   N=3, 1 levels: 0.279  (26 break points)
+   N=3, 2 levels: 0.286  (116 break points)
+   N=3, 3 levels: 0.286  (566 break points)
+   N=4, 1 levels: 0.262  (50 break points)
+   N=4, 2 levels: 0.267  (596 break points)
+   N=5, 1 levels: 0.255  (98 break points)
+   N=5, 2 levels: 0.258  (2708 break points)
+   N=6, 1 levels: 0.253  (194 break points)

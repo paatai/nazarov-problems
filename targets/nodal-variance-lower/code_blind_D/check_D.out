@@ -1,0 +1,21 @@
+R=5 eps=0.224 K=9: sup sd(F_(1+eps b)-F~ on D_R) = 1.9e-03, ||S||_HS^2 = 0.425, R eps^2 = 0.250, E Lambda^2 = 1.242
+R=5 eps=0.224 K=12: sup sd(F_(1+eps b)-F~ on D_R) = 5.2e-05, ||S||_HS^2 = 0.575, R eps^2 = 0.250, E Lambda^2 = 1.340
+R=5 eps=0.224 K=18: sup sd(F_(1+eps b)-F~ on D_R) = 1.6e-08, ||S||_HS^2 = 0.875, R eps^2 = 0.250, E Lambda^2 = 1.562
+R=10 eps=0.158 K=16: sup sd(F_(1+eps b)-F~ on D_R) = 3.2e-04, ||S||_HS^2 = 0.388, R eps^2 = 0.250, E Lambda^2 = 1.216
+R=10 eps=0.158 K=22: sup sd(F_(1+eps b)-F~ on D_R) = 2.6e-07, ||S||_HS^2 = 0.538, R eps^2 = 0.250, E Lambda^2 = 1.312
+R=10 eps=0.158 K=33: sup sd(F_(1+eps b)-F~ on D_R) = 3.5e-14, ||S||_HS^2 = 0.813, R eps^2 = 0.250, E Lambda^2 = 1.507
+R=20 eps=0.112 K=31: sup sd(F_(1+eps b)-F~ on D_R) = 6.0e-06, ||S||_HS^2 = 0.381, R eps^2 = 0.250, E Lambda^2 = 1.211
+R=20 eps=0.112 K=42: sup sd(F_(1+eps b)-F~ on D_R) = 1.4e-11, ||S||_HS^2 = 0.519, R eps^2 = 0.250, E Lambda^2 = 1.298
+R=20 eps=0.112 K=63: sup sd(F_(1+eps b)-F~ on D_R) = 1.2e-17, ||S||_HS^2 = 0.781, R eps^2 = 0.250, E Lambda^2 = 1.481
+n=0: nu(a_n) <= 0.04873
+n=2: nu(a_n) <= 0.02930
+n=10: nu(a_n) <= 0.01260
+n=50: nu(a_n) <= 0.00563
+n=250: nu(a_n) <= 0.00252
+eps=0: E N = 3.99, E|N_eps-N_0| = 0.00, ratio to eps R^2 = 0.0000
+eps=0.05: E N = 4.01, E|N_eps-N_0| = 0.37, ratio to eps R^2 = 0.0187
+eps=0.1: E N = 3.94, E|N_eps-N_0| = 0.56, ratio to eps R^2 = 0.0140
+eps=0.2: E N = 3.79, E|N_eps-N_0| = 0.87, ratio to eps R^2 = 0.0108
+sigma=0.3: E Lambda^2 = 1.048285, formula 1.048285
+sigma=-0.4: E Lambda^2 = 1.091089, formula 1.091089
+done

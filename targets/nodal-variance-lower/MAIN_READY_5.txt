@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Fifth file of this target (linear lower bound without the logarithm): constructor_A5.md, statements in blind_statements_E.md.
+Theorem G: Var N(f_n) >= c n for n >= n_0 (random spherical harmonics; also for the number of nodal domains).
+Theorem G': Var N(R;F) >= c R for R >= R_0 (random plane wave, nodal level).
+Improves Theorems B and B' of constructor_A2.md (c n/log n, c R/log R) and has a shorter, self-contained proof.
+Not claimed: any order larger than n.
+Time: Tuesday 22 December 2026, 01:45 PT
+md5 constructor_A5.md: e6388307ba8e09618153bb1ac33b9f7d
+md5 blind_statements_E.md: 484be72a334f3aabc6e2bd998b772dba

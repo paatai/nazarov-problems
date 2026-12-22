@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Status sentences that recent results made outdated, part E: six papers, nine sheets, one catalogue file
 
-22 December 2026, 01:10–01:50 PT (two orders of the coordinator; the second asks for the standard acknowledgment in every paper rebuilt today). Only status sentences, credits and acknowledgments changed: no theorem, proof or number of a statement. The exact old and new text of every change is in the `REVISIONS.md` of the paper, a summary at the top of its `STATUS.md`. All six papers stay FINAL. The changed passages were read in the PDF. **The new sentences were not read by the paper auditors.** No git command that writes was run.
+22 December 2026, 01:10–01:45 PT (two orders of the coordinator; the second asks for the standard acknowledgment in every paper rebuilt today). Only status sentences, credits and acknowledgments changed: no theorem, proof or number of a statement. The exact old and new text of every change is in the `REVISIONS.md` of the paper, a summary at the top of its `STATUS.md`. All six papers stay FINAL. The changed passages were read in the PDF. **The new sentences were not read by the paper auditors.** No git command that writes was run.
 
 ## 1. Papers
 
@@ -75,7 +75,7 @@ In the first, second, fourth and fifth paper I looked at some of these lines at 
 
 ## 5. For the coordinator
 
-1. **`lp-boundary`, Problem 6.1: a second reader.** The answer to this problem is not stated on N218; I read it off from Step 5 of the proof there. Start the dynamics from h + δ on the interior. After t ≤ C_p n³D^θ steps the error exceeds δ/2 with probability less than 1/4, and by monotonicity it never exceeds δ. Independent repetition gives S^±(δ) ≤ C_p n³D^θ ≤ C_p n^{β_p} for 0 < δ ≤ 1. The bound could also be stated in `p-harmonic-relaxation-times`.
+1. **`lp-boundary`, Problem 6.1: a second reader.** The answer to this problem is not stated on N218; I read it off from Step 5 of the proof there. Start the dynamics from h + δ on the interior. After t ≤ C_p n³D^θ steps the error exceeds δ/2 with probability less than 1/4, and by monotonicity it never exceeds δ. By the Markov property this can be repeated, which gives S^±(δ) ≤ C_p n³D^θ ≤ C_p n^{β_p} for 0 < δ ≤ 1. The bound could also be stated in `p-harmonic-relaxation-times`.
 2. **α = 1.** If `targets/jlm-critical-scale` passes its checks, these places change: `jlm-constants`, lines 117, 569–573 and the end of 584; `gef-deviations`, line 192; the sheet N076.
 3. **`p-harmonic-relaxation-times`** (draft, not touched): its `STATUS.md`, "After the audits", still says that `lp-boundary` calls the conjecture open.
 4. **Section 4** needs a separate order; the most urgent one is `sqg-gradient-growth`, line 180.
@@ -83,4 +83,4 @@ In the first, second, fourth and fifth paper I looked at some of these lines at 
 
 ## 6. Sources
 
-Read for this order: the sheets N018, N020–N022, N062, N076, N078, N217 (head) and N218; the `AUDIT.md` of the targets `jlm-constants-2`, `separated-bumps`, `bergman-angular-mass-2` and those named in Section 4; `bergman-angular-mass-sectors`, Sections 1.2–1.5. The statements about the works of Pavlov, Zhou, Ghosh and Nishry, and Pérez-González and Ramos Fernández are those of the sheets and of that paper; I did not read these works again.
+Read for this order: the sheets N018, N020–N022, N062, N076, N078, N217 (head) and N218; the `AUDIT.md` of the target `jlm-constants-2`; the lists of outdated sentences in the `AUDIT.md` of `separated-bumps`, `bergman-angular-mass-2` and the targets named in Section 4; `bergman-angular-mass-sectors`, Sections 1.2–1.5. The statements about the works of Pavlov, Zhou, Ghosh and Nishry, and Pérez-González and Ramos Fernández are those of the sheets and of that paper; I did not read these works again.

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `nodal-half-plane/constructor_A.md` (N093, part (a), $m=2$)
 
-Audited file: the reduced version, md5 d61fce5eb3e6cece34faaae83a71a647 (156 lines, dated 01:28 PT, 22 December 2026), the same at the end (01:38 PT, 22 December 2026). Before it appeared I had read and checked in full the longer version with md5 e7a4c2b8a7ce1f02bb1d2c173ba230da (243 lines), which also treats fields with a rotation symmetry; see Section 4. The version named in the task (md5 5737b800...) was no longer on disk. No `blind_*` file was opened.
+Audited file: the reduced version, md5 d61fce5eb3e6cece34faaae83a71a647 (156 lines, dated 01:28 PT, 22 December 2026), the same at the end (01:48 PT, 22 December 2026). Before it appeared I had read and checked in full the longer version with md5 e7a4c2b8a7ce1f02bb1d2c173ba230da (243 lines), which also treats fields with a rotation symmetry; see Section 4. The version named in the task (md5 5737b800...) was no longer on disk. No `blind_*` file was opened.
 
 ## 0. Verdicts
 
@@ -39,8 +39,17 @@ I found no gap. Nothing is claimed about the whole plane.
 
 *Numerics* (`code_audit_A/simulate_half_plane.py`, `.txt`; random plane wave with exact covariance, grid step $0.25$):
 
-(output is added when the run is finished)
+```
+samples 1000 seed 5   boundary zeros per unit length 0.2258 (exact 1/(pi sqrt 2)=0.2251)
+R=   5  lambda_R=0.16032 +- 0.00087   R*lambda_R=0.802     arm_R=0.8413   R^(1/3)*arm_R=1.439
+R=  10  lambda_R=0.10886 +- 0.00075   R*lambda_R=1.089     arm_R=0.7387   R^(1/3)*arm_R=1.591
+R=  20  lambda_R=0.06213 +- 0.00059   R*lambda_R=1.243     arm_R=0.6056   R^(1/3)*arm_R=1.644
+R=  40  lambda_R=0.03192 +- 0.00042   R*lambda_R=1.277     arm_R=0.4733   R^(1/3)*arm_R=1.619
+R=  80  lambda_R=0.01547 +- 0.00027   R*lambda_R=1.238     arm_R=0.3701   R^(1/3)*arm_R=1.595
+R= 160  lambda_R=0.00733 +- 0.00019   R*lambda_R=1.173     arm_R=0.2894   R^(1/3)*arm_R=1.571
+```
 
+Here $\lambda_R$ is the quantity of (5.1), and $\mathrm{arm}_R$ is the probability that the component of $\{x\in H:F(x)\ne0\}$ that contains a given boundary point leaves the disc of radius $R$ about it. The local exponents between $R=40$ and $R=160$ are $1.06$ and $0.355$. So the data are compatible with the exponents $1$ and $\frac13$ of critical percolation, which the file mentions. The proved rates are much weaker, as expected.
 
 ## 3. Literature and novelty
 

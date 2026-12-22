@@ -350,3 +350,14 @@ spherical harmonics of degree $n$.
 \emph{Credit.} The resampling and the reduction to signs at near-critical saddles go back to Nazarov and Sodin \cite{NS20}, who obtain $n^\sigma$ with
 an unquantified $\sigma>0$. The additive (private) saddles and the conditioning argument are new as far as we can tell.
 ```
+
+## Errata after the audit
+
+Added on 22 December 2026, 01:47 PT, when parts B and C were recorded. The text above is unchanged (md5 6299a3b94f34f7e184f2835462605bd4). No theorem, lemma or proof is affected. F1–F6 are the fixes of `audit_hostile_B.md`.
+
+1. (F1; Section 13, item (1) of "New as far as I can tell", and "Credit" in Section 15.) The additive term at a saddle where an arc of the nodal set returns to itself is due to Nazarov and Sodin (J. Math. Phys. 61 (2020), 123302, §§12.6–12.8, "good marked cycles"); the factor 2 for antipodal pairs is their §14.3.3. New as far as we can tell are the local construction, which gives such saddles with a positive density among the near-critical ones, the conditioning on the exact values at all other saddles (Lemmas 6.1 and 6.2), and the explicit exponent.
+2. (F2; Sections 12 and 15.) Goal (b) of the sheet N096 is reached for the spherical harmonics only. The sheet asks it also for the regular ensembles of Nazarov and Sodin; these are not treated.
+3. (F3; Section 12.) "any exponent larger than $1$" is to be replaced by "any exponent $\sigma\ge1$".
+4. (F4, F5; Section 15.) "The constants are not effective" → "no values of the constants are given". The topology is determined by the sign of the critical value, which is $\alpha f_1(p)+\delta f_2(p)$ up to a negligible error. "The method cannot give more than order $n$" → "the method seems to be limited to the order $n$" (Section 10 is a heuristic). The text of Section 15 is replaced by the text on the sheets N096 and N225.
+5. Cosmetic: $\|\cdot\|_{C^k}$ is a supremum of components, so $|\nabla v|\le\sqrt2\,\mathsf M$; in the proof of Lemma 5.2(iii) $|\partial G(0)|\le\sqrt2\,\varepsilon'$. All stated bounds stay true.
+6. Remark (from `blind_reconstruction_B.md`, Lemma 6): the second and third Hermite coefficients of the indicator functions give a much better constant than $c_2(3\sqrt2)$ in Lemma 6.2.

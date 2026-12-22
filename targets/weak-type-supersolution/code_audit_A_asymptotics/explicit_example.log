@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Q 2 S 4 N 12 P 15 J 4 : k_N = 2.07960 (lower bound of C(Q)/Q)   (log N = 2.4849, 7 iterations)
+tree: 3112 leaves, depth 19; mean of phi = 0, <omega> = 2, min omega = 1, [omega]_A1 = 2 = 2.000000 (Q = 2)
+omega{T phi >= 1} = 0.747009, <|phi| omega> = 0.203705, ratio = 3.6671, ratio/Q = 1.83356
+Q 2 S 4 N 12 P 15 J 4 : k_N = 2.07960 (lower bound of C(Q)/Q)   (log N = 2.4849, 7 iterations)
+tree: 11368 leaves, depth 23; mean of phi = 0, <omega> = 2, min omega = 1, [omega]_A1 = 2 = 2.000000 (Q = 2)
+omega{T phi >= 1} = 0.836796, <|phi| omega> = 0.206983, ratio = 4.0428, ratio/Q = 2.02141
+Q 8 S 7 N 16 P 20 J 7 : k_N = 2.60738 (lower bound of C(Q)/Q)   (log N = 2.7726, 10 iterations)
+tree: 13048 leaves, depth 20; mean of phi = 0, <omega> = 8, min omega = 1, [omega]_A1 = 8 = 8.000000 (Q = 8)
+omega{T phi >= 1} = 1.732372, <|phi| omega> = 0.246827, ratio = 7.0186, ratio/Q = 0.87732
+Q 8 S 7 N 16 P 20 J 7 : k_N = 2.60738 (lower bound of C(Q)/Q)   (log N = 2.7726, 10 iterations)
+tree: 93888 leaves, depth 24; mean of phi = 0, <omega> = 8, min omega = 1, [omega]_A1 = 8 = 8.000000 (Q = 8)
+omega{T phi >= 1} = 3.712805, <|phi| omega> = 0.266291, ratio = 13.9427, ratio/Q = 1.74283

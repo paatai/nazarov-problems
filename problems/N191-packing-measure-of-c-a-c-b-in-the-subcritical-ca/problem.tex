@@ -25,8 +25,10 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: fractal geometry; arithmetic sums of Cantor sets; packing measures).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~5 ``Remarks and open questions'', paragraph ``Natural measures on $C_a+C_b$'' (p.~19 of arXiv v1).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- for every $a$ and Lebesgue-almost every
-$b$ with $d_a+d_b<1$, hence for almost every pair, $\mathcal P^{d_a+d_b}(C_a+C_b)>0$; on the critical line $d_a+d_b=1$ the packing measure vanishes
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for every $a$ and Lebesgue-almost every
+$b$ with $d_a+d_b<1$, hence for almost every pair, $\mathcal P^{d_a+d_b}(C_a+C_b)>0$; for every $a$ the same holds for comeager many $b$, and
+among them are $b$ for which $\log a/\log b$ is very Liouville; for every pair the packing measure is zero if and only if the lower
+$(d_a+d_b)$-density of $\mu_a*\mu_b$ is infinite at almost every point; on the critical line $d_a+d_b=1$ the packing measure vanishes
 for every pair, by Ero\v{g}lu's theorem, so the question as printed (with $d_a+d_b\le1$) has a negative answer there; the packing measure is always
 finite; positivity also holds for a set of $b$ of Hausdorff dimension $1$ for which $\log a/\log b$ is badly approximable (for
 $\mathcal H^{\delta_K}$-almost every ratio with partial quotients at most $K$, in a range), including one computable ratio --- the first pairs with
@@ -53,13 +55,14 @@ For $0<a<1/2$ let $C_a=\{(1-a)\sum_{j\ge0}\omega_ja^j:\omega_j\in\{0,1\}\}$, $\m
 Let $0<a,b<1/2$ with $s:=d_a+d_b\le1$ and $\log b/\log a\notin\mathbb Q$. Is $\mathcal P^s(C_a+C_b)>0$?
 \end{question*}
 
-\noindent The source notes that $\mathcal P^s(C_a+C_b)<\infty$ is easy. Thus a positive answer would make $\mathcal P^s|_{C_a+C_b}$ a natural finite nonzero measure on the sum in the subcritical regime, where $\mathcal H^s$ vanishes. A natural route: by the density theorem for packing measures, it would suffice to show $\liminf_{r\to0}r^{-s}(\mu_a*\mu_b)(B(x,r))<\infty$ for all $x$ in a set of positive $\mu_a*\mu_b$-measure.
+\noindent The source notes that $\mathcal P^s(C_a+C_b)<\infty$ is easy. Thus a positive answer would make $\mathcal P^s|_{C_a+C_b}$ a natural finite nonzero measure on the sum in the subcritical regime, where $\mathcal H^s$ vanishes. By the density theorem for packing measures, a positive answer is equivalent to $\liminf_{r\to0}r^{-s}(\mu_a*\mu_b)(B(x,r))<\infty$ for all $x$ in a set of positive $\mu_a*\mu_b$-measure (item~(8) of Section~\ref{sec:own}).
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{Hausdorff measure vanishes.} K.~I.~Ero\v{g}lu \cite{Ero}: $\mathcal H^{d_a+d_b}(C_a+C_b)=0$ whenever $d_a+d_b\le1$.
 \item \textbf{Dimension.} Peres--Shmerkin \cite{PS}: $\dim_H(C_a+\lambda C_b)=\min(1,d_a+d_b)$ for all $\lambda\neq0$ when $\log b/\log a\notin\mathbb Q$, so here $\dim_H(C_a+C_b)=\dim_P(C_a+C_b)=s$. \cite[Theorem~1.1]{NPS}: the correlation, Hausdorff and packing dimensions of $\mu_a*\mu_b$ equal $s$.
 \item \textbf{Finiteness.} $\mathcal P^s(C_a+C_b)<\infty$ (stated as easy in \cite{NPS}).
+\item \textbf{Premeasure.} D.-J.~Feng, S.~Hua and Z.-Y.~Wen \cite{FHW}: if $K\subset\R^n$ is compact and its packing premeasure $\mathcal P^s_0(K)$ is finite, then $\mathcal P^s(K)=\mathcal P^s_0(K)$. \emph{Consequence:} $\mathcal P^s(C_a+C_b)=\mathcal P^s_0(C_a+C_b)$, because this premeasure is finite (item~(3) of Section~\ref{sec:own}). So the question is whether there is $c>0$ such that for every $\delta>0$ there are disjoint balls $B(x_j,r_j)$ with $x_j\in C_a+C_b$, $r_j\le\delta$ and $\sum_j(2r_j)^s\ge c$.
 \item \textbf{Assouad dimension (2026 preprint).} R.~Anttila and J.~M.~Fraser \cite[Theorem~2.1]{AF} (October 2026): if $X,Y\subset\R$ are self-similar sets, not single points, with multiplicatively independent contraction ratios, then $X+\theta Y$ has Assouad dimension $1$ for every $\theta\ne0$. \emph{Consequence:} for every pair with $s<1$ and $\log b/\log a\notin\mathbb Q$, the measure $\nu=\mu_a*\mu_b$ satisfies
 \[
 \sup\bigl\{r^{-s}\nu(B(x,r)):\ x\in C_a+C_b,\ 0<r\le1\bigr\}=\infty .
@@ -121,6 +124,28 @@ measure: if $\pi$ is a finite Borel measure on $[b_1,b_2]$ with $\pi(B(x,\rho))\
 Ahlfors $\beta$-regular on its support, then $\sup_{0<r\le1/2}\int r^{-s(b)}C_{\nu_b}(r)\,d\pi(b)<\infty$, so $\mathcal P^{s(b)}(C_a+C_b)>0$ for
 $\pi$-almost every $b$. The same conclusion holds if the lower regularity is replaced by a box-counting bound
 $N(\operatorname{supp}\pi,\rho_i)\le C\rho_i^{-\beta}$ along a sequence $\rho_i\to0$, the supremum being taken over $r_i=e^{-1/\rho_i}$.
+\item[(8)] \emph{The density criterion is exact.} Let $d_a+d_b\le1$ and $\lambda>0$, let $\nu^\lambda$ be the distribution of
+$x+\lambda y$ for independent $x\sim\mu_a$, $y\sim\mu_b$ (so $\nu^1=\nu$), and let
+$\Theta(\nu^\lambda,z)=\liminf_{r\to0}(2r)^{-s}\nu^\lambda(B(z,r))$. Then for every Borel set $B$
+\[
+\mathcal P^s\bigl((C_a+\lambda C_b)\cap B\bigr)=\int_B\frac{d\nu^\lambda(z)}{\Theta(\nu^\lambda,z)}\qquad(1/\infty=0).
+\]
+In particular $\mathcal P^s(C_a+C_b)=0$ if and only if $\Theta(\nu,z)=\infty$ for $\nu$-almost every $z$; equivalently, if and only
+if for $\mu_a\times\mu_b$-almost every $p$ the number of construction rectangles of $C_a\times C_b$ with sides $a^n$ and
+$b^k\in(ba^n,a^n]$ whose projections under $(x,y)\mapsto x+y$ come within $a^n$ of the projection of $p$ tends to infinity as
+$n\to\infty$. This follows at once from the density theorem for packing measures \cite{TT,SRT}, because
+$\nu^\lambda(B(z,r))\ge c\,r^s$ for all $z\in C_a+\lambda C_b$ and all small $r$, as in (3).
+\item[(9)] \emph{Almost every dilation.} Let $s<1$ and $\log a/\log b\notin\mathbb Q$. There is a constant $F^*\in(0,\infty)$,
+depending only on $a$ and $b$, such that for Lebesgue-almost every $\lambda>0$ the restriction of $\mathcal P^s$ to
+$C_a+\lambda C_b$ is $F^*\lambda^{d_b}\nu^\lambda$; in particular $\mathcal P^s(C_a+\lambda C_b)=F^*\lambda^{d_b}$. (Positivity
+for all $\lambda$ outside a set of Hausdorff dimension at most $s$ is known \cite[Prop.~1.3]{PSS}.) This gives no information
+on $\lambda=1$.
+\item[(10)] \emph{Generic $b$ and very Liouville ratios.} For $a\in(0,\frac12)$ let $b^*(a)$ be defined by $d_a+d_{b^*(a)}=1$. The set
+of $b\in(0,b^*(a))$ with $\mathcal P^{d_a+d_b}(C_a+C_b)>0$ is comeager in $(0,b^*(a))$ (by (1) it also has full measure). The
+$b$ whose ratio is very Liouville as in (6) are comeager as well; so for comeager many $b$ the ratio is very Liouville, the
+correlation ratio is unbounded, $\sup_nE(a^n)=\infty$, and nevertheless $\mathcal P^{d_a+d_b}(C_a+C_b)>0$. Hence a very
+Liouville ratio alone does not force zero packing measure, and a pair with irrational ratio and zero packing measure, if one
+exists, is exceptional both in measure and in category. No explicit $b$ is obtained.
 \end{itemize}
 
 \emph{Proof in brief.} For (1), one passes to the subcopy $C_a+b^mC_b$ because the family $b\mapsto C_a+b^mC_b$ is transversal for every pair of
@@ -140,6 +165,19 @@ of $\mathcal H^{\delta_K}$ restricted to $F_K$, which is Ahlfors regular because
 \cite{MU}; letting $K\to\infty$ and using $\delta_K\to1$ \cite{Jar} gives dimension $1$. The computable ratio comes from a nested search over
 continued-fraction cylinders, with certified rational bounds on correlation sums at scales $r_i\to0$.
 
+For (9), let $F(\lambda)=\lambda^{-d_b}\mathcal P^s(C_a+\lambda C_b)$. The set $C_a+\lambda C_b$ is the union of two translates of
+$a(C_a+\frac\lambda aC_b)$, and also of two translates of $C_a+\lambda bC_b$; as $a^{d_a}=b^{d_b}=\frac12$, subadditivity and scaling give
+$F(\lambda)\le F(\lambda/a)$ and $F(\lambda)\le F(\lambda b)$. For an irrational ratio the semigroup generated by $1/a$ and $b$ is dense in
+$(0,\infty)$, so $F$ is almost everywhere equal to a constant $F^*$, and $F^*>0$ by \cite{PSS}. For almost every $\lambda$, $F=F^*$ along the
+whole orbit $\lambda b^m/a^n$, $n,m\ge0$. Then all these subadditivity inequalities are equalities: the restriction of $\mathcal P^s$ to
+$C_a+\lambda C_b$ is the sum of its restrictions to the $2^{n+m}$ pieces of generation $(n,m)$, one term for each piece even if pieces overlap,
+and all terms have the same mass. The measure $\nu^\lambda$ is a sum of the same kind, and the pieces have diameter $a^n+\lambda b^m\to0$; so
+$\mathcal P^s$ is a multiple of $\nu^\lambda$. For (10), the averages of
+$r^{-s(b)}C_{\nu_b}(r)$ over every interval $J$ of parameters are bounded by a constant that does not depend on $J$, once
+$r\le r_J$: the windows of length $\asymp1/k$ of the preceding paragraph meet $J$ for at most a number of indices $k$ such that the sum of $1/k$ is bounded
+by a constant times $|J|$, up to a part that is negligible as $r\to0$. For fixed $r$ this quantity is upper semicontinuous in $b$, so the set where it is less than a constant
+is open; Baire's theorem gives a dense $G_\delta$ of $b$ for which its lower limit is finite, and the argument of (4) applies to $\nu_b$.
+
 \emph{Credit.} (1) is new as far as we can tell, but routine: it combines the transversality method of Peres--Solomyak \cite{PSol} with the
 packing-measure argument of Peres--Simon--Solomyak \cite{PSS} (self-similar sets of zero Hausdorff and positive packing measure); the new point is
 the sum $C_a+C_b$ itself, that is, the dilation $\lambda=1$ in $C_a+\lambda C_b$, reached by varying the contraction ratio $b$ instead of $\lambda$.
@@ -149,20 +187,24 @@ Orponen's self-similar set of dimension $s<1$ with zero $s$-dimensional packing 
 irrational pair, and no pair with badly approximable ratio, was previously known to have positive packing measure, and (1) gives none, since the
 badly approximable numbers form a Lebesgue-null set. The method is the transversality argument of (1) for Ahlfors-regular parameter measures; the
 closest result in print is \cite[Prop.~1.3]{PSS} (exceptional sets for packing measures of projections), which gives $\mathcal P^s(C_a+\lambda C_b)>0$
-for every $\lambda$ outside a set of dimension at most $s$, but nothing at $\lambda=1$.
+for every $\lambda$ outside a set of dimension at most $s$, but nothing at $\lambda=1$. (8) is a standard consequence of the density theorem for
+packing measures. (9) and (10) are new as far as we can tell, and short: (9) is the analogue, for almost every dilation, of
+\cite[Cor.~2.2]{PSS} for self-similar sets, and (10) combines the transversality bound behind (1) with Baire's theorem.
 
 \noindent\emph{Still open:} positivity of $\mathcal P^s(C_a+C_b)$ for any explicitly given pair with $s<1$ and $\log b/\log a\notin\mathbb Q$, for
 instance $a=\frac18$, $b=8^{-(1+\sqrt5)/2}$, that is, the bound $\liminf_{n\to\infty}E(a^n)<\infty$ along the orbit of a single rotation. Item (7)
 gives badly approximable ratios with positive packing measure, but no explicit one: an almost-everywhere statement cannot single out a given
 number such as the golden ratio. Numerically,
-$E$ stays bounded over the computed range of scales for several sampled pairs (evidence only), while (6) and \cite{Orp} leave room for a negative
-answer for suitably Liouville ratios.
+$E$ stays bounded over the computed range of scales for several sampled pairs (evidence only). It is also open whether some pair with
+irrational ratio and $s<1$ has zero packing measure, as Orponen's self-similar set does \cite{Orp}; by (10) a very Liouville ratio alone does not
+force this, and by (8) the overlap multiplicity would have to tend to infinity at almost every point.
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit record: \texttt{targets/packing-cantor-sums/AUDIT.md} (item (7): constructor C, hostile audit C and blind reconstruction C).\\
+Audit records: \texttt{targets/packing-cantor-sums/AUDIT.md} (items (1)--(7)) and \texttt{targets/packing-cantor-sums-2/AUDIT.md}
+(items (8)--(10)).\\
 Paper: Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets: almost every pair, and the critical line}
 (\texttt{paper/packing-cantor-sums/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -176,6 +218,9 @@ Paper: Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets
 \bibitem{PSol} Y.~Peres, B.~Solomyak, \emph{Self-similar measures and intersections of Cantor sets}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{350} (1998), 4065--4087.
 \bibitem{PSS} Y.~Peres, K.~Simon, B.~Solomyak, \emph{Self-similar sets of zero Hausdorff measure and positive packing measure}, Israel J.\ Math.\ \textbf{117} (2000), 353--379.
 \bibitem{Orp} T.~Orponen, \emph{On the packing measure of self-similar sets}, Nonlinearity \textbf{26} (2013), 2929--2934; arXiv:1212.4813.
+\bibitem{TT} S.~J.~Taylor, C.~Tricot, \emph{Packing measure, and its evaluation for a Brownian path}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{288} (1985), 679--699 (Theorem~5.4).
+\bibitem{SRT} X.~Saint Raymond, C.~Tricot, \emph{Packing regularity of sets in $n$-space}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{103} (1988), 133--145.
+\bibitem{FHW} D.-J.~Feng, S.~Hua, Z.-Y.~Wen, \emph{Some relations between packing premeasure and packing measure}, Bull.\ London Math.\ Soc.\ \textbf{31} (1999), 665--670.
 \bibitem{MU} R.~D.~Mauldin, M.~Urba\'nski, \emph{Dimensions and measures in infinite iterated function systems}, Proc.\ London Math.\ Soc.\ (3) \textbf{73} (1996), 105--154.
 \bibitem{Jar} V.~Jarn\'ik, \emph{Zur metrischen Theorie der diophantischen Approximationen}, Prace Mat.-Fiz.\ \textbf{36} (1928/29), 91--106.
 \end{thebibliography}

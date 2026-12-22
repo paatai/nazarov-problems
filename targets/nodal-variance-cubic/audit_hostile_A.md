@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `nodal-variance-cubic/constructor_A.md` (N096, N225 Q2, N088)
 
-Audited file: md5 462c9e57a3b615ca1e9f723850774ad1 (223 lines), the same at the end (01:38 PT, 22 December 2026). No `blind_*` file was opened.
+Audited file: md5 462c9e57a3b615ca1e9f723850774ad1 (223 lines), the same at the end (01:48 PT, 22 December 2026). No `blind_*` file was opened.
 
 ## 0. Verdicts
 
@@ -15,7 +15,7 @@ Audited file: md5 462c9e57a3b615ca1e9f723850774ad1 (223 lines), the same at the 
 | Section 7, final remark ($o(n^3)$ for $f_n$ if the plane wave has no unbounded nodal component) | plausible, only sketched; **superseded** by Section 3 below |
 | Section 1 (comments), Section 8 (literature), Section 10 (sheet text) | **VALID WITH FIXES** F1-F4 (credit and wording; no change in the theorems) |
 
-I found no error in any proof, although I expected one: the result improves $n^{10/3+\gamma}$ with a two-page argument. The reason it is short is explained in Section 1.
+I found no error in any proof. The file improves $n^{10/3+\gamma}$ by a short argument, so I looked for a hidden gap at each point named in the task; they are discussed one by one in Section 1.
 
 **Addition (mine, needs a second check): the exponent 3 is not the end.** The hypothesis of Theorem C with some $a<1$ is now a theorem, by the companion target `nodal-large-components` (N091, passed hostile audit and blind reconstruction). So
 $$\operatorname{Var}N(f_n)\le Cn^{3-c},\qquad\operatorname{Var}N(R)\le CR^{3-c}\qquad\text{with an absolute }c>0,$$
@@ -45,8 +45,18 @@ unconditionally. Proof in Section 3. I recommend this as the main statement for 
 
 Random plane wave, exact covariance, grid step $0.25$, 500 samples (`simulate_plane_wave.py`, `.txt`):
 
-(output is added when the run is finished)
+```
+samples 500  seed 7
+R=  10  mean N/R^2=0.00596  Var N/R^2=0.0052  Var N/R^3=0.000523  (discs per sample 180)
+R=  20  mean N/R^2=0.00928  Var N/R^2=0.0084  Var N/R^3=0.000422  (discs per sample 32)
+R=  40  mean N/R^2=0.01157  Var N/R^2=0.0111  Var N/R^3=0.000276  (discs per sample 4)
+R=  80  mean N/R^2=0.01304  Var N/R^2=0.0119  Var N/R^3=0.000149  (discs per sample 2)
+R= 160  mean N/R^2=0.01386  Var N/R^2=0.0145  Var N/R^3=0.000091  (discs per sample 1)
+m(L): L=8: 5.89  L=16: 7.32  L=32: 15.56  L=48: 19.03
+number of components of size in (L/2,L] in the disc of radius 160, mean and variance: L=4: 0.00, 0.00  L=8: 246.32, 359.47  L=16: 58.94, 56.59  L=32: 35.94, 34.15  L=64: 10.93, 10.29  L=128: 2.37, 2.24
+```
 
+So the data are compatible with order $R^2$ (up to logarithms), and with a bounded $m(L)$. They cannot distinguish $R^2$ from $R^2\log R$.
 
 ## 3. Addition: a power saving below 3
 
@@ -83,7 +93,7 @@ If $r=\varrho$, this is $CL^{1-c_0}$. If $r=n^{\delta_0}$, then $r^{-c_0}=n^{-c_
 - **F1.** Section 1, comment (i): replace "is known to be at least $cR^3$ for most levels" by "is known to be at least $cR^3$ for $|\ell|\ge1$, in rectangles (Beliaev-McAuley-Muirhead 2022, Corollary 2.17), and is expected to be of this order for most levels".
 - **F2.** Section 8: replace "and Conjecture 2.22 implies that it is of lower order than $R^3$ there; Theorem B proves this" by "and Question 2.23(1) asks whether there are levels at which the variance is of lower order than $R^3$. Theorem B shows that $0$ is such a level for the level-set count". Add that BMM count components in rectangles $D_R$; the proof of Theorem B works for the dilates of a convex domain with the same boundary estimate, since only convexity (Lemma 7.3) and $|\partial D_R|=O(R)$ are used.
 - **F3.** Section 8 and the sheet text: add the credit to McAuley-Muirhead, arXiv:2501.14707.
-- **F4.** Section 8, "Sharpness of the method": the claims about levels $\ell\ne0$ are not proved in the file; keep them only with a reference to the separate target, or delete them. Section 7, final remark: delete it or replace it by Theorem D.
+- **F4.** Section 8, "Sharpness of the method": the claims about levels $\ell\ne0$ are not proved in the file; keep them only with a reference to the target `level-count-clt` (which I have not audited), or delete them. Section 7, final remark: delete it or replace it by Theorem D.
 
 ## 6. Accepted wording for the sheets
 
@@ -94,7 +104,7 @@ If $r=\varrho$, this is $CL^{1-c_0}$. If $r=n^{\delta_0}$, then $r^{-c_0}=n^{-c_
 
 *N225, Question 2:*
 
-> For the random plane wave at the nodal level $\operatorname{Var}N(R)\le CR^{3-c}$ with an absolute $c>0$. In particular the variance is of lower order than at the levels $|\ell|\ge1$, where it is at least $cR^3$ (Beliaev-McAuley-Muirhead). The order at the nodal level (conjecturally $R^{2+o(1)}$) remains open.
+> For the random plane wave at the nodal level $\operatorname{Var}N(R)\le CR^{3-c}$ with an absolute $c>0$. In particular the variance is of lower order than at the levels $|\ell|\ge1$, where it is at least $cR^3$ (Beliaev-McAuley-Muirhead, for rectangles). The order at the nodal level (conjecturally $R^{2+o(1)}$) remains open.
 
 Until Theorem D has had its second check, use "$Cn^3$" and "$o(R^3)$" in these texts.
 

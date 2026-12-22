@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction, level 1: multipliers and signs for two-sided level sets (Theorems 5, 6, 7)
 
-Task received 22 December 2026, 00:59 PT. Version 1: 22 December 2026, 01:45 PT.
+Task received 22 December 2026, 00:59 PT. Version 1: 22 December 2026, 01:32 PT.
 
 Read: `blind_statements_A_twosided.md`, `blind_statements_A.md` (statements only; Theorems 1–3 and Corollary 4 are not used below) and the rules. Nothing else in the folder was opened or listed, the git history was not used, the repository was not searched. Code: `code_blind_A_twosided/`.
 
@@ -21,9 +21,9 @@ Corrections: none that changes a claim. Two remarks on the text of the statement
 
 ## 1. The idea
 
-Fix the weight w and a number C > 0 (Lagrange multiplier for the budget ∫|φ|w). For every dyadic J let U_J(x_1,x_2) be the largest value of ⟨w̃(1{|ψ̃| ≥ 1}−C|φ̃|)⟩ over signs, over φ̃ with mean x_1, ψ̃ = x_2+T_ε̃φ̃, and over all "lazy copies" w̃ of w|_J. This is a function of two variables. With signs the point (x_1,x_2) moves parallel to (1,1) or (1,−1); with |ε| ≤ 1 it moves in the cone |dx_2| ≤ |dx_1|. Theorem 5 is equivalent to the statement that the sign functions U_J already satisfy all inequalities for moves in the cone.
+Fix the weight w and a number C > 0 (Lagrange multiplier for the budget ∫|φ|w). For every dyadic J let U_J(x_1,x_2) be the largest value of ⟨w̃(1{|ψ̃| ≥ 1}−C|φ̃|)⟩ over signs, over φ̃ with mean x_1, ψ̃ = x_2+T_ε̃φ̃, and over all "lazy copies" w̃ of w|_J. This is a function of two variables. With signs the point (x_1,x_2) moves parallel to (1,1) or (1,−1); with |ε| ≤ 1 it moves in the cone |dx_2| ≤ |dx_1|. Theorem 5 follows if the sign functions U_J already satisfy all inequalities for moves in the cone (for the function itself, and for the pair of its children).
 
-A sufficient condition would be convexity of x_2 ↦ U_J(x_1,x_2) on the square |x_1|+|x_2| ≤ 1. It holds when w is constant on J, but it is **not** inherited by the parent (Section 9), so this route fails. The property that is inherited, and that suffices, is weaker:
+A sufficient condition would be convexity of x_2 ↦ U_J(x_1,x_2) on the square |x_1|+|x_2| ≤ 1. In the computations it holds when w is constant on J, but it is **not** inherited by the parent (Section 9), so this route fails. The property that is inherited, and that suffices, is weaker:
 
 > no strictly concave quadratic function touches U_J from above.
 
@@ -215,7 +215,7 @@ I prove V_J ≤ U_J by induction on the height of J. Let g = U_J. By Lemma 5.1 w
 
 ## 7. Theorem 6
 
-**Definition of the transforms.** Let [w]_{A_1(I)} ≤ Q and φ ∈ L¹(I,w). Then w ≥ ⟨w⟩_I/Q > 0 almost everywhere, so φ ∈ L¹(I). T_ε^Iφ is the almost everywhere limit of the partial sums over the generations < n; the limit exists by Burkholder's theorem on martingale transforms (L¹-bounded martingale, bounded predictable multipliers).
+**Definition of the transforms.** Let [w]_{A_1(I)} ≤ Q and φ ∈ L¹(I,w). Then w ≥ ⟨w⟩_I/Q > 0 almost everywhere, so φ ∈ L¹(I). T_ε^Iφ is the almost everywhere limit of the partial sums over the generations < n. The limit exists by D. L. Burkholder, Martingale transforms, Ann. Math. Statist. 37 (1966), 1494–1504, Theorem 1 (checked in the source): *if g_n = Σ_{k≤n}v_kd_k is a transform of an L¹-bounded martingale f_n = Σ_{k≤n}d_k, v_k real and 𝒜_{k−1}-measurable, then g converges almost everywhere on the set where sup_k|v_k| < ∞.* Here f_{n+1} = E_nφ on I with normalized Lebesgue measure, sup_n‖f_n‖_1 ≤ ⟨|φ|⟩_I, v_1 = 0, and v_{n+2} = Σε_J1_J over the J of generation n is constant on the intervals of generation n.
 
 **7.1. C^{(2)}_{[−1,1]}(Q) = C^{(2)}_{{−1,1}}(Q).** "≥" is trivial. Let C_1 = C^{(2)}_{{−1,1}}(Q) < ∞ (otherwise there is nothing to prove).
 
@@ -259,15 +259,39 @@ Let 𝐁_𝓔 = 𝐁^{(2)}_𝓔. 𝐁_{{−1,1}} ≤ 𝐁_{[−1,1]} is trivial.
 
 *The inequality.* Let w, φ, ε_J ∈ [−1,1] be data for x = (x_1,…,x_5), x_3 > τ_0, with value R = |I|^{−1}w{|ψ| ≥ 1}. By Theorem 5 with y_0 = x_2 there are, for δ > 0, sign data w̃, φ̃ with [w̃]_{A_1(I)} ≤ Q, ⟨w̃⟩_I = x_4, min w̃ = x_5, ⟨φ̃⟩_I = x_1, τ̃ = ⟨|φ̃|w̃⟩_I ≤ x_3+δ and value ≥ R−δ/|I|. Always τ̃ ≥ τ_0. If τ̃ = τ_0, change φ̃ on one dyadic interval L on which w̃, φ̃, ψ̃ are constant and w̃(L) ≤ δ: add ρ on L_+ and −ρ on L_−, where ρ > |φ̃|_L|. The mean stays x_1, the value decreases by at most δ/|I|, and ⟨|φ̃|w̃⟩_I increases by w̃(L)(ρ−|φ̃|_L|)/|I|, a positive number that is ≤ δ if ρ is close to |φ̃|_L|. So in all cases there are sign data with τ_0 < τ̃ ≤ x_3+2δ and value ≥ R−2δ/|I|, that is, R−2δ/|I| ≤ b(τ̃) ≤ b(x_3+2δ). Let δ → 0: R ≤ b(x_3). ∎
 
-## 9. Numerical checks
+## 9. Special cases and numerical checks
 
-See `code_blind_A_twosided/`. (Details in the next version.)
+**Q = 1 (constant weight).** Let w = 1, C = 2 and g(x) = x_2²−x_1² in ◊, g(x) = 1−2|x_1| outside ◊. On the line v = const, |v| < 1, linear interpolation between the values 1−2|x_1| at u = ±1 gives U_J ≥ −uv = x_2²−x_1² in ◊ by (A), (C). On the other hand g is continuous; it is concave along every direction (1,ε), |ε| ≤ 1: inside ◊ because ε²−1 ≤ 0, outside because −2|x_1| is concave, and at a point of the side x_1+x_2 = 1, x_1, x_2 ≥ 0, the slope changes from 2εx_2−2x_1 ≥ −2 to −2 (the other sides by symmetry). Also g ≥ 1{|x_2| ≥ 1}−2|x_1|. By Lemma 3.1(iii) V_J ≤ g, so U_J = V_J = g. As g(x_1,0) ≤ 0, and U_J(0,0) ≥ 1−C/2 > 0 for C < 2 by the same interpolation, C^{(2)}_𝓔(1) = 2 for both 𝓔: the classical constant. This agrees with Theorem 6 and shows that the definitions are not degenerate.
 
-* U_J computed on grids for random weight trees of height ≤ 4: the largest violation of (5.1) is at the level of rounding errors.
-* Independent value iteration with sign moves and with all moves of the cone: the two functions coincide.
-* No strict touching: for all tested points the largest t with f ≤ ℓ−t|z−z*|² near z* is ≤ 0.
-* Convexity of x_2 ↦ U_J on the square fails, for example for the weight with the values (1,1,1,2) on the four quarters and C = 4 (defect 6·10^{−3}, stable under refinement).
+**Trivial ranges.** If |x_1|+|y_0| ≥ 1, Theorem 5 is the explicit construction in Lemma 3.2(C). If all ε_J = 0 and |y_0| < 1, the right side of (c) is −δ and there is nothing to prove.
 
-## 10. Literature
+**The change of the weight cannot be omitted.**
 
-To be done after the proofs (next version).
+**Proposition 9.1.** Theorem 5 becomes false if one requires w̃ = w. For w = 1 on the left half and w = 2 on the right half of I, x = (¼,−5/12) and C = 5, the payoff of every sign strategy with w̃ = w is ≤ −3/4, but there are data (w,φ,ε) with ⟨φ⟩_I = ¼, y_0 = −5/12, ε_J ∈ [−1,1] and payoff arbitrarily close to −107/144 = −3/4+1/144.
+
+(If signs with w̃ = w could reach (b) and (c) for every δ, their payoffs would come arbitrarily close to −107/144.)
+
+Proof. *Constant weight 1, C > 2.* Put s = 1−2/C and define g in the coordinates (u,v) by g = 1−(C/2)|u+v| outside ◊ and in ◊ by
+
+* g = (1−C/2)(u+v)−uv for u, v ≥ 0;
+* g = (u+v)/(1+v)−(C/2)(u+v) for −s ≤ v ≤ 0, u ≥ −v;
+* g = (1−C/2−Cv/2)(1−C/2+Cu/2) for v ≤ −s, u ≥ s;
+
+and by the symmetries (u,v) → (v,u), (−v,−u), (−u,−v) (reflections of x_2, of x_1, of both). *Claim: U_J ≤ g, with equality outside ◊, and U_J ≥ g in the second region.* The equality outside ◊ is Lemma 3.2(C). In the second region, at fixed v, g is the linear interpolation between the values 0 at u = −v (where x_1 = 0, so U_J ≥ 0) and 1−(C/2)(1+v) at u = 1; so U_J ≥ g by (A). For U_J ≤ g it is enough, by Lemma 3.1(iii) and the symmetries, that g ≥ H_J and that u ↦ g(u,v) is concave for −1 < v ≤ 0 (for |v| ≥ 1 it is 1−(C/2)|u+v|). g ≥ H_J: in the three regions g+(C/2)(u+v) is u(1−v)+v ≥ 0, (u+v)/(1+v) ≥ 0, and in the third region g ≥ 0. Concavity: for u ∈ [−1,0], g = −(1−C/2)(u+v)−uv is linear with slope C/2−1−v ≤ C/2, and C/2 is the slope for u < −1. For u ∈ [0,min(s,−v)], g = 1−(1+v)/(1−u)+(C/2)(u+v) is concave with slope −(1+v)/(1−u)²+C/2, which is C/2−1−v at u = 0. If v ≥ −s, then for u ∈ [−v,1] g is linear with slope 1/(1+v)−C/2; at u = −v the slope changes from C/2−1/(1+v) ≥ 0 to 1/(1+v)−C/2 ≤ 0, because 1+v ≥ 2/C. If v ≤ −s, then for u ∈ [s,1] g is linear with slope (C/2)(1−(C/2)(1+v)), which is also the slope from the left at u = s. For u > 1 the slope is −C/2, which is not larger than the slopes 1/(1+v)−C/2 and (C/2)(1−(C/2)(1+v)) ≥ 0 before u = 1. The values match at all junctions. This proves the claim.
+
+*The example.* C = 5, s = 3/5. For the constant weights 1 and 2 the value functions are U and 2U, U ≤ g. x has the coordinates u = −1/6, v = 2/3. A sign strategy with w̃ = w starts with a split, so its payoff is at most the maximum over k, l ∈ ℝ of
+
+A(k) = ½g(u+k,v)+g(u−k,v), B(l) = ½g(u,v+l)+g(u,v−l).
+
+Both functions are concave. B(½) = ½·(−3/2)+0 = −3/4. At l = ½ the one-sided slopes of B are −5/4+13/10 = 1/20 from the left and −5/4−13/10 from the right, so max B = −3/4. For A: on the line v = 2/3, g = −1−(13/6)u′ for u′ ∈ [0,1], g = −2/3−1/(3(1+u′))−(5/2)u′ for u′ ∈ [−3/5,0] and g = −1/4−(5/12)u′ for u′ ∈ [−1,−3/5]. Hence A(1/3) = ½·(−49/36)−1/12 = −55/72, A′(1/3) = −13/12−4/3+5/2 = 1/12, and A′ = −13/12+5/12 < 0 just after k = 13/30. By concavity max A ≤ −55/72+(1/12)(13/30−1/3) = −34/45 < −3/4.
+For the multiplier −3/5 take the split x±y, y = (5/24,−1/8): x+y has u = −1/12, v = 1, x_1 = 11/24, it is not in ◊ and U = 1−55/24 = −31/24; x−y has u = −1/4, v = 1/3, by symmetry it belongs to the second region with (u,v) replaced by (1/3,−1/4), and U ≥ g = 1/9−5/24 = −7/72. Continue with nearly optimal sign strategies on the two halves. The payoff is arbitrarily close to a number ≥ ½(−31/24)−7/72 = −107/144. ∎
+
+@@NUM@@
+
+## 10. Literature (searched after version 1 of the proofs was saved, 22 December 2026, 01:48–01:50 PT)
+
+No search result came from a copy of this repository.
+
+* *Without weights* the coincidence of the classes ε_J = ±1 and |ε_J| ≤ 1 for the weak type (1,1) estimate is known: F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg, On weak weighted estimates of the martingale transform and a dyadic shift, Anal. PDE 11 (2018), 2089–2109, in the version arXiv:1612.03958, Section 2.6 and Corollary 2.7 (Section 2 is the case w = 1); A. Reznikov, A. Volberg, The weak type estimates of two different martingale transforms coincide, in: Analysis of Operators on Function Spaces, Trends in Mathematics, Birkhäuser 2019, 259–274 (abstract: "unweighted weak type estimate"; the full text was not available to me). Both proofs use the explicit Bellman function. The first paper stresses that the coincidence is "absolutely not evident", because L^{1,∞} is not a normed space; for the weighted problem (its Section 3) it works with |ε_J| ≤ 1 and does not state a coincidence.
+* *With A_1 weights* I found only bounds for the size of the constant: A. K. Lerner, S. Ombrosi, C. Pérez (Math. Res. Lett. 16 (2009), 149–156), A. Osękowski (Weighted inequalities for martingale transforms and stochastic integrals, multipliers in [−1,1]), the lower bounds in arXiv:1612.03958 and arXiv:1711.10578. I found no statement equivalent to Theorems 5, 6 or 7. So they appear to be new; this is the result of a short search, not a proof of novelty.
+* The two-dimensional picture (moves parallel to the axes u, v) is that of the zigzag martingales of D. L. Burkholder, Ann. Probab. 12 (1984), 647–702. Continuous functions without strict touching are the "subaffine" functions of F. R. Harvey and H. B. Lawson, Dirichlet duality and the nonlinear Dirichlet problem, arXiv:0710.3991; Lemma 4.1 is their maximum principle, proved here directly. Neither paper is used as a black box.

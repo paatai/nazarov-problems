@@ -112,3 +112,10 @@ global solution with $-\ln u(x,0)=b\cdot x+o(|x|)$, all positive global solution
 hold almost surely. The proof is the same; the negative moments of the partition function come from the convex distance inequality on
 Poisson space (Reitzner).
 ```
+
+## Errata after the audit (22 December 2026, 01:48 PT)
+
+The hostile audit (`audit_hostile_B.md`) and the blind reconstruction (`blind_reconstruction_A2.md`) found no error in a proof. The following corrections concern the text around the theorems. The labels F1–F8 are those of the audit.
+
+- **F8.** Section 8: attraction as the time tends to infinity is proved along integer times. Uniqueness and the classification of all positive solutions hold also for solutions in real time, because such a solution is determined by its values at integer times.
+- The sheet N214 uses its own text; it replaces Section 8.

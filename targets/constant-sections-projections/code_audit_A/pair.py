@@ -20,15 +20,19 @@ def jac(K, taus): return np.array([K.lin(x, t, n).sum(axis=0) for x, t in zip(xc
 J = jac(K1, [m[1] for m in M1]); L = np.asarray(J*scale[:, None], float); U, S, V = np.linalg.svd(L, full_matrices=False)
 print('linearized operator (%d directions, %d unknowns): singular values: max %.2e, ..., %.2e, %.2e, smallest %.2e   [%.0fs]' % (nx, n, S[0], S[-3], S[-2], S[-1], time.time() - t0), flush=True)
 c0 = V[-1]; B = gr.zeta_nodes(n).reshape(n, -1); yg = gr.T.ravel(); z0 = c0@np.asarray(B, float); im = np.argmax(abs(z0)); c0 = c0*size/z0[im]; print('coefficients of P=E/E0 in the kernel (every 4th):', ' '.join('%.1e' % abs(v/c0[0]) for v in c0[::4]))
-nf = np.asarray(B[:, im], float); fac = S[0]/np.linalg.norm(nf); Li = np.linalg.pinv(np.vstack([L, nf*fac]), rcond=1e-15)
+nf = np.asarray(B[:, im], float); fac = S[0]/np.linalg.norm(nf); Ua, Sa, Va = np.linalg.svd(np.vstack([L, nf*fac]), full_matrices=False); Li = lambda cut, b: Va.T@(np.where(Sa > cut, 1/np.maximum(Sa, 1e-300), 0)*(Ua.T@b))
 print('kernel element: E(1)=%.3e, max |zeta| at y=%.4f, zeta(1)/max=%.4f' % (float(c0@np.asarray(gr.E(np.array([gr.u1]), n)[:, 0], float)), yg[im], (c0@np.asarray(B[:, np.argmax(yg)], float))/size))
 def resid(c): 
     K2 = Body(r['H1'], gr, np.asarray(c, LD)); return K2, np.array([K2.M(x, m[1])[0] - m[0] for x, m in zip(xc, M1)])
 c = np.asarray(c0, LD)
-for it in range(9):
-    K2, R = resid(c); print('   Newton %d: max |M2-M1| at the collocation directions %.3e   weighted %.2e  [%.0fs]' % (it, abs(R).max(), abs(R*scale).max(), time.time() - t0), flush=True)
-    c = c - np.asarray(Li@np.concatenate([np.asarray(R*scale, float), [float(np.sum(LD(1)*nf*c) - LD(size))*fac]]), LD)
-K2, R = resid(c); pickle.dump(dict(H1=r['H1'], c=c, y0=y0, pr=pr, vmap=vmap, x0=r['x0'], amp=amp, de=de, be0=be0), open('/tmp/work/n109_pair_%s_%s_%s_%d_%g.pkl' % (y0, pr.replace(':', '_'), amp, n, size), 'wb'))
+cuts = [3e-1, 1e-1, 3e-2, 3e-2, 1e-2, 1e-2, 3e-3, 3e-3, 1e-3, 1e-3, 3e-4, 3e-4, 1e-4]
+best = (9, None)
+for it, cut in enumerate(cuts):
+    K2, R = resid(c); print('   Newton %d (cut %.0e): max |M2-M1| at the collocation directions %.3e   weighted %.2e  [%.0fs]' % (it, cut, abs(R).max(), abs(R*scale).max(), time.time() - t0), flush=True)
+    if abs(R).max() < best[0]: best = (abs(R).max(), c.copy())
+    elif abs(R).max() > 20*best[0]: break
+    c = c - np.asarray(Li(cut, np.concatenate([np.asarray(R*scale, float), [float(np.sum(LD(1)*nf*c) - LD(size))*fac]])), LD)
+c = best[1]; K2, R = resid(c); pickle.dump(dict(H1=r['H1'], c=c, y0=y0, pr=pr, vmap=vmap, x0=r['x0'], amp=amp, de=de, be0=be0), open('/tmp/work/n109_pair_%s_%s_%s_%d_%g.pkl' % (y0, pr.replace(':', '_'), amp, n, size), 'wb'))
 p, q, X = K2.pqX(yy); print('K2: min p %.3f min q %.3f' % (p.min(), q.min()))
 print('test at other directions: x=1-<u,e>^2, M1, M2-M1, linear contribution of one cap alone, |M2-M1| if only zeta is scaled by 1/2 (not a solution)')
 Kh = Body(r['H1'], gr, c/2)

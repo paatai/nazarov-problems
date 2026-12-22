@@ -302,3 +302,5 @@ Twenty-six items; [De], [Ra], [RS1], [RS2] and [Ru] are new. DOIs are not printe
   four runs, clean log, no auxiliary files. The paper stays FINAL.
 
 **Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 436c3532386b464cd6ab14a7b56e3e6c, `main.pdf` 26 pages, md5 386a76860566bb50737bbcf55e02ab10; four runs, clean log. The paper stays FINAL.
+
+**Credit to Tanabe (22 December 2026, 01:51 PT).** One sentence in Section 1.6 (paragraph "Quasi-analytic classes") and the reference [Ta] (H. Tanabe, J. Math. Soc. Japan 19 (1967), 521–542, Theorem 3.3, compared with the source) are added, as a paper audit of `paper/smooth-backward-nonuniqueness` suggested; the bibliography now has 27 items, and [Z1] is number 27. Nothing else changed. `main.tex` md5 4f55b7e20bec36239d92087c3ebafb71, `main.pdf` 26 pages, md5 357a4ecf5000d270d4fdfa46366eaca8; four runs, clean log. The paper stays FINAL.

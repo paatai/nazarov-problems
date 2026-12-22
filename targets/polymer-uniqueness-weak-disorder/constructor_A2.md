@@ -296,3 +296,12 @@ hypercontractivity.
 $p$-th and negative moments of the point-to-point partition function and the local limit theorem in $L^1$ with a polynomial rate.
 Forcing that is correlated in time or not Gaussian; the lattice.
 ```
+
+## Errata after the audit (22 December 2026, 01:48 PT)
+
+The hostile audit (`audit_hostile_B.md`) and the blind reconstruction (`blind_reconstruction_A2.md`) found no error in a proof. The following corrections concern the text around the theorems. The labels F1–F8 are those of the audit.
+
+- **F4.** Section 8, last sentence of the last item ("For some Ψ = o(|x|) this fails, see (D)"): add "if β > 0". For β = 0 the attraction holds for all Ψ = o(|x|).
+- **F6.** Section 1 (and `constructor_A.md`, Section 5): also for φ of any sign one small β works for all σ < 1. For β ≤ β₁(d,φ) the hypotheses (W1)–(W3) hold with p = 2, θ = 1/8: (W1) is `constructor_A.md`, Lemma 3(a); (W3) is Lemma 5 there; (W2) is Lemma 3(c) there together with ‖Z^{±,τ}_a−Z^{±,τ}_{a'}‖₂ ≤ C|a−a'|^{1/4}, which follows as Lemma 3(b) there with the window min(τ,1/|a−a'|). Theorem 6(a) then gives all statements (0)–(vii). So the dependence of β₀ on σ in `constructor_A.md`, Theorem 2, disappears.
+- For fixed b and all Ψ = o(|x|) the convergence as t → ∞ holds in probability; this follows from (v), because the noise is stationary in time.
+- The sheet N214 uses its own text; it replaces Section 8.

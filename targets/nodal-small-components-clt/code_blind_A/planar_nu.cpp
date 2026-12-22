@@ -57,6 +57,6 @@ int main(int argc,char**argv){
     if((c+1)%500==0||c+1==nconf){ FILE*f=fopen(argv[3],"w"); double n=c+1; fprintf(f,"configurations %d, inner area %.0f\n",c+1,area);
       for(int r=0;r<nR;r++){ fprintf(f,"rho=%-5g nu(0)=%.6e +- %.1e\n",rhos[r],S[r]/n,sqrt((S2[r]/n-S[r]*S[r]/n/n)/n));
         for(int it=1;it<nT;it++){ double m=D[it*nR+r]/n, se=sqrt((D2[it*nR+r]/n-m*m)/n), T=Ts[it];
-          fprintf(f,"   T=%.1f  (nu(T)-nu(0))/nu(0)=%9.5f +- %.5f   /T^2: %9.5f   /T^4: %9.5f +- %.5f\n",T,m*n/S[r],se*n/S[r],m*n/S[r]/T/T,m*n/S[r]/pow(T,4),se*n/S[r]/pow(T,4)); } }
+          fprintf(f,"   T=%.2f  (nu(T)-nu(0))/nu(0)=%9.5f +- %.5f   /T^2: %9.5f   /T^4: %9.5f +- %.5f\n",T,m*n/S[r],se*n/S[r],m*n/S[r]/T/T,m*n/S[r]/pow(T,4),se*n/S[r]/pow(T,4)); } }
       fclose(f); } }
 }

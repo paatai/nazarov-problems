@@ -40,13 +40,13 @@ and differ at every t ∈ [0, t_*). The linear equation (Ae)′ = −(I − P(t)
 | Theorems 1 and 2, every s > 1 | two independent proofs (a third one for the C^∞ version) |
 | Corollary 3 (Problem 3.4 of Lions and Malgrange) | two independent derivations |
 | Theorem 4 (explicit scalar parabolic equation) and the passage from it to the question; Gevrey order 2 | two checks of the same proof: by the recorder who found it (by hand, symbolically, and numerically in `code_record/`), and by the second reader (`audit_explicit_example.md`). Related: the 2×2 version for every s > 1 (A2, Theorem 10) passed the hostile audit; the author of `constructor_A.md` wrote a scalar form with the reflection x ↦ π − x at about the same time (A3, Part VIII) |
-| (a) every class C{M} that is not quasi-analytic, M_l/l! log-convex (A2, Theorems 5 and 9) | **one check** (hostile audit) |
-| (b) which operators A (A2, Theorems 6 and 7) | **one check** (hostile audit) |
-| (c) A ≥ 0 and D𝒢 self-adjoint: uniqueness | injective A: verified earlier (target `backward-uniqueness`); A ≥ 0 with a kernel: **one check** (A2, Part III) |
-| 𝒢 = 0 near the origin is possible (one sentence on the sheet) | **one check** (found in the audit, Remark M1; two lines) |
+| (a) every class C{M} that is not quasi-analytic, M_l/l! log-convex (A2, Theorems 5 and 9) | two checks: hostile audit, and `blind_reconstruction_A2.md` (md5 fbb738bf4147f8b34c88cfa426a25af6, 22 December 2026, 00:12 PT; VALID, own proofs) |
+| (b) which operators A (A2, Theorems 6 and 7) | two checks: hostile audit, and `blind_reconstruction_A2.md` (VALID, own proofs) |
+| (c) A ≥ 0 and D𝒢 self-adjoint: uniqueness | injective A: verified earlier (target `backward-uniqueness`); A ≥ 0 with a kernel: two checks (hostile audit of A2, Part III; `blind_reconstruction_A2.md`, Remark 8, VALID) |
+| 𝒢 = 0 near the origin is possible (one sentence on the sheet) | two checks: found in the audit (Remark M1; two lines); `blind_reconstruction_A3.md`, Addition 16, VALID |
 | A2, Theorem 10 and Corollary 11 (explicit 2×2 system for every s > 1) | one check; not on the sheet (Theorem 4 replaces it there) |
 
-The sheet says which parts have been checked only once.
+Until 22 December 2026 the sheet said that (a)–(c) had been checked only once; since 01:47 PT it says that each of them passed both checks. (Table updated 01:51 PT.)
 
 ## Fixes
 Fixes 1–5 (Section 7 of the audit): all applied on the sheet; listed as errata at the end of `constructor_A.md`. F1–F5 (Section B4) concern `constructor_A2.md`; they are listed in `constructor_A3.md`, Section 1, and F1–F4 are applied on the sheet (F5 is not used there). Statements that the question is open were changed
@@ -55,7 +55,7 @@ on the sheets N181, N182, N183, in `catalog/openness/F_operators_pde.md` and in 
 ## Known and new
 - Known: the mechanism of the first proof (nilpotent blocks that decay first slowly and then fast, transfer to faster blocks by exponentially small terms, infinitely many steps in finite time): A. Pliś, J. Math. Mech. 9 (1960), 557–562, for elliptic systems with C^m coefficients. A version of Theorem 2 with P ∈ C^m, m < ∞, can be read off from it (A2, Proposition P). A. Pliś, Comm. Pure Appl.
   Math. 14 (1961), 599–617, has elliptic operators with C^∞ coefficients; a C^∞ version of Theorem 2 may be implicit there. This paper was not accessible; it is quoted after Alinhac (Journées EDP 1981, exp. 7) and Matsumoto (Proc. Japan Acad. 50 (1974), 100–103). Making the coefficient of a linear equation autonomous by an additional unknown is standard.
-- New as far as we can tell: the answer to the question of the source; the C^∞ and Gevrey versions for A > 0 and for coercive forms, hence the answer to Problem 3.4 of Lions and Malgrange; the explicit parabolic equation; (a) and (b). No example of backward non-uniqueness for a parabolic equation with coefficients that are C^∞ in all variables was found.
+- New as far as we can tell: the answer to the question of the source; the C^∞ and Gevrey versions for A > 0 and for coercive forms, hence the answer to Problem 3.4 of Lions and Malgrange; the explicit parabolic equation; (a) and (b), except the positive half of (a) for coercive forms. For most sequences M (M_{j+l} ≤ C^{j+l}M_jM_l) that half follows from H. Tanabe, J. Math. Soc. Japan 19 (1967), 521–542, Theorem 3.3, and for forms analytic in t from T. Kato, H. Tanabe, Osaka J. Math. 4 (1967), 1–4 (corrected on 22 December 2026). No example of backward non-uniqueness for a parabolic equation with coefficients that are C^∞ in all variables was found.
 - Citation indexes, 21 December 2026: no work cites the source. Among the works that cite Lions–Malgrange none answers Problem 3.4 (titles read); it is recalled as a problem in arXiv:1912.09372, Remark 11.
 
 ## Open

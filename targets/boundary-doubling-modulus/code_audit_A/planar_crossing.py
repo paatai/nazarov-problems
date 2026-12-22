@@ -11,7 +11,7 @@ def supN(k,b,nt=60001,nth=240):
         z=np.exp(t+1j*a); q=1-1/z**2; q=np.abs(q)*np.exp(1j*np.angle(q)); d=np.exp(b/np.pi*(np.log(np.abs(q))+1j*np.angle(q)))      # Im(1-1/z^2)>0 in the upper half-plane
         g=d*z; F=np.concatenate([[0],np.cumsum((g[1:]+g[:-1])/2)*dt])+g[0]/(1-2*b/np.pi)                                          # phi, starting from the sector asymptotics
         R=np.log(np.abs(F)); lam=2*k+2; s=np.abs(d)**2                                                                             # int_{-inf}^t e^{lam s}s(t)dt, scaled by e^{-lam t}
-        e=np.exp(-lam*dt); inc=(s[1:]+e*s[:-1])*dt/2*(lam*dt/2/np.tanh(lam*dt/2))/(lam*dt/2/np.tanh(lam*dt/2)); c=np.empty(nt); c[0]=s[0]/(lam-4*b/np.pi)
+        e=np.exp(-lam*dt); c=np.empty(nt); c[0]=s[0]/(lam-4*b/np.pi)
         wt=(1-e)/lam/((1+e)/2)
         for i in range(1,nt): c[i]=e*c[i-1]+wt*(s[i]+e*s[i-1])/2
         lc=np.log(c)+lam*t

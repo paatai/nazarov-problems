@@ -1,7 +1,6 @@
-"""Random plane wave (covariance J_0) in the half-plane H={x_2>=0}: Monte Carlo for the two probabilities of Theorem 4.
-lambda_R: mean number, per unit length of the boundary, of boundary zeros whose nodal line in H leaves the disc of radius R about the zero (9.1).
-arm_R: probability that the component of {F != 0} in H at a boundary point leaves the disc of radius R about it (9.2).
-Also counted: nodal lines in H that separate the two signs over a boundary interval (the claim behind (9.3))."""
+"""Random plane wave (covariance J_0) in the half-plane H={x_2>=0}: Monte Carlo for the two quantities behind Theorem 3.
+lambda_R: mean number, per unit length of the boundary, of boundary zeros whose nodal line in H leaves the disc of radius R about the zero (5.1).
+arm_R: probability that the component of {F != 0} in H that contains a boundary point leaves the disc of radius R about it (Theorem 3 (ii))."""
 import sys, numpy as np, contourpy
 from scipy import ndimage as ndi
 A, B, h = 240.0, 170.0, 0.25; Rs = [5, 10, 20, 40, 80, 160]; nsim = int(sys.argv[1]); rng = np.random.default_rng(int(sys.argv[2]))

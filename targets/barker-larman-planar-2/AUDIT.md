@@ -14,8 +14,8 @@ Curated by Paata Ivanisvili
 | `audit_hostile_A.md` | e2f15fae1940574cd018ca87bf6635da | audit A; Section 8: extension to other discs |
 | `audit_hostile_B.md` | dc261348c9f72de3d389504b1fbea4a3 | audit B |
 | `blind_statements_A.md` | d67267dc0344aff9d1add6a06f92a0b0 | level 1 (statement only); the level-2 file was not opened |
-| `blind_reconstruction_A.md` | @@BLINDMD5@@ | own complete proof of Theorem 1 |
-| `code_A/`, `code_audit_A/`, `code_audit_B/`, `code_blind_A/` | – | numerical evidence only; no proof uses a computation |
+| `blind_reconstruction_A.md` | 9674bfa1070d6a67a7671288a6cfdb3e | own complete proof of Theorem 1 |
+| `code_A/`, `code_audit_A/`, `code_audit_B/`, `code_blind_A/`, `code_recorder/` | – | numerical evidence only; no proof uses a computation |
 
 ## 2. Checks of the case N = 4 (disc of radius √2)
 
@@ -35,7 +35,7 @@ Both audits contain own numerical tests (one function f with corrections on both
 **General theorem.** Let N ≥ 4 be even, 1 ≤ p < N/2 coprime to N. For every k ≥ 2 and ε > 0 there is a convex body K with C^∞ boundary of positive curvature, invariant under the rotation by 4π/N, B ⊂ int K, ‖ρ_K − sec(πp/N)‖_{C^k} < ε, such that K and its rotation by 2π/N are different and have equal chords on every tangent line of the unit circle.
 **Corollary.** For every r ≥ 1, every C^k neighbourhood of rB contains two different centrally symmetric such bodies (N = 2^m). For r = 1 this answers the last sentence of the source ("even in a small neighborhood of the unit ball").
 
-This is not in `constructor_A.md`. It was found twice, independently: in `audit_hostile_A.md`, Section 8 (the proof of the report uses the kinetic function only through K(0) = 0, K'(0) = 1, K''(0) ≠ 0, K₋(t) = −K₊(−t)), and in the paper `paper/barker-larman-counterexample` (main.tex md5 cb33d1031f1ee5b1569c01d0ace60dc4, Remark 11.1; Sections 2–10 are written for general N and p). Checks:
+This is not in `constructor_A.md`. It was found twice, independently: in `audit_hostile_A.md`, Section 8 (the proof of the report uses the kinetic function only through K(0) = 0, K'(0) = 1, K''(0) ≠ 0, K₋(t) = −K₊(−t)), and in the paper `paper/barker-larman-counterexample`, whose Sections 2–10 are written for general N and p (Remark 11.1 of draft 2, main.tex md5 cb33d1031f1ee5b1569c01d0ace60dc4, the version read by both paper auditors; Theorem 1 and Corollary 1 of the final version of 22 December, 01:39 PT, md5 c9571e2afa4d85a2b49484b9a7139d30). Checks:
 
 | Check | Verdict on the general case |
 |---|---|
@@ -45,7 +45,7 @@ This is not in `constructor_A.md`. It was found twice, independently: in `audit_
 
 There was no blind reconstruction of the general case. The two paper audits are complete readings of a complete proof by two readers who did not know each other's reports; together with the independent derivation in audit A the general theorem counts as verified.
 
-*Remark of the recorder (one reading, not on the sheet).* The blind proof works for the other discs too. Replace e(x) = tan(π/4 + x/2) by e(x) = 2cos²β·tan(β + x/2), β = πp/N, and the shifts π, π/2 by 4π/N, 2π/N. Section 2 of the blind report uses only that 2β is an odd multiple of 2π/N. Sections 4–8 use only that e is smooth near 0 with e'(0) = 1 and e''(0) = tan β > 0; then B(a) = a + ⅔tan β·a² + O(a³) and κ ≈ ⅔tan β·a, and the constants depend on β. The length X of the landing interval must be chosen smaller than π/N.
+*Remark of the recorder (one reading, not on the sheet).* The blind proof works for the other discs too. Replace e(x) = tan(π/4 + x/2) by e(x) = 2cos²β·tan(β + x/2), β = πp/N, and the shifts π, π/2 by 4π/N, 2π/N. Section 2 of the blind report uses only that 2β is an odd multiple of 2π/N. Sections 4–8 use only that e is smooth near 0 with e'(0) = 1 and e''(0) = tan β > 0; then B(a) = a + ⅔tan β·a² + O(a³) and κ ≈ ⅔tan β·a, and the constants depend on β. The length X of the landing interval must be chosen smaller than π/N. Tested numerically for (N, p) = (6, 1) and (8, 3), see Section 4.
 
 ## 4. Notes of the recorder on the blind proof
 
@@ -58,13 +58,15 @@ Read completely (first version with md5 991a04664b2874780aba1113a21ae6e1, then a
 5. *Convergence (Lemma 8).* The factor Λ in (7.5) does not depend on m, since the smoothing operators are convolutions with kernels of bounded L¹ norm and compositions with id + small change the top norm by a factor 1 + O(ϵ). Then (7.6) with large m gives decay faster than every power of a_r. The induction for (7.2) closes with q = 2k + 10, m₀ = k + q + 2 + ⌈log₂ 2Λ⌉.
 6. *Landing (Section 8).* a_rW_r^{−i} → 0 for every i, so g − id and h − id are flat at X; (8.1): a_r^{−2k−3}a_r^{2k+10} ≤ a_r.
 
+*Own numerical test of this proof* (`code_recorder/landing_check.py`, independent of `code_blind_A/`). One correction reduces a defect of relative size 1.3·10⁻⁶ to 9·10⁻¹¹ (quadratic remainder); with the opposite sign in ν_j the defect doubles. Nine stages with a₀ = 0.01: with the corrections max|𝔢_r|/a_r² goes from 3·10⁻⁶ (stages 2, 3) down to rounding level 10⁻¹⁰; without them it grows by the factor 4 per stage until the orbits are no longer ordered (stage 7). The mean value of the defect is zero up to rounding. The same for (N, p) = (6, 1) and (8, 3).
+
 The proof uses only calculus. It gives a little more than Theorem 1: ∂K coincides with the circle of radius √2 outside four short arcs. It does not use hyperbolic fixed points, exponentially small splitting or Gevrey norms.
 
 ## 5. Known and new
 
 - *Known:* the chord map, its area preservation, the necessary condition (equal and even numbers of vertices), and the remark that the conjecture concerns two invariant circles of one map (Barker–Larman 2001, method attributed to C. A. Rogers). Exponentially small splitting (Fontich–Simó 1990); near-invariant functions of maps close to the identity (Benettin–Giorgilli 1994); Gevrey norms with a composition rule (Marco–Sauzin 2003); two broken separatrices restored by one function when a free strip is available (Berger–Turaev 2019, Section 5).
 - *New as far as we can tell:* the planar counterexample, near √2B and near every disc. Searches of 21 and 22 December 2026 by both audits, the paper audits and the blind report's author (arXiv, OpenAlex, Crossref, Zenodo, web). In dimensions 3 and 4 there are unrefereed counterexamples of 2026 in which one body is a ball (S. Chen; J. Haddad, arXiv:2612.32525); this is impossible in the plane.
-- *Consistency:* N = 4 (even); ∂K and ∂Rot K meet in exactly four points in the first construction, and in four arcs in the second one; the older rigidity results of `targets/barker-larman-planar` are not contradicted (near odd discs the number of boundary intersections of the new pairs tends to infinity).
+- *Consistency:* N = 4 (even); ∂K and ∂Rot K meet in exactly four points in the construction with separatrices, and in four arcs in the construction of the blind proof; the older rigidity results of `targets/barker-larman-planar` are not contradicted (near odd discs the number of boundary intersections of the new pairs tends to infinity).
 
 ## 6. Open
 
@@ -72,4 +74,4 @@ Pairs with real-analytic boundaries; a description of all pairs; an exact pair n
 
 ## 7. Record
 
-Sheet N116: "disproved" (progress full), recorded 22 December 2026, @@TIME@@ PT. The verbatim question of the source is a question of existence, and its answer is yes; the label refers to the problem as restated on the sheet (must K₁ = K₂?) and to Conjecture 2 of Barker and Larman. Literature status: STILL OPEN (no answer for the plane in the literature). Paper: `paper/barker-larman-counterexample` (second construction, all discs), in preparation. The earlier paper `paper/barker-larman-planar` has new status sentences (version 1.2).
+Sheet N116: "disproved" (progress full), recorded 22 December 2026, 01:32 PT. The verbatim question of the source is a question of existence, and its answer is yes; the label refers to the problem as restated on the sheet (must K₁ = K₂?) and to Conjecture 2 of Barker and Larman. Literature status: STILL OPEN (no answer for the plane in the literature). Paper: `paper/barker-larman-counterexample` (proof with two separatrices, all discs), final since 22 December, 01:39 PT (both paper audits: ACCEPT WITH FIXES, all fixes applied). The earlier paper `paper/barker-larman-planar` has new status sentences (version 1.2).

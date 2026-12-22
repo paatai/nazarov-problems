@@ -32,6 +32,6 @@ def smin(kap, n, M, L=0.25):
     return v[0]
 for kap, name in ((1.0, 'hypothesis (3.1) holds, kappa=1'), (-1.0, 'opposite sign, kappa=-1')):
     print(name)
-    for n in (50, 100, 200, 400):
+    for n in ((50, 100, 200, 400) if kap > 0 else (50, 100, 200)):
         v = smin(kap, n, 160 if n < 400 else 240)
         print('   n=%d   min = %.4g   min/n^3 = %.4g' % (n, v, v / n**3), flush=True)

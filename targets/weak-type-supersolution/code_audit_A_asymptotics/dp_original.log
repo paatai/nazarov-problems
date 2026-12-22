@@ -1,0 +1,38 @@
+Curated by Paata Ivanisvili
+Output of dp_original.c (gcc -O3 -march=native -ffast-math). k_N is the ratio of an actual strategy: a lower bound of C(Q)/Q (Q = 0: Q = infinity, smallest step 1/N).
+--- Q = 1 (known constant 2; here 2(N+1)/(N+2))
+Q 1 S 1 N 16 P 20 J 0 : k_N = 1.88889 (lower bound of C(Q)/Q)   (log N = 2.7726, 5 iterations)
+Q 1 S 1 N 24 P 31 J 0 : k_N = 1.92308 (lower bound of C(Q)/Q)   (log N = 3.1781, 6 iterations)
+Q 1 S 1 N 32 P 41 J 0 : k_N = 1.94118 (lower bound of C(Q)/Q)   (log N = 3.4657, 7 iterations)
+Q 1 S 1 N 48 P 62 J 0 : k_N = 1.96000 (lower bound of C(Q)/Q)   (log N = 3.8712, 8 iterations)
+Q 1 S 1 N 64 P 83 J 0 : k_N = 1.96970 (lower bound of C(Q)/Q)   (log N = 4.1589, 8 iterations)
+--- Q = infinity, all steps over w = Qm (J = S), and only small ones (J = 1)
+Q 0 S 4 N 32 P 41 J 4 : k_N = 3.35107   (log N = 3.4657, 11 iterations)
+Q 0 S 4 N 64 P 83 J 4 : k_N = 3.86290   (log N = 4.1589, 14 iterations)
+Q 0 S 4 N 128 P 166 J 4 : k_N = 4.38091   (log N = 4.8520, 16 iterations)
+Q 0 S 4 N 256 P 332 J 4 : k_N = 4.89688   (log N = 5.5452, 18 iterations)
+Q 0 S 4 N 512 P 665 J 4 : k_N = 5.41279   (log N = 6.2383, 19 iterations)
+Q 0 S 8 N 32 P 41 J 8 : k_N = 3.37725   (log N = 3.4657, 13 iterations)
+Q 0 S 8 N 64 P 83 J 8 : k_N = 3.89243   (log N = 4.1589, 14 iterations)
+Q 0 S 8 N 128 P 166 J 8 : k_N = 4.41414   (log N = 4.8520, 16 iterations)
+Q 0 S 8 N 256 P 332 J 8 : k_N = 4.93754   (log N = 5.5452, 18 iterations)
+Q 0 S 16 N 32 P 41 J 16 : k_N = 3.39736   (log N = 3.4657, 14 iterations)
+Q 0 S 16 N 64 P 83 J 16 : k_N = 3.91507   (log N = 4.1589, 16 iterations)
+Q 0 S 16 N 128 P 166 J 16 : k_N = 4.43750   (log N = 4.8520, 16 iterations)
+Q 0 S 32 N 32 P 41 J 32 : k_N = 3.40275   (log N = 3.4657, 13 iterations)
+Q 0 S 32 N 64 P 83 J 32 : k_N = 3.92041   (log N = 4.1589, 15 iterations)
+Q 0 S 8 N 32 P 41 J 1 : k_N = 2.98072   (log N = 3.4657, 15 iterations)
+Q 0 S 8 N 64 P 83 J 1 : k_N = 3.40842   (log N = 4.1589, 18 iterations)
+Q 0 S 8 N 128 P 166 J 1 : k_N = 3.83975   (log N = 4.8520, 20 iterations)
+Q 0 S 8 N 256 P 332 J 1 : k_N = 4.27045   (log N = 5.5452, 22 iterations)
+Q 0 S 16 N 256 P 332 J 16 : k_N = 4.96120   (log N = 5.5452, 18 iterations)
+--- finite Q (S = 8)
+Q=2 S=8 N=[32, 64, 128]: k_N = 2.2046 2.2423 2.2594; linear extrapolation in 1/N: 2.2800 2.2764
+Q=4 S=8 N=[32, 64, 128]: k_N = 2.5178 2.5841 2.6194; linear extrapolation in 1/N: 2.6504 2.6547
+Q=8 S=8 N=[32, 64, 128]: k_N = 2.8144 2.9354 2.9998; linear extrapolation in 1/N: 3.0564 3.0643
+Q=16 S=8 N=[32, 64, 128]: k_N = 3.0705 3.2647 3.3823; linear extrapolation in 1/N: 3.4589 3.4999
+Q=32 S=8 N=[32, 64, 128]: k_N = 3.2180 3.5501 3.7367; linear extrapolation in 1/N: 3.8823 3.9232
+Q 32 S 8 N 256 P 332 J 8 : k_N = 3.85039 (lower bound of C(Q)/Q)   (log N = 5.5452, 17 iterations)
+Q 64 S 8 N 128 P 166 J 8 : k_N = 4.04395 (lower bound of C(Q)/Q)   (log N = 4.8520, 16 iterations)
+Q 64 S 8 N 256 P 332 J 8 : k_N = 4.22392 (lower bound of C(Q)/Q)   (log N = 5.5452, 17 iterations)
+Q 128 S 8 N 256 P 332 J 8 : k_N = 4.54630 (lower bound of C(Q)/Q)   (log N = 5.5452, 17 iterations)

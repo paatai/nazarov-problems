@@ -1,2 +1,5 @@
 run started 2026-12-22 01:36:52 PT, 80 digits, families 2 and 3
 two points close: triples 800, saddles 1600, M=1 800, M=2 0, no conclusion 0, integration failed 0, equilibrium 2e-66, id 5e-66, (3.4) 6e-61, sign tests 19200 | violations: 0
+three points close: triples 800, saddles 1600, M=1 800, M=2 0, no conclusion 0, integration failed 0, equilibrium 2e-59, id 3e-59, (3.4) 2e-57, sign tests 19200 | violations: 0
+exit code 0
+run ended 2026-12-22 01:43:49 PT

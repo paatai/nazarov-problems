@@ -2,9 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of N069 for three points (target `skeleton-sphere-three`)
 
-**FIRST VERSION. The proofs have been checked; the numerical runs with nearly degenerate triples are still in progress (Section 6 will be completed).**
-
-Audited file: `constructor_A.md`, md5 a56c0b9b976a8549686a8533915d2cb6 (checked). Read completely, every formula recomputed. Also read: `paper/sphere-skeletons/main.tex`, Sections 1–4, 8, 10 (md5 1b3e96fe8ac357b976d45b2a1213bb2e); the claims and Sections 1–4 of `targets/skeleton-sphere-pendant/constructor_A.md`; the sheet N069. Not opened: every `blind_*` file. Script and output: `code_audit_A/`.
+Audited file: `constructor_A.md`, md5 a56c0b9b976a8549686a8533915d2cb6 (checked before and after the audit). Read completely, every formula and every sign recomputed. Also read: `paper/sphere-skeletons/main.tex`, Sections 1–4, 8, 10 (md5 1b3e96fe8ac357b976d45b2a1213bb2e); the claims and Sections 1–4 of `targets/skeleton-sphere-pendant/constructor_A.md`; the sheet N069. Not opened: every `blind_*` file and `code_blind_A/`. Scripts and outputs: `code_audit_A/`.
 
 ## 1. Verdict
 | Claim | Verdict |
@@ -20,7 +18,7 @@ Audited file: `constructor_A.md`, md5 a56c0b9b976a8549686a8533915d2cb6 (checked)
 **Overall: VALID. No mathematical fix.** Question 12.6 of the source is answered completely for N = 3. The problem N069 (all N ≥ 2) stays partial.
 
 ## 2. Recommendations (not needed for correctness)
-- **R1.** Replace Sections 6.1–6.2 by the elementary argument of Section 4 below. Then Theorem 2 needs from the paper only the structure theorem (Theorem 1.4), the openness of the type (Proposition 1.6), the bound of at most five critical points and the existence of the two examples (Theorem 1.8(c)), not the long Section 8. It also gives more: the zero graph consists of the two shorter sides (one maximum) or of all three sides (two maxima).
+- **R1.** Replace Sections 6.1–6.2 by the elementary argument of Section 4 below. (This argument is mine. Nobody else has checked it yet; it needs a second reader before it is recorded as verified.) Then Theorem 2 needs from the paper only the structure theorem (Theorem 1.4), the openness of the type (Proposition 1.6), the bound of at most five critical points and the existence of the two examples (Theorem 1.8(c)), not the long Section 8. It also gives more: the zero graph consists of the two shorter sides (one maximum) or of all three sides (two maxima).
 - **R2.** A second short way: Theorem 1 says that no configuration with different distances, not on a great circle, with two maxima has a saddle connection; this is the hypothesis of Theorem 1.10(c) of the paper, whose conclusion is Theorem 2. One sentence.
 - **R3.** Section 7, item 2: "the third point is reached by curves starting near the weak eigendirection" is not proved and not used; delete it or mark it as an observation.
 
@@ -38,11 +36,13 @@ Audited file: `constructor_A.md`, md5 a56c0b9b976a8549686a8533915d2cb6 (checked)
 **Degenerate cases.**
 | Case | Where it matters | Covered? |
 |---|---|---|
-| two equal distances | "No ties"; without the hypothesis Theorem 1 is false (Remark in Section 5, and Section 6 below) | excluded in Theorem 1; probability zero. If such a configuration is Morse–Smale, Theorem 2 holds for it, because the type is constant near it |
+| two equal distances | "No ties"; without the hypothesis Theorem 1 is false: see after the table | excluded in Theorem 1; probability zero. If such a configuration is Morse–Smale, Theorem 2 holds for it, because the type is constant near it |
 | points on a great circle | linear independence (κ ≠ 0, α ≠ 0, the u_k not parallel) | the same |
 | points near a great circle, nearly colliding points | nowhere: the proof has no constants and no compactness argument, every inequality is strict for each configuration | yes |
 | a degenerate critical point | Lemma 5, (†) | excluded; probability zero (Proposition 1.5 of the paper) |
 | p = −a_k | then the two other points are symmetric to p and a_k has equal distances to them | excluded by the hypothesis; for p ∈ 𝕋 also by convexity |
+
+*Isosceles triangles.* The author's Remark in Section 5 (not used in the proof) is right, and more is true: if the base is shorter than the legs, all critical points are nondegenerate, the points are not on a great circle and there is one maximum, then there is always a saddle connection. Indeed the zero graph of the nearby generic triangles consists of the two shorter sides (Section 4), so it changes when the longer leg becomes the shorter one, while near a Morse–Smale configuration it is constant. So the hypothesis "different distances" cannot be dropped, and the exceptional set is a real wall between two labelled figure-eights. In 399 random isosceles triangles a connection occurred in all 201 with a short base and one maximum, and in no other.
 
 **"Exactly".** (i) Almost every configuration satisfies the hypotheses of Theorem 1, so it is Morse–Smale with a loopless zero graph. (ii) One maximum: two loops at one vertex; there is one such map on the sphere. (iii) Two maxima: the zero graph is a triangle, the skeleton its dual. (iv) Both occur on nonempty open sets (Theorem 1.8(c)). (v) Every Morse–Smale configuration, also one with equal distances or on a great circle, has one of the two types, since the type is locally constant and generic configurations are dense. (vi) For configurations that are not Morse–Smale the skeleton is not defined in the sense of the paper; they form a null set and the question does not ask for them. So the answer is complete.
 
@@ -64,11 +64,25 @@ This agrees with Section 6.2 and with Corollary 8.17 of the paper (there the ver
 - *Consistency.* The pendant theorem leaves the figure-eight, the theta graph and the digon with a loop; the present result removes the last one. The paper excludes the dumbbell and leaves (3), (5), (6) open; its Proposition 8.23 (parts of the boundary) and its simulations (theta for all of more than 8000 parameters with two maxima) agree with Theorem 2. In Proposition 8.23(c) the alternative "map (5)" does not occur.
 
 ## 6. Numerics (evidence only)
-Own program: critical points as roots of a polynomial of degree 5, polished on the sphere; both descending separatrices of every saddle integrated with an adaptive method of order 8 (relative tolerance 10^{−11}).
-Uniform triples: 3200 triples, 6531 saddles, 131 triples with two maxima (4.1 %; the paper has 4.2 %): no violation of Theorem 1, of Theorem 2, of Lemma 3, of the sign in Lemma 1 (79 944 tests), of (3) or of the index count (5). Identities (1), (2): error ≤ 2·10^{−11}. *Nearly degenerate families: in progress.*
+Own programs. Critical points: roots of a polynomial of degree 5. Both descending separatrices of every saddle: adaptive method of order 8, relative tolerance 10^{−11}. Tested for every triple: Lemma 1 (sign and formula (3.4)), Lemmas 2 and 3, Theorem 1, Theorem 2, and the statements (1)–(3), (5) of Section 4.
+
+*Run with 40 digits for the algebra* (80 digits for nearly colliding points; `three_check_mp.py`, `.log`, `three_check_mp80.log`), 800 triples per family; the last column counts violations of any tested statement.
+| Family | saddles | one / two maxima | violations |
+|---|---|---|---|
+| uniform | 1636 | 764 / 36 | 0 |
+| within 10^{−6}–10^{−1} of a great circle | 1689 | 711 / 89 | 0 |
+| two points at distance 10^{−4}–10^{−1} | 1600 | 800 / 0 | 0 |
+| three points within 10^{−3}–0.3 | 1600 | 800 / 0 | 0 |
+| two distances that differ by 10^{−8}–10^{−2} | 1689 | 711 / 89 | 0 |
+| nearly equilateral | 2074 | 326 / 474 | 0 |
+| a pair within 10^{−5}–10^{−1} of antipodal | 1600 | 800 / 0 | 0 |
+
+*Run in double precision* (`three_check.py`, `.log`), 8800 triples, among them 3200 uniform ones with 6531 saddles and 131 with two maxima (4.1 %; the paper has 4.2 %): no violation of Theorem 1 or Theorem 2.
+
+*A false alarm, for the record.* A first version of the second program reported 42 violations of Lemma 3 and 82 wrong signs for two nearly colliding points. They were rounding errors of my program: there the opposite side passes the saddle at a distance of about 10^{−9}, and arccos(q_k·p) returns 0. With 40 digits Lemma 3 holds in all these cases (2376 of 2376 tests in a separate sample; the arccos formula fails in 74 of them). The program now uses the chord.
 
 ## 7. Novelty and credit
-Web searches of 22 December 2026 (skeleton or basins of three points on the sphere; Weinstein skeleton of a section of O(3); stagnation points of three vortices): no determination of the skeletons for three points. Kidambi's thesis (1999) counts the critical points (his Proposition 4.3) and studies streamlines, which are the level lines of U, not the gradient lines. Tyurin (Izv. Math. 87 (2023), Section 4) states that the skeleton of a generic section of O(3) has two vertices and three edges; by Theorem 2 this is true exactly for the configurations with two maxima. New as far as I can tell: Lemma 1, Theorem 1, Theorem 2.
+Three web searches and four queries of the DOI registry on 22 December 2026 (skeleton or basins of three points on the sphere; Weinstein skeleton of a section of O(3); stagnation points of three vortices): no determination of the skeletons for three points. Kidambi's thesis (1999) counts the critical points (his Proposition 4.3) and studies streamlines, which are the level lines of U, not the gradient lines. Tyurin (Izv. Math. 87 (2023), Section 4) states that the skeleton of a generic section of O(3) has two vertices and three edges; by Theorem 2 this is true exactly for the configurations with two maxima. New as far as I can tell: Lemma 1, Theorem 1, Theorem 2.
 
 ## 8. Accepted wording for the sheet
-"For N = 3 exactly two skeletons are realized with positive probability: the figure-eight (when V has one local maximum) and the theta graph (when it has two); this is also the list for all Morse–Smale configurations of three points. If the three mutual distances are different, the points do not lie on a great circle and all critical points are nondegenerate, then the two descending separatrices of every saddle end at the two points nearest to it, one at each. In particular there is no saddle connection." Status of N069: **partial** (complete for N ≤ 3; open for N ≥ 4). The proof sketch in Section 13 (proposed sheet text) of the file is correct; I recommend the argument of Section 4 for its last step.
+"For N = 3 exactly two skeletons are realized with positive probability: the figure-eight (when V has one local maximum) and the theta graph (when it has two); this is also the list for all Morse–Smale configurations of three points. If the three mutual distances are different, the points do not lie on a great circle and all critical points are nondegenerate, then the two descending separatrices of every saddle end at the two points nearest to it, one at each. In particular there is no saddle connection." Status of N069: **partial** (complete for N ≤ 3; open for N ≥ 4). The proof sketch in Section 11 of the file (proposed sheet text) is correct. *Optional, only after a second reader has checked Section 4:* "The zero graph consists of the two shorter sides of the triangle if there is one maximum, and of all three sides if there are two."

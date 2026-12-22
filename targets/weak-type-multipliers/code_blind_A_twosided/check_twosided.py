@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from fractions import Fraction
 
 import numpy as np
 from scipy.optimize import linprog
@@ -158,9 +159,10 @@ def transform(phi, eps):
 
 
 def a1_pairs(w):
+    """the set of all pairs (mean, minimum) of w over dyadic intervals"""
     D = int(np.log2(len(w)))
-    return {(round(m, 9), round(c, 9)) for g in range(D + 1)
-            for m, c in zip(w.reshape(2**g, -1).mean(axis=1), w.reshape(2**g, -1).min(axis=1))}
+    rows = [np.c_[w.reshape(2**g, -1).mean(axis=1), w.reshape(2**g, -1).min(axis=1)] for g in range(D + 1)]
+    return {tuple(r) for r in np.unique(np.round(np.concatenate(rows), 9), axis=0).tolist()}
 
 
 class SignPolicy:
@@ -227,12 +229,14 @@ def concentrate(x1, x2, d, g, k, w, phi, eps):
         eps[g + r][m >> (d - r)] = -1 if x1 * x2 >= 0 else 1
 
 
-def multiplier_data(node, w, D, rng, greedy):
-    """phi and eps in [-1,1] for the given weight w (no copies): moves with 0 < |eps| < 1 where possible, chosen
-    among the best ones for U_J (greedy = 1: the best one), then the strategy of Lemma 3.2(C) outside the square"""
+def multiplier_data(node, w, D, rng, share):
+    """phi and eps in [-1,1] for the given weight w (no copies).  The moves are the best ones for U_J; with
+    probability "share" (and always at the start) the best one among the moves with |eps| < 1.
+    Outside the square: the strategy of Lemma 3.2(C)"""
     N = node.N
     eps, phi = [np.zeros(2**g) for g in range(D)], np.zeros(2**D)
     start = (rng.randrange(1, N), rng.randrange(1, N))
+    used = []
 
     def go(g, k, i, j, n):
         if g == D or not (0 < i < N and 0 < j < N):
@@ -241,14 +245,27 @@ def multiplier_data(node, w, D, rng, greedy):
         moves = [((p.f[i + a, j + b] + q.f[i - a, j - b]) / 2, a, b) for s in (-1, 1)
                  for a in range(0, s * (min(i, N - i) + 1), s) for b in range(0, s * (min(j, N - j) + 1), s) if a or b]
         inner = [t for t in moves if t[1] and t[2]]
-        moves = sorted(inner if inner and rng.random() < 0.8 else moves, reverse=True)
-        v, a, b = moves[0 if rng.random() < greedy else rng.randrange(min(4, len(moves)))]
+        v, a, b = max(inner if inner and (g == 0 or rng.random() < share) else moves)
         eps[g][k] = (a - b) / (a + b)
+        if a and b:
+            used.append(eps[g][k])
         go(g + 1, 2 * k, i + a, j + b, p)
         go(g + 1, 2 * k + 1, i - a, j - b, q)
 
     go(0, 0, *start, node)
-    return phi, eps, start
+    return phi, eps, start, len(used)
+
+
+def closed_form(u, v, C):
+    """U_J for the constant weight 1 and C > 2 (Section 9 of the report); u = x1+x2, v = x1-x2, exact for fractions"""
+    a, b = abs(u + v) / 2, abs(u - v) / 2
+    if a + b >= 1:
+        return 1 - C * a
+    if b <= a:
+        return (2 - C) * a - a * a + b * b
+    if b - a <= 1 - 2 / C:
+        return 2 * a / (1 + a - b) - C * a
+    return (1 - C * (1 - b) / 2)**2 - C * C * a * a / 4
 
 
 def main():
@@ -303,12 +320,12 @@ def main():
         w0, wD = expand(tr, D0), expand(tr, D)
         for C in (0.8, 2.0, 3.0, 5.0):
             pol, node = SignPolicy(tr, C, N, steps), Node(tr, C, N)
-            for r in range(8):
-                phi, eps, (i, j) = multiplier_data(node, w0, D0, rng, r % 2)
+            for r in range(9):
+                phi, eps, (i, j), m = multiplier_data(node, w0, D0, rng, 0.1 * (r % 3))
                 y0 = (i - j) / N
                 psi = y0 + transform(phi, eps)
                 P0 = (w0 * ((np.abs(psi) >= 1 - 1e-9) - C * np.abs(phi))).mean()
-                inner += sum(int(((np.abs(e) > 0) & (np.abs(e) < 1)).sum()) for e in eps)
+                inner += m
                 w, ph, ep = np.zeros(2**D), np.zeros(2**D), [np.ones(2**g) for g in range(D)]
                 pol.build(steps, i, j, D, 0, 0, w, ph, ep)
                 ps = y0 + transform(ph, ep)
@@ -319,9 +336,23 @@ def main():
                 gaps.append((P0 - P1, node.f[i, j] - P1, node.f[i, j] - P0))
                 cnt += 1
     g = np.array(gaps)
-    print("   %d cases, %d multipliers with 0 < |eps| < 1; distribution, A_1 data and mean of phi: exact" % (cnt, inner))
+    print("   %d cases, %d moves with |eps| < 1; distribution, A_1 data and mean of phi: exact" % (cnt, inner))
     print("   largest payoff(multipliers)-payoff(signs): %.1e;  U_J-payoff(signs): max %.1e;  U_J-payoff(multipliers): min %.1e, median %.1e"
           % (g[:, 0].max(), g[:, 1].max(), g[:, 2].min(), np.median(g[:, 2])))
+    print("7. the weight has to change: w = (1,2), C = 5, x = (1/4,-5/12), w~ = w (the first move is a split); exact arithmetic")
+    q = Fraction
+    for C in (4, 5, 8):
+        n = Node(1.0, C, 80)
+        e = max(abs(n.f[i, j] - float(closed_form(q(2 * i, 80) - 1, q(2 * j, 80) - 1, q(C)))) for i in range(81) for j in range(81))
+        print("   closed form for the constant weight, C=%d: max error on the lattice %.1e" % (C, e))
+    u, v = q(1, 4) - q(5, 12), q(1, 4) + q(5, 12)
+
+    def pay(k, l):
+        return (closed_form(u + k, v + l, q(5)) + 2 * closed_form(u - k, v - l, q(5))) / 2
+
+    r = [q(i, 120) for i in range(-360, 361)]
+    print("   signs: moves in u: max %.5f (bound -34/45 = %.5f), moves in v: max %s" % (max(pay(k, q(0)) for k in r), -34 / 45, max(pay(q(0), l) for l in r)))
+    print("   multiplier -3/5, y = (5/24,-1/8): %s" % pay(q(1, 12), q(1, 3)))
     print("time %.0f s" % (time.time() - t0))
 
 

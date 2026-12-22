@@ -2705,7 +2705,7 @@ problems:
   year: 2007
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'No progress on (a) or (b) themselves. Verified bounds for the variance (statements and credits on N096): c n/log n ≤ Var N(f_n) ≤ C_γ n^{10/3+γ} for every γ > 0 and all large n; and for the number N_ρ(f_n) of components of diameter at most ρ/n, with a fixed ρ > 2j (j = 2.404… the first zero of J₀), c n² ≤ Var N_ρ(f_n) ≤ C n² log n. So for the components of diameter O(1/n) the weaker form of (a) is true up to at most a factor log n; the larger components are not controlled'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: D. Beliaev, Probab. Surv. 20 (2023); expects variance R² for the random plane wave "possibly up to a polylogarithmic factor"
@@ -3001,23 +3001,25 @@ problems:
   year: 2020
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: Var N(f_n) ≤ C_γ n^{10/3+γ} for every γ > 0 (via the concentration bound of N087; earlier n^{7/2}, both improving n^{4−2/15}). Also a conditional remark on the lower half of the conjecture (verified): let P_n be the Legendre polynomial and D_n(s) = 𝔼N(f_n + sP_n(⟨·,e⟩)) − 𝔼N(f_n); then Var N(f_n) ≥ n²D_n(s)²/(C s⁸e^{s²} log n) for all n ≥ 2 and s > 0, with an absolute constant C. So Var N(f_n) ≥ n^{2−4ε} for large n if one added zonal harmonic of energy s² ≤ ε log n changes the mean number of components by at least n^{−ε}. Whether this condition holds is open; there is no new unconditional lower bound (the best one is n^σ with a small unquantified σ, Nazarov–Sodin 2020). The inequality combines the Chapman–Robbins inequality for orbits (Abbe–Pereira–Singer 2018) with the vanishing of the Wiener chaoses of order 1 and 2 (Gass–Marinucci–Peccati–Pistolato–Stecconi 2025)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: c n/log n ≤ Var N(f_n) ≤ C_γ n^{10/3+γ} for every γ > 0 and all large n, with an absolute c > 0. The lower bound is new (22 December 2026); before, only n^σ with a small unquantified σ > 0 was known (Nazarov–Sodin 2020). So goal (b) of the sheet holds for spherical harmonics with every σ < 1; general regular ensembles are not treated. The upper bound comes from the concentration bound of N087 (earlier n^{7/2}; both improve n^{4−2/15}). Small components (also new): let j = 2.404… be the first zero of J₀ and let ρ > 2j be fixed; the number N_ρ(f_n) of components of diameter at most ρ/n satisfies c n² ≤ Var N_ρ(f_n) ≤ C n² log n for large n, with constants that depend on ρ. So for these components the variance has the conjectured order n^{2+o(1)}; nothing follows for all components. New as far as we can tell. The resampling, the reduction to signs at near-critical saddles and the additive terms are due to Nazarov–Sodin 2020; the spectral formula for the variance of a chaos component is due to Gass 2025. Also a conditional remark (verified): with D_n(s) = 𝔼N(f_n + sP_n(⟨·,e⟩)) − 𝔼N(f_n), P_n the Legendre polynomial, Var N(f_n) ≥ n²D_n(s)²/(C s⁸e^{s²} log n) for all n ≥ 2 and s > 0; so Var N(f_n) ≥ n^{2−4ε} for large n if one added zonal harmonic of energy s² ≤ ε log n changes the mean number of components by at least n^{−ε}. Whether this condition holds is open. It combines the Chapman–Robbins inequality for orbits (Abbe–Pereira–Singer 2018) with the vanishing of the Wiener chaoses of order 1 and 2 (Gass–Marinucci–Peccati–Pistolato–Stecconi 2025). Open: the order n^{2+o(1)}; every lower bound n^σ with σ ≥ 1; the number of components of diameter much larger than 1/n'
   openness_file: catalog/openness/C2_nodal.md
   target: nodal-variance
   progress: partial
   result: partial
-  short_title: Variance of the number of nodal domains of random spherical harmonics
+  short_title: 'Variance of the number of nodal domains of random spherical harmonics: at least c n/log n, at most C_γ n^(10/3+γ); order n², up to a factor log n, for the components of diameter O(1/n)'
   keywords:
   - random spherical harmonics
   - nodal domains
   - nodal components
   - variance
+  - lower bound for the variance
+  - small nodal components
+  - near-critical saddles
   - Bogomolny–Schmit conjecture
   - Gaussian random fields
   - Wiener chaos
   - Cameron–Martin formula
-  recorded: '2026-12-21 22:56 PT'
-  recorded_commit: '0423fe68'
+  recorded: '2026-12-22 01:52 PT'
 - id: N097
   slug: landis-conjecture-sharp-exponential-form-for-rea
   title: Landis' conjecture (sharp exponential form) for real potentials in the plane
@@ -5688,7 +5690,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: backward uniqueness fails in general under the smoothness condition (1.2) of the source. For every γ ∈ (0, 1/4] and every s > 1 there are a compact, injective, positive self-adjoint operator A and a C^∞ map 𝒢 with 𝒢(0) = 0, sup‖D𝒢‖ ≤ γ and all derivatives bounded (of Gevrey order s), for which (Ax)′ = −x + 𝒢(x) has two bounded C^∞ solutions that coincide for t ≥ t₀ and differ at every time t < t₀; both can be made as small as one likes. The linear equation (Ae)′ = −(I − P(t))e with a small C^∞ coupling P(t) that is not self-adjoint fails to have backward uniqueness as well, and this answers Problem 3.4 of Lions and Malgrange (1960), on parabolic equations with smooth coercive forms that are not symmetric, in the negative. The sheet contains a short explicit example with proof: one scalar parabolic equation u_t = (b∂ₓ)²u + c(t,x)u on the circle with b(x) = 1/(1 + iκ sin x) and a small C^∞ function c, whose solution vanishes for t ≥ t₀ but at no earlier time. Checked only once: the same failure in every Denjoy–Carleman class C{M} that is not quasi-analytic (M_l/l! log-convex), so that among these classes uniqueness holds exactly for the quasi-analytic ones; and, for a fixed A, a criterion by the number of eigenvalues near 0 (uniqueness for diag(2^{−n}), failure for some 𝒢 if A = diag(n^{−a}) or A is the multiplication by ξ₁/⟨ξ⟩). The mechanism goes back to Pliś (1960, 1961); the results are new as far as we can tell. Older verified results stay on the sheet (paper final): for every bounded self-adjoint A backward uniqueness holds for real-analytic 𝒢 with uniform Cauchy estimates and for quasi-analytic classes C{M} as above, for 𝒢(x) = B(x,x) and solutions of norm below 1/(48‖B‖), and for linear 𝒢 of norm less than 1. Open: solutions of the bilinear model that are not small; quasi-analytic classes without the log-convexity of M_l/l!; the exact condition on A; indefinite A with self-adjoint D𝒢'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: backward uniqueness fails in general under the smoothness condition (1.2) of the source. For every γ ∈ (0, 1/4] and every s > 1 there are a compact, injective, positive self-adjoint operator A and a C^∞ map 𝒢 with 𝒢(0) = 0, sup‖D𝒢‖ ≤ γ and all derivatives bounded (of Gevrey order s), for which (Ax)′ = −x + 𝒢(x) has two bounded C^∞ solutions that coincide for t ≥ t₀ and differ at every time t < t₀; both can be made as small as one likes. The linear equation (Ae)′ = −(I − P(t))e with a small C^∞ coupling P(t) that is not self-adjoint fails to have backward uniqueness as well, and this answers Problem 3.4 of Lions and Malgrange (1960), on parabolic equations with smooth coercive forms that are not symmetric, in the negative. The sheet contains a short explicit example with proof: one scalar parabolic equation u_t = (b∂ₓ)²u + c(t,x)u on the circle with b(x) = 1/(1 + iκ sin x) and a small C^∞ function c, whose solution vanishes for t ≥ t₀ but at no earlier time. The same failure occurs in every Denjoy–Carleman class C{M} that is not quasi-analytic (M_l/l! log-convex), so that among these classes uniqueness holds exactly for the quasi-analytic ones; the same is true for coercive forms of class C{M} in time, where the positive half follows for most sequences M from a theorem of Tanabe (1967). For a fixed A there is a criterion by the number of eigenvalues near 0 (uniqueness for diag(2^{−n}), failure for some 𝒢 if A = diag(n^{−a}) or A is the multiplication by ξ₁/⟨ξ⟩). The mechanism goes back to Pliś (1960, 1961); apart from the half that follows from Tanabe''s theorem, the results are new as far as we can tell. Older verified results stay on the sheet (paper final): for every bounded self-adjoint A backward uniqueness holds for real-analytic 𝒢 with uniform Cauchy estimates and for quasi-analytic classes C{M} as above, for 𝒢(x) = B(x,x) and solutions of norm below 1/(48‖B‖), and for linear 𝒢 of norm less than 1. Open: solutions of the bilinear model that are not small; quasi-analytic classes without the log-convexity of M_l/l!; the exact condition on A; indefinite A with self-adjoint D𝒢'
   openness_file: catalog/openness/F_operators_pde.md
   status_refs:
   - label: J.-L. Lions, B. Malgrange, Math. Scand. 8 (1960), 277–286; asks whether backward uniqueness holds for coercive non-symmetric forms that are smooth in time
@@ -5718,8 +5720,7 @@ problems:
   - quasi-analytic classes
   - real-analytic nonlinearities
   - Boltzmann equation
-  recorded: '2026-12-21 22:13 PT'
-  recorded_commit: '16558cec'
+  recorded: '2026-12-22 01:52 PT'
 - id: N182
   slug: can-backward-uniqueness-fail-for-lipschitz-g-wit
   title: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?
@@ -6043,26 +6044,33 @@ problems:
   year: 2009
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, a routine combination of the transversality method of Peres–Solomyak with the packing-measure argument of Peres–Simon–Solomyak). The same bound holds for Ahlfors-regular parameter measures of dimension above d_a + d_b2, which gives the first pairs with badly approximable log a/log b known to have positive packing measure: for almost every ratio (in the natural dim E_K sense) with partial quotients at most K in a range, a set of b of Hausdorff dimension 1, and one computable ratio (new as far as we can tell). On the critical line d_a + d_b = 1 the packing measure is zero for every pair, by the theorem of Eroğlu, so the range printed in the question is negative there; the packing measure is always finite. Open: positivity for an explicitly given pair with irrational log b/log a, e.g. a = 1/8, b = 8^(-golden ratio); it reduces exactly to a shrinking-target statement for the rotation by log a/log b, and for very Liouville ratios the natural correlation ratio is unbounded, so only a liminf argument can work there (verified)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, a routine combination of the transversality method of Peres–Solomyak with the packing-measure argument of Peres–Simon–Solomyak). For every a the packing measure is also positive for comeager many b, and among them are b for which log a/log b is very Liouville and the natural correlation ratio is unbounded; so a very Liouville ratio alone does not force zero packing measure (new as far as we can tell). For irrational log a/log b and almost every λ the packing measure of C_a + λC_b is F*λ^(d_b) with one constant F* > 0 (new as far as we can tell; positivity for almost every λ is due to Peres, Simon and Solomyak); this says nothing about λ = 1. By the density theorem for packing measures, the packing measure of C_a + C_b is zero if and only if the lower density of μ_a∗μ_b is infinite at almost every point (standard). The bound behind the almost-everywhere statement holds for Ahlfors-regular parameter measures of dimension above d_a + d_b2, which gives the first pairs with badly approximable log a/log b known to have positive packing measure: for almost every ratio (in the natural dim E_K sense) with partial quotients at most K in a range, a set of b of Hausdorff dimension 1, and one computable ratio (new as far as we can tell). On the critical line d_a + d_b = 1 the packing measure is zero for every pair, by the theorem of Eroğlu, so the range printed in the question is negative there; the packing measure is always finite. Open: positivity for an explicitly given pair with irrational log b/log a, e.g. a = 1/8, b = 8^(-golden ratio), which reduces exactly to a shrinking-target statement for the rotation by log a/log b; and whether some pair with irrational ratio and d_a + d_b < 1 has zero packing measure'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: R. Anttila, J. M. Fraser, arXiv:2610.26119 (2026 preprint); Assouad dimension 1 for sums of multiplicatively independent self-similar sets, so no bound on the overlap multiplicity at all points and scales is possible for an irrational pair
     url: https://arxiv.org/abs/2610.26119
     locator: Theorem 2.1
-  target: packing-cantor-sums
+  - label: Y. Peres, K. Simon, B. Solomyak, Israel J. Math. 117 (2000); positive packing measure of C_a + λC_b for all λ outside a set of Hausdorff dimension at most d_a + d_b < 1; nothing on λ = 1
+    url: https://doi.org/10.1007/BF02773577
+    locator: Prop. 1.3
+  - label: D.-J. Feng, S. Hua, Z.-Y. Wen, Bull. London Math. Soc. 31 (1999); packing measure and packing premeasure agree on compact sets with finite premeasure, hence on C_a + C_b
+    url: https://doi.org/10.1112/S0024609399006256
+  target: packing-cantor-sums-2
   progress: partial
   result: partial
-  short_title: Positive packing measure of C_a + C_b for almost every pair
+  short_title: Positive packing measure of C_a + C_b for almost every pair and for generic b, also for very Liouville ratios
   keywords:
   - Cantor sets
   - arithmetic sums
   - packing measure
+  - lower density
   - transversality
   - self-similar measures
   - irrational rotation
+  - Baire category
+  - Liouville numbers
   - correlation dimension
-  recorded: '2026-12-21 22:49 PT'
-  recorded_commit: '20496663'
+  recorded: '2026-12-22 01:52 PT'
 - id: N192
   slug: furstenberg-s-projection-question-for-the-one-di
   title: Furstenberg's projection question for the one-dimensional Sierpiński gasket
@@ -6757,7 +6765,7 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture is proved in full for small coupling when the forcing is Gaussian, white in time and mollified in space by a bounded kernel of compact support, d ≥ 3. On one event of probability one, for all average velocities b at once and for every fixed realization of the noise, the random Hamilton–Jacobi equation has exactly one global solution Φ_b with Φ_b(x,t₁) = b·x + o(|x|) at one time t₁, up to an additive constant, also among solutions that anticipate the noise; all positive global solutions of the stochastic heat equation are mixtures of the functions exp(−Φ_b). Solutions with data b·x + Ψ(x), Ψ(x) = o(|x|), at time −T converge to it almost surely as T → ∞. As t → ∞, solutions with such data at time 0 approach each other in probability, and almost surely if |Ψ(x)| ≤ A(1+|x|)^σ, σ < 1, and the coupling is small depending on σ; for merely sublinear Ψ almost sure convergence as t → ∞ can fail. For every end point and velocity there is exactly one polymer that is infinite in one direction. In the whole L² region of the coupling (kernel ≥ 0), attraction in probability, with a power rate for σ < 1, and uniqueness among solutions that do not anticipate the noise are proved for each fixed b; in the rest of weak disorder they follow from a local limit theorem at zero displacement. New as far as we can tell; the strategy (factorization of partition functions) is that of Navarro Lameda (thesis, 2020) and of Hurth, Khanin and Navarro Lameda (2026 preprint), who treat ℤ^d, b = 0, small coupling and convergence in probability. Open: forcing that is correlated in time or not Gaussian, almost sure statements for larger coupling, weak disorder outside the L² region, lattice models with b ≠ 0'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved for Gaussian forcing that is white in time. (a) For the random Hamilton–Jacobi equation on ℝ^d, d ≥ 3, with forcing βξ, ξ white in time and mollified in space by a bounded kernel φ ≥ 0 of compact support, and for every β below the critical value β_c of weak disorder: on one event of probability one, for all b ∈ ℝ^d at once and for every fixed realization of the noise, there is exactly one global solution with average velocity b, up to an additive constant, also among solutions that anticipate the noise. It attracts all solutions with data b·x+Ψ(x), Ψ of sublinear growth: almost surely if the data are given at time −T and T → ∞; in probability as t → ∞, and almost surely if |Ψ(x)| ≤ A(1+|x|)^σ, σ < 1. (b) The same holds for the parabolic Anderson model on ℤ^d with independent Brownian motions, for all b, in the whole L² region, which contains all small β. The source names no class of forcings; for weak disorder it refers to the parabolic Anderson model and announces a proof for it. For forcing that is correlated in time the question is open. Moreover: every positive global solution of the stochastic heat equation is a unique mixture of these solutions; on ℝ^d there is exactly one polymer that is infinite in one direction for every end point and velocity; (a) holds for kernels φ of any sign if β is small; the same results hold for one forcing that is not Gaussian (Poissonian kicks, L² region, integer times). For merely sublinear Ψ almost sure convergence as t → ∞ can fail. By-product: for every β < β_c all negative moments of the point-to-line partition functions are bounded, which answers a question of Bazaes, Lammers and Mukherjee (2024, Remark 4) for this noise. Known before: existence for each fixed b (Kifer 1997 for b = 0 and small β, Dunlap 2020 for b = 0 and d = 3; Li, 2026 preprint, for every b); on ℤ^d, for b = 0 and small β, attraction in probability and uniqueness of time-stationary solutions (Navarro Lameda, thesis, 2020; Hurth, Khanin and Navarro Lameda, 2026 preprint), with the same strategy (factorization of partition functions). New as far as we can tell: the rest. Open: forcing that is correlated in time (the general conjecture of Bakhtin and Khanin, 2018), β = β_c, the parabolic Anderson model outside the L² region, other forcing that is not Gaussian'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: 'B. Navarro Lameda, Ph.D. thesis, University of Toronto (June 2020); semi-discrete model, slope 0, small β: attraction in probability and uniqueness of global solutions'
@@ -6766,10 +6774,16 @@ problems:
   - label: T. Hurth, K. Khanin, B. Navarro Lameda, arXiv:2605.23222 (2026 preprint); the same results in a later version
     url: https://arxiv.org/abs/2605.23222
     locator: Thms 2–3
+  - label: Yu. Bakhtin, K. Khanin, Nonlinearity 31 (2018), R93–R121; the general conjecture (all potentials with exponentially decaying correlations)
+    url: https://doi.org/10.1088/1361-6544/aa99a6
+    locator: Conjecture 1
+  - label: L. Li, arXiv:2611.08355 (2026 preprint); existence for every velocity in all dimensions, forcing white in time; uniqueness for d = 1
+    url: https://arxiv.org/abs/2611.08355
+    locator: Thm 3.1
   target: polymer-uniqueness-weak-disorder
-  progress: partial
-  result: partial
-  short_title: 'One force, one solution: for small Gaussian white-in-time forcing in d ≥ 3 the random Hamilton–Jacobi equation has, almost surely, exactly one global solution for every average velocity'
+  progress: full
+  result: solved
+  short_title: 'One force, one solution, for Gaussian forcing that is white in time: in weak disorder (d ≥ 3) the random Hamilton–Jacobi equation has, almost surely, exactly one global solution for every velocity'
   keywords:
   - directed polymers
   - stochastic heat equation
@@ -6779,9 +6793,11 @@ problems:
   - global solutions
   - Martin boundary
   - pullback attraction
-  - hypercontractivity
-  recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd66f0307'
+  - parabolic Anderson model
+  - local limit theorem
+  - negative moments
+  - Poisson environment
+  recorded: '2026-12-22 01:52 PT'
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting
@@ -6793,7 +6809,7 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for Brownian polymers in d ≥ 3, in the whole open L² region (which contains all small β), the factorization formula is proved for two environments that are independent in time: Gaussian noise that is white in time and mollified in space, and a space-time Poisson point process seen through a ball of volume one. In both cases it holds for |x−y| ≤ (t−s)^σ with a polynomial rate for every σ < 1 and in the full range |x−y| = o(t−s); with point-to-line limits tilted by the velocity (y−x)/(t−s) it holds at every endpoint with L¹ error at most C(t−s)^{−(d−2)/(d+2)}; for β ≠ 0 the untilted formula fails along every ballistic ray, so the sub-ballistic range is optimal. Known before: Gaussian noise, σ < 3/4 with a rate (Cosco–Nakajima–Nakashima 2022, Theorem B.1); Poisson environment, no rate, diffusive scale (Vargas 2006, Theorem 2.9), which with the shear invariance of the Poisson measure gives |x−y| = o(t−s) without a rate. New as far as we can tell: the rates for 3/4 ≤ σ < 1 (Gaussian) and for all σ < 1 (Poisson), and the failure along ballistic rays. Open: fields correlated in time, other non-Gaussian fields, and weak disorder beyond the L² region'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for Brownian polymers in d ≥ 3, in the whole open L² region (which contains all small β), the factorization formula is proved for two environments that are independent in time: Gaussian noise that is white in time and mollified in space, and a space-time Poisson point process seen through a ball of volume one. In both cases it holds for |x−y| ≤ (t−s)^σ with a polynomial rate for every σ < 1 and in the full range |x−y| = o(t−s); with point-to-line limits tilted by the velocity (y−x)/(t−s) it holds at every endpoint with L¹ error at most C(t−s)^{−(d−2)/(d+2)}; for β ≠ 0 the untilted formula fails along every ballistic ray, so the sub-ballistic range is optimal. Known before: Gaussian noise, σ < 3/4 with a rate (Cosco–Nakajima–Nakashima 2022, Theorem B.1); Poisson environment, no rate, diffusive scale (Vargas 2006, Theorem 2.9), which with the shear invariance of the Poisson measure gives |x−y| = o(t−s) without a rate. New as far as we can tell: the rates for 3/4 ≤ σ < 1 (Gaussian) and for all σ < 1 (Poisson), and the failure along ballistic rays. For the Gaussian noise and every β below the critical value β_c of weak disorder the formula holds with a polynomial rate in L¹ if the two infinite limits are replaced by partition functions on time windows of length √(t−s); with the infinite limits the error then tends to 0 in probability for |x−y| ≤ (t−s)^σ, σ < 1 (new for this model as far as we can tell; for polymers on ℤ^d in discrete time the local limit theorem, without a rate, is due to Junk and Lacoin). Open: fields correlated in time, other non-Gaussian fields, and β = β_c'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: C. Cosco, S. Nakajima, M. Nakashima, Stochastic Process. Appl. 151 (2022); factorization with a rate for σ < 3/4 (Gaussian noise white in time, L² region)
@@ -6817,8 +6833,7 @@ problems:
   - local limit theorem
   - shear invariance
   - rate of convergence
-  recorded: '2026-12-21 23:47 PT'
-  recorded_commit: '8be87f43'
+  recorded: '2026-12-22 01:52 PT'
 - id: N216
   slug: tails-of-ln-z-and-growth-of-the-moments-of-z
   title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞
@@ -7074,26 +7089,7 @@ problems:
   year: ''
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Q2, random plane wave, nodal level): for every γ > 0, P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) for all R ≥ 1 and ε ∈ (0,1), hence Var N(R) ≤ C_γ R^{10/3+γ}, improving the concentration exponent ε^{16} (Priya 2026) and the variance bound R^{7/2} (Beliaev–McAuley–Muirhead 2025). Transplant of the verified N087 sphere argument into Priya''s planar framework. Also partial (Q2, random plane wave, every level ℓ): the pits (bounded components of {F < ℓ}, ℓ >= 0; equivalently excursion-set components at ℓ <= 0) concentrate at speed R with exponent ε^{3+γ}; Var N_ℓ(R) <= C_γ R^{10/3+γ} for the level-set count at every level, and the same for Beliaev–McAuley–Muirhead''s level-set and excursion-set counts on rectangles, so with their R^3 lower bound R^3 <~ Var <~ R^{10/3+γ} at most levels (the Euler characteristic of the excursion set carries the variance from the pits to all level curves); the level-set count has a lower tail at speed R (exponent ε^8); new as far as we can tell (the variance of the signed critical-point count on squares is Di Bernardino–Shevchenko–Todino''s). Also partial (Q2, short-range white-noise fields q*W in every dimension d ≥ 2, kernel and three derivatives decaying like |x|^(−β) with β > d, no condition on ∫q): Var N ≥ cR^d at every level for level-set and excursion-set components in cubes, so the limiting variance of Beliaev–McAuley–Muirhead is positive for C^4 kernels (their Question 1 for this class); new for ∫q = 0 as far as we can tell (known for ∫q ≠ 0 when β > 9d, and partly in the plane). Also partial (Q2, long-range white-noise fields in every dimension d ≥ 2: kernel and three derivatives decaying like |x|^(−β) with only β > d/2, plus integrable decay of one even-order directional derivative (ω·∇)^{2k}q with q̂(ω) ≠ 0): Var N ≥ cR^d at every level for level-set and excursion-set components, in cubes and in balls (balls also for the short-range class), although the covariance need not be integrable; examples are q = (1+|x|^2)^(−β/2) and the Cauchy fields, where cR^d ≤ Var ≤ CR^{2d−a}; new for d ≥ 3 as far as we can tell, and in the plane for non-integrable covariance except at high levels for isotropic kernels with a spectral singularity at the origin (Beliaev–McAuley–Muirhead). Also (verified later): if the covariance is regularly varying with index α ∈ (0, 2), the variance is at least cR^{2d−α}L(R) at every level where the mean density has a non-zero one-sided Dini derivative (sets of levels of positive measure in every half-line), in every dimension d ≥ 2, which under mild extra conditions is the exact order, by the upper bound of Beliaev–McAuley–Muirhead; expected, and new for fields on R^d, d ≥ 3, as far as we can tell (the lattice analogue for the Gaussian free field is due to McAuley–Muirhead; in the plane it is essentially Beliaev–McAuley–Muirhead). Also (verified later): Morse inequalities for the mean density of components in every dimension (its decrease between two levels is at least the density of local maxima minus that of index d − 1 critical points, and minus that of local minima for level sets, at heights between the levels), so that above an explicit crude level both densities are strictly decreasing; hence for covariances regularly varying with any index α ∈ (0, d) the variance is at least cR^{2d−α}L(R), its exact order under mild extra conditions, at every level ℓ above the threshold (|ℓ| for level sets), for cubes and, for the lower bound, balls; new for fields on R^d, d ≥ 3, as far as we can tell (the lattice analogue at high levels is McAuley–Muirhead''s, the planar isotropic case Beliaev–McAuley–Muirhead''s). Open: for the random plane wave, the order of the variance (between R^3 and R^{10/3+γ} at most levels ℓ ≠ 0; unclear at the nodal level) and the upper tail at speed R at ℓ ≠ 0; the order of the variance for long-range white-noise fields at the remaining levels, in particular at the nodal level; Q5'
-  progress: partial
-  result: partial
-  target: plane-wave-variance
-  short_title: 'Variance of component counts: random plane wave at every level, and white-noise fields with short-range or long-range correlations in every dimension'
-  keywords:
-  - random plane wave
-  - nodal components
-  - variance
-  - concentration
-  - Gaussian isoperimetry
-  - white noise
-  - limiting variance
-  - excursion sets
-  - Euler characteristic
-  - long-range dependence
-  - regular variation
-  - Cameron–Martin shifts
-  recorded: '2026-12-21 13:34 PT'
-  recorded_commit: ade6a4eb
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Q2, random plane wave, nodal level): for every γ > 0, P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) for all R ≥ 1 and ε ∈ (0,1), hence Var N(R) ≤ C_γ R^{10/3+γ}, improving the concentration exponent ε^{16} (Priya 2026) and the variance bound R^{7/2} (Beliaev–McAuley–Muirhead 2025). Lower bounds at the nodal level (22 December 2026): Var N(R) ≥ c R/log R for large R (before, only R^η with a small unquantified η, from the spherical setting of Nazarov–Sodin 2020), and for every fixed ρ > 2j, j = 2.404… the first zero of J₀, the number of components of diameter at most ρ in the disc of radius R has variance at least c_ρR²; new as far as we can tell. Transplant of the verified N087 sphere argument into Priya''s planar framework. Also partial (Q2, random plane wave, every level ℓ): the pits (bounded components of {F < ℓ}, ℓ >= 0; equivalently excursion-set components at ℓ <= 0) concentrate at speed R with exponent ε^{3+γ}; Var N_ℓ(R) <= C_γ R^{10/3+γ} for the level-set count at every level, and the same for Beliaev–McAuley–Muirhead''s level-set and excursion-set counts on rectangles, so with their R^3 lower bound R^3 <~ Var <~ R^{10/3+γ} at most levels (the Euler characteristic of the excursion set carries the variance from the pits to all level curves); the level-set count has a lower tail at speed R (exponent ε^8); new as far as we can tell (the variance of the signed critical-point count on squares is Di Bernardino–Shevchenko–Todino''s). Also partial (Q2, short-range white-noise fields q*W in every dimension d ≥ 2, kernel and three derivatives decaying like |x|^(−β) with β > d, no condition on ∫q): Var N ≥ cR^d at every level for level-set and excursion-set components in cubes, so the limiting variance of Beliaev–McAuley–Muirhead is positive for C^4 kernels (their Question 1 for this class); new for ∫q = 0 as far as we can tell (known for ∫q ≠ 0 when β > 9d, and partly in the plane). Also partial (Q2, long-range white-noise fields in every dimension d ≥ 2: kernel and three derivatives decaying like |x|^(−β) with only β > d/2, plus integrable decay of one even-order directional derivative (ω·∇)^{2k}q with q̂(ω) ≠ 0): Var N ≥ cR^d at every level for level-set and excursion-set components, in cubes and in balls (balls also for the short-range class), although the covariance need not be integrable; examples are q = (1+|x|^2)^(−β/2) and the Cauchy fields, where cR^d ≤ Var ≤ CR^{2d−a}; new for d ≥ 3 as far as we can tell, and in the plane for non-integrable covariance except at high levels for isotropic kernels with a spectral singularity at the origin (Beliaev–McAuley–Muirhead). Also (verified later): if the covariance is regularly varying with index α ∈ (0, 2), the variance is at least cR^{2d−α}L(R) at every level where the mean density has a non-zero one-sided Dini derivative (sets of levels of positive measure in every half-line), in every dimension d ≥ 2, which under mild extra conditions is the exact order, by the upper bound of Beliaev–McAuley–Muirhead; expected, and new for fields on R^d, d ≥ 3, as far as we can tell (the lattice analogue for the Gaussian free field is due to McAuley–Muirhead; in the plane it is essentially Beliaev–McAuley–Muirhead). Also (verified later): Morse inequalities for the mean density of components in every dimension (its decrease between two levels is at least the density of local maxima minus that of index d − 1 critical points, and minus that of local minima for level sets, at heights between the levels), so that above an explicit crude level both densities are strictly decreasing; hence for covariances regularly varying with any index α ∈ (0, d) the variance is at least cR^{2d−α}L(R), its exact order under mild extra conditions, at every level ℓ above the threshold (|ℓ| for level sets), for cubes and, for the lower bound, balls; new for fields on R^d, d ≥ 3, as far as we can tell (the lattice analogue at high levels is McAuley–Muirhead''s, the planar isotropic case Beliaev–McAuley–Muirhead''s). Open: for the random plane wave, the order of the variance (between R^3 and R^{10/3+γ} at most levels ℓ ≠ 0; between R/log R and R^{10/3+γ} at the nodal level) and the upper tail at speed R at ℓ ≠ 0; the order of the variance for long-range white-noise fields at the remaining levels, in particular at the nodal level; Q5'
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:
   - label: S. Muirhead, A. Rivera, H. Vanneuville, ..., Ann. Probab. 51 (2023); answers Question 6
@@ -7105,6 +7101,24 @@ problems:
   - label: D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025); random plane wave variance ≤ cR^{7/2}
     url: https://doi.org/10.1214/23-aihp1430
     locator: Thm 4, Cor. 2(2)
+  target: plane-wave-variance
+  progress: partial
+  result: partial
+  short_title: 'Variance of component counts: random plane wave at every level, and white-noise fields with short-range or long-range correlations in every dimension'
+  keywords:
+  - random plane wave
+  - nodal components
+  - variance
+  - concentration
+  - white noise
+  - limiting variance
+  - excursion sets
+  - Euler characteristic
+  - long-range dependence
+  - regular variation
+  - Cameron–Martin shifts
+  - small nodal components
+  recorded: '2026-12-22 01:52 PT'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies

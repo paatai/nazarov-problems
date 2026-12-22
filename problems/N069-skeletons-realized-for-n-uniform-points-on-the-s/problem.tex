@@ -107,6 +107,14 @@ configurations of positive measure.
   \cite[\S4, Example]{Tyu23}. This is true only for a part of the configurations: if the three zeros are close to one point, then $V$ has one maximum and two
   saddles, and the skeleton is the figure-eight, also after small perturbations (see the section \emph{Our progress}, where both graphs are
   shown to occur with positive probability). These papers do not discuss which other graphs occur.
+\item \emph{The same question for rational functions.} Let $f$ be a rational function whose numerator has a larger degree than its denominator. The trajectories of
+  $-\nabla\log|f|$ are those of the Newton flow $\dot z=-f(z)/f'(z)$. If this flow is structurally stable, then the zeros of $f$ and the two trajectories that leave each saddle form a
+  connected plane multigraph $G(f)$, and each of its bounded faces contains exactly one pole. The poles take the place of the local maxima of $V$, and the graph dual to $G(f)$ that of the
+  skeleton. Jongen, Jonker and Twilt \cite[Theorems~A and~B]{JJT91} determined the graphs $G(f)$: up to homeomorphisms of the plane, a connected plane multigraph with more than two
+  vertices is of this form if and only if $n(C)<r(C)<n(C)+l(C)$ for every cycle $C$, where $n(C)$ and $r(C)$ are the numbers of vertices and faces inside $C$, and $l(C)$ is the number of
+  vertices on $C$; in particular, $G(f)$ has no loops. The inequalities express the balance of the flux inside $C$. For $V$ the source of the flow is not a finite set of points of given
+  strength but the uniform measure on the sphere, the number of the maxima is not prescribed, and the balance of the flux only determines the areas of the basins. So this theorem does not
+  answer Question~12.6.
 \item \emph{A related Neumann problem.} Let $D$ be a domain on the sphere that is bounded by trajectories, with exactly one of the points $a_i$ on its boundary
   and none inside. Up to a factor and a constant, $V$ is in $D$ the Neumann Green's function with pole on the boundary, which appears in the narrow escape
   problem; for a sphere with a small cap removed its asymptotic behaviour is known \cite{SSH06}. We found no statement on its critical points. For
@@ -215,6 +223,8 @@ was written before the third pass and still lists the two maps with a pendant ed
 two-dimensional space forms}, preprint, 2026, arXiv:2611.38451.
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
+\bibitem{JJT91} H.~Th.~Jongen, P.~Jonker and F.~Twilt, \emph{On the classification of plane graphs representing structurally stable rational Newton flows},
+J.\ Combin.\ Theory Ser.~B \textbf{51} (1991), no.~2, 256--270; DOI 10.1016/0095-8956(91)90041-H.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
 Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
 \bibitem{SSH06} A.~Singer, Z.~Schuss and D.~Holcman, \emph{Narrow escape, Part III: Non-smooth domains and Riemann surfaces}, J.\ Stat.\ Phys.\ \textbf{122} (2006),

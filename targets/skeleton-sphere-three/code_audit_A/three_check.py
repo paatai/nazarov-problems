@@ -10,6 +10,7 @@
 #  (e) lemma of the auditor: at a local maximum the farthest point is the vertex opposite to the longest side, the nearest the one
 #      opposite to the shortest side; and every "lune" {a_k farthest} contains (saddles, maxima) = (1,0),(1,0),(M-1,M)
 #  (f) formula (3.4) of Lemma 1 and Lemma 3 (-2/g_k < T(q_k)) at every critical point in the triangle
+# For nearly colliding points double precision is at its limit; the algebraic tests are repeated with 40 and 80 digits in three_check_mp.py.
 import sys, numpy as np
 from scipy.integrate import solve_ivp
 rng = np.random.default_rng(69)
@@ -83,7 +84,7 @@ def test(A, st, name):
         if all(lam > 0):
             for k in range(3):
                 i, j = [m for m in range(3) if m != k]; ek = u[k]; nk = np.cross(p, ek); y = lam[i] * A[i] + lam[j] * A[j]; y /= np.linalg.norm(y)
-                T = -np.tan(np.arccos(np.clip(y @ p, -1, 1)) / 2)
+                r = np.linalg.norm(y - p) / 2; T = -r / np.sqrt(1 - r * r)          # chord formula; arccos(y.p) loses all digits if q_k is within 1e-8 of p
                 if not (-2 / g[k] < T < 0): st['BAD Lemma 3'] += 1
                 for t in (0.5 * T, 0.95 * T, 0.5 / g[k], 0.95 / g[k]):
                     q = p * (1 - t * t) / (1 + t * t) + ek * 2 * t / (1 + t * t)

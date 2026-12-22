@@ -5,7 +5,7 @@
 //     and points on a grid, so |U| is slightly underestimated. Claim: mu(U) <= |U|.
 // (2) Theorem 3, n=1: exact values of M 1_E on a grid for the iterated sets E_N = (0,1) cap P_1 cap ... cap P_N, P_j periodic with
 //     density theta and rapidly decreasing periods: |{M1_E >= theta^k}| theta^k/|E|, and ||M1_E||_p^p/|E| against p/(p-1).
-// (3) Theorem 3(b), n=2: E = unit square cap strips of density t; area of {M1_E > t} for discs, on a pixel grid.
+// The planar test of Theorem 3(b) for discs is in check_extra.py.
 #include <bits/stdc++.h>
 using namespace std;
 typedef double D; mt19937_64 rng(3);

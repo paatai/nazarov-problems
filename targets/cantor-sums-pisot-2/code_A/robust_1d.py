@@ -7,9 +7,12 @@
 #   python3 robust_1d.py R i_low eps1,eps2,... s0idx/of
 import sys, math
 import numpy as np
-A = math.sqrt(2) - 1
-g = (1/A)**(1/23)
-B = g**-42
+import os
+# default: a = sqrt2-1 = g^-23, b = g^-42; other pairs a = g^-SA, b = g^-SB through environment variables GAMMA, SA, SB (validation)
+SA = int(os.environ.get("SA", 23)); SB = int(os.environ.get("SB", 42))
+g = float(os.environ["GAMMA"]) if "GAMMA" in os.environ else (1 + math.sqrt(2))**(1/23)
+A = g**-SA
+B = g**-SB
 
 def clean(iv):
     if len(iv) == 0: return np.zeros((0, 2))
@@ -31,12 +34,12 @@ def run(R, ilow, eps, frac, itmax=4000):
         N = []; ch = 0.0
         for i in range(R):
             parts = []
-            if i + 23 < R:
-                e = E[i + 23]
+            if i + SA < R:
+                e = E[i + SA]
                 for u in (0.0, 1 - A):
                     parts.append((e * (A + s[i]) + u) / (1 + s[i]))
-            if i - 42 >= 0:
-                e = E[i - 42]
+            if i - SB >= 0:
+                e = E[i - SB]
                 for w in (0.0, 1.0):
                     parts.append((e * (1 + B * s[i]) + (1 - B) * s[i] * w) / (1 + s[i]))
             U = clean(np.concatenate(parts)) if parts else np.zeros((0, 2))

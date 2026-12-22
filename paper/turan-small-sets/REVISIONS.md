@@ -508,3 +508,41 @@ L.~Lorch and D.~Russell, \emph{On some contributions of Hal\'asz to the Tur\'an 
 The statements of Propositions 10.2 and 10.3 and the lines of their proofs that use the inequality changed as listed. No other theorem, proof or number changed.
 
 md5: `main.tex` 6264d8a1e28c3d9368585b14a2570e45, `main.pdf` 33bd7378c4ddf807a91a900f10bd0b7e. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.1, revision 1 (01:53 PT, 22 December 2026): corrections after an independent reading of Section 10.2
+
+Reason: `READING_10_2.md` (independent reading: correct, with four small corrections). Items 1 to 4 were required by the reader, items 5 to 12 are clarifications that the reader suggested.
+
+1. Abstract (required: "it" could be read as the L² inequality of the sentence before). Old: "we deduce it from a theorem of Hal\'asz." New: "we deduce a positive answer from a theorem of Hal\'asz."
+2. Proposition 10.3, statement (required: the case x = 0, in which the proof divides by 0). Old: "Let $m\ge1$, let $E\subset I$ be a union of at most $m$ intervals with $|E|\le x$," New: "Let $m\ge1$ and $x>0$, let $E\subset I$ be a union of at most $m$ intervals with $|E|\le x$,"
+3. Proposition 10.3, proof (required: (10.2) needs |J| > 0, and a component can be a single point). Old: "If $d_i\le\eta|G_i|$ for some $i$, then~\eqref{eq:Zt} with" New: "If $d_i\le\eta|G_i|$ for some $i$, then $|G_i|>0$ (if $G_i$ is a single point, then $d_i>0$, because $t_*\in E$), and~\eqref{eq:Zt} with"
+4. Section 12, item (4) (required: the list speaks of one index at a time). Old: "\item[(4)] the number of components of $E_\nu$ is unbounded (Propositions~\ref{prop:P4} and~\ref{prop:P5});" New: "\item[(4)] for fixed $m$, $E_\nu$ has more than $m$ components (Propositions~\ref{prop:P4} and~\ref{prop:P5});"
+5. Section 1.6, first paragraph. Old: "improved the constant in the exponent, and a recent preprint" New: "improved the constant in the exponent for real frequencies, and a recent preprint"
+6. Section 1.6, second paragraph. Old: "is a reformulation of \cite[Theorem~1]{Hal}." New: "is a reformulation of \cite[Theorem~1]{Hal} for real frequencies."
+7. Section 10, first paragraph. Old: "Propositions~\ref{prop:P4} and~\ref{prop:P5} follow from an inequality of Hal\'asz." New: "Propositions~\ref{prop:P4} and~\ref{prop:P5} follow from an inequality of Hal\'asz. His proof was not accessible to us; for real frequencies, the only case that we need, the inequality also follows from a result of Lorch and Russell (Section~\ref{sec:few})."
+8. Section 10.2, first paragraph (n in place of k, the trivial case, the inequality of Lorch and Russell). Old: "if $f(x)=\sum_{j=1}^kb_je^{\lambda_jx}$ with $b_j,\lambda_j\in\CC$ and $\re\lambda_j\ge0$, then
+\begin{equation}\label{eq:Hal}
+|f(0)|\le30\,k^2e^{6k\sqrt a}\max_{a\le x\le a+1}|f(x)|\qquad(0<a\le1).
+\end{equation}
+An affine change of variable and the reflection $t\mapsto-t$ give, for every $g\in\cE_k$, every compact interval $J$ of positive length and every $t\in\R$ whose distance $d$ from $J$ is at most $|J|$,
+\begin{equation}\label{eq:Zt}
+|g(t)|\le30\,k^2e^{6k\sqrt{d/|J|}}\sup_J|g|.
+\end{equation}
+For real frequencies, the only case that we need, Lorch and Russell \cite[Theorem~2 and Corollary~2.1]{LR} proved an inequality of this form with a smaller constant in the exponent." New: "if $f(x)=\sum_{j=1}^nb_je^{\lambda_jx}$ with $b_j,\lambda_j\in\CC$ and $\re\lambda_j\ge0$, then
+\begin{equation}\label{eq:Hal}
+|f(0)|\le30\,n^2e^{6n\sqrt a}\max_{a\le x\le a+1}|f(x)|\qquad(0<a\le1).
+\end{equation}
+An affine change of variable and the reflection $t\mapsto-t$ give, for every $g\in\cE_n$, every compact interval $J$ of positive length and every $t\in\R$ whose distance $d$ from $J$ is at most $|J|$ (for $t\in J$ the inequality is trivial),
+\begin{equation}\label{eq:Zt}
+|g(t)|\le30\,n^2e^{6n\sqrt{d/|J|}}\sup_J|g|.
+\end{equation}
+For real frequencies and $0<d\le|J|$, the inequality of Lorch and Russell (\cite[Corollary~2.1]{LR} with $k_0=n_0=1$) has the smaller constant $2\sqrt6\log2<3.4$ in the exponent, but the factor $2(2\sqrt6\,n)^{1/2}(|J|/d)^{1/4}$ in place of $30\,n^2$. It implies~\eqref{eq:Zt}; when $d$ is small, one applies it to a subinterval of $J$ at a larger distance from $t$."
+9. Proposition 10.2, last sentence. Old: "with $E$ an interval, with $B(x)=6\sqrt{2x/(1-x)}$" New: "with $E$ an interval, with $x_0=\frac13$, $B(x)=6\sqrt{2x/(1-x)}$"
+10. Proposition 10.3, last sentence. Old: "Thus Problem~Q holds, with $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ and" New: "Thus, for every fixed $m$, Problem~Q holds, with $x_0=\frac14\,12^{-m}$, $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ and"
+11. Proposition 10.3, proof. Old: "Note that $4x\le(\eta/3)^m<1$." New: "Note that $4x=(\eta/3)^m<1$."
+12. Remark 10.4. Old: "show that the exceptional sets of a family of counterexamples to Problem~Q must have an unbounded number of components;" New: "show that in a family of counterexamples to Problem~Q, as defined in Section~\ref{sec:gap}, the number of components of the exceptional sets must tend to infinity;"
+13. First page, version line. Old: "\date{Version 2.1, 22 December 2026}" New: "\date{Version 2.1, revision 1, 22 December 2026}"
+
+No theorem, constant or number changed. Not adopted: a lower bound of order log(1/|E|) for the number of components in a family of counterexamples (a new statement), and a slightly weaker hypothesis on η in Proposition 10.3.
+
+md5: `main.tex` 0d0c11ace74842da191b2562fb5d3b04, `main.pdf` be419d2ae48021ebe49781c8c33c2a95. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

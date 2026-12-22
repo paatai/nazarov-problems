@@ -7,7 +7,7 @@ J_J(2 sqrt2 H), which is negligible for J > 2 sqrt2 H + 40.  For each level l:
   nu   = unbiased density: every counted component with bounding box w x h has the weight 1/((2H-w)(2H-h)).
 Q = int_W (g^2-1).  Printed: slope b of the regression of N on Q, the prediction c = -(l/2) nu'(l) with nu' from finite differences of the unbiased
 density, Var N/H^3, the prediction I l^2 nu'^2 with I = I([-1,1]^2) = 3.7856, and Var(N - bQ)/H^3.
-usage: python3 mc_square.py H samples seed [mesh]"""
+usage: python3 mc_square.py H samples seed [mesh [novar]]   (with "novar": only the levels 0, 0.5, 1, 1.5, 2 and no finite differences)"""
 import sys, time
 import numpy as np
 from scipy import ndimage
@@ -17,7 +17,8 @@ n = int(round(2*H/h))+1; t = np.linspace(-H, H, n); h = t[1]-t[0]
 J = int(2*np.sqrt(2)*H)+45; th = 2*np.pi*np.arange(J)/J
 A = np.exp(1j*np.outer(t, np.cos(th))).astype(np.complex64); B = np.exp(1j*np.outer(t, np.sin(th))).astype(np.complex64).T
 w1 = np.full(n, h); w1[0] = w1[-1] = h/2
-main = np.array([-1.0, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0]); d = 0.1
+short = len(sys.argv) > 5
+main = np.array([0.0, 0.5, 1.0, 1.5, 2.0]) if short else np.array([-1.0, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0]); d = 0.0 if short else 0.1
 lev = np.unique(np.round(np.concatenate([main, main-d, main+d]), 6)); idx = {v: i for i, v in enumerate(lev)}
 four = ndimage.generate_binary_structure(2, 1); eight = np.ones((3, 3))
 def comps(mask, st):
@@ -47,5 +48,5 @@ for name, N, D in (('ES', NE, DE), ('LS', NL, DL)):
     print(name, "  level   nu        nu'       c=-(l/2)nu' (+-se)      slope b (+-se)       VarN/H^3   I l^2 nu'^2   Var(N-bQ)/H^3  corr")
     for l in main:
         i0, ip, im = (idx[round(x, 6)] for x in (l, l+d, l-d)); y = N[:, i0]-N[:, i0].mean(); b = (y*q).mean()/(q*q).mean(); r = y-b*q
-        se = np.sqrt((q*q*r*r).mean()/S)/(q*q).mean(); dd = (D[:, ip]-D[:, im])/(2*d); nup, sen = dd.mean(), dd.std()/np.sqrt(S)
+        se = np.sqrt((q*q*r*r).mean()/S)/(q*q).mean(); dd = (D[:, ip]-D[:, im])/(2*d) if d else np.zeros(S); nup, sen = dd.mean(), dd.std()/np.sqrt(S)
         print(f"   {l:6.2f} {D[:, i0].mean():9.5f} {nup:9.5f}   {-(l/2)*nup:9.5f}+-{abs(l/2)*sen:.5f}   {b:9.5f}+-{se:.5f}   {y.var()/H**3:9.6f}  {I*l*l*nup**2:9.6f}   {(r*r).mean()/H**3:9.6f}   {(y*q).mean()/np.sqrt(max(y.var(), 1e-30)*q.var()):6.3f}")

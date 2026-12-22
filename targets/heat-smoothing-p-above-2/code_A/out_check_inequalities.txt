@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+(1),(2): minimum over random tails of  <H,NH> - ((1-delta) theta_T - delta/2) d  and of  E|f|^{p-2}f N f - 4(p-1)/p^2 <H,NH>  (|f|_p = 1); both must be >= 0
+  p=2.5: 0.0000   0.0367
+  p=4.0: 0.0000   0.2656
+  p=7.0: -0.0000   0.6950
+(3): D, upper bound for K(t,G;L1,L2)/|G|_1 by truncation at the best level, at t=|G|_1/|G|_2;  2 exp(-D/64)
+     32  3.020e-01   1.213e+00
+     64  1.175e-01   7.358e-01
+    128  2.082e-02   2.707e-01
+    256  7.847e-04   3.663e-02
+    512  1.341e-06   6.709e-04
+   1024  4.845e-12   2.251e-07

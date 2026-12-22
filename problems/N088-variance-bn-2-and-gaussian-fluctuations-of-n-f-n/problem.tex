@@ -36,7 +36,8 @@ the arXiv v1 PDF) [P040-Q2].
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S5.3
 ``Bogomolny--Schmit percolation-like model'' (p.~24) and \S5.4 (p.~25) [P067-Q16].\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No unconditional progress; a conditional remark is in the section \emph{Our progress}.
+\textbf{Our progress:} No progress on the two statements themselves. The section \emph{Our progress} has bounds for the variance (verified; problem N096),
+among them the order $n^2$ up to a factor $\log n$ for the components of diameter $O(1/n)$, and a conditional remark.
 
 \section{Statement}
 \subsection*{Verbatim statements}
@@ -79,9 +80,9 @@ see problem N096.
 \begin{itemize}
 \item \emph{Spherical harmonics}: only $n^\sigma\lesssim\operatorname{Var}N(f_n)\lesssim n^{4-2/15}$. The lower bound,
 with a small unquantified $\sigma>0$, is Nazarov--Sodin 2020 \cite{NS20} (problem N096); the upper bound follows from the
-$\varepsilon^{15}$ exponential concentration of \cite{NS09} (problem N087). In this collection the upper bound is improved to
-$C_\gamma n^{10/3+\gamma}$ for every $\gamma>0$ (problems N087 and N096), and in the same way the bound for the random plane wave in the next
-item to $C_\gamma R^{10/3+\gamma}$ (problem N225). No central limit theorem is known.
+$\varepsilon^{15}$ exponential concentration of \cite{NS09} (problem N087). In this collection the bounds are improved to
+$c\,n/\log n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$ for every $\gamma>0$ (problems N087 and N096), and those for the random plane wave in the
+next item, at the nodal level, to $c\,R/\log R$ and $C_\gamma R^{10/3+\gamma}$ (problem N225). No central limit theorem is known.
 \item \emph{Random plane wave} (planar monochromatic analogue, components in a box of size $R$): $\operatorname{Var}\le
 cR^{7/2}$ at all levels (Beliaev--McAuley--Muirhead \cite{BMM25}): ``for the nodal set of the RPW the attained bound
 $cR^{7/2}$ improves the previously best-known bound $cR^{4-1/8}$ \cite{Pri26} (and moreover is valid at all levels)''.
@@ -109,16 +110,26 @@ lower-order variance. Again it is unclear whether a CLT holds in this case.'' Se
 \end{itemize}
 
 \section{Our progress}
-No unconditional progress; a conditional remark follows.
+No progress on (a) and (b) themselves.
+
+\medskip\noindent\emph{Bounds for the variance} (verified: passed hostile audit and blind reconstruction). There is $c>0$ such that, for every $\gamma>0$ and all large
+$n$, $c\,n/\log n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$. Let $\rho>2j$, where $j=2.404\ldots$ is the first positive zero of $J_0$, and let
+$N_\rho(f_n)$ be the number of components of $\{f_n=0\}$ of diameter at most $\rho/n$. Then $c_\rho n^2\le\operatorname{Var}N_\rho(f_n)\le C_\rho n^2\log n$ for all
+large $n$. So for the components of diameter $O(1/n)$ the weaker form of (a) is true up to at most a factor $\log n$. For all components it stays open, because
+the constants depend on $\rho$ and the number of the larger components is not controlled. The lower bounds and the bound $C_\rho n^2\log n$ are new as far as we can tell. The ideas of the
+proofs and the credits are on the sheet of problem N096.
 
 \medskip\noindent\emph{Conditional remark.} Let $P_n$ be the Legendre polynomial, $e\in\mathbb S^2$, and for $s>0$ let
 $D_n(s)=\E N\bigl(f_n+sP_n(\langle\cdot,e\rangle)\bigr)-\E N(f_n)$. If $|D_n(s)|\ge c\log n$ for some fixed $s,c>0$ and infinitely many $n$, then
 $\operatorname{Var}N(f_n)\ge c'n^2\log n$ for these $n$ with some $c'>0$, and (a) fails, also in its weaker form. Whether this condition on the
 \emph{mean} number of components holds is open. The remark follows from the inequality
 $\operatorname{Var}N(f_n)\ge n^2D_n(s)^2/(C\,s^8e^{s^2}\log n)$, $n\ge2$, with an absolute constant $C$, which is proved on the sheet of problem N096
-(passed hostile audit and blind reconstruction; audit record: \texttt{targets/nodal-variance-lower/AUDIT.md}).
+(passed hostile audit and blind reconstruction).
 
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit records: \texttt{targets/nodal-variance-lower/AUDIT.md} (lower bounds, small components, conditional remark);
+\texttt{targets/nodal-concentration/AUDIT.md} (upper bound for all components).
 
 \begin{thebibliography}{99}
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\

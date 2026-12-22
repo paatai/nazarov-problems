@@ -3,8 +3,8 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1): fluctuations of order r of the number of zeros of the Gaussian entire function
 
 - Input: `blind_statements_A.md`, md5 569cb5cca4b1ff1e409e16ab0fcfe666. Nothing else in the target folder was listed or opened. The hints file was not opened. The sheet N076, the folders `jlm-*`, `gef-linear-statistics*` and `paper/jlm-constants` were not opened.
-- Tuesday 22 December 2026. Start 01:16 PT; first version 01:32 PT.
-- **All proofs below were found at level 1.**
+- Tuesday 22 December 2026. Start 01:16 PT; first version, with all proofs, 01:32 PT; final version 01:46 PT. The proofs are those of the first version; Sections 9–11 and a few explanations were added.
+- **All proofs below were found at level 1.** The literature was searched only after the first version was on file.
 
 ## 0. Verdicts
 
@@ -19,11 +19,17 @@ Curated by Paata Ivanisvili
 
 No correction of a statement is needed.
 
+**The weak points that were attacked first.**
+- *Exponential moments for all θ.* |∇U| has infinite variance, but the flux through a short arc is an increment of an argument. It is controlled by a ratio of two maxima, and this ratio has all moments, also jointly for many arcs (Section 2).
+- *Zeros near the segment.* They make the flux discontinuous as a function of F. They only matter on events whose probability decays like exp(−cd²) at distance d from a cut (Lemmas 3.1 and 3.3).
+- *Long-range dependence.* On ℝ the process F(x)e^{−x²/2} has analytic paths, so its values on one short interval determine it everywhere. There is no mixing in total variation, and blocks cannot be replaced by independent ones exactly. The coupling of Lemma 3.2 has a small error instead.
+- *Curvature.* It enters only through one arc of a fixed length L (Section 5).
+
 **Route.**
 1. The flux through a short arc is at most C(1+log(max of |F| over a disc / max over a smaller disc)). Taylor coefficients at distant points are almost independent; this gives E exp(q|Φ_T|) ≤ exp(C(1+q)⁴(T+1)) for all q.
 2. F is an integral of white noise on the plane. If one cuts the plane along a line and resamples the noise on one side, one gets two *independent* Gaussian entire functions that agree with F on their own side up to an error exp(−d²/2) at distance d from the cut. The error in the flux sits near the cut: all its exponential moments are bounded, whatever the lengths of the two parts are.
 3. A binary tree of such cuts replaces the flux by a sum of i.i.d. fluxes through blocks of length L. The error per unit length is O_s(1/L) at exponential order s, and it is quadratic in s near 0.
-4. So Theorem 1 follows from Cramér's theorem; no differentiability of p_1 is needed. The circle is treated in the same way with arcs of length L, which become straight as r → ∞. The quadratic bound in 3 allows to interchange the limits T → ∞ and θ → 0 (Theorem 3(a)).
+4. So Theorem 1 follows from Cramér's theorem; no differentiability of p_1 is needed. The circle is treated in the same way with arcs of length L, which become straight as r → ∞. The quadratic bound in 3 allows us to interchange the limits T → ∞ and θ → 0 (Theorem 3(a)).
 5. Large δ: a Gaussian change of measure gives the upper bound for J. The convexity of y ↦ ∫U(x+iy)dx + Ty² and an explicit Vandermonde determinant give the lower bound.
 
 ## 1. Conventions
@@ -352,3 +358,26 @@ By (7.2) and (7.8), J(δ) = 2πI(δ/2π) = 2π·(8π²/3)(δ/2π)³+O(δ log δ)
 - Jensen's formula, Harnack's inequality, Mercer's theorem, the minimax theorem for a function that is affine in one variable on a compact interval and concave and continuous in the other one.
 - Var n(r) = (c_1+o(1))r, used only for the value of σ² in Section 6; the direct computation at the end of Section 6 gives the same value.
 - The Gärtner–Ellis theorem is not used.
+
+## 9. Numerical checks (`code_blind_A/`; at most two threads)
+
+They support the proofs and are not part of them.
+- `check_constants.py`: the determinant formula and (7.7) in high precision; σ² = 0.0586436213 = c_1/(2π); the two bounds of Section 7 with all error terms. For m ≈ 10 the upper bound 𝓗 of Lemma 7.1, with ψ as in Section 7.1 and b the best of 2, 3 and 4 times log ω, is 1.012 times (8π²/3)m³. For x = 8 and x = 32 the lower bound (7.8) is 0.974 and 0.998 times (8π²/3)x³. The differences divided by x log x stay bounded.
+- `simulate.py`: (A) the variance of Φ_T for T = 2, 4, 8 agrees with the exact integral. The estimates (ℓ_8−ℓ_4)/4 of p_1(θ) for θ = 0.5, 1, 2, 3 are 0.0074, 0.0293, 0.1157, 0.2548. (B) (2πr)^{−1}log E exp(±θ(n(r)−r²)) for r = 5.5, averaged over the two signs: 0.0073, 0.0293, 0.1149, 0.2471, in agreement with (5.3); Var n(r)/r = 0.3705 (c_1 = 0.3685). (C) For one cut of [−T,T], with planar noise, EΔ² = 0.140, 0.222, 0.234, 0.232 and E e^{2|Δ|} = 2.06, 2.64, 2.74, 2.72 for T = 1, 2, 4, 8, and EΔ = 0 within the statistical error: the error of a cut does not grow with the length, as Lemma 3.3 says. (D) The bound (2.4) holds with a large margin.
+
+## 10. Literature (searched after the first version)
+
+- **The question.** F. Nazarov and M. Sodin (Proc. ICM 2010, vol. III, 1450–1484; arXiv:1003.4237, Section 1.4.3) ask to show that for α ≤ 2 and δ > 0 the limit of r^{−φ(α)}log P{|n(r)−r²| > δr^α} exists, and to find its value; φ(1) = 1. Theorem 2 gives the existence for α = 1. The value is −J(δ); it is described by p_1 and not explicit.
+- **Order of magnitude.** F. Nazarov, M. Sodin, A. Volberg (Comm. Math. Phys. 284 (2008), 833–865): P{|n(r)−r²| > r^α} lies between exp(−r^{φ(α)±ε}). They use almost independent fluxes through separated arcs and Bernstein's inequality.
+- **The constant 2/3.** S. Ghosh and A. Nishry (Comm. Pure Appl. Math. 72 (2019), 3–62, formula (8.1)): for b ∈ (4/3,2), P[n(r) = ⌊r²±ar^b⌋] = exp(−(2a³/3)r^{3b−2}(1+o(1))); they say that the lower bound holds for b ∈ (1,2). So the leading term in Theorem 3(b) is the known constant of the neighbouring regime. In their survey (Constr. Approx. 48 (2018), 101–136, Remark 5.1) they write about the corresponding law for Coulomb gases that no expression seems to be known at the critical exponent 1.
+- **Variance.** (1.2) in the ICM survey: Var n(rG) = (ζ(3/2)+o(1))/(8π^{3/2})·r·L(∂G). For the unit disc this is c_1r, as used in Section 6.
+- **Winding and flux.** J. Buckley, N. Feldheim (Probab. Theory Related Fields 172 (2018), 583–614) and J. Buckley, M. Sodin (J. Stat. Phys. 168 (2017), 300–330) prove variance asymptotics and central limit theorems for increments of the argument. They have no large deviations.
+- **Real zeros of stationary Gaussian processes.** R. Basu, A. Dembo, N. Feldheim, O. Zeitouni (IMRN 2020, no. 23, 9769–9796) prove exponential concentration. In Remark 1.5 they say that for sign changes of a process in discrete time a large deviation principle could be obtained by approximation, which they do not carry out.
+- **Cramér's theorem** was compared with the text of Dembo–Zeitouni: Theorem 2.2.3 is stated for i.i.d. real variables without a moment condition.
+
+*Verdict.* I found no earlier statement or proof of Theorem 1, Theorem 2 or Theorem 3(a). Theorem 3(b) is new as a statement on the rate function at the critical scale, with the credit for the constant as above.
+
+## 11. Disclosures
+
+- No search result came from a copy of this repository.
+- A list of the terminal sessions on the shared machine was displayed once (01:37 PT). It showed only names of sessions of other workers; none of them was opened.

@@ -1,14 +1,1 @@
-run started 2026-12-22 01:04:49 PT
-/agent/repos/nazarov-problems/targets/skeleton-sphere-three/code_audit_A/three_check.py:20: RuntimeWarning: divide by zero encountered in divide
-  c = A @ x; w = 0.5 / (1 - c); return w @ A - (w @ c) * x
-/agent/repos/nazarov-problems/targets/skeleton-sphere-three/code_audit_A/three_check.py:20: RuntimeWarning: invalid value encountered in subtract
-  c = A @ x; w = 0.5 / (1 - c); return w @ A - (w @ c) * x
-uniform: triples 3200, saddles 6531, M=1 3069, M=2 131, no conclusion 0, id 2.0e-11, (3.4) 7.6e-09, sign tests 79944 | violations: 0
-near a great circle: triples 800, saddles 1672, M=1 728, M=2 72, no conclusion 0, id 9.1e-11, (3.4) 2.8e-07, sign tests 20928 | violations: 0
-two points close: triples 800, saddles 1296, M=1 648, M=2 0, no conclusion 152, id 8.9e-08, (3.4) 6.7e-05, sign tests 15552, BAD Lemma 3 42, BAD sign 82 | violations: 124
-three points close: triples 800, saddles 1542, M=1 771, M=2 0, no conclusion 29, id 9.9e-10, (3.4) 1.6e-04, sign tests 18504 | violations: 0
-nearly isosceles: triples 1600, saddles 3399, M=1 1401, M=2 199, no conclusion 0, id 1.4e-10, (3.4) 8.0e-08, sign tests 43176 | violations: 0
-nearly equilateral: triples 800, saddles 2102, M=1 298, M=2 502, no conclusion 0, id 3.6e-14, (3.4) 1.6e-11, sign tests 31248 | violations: 0
-nearly antipodal pair: triples 800, saddles 1600, M=1 800, M=2 0, no conclusion 0, id 6.4e-13, (3.4) 7.3e-08, sign tests 19200 | violations: 0
-exit code 0
-run ended 2026-12-22 01:21:20 PT
+run started 2026-12-22 01:44:11 PT

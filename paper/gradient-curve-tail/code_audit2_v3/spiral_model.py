@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 """Direct test of the spiral model at moderate L (own code).
 F^flat(z) e^{vs0} = int exp(-v(s-s0) + theta(s)) ds is evaluated by quadrature.  The conditions C1-C13 are not
 satisfied for such L; we look only at the part of the arm where curvature' and neighbouring turns are small."""

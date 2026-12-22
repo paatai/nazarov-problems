@@ -1,0 +1,1 @@
+triples 40 skipped 4  saddles tested 87  deviations 0

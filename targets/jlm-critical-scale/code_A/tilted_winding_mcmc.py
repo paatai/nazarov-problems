@@ -32,7 +32,7 @@ def tilt(theta):
     return d, 1/(1-lam*(k-d)*np.exp(-k*k/2))
 def cn(shape): return (rng.standard_normal(shape)+1j*rng.standard_normal(shape))/math.sqrt(2)
 def wind(f): return np.rint(np.angle(np.roll(f, -1, axis=1)*np.conj(f)).sum(axis=1)/(2*math.pi))
-if len(sys.argv) > 4 and sys.argv[4] == "fine": thetas = [0.5*i for i in range(0, 13)]
+if len(sys.argv) > 4 and sys.argv[4] == "fine": thetas = [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0]
 else: thetas = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 12.0, 14.0, 16.0]
 from numpy.polynomial import polynomial as PP
 p = 0.0; hist = []; z = None; sold = np.ones(len(k)); t0 = time.time()

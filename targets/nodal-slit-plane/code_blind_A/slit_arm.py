@@ -6,9 +6,9 @@ import numpy as np
 from scipy import ndimage
 
 rng = np.random.default_rng(1)
-h, n = 0.35, 601                       # mesh, grid points per side; the origin is a grid point
+h, n = 0.5, 421                        # mesh, grid points per side; the origin is a grid point
 x = h * (np.arange(n) - n // 2)
-waves, trials = 400, int(sys.argv[1]) if len(sys.argv) > 1 else 6000
+waves, trials = 160, int(sys.argv[1]) if len(sys.argv) > 1 else 6000
 X, Y = np.meshgrid(x, x)               # Y = row, X = column
 dist = np.hypot(X, Y)
 i0 = n // 2

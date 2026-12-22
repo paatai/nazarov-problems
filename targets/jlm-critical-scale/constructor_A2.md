@@ -52,7 +52,7 @@ With λ = (1+|θ|)T^{1/11} and (3.2),
 Let T → ∞: p_1(θ) = sup_Q(θe(Q)−h(Q)).
 
 (3.5) *Attainment.* For c ≥ 0 let 𝓘_c be the set of shift-invariant Q with h(Q) ≤ c, with the weak topology (𝓧 with the product topology is a Polish space). h is a supremum of lower semicontinuous functions, and {ρ : H(ρ|π) ≤ c} is compact; so 𝓘_c is compact. *e is continuous on 𝓘_c.* By Lemma A it is the uniform limit of e_T(Q) = T^{−1}E_QΦ(T) as T → ∞; so let T be fixed and Q_i → Q in 𝓘_c. The densities dQ_{i,T}/dP_T are uniformly integrable, because H(Q_{i,T}|P_T) ≤ cT; so E_{Q_i}f → E_Qf for every bounded measurable function f of (X_0,…,X_{T−1}) (approximate f in P_T-measure by bounded continuous functions). And E_{Q_i}[|Φ(T)|;|Φ(T)| > M] ≤ λ^{−1}(log E_Pexp(λ|Φ(T)|1_{|Φ(T)|>M})+cT) is small uniformly in i if λ is large and then M is large. So e_T(Q_i) → e_T(Q).
-If θe(Q)−h(Q) ≥ p_1(θ)−1, then (3.2) with 2θ gives θe(Q) ≤ ½(p_1(2θ)+h(Q)), so h(Q) ≤ p_1(2θ)−2p_1(θ)+2. Therefore the supremum is a supremum of the upper semicontinuous function θe−h over a compact set 𝓘_c, and is attained; by (3.1) every maximizer satisfies
+If θe(Q)−h(Q) ≥ p_1(θ)−1, then (3.2) with 2θ gives θe(Q) ≤ ½(p_1(2θ)+h(Q)), so h(Q) ≤ p_1(2θ)−2p_1(θ)+2. So the supremum is a supremum of the upper semicontinuous function θe−h over a compact set 𝓘_c, and is attained; by (3.1) every maximizer satisfies
  (3.6) h(Q) ≤ p_1(2θ)−2p_1(θ) ≤ C(1+|θ|)^{11}.
 *The formula for I.* Let Ĩ(x) = inf{h(Q) : e(Q) = x} (∞ if there is no such Q). e and h are affine on the convex set {h < ∞}: for h use that for μ = tμ_1+(1−t)μ_2 the difference tH(μ_1|P)+(1−t)H(μ_2|P)−H(μ|P) lies in [0,log 2], and divide by T. So Ĩ is convex. {Ĩ ≤ c} = e(𝓘_c) is compact, and the infimum is attained if it is finite. By what was proved, sup_x(θx−Ĩ(x)) = p_1(θ). A convex lower semicontinuous function is its own second Legendre transform, so Ĩ = p_1* = I. **Theorem 4 is proved.** ∎
 
@@ -60,7 +60,7 @@ If θe(Q)−h(Q) ≥ p_1(θ)−1, then (3.2) with 2θ gives θe(Q) ≤ ½(p_1(2�
  g_T(θ) ≥ θT^{−1}E_QΦ(T)−h(Q) ≥ p_1(θ)−|θ||T^{−1}E_QΦ(T)−e(Q)| ≥ p_1(θ)−C(1+|θ|)^{11}T^{−1/11}.
 *From g_T to Φ_T.* Φ_T = Φ(T)+D', where D' is a leak (Σ = ℂ, Σ' = S_T), log E e^{λ|D'|} ≤ C(1+λ)^{11}. If R (on the noise in S_T, with P outside) has density proportional to e^{θΦ(T)}, the Gibbs inequality gives log E e^{θΦ_T} ≥ θE_RΦ_T−H(R|P) = Tg_T(θ)+θE_RD' ≥ Tg_T(θ)−|θ|λ^{−1}(C(1+λ)^{11}+C(1+|θ|)^{11}T). If R' has density proportional to e^{θΦ_T}, then as in (3.3) H(R'|P) ≤ log E e^{2θΦ_T} ≤ C(1+|θ|)^{11}T, and Tg_T(θ) ≥ θE_{R'}Φ(T)−H(R'|P) = log E e^{θΦ_T}−θE_{R'}D'. Take λ = (1+|θ|)T^{1/11} in both cases. **Theorem 5 is proved.** ∎
 
-*Remarks.* (1) The exponent 1/11 comes from the tail exponent 1.1 in Lemma 3. With i_0 = ⌈m^{0.49}⌉ and k = ⌈m^{1/3}⌉ the same proof gives the tail exponent 1.3 and hence 3/13 in place of 1/11. The true error is probably O(1/T); for the analogous periodic quantities the numerical error is already invisible for lengths ≥ 12 (Section 5). (2) All constants in the proof are effective: Lemmas 1–5 use only explicit inequalities. For rational θ the number E e^{θΦ_T} is a Gaussian expectation that can be computed to any prescribed accuracy (finitely many Taylor coefficients and the tail bounds of Lemmas 1 and 2). So p_1 is a computable function in the sense of computable analysis, and so is I(x) = max_{|θ|≤Θ(x)}(θx−p_1(θ)), where a bound Θ(x) follows from the explicit upper bound for J in Proposition 11.
+*Remarks.* (1) The exponent 1/11 comes from the tail exponent 1.1 in Lemma 3. With i_0 = ⌈m^{0.49}⌉ and k = ⌈m^{1/3}⌉ the same proof gives the tail exponent 1.3 and hence 3/13 in place of 1/11. The true error is probably O(1/T); for the analogous periodic quantities the numerical error is already invisible for lengths ≥ 12 (Section 5). (2) All constants in the proof are effective: Lemmas 1–5 use only explicit inequalities. For rational θ the number E e^{θΦ_T} is a Gaussian expectation that can be computed to any prescribed accuracy (finitely many Taylor coefficients and the tail bounds of Lemmas 1 and 2). So p_1 is a computable function in the sense of computable analysis, and so is I(x) = max_{|θ|≤Θ(x)}(θx−p_1(θ)), where one may take Θ(x) = J_G(2π(|x|+1))/2π ≥ I(|x|+1) (a maximum point θ is a subgradient of I at x, so |θ| ≤ I(|x|+1)).
 
 ## 4. Proof of Proposition 11
 Let s_1 : ℝ → (0,∞) be continuous, s_1 = 1 outside a compact set, and m(s_1) = ∫ks_1(k)e^{−k²/2}dk/∫s_1(k)e^{−k²/2}dk. *Claim:* J(m(s_1)) ≤ ∫(s_1−1−log s_1)dk if m(s_1) > 0. Repeat the proof of Proposition 10 with σ_k² = s_1((k−r²)/r): the entropy satisfies r^{−1}H(Q|P) = r^{−1}Σ_k(σ_k²−1−log σ_k²) → ∫(s_1−1−log s_1)dy; (N_Q(r−η)−r²)/r → ∫ye^{−2ηy}s_1(y)e^{−y²/2}dy/∫e^{−2ηy}s_1(y)e^{−y²/2}dy, which tends to m(s_1) as η → 0; max_kμ_k(t) ≤ C(s_1)/r, because s_1 is bounded above and below. So for every δ' < m(s_1), Q{n(r) ≥ r²+δ'r} → 1 and J(δ') = −lim r^{−1}log P{n(r) ≥ r²+δ'r} ≤ ∫(s_1−1−log s_1). Let δ' → m(s_1) and use the continuity of J.
@@ -70,7 +70,20 @@ Now let δ > 0, a(k) = (k−δ)e^{−k²/2}, λ* = 1/max a. For 0 ≤ λ < λ* t
 (In the language of Theorem 4: these are the stationary Gaussian noises that multiply the component of frequency k of the process F̂(x), x ∈ ℝ, by s(k)^{1/2}.)
 
 ## 5. Numerical values (evidence only)
-[TABLE]
+The table was computed with `code_A/tilted_winding_mcmc.py`: the winding number w_L of the periodic process Σ_jc_jζ_je^{ik_jx}, k_j = 2πj/L, c_j² = (√(2π)/L)e^{−k_j²/2}, L = 12, was sampled by a Metropolis chain from the law with density proportional to e^{θw_L} (64 chains, 9000 moves each, proposals that preserve the Gaussian tilt of Proposition 11). Then δ(θ) = 2πE_θw_L/L estimates 2πp_1'(θ), integration in θ gives 2πp_1(θ), and J(δ(θ)) = θδ(θ)−2πp_1(θ). Statistical errors: about 0.004 in δ for θ ≤ 2, 0.015 for θ = 4 and 5, 0.03 for θ = 6. For θ > 7 the chains do not mix and the output (kept in `code_A/tilted_L12.txt`) should not be used.
+
+| θ | δ(θ) | 2πp_1(θ) | c_1θ²/2 | J(δ) | δ²/(2c_1) | (2/3)δ³ | J_G(δ) |
+|---|---|---|---|---|---|---|---|
+| 0.5 | 0.181 | 0.045 | 0.046 | 0.045 | 0.045 | 0.004 | 0.116 |
+| 1 | 0.372 | 0.183 | 0.184 | 0.189 | 0.188 | 0.034 | 0.492 |
+| 1.5 | 0.529 | 0.408 | 0.415 | 0.386 | 0.380 | 0.099 | 0.999 |
+| 2 | 0.695 | 0.716 | 0.737 | 0.674 | 0.655 | 0.224 | 1.73 |
+| 3 | 1.015 | 1.575 | 1.658 | 1.47 | 1.40 | 0.70 | 3.72 |
+| 4 | 1.27 | 2.73 | 2.95 | 2.35 | 2.18 | 1.36 | 5.87 |
+| 5 | 1.47 | 4.10 | 4.61 | 3.25 | 2.93 | 2.12 | 7.97 |
+| 6 | 1.70 | 5.68 | 6.63 | 4.5 | 3.9 | 3.3 | 10.8 |
+
+So for δ ≤ 1 the rate is within about 5 % of the Gaussian value δ²/(2c_1), slightly above it; for δ between 1 and 2 it grows faster than the Gaussian value, and it is far below the bound J_G, which becomes sharp only for much larger δ. A second run with period L = 20 (`code_A/tilted_L20.txt`) gives 2πp_1 = 0.181, 0.729, 1.59, 2.72 at θ = 1, 2, 3, 4, against 0.183, 0.716, 1.58, 2.73 for L = 12: no effect of the period is visible beyond the statistical error. The values for small θ agree with the independent simulation of n(r) in Section 10 of `constructor_A.md`.
 
 ## 6. Why no closed formula is offered
 - Φ_T is the winding of the stationary process f(x) = F̂(x) with covariance r(x−y) = e^{−(x−y)²/2}. Only for integer k is E exp(2πikΦ_T) a function of r(T) alone; for other exponents the continuous branch of the argument matters, and exponential functionals of the winding of a smooth Gaussian process are known in closed form only in special cases.

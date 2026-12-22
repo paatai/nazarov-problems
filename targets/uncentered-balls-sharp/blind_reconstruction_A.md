@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): the uncentered maximal function over Euclidean balls, sharp lower bounds in every dimension
 
-22 December 2026. Statements: `blind_statements_A.md`, read at 01:01 PT. First version at 01:32 PT, before the literature search (01:37–01:39 PT); this final version at @END@ PT.
+22 December 2026. Statements: `blind_statements_A.md`, read at 01:01 PT. First version at 01:32 PT, before the literature search (01:37–01:39 PT); this final version at 01:47 PT.
 
 **Disclosure.** The command that opened the statements file also listed the target folder, before I had read the rule against this. I saw file names, sizes and times (`constructor_A.md`, `constructor_A2.md`, `code_A`), nothing else. No other file of the folder was opened. All proofs below were found and written before any search in the literature, except Section 5.1, which was written after the search because the question treated there comes from [IJN].
 
@@ -228,9 +228,9 @@ for ρ_0 < ρ < D_0+1, and e(D_0+1) = 0. So e = 0, g is constant on the cone |a�
 *Special cases.* n = 1: Theorem 1 is trivial (each component is a ball that touches the complement), and the proof gives this measure. U a ball, a square, a punctured disc: see the formulas in Section 2. U = R^n∖{0}, n ≥ 2: d = |x| is unbounded, ν = 0, and the identity fails; so the hypothesis sup_U d < ∞ (here: U bounded) cannot be dropped completely. U a half-space {x_n > 0}: d is unbounded, but the identity holds; for y = (0,…,0,1), and by scaling and translation for all y, ν(Ω_y) = (n−1)|B^{n−1}|∫_{1/2}^∞ s^{−n}(2s−1)^{(n−1)/2} ds = σ_n, where |B^{n−1}| is the volume of the unit ball of R^{n−1}.
 
 *Numerics* (`code_blind_A/`, one process, `nice -n 10`; evidence only, not used in the proofs).
-- `check_thm1.py`: ν(Ω_y)/σ_n for random finite sets F in dimensions 2, 3, 4, 5: exactly 1.00000 in dimension 2, and 1 within the statistical error (0.002) in dimensions 3–5. Square, unit ball (n = 2, 3, 5) and punctured disc with the explicit measures: 1 up to the quadrature error (at most 0.0006 for the square near its boundary, 10^{−6} for the others).
+- `check_thm1.py`: ν(Ω_y)/σ_n for random finite sets F in dimensions 2, 3, 4, 5: 1.00000 in dimension 2 (quadrature); in dimensions 3–5 (random directions) all 16 values are within 2.5 standard errors of 1, the standard error being about 0.002. Square, unit ball (n = 2, 3, 5) and punctured disc with the explicit measures: 1 up to the quadrature error (at most 0.0006 for the square near its boundary, 10^{−6} for the others).
 - `check_thm2_3.cpp`: for sums of point masses in the plane μ(U)/(t|U|) ≤ 1 in 155 configurations; for lattice patches with 7, 19, 37, 91, 241 points the ratio increases (0.45, 0.57, 0.64, 0.74, 0.82). For the sets of Lemma 6 in dimension 1, |{M1_E ≥ θ^k}|θ^k/|E| lies between 1.000 and 1.017, and ||M1_E||_p^p/|E| approaches p/(p−1) as N → ∞, θ → 1 as predicted.
-- `check_extra.py`: (7.1) for random finite sets in dimensions 2, 3, 4 (1.0000 in dimension 2, 1 within the statistical error otherwise); Theorem 3(b) for discs in the plane and t = ½, unit square with strips of period 1/8, 1/16, 1/32: 2.285, 2.148, 2.076, so the ratio decreases to 2.
+- `check_extra.py`: λ(Ω_y)/(2n|Ω_y|) for random finite sets, see (7.1): 1.0000 in dimension 2 (quadrature), between 0.992 and 1.005 in dimensions 3 and 4 (random directions, error bars not computed); Theorem 3(b) for discs in the plane and t = ½, unit square with strips of period 1/8, 1/16, 1/32: 2.285, 2.148, 2.076, so the ratio decreases to 2.
 - `check_strong.cpp`: Section 5.1 in the plane, t = ½, all rectangles with sides parallel to the axes: oblique strips of period 1/4, 1/8, 1/16 give 2.402, 2.202, 2.101; strips parallel to an axis give about 5.
 
 ## 9. Literature

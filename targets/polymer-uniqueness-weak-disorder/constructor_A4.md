@@ -156,3 +156,11 @@ $|\Psi(x)|\le A(1+|x|)^\sigma$, $\sigma<1$. One $\beta$ works for all $b$ becaus
 coordinate, so that two copies of it meet less often than for $\lambda=0$. (For $b=0$, small $\beta$ and convergence in probability this
 is due to Hurth, Khanin and Navarro Lameda.)
 ```
+
+## Errata after the audit (22 December 2026, 01:48 PT)
+
+The hostile audit (`audit_hostile_B.md`) and the blind reconstruction (`blind_reconstruction_A2.md`) found no error in a proof. The following corrections concern the text around the theorems. The labels F1–F8 are those of the audit.
+
+- **F2.** Section 1: instead of "the critical point depends on the velocity" read "Junk and Lacoin (arXiv:2611.02998, Section 1.3) expect that in discrete time the critical point decreases under a tilt".
+- **F7.** Sections 1 and 5: for data with merely Ψ(x) = o(|x|) at time 0 the convergence as t → ∞ holds in probability, for each fixed velocity. It follows from (v), because the noise is stationary in time. Almost sure convergence is proved for |Ψ(x)| ≤ A(1+|x|)^σ, σ < 1.
+- The sheet N214 uses its own text; it replaces the sheet text of this file.

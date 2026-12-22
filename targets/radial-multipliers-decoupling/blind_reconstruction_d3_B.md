@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction B of Theorem D3 (dimension three, arbitrary coefficients)
 
-Version with complete proofs, saved Tuesday, December 22, 2026, 01:34 Pacific time. Self-check, tests and literature search still running.
+Final version. Work on this task from 00:59 to 01:46 Pacific time, Tuesday, December 22, 2026; first version saved at 01:21, complete proofs at 01:34.
 
 ## 0. Verdicts, route, disclosure
 
@@ -260,7 +260,7 @@ In a derivative $\partial_\omega^\alpha$ of a product of functions $m_l$ at most
 Put $\tilde h_P=h_P^{(m)}$ and $\tilde g_P=g_P[\tilde h_P]$. Since $A_m\le\sqrt r$,
 $$B_{N_*}(\sqrt r,\tilde h_P)\le C.\tag{6.10}$$
 
-**6.7 Proof of (6.3).** Let $1\le j<m$, $Q\in\mathfrak G(H_j)$. By Lemma 5.1(iv), (6.9), Lemma 5.3 (its hypotheses hold by 6.3 and 6.4) and since the radii in $\mathcal X_Q$ are comparable,
+**6.7 Proof of (6.3).** Let $1\le j<m$, $Q\in\mathfrak G(H_j)$. By Lemma 5.1(iv), (6.9), Lemma 5.3 (its hypotheses hold by Sections 6.3 and 6.4) and since the radii in $\mathcal X_Q$ are comparable,
 $$\sum_{P\in\mathcal X_Q}\|F_P[h_P^{(j-1)}]-F_P[h_P^{(j)}]\|_1\le C\max_{\mathcal X_Q}r^2\,\big(H_j^{-\kappa/2}+H_j^{-1/100}\big)\#\mathcal X_Q\le CH_j^{-\kappa/2}\sum_{P\in\mathcal X_Q}r^2 .$$
 For $j=m$ we have $r^2\le T^2\le T^{2\tau}\min_{\mathcal G}r^2$, and with (6.8)
 $$\sum_{P\in\mathcal X_Q}\|F_P[h_P^{(m-1)}]-F_P[h_P^{(m)}]\|_1\le CT^{-\kappa/2+2\tau}\sum_{P\in\mathcal X_Q}r^2+CT^{-1/2000}\,T^2\big(\#\mathcal X_Q+\mathsf m_Q\big).$$
@@ -283,7 +283,7 @@ Let $\omega_*=\frac{y-y'}{\mathsf d}$; then $|\omega_*-\omega'|\le CT/r'\le CT^{
 
 *(β) $\mathsf d<\frac{r'}2$ or $\mathsf d>2r'$.* Then the hypothesis of Lemma 3.2(a) holds, and $|\langle\tilde g_P,\tilde g_{P'}\rangle|\le CTr'(\sqrt{r'}/(r'+\mathsf d))^{40}$.
 
-*Summation.* A cube $Q$ contains at most $T^{1+\eta}$ points of $\mathcal X_Q$ (6.4). The points of case (α) with $|\mathsf d-r'|\le4T$ lie in $\le C(r'/T)^2$ cubes and contribute $\le C(r'/T)^2T^{1+\eta}T^{-19}$. Those with $2^nT<|\mathsf d-r'|\le2^{n+1}T$, $n\ge2$, lie in $\le C2^n(r'/T)^2$ cubes and have $|\Delta|\ge2^{n-1}T$; they contribute $\le C2^n(r'/T)^2T^{2+\eta}(2^{n-1}T)^{-400}$. The points of case (β) with $r'+\mathsf d\in[2^nr',2^{n+1}r')$, $n\ge0$, lie in $\le C(2^nr'/T)^3$ cubes; they contribute $\le C(2^nr'/T)^3T^{2+\eta}r'(2^n\sqrt{r'})^{-40}\le C2^{-n}r'^{-10}$. The sum is $\le CT^{-1}r'^2$.
+*Summation.* By Section 6.4, $\#\mathcal X_Q\le T^{1+\eta}$. The points of case (α) with $|\mathsf d-r'|\le4T$ lie in $\le C(r'/T)^2$ cubes and contribute $\le C(r'/T)^2T^{1+\eta}T^{-19}$. Those with $2^nT<|\mathsf d-r'|\le2^{n+1}T$, $n\ge2$, lie in $\le C2^n(r'/T)^2$ cubes and have $|\Delta|\ge2^{n-1}T$; they contribute $\le C2^n(r'/T)^2T^{2+\eta}(2^{n-1}T)^{-400}$. The points of case (β) with $r'+\mathsf d\in[2^nr',2^{n+1}r')$, $n\ge0$, lie in $\le C(2^nr'/T)^3$ cubes; they contribute $\le C(2^nr'/T)^3T^{2+\eta}r'(2^n\sqrt{r'})^{-40}\le C2^{-n}r'^{-10}$. The sum is $\le CT^{-1}r'^2$.
 
 **6.11 End of the proof.** For one class, (6.13), summed over the groups before that of $P'$ (different powers of two $T$) and over $P'$, bounds the sum of all scalar products between different groups by $C\sum_{P'\in\mathcal P'}r'^2\le CM$. With (6.12), (6.11) and the Cauchy–Schwarz inequality for the $\mathsf k$ classes (a constant number) we get (6.4). $\square$
 
@@ -365,6 +365,16 @@ The following examples were tried before and during the proof. In the flat model
 * **Box with a plane wave**, $P\in\mathbb Z^4\cap[0,H)^4$ shifted by $r_0$, $c_P=e(\pi_{\omega_0}(P))$: $\|\cdot\|_p^p\sim(r_0H)^pH^3$ against $H^4r_0^2$; with $r_0\ge H$ this is bounded exactly for $p\le\frac32$. So the range in (d) is the natural limit, and there is no conflict.
 * **Optimized coefficients.** For the second and the third example the ratio of the two sides was maximized over all complex coefficients by a monotone ascent (`power_method.txt`).
 
+Largest ratio found, $N\le256$ for the random walk ($N=16,64,256$) and $R=4,12,36$ for circle and hyperbola:
+
+| $p$ | one packet | random walk | circle and hyperbola |
+|---|---|---|---|
+| 1.3 | 6.37 | 6.35, 6.34, 6.35 | 6.37, 6.31, 6.36 |
+| 1.45 | 4.77 | 4.74, 4.75, 4.71 | 4.77, 4.73, 4.75 |
+| 2 | 2.49 | 2.68, 2.71, 2.79 | 2.75, 2.75, 2.81 |
+
+  For $p<\frac32$ the maximum stays at the value of a single packet (up to the error of the quadrature); for $p=2$ it grows slowly for the random walk, as Section 2 predicts.
+
 No contradiction was found. All numerical results are illustrations and are not used in the proofs.
 
 ## 10. Remarks
@@ -383,7 +393,7 @@ No contradiction was found. All numerical results are illustrations and are not 
 
 ## 11. Literature verdict
 
-Four queries, December 22, 2026, 01:36–01:37 Pacific time, after the proofs had been saved; a first search on the same circle of questions had been made for `blind_reconstruction_A.md` between 00:12 and 00:23. No text from this repository appeared.
+Three queries, December 22, 2026, 01:36–01:37 Pacific time, after the proofs had been saved; a first search on the same circle of questions had been made for `blind_reconstruction_A.md` between 00:12 and 00:23. No text from this repository appeared.
 
 * *N160, $\mathrm{Sph}(p,d)$.* Known: $d\ge4$, $1\le p<\frac{2(d-1)}{d+1}$ [HNS2, Theorem 0.1]. For $d=3$ I found nothing, neither refereed nor unrefereed, for arbitrary $h$. For products $h(y,r)=f(y)k(r)$ in one annulus and $d\ge3$ there is the unrefereed preprint no. 2612.04130 (December 2026).
 * *N159(b), weak type endpoint.* Known: $d\ge4$, $1<p<\frac{2(d-1)}{d+1}$ [HNS2, Cor. 1.3]. For $d=3$ nothing was found. An unrefereed preprint of December 2026 on cone multipliers (no. 2612.02023) claims strong bounds for $\lambda$ above the critical value, not the endpoint.

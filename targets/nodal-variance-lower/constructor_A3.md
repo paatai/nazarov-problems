@@ -259,3 +259,15 @@ of $\cos y_1$ leave no small components. So $\nu$ is not a polynomial, and $v_q>
 ```
 
 Bibliography entry: L. Gass, *Spectral criteria for the asymptotics of local functionals of Gaussian fields and their application to nodal volumes and critical points*, arXiv:2501.07356 (2025).
+
+## Errata after the audit
+
+Added on 22 December 2026, 01:47 PT, when parts B and C were recorded. The text above is unchanged (md5 7c4bcf536e76d9cc27965a18b9317c82). No theorem, lemma or proof is affected. G1–G6 are the fixes of `audit_hostile_C.md`.
+
+1. *Better upper bound.* In Theorem C the factor $(\log n)^5$ can be replaced by $\log n$: $c\,n^2\le\operatorname{Var}N_\rho(f_n)\le Cn^2\log n$. Two independent proofs: `blind_reconstruction_C.md`, Section 4, and `audit_hostile_C.md`, Section 3, parts (a) and (b) of Proposition M. The sheets state this form.
+2. (G1; Section 15.) With the $v_q$ of Lemma 7.2 the variance of the part of order $q$ is $\sim8\pi v_qn^2$, not $\sim v_qn^2$.
+3. (G2; Section 15.) "So the small components fluctuate as the Bogomolny–Schmit heuristics predicts" says too much. Correct: for the components of diameter $O(1/n)$ the variance has the order $n^{2+o(1)}$; nothing follows for $N(f_n)$.
+4. (G3; Lemma 4.1(a).) For $k=0$ the bound $C^k/k!$ equals $1$; read $C^{k+1}/k!$.
+5. (G4; Section 9.) In condition (5) read $\le2\varepsilon$ in both places, because $|\partial_t(v-v')|\le\sqrt2\,\|v-v'\|_{C^2}$. The probability estimate is unchanged.
+6. (G5; Section 11.) The values for $\rho=6$ in the table are 15–20 per cent too high (probably a bias of diameters measured on grid points); other values are in `audit_hostile_C.md`, G5.
+7. (G6; Section 13.) Add: F. Grotto, arXiv:2606.06489 (2026), limit theorems for all chaos components of integrals of a function of the value of the random plane wave at one point. L. Gass (arXiv:2501.07356) states his criterion for functions of a finite-dimensional field and remarks in the abstract that the results extend to any local functional.

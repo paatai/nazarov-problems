@@ -26,6 +26,8 @@ def solve(d, z0, P, Q):
         D.append(Po.polyder(D[-1]))
     dd = Po.polyval(z0, Po.polyder(dl, 2)); a1 = Po.polyval(z0, D[1])
     C = 2 * nu * a1 / dd
+    if C <= 0:
+        return nu, al, ab, dl, C, 0, None, None
     def yfun(z, V):      # V=(I^1 y, ..., I^4 y)
         return sum(binom(nu, j) * Po.polyval(z, D[j]) * V[j - 1] for j in range(1, 5)) / Po.polyval(z, dl)
     def rhs(z, V):
@@ -38,9 +40,15 @@ def solve(d, z0, P, Q):
 
 
 if __name__ == "__main__":
-    for d, z0, P, Q in ((3, .7, 1, -1.05), (3, .8, 1, -1.02), (5, .7, 1, -1.05), (7, .7, 1, -1.05), (6, .7, 1, -1.05)):
+    print("sign condition: C>0 <=> abar'(z0) delta''(z0) > 0.  abar'(z0)=(S1 P+S2 Q)/z0, delta''(z0)=2(P+Q)/z0^2")
+    for d in range(3, 14):
+        nu = (d - 2) / 2
+        r = [0] + [gamma(k + nu + .5) * gamma(.5) / (gamma(k + .5) * gamma(nu + .5)) - 1 for k in range(1, 5)]
+        S1 = 1 / r[1] - 4 / r[2] + 3 / r[3]; S2 = 2 / r[2] - 6 / r[3] + 4 / r[4]
+        print("   d=%2d  S1=%+.6f S2=%+.6f  S1-S2=%+.6f   degree 7 (Q=0) %s" % (d, S1, S2, S1 - S2, "works" if S1 > 1e-12 else "fails"), flush=True)
+    for d, z0, P, Q in ((3, .7, 1, -1.05), (3, .8, 1, -1.02), (5, .7, 1, 0), (7, .7, 1, 0), (6, .7, 1, 0), (5, .7, 1, -.95)):
         nu, al, ab, dl, C, h, y, s = solve(d, z0, P, Q)
-        print("d=%d z0=%.2f: abar'(z0)=%.4g delta''(z0)=%.4g  C=%.4g" % (d, z0, Po.polyval(z0, Po.polyder(ab)), Po.polyval(z0, Po.polyder(dl, 2)), C))
+        print("d=%d z0=%.2f P=%g Q=%g: abar'(z0)=%.4g delta''(z0)=%.4g  C=%.4g" % (d, z0, P, Q, Po.polyval(z0, Po.polyder(ab)), Po.polyval(z0, Po.polyder(dl, 2)), C), flush=True)
         if C <= 0:
             print("   sign condition fails for this (P,Q)"); continue
         sgn = 1 / y(1.0)
@@ -48,6 +56,6 @@ if __name__ == "__main__":
             # substitution w = z - r^2 removes the endpoint singularity for d=3
             f = lambda r, g: 2 * r ** (2 * nu - 1) * sgn * y(z - r * r) * g(z - r * r)
             top = np.sqrt(z - z0 - h)
-            i1 = quad(f, 0, top, args=(lambda w: Po.polyval(w, al),), epsabs=1e-13, epsrel=1e-12, limit=400)[0]
-            i2 = quad(f, 0, top, args=(lambda w: 1.0,), epsabs=1e-13, epsrel=1e-12, limit=400)[0]
-            print("   z=%.4f  I(alpha y)=%.12g  abar I(y)=%.12g  relative difference %.2e" % (z, i1, Po.polyval(z, ab) * i2, (i1 - Po.polyval(z, ab) * i2) / (abs(i1) + 1e-300)))
+            i1 = quad(f, 0, top, args=(lambda w: Po.polyval(w, al),), epsabs=1e-12, epsrel=1e-10, limit=100)[0]
+            i2 = quad(f, 0, top, args=(lambda w: 1.0,), epsabs=1e-12, epsrel=1e-10, limit=100)[0]
+            print("   z=%.4f  I(alpha y)=%.12g  abar I(y)=%.12g  relative difference %.2e" % (z, i1, Po.polyval(z, ab) * i2, (i1 - Po.polyval(z, ab) * i2) / (abs(i1) + 1e-300)), flush=True)

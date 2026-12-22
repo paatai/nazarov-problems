@@ -532,7 +532,7 @@ An unrefereed preprint of 2026 (*Riesz transforms and uniform rectifiability in 
 # Errata after the audit (22 December 2026, 00:08 PT)
 
 From `audit_hostile_A.md`, Section 1. No proof changes.
-1. *Credit.* The device "fix a centre, use the Mellin transform and spherical harmonics, find that a quadratic form with the Riesz transform is non-negative" is that of P. Balodis and A. Córdoba, Adv. Math. 214 (2007), no. 1, 1–39 (for a different form, without measures).
+1. *Credit.* The device "fix a centre, use the Mellin transform and spherical harmonics, find that a quadratic form with the Riesz transform is non-negative" is that of P. Balodis and A. Córdoba, Adv. Math. 214 (2007), no. 1, 1–39 (for a different form, for functions of constant sign, without measures).
 2. *Credit (N046, N050).* Mayboroda and Volberg (C. R. Math. Acad. Sci. Paris 347 (2009), 1051–1056) had named the passage from bounded truncations to a finite square function as the missing step. Theorem 3 is an L^2 form of this passage.
 3. *8.3.* Use Lemma A.4 of `constructor_A2.md` and [AT15, Theorem 1.1] instead of [AT15, Theorem 7.1].
 4. *Section 10, row N046, and Section 11.* The preprint DOI 10.83295/x64v-efgw is now accepted as a solution of N046 for all pairs (proof checked independently twice; `catalog/recheck/deep_check_N046_A.md`, `deep_check_N046_B.md`). Theorem 5(a) is an independent proof for good pairs. For the pairs that are not good, the open part of N050 is the case of vanishing lower density, and the open part of N037 concerns measures that are not AD-regular.

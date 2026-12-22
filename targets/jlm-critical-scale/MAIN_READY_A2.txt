@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N076, alpha = 1: addition on the value of the limit (constructor_A.md is unchanged).
+Claims: (Theorem 4) variational formula I(x) = min of the specific relative entropy h(Q) over stationary noise laws Q with mean flux x, and p_1(theta) = max(theta e(Q) - h(Q)); (Theorem 5) |p_1(theta) - T^{-1} log E exp(theta Phi_T)| <= C (1+|theta|)^{11} T^{-1/11}; (Proposition 11) explicit bound J(delta) <= J_G(delta), sharp to leading order as delta -> oo. No closed formula was found. Numerical table of J (evidence only).
+Time: Tue Dec 22 01:50:37 AM PST 2026
+md5 constructor_A2.md: 1290dc60a2895d7004262f338092ea3d
+md5 blind_statements_A2.md: 42f961377a2a30083bdd4a58f789107f
