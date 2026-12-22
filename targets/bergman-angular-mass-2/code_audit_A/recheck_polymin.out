@@ -1,0 +1,8 @@
+eps=5 n=8 stored 0.008016  recomputed 0.008009  /(eps/pi) = 0.2883
+eps=5 n=64 stored 0.003028  recomputed 0.003033  /(eps/pi) = 0.1092
+eps=10 n=8 stored 0.017152  recomputed 0.017155  /(eps/pi) = 0.3088
+eps=10 n=64 stored 0.006354  recomputed 0.006359  /(eps/pi) = 0.1145
+eps=20 n=8 stored 0.039852  recomputed 0.039833  /(eps/pi) = 0.3585
+eps=20 n=64 stored 0.017316  recomputed 0.017328  /(eps/pi) = 0.1559
+eps=90 n=8 stored 0.411207  recomputed 0.411220  /(eps/pi) = 0.8224
+eps=90 n=64 stored 0.374915  recomputed 0.374933  /(eps/pi) = 0.7499

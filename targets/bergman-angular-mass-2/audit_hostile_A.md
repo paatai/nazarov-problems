@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `bergman-angular-mass-2` (problem N062)
 
-**SECOND VERSION (Monday 21 December 2026, 22:40 PT). Proof check and literature check complete; two numerical runs are still going and will be added in section 6.**
+**FINAL VERSION.** Work done Monday 21 December 2026, 21:45–23:46 PT.
 
 Audited file: `constructor_A.md`, md5 98323cd9d5dea122d06702be29531e0d (checked). Also read: `constructor_A2.md` (additions, md5 c3c4d4dfb468740e8e3dfbd6fbe12c48), `blind_statements_A.md` (statements only, named in the task),
 the sheet `problems/N062-*/problem.tex`, the block N062 of `catalog/recheck/sweep2_C1.md`, the first-run record (`targets/bergman-angular-mass/NOTE.md`, `AUDIT.md`).
@@ -84,9 +84,9 @@ either |κ| ≤ k' or the argument of κψ_n is at distance ≥ ε_1 from 0, so 
 **Consistency with known extremals.** κ = k·ḡ/|g| with g meromorphic on the closed disc is extremal if and only if g ∈ L¹_a or g has a boundary pole of order exactly 2 (Ortel 1982): at a double pole arg g runs over a full circle. The affine stretches of a strip (g = (1−z²)^{−2}) and of a chimney are extremal and not of the first form; the arguments of g are dense. Real extremal κ are constant (Ortel–Smith, Corollary 2). All agree with Corollary 3.
 
 ## 6. Attempts to build a counterexample (attack 2)
-*Where a counterexample would have to live.* If the sector mass is o(1), then (Section 6 of the proof) all mass goes to the boundary, so it must be passed on from scale to scale. A function that omits Σ_ε near a box is −φ^α and loses mass from one generation to the next at the rate 2^{−2ε/π}. To keep its mass over n generations it must visit Σ_ε with a fixed proportion of the mass. Heavily unbalanced neighbourhoods (exponential growth) are the only other way out, and they are charged to the heavier neighbours. For p > 1 the rate is 2^{−(2−αp)}, which is no loss at all when αp ≥ 2: this is the known counterexample.
-*Explicit families* (`families.py`; R = worst sector ratio divided by ε/π, so R = 1 for z^n; ε = 5°, 10°, 20°, 45°; the worst direction of the sector is taken): z^n: 1. z·exp(Mz), z·exp(Mz^8): 0.83–1. z·exp of the Poisson-type singularity: 0.99. Singular inner factor: 0.98. Koebe function and Koebe(z^5): 0.99. z(1−z)^{−2.9}: 0.89. Lacunary sums and products −z∏(1−0.9z^{2^j}), 1−exp(lacunary): 0.65–0.9.
-1−φ^α with φ the Herglotz transform of a six-scale atomic measure or of a Riesz product: 0.74–0.8. g−g(0) with g onto a thin sector: 0.64. The univalent f_r (single atom): 0.15 at ε = 5°, 0.19 at 10°, 0.29 at 20° for 1−r = 10^{−6}, with a positive limit. In these examples, splitting the mass over several scales or points increases the ratio.
+*Where a counterexample would have to live.* If the sector mass is o(1), then (Section 6 of the proof) all mass goes to the boundary, so it must be passed on from scale to scale. A function that omits Σ_ε near a box is −φ^α and loses mass at the average rate 2^{−2ε/π} per generation (ε < π/2). To keep its mass over many generations it must visit Σ_ε with a fixed proportion of the mass. Heavily unbalanced neighbourhoods (exponential growth) are the only other way out, and they are charged to the heavier neighbours. For p > 1 the rate is 2^{−(2−αp)}, which is no loss at all when αp ≥ 2: this is the known counterexample.
+*Explicit families* (`families.py`; R = worst sector ratio divided by ε/π, so R = 1 for z^n; ε = 5°, 10°, 20°, 45°; the worst direction of the sector is taken): z^n: 1. z·exp(Mz), z·exp(Mz^8): 0.83–1. z·exp of the Poisson-type singularity: 0.99. Singular inner factor: 0.98. Koebe function and Koebe(z^5): 0.99. z(1−z)^{−2.9}: 0.89. Lacunary sums and products −z∏(1−0.9z^{2^j}), 1−exp(lacunary): 0.65–0.93 (here and below for ε ≤ 20°).
+1−φ^α with φ the Herglotz transform of a six-scale atomic measure or of a Riesz product: 0.74–0.91. g−g(0) with g onto a thin sector: 0.64–0.68. The univalent f_r (single atom): 0.15 at ε = 5°, 0.19 at 10°, 0.30 at 20° for 1−r = 10^{−6}, with a positive limit. In these examples, splitting the mass over several scales or points increases the ratio.
 *Optimizer over polynomials* (`polymin.py`, L-BFGS on a smoothed indicator, continuation in the degree, random restarts; values recomputed with the sharp indicator on a finer grid). Smallest ratios found, divided by ε/π:
 
 | ε | n=4 | 8 | 12 | 16 | 24 | 32 | 48 | 64 |
@@ -96,7 +96,7 @@ either |κ| ≤ k' or the argument of κψ_n is at distance ≥ ε_1 from 0, so 
 | 20° | 0.551 | 0.359 | 0.285 | 0.247 | 0.209 | 0.189 | 0.168 | 0.156 |
 | 90° | 0.885 | 0.822 | – | 0.786 | – | 0.763 | – | 0.750 |
 
-The gain per doubling of n shrinks by a factor of about 0.5–0.6 each time, so the values point to positive limits (rough extrapolation: 0.08·ε/π for 10°, 0.11·ε/π for 20°, 0.73·ε/π for 90°). These are upper bounds for δ_n and evidence only; for n ≥ 48 there were few restarts.
+The gain per doubling of n shrinks by a factor of about 0.5–0.6 each time, so the values point to positive limits (rough extrapolation: 0.08·ε/π for 10°, 0.11·ε/π for 20°, 0.73·ε/π for 90°). These are upper bounds for the minimum over degree n and evidence only; for n ≥ 48 there were few restarts. The stored polynomials for n = 8 and 64 were re-evaluated by an independent routine (`recheck_polymin.py`, Horner, no FFT): agreement within 0.2 %.
 *Test of the threshold with non-univalent polynomials* (`polymin_p.py`, n = 4, 8, 16, 32; decay exponents between n and 2n):
 
 | p, β, ε | side of the threshold | smallest ratios | exponents |
@@ -109,17 +109,19 @@ The gain per doubling of n shrinks by a factor of about 0.5–0.6 each time, so 
 | 1, −½, 45° | fails (equality) | 0.156, 0.111, 0.083, 0.065 | 0.49, 0.42, 0.35 |
 | 1, −½, 70° | holds (−0.28) | 0.298, 0.253, 0.222, 0.200 | 0.24, 0.19, 0.15 |
 
-On the "holds" side the exponents go to 0, on the "fails" side they do not (at equality only a logarithmic decay is expected). This agrees with Theorem 2.
-SELFSIM_PLACEHOLDER
+On the "holds" side the exponents shrink towards 0; on the "fails" side they stay large (there f_r gives power decay with exponent ≥ min(q−2−β, α(1+β)), and only logarithmic decay at equality). This agrees with Theorem 2. (One more case on the "holds" side, (3,4,20°), is not yet in the asymptotic range at n = 32: exponents 1.85, 1.53, 1.14.)
+*Infinitely many separated scales* (`selfsim.py`). G(w) = w^{−2}h(log w) on the half-plane with h(ζ+T) = h(ζ) puts the same mass on every scale e^{jT}; truncated and moved to the disc it gives competitors with as many generations as one likes, and their ratio tends to a ratio over one period cell. Minimising over trigonometric polynomials h of degree K = 1, 2, 4, 8, 16, 32
+for ε = 10° gives, in units of ε/π, 0.513, 0.410, 0.310, 0.270, 0.230, 0.216 for T = 2; 0.557, 0.454, 0.345, 0.288, 0.239, 0.214 for T = 4; 0.594, 0.472, 0.382, 0.321, 0.277, 0.228 for T = 8. For ε = 45° and T = 2: 0.815, 0.773, 0.691, 0.637, 0.604, 0.587. The gains shrink and the values stay well above the polynomial minima. So keeping mass on infinitely many scales costs a fixed proportion of visits to the sector, as Proposition 3 says.
 *Attack on Lemma 1(i)* (`lemma1_rate.py`): maximising ∫_{D_k}/∫_{Q_0} over positive combinations of up to 24 Poisson-type kernels with poles at height 2^{−k−2}, for ten triples (p,β,ε), k ≤ 8: the maximum divided by (k+1)2^{−kτ} stays between 0.28 and 1.8 and does not grow except (very slowly) at q = 1, as it should.
 
 ## 7. Novelty (attack 6)
-*Searches (21 December 2026).* Citing works of Marshall–Smith (13) and Ortel–Smith (10) in two citation indexes, and of the weighted-case papers; Crossref; web searches in English, Spanish, Chinese and Russian for the argument (range, image domain, value set) of extremal dilatations or Beltrami coefficients, for Hamilton sequences and arguments, and for sectors and Bergman functions without univalence. Opened: the papers listed at the top, Castillo–Ramos Fernández 2007 and 2011 (the passages on this question), Huang's 1994 note, Ortel 1982, Fehlmann 1988, Earle–Kra.
+*Searches (21 December 2026).* Citing works of Marshall–Smith (13) and Ortel–Smith (10) in two citation databases, and of the weighted-case papers; a bibliographic database; arXiv abstracts; web searches in English, Spanish, Chinese and Russian for the argument (range, image domain, value set) of extremal dilatations or Beltrami coefficients, for Hamilton sequences and arguments, and for sectors and Bergman functions without univalence.
+The problem collection of Hayman and Lingham (2019) contains a related problem (8.9, the norm for κ = sgn Re z) but not this conjecture. Opened: the papers listed at the top, Castillo–Ramos Fernández 2007 and 2011 (the passages on this question), Huang's 1994 note, Ortel 1982, Fehlmann 1988, Earle–Kra.
 - **Theorem 1:** the question was stated as open in 1999, 2004, 2007, 2009 and 2011. Later papers treat univalent functions or normalized classes. No proof or disproof found. NEW AS FAR AS WE CAN TELL.
 - **Corollary 3 / conjecture of Ortel and Smith:** known: θ < π/2+arctan(1/2C(B)) (1988), θ < π/2+arcsin(1/(2C(B)−1)) (Huang 1993). I found nothing that covers all θ < π; in the later literature on extremality and unique extremality that I could search (Reich, Strebel, Božin–Lakic–Marković–Mateljević, Shen, Yao, Fehlmann) there is no result on the arguments of general extremal dilatations. NEW AS FAR AS WE CAN TELL. (The handbook chapters of Reich (2002) and Krushkal (2005) cite Ortel–Smith; I could not open their text. The text of Huang's 1993 paper was not available either; its theorem is quoted in his note of 1994.)
 - **Theorem 2(a):** new for non-univalent f; for univalent f new outside {p ≤ 1, β ≥ 0} and {p ≥ 1, β > 2p−1}; it answers the open range 2p−2 ≤ β ≤ 2p−1.
 - **Theorem 2(b):** known for p ≥ 1 (item 1 of section 2); for β = 0, p > 1 also Marshall–Smith, Example 4.3; for p = 1, −1 < β < 0 also Divulg. Mat. 2004, Section 4.
-The proof is short and uses only classical tools. That does not make the statement trivial: the step that the earlier authors did not have is the count of boxes in Proposition 3.
+The proof is short and uses only classical tools, but the statement is not trivial: exact omission of a sector is classical (Smirnov, Cargo, Hansen 1970: such functions lie in H^s for s < 1/α, hence in A^p_β for pα < 2+β); the new step is that this survives when the sector carries a small part of the mass, by Lemma 2 and the count of boxes in Proposition 3.
 
 ## 8. Wording that I accept for the sheet
 ```latex
@@ -136,4 +138,5 @@ arc on a set of positive measure. No explicit value of $\delta(\varepsilon)$ is 
 The "Proof in brief" of the constructor is accepted with item 3 of section 2. Status label: solved (positive answer); "new as far as we can tell" for Theorem 1, Theorem 2(a) and Corollary 3.
 
 ## 9. Files and limits
-`code_audit_A/`: `check_tools.py`, `fr_ratio.py`, `lemma1_rate.py`, `families.py`, `polymin.py`, `polymin_p.py` with outputs. Numerics are evidence only; the verdicts rest on section 4 and section 5.
+`code_audit_A/` (one process, one thread): `check_tools.py` (tools of Lemma 1, overlap, density, averaging step of item 4), `fr_ratio.py` (Theorem 2(b)), `lemma1_rate.py`, `families.py`, `polymin.py`, `recheck_polymin.py`, `polymin_p.py`, `selfsim.py`; outputs in the `.out` files, optimal coefficients in the `.json` files.
+Numerics are evidence only; the verdicts rest on sections 4 and 5. In `families.py` a first version with a uniform angular grid gave a spurious value for a function concentrated on an arc of length 10^{−6}; the version in the folder uses graded grids.

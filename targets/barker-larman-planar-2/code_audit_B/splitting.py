@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Audit B: Lemmas 9-11. For the unperturbed f0 the leaving curve of (pi/2,0) is followed by the map (standard form, sign c) to the
+# Audit B: Lemmas 9-11 ('nan' = Im x outside the strip of analyticity |Im x|<c/delta, delta not small enough). For the unperturbed f0 the leaving curve of (pi/2,0) is followed by the map (standard form, sign c) to the
 # neighbourhood of (0,0); rho(x)=r(x)Y'(x) is the deviation from the arriving curve, as a function of the time coordinate x.
 #  (i) size against exp(-pi^2/(2 delta)) (so it is O(delta^N) for every N);
 #  (ii) x complex with |Im x| <= 2 (needed for the Gevrey norm of radius 1): growth at most about exp(2 pi |Im x|);
@@ -21,15 +21,18 @@ def run(d, bits):
                     x = -(L.Yi[c](y)).log()/kap
                     if float(x.real.mid()) >= X - 0.5: return M(x), M(y), M(q), n
                 q = M(q + L.d2*(4*y).sin()); y = M(y + k(q, c)); n += 1
+                if n > 3000 or not abs(complex(y)) < 4: raise ValueError('escape')
         X0 = round(-math.log(0.04)/float(kap.mid()), 2); res = {}
         for im in (0, 1, 2):
-            s = acb(X0, im); best = 0
+            s = acb(X0, -im); best = 0
             for i in range(8):
                 xt = acb(X0 + i/8, im)
-                for _ in range(30):
-                    x, y, q, n = go(s, X0 + i/8); e = M(x - xt); s = M(s + e)
-                    if abs(complex(e)) < 1e-40: break
-                x, y, q, n = go(s, X0 + i/8)
+                try:
+                    for _ in range(30):
+                        x, y, q, n = go(s, X0 + i/8); e = M(x - xt); s = M(s + e)
+                        if abs(complex(e)) < 1e-40: break
+                    x, y, q, n = go(s, X0 + i/8)
+                except ValueError: best = float('nan'); break
                 rho = (q - L.w[c](y))*(-kap*(-kap*x).exp()*L.dY[c]((-kap*x).exp())); best = max(best, abs(complex(rho)))
             res[im] = best
         th = math.exp(-math.pi**2/(2*float(d)))

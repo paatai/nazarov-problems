@@ -72,10 +72,22 @@ def Pcirc(k, t):
     return P
 
 
+Imid = {k: quad(lambda s: 1 - eps * rho(k, s), [t0[k] + tau[k] * mpf(j) / 8 for j in range(2, 7)]) for k in (3, 4, 5)}
+
+
+def expo(k, t):
+    # int_{t_k}^t (1 - eps*rho_k); rho_k = 1/2 before t_k + tau_k/4 and = 1/4 after t_k + 3 tau_k/4
+    s = (t - t0[k]) / tau[k]
+    if s <= mpf(1) / 4:
+        return (1 - eps / 2) * (t - t0[k])
+    if s >= mpf(3) / 4:
+        return (1 - eps / 2) * tau[k] / 4 + Imid[k] + (1 - eps / 4) * (t - t0[k] - 3 * tau[k] / 4)
+    return (1 - eps / 2) * tau[k] / 4 + quad(lambda x: 1 - eps * rho(k, x), [t0[k] + tau[k] / 4, (t0[k] + tau[k] / 4 + t) / 2, t])
+
+
 def u(k, t):
     rr = rho(k, t)
-    I = quad(lambda s: 1 - eps * rho(k, s), [t0[k], t0[k] + tau[k] / 4, t0[k] + tau[k] / 2, t0[k] + 3 * tau[k] / 4, t]) if t > t0[k] else (1 - eps / 2) * (t - t0[k])
-    return exp(-Nk[k] * I) * matrix([rr ** i for i in range(n[k])])
+    return exp(-Nk[k] * expo(k, t)) * matrix([rr ** i for i in range(n[k])])
 
 
 c = {3: mpf(1)}

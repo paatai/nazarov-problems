@@ -25,8 +25,8 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; global stability of complex-balanced mass-action systems).\\
 \textbf{Source:} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}. Section~1 (Introduction), p.~2, and Section~7, p.~19 of arXiv v2. The conjecture is due to F.~Horn \cite{Hor}.\\
-\textbf{Literature status:} SOLVED (preprint): the conjecture is true; it follows from the persistence theorem \cite[Theorem~1.1]{M1} and the classical Lyapunov function, see \cite[Remark~3.5]{M1} (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} none; the problem was found already solved in the literature \cite{M1}; the proof was checked independently twice by this project.
+\textbf{Literature status:} SOLVED (preprint): the conjecture is true; it follows from the persistence theorem \cite[Theorem~1.1]{M1} and the classical Lyapunov function \cite[Remark~3.5]{M1} (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature \cite{M1}; the proof was checked independently twice by this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -71,17 +71,17 @@ Let a mass-action system with constant rates be complex balanced, and let $\Sigm
 \noindent This is the Global Attractor Conjecture, for every number of species and of linkage classes ($\Sigma\cap\R^d_{>0}$ is the relative interior of $\Sigma$). The new part is \cite[Theorem~1.1]{M1}: \emph{every trajectory of a weakly reversible mass-action system with constant rates that starts in $\R^d_{>0}$ exists for all times and stays in a compact subset of $\R^d_{>0}$.} It is the Persistence Conjecture together with boundedness. An outline of its proof is on the sheet of N199, and a complete proof of a more general theorem is on the sheet of N201. The rest of the proof is classical; here it is with all details.
 
 \begin{proof}[Deduction from \textup{\cite[Theorem~1.1]{M1}}]
-Let $c_*\in\R^d_{>0}$ be a complex-balanced equilibrium, $S=\mathrm{span}\{P'-P\}$ and $\omega_{P\to P'}=\kappa_{P\to P'}c_*^P>0$. Logarithms and quotients of vectors are taken coordinatewise.
+Let $c_*\in\R^d_{>0}$ be a complex-balanced equilibrium, $S=\mathrm{span}\{P'-P\}$ and $q_{P\to P'}=\kappa_{P\to P'}c_*^P>0$. Logarithms and quotients of vectors are taken coordinatewise.
 
-(1) \emph{The network is weakly reversible.} Let $P\to P'$ be a reaction and let $A$ be the set of all complexes that can be reached from $P'$ along reactions ($P'\in A$). No reaction leads out of $A$. Sum the equations $\sum_{R\to Q}\omega_{R\to Q}=\sum_{Q\to R}\omega_{Q\to R}$ over $Q\in A$. The reactions inside $A$ cancel, so the sum of $\omega$ over the reactions that lead into $A$ from outside is $0$. As $\omega>0$, there is no such reaction. Hence $P\in A$, that is, $P\to P'$ has a return path.
+(1) \emph{The network is weakly reversible.} Let $P\to P'$ be a reaction and let $A$ be the set of all complexes that can be reached from $P'$ along reactions ($P'\in A$). No reaction leads out of $A$. Sum the balance equations over $Q\in A$. The reactions inside $A$ cancel, so the sum of $q$ over the reactions that lead into $A$ from outside is $0$. As $q>0$, there is no such reaction. Hence $P\in A$, that is, $P\to P'$ has a return path.
 
 (2) \emph{Compactness.} By (1) and \cite[Theorem~1.1]{M1}, $c(t)$ exists for all $t\ge0$ and stays in a compact subset of $\R^d_{>0}$. So its $\omega$-limit set $\Omega$ is nonempty, compact, invariant, and contained in $\Sigma\cap\R^d_{>0}$.
 
 (3) \emph{The Lyapunov function of Horn and Jackson.} Let $V(c)=\sum_i\bigl(c_i\log(c_i/c_{*,i})-c_i+c_{*,i}\bigr)\ge0$ and $u=\log(c/c_*)$, so that $c^P=c_*^Pe^{u\cdot P}$. Since $e^a(b-a)\le e^b-e^a$, with equality only for $a=b$,
-\[
-\dot V=\sum_{P\to P'}\omega_{P\to P'}e^{u\cdot P}\,u\cdot(P'-P)\le\sum_{P\to P'}\omega_{P\to P'}\bigl(e^{u\cdot P'}-e^{u\cdot P}\bigr)
-=\sum_Qe^{u\cdot Q}\Bigl(\sum_{P\to Q}\omega_{P\to Q}-\sum_{Q\to P'}\omega_{Q\to P'}\Bigr)=0,
-\]
+\begin{align*}
+\dot V=\sum_{P\to P'}q_{P\to P'}e^{u\cdot P}\,u\cdot(P'-P)&\le\sum_{P\to P'}q_{P\to P'}\bigl(e^{u\cdot P'}-e^{u\cdot P}\bigr)\\
+&=\sum_Qe^{u\cdot Q}\Bigl(\sum_{P\to Q}q_{P\to Q}-\sum_{Q\to P'}q_{Q\to P'}\Bigr)=0,
+\end{align*}
 with equality if and only if $u\perp S$.
 
 (4) \emph{Convergence.} $V(c(t))$ is nonincreasing and bounded below, so $V$ is constant on $\Omega$. As $\Omega$ is invariant, $\dot V=0$ on $\Omega$, and $\log(c/c_*)\perp S$ for all $c\in\Omega$. If two points $c,\tilde c\in\Sigma\cap\R^d_{>0}$ have this property, then $c-\tilde c\in S$ and $\log c-\log\tilde c\perp S$, so $\sum_i(c_i-\tilde c_i)(\log c_i-\log\tilde c_i)=0$ and $c=\tilde c$. So $\Omega$ is a single point, the same one for all trajectories in $\Sigma\cap\R^d_{>0}$. It is an equilibrium since $\Omega$ is invariant. Hence it is $c_\Sigma$, and $c(t)\to c_\Sigma$.
@@ -91,16 +91,16 @@ with equality if and only if $u\perp S$.
 \noindent\emph{What was checked, and repairs.} Two readers of this project read \cite{M1} completely, line by line and independently of each other, derived its proof again and wrote out the deduction above. They found no gap, and no repair is needed (\texttt{catalog/recheck/deep\_check\_N199\_N202\_A.md} and \texttt{\ldots\_B.md}, 21~December 2026). A machine-checked formalization of \cite[Theorem~1.1]{M1} exists; it was not used.
 
 \smallskip
-\noindent\emph{Why this counts as solved.} The manuscript \cite{M1} is not refereed; it has no named human authors and is declared as machine-generated. E.~Feliu \cite{Fel} wrote in October 2026 that this proof and the one proposed in \cite{Cra} ``still await validation by the mathematical community''; therefore it was checked here with special care. The proof is complete and human-readable, and passed two independent complete checks. The persistence theorem has a second, independent proof, for the larger class of endotactic networks (Correia \cite[Theorem~1]{Cor26}, 13~December 2026; automated assistance disclosed by the author), which was checked in the same way. No objection was found (December 2026). The status should be revisited if a critique appears. The curator of this collection is not an author of any of these texts.
+\noindent\emph{Why this counts as solved.} The manuscript \cite{M1} is not refereed and has no named human authors; automated assistance is disclosed. E.~Feliu \cite{Fel} wrote in October 2026 that this proof and the one proposed in \cite{Cra} ``still await validation by the mathematical community''; for this reason it was checked here twice. The proof is complete and human-readable, and it passed both checks. The persistence theorem has a second proof, for the larger class of endotactic networks (Correia \cite[Theorem~1]{Cor26}, 13~December 2026; not refereed; automated assistance disclosed by the author). It follows the same strategy, but with an independent proof of the key lemma, and was checked in the same way. No objection was found (December 2026). The status should be revisited if a critique appears. The curator of this collection is not an author of any of these texts.
 
 \smallskip
-\noindent\emph{The approach by toric differential inclusions.} G.~Craciun \cite{Cra} (first version 2015, version~3 of 23~September 2026, not refereed) embeds the systems into differential inclusions that depend only on a polyhedral fan; this part is published \cite{Cra19}. He then constructs surfaces that the trajectories cannot cross. Both readers agree that in version~3 the construction for four or more species (Section~8, Step~2) is described but not proved; it is not used here. The statement that is needed is true for every number of species: every solution of such an inclusion stays in a compact convex polytope in $\R^d_{>0}$ \cite[Proposition~6.2]{Cor26} (checked by both readers). With the published embedding theorem this gives a second derivation of the conjecture.
+\noindent\emph{The approach by toric differential inclusions.} G.~Craciun \cite{Cra} (first version 2015, version~3 of 23~September 2026, not refereed) embeds the systems into differential inclusions that depend only on a polyhedral fan and on a number $\delta>0$; this part is published \cite{Cra19}. He then constructs surfaces that the trajectories cannot cross. Both readers agree that in version~3 the construction for four or more species (Section~8, Step~2) is described but not proved; it is not used here. The statement that is needed is true for every number of species: every solution of such an inclusion stays in a compact convex polytope in $\R^d_{>0}$ \cite[Proposition~6.2]{Cor26} (checked by both readers). With the published embedding theorem this gives a second derivation of the conjecture.
 
 \smallskip
-\noindent\emph{Other manuscripts of 2026} (not refereed, not checked here) treat special cases, for example weakly reversible networks of deficiency zero (Liu--Huang, arXiv:2612.13307), detailed-balanced systems (Lv--Ni--Wang--He, arXiv:2610.30808) and conditions on siphons (Wiuf, arXiv:2609.24553).
+\noindent\emph{Other manuscripts of 2026} (not refereed, not checked here) treat special cases, for example weakly reversible networks of deficiency zero (Liu--Huang, arXiv:2612.13307), detailed-balanced systems (Lv--Ni--Wang--He, arXiv:2610.30808) and conditions on siphons (Wiuf, arXiv:2609.24553). A manuscript of S.~Shah and C.~Guo (November 2026) describes a formalization of the full conjecture that is based on the persistence theorem of \cite{M1}.
 
 \smallskip
-\noindent\emph{What remains open.} Nothing of the question. Not part of it: the speed of convergence (the proof gives no explicit bound for the time after which $c(t)$ is close to $c_\Sigma$), and systems that are not complex balanced or whose rates depend on time; for these only persistence and permanence are proved, for endotactic networks (N200, N201).
+\noindent\emph{What remains open.} Nothing of the question. Not part of it: the speed of convergence (the proof gives no explicit bound for the time after which $c(t)$ is close to $c_\Sigma$), and systems that are not complex balanced or whose rates depend on time. For the latter, permanence is proved if the network is endotactic (N201), but the theorem above says nothing about their long-time behaviour inside the absorbing set.
 
 \section{Our progress}
 No result of our own. The problem was found already solved in the literature \cite{M1}; the contribution of this project is the two independent checks of the proof.
@@ -108,7 +108,7 @@ No result of our own. The problem was found already solved in the literature \ci
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{CNP} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050.
-\bibitem{M1} \emph{Boundedness and persistence of weakly reversible mass-action systems}, manuscript without named human authors, 25~September 2026, version~1, DOI 10.83295/uqxj-jw3d (not refereed; declared as machine-generated).
+\bibitem{M1} \emph{Boundedness and persistence of weakly reversible mass-action systems}, manuscript without named human authors, 25~September 2026 (public since 6~October 2026, version~1), DOI 10.83295/uqxj-jw3d (not refereed; automated assistance disclosed).
 \bibitem{Cor26} T.~Correia, \emph{Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks}, preprint, 13~December 2026, version~1.0, DOI 10.5281/zenodo.25154257 (not refereed; automated assistance disclosed by the author).
 \bibitem{Hor} F.~Horn, \emph{The dynamics of open reaction systems}, in: Mathematical Aspects of Chemical and Biochemical Problems and Quantum Chemistry, SIAM-AMS Proceedings, Vol.~VIII (1974), 125--137.
 \bibitem{Son} E.~D.~Sontag, \emph{Structure and stability of certain chemical networks and applications to the kinetic proofreading model of T-cell receptor signal transduction}, IEEE Trans.\ Automat.\ Control \textbf{46} (2001), 1028--1047.

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `skeleton-topology-2` (problem N068)
 
-Fourth version, Monday 21 December 2026, 23:36 PT. Final except for §6.5 (the Monte Carlo run is still going).
+Fifth version, Monday 21 December 2026, 23:50 PT. Final except for §6.5 (Monte Carlo) and the verified instance with one zero in §6.3.
 Object: `constructor_A.md`, md5 2edb8324ee63c6ec35be81d88c0f107d, and `constructor_A2.md`, md5 4e0a785bd746db824cff2a4cd15385fc. No `blind_reconstruction_*` and no `code_blind_*` was read. Code of this audit: `code_audit_A/` (own programs, nothing taken from the earlier Monte Carlo study).
 
 ## 1. Verdicts
@@ -20,7 +20,7 @@ Object: `constructor_A.md`, md5 2edb8324ee63c6ec35be81d88c0f107d, and `construct
 
 There is no gap in a proof. The errors are one false side remark (F3), one formula in the proposed sheet text (F4), and wording. Theorems 3 and 4, which had no other check so far, were re-derived line by line and also confirmed on explicit examples by independent programs (§6).
 
-Additions of this audit, all of them **not yet checked by anybody else**: a sum-of-squares form of Theorem 1 (§5.1); a necessary condition on the zeros in a bulb (§5.3); bulbs with exactly two and exactly four zeros (§6.3); and **the answer in the unmarked reading: there is no restriction at all** (§7).
+Additions of this audit, all of them **not yet checked by anybody else**: a sum-of-squares form of Theorem 1 (§5.1); a necessary condition on the zeros in a bulb (§5.3); bulbs with exactly 1, 2 and 4 zeros (§6.3); and **the answer in the unmarked reading: there is no restriction at all** (§7).
 
 ## 2. Required fixes (all minor, fully specified)
 
@@ -34,9 +34,9 @@ Additions of this audit, all of them **not yet checked by anybody else**: a sum-
 
 **F5 (Lemma 5, one word).** h_f must be zero-free on D(a,3δ), not only on D̄(a,2δ), because D(a_f,2δ) is not contained in D̄(a,2δ). True for the δ chosen there.
 
-**F6 (delete the "natural conjecture").** "Exactly those without a vertex of degree one" (§10) should not go to the sheet. It would imply that a bulb can contain exactly one zero (Figure 1(c) of the earlier paper is such a configuration). There are further necessary conditions on bulbs (§5.3); a bulb that is symmetric about a line through s and a never contains exactly one zero, and my searches found none at all, while bulbs with exactly two and four zeros exist (§6.3). So a second restriction is well possible.
+**F6 (the "natural conjecture").** "Natural conjecture: exactly those without a vertex of degree one" (§10) is a guess; on the sheet it should appear, if at all, as a question. What supports it: bulbs with exactly one, two, three and four zeros exist (§6.3), so configurations such as Figure 1(c) of the earlier paper are not excluded by the obvious second candidate for a restriction. (My interim message of 23:20 PT said that no bulb with exactly one zero had been found; the search was too coarse, and that remark is withdrawn.)
 
-**F7 (attributions).** (A2) is not only absent as a theorem from [NSV]: §12.3 there asserts it in passing ("since almost surely each saddle point is connected with two sinks") without proof. Add to the literature list the items marked * in §9.
+**F7 (attributions, wording).** (A2) is not only absent as a theorem from [NSV]: §12.3 there asserts it in passing ("since almost surely each saddle point is connected with two sinks") without proof. In §11 of the report, "the leading term of the mean first passage time has no interior critical point" should read "the leading non-constant term" (the leading term is the constant log(1/ε)). Add to the literature list the items marked * in §9.
 
 ## 3. Which reading of Question 12.5 is the faithful one?
 
@@ -174,7 +174,7 @@ See 5.1. Largest |T|/2S for sequences of length d: 0.530, 0.885, 0.9913, 0.99965
 - *Verified instance.* For the 300 explicit zeros in `beta300.txt` the two inequalities q > 0 on (0,π) and −q'(π) = 868.85 > 2n+1 = 601 are verified with Lipschitz bounds and an a-priori rounding error bound (529 steps). Since the invariance of the circle is an exact identity for every symmetric set {β_j}, this proves Theorem 3(b) for n = 300 without the asymptotic argument.
 - *Tracing without using the invariance:* both descending separatrices of the saddle end at the zero 1 and enclose exactly the 300 zeros β_j. In extended precision the loop survives when all 601 zeros are moved by up to 10^{−11} and the polynomial is multiplied by a random exponential of that size (Lemma 5).
 - **Few zeros (addition).** The construction is not tied to a disc. Let Φ(ζ) = Σ_{j≤d}φ_jζ^j have real coefficients and be univalent on 𝔻̄, S = Σjφ_j² = n+½, let {β_1,…,β_n} ⊂ 𝔻 be symmetric, T_m = Σ_b(2b+m)φ_{b+m}φ_b, G_0(ζ) = (ζ−1)∏_j(ζ−β_j)(1−β̄_jζ)·exp(Σ_{m≥1}T_mζ^m/m) and g = G_0∘Φ^{−1}. On |ζ| = 1, Re(ζG_0'/G_0) = n+½+Re ΣT_mζ^m = Re(ζΦ'Φ̄), so U_g has zero normal derivative on ∂Φ(𝔻) (Φ(ζ) = Rζ is the report's case). If q := ∂_θ(U_g∘Φ)(e^{iθ}) > 0 on (0,π) and −q'(π) > 2Φ'(−1)², then Φ(−1) is a loop saddle at Φ(1) with bulb Φ(𝔻), which contains exactly n zeros. g is holomorphic near the closed bulb; by Runge's theorem and the (local) proof of Lemma 5 the same holds for entire functions, hence with positive probability for the GEF. With x = cos θ, q/sin θ is a rational function of x. For explicit rational data the conditions are verified in exact arithmetic (Sturm sequence; univalence by a grid with a Lipschitz bound) for **n = 2** (`bulb2.json`) and n = 4 (`bulb4.json`); n = 3 was found numerically. **So a bulb can contain exactly two zeros.** (These loops are extremely unstable: for n = 2 a deviation from the boundary is amplified by about e^{2000} along it. Positive probability, but hopeless in a simulation.)
-- *Exactly one zero:* impossible for symmetric bulbs (5.3). Two searches over non-symmetric bulbs (conformal maps of degree 6 with angle π at a, 213 starts; degree 8 with arbitrary angle, 128 starts) found none; the optimiser always runs into the degenerate limit in which the zero merges with a. This is numerical evidence only.
+- **Exactly one zero (addition).** For symmetric bulbs this is impossible (5.3). In general it is possible, but only for complicated bulbs: a semidefinite relaxation (`one_zero_sdp.py`; |Φ'|² replaced by sums of squares, optimum attained at rank one) gives max ∂_r²U(s) = −0.117, −0.045 for conformal maps of degree 10, 14, and the maximum becomes positive at degree 28. For example, for degree 34 and angle 0.6·2π at a there is a univalent Φ with ∂_r²U(s) = 0.0045 > 0 and all sign conditions satisfied (numerics; a verified instance with angle π is in preparation).
 
 ### 6.4. Degree two (`models.c`)
 g_δ for δ = 0.003, …, 0.03: 0 is a maximum of degree exactly two, with saddles ±iy_δ (for example y_δ = 0.27319 for δ = 0.02) whose separatrices end at ±√2; for δ ≥ 0.04 the degree is 6. For f = g_{0.02}+η·(GEF sample), 40 samples each: degree two in 40, 40, 40, 37 cases for η = 10^{−5}, 10^{−4}, 10^{−3}, 3·10^{−3} (in the other three cases the maximum has disappeared). No maximum of degree one in any run.

@@ -9,7 +9,7 @@ additions of one or two lines, not corrections. The proof is human-readable and 
 (Riesz transforms on $L^p$, commutator estimates in $H^m$, min-max principle, Arzela-Ascoli, Schauder-Tychonoff).
 
 *Independence.* Started Monday, 21 December 2026, 22:35 PT; first version saved 22:56 PT; the verdict and Sections 1-10 were on file at 23:34 PT.
-Reading A, the sweep files and `targets/` were not opened before that.
+Reading A was opened at 23:35 PT, after that; the sweep files and `targets/` were not opened. Section 11 and the sentences marked (*) were added after the comparison.
 
 ## 1. Citation and versions
 
@@ -39,8 +39,8 @@ challenging open question."
 | Domain | K-N, source of arXiv:1106.4591: "set on the torus $\mathbb T^2$ (which is equivalent to working with periodic initial data in $\mathbb R^2$)" | $\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2$ | same |
 | Data | smooth | $C^\infty$, zero average, even | contained |
 | Force, viscosity | none | none | same |
-| Conclusion | singularity in finite time | $T_*<\infty$ and $\int_0^{T_*}\|\nabla\theta\|_\infty=\infty$ | same |
-| Sheet, $H^s$, $s>2$ | $\limsup_{t\uparrow T_*}\|\theta\|_{H^s}=\infty$ | follows: $H^s\subset W^{1,\infty}$ for $s>2$, so bounded $H^s$ norm would make the integral finite | yes, for every $s>2$ |
+| Conclusion | singularity in finite time | $T_*<\infty$ and $\int_0^{T_*}\lVert \nabla\theta\rVert _\infty=\infty$ | same |
+| Sheet, $H^s$, $s>2$ | $\limsup_{t\uparrow T_*}\lVert \theta\rVert _{H^s}=\infty$ | follows: $H^s\subset W^{1,\infty}$ for $s>2$, so bounded $H^s$ norm would make the integral finite | yes, for every $s>2$ |
 
 The question is answered in the affirmative, in the periodic alternative of the sheet. **Not covered:** compactly supported data on
 $\mathbb R^2$. The manuscript does not claim this case and I did not try to prove it. The sheet asks for blow-up in one of the two settings,
@@ -67,7 +67,7 @@ V = VALID; V+ = VALID with a one-line addition (Section 6). $L=L_j$, $l=L_{j-1}=
 
 | Item | Verdict | What I checked (all computations redone) |
 |---|---|---|
-| (2.1)-(2.5) kernels | V | Bump $e^{-1/(1-t^2)}$ is Gevrey 2: Cauchy estimate with radius $(1-\lvert t\rvert)/4$, $\max_rr^{-n}e^{-c/r}\le C^nn!$. Periodic kernel: opposite translates give terms $O(\lvert z\rvert\lvert m\rvert^{-3})$, so torus minus plane is odd and analytic near 0. Multiplier of $K_d$: scaling to $d=1$, oddness at low, $\|\nabla(k-k_1)\|_1<\infty$ at high frequency. Cutting the potential (not the velocity) keeps $K_df$ divergence free. |
+| (2.1)-(2.5) kernels | V | Bump $e^{-1/(1-t^2)}$ is Gevrey 2: Cauchy estimate with radius $(1-\lvert t\rvert)/4$, $\max_rr^{-n}e^{-c/r}\le C^nn!$. Periodic kernel: opposite translates give terms $O(\lvert z\rvert\lvert m\rvert^{-3})$, so torus minus plane is odd and analytic near 0. Multiplier of $K_d$: scaling to $d=1$, oddness at low, $\lVert \nabla(k-k_1)\rVert _1<\infty$ at high frequency. Cutting the potential (not the velocity) keeps $K_df$ divergence free. |
 | (2.6)-(2.8) scales | V | $\log H_j=\sum_{i\le j}(\log L_i)^2\le\frac{25}9(\log L_j)^2$. All comparisons follow from $\log D=.001L^{2/5}\gg(\log Q)^2=(\log L)^4$ and $l=o(L)$. |
 | (2.9)-(2.15) moving frame | V | $\dot X=2\chi X+b_*Y$, $\dot Y=0$ derived from $\dot F=MF$, $\operatorname{tr}M=0$. $\dot B_*=2\chi B_*-(2+2Q^{100})$, hence $1/2\le B_*\le Q^{500}$. $g\le R$ and $g\ge1/L$. |
 | (2.16)-(2.20) | V | $\mathcal Ax=\lambda b_*Y$; $\nu=H\sqrt{\lambda_f/\lambda}$; $-B_s=\frac{\chi}{\nu}B-\dot b_0/\nu^2\asymp\eta B$ since the second term is smaller by $l^{-11}$; $(\lambda^{-1/2})_s\asymp1/(Ql^{11})$ gives $\lvert s_0\rvert\asymp Ql^{11}$. |
@@ -75,8 +75,8 @@ V = VALID; V+ = VALID with a one-line addition (Section 6). $L=L_j$, $l=L_{j-1}=
 | Lemma 4.1 older scalar | V | Material derivative of the cutoff along $Mz$ is $\le0$. $m_i\le Q^{-1}m_{i-1}^{1-1/p}$ with $p=\mathcal M^4$, $n=\lceil\mathcal M^3\rceil$; the result is even $Q^{-n/2}$. The quadratic term is $Cm_{i-1}^{3/2}/(\delta b)^2$ by symmetrization. |
 | Lemma 4.2 far part of the strip | V | Chebyshev with $p=\mathcal M^2$ on measure preserving trajectories; backwards factor $g(u)^2/g(u')^2\le L^2$; (4.6) from (2.4): horizontal integration gives $\mathcal M^5/d$, the exterior part $R_b/D_*^{1/2}$ (value at 0 vanishes by oddness). |
 | Lemma 4.3, Remark 4.4 comparison | V+ | Identity (4.9). $D/(3n)>d$ for both kernel squares. $y_i\le7\gamma/4<4\gamma-d_1$. $A_i=E_i+\epsilon'^2m_i\le Q^{700}\int A_{i-1}+2e^{-\mathcal M/2}$ with constants independent of $i$; $1/3-1/10>1/8$. |
-| 5.1 local theory | V | Commutator estimate, uniqueness in $L^2$, stability in $H^m$, logarithmic bound for $\|\nabla u\|_\infty$; the double exponential inequality proves the continuation criterion. |
-| 5.2 compact convex set | V | All conditions are convex and closed in $C^\infty$; $m_j\to\infty$; $a_j\|D^mq_j^0\|\le C_me^{-c_2L_{j-1}+m\sqrt{L_{j-1}}}$. |
+| 5.1 local theory | V | Commutator estimate, uniqueness in $L^2$, stability in $H^m$, logarithmic bound for $\lVert \nabla u\rVert _\infty$; the double exponential inequality proves the continuation criterion. |
+| 5.2 compact convex set | V | All conditions are convex and closed in $C^\infty$; $m_j\to\infty$; $a_j\lVert D^mq_j^0\rVert \le C_me^{-c_2L_{j-1}+m\sqrt{L_{j-1}}}$. |
 | 5.3 map $\mathcal X\to\mathcal X$ | V | Defined for every input because of the two projections (errors of the matrices; field $V_0$). Both are continuous retractions (nearest point in $L^2$, compact range). $V_1$ satisfies (2.21) for every input. |
 | Lemma 5.1, 5.4 recovery | V | Order of the induction: mass at step $j-1$, then $V_0^o$, then comparison, then matrix; not circular. $\mathcal M_{j-1}=Q^{6400}$. The final error $\ll\rho_j=\exp(-l^{1/8})$ because $D^{-9/10}=\exp(-.0009\,l^{1/2})$. |
 | 5.5 contradiction | V | $P_j(T,\cdot)$ is even, vanishes at 0 and is bounded in $C^2$ uniformly in $j$. |
@@ -84,13 +84,13 @@ V = VALID; V+ = VALID with a one-line addition (Section 6). $L=L_j$, $l=L_{j-1}=
 | Lemma 6.2, Remark 6.3 | V | (6.11) with integration by parts in $z_1$; parity: $\partial_2^{n-1}\mathcal R$ times $n-1$ linear factors is odd of degree $-2$; $2(m-3)>m$ for $m\ge7$; uniform in the period. |
 | (6.12)-(6.13) | V | $\mathcal Q_Z(f)=(C_{Z+f}-C_Z-C_Z'f)-\lambda(A_{Z+f}-A_Z-A_Z'f)Z_x$: no derivative of $f$ is left. |
 | Lemma 7.1 | V | $K_0$ expansion; on $u^\perp$ the functions have mean zero on each interval, so the logarithmic forms are $O(1)$ while $\lvert U\rvert\ge\frac1\pi\log\frac1{\epsilon_0}-C$; $\mathcal Ku=0$ at $\kappa=B=0$; $\langle u,\mathcal Ku\rangle\asymp B+\kappa^2\ell_\kappa$; strict monotonicity in $\kappa$. |
-| Lemma 7.2, Corollary 7.3 | V | Block inverse, Schur complement $\asymp\vartheta$; $\langle q,\mathcal K^{-1}q\rangle=z^{-2}$; off-diagonal cost $z(\|q\|^2+\|P\|^2)\lvert\sinh\sigma t\rvert$. |
+| Lemma 7.2, Corollary 7.3 | V | Block inverse, Schur complement $\asymp\vartheta$; $\langle q,\mathcal K^{-1}q\rangle=z^{-2}$; off-diagonal cost $z(\lVert q\rVert ^2+\lVert P\rVert ^2)\lvert\sinh\sigma t\rvert$. |
 | (7.17)-(7.20), 7.5 torus | V | Constant in (7.17) recomputed; $S_\alpha^2$ has derivative $(1+2\cos2y)/3$, mean $1/3$; crossing simple. |
-| 8.1, Lemma 8.1 | V | $\mathcal L Z_1=hZ_1$; sign $\zeta=r\lambda_f^2G(pF)(0)>0$ (the null vector is positive); on $\lvert k\rvert=1$ the small eigenvalue is $(j^2-1)\mu^2$; $\|Z_j\|\le C\mu^{-2\lfloor(j-1)/2\rfloor}$. |
+| 8.1, Lemma 8.1 | V | $\mathcal L Z_1=hZ_1$; sign $\zeta=r\lambda_f^2G(pF)(0)>0$ (the null vector is positive); on $\lvert k\rvert=1$ the small eigenvalue is $(j^2-1)\mu^2$; $\lVert Z_j\rVert \le C\mu^{-2\lfloor(j-1)/2\rfloor}$. |
 | Prop. 9.1: 9.1-9.2 | V | (9.7): both forms decrease. Turning point: energy with shift $\varepsilon=C_0T_c^{-2/3}$; costs $\kappa\mathfrak b\sqrt\varepsilon$ and $\eta/\varepsilon$ integrate to $C_0^{3/2}$ and $O(1)$. |
 | Prop. 9.1: 9.3-9.4 | V | (9.11)-(9.13) derived; $(\log z)_s=(b_e-b_o)/2$ gives $\int(b_e+b_o)\le C\log Q$; $\sigma/\mathscr E\ge cT_c\lvert\Delta\rvert^{3/2}$; dichotomy (9.16)-(9.18). |
 | Prop. 9.1: 9.5-9.7 | V | Weight $\omega$: $\sigma\ge h-L^C/Q$ on $[s_b,s_e]$, earlier $\omega$ is constant; alignment (9.23); right inverses glued by a partition of unity. Uniform in $N$ and down to $k=0$. |
-| Lemma 10.1 | V | Form energy plus $Q^{-10}\|Y\|^2$, weights $Q^{-2Aj}$ for vertical derivatives; real transport by parts; low modes in the source. |
+| Lemma 10.1 | V | Form energy plus $Q^{-10}\lVert Y\rVert ^2$, weights $Q^{-2Aj}$ for vertical derivatives; real transport by parts; low modes in the source. |
 | Prop. 10.2 | V | Costs $S(1+S)\le L^{24.5}$ on $\mathcal T$, $S^2\sqrt\mu\lvert\log\mu\rvert\le L^{18.5}$ on $\mathcal O$; no first order coupling $\mathcal T\to\mathcal T$; contraction $L^{24.5-28}+L^{43-44}$. Induction in the number of vertical derivatives closes with $r_0/h=o(1)$. |
 | Lemma 11.1, 11.2-11.3 | V | Matching constant $L^C/Q<1/2$; quasilinear iteration: ball in $H^m$, contraction in $H^{m-1}$; continuity in the data at order $m-1$. |
 | 11.4-11.5, Prop. 2.2 | V+ | Residual $L^{-A}r$; only $\lvert k\rvert=1$ is weakly unstable on the torus, so no coefficient has to be prescribed and $q_1^0$ is fixed. |
@@ -122,6 +122,7 @@ gains $e^{-\alpha L}$. As $l=L^{4/5}$, this beats $R^{2m}w_j^{-m}$ for every $m$
 
 **Divergence of the gradient.** Besides the abstract criterion there is a direct check. On $I_j=[T-\tau L_j^{12}/H_j,T]$ one has $|D\,\mathcal U(P_j\psi_j)(0)|\asymp H_j$ and this is at most
 $C\|\nabla\theta\|_\infty\log(1/r_j)+o(1)$, so $\|\nabla\theta\|_\infty\ge cH_j/L_{j-1}$ on $I_j$ and $\int_{I_j}\|\nabla\theta\|_\infty\ge cL_j^{12}/L_{j-1}\to\infty$. So a solution that lives up to $T$ must violate the criterion at $T$. (The proof does not exclude an earlier singularity.)
+(*) The logarithm can be removed: $q_j\approx W$ in $L^2(\Omega_D)$, the older scalars vanish there up to mass $e^{-\mathcal M^2}$ and the later ones are $\ll a_j$, so $\theta$ changes by $\approx a_j$ over the distance $\approx\delta_j$ and $\|\nabla\theta\|_\infty\ge ca_j/\delta_j=c\nu\asymp H_j$ on $I_j$.
 
 **Consistency with known results.** No conflict found; hypotheses compared in the sources that are on arXiv.
 - Constantin-Majda-Tabak criterion and its form in Chae-Constantin-Wu (arXiv:1010.1506, Theorem 1.5 with $\beta=1$): continuation if $\int\|\theta\|_{C^1}<\infty$. The construction makes this integral infinite.
@@ -169,7 +170,7 @@ These tests support single steps. They are not used as arguments.
 
 - Manuscript with one named contributor who claims no credit for the ideas (Section 1.3); automated assistance disclosed by the author. The preprint server records the text as produced primarily with automated assistance and human understanding of "some parts".
 - The author also published a machine-checked formalization. It was **not** used here. I looked only at its comments for hints on deviations from the text; two of them concern points 1 and 2 of Section 6.
-- Searches on 21 December 2026 (web search in four phrasings; arXiv listings for "quasi-geostrophic" in December 2026 and for SQG singularities; page and version history on the preprint server; issue list of the public code repository, empty): no later version, erratum, withdrawal, objection, or published human check. The citation index was not reachable (daily limit).
+- Searches on 21 December 2026 (web search in four phrasings; arXiv listings for "quasi-geostrophic" in December 2026 and for SQG singularities; page and version history on the preprint server; issue list of the public code repository, empty): no later version, erratum, withdrawal, objection, or published human check. Two public tracking pages list the result as claimed and not reviewed; one online encyclopedia entry states it as proved. The citation index was not reachable (daily limit).
 
 ## 10. Proposed text for the sheet
 
@@ -178,15 +179,26 @@ These tests support single steps. They are not used as arguments.
 > solution has a finite maximal time $T_*$, and $\int_0^{T_*}\|\nabla\theta\|_{L^\infty}dt=\infty$; so $\limsup_{t\uparrow T_*}\|\theta(t)\|_{H^s}=\infty$ for every $s>2$. One can take $\theta_0$ even with a strict maximum at $0$ where all derivatives of positive order vanish.
 > Method: infinitely many nested thin strips; a slowly growing wave on each strip stretches the next one; the data are found by a fixed point theorem.
 > Proof checked independently twice by this project (complete, no gap). Automated assistance disclosed by the author; he does not intend to submit the paper.
-> The theorem is stated on the torus; compactly supported data on $\mathbb R^2$ are not treated.
+> The datum is not explicit; by the scaling $\varepsilon\theta(\varepsilon t,x)$ there are such data arbitrarily small in every $C^m$. Compactly supported data on $\mathbb R^2$ are not treated.
 
 Bibliography:
 - [Sil26] L. Silvestre, *Formation of singularities for the surface quasi-geostrophic equation*, preliminary version, December 2026, 56 pp., https://math.uchicago.edu/~luis/sqg.pdf; also Hexagon preprint 2612.02082v1 (14 December 2026). Unrefereed; automated assistance disclosed by the author.
-- [CCW] D. Chae, P. Constantin, J. Wu, *Inviscid models generalizing the 2D Euler and the surface quasi-geostrophic equations*, Arch. Ration. Mech. Anal. 202 (2011); arXiv:1010.1506.
-- [DHLY] J. Deng, T. Y. Hou, R. Li, X. Yu, *Level set dynamics and the non-blowup of the 2D quasi-geostrophic equation*, arXiv:math/0601427.
+- [CCW] D. Chae, P. Constantin, J. Wu, *Inviscid models generalizing the two-dimensional Euler and the surface quasi-geostrophic equations*, Arch. Ration. Mech. Anal. 202 (2011), 35-62; arXiv:1010.1506.
+- [DHLY] J. Deng, T. Y. Hou, R. Li, X. Yu, *Level set dynamics and the non-blowup of the 2D quasi-geostrophic equation*, Methods Appl. Anal. 13 (2006), 157-180; arXiv:math/0601427.
 
-(The words "twice" and "no gap" depend on the final version of reading A.)
+(*) Reading A (final version, 23:07 PT) has the same verdict, so the condition of the status policy (clarification of 21 December 2026: two complete readings without a gap, no known objection) is fulfilled. Only [Sil26] is needed for the sheet; [CCW], [DHLY] belong to the consistency remarks above.
 
-## 11. Comparison with reading A
+## 11. Comparison with reading A (opened after the verdict)
 
-Not yet opened; to be added after this version is on file.
+Same verdict (no gap), same match, same list of critical places. No row of the two tables contradicts the other. Differences:
+
+1. *Only in B:* points 1 and 2 of Section 6 (bound for $\dot M_{j-1}$ in the induction of Lemma 3.1; gradient bound in Proposition 2.2 uniform in $V$). Reading A uses both facts without comment. Neither changes a statement.
+2. *Only in A, checked now and correct:* $B_*\ge1$ (instead of $1/2$); explicit formula for the retraction $\Pi_i$; the kernel identity $\partial_{z_1}\big[\frac1{n!}\partial_2^nG(z)(\nabla Z(a)\cdot z)^n\big]$ behind (6.10); the derivative of the simple eigenvalue at $\lambda_c$;
+   the Neumann series for the right inverse; the order of the constants in 9.2-9.4 (first the $C$ of (9.7)-(9.14), then $C_0$, then the cutoff for $T_c$). I had verified the same points in the same way, but A writes them out.
+3. *Sharper in A:* $\|\nabla\theta\|_\infty\ge cH_j$ on $I_j$; I had $cH_j/L_{j-1}$. A is right (one-line proof added in Section 5).
+4. *Further tests in A, plausible and consistent with mine:* scaling to arbitrarily small data (checked: $\varepsilon\theta(\varepsilon t,x)$ solves the equation); why the scheme fails for 2D Euler and with dissipation.
+5. *Numbers.* Independent programs agree: end point of the band ($.6940$ at $\epsilon_0=.05$ in A, between my $.6776$ at $.1$ and $.7008$ at $.03$), uniform constants of Section 7 ($.23$ to $1.95$ against $.23$ to $1.97$), $\alpha_c$ of the torus shear ($.254$ at $a=.08$ between my $.154$ and $.324$),
+   sign and size of the strain in the full equation. Different tests: A followed both growth factors through the crossing, I followed the prescribed solution backwards and forwards; I tested the residuals of Lemma 8.1 and formula (6.5) with an exterior field.
+6. *Whole plane.* Both readings: not claimed, not treated.
+
+Open points between the two readings: none.

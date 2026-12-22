@@ -1,5 +1,7 @@
 """SQG with small viscosity in the symmetry class of Theorem B+: datum cos x2 (1-q(x1)), slits of half-width rho at x1 = 0, pi.
-x1-period pi.  Prints sup|grad|, psi(O,t), ||Theta_perp||^2 versus the bound (3.3), number of alternations of Theta on x1 = 0."""
+x1-period pi.  Prints sup|grad|, A(t), psi(O,t), E = I-H (must decrease), ||Theta_perp||^2 versus the bound (3.3), number of
+alternations of Theta on x1 = 0, and the share of the L2 norm in the last quarter of the spectrum (tail; resolved if << 1e-2).
+Arguments: n1 n2 rho kappa T."""
 import sys, numpy as np
 from numpy.fft import rfft2, irfft2
 n1, n2 = int(sys.argv[1]), int(sys.argv[2]); rho = float(sys.argv[3]); kap = float(sys.argv[4]); T = float(sys.argv[5])
@@ -18,8 +20,9 @@ def report(t, h):
     A = 2*np.mean(th*np.cos(Y)); perp = np.mean((th-A*np.cos(Y))**2)*4*np.pi**2; bd = 2*np.mean((np.cos(Y)-th0)**2)*4*np.pi**2
     v = th[0]; up = v[1:n2//4+1]; hi = 0.5*np.sin(rho); lab = np.where(up > 1.5*hi, 1, np.where(up < .5*hi, 0, -1)); lab = lab[lab >= 0]; alt = np.count_nonzero(np.diff(lab))
     tail = np.sqrt((np.abs(h[lam > .75*min(2*n1/3, n2/3)])**2).sum()/(np.abs(h)**2).sum())
+    E = np.mean(th*th-th*psi)*4*np.pi**2
     if c0 is None: c0 = g
-    print(f"t={t:5.1f} sup|grad|={g:8.3f} ratio={g/c0:6.3f} psi(O)={psi[0,0]:.4f} perp^2={perp:.3f} <= {bd:.3f}  alternations(upper half)={alt} tail={tail:.1e}", flush=True)
+    print(f"t={t:5.1f} sup|grad|={g:8.3f} ratio={g/c0:6.3f} A={A:.4f} psi(O)={psi[0,0]:.4f} E={E:.5f} perp^2={perp:.3f} <= {bd:.3f}  alternations(upper half)={alt} tail={tail:.1e}", flush=True)
 report(0, h)
 for i in range(int(T)):
     for _ in range(st):

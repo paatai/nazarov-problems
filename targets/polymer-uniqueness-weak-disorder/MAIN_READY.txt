@@ -6,3 +6,9 @@ Corollary 3: exactly one one-sided polymer for every end point and every asympto
 Corollary 4: the statement of the conjecture in Hamilton-Jacobi form. [proved]
 md5 of constructor_A.md: be4d7404cd2a91c26a6c875bdcd89669
 md5 of blind_statements_A.md: adb263a07bb35c8a515f7a27065f8db9
+
+Second part (stronger, supersedes the region of validity above). Proof complete: 23:40 PT, Monday 21 December 2026.
+Theorem 5 (phi >= 0, whole L^2 region beta^2 < beta^2_{L^2}): all assertions of Theorem 1 and Corollary 3 (with the solutions normalised to 1 at (0,0)), and almost sure attraction as t -> infinity for |Psi| <= A(1+|x|)^sigma for every sigma < 1 with the same beta. [proved]
+Theorem 6: (a) the same conclusions for every beta for which (W1) bounded p-th moments, p > 1, (W2) factorization in L^1 with a polynomial rate, (W3) negative moments hold; (b) (W1)-(W3) hold in the L^2 region. [proved]
+md5 of constructor_A2.md: 4af7a80ea285b92c0f114df952868405
+md5 of blind_statements_A2.md: c27380fad3234deb12c580f957e96661

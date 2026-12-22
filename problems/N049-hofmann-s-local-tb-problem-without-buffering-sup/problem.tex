@@ -12,6 +12,7 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
+\newtheorem*{theorem*}{Theorem}
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
@@ -31,9 +32,11 @@
 \sloppy
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
-\textbf{Source:} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp., DOI~10.1016/j.aim.2020.107306; arXiv:1206.0907; Abstract and Introduction (pp.~1--2), and Remark~2.3 in \S2 (p.~4) \cite{HN20}.\\
+\textbf{Source:} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp., DOI~10.1016/j.aim.2020.107306; arXiv:1206.0907; Abstract and Introduction (pp.~1--2), and Remark~2.11 in \S2 (p.~4) \cite{HN20}. Page and theorem numbers of \cite{HN20} are those of arXiv version~2 throughout.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: solved for $d=1$ and $d=2$, and for $d\ge3$ in the range
+$\frac1p+\frac1q\le\frac d{d-1}$. In these cases the buffer is not needed: it suffices to test $Tb^1_Q$ and $T^*b^2_Q$ on $Q$ itself. Open: $d\ge3$ and
+$\frac1p+\frac1q>\frac d{d-1}$. See Section~\ref{sec:ours}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -46,9 +49,9 @@ for any $p,q\in(1,\infty)$, where the different $L^r$ norms are appropriately sc
 \begin{equation*}\tag{H2}
 b^1_Q\in L^p,\quad b^2_Q\in L^q,\quad 1_{2Q}Tb^1_Q\in L^{q'},\quad 1_{2Q}T^*b^2_Q\in L^{p'}
 \end{equation*}
-[\dots] In the sub-duality case $1/p+1/q\leq 1$, the buffered assumption (H2) already follows from the seemingly weaker (H1) (cf.\ Remark 2.3). In a recent work of Martikainen, Mourgoglou and Tolsa \cite{MMT18}, the buffering is shown to be redundant in a slightly bigger range of exponents, but their main result for local $Tb$ theorems \cite[Theorem 4.6]{MMT18}, while also allowing more general underlying measures, is restricted to antisymmetric kernels, $K(x,y)=-K(y,x)$.
+[\dots] In the sub-duality case $1/p+1/q\leq 1$, the buffered assumption (H2) already follows from the seemingly weaker (H1) (cf.\ Remark 2.11). In a recent work of Martikainen, Mourgoglou and Tolsa \cite{MMT18}, the buffering is shown to be redundant in a slightly bigger range of exponents, but their main result for local $Tb$ theorems \cite[Theorem 4.6]{MMT18}, while also allowing more general underlying measures, is restricted to antisymmetric kernels, $K(x,y)=-K(y,x)$.
 \end{quote}
-\noindent\hfill --- \cite[Introduction, p.~2]{HN20}; Remark~2.3 ends: ``Our argument still requires the buffering for general exponents.''
+\noindent\hfill --- \cite[Introduction, p.~2]{HN20}; Remark~2.11 ends: ``Our argument still requires the buffering for general exponents.''
 
 \subsection*{Precise restatement}
 Let $T$ be an operator on $\R^d$ with a standard Calder\'on--Zygmund kernel $K$: $|x-y|^d|K(x,y)|\lesssim1$ and $|x-y|^{d+\alpha}|K(x,y)-K(x',y)|+|x-y|^{d+\alpha}|K(x,y)-K(x,y')|\lesssim(|x-x'|+|y-y'|)^\alpha$ for $|x-x'|+|y-y'|<\frac12|x-y|$, some $\alpha\in(0,1]$ ($K$ qualitatively bounded, as in \cite{HN20}, so that $T$ is defined; only quantitative bounds matter). For $p\in[1,\infty]$, $u\in[0,\infty]$, a \emph{$(p,u)$-accretive system} for $T$ is a family $\{b_Q\}$ indexed by dyadic cubes with $\operatorname{supp}b_Q\subseteq Q$, $\frac1{|Q|}\int_Qb_Q=1$, $(\frac1{|Q|}\int_Q|b_Q|^p)^{1/p}\lesssim1$ and $(\frac1{|Q|}\int_Q|Tb_Q|^u)^{1/u}\lesssim1$; it is \emph{buffered} if the last condition is strengthened to $(\frac1{|2Q|}\int_{2Q}|Tb_Q|^u)^{1/u}\lesssim1$.
@@ -59,25 +62,120 @@ Let $p,q\in(1,\infty)$ with $1/p+1/q>1$. Suppose $T$ has a (not necessarily buff
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Origin and dyadic models:} the problem is posed in Hofmann's El Escorial survey \cite[Section~3.3.1]{Hof10}; for perfect dyadic model operators it was solved for all $p,q\in(1,\infty)$ by Auscher--Hofmann--Muscalu--Tao--Thiele \cite{AHMTT02}.
-\item \emph{Sub-duality range $1/p+1/q\le1$:} Auscher--Yang \cite{AY09} (after Hofmann's case $b^i_Q\in L^2$, $Tb^i_Q\in L^{2+\varepsilon}$ \cite{Hof07}) and Auscher--Routin \cite{AR13}; there unbuffered systems are automatically buffered by a Hardy inequality \cite[Remark~2.3]{HN20}. Auscher--Routin also treat $1/p+1/q>1$ under extra weak-boundedness-type side conditions.
-\item \emph{Buffered testing, full range:} Hyt\"onen--Nazarov \cite[Theorem~2.2]{HN20}: buffered systems suffice for all $p,q\in(1,\infty)$; this follows from their local $Tb$ theorem for maximal truncations \cite[Theorem~2.6]{HN20} ($1_QT_\#b^1_Q$, $1_Q(T^*)_\#b^2_Q$ uniformly in $L^0$).
+\item \emph{Sub-duality range $1/p+1/q\le1$:} Auscher--Yang \cite{AY09} (after Hofmann's case $b^i_Q\in L^2$, $Tb^i_Q\in L^{2+\varepsilon}$ \cite{Hof07}) and Auscher--Routin \cite{AR13}; there unbuffered systems are automatically buffered by a Hardy inequality \cite[Remark~2.11]{HN20}.
+\item \emph{Auscher--Routin beyond duality:} for $1/p+1/q>1$ their Theorem~3.1 \cite{AR13} assumes the buffered condition and two further conditions of weak boundedness type ((3.4) and (3.5) there). They thought that the statement without buffer ``is not correct for exponents close to 1, due to the inapplicability of Hardy inequalities, without a further hypothesis'' (arXiv version~2, p.~2). For $d=1$ and $d=2$ it is correct, see Section~\ref{sec:ours}.
+\item \emph{Buffered testing, full range:} Hyt\"onen--Nazarov \cite[Theorem~2.10]{HN20}: buffered systems suffice for all $p,q\in(1,\infty)$; this follows from their local $Tb$ theorem for maximal truncations \cite[Theorem~2.13]{HN20} ($1_QT_\#b^1_Q$, $1_Q(T^*)_\#b^2_Q$ uniformly in $L^0$).
 \item \emph{Unbuffered testing beyond duality:} Martikainen--Mourgoglou--Tolsa \cite{MMT18} proved an improved Cotlar inequality: for measures of order $n$ on $\R^d$ (for Lebesgue measure $n=d$) and $p,q\in(1,2]$, the buffer can be dropped in the testing of $Tb^1_Q$ if $\frac1p+\frac1q<1+\frac1{nq}$ and in the testing of $T^*b^2_Q$ if $\frac1p+\frac1q<1+\frac1{np}$; in particular unbuffered testing suffices when $\frac1p+\frac1q<1+\frac1{n\max\{p,q\}}$. This is all of $p,q\in(1,2]$ when $n=1$, and $p,q\in[2-\varepsilon(n),2]$ in general. Their local $Tb$ theorem assumes antisymmetric kernels.
-\item \emph{Removal of antisymmetry:} Merlo--Mourgoglou--Puliatti \cite{MMP26} (arXiv:2610.40135, October 2026, unrefereed) extend the buffered and unbuffered fixed-truncation criteria above (same ranges) to kernels that are not necessarily antisymmetric, for non-doubling measures of polynomial growth on geometrically doubling metric spaces, and resolve the maximal-truncation version of Hofmann's problem for all $1<p,q\le\infty$.
-\item \emph{What remains:} the unbuffered fixed-truncation theorem in the rest of the super-duality range $1/p+1/q>1$, i.e.\ outside the region $p,q\in(1,2]$, $\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$ (for Lebesgue measure on $\R^d$), for general Calder\'on--Zygmund operators.
-\item \emph{Most recent confirmation of openness:} Merlo--Mourgoglou--Puliatti \cite{MMP26}: ``We do not know whether the unbuffered fixed-truncation theorem holds in this generality for the full range $1<p,q\leq\infty$.''
+\item \emph{Removal of antisymmetry:} Merlo--Mourgoglou--Puliatti \cite{MMP26} (arXiv:2610.40135, October 2026, unrefereed; automated assistance in editing and in checking the proofs disclosed by the authors) extend the buffered and unbuffered fixed-truncation criteria above (same ranges) to kernels that are not necessarily antisymmetric, for non-doubling measures of polynomial growth on geometrically doubling metric spaces, and resolve the maximal-truncation version of Hofmann's problem for all $1<p,q\le\infty$.
+\item \emph{A withdrawn claim:} a proof for all exponents, for operators that are bounded a priori, was announced in \cite{LV12} and withdrawn by the authors four days later (``The argument fails, due to a casual use of the classical Cotlar inequality'').
+\item \emph{What these results leave open:} for Lebesgue measure on $\R^d$, the unbuffered theorem in the rest of the super-duality range $1/p+1/q>1$, i.e.\ outside the region $p,q\in(1,2]$, $\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$. Section~\ref{sec:ours} settles a large part of this.
+\item \emph{Most recent statement on the full range:} Merlo--Mourgoglou--Puliatti \cite{MMP26}, for measures of polynomial growth: ``We do not know whether the unbuffered fixed-truncation theorem holds in this generality for the full range $1<p,q\leq\infty$.''
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:ours}
+\begin{theorem*}
+Let $T$ be as in the restatement above (standard kernel $K$, bounded qualitatively), and let $p,q\in(1,\infty)$; if $d\ge3$, let
+also $\frac1p+\frac1q\le\frac d{d-1}$. If $T$ has a $(p,q')$-accretive system and $T^*$ has a $(q,p')$-accretive system, not
+necessarily buffered, then $T$ is bounded on $L^2(\R^d)$, with norm controlled by $d,\alpha,p,q$ and the implied constants.
+In particular, for $d=1$ and $d=2$ the answer to the problem is yes for all $p,q\in(1,\infty)$.
+The same holds for the truncations $T_\delta f(x)=\int_{|x-y|>\delta}K(x,y)f(y)\,dy$ (with $K$ not necessarily bounded) if
+$T_\delta$ and $(T_\delta)^*$ have such systems; the bound does not depend on $\delta$.
+\end{theorem*}
+\noindent (Checked by the hostile audit only: the last sentence, on truncations.)
+
+\begin{proof}
+We multiply the test functions by cut-offs which do not vary where the test functions are concentrated. This makes them buffered. The constants in $\lesssim$ depend only on
+$d,\alpha,p,q$ and the implied constants.
+
+\emph{Step 1 (what has to be shown).} Let $b=b^1_Q$, and let $\varphi:\R^d\to[0,1]$ be measurable, $\varphi=0$ outside $Q$ and $|\{x\in Q:\varphi(x)\ne1\}|\le\kappa|Q|$. If
+$\kappa$ is small, depending on $p$ and on the bound for $b$ in $L^p$, then by H\"older's inequality the mean value $m$ of $\varphi b$ over $Q$ satisfies $|m-1|\le\frac12$. We have
+\[
+T(\varphi b)(x)=\varphi(x)\,Tb(x)+\int_QK(x,y)\bigl(\varphi(y)-\varphi(x)\bigr)b(y)\,dy .
+\]
+Since $\varphi=0$ outside $Q$, only the values of $Tb$ on $Q$ matter in the first term. So $\varphi b/m$ is a buffered test function for $T$ as soon as
+\begin{equation*}\tag{1}
+\|E\|_{L^{q'}(2Q)}\lesssim|Q|^{1/q'},\qquad\text{where}\quad E(x)=\int_Q\frac{|\varphi(x)-\varphi(y)|}{|x-y|^d}\,|b(y)|\,dy .
+\end{equation*}
+If there is such a $\varphi$ for every $Q$, then $T$ has a buffered $(p,q')$-accretive system. The hypotheses are symmetric in $(T,p,q)$ and $(T^*,q,p)$, so $T^*$ has a
+buffered $(q,p')$-accretive system, and $T$ is bounded by \cite[Theorem~2.10]{HN20}. It remains to find $\varphi$ with (1). By translation and scaling we may assume $Q=[0,1]^d$. We
+fix $\theta\in(0,\frac14)$ with $2d\theta\le\kappa$; the constants in $\lesssim$ may depend on $\theta$.
+
+\emph{Step 2 (the cut-off).} If $d=1$, let $\varphi(x)=\min(1,\operatorname{dist}(x,Q^c)/\theta)$. Then $E\le\theta^{-1}\int_Q|b|\lesssim1$. Let $d\ge2$. We put
+$\varphi(x)=\prod_{j=1}^d\varphi_j(x_j)$ and define $\varphi_1$; the other factors are defined in the same way. Write $x=(s,x')$, $y=(t,y')$ with $s,t\in\R$, let $b=0$ outside $Q$, and let
+\[
+b^*(s,y')=\sup_{h>0}\frac1{2h}\int_{s-h}^{s+h}|b(t,y')|\,dt,\qquad\mu(s)=\|b^*(s,\cdot)\|_{L^p(\R^{d-1})} .
+\]
+By the maximal theorem on lines, $\|\mu\|_{L^p(\R)}\lesssim\|b\|_p\lesssim1$. Moreover $\mu$ is lower semicontinuous. So there is $\lambda\lesssim1$ such that the open set
+$O=\{\mu>\lambda\}$ has measure at most $\theta/2$. Let $\varphi_1=0$ outside $[0,1]$ and
+\[
+\varphi_1(s)=\min\Bigl\{1,\ \frac2\theta\bigl|[0,s]\setminus O\bigr|,\ \frac2\theta\bigl|[s,1]\setminus O\bigr|\Bigr\},\qquad0\le s\le1 .
+\]
+Then $\varphi_1=1$ on $[\theta,1-\theta]$, so $|\{x\in Q:\varphi(x)\ne1\}|\le2d\theta$. Also $|\varphi_1(s)-\varphi_1(t)|\le\frac2\theta|s-t|$, and $\varphi_1$ is constant on the closure of every
+component of $O$.
+
+\emph{Step 3 (proof of \textup{(1)} for $d\ge2$).} Since $|\varphi(x)-\varphi(y)|\le\sum_j|\varphi_j(x_j)-\varphi_j(y_j)|$, it suffices to estimate
+$E_1(x)=\int_Q|\varphi_1(s)-\varphi_1(t)|\,|x-y|^{-d}|b(y)|\,dy$. First let $s\in[-1,2]\setminus O$. With $r=|x'-y'|$ we have
+$|\varphi_1(s)-\varphi_1(t)|\,|x-y|^{-d}\lesssim(|s-t|+r)^{1-d}$. This is an even decreasing function of $s-t$. Its integral over $|s-t|\le2$ is $\lesssim k(r)$, where $k(r)=r^{2-d}$ if $d\ge3$ and
+$k(r)=1+\log^+\frac1r$ if $d=2$. Hence
+\[
+E_1(s,x')\lesssim\int_{[0,1]^{d-1}}k(|x'-y'|)\,b^*(s,y')\,dy' .
+\]
+For $d\ge3$ this is a fractional integral of order one in $\R^{d-1}$, and $\frac1{q'}\ge\frac1p-\frac1{d-1}$ by hypothesis. So the Hardy--Littlewood--Sobolev inequality (Young's inequality if $d=2$)
+and H\"older's inequality on bounded sets show that the norm of $E_1(s,\cdot)$ in $L^{q'}([-\frac12,\frac32]^{d-1})$ is $\lesssim\mu(s)\le\lambda\lesssim1$.
+
+Now let $s\in O\cap[-\frac12,\frac32]$, and let $(s_-,s_+)$ be the component of $O$ that contains $s$. Then $s_\pm\in[-1,2]\setminus O$ and $\varphi_1(s)=\varphi_1(s_\pm)$. The points $y$ with
+$s_-\le t\le s_+$ contribute nothing to $E_1(s,x')$. If $t<s_-$, then $|s_--t|\le|s-t|$; if $t>s_+$, then $|s_+-t|\le|s-t|$. Hence $E_1(s,x')\le E_1(s_-,x')+E_1(s_+,x')$, and the estimate of the
+first case holds, with twice the constant, for every $s\in[-\frac12,\frac32]$. We integrate the power $q'$ of this norm over $s$ and get (1).
+
+\emph{Step 4 (truncations).} Steps 1--3 use only that the kernel is bounded and $\lesssim|x-y|^{-d}$. So they give buffered systems $\{\tilde b^1_Q\}$ for $T_\delta$ and $\{\tilde b^2_Q\}$ for
+$(T_\delta)^*$. The kernel of $T_\delta$ is not standard. But for truncation levels $\varepsilon\ge16\sqrt d\,\delta$ the proof of the Cotlar inequality \cite[Lemma~3.2]{HN20} applies to $T_\delta$, because
+there the kernel is used only at distances larger than $\delta$, and for $\delta<\varepsilon<16\sqrt d\,\delta$ a trivial estimate is enough. Let $T^\delta$ be the operator with the kernel
+$K(x,y)\psi(|x-y|/\delta)$, where $\psi$ is smooth, $\psi=0$ on $[0,1]$ and $\psi=1$ on $[2,\infty)$. This kernel is bounded, and it is standard uniformly in $\delta$. It follows that $\{\tilde b^1_Q\}$ and
+$\{\tilde b^2_Q\}$ are accretive systems for the maximal truncations of $T^\delta$ and $(T^\delta)^*$, with an exponent $u>1$ in the testing condition, and $T^\delta$ is bounded by \cite[Theorem~2.13]{HN20}.
+Finally $|T_\delta f-T^\delta f|$ is at most a constant times the maximal function of $f$.
+\end{proof}
+
+\noindent\textbf{A second proof in brief.} By \cite[Theorem~2.13]{HN20} it suffices to show the Cotlar-type inequality
+$1_QT_\#b^1_Q\lesssim M_pb^1_Q+M_{q'}(1_QTb^1_Q)$ on every dyadic cube $Q$, and the dual one; here $M_rf=(M|f|^r)^{1/r}$ and $M$ is the maximal operator. Fix $x_0\in Q$ and a truncation
+level comparable to $\ell(R)$, $x_0\in R\subset Q$ dyadic, and test with $\eta b^2_R$ instead of $b^2_R$, where $0\le\eta\le1$
+vanishes outside $R$ and equals $1$ on most of $R$. The testing condition for $T^*b^2_R$ on $R$ controls everything except
+\begin{equation*}\tag{2}
+\int_{3R}\int_R|b^1_Q(x)|\,|b^2_R(y)|\,|\eta(x)-\eta(y)|\,|x-y|^{-d}\,dy\,dx .
+\end{equation*}
+Scale to $\ell(R)=1$, divide $b^1_Q$ by $M_pb^1_Q(x_0)$,
+and let $F=|b^1_Q|^p1_{3R}+|b^2_R|^q1_R$, so $\int F\lesssim1$ (if $\frac1p+\frac1q\le1$, lower $p$ and $q$ first). Call a dyadic
+cube $P$ with $\ell(P)\le1$ bad if $\int_{3P}F\ge L\ell(P)$. The triples of the bad cubes are contained in cubes whose diameters
+have sum $\lesssim1/L$. Let $u(x)$ be the distance from $x$ to $R^c$ measured along paths that may pass through these cubes for
+free, and $\eta=\min(1,c_dLu)$ with $L$ large. Then $\eta$ is constant on $3P$ for every bad $P$, and the good cubes of side
+$2^{-k}$ contribute $\lesssim2^{-ke}\int F\,\omega(2^{-k(d-1)}F)$ with $e=d-(d-1)(\frac1p+\frac1q)\ge0$ and
+$\omega(t)=\min(t,1/t)^c$, $c>0$. The sum over $k\ge0$ is bounded.
+
+\smallskip\noindent\textbf{Remark (bounded kernels).} That $K$ is bounded, or truncated, is used in both proofs (Fubini's theorem), but the bound does not enter the estimates. If $K$ is unbounded and $T$ is only known to be
+bounded on $L^2$, then for $\frac1p+\frac1q>1$ the identity $\int\beta\,Tf=\int f\,T^*\beta$ can fail for $f\in L^p$, $\beta\in L^q$, even if both integrals converge absolutely. An example is the Hilbert transform
+$Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_{-1}^1\frac{f(y)}{x-y}\,dy$ on $(-1,1)$ with $f(x)=(\frac{1+x}{1-x})^{1/2}$ and $\beta(x)=(1-x^2)^{-1/2}$: here $Hf=-1$ and $H\beta=0$. We claim nothing for such operators.
+
+\smallskip\noindent\textbf{Credit and novelty.} The depth lies in the two theorems of Hyt\"onen and Nazarov \cite{HN20}, which are used as black boxes. The first proof makes the test functions buffered. The second one replaces
+their Cotlar inequality by one that needs no buffer. A Cotlar inequality without buffer was first proved by Martikainen, Mourgoglou and Tolsa \cite{MMT18}; they choose a cube near whose boundary $|b^1_Q|^p$ has little mass, and
+do not change the test functions. Known before without buffer: $\frac1p+\frac1q\le1$ \cite{AY09,AR13}, and $p,q\in(1,2]$ with $\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$ (\cite{MMT18} for antisymmetric kernels,
+\cite{MMP26}, unrefereed, in general). For $d=1$ the latter is all $p,q\in(1,2]$, so the gain for $d=1$ is small. We found no earlier result in the larger range; the theorem is new as far as we can tell.
+
+\smallskip\noindent\textbf{What remains.} $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$.
+
+\smallskip\noindent A complete version of the second proof is in \texttt{targets/local-tb-unbuffered/constructor\_A2.md}.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit records: \texttt{targets/local-tb-unbuffered/AUDIT.md}.
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
-\bibitem{HN20} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp.; arXiv:1206.0907.
+\bibitem{HN20} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp.; arXiv:1206.0907 (version~2, 2020; version~1 has a weaker main theorem).
 \bibitem{AHMTT02} P.~Auscher, S.~Hofmann, C.~Muscalu, T.~Tao, C.~Thiele, \emph{Carleson measures, trees, extrapolation, and $T(b)$ theorems}, Publ.\ Mat.\ \textbf{46} (2002), no.~2, 257--325.
 \bibitem{Hof10} S.~Hofmann, \emph{Local $T(b)$ theorems and applications in PDE}, in: Harmonic Analysis and Partial Differential Equations, Contemp.\ Math.\ \textbf{505}, Amer.\ Math.\ Soc., Providence, RI, 2010, 29--52.
 \bibitem{Hof07} S.~Hofmann, \emph{A proof of the local $Tb$ theorem for standard Calder\'on--Zygmund operators}, unpublished manuscript (2007), arXiv:0705.0840.
 \bibitem{AY09} P.~Auscher, Q.~X.~Yang, \emph{BCR algorithm and the $T(b)$ theorem}, Publ.\ Mat.\ \textbf{53} (2009), no.~1, 179--196.
-\bibitem{AR13} P.~Auscher, E.~Routin, \emph{Local $Tb$ theorems and Hardy inequalities}, J.\ Geom.\ Anal.\ \textbf{23} (2013), no.~1, 303--374.
+\bibitem{AR13} P.~Auscher, E.~Routin, \emph{Local $Tb$ theorems and Hardy inequalities}, J.\ Geom.\ Anal.\ \textbf{23} (2013), no.~1, 303--374; arXiv:1011.1747.
 \bibitem{MMT18} H.~Martikainen, M.~Mourgoglou, X.~Tolsa, \emph{Improved Cotlar's inequality in the context of local $Tb$ theorems}, J.\ Funct.\ Anal.\ \textbf{274} (2018), no.~5, 1255--1275. DOI~10.1016/j.jfa.2017.12.013; arXiv:1512.02950.
 \bibitem{MMP26} A.~Merlo, M.~Mourgoglou, C.~Puliatti, \emph{Local $Tb$ theorems with applications to the Neumann problem and caloric measure}, arXiv:2610.40135 (October 2026, v2 November 2026), unrefereed.
+\bibitem{LV12} M.~T.~Lacey, A.~V.~V\"ah\"akangas, \emph{On the local $Tb$ theorem under minimal integrability}, arXiv:1206.2861 (13~June 2012), withdrawn on 17~June 2012.
 \end{thebibliography}
 \end{document}

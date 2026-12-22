@@ -3,10 +3,12 @@
 // usage: d1_stages delta type zetaX0 D gap w passes_1 passes_2 ...
 //   window j: positions [X_j, X_j+3]; correction of place j: bhat' on [X_j+D+1-w, X_j+D+2+w]; X_{j+1} = X_j + gap (up to o(1)).
 //   passes_j = number of repeated corrections at the same place (1 = the scheme of the claim).
+// Environment: DISC_N, DISC_P: disc of radius sec(pi p/N) instead of sqrt 2; PANELS, NODES: resolution.
 // All orbits start on the leaving curve of (pi/2,0); the splitting is measured on these orbits, so the interpolation
 // of E only enters the definition of bhat' (where any function is allowed).
 #include "dyn.hpp"
 int main(int argc, char** argv) {
+  if (getenv("DISC_N")) { int N = atoi(getenv("DISC_N")), p = getenv("DISC_P") ? atoi(getenv("DISC_P")) : 1; cK = (R)2 / N; TK = tanq(M_PIq * p / N); printf("disc of radius sec(%d pi/%d), K_+''(0)=%s\n", p, N, S(2 * cK * TK, 4).c_str()); }
   init(strtoflt128(argv[1], nullptr)); int s = atoi(argv[2]); R zX = strtoflt128(argv[3], nullptr), D = strtoflt128(argv[4], nullptr); int gap = atoi(argv[5]);
   stepw = strtoflt128(argv[6], nullptr);
   R X = -logq(zX) / kap; Side A; A.s = s; int n0 = (int)ceilq(X + 3 - xibase());

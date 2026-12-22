@@ -5,10 +5,10 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 110, PARTIALLY SOLVED: 50, UNCLEAR: 33, SOLVED: 63 (total 256).
+Counts: STILL OPEN: 110, PARTIALLY SOLVED: 49, UNCLEAR: 29, SOLVED: 68 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 156 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -124,7 +124,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 | W001-Q5 | Uniform Zygmund-type inequality for random sparse spectra, /A/ = n^p, 1/2<p<1 | STILL OPEN | N233: partial |
 | W001-Q7 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | STILL OPEN | N235: partial |
 | W001-Q9 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | STILL OPEN | N237: answered (disproved) |
-| ATT-cnp-extended-permanence-conjecture | / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems | PARTIALLY SOLVED | — |
 | ATT-fnrz-intersection-body-fixed-periodic | / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator | PARTIALLY SOLVED | N107: answered |
 | ATT-hns-endpoint-local-smoothing | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | PARTIALLY SOLVED | — |
 | ATT-jaye-nazarov-reflectionless-rigidity | / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform | PARTIALLY SOLVED | N052: partial |
@@ -155,7 +154,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 | P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED | N076: partial |
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
 | P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | PARTIALLY SOLVED | N019: answered |
-| P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED | — |
+| P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED | N049: partial |
 | P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED | N023: answered |
 | P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | N052: partial |
 | P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED | — |
@@ -183,7 +182,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 | P022-Q2 | Calculus of the Bang degree | UNCLEAR | N144: partial |
 | P022-Q3 | Invariance of the Bang degree under real-analytic diffeomorphisms | UNCLEAR | N145: partial |
 | P024-Q1 | operators that almost intertwine two singular unitary operators | UNCLEAR | N013: partial |
-| P026-Q2 | Disc version with capacity | UNCLEAR | N147: partial |
+| P026-Q2 | Disc version with capacity | UNCLEAR | N147: answered |
 | P026-Q3 | Constructive proof and sharp quantitative form of Beurling's theorem | UNCLEAR | N148: answered |
 | P028-Q1 | Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩ | UNCLEAR | N149: partial |
 | P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR | N084: partial |
@@ -196,10 +195,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 | P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | UNCLEAR | — |
 | P061-Q2 | Invariant random χ-colourings of Cayley graphs (Lyons–Schramm) | UNCLEAR | N194: answered (disproved) |
 | P062-Q2 | Sogge's local smoothing conjecture | UNCLEAR | — |
-| P066-Q1 | Persistence Conjecture (weakly reversible mass-action systems are persistent) | UNCLEAR | — |
-| P066-Q2 | Extended Persistence Conjecture (endotactic κ-variable systems) | UNCLEAR | — |
-| P066-Q3 | Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems) | UNCLEAR | — |
-| P066-Q4 | Global Attractor Conjecture (Horn 1974) | UNCLEAR | — |
 | P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR | N092: partial |
 | P087-Q1 | the one-sided (separated) bump conjecture | UNCLEAR | — |
 | P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | UNCLEAR | — |
@@ -207,6 +202,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
 | P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | UNCLEAR | — |
 | W001-Q1 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | UNCLEAR | N227: answered |
+| ATT-cnp-extended-permanence-conjecture | / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems | SOLVED | — |
 | ATT-gmn-gelfand-jet-extremal-bound | / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem | SOLVED | — |
 | ATT-lyons-nazarov-measurable-chromatic-free-group | Measurable chromatic number of the free-group shift graph | SOLVED | — |
 | ATT-nazarov-bitree-partial-energy | Partial energy without total energy on the bi-tree | SOLVED | — |
@@ -243,6 +239,10 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 | P060-Q1 | / P088-Q1: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture) | SOLVED | — |
 | P061-Q3 | Borel/measurable König theorem for 3-regular bipartite graphs | SOLVED | — |
 | P061-Q6 | Szegedy's conjecture: independent-set densities in G_{n,d} = FIID densities on T_d | SOLVED | — |
+| P066-Q1 | Persistence Conjecture (weakly reversible mass-action systems are persistent) | SOLVED | — |
+| P066-Q2 | Extended Persistence Conjecture (endotactic κ-variable systems) | SOLVED | — |
+| P066-Q3 | Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems) | SOLVED | — |
+| P066-Q4 | Global Attractor Conjecture (Horn 1974) | SOLVED | — |
 | P067-Q17 | (Question 6.1): Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components | SOLVED | — |
 | P067-Q4 | Number of zeros conditioned on the hole event | SOLVED | — |
 | P067-Q5 | Hole probability for general domains and the dependence of $\kappa(G)$ on $G$ | SOLVED | — |
@@ -309,7 +309,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 
 ### ATT-cnp-extended-permanence-conjecture / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems
 - Statement: Is every endotactic $\kappa$-variable mass-action system permanent (Craciun–Nazarov–Pantea 2013)? Here rates satisfy $\kappa(t)\in[\eta,1/\eta]$, and permanent means that each positive stoichiometric class contains a compact subset of its relative interior absorbing every positive trajectory. The companion Persistence Conjecture (P066-Q1) asks whether every weakly reversible mass-action system is persistent.
-- Status: PARTIALLY SOLVED. Refereed results cover subclasses; full claims exist only in unrefereed, machine-assisted 2026 work.
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: PARTIALLY SOLVED. Refereed results cover subclasses; full claims exist only in unrefereed, machine-assisted 2026 work.
 - Evidence:
   - Refereed or peer-level results:
     - Craciun–Nazarov–Pantea, SIAM J. Appl. Math. 73 (2013): two species;
@@ -335,6 +335,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
   - G's searches: OpenAlex citing works of CNP 142; arXiv `abs:endotactic` 20; conjecture names 26; zbMATH 5 + 4; WebSearch 5.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low as research, medium as verification; key difficulty=no Lyapunov-type function is known for endotactic but not strongly endotactic networks in $d\ge3$;
   suggested angle=test the deposits' affine-minimum construction on Xu's smallest three-species endotactic, not strongly endotactic examples.
+- 2026-12-21: **SOLVED (preprint)**, together with P066-Q1, P066-Q2 and P066-Q4. M. Mislan, "Endotactic permanence and quantitative recovery with vanishing reverse rates" (17 Oct 2026, version 1.0, DOI 10.5281/zenodo.23442568), Theorem 2.2, and, with a second, self-contained proof, T. Correia, "Constructive quantitative permanence, …" (13 Dec 2026, version 1.0, DOI 10.5281/zenodo.25154257), Theorem 1 and Proposition 6.1; weakly reversible networks with constant rates: *Boundedness and persistence of weakly reversible mass-action systems*, manuscript without named human authors, 25 Sep 2026 (public since 6 Oct 2026, version 1, DOI 10.83295/uqxj-jw3d; unrefereed; automated assistance disclosed by the authors), Theorem 1.1. All unrefereed; automated assistance disclosed by the authors. Read line by line by two independent readers of this project, no gap (`catalog/recheck/deep_check_N199_N202_A.md`, `catalog/recheck/deep_check_N199_N202_B.md`); no formalization was used in the checks. No objection found (December 2026). See the last lines of the blocks P066-Q1 to P066-Q4 in `G_prob_comb.md`. Sheets N199–N202.
 
 ### ATT-eiderman-nazarov-riesz-maximum-principle / P118-Q1 (≈ P082-Q2 / P083-Q3): Maximum principle for Riesz potentials of positive densities below codimension one
 - Statement: For $d\ge3$ and $1\le s<d-1$, is there $C=C(d,s)$ with $\sup_{\mathbb R^d}|K_s*f|\le C\sup_{\operatorname{supp}f}|K_s*f|$ for every non-negative continuous compactly supported $f$, where $K_s(x)=x/|x|^{s+1}$? Jaye's Oberwolfach formulation takes $1<s<d-1$ and smooth $f\ge0$.
@@ -1501,7 +1502,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 - Searches done (all 2026-12-06): as for P026-Q1.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=medium (the capacity version is much closer to exact formulas than P026-Q1); key difficulty=truncation to 𝔻 destroys the exact lemniscate formula;
   suggested angle=prove the truncated version up to a constant factor, using half-disc comparison near boundary atoms.
-- Our progress (verified, from `problems.yaml`): N147 — partial; see [sheet](problems/N147-disc-version-with-capacity/problem.pdf), `targets/disc-capacity/AUDIT.md`.
+- Update (2026-12-21 23:37 PT): solved by this project in the precise form (logarithmic potentials, δ ≥ δ₀, small cap E): cap{z ∈ 𝔻 : u ≤ −cδ} ≥ k (cap E)^c min{1, δ/log(1/cap E)}^{1−c} with an absolute constant k, hence ≥ (cap E)^{c+ε}; the exact order is known, and the ideal bound (cap E)^c is false even up to constants. Sheet N147, `targets/disc-capacity-2/AUDIT.md`. No answer in the literature was found; status word unchanged (UNCLEAR).
+- Our progress (verified, from `problems.yaml`): N147 — answered; see [sheet](problems/N147-disc-version-with-capacity/problem.pdf), `targets/disc-capacity-2/AUDIT.md`.
 
 ### P026-Q3: Constructive proof and sharp quantitative form of Beurling's theorem
 - Statement: Give a proof by constructive function theory of Beurling's theorem (the Bernstein class 𝓕_{e_n} = {f ∈ C[−1, 1] : E_n(f) ≤ e_n} ∖ {0} contains no function vanishing on a set of positive measure if and only if Σ log⁻(e_n)/n² = ∞), together with a quantitative version "in a sharp form".
@@ -2928,7 +2930,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 
 ### P066-Q1: Persistence Conjecture (weakly reversible mass-action systems are persistent)
 - Statement: For a weakly reversible network with constant positive rates, does every solution of the mass-action ODE with positive initial data satisfy liminf_{t→∞} c_i(t) > 0 for all i?
-- Status: UNCLEAR (claimed solved by two unrefereed AI-generated preprints of Sep/Oct 2026, with a Lean formalization). The human preprint of Craciun (v3, Sep 2026) claims persistence only for bounded trajectories, and boundedness is part of the AI claim. The community states that these claims still await validation.
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved by two unrefereed AI-generated preprints of Sep/Oct 2026, with a Lean formalization). The human preprint of Craciun (v3, Sep 2026) claims persistence only for bounded trajectories, and boundedness is part of the AI claim. The community states that these claims still await validation.
 - Evidence:
   - Two unrefereed AI-generated preprints, "Boundedness and persistence of weakly reversible mass-action systems" (25 Sep 2026) and "Uniform permanence in weakly reversible mass-action systems" (5 Oct 2026), come with a Lean formalization.
     - I inspected the comparator statement. For every finite weakly reversible network (complexes in ℕ^d, weak reversibility as transitive reachability) with positive constant rates and every positive initial state, a global forward solution exists, and one ε ∈ (0,1) bounds every coordinate in [ε, 1/ε] for all t ≥ 0.
@@ -2944,10 +2946,11 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
   - Lean documentation and comparator file of the AI-preprint repository inspected.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (verification task); key difficulty=checking a long AI-generated proof (the formal statement matches; the axioms used should be checked);
   suggested angle=not a research target.
+- 2026-12-21: **SOLVED (preprint).** *Boundedness and persistence of weakly reversible mass-action systems*, manuscript without named human authors, 25 Sep 2026 (public since 6 Oct 2026, version 1, DOI 10.83295/uqxj-jw3d; unrefereed; automated assistance disclosed by the authors), Theorem 1.1: for every weakly reversible network (any number of species and of linkage classes) with constant positive rates, every positive solution exists for all t ≥ 0 and stays in [ε, 1/ε]^d. Permanence in every class: *Uniform permanence in weakly reversible mass-action systems* (same kind of manuscript, 5 Oct 2026, version 1, DOI 10.83295/22ah-eh9h), Theorem 1.1. Read line by line by two independent readers of this project, no gap (`catalog/recheck/deep_check_N199_N202_A.md`, `catalog/recheck/deep_check_N199_N202_B.md`); no formalization was used in the checks. No objection found (December 2026). Not part of the question and not settled: bounds of a realistic size. Sheet N199.
 
 ### P066-Q2: Extended Persistence Conjecture (endotactic κ-variable systems)
 - Statement: For every d, is every endotactic network on d species persistent when its rates are κ-variable, κ(t) ∈ (η, 1/η)^R piecewise differentiable?
-- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: proved for subclasses, open in general for d ≥ 3).
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: proved for subclasses, open in general for d ≥ 3).
 - Claimed solutions (AI-generated or AI-assisted, unrefereed): T. Correia, Zenodo 10.5281/zenodo.25154257 (13 Dec 2026; "AI-assisted mathematical development, verification, and exposition"), claims constructive quantitative permanence for every finite ordinary endotactic mass-action network with measurable rates in a fixed positive interval, in every dimension; M. Mislan, Zenodo 10.5281/zenodo.23442568 (17 Oct 2026; Hexagon 2610.00321v1, "Primarily AI-generated text"), now with a claimed machine-checked formalization; K. Hu, Zenodo 10.5281/zenodo.25106401 (12 Dec 2026; human–AI collaboration), bounded trajectories only. Treated as N199 (P066-Q1). Found by re-check batch H1; records checked by the coordinator.
 - Evidence:
   - The paper itself (Craciun–Nazarov–Pantea, SIAM J. Appl. Math. 73 (2013)): d = 2.
@@ -2961,10 +2964,11 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 - Searches done (2026-12-06): as for P066-Q1, plus the texts of 2409.01598v2 and 2601.00176 grepped.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=no Lyapunov-type function for endotactic but not strongly endotactic networks in d ≥ 3;
   suggested angle=study the smallest 3-species networks in Xu's "difference set" (endotactic but not strongly endotactic) and test the toric-differential-inclusion approach on them.
+- 2026-12-21: **SOLVED (preprint), with permanence.** M. Mislan, "Endotactic permanence and quantitative recovery with vanishing reverse rates" (17 Oct 2026, version 1.0, DOI 10.5281/zenodo.23442568), Theorem 2.2; second, self-contained proof with explicit constants (same strategy, independent proof of the key lemma): T. Correia, "Constructive quantitative permanence, …" (13 Dec 2026, version 1.0, DOI 10.5281/zenodo.25154257), Theorem 1. Both unrefereed; automated assistance disclosed by the authors. Every endotactic network, any number of species, measurable rates with values in [η, 1/η]. Read line by line by two independent readers of this project, no gap (`catalog/recheck/deep_check_N199_N202_A.md`, `catalog/recheck/deep_check_N199_N202_B.md`); no formalization was used in the checks. No objection found (December 2026). So the statements above on what is open are superseded. Not part of the question and not settled: bounds of a realistic size; networks that are not endotactic. Sheet N200.
 
 ### P066-Q3: Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems)
 - Statement: In the setting of P066-Q2, is there for every stoichiometric compatibility class Σ an ε > 0 such that every trajectory starting in Σ ∩ ℝ^d_{>0} eventually satisfies ε < c_i(t) < 1/ε for all i? The same is asked for power-law systems with real exponents.
-- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: subclasses, as in P066-Q2).
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: subclasses, as in P066-Q2).
 - Re-check of 2026-12-20 (`catalog/recheck/H2.md`): the full statement (endotactic networks with arbitrary real complexes and measurable rates bounded above and away from 0, which covers the κ-variable and power-law versions) is claimed by M. Mislan (Zenodo DOI 10.5281/zenodo.23442568, Oct 2026; Hexagon 2610.00321v1, labelled primarily AI-generated; a Lean 4 formalization registered on 9 Oct 2026 in a public registry of machine-checked proofs) and, in a constructive quantitative form, by T. Correia (Zenodo DOI 10.5281/zenodo.25154258, 13 Dec 2026, AI-assisted, "Independent human specialist peer review remains pending"). Related: K. Hu (Zenodo DOI 10.5281/zenodo.25106402, 12 Dec 2026), persistence of bounded trajectories only. None is refereed; the refereed partial results below stand.
 - Evidence:
   - Craciun–Nazarov–Pantea (2013): d = 2, including power-law systems.
@@ -2976,10 +2980,11 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 - Searches done (2026-12-06): as for P066-Q1 and P066-Q2.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=as P066-Q2;
   suggested angle=as P066-Q2.
+- 2026-12-21: **SOLVED (preprint), also for power-law systems with arbitrary real exponents.** M. Mislan, "Endotactic permanence and quantitative recovery with vanishing reverse rates" (17 Oct 2026, version 1.0, DOI 10.5281/zenodo.23442568), Theorem 2.2 (complexes in ℝ^d_≥0), and, with a second, self-contained proof, T. Correia, "Constructive quantitative permanence, …" (13 Dec 2026, version 1.0, DOI 10.5281/zenodo.25154257), Theorem 1 (complexes in ℤ^d_≥0, explicit constants) and Proposition 6.1 (all real exponents). Both unrefereed; automated assistance disclosed by the authors. Every positive stoichiometric class contains one compact convex set that is invariant and absorbs all solutions, for all measurable rates with values in [η, 1/η] at the same time. Read line by line by two independent readers of this project, no gap (`catalog/recheck/deep_check_N199_N202_A.md`, `catalog/recheck/deep_check_N199_N202_B.md`); no formalization was used in the checks. No objection found (December 2026). The sentence above that nothing beyond d = 2 was found for real exponents was wrong: Gopalkrishnan–Miller–Shiu (2014) and Boros–Hofbauer (2020) allow real exponents. Not part of the question and not settled: bounds of a realistic size; networks that are not endotactic. Sheet N201 (condensed complete proof).
 
 ### P066-Q4: Global Attractor Conjecture (Horn 1974)
 - Statement: For a mass-action system with a complex-balanced positive equilibrium, does the unique positive equilibrium of each stoichiometric compatibility class Σ attract every trajectory that starts in the relative interior of Σ?
-- Status: UNCLEAR (claimed solved by G. Craciun's unrefereed preprint, v3 of Sep 2026). This is borderline under the status policy; see the header. The AI-generated persistence claim of P066-Q1 would also imply it.
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved by G. Craciun's unrefereed preprint, v3 of Sep 2026). This is borderline under the status policy; see the header. The AI-generated persistence claim of P066-Q1 would also imply it.
 - Evidence:
   - Craciun, arXiv:1501.02860 v3 (23 Sep 2026). The comment says "Version 3 is a major revision that completes and clarifies the extension from the 3D and 4D cases to the general n-dimensional case". A first installment was published in SIAM J. Appl. Algebra Geom. (2019).
   - Persistence of complex-balanced (hence weakly reversible) systems implies the GAC (Siegel–MacLean; Sontag). So the Lean-formalized claim described in P066-Q1 would imply the GAC. Those preprints do not state the GAC explicitly.
@@ -2991,6 +2996,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 - Searches done (2026-12-06): as for P066-Q1, plus the texts of 2501.06354, 2303.08781 (Kothari–Deshpande, J. Math. Chem. 2024: "The entire proof of the GAC has been proposed in 2015 by Craciun"), 2610.11679 and 2601.00176 grepped.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (verification of long claimed proofs); key difficulty=refereeing;
   suggested angle=not a research target.
+- 2026-12-21: **SOLVED (preprint).** Consequence of *Boundedness and persistence of weakly reversible mass-action systems*, manuscript without named human authors, 25 Sep 2026 (public since 6 Oct 2026, version 1, DOI 10.83295/uqxj-jw3d; unrefereed; automated assistance disclosed by the authors), Theorem 1.1 (every positive solution of a weakly reversible system with constant rates stays in a compact subset of the open orthant), since complex-balanced systems are weakly reversible, with the Lyapunov function of Horn and Jackson and LaSalle's principle (Remark 3.5 there; complete deduction on the sheet N202). Read line by line by two independent readers of this project, no gap (`catalog/recheck/deep_check_N199_N202_A.md`, `catalog/recheck/deep_check_N199_N202_B.md`); no formalization was used in the checks. No objection found (December 2026). Craciun's v3 is not used: both readers found that for four or more species one step (Section 8, Step 2) is described but not proved there; the statement needed is true (Correia, DOI 10.5281/zenodo.25154257, Proposition 6.2). Not part of the question and not settled: the speed of convergence.
 
 ### P067-Q10: Zeros as weakly correlated perturbations of the lattice
 - Statement: find a translation-invariant perturbation $\xi:\sqrt\pi\mathbb Z^2\to\mathbb C$ with $\{\gamma+\xi(\gamma)\}\overset d=\mathcal Z$, good tails of $|\xi(0)|$, and correlations of $\xi(\gamma),\xi(\gamma')$ decaying in $|\gamma-\gamma'|$.
@@ -3418,6 +3424,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 - Best known results now: the range \(1/p+1/q<1+1/(n\max\{p,q\})\) for unbuffered fixed truncations; all \(p,q\) for buffered or maximal-truncation testing.
 - Searches done: OpenAlex citing P085 (22; 2023–2026 items opened); OpenAlex full text "local Tb theorem" (65); zbMATH "local Tb theorem" (56); WebSearch (unbuffered local Tb / Hofmann / full range); 2026-12-06.
 - Attack assessment: precision=precise; tractability=low; key difficulty=controlling \(Tb_Q\) near \(\partial Q\) without the buffer and without maximal truncations; suggested angle=improve the Cotlar-type inequality of MMT18.
+- 2026-12-21: status unchanged (PARTIALLY SOLVED), but **solved for \(d=1\) and \(d=2\) by this project (verified; sheet N049, `targets/local-tb-unbuffered/AUDIT.md`).** Unbuffered accretive systems (kernel bounded qualitatively, as in P085) suffice for all \(p,q\in(1,\infty)\) if \(d\le2\), and for \(1/p+1/q\le d/(d-1)\) if \(d\ge3\). A cut-off that is constant where \(b_Q\) is concentrated makes the test functions buffered; then Theorem 2.10 of P085 (arXiv version 2) applies. No earlier result in this range was found (searches of 21 December 2026). Open: \(d\ge3\) and \(1/p+1/q>d/(d-1)\).
+- Our progress (verified, from `problems.yaml`): N049 — partial; see [sheet](problems/N049-hofmann-s-local-tb-problem-without-buffering-sup/problem.pdf), `targets/local-tb-unbuffered/AUDIT.md`.
 
 ### P086-Q1: Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version
 - Statement: for integers \(1<n<d-1\) and \(E\subset\mathbb R^d\) with \(0<\mathcal H^n(E)<\infty\), does \(L^2(\mathcal H^n|_E)\)-boundedness of the \(n\)-Riesz transform imply that \(E\) is \(n\)-rectifiable?
@@ -4452,7 +4460,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogu
 - Searches done (2026-12-06): as for P131-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=Brownian paths interact with a continuum of environment, so the discrete chaos/LLT estimates must be replaced by heat-kernel estimates for mollified noise;
   suggested angle=adapt HKNL's passage from discrete to continuous time to continuous space: discretize space at unit scale and control the error with mollifier and heat-kernel estimates.
-- Our progress (verified, from `problems.yaml`): N215 — partial; see [sheet](problems/N215-factorization-formula-in-the-fully-continuous-se/problem.pdf), `targets/continuous-factorization/AUDIT.md`.
+- 2026-12-21 (23:38 PT): PARTIALLY SOLVED (the status line above is that of 2026-12-06). Added to the known results: V. Vargas, Ann. Inst. H. Poincaré Probab. Statist. 42 (2006), 521–534, Theorem 2.9 (Brownian polymers in a Poisson environment, diffusive scale, no rate, L² region), which with shear invariance gives |y−x| = o(t−s) without a rate; Cosco–Nakajima–Nakashima 2022, Theorem B.1 (Gaussian noise white in time, σ < 3/4, with a rate). This project: rates for every σ < 1 in the whole L² region for the Gaussian noise and now also for the Poisson environment (sheet N215). Open: fields correlated in time, other non-Gaussian fields, weak disorder outside the L² region.
+- Our progress (verified, from `problems.yaml`): N215 — partial; see [sheet](problems/N215-factorization-formula-in-the-fully-continuous-se/problem.pdf), `targets/polymer-factorization-poisson/AUDIT.md`.
 
 ### P131-Q3: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞
 - Statement: In weak disorder (d ≥ 3, small β, compactly supported i.i.d. ξ), with Z = Z_{0,0}^∞ and Φ = −ln Z: does the density of Φ decay like exp(−c u^{1+d/2}) at −u and like exp(−c u^{1+d}) at +u, with ln⟨Z^l⟩ ≍ l^{1+2/d} as l → ∞?

@@ -1,0 +1,60 @@
+--- a/main.tex
++++ b/main.tex
+@@ -38,7 +38,7 @@
+ \begin{abstract}
+ For $0<\eps<\pi$ let $\Sigma_\eps$ be the set of the points $w\ne0$ of the plane with $|\arg w|<\eps$. We prove that there is $\delta(\eps)>0$ such that
+ $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_{\D}|f|\,dA$
+-for every holomorphic function $f$ in the unit disc $\D$ with $f(0)=0$. Marshall and Smith proved this for univalent functions and asked whether univalence can be dropped; the question was repeated by Nazarov and Sodin. Together with a theorem of Hamilton the result implies that the arguments of an extremal dilatation $\kappa$ of the disc are dense in the unit circle, unless $\kappa=k|\varphi|/\varphi$ with a constant $k$ and an integrable holomorphic function $\varphi$. This was conjectured by Ortel and Smith. More generally, for $p>0$ and $\beta>-1$ the inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$ holds if and only if $p(2-2\eps/\pi)<2+\beta$, and the condition is the same for univalent functions. The proof combines a bound for the integral means of functions that omit the sector, normal families, and an average over the affine maps of a half-plane.
++for every holomorphic function $f$ in the unit disc $\D$ with $f(0)=0$. Marshall and Smith proved this for univalent functions and asked whether univalence can be dropped; the question was repeated by Nazarov and Sodin. Together with a theorem of Hamilton the result implies that the essential range of an extremal dilatation $\kappa$ of the disc contains the circle $\{|w|=\|\kappa\|_\infty\}$, unless $\kappa=k|\varphi|/\varphi$ with a constant $k$ and an integrable holomorphic function $\varphi$. In particular, except in this case the arguments of $\kappa$ are dense in the unit circle, as conjectured by Ortel and Smith. More generally, for $p>0$ and $\beta>-1$ the inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$ holds if and only if $p(2-2\eps/\pi)<2+\beta$, and the condition is the same for univalent functions. The proof combines a bound for the integral means of functions that omit the sector, normal families, and an average over the affine maps of a half-plane.
+ \end{abstract}
+ 
+ \maketitle
+@@ -103,10 +103,10 @@
+ Our third result concerns extremal quasiconformal mappings. A \emph{dilatation} is a measurable function $\kappa$ on $\D$ with $\|\kappa\|_\infty<1$. For every dilatation $\kappa$ there is a unique homeomorphism $f^\kappa$ of $\overline\D$ onto itself that is quasiconformal in $\D$, fixes $1$, $i$ and $-1$, and satisfies $\bar\partial f^\kappa=\kappa\,\partial f^\kappa$ almost everywhere in $\D$. The dilatation $\kappa$ is \emph{extremal} if $\|\kappa\|_\infty\le\|\kappa_1\|_\infty$ for every dilatation $\kappa_1$ such that $f^{\kappa_1}=f^\kappa$ on $\T$.
+ 
+ \begin{maincor}\label{c:extremal}
+-Let $\kappa$ be an extremal dilatation, $k=\|\kappa\|_\infty>0$. Then either $\kappa=k|\varphi|/\varphi$ almost everywhere for some $\varphi\in L^1_a$, $\varphi\not\equiv0$, or for every non-empty open arc $I\subset\T$ the set $\{z\in\D:\kappa(z)\ne0,\ \kappa(z)/|\kappa(z)|\in I\}$ has positive area.
++Let $\kappa$ be an extremal dilatation, $k=\|\kappa\|_\infty>0$. Then either $\kappa=k|\varphi|/\varphi$ almost everywhere for some $\varphi\in L^1_a$, $\varphi\not\equiv0$, or the essential range of $\kappa$ contains the circle $\{|w|=k\}$; that is, for every $w_0$ with $|w_0|=k$ and every $r>0$ the set $\{z\in\D:|\kappa(z)-w_0|<r\}$ has positive area.
+ \end{maincor}
+ 
+-In other words, the arguments of an extremal dilatation that is not of the form $k|\varphi|/\varphi$, $\varphi\in L^1_a$, are dense in the unit circle. Ortel and Smith \cite[Theorem~1]{OS} proved the following. Let $C$ be the best constant in $\|f\|_1\le C\|\re f\|_1$, $f\in L^1_a$, $\im f(0)=0$, and let $\pi/2<\theta<\pi/2+\arctan\frac1{2C}$. If $\kappa/|\kappa|$ takes its values in $\Sigma_\theta$ at almost every point where $\kappa\ne0$, then $\kappa$ is extremal if and only if $\kappa=k|\varphi|/\varphi$ with $\varphi\in L^1_a$ and $0\le k<1$. They found it ``easy to conjecture'' that the number $\pi/2+\arctan\frac1{2C}$ may be replaced by $\pi$, ``but a proof of this is not known to us'' \cite[p.~499]{OS}. The statement with $\pi$ follows from Corollary~\ref{c:extremal}, which gives one implication, and from the theorem of Reich and Strebel \cite{RS} that the dilatations $k|\varphi|/\varphi$ are extremal. Huang \cite{Hu} replaced $\arctan\frac1{2C}$ by $\arcsin\frac1{2C-1}$ (see \cite[p.~95]{MS}); in his theorem $\kappa$ may also take values outside $\Sigma_\theta\cup\{0\}$, if their modulus is at most some $k'<\|\kappa\|_\infty$ \cite[Theorem~3]{Hu2}. Marshall and Smith \cite[pp.~95--96]{MS} restated the conjecture as a density statement and showed that it is equivalent to the validity of \eqref{e:MS} for all $f\in L^1_a$ with $f(0)=0$; we use only one direction of this equivalence, and we include the proof.
++In particular, the arguments of an extremal dilatation that is not of the form $k|\varphi|/\varphi$, $\varphi\in L^1_a$, are dense in the unit circle. Ortel and Smith \cite[Theorem~1]{OS} proved the following. Let $C$ be the best constant in $\|f\|_1\le C\|\re f\|_1$, $f\in L^1_a$, $\im f(0)=0$, and let $\pi/2<\theta<\pi/2+\arctan\frac1{2C}$. If $\kappa/|\kappa|$ takes its values in $\Sigma_\theta$ at almost every point where $\kappa\ne0$, then $\kappa$ is extremal if and only if $\kappa=k|\varphi|/\varphi$ with $\varphi\in L^1_a$ and $0\le k<1$. They found it ``easy to conjecture'' that the number $\pi/2+\arctan\frac1{2C}$ may be replaced by $\pi$, ``but a proof of this is not known to us'' \cite[p.~499]{OS}. The statement with $\pi$ follows from Corollary~\ref{c:extremal}, which gives one implication, and from the theorem of Reich and Strebel \cite{RS} that the dilatations $k|\varphi|/\varphi$ are extremal. Huang \cite{Hu} replaced $\arctan\frac1{2C}$ by $\arcsin\frac1{2C-1}$ (see \cite[p.~95]{MS}); in his theorem $\kappa$ may also take values outside $\Sigma_\theta\cup\{0\}$, if their modulus is at most some $k'<\|\kappa\|_\infty$ \cite[Theorem~3]{Hu2}. By Corollary~\ref{c:extremal}, his theorem in this form also remains true for every $\theta<\pi$. Marshall and Smith \cite[pp.~95--96]{MS} restated the conjecture as a density statement and showed that it is equivalent to the validity of \eqref{e:MS} for all $f\in L^1_a$ with $f(0)=0$; we use only one direction of this equivalence, and we include the proof.
+ 
+ \subsection{Earlier results}
+ For \emph{univalent} functions and all $\eps$, part~(a) of Theorem~\ref{t:weights} was known for $p=1$, $\beta\ge0$ (Ramos Fern\'andez and P\'erez-Gonz\'alez \cite[Theorem~1.2]{RP}), for $p\ge1$, $\beta>2p-1$ (\cite[Teorema~1.1]{PR1}), and for $0<p\le1$, $\beta\ge0$ (\cite[Theorem~1.2]{PR2}). In \cite[p.~18]{PR1} the authors ask, for given $\eps$, for which $p\ge1$ and $\beta>-1$ the inequality holds for all $f\in A^p_\beta$ with $f(0)=0$; Theorem~\ref{t:weights} gives the complete answer. In \cite[p.~234]{PR2} they write, with $\alpha$ in the role of our $\beta$: ``We do not know what happens for values of $\alpha$ between $2p-2$ and $2p-1$. It is another open question to see whether or not the univalence hypothesis in Theorem~A can be dropped''; their Theorem~A is Theorem~\ref{t:MS} above. Theorem~\ref{t:weights}(a) answers both questions: for $\beta\ge2p-2$ the inequality holds for all $\eps$, with or without univalence.
+@@ -373,7 +373,7 @@
+ Corollary~\ref{c:extremal} follows from Theorem~\ref{t:HK} and the next proposition, in which $\|\kappa\|_\infty$ may be any positive number.
+ 
+ \begin{proposition}\label{p:dense}
+-Let $\kappa\in L^\infty(\D)$, $k=\|\kappa\|_\infty>0$, and assume \eqref{e:HK}. Then either $\kappa=k|\varphi|/\varphi$ almost everywhere for some $\varphi\in L^1_a$, $\varphi\not\equiv0$, or for every non-empty open arc $I\subset\T$ the set $\{\kappa\ne0,\ \kappa/|\kappa|\in I\}$ has positive area.
++Let $\kappa\in L^\infty(\D)$, $k=\|\kappa\|_\infty>0$, and assume \eqref{e:HK}. Then either $\kappa=k|\varphi|/\varphi$ almost everywhere for some $\varphi\in L^1_a$, $\varphi\not\equiv0$, or the essential range of $\kappa$ contains the circle $\{|w|=k\}$.
+ \end{proposition}
+ 
+ \begin{proof}
+@@ -381,17 +381,19 @@
+ 
+ \emph{Case 1: $\varphi\not\equiv0$.} The functions $k|\varphi_j|-\re(\kappa\varphi_j)$ are non-negative almost everywhere, and their integrals $k-\int\kappa\varphi_j\dA$ tend to $0$. By Fatou's lemma $\int(k|\varphi|-\re(\kappa\varphi))\dA\le0$. So $\re(\kappa\varphi)=k|\varphi|\ge|\kappa\varphi|$ almost everywhere. Hence $\kappa\varphi=k|\varphi|$, and $\kappa=k|\varphi|/\varphi$ almost everywhere.
+ 
+-\emph{Case 2: $\varphi\equiv0$.} Suppose that $\{\kappa\ne0,\kappa/|\kappa|\in I\}$ has area zero for some non-empty open arc $I$. We may assume that $I=\{e^{it}:|t-t_0|<2\eps\}$ with $0<\eps<\frac\pi4$. Put $\psi_j=\varphi_j-\varphi_j(0)$. Then $\psi_j(0)=0$. As $\varphi_j(0)\to0$, we have $\|\psi_j\|_1\to1$ and $\int\kappa\psi_j\dA\to k$.
+-
+-Let $S=e^{-it_0}\Sigma_\eps$. For almost every $z\in\psi_j^{-1}(S)$ we have
++\emph{Case 2: $\varphi\equiv0$.} Suppose that $|\kappa-w_0|\ge r$ almost everywhere, where $w_0=ke^{it_0}$ and $0<r<k$. Since $|\kappa|\le k$, we have $r^2\le|\kappa-w_0|^2\le2k^2-2k\re(\kappa e^{-it_0})$, that is,
++\[
++\re(\kappa e^{-it_0})\le k-\frac{r^2}{2k}\qquad\text{almost everywhere}.
++\]
++Let $\eps=\frac{r^2}{4k^2}$ and $S=e^{-it_0}\Sigma_\eps$, and put $\psi_j=\varphi_j-\varphi_j(0)$. Then $\psi_j(0)=0$. As $\varphi_j(0)\to0$, we have $\|\psi_j\|_1\to1$ and $\int\kappa\psi_j\dA\to k$. In $\psi_j^{-1}(S)$ we have $\bigl|\psi_j-|\psi_j|e^{-it_0}\bigr|\le\eps|\psi_j|$ and hence, almost everywhere,
+ \[
+-\re(\kappa\psi_j)\le k|\psi_j|\cos\eps .
++\re(\kappa\psi_j)\le|\psi_j|\bigl(\re(\kappa e^{-it_0})+k\eps\bigr)\le\Bigl(k-\frac{r^2}{4k}\Bigr)|\psi_j| .
+ \]
+-This is clear if $\kappa(z)=0$. Otherwise, modulo $2\pi$, the argument of $\kappa(z)$ has distance at least $2\eps$ from $t_0$, and that of $\psi_j(z)$ has distance less than $\eps$ from $-t_0$; so the argument of $\kappa(z)\psi_j(z)$ has distance more than $\eps$ from $0$. At almost all other points we use $\re(\kappa\psi_j)\le k|\psi_j|$. Theorem~\ref{t:main} for the sector $S$ now gives
++At almost all other points we use $\re(\kappa\psi_j)\le k|\psi_j|$. Theorem~\ref{t:main} for the sector $S$ now gives
+ \[
+-k\|\psi_j\|_1-\re\int_\D\kappa\psi_j\dA\ge k(1-\cos\eps)\int_{\psi_j^{-1}(S)}|\psi_j|\dA\ge k(1-\cos\eps)\,\delta(\eps)\,\|\psi_j\|_1 .
++k\|\psi_j\|_1-\re\int_\D\kappa\psi_j\dA\ge\frac{r^2}{4k}\int_{\psi_j^{-1}(S)}|\psi_j|\dA\ge\frac{r^2}{4k}\,\delta(\eps)\,\|\psi_j\|_1 .
+ \]
+-As $j\to\infty$ the left-hand side tends to $0$ and the right-hand side to $k(1-\cos\eps)\delta(\eps)>0$, a contradiction.
++As $j\to\infty$ the left-hand side tends to $0$ and the right-hand side to $\frac{r^2}{4k}\delta(\eps)>0$, a contradiction.
+ \end{proof}
+ 
+ The distinction of the two cases is well known, see \cite[\S2.1]{Re}; the argument in Case~2 is that of Marshall and Smith \cite[pp.~95--96]{MS}. The first alternative cannot be omitted: a constant $\kappa\in(0,1)$ is extremal, with $\varphi\equiv1$.

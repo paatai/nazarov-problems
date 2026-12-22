@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `jlm-constants-2` (problem N076, constants in the Jancovici–Lebowitz–Manificat law)
 
-Audited file: `constructor_A.md`, md5 0f037cabbc70f9c81cb6f989be083db8 (checked before and after the audit). Also read: `blind_statements_A.md` (md5 1c99c8a10523aa7f94959d15f91eb810), `MAIN_READY.txt`, the sheet `problems/N076-*/problem.tex`, block N076 of `catalog/recheck/sweep2_C1.md`. No other `blind_*` file and no `code_blind_*` folder was opened.
-Time of the audit: Monday 21 December 2026, 21:46 PT – (third save, 23:10 PT; last Monte Carlo rows still running).
+Audited file: `constructor_A.md`, md5 0f037cabbc70f9c81cb6f989be083db8 (checked before and after the audit). Also read: `blind_statements_A.md` (md5 1c99c8a10523aa7f94959d15f91eb810), `MAIN_READY.txt`, the note `constructor_A2.md` (21:56 PT; it changes no claim and no proof), the sheet `problems/N076-*/problem.tex`, block N076 of `catalog/recheck/sweep2_C1.md`. No other `blind_*` file and no `code_blind_*` folder was opened.
+Time of the audit: Monday 21 December 2026, 21:46 PT to 23:50 PT.
 
 Abbreviations: GN18 = Ghosh–Nishry, Constr. Approx. 48 (2018) 101–136, arXiv:1810.03268; GN19 = Ghosh–Nishry, Comm. Pure Appl. Math. 72 (2019) 3–62, arXiv:1609.00084; NS10 = the source (ICM 2010), arXiv:1003.4237; NSV08 = Nazarov–Sodin–Volberg, CMP 284 (2008), arXiv:0707.3863; Kr06 = Krishnapur, J. Stat. Phys. 124 (2006), arXiv:math/0510588; BNPS18 = Buckley–Nishry–Peled–Sodin, Probab. Theory Related Fields 171 (2018) 377–430, arXiv:1602.03076; FL22 = Fenzl–Lambert, IMRN 2022, no. 10, 7420–7494, arXiv:2003.07776; JLM93 = Jancovici–Lebowitz–Manificat, J. Stat. Phys. 72 (1993) 773–787.
 
@@ -71,26 +71,34 @@ No fatal error and no gap was found.
    The convergence is slow for α near 1 (relative error ≍ r^{−(2α−2)}log r, as the proof says), and nothing happens at α = 4/3.
 3. **Lemma tests** (`lemma_tests.py`, `check_sec8.py`). Lemma 1 on 1598 random samples: no violation (minimum of A_ρ−s_0−A_r is −1.7·10^{−4}, the quadrature error). Lemma 5 on 1200 samples of Ω_m (6 pairs (r,m)): n(r) = m always. Lemma 3 against exact moments for M = 1, 2: see §3, item 7.
 4. **Tail probabilities without any lemma of the proof.** (a) Direct simulation at r = 2 (`direct_mc.py`, 4·10⁵ samples). (b) Multilevel splitting (`split.c`), r = 2, 3, 4: log P = −11.30 for {n(2) ≥ 8} (direct: −10.95 ± 0.38), −44.0 for {n(3) ≥ 18}, −106.8 for {n(3) = 0}, −128.9 for {n(4) ≥ 32}, −30.6 for {n(4) ≤ 8}. All lie inside the bracket of the lemmas; −log P divided by the finite sum T(r,m) = Σ_k(log λ_k−log λ_m)_+ is 1.15, 1.04, 1.04, 1.03, 1.32 (T/r⁴ → Z_p).
-   (c) **Exact derivative, sampled in the space of zeros** (`zmc.c`). Scaling gives the identity d log P(E_t)/d log t = 2E[Σ_k k(|ζ_k|²−1) | E_t] for E_t = {n(t) ≥ m} or {n(t) ≤ m}. Conditional sampling is done with the joint density of the zeros of the truncated series, where E_t is a count of |z_j| < t. The claims predict the derivative ∓(p−q)²t⁴ for α = 2 (p = m/t², derivative of Z_pt⁴ at fixed m) and ±4b² for t ≪ |b| ≪ t² (b = m−t², derivative of (2/3)|b|³/t²). Results:
+   (c) **Exact derivative, sampled in the space of zeros** (`zmc.c`). Scaling gives the identity d log P(E_t)/d log t = 2E[Σ_k k(|ζ_k|²−1) | E_t] for E_t = {n(t) ≥ m} or {n(t) ≤ m}. Conditional sampling is done with the joint density of the zeros of the truncated series, where E_t is a count of |z_j| < t. The claims predict the derivative ±(p−q)²t⁴ for α = 2 (p = m/t²; minus the derivative of Z_pt⁴ at fixed m) and ±4b² for t ≪ |b| ≪ t² (b = m−t²; minus the derivative of (2/3)|b|³/t²), with + for the excess and − for the deficiency. Results:
 
    | r | b = m−r² | b/r | G (Monte Carlo) | G / finite sum 2Σ_{λ_k>λ_m}(m−k) | G / (±(p−q)²r⁴) | G / (±4b²) |
    |---|---|---|---|---|---|---|
-@@ROWS@@
+   | 10 | +50 / −50 | 5 | 8743 ± 40 / −11813 ± 46 | 1.000 / 0.985 | 1.016 / 0.971 | 0.874 / 1.181 |
+   | 20 | +60 / −60 | 3 | 13600 ± 181 / −14534 ± 150 | 0.969 / 0.969 | 0.991 / 0.958 | 0.944 / 1.009 |
+   | 20 | +100 / −100 | 5 | 37157 ± 177 / −43273 ± 244 | 0.992 / 0.995 | 1.005 / 0.989 | 0.929 / 1.082 |
+   | 30 | +90 / −90 | 3 | 30380 ± 613 / −33063 ± 418 | 0.954 / 0.993 | 0.969 / 0.986 | 0.938 / 1.020 |
+   | 30 | +150 / −150 | 5 | 85817 ± 292 / −94870 ± 685 | 0.996 / 1.003 | 1.006 / 0.995 | 0.954 / 1.054 |
+   | 4, 6, 10 | p = 2 | r | 800 ± 4, 3985 ± 12, 30521 ± 79 | 0.985, 0.988, 1.002 | 1.035, 1.019, 1.011 | – |
+   | 4, 6, 10 | p = 0 (hole) | r | −1646 ± 5, −8955 ± 22, −71936 ± 127 | 1.003, 1.003, 0.998 | 0.870, 0.935, 0.974 | – |
 
    Symmetrized over ±b (this removes the odd correction b/r²): (G_+−G_−)/(8b²) =
-@@SYM@@
+   1.005 ± 0.004 (r = 20, b = 100), 1.004 ± 0.004 (r = 30, b = 150), 0.977 ± 0.008 (r = 20, b = 60), 0.979 ± 0.012 (r = 30, b = 90). The value at b/r = 5 is 1 within half a percent; the 2 % at b/r = 3 are consistent with a relative correction of order r²/b².
 
-   A constant 1 (Kr06) or ⅓ (Ginibre ensemble) in place of ⅔ would give 1.5 or 0.5 here. The numerics are evidence only; the proof does not need them.
+   A constant 1 (lower bound of Kr06) or 1/6 (Ginibre ensemble, FL22, (1.2)) in place of ⅔ would give 1.5 or 0.25 here. For α = 2 the ratios in the sixth column tend to 1, also for the hole event (constant e²/4, not 3e²/4).
+   (d) The integral of the measured derivative from r = 7 to r = 4 (`integrate.py`) gives log P{n(4) ≥ 32} = −127.3 ± 1.0; the independent splitting run in (b) gives −128.9 ± 0.6.
+   The numerics are evidence only; the proof does not need them.
 5. Item 7 of §8 of the audited file: with a finer grid in M the four ratios are 1.213, 1.076, 1.025, 1.008 (the file has 1.21, 1.08, 1.02, 1.00; the last two should read 1.03 and 1.01).
 
 ## 6. Novelty and credit
 **What is in print (sources opened and read).**
-- *α = 2, tail version: in GN19.* Theorem 6 is stated for {n(r) = ⌊pr²⌋}, but §4.4 ("The upper bound in Theorem 6") treats "Case 1. n(r) ≤ pr², where p ∈ [0,1)" and "Case 2. n(r) ≥ pr²" (p > 1), and ends with a bound for P[n(r) ≤ pr²] itself, (4.13) and the lines after it. In §7 the events F(p;r) = {n(r) ≤ pr²}, M(p;r) = {n(r) ≥ pr²} are the conditioning events, and "−Z_pr⁴ ≤ log P[F(p;r)]+O(r²log²r)" is used after (7.7). So log P[F(p;r)] = −Z_pr⁴+O(r²log²r) is known, and L(2,δ) follows with the continuity of Z_p. **No uniformity in p is needed**, contrary to the present text of the sheet. Theorem 2 of the audited file is a second, shorter proof.
+- *α = 2, tail version: in GN19.* Theorem 6 is stated for {n(r) = ⌊pr²⌋}, but §4.4 ("The upper bound in Theorem 6") treats "Case 1. n(r) ≤ pr², where p ∈ [0,1)" and "Case 2. I: n(r) ≥ pr², where p ∈ (1,e). II: n(r) ≥ pr², where p ∈ [e,∞)", and ends with a bound for P[n(r) ≤ pr²] itself, (4.13) and the lines after it (for p > 1: "obtained in a similar way. We leave the details for the reader"). In §7 the events F(p;r) = {n(r) ≤ pr²}, M(p;r) = {n(r) ≥ pr²} are the conditioning events, and "−Z_pr⁴ ≤ log P[F(p;r)]+O(r²log²r)" is used after (7.7). So log P[F(p;r)] = −Z_pr⁴+O(r²log²r) is known, and L(2,δ) follows with the continuity of Z_p. **No uniformity in p is needed**, contrary to the present text of the sheet. Theorem 2 of the audited file is a second, shorter proof.
 - *4/3 < α < 2:* GN19, §8.2, (8.1), and GN18, Theorem 5.2: point probabilities exp(−(2/3)|b|³r^{3a−2}(1+o(1))). The method is the same (upper bounds for the tail events with p = 1 ± ar^{b−2}), so the tail version is implicit, but it is not stated.
 - *1 < α ≤ 4/3:* "We can actually obtain the lower bound for b ∈ (1,2)" and "It is plausible the result (8.1) holds in the whole range b ∈ (1,2)" (GN19, §8.2; the same in GN18, §5). No upper bound with a constant is in print. Kr06, Theorem 4, has the lower bound with the constant 1 instead of ⅔; NSV08 has exponents only.
 - *Tools.* The estimate of P{A_r ≤ −s} by negative moments E Π_j|F(ω^jr)|^{−θ}, θ → 2, at N equidistant points, with a circulant covariance matrix and N adapted to the problem, is the method of **BNPS18** (§2.1, (10)–(12), Lemma 10 for the eigenvalues, Lemma 15 for the moment bound), used there for the hole probability of hyperbolic Gaussian analytic functions. Lemma 3 of the audited file is a variant (rotation averaged by convexity; Fischer–Hadamard instead of the maximal eigenvalue). The file credits only Sodin–Tsirelson 2005 and Nishry 2010. In fact Lemma 15 of BNPS18 also suffices here, since M^{M/(2s)} is harmless for s ≫ log r. The new step is the choice M ≍ r√s in the planar case for 1 ≪ s ≪ r², i.e. the result for 1 < α ≤ 4/3.
 
-**Searches (21 December 2026).** Citing works: GN18 (32 in one index, 31 in a second), GN19 (25, 26), NSV08 (36, 42), Kr06 (50): all titles read. arXiv search pages by abstract: "Gaussian entire function(s)" (22, newest 1 November 2026), Jancovici–Lebowitz–Manificat (5), overcrowding + zeros (4), "Gaussian analytic" + zeros + "large deviations" (3), "Gaussian analytic functions" + "large deviations" (6), "hole probability" + zeros (5), "disk counting statistics" (6), and the author listing of the second author of GN19 (22). zbMATH abstracts "Gaussian entire function" 2018–2026: 10. Crossref: 4 queries. Web: 8 queries. Full texts searched for the law: arXiv 2403.03603 (Nishry–Yakir, hierarchical Coulomb gas; quotes the GEF law with exponents only), 2209.05854 (Waknin), 2602.24193 (Du), 2605.18198 (Adhikari–Majumder, β-ensembles), 2604.12333 and 2512.10852 (Wu), 2406.19114 (Wu–Xie), 2609.06754, 2610.23697, 2508.20746, 2510.06821, 2412.06086, 1909.03238 (Tsirelson), 1310.7542, 2003.07776 (FL22: determinantal processes only). Not accessible in full: Nishry's lecture notes "Complex Gaussian zeros and eigenvalues" (LNM 2365, 2025); its reference list has GN18 but neither NSV08 nor Kr06. **No source has a constant for the GEF in 1 < α ≤ 4/3.**
+**Searches (21 December 2026).** Citing works: GN18 (32 in one index, 31 in a second), GN19 (25, 26), NSV08 (36, 42), Kr06 (50): titles read (in the second index those since 2018). arXiv search pages by abstract: "Gaussian entire function(s)" (22, newest 1 November 2026), Jancovici–Lebowitz–Manificat (5), overcrowding + zeros (4), "Gaussian analytic" + zeros + "large deviations" (3), "Gaussian analytic functions" + "large deviations" (6), "hole probability" + zeros (5), "disk counting statistics" (6), and the author listing of the second author of GN19 (22). zbMATH abstracts "Gaussian entire function" 2018–2026: 10. Crossref: 4 queries. DOI registry, descriptions: "Gaussian entire function" (18), "Jancovici" (30), "Manificat" (7); the newest entries (repository deposits of 10–15 December 2026 on zeros of the GEF) treat matchings, basins and signed charge, not these constants. Web: 12 queries. Full texts searched for the law: arXiv 2403.03603 (Nishry–Yakir, hierarchical Coulomb gas; quotes the GEF law with exponents only), 2209.05854 (Waknin), 2602.24193 (Du), 2605.18198 (Adhikari–Majumder, β-ensembles), 2604.12333 and 2512.10852 (Wu), 2406.19114 (Wu–Xie), 2609.06754, 2610.23697, 2508.20746, 2510.06821, 2412.06086, 1909.03238 (Tsirelson), 1310.7542, 2003.07776 (FL22: determinantal processes only). Not accessible in full: Nishry's lecture notes "Complex Gaussian zeros and eigenvalues" (LNM 2365, 2025); its reference list has GN18 but neither NSV08 nor Kr06. **No source has a constant for the GEF in 1 < α ≤ 4/3.**
 
 **Verdict:** Theorem 1 for 1 < α ≤ 4/3: new as far as can be determined. Theorem 1 for 4/3 < α < 2: known constant, explicit tail statement new only in form. Theorem 2: known.
 
@@ -130,7 +138,17 @@ dominates on the circle.
 \emph{Status of the question.} $\alpha=\frac12$: central limit theorem \cite[Corollary~1.2]{NS10}; $\frac12<\alpha<1$: $-\delta^2/(2c_1)$ (earlier theorem of
 this project); $1<\alpha<2$: $-\frac23\delta^3$; $\alpha=2$: $-Z_{1+\delta}$ (Ghosh--Nishry). \emph{Still open:} $\alpha=1$ (existence and value of the limit).
 ```
+Replacements in "Previous results":
+```latex
+\item (for $\alpha=2$, instead of ``If the error term is locally uniform in $p$ \dots'') The upper bound in \cite[Theorem~6]{GN19} is proved for the tail events
+  $\{n(r)\le pr^2\}$, $p<1$, and $\{n(r)\ge pr^2\}$, $p>1$ (Section~4.4 there). Hence $L(2,\delta)=-Z_{1+\delta}$ for every $\delta>0$; note that
+  $Z_{1+\delta}<Z_{1-\delta}$ for $0<\delta\le1$.
+\item (for $\alpha=1$, instead of ``Even in the \dots prediction \dots the constant at $\alpha=1$ is missing'') For the Ginibre ensemble the rate function at
+  $\alpha=1$ is explicit (Jancovici--Lebowitz--Manificat \cite{JLM93}, (2.9a)--(2.9b); proof: M.~Fenzl and G.~Lambert, IMRN 2022, no.~10, 7420--7494,
+  Proposition~1.2). For zeros of the GEF no value is known at $\alpha=1$.
+\item (instead of ``What remains'') $\alpha=1$: existence and value of $L(1,\delta)$.
+```
 Literature status line: "PARTIALLY SOLVED (α = 2 and, for point probabilities, 4/3 < α < 2: Ghosh–Nishry)". Progress line: "all α ≠ 1 settled; α = 1 open" (after the blind reconstruction).
 
 ## 9. Files
-`code_audit_A/`: `constants_check.py` (Z_p, comparison of Z_{1±δ}); `bracket.py`, `bracket_large_r.py` (explicit bounds of the lemmas); `lemma_tests.py`, `check_sec8.py` (unit tests); `direct_mc.py`, `split.c`, `compare.py` (tail probabilities at small r); `zmc.c`, `zmc_batch.py`, `zmc_compare.py` (Monte Carlo in the space of zeros); `*.out`, `split_runs.txt`, `zmc_runs.txt` (outputs). One process at a time, `nice -n 10`.
+`code_audit_A/`: `constants_check.py` (Z_p, comparison of Z_{1±δ}); `bracket.py`, `bracket_large_r.py` (explicit bounds of the lemmas); `lemma_tests.py`, `check_sec8.py` (unit tests); `direct_mc.py`, `split.c`, `compare.py` (tail probabilities at small r); `zmc.c`, `zmc_batch.py`, `zmc_compare.py`, `integrate.py` (Monte Carlo in the space of zeros); `*.out`, `split_runs.txt`, `zmc_runs*.txt` (outputs). One process at a time, `nice -n 10`.

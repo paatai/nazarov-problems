@@ -117,24 +117,24 @@ term in \eqref{eq:E} is at most $R/R_*\le1$. If $R_*>(1-c)\delta$, then $\Lambda
 \emph{Theorem 2(b).} For $0\le a<1$ let $m=\frac{1-a}{1+a}$, $\varphi_a(z)=\frac{z-a}{1-az}$, let $P$ be the Poisson kernel of the point $a$ on the circle and $\sigma$ normalized arc length. Since $P\le\frac1m$, $\mu=m\,\delta_a+(1-mP)\,\sigma$ is a probability measure, and $U_\mu=m\log|\varphi_a|\le0$ on $\D$. With
 $r=e^{-t/m}$ the set $A_t$ is a disc of radius $r\frac{1-a^2}{1-r^2a^2}$. For $t=\delta$ this radius is $e^{-\delta}$ if $a=0$ and tends to $0$ as $a\to1$; so we can choose $a$ such that $E=A_\delta$ has $\log(1/\cp E)=\Lambda$. Let $N=\frac{1-a^2}{1-r^2a^2}$ with $r=e^{-\delta/m}$. By concavity of
 $x\mapsto x^c$, $1-r^{2c}a^2\ge c\,(1-r^2a^2)$; hence $\cp A_{c\delta}\le\frac1c\,(\cp E)^cN^{1-c}$. Finally $N\le5R_*$: the function $\psi(x)=x(\Lambda-\log\frac1x)$ increases on $[e^{-\Lambda},1]$, and $\psi(N)=N\delta/m$. If $\delta\ge m$, then $N\le\frac{4m}{1-e^{-2}}<5m$, so $\psi(N)<5\delta$, and $N>R_*$
-would give $N\le\psi(N)R_*/\delta<5R_*$. If $\delta<m$, then $\log\frac1N>\Lambda-1$, so $N<e\,e^{-\Lambda}<eR_*$. If $c\delta\ge R_*$, then $c\delta\ge\frac m4$, because $m\le1-a^2\le N$ and $\psi(m)\le2\delta$\,; so $1-r^{2c}a^2$ is bounded below by an absolute constant, and the factor $\frac1c$ is not needed. \hfill$\square$
+would give $N\le\psi(N)R_*/\delta<5R_*$. If $\delta<m$, then $\log\frac1N>\Lambda-1$, so $N<e\,e^{-\Lambda}<eR_*$. If $c\delta\ge R_*$, then $m\le1-a^2\le N\le5R_*\le5c\delta$, so $1-r^{2c}a^2\ge1-e^{-2/5}>\frac14$ and $\cp A_{c\delta}\le4\,r^c(1-a^2)\le4\,(\cp E)^cN^{1-c}$, without the factor $\frac1c$. \hfill$\square$
 
 \smallskip\noindent\emph{Comparison with the interval.} For the interval and length (sheet N146) the factor at fixed $\delta$ is $\Lambda^{-2(1-c)}$ with $\Lambda=\log(1/|E|)$. The difference comes from Step~1: at distance $R$ from the set the bound for $u$ is of order $R$ for the disc and of order $\sqrt R$ for the interval.
 
 \smallskip\noindent\emph{Credit and novelty.} The tools are classical: the two-constants theorem, Frostman's theorem, truncation of equilibrium potentials. The only new device is Step~4, by which the part of the extremal measure outside the disc is moved into it at a bounded cost. As far as we can tell, Theorems~1
-and~2 are new; we found no comparison of the logarithmic capacities of two sublevel sets in the literature. The blind reconstruction gave a different proof of Step~4, by reflection in a circle.
+and~2 are new; we found no comparison of the logarithmic capacities of two sublevel sets in the literature. A second, independent proof replaces Step~4 by a reflection in a circle.
 
-\smallskip\noindent\emph{Earlier results of this project} (verified). They need no mass bound. (i) For every subharmonic $u\le0$ on $\D$, $\cp_\D A_{c\delta}\ge(\cp_\D E)^c$, where $\cp_\D=e^{-V_\D}$ is the Green capacity of the disc, with equality for $u=m\log|\varphi_a|$ and $E=A_\delta$. This is known in substance. (ii) If
-$E\subset\overline D(0,r)$ with $r<1$, then $\cp A_{c\delta}\ge2^{-c}(1-r^{2c})(\cp E)^c$; for $E\subset\overline D(a,\frac\eta2)$ with $\eta=1-|a|$ the loss is a factor of order $\eta^{1-c}$, and this order is sharp. (iii) If $\mu$ has an atom of mass $m\le1$ at $a\in\D$, then
-$\lim_{z\to a}(u(z)-m\log|z-a|)\le m\log\frac em$.
+\smallskip\noindent\emph{Earlier results of this project} (verified). (i) and (ii) need no mass bound. (i) For every subharmonic $u\le0$ on $\D$, $\cp_\D A_{c\delta}\ge(\cp_\D E)^c$, where $\cp_\D=e^{-V_\D}$ is the Green capacity of the disc, with equality for $u=m\log|\varphi_a|$ and $E=A_\delta$. This is known in substance. (ii) If
+$E\subset\overline D(0,r)$ with $r<1$, then $\cp A_{c\delta}\ge2^{-c}(1-r^{2c})(\cp E)^c$; for $E\subset\overline D(a,\frac\eta2)$ with $\eta=1-|a|$ the loss is a factor of order $\eta^{1-c}$, and this order is sharp. (iii) If $\mu$ has an atom of mass $m$ at $a\in\D$ and
+$\mu'=\mu-m\,\delta_a$ is the rest of $\mu$, then $U_{\mu'}(a)-M\le m\log\frac em$.
 
 \smallskip\noindent\emph{What remains open.} Nothing in the form (Q). The best constants, and the exact dependence on $c$ in Theorem~2(b) for $c\delta<R_*$, are not determined. Length or area in the disc in place of capacity was not considered.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\smallskip\noindent Audit records: \texttt{targets/disc-capacity-2/AUDIT.md} (Theorems~1 and~2) and \texttt{targets/disc-capacity/AUDIT.md} (earlier results).\\
+{\raggedright\smallskip\noindent Audit records: \texttt{targets/disc-capacity-2/AUDIT.md} (Theorems~1 and~2) and \texttt{targets/disc-capacity/AUDIT.md} (earlier results).\\
 Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and M\"obius obstructions} (\texttt{paper/disc-capacity/main.pdf}, 11~pp.; paper final, passed two independent paper audits). There the form (Q) is
-Problem~1 and Theorem~1 is Problem~2.
+Problem~1 and Theorem~1 is Problem~2.\par}
 
 \begin{thebibliography}{99}
 \bibitem{BNS} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217.

@@ -196,3 +196,13 @@ Nazarov \cite{HN20} as a black box.
 ```
 
 Bibliography entries (checked against arXiv and Crossref data already in the sheet): [HN20], [MMT18], [MMP26] as in `problem.tex`. No new entries are needed.
+
+---
+
+## Errata after the audit (21 December 2026, Pacific time)
+
+The text above is unchanged. Source: `audit_hostile_A.md`, Section 7.
+
+1. *Section 2, remark after Lemma 1.* That estimate (4) fails for larger `1/p + 1/q` does not yet show that this cut-off cannot give more, because Lemma 1 also uses `1_Q S b ∈ L^{q'}`. The statement of the remark is true. Example: let `φ, β >= 0` be even bumps, let `x_0` lie in the layer where `η` is affine with gradient parallel to `e_1`, and let `K_S(x,y) = r^{-d} φ((x-x_0)/r) ((y-x_0)_1/r) φ((y-x_0)/r)` (a standard kernel, uniformly in `r`) and `b = 1_Q + r^{-d/p} β((x-x_0)/r)`. Then `S b = 0` on `Q`, but `|S(ηb)| ≈ r^{1-d/p}` on a ball of radius `r`, and the `L^{q'}` norm of this is of order `r^{1-d/p+d/q'}`, which is unbounded as `r → 0` if `1/p + 1/q > 1 + 1/d`.
+2. *Section 8 (sheet text).* Superseded. The sheet states Theorem 1 of `constructor_A2.md`, which contains Proposition B.
+3. *Numbers of theorems in [HN]* are those of arXiv version 2. In version 1 the main theorem has an additional hypothesis.

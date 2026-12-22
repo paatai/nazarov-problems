@@ -66,14 +66,14 @@ Two remarks. (i) (H) uses closed cubes; the preprint does not say which cubes it
 7. *D2:* truncations through the support are covered by the Bernstein step.
 8. *Consistency:* for k = 1/(x−y), B is the theorem of Lacey–Sawyer–Shen–Uriarte-Tuero, Lacey and Hytönen (𝒜_2 with holes, local tests). For σ = w = dx, C is the theorem of David and Journé for smooth kernels. The flattened Hilbert transform of Sawyer, Shen, Uriarte-Tuero (bounded, energy condition violated) is no counterexample to B, because (H) uses no energy condition.
 
-## 5. Two strengthenings found during the audit (mine; proofs complete, but nobody else has checked them)
+## 5. Two strengthenings found during the audit (mine, except where credited; proofs complete, but nobody else has checked them)
 
 They remove the A_2 hypothesis from Theorems A and B and make B a full T1 theorem on the line.
 
 > **A⁺** (conditional on (H)). k ∈ 𝒦(C_0) non-degenerate (c_0), n ≥ 1 ⇒ N ∼ B_n+B_n^t.
 > **B⁺** (conditional on (H)). n = 1, k ∈ 𝒦(C_0) non-degenerate (c_0) ⇒ N ∼ 𝒯+𝒯^t. *So for every non-degenerate kernel on the line with two derivatives the two local tests on intervals alone characterize the two-weight inequality.*
 
-For the Hilbert kernel B⁺ is the theorem of Sawyer and Wick (reported in arXiv:2302.13920) and the case n = 1 of Theorem 1.1 of the preprint.
+For the Hilbert kernel B⁺ is the theorem of Sawyer and Wick (reported in arXiv:2302.13920) and the case n = 1 of Theorem 1.1 of the preprint. The step "local tests ⇒ A_2" for the Hilbert transform is Lemma 3 of E. T. Sawyer, arXiv:2302.13920v14 (6 December 2026); its proof (adjacent intervals Q, Q′, T1_Q = T1_{Q∪Q′}−T1_{Q′} on Q′) uses only that the kernel has a constant sign on Q×Q′ and modulus ≥ c/|Q∪Q′|. A real non-degenerate kernel on the line is continuous and without zeros on the connected sets {x > y}, {x < y}, so for real k that proof applies word for word and gives Lemma R1 below in a few lines (sum over dyadic pairs of adjacent intervals). Lemma R1 also covers kernels with values in R^m whose direction turns, e.g. e^{i log|x−y|}/|x−y|.
 
 **Proof of A⁺.** In Step 1 of the proof of Proposition 5.1 the number N is used only through ‖T_τ1_Q‖_{L²(w)} ≤ Nσ(Q)^{1/2}. So (5.1) holds with B_0 instead of N, and Steps 2, 3 give A* ≤ CB_0². Step 4 uses only ‖T_τ^t1_Q‖_{L²(σ)} ≤ B_0^tw(Q)^{1/2}; so A ≤ C(B_0+B_0^t)². Hence 𝒜_2 ≤ C(B_0+B_0^t) ≤ C(B_n+B_n^t), and Theorem A gives the claim. ∎
 
@@ -102,7 +102,7 @@ Iterate with I′ instead of I. If Case 1 occurs at some step, the process ends;
 *Theorem B.* arXiv:1607.06071v3, Theorem 5 and p. 4 (quotation checked; published as IMRN 2021, 16273–16358): T1 theorem on the line for kernels that are elliptic and gradient elliptic; without the latter "either the T1 theorem fails, or its proof requires a completely new idea". B and B⁺ cover all elliptic kernels with two derivatives. Two manuscripts cited in the preprint as "submitted" (Li, Shen, Wick, Wen, *Two-weight Cauchy integrals on Lipschitz graphs*; Li, Shen, Wick, Wu, *A full rank-one Dunkl–Riesz two-weight theorem*) are not public; an overlap with special cases of B cannot be excluded.
 *Theorem A.* Not stated in the preprint or elsewhere; immediate from (H) and the classical necessity argument.
 *D1.* The papers on necessity of A_2 assume ellipticity in all directions (e.g. arXiv:1505.07816v3, Theorem 1(2)); the failure for one zero direction is not stated there; it is folklore at most (two atoms on the zero direction suffice). *D2.* Not found.
-*Searches (21 December 2026):* arXiv listing abs:"two-weight" in math.CA (60 newest, titles read), web searches on: the preprint, the corrigendum, T1 theorems for doubling measures 2025–2026, elliptic kernels on the line without energy conditions, single Riesz transform and A_2, the two unpublished manuscripts; arXiv:2302.13920v14 (6 December 2026) opened: Hilbert transform only.
+*Searches (21 December 2026):* arXiv listing abs:"two-weight" in math.CA (60 newest, titles read), web searches on: the preprint, the corrigendum, T1 theorems for doubling measures 2025–2026, elliptic kernels on the line without energy conditions, single Riesz transform and A_2, the two unpublished manuscripts; arXiv:2302.13920v14 (6 December 2026) opened: Hilbert transform only (its Lemma 3 is used in Section 5).
 
 ## 7. Match with the sheet and status
 
@@ -140,18 +140,18 @@ Status line: "**Literature status:** PARTIALLY SOLVED. **Our progress:** partial
 \item \emph{$p=2$, vector of Riesz transforms, arbitrary measures (December 2026, unrefereed).} Li, Shen, Volberg and Wick \cite{LSVW} prove the two-weight $T1$
 theorem for the vector of Riesz transforms and arbitrary Radon measures: the norm of the truncations is comparable with the two testing constants on indicators
 of cubes. Their Theorem~3.1 bounds every truncated operator whose kernel has $n+1$ derivatives of Calder\'on--Zygmund type by the one-tailed $A_2$ constants and the
-tests on $p\mathbf 1_Q$, $\deg p\le n$. (The proof was checked twice in this project; no gap was found.)
-\item \emph{Corollaries (this project, conditional on that theorem), $p=2$.} (a) For kernels with $|k(x,y)|\ge c|x-y|^{-n}$ (e.g.\ Beurling--Ahlfors) the one-tailed
+tests of the operator and of its transpose on $p\mathbf 1_Q$, $\deg p\le n$. (The proof was checked twice in this project; no gap was found.)
+\item \emph{Corollaries (this project, conditional on that theorem), $p=2$; tests are for $T$ and its transpose.} (a) For kernels with $|k(x,y)|\ge c|x-y|^{-n}$ (e.g.\ Beurling--Ahlfors) the one-tailed
 $A_2$ condition and the tests on $p\mathbf 1_Q$, $\deg p\le n$, are necessary and sufficient. (b) For $n=1$ and all such kernels the one-tailed $A_2$ condition and the
 tests on indicators of intervals are necessary and sufficient. (c) For doubling measures, all smooth kernels and all $n$, the classical $A_2$ condition and the tests
 on indicators of cubes are sufficient; they are necessary if the kernel is Stein elliptic (e.g.\ one Riesz transform).
 \item \emph{Correction.} Statement (c) was announced in \cite{AST23}; a corrigendum (J.~Funct.\ Anal.\ \textbf{287} (2024), 110531; arXiv:2111.06277v5) replaces one of
 the two cube tests by tests on all subsets of cubes, or by the weak-type inequality.
 \item \emph{Limits (elementary).} If a homogeneous kernel vanishes in some direction (e.g.\ one Riesz transform, $n\ge2$), then the $A_2$ condition is not necessary for
-arbitrary measures; and there are smooth kernels, bounded on $L^2(dx)$, for which all tests on $p\mathbf 1_Q$, $\deg p\le d$, are bounded although the operator is not (there
-$A_2$ fails). So for arbitrary measures a characterization by $A_2$ and tests can only be expected for non-degenerate kernels.
+arbitrary measures. For every $d$ there are a smooth kernel, bounded on $L^2(dx)$, and a pair of measures for which all tests on $p\mathbf 1_Q$, $\deg p\le d$, are
+bounded although the operator is not (there $A_2$ fails). So for arbitrary measures a characterization by $A_2$ and tests can only be expected for non-degenerate kernels.
 \item \emph{Open.} $p\ne2$ (beyond quadratic tests for doubling measures); indicator tests for non-degenerate kernels other than the Riesz vector in $\mathbb R^n$, $n\ge2$;
 degenerate kernels and arbitrary measures; a Cotlar--Sadosky type criterion.
 ```
-If A⁺ and B⁺ are confirmed by a second reader, (a) and (b) may be shortened: "(a) … the tests on p1_Q, deg p ≤ n, alone are necessary and sufficient (the A_2 conditions follow). (b) For n = 1 and all such kernels the two local tests on indicators of intervals alone are necessary and sufficient."
+This wording replaces Section 14 of `constructor_A.md`. If A⁺ and B⁺ are confirmed by a second reader, (a) and (b) may be shortened: "(a) … the tests on p1_Q, deg p ≤ n, alone are necessary and sufficient (the A_2 conditions follow). (b) For n = 1 and all such kernels the two local tests on indicators of intervals alone are necessary and sufficient."
 Bibliography: [LSVW] J. Li, C.-Y. Shen, A. Volberg, B. D. Wick, *Two-weight T1 theorem for the Riesz transform*, arXiv:2612.32079v1 (2026), preprint. Add the corrigendum: M. Alexis, E. Sawyer, I. Uriarte-Tuero, J. Funct. Anal. 287 (2024), no. 8, 110531.

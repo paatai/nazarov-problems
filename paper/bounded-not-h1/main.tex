@@ -41,7 +41,7 @@
 \keywords{Degenerate evolution equation, stable manifold, bounded solutions, fractional Sobolev spaces, fractional Hardy inequality, steady Boltzmann equation}
 
 \begin{abstract}
-We consider the equation $\frac{d}{dt}(Ax)=-x+\cG(x)$ in a Hilbert space, where $A$ is bounded and self-adjoint but need not have a bounded inverse. The steady Boltzmann equation has this form with $\cG(x)=B(x,x)$, where $B$ is bounded and bilinear. Pogan and Zumbrun constructed the stable manifold of all solutions that are small in $H^1(0,\infty)$. Nazarov and Zumbrun asked for bounded decaying solutions that are not small in $H^1$, that is, for backward extensions of this manifold. We show that such solutions exist if the positive spectrum of $A$ accumulates at $0$: there are arbitrarily small, continuous, exponentially decaying solutions on $[0,\infty)$ with $\int_0^1|x'|^2dt=\infty$. If the positive spectrum of $A$ does not accumulate at $0$, then all bounded solutions belong to $H^1(0,\infty)$ under the hypotheses of Nazarov and Zumbrun, and for $\cG(x)=B(x,x)$ all solutions with $\sup|x|<1/(2\|B\|)$ do; this bound is optimal. For $\frac12<s<1$ the solutions that are small in $H^s(0,\infty)$ form a $C^1$ manifold modelled on the range of a power of the positive part of $A$. Finally we show that boundedness of $B$ does not suffice for a stable manifold over all small data. If the spectrum of $A$ accumulates at $0$ from both sides, there are a bounded bilinear map $B$ and arbitrarily small data for which no bounded solution exists on any interval $(0,T)$. In all other cases there is a bounded solution on $(0,\infty)$ for all small data.
+We consider the equation $\frac{d}{dt}(Ax)=-x+\cG(x)$ in a Hilbert space, where $A$ is bounded and self-adjoint but need not have a bounded inverse. The steady Boltzmann equation with hard spheres can be reduced to this form, with $\cG(x)=B(x,x)$ and a bounded bilinear map $B$, near every equilibrium with nonzero characteristic speeds. Pogan and Zumbrun constructed the stable manifold of all solutions that are small in $H^1(0,\infty)$. Nazarov and Zumbrun asked for bounded decaying solutions that are not small in $H^1$, that is, for backward extensions of this manifold. We show that such solutions exist if the positive spectrum of $A$ accumulates at $0$: there are arbitrarily small, continuous, exponentially decaying solutions on $[0,\infty)$ with $\int_0^1|x'|^2dt=\infty$. If the positive spectrum of $A$ does not accumulate at $0$, then all bounded solutions belong to $H^1(0,\infty)$ under the hypotheses of Nazarov and Zumbrun, and for $\cG(x)=B(x,x)$ all solutions with $\sup|x|<1/(2\|B\|)$ do; this bound is optimal. For $\frac12<s<1$ the solutions that are small in $H^s(0,\infty)$ form a $C^1$ manifold modelled on the range of a power of the positive part of $A$. Finally we show that boundedness of $B$ does not suffice for a stable manifold over all small data. If the spectrum of $A$ accumulates at $0$ from both sides, there are a bounded bilinear map $B$ and arbitrarily small data for which no bounded solution exists on any interval $(0,T)$. In all other cases there is a bounded solution on $(0,\infty)$ for all small data.
 \end{abstract}
 
 \maketitle
@@ -63,14 +63,14 @@ and prove that every weak solution $x\in L^\infty((0,\infty);\HH)$ is $C^\infty$
 \begin{equation}\label{eq:bil}
 \cG(x)=B(x,x),\qquad B\colon\HH\times\HH\to\HH\ \text{ bounded and bilinear.}
 \end{equation}
-The steady Boltzmann equation with hard spheres can be written in this form \cite{MZ,PZ1}. The map \eqref{eq:bil} satisfies the bound on $D\cG$ in \eqref{eq:NZ} only near $0$, and the results of \cite{NZ} apply to those solutions for which $\sup|x|$ is small \cite[Remark~1.1]{NZ}. For the model \eqref{eq:bil} Pogan and Zumbrun \cite{PZ1} had constructed a stable manifold that consists of all solutions that are small in $H^1((0,\infty);\HH)$. The two results together show that a solution that is eventually small in $L^\infty$ belongs eventually to this manifold. In Section~5 of \cite{NZ} the authors write:
+The steady Boltzmann equation with hard spheres can be reduced to this form near an equilibrium with nonzero characteristic speeds \cite{MZ,PZ1}; see Sections~\ref{ss:boltz} and~\ref{s:boltz}. The map \eqref{eq:bil} satisfies the bound on $D\cG$ in \eqref{eq:NZ} only near $0$, and the results of \cite{NZ} apply to those solutions for which $\sup|x|$ is small \cite[Remark~1.1]{NZ}. For the model \eqref{eq:bil} with injective $A$ Pogan and Zumbrun \cite{PZ1} had constructed a stable manifold that consists of all solutions that are small in $H^1((0,\infty);\HH)$. The two results together show that a solution that is eventually small in $L^\infty$ belongs eventually to this manifold. In Section~5 of \cite{NZ} the authors write:
 \begin{quote}
 An interesting remaining open problem is to construct $L^\infty$ decaying solutions of \eqref{eq:main} that are not small in $H^1$, i.e., backward extensions of the manifold of $H^1$ solutions constructed in \cite{PZ1}. (Here, we showed that solutions that are eventually small in $L^\infty$ in fact decay to this manifold, but did not produce any such.)
 \end{quote}
 In this paper we construct such solutions and determine for which operators $A$ they exist. We also describe all solutions that are small in $H^s$ for a given $s>\frac12$.
 
 \subsection{Existence and the converse}\label{ss:results}
-We write $H^s(0,\infty)$ for the Sobolev space $H^s((0,\infty);\HH)$, $\sigma(A)$ for the spectrum of $A$, and $\|B\|$ for the smallest number $b$ such that $|B(u,v)|\le b|u||v|$ for all $u,v$.
+We write $H^s(0,\infty)$ for the Sobolev space $H^s((0,\infty);\HH)$, $\sigma(A)$ for the spectrum of $A$, and $\|B\|$ for the smallest number $b$ such that $|B(u,v)|\le b|u||v|$ for all $u,v$; if $B=0$, then $1/(2\|B\|)$ means $\infty$.
 
 \begin{theorem}\label{thm:exist}
 Let $\cG$ be of class $C^2$ in a neighbourhood of $0$ with $\cG(0)=0$ and $\|D\cG(0)\|<1$, and let $0<c<(1-\|D\cG(0)\|)/\|A\|$. Suppose that $\sigma(A)\cap(0,\eps)\ne\emptyset$ for every $\eps>0$. Then for every $\delta>0$ there is a weak solution $x\in C([0,\infty);\HH)$ of \eqref{eq:main} such that
@@ -108,7 +108,7 @@ For every $\theta>1$ there are an injective bounded self-adjoint operator $A$ wi
 So for solutions of the bilinear model that are large in $L^\infty$, for instance for parts of heteroclinic orbits, closedness of $\Ran A_+$ is not the right criterion. Except for Proposition~\ref{prop:large} we have no results on such solutions.
 
 \subsection{The manifold}\label{ss:mfd}
-For $\frac12<s\le1$ let $\cK_s=\Ran(A_+^{s-1/2})\subset\HH_+$, with the graph norm. These are Hilbert spaces, and $\cK_1=\Ran(A_+^{1/2})\subset\cK_s\subset\HH_+$. We write $v_+$ for the orthogonal projection of $v\in\HH$ to $\HH_+$.
+For $\frac12<s\le1$ let $\cK_s=\Ran(A_+^{s-1/2})\subset\HH_+$, with the graph norm of the inverse operator $A_+^{1/2-s}$. These are Hilbert spaces, and $\cK_1=\Ran(A_+^{1/2})\subset\cK_s\subset\HH_+$. We write $v_+$ for the orthogonal projection of $v\in\HH$ to $\HH_+$.
 
 \begin{theorem}\label{thm:mfd}
 Let $\cG$ be of class $C^2$ in a neighbourhood of $0$ with $\cG(0)=0$ and $\|D\cG(0)\|<1$, and let $\frac12<s<1$. For all sufficiently small $\eta>0$ the set
@@ -124,10 +124,12 @@ is a $C^1$ submanifold of $H^s(0,\infty)$ that is $C^1$ diffeomorphic to an open
 If $D\cG(0)=0$ or $A\ge0$, one can take $s_0=\frac12$.
 \end{theorem}
 
-In particular, for the bilinear model \eqref{eq:bil} the statements (a)--(c) hold for all $s\in(\frac12,1)$. For $s=1$ and \eqref{eq:bil} the manifold is that of \cite{PZ1}; there the parameter $\kappa(x)$ runs through a neighbourhood of $0$ in $\Ran(A_+^{1/2})$. If $\Ran A_+$ is not closed, there are elements of $\cK_1$ that are small in $\cK_s$ and large in $\cK_1$. They give solutions in $H^1(0,\infty)$ that are arbitrarily small in $L^\infty$ and arbitrarily large in $H^1(0,\infty)$; see \eqref{eq:twosided}.
+In general one cannot take $s_0=\frac12$, however small $\|D\cG(0)\|>0$ is (Proposition~\ref{prop:kappa}).
+
+For the bilinear model \eqref{eq:bil} the statements (a)--(c) hold for all $s\in(\frac12,1)$. For $s=1$ and \eqref{eq:bil} the manifold is that of \cite{PZ1} (for injective $A$; see \cite[Remark~3.12]{NZ} for general $A$); there the parameter $\kappa(x)$ runs through a neighbourhood of $0$ in $\Ran(A_+^{1/2})$. If $\Ran A_+$ is not closed, there are elements of $\cK_1$ that are small in $\cK_s$ and large in $\cK_1$. They give solutions in $H^1(0,\infty)$ that are arbitrarily small in $L^\infty$ and arbitrarily large in $H^1(0,\infty)$; see \eqref{eq:twosided}.
 
 \subsection{Data without bounded solutions}\label{ss:data}
-Let $x\in L^\infty((0,T);\HH)$, $0<T\le\infty$, be a weak solution of \eqref{eq:main} with \eqref{eq:bil} on $(0,T)$; we call it a \emph{bounded solution on $(0,T)$}. Then $x_+(t)$ converges weakly in $\HH_+$ as $t\to0$ (Section~\ref{ss:traces}). We call the limit $x_+(0)$ the \emph{trace} of $x$. For $\cG=0$ the bounded solutions on $(0,\infty)$ are the functions $e^{-tA_+^{-1}}h$ with $h\in\HH_+$, and $h$ is the trace. Is every small $h\in\HH_+$ the trace of a bounded solution if $\cG$ is given by \eqref{eq:bil}? This is the question of \cite{PZ3} ``whether there exists a `full' stable manifold, tangent to the entire linear stable subspace''. Since Theorem~\ref{thm:mfd} needs data in $\cK_s$ with $s>\frac12$, it does not answer this question. A bounded solution on $(0,\infty)$ with $\|x\|_{L^\infty}<1/(2\|B\|)$ is determined by its trace (Section~\ref{ss:L2}).
+Let $x\in L^\infty((0,T);\HH)$, $0<T\le\infty$, be a weak solution of \eqref{eq:main} with \eqref{eq:bil} on $(0,T)$; we call it a \emph{bounded solution on $(0,T)$}. Then $x_+(t)$ converges weakly in $\HH_+$ as $t\to0$ (Section~\ref{ss:traces}). We call the limit $x_+(0)$ the \emph{trace} of $x$. For $\cG=0$ the bounded solutions on $(0,\infty)$ are the functions $e^{-tA_+^{-1}}h$ with $h\in\HH_+$, and $h$ is the trace. Is every small $h\in\HH_+$ the trace of a bounded solution if $\cG$ is given by \eqref{eq:bil}? This is the question, attributed in \cite{PZ3} to \cite{PZ1}, ``whether there exists a `full' stable manifold, tangent to the entire linear stable subspace''. Since Theorem~\ref{thm:mfd} needs data in $\cK_s$ with $s>\frac12$, it does not answer this question. A bounded solution on $(0,\infty)$ with $\|x\|_{L^\infty}<1/(2\|B\|)$ is determined by its trace (Section~\ref{ss:L2}).
 
 \begin{theorem}\label{thm:data}
 \textup{(a)} Suppose that there is $\eps>0$ such that $\sigma(A)\cap(0,\eps)=\emptyset$ or $\sigma(A)\cap(-\eps,0)=\emptyset$. Then for every bounded bilinear map $B$ there are $\rho>0$ and $C<\infty$ such that every $h\in\HH_+$ with $|h|\le\rho$ is the trace of a bounded solution $x$ on $(0,\infty)$ of \eqref{eq:main} with $\cG(x)=B(x,x)$, and $\|x\|_{L^\infty}\le C|h|$.
@@ -139,9 +141,9 @@ An example for (b) is the operator $A=\diag(1;2^{-k};-2^{-n})_{k,n\ge1}$ on $\el
 \[
 B(x,x)=\Bigl(0;\,0;\ x_0\sum_{k\ge1,\,k\ne n}\frac{p_k}{n-k}\Bigr),\qquad h_1=\Bigl(1;\frac1{\sqrt k\,\log(k+1)}\Bigr).
 \]
-This $B$ is bounded by Hilbert's inequality. The components $x_0$ and $p_k$ of a solution with trace $\delta h_1$ are explicit exponential functions, and boundedness would imply that $q_n(t)$ tends, as $t\to0$, to a limit that is at least $c\,\delta^2n^{-1/2}$ for large $n$, with some $c>0$. These limits are not square summable.
+This $B$ is bounded by Hilbert's inequality. The components $x_0$ and $p_k$ of a solution with trace $\delta h_1$ are explicit exponential functions, and boundedness would imply that $q_n(t)$ tends, as $t\to0$, to a limit that is at least $c\,\delta^2n^{-1/2}$ for large $n$, with some $c>0$. These limits are not square summable; see Section~\ref{ss:pb} and Remark~\ref{rem:example}(a).
 
-For the steady Boltzmann equation $\sigma(A)=[-1,1]$. So by Theorem~\ref{thm:data}(b) the boundedness of the collision operator alone does not give a full stable manifold for this equation. The map $B$ in (b) is not the collision operator, and we claim nothing about the existence of a full stable manifold for the Boltzmann equation itself.
+For the steady Boltzmann equation $\sigma(A)=[-1,1]$, and by Lemma~\ref{lem:cong}, applied to $A$ and to $-A$, the spectrum of the operator $A_{\mathrm r}$ in the reduced equation of Section~\ref{s:boltz} accumulates at $0$ from both sides as well. So by Theorem~\ref{thm:data}(b) the boundedness of the bilinear map in the reduced equation does not suffice for a full stable manifold. The map $B$ in (b) is not the collision operator, and we claim nothing about the existence of a full stable manifold for the Boltzmann equation itself.
 
 \subsection{The steady Boltzmann equation}\label{ss:boltz}
 Pogan and Zumbrun consider the equation
@@ -157,22 +159,24 @@ Let $A$, $Q$ and the equilibrium $u_*$ satisfy \textup{(H1)--(H5)}, and suppose 
 \]
 \end{corollary}
 
-According to \cite[Sections~1.1 and~1.3]{PZ1}, this applies to the steady Boltzmann equation $\xi_1\partial_zf=Q(f,f)$ with hard spheres after the substitution $f\to\langle\xi\rangle^{1/2}f$, $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$. Here $t=z$, $A$ is the multiplication by $\xi_1/\langle\xi\rangle$, so that $\sigma(A)=[-1,1]$, and $u_*$ is an equilibrium with nonzero characteristic speeds; the last condition is (H5). We do not discuss the sign of the density $f$.
+According to \cite[Sections~1.1 and~1.3]{PZ1}, this applies to the steady Boltzmann equation $\xi_1\partial_zf=Q(f,f)$ with hard spheres after the substitution $f\to\langle\xi\rangle^{1/2}f$, $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$. Here $t=z$, $\HH=L^2(\R^3;M^{-1}d\xi)$, where $M$ is the Maxwellian that corresponds to $u_*$ \cite[Sections~3 and~4]{MZ}, $A$ is the multiplication by $\xi_1/\langle\xi\rangle$, so that $\sigma(A)=[-1,1]$, and $u_*$ is an equilibrium with nonzero characteristic speeds; the last condition is (H5). We do not discuss the sign of the density $f$.
 
 \subsection{What was known}\label{ss:known}
-\emph{Linear equation.} For $\cG=0$ the bounded solutions are $x(t)=e^{-tA_+^{-1}}\kappa$, and $x\in H^1(0,\infty)$ if and only if $\kappa\in\Ran(A_+^{1/2})$. So the question is trivial for $\cG=0$, and the point of Theorem~\ref{thm:exist} is that it holds for every $\cG$. The boundedness of $(A\frac d{dt}+1)^{-1}$ in $L^2(\R;\HH)$ for an operator $A$ whose spectrum lies on both sides of $0$ is a case of maximal regularity on the line; see Mielke \cite{Mi}, and Arendt and Duelli \cite{AD}. For $A\ge0$, fractional Sobolev regularity in time for data in interpolation spaces such as $\cK_s$ is classical; see Di Blasio \cite{DB}.
+\emph{Linear equations.} For $\cG=0$ the bounded solutions are $x(t)=e^{-tA_+^{-1}}\kappa$, and $x\in H^1(0,\infty)$ if and only if $\kappa\in\Ran(A_+^{1/2})$ \cite[Section~1]{PZ3}. So the question is trivial for $\cG=0$, and the point of Theorem~\ref{thm:exist} is that it holds for every $\cG$. If $\cG(x)=Lx$ is linear, then \eqref{eq:main} is an abstract kinetic equation $(Ax)'=-(1-L)x$, and a solution with prescribed $x_+(0)$ is a solution of a half-space problem with partial-range data. The theory of these problems includes operators $A$ whose spectrum accumulates at $0$ from both sides; see Beals \cite{Be} and the monograph of Greenberg, van der Mee and Protopopescu \cite{GMP}. Usually one works in the completion of $\HH$ in the norm $||A|^{1/2}\,\cdot\,|$, as in Lemma~\ref{lem:L2} below, or one assumes that $L$ is compact and satisfies a regularity condition with respect to $A$; compare Remark~\ref{rem:example}(c). The boundedness of $(A\frac d{dt}+1)^{-1}$ in $L^2(\R;\HH)$ for an operator $A$ whose spectrum lies on both sides of $0$ is a case of maximal regularity on the line; see Mielke \cite{Mi}, and Arendt and Duelli \cite{AD}. For injective $A\ge0$ and $\frac12<s<1$ it is classical that the solution of $(Ax)'=-x+f$ with $f\in H^s(0,T;\HH)$ belongs to $H^s(0,T;\HH)$ if $x(0)-f(0)\in\cK_s$; see Di Blasio \cite[Theorem~30]{DB}. So the spaces $\cK_s$ are the usual trace spaces, and Lemma~\ref{lem:equiv} is a version of this fact for indefinite $A$.
 
-\emph{The fixed-point argument.} Pogan and Zumbrun \cite{PZ1} observe that $(A\frac d{dt}+1)^{-1}$ is in general unbounded on $L^\infty(\R;\HH)$ \cite[Example~4.7]{PZ1}, so that the usual construction of a stable manifold fails, and they replace $L^\infty$ by $H^1$. They add: ``Our arguments can be modified to construct successively smaller stable manifolds in $H^s(\R_+)$, any $s\ge1$, but for constructing profiles one would like to intersect unstable/stable manifolds that are as large as possible, thus in the weakest possible space'' \cite[Section~1.4.2]{PZ1}. Our starting point is that the argument also works for $\frac12<s<1$, and that the resulting larger manifold is not contained in $H^1(0,\infty)$ if $\Ran A_+$ is not closed.
+\emph{The fixed-point argument.} Pogan and Zumbrun \cite{PZ1} observe that $(A\frac d{dt}+1)^{-1}$ is in general unbounded on $L^\infty(\R;\HH)$ \cite[Example~4.7]{PZ1}, so that the usual construction of a stable manifold fails, and they replace $L^\infty$ by $H^1$. They add: ``Our arguments can be modified to construct successively smaller stable manifolds in $H^s(\R_+)$, any $s\ge1$, but for constructing profiles one would like to intersect unstable/stable manifolds that are as large as possible, thus in the weakest possible space'' \cite[Section~1.4.2]{PZ1}. The operator $\cS$ of Section~\ref{ss:S} and the parameter $\kappa(x)$ are also taken from \cite[Lemma~4.8 and Section~5]{PZ1}, where $s=1$. There $\kappa(x)$ is used instead of $x_+(0)$, because $\kappa(x)\in\Ran(A_+^{1/2})$ is necessary for $x\in H^1(0,\infty)$ \cite[Section~1.4]{PZ1}. Our starting point is that the argument also works for $\frac12<s<1$, and that the resulting larger manifold is not contained in $H^1(0,\infty)$ if $\Ran A_+$ is not closed.
 
-\emph{Special nonlinearities.} In \cite{PZ3} the same authors use the space of all functions for which the suprema in time of the components in a spectral representation of $A$ are square integrable. If this space is invariant under $x\mapsto B(x,x)$, for instance if the kernel of $B$ in this representation is absolutely bounded, they obtain a full stable manifold, a graph over a neighbourhood of $0$ in $\HH_+$ \cite[Theorem~1.5]{PZ3}. On this manifold $\kappa(x)$ takes all values in a neighbourhood of $0$ in $\HH_+$. So the manifold contains solutions outside $H^1$ if $\Ran A_+$ is not closed; this is not stated in \cite{PZ3}. They also show that the space is not invariant for all bounded $B$ \cite[Section~3.2]{PZ3}, and they do not know whether it is invariant for the Boltzmann equation. Theorem~\ref{thm:data}(b) shows that for some bounded $B$ no choice of a space can give a full stable manifold.
+\emph{Special nonlinearities.} In \cite{PZ3} the same authors use the space of all functions for which the suprema in time of the components in a spectral representation of $A$ are square integrable. If this space is invariant under $x\mapsto B(x,x)$, for instance if the kernel of $B$ in this representation is absolutely bounded, they obtain a full stable manifold, a graph over a neighbourhood of $0$ in $\HH_+$ \cite[Theorem~1.5]{PZ3}. On this manifold $\kappa(x)$ is a $C^1$ function of $h=x_+(0)$ whose derivative at $h=0$ is the identity, so it takes all values in a neighbourhood of $0$ in $\HH_+$. As $\kappa(x)\in\Ran(A_+^{1/2})$ if $x\in H^1(0,\infty)$, the manifold contains solutions outside $H^1$ if $\Ran A_+$ is not closed. This is not stated explicitly in \cite{PZ3}, but it is said there that the condition $\kappa(x)\in\Ran(A_+^{1/2})$ is not needed \cite[Section~4]{PZ3}. They also show that the space is not invariant for all bounded $B$ \cite[Section~3.2]{PZ3}, and they do not know whether it is invariant for the Boltzmann equation. Theorem~\ref{thm:data}(b) shows that for some bounded $B$ no choice of a space can give a full stable manifold.
 
-\emph{Definite operators.} If $A\ge0$ is injective, then $y=Ax$ satisfies $y'=-(1-\cG)(A^{-1}y)$, a fully nonlinear parabolic equation. In this case bounded decaying solutions for all small data $x(0)\in\HH$ follow from the theory of such equations; see Da Prato and Lunardi \cite{DPL} and Lunardi \cite[Section~9.1]{Lu}. The same reduction applies if $A$ is injective and $\sigma(A)\cap(-\eps,0)=\emptyset$ for some $\eps>0$. For such $A$ Theorem~\ref{thm:data}(a) is not new in substance; it is a statement on the stable manifold of a saddle point. See also Petzeltov\'a and Staffans \cite{PS} for fully nonlinear equations in a Hilbert space. We give a short proof. If the spectrum of $A$ accumulates at $0$ from both sides, as for the Boltzmann equation, then \eqref{eq:main} is ill-posed in both directions of time. The stable manifold theorems for ill-posed equations that we know, for instance those of ElBialy \cite{El} and of Cheng and de la Llave \cite{CL}, assume that the nonlinearity is of lower order than the linear part. In $x'=-A^{-1}x+A^{-1}\cG(x)$ both parts have the same order. An unrefereed preprint of Shatah and Zeng \cite{SZ} admits nonlinearities of the same order, but takes data in the domain of a power of the generator.
+\emph{Definite operators.} If $A\ge0$ is injective, then $y=Ax$ satisfies $y'=-(1-\cG)(A^{-1}y)$, a fully nonlinear parabolic equation. In this case bounded decaying solutions for all small data $x(0)\in\HH$ follow from the theory of such equations; see Da Prato and Lunardi \cite{DPL} and Lunardi \cite[Section~9.1.1]{Lu}. For $\cG(x)=B(x,x)$ this is a limiting case of the theory of critical spaces of Pr\"uss, Simonett and Wilke \cite{PSW}. They consider $u'+Su=F(u,u)$, where $F$ is bilinear and bounded from the domain of $S^\beta$ to the ground space, $\beta<1$. Here $S=A^{-1}$, the ground space has the norm $|A\,\cdot\,|$, and $\beta=1$. As $\beta\to1$ their critical space of initial data becomes $\HH$; the spaces $\cK_s$ with $s>\frac12$ are subcritical. The reduction to a parabolic equation also applies if $A$ is injective and $\sigma(A)\cap(-\eps,0)=\emptyset$ for some $\eps>0$. For such $A$ Theorem~\ref{thm:data}(a) is not new in substance; it is a statement on the stable manifold of a saddle point, see \cite[Section~9.1.2]{Lu}. See also Petzeltov\'a and Staffans \cite{PS} for fully nonlinear equations in a Hilbert space. We give a short proof.
 
-\emph{The Boltzmann equation.} For hard spheres, solutions of the half-space problem for incoming data that are small in a weighted supremum norm in the velocity and satisfy finitely many solvability conditions were constructed by Ukai, Yang and Yu \cite{UYY}, Golse \cite{Go}, and Bernhoff and Golse \cite{BG}. They are bounded and decay exponentially. H.~Chen \cite{Ch} proves for some of them that $\partial_zf\in L^p$ for $p<2$, and that $\partial_zf\in L^2$ away from the boundary. So bounded solutions outside $H^1$ are to be expected in this setting, although we did not find a statement. Liu and Yu \cite{LY} study invariant manifolds for hard spheres in a weighted supremum norm in position and velocity; compare the remarks in \cite[Section 1.4.1]{PZ1} and \cite[Section 4]{PZ3}. For the stationary equation in bounded convex domains, $f$ has $s$ derivatives in $L^2$ with respect to the space variable for all $s<1$, also in the weakly nonlinear case and for sufficiently regular boundary data, by an unrefereed preprint of Kawagoe \cite{Ka}; for the linearized equation $H^1$ regularity can fail if the boundary has a flat part, by I-K.~Chen, Hsia, Kawagoe and Su \cite{CHKS}. These proofs use the structure of the collision operator.
+\emph{Ill-posed equations.} If the spectrum of $A$ accumulates at $0$ from both sides, as for the Boltzmann equation, then \eqref{eq:main} is ill-posed in both directions of time. Apart from \cite{PZ1,PZ3}, the stable manifold theorems for ill-posed equations that we know, for instance those of ElBialy \cite{El} and of Cheng and de la Llave \cite{CL}, assume that the nonlinearity is of lower order than the linear part. In $x'=-A^{-1}x+A^{-1}\cG(x)$ both parts have the same order. On the whole line such problems have been treated by maximal regularity and related methods: Mielke \cite{Mi2} constructs centre manifolds for quasilinear elliptic equations in cylindrical domains, Arendt and Duelli \cite{AD} solve quasilinear parabolic and elliptic equations, and Pogan and Zumbrun \cite{PZ2} construct centre manifolds for \eqref{eq:Q} in weighted $H^1$ spaces. An unrefereed preprint of Shatah and Zeng \cite{SZ} admits nonlinearities of the same order, but takes data in the domain of a power of the generator.
+
+\emph{The Boltzmann equation.} For hard spheres, solutions of the half-space problem were constructed by Ukai, Yang and Yu \cite{UYY}, Golse \cite{Go}, and Bernhoff and Golse \cite{BG}, for incoming data that are close to the equilibrium in a weighted supremum norm in the velocity and satisfy finitely many solvability conditions. They are bounded and converge exponentially. H.~Chen \cite{Ch} proves for some of them that $\partial_zf\in L^p$ for $p<2$, and that $\partial_zf\in L^2$ away from the boundary. So bounded solutions outside $H^1$ are to be expected in this setting, although we did not find a statement. Liu and Yu \cite{LY} study invariant manifolds for hard spheres in a weighted supremum norm in position and velocity. Zumbrun \cite{Zu} disputes a resolvent estimate that is used there; see also the reply \cite{LY2} of Liu and Yu, and \cite[Section~4]{PZ3}. For the stationary equation in a bounded convex domain with sufficiently regular boundary data, $f$ has $s$ derivatives in $L^2$ with respect to the space variable for all $s<1$. This is due to I-K.~Chen, Chuang, Hsia and Su \cite{CCHS} for the linearized equation if the boundary has positive Gaussian curvature, and to Kawagoe \cite{Ka} (unrefereed preprint) without the curvature condition and for the nonlinear equation with boundary data close to a Maxwellian. For the linearized equation $H^1$ regularity can fail if the boundary has a flat part, by I-K.~Chen, Hsia, Kawagoe and Su \cite{CHKS}. These proofs use the structure of the collision operator.
 
 \emph{Large $H^1$ norm.} If ``not small in $H^1$'' is understood as ``of finite but arbitrarily large $H^1$ norm'', then under \eqref{eq:NZ} examples follow already from a contraction in $L^2(0,\infty)$ and the smoothing estimates of \cite{NZ}; see Remark~\ref{rem:easy}.
 
-\emph{What is new.} As far as we know, the following is new: Theorems~\ref{thm:exist} and~\ref{thm:mfd} for operators $A$ whose spectrum accumulates at $0$ from both sides, Theorem~\ref{thm:conv}, Proposition~\ref{prop:large} and Theorem~\ref{thm:data}(b). The proof of Theorem~\ref{thm:conv} is the energy method of \cite{NZ}. A different question on \eqref{eq:main}, the regularity of bounded solutions at positive times for nonlinearities that are only Lipschitz, is treated in the companion preprint \cite{Iv}.
+\emph{What is new.} As far as we know, the following is new: Theorems~\ref{thm:exist} and~\ref{thm:mfd} for operators $A$ whose spectrum accumulates at $0$ from both sides, Theorem~\ref{thm:conv}, Theorem~\ref{thm:data}(b), and Propositions~\ref{prop:large} and~\ref{prop:kappa}. The proof of Theorem~\ref{thm:conv} is the energy method of \cite{NZ}. A different question on \eqref{eq:main}, the regularity of bounded solutions at positive times for nonlinearities that are only Lipschitz, is treated in the companion preprint \cite{Iv}.
 
 \subsection{The idea of the proof}\label{ss:idea}
 We describe the proof of Theorem~\ref{thm:exist} for $\cG(x)=B(x,x)$. In a spectral representation of $A$ the operator $\cT=(A\frac d{dt}+1)^{-1}$ on the line is, for every spectral parameter $a$, the convolution with the probability density $|a|^{-1}e^{-|t/a|}\one_{\{t/a>0\}}$. By Minkowski's inequality $\cT$ is a contraction on $L^2(\R;\HH)$ and on $H^s(\R;\HH)$ for all $s$. For $s>\frac12$ the space $H^s$ is contained in $L^\infty$, and $B(x,x)\in H^s$ for $x\in H^s$. For $\kappa\in\HH_+$ let $U\kappa(t)=e^{-tA_+^{-1}}\kappa$. By scaling, for $\frac12<s\le1$,
@@ -237,7 +241,7 @@ We apply this with $\ell=1$ to $f(t_0+\cdot)$, $t_0\ge0$, and use \eqref{eq:cs}.
 \section{The linear equation}\label{s:linear}
 
 \subsection{Spectral representation}
-Let $\alpha=\|A\|$. We assume $A\ne0$; for $A=0$ all statements of this paper are trivial, because then \eqref{eq:main} reads $x=\cG(x)$. By the spectral theorem we may assume that $\HH=L^2(\Omega,\nu)$ is the space of real square integrable functions on a finite measure space and that $A$ is the multiplication by a measurable function $a\colon\Omega\to[-\alpha,\alpha]$. We write functions of time as $f(t,\omega)$. The space $\HH_+$ consists of all $\kappa\in\HH$ with $\kappa=0$ almost everywhere on $\{a\le0\}$. By Fubini's theorem, $\|f\|_J^2$ and $[f]_{s,J}^2$ are the integrals over $\Omega$ of the same quantities for the scalar functions $f(\cdot,\omega)$. If $f\in X_s$ with $s>\frac12$, then for almost every $\omega$ the function $f(\cdot,\omega)$ is in the scalar space $H^s(0,\infty)$, and its value at $0$ is $f(0)(\omega)$. So we can argue for fixed $\omega$ and integrate over $\Omega$.
+Let $\alpha=\|A\|$. We assume $A\ne0$; for $A=0$ all statements of this paper are trivial, because then \eqref{eq:main} reads $x=\cG(x)$. By the spectral theorem we may assume that $\HH=L^2(\Omega,\nu)$ is the space of real square integrable functions on a finite measure space and that $A$ is the multiplication by a measurable function $a\colon\Omega\to[-\alpha,\alpha]$. We write functions of time as $f(t,\omega)$. The space $\HH_+$ consists of all $\kappa\in\HH$ with $\kappa=0$ almost everywhere on $\{a\le0\}$. By Fubini's theorem, $\|f\|_J^2$ and $[f]_{s,J}^2$ are the integrals over $\Omega$ of the same quantities for the scalar functions $f(\cdot,\omega)$. If $f\in X_s$ with $s>\frac12$, then for almost every $\omega$ the function $f(\cdot,\omega)$ is in the scalar space $H^s(0,\infty)$, and its value at $0$ is $f(0)(\omega)$, because both numbers are limits of the averages $\ell^{-1}\int_0^\ell f(t,\omega)\,dt$ along a sequence $\ell\to0$. So we can argue for fixed $\omega$ and integrate over $\Omega$.
 
 For $a\ne0$ let $k_a(t)=|a|^{-1}e^{-|t/a|}$ if $t/a>0$ and $k_a(t)=0$ otherwise, and let $k_0$ be the unit mass at $0$. These are probability measures on $\R$, and
 \begin{equation}\label{eq:ka}
@@ -319,7 +323,7 @@ This section follows \cite[Section~2]{NZ}. We use the identity of \cite[Lemma~2.
 For smooth $z$ this holds because $A$ is self-adjoint. In general one mollifies $z$; both sides converge in $L^1_\loc(J)$. We always use the continuous representative of $\ip{Az}z$.
 
 \begin{lemma}\label{lem:energy}
-Let $0\le\gamma<1$ and $c=(1-\gamma)/\alpha$. Let $x\in L^\infty((0,\infty);\HH)$ and $Ax\in H^1_\loc((0,\infty);\HH)$ satisfy $(Ax)'=-x+g$ almost everywhere, where $|g(t)|\le\gamma|x(t)|$ and $|g(t)-g(t')|\le\gamma|x(t)-x(t')|$ for almost all $t$, $t'$. Let $N=\|x\|_{L^\infty}$. There is a constant $C$, depending only on $\alpha$ and $\gamma$, such that the following holds.
+Let $0\le\gamma<1$ and $c=(1-\gamma)/\alpha$. Let $x\in L^\infty((0,\infty);\HH)$ and $Ax\in H^1_\loc((0,\infty);\HH)$ satisfy $(Ax)'=-x+g$ almost everywhere, where $|g(t)|\le\gamma|x(t)|$ and $|g(t)-g(t')|\le\gamma|x(t)-x(t')|$ for all $t$, $t'$ outside a null set. Let $N=\|x\|_{L^\infty}$. There is a constant $C$, depending only on $\alpha$ and $\gamma$, such that the following holds.
 \begin{enumerate}
 \item[(i)] $\int_t^\infty|x|^2\le\frac\alpha{2(1-\gamma)}N^2e^{-2ct}$ for $t\ge0$. In particular, $x\in L^2((0,\infty);\HH)$.
 \item[(ii)] $x\in H^1((t,\infty);\HH)$ for every $t>0$, and $\int_t^\infty|x'|^2\le\bigl(\frac{1+\gamma}{2(1-\gamma)}\bigr)^2\frac{N^2}t$.
@@ -436,6 +440,49 @@ Therefore the map $x\mapsto x-\mathcal N(\cG\circ x)$, which is of class $C^1$ f
 \subsection{Proof of Theorem~\ref{thm:exist}}\label{ss:pexist}
 Let $s\in(\frac12,1)$ and $0<c<(1-m)/\alpha$. We choose $\gamma\in(m,1)$ with $c\le(1-\gamma)/\alpha$, and $s_1\in(s,1)$ with $s_1>s_0$. Let $\kappa_0\in\cK_{s_1}\setminus\cK_1$ be as in Lemma~\ref{lem:free}(iv). By Theorem~\ref{thm:mfd}(a), for every small $\beta>0$ there is $x_\beta\in\cM_{s_1,\eta}$ with $\kappa(x_\beta)=\beta\kappa_0$, and $\|x_\beta\|_{s_1}\to0$ as $\beta\to0$. By Theorem~\ref{thm:mfd}(b), $x_\beta\notin H^1(0,\infty)$. The function $x_\beta$ is continuous on $[0,\infty)$, and by \eqref{eq:sup} $\sup|x_\beta|\le C\|x_\beta\|_{s_1}<r$ for small $\beta$. So $x=x_\beta$ and $g=\cG\circ x_\beta$ satisfy the hypotheses of Lemma~\ref{lem:energy}. By part (iii) of this lemma $|x_\beta(t)|\le C\sup|x_\beta|\,e^{-ct}$ for $t\ge0$, and by part (ii) $x_\beta\in H^1(t_0,\infty)$ for every $t_0>0$. If $\int_0^1|x_\beta'|^2dt$ were finite, then $x_\beta$ would be in $H^1(0,\infty)$. As $\|x_\beta\|_s\le C\|x_\beta\|_{s_1}$, we can take $x=x_\beta$ with $\beta$ small.\qed
 
+\subsection{The restriction \texorpdfstring{$s>s_0$}{s>s0}}\label{ss:restr}
+\begin{proposition}\label{prop:kappa}
+For every $m\in(0,1)$ there are bounded self-adjoint operators $A$ and $L$, $A$ injective and $\|L\|=m$, a number $s\in(\frac12,1)$, and a solution $x\ne0$ in $H^s(0,\infty)$ of $(Ax)'=-x+Lx$ with $(x(0)-Lx(0))_+=0$. Moreover $x\notin H^1(0,\infty)$. So for $\cG(x)=Lx$ the statements \textup{(a)} and \textup{(b)} of Theorem~\ref{thm:mfd} are false for this $s$ and for every smaller $s>\frac12$, whatever $\eta>0$ is.
+\end{proposition}
+
+\begin{proof}
+In this proof the letters $c$, $h$, $q$, $r$, $\mu$, $E$ and $R$ have a new meaning, and operators are extended to the complexification of $\HH$ where this is needed.
+
+\emph{Step 1: the operators.} Let $\HH=\ell^2(\{0,1,2,\dots\};\R^2)$, $J=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$, $c=\operatorname{artanh}m$, and
+\[
+h(z)=\frac1\pi\log\frac{1+z}{1-z},\qquad\Phi(z)=e^{-ch(z)J}=\cos(ch(z))-\sin(ch(z))\,J\qquad(|z|<1).
+\]
+The Taylor coefficients of $\Phi$ are real matrices, and $h$ maps the disc conformally onto the strip $|\operatorname{Im}h|<\frac12$. As $J$ is normal with the eigenvalues $\pm i$, we have $|\Phi^{\pm1}|\le K:=e^{c/2}$. For a bounded analytic matrix function $\Psi(z)=\sum_{k\ge0}\Psi_kz^k$ and the shift $(Rx)_n=x_{n+1}$ let $(\Psi(R)x)_n=\sum_{k\ge0}\Psi_kx_{n+k}$. Then $\|\Psi(R)\|\le\sup|\Psi|$ and $(\Psi\widetilde\Psi)(R)=\Psi(R)\widetilde\Psi(R)$. Let $W=\Phi(R)$, so that $W^{-1}=\Phi^{-1}(R)$, let $\mu=(1-m^2)^{1/2}$ and $L=1-\mu WW^{\mathsf T}$. The operator $WW^{\mathsf T}$ is the block Toeplitz operator with the symbol $\Phi\Phi^*$ on the unit circle; its block in row $n$ and column $j$ is the Fourier coefficient of $\Phi\Phi^*$ with the index $j-n$. Since $\operatorname{Im}h(e^{i\lambda})=\frac12\operatorname{sgn}\lambda$ for $0<|\lambda|<\pi$,
+\[
+\mu\,\Phi\Phi^*(e^{i\lambda})=\mu\,e^{-2ic\operatorname{Im}h(e^{i\lambda})J}=\mu\bigl(\cosh c-i\operatorname{sgn}(\lambda)\sinh c\,J\bigr)=1-im\operatorname{sgn}(\lambda)J .
+\]
+So $L$ is self-adjoint, and $\|L\|=m$ is the supremum of its symbol. For $q\ge2$ let $(Dx)_n=q^{-n}x_n$, $\Sigma=\diag(1,-1)$ on $\R^2$, and $A=W\Sigma DW^{\mathsf T}$. This operator is bounded, self-adjoint and injective. Let $P$ and $P_0$ be the spectral projections of $A$ and of $\Sigma D$ for the interval $(0,\infty)$.
+
+\emph{Step 2: the solutions.} Let $\frac12<s<1$, let $f\in P_0\HH$ with $\sum_nq^{(2s-1)n}|f_n|^2<\infty$, $(E_tf)_n=e^{-\mu q^nt}f_n$ and $x(t)=(W^{\mathsf T})^{-1}E_tf$. Then $Ax=WDE_tf$ and $(Ax)'=-\mu WE_tf=-\mu WW^{\mathsf T}x=-x+Lx$. By Lemma~\ref{lem:free}(ii), applied to $\mu^{-1}\Sigma D$, we have $x\in H^s(0,\infty)$. Moreover $(x(0)-Lx(0))_+=\mu PWW^{\mathsf T}x(0)=\mu PWf$. We shall find $q$, $s$ and $f\ne0$ with $PWf=0$. Then $x\notin H^1(0,\infty)$, because otherwise $x=\cS Lx$ and $\|x'\|\le\|(Lx)'\|\le m\|x'\|$ by Lemmas~\ref{lem:equiv} and~\ref{lem:S}, and $x=0$. The multiples $\beta x$, $\beta\in\R$, are solutions with $\kappa(\beta x)=0$, and they belong to $H^{s'}(0,\infty)$ for $\frac12<s'\le s$. This gives the last assertion.
+
+\emph{Step 3: a limit problem.} For $0<r<1$ let $\ell^2_r$ be the space of all real sequences $f$ with $|f|_r^2:=\sum_nr^{-2n}|f_n|^2<\infty$, identified with the sequences $(f_n,0)_n$ in $P_0\HH$. For $f\in\ell^2_r$ we have $P_0Wf=u(R)f$ with $u(z)=\cos(ch(z))$. The zeros of $u$ in the disc are $\pm z_k$, $z_k=\tanh\frac{(2k+1)\pi^2}{4c}$, $k\ge0$, and they are simple. We fix $r\in(z_0,z_1)$. Then $u(z)=(1-z^2/z_0^2)v(z)$, where $v$ and $1/v$ are analytic in a neighbourhood of $\{|z|\le r\}$. Since $R$ has norm $r$ on $\ell^2_r$, the operator $v(R)$ is bounded on $\ell^2_r$ with the bounded inverse $(1/v)(R)$. The kernel of $1-z_0^{-2}R^2$ contains the sequence $(z_0^n)\in\ell^2_r$. The shift $R_+$ to the right has norm $1/r$ on $\ell^2_r$, and $RR_+=1$; so $-z_0^2R_+^2(1-z_0^2R_+^2)^{-1}$ is a bounded right inverse of $1-z_0^{-2}R^2$. Hence $u(R)$ has on $\ell^2_r$ a nontrivial kernel and a bounded right inverse $Q$. Neither the kernel nor $Q$ depends on $q$.
+
+\emph{Step 4: the projections.} Let $q^{-\theta}=r$ and $s=\frac12+\theta$. For large $q$ we have $0<\theta\le\frac14$. Then $|f|_r=|D^{-\theta}f|$, and the condition in Step~2 is $f\in\ell^2_r$. We show that for $\vartheta\in\{0,\theta\}$
+\begin{equation}\label{eq:PP}
+\|D^{-\vartheta}(P-P_0)D^\vartheta\|\le Cq^{-1/4},
+\end{equation}
+where $C$ depends only on $m$. The Taylor coefficients of $\Phi^{\pm1}$ have norm at most $K$, and $\Phi(0)=1$. So the blocks of $E=A-\Sigma D$ satisfy $|E_{nj}|\le2K^2q^{-\max(n,j)}$ for $n\ne j$ and $|E_{nn}|\le2K^2q^{-n-1}$, and Schur's test gives $\|D^{-1/2-\vartheta}ED^{-1/2+\vartheta}\|\le Cq^{-1/4}$. Also $Dx=\bigl(D(W^{\mathsf T})^{-1}D^{-1}\bigr)\Sigma W^{-1}Ax$, and the blocks of $D(W^{\mathsf T})^{-1}D^{-1}$ have norm at most $Kq^{-(n-j)}$ for $n\ge j$ and vanish for $n<j$. So $|Dx|\le2K^2|Ax|$, and $|D^\rho x|\le2K^2\bigl||A|^\rho x\bigr|$ for $0\le\rho\le1$ by the L\"owner--Heinz inequality. By duality, for every $\varphi\in\HH$ there is $\chi$ with $D^\vartheta\varphi=|A|^\vartheta\chi$ and $|\chi|\le2K^2|\varphi|$. The principal value of $\int_{-\infty}^\infty a(1+i\omega a)^{-1}d\omega$ is $\pi\operatorname{sgn}a$ for real $a\ne0$, and
+\[
+A(1+i\omega A)^{-1}-\Sigma D(1+i\omega\Sigma D)^{-1}=(1+i\omega\Sigma D)^{-1}E(1+i\omega A)^{-1}.
+\]
+Hence, for $\varphi\in\HH$ and finitely supported $\psi$,
+\[
+2\pi\ip{(P-P_0)D^\vartheta\varphi}{D^{-\vartheta}\psi}=\int_{-\infty}^\infty\ip{E(1+i\omega A)^{-1}|A|^\vartheta\chi}{(1-i\omega\Sigma D)^{-1}D^{-\vartheta}\psi}\,d\omega .
+\]
+We write $E=D^{1/2+\vartheta}(D^{-1/2-\vartheta}ED^{-1/2+\vartheta})D^{1/2-\vartheta}$ and use the Cauchy--Schwarz inequality and
+\[
+\bigl|D^{1/2-\vartheta}(1+i\omega A)^{-1}|A|^\vartheta\chi\bigr|\le2K^2\bigl||A|^{1/2}(1+i\omega A)^{-1}\chi\bigr|,\qquad\int_{-\infty}^\infty\bigl||A|^{1/2}(1+i\omega A)^{-1}\chi\bigr|^2d\omega=\pi|\chi|^2,
+\]
+and the last identity for $\Sigma D$ and $\psi$. This proves \eqref{eq:PP}.
+
+\emph{Step 5: conclusion.} The operator $D^{-\theta}WD^\theta=\Phi(rR)$ has norm at most $K$. By \eqref{eq:PP} we have $P_0PWf=u(R)f+R_1f$ for $f\in\ell^2_r$, where the norm of $R_1=P_0(P-P_0)W$ on $\ell^2_r$ is at most $CKq^{-1/4}$. Let $q$ be large, let $f_0\ne0$ be in the kernel of $u(R)$, and let $f=f_0-Q(1+R_1Q)^{-1}R_1f_0$. Then $f\ne0$ and $(u(R)+R_1)f=0$, that is, $P_0PWf=0$. So $y=PWf$ satisfies $y=Py-P_0y=(P-P_0)y$. As $\|P-P_0\|<1$ for large $q$ by \eqref{eq:PP}, $y=0$.
+\end{proof}
+
 \section{Closed range, and large solutions}\label{s:conv}
 
 \subsection{Proof of Theorem~\ref{thm:conv} and Corollary~\ref{cor:iff}}
@@ -472,7 +519,7 @@ If $A$ is not injective, there are simpler examples, even with discontinuous sol
 
 \section{Traces of bounded solutions}\label{s:traces}
 
-In this section $\cG(x)=B(x,x)$ with a bounded bilinear map $B$, and $b=\|B\|$.
+In this section $\cG(x)=B(x,x)$ with a bounded bilinear map $B$, and $b=\|B\|$, unless stated otherwise.
 
 \subsection{Existence of the trace}\label{ss:traces}
 Let $x$ be a bounded solution on $(0,T)$. Then $(Ax)'$ is bounded, so $Ax$ extends to a Lipschitz function on $[0,T)$. For $v\in\HH_+$ we have $\ip{x(t)}{A_+v}=\ip{Ax(t)}v\to\ip{Ax(0)}v$ as $t\to0$. Since $\Ran A_+$ is dense in $\HH_+$ and $x$ is bounded, $x_+(t)$ converges weakly in $\HH_+$ as $t\to0$ outside a null set. For the limit $x_+(0)$ we have $A_+x_+(0)=(Ax)_+(0)$.
@@ -491,7 +538,7 @@ We integrate over $\Omega$ and obtain
 Let $\widetilde\cG\colon\HH\to\HH$ be Lipschitz with a constant $\gamma<1$ and $\widetilde\cG(0)=0$. For every $g\in\HH_+$ there is exactly one weak solution $x\in L^2((0,\infty);\HH)$ of $(Ax)'=-x+\widetilde\cG(x)$ with $A_+^{1/2}x_+(t)\to g$ as $t\to0$ outside a null set. It is the fixed point of the map $x\mapsto u_g+\cT^+(\widetilde\cG\circ x)$, where $u_g(t,\omega)=a^{-1/2}e^{-t/a}g(\omega)$ if $a=a(\omega)>0$ and $u_g(t,\omega)=0$ otherwise.
 \end{lemma}
 
-For linear equations such data are used in \cite[Proposition~3.10]{NZ}.
+For linear equations such data are used in \cite{Be} and in \cite[Proposition~3.10]{NZ}.
 
 \begin{proof}
 We have $\|u_g\|^2=\frac12|g|^2$, $(Au_g)'=-u_g$ and $A_+^{1/2}u_g(t)=U g(t)\to g$ as $t\to0$. The map $x\mapsto u_g+\cT^+(\widetilde\cG\circ x)$ is a contraction on $L^2((0,\infty);\HH)$ with the constant $\gamma$. By \eqref{eq:T} and \eqref{eq:halftrace} its fixed point has the asserted properties. Conversely, let $x$ be a solution as in the lemma. Then $w=x-u_g-\cT^+(\widetilde\cG\circ x)\in L^2((0,\infty);\HH)$ satisfies $(Aw)'=-w$ and $A_+^{1/2}w_+(t)\to0$ as $t\to0$. By Lemma~\ref{lem:free}(iii), $w=k(\omega)e^{-t/a}\one_{\{a>0\}}$. As $|a^{1/2}ke^{-t/a}|$ increases when $t$ decreases, $k=0$.
@@ -607,7 +654,9 @@ Since $(r_n)\in\ell^2$ and $\delta\ne0$, it follows that $(c_n)\in\ell^2$, a con
 \begin{remark}\label{rem:example}
 (a) For $A=\diag(1;2^{-k};-2^{-n})_{k,n\ge1}$ the choice \eqref{eq:order} is not needed. We take for $e_0$, $e_k$ and $f_n$ the vectors of the standard basis. Then $E_0=e^{-t}$, $E_k=e^{-2^kt}$, $w_n=2^ne^{-2^nt}$ and $q_{nk}=2^n/(2^n+2^k+1)$, and \eqref{eq:qnk} holds. The other steps do not change. This is the example in Section~\ref{ss:data}.
 
-(b) By Step 3, $q_{nk}$ is close to $1$ if $k$ is much smaller than $n$ and close to $0$ if $k$ is much larger than $n$. So the matrix of the map $(\eta_k)\mapsto(c_n)$ is, up to a bounded operator, the part of the matrix $(\frac1{n-k})$ below the diagonal. The proof uses the well-known fact that this triangular truncation of a bounded matrix is not bounded on $\ell^2$.
+(b) By Step 3, $q_{nk}$ is close to $1$ if $k$ is much smaller than $n$ and close to $0$ if $k$ is much larger than $n$. So the matrix of the map $(\eta_k)\mapsto(c_n)$ is, up to a bounded operator, the part of the matrix $(\frac1{n-k})$ below the diagonal. Hence Step~4 is an instance of the well-known fact that the triangular truncation of a bounded matrix need not be bounded on $\ell^2$.
+
+(c) The obstruction is present already for linear equations. Let $\eps\ne0$ and $\cG(x)=Lx$ with $Lx=\eps\sum_{n\ge1}\sum_{k\ge1,\,k\ne n}\frac{\ip x{e_k}}{n-k}\,f_n$, so that $\|L\|\le\pi|\eps|$. Bounded solutions and their traces are defined as before. The same proof, with $E_0$ replaced by $1$ and $\delta^2$ by $\eps\delta$, shows that for $\delta\ne0$ the vector $\delta\sum_{k\ge1}\eta_ke_k$ is not the trace of a bounded solution on any interval $(0,T)$. So, whenever the spectrum of $A$ accumulates at $0$ from both sides, there are operators $L$ with arbitrarily small norm such that the half-space problem for $(Ax)'=-(1-L)x$ does not have a bounded solution for all data in $\HH_+$.
 \end{remark}
 
 \section{The steady Boltzmann equation}\label{s:boltz}
@@ -660,24 +709,31 @@ so $A_{11}\oplus A_{\mathrm r}=Z^*AZ$ with a bounded and boundedly invertible op
 
 \emph{The set of traces.} Suppose that the spectrum of $A$ accumulates at $0$ from both sides. Which $h\in\HH_+$ are traces of small bounded solutions for all bounded $B$? Theorem~\ref{thm:mfd} gives solutions for all $\kappa(x)=(x(0)-\cG(x(0)))_+$ that are small in $\cK_s$ for some $s>\frac12$, and Theorem~\ref{thm:data}(b) shows that smallness in $\HH_+$ is not enough. We do not know the exact condition, even for $A=\diag(1;2^{-k};-2^{-n})$. We also do not know whether the reduced Boltzmann equation of Section~\ref{s:boltz} has a full stable manifold in the Hilbert space of \cite{PZ1}.
 
-\emph{The parameter $\kappa(x)$.} If $D\cG(0)\ne0$ and $A$ is indefinite, we use $\kappa(x)$ as a parameter only for $s$ close to $1$. We do not know whether Theorem~\ref{thm:mfd}(a) holds for all $s\in(\frac12,1)$ in this case.
+\emph{The parameter $\kappa(x)$.} If $D\cG(0)\ne0$ and $A$ is indefinite, we use $\kappa(x)$ as a parameter only for $s$ close to $1$. By Proposition~\ref{prop:kappa} this is in general not possible for $s$ close to $\frac12$. We do not know the smallest admissible $s_0$ in Theorem~\ref{thm:mfd} as a function of $\|D\cG(0)\|$.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
+\enlargethispage{2\baselineskip}
 \begin{thebibliography}{99}
 
 \bibitem{AD}
 W.~Arendt and M.~Duelli, \emph{Maximal $L^p$-regularity for parabolic and elliptic equations on the line}, J. Evol. Equ. \textbf{6} (2006), no.~4, 773--790.
 
+\bibitem{Be}
+R.~Beals, \emph{An abstract treatment of some forward-backward problems of transport and scattering}, J. Funct. Anal. \textbf{34} (1979), no.~1, 1--20.
+
 \bibitem{BG}
 N.~Bernhoff and F.~Golse, \emph{On the boundary layer equations with phase transition in the kinetic theory of gases}, Arch. Ration. Mech. Anal. \textbf{240} (2021), no.~1, 51--98; arXiv:1909.00034.
 
-\bibitem{CHKS}
-I-K.~Chen, C.-H.~Hsia, D.~Kawagoe and J.-K.~Su, \emph{Geometric effects on $W^{1,p}$ regularity of the stationary linearized Boltzmann equation}, Indiana Univ. Math. J. \textbf{74} (2025), no.~6, 1749--1791; arXiv:2311.12387.
-
 \bibitem{Ch}
 H.~Chen, \emph{On regularity of a kinetic boundary layer}, Nonlinear Anal. \textbf{261} (2025), Paper No.~113891; arXiv:2406.06916.
+
+\bibitem{CCHS}
+I-K.~Chen, P.-H.~Chuang, C.-H.~Hsia and J.-K.~Su, \emph{A revisit of the velocity averaging lemma: on the regularity of stationary Boltzmann equation in a bounded convex domain}, J. Stat. Phys. \textbf{189} (2022), no.~2, Paper No.~17; arXiv:2011.00180.
+
+\bibitem{CHKS}
+I-K.~Chen, C.-H.~Hsia, D.~Kawagoe and J.-K.~Su, \emph{Geometric effects on $W^{1,p}$ regularity of the stationary linearized Boltzmann equation}, Indiana Univ. Math. J. \textbf{74} (2025), no.~6, 1749--1791; arXiv:2311.12387.
 
 \bibitem{CL}
 H.~Cheng and R.~de~la~Llave, \emph{Stable manifolds to bounded solutions in possibly ill-posed PDEs}, J. Differential Equations \textbf{268} (2020), no.~8, 4830--4899.
@@ -697,6 +753,9 @@ R.~L.~Frank and R.~Seiringer, \emph{Sharp fractional Hardy inequalities in half-
 \bibitem{Go}
 F.~Golse, \emph{Analysis of the boundary layer equation in the kinetic theory of gases}, Bull. Inst. Math. Acad. Sin. (N.S.) \textbf{3} (2008), no.~1, 211--242.
 
+\bibitem{GMP}
+W.~Greenberg, C.~van~der~Mee and V.~Protopopescu, \emph{Boundary Value Problems in Abstract Kinetic Theory}, Operator Theory: Advances and Applications \textbf{23}, Birkh\"auser, Basel, 1987.
+
 \bibitem{Iv}
 Curated by Paata Ivanisvili, \emph{Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity}, companion preprint, 2026.
 
@@ -705,6 +764,9 @@ D.~Kawagoe, \emph{$H^s_x$ regularity of solutions to the stationary Boltzmann eq
 
 \bibitem{LY}
 T.-P.~Liu and S.-H.~Yu, \emph{Invariant manifolds for steady Boltzmann flows and applications}, Arch. Ration. Mech. Anal. \textbf{209} (2013), no.~3, 869--997.
+
+\bibitem{LY2}
+T.-P.~Liu and S.-H.~Yu, \emph{Letter to the editors in chief}, Kinet. Relat. Models \textbf{11} (2018), no.~1, 215--217.
 
 \bibitem{Lu}
 A.~Lunardi, \emph{Analytic Semigroups and Optimal Regularity in Parabolic Problems}, Birkh\"auser, Basel, 1995.
@@ -715,11 +777,17 @@ G.~M\'etivier and K.~Zumbrun, \emph{Existence and sharp localization in velocity
 \bibitem{Mi}
 A.~Mielke, \emph{\"Uber maximale $L^p$-Regularit\"at f\"ur Differentialgleichungen in Banach- und Hilbert-R\"aumen}, Math. Ann. \textbf{277} (1987), no.~1, 121--133.
 
+\bibitem{Mi2}
+A.~Mielke, \emph{Reduction of quasilinear elliptic equations in cylindrical domains with applications}, Math. Methods Appl. Sci. \textbf{10} (1988), no.~1, 51--66.
+
 \bibitem{NZ}
 F.~Nazarov and K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet. Relat. Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862.
 
 \bibitem{PS}
 H.~Petzeltov\'a and O.~J.~Staffans, \emph{Spectral decomposition and invariant manifolds for some functional partial differential equations}, J. Differential Equations \textbf{138} (1997), no.~2, 301--327.
+
+\bibitem{PZ2}
+A.~Pogan and K.~Zumbrun, \emph{Center manifolds for a class of degenerate evolution equations and existence of small-amplitude kinetic shocks}, J. Differential Equations \textbf{264} (2018), no.~11, 6752--6808; arXiv:1612.05676.
 
 \bibitem{PZ1}
 A.~Pogan and K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet. Relat. Models \textbf{12} (2019), no.~1, 1--36; arXiv:1607.03028 (numbering as in version~2 of the preprint).
@@ -727,11 +795,17 @@ A.~Pogan and K.~Zumbrun, \emph{Stable manifolds for a class of singular evolutio
 \bibitem{PZ3}
 A.~Pogan and K.~Zumbrun, \emph{Reverse norms and $L^\infty$ exponential decay for a class of degenerate evolution systems arising in kinetic theory}, J. Math. Anal. Appl. \textbf{475} (2019), no.~1, 190--202; arXiv:1701.04443 (numbering as in the preprint).
 
+\bibitem{PSW}
+J.~Pr\"uss, G.~Simonett and M.~Wilke, \emph{Critical spaces for quasilinear parabolic evolution equations and applications}, J. Differential Equations \textbf{264} (2018), no.~3, 2028--2074; arXiv:1708.08550.
+
 \bibitem{SZ}
 J.~Shatah and C.~Zeng, \emph{Invariant manifolds for capillary waves and a class of quasilinear PDEs}, preprint, arXiv:2602.17844.
 
 \bibitem{UYY}
 S.~Ukai, T.~Yang and S.-H.~Yu, \emph{Nonlinear boundary layers of the Boltzmann equation. I. Existence}, Comm. Math. Phys. \textbf{236} (2003), no.~3, 373--393.
+
+\bibitem{Zu}
+K.~Zumbrun, \emph{$L^\infty$ resolvent bounds for steady Boltzmann's equation}, Kinet. Relat. Models \textbf{10} (2017), no.~4, 1255--1257; arXiv:1612.06916.
 
 \end{thebibliography}
 

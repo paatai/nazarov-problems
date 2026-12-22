@@ -610,6 +610,7 @@ problems:
     locator: Thm 1.1
   papers:
   - mini-observations
+  - centered-lerner-inequality
   target: centered-lerner-inequality
   progress: full
   result: solved
@@ -1291,7 +1292,7 @@ problems:
   year: 2012
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: solved for d = 1 and d = 2, for d ≥ 3 in the range 1/p + 1/q ≤ d/(d − 1). Let T be a Calderón–Zygmund operator on ℝᵈ whose standard kernel is bounded qualitatively, as in the source, and let 1 < p, q < ∞, with 1/p + 1/q ≤ d/(d − 1) if d ≥ 3. Suppose that every dyadic cube Q supports functions b¹_Q ∈ L^p and b²_Q ∈ L^q of mean one such that T b¹_Q ∈ L^{q′}(Q) and T*b²_Q ∈ L^{p′}(Q), with normalized norms bounded uniformly in Q; the last two conditions are tested on Q only, not on 2Q. Then T is bounded on L²(ℝᵈ), with norm controlled by d, α, p, q and the implied constants. Proof: a cut-off that does not vary where b_Q is concentrated turns b_Q into a buffered test function, and the theorem of Hytönen and Nazarov for buffered systems applies. A second proof replaces their Cotlar inequality by one that needs no buffer and uses their theorem for maximal truncations. The same holds for the truncations T_δ, uniformly in δ, if T_δ and its adjoint are tested (this sentence was checked by the hostile audit only). New as far as we can tell. Known before without buffer: 1/p + 1/q ≤ 1 (Auscher–Yang, Auscher–Routin), and p, q ≤ 2 with 1/p + 1/q < 1 + 1/(d max(p, q)) (Martikainen–Mourgoglou–Tolsa for antisymmetric kernels; Merlo–Mourgoglou–Puliatti, unrefereed, in general); so the gain for d = 1 is small. Open: d ≥ 3 and 1/p + 1/q > d/(d − 1)'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: H. Martikainen, M. Mourgoglou, X. Tolsa, J. Funct. Anal. 274 (2018); unbuffered testing in a range beyond duality
@@ -1300,6 +1301,20 @@ problems:
   - label: A. Merlo, M. Mourgoglou, C. Puliatti, arXiv preprint (2026); maximal truncations for all p, q; full unbuffered range left open
     url: https://arxiv.org/abs/2610.40135
     locator: Cors. 1.4–1.5; §1.1
+  target: local-tb-unbuffered
+  progress: partial
+  result: partial
+  short_title: 'Local Tb theorem with L^p test functions: testing Tb_Q on the cube Q itself suffices for all exponents if d = 1, 2, and for 1/p + 1/q ≤ d/(d − 1) if d ≥ 3'
+  keywords:
+  - local Tb theorem
+  - Calderón–Zygmund operators
+  - accretive systems
+  - testing conditions
+  - Cotlar inequality
+  - maximal truncations
+  - Hardy–Littlewood–Sobolev inequality
+  - cut-off functions
+  recorded: '2026-12-21 23:47 PT'
 - id: N050
   slug: rectifiability-from-a-bounded-n-riesz-transform
   title: Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version
@@ -4192,22 +4207,24 @@ problems:
   year: 2003
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the question is made precise (open form: for logarithmic potentials of mass at most 1 that are nonpositive on the disc, and delta bounded below, is cap{u <= -c delta} >= (cap E)^(c+epsilon) once cap E is small?); relative to the disc (Green capacity) the ideal power bound holds exactly and is sharp (known in substance); for logarithmic capacity it holds with an explicit constant for sets away from the circle, with a sharp loss factor near the circle; explicit Moebius examples show that no power bound with exponent below 1 holds uniformly and that no constant-factor bound holds for fixed delta (new as far as we can tell); open: the precise form for sets near the circle'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the precise form: let u be the logarithmic potential of a positive measure of mass at most 1, minus a constant, with u ≤ 0 on the unit disc 𝔻 and u ≤ −δ on a Borel set E ⊂ 𝔻 of positive logarithmic capacity. Then cap{z ∈ 𝔻 : u(z) ≤ −cδ} ≥ k (cap E)^c min{1, δ/log(1/cap E)}^(1−c) for all c in (0,1) and all δ > 0, with an absolute constant k. Hence for all ε, δ₀ > 0 the bound (cap E)^(c+ε) holds if δ ≥ δ₀ and cap E is small, as Borichev, Nazarov and Sodin suggested for the interval. The exact order of the best bound is known: for δ ≤ Λ = log(1/cap E) the infimum is comparable, with constants depending only on c, to (cap E)^c R^(1−c), where R (Λ − log(1/R)) = δ; for fixed δ and Λ → ∞, R ~ δ/Λ. So the ideal bound (cap E)^c is false even up to constants, and no exponent below 1 is possible uniformly in δ. New as far as we can tell; the tools are classical (two-constants theorem, truncated equilibrium potentials). Not determined: the best constants. Earlier results stay on the sheet: the ideal bound holds exactly for the Green capacity of the disc (known in substance), and for E away from the circle'
   openness_file: catalog/openness/E1_uncertainty.md
-  target: disc-capacity
-  progress: partial
-  result: partial
-  short_title: Capacity of sublevel sets of logarithmic potentials in the disc
+  papers:
+  - disc-capacity
+  target: disc-capacity-2
+  progress: full
+  result: solved
+  short_title: 'Capacity of sublevel sets of logarithmic potentials in the disc: the bound (cap E)^(c+ε) and its exact order'
   keywords:
   - logarithmic capacity
-  - Green capacity
-  - subharmonic functions
   - logarithmic potentials
   - sublevel sets
+  - subharmonic functions
+  - two-constants theorem
+  - Remez-type inequalities
+  - Green capacity
   - quasianalytic functions
-  - Moebius transformations
-  recorded: 2026-12-07 14:13 PT
-  recorded_commit: f3a6f9f
+  recorded: '2026-12-21 23:47 PT'
 - id: N148
   slug: constructive-proof-and-sharp-quantitative-form-o
   title: Constructive proof and sharp quantitative form of Beurling's theorem
@@ -5038,7 +5055,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: for the bilinear model in the range of solutions that are small in L^∞. Let A₊ be the positive part of A (its restriction to the spectral subspace of (0,∞)). (a) If 𝒢 satisfies the condition (1.2) of the source, every bounded weak solution of (Ax)′ = −x + 𝒢(x) belongs to H¹(0,∞) if and only if A₊ has closed range; if not, that is, if the positive spectrum of A accumulates at 0, there are arbitrarily small, continuous, exponentially decaying solutions on [0,∞) with ∫₀¹|x′|² = ∞, singular only at t = 0. (b) For 𝒢(x) = B(x,x), with any bounded bilinear B, the same holds for solutions that are small in L^∞ (sup|x| < 1/(2‖B‖) suffices); this applies to the steady Boltzmann equation with hard spheres near an equilibrium with nonzero characteristic speeds, where such solutions are known in substance. For 1/2 < s < 1 the small solutions in H^s form a C¹ manifold, strictly larger than the H¹ stable manifold of Pogan and Zumbrun if the range is not closed. There is no full stable manifold over all small data for every bounded B: for A = diag(1; 2^{−k}; −2^{−n}) there are a bounded B and arbitrarily small data without a bounded solution (for general A with spectrum accumulating at 0 from both sides this has been checked only once). Method: the fixed-point scheme of Pogan and Zumbrun in a space between H¹ and L^∞. New as far as we can tell, except for 𝒢 = 0, A ≥ 0, special B (Pogan–Zumbrun 2019) and hard spheres. Open: solutions of the bilinear model that are large in L^∞ (for them the criterion fails); the exact set of traces of small bounded solutions. Older results on singularities at times t > 0 stay on the sheet (paper final): for every Lipschitz constant γ > 0 there are bounded decaying solutions that are not Lipschitz, if A has non-closed range and some positive spectrum; conversely, if sup‖D𝒢‖ < 1 and D𝒢 is Dini continuous on bounded sets, all bounded solutions are C¹'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: for the bilinear model in the range of solutions that are small in L^∞. Let A₊ be the positive part of A (its restriction to the spectral subspace of (0,∞)). (a) If 𝒢 satisfies the condition (1.2) of the source, every bounded weak solution of (Ax)′ = −x + 𝒢(x) belongs to H¹(0,∞) if and only if A₊ has closed range; if not, that is, if the positive spectrum of A accumulates at 0, there are arbitrarily small, continuous, exponentially decaying solutions on [0,∞) with ∫₀¹|x′|² = ∞, singular only at t = 0. (b) For 𝒢(x) = B(x,x), with any bounded bilinear B, the same holds for solutions that are small in L^∞ (sup|x| < 1/(2‖B‖) suffices); this applies to the steady Boltzmann equation with hard spheres near an equilibrium with nonzero characteristic speeds, where such solutions are known in substance. For 1/2 < s < 1 the small solutions in H^s form a C¹ manifold, strictly larger than the H¹ stable manifold of Pogan and Zumbrun if the range is not closed. There is no full stable manifold over all small data for every bounded B: for A = diag(1; 2^{−k}; −2^{−n}) there are a bounded B and arbitrarily small data without a bounded solution (the same holds for every A whose spectrum accumulates at 0 from both sides). Method: the fixed-point scheme of Pogan and Zumbrun in a space between H¹ and L^∞. New as far as we can tell, except for 𝒢 = 0, A ≥ 0, special B (Pogan–Zumbrun 2019) and hard spheres. Open: solutions of the bilinear model that are large in L^∞ (for them the criterion fails); the exact set of traces of small bounded solutions. Older results on singularities at times t > 0 stay on the sheet (paper final): for every Lipschitz constant γ > 0 there are bounded decaying solutions that are not Lipschitz, if A has non-closed range and some positive spectrum; conversely, if sup‖D𝒢‖ < 1 and D𝒢 is Dini continuous on bounded sets, all bounded solutions are C¹'
   openness_file: catalog/openness/F_operators_pde.md
   status_refs:
   - label: A. Pogan, K. Zumbrun, J. Math. Anal. Appl. 475 (2019); full stable manifold for special bilinear maps, asked for in general
@@ -5049,6 +5066,7 @@ problems:
     locator: Thm 1.3, §1.4.2
   papers:
   - nonsmooth-decay
+  - bounded-not-h1
   target: bounded-not-h1
   progress: full
   result: solved
@@ -5065,8 +5083,7 @@ problems:
   - Kirszbraun extension
   - operator-valued Fourier multipliers
   - Dini continuity
-  recorded: '2026-12-21 21:48 PT'
-  recorded_commit: '12acd49c'
+  recorded: '2026-12-21 23:47 PT'
 - id: N181
   slug: backward-uniqueness-for-ax-x-g-x-under-the-smoot
   title: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
@@ -5624,26 +5641,27 @@ problems:
   source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
   source_short: Craciun–Nazarov–Pantea
   year: 2010
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Positive answer for every number of species. (1) "Boundedness and persistence of weakly reversible mass-action systems", manuscript without named human authors, 25 September 2026 (public since 6 October 2026, version 1), DOI 10.83295/uqxj-jw3d (preprint, unrefereed; automated assistance disclosed by the authors), Theorem 1.1: for every weakly reversible network with complexes in ℤ^d_{≥0} and constant positive rates, every solution with positive initial values exists for all t ≥ 0 and satisfies ε ≤ c_i(t) ≤ 1/ε for all i and t, where ε ∈ (0,1) depends on the network, the rates and the initial point. This is persistence together with boundedness. (2) "Uniform permanence in weakly reversible mass-action systems", manuscript without named human authors, 5 October 2026 (version 1), DOI 10.83295/22ah-eh9h (unrefereed; automated assistance disclosed by the authors), Theorem 1.1: every positive stoichiometric class contains a compact convex invariant set that every solution in the class enters in finite time (permanence). For rates that depend on time, with values in [η, 1/η], see N201 (M. Mislan; T. Correia, with a second proof). Both manuscripts were read completely, line by line, by two independent readers of this project (2026-12-21; catalog/recheck/deep_check_N199_N202_A.md and catalog/recheck/deep_check_N199_N202_B.md); no gap found, no repair needed. The status does not rest on a computation or on the public machine-checked formalization. No objection was found. The curator is not an author.'
+  our_status: 'found already solved in the literature (manuscript of 25 September 2026 without named human authors, Theorem 1.1; proof checked independently twice by this project). Every solution of a weakly reversible mass-action system with constant rates that starts at a positive point stays in a compact subset of the open positive orthant, for every number of species and of linkage classes. Every positive stoichiometric class even has a compact convex absorbing set (permanence; manuscript of 5 October 2026, Theorem 1.1). Before, this was known for two species, for strongly endotactic networks, and under further conditions. No result of our own. Not settled, and not part of the question: bounds of a realistic size'
   openness_file: catalog/openness/G_prob_comb.md
-  status_refs:
-  - label: Boundedness and persistence of weakly reversible mass-action systems, preprint without named human authors (25 Sep 2026); claimed, unrefereed; states the full conjecture, with boundedness
+  solution_refs:
+  - label: Boundedness and persistence of weakly reversible mass-action systems (2026; manuscript without named human authors, version 1, unrefereed)
     url: https://doi.org/10.83295/uqxj-jw3d
-    locator: Thm 1.1
-  - label: Uniform permanence in weakly reversible mass-action systems, preprint without named human authors (5 Oct 2026); claimed, unrefereed; states permanence in every class, which implies persistence
+    locator: 'Theorem 1.1 (proof: Lemma 2.1, Cor. 2.2, Lemmas 3.1, 3.2, Prop. 3.3)'
+  - label: Uniform permanence in weakly reversible mass-action systems (2026; manuscript without named human authors, version 1, unrefereed); permanence in every class
     url: https://doi.org/10.83295/22ah-eh9h
-    locator: Thm 1.1
-  - label: E. Feliu, arXiv:2610.11679 (2026 preprint); says these claimed proofs still await validation
-    url: https://arxiv.org/abs/2610.11679
-    locator: Introduction, after Theorem A
-  - label: C. Pantea, SIAM J. Math. Anal. 44 (2012); two-dimensional stoichiometric subspace, any number of species — all bounded trajectories are persistent
-    url: https://doi.org/10.1137/110840509
-    locator: Cor. 5.1
-  - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); permanence if every linkage class has the full stoichiometric subspace, in every dimension
-    url: https://doi.org/10.1137/130928170
-    locator: Thm 1.1, Cor. 8.9
+    locator: Theorem 1.1
+  short_title: 'Persistence Conjecture for chemical reaction networks: in a weakly reversible mass-action system no concentration tends to zero, even along a sequence of times'
+  keywords:
+  - persistence
+  - permanence
+  - mass-action kinetics
+  - weakly reversible networks
+  - chemical reaction network theory
+  - polynomial dynamical systems
+  - invariant polytopes
+  - piecewise affine Lyapunov functions
 - id: N200
   slug: extended-persistence-conjecture-endotactic-varia
   title: Extended Persistence Conjecture (endotactic κ-variable systems)
@@ -5653,29 +5671,30 @@ problems:
   source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
   source_short: Craciun–Nazarov–Pantea
   year: 2010
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Positive answer for every number of species, with permanence. (1) M. Mislan, "Endotactic permanence and quantitative recovery with vanishing reverse rates", preprint, 17 October 2026, version 1.0, DOI 10.5281/zenodo.23442568 (unrefereed; automated assistance disclosed by the author), Theorem 2.2: for every endotactic network with complexes in ℝ^d_{≥0}, every positive stoichiometric class contains one compact convex set K that is invariant and absorbs all solutions, uniformly for initial points in a compact set and for all measurable rates with values in a fixed compact interval of positive numbers. The proof uses Lemma 2.1 and Corollary 2.2 of "Boundedness and persistence of weakly reversible mass-action systems", manuscript without named human authors, 25 September 2026, version 1, DOI 10.83295/uqxj-jw3d. (2) T. Correia, "Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks", preprint, 13 December 2026, version 1.0, DOI 10.5281/zenodo.25154257 (unrefereed; automated assistance disclosed by the author), Theorem 1: a second, self-contained proof with explicit constants for complexes in ℤ^d_{≥0} (same strategy, independent proof of the key lemma). The proofs (Sections 2–5 of (1) with the lemma; Theorem 1 and Sections 2–5 of (2)) were read line by line by two independent readers of this project (2026-12-21; catalog/recheck/deep_check_N199_N202_A.md and catalog/recheck/deep_check_N199_N202_B.md); no gap found. The status does not rest on a computation or on a formalization. No objection was found. The curator is not an author.'
+  our_status: 'found already solved in the literature (Mislan, October 2026, Theorem 2.2, and with a second proof Correia, December 2026, Theorem 1; preprints; proofs checked independently twice by this project). Every endotactic mass-action system whose rates are measurable functions of time with values in [η, 1/η] is persistent, and even permanent, for every number of species. Before, this was known for two species and for strongly endotactic networks, and for bounded trajectories in some further cases. No result of our own. Not settled, and not part of the question: bounds of a realistic size (the explicit exponents are doubly exponential in the number of species), and networks that are not endotactic'
   openness_file: catalog/openness/G_prob_comb.md
-  status_refs:
-  - label: T. Correia, Zenodo deposit (13 Dec 2026; claimed, unrefereed; automated assistance disclosed by the author); claims quantitative permanence for every ordinary endotactic network with measurable rates in a fixed positive interval
-    url: https://doi.org/10.5281/zenodo.25154257
-    locator: abstract (first result)
-  - label: M. Mislan, Zenodo deposit (17 Oct 2026; claimed, unrefereed; automated assistance disclosed by the author); claims an absorbing compact set in every positive class
+  solution_refs:
+  - label: M. Mislan, Endotactic permanence and quantitative recovery with vanishing reverse rates (17 October 2026; preprint, version 1.0, unrefereed)
     url: https://doi.org/10.5281/zenodo.23442568
-    locator: Thm 2.2
-  - label: G. Craciun, arXiv:1501.02860 (v3, 2026; claimed, unrefereed); claims persistence of all bounded trajectories of weakly reversible, and also of endotactic, κ-variable systems
-    url: https://arxiv.org/abs/1501.02860
-    locator: final Remark of Section 8, with footnote (v3)
-  - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension
-    url: https://doi.org/10.1137/130928170
-    locator: Thm 1.1
-  - label: C. Pantea, SIAM J. Math. Anal. 44 (2012); two-dimensional stoichiometric subspace, κ-variable rates — bounded trajectories are persistent if the stoichiometric subnetworks are lower-endotactic
-    url: https://doi.org/10.1137/110840509
-    locator: Thm 5.1
-  - label: C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks with constant rates
-    url: https://doi.org/10.1007/s00285-026-02378-2
-    locator: Thm 6.5 (arXiv:2409.01598v2 numbering)
+    locator: 'Theorem 2.2 (proof: Sections 3–5)'
+  - label: T. Correia, Constructive quantitative permanence, … for endotactic chemical reaction networks (13 December 2026; preprint, version 1.0, unrefereed); second proof, explicit constants
+    url: https://doi.org/10.5281/zenodo.25154257
+    locator: 'Theorem 1 (proof: Sections 2–5)'
+  - label: Boundedness and persistence of weakly reversible mass-action systems (2026; manuscript without named human authors, version 1, unrefereed); the approximation lemma used in the first proof
+    url: https://doi.org/10.83295/uqxj-jw3d
+    locator: Lemma 2.1, Cor. 2.2
+  short_title: 'Extended Persistence Conjecture: in endotactic mass-action systems whose rates vary in time between two positive constants, no concentration tends to zero, even along a sequence of times'
+  keywords:
+  - persistence
+  - endotactic networks
+  - time-dependent rates
+  - mass-action kinetics
+  - chemical reaction network theory
+  - polynomial dynamical systems
+  - invariant polytopes
+  - piecewise affine Lyapunov functions
 - id: N201
   slug: extended-permanence-conjecture-endotactic-variab
   title: Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems)
@@ -5685,24 +5704,31 @@ problems:
   source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
   source_short: Craciun–Nazarov–Pantea
   year: 2010
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Positive answer for every number of species, for mass-action and for power-law systems. (1) M. Mislan, "Endotactic permanence and quantitative recovery with vanishing reverse rates", preprint, 17 October 2026, version 1.0, DOI 10.5281/zenodo.23442568 (unrefereed; automated assistance disclosed by the author), Theorem 2.2: for every endotactic network with complexes in ℝ^d_{≥0} and every positive stoichiometric class there is one compact convex set K in the class that is invariant and absorbs all solutions, uniformly for initial points in a compact set and for all measurable rates with values in a fixed compact interval of positive numbers. The proof uses Lemma 2.1 and Corollary 2.2 of "Boundedness and persistence of weakly reversible mass-action systems", manuscript without named human authors, 25 September 2026, version 1, DOI 10.83295/uqxj-jw3d. (2) T. Correia, "Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks", preprint, 13 December 2026, version 1.0, DOI 10.5281/zenodo.25154257 (unrefereed; automated assistance disclosed by the author): Theorem 1, a second, self-contained proof with explicit constants for complexes in ℤ^d_{≥0} (same strategy, independent proof of the key lemma); Proposition 6.1, the case of arbitrary real exponents and reaction vectors. The proofs (Sections 2–5 of (1) with the lemma; Theorem 1, Sections 2–5 and Proposition 6.1 of (2)) were read line by line by two independent readers of this project (2026-12-21; catalog/recheck/deep_check_N199_N202_A.md and catalog/recheck/deep_check_N199_N202_B.md); no gap found. Repair: (1) also covers negative exponents if the exponent in the lower bound for the monomials is replaced by the largest ℓ¹ norm of a source. The status does not rest on a computation or on a formalization. No objection was found. The curator is not an author.'
+  our_status: 'found already solved in the literature (Mislan, October 2026, Theorem 2.2, and with a second proof Correia, December 2026, Theorem 1 and Proposition 6.1; preprints; proofs checked independently twice by this project). For every endotactic mass-action or power-law system (arbitrary real exponents, any number of species) whose rates are measurable functions of time with values in [η, 1/η], every positive stoichiometric class contains one compact convex set that is invariant and absorbs all solutions, for all such rates at the same time. A condensed complete proof is on the sheet. Before, this was known for two species and for strongly endotactic networks. No result of our own. Not settled, and not part of the question: bounds of a realistic size (the explicit exponents are doubly exponential in the number of species), and networks that are not endotactic'
   openness_file: catalog/openness/G_prob_comb.md
-  status_refs:
-  - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks, also with real exponents, are permanent in every dimension
-    url: https://doi.org/10.1137/130928170
-    locator: Thm 1.1; Section 3.1
-  - label: B. Boros, J. Hofbauer, SIAM J. Appl. Dyn. Syst. 19 (2020); weakly reversible networks with one linkage class, real exponents and variable rates
-    url: https://doi.org/10.1137/19M1248431
-    locator: Thm 4.2
-  - label: C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks with constant rates
-    url: https://doi.org/10.1007/s00285-026-02378-2
-    locator: Thm 6.5 (arXiv:2409.01598v2 numbering)
-  - label: M. Mislan, Zenodo deposit and Hexagon preprint (Oct 2026), with a machine-checked formalization; claimed, unrefereed; automated assistance disclosed by the author; claims the full statement
+  solution_refs:
+  - label: M. Mislan, Endotactic permanence and quantitative recovery with vanishing reverse rates (17 October 2026; preprint, version 1.0, unrefereed)
     url: https://doi.org/10.5281/zenodo.23442568
-  - label: T. Correia, Zenodo deposit (13 Dec 2026); claimed, unrefereed; automated assistance disclosed by the author; claims a constructive quantitative version
-    url: https://doi.org/10.5281/zenodo.25154258
+    locator: 'Theorem 2.2 (proof: Sections 3–5)'
+  - label: T. Correia, Constructive quantitative permanence, … for endotactic chemical reaction networks (13 December 2026; preprint, version 1.0, unrefereed); second proof, explicit constants, and all real exponents
+    url: https://doi.org/10.5281/zenodo.25154257
+    locator: 'Theorem 1, Prop. 6.1 (proof: Sections 2–6)'
+  - label: Boundedness and persistence of weakly reversible mass-action systems (2026; manuscript without named human authors, version 1, unrefereed); the approximation lemma used in the first proof
+    url: https://doi.org/10.83295/uqxj-jw3d
+    locator: Lemma 2.1, Cor. 2.2
+  short_title: 'Extended Permanence Conjecture: endotactic mass-action and power-law systems with rates between two positive constants have a compact absorbing set of positive states in every compatibility class'
+  keywords:
+  - permanence
+  - endotactic networks
+  - power-law systems
+  - time-dependent rates
+  - mass-action kinetics
+  - chemical reaction network theory
+  - absorbing sets
+  - invariant polytopes
+  - piecewise affine Lyapunov functions
 - id: N202
   slug: global-attractor-conjecture-horn-1974
   title: Global Attractor Conjecture (Horn 1974)
@@ -5712,26 +5738,27 @@ problems:
   source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
   source_short: Craciun–Nazarov–Pantea
   year: 2010
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Positive answer for every number of species. "Boundedness and persistence of weakly reversible mass-action systems", manuscript without named human authors, 25 September 2026 (public since 6 October 2026, version 1), DOI 10.83295/uqxj-jw3d (preprint, unrefereed; automated assistance disclosed by the authors), Theorem 1.1: every solution of a weakly reversible mass-action system with constant rates that starts at a positive point stays in a compact subset of the open positive orthant. Complex-balanced systems are weakly reversible, so the Lyapunov function of Horn and Jackson and the invariance principle of LaSalle give convergence to the positive equilibrium of the class (Remark 3.5 there; the deduction is on the sheet with all details). The complete proof was read line by line by two independent readers of this project (2026-12-21; catalog/recheck/deep_check_N199_N202_A.md and catalog/recheck/deep_check_N199_N202_B.md); no gap found, no repair needed. The persistence theorem has a second proof (same strategy, independent proof of the key lemma), for endotactic networks: T. Correia, preprint, 13 December 2026, version 1.0, DOI 10.5281/zenodo.25154257, Theorem 1 (unrefereed; automated assistance disclosed by the author), checked in the same way. The proof proposed in G. Craciun, arXiv:1501.02860v3 (23 September 2026) is not used: both readers found that for four or more species one step (Section 8, Step 2) is described but not proved there; the statement needed is true (Correia, Proposition 6.2). The status does not rest on a computation or on a formalization. No objection was found. The curator is not an author.'
+  our_status: 'found already solved in the literature (manuscript of 25 September 2026 without named human authors, Theorem 1.1 and Remark 3.5; proof checked independently twice by this project). In every complex-balanced mass-action system with constant rates, every solution that starts at a positive point converges to the positive equilibrium of its stoichiometric compatibility class. The new part is the persistence theorem for weakly reversible systems (N199); the deduction from it is classical and is on the sheet with all details. Before, the conjecture was known for stoichiometric subspaces of dimension at most three, for one linkage class, for strongly endotactic networks, and under further conditions. No result of our own. Not settled, and not part of the question: the speed of convergence'
   openness_file: catalog/openness/G_prob_comb.md
-  status_refs:
-  - label: G. Craciun, arXiv:1501.02860 (v3, 2026; claimed, unrefereed); claims a proof
-    url: https://arxiv.org/abs/1501.02860
-    locator: Theorems C–D (v3)
-  - label: Boundedness and persistence of weakly reversible mass-action systems, preprint without named human authors (25 Sep 2026); claimed, unrefereed; its persistence claim would imply the conjecture
+  solution_refs:
+  - label: Boundedness and persistence of weakly reversible mass-action systems (2026; manuscript without named human authors, version 1, unrefereed)
     url: https://doi.org/10.83295/uqxj-jw3d
-    locator: Thm 1.1, Remark 3.5
-  - label: E. Feliu, arXiv:2610.11679 (2026 preprint); says the claimed proof still awaits validation
-    url: https://arxiv.org/abs/2610.11679
-    locator: Introduction, after Theorem A
-  - label: C. Pantea, SIAM J. Math. Anal. 44 (2012); the conjecture for stoichiometric subspaces of dimension three, any number of species
-    url: https://doi.org/10.1137/110840509
-    locator: Thm 6.3
-  - label: D. F. Anderson, A. Shiu, SIAM J. Appl. Math. 70 (2010); every dimension, if all boundary equilibria are vertices or lie in the interior of facets
-    url: https://doi.org/10.1137/090764098
-    locator: Thm 4.6
+    locator: 'Theorem 1.1 and Remark 3.5 (proof: Lemma 2.1, Cor. 2.2, Lemmas 3.1, 3.2, Prop. 3.3)'
+  - label: T. Correia, Constructive quantitative permanence, … for endotactic chemical reaction networks (13 December 2026; preprint, version 1.0, unrefereed); second proof of the persistence theorem
+    url: https://doi.org/10.5281/zenodo.25154257
+    locator: Theorem 1
+  short_title: 'Global Attractor Conjecture (Horn 1974): in a complex-balanced mass-action system every positive solution converges to the positive equilibrium of its compatibility class'
+  keywords:
+  - global attractor conjecture
+  - complex-balanced systems
+  - mass-action kinetics
+  - Lyapunov functions
+  - persistence
+  - weakly reversible networks
+  - chemical reaction network theory
+  - toric dynamical systems
 - id: N203
   slug: sample-complexity-of-worst-case-trace-reconstruc
   title: Sample complexity of worst-case trace reconstruction
@@ -6092,26 +6119,31 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for Brownian polymers in white-in-time Gaussian noise mollified in space (d ≥ 3, the whole open L² region) the factorization holds for |x−y| ≤ (t−s)^sigma with a polynomial rate for every sigma < 1, uniformly over endpoints after tilting by the drift, and it fails along every ballistic ray, so the sub-ballistic range is sharp. The range sigma < 3/4 was already known (Cosco–Nakajima–Nakashima 2022, Theorem B.1); new as far as we can tell are the rates for 3/4 ≤ sigma < 1, the full sub-ballistic statement and the sharpness. Open: fields correlated in time, non-Gaussian fields, and weak disorder beyond the L² region'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for Brownian polymers in d ≥ 3, in the whole open L² region (which contains all small β), the factorization formula is proved for two environments that are independent in time: Gaussian noise that is white in time and mollified in space, and a space-time Poisson point process seen through a ball of volume one. In both cases it holds for |x−y| ≤ (t−s)^σ with a polynomial rate for every σ < 1 and in the full range |x−y| = o(t−s); with point-to-line limits tilted by the velocity (y−x)/(t−s) it holds at every endpoint with L¹ error at most C(t−s)^{−(d−2)/(d+2)}; for β ≠ 0 the untilted formula fails along every ballistic ray, so the sub-ballistic range is optimal. Known before: Gaussian noise, σ < 3/4 with a rate (Cosco–Nakajima–Nakashima 2022, Theorem B.1); Poisson environment, no rate, diffusive scale (Vargas 2006, Theorem 2.9), which with the shear invariance of the Poisson measure gives |x−y| = o(t−s) without a rate. New as far as we can tell: the rates for 3/4 ≤ σ < 1 (Gaussian) and for all σ < 1 (Poisson), and the failure along ballistic rays. Open: fields correlated in time, other non-Gaussian fields, and weak disorder beyond the L² region'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: C. Cosco, S. Nakajima, M. Nakashima, Stochastic Process. Appl. (2022); factorization with a rate for sigma < 3/4 (white-in-time noise, L² region)
+  - label: C. Cosco, S. Nakajima, M. Nakashima, Stochastic Process. Appl. 151 (2022); factorization with a rate for σ < 3/4 (Gaussian noise white in time, L² region)
     url: https://arxiv.org/abs/2005.12689
     locator: Thm B.1, Rem. B.2
-  target: continuous-factorization
+  - label: V. Vargas, Ann. Inst. H. Poincaré Probab. Statist. 42 (2006); factorization without a rate at the diffusive scale for Brownian polymers in a Poisson environment (L² region)
+    url: https://doi.org/10.1016/j.anihpb.2005.08.002
+    locator: Thm 2.9
+  papers:
+  - continuous-factorization
+  target: polymer-factorization-poisson
   progress: partial
   result: partial
-  short_title: Factorization for continuum Brownian polymers in the whole sub-ballistic range
+  short_title: Factorization formula with rates for Brownian polymers in Gaussian noise and in a Poisson environment, in the whole sub-ballistic range
   keywords:
   - directed polymers
   - Brownian polymer
+  - Poisson environment
   - weak disorder
   - factorization formula
-  - Wiener chaos
-  - shear invariance
   - local limit theorem
-  recorded: 2026-12-08 10:03 PT
-  recorded_commit: abf94d1
+  - shear invariance
+  - rate of convergence
+  recorded: '2026-12-21 23:47 PT'
 - id: N216
   slug: tails-of-ln-z-and-growth-of-the-moments-of-z
   title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞

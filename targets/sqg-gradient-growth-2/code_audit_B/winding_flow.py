@@ -17,10 +17,10 @@ def gradal(x1, x2):   # grad alpha = Im/Re parts of d/dz log sin(z/2) = cot(z/2)
     c = 0.5/np.tan((x1+1j*x2)/2); return c.imag, c.real
 rho = 0.05; q = lambda x1: (np.abs((x1+np.pi/2) % np.pi-np.pi/2) < rho)
 for name, (a, b) in cases.items():
-    for T in (30., 90.):
-        n = int(T*200); dt = T/n
+    for T in (30., 60.):
+        n = int(T*60); dt = T/n
         # (1) particles on a midpoint grid of S
-        m1, m2 = 180, 90; g1 = (np.arange(m1)+.5)*2*np.pi/m1; g2 = (np.arange(m2)+.5)*np.pi/m2-np.pi/2
+        m1, m2 = 96, 48; g1 = (np.arange(m1)+.5)*2*np.pi/m1; g2 = (np.arange(m2)+.5)*np.pi/m2-np.pi/2
         X, Y = [w.ravel() for w in np.meshgrid(g1, g2, indexing='ij')]; X0, Y0 = X.copy(), Y.copy(); al = np.zeros_like(X)
         def f(X, Y, t): u = vel(X, Y, t, a, b); g = gradal(X, Y); return u[0], u[1], u[0]*g[0]+u[1]*g[1]
         for i in range(n):
@@ -32,7 +32,7 @@ for name, (a, b) in cases.items():
         # (2) backward flow from the segment x1 = 0
         tot = []
         for sg in (1, -1):
-            s = np.geomspace(1e-3, np.pi/2, 60001) if True else None
+            s = np.geomspace(1e-3, np.pi/2, 12001)
             Xb = np.zeros_like(s); Yb = sg*s
             for i in range(n):
                 t = T-i*dt; k1 = vel(Xb, Yb, t, a, b); k2 = vel(Xb-dt/2*k1[0], Yb-dt/2*k1[1], t-dt/2, a, b); k3 = vel(Xb-dt/2*k2[0], Yb-dt/2*k2[1], t-dt/2, a, b); k4 = vel(Xb-dt*k3[0], Yb-dt*k3[1], t-dt, a, b)

@@ -7,11 +7,11 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 ## Summary
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
-- **Solved before this project:** 57 (citations in the README).
-- **Solved in this repository:** 63 (49 answered positively or constructively, 14 disproved).
+- **Solved before this project:** 61 (citations in the README).
+- **Solved in this repository:** 64 (50 answered positively or constructively, 14 disproved).
 - **Partially solved in this repository:** 82 (the question itself remains open).
-- **Open, with no verified result of this project:** 35 (8 still open in the literature, 12 partially solved by others, 15 of unclear status).
-- **Papers:** 115 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Open, with no verified result of this project:** 30 (8 still open in the literature, 11 partially solved by others, 11 of unclear status).
+- **Papers:** 117 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -19,12 +19,12 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
-| SOLVED IN THE LITERATURE | 57 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 63 | answered by this project (49 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| SOLVED IN THE LITERATURE | 61 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
+| SOLVED IN THIS REPO | 64 | answered by this project (50 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
 | PARTIALLY SOLVED IN THIS REPO | 82 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 8 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status PARTIALLY SOLVED | 12 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status UNCLEAR | 15 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status PARTIALLY SOLVED | 11 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status UNCLEAR | 11 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
 ## 2. What was proved
@@ -42,7 +42,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N018 | disproved | Bumping only one weight in two-weight inequalities | the literal question has a negative answer (elementary tail example; folklore-level); the separated-bump conjecture is separate | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) |
 | N019 | solved | Bumping general measures: the A_2 condition with a power 1+ε of a logarithm of the averages gives L²(μ) → L²(ν) bounds for all Calderón–Zygmund operators; a variant contains the Orlicz bumps | solved in the form of the precise restatement, by a short combination of published results; the source fixes no notion of bump. Write ⟨σ⟩_Q = σ(Q)/\|Q\|. For arbitrary locally finite measures μ, ν on R^n every operator T_μ: L²(μ) → L²(ν) that comes from a … | — |
 | N022 | solved | Nonexistence of the Bellman function (27) for one-sided bumps | answer NO: the function B(u, v, L, A) with the properties (27) of the source, whose existence would prove the one-sided bump conjecture (N020), does not exist, even in the weakest (locally concave, integrated) reading of (27), for any δ, P, c > 0 and δ₁ < 2c, … | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) |
-| N023 | solved | Centered maximal function: the lower bound ‖Mf‖_p ≥ (1+ε)‖f‖_p (Lerner's inequality) holds in ℝⁿ, n ≥ 3, for all 1 < p < n/(n−2), and for balls for no larger p | solved: yes in all three cases. For n ≥ 3 and 1 < p < n/(n−2) there is a constant C = C(n,p) such that ‖f‖_p ≤ C‖M₀f − f‖_p for all 0 ≤ f ∈ L^p(ℝⁿ), where M₀ is the centered maximal operator of balls or, more generally, of the dilates of any centrally … | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) |
+| N023 | solved | Centered maximal function: the lower bound ‖Mf‖_p ≥ (1+ε)‖f‖_p (Lerner's inequality) holds in ℝⁿ, n ≥ 3, for all 1 < p < n/(n−2), and for balls for no larger p | solved: yes in all three cases. For n ≥ 3 and 1 < p < n/(n−2) there is a constant C = C(n,p) such that ‖f‖_p ≤ C‖M₀f − f‖_p for all 0 ≤ f ∈ L^p(ℝⁿ), where M₀ is the centered maximal operator of balls or, more generally, of the dilates of any centrally … | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf); [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) |
 | N024 | solved | Sharpness of (p/(p−1))^{1/p} for the uncentered maximal function | answer: YES, the constant in the lower bound ‖Mf‖_p ≥ (p/(p−1))^{1/p} ‖f‖_p for the uncentered maximal function M is the best possible, on the line and, in every dimension n, for parallelepipeds with sides parallel to n fixed vectors; paper final | [Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions](paper/maximal-lower-bound/main.pdf) |
 | N029 | partial | Lower bounds for uncentered maximal functions - a dimension-free gain for every p, covering constant below 2, no growth for cubes | partial: question (a) is answered for the uncentered operator, question (b) in part. (a) For every p > 1, every dimension n and every symmetric convex body K, ‖M₁f‖_p^p ≥ (1 + c/(1 + (p−1)²))‖f‖_p^p for all f ≥ 0, with an absolute constant c > 0. So the gain … | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) |
 | N031 | solved | Matrix-weighted bounds for positive sparse operators | answer NO for every matrix size d ≥ 3: in the dyadic formulation of the source (its §5 uses dyadic A₂ and A∞) there are 3×3 weights with [W]^{dy}_{A₂} ≤ Q and sparse families S with ‖L_S ⊗ I_d‖ ≥ cQ^{3/2}, so the exponent 3/2 cannot be improved (built on a … | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) |
@@ -52,6 +52,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N041 | partial | The Mateu–Prat–Verdera conjecture for measures on Cantor-type sets with large branching, every 0 < s < d | partial (modest): for compact sets E with a Cantor-type cell structure in which every cell has at least n_0 well separated children, at arbitrary positions, and for measures that give every child at most a constant times its equal share, boundedness of the … | — |
 | N045 | partial | The s-Riesz transform of s-dimensional measures on Cantor-type sets with large branching is unbounded | partial (modest): for compact sets E with a Cantor-type cell structure in which every cell has at least n_0 well separated children, at arbitrary positions, and for measures that give every child at most a constant times its equal share, boundedness of the … | — |
 | N047 | partial | Sharp constants in the maximum principle for Riesz transforms | partial: the maximum principle sup over space of \|R^s mu\| <= C sup over supp mu of \|R^s mu\| (measures with continuous density, 1 <= s < d-1) is neither proved nor refuted, but its best constant C*(d,s) is pinned down on natural subclasses. For measures with … | [The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds](paper/riesz-max-principle/main.pdf) |
+| N049 | partial | Local Tb theorem with L^p test functions: testing Tb_Q on the cube Q itself suffices for all exponents if d = 1, 2, and for 1/p + 1/q ≤ d/(d − 1) if d ≥ 3 | partial: solved for d = 1 and d = 2, for d ≥ 3 in the range 1/p + 1/q ≤ d/(d − 1). Let T be a Calderón–Zygmund operator on ℝᵈ whose standard kernel is bounded qualitatively, as in the source, and let 1 < p, q < ∞, with 1/p + 1/q ≤ d/(d − 1) if d ≥ 3. Suppose … | — |
 | N051 | partial | Flatness of AD-regular reflectionless measures (n-Riesz transform) | partial, recorded from N052: for n = d−1, a good (d−1)-AD-regular reflectionless measure whose support bounds a UR domain (e.g. a Lipschitz graph, the boundary of a two-sided chord-arc or NTA domain with AR boundary) is c·H^{d−1} on a hyperplane; for every n … | — |
 | N052 | partial | Rigidity of reflectionless measures for the s-Riesz transform | partial: (b) in codimension one when the support bounds a UR domain (μ = hσ with 0 < h ≤ C reflectionless ⇒ half-space, h constant; Lipschitz graphs, two-sided chord-arc and NTA domains with AR boundary). A half-space theorem in every codimension: if a linear … | — |
 | N053 | partial | AD-regular measures with bounded z-bar/z^2 singular integral - no self-similar or Moran example | partial (modest): no self-similar set answers the question. For every self-similar set generated by similarities with the strong separation condition and similarity dimension 1, not contained in a line, the singular integral with kernel z-bar/z^2 is unbounded … | [Singular integrals with kernel z̄/z^2 on self-similar and Moran sets](paper/ad-regular-zbar-kernel/main.pdf) |
@@ -125,7 +126,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N144 | partial | Product and derivative rules for the Bang degree | partial: derivative rule (if f vanishes somewhere, f′/A(1) has Bang degree ≤ N_A(e^{−(𝔫_f+2+log⁺A(1))}) − 1 in the shifted class); product rule fg ∈ C_{2A} with 𝔫^{(2A)}_{fg} ≤ N_A^{(2e)}(e^{−C_γ(𝔫_f+𝔫_g+1)}) in every regular class for the Bang degree … | — |
 | N145 | partial | Bang degree under real-analytic changes of variable | partial: answered under the natural reading when A(j)/j is bounded or tends to ∞. Under a real-analytic diffeomorphism φ the Bang degree is invariant exactly up to the change of threshold e ↦ κe, κ = max\|φ′\| (sharp in both directions when A(j)/j → ∞); a … | — |
 | N146 | solved | Level sets of logarithmic potentials - the sharp order \|E\|^c (log 1/\|E\|)^(-2(1-c)) | solved: for every c in (0,1), every epsilon > 0 and every delta_0 > 0 there is s_0 > 0 such that \|{u <= -c delta}\| >= \|E\|^{c+epsilon} whenever delta >= delta_0 and 0 < \|E\| <= s_0 (the bound expected by Borichev, Nazarov and Sodin; new as far as we can tell), … | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) |
-| N147 | partial | Capacity of sublevel sets of logarithmic potentials in the disc | partial (modest): the question is made precise (open form: for logarithmic potentials of mass at most 1 that are nonpositive on the disc, and delta bounded below, is cap{u <= -c delta} >= (cap E)^(c+epsilon) once cap E is small?); relative to the disc (Green … | [Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and Möbius obstructions](paper/disc-capacity/main.pdf) |
+| N147 | solved | Capacity of sublevel sets of logarithmic potentials in the disc: the bound (cap E)^(c+ε) and its exact order | solved in the precise form: let u be the logarithmic potential of a positive measure of mass at most 1, minus a constant, with u ≤ 0 on the unit disc 𝔻 and u ≤ −δ on a Borel set E ⊂ 𝔻 of positive logarithmic capacity. Then cap{z ∈ 𝔻 : u(z) ≤ −cδ} ≥ k (cap … | [Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and Möbius obstructions](paper/disc-capacity/main.pdf) |
 | N148 | solved | Constructive proof and a quantitative form of Beurling's theorem | solved in the following sense: (a) a proof of Beurling's theorem by constructive function theory for arbitrary sequences (inequalities of Bernstein and Remez, Taylor's formula); (b) a quantitative version for arbitrary sequences, an inequality between two … | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) |
 | N149 | partial | A Jacobi counterpart of Simon's higher-order Szegő conjecture - weights with at most double zeros, and a counterexample for zeros of order 4 | partial: for weights A ≥ 0 whose zeros in [−2, 2] are at most double, the sum rule functional Λ_A(J) is finite if and only if the quadratic condition ⟨A(J_0)dj, dj⟩ < ∞ holds together with dj ∈ ℓ⁴. If A has an interior zero of multiplicity at least 4 (under a … | — |
 | N151 | partial | Real-variable Beurling-Malliavin energy theorem - the two-step method cannot reach finite energy | partial (modest, negative): the two-step real-variable method of Mashreghi-Nazarov-Havin and Vasilyev (find a majorant whose Hilbert transform has derivative bounded above, then apply the real-variable admissibility theorem) cannot prove the … | [An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) |
@@ -143,7 +144,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N174 | solved | Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale | answer YES, in the sense of a supermartingale argument: the upper bound (1.10) for the conditional gauge is proved, for all 0 < α ≤ 2 and under the hypotheses of Frazier, Nazarov and Verbitsky, by an explicit supermartingale of the conditioned process, in the … | [A supermartingale proof of the reverse Jensen inequality for the conditional gauge](paper/reverse-jensen-gauge/main.pdf) |
 | N178 | disproved | Sharpness of the chemotactic half-time bound | answer for radial data (eighth pass): the formula τ_C ≈ L²/max{γ, log(εM₀)} asked about holds whenever min{L², 1/(εθ)} is at most a power of εM₀ and fails in the complementary gap regime; the exact two-sided order, under the hypotheses of Theorem 1.1 of the … | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) |
 | N179 | disproved | γ-free L¹ → L^∞ bound for the flat-top logarithmic Fokker–Planck flow | answer to the main question (a): NO, the γ-free bound fails (≳ γ^{1/2}/T general data, γ^{1/4}T^{−1/2} radial); later passes (recorded under N178) give the exact orders: γ^{1/4} for radial data (supremum over t ≥ 1) and γ^{1/2} log γ for general data (t ∈ … | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) |
-| N180 | solved | Degenerate evolution equation (Ax)′ = −x + 𝒢(x): small decaying solutions outside H¹(0,∞) exist exactly when the positive part of A has non-closed range | solved: for the bilinear model in the range of solutions that are small in L^∞. Let A₊ be the positive part of A (its restriction to the spectral subspace of (0,∞)). (a) If 𝒢 satisfies the condition (1.2) of the source, every bounded weak solution of (Ax)′ = … | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf) |
+| N180 | solved | Degenerate evolution equation (Ax)′ = −x + 𝒢(x): small decaying solutions outside H¹(0,∞) exist exactly when the positive part of A has non-closed range | solved: for the bilinear model in the range of solutions that are small in L^∞. Let A₊ be the positive part of A (its restriction to the spectral subspace of (0,∞)). (a) If 𝒢 satisfies the condition (1.2) of the source, every bounded weak solution of (Ax)′ = … | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf); [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) |
 | N181 | disproved | Backward uniqueness fails for (Ax)′ = −x + 𝒢(x) with C^∞ nonlinearity 𝒢 of small derivative: two bounded solutions can coincide from some time on and differ at all earlier times | disproved: backward uniqueness fails in general under the smoothness condition (1.2) of the source. For every γ ∈ (0, 1/4] and every s > 1 there are a compact, injective, positive self-adjoint operator A and a C^∞ map 𝒢 with 𝒢(0) = 0, sup‖D𝒢‖ ≤ γ and all … | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf) |
 | N182 | disproved | Failure of backward uniqueness for Lipschitz 𝒢 | answer: backward uniqueness can fail. For all γ, ε > 0 there are a bounded, self-adjoint, injective operator A on ℓ² without bounded inverse, a map 𝒢 with 𝒢(0) = 0 and Lipschitz constant at most γ, and a solution of (Ax)′ = −x + 𝒢(x) with sup norm at most ε … | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) |
 | N185 | solved | Bernoulli factories at the rate Δ_n^α for integer α (Zygmund case) | answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}; paper final | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) |
@@ -163,7 +164,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N211 | solved | Many maximal paths in last-passage percolation with countable or unbounded weights | solved: the DKNPS theorems (exponentially many maximal paths, point-to-anywhere and point-to-point, with probability at least 1 − e^{−δn}) extend to countable value sets and unbounded weights exactly under an exponential upper tail: for purely atomic … | [Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights](paper/lpp-weights/main.pdf) |
 | N213 | partial | Heat smoothing on the Hamming cube for functions with spectrum above level d: false for 1 < p < 2, open for p > 2; equivalent forms, top levels and levels proportional to n | partial (modest): equivalent forms and special levels. Let f be a real function on {−1,1}ⁿ with Walsh spectrum in {\|S\| ≥ d} (a tail function of level d). For each fixed p the weak form ‖Δf‖_p ≥ c′d‖f‖_p implies the conjecture ‖e^{−tΔ}f‖_p ≤ Ce^{−cdt}‖f‖_p … | [The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra](paper/heat-smoothing-real/main.pdf) |
 | N214 | partial | Global solutions of the stochastic heat equation in d ≥ 3 - attraction and uniqueness for every average velocity, in the L² region | partial: the conjecture holds in continuous space for Gaussian forcing that is white in time and mollified in space, d ≥ 3, in the whole L² region of the coupling, for each fixed average velocity b, with convergence in probability. Every solution with initial … | — |
-| N215 | partial | Factorization for continuum Brownian polymers in the whole sub-ballistic range | partial (modest): for Brownian polymers in white-in-time Gaussian noise mollified in space (d ≥ 3, the whole open L² region) the factorization holds for \|x−y\| ≤ (t−s)^sigma with a polynomial rate for every sigma < 1, uniformly over endpoints after tilting by … | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) |
+| N215 | partial | Factorization formula with rates for Brownian polymers in Gaussian noise and in a Poisson environment, in the whole sub-ballistic range | partial (modest): for Brownian polymers in d ≥ 3, in the whole open L² region (which contains all small β), the factorization formula is proved for two environments that are independent in time: Gaussian noise that is white in time and mollified in space, and … | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) |
 | N216 | solved | Tails of the free energy of directed polymers in weak disorder | answer, in terms of tail probabilities on the log scale: the right-tail conjecture holds — −ln P(Φ > u) ≍ u^{1+d} for d ≥ 3, bounded non-degenerate environment and β in the L² region (which includes small β); the lower bound holds for every β — while the … | [The right tail of the free energy of directed polymers in weak disorder](paper/polymer-tails/main.pdf) |
 | N217 | disproved | Monotonicity in p of the consensus time of ℓ^p-energy minimization | answer NO: there is no absolute constant C with E τ_q(ε) ≤ C E τ_p(ε) for all connected graphs, initial profiles, ε > 0 and 1 < p < q < ∞, where τ_p(ε) is the first time at which the asynchronous ℓ^p-energy minimization has oscillation at most ε. Even for p = … | [Consensus times of asynchronous ℓ^p-energy minimization are not monotone in p](paper/lp-consensus/main.pdf) |
 | N218 | partial | Convergence time to the p-harmonic extension with boundary | partial: p = 2 bound 2n⁴⌈log₂(1/ε)⌉ with no \|B\| dependence and no log n; same 2n³⌈log₂(1/ε)⌉ for every p when interior vertices have degree ≤ 2; on the p ≥ 3 extremal family E τ ≍ n³ log(1/ε), so the conjectured form is sharp in n and ε; reduction to a … | [Asynchronous ℓ^p-relaxation with boundary values: logarithm-free bounds in the linear regime and a joint lower bound](paper/lp-boundary/main.pdf) |
@@ -181,11 +182,11 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-8 problems are still open in the literature as of December 2026 and have no verified result here; 12 are partially solved by others; 15 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+8 problems are still open in the literature as of December 2026 and have no verified result here; 11 are partially solved by others; 11 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** N010, N027, N050, N056, N088, N091, N164, N183
-- **Partially solved:** N017, N026, N037, N049, N093, N157, N159, N160, N189, N197, N203, N219
-- **Unclear:** N020, N021, N028, N038, N058, N101, N122, N150, N153, N158, N169, N199, N200, N201, N202
+- **Partially solved:** N017, N026, N037, N093, N157, N159, N160, N189, N197, N203, N219
+- **Unclear:** N020, N021, N028, N038, N058, N101, N122, N150, N153, N158, N169
 
 ## 4. What failed, or remains open after an attack
 
@@ -197,6 +198,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/bergman-angular-mass-2/`
 - `targets/beurling-malliavin-common-method/`
 - `targets/beurling-malliavin-real-variable/`
+- `targets/bm-common-approach/`
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-k-intersection-2/`
 - `targets/busemann-petty-5-reductions/`
@@ -207,7 +209,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/constant-potential-flat/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
-- `targets/disc-capacity-2/`
+- `targets/dilation-transport-2/`
 - `targets/endotactic-planar/`
 - `targets/fiid-matching-exponential/`
 - `targets/fiid-matching-subexponential/`
@@ -224,15 +226,12 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/leja-complex-2/`
 - `targets/leja-smooth-curves/`
 - `targets/lipschitz-cone-nodal-count/`
-- `targets/local-tb-unbuffered/`
 - `targets/nodal-domain-tail/`
 - `targets/nodal-large-components/`
 - `targets/operator-carleson-curvature/`
 - `targets/p-harmonic-relaxation-2/`
 - `targets/poincare-cube-lp-2/`
-- `targets/polymer-factorization-poisson/`
 - `targets/polymer-uniqueness-weak-disorder/`
-- `targets/quasiperiodic-halos/`
 - `targets/radial-multipliers-decoupling/`
 - `targets/reflectionless-square-function/`
 - `targets/riesz-null-forms-integer/`
@@ -241,6 +240,8 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/salem-lp/` — N232: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
 - `targets/scalar-to-convex-body/`
 - `targets/separated-bumps/`
+- `targets/skeleton-configurations/`
+- `targets/skeleton-sphere-pendant/`
 - `targets/skeleton-topology-2/`
 - `targets/sqg-gradient-growth-2/`
 - `targets/tiling-square-classes/`
@@ -251,7 +252,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-115 final papers (each passed two independent paper audits), 2471 pages in total.
+117 final papers (each passed two independent paper audits), 2501 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -276,14 +277,14 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 15 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
-| [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 15 | in preparation |
+| [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
 | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) | N187 | 29 | final |
 | [On a question of Kiselev, Nazarov and Shterenberg: continuity in H^r, 0<r<1/2, for the critical fractal Burgers equation](paper/burgers-continuity/main.pdf) | N171 | 14 | final |
 | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf) | N118 | 20 | final |
 | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf) | N112 | 45 | final |
 | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) | N108, N112, N113 | 14 | final |
 | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf) | N054 | 20 | final |
-| [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) | N023 | 12 | in preparation |
+| [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) | N023 | 13 | final |
 | [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) | N121 | 18 | final |
 | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) | N114, N115 | 18 | final |
 | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) | N178, N179 | 72 | final |
@@ -356,7 +357,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) | N152 | 16 | final |
 | [A supermartingale proof of the reverse Jensen inequality for the conditional gauge](paper/reverse-jensen-gauge/main.pdf) | N174 | 13 | final |
 | [The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds](paper/riesz-max-principle/main.pdf) | N047 | 16 | final |
-| [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | — | 20 | in preparation |
+| [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | — | 21 | in preparation |
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |

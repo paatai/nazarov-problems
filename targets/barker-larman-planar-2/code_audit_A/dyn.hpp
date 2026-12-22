@@ -15,8 +15,11 @@ static R del, kap, lam;                 // delta, kappa, lambda = exp(-kappa)
 static const int M = 80;                // order of the power series
 inline std::string S(R x, int d = 6) { char b[128], f[16]; snprintf(f, 16, "%%.%dQe", d); quadmath_snprintf(b, 128, f, x); return b; }
 
-inline R Kf(int s, R t) { R a = tanq(t / 2); return s > 0 ? 2 * a / (1 - a) : 2 * a / (1 + a); }   // K_s
-inline R kf(int s, R q) { return s > 0 ? 2 * atanq(q / (2 + q)) : 2 * atanq(q / (2 - q)); }          // k_s
+// General kinetic function K_+(t) = (1/cK) tan(cK t)/(1 - TK tan(cK t)), K_-(t) = -K_+(-t), K_+''(0) = 2 cK TK.
+// cK = 1/2, TK = 1 is the case of the claim (disc of radius sqrt 2, N = 4); cK = 2/N, TK = tan(pi p/N) is the disc of radius sec(pi p/N).
+static R cK = 0.5Q, TK = 1;
+inline R Kf(int s, R t) { R a = tanq(cK * t); return s > 0 ? a / (cK * (1 - TK * a)) : a / (cK * (1 + TK * a)); }   // K_s
+inline R kf(int s, R q) { R b = cK * q; return s > 0 ? atanq(b / (1 + TK * b)) / cK : atanq(b / (1 - TK * b)) / cK; }  // k_s
 inline R phi0(R y) { return del * del * sinq(4 * y); }
 
 struct Series {                          // coefficients of calY_s
@@ -27,10 +30,10 @@ struct Series {                          // coefficients of calY_s
     auto Kser = [&](const vector<R>& D) {      // series of K_s(D)
       vector<R> T(M + 1, 0), P(M + 1, 0), Q(M + 1, 0); P[0] = 1;
       for (int k = 1; k <= M; k++) {
-        R a = 0; for (int j = 1; j <= k; j++) a += j * (D[j] / 2) * P[k - j];
+        R a = 0; for (int j = 1; j <= k; j++) a += j * (cK * D[j]) * P[k - j];
         T[k] = a / k; R b = 0; for (int j = 1; j < k; j++) b += T[j] * T[k - j]; P[k] = b;
       }
-      for (int k = 1; k <= M; k++) { R a = 2 * T[k]; for (int j = 1; j < k; j++) a += s * T[j] * Q[k - j]; Q[k] = a; }
+      for (int k = 1; k <= M; k++) { R a = T[k] / cK; for (int j = 1; j < k; j++) a += s * TK * T[j] * Q[k - j]; Q[k] = a; }
       return Q; };
     for (int it = 0; it < M; it++) {
       vector<R> D1(M + 1, 0), D0(M + 1, 0), Z(M + 1, 0), Sn(M + 1, 0), Cs(M + 1, 0); Cs[0] = 1;

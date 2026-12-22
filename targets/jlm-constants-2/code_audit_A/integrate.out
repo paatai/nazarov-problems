@@ -1,0 +1,2 @@
+event n(4) >= 32: log P = -127.25 +- 0.96 (statistical);  -logP/T = 1.0178;  -logP/(Z_p r^4) = 1.1055;  T/(Z_p r^4) = 1.0862
+event n(4) <= 0: log P = -385.89 +- 3.97 (statistical);  -logP/T = 1.0268;  -logP/(Z_p r^4) = 0.8160;  T/(Z_p r^4) = 0.7947

@@ -13,7 +13,7 @@ It is a sanity check, not a proof.
 import sympy as sp
 import mpmath as mp
 
-mp.mp.dps = 60
+mp.mp.dps = 110
 
 
 # ---------------------------------------------------------------- A. symbolic identities
@@ -88,7 +88,10 @@ class Example:
               3: mp.mpf(1) / 60}
         c2 = {-3: mp.mpf(1) / 90, -2: -mp.mpf(3) / 20, -1: mp.mpf(3) / 2, 0: -mp.mpf(49) / 18, 1: mp.mpf(3) / 2,
               2: -mp.mpf(3) / 20, 3: mp.mpf(1) / 90}
-        ht, hx = tau * mp.mpf(10) ** (-9), mp.mpf(10) ** (-9) * tau
+        # The phase of W is (Y+ia)^2/(4 tau): its derivatives are about a^2/(4 tau^2) in tau and a/(2 tau) in x.
+        # The steps are 1e-13 of these scales (with 110 digits: truncation 1e-78, rounding 1e-84, relative).
+        ht = mp.mpf(10) ** (-13) * 4 * tau ** 2 / self.a ** 2
+        hx = mp.mpf(10) ** (-13) * 2 * tau / self.a
         u0 = self.u(tau, x)
         ut = -sum(c * self.u(tau + j * ht, x) for j, c in c1.items()) / ht
         ux = sum(c * self.u(tau, x + j * hx) for j, c in c1.items()) / hx
@@ -117,17 +120,19 @@ class Example:
 def numeric():
     for kappa in ("0.9", "0.1", "0.005"):
         ex = Example(kappa)
-        worst, big = mp.mpf(0), mp.mpf(0)
+        worst, big, zero, small = mp.mpf(0), mp.mpf(0), mp.mpf(0), mp.inf
         for tau in ("0.5", "0.2", "0.05"):
             tau = mp.mpf(tau)
             for i in range(-23, 25):
                 x = i * PI / 24 + mp.mpf("0.0123")
                 qd, qf = ex.q_direct(tau, x), ex.q_formula(tau, x)
-                scale = 1 if abs(qf) == 0 else max(abs(qf), mp.mpf(10) ** (-20))
-                worst = max(worst, abs(qd - qf) / max(scale, mp.mpf(10) ** (-20)))
+                zero = max(zero, abs(qd - qf))
+                if abs(qf) > mp.mpf(10) ** (-50):          # far above the noise of the differences (about 1e-69)
+                    worst = max(worst, abs(qd - qf) / abs(qf))
+                    small = min(small, abs(qf))
                 big = max(big, abs(qf))
-        print(f"B   kappa={kappa:>6}: max rel. deviation of q (from u alone) from (2.9) = {mp.nstr(worst, 3)},"
-              f"  max |q| on the sample = {mp.nstr(big, 3)}")
+        print(f"B   kappa={kappa:>6}: max |q_direct - q| over all points = {mp.nstr(zero, 3)};"
+              f"  max |q_direct - q|/|q| where |q| > 1e-50: {mp.nstr(worst, 3)}   (max |q| = {mp.nstr(big, 3)})")
         low = mp.inf
         for tau in ("1", "0.3", "0.03", "0.001"):
             tau = mp.mpf(tau)

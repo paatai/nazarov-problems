@@ -263,3 +263,17 @@ Example "balls": `f` and `g` are concentrated on two touching balls of radius `4
 
 So for `1/p+1/q > 3/2` the plain cut-off grows with the resolution, as Part 1 predicts, and the cut-off of Lemma 3 does not; for `1/p+1/q < 3/2` both stay bounded. Example "wirew" (a wire of width `8/n` that crosses the boundary) gives bounded values for both cut-offs in `d = 2` (for `p = q = 1.15` and `n = 32, …, 256` between 22.8 and 31.5 with decreasing increments; for `p = q = 1.40` decreasing), as it should, since `e = 2 - 1/p - 1/q > 0`. Limitations: finite grids, a discretized kernel near the diagonal, only 24 levels; the values are not used anywhere in the proofs.
 
+
+---
+
+## Errata after the audit (21 December 2026, Pacific time)
+
+The text above is unchanged. Source: `audit_hostile_A.md`, Section 7. No statement and no proof in Sections 1–4 is affected. Items 1–5 concern the proposed sheet text in Section 8; they are corrected on the sheet.
+
+1. *Proof in brief.* `η` is not a "small multiple" of the path distance `u` but a large one: `η = min(1, u/ϑ)` with `ϑ = C_d/L` small.
+2. *Proof in brief.* The condition `∫_{3P} F >= L ℓ(P)` for bad cubes is for `ℓ(R) = 1`; in general the right side is `L ℓ(P) ℓ(R)^{d-1}`. "Normalized" means: scale to `ℓ(R) = 1` and divide `b^1_Q` by `M_p b^1_Q(x_0)`. If `1/p + 1/q <= 1`, the exponents are lowered first.
+3. *Truncations.* The testing hypotheses are made on `T_δ` and `(T_δ)*`, not on `T`. For `1/p + 1/q > 1` these are different hypotheses.
+4. *Credit.* "Beyond duality" has to be added: for `1/p + 1/q <= 1` the buffer was known to be automatic. For `d = 1` the range known before is all `p, q ∈ (1,2]`.
+5. *Limit of the method.* Proposition 4 gives nonnegative functions with normalized norms at most one, not test functions `b^1_Q, b^2_R` of an operator, and it concerns cut-offs with `∫_R η >= |R|/2`.
+6. *Section 9, table.* The measure of `{η ≠ 1}` belongs to the table: it is 0.49–0.51 for the cut-off of Lemma 3 and 0.34 for the plain one. The parameter `θ = 0.1` of the script is not the `ϑ` of the lemma (0.85 for `L = 150`).
+7. *Numbers of theorems in [HN]* are those of arXiv version 2.

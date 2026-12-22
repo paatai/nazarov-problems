@@ -1,0 +1,7 @@
+type 1  Q=1        n=40000  {'pos': 11652, 'zero': 28348, 'open': 0, 'neg': 0}  smallest nonzero D/w = 1.481e-10   branches (V,V+,V-): {'www': 28111, 'GGG': 4748, 'wGw': 3270, 'wwG': 3103, 'wGG': 352, 'GGw': 227, 'GwG': 189}
+type 2  Q=1        n=40000  {'pos': 32534, 'zero': 7466, 'open': 0, 'neg': 0}  smallest nonzero D/w = 2.132e-09   branches (V,V+,V-): {'GGG': 26072, 'www': 7466, 'wGG': 4098, 'wGw': 812, 'wwG': 809, 'GGw': 374, 'GwG': 369}
+type 1  Q=5/4      n=40000  {'pos': 11453, 'zero': 28546, 'open': 1, 'neg': 0}  smallest nonzero D/w = 1.720e-10   branches (V,V+,V-): {'www': 28463, 'GGG': 4403, 'wGw': 3208, 'wwG': 3075, 'wGG': 333, 'GwG': 264, 'GGw': 254}
+   open case: ((0, 0, 1, 47/40, 1), (0, 0, 1, 5/4, 1), (0, 0, 1, 11/10, 11/10), 'GGG')
+type 2  Q=5/4      n=40000  {'pos': 29940, 'zero': 10060, 'open': 0, 'neg': 0}  smallest nonzero D/w = 1.302e-09   branches (V,V+,V-): {'GGG': 23608, 'www': 10060, 'wGG': 3680, 'wGw': 1000, 'wwG': 934, 'GGw': 364, 'GwG': 354}
+type 1  Q=2        n=40000  {'pos': 9780, 'zero': 30220, 'open': 0, 'neg': 0}  smallest nonzero D/w = 4.745e-10   branches (V,V+,V-): {'www': 30165, 'GGG': 3232, 'wwG': 2810, 'wGw': 2786, 'GwG': 404, 'GGw': 310, 'wGG': 293}
+type 2  Q=2        n=40000  {'pos': 25861, 'zero': 14139, 'open': 0, 'neg': 0}  smallest nonzero D/w = 1.051e-09   branches (V,V+,V-): {'GGG': 20098, 'www': 14139, 'wGG': 2212, 'wGw': 1369, 'wwG': 1367, 'GGw': 427, 'GwG': 388}

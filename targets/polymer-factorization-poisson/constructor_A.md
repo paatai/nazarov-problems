@@ -230,7 +230,7 @@ the infinite limits cost $O(\tau^{-(d-2)/4})$, and $\tau\approx t^{4/(d+2)}$. Th
 
 ---
 
-## Errata after the audit (21 December 2026, 23:40 PT)
+## Errata after the audit (21 December 2026, 23:36 PT)
 
 The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found no mathematical error. The following corrections concern scope, credit and wording; the text above is otherwise unchanged.
 

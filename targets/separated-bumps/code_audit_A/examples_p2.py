@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # Hostile audit A: extremal examples for p = 2, exact worst v, everything in logarithms.
-# usage: nice -n 10 python3 examples_p2.py cantor | rt | weak | cen
+# usage: nice -n 10 python3 examples_p2.py cantor | rt | weak
 import sys
 import numpy as np
 

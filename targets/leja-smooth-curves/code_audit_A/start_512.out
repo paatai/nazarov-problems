@@ -1,0 +1,48 @@
+ellipse w+0.6/w  rule=0 tau=1 start=1  log cap=-0.0000000000 masses=[1.]
+   n=   16 lambda=2.036 (/(l log en)=0.540)  min log|w'|/c^(n-1)=1.924 (/log en=0.510)  n^2 sep=35.019  Lebesgue=10.34 (exponent 0.842)
+   n=   32 lambda=2.605 (/(l log en)=0.583)  min log|w'|/c^(n-1)=2.540 (/log en=0.569)  n^2 sep=69.052  Lebesgue=11.57 (exponent 0.707)
+   n=   64 lambda=2.940 (/(l log en)=0.570)  min log|w'|/c^(n-1)=2.321 (/log en=0.450)  n^2 sep=136.818  Lebesgue=21.1 (exponent 0.733)
+   n=  128 lambda=3.515 (/(l log en)=0.601)  min log|w'|/c^(n-1)=1.960 (/log en=0.335)  n^2 sep=263.737  Lebesgue=29.93 (exponent 0.701)
+   n=  256 lambda=3.821 (/(l log en)=0.584)  min log|w'|/c^(n-1)=2.459 (/log en=0.376)  n^2 sep=473.934  Lebesgue=49.48 (exponent 0.704)
+   n=  512 lambda=4.261 (/(l log en)=0.589)  min log|w'|/c^(n-1)=2.817 (/log en=0.389)  n^2 sep=764.296  Lebesgue=114 (exponent 0.759)
+   constant needed in Lemma 7 (k = none): m=32: 0.792, m=128: 0.744, m=511: 0.704
+ellipse w+0.6/w  rule=0 tau=1 start=2  log cap=-0.0000000000 masses=[1.]
+   n=   16 lambda=1.937 (/(l log en)=0.514)  min log|w'|/c^(n-1)=1.420 (/log en=0.376)  n^2 sep=26.469  Lebesgue=7.821 (exponent 0.742)
+   n=   32 lambda=2.305 (/(l log en)=0.516)  min log|w'|/c^(n-1)=1.624 (/log en=0.364)  n^2 sep=63.168  Lebesgue=10.65 (exponent 0.683)
+   n=   64 lambda=2.851 (/(l log en)=0.553)  min log|w'|/c^(n-1)=2.442 (/log en=0.473)  n^2 sep=114.496  Lebesgue=21.78 (exponent 0.741)
+   n=  128 lambda=3.481 (/(l log en)=0.595)  min log|w'|/c^(n-1)=2.110 (/log en=0.361)  n^2 sep=237.642  Lebesgue=35.91 (exponent 0.738)
+   n=  256 lambda=3.783 (/(l log en)=0.578)  min log|w'|/c^(n-1)=2.988 (/log en=0.456)  n^2 sep=451.022  Lebesgue=35.12 (exponent 0.642)
+   n=  512 lambda=4.358 (/(l log en)=0.602)  min log|w'|/c^(n-1)=3.288 (/log en=0.454)  n^2 sep=788.271  Lebesgue=62.45 (exponent 0.663)
+   constant needed in Lemma 7 (k = none): m=32: 0.790, m=128: 0.791, m=511: 0.715
+segment+circle  rule=0 tau=1 start=1  log cap=0.5089816120 masses=[0.3933 0.6067]
+   n=   16 lambda=2.318 (/(l log en)=0.614)  min log|w'|/c^(n-1)=1.945 (/log en=0.516)  n^2 sep=19.805  Lebesgue=8.136 (exponent 0.756)
+   n=   32 lambda=2.963 (/(l log en)=0.663)  min log|w'|/c^(n-1)=2.635 (/log en=0.590)  n^2 sep=27.798  Lebesgue=9.203 (exponent 0.640)
+   n=   64 lambda=3.050 (/(l log en)=0.591)  min log|w'|/c^(n-1)=1.169 (/log en=0.227)  n^2 sep=39.183  Lebesgue=32.6 (exponent 0.838)
+   n=  128 lambda=3.723 (/(l log en)=0.636)  min log|w'|/c^(n-1)=2.600 (/log en=0.444)  n^2 sep=19.103  Lebesgue=24.67 (exponent 0.661)
+   n=  256 lambda=4.262 (/(l log en)=0.651)  min log|w'|/c^(n-1)=3.501 (/log en=0.535)  n^2 sep=26.804  Lebesgue=39.04 (exponent 0.661)
+   n=  512 lambda=4.515 (/(l log en)=0.624)  min log|w'|/c^(n-1)=1.557 (/log en=0.215)  n^2 sep=37.488  Lebesgue=78.39 (exponent 0.699)
+   constant needed in Lemma 7 (k = none): m=32: 1.555, m=128: 1.397, m=511: 1.231
+segment+circle  rule=0 tau=1 start=2  log cap=0.5089816120 masses=[0.3933 0.6067]
+   n=   16 lambda=2.311 (/(l log en)=0.613)  min log|w'|/c^(n-1)=2.294 (/log en=0.608)  n^2 sep=20.157  Lebesgue=6.542 (exponent 0.677)
+   n=   32 lambda=2.789 (/(l log en)=0.624)  min log|w'|/c^(n-1)=2.789 (/log en=0.624)  n^2 sep=28.970  Lebesgue=6.971 (exponent 0.560)
+   n=   64 lambda=3.294 (/(l log en)=0.639)  min log|w'|/c^(n-1)=2.448 (/log en=0.474)  n^2 sep=41.688  Lebesgue=15.6 (exponent 0.661)
+   n=  128 lambda=3.644 (/(l log en)=0.623)  min log|w'|/c^(n-1)=3.185 (/log en=0.544)  n^2 sep=20.806  Lebesgue=25.67 (exponent 0.669)
+   n=  256 lambda=4.220 (/(l log en)=0.645)  min log|w'|/c^(n-1)=3.454 (/log en=0.528)  n^2 sep=29.065  Lebesgue=45.66 (exponent 0.689)
+   n=  512 lambda=4.616 (/(l log en)=0.638)  min log|w'|/c^(n-1)=3.428 (/log en=0.474)  n^2 sep=40.949  Lebesgue=77.23 (exponent 0.697)
+   constant needed in Lemma 7 (k = none): m=32: 1.567, m=128: 1.402, m=511: 1.283
+two discs  rule=0 tau=1 start=1  log cap=0.4313555077 masses=[0.6336 0.3664]
+   n=   16 lambda=2.131 (/(l log en)=0.565)  min log|w'|/c^(n-1)=1.851 (/log en=0.491)  n^2 sep=56.609  Lebesgue=8.227 (exponent 0.760)
+   n=   32 lambda=2.690 (/(l log en)=0.602)  min log|w'|/c^(n-1)=2.326 (/log en=0.521)  n^2 sep=112.554  Lebesgue=12.02 (exponent 0.717)
+   n=   64 lambda=3.145 (/(l log en)=0.610)  min log|w'|/c^(n-1)=2.733 (/log en=0.530)  n^2 sep=230.513  Lebesgue=15.22 (exponent 0.655)
+   n=  128 lambda=3.388 (/(l log en)=0.579)  min log|w'|/c^(n-1)=2.855 (/log en=0.488)  n^2 sep=397.334  Lebesgue=21.9 (exponent 0.636)
+   n=  256 lambda=3.820 (/(l log en)=0.584)  min log|w'|/c^(n-1)=3.411 (/log en=0.521)  n^2 sep=858.276  Lebesgue=27.04 (exponent 0.595)
+   n=  512 lambda=4.411 (/(l log en)=0.609)  min log|w'|/c^(n-1)=3.444 (/log en=0.476)  n^2 sep=1664.176  Lebesgue=54.97 (exponent 0.642)
+   constant needed in Lemma 7 (k = none): m=32: 0.819, m=128: 0.786, m=511: 0.741
+two discs  rule=0 tau=1 start=2  log cap=0.4313555077 masses=[0.6336 0.3664]
+   n=   16 lambda=2.438 (/(l log en)=0.646)  min log|w'|/c^(n-1)=2.438 (/log en=0.646)  n^2 sep=60.931  Lebesgue=5.716 (exponent 0.629)
+   n=   32 lambda=2.613 (/(l log en)=0.585)  min log|w'|/c^(n-1)=2.613 (/log en=0.585)  n^2 sep=122.968  Lebesgue=9.493 (exponent 0.649)
+   n=   64 lambda=3.054 (/(l log en)=0.592)  min log|w'|/c^(n-1)=2.531 (/log en=0.491)  n^2 sep=228.958  Lebesgue=27.18 (exponent 0.794)
+   n=  128 lambda=3.560 (/(l log en)=0.608)  min log|w'|/c^(n-1)=3.363 (/log en=0.575)  n^2 sep=419.502  Lebesgue=43.44 (exponent 0.777)
+   n=  256 lambda=3.912 (/(l log en)=0.598)  min log|w'|/c^(n-1)=3.447 (/log en=0.527)  n^2 sep=847.896  Lebesgue=54.57 (exponent 0.721)
+   n=  512 lambda=4.314 (/(l log en)=0.596)  min log|w'|/c^(n-1)=3.405 (/log en=0.470)  n^2 sep=1668.563  Lebesgue=55.44 (exponent 0.644)
+   constant needed in Lemma 7 (k = none): m=32: 0.795, m=128: 0.770, m=511: 0.748

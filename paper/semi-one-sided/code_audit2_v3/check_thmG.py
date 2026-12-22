@@ -177,53 +177,59 @@ heads = [[1], [1, 2], [2, 4], [1, 2, 4], [2, 4, 8], [1, 2, 4, 8], [1, 3, 9], [3,
 assert all(cond(k) for k in heads)
 assert not cond([1, 2, 3]) and not cond([2, 3, 4])
 
-print("A. exact test of Steps 2 and 3 for random sets")
-tot = 0
-for _ in range(4000):
-    G = random.choice([12, 24, 30, 36, 60])
-    size = random.randrange(1, G + 1)
-    combinatorics(random_set(G, size, random.random() < 0.5), random.choice(heads))
-    tot += 1
-# random heads that satisfy the condition
-got = 0
-while got < 1500:
-    n = random.randrange(2, 6)
-    k = sorted(random.sample(range(1, 61), n))
-    if cond(k):
-        got += 1
-        check("k_n >= 2^{n-1}", k[-1] >= 2 ** (n - 1))
-        combinatorics(random_set(24, random.randrange(4, 20), True), k)
-print("  sets:", tot, " random heads:", got, " failures:", FAIL)
 
-print("B. extremal functions")
-for nu_num, nu_den in ((1, 2), (1, 3), (1, 4), (7, 12), (3, 4)):
-    for L, prec, M in ((-10, 300, 24), (-40, 700, 30), (-120, 1500, 36)):
-        ctx.prec = prec
-        stats = [9.0, None, 0]
-        for rep in range(6):
-            for k in random.sample(heads, 5):
-                G = random.choice([12, 24])
-                bounds(random_set(G, G * nu_num // nu_den, rep % 2 == 0), k, L, M, stats)
-        print(f"  |F|={nu_num}/{nu_den} rho=1e{L}: smallest log|h^(N)|/log rho = {stats[0]:.4f}; instances with exceptional index: {stats[2]}")
+def main():
+    print("A. exact test of Steps 2 and 3 for random sets")
+    tot = 0
+    for _ in range(4000):
+        G = random.choice([12, 24, 30, 36, 60])
+        size = random.randrange(1, G + 1)
+        combinatorics(random_set(G, size, random.random() < 0.5), random.choice(heads))
+        tot += 1
+    # random heads that satisfy the condition
+    got = 0
+    while got < 1500:
+        n = random.randrange(2, 6)
+        k = sorted(random.sample(range(1, 61), n))
+        if cond(k):
+            got += 1
+            check("k_n >= 2^{n-1}", k[-1] >= 2 ** (n - 1))
+            combinatorics(random_set(24, random.randrange(4, 20), True), k)
+    print("  sets:", tot, " random heads:", got, " failures:", FAIL)
 
-print("C. combs with an exceptional index (Remark 10.4(b))")
-for i, k in ((1, [2, 4]), (1, [2, 4, 8]), (2, [2, 4, 8]), (1, [1, 2, 4]), (2, [1, 2, 4, 8]), (0, [1, 2, 4])):
-    F = comb(i, 32)
-    for L, prec, M in ((-40, 700, 32), (-120, 1500, 40)):
-        ctx.prec = prec
-        stats = [9.0, None, 0]
-        D, u, exc, J = combinatorics(F, k)
-        bounds(F, k, L, M, stats)
-        # Remark 10.4(b): the head term at distance 2^i is not controlled by any rotation of Step 1
-        if 2 ** i in k[:-1]:
-            j = k.index(2 ** i) + 1
-            check("Remark 10.4(b)", j in exc and all(F.v(Q(s, D[j])) == 0 for s in range(D[j]) if (k[j - 1] * s) % D[j]), (i, k))
-        print(f"  comb 2^{i}, head {k}, rho=1e{L}: exponent {stats[0]:.4f}, exceptional {exc}")
+    print("B. extremal functions")
+    for nu_num, nu_den in ((1, 2), (1, 3), (1, 4), (7, 12), (3, 4)):
+        for L, prec, M in ((-10, 300, 24), (-40, 700, 30), (-120, 1500, 36)):
+            ctx.prec = prec
+            stats = [9.0, None, 0]
+            for rep in range(6):
+                for k in random.sample(heads, 5):
+                    G = random.choice([12, 24])
+                    bounds(random_set(G, G * nu_num // nu_den, rep % 2 == 0), k, L, M, stats)
+            print(f"  |F|={nu_num}/{nu_den} rho=1e{L}: smallest log|h^(N)|/log rho = {stats[0]:.4f}; instances with exceptional index: {stats[2]}")
 
-print("D. exceptional index for |F| slightly above 1/2 (definition of Step 3)")
-F = comb(1, 32)
-F2 = Set(32, F.c + [next(c for c in range(32) if c not in F.c)])
-D, u, exc, J = combinatorics(F2, [2, 4])
-print(f"  |F| = {F2.nu}, u_0/u_1 = {float(u[0]/u[1]):.3f} > 3/2, exceptional {exc}, min v(t) over t in (1/D_1)Z = {min(F2.v(Q(s, D[1])) for s in range(D[1]))}")
+    print("C. combs with an exceptional index (Remark 10.4(b))")
+    for i, k in ((1, [2, 4]), (1, [2, 4, 8]), (2, [2, 4, 8]), (1, [1, 2, 4]), (2, [1, 2, 4, 8]), (0, [1, 2, 4])):
+        F = comb(i, 32)
+        for L, prec, M in ((-40, 700, 32), (-120, 1500, 40)):
+            ctx.prec = prec
+            stats = [9.0, None, 0]
+            D, u, exc, J = combinatorics(F, k)
+            bounds(F, k, L, M, stats)
+            # Remark 10.4(b): the head term at distance 2^i is not controlled by any rotation of Step 1
+            if 2 ** i in k[:-1]:
+                j = k.index(2 ** i) + 1
+                check("Remark 10.4(b)", j in exc and all(F.v(Q(s, D[j])) == 0 for s in range(D[j]) if (k[j - 1] * s) % D[j]), (i, k))
+            print(f"  comb 2^{i}, head {k}, rho=1e{L}: exponent {stats[0]:.4f}, exceptional {exc}")
 
-print(f"checks: {COUNT}, failures: {FAIL}")
+    print("D. exceptional index for |F| slightly above 1/2 (definition of Step 3)")
+    F = comb(1, 32)
+    F2 = Set(32, F.c + [next(c for c in range(32) if c not in F.c)])
+    D, u, exc, J = combinatorics(F2, [2, 4])
+    print(f"  |F| = {F2.nu}, u_0/u_1 = {float(u[0]/u[1]):.3f} > 3/2, exceptional {exc}, min v(t) over t in (1/D_1)Z = {min(F2.v(Q(s, D[1])) for s in range(D[1]))}")
+
+    print(f"checks: {COUNT}, failures: {FAIL}")
+
+
+if __name__ == "__main__":
+    main()

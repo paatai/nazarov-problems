@@ -465,6 +465,7 @@
 - Searches done (all 2026-12-06): as for P026-Q1.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=medium (the capacity version is much closer to exact formulas than P026-Q1); key difficulty=truncation to 𝔻 destroys the exact lemniscate formula;
   suggested angle=prove the truncated version up to a constant factor, using half-disc comparison near boundary atoms.
+- Update (2026-12-21 23:37 PT): solved by this project in the precise form (logarithmic potentials, δ ≥ δ₀, small cap E): cap{z ∈ 𝔻 : u ≤ −cδ} ≥ k (cap E)^c min{1, δ/log(1/cap E)}^{1−c} with an absolute constant k, hence ≥ (cap E)^{c+ε}; the exact order is known, and the ideal bound (cap E)^c is false even up to constants. Sheet N147, `targets/disc-capacity-2/AUDIT.md`. No answer in the literature was found; status word unchanged (UNCLEAR).
 
 ### P026-Q3: Constructive proof and sharp quantitative form of Beurling's theorem
 - Statement: Give a proof by constructive function theory of Beurling's theorem (the Bernstein class 𝓕_{e_n} = {f ∈ C[−1, 1] : E_n(f) ≤ e_n} ∖ {0} contains no function vanishing on a set of positive measure if and only if Σ log⁻(e_n)/n² = ∞), together with a quantitative version "in a sharp form".

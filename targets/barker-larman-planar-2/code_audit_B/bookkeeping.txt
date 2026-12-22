@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+C=1e+03 delta=1e-11 N0=66: max_j log10: A -50.4  B -455.1  D -1.6 | text: e Lambda^p/c -97.9  D -1.6 | radius lost 0.125 of rho_* | log10(e_j Lambda_j^100): j=0 8204, max over j 8204, at the last j -1.11e+14
+C=1e+03 delta=1e-13 N0=66: max_j log10: A -60.4  B -539.1  D -3.6 | text: e Lambda^p/c -117.9  D -3.6 | radius lost 0.125 of rho_* | log10(e_j Lambda_j^100): j=0 9672, max over j 9672, at the last j -1.17e+16
+C=1e+03 delta=1e-16 N0=66: max_j log10: A -75.4  B -665.1  D -6.6 | text: e Lambda^p/c -147.9  D -6.6 | radius lost 0.125 of rho_* | log10(e_j Lambda_j^100): j=0 11874, max over j 11874, at the last j -1.26e+19
+C=1e+03 delta=1e-20 N0=66: max_j log10: A -95.4  B -833.1  D -10.6 | text: e Lambda^p/c -187.9  D -10.6 | radius lost 0.125 of rho_* | log10(e_j Lambda_j^100): j=0 14810, max over j 14810, at the last j -1.38e+23
+C=1e+06 delta=1e-11 N0=66: max_j log10: A -47.4  B -452.1  D 1.4 | text: e Lambda^p/c -94.9  D 1.4 | radius lost 0.125 of rho_* | log10(e_j Lambda_j^100): j=0 8204, max over j 8204, at the last j -1.11e+14
+C=1e+06 delta=1e-13 N0=66: max_j log10: A -57.4  B -536.1  D -0.6 | text: e Lambda^p/c -114.9  D -0.6 | radius lost 0.125 of rho_* | log10(e_j Lambda_j^100): j=0 9672, max over j 9672, at the last j -1.17e+16
+C=1e+06 delta=1e-16 N0=66: max_j log10: A -72.4  B -662.1  D -3.6 | text: e Lambda^p/c -144.9  D -3.6 | radius lost 0.125 of rho_* | log10(e_j Lambda_j^100): j=0 11874, max over j 11874, at the last j -1.26e+19
+C=1e+06 delta=1e-20 N0=66: max_j log10: A -92.4  B -830.1  D -7.6 | text: e Lambda^p/c -184.9  D -7.6 | radius lost 0.125 of rho_* | log10(e_j Lambda_j^100): j=0 14810, max over j 14810, at the last j -1.38e+23

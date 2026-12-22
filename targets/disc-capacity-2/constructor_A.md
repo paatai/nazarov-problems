@@ -212,3 +212,22 @@ $u,E$ with given $\delta$ and $\Lambda$ is comparable, with constants depending 
 $u\le R-\delta+\delta\,(L-U)/(L-\log\frac1R)$. So $A_{c\delta}$ contains the part in $\mathbb D$ of $\{U\ge T\}$, $T=c'L+(1-c')\log\frac1R$, $c'=c+R/\delta$. The Riesz measure of $\min(U,T)$ is a probability measure on $K\cup\{U\ge T\}$ with energy at most $T$. Its part outside
 $\mathbb D$ is moved into $\mathbb D$ at the cost of an additive constant in $U$ and in the energy. This gives $\log(1/\operatorname{cap}A_{c\delta})\le c'L+(1-c')\log\frac1R+C$; choose $R\approx\delta/L$. Sharpness: $u=m\log|\varphi_a|$ with $m=\frac{1-|a|}{1+|a|}$.
 ```
+
+## 12. Errata after the audit (21 December 2026; wording, credits and one remark; no proof is changed)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found Theorems 1-3 correct as stated. The following texts replace or complete the places named in them.
+
+**F1 (Status paragraph and Section 8: "sharp / the exact order for every pair (delta, cap E)").** Read: with R_*(delta, Lambda) in place of delta/log(1/cap E) the bound has the exact order for every pair with delta <= log(1/cap E), up to factors that depend only on c. For tiny delta
+R_* is much larger than delta/Lambda, and for delta > Lambda Theorem 2 is true but not sharp.
+
+**F2 (Section 7, item 4, last clause).** Delete "Theorem 3(a) is then of the same order as the trivial bound". With R_* = e^{-Lambda+s}, s e^s = delta e^{Lambda}, the two bounds are of the same order exactly when delta <= C e^{-Lambda}. For delta = Lambda e^{-Lambda}/2 the quotient e^{(1-c)s} is unbounded.
+
+**F3 (Section 9, literature).** Add: one level, upper bounds: Cuyt-Driver-Lubinsky, Proc. AMS 124 (1996), 2123-2136, DOI 10.1090/S0002-9939-96-03293-5; Lubinsky, Proc. AMS 127 (1999), Theorem 1.1; Guedj-Zeriahi, J. Geom. Anal. 15 (2005), Proposition 4.8. Remez-type inequalities for potentials: Erdelyi-Li-Saff,
+SIAM J. Math. Anal. 25 (1994), 365-383; Andrievskii, Constr. Approx. 22 (2005), 297-308. Two-constants theorem in terms of capacity: Garnett-Marshall, *Harmonic Measure* (2005), Theorem III.9.1; Malinnikova, Proc. Edinb. Math. Soc. 47 (2004), Theorem 2.1. Two levels, capacity relative to a domain: Kolodziej (2005);
+Benelkourchi-Guedj-Zeriahi, Corollary 2.5. The first half of the proof (a two-constants estimate with the bound for u on a circle whose radius is chosen by log(1/cap)) is the same as in the project's paper on the interval (`paper/sublevel-logarithmic-potentials`, Section 3).
+
+**F4 (Section 11).** The proposed text is replaced by the text on the sheet N147 (convention for cap E = 1, the case L <= log(1/R), the choice of R, and the negative facts are added there; the displayed question of the old sheet, without a condition on delta, has a negative answer).
+
+**F5 (Section 8, consequences for the paper `paper/disc-capacity/main.tex`).** The complete list of places is in Section 9 of `audit_hostile_A.md`. Two sentences there are false, not only outdated: "The mass near E must enter any proof" (line 498) and "A proof ... has to interpolate" (line 508).
+
+**Complement (blind reconstruction, Section 6, checked by the auditor).** If c delta >= R_*, the factor 1/c in Theorem 3(b) can be replaced by an absolute constant. In the notation of Section 6: m <= 1-a^2 <= N <= 5R_* <= 5 c delta, so 1 - r^{2c}a^2 >= 1 - e^{-2/5} > 1/4 and cap A_{c delta} <= 4 (cap E)^c N^{1-c}.

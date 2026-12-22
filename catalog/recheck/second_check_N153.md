@@ -160,7 +160,7 @@ VALID. Normal form p_φ = z³ − 3c²z − cos φ with 2c³ = i sin φ, 0 ≤ �
 
 The y-intervals that need the signed or the paired test are the same as in the paper (24–29 in 6B, 29–31 in 7A, 22–31 in 7B).
 
-SCALARLINE
+His scalar programs for the 32 y-intervals of each of the charts 6A, 6B, 7A and 7B all passed.
 
 ## 5. The formal proof
 

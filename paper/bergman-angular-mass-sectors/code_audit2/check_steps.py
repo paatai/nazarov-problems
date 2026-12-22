@@ -70,7 +70,7 @@ def intY(g, y0, beta):                                       # int_0^{y0} g(y) y
 X = 2 * pi * np.arange(4096) / 4096
 lam = lambda z: 1j * (1 + z) / (1 - z)
 for (p, beta, eps) in [(1, 0, 0.6), (0.7, -0.6, 0.9), (2.3, 1.4, 1.2)]:
-    bad = 0
+    bad = badi = 0
     for trial in range(8):
         z = 0.93 * np.sqrt(rng.random()) * np.exp(2j * pi * rng.random())
         w = lam(z); v = w.imag; y0 = 0.5 * rng.random() / max(v, 1)
@@ -81,8 +81,8 @@ for (p, beta, eps) in [(1, 0, 0.6), (0.7, -0.6, 0.9), (2.3, 1.4, 1.2)]:
             L = intY(lambda y: np.array([2 * pi * np.mean(h(X + yy * w)) for yy in y]), y0, beta)
             R = v ** (-1 - beta) * intY(lambda y: np.array([2 * pi * np.mean(h(X + 1j * yy)) for yy in y]), y0 * v, beta)
             bad = max(bad, abs(L - R) / R) if not ind else bad
-            if ind: badi = max(locals().get('badi', 0), abs(L - R) / max(R, 1e-9))
-    print("   p=%g beta=%g: max relative difference %.1e (full mass), %.1e (mass in the sector; discontinuous integrand)" % (p, beta, bad, badi)); badi = 0
+            if ind: badi = max(badi, abs(L - R) / max(R, 1e-9))
+    print("   p=%g beta=%g: max relative difference %.1e (full mass), %.1e (mass in the sector; discontinuous integrand)" % (p, beta, bad, badi))
 
 # ---------------------------------------------------------------- C
 print("C. functions omitting the sector: M(s_0)/M(1) against (1-r)^sigma")
@@ -142,7 +142,7 @@ for (eps, p, beta, name) in [(pi / 2, 2, 0, "q=2+beta"), (pi / 4, 1, -0.5, "q=2+
     for e in (2, 4, 6, 8, 10):
         T_, S_ = masses(eps, p, beta, 1 - 10.0 ** (-e)); out.append("%.4f (m=%.3g)" % (S_ / T_, T_))
     print("   eps=%.3f p=%g beta=%g q=%.3f %s: ratio for 1-r=1e-2,1e-4,..,1e-10: %s" % (eps, p, beta, q, name, "  ".join(out)))
-T_, S_ = masses(1.0, 1, 0, 1e-9 + 0.0 if False else 0.5)
+T_, S_ = masses(1.0, 1, 0, 0.5)
 zz = np.sqrt(rng.random(4000000)) * np.exp(2j * pi * rng.random(4000000)); ff = 1 - (1 - 0.5 * zz) ** (-(2 - 2 / pi))
 print("   control of the quadrature (eps=1, p=1, beta=0, r=1/2) by random points: total %.4f / %.4f, sector %.4f / %.4f" % (T_, pi * np.mean(np.abs(ff)), S_, pi * np.mean(np.abs(ff) * arg_in_sector(ff, 1.0))))
 
@@ -158,8 +158,8 @@ def ratio_quad(a, p, beta, eps):                              # zeta = 1-iw = t 
     tot = sec = 0
     for x, wx in zip(ph, wp):
         c = np.cos(x)
-        s = (1 / (1 - u) - 1) ** 3 + 1; ws = wg / 2 * 3 * (1 / (1 - u) - 1) ** 2 / (1 - u) ** 2     # s = t cos phi in (1, inf)
-        val = np.sum(ws * (s / c) ** (1 - a * p) * (s - 1) ** beta) / c
+        k = max(3.0, 3 / (1 + beta)); s1 = (u / (1 - u)) ** k; ws = wg / 2 * k * (u / (1 - u)) ** (k - 1) / (1 - u) ** 2   # s1 = t cos phi - 1 in (0, inf)
+        val = np.sum(ws * ((1 + s1) / c) ** (1 - a * p) * s1 ** beta) / c
         F_ = -(np.exp(1j * x)) ** (-a)
         tot += wx * val; sec += wx * val * arg_in_sector(np.array(F_), eps)
     return sec / tot
@@ -176,12 +176,8 @@ print("F. f = 1-(1-z)^{-alpha}, p=1, beta=0: ratio of the masses, predicted limi
 def ratioF(eps):
     al = 2 - 2 * eps / pi
     g, wg = leggauss(1500); u = (g + 1) / 2
-    # total: zeta = t e^{i phi}, 0<t<2cos phi; int |1-zeta^{-al}| t dt; substitution t = tm x, x = y^{1/(2-al)} for y small handled by splitting the singular part
+    # total: zeta = t e^{i phi}, 0 < t < 2 cos phi; the singular part t^{1-al} is integrated exactly
     tot = 0
-    ph = pi / 2 * u; wp = wg / 2 * pi / 2
-    k = 60
-    for x, wx in zip(ph[::3], wp[::3]):
-        pass
     gg, ww = leggauss(200); U = (gg + 1) / 2; P = pi / 2 * U; WP = ww / 2 * pi / 2
     for x, wx in zip(P, WP):
         tm = 2 * np.cos(x)

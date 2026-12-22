@@ -1,0 +1,29 @@
+--- a/main.tex
++++ b/main.tex
+@@ -285,11 +285,11 @@
+ \end{proof}
+ 
+ \begin{remark}[a half-plane]\label{r:halfplane}
+-The method gives a similar inequality in $\H$, where no normalization is needed. \emph{Assume \eqref{e:cond}. There is $C$ such that}
++The method gives a similar inequality in $\H$, where no normalization is needed. \emph{There is $C$ such that}
+ \[
+ \int_\H|F(w)|^p(\im w)^\beta\dA(w)\le C\int_{F^{-1}(\Sigma_\eps)}|F(w)|^p(\im w)^\beta\dA(w)
+ \]
+-\emph{for every holomorphic $F$ in $\H$ for which the left-hand side is finite.} To see this, let $M$ and $M_\Sigma$ be the two integrals. If $h\ge0$ is a Borel function on $\H$ and $w=u+iv\in\H$, then the change of variables of Lemma~\ref{l:average} gives
++\emph{for every holomorphic $F$ in $\H$ for which the left-hand side is finite, if and only if \eqref{e:cond} holds.} To see this, assume first \eqref{e:cond}, and let $M$ and $M_\Sigma$ be the two integrals. If $h\ge0$ is a Borel function on $\H$ and $w=u+iv\in\H$, then the change of variables of Lemma~\ref{l:average} gives
+ \[
+ \int_\H h(x+yw)\,y^\beta\,dx\,dy=v^{-1-\beta}\int_\H h(x+iy)\,y^\beta\,dx\,dy .
+ \]
+@@ -299,7 +299,11 @@
+ \]
+ If $1-r$ and then $\gamma$ are small enough, this gives $M\le\frac12M+CM_\Sigma$, and $M<\infty$.
+ 
+-On the other hand, if $q>2+\beta$, then the function $F(w)=-(1-iw)^{-\alpha}$ omits $\Sigma_\eps$, because $\re(1-iw)>0$ in $\H$ and so $|\arg F|>\pi-\alpha\frac\pi2=\eps$; and $\int_\H|1-iw|^{-q}(\im w)^\beta\dA(w)<\infty$. So the inequality in $\H$ fails for this $F$. This explains the threshold in \eqref{e:cond}.
++Let now $q\ge2+\beta$. For $\alpha<a<2$ let $F_a(w)=-(1-iw)^{-a}$. We write $1-iw=te^{i\phi}$; then $\H$ is given by $|\phi|<\frac\pi2$ and $t\cos\phi>1$, and $\im w=t\cos\phi-1$. Since $|\arg F_a|=\pi-a|\phi|$, we have $F_a(w)\in\Sigma_\eps$ if and only if $|\phi|>(\pi-\eps)/a$. For every Borel set $J\subset(-\frac\pi2,\frac\pi2)$ the substitution $s=t\cos\phi$ gives
++\[
++\int_{\{w\in\H:\,\phi\in J\}}|F_a(w)|^p(\im w)^\beta\dA(w)=\int_1^\infty s^{1-ap}(s-1)^\beta\,ds\int_J(\cos\phi)^{ap-2}\,d\phi .
++\]
++The first factor is finite, because $\beta>-1$ and $ap>q\ge2+\beta$. Let $a\to\alpha$. Then $(\pi-\eps)/a\to\frac\pi2$. As $(\cos\phi)^{ap-2}\le(\cos\phi)^\beta$, the part of the last integral over $|\phi|>(\pi-\eps)/a$ tends to $0$, while the integral over $(-\frac\pi2,\frac\pi2)$ has a positive limit. So there is no such $C$. This explains the threshold in \eqref{e:cond}.
+ \end{remark}
+ 
+ \section{Proof of Theorem~\ref{t:weights}(b)}\label{s:sharp}

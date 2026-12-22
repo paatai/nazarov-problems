@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -37,7 +38,8 @@
 conjecture, descent in the dimension, the planar case for every set with a fat extreme point or with one clean corner or convex cap anywhere
 (including the four-cusp square), a multiscale perturbation theorem and stability under protrusions on few hyperplanes; a third round answers the paper's missing
 lemma ML-B negatively and proves the lattice statement uniformly for unions of boundedly many convex sets and for rectilinear sets; the
-conjecture itself remains open; paper version~3 final, with the third round (passed two independent paper audits) --- see the section \emph{Our progress} below.
+lattice statement for quasi-periodic sets $\{k\in\mathbb Z^2:\{k\cdot\theta\}<F(k/N)\}$ with a Lipschitz profile $F$ and a Diophantine
+vector $\theta$ (December 2026, with proof on this sheet); the conjecture itself remains open; paper version~3 final, with the third round (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -100,21 +102,70 @@ that are quasi-periodic with a concave profile ($\{k\cdot\alpha\}<\vartheta(k)$,
 harmless; and any counterexample to the planar lattice statement must have protrusions of positive weighted density near every corner of $Q_N$
 at almost all pairs of scales.
 \item[(v)] \emph{Third round.} (a) The missing lemma ML-B of the paper (one matched witness per pair of scales, in the standard frame, with bounded overlap) has a negative answer: for the diamond, and more generally for every set whose rows and columns are intervals with Lipschitz endpoints (e.g.\ dilates of convex polygons without horizontal or vertical edges), only $O(\log N)$ pairs of scales carry a witness; random halos with a smooth profile have norm $\asymp N$ but no witness away from the origin. ML-B restricted to sets of norm $\lesssim\ln^2N$ with frames depending on the set is not refuted and would still suffice. (b) The planar lattice statement holds, uniformly in the pieces, for $R=\Z^2\cap(K_1\cup\dots\cup K_m)\supset Q_N$ with convex $K_i\subset[-CN,CN]^2$: $\|R\|\ge C_0^2\ln^2N/(1728\cdot9^m)$ for $N\ge(1344\,m\sqrt C)^{4\cdot3^{m+1}}$. (c) For rectilinear $R\supset Q_N$ with at most $m$ cuts per axis, $\|R\|\ge0.00218\,(\log_2N-3-(m-1)(2\log_2m+35.3))_+^2$, with no upper containment. For fixed configurations (b) and (c) are classical (Travaglini, Podkorytov); the novelty is the uniformity.
+\item[(vi)] \emph{Quasi-periodic halos with a Lipschitz profile} (December 2026; not in the paper). If $F\colon\R^2\to[0,1]$ is Lipschitz with compact support and $F=1$ on a disc, and if $\theta\in\R^2$ is Diophantine, then $\|\{k\in\Z^2:\{k\cdot\theta\}<F(k/N)\}\|\ge c\ln^2N$ for large $N$, where $\{x\}$ is the fractional part. So the planar lattice statement in (i) holds for these sets, without the concavity assumed in (iv). The exact statement and the proof are given below.
 \end{itemize}
 
 \noindent\emph{Still open:} the planar lattice statement in (i), for protrusions of positive density near every corner at almost all scales that
-are not quasi-periodic. (An earlier version of this sheet named the four-cusp square as the smallest open case; that was wrong, see above.)
+are not of the quasi-periodic forms in (iv) and (vi). (An earlier version of this sheet named the four-cusp square as the smallest open case; that was wrong, see above.)
 
 \noindent\emph{Credits.} The proofs use the McGehee--Pigno--Smith inequality \cite{MPS81} and Hanson's fibre inequality \cite{Han21}, with Yudin's
 decomposition \cite{Yud79}; the polygon case is known (Nazarov--Podkorytov \cite{NP95}, Travaglini \cite{Tra93}), and the uniform convex-body bound is
 Yudin's theorem as stated in \cite{DEKL17}. The other statements are new as far as we can tell.
 \end{quote}
 
-The proofs in this section were generated using Grok Bot using Grok Build.
+\subsection*{Quasi-periodic halos: statement and proof of (vi)}
+\begin{theorem*}
+Let $F\colon\R^2\to[0,1]$ be Lipschitz with compact support and $F=1$ on a disc. Let $\theta\in\R^2$ be Diophantine, that is, $\operatorname{dist}(l\theta,\Z^2)\ge c_0l^{-s}$ for all integers $l\ge1$, with some $c_0>0$ and $s\ge0$. Then there are $c>0$ and $N_0$ such that the sets
+\[
+R_N=\{k\in\Z^2:\ \{k\cdot\theta\}<F(k/N)\},\qquad\{x\}=x-\lfloor x\rfloor,
+\]
+satisfy $\|R_N\|\ge c\ln^2N$ for all $N\ge N_0$. Here $c$ depends only on $s$, and $N_0$ depends only on $c_0$, $s$, the Lipschitz constant of $F$, the size of its support and the radius of the disc.
+\end{theorem*}
 
-Audit record: \texttt{targets/lattice-lebesgue/AUDIT.md} (all rounds).\\
+\noindent The set $R_N$ contains all lattice points of a disc of radius $\asymp N$ and lies in a larger disc of radius $\asymp N$. Where $0<F<1$, it has the density $F(k/N)$. So these are protrusions of positive density at all scales.
+
+\smallskip\noindent\emph{Proof.} Let $e(t)=e^{2\pi it}$. We use the inequality of McGehee, Pigno and Smith \cite{MPS81}: with an absolute constant $c_1>0$,
+\begin{equation}\tag{M}\label{eq:M}
+\int_0^1\Bigl|\sum_{j=1}^Ja_je(n_jt)\Bigr|\,dt\ \ge\ c_1\sum_{j=1}^J\frac{|a_j|}{j+1}\qquad\text{for integers }n_1<\dots<n_J\text{ and }a_j\in\C .
+\end{equation}
+
+\emph{Step 1: lattice lines.} Let $w\in\Z^2$ be primitive and $P\ge1$. We call the sets $\ell_n=\{k\in\Z^2:\det(w,k)=n\}$, $n\in\Z$, lines; the points of a line have the distance $|w|$ from their neighbours. Let $R\subset\Z^2$ be finite, let $J$ be the number of lines that meet $R$, and let $J_b$ be the number of \emph{bad} lines, that is, of lines with at least one and fewer than $P$ points of $R$. Then
+\begin{equation}\tag{L}\label{eq:L}
+\|R\|\ \ge\ c_1^2\,\ln\frac{P+2}2\;\ln\frac{J+2}{J_b+2} .
+\end{equation}
+Indeed, take $w'\in\Z^2$ with $\det(w,w')=1$ and write $k=lw+nw'$. In the coordinates $\alpha=w\cdot x$, $\beta=w'\cdot x$ of the torus the exponential sum of $R$ is $\sum_nA_n(\alpha)e(n\beta)$ with $A_n(\alpha)=\sum_{l:\,lw+nw'\in R}e(l\alpha)$. Let $n_1<\dots<n_J$ be the indices of the lines that meet $R$. By \eqref{eq:M} in the variable $\beta$, $\|R\|\ge c_1\sum_{j\le J}\frac1{j+1}\int_0^1|A_{n_j}(\alpha)|\,d\alpha$. By \eqref{eq:M} in the variable $\alpha$, the integral is at least $c_1\ln\frac{P+2}2$ if the line is not bad. This holds for $J-J_b$ of the indices $j$. Wherever they are, the sum of their weights $\frac1{j+1}$ is at least $\sum_{j=J_b+1}^J\frac1{j+1}\ge\ln\frac{J+2}{J_b+2}$.
+
+\emph{Step 2: the direction $w$.} We may assume $s\ge1$. Put $\kappa=\frac1{10s(s+1)}$ and $P=N^{\kappa/2}$. By the Erd\H os--Tur\'an inequality and the Diophantine condition, the numbers $k\cdot\theta$ are equidistributed modulo $1$ when $k$ runs through a square of $K\times K$ neighbouring lattice points, with discrepancy $O(K^{-1/(2s)})$, uniformly in the position of the square. The same holds for $dk\cdot\theta$, $d\ge1$, with the discrepancy $O(d^sK^{-1/(2s)})$. Together with a sieve for the common divisors of the coordinates of $w$ this gives, for large $N$, a primitive $w\in\Z^2$ and a $\delta$ with
+\[
+\tfrac12N^{1-\kappa}\le|w|\le N^{1-\kappa},\qquad w\cdot\theta\equiv\delta\pmod1,\qquad|\delta|\le N^{-2\kappa} .
+\]
+We use \eqref{eq:L} for $R=R_N$ and this $w$.
+
+\emph{Step 3: few lines are bad.} Let $\Lambda$ be the Lipschitz constant of $F$, let $F=0$ outside of the disc $|x|\le A$, and let $F=1$ on $|x-x_0|\le r$. The constants $C$ do not depend on $N$. Let $\ell_n$ be a bad line. We claim that
+\begin{equation}\tag{F}\label{eq:F}
+F(k/N)\le\{k\cdot\theta\}+\rho\quad\text{for all }k\in\ell_n,\qquad\rho=P\Bigl(|\delta|+\frac{\Lambda|w|}N\Bigr)\le CN^{-\kappa/2} .
+\end{equation}
+This is clear if $k\notin R_N$. If $k\in R_N$, we go along the line, starting at $k$, by steps $w$ or by steps $-w$, so that $k\cdot\theta$ increases by $|\delta|$ modulo $1$ in every step. After fewer than $P$ steps we are at a point $k'\notin R_N$. If $\{k\cdot\theta\}+P|\delta|\ge1$, then \eqref{eq:F} holds because $F\le1$. Otherwise $F(k/N)\le F(k'/N)+P\Lambda|w|/N\le\{k'\cdot\theta\}+P\Lambda|w|/N\le\{k\cdot\theta\}+\rho$.
+
+Let $f(y)=\max_{v\in\R}F(y+vw)$, which is constant on the line; $f$ has the Lipschitz constant $\Lambda$. The line contains a point $k_1\in R_N$, so $\{k_1\cdot\theta\}<F(k_1/N)\le f$. By \eqref{eq:F} for a point $k_2$ of the line next to a maximum point of $F$, $f\le\{k_2\cdot\theta\}+CN^{-\kappa/2}$. On the part of the line in $|x|\le4AN$ the number $k\cdot\theta$ changes modulo $1$ by at most $CN|\delta|/|w|\le CN^{-\kappa}$. Hence, for all $k\in\ell_n$ with $|k|\le2AN$,
+\begin{equation}\tag{E}\label{eq:E}
+k\cdot\theta\text{ is modulo }1\text{ within }CN^{-\kappa/2}\text{ of }f(k/N)\text{ or of }0 .
+\end{equation}
+A bad line contains at least $AN/|w|$ points $k$ with $|k|\le2AN$, since it contains a point of $R_N$, for which $|k|\le AN$. On the other hand, in a square of $K\times K$ lattice points with $K=\lfloor N^{1/2}\rfloor$ the function $f(k/N)$ varies by at most $CN^{-1/2}$. So by Step~2 at most $CN^{-\kappa/2}K^2$ points of the square satisfy \eqref{eq:E}; here we use $\frac1{4s}\ge\frac\kappa2$. Altogether at most $CN^{2-\kappa/2}$ points with $|k|\le2AN$ satisfy \eqref{eq:E}. Therefore $J_b\le CN^{-\kappa/2}N|w|$.
+
+\emph{Step 4: conclusion.} If $|n-\det(w,Nx_0)|\le\frac12rN|w|$, then the real line $\det(w,x)=n$ meets the disc $|x-Nx_0|\le rN$ in a segment of length at least $rN\ge|w|$. So $\ell_n$ contains a point of this disc, and this point is in $R_N$. Hence $J\ge\frac12rN|w|$ for large $N$, and $(J+2)/(J_b+2)\ge C^{-1}N^{\kappa/2}$. Now \eqref{eq:L} gives $\|R_N\|\ge c_1^2\bigl(\frac\kappa2\ln N-C\bigr)^2\ge\frac18c_1^2\kappa^2\ln^2N$ for large $N$.\hfill$\square$
+
+\smallskip\noindent\emph{Remarks.} (1) The assumption $F=1$ on a disc is used only for the lower bound of $J$; $F\not\equiv0$ is enough. The proof also works for H\"older continuous $F$; then $c$ depends on $s$ and on the H\"older exponent. (2) The theorem settles the conjecture for no fixed set $W$. The Diophantine condition is essential: for $\theta=0$ the set $R_N$ consists of the lattice points of $N\{F>0\}$, and $\{F>0\}$ can be any nonempty bounded open set. So for $\theta=0$ the statement would be the conjecture for all bounded open sets in the plane. (3) The theorem does not contain the result on quasi-periodic protrusions in (iv), where the profile is an arbitrary concave function, without a Lipschitz bound on the scale $N$.
+
+\smallskip\noindent\emph{Credits.} The theorem is new as far as we can tell, and it was proved twice, independently. Step~1 is Hanson's fibre inequality \cite[Theorem~1.2]{Han21}, followed by \eqref{eq:M} on each line; decompositions into lines were used for Lebesgue constants by Yudin \cite{Yud79}. The other proof averages $1_{R_N}(k)e(-mk\cdot\theta)$ over boxes of side $N^{1/2}$, which gives $(1-e(-mF(k/N)))/(2\pi im)$ up to a small error, and sums the norms of these averages over $m\le N^{c}$. The norms of $1-e(mF)$ on a line are bounded from below, in the mean over $m$, by the method of Ohrysko's proof of Kahane's conjecture on the Beurling--Helson theorem \cite{Ohr26}. That method rests on the extension of \eqref{eq:M} to real frequencies, which is due to Nazarov \cite{Naz96} and, with explicit constants, to Jaming, Kellay and Saba \cite{JKS24}.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+{\raggedright
+Audit records: \texttt{targets/lattice-lebesgue/AUDIT.md} (items (i)--(v)),\\
+\texttt{targets/quasiperiodic-halos/AUDIT.md} (item (vi)).\\
 Paper: Curated by Paata Ivanisvili, \emph{Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation,
-fat extremes, and localization in the plane} (\texttt{paper/lattice-lebesgue/main.pdf}, version~3 with item (v), 39~pp.; paper final, passed two independent paper audits).
+fat extremes, and localization in the plane} (\texttt{paper/lattice-lebesgue/main.pdf}, version~3 with item (v), 39~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{Lif06} E.~R.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J.\ Anal.\ Comb.\ \textbf{1} (2006), \#5. DOI~10.61091/ojac-105.
@@ -133,6 +184,9 @@ fat extremes, and localization in the plane} (\texttt{paper/lattice-lebesgue/mai
 \bibitem{NP95} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), 663--680.
 \bibitem{LRZ96} E.~Liflyand, A.~G.~Ramm, A.~I.~Zaslavsky, \emph{Estimates from below for Lebesgue constants}, J.\ Fourier Anal.\ Appl.\ \textbf{2} (1996), 287--301.
 \bibitem{Tra93} G.~Travaglini, \emph{Polyhedral summability of multiple Fourier series (and explicit formulas for Dirichlet kernels on $\mathbb T^n$ and on compact Lie groups)}, Colloq.\ Math.\ \textbf{65} (1993), 103--116.
+\bibitem{Ohr26} P.~Ohrysko, \emph{A proof of Kahane's conjecture in the Wiener algebra}, arXiv:2610.14981v1 (10~October 2026), unrefereed preprint; automated assistance disclosed by the author.
+\bibitem{Naz96} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~2, 265--275.
+\bibitem{JKS24} Ph.~Jaming, K.~Kellay, C.~Saba, \emph{The Littlewood problem and non-harmonic Fourier series}, Math.\ Ann.\ \textbf{389} (2024), no.~2, 1939--1961, DOI~10.1007/s00208-023-02692-w; arXiv:2303.10919.
 \bibitem{DEKL17} C.~Dencker, W.~Erb, Yu.~Kolomoitsev, T.~Lomako, \emph{Lebesgue constants for polyhedral sets and polynomial interpolation on Lissajous--Chebyshev nodes}, J.\ Complexity \textbf{43} (2017), 1--27.
 \end{thebibliography}
 \end{document}

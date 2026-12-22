@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A of `constructor_A.md` (target separated-bumps, problems N020 and N021)
 
 Audited file: `constructor_A.md`, md5 921c8fd713edf7754d0ffd481501bc64 (checked against `MAIN_READY.txt`). Started 21:46 PT, 21 December 2026.
-**THIRD VERSION (numerics of Section 7 still being completed).** Not read: `blind_reconstruction_*`, `code_blind_*`. The verdict on the preprint
+**FINAL VERSION, finished 23:44 PT, 21 December 2026.** Not read: `blind_reconstruction_*`, `code_blind_*`. The verdict on the preprint
 (Section 5) was written down before the first check in `catalog/recheck/sweep2_A.md` was opened.
 
 ## 0. Verdicts
@@ -22,7 +22,7 @@ No mathematical gap was found, and no known counterexample is contradicted. All 
 
 **Status of the sheets (question 4 of the task).**
 - *N020:* solved, positively. "Solved in the literature (preprint)" alone is **not** exact for the verbatim statement ("Φ satisfies integrability condition (4)", nothing
-  else): Zhou's proof is complete only for doubling Φ with Φ(t)/(t log t) increasing for large t, and this class does not reduce the general case to itself (Section 5.4).
+  else): Zhou's proof is complete only for doubling Φ with Φ(t)/(t log t) increasing for large t, and the general case does not reduce to this class (Section 5.4).
   For all Φ he states the result and gives a correct outline with all the choices, but no proof in detail. The justified label is: **solved; theorem and method of Y. Zhou
   (unrefereed preprint, 2026); complete proof for all Φ in this project, following his outline.**
 - *N021:* the same label. The preprint does not mention Theorem 3.1 of the source or its ε-condition; the answer ("the restriction can be removed") follows from the theorem for
@@ -40,7 +40,6 @@ No mathematical gap was found, and no known counterexample is contradicted. All 
    Zhou); X. Cen, arXiv:2611.22097 (17 November 2026; quotes and uses Zhou's Theorem 2.6); S. Kakaroumpas, *Two-weight estimates for sparse square functions and the separated bump
    conjecture*, Trans. Amer. Math. Soc. (2022), DOI 10.1090/tran/8524. Wu's result is the sharpest test of the new theorem: see Section 3.
 4. *Section 14.* Use the wording of Section 8 below ("unrefereed", "following his outline", the remark on the more general functions A of Cruz-Uribe–Reznikov–Volberg, the link to N022).
-
 5. *Section 11, "What stays open", (i).* Whether the Bellman function scheme of the source can avoid the ε-condition is problem N022, and it is settled in this project: a function B with the properties (27) does not exist (`targets/bellman-bump`, verified). Replace "(i) Whether the *method* of the source …" by this statement.
 
 Optional: in Section 9 the case 0 < Φ(0) < 1 is the case Φ(0) < 1 (negative values are possible for a "convex increasing function"; the same formula works).
@@ -106,7 +105,7 @@ why the pieces are not orthogonal), but each fall must be paid for by the decrea
 fall is counted once, and ∫dλ/λ over a window of fixed length is finite. This is really the point where the factor is gained: for large N, Prop. 5.4 is
 *false* for the family of Proposition A. Indeed Σe_Q ≤ u(R) holds there too (it only telescopes), and ∫_RL²v ≤ Σu(Q)/ρ_Q ≤ 2u(R), so the integrated right side of 5.4 is ≤ Cu(R), while the integrated left side is ≥ cNu(R). The step that breaks is Lemma 4.2(b), because e_Q < 0 on the chains.
 
-**3.4 Consistency with the other side.** For X. Cen's weights (arXiv:2611.22097, Section 2) and p = 2 the first-power theorem gives ‖H‖² ≲ m²log m, and this order is attained; a theorem with a weaker loss would be false. For the point-mass type example (u on a Cantor set,
+**3.4 Consistency with the other side.** For X. Cen's weights (arXiv:2611.22097, Section 2) and p = 2 the first-power theorem gives ‖H‖² ≲ m²log m, and this order is attained by the Hilbert transform; so the first power cannot be improved, and the theorem passes a test in which nothing is wasted. For the point-mass type example (u on a Cantor set,
 v maximal) the testing constant is Σ_j1/ρ_j up to a constant, so it is bounded exactly under the integrability condition. Treil and Volberg wrote (arXiv:1408.0385, end of Section 1) that they were "inclined to think that this [the square] is essential"; it is not.
 
 ## 4. Theorem 3 and the known counterexamples of Muckenhoupt–Wheeden type
@@ -147,7 +146,7 @@ Section 8 (all Φ; general p) and a disclosure of automated assistance added, mi
 | Section 8, all Φ, p = 2 | Props. 8.1, 8.2 proved; the rest an outline: **correct, short to complete, not written out** | see 5.3 |
 | Section 8, 1 < p < ∞ | outline: **correct, not a complete proof** | see 5.3 |
 
-**5.3 What is missing in Section 8, and is supplied by `constructor_A.md`.** Zhou gives in full Props. 8.1 and 8.2 (p = 2), and then the potential G, the stopping rule and the thresholds; he says that "the remaining changes … require no new proof ideas". This is true: I went through his Sections 3, 6, 7 with these data and met no obstacle.
+**5.3 What is missing in Section 8, and is supplied by `constructor_A.md`.** Zhou gives in full Props. 8.1 and 8.2 (p = 2), and then the potential G, the stopping rule and the thresholds; he announces that he will "outline the remaining changes, which require no new proof ideas". This is true: I went through his Sections 3, 6, 7 with these data and met no obstacle.
 *For p = 2* Lemma 3.5 applies to ψ = G′ = t^{−3/2}/2 (its proof uses only that ψ decreases and t²ψ(t) increases), Lemma 6.4 with q = 2/ρ_{γ_m}, and Corollary 3.7, Lemma 6.5, Prop. 7.1 are repeated with ρ^Φ; also the supermartingale property of ρ^Φ is stated without proof (one line). So for p = 2 about one page of routine work is left to the reader.
 *For 1 < p < ∞* more is missing: the maximal and packing estimates with exponent p (constructor: Lemmas 3.1, 3.2, 6.1) are not even stated; the gain for p > 3 needs a separate computation (t²G′(t) is then no longer increasing; constructor: Lemma 6.2); the weak and good-λ estimates with p-th powers (Lemma 6.3, Prop. 6.4); "the L^p Sawyer-type testing lemma" (Lemma 7.1;
 in his setting the proof of Lemma 5.1 works with A_n = {u_n(E_n^uf)^p ≥ v_n(E_n^vg)^{p′}}). So the general statement is *claimed* in v2 (abstract and running text of Section 8), not as a numbered theorem; its complete proof is in `constructor_A.md`. A weak type statement does not occur in the paper.
@@ -168,19 +167,19 @@ monotone) superadditivity fails and the question is open as far as I know. The f
 
 ## 7. Numerical tests (my own code in `code_audit_A/`; evidence only, no part of a proof)
 
-1. **All steps of Sections 4–6** (`check_lemmas.py`, `tree_lib.py`). Random ½-sparse trees with 11–17 generations; p = 1.3, 2, 3.5; Φ: t(1+log⁺t)^β with β just inside (I_p) and loglog type for p = 2, e^t−1 (not doubling), (t−½)₊² (vanishes near 0), a convex staircase (not doubling, Φ/(t log t) not monotone). v is the *worst* admissible weight: maximising ∫H^pv, or v(E_λ) for each
-   λ, under (4.1) is a linear programme with nested constraints, solved exactly by the greedy algorithm. The cubes of 𝒫_λ, 𝒞(Z), 𝒩(Z), 𝒯(Z) are built explicitly and every claim of Lemmas 4.1–4.3, 6.1–6.3 and Prop. 6.4 is asserted: no violation (NNN trees, EEE nonempty sets E_λ, up to 11 nested principal cubes). Largest ratios to the proved bounds: weak estimate 0.022,
-   Lemma 6.2 0.20, Prop. 6.4 (without C_4) 0.005; the worst testing constants are of size 1 (p = 1.3, 2) and 6 (p = 3.5).
+1. **All steps of Sections 4–6** (`check_lemmas.py`, `tree_lib.py`). Random ½-sparse trees with 11–17 generations; p = 1.3, 2, 3.5; Φ: t(1+log⁺t)^β with β just inside (I_p) and loglog type for p = 2, e^t−1 (not doubling), 4(t−½)₊² (vanishes near 0), a convex staircase (not doubling, Φ/(t log t) not monotone). v is the *worst* admissible weight: maximising ∫H^pv, or v(E_λ) for each
+   λ, under (4.1) is a linear programme with nested constraints, solved exactly by the greedy algorithm. The cubes of 𝒫_λ, 𝒞(Z), 𝒩(Z), 𝒯(Z) are built explicitly and every claim of Lemmas 4.1–4.3, 6.1–6.3 and Prop. 6.4 is asserted: no violation (120 trees, 250 nonempty sets E_λ, up to 11 nested principal cubes). Largest ratios to the proved bounds: weak estimate 0.022,
+   Lemma 6.2 0.20, Prop. 6.4 with C_4 replaced by 1: 0.007; largest testing constant ∫H^pv/u(R): 1.1 (p = 1.3, 2) and 7.6 (p = 3.5).
 2. **The core inequality as an optimal control problem** (`value_function.py`, p = 2). For ALL ½-sparse trees, sup of ∫H²v−κΣ_Su(Q)/ρ_Q per unit of u(R) under u_Qv_Q ≤ 1/ρ_Q, by value iteration in the state (ρ, (partial sum)/u_Q, u_Qv_Q); the number of steps is the depth of S; every printed value is attained by a tree (tangent lines, no interpolation in favour of the adversary).
-   *With superadditivity* of u(Q)ρ_Q: κ = 4, ρ ≤ 4: converges exponentially to −1.333, 1.490, 4.678 (ρ = 1, 2, 4); κ = 4, ρ ≤ 8: increment 0.043 at depth 60 and falling; κ = 8, ρ ≤ 8 and ρ ≤ 32: converged at depth 20. *Without it:* κ = 4, ρ ≤ 8: the value grows by 0.336 per generation in every state, ρ = 1 included, without end; κ = 4, ρ ≤ 16: by 0.352.
+   *With superadditivity* of u(Q)ρ_Q: κ = 4, ρ ≤ 4: converges exponentially to −1.333, 1.490, 4.678 (ρ = 1, 2, 4); κ = 4, ρ ≤ 8: increment 0.043 at depth 60 and falling; κ = 8, ρ ≤ 8 and ρ ≤ 32: converged at depth 20; κ = 6, ρ ≤ 64: increments at depth 40 between 0 (ρ = 1, value −4.000) and 0.036, falling. *Without it:* κ = 4, ρ ≤ 8: the value grows by 0.336 per generation in every state, ρ = 1 included, without end; κ = 4, ρ ≤ 16: by 0.352; κ = 6, ρ ≤ 64: by 0.11 to 0.13 (depth 12).
    So the bounded constant is due to superadditivity, exactly as in Section 3. (κ > 3 is necessary: for ρ ≡ 1 the best ratio of ∫H²v to the packing sum is 3.)
 3. **True Orlicz norms, adversarial search** (`chain_opt.py`, p = 2). Chains of M cubes with free averages, sizes and heights of the lost mass, v optimal; maximum of ∫H²v/u(R) over all parameters for M = 3, 6, 12, 24: Φ = t(1+log⁺t)²: 6.5, 10.7, 14.2, 16.3; exponent 1.5: 6.6, 11.0, 15.8, 18.7; Φ = e^t−1: 6.8, 11.4, 15.5, 16.6. The maxima saturate together with the packing sum (ratio 2.4 to 3.9).
 4. **Cantor sets** (`examples_p2.py cantor`), Φ = t log t(loglog t)^{1+ε}, v maximal, depth 10 … 10⁵: ε = 1: 8.3, 9.4, 9.7, 9.8, 9.9; ε = 0.1: 9.4, 12.5, 13.9, 14.8, 15.5; ε = 0 (outside the theorem): 9.6, 13.0, 14.7, 15.8, 16.8, unbounded like log log(depth). The ratio to Σu(Q)/ρ_Q is 3.
 5. **Reguera–Thiele / Wu weights** (`examples_p2.py rt`), p = 2, k = 3 … 12. Needed by Theorem 1: K_1+K_2 ≥ ck² (k²/27 = 0.33 … 5.3). Computed on I = P_K ∪ K′: K_1 ≥ 8.6, 37, 149, …, 8.6·10⁵ (growth 3^k). Li's ratio on the same interval stays at 1.4 … 1.9, and Σu(Q′)λ_{Q′}/(u(I)λ_I) for its two halves grows from 1.5 to 1.6·10⁴: superadditivity fails.
 6. **One condition only** (`examples_p2.py weak`): u = 1_{[0,1)}, v(x) = x: weak constant 1.65 … 2.00, strong constant 5.1, 12.5, 27.5, …, 477.5 for M = 5, 10, 20, …, 320.
-7. **Lemma 7.1 and Prop. 7.2** (`check_norms.py`): exact norms on random trees, p = 2: norm/(B_1^{1/2}+B_2^{1/2}) ≤ 0.74 (proved: 32), norm² ≤ 2.7(K_1+K_2), weak constant (search over sets) ≤ 1.7B_2.
+7. **Lemma 7.1 and Prop. 7.2** (`check_norms.py`): exact norms on random trees, p = 2: norm/(B_1^{1/2}+B_2^{1/2}) ≤ 0.74 (proved: 32), norm² ≤ 2.8(K_1+K_2), weak constant (search over sets) ≤ 1.7B_2.
 8. **The Hilbert transform itself** (`check_hilbert.py`, 512 cells, cascades, powers, a point mass; K_1, K_2 over intervals of all lengths): ‖H‖² ≤ 9.4(K_1+K_2) for all four Φ.
-9. **Zhou's objects** (`check_zhou.py`): ψ, C_ψ = 2α(1)C_α, Lemma 3.5 (best constant ≥ 0.087 instead of 1/48), supermartingale property of u^M/u, embedding, testing constant ≤ 0.55C_ψ with the worst v; four functions α, one of them a staircase.
+9. **Zhou's objects** (`check_zhou.py`): ψ, C_ψ = 2α(1)C_α, Lemma 3.5 (best constant ≥ 0.087 instead of 1/48), supermartingale property of u^M/u, embedding, testing constant ≤ 0.6C_ψ with the worst v; four functions α, one of them a staircase.
 
 ## 8. Wording I would accept
 

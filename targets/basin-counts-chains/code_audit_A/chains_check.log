@@ -1,0 +1,12 @@
+run started 2026-12-21 23:44:37 PT
+(1) max |difference| = 4.7e-09;  |cov f#| at t=1.7: MC 0.4462, formula 0.4456
+(2) 2x2 block: largest eigenvalue 2.567 <= S_0 = 50.3
+(2) 4x4 block: largest eigenvalue 3.509 <= S_0 = 50.3
+(2) 6x6 block: largest eigenvalue 3.535 <= S_0 = 50.3
+(3) P{I_w<=eps}: {0.2: 0.873, 0.1: 0.3582, 0.05: 0.043, 0.025: 0.0005}  median I_w = 0.119
+(4) violations: 0  max log q_k/log R = 2.6 (bound 72)
+(5) R=10: |S|/pi = 58.8; area/pi of points attracted by the crest circle within radius R+3d+3: 393.1; 3R sqrt(log R) = 45.5
+(5) R=20: |S|/pi = 134.1; area/pi of points attracted by the crest circle within radius R+3d+3: 1015.8; 3R sqrt(log R) = 103.8
+(5) R=40: |S|/pi = 297.5; area/pi of points attracted by the crest circle within radius R+3d+3: 3041.0; 3R sqrt(log R) = 230.5
+exit code 0
+run ended 2026-12-21 23:47:30 PT

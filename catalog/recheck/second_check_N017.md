@@ -66,7 +66,7 @@ Notation of the paper. 𝒜_2 = √A+√A^*, 𝒯 = T_0+T_0^*, M(Q) = (w×σ){x 
 | Lemma 4.1 | VALID | S_Q ≤ M_Q ⇒ ker M_Q ⊂ ker S_Q, equal ranges; the variational formula for F_Q(λ) and additivity of u_Q, M_Q give Σλ‖C_Qz_Q(λ)‖² ≤ ‖f‖²; det(I+λD)C_Qz_Q(λ) is a polynomial in λ of degree < rank, so its value at 0 is controlled by the λdλ-average. It also follows directly from the published theorem of Culiuc and Treil (Theorem 1.1) with W = VV^Tσ. |
 | (4.1) near / far cubes | VALID | Near cubes: Lemma 4.1 for P_n(u) with C_Q = 0 on far cubes (nothing to test for far S). Far cubes: Lemma 4.1 below each maximal far cube. |
 | (4.2), (4.3) | VALID | (4.3) is a second use of Lemma 4.1 (for p ∈ P(S) the maps are martingale differences of p1_S). (4.2): mean zero on cubes of side s = 2^{−k}p_j, distance ≥ Up_j ⇒ gain U^{−1}2^{−k}. The expansion h_j = ΣD_{j+k}Π_jf converges in L² and T is bounded for fixed truncation. |
-| Section 4.2, (3.4) | VALID | For f = p1_S: Π_jf = f below S, so C_Q c_Q(p) = B[Q]Tf−B[Q]TE_jf−B[Q]T(1_{Q^c}h_j); full test, (3.3), (4.2) give the hypothesis of (4.1). This is the only place besides the comparable cubes where the *full* polynomial test is used. |
+| Section 4.2, (3.4) | VALID | For f = p1_S: Π_jf = f below S, so C_Q c_Q(p) = B[Q]Tf−B[Q]TE_jf−B[Q]T(1_{Q^c}h_j); full test, (3.3), (4.2) give the hypothesis of (4.1). The *full* polynomial test is used only here, for cubes of comparable size, and for the projections Π_0. |
 | Section 5: a priori finiteness | VALID | ‖T‖ ≤ C𝒜_2(1+log(b/a)) < ∞ for fixed a, b by (2.2). |
 | Section 5: probability | VALID | For a cube J of the w-grid, ξ_w fixed, ξ_σ is uniform modulo p_k, so P(J bad) ≤ nΣ_k(a_j+2Up_j^γp_k^{1−γ})/p_k ≤ δ_h; symmetric for the σ-grid. f^b depends on both grids, but E_{ξ_w}‖f^b‖² = ΣP(I bad)‖Δ_If‖² with ξ_σ fixed. No independence of f^b and g^b is used. |
 | Section 5: absorption | VALID | E|⟨TΠ_Nf,Π_Ng⟩| ≤ (C_h𝓑+2√δ_h‖T‖)‖f‖‖g‖; good parts are estimated for every fixed pair of grids; N → ∞ uniformly in the translations; then h is fixed depending on n, C_0 only. All pairs are covered: |i−j| ≤ h, and the two cases of ratio ≥ 2^{h+1}. |
@@ -101,6 +101,30 @@ Notation of the paper. 𝒜_2 = √A+√A^*, 𝒯 = T_0+T_0^*, M(Q) = (w×σ){x 
 
 *Remarks for the authors (no gap):* (i) Theorem 3.1 does not say whether cubes are closed; the proof uses only cubes with null boundary, so tests on closed cubes suffice. (ii) "The two measures interchanged" in Proposition 6.1 and Lemma 6.2 means T_{w,λ} with the cut-off in the output variable, not the adjoint; the text says so only in Section 8. (iii) S denotes a cube and S_Q a matrix in Section 4; A denotes a constant and a cube in Section 6. (iv) The uniformity in the family deserves one formal sentence: the induction hypothesis is the statement for *all* semialgebraic families of dimension ≤ d−1.
 
-## 6. Numerical tests (evidence only)
+## 6. Numerical tests (evidence only, no part of the proof)
 
-(to be completed)
+Scripts in `targets/two-weight-t1-corollaries/code_audit_A/` (one process).
+- `part1_checks.py`: Lemma 2.1, Step 1, in the exact form √M(Q) ≤ n^{n/2}·(tests on Q)·ℓ^n (largest ratio 0.55, 0.43, 0.23 for n = 1, 2, 3); (3.11) on random strongly non-doubling trees (largest value 0.52, bound 3); the identity (3.13) and the exponent in (3.8) (rounding errors only); (6.8) (largest sup_A|q|/inf_A|q| 1.41); the inequality with the normal vector before (7.3) (no violation); (8.2) (largest quotient 3.9).
+- `core_socp.py`: the abstract inequality behind (3.3) for n = 1 (hypotheses: (3.8), (3.6) and D(Q)w°(Q) ≤ 1; unknowns: all a_{P,Q} and f), maximized by alternating cone programs. Tree depth 1, …, 8: the largest norm found is 1.24, 1.37, 1.48, 1.56, 1.62, 1.67, 1.71, 1.75 for the uniform measure, about the same for five other families (at most 1.74 at depth 8), and 1.53, 1.60, 1.63, 1.67 at depth 3, 4, 5, 6 for measures found by hill climbing. The increments decrease; no sign of a logarithmic growth that a missing Carleson estimate would give.
+- `t1_search.py 2`: vector Riesz transform, n = 2, atomic measures on Cantor dusts with 4, 16, 32 points per measure (also with all atoms common), masses optimized by gradient ascent: 𝔑/(T_0+T_0^*) ≤ 0.99, no growth with the number of levels.
+- `t1_search.py 1`, `4`: Theorem 3.1 combined with the reduction for n = 1 (see `audit_hostile_A.md`), five elliptic and four degenerate kernels, up to 40+32 atoms: the quotient N/(𝒜_2+tests) stays below 0.55.
+
+## 7. Gaps and repairs
+
+None. (Small remarks for the authors: end of Section 5.)
+
+## 8. Comparison with the first check
+
+The first check (batch A of the second sweep, 21 December 2026) has the same verdict: "PARTIAL – NEW RESULT"; Theorem 1.1 answers the case of the vector Riesz transform, p = 2. It re-derived Sections 2–5 and *followed the argument* in Sections 6–10. This check re-derived Sections 2–10 and 11.1 completely. No contradiction between the two. Differences: (i) Sections 6–10 now have a complete check; (ii) here the matrix embedding is also traced to the published theorem of Culiuc and Treil; (iii) numerical tests of the core inequality; (iv) the first check derived three corollaries for other kernels; they are audited in `targets/two-weight-t1-corollaries/audit_hostile_A.md`, where two of them are strengthened.
+
+## 9. Proposed text for the sheet
+
+```latex
+\item \emph{Vector of Riesz transforms, $p=2$, arbitrary measures (December 2026, unrefereed preprint; proof checked twice in this project, no gap found).}
+Li, Shen, Volberg and Wick \cite{LSVW}: for every $n\ge1$ and all positive Radon measures $\sigma,w$ on $\mathbb R^n$ (common point masses allowed), the truncated
+Riesz transforms are uniformly bounded from $L^2(\sigma)$ to $L^2(w)$ if and only if the two local testing conditions
+$\|\mathbf 1_QT_\sigma\mathbf 1_Q\|_{L^2(w)}\le C\sigma(Q)^{1/2}$, $\|\mathbf 1_QT_w\mathbf 1_Q\|_{L^2(\sigma)}\le Cw(Q)^{1/2}$ hold for all cubes $Q$; the one-tailed $A_2$ conditions
+follow. No energy, doubling or dimension hypothesis is needed. For $n=1$ this is a new proof for the Hilbert transform.
+\item \emph{What remains.} General Calder\'on--Zygmund operators (including a single Riesz transform) and arbitrary measures; $p\ne2$; a Cotlar--Sadosky type criterion.
+```
+In the item "What remains" of the present sheet delete "Riesz transforms" for p = 2. Bibliography: [LSVW] J. Li, C.-Y. Shen, A. Volberg and B. D. Wick, *Two-weight T1 theorem for the Riesz transform*, arXiv:2612.32079v1 (19 December 2026), preprint.
