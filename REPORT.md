@@ -250,7 +250,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-whole-plane/`
 - `targets/odd-congruent-rectangle/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
-- `targets/operator-carleson-embedding-2/`
 - `targets/p-harmonic-relaxation-2/`
 - `targets/projection-fixed-points-petty/`
 - `targets/pv-cauchy-measures-3/`

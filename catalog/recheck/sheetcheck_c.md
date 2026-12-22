@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Final check of the sheets of solved problems, list c (24 problems)
 
-22 December 2026, 07:14–08:12 PT. Rules: question, head line, old sentences, theorem, credit, form (`RULES_SHEETCHECK.md`).
+22 December 2026, 07:14–08:13 PT. Rules: question, head line, old sentences, theorem, credit, form (`RULES_SHEETCHECK.md`).
 
 **Result.** No mathematical doubt and no wrong status. The statements on the sheets agree with the index and with the abstracts and theorems of the papers. One head line was incomplete (N170: the answer depends on the class of solutions, and only the negative half was in the head line). Two theorems were stated with a slip in a hypothesis or with a weaker constant than in the audited paper (N216, N209). The other changes concern old sentences, credit and form.
 

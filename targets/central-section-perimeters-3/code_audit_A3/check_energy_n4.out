@@ -1,0 +1,3 @@
+int s_K b = 59.2800802669 ; right side = 59.2800802402 (parts 59.261578, 0.018507, NL 5.06e-06)
+mean of s_K = 12.5743519546 ; mean of e^{2y} int_{S_theta} sqrt(1+|v_u|^2) = 12.5743519546
+int R b = omega int b: 59.2176264065 = 59.2176264065

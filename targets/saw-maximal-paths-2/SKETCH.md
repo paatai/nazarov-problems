@@ -84,3 +84,13 @@ Decision: write d = 2 completely first (all finite laws with P(top value) < p_c^
       made of large open rooms has a higher density than the typical maximal density lambda_p < 1. So all nearly longest paths have linearly many flexible boxes.
    4. Union bound over R at scale K (e^{C|R|/K^2} regions), errors C/K + eps(K) smaller than the constant of step 3.
    With the verified equivalence (conjecture <=> (Sat) if the top value percolates) this would give the conjecture for all planar laws with P(max) >= p_0.
+
+## (Sat) in the plane for p close to 1: all steps found (to be written in constructor_A_part2.md)
+Every open path s with n sites has (outside an event of probability e^{-cn}) linearly many places of one of four types: bump (+2 open sites; the end of the
+path pays), free turn, flexible K_0-box, free region (re-linking with the same number of sites, robust under changes elsewhere).
+- S2 fill lemma: without bumps and free turns, a free open site next to s with no closed neighbour has all four neighbours in s. So in a typical 3K-box s fills the
+  giant component of the complement of Z^+ (closed sites and their neighbours): |s cap Q| >= 0.65 K^2.
+- S3: regions R, R' made of 40-blocks whose boundary blocks are good (3b x 3b open); re-linking inside R along dR and, for a longest trace, outside R' along dR'.
+  All lengths between 0.05 K^2 and m(Q) - eps K^2 can be inserted (fully open 1000-squares as adjusters). So slack >= eps K^2 makes R free.
+- S4: density lambda of longest traces; gadget of m1 x m1 rooms: lambda^h < lambda.
+- S5: counting over the visited K-boxes (animals, atypical boxes <= eps V).

@@ -16,9 +16,8 @@ The unit of angle is $180^\circ$. A real number is *pure* if it is rational with
 
 **H6.** For $q=5$ the two sides of $A$ are adjacent. (Otherwise there are exactly $n$ full vertices with three corners.)
 
-**H7.** Let $p$ be the angle between the sides of $A$, $q,r$ the other two pure angles, $z$ (between the classes, next to $q$) and $y$ (next to $r$) the mixed ones. Then $p$ is even, $2y,2z$ are odd, exactly one of $q,r$ is odd; call it $o$ and the other one $e$. One may assume $y\le z$; then $y\le\frac12<z$, $y+z>1$, there is a full vertex with the three angles $z,z,o$, so
-$z=1-\frac o2$, $y=2-p-e-\frac o2$.
+**H7.** Let $p$ be the angle between the sides of $A$, $q,r$ the other two pure angles, $z$ (between the classes, next to $q$) and $y$ (next to $r$) the mixed ones. Then $p$ is even, $2y,2z$ are odd, and $q,r$ are neither both even nor both odd. One may assume $y\le z$; then $q$ is odd and $r$ is even.
 
-**H8.** If $o=r$, then $q+r<1$ and $p+q<1+r$; if $o=q$, then $q+r>1$. (Closing equation of the pentagon with the relations between the sides.)
+**H8.** If $y\le z$, then $y\le\frac12<z$, $y+z>1$, there is a full vertex with the three angles $z,z,q$, so $z=1-\frac q2$, $y=2-p-r-\frac q2$; and $q+r>1$.
 
 **H9.** No full vertex has exactly the three angles $y,z$ and a pure one.

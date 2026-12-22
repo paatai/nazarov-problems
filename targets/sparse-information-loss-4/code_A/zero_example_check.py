@@ -20,7 +20,7 @@ def weight(J):
     pos=np.array(sorted(set(pos)))
     e=np.concatenate([-pos[::-1],pos]); x=(e[1:]+e[:-1])/2; h=np.diff(e)
     a=np.abs(x)
-    s0=np.where(a<=2.0**-J,2.0**J,np.where(a<=1,np.maximum(1/(J*np.maximum(a,1e-300)),2.0**-J*a**-2.0),1.0/J))
+    s0=np.where(a<=2.0**-J,2.0**J,np.where(a<=1,np.maximum(1/(J*np.maximum(a,2.0**-J)),2.0**-J*np.maximum(a,2.0**-J)**-2.0),1.0/J))
     w=s0**-3.0
     for i in I:
         v=np.abs(x-2.0**-i)*2.0**i; m=v<=rho
@@ -57,6 +57,6 @@ def run(J,it=60,starts=6):
         m=np.abs(x)<2.0**(1-i); s[m]+=(np.sum((f*h)[m])/2.0**(2-i))**2
     sp=np.sqrt(np.sum(s*s*W))/nrm(f)**2
     return n,best,sp
-for J in (6,8,12,16):
+for J in (6,8,12):
     t=time.time(); n,b,s=run(J)
     print(f"J={J} n={n} norm>= {b:.3g}  /J^2={b/J**2:.3g} | sparse>= {s:.3g} /J^3={s/J**3:.3g} | ratio/J={s/b/J:.3g}  ({time.time()-t:.0f}s)",flush=True)

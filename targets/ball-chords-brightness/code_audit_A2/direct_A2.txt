@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+
+verified for 4.9000 <= Q <= 45.000: 45 slabs, 1193 boxes, 0.0 s
+Q >= 45 (all at once): verified 17 boxes
+FAILED at Q = [1.02000000000000000 +/- 1.26e-19]

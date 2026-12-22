@@ -240,7 +240,7 @@ $w\mid pv$; but $w$ is coprime to $p$ and $v$. Contradiction. So $w=1$, the piec
 3. The number $n$ is assumed to be odd in Claim 2 and in Step 10 of Section 6 only; convexity of the pieces is used in Sections 3–6 only. For non-convex pieces odd numbers are possible (fifteen L-trominoes form a $5\times9$ rectangle), and Claim 2 gives restrictions on the shape.
 4. *What stays open.* Danzer's question for five non-convex pieces; which convex pentagons and which quadrilaterals can divide a rectangle (Questions 1 and 3 of Rao, Ren and Wang).
 
-**Control.** `code_A/control.py` runs through all pentagons whose angles are multiples of $180^\circ/N$ and whose classes of sides are as in Section 4, and tests (floating point) whether the angles are balanced (linear programming), whether positive side lengths with the relations of Claim 2 exist, and the condition (3.1) at the corners of $\Omega$. For all even $N\le38$ there is no pentagon that passes the three
+**Control.** `code_A/control.py` runs through all pentagons whose angles are multiples of $180^\circ/N$ and whose classes of sides are as in Section 4, and tests (floating point) whether the angles are balanced (linear programming), whether positive side lengths with the relations of Claim 2 exist, and the condition (6) at the corners of $\Omega$. For all even $N\le38$ there is no pentagon that passes the three
 tests; the balanced ones (up to a few hundred for each $N$) are those that appear in Sections 5 and 6. This is not used in the proof.
 
 ## 9. Literature

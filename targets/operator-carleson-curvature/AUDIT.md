@@ -38,3 +38,6 @@ The conditions ask for an auxiliary function; they are certificates and not test
 A condition on μ itself that can be tested, with constants independent of dim H; already for the Carleson measures of H²(𝔻²). A concrete description of the bounded vectorial Hankel operators.
 
 Recorded on the sheet N010 on 22 December 2026 (partial).
+
+## Update (22 December 2026)
+Second target on N010: `../operator-carleson-embedding-2/AUDIT.md` (which tests and which kinds of conditions can and cannot characterize the embedding). The sheet N010 now contains both; the proofs of the theorems of this target are condensed there to their main ideas, the full proofs are in `constructor_A.md` and `blind_reconstruction_A.md` of this folder. Theorems 2 and 3 of the earlier sheet are now complements (1) and (2) of Theorem 1.

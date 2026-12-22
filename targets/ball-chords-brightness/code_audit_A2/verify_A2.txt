@@ -1,0 +1,46 @@
+Curated by Paata Ivanisvili
+
+ok    c_2: |integral - closed form| < 10^-11   1.386294361
+ok    c_3: |integral - closed form| < 10^-11   1.500000000
+ok    c_4: |integral - closed form| < 10^-11   1.590862907
+ok    c_5: |integral - closed form| < 10^-11   1.666666667
+ok    c_n <= (2 log 2/3)(n+1), n=2..5 (n=2: equality)
+ok    1/3 <= 2 log 2/3, c_5/5 = 1/3
+ok    3 log 2/2 > 1
+ok    Case 1: polynomial identity 3(1-k^2)(1+k)^2+16k^2+40k^3-24k = (3k-1)(-k^3+11k^2+9k-3)
+ok    Case 1: last factor > 0 on [1/3,1]
+ok    n=5: Y_5(eta_5) > 1.44   2.20598
+ok    n=4: Y_4(eta_4) > 1.5625   1.62902
+ok    n=3: three products > 16/9   1.79871 1.95835 1.82303
+ok    (log Y_n)' > 0 on (0,1), n=3,4,5   minimum for n=5 about 0.0304
+ok    n=2: 4-log16/3 > 3.07, 3.07*1.61 > (4/3)log 16, 1+4/13+4/22+4/31 > 1.61
+ok    n=2: Y(1/4), Y(0.35), final   1.80176 2.52325
+ok    (C) with k1=k_0(eta), n=2, all eta in [0,n/(n+1)]: verified directly on boxes   92 boxes
+ok    (C) with k1=k_0(eta), n=3, all eta in [0,n/(n+1)]: verified directly on boxes   107 boxes
+ok    (C) with k1=k_0(eta), n=4, all eta in [0,n/(n+1)]: verified directly on boxes   149 boxes
+ok    (C) with k1=k_0(eta), n=5, all eta in [0,n/(n+1)]: verified directly on boxes   221 boxes
+ok    (5.1), n=2: all coefficients of left-right positive   left 3 10 13 16 19 22 25 | right 2.0000 5.5452 7.6872 7.1045 4.9245 2.7307 1.2619
+ok    (5.1), n=3: all coefficients of left-right positive   left 6 28 45 66 91 120 153 | right 3.0000 13.500 30.375 45.563 51.258 46.132 34.599
+ok    (5.1), n=4: all coefficients of left-right positive   left 10 60 115 196 308 456 645 | right 4.0000 25.454 80.987 171.79 273.29 347.81 368.88
+ok    (5.1), n=5: negative coefficients only for j=5..8; polynomial part up to j=10 positive on [0,1]   left 15 110 245 476 840 1380 2145 3190 4576 | right 5.00000 41.6667 173.611 482.253 1004.69 1674.49 2325.68 2768.67 2884.03
+ok    (5.1), n=5: the numbers of the text
+ok    (5.2), n=2: d_* bound (1.47000 > 1.18006), f_n at the ends > delta_n, large Q, and (4.1)   f: 0.944941, 0.654491; large Q: 2.28000
+ok    (5.2), n=3: d_* bound (1.44351 > 1.23811), f_n at the ends > delta_n, large Q, and (4.1)   f: 2.05309, 2.01986; large Q: 3.00800
+ok    (5.2), n=4: d_* bound (1.36710 > 1.28551), f_n at the ends > delta_n, large Q, and (4.1)   f: 3.81507, 2.39082; large Q: 9.59200
+ok    (5.2), n=5: d_* bound (1.28526 > 1.27205), f_n at the ends > delta_n, large Q, and (4.1)   f: 7.49009, 3.57496; large Q: 12.8593
+ok    Step 1: eta(4.9) <= 0.549, kappa > 0.304, (3eta-1)/(4eta) <= 0.296
+ok    (6.2): 1.526 and the chord at 2/3   1.52586, 0.831475
+ok    Step 1: expansion of the difference, positive on [0,0.55]; cubic positive on [0,1]
+ok    Step 2: difference at d_0 = 0.2189 is positive, its derivative negative on (0,d_0]   0.0002378
+ok    Q_s = 32.17.., 27/(2 log 2) = 19.4..   32.1747
+ok    T_mu increasing in a: max a(2-a)^3(1+0.452a) < 2.1, q <= 0.452, and 27/16*(1.9+0.31)/2.197 < 1.7
+       4.9 7 mu 1 | mine: L 2.14325 R 1.89963 T 2.74121 u 2.66718 | text: 2.1432 1.8997 2.7412 2.6672
+       7 9 mu 1 | mine: L 2.49530 R 2.43105 T 3.04431 u 2.73909 | text: 2.4952 2.4311 3.0443 2.7391
+       9 10.5 mu 1 | mine: L 2.83482 R 2.76562 T 3.28720 u 2.78432 | text: 2.8348 2.7657 3.2871 2.7844
+       10.5 20 mu 1.3 | mine: L 6.72752 R 4.55801 T 3.10528 u 3.07561 | text: 6.7275 4.5581 3.1052 3.0757
+       20 28 mu 1.3 | mine: L 7.30465 R 5.85700 T 3.53521 u 3.32243 | text: 7.3046 5.8570 3.5352 3.3225
+       28 36 mu 1.3 | mine: L 6.77433 R 6.60879 T 3.64887 u 3.56659 | text: 6.7743 6.6088 3.6488 3.5666
+       36 45 mu 1.3 | mine: L 7.57974 R 6.84295 T 3.90081 u 3.66873 | text: 7.5797 6.8430 3.9008 3.6688
+       45 $\infty$ mu 1.3 | mine: L 9.47467 R 8.82676 T 4.33206 u 3.66873 | text: 9.4746 8.8268 4.3320 3.6688
+ok    Table of 8 lines: every entry rounded in the safe direction, L > R, T > u, intervals consecutive from 4.9 to infinity
+ALL OK
