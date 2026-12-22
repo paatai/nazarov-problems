@@ -3,3 +3,4 @@
   (s,d)=(6.5,13): min 1.824e-04 > 0: True;  kernel of [I]: b_0(0.1) negative
   (s,d)=(7.5,15): min 6.347e-05 > 0: True;  kernel of [I]: b_0(0.1) negative
   (s,d)=(12.5,16): min 4.560e-03 > 0: True;  kernel of [I]: b_0(0.1) positive
+  (s,d)=(12.5,40): min 5.320e-14 > 0: True;  kernel of [I]: b_0(0.1) negative

@@ -7,3 +7,4 @@ example v = log log 1/|x|: max G(q)/(q^2+q^3) = 0.999 (must be <= 1)
 example v: E(v) = 15.346
 (4.9): largest error 6.1e-07
 (4.2): largest error 4.1e-08
+Lemma 6.2: sup |R(y)|(1+y^2) = 7.793, inf R(y)(1+y^2) = -7.793

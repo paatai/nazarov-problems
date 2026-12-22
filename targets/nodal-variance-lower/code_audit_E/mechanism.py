@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # Audit E, end-to-end test of Section 8 on the sphere (own code for spherical harmonics, critical points, loops, counts).
-# usage: mechanism.py n c1 seed samples [grid step [factor for tau]].  samples=0: no grid counts, only the conditional means of the gain and of the
+# usage: mechanism.py n c1 seed samples [grid step [factor for tau [all]]].  samples=0: no grid counts, only the conditional means of the gain and of the
 # number of the other events (at all near-critical points outside I and -I), from Gaussian sampling of the values.
 # f1 is sampled once. I = saddles p in the upper half sphere with delta/2<=alpha|f1(p)|<=delta at which a level arc through p
 # returns to p inside the disc of radius 12 and has no second near-critical point (|f1|<=4 delta) on it (this replaces the fixed pattern of Lemma 4.1, which is far too rare for small n;
@@ -86,33 +86,36 @@ x = x[keep]; B, Bt, Bp, Bpp, Btp, et, ep = basis(x); val = B @ a1; H22, H12 = Bp
 
 # --- loops at the saddles with delta/2<=alpha|f1|<=delta
 cand = np.flatnonzero((det < 0) & (alpha * np.abs(val) >= delta / 2) & (alpha * np.abs(val) <= delta)); r0, st = .12, .05
-dirs, own = [], []
-for a in cand:
-    lam, V = np.linalg.eigh([[H11[a], H12[a]], [H12[a], H22[a]]]); sl = sqrt(-lam[0] / lam[1])
-    for s1, s2 in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
-        w = V[:, 0] * s1 + sl * V[:, 1] * s2; w /= np.hypot(*w); dirs.append(w[0] * et[a] + w[1] * ep[a]); own.append(a)
-dirs, own = np.array(dirs), np.array(own); p = x[own]; lev = val[own]
-def fg(y): B, Bt, Bp, _, _, et, ep = basis(y); return B @ a1 - lev, (Bt @ a1)[:, None] * et + (Bp @ a1)[:, None] * ep
-y = move(p, r0 * dirs); F_, g = fg(y); y = move(y, -(F_ / (g**2).sum(1))[:, None] * g); F_, g = fg(y); sg = np.sign((np.cross(y, g) * dirs).sum(1))
-alive = np.ones(len(y), bool); hit = -np.ones(len(y), int); path = [y.copy()]
-for k in range(1400):
-    F_, g = fg(y); t = np.cross(y, g); t *= (sg / np.linalg.norm(t, axis=1))[:, None]; ym = move(y, st / 2 * t); _, g = fg(ym)
-    t = np.cross(ym, g); t *= (sg / np.linalg.norm(t, axis=1))[:, None]; yn = move(y, st * t); F_, g = fg(yn); yn = move(yn, -(F_ / (g**2).sum(1))[:, None] * g)
-    y = np.where(alive[:, None], yn, y); dist = nu * np.linalg.norm(y - p, axis=1); alive &= dist < 12; path.append(y.copy())
-    if k > 6:
-        for a in np.flatnonzero(alive & (dist < 1.2 * r0)):
-            fam = np.flatnonzero(own == own[a]); hit[a] = fam[np.argmax(dirs[fam] @ (y[a] - p[a]))]; alive[a] = False
-    if not alive.any(): break
-I, vs, path, excl = [], [], np.array(path), 0
-for q_, a in enumerate(cand):
-    fam = np.arange(4 * q_, 4 * q_ + 4); h = [b for b in fam if hit[b] >= 0 and (b - hit[b]) % 4 != 2 and b != hit[b]]
-    if h:
-        # as in Lemma 4.1 no second near-critical point may sit on the loop: exclude p if some q!=p with alpha|f1(q)|<=4 delta is within 1.5 of it
-        dd = nu * np.linalg.norm(x[:, None] - path[None, :, h[0]], axis=2).min(1); dd[a] = 9
-        if ((dd < 1.5) & (alpha * np.abs(val) <= 4 * delta)).any(): excl += 1; continue
-        w = dirs[h[0]] + dirs[hit[h[0]]]; u, v = w @ et[a], w @ ep[a]; I.append(a); vs.append(np.sign(H11[a] * u * u + 2 * H12[a] * u * v + H22[a] * v * v))
-I, vs = np.array(I, int), np.array(vs); k = len(I)
-if k == 0: print(f'n={n} c1={c1} seed={seed}: no marked saddle, G=0'); sys.exit()
+ALL = len(sys.argv) > 7      # scaling test only: all saddles of the window, random signs instead of loops
+if ALL: I, vs, excl = cand, rng.choice([-1., 1.], len(cand)), 0; k = len(I)
+else:
+    dirs, own = [], []
+    for a in cand:
+        lam, V = np.linalg.eigh([[H11[a], H12[a]], [H12[a], H22[a]]]); sl = sqrt(-lam[0] / lam[1])
+        for s1, s2 in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+            w = V[:, 0] * s1 + sl * V[:, 1] * s2; w /= np.hypot(*w); dirs.append(w[0] * et[a] + w[1] * ep[a]); own.append(a)
+    dirs, own = np.array(dirs), np.array(own); p = x[own]; lev = val[own]
+    def fg(y): B, Bt, Bp, _, _, et, ep = basis(y); return B @ a1 - lev, (Bt @ a1)[:, None] * et + (Bp @ a1)[:, None] * ep
+    y = move(p, r0 * dirs); F_, g = fg(y); y = move(y, -(F_ / (g**2).sum(1))[:, None] * g); F_, g = fg(y); sg = np.sign((np.cross(y, g) * dirs).sum(1))
+    alive = np.ones(len(y), bool); hit = -np.ones(len(y), int); path = [y.copy()]
+    for k in range(1400):
+        F_, g = fg(y); t = np.cross(y, g); t *= (sg / np.linalg.norm(t, axis=1))[:, None]; ym = move(y, st / 2 * t); _, g = fg(ym)
+        t = np.cross(ym, g); t *= (sg / np.linalg.norm(t, axis=1))[:, None]; yn = move(y, st * t); F_, g = fg(yn); yn = move(yn, -(F_ / (g**2).sum(1))[:, None] * g)
+        y = np.where(alive[:, None], yn, y); dist = nu * np.linalg.norm(y - p, axis=1); alive &= dist < 12; path.append(y.copy())
+        if k > 6:
+            for a in np.flatnonzero(alive & (dist < 1.2 * r0)):
+                fam = np.flatnonzero(own == own[a]); hit[a] = fam[np.argmax(dirs[fam] @ (y[a] - p[a]))]; alive[a] = False
+        if not alive.any(): break
+    I, vs, path, excl = [], [], np.array(path), 0
+    for q_, a in enumerate(cand):
+        fam = np.arange(4 * q_, 4 * q_ + 4); h = [b for b in fam if hit[b] >= 0 and (b - hit[b]) % 4 != 2 and b != hit[b]]
+        if h:
+            # as in Lemma 4.1 no second near-critical point may sit on the loop: exclude p if some q!=p with alpha|f1(q)|<=4 delta is within 1.5 of it
+            dd = nu * np.linalg.norm(x[:, None] - path[None, :, h[0]], axis=2).min(1); dd[a] = 9
+            if ((dd < 1.5) & (alpha * np.abs(val) <= 4 * delta)).any(): excl += 1; continue
+            w = dirs[h[0]] + dirs[hit[h[0]]]; u, v = w @ et[a], w @ ep[a]; I.append(a); vs.append(np.sign(H11[a] * u * u + 2 * H12[a] * u * v + H22[a] * v * v))
+    I, vs = np.array(I, int), np.array(vs); k = len(I)
+    if k == 0: print(f'n={n} c1={c1} seed={seed}: no marked saddle, G=0'); sys.exit()
 
 # --- the second law (6.1)
 th_ = -alpha * val / delta; BI = B[I]; Gam = BI @ BI.T; ev, U = np.linalg.eigh(Gam); kp = (ev >= .5) & (ev <= 1.5); P = U[:, kp] @ U[:, kp].T
