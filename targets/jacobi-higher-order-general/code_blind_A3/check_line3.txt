@@ -8,6 +8,7 @@ one zero of multiplicity 6, omega = 12 pi/26, alpha = 0.6 j^-0.19 cos(omega j): 
                  |b_A(S)(dj-Q)|_2^2 7.95e+00 9.30e+00 1.09e+01 1.29e+01 1.52e+01 1.79e+01  (last quotient 1.180)
                  |b_{>=2}(S)(dj-Q)|_4^4 1.26e-01 8.58e-02 5.92e-02 4.11e-02 2.86e-02 1.99e-02  (last quotient 0.696)
 multiplicities 6 and 2 at omega and pi-omega, omega = 10 pi/26, alpha = 0.5 j^-0.19 cos(omega j)+0.5 j^-0.27 cos((pi-omega) j)
+   predicted increments of the l^4 energy of the simple zero: 2.20e-04 2.08e-04 1.97e-04 1.86e-04 1.76e-04 1.67e-04 (convergent series, terms j^(-4s))
    correction 1: H_A -1.01e-04 1.85e-06 6.38e-05 1.00e-04 1.21e-04 1.31e-04  (last quotient 1.085)
                  |b_A(S)(dj-Q)|_2^2 2.29e-01 1.43e-01 9.34e-02 6.35e-02 4.47e-02 3.24e-02  (last quotient 0.726)
                  |b_{>=2}(S)(dj-Q)|_4^4 7.39e+00 6.85e+00 6.42e+00 6.04e+00 5.69e+00 5.38e+00  (last quotient 0.944)

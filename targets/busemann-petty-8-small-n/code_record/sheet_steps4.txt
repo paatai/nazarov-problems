@@ -1,0 +1,4 @@
+120 bodies, R in [0.5004, 0.5273]
+484 random laws in all cells
+smallest slack: E Z = 1: -6.8e-06, (a) h: -2.0e-15, (a) rho: 4.7e-08, (c): 1.7e-04, (d): 3.9e-01, E rho^4 <= m: 2.7e-03, 0 <= -E W: 6.3e-05, -E W <= Nbar: 1.2e-03, E U_c <= v: 7.5e-04, F >= (x-1)^2/2: 2.9e-12, (14): 6.9e-03, (15) c: 7.0e-05, (15) d: 4.4e-05, Z <= z: 1.3e-02, J <= A+C var: 6.6e-05, J <= A'+C' var: 6.6e-05, Theorem 2: 7.4e-03, E F > 0: 4.2e-03, Step 4(ii): J <= J_z(p): 0.0e+00, Step 4(ii): w_z(p) <= var: 0.0e+00, Step 4(i): 3.9e-07
+violations: 0 []

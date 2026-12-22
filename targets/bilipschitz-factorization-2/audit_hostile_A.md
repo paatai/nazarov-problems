@@ -2,20 +2,20 @@ Curated by Paata Ivanisvili
 
 # N082, second folder: hostile audit A of `constructor_A.md`
 
-22 December 2026, PT. Work began 11:43. Audited file: `constructor_A.md`, md5 cd8b4744883e2f3075f88d6b8fe317ee; statements: `blind_statements_A.md` (md5 1df14bd3e0d90b3129d7b36cda7e047f), read because the task names it. No other `blind_*` file was opened. Source: the TeX file of arXiv:math/0402412 (Section 3 and Section 7.1) and the sheet N082. The proofs were read line by line twice; numerical checks are in `code_audit_A/`.
+22 December 2026, PT. Work began 11:43. Audited file: `constructor_A.md`, md5 cd8b4744883e2f3075f88d6b8fe317ee; statements: `blind_statements_A.md` (md5 1df14bd3e0d90b3129d7b36cda7e047f), read because the task names it. No other `blind_*` file was opened. Source: the TeX file of arXiv:math/0402412 (Section 3 and Section 7.1) and the sheet N082. The proofs were read line by line; the parts named in the task were read twice. Numerical checks are in `code_audit_A/`.
 
 ## 0. Verdicts
 
 | Claim | Verdict |
 |---|---|
 | Theorem 1 (Statement A), and "(LIN) has no constant independent of $f$" | **VALID** |
-| Theorem 3 (Statement D), with Lemmas 2–5 and Corollary 1 | **VALID** (two sentences to add, fixes F2, F4) |
-| Theorem 2 (Statement B) | **VALID** (order of the choices to be written out, fix F3) |
+| Theorem 3 (Statement D), with Lemmas 2–5 and Corollary 1 | **VALID** (clarifications F2, F4) |
+| Theorem 2 (Statement B) | **VALID** (clarification F3) |
 | Corollary 2 (Statement B') | **VALID** |
 | Theorem 4 (Statement C) | **VALID** |
 | "The question of Section 7.1 has a negative answer" | **VALID WITH FIXES**: true if $\varphi$ is fixed before $F$ (Section 1); this must be said in the first sentence on the sheet (fix F1) |
 
-No fatal and no major error was found. The list of fixes is in Section 8.
+No fatal and no major error was found. F1 is required; F2–F6 are clarifications (Section 8).
 
 ## 1. Which reading of the question is answered
 
@@ -41,7 +41,7 @@ Wording of the source (TeX file, checked):
 * (LIN) $\Rightarrow$ (1) with constant $4C$. Correct for $V\in W^{1,1}_{loc}$ (F5). Inequality (1) and (LIN) are those of `../nodal-bilipschitz/NOTE.md`.
 * *Attack:* it is known that Riesz products do not give singular measures of the Zygmund class (Duren; quoted in doi 10.1007/BF01099309), so $\log\phi'=-\Lambda\mathcal H$ would not be admissible. This does not concern the proof: it uses only the relative bound $(1-|z|^2)|\nabla P|\le5aP$, and $|S'|=|\nabla P|e^{-P}$ is bounded because $Pe^{-P}$ is.
 
-**Numerical check** (`check_theorem1.py`, $a=\frac12$, $\Lambda=\frac12$, frequencies $8,128,2048$). $\sup(1-|z|^2)|\nabla P|/P=0.56$; $\sup(1-|z|^2)|z\phi''/\phi'|=0.094$; winding numbers of $\phi(|z|=0.9999)$ around 400 random points are $0$ or $1$. The quantity $f\psi_\zeta-\Theta_{\zeta\zeta}$ was computed in the $\zeta$-plane by finite differences, with $\phi^{-1}$ from Newton's method: $|(f\psi_\zeta-\Theta_{\zeta\zeta})\phi'^2+\frac1{2z^2}|\le4\cdot10^{-5}$ at 24 random points, where $|f\psi_\zeta\phi'^2|$ is as large as $18$. Both sides of (1): left $1.147\,\Lambda$; right $6.18+6.28$ ($\|\Delta\Theta\|_1$) $+\,2.20+$ boundary layer, which tends to $\frac\pi2$ when the number of layers grows. So for many layers the quotient is about $0.07\Lambda$, and it exceeds $1$ for $a<0.017$. The boundary cost $\Lambda\int\mu_ne^{-\mu_n}d\theta$ for separated layers is below the bound of the text ($a=0.5,0.25,0.1$, $n$ up to $100a^{-2}$).
+**Numerical check** (`check_theorem1.py`, $a=\frac12$, $\Lambda=\frac12$, frequencies $8,128,2048$). $\sup(1-|z|^2)|\nabla P|/P=0.56$; $\sup(1-|z|^2)|z\phi''/\phi'|=0.094$; winding numbers of $\phi(|z|=0.9999)$ around 400 random points are $0$ or $1$. The quantity $f\psi_\zeta-\Theta_{\zeta\zeta}$ was computed in the $\zeta$-plane by finite differences, with $\phi^{-1}$ from Newton's method: $|(f\psi_\zeta-\Theta_{\zeta\zeta})\phi'^2+\frac1{2z^2}|\le5\cdot10^{-5}$ at 24 random points, where $|f\psi_\zeta\phi'^2|$ is as large as $18$. Both sides of (1), with a $C^1$ function $\chi$ and $t\to0$: left $1.147\,\Lambda$; right $6.18+6.28$ ($\|\Delta\Theta\|_1$) $+\,2.20+$ boundary layer, which tends to $\frac\pi2$ when the number of layers grows. So for many layers the quotient is about $0.07\Lambda$, and it exceeds $1$ for $a<0.017$. The boundary cost $\Lambda\int\mu_ne^{-\mu_n}d\theta$ for separated layers is below the bound of the text ($a=0.5,0.25,0.1$, $n$ up to $100a^{-2}$).
 
 ## 3. Section 5: data, responses, compactness
 
@@ -76,9 +76,9 @@ $\mathcal L$ is closed under limits (the condition $\mathbf m'\le\mathfrak M$ is
 * *Lemma 5.* (12), (13), the layers $D_k=\Phi_k(x,N_kx)$, (14), the off-diagonal terms (oscillation of $c$ on $I'$ by quasisymmetry; mean of $fp$ on $I$ by Pinsker), the diagonal terms, and the sums over $k$: $\sum_ka\sqrt{\bar e_k}\le a\sqrt n\sqrt E$, $\sum_ka^2m\sqrt{\bar e_k}\le a^2m\sqrt n\sqrt E\le CM\sqrt E$, $na/m\le CM^{-1}$, $na^2m^{-1/2}\le CM^{-1/2}$. Correct; $na^2\le41$ is what makes the constants independent of $a$.
 * *8.6.* The main term is $\frac\kappa2|\mathfrak c_2|\mathfrak g$. Correct.
 
-**Numerical checks** (`check_section8.py`). A: the boundary problem $p\,\mathfrak F\circ\mathbf h=F_0+\kappa\mathcal G+i(\mathfrak n_0+\kappa\operatorname{Re}(\bar\ell\mathcal G))$ was solved for three random $(F_0,\mathfrak n_0,\ell)$ and $\kappa=0.04,0.02,0.01$: $\sup|\log p-\kappa\operatorname{Re}(\mathfrak c_2\mathcal G)|/\kappa^2$ is constant in $\kappa$ (between $0.2$ and $1.1$), and $\langle p\hat{\mathcal K}\rangle$ divided by the main term of 8.6 tends to $1$ ($0.996$–$0.9995$ for $\kappa=0.01$). So signs, $\mathfrak c_2$, and the convention for the Hilbert transform are right. B: Lemma 5 for three layers, $a=\frac12$, and eight densities $p$ up to $e^{\pm1}$: the difference is at most $0.003\sqrt E$.
+**Numerical checks** (`check_section8.py`). A: the boundary problem $p\,\mathfrak F\circ\mathbf h=F_0+\kappa\mathcal G+i(\mathfrak n_0+\kappa\operatorname{Re}(\bar\ell\mathcal G))$ was solved for three random $(F_0,\mathfrak n_0,\ell)$ and $\kappa=0.04,0.02,0.01$: $\sup|\log p-\kappa\operatorname{Re}(\mathfrak c_2\mathcal G)|/\kappa^2$ is constant in $\kappa$ (between $0.2$ and $1.1$), and $\langle p\hat{\mathcal K}\rangle$ divided by the main term of 8.6 tends to $1$ ($0.996$–$0.9995$ for $\kappa=0.01$). So signs, $\mathfrak c_2$, and the convention for the Hilbert transform are right. B: Lemma 5 for three layers, $a=\frac12$, and eight families of densities $p=e^{\epsilon T}/\text{mean}$, $\epsilon\le1$: the difference is at most $0.003\sqrt E$. (Three layers only; the summation over $n\approx40a^{-2}$ layers was checked by hand.)
 
-**Test of the statement by explicit responses (mine).** Let $(b,g)$ be a structure, $F=F_0e^g$, $|F|\ge\delta$ in $\mathbb H$, $B_0=\sup2y|g'|$. For $0<n_0\le c(L,B_0)\delta$ the flow $\dot z=n_0y/(F+isn_0)$, $0\le s\le1$, is the identity on $\mathbb R$, moves points by a bounded hyperbolic distance, and $\frac d{ds}\operatorname{Re}(\mathbf w+isn_0z)=-n_0y+n_0y=0$ along it. With its time-one map $H_0$, $h=\phi\circ H_0\circ\phi^{-1}$ is an $L$-bi-Lipschitz response with $\mathbf m=n_0x$ (use $|h-\mathrm{id}|_{Lip}\le Cn_0/\delta$ and that quasidisks are uniform domains). Hence $\mathfrak s(b,g;F_0)\ge c(L,B_0)\inf_{\mathbb H}|F_0e^g|$. So Theorem 3 is not trivial (for the half plane and $g=0$ the shear $h=x+i(y+sx)$ has $\mathbf m=sx$), and every good structure must bring $|\nabla u|$ close to $0$ somewhere. The proof is consistent with this: the improvement stops only where $\mathcal N=0$, and $\mathcal N(F)\to0$ only for $F\to0$.
+**Test of the statement by explicit responses (mine).** Let $(b,g)$ be a structure, $F=F_0e^g$, $|F|\ge\delta$ in $\mathbb H$, $B_0=\sup2y|g'|$. For $0<n_0\le c(L,B_0)\delta$ the flow $\dot z=n_0y/(F+isn_0)$, $0\le s\le1$, is the identity on $\mathbb R$, moves points by a bounded hyperbolic distance, and $\frac d{ds}\operatorname{Re}(\mathbf w+isn_0z)=-n_0y+n_0y=0$ along it. With its time-one map $H_0$, $h=\phi\circ H_0\circ\phi^{-1}$ is an $L$-bi-Lipschitz response with $\mathbf m=n_0x$ (use $|h-\mathrm{id}|_{Lip}\le Cn_0/\delta$ and that quasidisks are uniform domains). Hence $\mathfrak s(b,g;F_0)\ge c(L,B_0)\inf_{\mathbb H}|F_0e^g|$. So Theorem 3 is not trivial (for the half plane and $g=0$ the shear $h=x+i(y+sx)$ has $\mathbf m=sx$), and a structure with small $\mathfrak s$ and bounded $B_0$ must bring $|F_0e^g|$ close to $0$ somewhere. The proof is consistent with this: $F$ oscillates at every stage, and $\mathcal N(F)\to0$ as $F\to0$ by homogeneity.
 *Heuristic cross-check (not a proof).* For $\Lambda\to\infty$, 8.3(iii) forces $p\approx1$ at all scales, so $\mathbf F=F_t+in_t$ must be a conformal martingale together with $F_t$; as $n_t$ is real, it is constant. If the structure runs $F_t$ until $|F_t|\le\delta$ (planar Brownian motion gets there), then $n\le(L^2+1)\delta$. This is Theorem 3.
 
 ## 7. Sections 9 and 10
@@ -94,20 +94,20 @@ $\mathcal L$ is closed under limits (the condition $\mathbf m'\le\mathfrak M$ is
 
 **Theorem 4.** (16) recomputed: $\Delta(H_1-\varphi_1H)=-H+H-2\nabla\varphi_1\cdot\nabla H$. The rigidity theorem gives $V_i$ bounded in $W^{1,p}$, so the Taylor remainder is $O(\lambda_i^2)$. Two rotations at each point catch every direction of $\nabla\varphi_1$. $r,\gamma$ depend on $C_0$ only, and $a$ is chosen last. Correct.
 
-**The explanation at the end of Section 10** (why Theorem 2 does not extend to (R2)) is marked as not proved. I checked (17), Carleman's inequality and the count of discs; the text is honest and is not used.
+**The explanation at the end of Section 10** (why Theorem 2 does not extend to (R2)) is marked as not proved and is not used. I recomputed (17) and the deduction $|A|\ge c\varepsilon^2$ from Carleman's inequality (the inequality itself is classical; I did not look it up). The heuristic statement with $1/\log(1/\tau_0)$ was not examined.
 
-## 8. Fixes (all minor)
+## 8. Fixes and clarifications (all minor)
 
 * **F1 (required, wording).** Sections 0, 11, 15: say "for $\varphi$ fixed before $F$" in the first sentence, and add that Section 7.1 of the source recalls the lemma with "a positive function $\varphi$" after $F$, so that (R2) and (R3) stay open. "So $h$ cannot be chosen" $\to$ "So for this $\varphi$ the map $h$ cannot be chosen".
-* **F2 (required, one sentence).** 8.5, ($c_j$): $\mathcal Q1$ is unbounded, so smallness of the means of $\gamma_2$ is not enough by itself. Add: "(10) on $[\alpha R_j,\beta R_j]$ holds with a constant $C$ that does not depend on $\alpha,\beta$ (only the $o(1)$ does); so every weak-$*$ limit of $\gamma_2(R_j\cdot)$ is bounded by $C\kappa^{\frac12+\delta}$."
-* **F3 (required, order of choices).** Section 9: take $\varepsilon_1\le1$, arcs $J_k$ with $\bigcup J_k\ne$ circle, and state the order $\varepsilon\to(J_k,b_{(k)},g_{(k)},R_k)\to\varepsilon_1\to J_k^-,T_k\to\varepsilon_2,\mathcal A\to N$; $C_1,C_2$ depend on $L$ and $\sup|F_a|$ only.
-* **F4 (recommended).** 8.2: say that $D$ is a chord-arc domain, so that $\mathbf W'$ has boundary values a.e. and $\mathbf W|_{\mathbb R}$, $\mathbf h$, $\mathbf h^{-1}$ are locally absolutely continuous; this justifies (6) and the change of variables in (7).
-* **F5 (recommended).** Section 1: the class of $V$ ($W^{1,1}_{loc}$).
-* **F6 (recommended).** Section 13: add references for Becker's criterion (J. reine angew. Math. 255 (1972)), Lax and Malgrange (1956), Carleman's inequality; replace "not searched systematically" by the result of Section 9 below.
+* **F2 (clarification, one sentence).** 8.5, ($c_j$): $\mathcal Q1$ is unbounded, so the constant in the bound for the means of $\gamma_2$ must be uniform in $\alpha,\beta$. It is; add: "(10) on $[\alpha R_j,\beta R_j]$ holds with a constant $C$ that does not depend on $\alpha,\beta$ (only the $o(1)$ does); so every weak-$*$ limit of $\gamma_2(R_j\cdot)$ is bounded by $C\kappa^{\frac12+\delta}$."
+* **F3 (clarification, order of choices).** Section 9: take $\varepsilon_1\le1$, arcs $J_k$ with $\bigcup J_k\ne$ circle, and state the order $\varepsilon\to(J_k,b_{(k)},g_{(k)},R_k)\to\varepsilon_1\to J_k^-,T_k\to\varepsilon_2,\mathcal A\to N$; $C_1,C_2$ depend on $L$ and $\sup|F_a|$ only.
+* **F4 (clarification).** 8.2: say that $D$ is a chord-arc domain, so that $\mathbf W'$ has boundary values a.e. and $\mathbf W|_{\mathbb R}$, $\mathbf h$, $\mathbf h^{-1}$ are locally absolutely continuous; this justifies (6) and the change of variables in (7).
+* **F5 (clarification).** Section 1: the class of $V$ ($W^{1,1}_{loc}$).
+* **F6 (references).** Section 13: add references for Becker's criterion (J. reine angew. Math. 255 (1972), from memory), Lax and Malgrange (1956), Carleman's inequality; replace "not searched systematically" by the result of Section 9 below.
 
 ## 9. Novelty
 
-Searches 12:03–12:08 PT: the 52 works that cite the source in OpenAlex (newest first, up to 17 December 2026; titles, and the text of two of them), and four web searches on bi-Lipschitz versions of the factorization. I found no paper that answers Section 7.1 or contains Theorems 1–4. Closest: K. Le Balc'h, D. A. Souza, Anal. PDE 19 (2026), 1061–1106, Lemma 3.3: a map of this type is bi-Lipschitz with constant $32$ **at distances $\ge\varepsilon$**, if $K-1$ is small compared with $1/\log\frac1\varepsilon$ (from Mori's theorem). This does not contradict Theorem 2, which concerns small distances. Known tools: singular inner functions with small Bloch norm, conformal maps with $\log\phi'$ of small Bloch norm, Riesz products. Verdict: **new as far as I can tell; the search is not exhaustive.**
+Searches 12:03–12:08 PT: the 52 works that cite the source in OpenAlex (newest first, up to 17 December 2026; titles, and a keyword search in the text of two of them), and five web searches (three on bi-Lipschitz versions of the factorization, two on the tools). I found no paper that answers Section 7.1 or contains Theorems 1–4. Closest: K. Le Balc'h, D. A. Souza, Anal. PDE 19 (2026), 1061–1106, Lemma 3.3: a map of this type is bi-Lipschitz with constant $32$ **at distances $\ge\varepsilon$**, if $K-1$ is small compared with $1/\log\frac1\varepsilon$ (from Mori's theorem). This does not contradict Theorem 2, which concerns small distances. Known tools: singular inner functions with small Bloch norm, conformal maps with $\log\phi'$ of small Bloch norm, Riesz products. Verdict: **new as far as I can tell; the search is not exhaustive.**
 
 ## 10. Wording that I accept for the sheet
 

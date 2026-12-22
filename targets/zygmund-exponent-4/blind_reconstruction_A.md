@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction: quantitative Zygmund theorem on multi-scale sets (problem N133), Statements A–F
 
-22 December 2026. Started 11:35 PT. First version 11:49 PT. FINAL VERSION, 12:12 PT.
+22 December 2026. Started 11:35 PT. First version 11:49 PT. FINAL VERSION, 12:13 PT.
 
 **Level 1 for all statements.** Read: `/tmp/work/RULES_BLIND2.md`, `blind_statements_A.md` (md5 9e958124e8b7b7c49eb1353728291a1a), `blind_statements_A2.md` (md5 f87d4cdaddab0e539e4d7370c1f96810), and Theorem 1.4 of Nazarov's paper of 1993 as the source of (F2); after the proofs, the papers in §9. No hint file, constructor file, sketch, audit file or code of this folder was opened, the folder was not listed, and `paper/zygmund-exponent` was not opened.
 

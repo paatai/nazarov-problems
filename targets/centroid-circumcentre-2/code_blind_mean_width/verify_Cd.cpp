@@ -46,11 +46,16 @@ static void gram_taylor(const double*c, const double*h, double*n, double*H) {   
   H[4] = (-x)*x; n[4] = x*x; H[5] = (-y)*y; n[5] = y*y; H[6] = (-4*z)*z; n[6] = 4*z*z;
   H[7] = x*y*(2+(-4*a))+1e-15; n[7] = x*y*((-2)+4*a)+1e-15; H[8] = (-4*x)*z*e+1e-15; n[8] = 4*x*z*e+1e-15; H[9] = (-4*y)*z*t+1e-15; n[9] = 4*y*z*t+1e-15; H[10] = (-4*x)*y*z+1e-15; n[10] = 4*x*y*z+1e-15; }
 int main(int argc, char**argv) { double mult = 0; { int g[11][3] = {{0,0,0},{1,0,0},{0,1,0},{0,0,1},{2,0,0},{0,2,0},{0,0,2},{1,1,0},{1,0,1},{0,1,1},{1,1,1}}; for (int j = 0; j < 11; j++) GI[j] = g[j][0]*S[0]+g[j][1]*S[1]+g[j][2]*S[2]; }
-  FILE*f = fopen(argv[1], "r"); double limit = argc > 2 ? atof(argv[2]) : 1e10; int d, e0, e1, e2, e3; if (!f || fscanf(f, "%d %d %d %d %d", &d, &e0, &e1, &e2, &e3) != 5 || e0 != N0 || e1 != N1 || e2 != N2 || e3 != N3) return 2;
+  FILE*f = fopen(argv[1], "r"); double limit = argc > 2 ? atof(argv[2]) : 1e10, tests = 0; bool selftest = argc > 3; int d, e0, e1, e2, e3; if (!f || fscanf(f, "%d %d %d %d %d", &d, &e0, &e1, &e2, &e3) != 5 || e0 != N0 || e1 != N1 || e2 != N2 || e3 != N3) return 2;
   for (int i = 0; i < NP; i++) { double a, b; if (fscanf(f, "%la %la", &a, &b) != 2) return 2; P.n[i] = -a; P.h[i] = b; int e = i; ev[i] = true; for (int v = 0; v < 4; v++) { ex[i][v] = e/S[v]; e %= S[v]; if (ex[i][v]&1) ev[i] = false; } }
   fesetround(FE_UPWARD); struct B { double c[4], h[4]; int dep; Poly T; }; vector<B> st(80); int top = 0; double c0[4] = {93./256, 0, .5, .5}, h0[4] = {163./256, 1, .5, .5}; memcpy(st[0].c, c0, 32); memcpy(st[0].h, h0, 32); st[0].dep = 0; st[0].T = P; shift(st[0].T, c0, h0); top = 1;
   double cnt = 0, disc = 0, good = 0, worst = -1e9, vol = 0; int maxd = 0; static B b;
   while (top) { b = st[--top]; cnt++; if (b.dep > maxd) maxd = b.dep; if (cnt > limit || b.dep > 70) { printf("d=%d stopped: boxes %.0f depth %d, done part of the volume %.5f; box c=(%.4f %.4f %.4f %.4f)\n", d, cnt, b.dep, vol, b.c[0], b.c[1], b.c[2], b.c[3]); return 1; }
+    if (selftest && fmod(cnt, 997) == 0) {                     // comparison of the recursion with a direct evaluation (floating point)
+      double z[4], x[4], A1 = 0, A2 = 0, g1 = 0, gn[11], gh[11]; for (int v = 0; v < 4; v++) { z[v] = 2*(rand()/(double)RAND_MAX)-1; x[v] = b.c[v]+b.h[v]*z[v]; }
+      for (int i = 0; i < NP; i++) { double m1 = 1, m2 = 1; for (int v = 0; v < 4; v++) { m1 *= pow(z[v], ex[i][v]); m2 *= pow(x[v], ex[i][v]); } A1 += .5*(b.T.h[i]-b.T.n[i])*m1; A2 += .5*(P.h[i]-P.n[i])*m2; }
+      gram_taylor(b.c, b.h, gn, gh); for (int j = 0; j < 11; j++) { double m = 1; for (int v = 0; v < 4; v++) m *= pow(z[v], ex[GI[j]][v]); g1 += .5*(gh[j]-gn[j])*m; if (gh[j]+gn[j] < 0) { puts("empty coefficient"); return 3; } }
+      double g2 = 4*x[2]-4*x[2]*x[2]-(x[0]-x[1])*(x[0]-x[1])-4*x[0]*x[1]*x[2]; tests++; if (fabs(A1-A2) > 1e-10 || fabs(g1-g2) > 1e-12) { printf("self-test failed: %g %g\n", A1-A2, g1-g2); return 3; } }
     if (gram_sup(b.c, b.h) < 0) { disc++; vol += ldexp(1., -b.dep); continue; }
     const Poly&T = b.T; double s = T.n[0]; for (int i = 1; i < NP; i++) { double u = T.n[i], w = ev[i] ? 0. : T.h[i]; s += u > w ? u : w; }
     if (s < 0) { good++; vol += ldexp(1., -b.dep); if (s > worst) worst = s; continue; }
@@ -62,4 +67,4 @@ int main(int argc, char**argv) { double mult = 0; { int g[11][3] = {{0,0,0},{1,0
     double ct[4] = {0, 0, 0, 0}; for (int i = 1; i < NP; i++) { double m = T.n[i] > T.h[i] ? T.n[i] : T.h[i]; for (int v = 0; v < 4; v++) ct[v] += ex[i][v] ? m : 0.; }
     int v = 0; for (int k = 1; k < 4; k++) if (ct[k] > ct[v]) v = k; B&l = st[top], &r = st[top+1]; top += 2; memcpy(l.c, b.c, 64); memcpy(r.c, b.c, 64); l.dep = r.dep = b.dep+1; l.h[v] = r.h[v] = b.h[v]/2; l.c[v] = b.c[v]-l.h[v]; r.c[v] = b.c[v]+l.h[v];
     if (v == 0) half<N1*N2*N3, N0>(T, l.T, r.T); else if (v == 1) half<N2*N3, N1>(T, l.T, r.T); else if (v == 2) half<N3, N2>(T, l.T, r.T); else half<1, N3>(T, l.T, r.T); }
-  printf("d=%d VERIFIED: Phi > 0. Boxes %.0f (positive %.0f, positive with multiplier %.0f, outside of the Gram domain %.0f), depth %d, smallest certified lower bound %.1e\n", d, cnt, good, mult, disc, maxd, -worst); return 0; }
+  printf("%s d=%d VERIFIED: Phi > 0. Boxes %.0f (positive %.0f, positive with multiplier %.0f, outside of the Gram domain %.0f), depth %d, smallest certified lower bound %.1e, self-tests %.0f\n", argc > 1 ? strrchr(argv[1], '/')+1 : "", d, cnt, good, mult, disc, maxd, -worst, tests); return 0; }

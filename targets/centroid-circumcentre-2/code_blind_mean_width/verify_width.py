@@ -8,7 +8,7 @@
 import sys, time, numpy as np
 from fractions import Fraction as Fr
 from flint import arb, ctx
-ctx.prec = 64; TC = Fr(95, 100); C4 = Fr(72, 100)      # for d = 4 only |g| <= 0.72 is used, which is weaker than Theorem 2(b)
+ctx.prec = 64; TC = Fr(95, 100); C4 = Fr(71, 100)      # for d = 4 only |g| <= 0.71 is used, which is weaker than Theorem 2(b)
 q = lambda x: arb(x.numerator)/arb(x.denominator)
 def box(a, b): return arb(q((a+b)/2), q((b-a)/2))                 # contains [a,b]
 def Ffun(par):

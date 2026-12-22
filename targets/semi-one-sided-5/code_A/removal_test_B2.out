@@ -1,4 +1,4 @@
-# Curated by Paata Ivanisvili
+Curated by Paata Ivanisvili
 B: 492 climbs (seed 13, 75 s, 0.3 <= M <= 20, 2 <= n <= 14, positions <= 80). Largest values (last column: all ratios R_k):
   3.6626  M = 20.000  K = [1, 2, 3, 4]  atoms [(1.0, 0.5938)]  R = [2759.723, 634.911, 258.115, 131.855]
   3.6624  M = 20.000  K = [1, 2, 3, 4]  atoms [(0.005, 0.218), (0.978, 0.2042), (0.016, 0.2022)]  R = [2759.537, 634.871, 258.1, 131.848]

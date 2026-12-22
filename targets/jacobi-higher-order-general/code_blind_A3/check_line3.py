@@ -28,6 +28,11 @@ def run(waves,mult,corr,N=52*2**11):
         for _ in range(m): bA=np.convolve(bA,[1,-2*np.cos(w),1])
         if m>=2:
             for _ in range(m): b2=np.convolve(b2,[1,-2*np.cos(w),1])
+    if corr==1 and 1 in mult:      # energy (1/2)(1/2)W_A''(omega) sum |alpha_{+-omega}|^4 of the simple zeros (Proposition 3 and (6.2))
+        c=WA(A); en=np.zeros(len(j))
+        for (w,b,s),m in zip(waves,mult):
+            if m==1: en+=.5*(Wval(c,w+1e-3)+Wval(c,w-1e-3)-2*Wval(c,w))/2e-6*2*(b/2*np.maximum(j,1.)**(-s)*np.minimum(1,j/200)**4)**4
+        print('   predicted increments of the l^4 energy of the simple zero:',' '.join('%.2e'%t for t in np.diff([np.cumsum(en)[n] for n in cuts])),'(convergent series, terms j^(-4s))')
     y=y[:-30]; f=np.cumsum(apply(bA,y)**2); g=np.cumsum(apply(b2,y)**4); T=lambda v:' '.join('%.2e'%t for t in v)+'  (last quotient %.3f)'%(v[-1]/v[-2])
     print('   correction %d: H_A %s\n                 |b_A(S)(dj-Q)|_2^2 %s\n                 |b_{>=2}(S)(dj-Q)|_4^4 %s'%(corr,T(np.diff(h)),T(np.diff([f[n-60] for n in cuts])),T(np.diff([g[n-60] for n in cuts]))),flush=True)
 print('identity H_A(G(alpha)) = H_{W_A}(alpha)/2, A = (x-0.7)^6:'); al=.4*(np.random.default_rng(5).random(12)-.5); A=P.polyfromroots([.7]*6); print('   %.12f  %.12f'%(HA(G(al),A),H(al,WA(A))/2))

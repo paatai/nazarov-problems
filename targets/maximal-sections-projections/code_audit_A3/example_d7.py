@@ -1,0 +1,173 @@
+# Curated by Paata Ivanisvili
+"""Numerical example for d = 7 (constructor_A3.md): a function g_0 with changes of sign of W, and bodies in R^7.
+Part 1: g is a piecewise polynomial of class C^6, constant on [0,0.1]; on three intervals I_1,I_2,I_3 it solves Var g(St)=1/(1-S^2) with W>0, W<0, W>0.
+        Least squares for the three equations  A_{7-2i}(g^2)-(...)=prod(1+theta/r)q, i=0,1,2 (the last one is A_3(g^2)-P(x)=q^3), Gauss-Newton.
+Part 2: the bodies K_{eps,w}, w(y)=-(d-1) int_0^y s g'(s) ds; M_K from the volume of the section, maximum over all translates; r=(kappa_6-M_K)/(gamma eps^2)-1.
+Part 3: Newton's method for r=0 on the three intervals with corrections of w supported near them."""
+import numpy as np, sys, time
+from numpy.polynomial import chebyshev as C
+from math import pi, sqrt, gamma as Gam
+from scipy.optimize import brentq
+d, m = 7, 2.5
+I = [(.32, .45), (.53, .62), (.70, .78)]; sg = [1, -1, 1]
+br = [0, .1, .20, .32, .45, .53, .62, .70, .78]; deg = [0, 12, 14, 16, 18, 14, 18, 14]
+kind = ['c', 'g', 'g', 'I', 'g', 'I', 'g', 'I']; K = 6
+off = np.cumsum([0]+[n+1 for n in deg]); nu = off[-1]
+gl = np.polynomial.legendre.leggauss(48)
+q = lambda S: 1/(1-S*S)
+
+
+def van(z, p):
+    a, b = br[p], br[p+1]
+    return C.chebvander((2*z-a-b)/(b-a), deg[p])
+
+
+def nodes(S):                                         # quadrature for A_3, A_5, A_7 at S: nodes z=S sin(phi), matrix of values, weights
+    Z, W, M = [], [], []
+    for p in range(len(deg)):
+        if br[p] >= S: break
+        f0, f1 = np.arcsin(br[p]/S), np.arcsin(min(1, br[p+1]/S)); f = (f0+f1)/2+(f1-f0)/2*gl[0]; w = (f1-f0)/2*gl[1]
+        z = S*np.sin(f); V = np.zeros((len(z), nu)); V[:, off[p]:off[p+1]] = van(z, p)
+        co = np.cos(f); W.append(np.array([2/pi*w, 4/pi*w*co**2, 16/(3*pi)*w*co**4])); M.append(V); Z.append(z)
+    return np.concatenate(Z), np.hstack(W), np.vstack(M)
+
+
+def mu(n):                                            # E t^{2n}, d=7
+    return Gam(n+.5)*Gam(3)/(Gam(n+3)*Gam(.5))
+q2 = lambda S: sum(S**(2*n)/mu(n) for n in range(150))
+
+
+def part1():
+    col = [];
+    for (a, b) in I:
+        t = np.cos(pi*(np.arange(40)+.5)/40); col += list((a+b)/2+(b-a)/2*t)
+    N = [nodes(S) for S in col]
+    J0 = []                                            # matching of derivatives at the junctions, order 0..K
+    for p in range(1, len(deg)):
+        z = br[p]; l = min(br[p+1]-br[p], br[p]-br[p-1])/2
+        for k in range(K+1):
+            row = np.zeros(nu)
+            for pp, si in ((p-1, 1), (p, -1)):
+                h = 2/(br[pp+1]-br[pp]); x = (2*z-br[pp]-br[pp+1])/(br[pp+1]-br[pp])
+                for j in range(deg[pp]+1):
+                    e = np.zeros(j+1); e[j] = 1; D = C.chebder(e, k) if k else e
+                    row[off[pp]+j] = si*C.chebval(x, D)*h**k*l**k/Gam(k+1)
+            J0.append(row)
+    J0 = np.array(J0)*30
+    # initial guess
+    c = np.zeros(nu); vals = {}
+    for (a, b), s in zip(I, sg): vals[a] = s*sqrt(q2(a)); vals[b] = s*sqrt(q2(b))
+    vals[.1] = 0; vals[.2] = .5*vals[.32]
+    for p in range(1, len(deg)):
+        a, b = br[p], br[p+1]; t = np.cos(pi*(np.arange(deg[p]+1)+.5)/(deg[p]+1)); z = (a+b)/2+(b-a)/2*t
+        f = np.array([sg[[i[0] for i in I].index(a)]*sqrt(q2(x)) for x in z]) if kind[p] == 'I' else vals[a]+(vals[b]-vals[a])*(1-np.cos(pi*(z-a)/(b-a)))/2
+        c[off[p]:off[p+1]] = np.linalg.solve(C.chebvander(t, deg[p]), f)
+    free = np.arange(1, nu)                            # g=0 on [0,0.1]
+    for it in range(40):
+        F, J = [], []
+        for S, (Z, W, V) in zip(col, N):
+            g = V@c; L = W@V; x2, x1, x0 = L@c; Gx = (W*(2*g))@V; A = W@(g*g); Q = q(S)
+            P = 2*x0*x2+4*x1**2-8*x0*x1+3*x0**2
+            F += [(A[2]-x0*x0-Q)/Q, (A[1]-2*x0*x1+x0*x0-(Q+Q*Q)/2)/Q**2, (A[0]-P-Q**3)/Q**3]
+            J += [(Gx[2]-2*x0*L[2])/Q, (Gx[1]-2*x1*L[2]-2*x0*L[1]+2*x0*L[2])/Q**2,
+                  (Gx[0]-((2*x2-8*x1+6*x0)*L[2]+(8*x1-8*x0)*L[1]+2*x0*L[0]))/Q**3]
+        F = np.concatenate([F, J0@c]); J = np.vstack([J, J0])[:, free]
+        s = np.linalg.lstsq(J, -F, rcond=1e-13)[0]; st = min(1, 3/np.abs(s).max()); c[free] += st*s
+        if np.abs(s).max() < 1e-11: break
+    print("Part 1: Gauss-Newton steps %d, last step %.1e, largest residual %.1e" % (it+1, np.abs(s).max(), np.abs(F).max()))
+    return c
+
+
+def panels_w(c):                                      # w(y) = -(d-1) int_0^y s g'(s) ds as Chebyshev series on the panels; beyond 0.78 a smooth continuation
+    out, w0 = [], 0.
+    for p in range(len(deg)):
+        a, b = br[p], br[p+1]; h = (b-a)/2; co = c[off[p]:off[p+1]]
+        gp = C.chebder(co)/h if len(co) > 1 else np.zeros(1)
+        f = C.chebint(C.chebmul(gp, [(a+b)/2, h]))*h*(-(d-1)); f[0] += w0-C.chebval(-1, f); w0 = C.chebval(1, f); out.append((a, b, f))
+    a, b, f = out[-1]; h = (b-a)/2; de = [C.chebval(1, C.chebder(f, k) if k else f)/h**k for k in range(K+1)]; L = .15
+    A = np.zeros((2*K+2, 2*K+2)); y = np.zeros(2*K+2)  # Hermite polynomial in t=(y-.78)/L with derivatives 1..K equal to 0 at t=1 and value w(.78)
+    for k in range(K+1):
+        A[k, k] = Gam(k+1); y[k] = de[k]*L**k
+        for j in range(k, 2*K+2): A[K+1+k, j] = Gam(j+1)/Gam(j-k+1)
+    y[K+1] = de[0]; co = np.linalg.solve(A, y); t = np.cos(pi*(np.arange(20)+.5)/20)
+    out.append((.78, .93, np.linalg.solve(C.chebvander(t, 19), np.polyval(co[::-1], (t+1)/2)))); out.append((.93, 1., np.array([C.chebval(1, out[-1][2])])))
+    return out
+
+
+kap = pi**3/6; k5 = 8*pi**2/15; gm = pi**3/2
+
+
+class Body:
+    def __init__(s, eps, wp, extra=None):             # wp panels of w; extra: list of (a,b,cheb) added (supports are unions of fine panels)
+        s.e = eps; s.b = []; s.w = []
+        cuts = sorted(set([a for a, _, _ in wp]+[1.]+[a for a, _, _ in (extra or [])]+[b for _, b, _ in (extra or [])]))
+        for a, b in zip(cuts[:-1], cuts[1:]):
+            n = max(1, int(np.ceil((b-a)/.035)))
+            for i in range(n): s.b.append(a+(b-a)*i/n)
+        s.b = np.array(s.b+[1.]); s.wp = wp; s.ex = extra or []
+        t = np.cos(pi*(np.arange(30)+.5)/30); Vi = np.linalg.inv(C.chebvander(t, 29)); s.I = [[], []]; acc = [0., 0.]
+        for a, b in zip(s.b[:-1], s.b[1:]):
+            z = (a+b)/2+(b-a)/2*t; w, _ = s.W(z)
+            for k, si in enumerate((1, -1)):
+                f = np.expm1(np.log1p(si*eps*w)/(d-1))/z**2; co = C.chebint(Vi@f)*(b-a)/2; co[0] += acc[k]-C.chebval(-1, co); acc[k] = C.chebval(1, co); s.I[k].append(co)
+
+    def W(s, z):                                      # w and w'
+        w = np.zeros_like(z); dw = np.zeros_like(z)
+        for L in (s.wp, s.ex):
+            for a, b, f in L:
+                i = (z >= a) & (z < b) if b < 1 else (z >= a)
+                if i.any():
+                    x = (2*z[i]-a-b)/(b-a); w[i] += C.chebval(x, f); dw[i] += (C.chebval(x, C.chebder(f))*2/(b-a) if len(f) > 1 else 0)
+        return w, dw
+
+    def geo(s, z, k):                                 # at the latitude +z (k=0) or -z (k=1): p, q, X
+        si = 1-2*k; w, dw = s.W(z); p = np.exp(np.log1p(si*s.e*w)/(d-1)); dp = si*s.e*dw*p/((d-1)*(1+si*s.e*w))
+        j = np.clip(np.searchsorted(s.b, z, side='right')-1, 0, len(s.b)-2); In = np.zeros_like(z)
+        for jj in np.unique(j):
+            i = j == jj; In[i] = C.chebval((2*z[i]-s.b[jj]-s.b[jj+1])/(s.b[jj+1]-s.b[jj]), s.I[k][jj])
+        H = 1-z*In; X = si*(z*H+(1-z*z)*(-In+(1-p)/z)); return p, p-(1-z*z)*dp/z, X
+        # (H-p)/z = (1-p)/z - In
+
+    def setS(s, S):                                   # quadrature nodes on both halves for the section with sqrt(1-<u,e>^2)=S; nodes depend on y_+-(tau)
+        s.S = S
+
+    def ypm(s, tau, k):
+        x = s.S**2
+        def N(y):
+            p, _, X = s.geo(np.array([y]), k); return (x*(1-y*y)*p**2-(1-x)*(tau-X)**2)[0]
+        return brentq(N, s.S*.9, min(1, s.S*1.1), xtol=1e-15, rtol=1e-15)
+
+    def vol(s, tau, grad=False):
+        x = s.S**2; tot = 0.; g = 0.; n0, w0 = gl
+        for k in (0, 1):
+            y1 = s.ypm(tau, k); cut = np.arcsin(np.append(s.b[s.b < y1*(1-1e-9)], y1)/y1)
+            f = ((cut[1:]+cut[:-1])/2)[:, None]+((cut[1:]-cut[:-1])/2)[:, None]*n0; wt = ((cut[1:]-cut[:-1])/2)[:, None]*w0
+            y = (y1*np.sin(f)).ravel(); wt = (wt*y1*np.cos(f)).ravel(); p, qq, X = s.geo(np.maximum(y, 1e-300), k)
+            N = np.maximum(x*(1-y*y)*p**2-(1-x)*(tau-X)**2, 0); tot += np.dot(wt, N**m*qq); g += np.dot(wt, N**(m-1)*(tau-X)*qq)
+        return k5*x**((1-d)/2)*tot, g
+
+    def M(s, S):
+        s.setS(S); a, b = 0., s.e*.1; fa, fb = s.vol(a)[1], s.vol(b)[1]
+        for _ in range(8):
+            if fb == fa: break
+            c = b-fb*(b-a)/(fb-fa); a, fa, b = b, fb, c; v, fb = s.vol(b)
+            if abs(b-a) < 1e-11: break
+        s.tau = b; return v
+
+    def r(s, SS): return np.array([(kap-s.M(S))/(gm*s.e**2)-1 for S in SS])
+
+
+if __name__ == '__main__':
+    t0 = time.time(); c = part1(); rng = np.random.default_rng(1)
+    for (a, b), s in zip(I, sg):
+        T = np.sort(rng.uniform(a, b, 12)); e = []; Wm = []
+        for S in T:
+            Z, W, V = nodes(S); g = V@c; x0 = W[2]@g; e.append(abs((W[2]@(g*g)-x0**2)/q(S)-1)); p = [i for i in range(len(deg)) if br[i] <= S][-1]
+            Wm.append(van(np.array([S]), p)[0]@c[off[p]:off[p+1]]-x0)
+        print("   I=[%.2f,%.2f]: |Var g(St)(1-S^2)-1| <= %.1e at 12 random S;  W between %.3f and %.3f;  W^2/B_7q >= %.3f" % (a, b, max(e), min(Wm), max(Wm), min(w*w/q2(S) for w, S in zip(Wm, T))))
+    wp = panels_w(c); np.save('/tmp/s6/c7.npy', c)
+    ywmax = max(np.abs(C.chebval(np.linspace(-1, 1, 200), f)).max() for _, _, f in wp); print("   max|w| = %.1f" % ywmax, " time %.0f s" % (time.time()-t0))
+    SS = np.concatenate([np.linspace(a, b, 7) for a, b in I])
+    for eps in (.002, .001, .0005):
+        B = Body(eps, wp); R = B.r(SS); y = np.linspace(.001, .999, 4000); qmin = min(B.geo(y, k)[1].min() for k in (0, 1)); pmin = min(B.geo(y, k)[0].min() for k in (0, 1))
+        print("Part 2: eps=%g: max|r| on I_1,I_2,I_3 = %s; r/eps^2: %s; min p_H=%.3f, min q_H=%.3f;  %.0f s" % (eps, " ".join("%.2e" % np.abs(R[7*i:7*i+7]).max() for i in range(3)), " ".join("%.1f" % (R[7*i+3]/eps**2) for i in range(3)), pmin, qmin, time.time()-t0), flush=True)

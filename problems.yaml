@@ -4145,7 +4145,7 @@ problems:
   year: 2021
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the eighth Busemann–Petty problem has a positive answer in ℝ³. Every origin-symmetric convex body K ⊂ ℝ³ whose surface area measure has the density C·|K ∩ u^⊥|⁴, with a constant C, is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. This follows from a new inequality for all origin-symmetric convex bodies in isotropic position: S(K)³·(∫|K ∩ u^⊥|³du)⁴ ≥ 144π²·|K|²·(∫|K ∩ u^⊥|⁴du)³, with equality only for balls, where S(K) is the surface area; by the classical affine isoperimetric inequality a solution of the problem satisfies the opposite inequality in every position. The sheet contains a complete proof; it uses a spectral gap estimate on the sphere and ends with the positivity of one polynomial on an interval (a table with five rows). In every dimension n ≥ 3 every solution that is a body of revolution, or invariant under O(p) × O(q), p + q = n, is an ellipsoid. For every solution K the intersection body satisfies |IK| |(IK)°| ≤ |K| |K°|, with equality only for ellipsoids (known in substance: Lutwak 1986, Ivaki 2020); the opposite inequality for all convex bodies is a conjecture, which is proved near ellipsoids (problem N112). Known before: the plane (announced by Petty 1955; Balestro, Martini and Shonoda 2019) and bodies near the ball (Alfonseca, Nazarov, Ryabogin and Yaskin 2021). New as far as we can tell, except for the facts credited to others. Open: n ≥ 4, for bodies without these symmetries; there it is enough to prove the analogous inequality in isotropic position'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the eighth Busemann–Petty problem has a positive answer in ℝ³ and in ℝ⁴. For n = 3 and n = 4 every origin-symmetric convex body K ⊂ ℝⁿ whose surface area measure has the density C·|K ∩ u^⊥|^(n+1), with a constant C, is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. This follows from a new inequality for all origin-symmetric convex bodies in isotropic position in ℝ³ and ℝ⁴: S(K)^n·(∫|K ∩ u^⊥|^n du)^(n+1) ≥ n^(n+1)·κ_n²·|K|^(n−1)·(∫|K ∩ u^⊥|^(n+1) du)^n, with equality only for balls, where S(K) is the surface area and κ_n is the volume of the unit ball; by the classical affine isoperimetric inequality a solution of the problem satisfies the opposite inequality in every position. The sheet contains complete proofs; they use a spectral gap estimate on the sphere. For n = 3 the proof ends with a table of five rows and can be checked by hand; for n = 4 it is computer-assisted: it ends with inequalities between explicit functions of one variable, which are proved in interval arithmetic. In every dimension n ≥ 3 every solution that is a body of revolution, or invariant under O(p) × O(q), p + q = n, is an ellipsoid. For every solution K the intersection body satisfies |IK| |(IK)°| ≤ |K| |K°|, with equality only for ellipsoids (known in substance: Lutwak 1986, Ivaki 2020); the opposite inequality for all convex bodies is a conjecture, which is proved near ellipsoids (problem N112). Known before: the plane (announced by Petty 1955; Balestro, Martini and Shonoda 2019) and bodies near the ball (Alfonseca, Nazarov, Ryabogin and Yaskin 2021). New as far as we can tell, except for the facts credited to others. Open: n ≥ 5, for bodies without these symmetries; there it is enough to prove the same inequality in isotropic position'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: H. Busemann, C. M. Petty, Math. Scand. 4 (1956), 88–94 — the original ten problems; Problem 8 asks whether Gauss curvature proportional to |K ∩ u^⊥|^(−(n+1)) characterizes ellipsoids
@@ -4159,10 +4159,10 @@ problems:
     locator: Thm 6.2
   papers:
   - busemann-petty-revolution
-  target: volume-product-intersection-body
+  target: busemann-petty-8-small-n
   progress: partial
   result: partial
-  short_title: 'The eighth Busemann-Petty problem has a positive answer in ℝ³: only ellipsoids, no smoothness assumed; in higher dimensions solved for bodies of revolution'
+  short_title: 'The eighth Busemann-Petty problem has a positive answer in dimensions 3 and 4: only ellipsoids, no smoothness assumed; in higher dimensions solved for bodies of revolution'
   keywords:
   - Busemann-Petty problems
   - curvature function
@@ -4175,6 +4175,7 @@ problems:
   - intersection bodies
   - spherical harmonics
   - bodies of revolution
+  - computer-assisted proof
   recorded: '2026-12-21 16:12 PT'
   recorded_commit: '64e82a66'
 - id: N114
