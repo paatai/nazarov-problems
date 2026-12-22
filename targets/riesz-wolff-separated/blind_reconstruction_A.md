@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) — target `riesz-wolff-separated` (problems N041, N045, N056)
 
-Monday 21 December 2026, started 15:30 PT. Files read in the repository: `blind_statements_A.md`, `targets/ROLES.md`, the problem sheets
+Monday 21 December 2026, started 15:30 PT, finished 16:03 PT. Files read in the repository: `blind_statements_A.md`, `targets/ROLES.md`, the problem sheets
 N041, N045, N056. No other file of the target folder was listed or opened, no git history was used, and the repository was not searched.
 Literature was read from the web and kept in /tmp.
 
@@ -246,7 +246,7 @@ $$c\sum_PD(P)^2\mu(P)\le\sup_{t>0}\|R_{\mu,t}1\|^2_{L^2(\mu)}\le C\sum_PD(P)^2\m
 
 **Characterization (context only; (c)⇒(a) is imported).** For the class of P1 the following are equivalent: (a) $\|R_\mu\|<\infty$; (b) (4.1) holds for all cells with some $N<\infty$;
 (c) $W(\mu,Q)\le N'\mu(Q)$ for all cubes with some $N'<\infty$. (a)⇒(b)⇒(c) is proved above. (c)⇒(a) is the known sufficiency of the Wolff condition, for $0<s<d$ and every $s$-dimensional
-Calderón–Zygmund operator: Jaye–Nazarov, *Reflectionless measures II*, first theorem of Appendix A (arXiv:1507.08329). So in this class the conclusions asked for in N041 and N045 hold, and the question of N056 has
+Calderón–Zygmund operator: Jaye–Nazarov, *Reflectionless measures II*, first theorem of Appendix A (arXiv:1507.08329); its hypothesis is $\int_Q\int_0^\infty(\mu(Q\cap B(x,r))r^{-s})^2\frac{dr}r\,d\mu(x)\le C_0\mu(Q)$ for every cube $Q$, which is (c). So in this class the conclusions asked for in N041 and N045 hold, and the question of N056 has
 a positive answer, because the class of homogeneous kernels contains the Riesz kernel.
 
 ## 8. Checks of the statement
@@ -263,7 +263,11 @@ a positive answer, because the class of homogeneous kernels contains the Riesz k
 - **What is not covered.** Cells with a bounded number of children and comparable scales (e.g. the corner Cantor sets with $2^d$ children). There the tail
   $\sum_k2^{-k}D(P^{(k)})$ is comparable with $D(P)$ and cannot be absorbed; this is the hard case treated by Tolsa for homogeneous sets.
 
-**Numerical check (evidence only).** `code_blind_A/check_blind_A.py`, NUMERICS_PLACEHOLDER
+**Numerical check (evidence only, not used in any proof).** `code_blind_A/check_blind_A.py`, output in `code_blind_A/results_blind_A.txt`. 120 finite random structures with 2–4 generations
+(up to 19683 points), $(d,s)\in\{(1,0.5),(2,1),(3,1),(3,1.5),(3,2),(3,2.5),(4,1.5),(4,2.5)\}$, $8\le n\le125$. Four kinds of positions (grid, random, crowded in a corner, near the boundary), equal or unequal masses (balance constant $A\le6.3$),
+child sizes equal or spread over two decades. (B1) holds with $c_1$ between 0.25 and 0.89, and (B2) is asserted in the code. The virial identity and $\int_PT_Pd\mu=0$ hold to $10^{-14}$. The ratio
+$\|F\|^2/\sum_PD(P)^2\mu(P)$ was never below 0.67 (never below 1.16 in the 64 runs with non-integer $s\in(1,d-1)$), and the sum of the absolute values of the off-diagonal terms $\int T_{P'}\cdot T_{P''}d\mu$ was at most
+6.5% of $\sum_PD(P)^2\mu(P)$.
 
 ## 9. P4: the literature
 
@@ -271,10 +275,10 @@ Versions read are indicated; numbering is that of the version read.
 
 | Source | Range of $s$ | Class | Relation to P1–P3 |
 |---|---|---|---|
-| Mateu–Tolsa, Proc. LMS 89 (2004), Thm 1.1 (author's PDF) | all $0<s<d$ | corner Cantor sets $E(\lambda)$, $2^d$ children, $2^{-d/s}\le\lambda_n\le\lambda_0<\frac12$, natural measure | $\|R\mu\|^2\approx\sum\theta_n^2$ on finite stages. "Riesz transforms truncated at different scales behave in a quasiorthogonal way" |
-| Tolsa, J. Geom. Anal. 21 (2011), Thms 1.1, 3.1 (arXiv:1001.2986v2) | all $0<s<d$ | the same sets, only $0<\lambda_n\le\tau_0<\frac12$ | $\|R\mu\|^2\approx\sum\theta_n^2$, $\gamma_s\approx\dot C_{\frac23(d-s),\frac32}$ |
+| Mateu–Tolsa, Proc. LMS 89 (2004), Thm 1.1 (author's PDF) | all $0<s<d$ | corner Cantor sets $E(\lambda)$, $2^d$ children, $2^{-d/s}\le\lambda_n\le\lambda_0<\frac12$, natural measure | $\Vert R\mu\Vert^2\approx\sum\theta_n^2$ on finite stages. "Riesz transforms truncated at different scales behave in a quasiorthogonal way" |
+| Tolsa, J. Geom. Anal. 21 (2011), Thms 1.1, 3.1 (arXiv:1001.2986v2) | all $0<s<d$ | the same sets, only $0<\lambda_n\le\tau_0<\frac12$ | $\Vert R\mu\Vert^2\approx\sum\theta_n^2$, $\gamma_s\approx\dot C_{\frac23(d-s),\frac32}$ |
 | Eiderman–Volberg, Indiana 60 (2011), Thms 2.2, 2.3 (arXiv:1012.0941v1) | all $0<s<d$ | "regularized" corner-type sets, natural measure | the same two-sided estimate. The proof (Lemmas 4.1, 4.2) is the scheme of §7, with a separation parameter $\alpha$ in place of $n_0^{-1}$ and with a lower bound that uses the symmetry of the set |
-| Eiderman–Nazarov–Volberg, Proc. LMS 101 (2010), Thm 4.6 and §8 (arXiv:0801.1855) | all $0<s<d$ | every $\mu$: $\|R_\mu\|^2\le C\sup_x\int_0^\infty(\mu(B(x,r))r^{-s})^2\frac{dr}r$; in §8 a lower bound for suitably shifted copies of a homogeneous Cantor set | the opposite direction; special sets |
+| Eiderman–Nazarov–Volberg, Proc. LMS 101 (2010), Thm 4.6 and §8 (arXiv:0801.1855) | all $0<s<d$ | every $\mu$: $\Vert R_\mu\Vert^2\le C\sup_x\int_0^\infty(\mu(B(x,r))r^{-s})^2\frac{dr}r$; in §8 a lower bound for suitably shifted copies of a homogeneous Cantor set | the opposite direction; special sets |
 | Mateu–Prat–Verdera (2005), as quoted in the papers below | $0<s<1$ | all measures | contains P1 for $s<1$ |
 | Jaye–Nazarov–Reguera–Tolsa, Mem. AMS 1293 (2020), Thm 1.1 (arXiv:1602.02821) | $d-1<s<d$ | all locally finite non-atomic measures | contains P1 for these $s$ |
 | Reguera–Tolsa, Trans. AMS 368 (2016), Thm 1.1 (arXiv:1402.3104) | $d-1<s<d$ | general Cantor sets, children of comparable size, all measures with bounded density | "we have to restrict ourselves to $d-1<s<d$ due to the use of a maximum principle" |

@@ -69,7 +69,7 @@ L\sin\rho(x)\,\sinh\bigl(\tilde\rho(x)+x\bigr)=x^p,\quad x>0\qquad(7.7).
 \end{conjecture*}
 \noindent\emph{Corrections to the printed text.} (i) In (7.1) $\phi$ is a function on $\operatorname{Re}z>0$; the map of the upper half-plane is the function $\psi$ of the source's (7.2),
 $\phi=-i\psi$, $z=-i\lambda$. In (7.6)--(7.7) the source writes $\phi$ for $\psi$. (ii) The source prints $x$ on the right of (7.6) and (7.7). This is the case $p=1$: the corresponding
-formula of the earlier preprint \cite[Theorem~7.1]{PY06}, stated for $|x|$ only, has the same right-hand side, while (7.5) and (5.3) of \cite{NPVY}, valid for all $p$, contain $\lambda^p$ and
+formula of the earlier paper \cite[Theorem~7.1]{PY06}, stated for $|x|$ only, has the same right-hand side, while (7.5) and (5.3) of \cite{NPVY}, valid for all $p$, contain $\lambda^p$ and
 $|\sin\frac{\pi p}2|\,y^p$. For $p\ne1$ the right-hand side $x$ is impossible for every $L$: the imaginary part of (7.1) on the imaginary axis is
 $\mu(p)\sin v(x)\sinh u(x)=|\sin\frac{\pi p}2|\,x^p$, $x>0$. (iii) The source prints $\int_0^\infty$ in the definition of $\tilde\rho$; the kernel $-1/(x+z)$ of the preceding formula is
 lost there, and the integral has to be taken over $\R$. (iv) The source mentions the asymptote $v\to\pi$ after the conjecture, not in it.
@@ -81,7 +81,7 @@ The problem is to prove (or disprove) this structure, ideally with an explicit d
 \item \emph{Bernstein} \cite{Bern1,Bern2}: existence of $\mu(p)$ and of the extremal entire function $F$.
 \item \emph{Lubinsky} \cite[Thms.~1.1--1.3]{Lu07}: $F$ is unique; $n^pP_n(z/n)\to F(z)$ for the best polynomials $P_n$; $F$ has alternation points $\pm y_j$, $y_0=0$,
 $y_j\in[(j-1)\pi,j\pi]$ for $j\ge1$; an integral representation of $F$ through a canonical product with unknown zeros.
-\item \emph{The case $a>0$} \cite[Thms.~3.1 and 4.1]{NPVY}: the analogous representation leads to a \emph{linear} equation, solved explicitly; it gives $\lim_{m\to\infty}\bigl(\frac{1+a}{1-a}\bigr)^{m+1}m^{\frac p2+1}E_{2m}(p,a)=a^{\frac p2-1}\frac{(1+a)^2}{2|\Gamma(-\frac p2)|}$. For $a=0$ the corresponding equation (7.5) is quadratic in the unknown function and its Hilbert transform, and contains the unknown constant $L$.
+\item \emph{The case $a>0$} \cite[Thms.~5.1 and 6.1]{NPVY}: the analogous representation leads to a \emph{linear} equation, solved explicitly; it gives $\lim_{m\to\infty}\bigl(\frac{1+a}{1-a}\bigr)^{m+1}m^{\frac p2+1}E_{2m}(p,a)=a^{\frac p2-1}\frac{(1+a)^2}{2|\Gamma(-\frac p2)|}$. For $a=0$ the corresponding equation (7.5) is quadratic in the unknown function and its Hilbert transform, and contains the unknown constant $L$.
 \item \emph{Comb functions.} Eremenko--Yuditskii \cite{EY} represent extremal functions of this kind through comb (MacLane-class) conformal maps; such maps in general have no simple closed form.
 \item \emph{Limit theorems.} Ganzburg \cite{Ga21} and Gorbachev \cite{Go26} prove limit and existence theorems of Bernstein type for related (weighted, complex-exponent) problems; these are not structure results.
 \item \emph{Most recent confirmation of openness.} Lubinsky's survey \cite{Lu17} poses ``Problem 2.2. Give an explicit description of the function $H^*_\alpha$'' (the extremal entire function), referring to the comb-function approach. No statement from 2023--2026 and no claim of a solution was found; no paper proves or refutes Conjecture~7.1 (openness checks of 2026-12-06 and 2026-12-21).
@@ -136,8 +136,9 @@ conditions of \cite[Theorem~1.2(b)]{Lu07}: there are $0=y_0<y_1<\dots$, $y_j\in[
 conditions do not characterize the extremal function, contrary to the expectation expressed in Remark~(b) after that theorem (we read the author's version of November 2005).
 (c) They do characterize it if in addition $\limsup(y_j-(j-1)\pi)<\pi/2$. This is a case of a theorem of Akhiezer \cite[Theorem~1]{Akh65}: if $f-g$ attains $\pm\sup_{\R}|f-g|$ with alternating signs at the
 zeros of a real entire function $\Omega$ of exponential type and $ye^{y}/\Omega(iy)\to0$ as $y\to+\infty$, then $g$ is the only best approximation of $f$ of exponential type at most $1$. By (a), for
-$\Omega(z)=z\prod_{k\ge1}(1-z^2/x_k^2)$ we have $|\Omega(iy)|\ge c\,y^2e^y$ for large $y$. So Akhiezer's condition holds for the extremal function $F$ (Remark~(a) in \cite{Lu07} says that it apparently
-fails), and this gives a second proof that $F$ is unique.
+$\Omega(z)=z\prod_{k\ge1}(1-z^2/x_k^2)$ we have $|\Omega(iy)|\ge c\,y^2e^y$ for large $y$. So Akhiezer's condition holds for the extremal function $F$, and this gives a second
+proof that $F$ is unique. (Remark~(a) after \cite[Theorem~1.2]{Lu07} says that the condition apparently fails, but it is printed there with $e^{2y}$ in place of $e^y$. This is the form for
+exponential type $2$, the normalization of Section~3 of \cite{Lu07}. For exponential type $1$ the condition has $e^y$, and it holds.)
 
 \smallskip\noindent\emph{Numerical illustration} (not used in the proofs). For $p=1$ the equation with $v\to\pi$ and the best polynomials both give $L_0=\mu(1)=0.28016949\ldots$; for $p=1$, $L=\frac12$ the solution
 with $v\to0$ and the polynomials used in part~3 give the same points $y_1/\pi,\dots,y_4/\pi=0.644039$, $1.742997$, $2.814665$, $3.857003$.
@@ -159,9 +160,9 @@ from a linear Riemann--Hilbert argument for the difference of two solutions.
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NPVY} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\operatorname{sgn}(x)$ on two symmetric intervals}, Constr.\ Approx.\ \textbf{29} (2009), 23--39; arXiv:0903.3652.
-\bibitem{Bern1} S.~Bernstein, \emph{Sur la meilleure approximation de $|x|$ par des polynomes des degr\'es donn\'es}, Acta Math.\ \textbf{37} (1914), 1--57.
-\bibitem{Bern2} S.~Bernstein, \emph{On the best approximation of $|x|^p$ by polynomials of very high degree}, Izv.\ Akad.\ Nauk SSSR (1938), 169--180.
-\bibitem{PY06} F.~Peherstorfer, P.~Yuditskii, \emph{Uniform approximation of $\operatorname{sgn}(x)$ by rational functions with prescribed poles}, arXiv:math/0608253 (2006).
+\bibitem{Bern1} S.~Bernstein, \emph{Sur la meilleure approximation de $|x|$ par des polynomes de degr\'es donn\'es}, Acta Math.\ \textbf{37} (1914), 1--57.
+\bibitem{Bern2} S.~N.~Bernstein, \emph{On the best approximation of $|x|^p$ by means of polynomials of very high degree} (Russian; French version on pp.~181--190), Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{2} (1938), no.~2, 169--190.
+\bibitem{PY06} F.~Peherstorfer, P.~Yuditskii, \emph{Uniform approximation of $\operatorname{sgn}(x)$ by rational functions with prescribed poles}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{3} (2007), no.~1, 95--108; arXiv:math/0608253 (Theorem~7.1 is quoted from the arXiv version).
 \bibitem{Akh65} N.~I.~Akhiezer, \emph{Extremal properties of entire functions of exponential type} (Russian), Teor.\ Funktsii Funktsional.\ Anal.\ i Prilozhen.\ \textbf{1} (1965), 111--135; English transl.\ in Amer.\ Math.\ Soc.\ Transl.\ (2) \textbf{86} (1970), 1--30.
 \bibitem{Lu07} D.~S.~Lubinsky, \emph{On the Bernstein constants of polynomial approximation}, Constr.\ Approx.\ \textbf{25} (2007), no.~3, 303--366.
 \bibitem{EY} A.~Eremenko, P.~Yuditskii, \emph{Comb functions}, Contemp.\ Math.\ \textbf{578} (2012), 99--118; arXiv:1109.1464.

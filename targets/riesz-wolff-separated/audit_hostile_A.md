@@ -110,12 +110,14 @@ a large number of well-spread children makes the interaction between generations
 
 ## 5. Supplements (proved here, not claimed by the constructor)
 
+A second reader, who saw only the constructor's Sections 2-5 and this section, checked S1-S3 line by line at my request and found no gap (S1, S2 valid; S3 valid with two clarifications of wording, incorporated below).
+
 ### S1. The bound without dilation
 **Proposition S1.** Under the hypotheses of Theorem 1, W(mu,F) <= C ||R_mu||^2 mu(F) for every Borel set F, in particular for every cube F = Q; C depends only on d, s, A, c_1.
 
 *Proof.* Let K_0 = ||R_mu||^2, so D(P)^2 <= C K_0 (Lemma G), and nu = chi_F mu.
 *Refined tree.* Let P be a cell, delta = diam P > 0, a = c_1 n^{-1/d} delta <= delta, and fix a point x_i in each child P_i. For j >= 0 with 2^{-j} delta >= a and every half-open dyadic cube R of side 2^{-j} delta (one dyadic lattice, scaled by delta) let the *group* G = G(P,j,R) be the union of the children P_i with x_i in R; put l(G) = 2^{-j} delta.
-Let 𝒢 be the family of all non-empty groups of all cells. Groups of P of one level j partition P, and they are nested for different j; so 𝒢 is a tree (two groups are nested or disjoint, and each has finitely many ancestors). A group of level j lies in a ball of radius C 2^{-j} delta, so by Lemma 1 mu(G) <= C 2^{-jd} mu(P) and
+Let 𝒢 be the family of all non-empty groups of all cells, indexed by (P,j,R). Groups of P of one level j partition P, and they are nested for different j; so 𝒢 is a tree (two groups are nested or disjoint, and each has finitely many ancestors). A group of level j lies in a ball of radius C 2^{-j} delta, so by Lemma 1 mu(G) <= C 2^{-jd} mu(P) and
 D'(G) := mu(G)/l(G)^s <= C 2^{-j(d-s)} D(P).
 *Packing.* For every G_0 in 𝒢, sum_{G in 𝒢, G in G_0} D'(G)^2 mu(G) <= K mu(G_0) with K = C K_0. Indeed, let G_0 be a group of P of level j_0. The groups of P inside G_0 contribute at most sum_{j >= j_0} C 2^{-2j(d-s)} D(P)^2 mu(G_0) <= C K_0 mu(G_0). The groups of the cells P' inside a child P_i in G_0 contribute at most
 C sum_{P' in P_i} D(P')^2 mu(P') <= C K_0 mu(P_i) by (2.1); sum over i.
@@ -125,7 +127,7 @@ sum_G (nu(G)/l(G)^s)^2 nu(G) = sum_G D'(G)^2 mu(G) q(G)^3 = int_0^1 3 lambda^2 s
 so both are bounded by C times the sum in (S1.1) (convexity of t^3). Let a <= r < delta, x in P = P_k; then nu(B(x,r)) = nu(P n B(x,r)). Choose j with 2^{-j-1} delta < r <= 2^{-j} delta and let G be the level-j group that contains x. If y in P n B(x,r), then the chosen points of the children of x and y have distance at most r + a <= 2 * 2^{-j} delta; so P n B(x,r) is covered
 by at most 7^d groups G' ~ G of level j, where ~ is symmetric and G ~ G. Hence the integral of (nu(P n B(x,r))/r^s)^2 dr/r over this range of r and dnu(x) over P is at most C sum_G l(G)^{-2s} (sum_{G' ~ G} nu(G'))^3 <= C sum_G l(G)^{-2s} nu(G)^3, the sums over level-j groups of P. Sum over j and P and use (S1.1). QED
 
-With S1 the theorem gives exactly the inequality of the Mateu-Prat-Verdera conjecture for this class, and with the known sufficiency: R_mu is bounded on L^2(mu) if and only if W(mu,Q) <= C mu(Q) for all cubes Q. I recommend to use it (it is marked OPTIONAL in the sheet text because it is not among the constructor's claims and only I have checked it).
+With S1 the theorem gives exactly the inequality of the Mateu-Prat-Verdera conjecture for this class, and with the known sufficiency (all 0 < s < d: Mateu-Prat-Verdera; Jaye-Nazarov-Tolsa, Theorem B): R_mu is bounded on L^2(mu) if and only if W(mu,Q) <= C mu(Q) for all cubes Q. I recommend to use it; it is marked OPTIONAL in the sheet text because it is not among the constructor's claims.
 
 ### S2. Lemma 3 without compactness
 Normalize delta = mu(P) = 1. *Slabs:* for a unit vector e, tau in R and a <= w <= 1, mu(P n {|<x,e> - tau| <= w}) <= C_2 w with C_2 = C(d) C_A: P lies in a ball of radius 1, the part of the slab in this ball is covered by C(d) w^{1-d} balls of radius 2w, and Lemma 1 applies. Let w_0 = min(1, 1/(4 C_2)) and n >= n_1 := (c_1/w_0)^d, so a <= w_0.
@@ -137,7 +139,7 @@ The part with y in U vanishes by antisymmetry (it converges absolutely by (3.1))
 So Lemma 3 holds with kappa = w_0^2/64, which depends only on d, A, c_1, and n_0 becomes computable. (This is the argument of Garnett-Prat-Tolsa, Lemma 3.7; compare Mateu-Tolsa, Lemma 3.4.)
 
 ### S3. Displaced cubes
-In the examples each new cube may be placed anywhere in the concentric half-size cube of its grid cube, independently for all cubes of all generations; c_1 = 1/(2 sqrt d) still works. Indeed gaps are >= l/(2 m_k) >= c_1 m_k^{-1} diam P, diam P >= sqrt(d) l (1 - 3/(2 m_k)) >= sqrt(d) l/4, and child diameters are <= l/(16 m_k). The density computations in (a)-(c) use only the gaps, the sizes and
+In the examples each new cube may be placed anywhere *inside* the concentric half-size cube of its grid cube (the whole new cube must lie there, not only its centre), independently for all cubes of all generations; c_1 = 1/(2 sqrt d) still works. The cells of one generation are then no longer congruent, but the inequalities of F1 for diam P and D(P), which are all that is used, remain true. Indeed gaps are >= l/(2 m_k) >= c_1 m_k^{-1} diam P, diam P >= sqrt(d) l (1 - 3/(2 m_k)) >= sqrt(d) l/4, and child diameters are <= l/(16 m_k). The density computations in (a)-(c) use only the gaps, the sizes and
 the equal masses, so they do not change. This gives examples for N045 (zero lower density at every point, 0 < H^s(E) < infinity) without symmetry, which are not covered by the results for symmetric sets. (2000 random grids were tested, no violation.)
 
 ## 6. Novelty
@@ -170,7 +172,7 @@ and s in [d-1,d)." I found nothing that contradicts this for later years.
 **What is not new:** the scheme (Mateu-Tolsa), the reason for the small interaction in the symmetric case (Eiderman-Volberg), the hyperplane and extremal-point arguments (Garnett-Prat-Tolsa), the growth lemma (David), the sufficiency (Mateu-Prat-Verdera, Eiderman-Nazarov-Volberg).
 
 *Searches (21 December 2026):* arXiv listing queries (Riesz transform with: Cantor sets, uniformly disconnected, non-integer, codimension; Wolff energy; reflectionless measures; singular integrals with self-similar; author queries), citing works of Mateu-Tolsa, Garnett-Prat-Tolsa, Tolsa 2011, Eiderman-Volberg, Reguera-Tolsa, Jaye-Nazarov-Reguera-Tolsa and Jaye-Nazarov II in a citation index
-(the query for Vihtila 1996 failed), four web searches. No paper on lower bounds for the Riesz transform with 1 < s < d-1 on non-symmetric Cantor-type sets was found (apart from the random sets above). According to sheet N046 the 2026 unrefereed preprint cited there concerns Ahlfors regular measures and integer s.
+(the query for the works citing Vihtila 1996 failed for technical reasons), four web searches. No paper on lower bounds for the Riesz transform with 1 < s < d-1 on non-symmetric Cantor-type sets was found (apart from the random sets above). According to sheet N046 the 2026 unrefereed preprint cited there concerns Ahlfors regular measures and integer s.
 
 ## 7. Does it answer what the sheets ask?
 
@@ -193,6 +195,12 @@ and s in [d-1,d)." I found nothing that contradicts this for later years.
 `code_audit_A/n041_text.tex` (main), `code_audit_A/n045_text.tex`, `code_audit_A/n056_text.tex` (remark). They use only macros of the sheets and compile in copies of the sheets under /tmp without errors, overfull boxes or undefined references (5, 4 and 2 pages; with the OPTIONAL pieces 6 and 4 pages). OPTIONAL sentences rest on S1-S3. The N041 file also contains the corrected item "Special supports"
 for "Previous results" and four new bibliography entries (data checked with the DOI records). Main changes compared with the constructor's proposal: the range of novelty (1 < s < d-1), the credits F2-F5, the capacity form as an open point, and a frank description of how special the class is.
 
+*State of the sheets at 16:03 PT.* The coordinator had already inserted these texts with the OPTIONAL pieces S1-S3, and N041 quotes in addition a second proof of Lemma 3 (test T_P against x - x_P). I read the three sheets as inserted. The extra identity is correct:
+int T_P . (x - x_P) dmu = (1/2) double integral of |x-y|^{1-s} over pairs in different children (symmetrization; also checked numerically). For s >= 1 it gives Lemma 3 at once: after normalization the right-hand side is >= (1 - A/n)/2, and |x - x_P| <= 1; for s < 1 one needs in addition that pairs at distance >= w_0 carry a fixed mass, which follows from Lemma 1.
+One small correction: in N045 the example uses displaced cubes, which are proved here (S3) and not in `constructor_A.md`; so "Full proofs: constructor_A.md" should become "Full proofs: constructor_A.md and audit_hostile_A.md (Section 5)". Otherwise nothing in the three sheets goes beyond what is proved.
+
 ## 10. Not verified
 
 David's book and Mattila's book were not opened (the first is quoted through Jaye-Nazarov-Tolsa, Section 2.7; both results are proved independently above). Published versions were compared only through DOI records. The survey of Volberg and Eiderman (Russian Math. Surveys 2013) was seen only in its abstract.
+
+Audit finished: 16:03 PT, Monday 21 December 2026.

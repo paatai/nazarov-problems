@@ -60,7 +60,7 @@ def build(d, n, G, rng, kind, A, sizes):
             C = layout(n, d, rng, kind)
             sep = min(np.sqrt(((C[j + 1:] - C[j]) ** 2).sum(1).min()) for j in range(n - 1))
             w = rng.random(n) ** 2 if A > 1 else np.ones(n)
-            w = np.minimum(w / w.sum(), A / n)
+            w = np.minimum(w / w.sum(), A / n)     # renormalized below; the balance constant is then at most 6.3
             w = w / w.sum()
             if sizes == "flat":
                 r = np.full(n, sep / 4.0)           # 4, not 3: a cell sticks out of its nominal size a little

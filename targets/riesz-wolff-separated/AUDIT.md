@@ -19,3 +19,6 @@ the natural measure were treated by Mateu–Tolsa, Tolsa and Eiderman–Volberg 
 
 ## Coordinator's verdict (15:58 PT)
 **VERIFIED.** Recorded on N041 and N045 as partial results (half, called modest on the sheets), with the bound in terms of μ(Q). The displaced cubes of S3 were checked by hand by the coordinator (gaps at least ℓ/(2m), diameters at most ℓ/(16m)). N056 stays "No progress yet" with a remark.
+
+## Final versions of the two checks (entry of 16:22 PT)
+`audit_hostile_A.md` md5 effc6d165aef081ae72f93e50a738198; `blind_reconstruction_A.md` md5 d3c16415c92894c015c85299fe59cbaf. Only wording and references changed after the verdict; the verdicts are the same. The sheet N045 now also names Section 5 of the audit as a source of the proofs.
