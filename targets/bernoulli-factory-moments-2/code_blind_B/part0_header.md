@@ -12,7 +12,7 @@ VERSION_LINE
 | Theorem 1: (∂) is necessary for (P), hence for (U) | VALID, own proof | 1 | Section 3 |
 | Theorem 1, 1 ⇒ 2 (both versions) | VALID, own complete proof | 1 | Section 3 |
 | Theorem 1, 2 ⇒ 3 and 2 ⇒ 4, for every c > 0 (both versions) | VALID, own complete proof | 1 | Section 4 |
-| Theorem 1, 3 ⇔ 4 | VALID up to a change of c by a factor √2; for one fixed c it needs the full theorem | 1 | Section 4 |
+| Theorem 1, 3 ⇔ 4 | VALID up to a change of c by a factor √2; for one fixed c through the full theorem | 1 | Section 4 |
 SUFFICIENCY_ROW
 THEOREM2_ROW
 COROLLARY_ROWS

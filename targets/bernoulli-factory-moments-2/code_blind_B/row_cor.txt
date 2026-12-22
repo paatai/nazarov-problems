@@ -1,1 +1,2 @@
-| Corollaries A–F | NOT EXAMINED by this reader | – | – |
+| Corollaries A, B; first part of C | VALID (immediate from Theorem 1) | 2 | Section 5.4 |
+| Corollary C (last sentence), D, E, F | NOT EXAMINED by this reader | – | – |

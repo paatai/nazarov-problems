@@ -4,3 +4,5 @@ d=7 q=3 n=1000000 seed=2 power=3: density of I 0.2985, average degree of F 4.021
    vertices of F: 701474; forced: 0.7317 of F; largest chain: 1041; vertices without a colour: 2; monochromatic edges: 0
 d=10 q=4 n=200000 seed=3 power=3: density of I 0.2496, average degree of F 6.6732, available after 100 rounds 0.0043
    vertices of F: 150073; forced: 0.6668 of F; largest chain: 2611; vertices without a colour: 5; monochromatic edges: 0
+d=10 q=4 n=1000000 seed=4 power=3: density of I 0.2495, average degree of F 6.6756, available after 100 rounds 0.0043
+   vertices of F: 750503; forced: 0.6673 of F; largest chain: 7908; vertices without a colour: 5; monochromatic edges: 0

@@ -1844,7 +1844,7 @@ problems:
   - critical measures
   - finite Hilbert transform
   recorded: '2026-12-21 16:38 PT'
-  recorded_commit: '71ad6e1b'
+  recorded_commit: 'ebaada61'
 - id: N055
   slug: growth-at-infinity-of-nonzero-reflectionless-mea
   title: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)

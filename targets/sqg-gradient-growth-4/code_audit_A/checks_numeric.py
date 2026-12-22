@@ -2,10 +2,11 @@
 # Numerical tests for the audit of proof_A.tex (N165, part 4). Evidence only. a = 3/4, lam_e = 5/4, torus 8 pi/3 x 4 pi, stream function -psi, psi ~ e = sin(ax) sin(y).
 # (1) Lemma 5.2: for random theta' in the class X (many modes) compute d/dt <theta',S_1>, d/dt <theta',N_1> for the flow linearized at -lam_e e directly on the
 #     grid, and compare with -<L theta', J(e,chi)>; then the quotient (d/dt sqrt P)/(a sqrt P) under the side condition E <= 0 (the lemma says <= 0.179).
-# (2) Steady state (4.4) by a damped iteration: residual, |phi|, psi^e/b, |nabla Psi|, mixed derivative on the grid lines, V(y)/(-a sin y), rates at the
+# (2) Steady state (4.4) by a damped iteration in the class X (the symmetries are enforced in every step; without this, rounding errors in the mode
+#     cos(ax) sin(y), a translate of e, are amplified and the iteration leaves X and ends at another steady state with |phi| of order 1; both runs are printed): residual, |phi|, psi^e/b, |nabla Psi|, mixed derivative on the grid lines, V(y)/(-a sin y), rates at the
 #     hyperbolic points; the identity of Lemma 5.1(i) for random F; the measure of the L^1 distance of the datum in N_(s/5) (the analogue of erratum E1 of part 3).
-# (3) Lemma 6.2: shortest time in which a particle gets from the jump (height <= b L^2) to |x| <= 0.1 if the velocity may be changed by any field of size
-#     <= b L (L = log 1/b): a * time / log(1/b) should tend to 2 (two hyperbolic points), and the value of the time must exceed log(b/kappa)/a if b^3 << kappa.
+# (3) Lemma 6.2: shortest time in which a particle gets from the height b above the jump to |x| <= 0.1 if the velocity may be changed by a field of size
+#     <= b (one-parameter family of controls): a * time / log(1/b) should tend to 2 (two hyperbolic points).
 # (4) Largest growth rate of the linearization J(e, L theta') in the class X (truncated), divided by a.
 import numpy as np
 rng = np.random.default_rng(11); a, le = .75, 1.25
@@ -32,27 +33,28 @@ P = 3 / nu * q**2 + n**2; Dp = (el * w**2).sum(1); w = w * np.sqrt(nu * P / Dp)[
 rate = -(1 / 8) * (3 * el[1] / nu * q * w[:, 1] + n * (w[:, 0] - el[3] * w[:, 3] + 3 * el[2] * w[:, 2])) / P; best = rate.max()
 print(f'(1) relative error of the formula for d/dt <theta\',chi>: {err:.1e}; largest growth quotient/a: {sup:.4f} (random fields with E <= 0), {best:.5f} (six coefficients, E = 0); bound 0.179')
 # (2)
-for s, b in [(.03, .006), (.015, .003)]:
+sym = lambda f: (lambda h: .5 * (h + np.roll(h[::-1, (ny // 2 - np.arange(ny)) % ny], 1, axis=0)))(.5 * (f - f[:, (-np.arange(ny)) % ny]))
+for s, b, proj in [(.015, .003, False), (.03, .006, True), (.015, .003, True), (.0075, .0015, True)]:
     f = lambda r: np.maximum(np.abs(r) - s, 0) * np.sign(r); g = lambda r: r - f(r); sig = np.sign(np.sin(Y / 2)) * (np.abs(np.sin(Y / 2)) > 1e-12); phi = 0 * X; e2 = ip(e, e); om = .5
     for it in range(400):
-        gp = g(e + phi); mu = 1 / (1 - ip(gp, e) / e2); h = le * mu * (gp - ip(gp, e) / e2 * e) + b * sig; new = -mul(np.where(K > 0, 1 / np.where(np.abs(K - le * mu) > 1e-9, K - le * mu, 1e9), 0), h); new = new - ip(new, e) / e2 * e
+        gp = g(e + phi); mu = 1 / (1 - ip(gp, e) / e2); h = le * mu * (gp - ip(gp, e) / e2 * e) + b * sig; new = -mul(np.where(K > 0, 1 / np.where(np.abs(K - le * mu) > 1e-9, K - le * mu, 1e9), 0), h); new = new - ip(new, e) / e2 * e; new = sym(new) if proj else new
         d = np.abs(new - phi).max(); phi = phi + om * (new - phi)
         if d < 1e-11: break
-    psi = e + phi; vs = mul(Ki, sig); Psi = psi + b * vs; res = np.sqrt(ip(mul(K, psi) - le * mu * f(psi) + b * sig, mul(K, psi) - le * mu * f(psi) + b * sig)); refl = lambda u: np.roll(u[::-1], 1, axis=0); pe, po = .5 * (psi + refl(psi)), .5 * (psi - refl(psi))
+    out_of_X = np.abs(phi - sym(phi)).max(); psi = e + phi; vs = mul(Ki, sig); Psi = psi + b * vs; res = np.sqrt(ip(mul(K, psi) - le * mu * f(psi) + b * sig, mul(K, psi) - le * mu * f(psi) + b * sig)); refl = lambda u: np.roll(u[::-1], 1, axis=0); pe, po = .5 * (psi + refl(psi)), .5 * (psi - refl(psi))
     mx = dx(dy(po)); m0 = mx[0] - a * np.cos(Y[0]); i2 = nx // 2; m1 = mx[i2] + a * np.cos(Y[0]); m2 = mx[:, 0] - a * np.cos(a * x); m3 = mx[:, ny // 4] + a * np.cos(a * x); V = -dx(po)[0]; w = (Y[0] > .05) & (Y[0] < np.pi - .05); rt = V[w] / (-np.sin(Y[0][w]))
     Tb = -mul(K, psi); idn = 0
     AA = lambda G: (s * np.abs(G - b * sig) + (G - b * sig)**2 / (2 * le * mu)).sum() * dA - .5 * ip(G, mul(Ki, G)); Tc = b * sig - le * mu * f(psi); QQ = lambda h: ip(h, h) / (2 * le * mu) - .5 * ip(h, mul(Ki, h))
     for _ in range(5):
         G = Tc + rnd(6, 1) * 10**rng.uniform(-2, 0); l = AA(G) - AA(Tc); rr = (s * np.abs(G - b * sig) + g(psi) * (G - b * sig)).sum() * dA + QQ(G - Tc); idn = max(idn, abs(l - rr) / (abs(l) + abs(rr)))
-    print(f'(2) s={s}, b={b}: {it} iterations, last change {d:.1e}, residual (L2) {res:.1e}, mu={mu:.4f}, |phi|={np.abs(phi).max():.4f}, max|psi^e|/b={np.abs(pe).max()/b:.2f}, max|grad Psi|={np.sqrt(dx(Psi)**2+dy(Psi)**2).max():.3f}')
+    print(f'(2) s={s}, b={b}, symmetries enforced: {proj}; distance of phi from X: {out_of_X:.1e}; {it} iterations, last change {d:.1e}, residual (L2) {res:.1e}, mu={mu:.4f}, |phi|={np.abs(phi).max():.4f}, max|psi^e|/b={np.abs(pe).max()/b:.2f}, max|grad Psi|={np.sqrt(dx(Psi)**2+dy(Psi)**2).max():.3f}')
     print(f'    mixed derivative minus that of e on x=0, x=pi/a, y=0, y=pi: {np.abs(m0).max():.3f}, {np.abs(m1).max():.3f}, {np.abs(m2).max():.3f}, {np.abs(m3).max():.3f}; V/(-sin y) in [{rt.min():.3f},{rt.max():.3f}]; identity 5.1(i) error {idn:.1e}')
     k0 = [np.minimum(1, np.abs(np.sin(Y / 2)) / h0) * sig for h0 in (.1, .03)]; print('    int over N_(s/5) of |Theta_0 - b sigma|/b for front widths 0.2, 0.06:', ', '.join(f'{(np.abs(Tc + b * (qq - sig) - b * sig) * (np.abs(psi) < s / 5)).sum() * dA / b:.3f}' for qq in k0))
 # (3)
 out = []
 for b in (1e-2, 1e-3, 1e-4, 1e-5, 1e-6):
-    Lb = np.log(1 / b); eta = b * Lb; best = 1e9
+    Lb = np.log(1 / b); eta = b; best = 1e9
     for frac in np.linspace(.05, 1, 40):                     # the control pushes in the unstable directions; its direction is optimized over a family
-        p = np.array([np.pi / a, b * Lb**2]); t = 0; dt = 2e-3
+        p = np.array([np.pi / a, b]); t = 0; dt = 2e-3
         while p[0] > .1 and t < 200:
             v = np.array([np.sin(a * p[0]) * np.cos(p[1]), -a * np.cos(a * p[0]) * np.sin(p[1])]); c = np.array([-frac, np.sqrt(1 - frac**2 + 1e-15)]) if p[1] < np.pi - 1e-2 else np.array([-1., 0.]); p = p + dt * (v + eta * c); p[1] = min(p[1], np.pi); t += dt
         best = min(best, t)
