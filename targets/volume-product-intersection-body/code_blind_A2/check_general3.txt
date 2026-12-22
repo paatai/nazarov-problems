@@ -1,3 +1,4 @@
 x^4+y^4+z^4                                predicted limit 0.56250;  D(IK)/D(K) = 0.56247 0.56247 0.56250 0.56250
 random harmonics of degrees (4,)           predicted limit 0.56250;  D(IK)/D(K) = 0.56247 0.56247 0.56250 0.56250
 random harmonics of degrees (4, 6)         predicted limit 0.48480;  D(IK)/D(K) = 0.48452 0.48504 0.48472 0.48488
+random harmonics of degrees (6, 8)         predicted limit 0.33934;  D(IK)/D(K) = 0.33501 0.34381 0.33802 0.34066
