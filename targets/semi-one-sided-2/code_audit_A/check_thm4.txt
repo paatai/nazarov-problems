@@ -1,0 +1,18 @@
+(a) sup w1 = 2 , sup w2 = 1  over x<400
+  a=1.71 |Sigma|=1.40 eta=1.6e-01 delta=0.50 : E||g||^2=0.80 (<=2.5), EX/(4eta)=0.03, E#M/(2a|S|/delta)=0.63, |f_E^(0)|^2/a=0.56
+  a=3.24 |Sigma|=1.01 eta=7.8e-02 delta=0.50 : E||g||^2=0.87 (<=2.5), EX/(4eta)=0.04, E#M/(2a|S|/delta)=0.67, |f_E^(0)|^2/a=0.00
+  a=1.30 |Sigma|=0.33 eta=3.9e-01 delta=0.50 : E||g||^2=0.70 (<=2.5), EX/(4eta)=0.08, E#M/(2a|S|/delta)=0.68, |f_E^(0)|^2/a=0.16
+  a=1.77 |Sigma|=0.72 eta=6.4e-01 delta=0.20 : E||g||^2=0.87 (<=2.5), EX/(4eta)=0.19, E#M/(2a|S|/delta)=0.68, |f_E^(0)|^2/a=0.00
+  a=3.00 |Sigma|=0.42 eta=3.2e-01 delta=0.50 : E||g||^2=0.87 (<=2.5), EX/(4eta)=0.17, E#M/(2a|S|/delta)=0.70, |f_E^(0)|^2/a=0.00
+  a=2.29 |Sigma|=1.73 eta=1.8e-01 delta=0.50 : E||g||^2=0.80 (<=2.5), EX/(4eta)=0.05, E#M/(2a|S|/delta)=0.70, |f_E^(0)|^2/a=0.00
+  a=1.01 |Sigma|=1.41 eta=1.3e-01 delta=0.50 : E||g||^2=0.84 (<=2.5), EX/(4eta)=0.11, E#M/(2a|S|/delta)=0.71, |f_E^(0)|^2/a=0.00
+  a=3.14 |Sigma|=1.95 eta=9.6e-02 delta=0.20 : E||g||^2=0.86 (<=2.5), EX/(4eta)=0.03, E#M/(2a|S|/delta)=0.69, |f_E^(0)|^2/a=0.15
+  a=3.11 |Sigma|=1.65 eta=1.2e-01 delta=0.20 : E||g||^2=0.87 (<=2.5), EX/(4eta)=0.10, E#M/(2a|S|/delta)=0.69, |f_E^(0)|^2/a=0.07
+  a=2.99 |Sigma|=0.84 eta=1.4e-01 delta=0.50 : E||g||^2=0.86 (<=2.5), EX/(4eta)=0.10, E#M/(2a|S|/delta)=0.69, |f_E^(0)|^2/a=0.00
+  a=2.43 |Sigma|=1.48 eta=9.4e-02 delta=0.20 : E||g||^2=0.87 (<=2.5), EX/(4eta)=0.07, E#M/(2a|S|/delta)=0.70, |f_E^(0)|^2/a=0.00
+  a=2.20 |Sigma|=1.76 eta=1.4e-01 delta=0.50 : E||g||^2=0.85 (<=2.5), EX/(4eta)=0.10, E#M/(2a|S|/delta)=0.69, |f_E^(0)|^2/a=0.00
+(b) failures: 0
+    m=0: hat g(m)=0.127069-0.048469i, w^(1/2) hat f_E(m w)=0.127069-0.048469i
+    m=-3: hat g(m)=-0.104007-0.009957i, w^(1/2) hat f_E(m w)=-0.104007-0.009957i
+    m=5: hat g(m)=-0.224182-0.110862i, w^(1/2) hat f_E(m w)=-0.224182-0.110862i
+(c) exponent of a_k b_k for C_Q=(1+q)*16 log C/(delta theta): 8 log C/delta-(theta/2)C_Q = -8 q log C/delta < 0 for q>0

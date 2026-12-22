@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""Rigorous certificate for the hypothesis (H) of Proposition 8 in constructor_A.md, for (d,k) = (4,3), (5,4), (6,4).
+"""Rigorous certificate for the hypothesis (H) of Proposition 7 in constructor_A.md, for (d,k) = (4,3), (5,4), (6,4).
 
 Only Python integers and fractions are used (no floating point enters any decision).
 

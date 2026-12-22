@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Constructor A. Started 21:33 PT, Monday 21 December 2026.
 
-**Status: PROVED** (complete proof below; to be audited). χ_IID(T_4) = 3, which answers Problem 4.1 of R. Thornton (arXiv:2402.02575), "Does F2 have a measurable 3-coloring?", positively; χ_IID(T_6) = 4 and χ_IID(T_5) ≤ 4; and an explicit entropy lower bound for all d. The upper bounds rest on (i) a general proposition (Proposition 8) and (ii) a finite certificate about a linear system of differential equations with rational coefficients, verified in exact rational arithmetic and, independently, in ball arithmetic (`code_A/`).
+**Status: PROVED** (complete proof below; to be audited). χ_IID(T_4) = 3, which answers Problem 4.1 of R. Thornton (arXiv:2402.02575), "Does F2 have a measurable 3-coloring?", positively; χ_IID(T_6) = 4 and χ_IID(T_5) ≤ 4; and an explicit entropy lower bound for all d. The upper bounds rest on (i) a general proposition (Proposition 7) and (ii) a finite certificate about a linear system of differential equations with rational coefficients, verified in exact rational arithmetic and, independently, in ball arithmetic (`code_A/`).
 
 ---
 
@@ -23,9 +23,9 @@ Constructor A. Started 21:33 PT, Monday 21 December 2026.
 | Item | Content | Tag |
 |---|---|---|
 | Theorem 2 | entropy bound, self-contained proof by counting colourings of random graphs | [proved] |
-| Lemmas 1–5, Prop. 6 | one sequential step is well defined and preserves the class 𝒮 | [proved] |
-| Lemma 7 | first-order expansion of the type densities, error O(ε²) | [proved] |
-| Prop. 8 | condition (H) implies χ_IID(T_d) ≤ k | [proved] |
+| Lemmas 1–4, Prop. 5 | one sequential step is well defined and preserves the class 𝒮 | [proved] |
+| Lemma 6 | first-order expansion of the type densities, error O(ε²) | [proved] |
+| Prop. 7 | condition (H) implies χ_IID(T_d) ≤ k | [proved] |
 | (H) for (4,3), (5,4), (6,4) | finite certificate | [proved, exact arithmetic]; second verification in ball arithmetic |
 | Theorems 1, 3 | | [proved] |
 | Simulations, Section 10 | | [numerical], not used |
@@ -271,7 +271,7 @@ with c₁, c_± determined by the value 0 at s = 0. (In `verify_ball.py` this is
 
 ## 10. Edge cases and sanity checks
 
-1. *The method must fail where Theorem 2 forbids a colouring.* For (6,3), (7,3), (10,4), and also for (5,3), 400 random activation strategies each were tried in floating point: none reached B < 0 before h ≤ 0. For (4,3) and (6,4) all of them did.
+1. *The method must fail where Theorem 2 forbids a colouring.* For (6,3), (7,3), (10,4), and also for (5,3), 400 random activation strategies each were tried in floating point (`code_A/sanity_forbidden.py`, output `sanity_forbidden.out`): none reached B < 0 before h ≤ 0. For (4,3), (5,4) and (6,4) all of them did.
 2. *Finite graphs* (`code_A/seq43.cpp`, output `seq43.out`): the sequential algorithm on random 4-regular graphs with 10⁵ and 4·10⁵ vertices and ε = 0.002 produced no conflict; max g = 0.90; when g was near its maximum, removing one active vertex changed about 20 vertices on average, independently of the size of the graph (Lemma 4).
 3. *Types with S = 0.* If S(z(f)) = 0 there are no edges between uncoloured vertices; this does not occur along the path since S ≥ s₀.
 4. *k = 3, d = 4, lists of size 3.* Only vertices without coloured neighbours have three colours; the argument does not use this.

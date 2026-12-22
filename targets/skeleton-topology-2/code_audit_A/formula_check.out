@@ -1,0 +1,11 @@
+200 random polynomials Phi (degree 1..8, not nec. univalent), random sink and point:
+max relative difference  |2 d v(zeta0) A'(0) - (T - 2 conj(s) S)|/(2S) = 8.97e-16
+sup of |T|/(2S) over sequences phi_1..phi_d (largest eigenvalue of a Jacobi matrix):
+  d =     2   0.530330086   (1-value)*d^2 = 1.8787
+  d =     3   0.735980072   (1-value)*d^2 = 2.3762
+  d =     5   0.885063576   (1-value)*d^2 = 2.8734
+  d =    10   0.967182414   (1-value)*d^2 = 3.2818
+  d =    20   0.991349950   (1-value)*d^2 = 3.4600
+  d =   100   0.999650918   (1-value)*d^2 = 3.4908
+  d =  1000   0.999996641   (1-value)*d^2 = 3.3595
+  d =  5000   0.999999869   (1-value)*d^2 = 3.2842

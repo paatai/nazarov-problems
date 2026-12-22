@@ -1,11 +1,11 @@
 # Curated by Paata Ivanisvili
-"""Second, independent verification of hypothesis (H) of Proposition 8 for (d,k) = (4,3), (5,4), (6,4).
+"""Second, independent verification of hypothesis (H) of Proposition 7 for (d,k) = (4,3), (5,4), (6,4).
 
 Different from certificate.py in three ways: (1) the system is not typed in as a matrix but rebuilt from the probabilistic
 description of one exposure (colour in the list with probability c/k, one uncoloured neighbour less); (2) ball arithmetic
 (python-flint, type arb) with the matrix exponential of the library; (3) positivity on a whole time interval [s, s+w] is
 verified directly by evaluating exp(M*[0,w]) z(s) with an interval in place of the time.
-For (4,3) also the closed form of the solution (constructor_A.md, Section 7) is compared with the matrix exponential."""
+For (4,3) also the closed form of the solution (constructor_A.md, Section 9) is compared with the matrix exponential."""
 from flint import arb, arb_mat, fmpq, ctx
 ctx.prec = 160
 PH = {(4, 3): [((4, 3), (1, 100)), ((3, 2), (180, 100))],

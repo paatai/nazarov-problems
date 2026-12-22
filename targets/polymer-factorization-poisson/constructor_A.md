@@ -1,0 +1,229 @@
+Curated by Paata Ivanisvili
+
+# Constructor A — the factorization formula for Brownian polymers in a Poisson environment, with rates, in the whole L² region (problem N215)
+
+Written 21 December 2026, from 21:51 PT; end time in MAIN_READY.txt.
+
+**STATUS: PROVED [claimed; hostile audit and blind reconstruction pending].** For the Brownian directed polymer in a space-time Poisson environment, d ≥ 3, at every β in the (open) L² region: the normalized point-to-point partition function between (x,s) and (y,t) equals the product of the two infinite point-to-line partition functions up to an error with L¹ norm at most C(t−s)^{−(d−2)/(d+2)}+C(|y−x|/(t−s))^{(d−2)/d}, |y−x| ≤ t−s. This is the
+factorization formula of the question, with a polynomial rate for |y−x| ≤ (t−s)^σ, every σ < 1, and without a rate in the whole range |y−x| = o(t−s); with tilted limits it holds at all endpoints; without the tilt it fails along every ballistic ray (β ≠ 0). It treats a non-Gaussian field that is independent in time; the corresponding result for Gaussian fields is in the project's earlier paper.
+Not claimed: weak disorder outside the L² region; optimality of the exponents; fields correlated in time; almost sure statements; L² bounds for the errors with infinite limits.
+
+---
+
+## 1. Claims
+
+> **Setting.** d ≥ 3. η is a Poisson random measure on ℝ×ℝ^d with intensity ds dz, ⟨·⟩ its expectation. U(x) = closed ball of volume 1 centred at x. For a continuous path ω on [s,t]: V_{s,t}(ω) = {(r,z): s < r ≤ t, z ∈ U(ω_r)}. β ∈ ℝ, λ = e^β−1, e_{s,t}(ω) = exp(βη(V_{s,t}(ω))−λ(t−s)). p_r(z) = (2πr)^{−d/2}e^{−|z|²/(2r)}.
+> Z^{y,t}_{x,s} = p_{t−s}(y−x)E^{y,t}_{x,s}[e_{s,t}(B)] (Brownian bridge from (x,s) to (y,t)). With a standard Brownian motion W from 0 and a ∈ ℝ^d: Z^{(a)}_{x,s}(t) = E[e_{s,t}(ω)], ω_r = x+a(r−s)+W_{r−s}; Ẑ^{(a)}_{y,t}(s) = E[e_{s,t}(ω)], ω_r = y−a(t−r)+W_{t−r}. Limits: Z^{∞,(a)}_{x,s} = lim_{t→∞}Z^{(a)}_{x,s}(t), Z^{y,t,(a)}_{−∞} = lim_{s→−∞}Ẑ^{(a)}_{y,t}(s);
+> for a = 0 the superscript is omitted. v(z) = |U(0)∩U(z)|; X = Brownian motion with covariance 2·Id; γ_d = sup{γ ≥ 0: E₀exp(γ∫_0^∞v(X_r)dr) < ∞}. **Hypothesis: λ² < γ_d.** δ^{y,t}_{x,s} is defined by Z^{y,t}_{x,s} = p_{t−s}(y−x)(Z^∞_{x,s}Z^{y,t}_{−∞}+δ^{y,t}_{x,s}). C depends only on d and β.
+>
+> **Theorem 1.** For s < t, t−s ≥ 1, all x, y, a = (y−x)/(t−s): ⟨|Z^{y,t}_{x,s}/p_{t−s}(y−x) − Z^{∞,(a)}_{x,s}Z^{y,t,(a)}_{−∞}|⟩ ≤ C(t−s)^{−(d−2)/(d+2)}.
+>
+> **Theorem 2.** For t−s ≥ 1, |y−x| ≤ t−s: ⟨|δ^{y,t}_{x,s}|⟩ ≤ C(t−s)^{−(d−2)/(d+2)}+C(|y−x|/(t−s))^{(d−2)/d}. Consequently (a) sup_{|y−x|≤(t−s)^σ}⟨|δ|⟩ ≤ 2C(t−s)^{−ϑ(σ)}, ϑ(σ) = min{(d−2)/(d+2),(1−σ)(d−2)/d}, for every σ ∈ (0,1); (b) sup_{|y−x|≤ϱ(t−s)(t−s)}⟨|δ|⟩ → 0 if ϱ(T) → 0.
+>
+> **Theorem 3.** Let also β ≠ 0, a ≠ 0. There is c(a) > 0 with |⟨|δ^{x+aT,s+T}_{x,s}|⟩ − c(a)| ≤ CT^{−(d−2)/(d+2)} for T ≥ 1.
+
+**Claim ledger.**
+
+| id | claim | tag | where |
+|---|---|---|---|
+| T1 | tilted factorization at all endpoints, with rate | [proved here; audit pending] | §§3–5 |
+| T2 | factorization formula, sub-ballistic range, with rate | [proved here; audit pending] | §6 |
+| T3 | failure along ballistic rays | [proved here; audit pending] | §7 |
+| R1 | other shot-noise fields (Section 9) | [remark; not claimed for this audit] | §9 |
+
+No theorem on polymers is used. Textbook facts: exponential moments of Poisson variables, Markov property and Cameron–Martin formula of Brownian motion, martingale convergence.
+
+**Order of the constants.** Γ := λ². Fix γ = γ(d,β) with Γ < γ < γ_d (for instance (Γ+γ_d)/2, or Γ+1 if γ_d = ∞). All constants C depend only on d, Γ, γ, hence only on d and β, and may change from line to line. If β = 0 then e ≡ 1, δ ≡ 0 and there is nothing to prove; so let β ≠ 0, Γ > 0, and κ₀ := γ/Γ > 1, κ₁ := κ₀/(κ₀−1).
+
+---
+
+## 2. Preliminaries
+
+For paths ω, ω̃ put N_{s,t}(ω,ω̃) := ∫_s^tv(ω_r−ω̃_r)dr. v is continuous, even, 0 ≤ v ≤ 1, v(z) = 0 for |z| ≥ R₀ (R₀ = twice the radius of U), ∫v = |U|² = 1.
+
+**Lemma 1.** (i) ⟨e_{s,t}(ω)⟩ = 1 and ⟨e_{s,t}(ω)e_{s,t}(ω̃)⟩ = exp(ΓN_{s,t}(ω,ω̃)). (ii) If s < r < t then e_{s,t}(ω) = e_{s,r}(ω)e_{r,t}(ω), and the restrictions of η to disjoint time intervals are independent. (iii) For fixed x₀ ∈ ℝ^d, s₀ ∈ ℝ, b ∈ ℝ^d the maps (r,z) ↦ (r−s₀,z−x₀−b(r−s₀)) and (r,z) ↦ (−r,z) of ℝ×ℝ^d preserve the law of η.
+*Proof.* (i) If 𝒩 is Poisson with mean μ, E e^{β𝒩} = exp(μ(e^β−1)). |V_{s,t}(ω)| = t−s gives the first claim. For the second write V, Ṽ for the two tubes; |V∩Ṽ| = N := N_{s,t}(ω,ω̃), |VΔṼ| = 2(t−s)−2N, and η(V)+η(Ṽ) = 2η(V∩Ṽ)+η(VΔṼ) with independent terms. So the logarithm of the expectation is N(e^{2β}−1)+(2(t−s)−2N)(e^β−1)−2λ(t−s) = N(e^{2β}−2e^β+1) = ΓN. (ii) is clear. (iii) The maps preserve Lebesgue
+measure. ∎
+(η(V_{s,t}(ω)) is a jointly measurable function of (η,ω), and all integrands are ≥ 0, so Fubini's theorem applies.)
+
+**Martingales.** By Lemma 1(ii), t ↦ Z^{(a)}_{x,s}(t) is a non-negative martingale with mean 1 for the filtration generated by η on (s,t]; it is right continuous (dominated convergence: for t ≤ t₁, e_{s,t} ≤ exp(|β|η(V_{s,t₁})+|λ|(t₁−s)), which is integrable). So Z^{∞,(a)}_{x,s} exists a.s. The same holds for s ↦ Ẑ^{(a)}_{y,t}(s), s ↓ −∞ (left continuity of the reversed process suffices as well).
+**Second moments.** The difference of two independent Brownian motions with the same starting point and the same drift is X started at 0. So by Lemma 1(i), with A_{r₁,r₂} := ∫_{r₁}^{r₂}v(X_r)dr, A_∞ := A_{0,∞},
+  ⟨Z^{(a)}_{x,s}(s+T)²⟩ = ⟨Ẑ^{(a)}_{y,t}(t−T)²⟩ = E₀e^{ΓA_{0,T}} ≤ E₀e^{ΓA_∞} < ∞.  (2.1)
+Hence the martingales converge in L², the limits have mean 1, and by orthogonality of martingale increments
+  ⟨(Z^{∞,(a)}_{x,s}−Z^{(a)}_{x,s}(s+T))²⟩ = ⟨(Z^{y,t,(a)}_{−∞}−Ẑ^{(a)}_{y,t}(t−T))²⟩ = E₀[e^{ΓA_∞}−e^{ΓA_{0,T}}].  (2.2)
+The transition density of X after time ρ is q_ρ(z) := p_{2ρ}(z) = (4πρ)^{−d/2}e^{−|z|²/(4ρ)}.
+
+**Lemma 2.** M := sup_{x∈ℝ^d}E_xe^{γA_∞} < ∞.
+*Proof.* Let u(x) := E_xe^{γA_∞} ∈ [1,∞]; u(0) < ∞. By the Markov property u(0) ≥ E₀e^{γ(A_∞−A_{0,2})} = ∫q₂(z)u(z)dz. For |x| ≤ R₀, u(x) ≤ e^γE_xu(X₁) = e^γ∫q₁(z−x)u(z)dz (v ≤ 1), and |z−x|² ≥ |z|²/2−|x|² gives q₁(z−x) ≤ 2^{d/2}e^{R₀²/4}q₂(z). So u ≤ C on the ball |x| ≤ R₀. If |x| > R₀, let H be the hitting time of this ball; v(X_r) = 0 for r < H, so u(x) = P_x(H = ∞)+E_x[u(X_H);H < ∞] ≤ C by the strong Markov property. ∎
+
+*Remark (γ_d > 0).* sup_xE_xA_∞ = sup_x∫G(x−z)v(z)dz < ∞ for d ≥ 3 (G the Green function of X), and E_xA_∞^n/n! ≤ (sup_xE_xA_∞)^n; so E_xe^{γA_∞} < ∞ for small γ.
+
+**Chains.** For bounded f let 𝒦f(x) := ∫_0^∞E_x[v(X_r)f(X_r)]dr = ∫_0^∞∫q_ρ(z−x)v(z)f(z)dzdρ. By the Markov property 𝒦^n1(x) = E_x∫_{0<r₁<…<r_n}∏v(X_{r_i})dr = E_x[A_∞^n]/n!. Since γ^nA_∞^n/n! ≤ e^{γA_∞},
+  ‖𝒦^n1‖_∞ ≤ Mγ^{−n}, n ≥ 0.  (2.3)
+
+**Lemma 3 (a chain with one long gap).** Let n ≥ 1, 1 ≤ j ≤ n, S > 0, x ∈ ℝ^d. With z₀ := x,
+  ∫_{ρ₁,…,ρ_n>0, ρ_j≥S}∫_{(ℝ^d)^n}∏_{i=1}^nq_{ρ_i}(z_i−z_{i−1})v(z_i) dz dρ ≤ C M²γ^{−(n−1)}S^{−(d−2)/2}.
+*Proof.* Bound q_{ρ_j}(z_j−z_{j−1}) ≤ (4πρ_j)^{−d/2}; ∫_S^∞(4πρ)^{−d/2}dρ = C S^{−(d−2)/2} since d ≥ 3. The remaining integral factorizes: the variables z₁,…,z_{j−1} give 𝒦^{j−1}1(x) ≤ Mγ^{−(j−1)}, the variables z_j,…,z_n give ∫v(z_j)𝒦^{n−j}1(z_j)dz_j ≤ ‖v‖_1Mγ^{−(n−j)} = Mγ^{−(n−j)}. ∎
+
+---
+
+## 3. Two overlap estimates
+
+**Lemma 4.** For τ > 0: E₀[e^{ΓA_∞}−e^{ΓA_{0,τ}}] ≤ Cτ^{−(d−2)/2}.
+*Proof.* Expanding the exponentials, the left side is Σ_{n≥1}Γ^n∫_{0<r₁<…<r_n, r_n>τ}E₀∏v(X_{r_i})dr. With the gaps ρ_i = r_i−r_{i−1} (r₀ = 0), Σρ_i = r_n > τ, so ρ_j ≥ τ/n for some j. By Lemma 3 the n-th term is ≤ Γ^n·n·CM²γ^{−(n−1)}(n/τ)^{(d−2)/2}. Since Γ < γ, Σ_nn^{1+(d−2)/2}(Γ/γ)^n < ∞. ∎
+
+For T > 0 let P^{br}_T be the law of the bridge of X from 0 to 0 on [0,T]; its density at times r₁ < … < r_n at the points z₁,…,z_n is ∏_{i=1}^nq_{r_i−r_{i−1}}(z_i−z_{i−1})·q_{T−r_n}(z_n)/q_T(0), r₀ = 0, z₀ = 0.
+
+**Lemma 5.** For 0 < τ ≤ T/2: E^{br}_T[ e^{ΓA_{0,T}} − e^{Γ(A_{0,τ}+A_{T−τ,T})} ] ≤ Cτ^{−(d−2)/2}.
+*Proof.* Expanding, the left side is Σ_{n≥1}Γ^n𝒲_n, where 𝒲_n is the integral of E^{br}_T∏v(X_{r_i}) over the set of 0 < r₁ < … < r_n < T such that r_i ∈ (τ,T−τ) for at least one i. By the symmetry r ↦ T−r of the bridge (which maps this set to itself), 𝒲_n is at most twice the integral over the subset where such an i exists with r_i ≤ T/2. On this subset fix such an i and consider the n+1 gaps ρ_l = r_l−r_{l−1}, 1 ≤ l ≤ n+1, r₀ = 0,
+r_{n+1} = T. The gaps with l ≤ i have the sum r_i > τ, so ρ_j ≥ τ/n for some j ≤ i. The gaps with l > i have the sum T−r_i ≥ T/2 and there are at most n of them, so ρ_k ≥ T/(2n) for some k > i. For fixed (i,j,k) use as integration variables all gaps except ρ_k (which is determined by the others; the Jacobian is 1), let them run over (0,∞) with ρ_j ≥ τ/n, and bound q_{ρ_k} ≤ (4πT/(2n))^{−d/2} = Cn^{d/2}T^{−d/2}. The rest
+factorizes into two chains: from z₀ = 0 through z₁,…,z_{k−1}, with the long gap j ≤ k−1, which is ≤ CM²γ^{−(k−2)}(n/τ)^{(d−2)/2} by Lemma 3; and from the endpoint 0 backwards through z_n,…,z_k, which (q is even) equals 𝒦^{n−k+1}1(0) ≤ Mγ^{−(n−k+1)}. There are at most 2n³ triples (i,j,k), and q_T(0) = (4πT)^{−d/2}. So
+  𝒲_n ≤ C n^{3+d/2+(d−2)/2} M³γ^{−(n−1)}τ^{−(d−2)/2},
+and Σ_nΓ^n𝒲_n converges because Γ < γ. ∎
+
+---
+
+## 4. The case of zero displacement
+
+Let T ≥ 1, x = y = 0, s = 0, t = T, and
+  𝒳_T := E^{0,T}_{0,0}[e_{0,T}(B)] = Z^{0,T}_{0,0}/p_T(0), Z(τ) := Z^{(0)}_{0,0}(τ), Ẑ(τ) := Ẑ^{(0)}_{0,T}(T−τ).
+
+**Proposition 6.** ⟨|𝒳_T − Z^∞_{0,0}Z^{0,T}_{−∞}|⟩ ≤ CT^{−(d−2)/(d+2)} for T ≥ 1.
+
+*Proof.* Let 0 < τ ≤ T/4 and let 𝒢 be the σ-field generated by η on ((0,τ]∪(T−τ,T])×ℝ^d.
+
+**(a) The middle window.** Let 𝒴 := ⟨𝒳_T | 𝒢⟩. By Lemma 1, 𝒴 = E^{0,T}_{0,0}[e_{0,τ}(B)e_{T−τ,T}(B)]. The difference of two independent standard bridges from 0 to 0 is the bridge of X. By Lemma 1(i)
+  ⟨(𝒳_T−𝒴)²⟩ = ⟨𝒳_T²⟩−⟨𝒴²⟩ = E^{br}_T[e^{ΓA_{0,T}}−e^{Γ(A_{0,τ}+A_{T−τ,T})}] ≤ Cτ^{−(d−2)/2} (Lemma 5).
+
+**(b) Decoupling the two ends.** Under the bridge measure the pair of paths (B_r)_{0≤r≤τ}, (B_{T−r})_{0≤r≤τ} has, with respect to the law of two independent Brownian motions W, W′ started at 0, the density h(W_τ,W′_τ), h(b,b′) := p_{T−2τ}(b′−b)/p_T(0) = (1−2τ/T)^{−d/2}exp(−|b−b′|²/(2(T−2τ))). (The joint density of the bridge at the times τ, T−τ is p_τ(b)p_{T−2τ}(b′−b)p_τ(b′)/p_T(0), and given these values the three pieces are independent bridges.) So
+  𝒴−Z(τ)Ẑ(τ) = E⊗E′[ e_{0,τ}(W) e_{T−τ,T}(W′_{T−·}) (h(W_τ,W′_τ)−1) ].
+Take the second moment with an independent copy (W̃,W̃′); the two time windows are disjoint, so with N := N_{0,τ}(W,W̃), N′ := ∫_0^τv(W′_r−W̃′_r)dr, h̃ := h(W̃_τ,W̃′_τ), Hölder's inequality with exponents κ₀, κ₁ and the Cauchy–Schwarz inequality,
+  ⟨(𝒴−Z(τ)Ẑ(τ))²⟩ ≤ E[|h−1||h̃−1|e^{Γ(N+N′)}] ≤ (E e^{γ(N+N′)})^{1/κ₀}(E|h−1|^{2κ₁})^{1/κ₁}.
+N and N′ are independent with the law of A_{0,τ} under P₀, so the first factor is ≤ M². Since T−2τ ≥ T/2, |h−1| ≤ |(1−2τ/T)^{−d/2}−1|+2^{d/2}|W_τ−W′_τ|²/T ≤ C(τ+|W_τ−W′_τ|²)/T, and E|W_τ−W′_τ|^{4κ₁} = Cτ^{2κ₁}. So the second factor is ≤ C(τ/T)², and ⟨(𝒴−Z(τ)Ẑ(τ))²⟩ ≤ C(τ/T)².
+
+**(c) Infinite limits.** By (2.2) and Lemma 4, Z(τ) and Ẑ(τ) are at L² distance ≤ Cτ^{−(d−2)/4} from Z^∞_{0,0} and Z^{0,T}_{−∞}; by (2.1) all these variables have L² norm ≤ M^{1/2}. By the Cauchy–Schwarz inequality ⟨|Z(τ)Ẑ(τ)−Z^∞_{0,0}Z^{0,T}_{−∞}|⟩ ≤ Cτ^{−(d−2)/4}.
+
+**(d) Choice of τ.** Altogether ⟨|𝒳_T−Z^∞_{0,0}Z^{0,T}_{−∞}|⟩ ≤ C(τ^{−(d−2)/4}+τ/T) for 0 < τ ≤ T/4. Take τ := ¼T^{4/(d+2)}, which is ≤ T/4 because T ≥ 1. Then τ^{−(d−2)/4} = CT^{−(d−2)/(d+2)} and τ/T = ¼T^{−(d−2)/(d+2)}. ∎
+
+---
+
+## 5. Shear invariance and Theorem 1
+
+**Lemma 7.** Let s < t, T = t−s, x, y ∈ ℝ^d, a = (y−x)/T, and let η′ be the image of η under S: (r,z) ↦ (r−s, z−x−a(r−s)). Then η′ has the law of η, and, pointwise in η,
+  (Z^{y,t}_{x,s}/p_T(y−x))[η] = 𝒳_T[η′], Z^{(a)}_{x,s}(t′)[η] = Z^{(0)}_{0,0}(t′−s)[η′] (t′ > s), Ẑ^{(a)}_{y,t}(s′)[η] = Ẑ^{(0)}_{0,T}(s′−s)[η′] (s′ < t).
+Consequently Z^{∞,(a)}_{x,s}[η] = Z^∞_{0,0}[η′] and Z^{y,t,(a)}_{−∞}[η] = Z^{0,T}_{−∞}[η′].
+*Proof.* The law: Lemma 1(iii). For a path ω let ω′_r := ω_{r+s}−x−ar. In each time slice S is a translation, so S(V_{r₁,r₂}(ω)) = V_{r₁−s,r₂−s}(ω′) and e_{r₁,r₂}(ω)[η] = e_{r₁−s,r₂−s}(ω′)[η′]. If ω is a Brownian bridge from (x,s) to (y,t) then ω′ is a Brownian bridge from 0 to 0 on [0,T]. If ω_r = x+a(r−s)+W_{r−s} then ω′_r = W_r. If ω_r = y−a(t−r)+W_{t−r} then ω′_r = y−a(T−r)+W_{T−r}−x−ar = W_{T−r}, since y−x = aT. ∎
+
+**Proof of Theorem 1.** By Lemma 7 the random variable inside ⟨|·|⟩ is the function 𝒳_T−Z^∞_{0,0}Z^{0,T}_{−∞} evaluated at η′. As η′ has the law of η, Proposition 6 gives the claim, with the same constant for all x, y, s. ∎
+
+Two consequences of Lemma 7 (with an arbitrary a; choose y := x+aT) will be used below: the process (Z^{(a)}_{x,s}(s+T))_{T>0} has the same law as (Z^{(0)}_{0,0}(T))_{T>0}, and similarly for Ẑ.
+
+---
+
+## 6. Removal of the tilt and Theorem 2
+
+**Lemma 8.** For |a| ≤ 1 and all x, y, s, t: ⟨(Z^{∞,(a)}_{x,s}−Z^∞_{x,s})²⟩ = ⟨(Z^{∞,(a)}_{0,0}−Z^∞_{0,0})²⟩ ≤ C|a|^{2(d−2)/d}, and ⟨(Z^{y,t,(a)}_{−∞}−Z^{y,t}_{−∞})²⟩ ≤ C|a|^{2(d−2)/d}.
+*Proof.* By translation invariance let x = 0, s = 0. Let a ≠ 0 and S := |a|^{−4/d} ≥ 1. By (2.2) and Lemma 4 the variables Z^{(a)}_{0,0}(S) and Z_{0,0}(S) := Z^{(0)}_{0,0}(S) are at L² distance ≤ CS^{−(d−2)/4} = C|a|^{(d−2)/d} from their limits. By the Cameron–Martin formula Z^{(a)}_{0,0}(S)−Z_{0,0}(S) = E[e_{0,S}(W)(D−1)], D := exp(a·W_S−|a|²S/2). With an independent copy (W̃,D̃), Lemma 1(i) and
+Hölder's inequality,
+  ⟨(Z^{(a)}_{0,0}(S)−Z_{0,0}(S))²⟩ ≤ E[|D−1||D̃−1|e^{ΓN_{0,S}(W,W̃)}] ≤ (E₀e^{γA_{0,S}})^{1/κ₀}(E|D−1|^{κ₁})^{2/κ₁}.
+Let σ² := |a|²S = |a|^{2−4/d} ≤ 1. a·W_S is Gaussian with variance σ², and |e^{g−σ²/2}−1| ≤ (|g|+σ²)e^{|g|+σ²}; so (E|D−1|^{κ₁})^{1/κ₁} ≤ Cσ. The right side is ≤ Cσ² = C|a|^{2(d−2)/d}, because 2−4/d = 2(d−2)/d. This proves the first claim. For the second, the reflection (r,z) ↦ (−r,z) maps backward paths with drift a to forward paths with drift −a: if ω_r = y−a(t−r)+W_{t−r} then ω_{t−ρ} = y−aρ+W_ρ. By
+Lemma 1(iii) the pair (Z^{y,t,(a)}_{−∞},Z^{y,t}_{−∞}) has the law of (Z^{∞,(−a)}_{0,0},Z^∞_{0,0}). ∎
+
+**Proof of Theorem 2.** Let T = t−s ≥ 1, a = (y−x)/T, |a| ≤ 1. Then
+  δ^{y,t}_{x,s} = [Z^{y,t}_{x,s}/p_T(y−x)−Z^{∞,(a)}_{x,s}Z^{y,t,(a)}_{−∞}]+[Z^{∞,(a)}_{x,s}Z^{y,t,(a)}_{−∞}−Z^∞_{x,s}Z^{y,t}_{−∞}].  (6.1)
+The first bracket has L¹ norm ≤ CT^{−(d−2)/(d+2)} by Theorem 1. By the Cauchy–Schwarz inequality, (2.1) and Lemma 8 the second has L¹ norm ≤ 2M^{1/2}·C|a|^{(d−2)/d}. This is the estimate of Theorem 2.
+(a) If |y−x| ≤ T^σ then |a| ≤ T^{−(1−σ)} ≤ 1, and both terms are ≤ CT^{−ϑ(σ)}. (b) If |y−x| ≤ ϱ(T)T and ϱ(T) ≤ 1, the bound is CT^{−(d−2)/(d+2)}+Cϱ(T)^{(d−2)/d} → 0. ∎
+
+---
+
+## 7. Theorem 3
+
+Let β ≠ 0, a ≠ 0. Let (F₁,F₂) have the law of (Z^{∞,(a)}_{0,0},Z^∞_{0,0}), let (G₁,G₂) have the law of (Z^{0,0,(a)}_{−∞},Z^{0,0}_{−∞}), the two pairs being independent, and put c(a) := E|F₁G₁−F₂G₂|.
+
+**Step 1: ⟨|δ|⟩ → c(a) with the rate claimed.** Let y = x+aT, t = s+T, T ≥ 1, and ℋ := |Z^{∞,(a)}_{x,s}Z^{y,t,(a)}_{−∞}−Z^∞_{x,s}Z^{y,t}_{−∞}|. By (6.1) and Theorem 1, |⟨|δ^{y,t}_{x,s}|⟩−⟨ℋ⟩| ≤ CT^{−(d−2)/(d+2)}. Let ℋ_T be defined like ℋ with the four limits replaced by Z^{(a)}_{x,s}(s+T/2), Ẑ^{(a)}_{y,t}(s+T/2), Z^{(0)}_{x,s}(s+T/2), Ẑ^{(0)}_{y,t}(s+T/2). By (2.1), (2.2), Lemma 4 and the Cauchy–Schwarz inequality |⟨ℋ⟩−⟨ℋ_T⟩| ≤ CT^{−(d−2)/4}. The two forward variables
+depend on η in (s,s+T/2], the two backward variables on η in (s+T/2,t]; so the pairs are independent, and by translation invariance their laws are those of the pairs truncated in the same way in the definition of c(a). Replacing in E|F₁G₁−F₂G₂| the four variables by their truncations at the depth T/2 (which keeps the independence of the pairs) changes it by at most CT^{−(d−2)/4}, for the same reason. So |⟨ℋ_T⟩−c(a)| ≤ CT^{−(d−2)/4}. Finally (d−2)/4 ≥ (d−2)/(d+2),
+as d ≥ 2. The constants do not depend on a, because (2.1), (2.2) do not.
+
+**Step 2: c(a) > 0.** E G₁ = E G₂ = 1 and the pairs are independent. By Jensen's inequality for the conditional expectation given (F₁,F₂), c(a) ≥ E|F₁·E G₁−F₂·E G₂| = E|F₁−F₂|. Suppose this is 0, i.e. Z^{∞,(a)}_{0,0} = Z^∞_{0,0} a.s. Taking conditional expectations with respect to η on (0,t] we get Z^{(a)}_{0,0}(t) = Z^{(0)}_{0,0}(t) a.s. for every t > 0. Let 𝒜 ⊂ (0,t]×ℝ^d be a bounded Borel set. For a fixed path ω, ⟨e_{0,t}(ω)η(𝒜)⟩ = |𝒜∖V_{0,t}(ω)|+e^β|𝒜∩V_{0,t}(ω)| =
+|𝒜|+λ|𝒜∩V_{0,t}(ω)|, because under the density e_{0,t}(ω) the measure η is Poisson with intensity e^β on the tube and 1 outside. Hence
+  0 = ⟨(Z^{(a)}_{0,0}(t)−Z^{(0)}_{0,0}(t))η(𝒜)⟩ = λ∫_𝒜[P(z ∈ U(W_r+ar))−P(z ∈ U(W_r))]dr dz.
+As λ ≠ 0 and 𝒜, t are arbitrary, P(z ∈ U(W_r+ar)) = P(z ∈ U(W_r)) for almost every (r,z). Multiply by z and integrate over z ∈ ℝ^d (∫|z|P(z ∈ U(W_r+ar))dz < ∞): the left side gives E∫_{U(W_r+ar)}z dz = E(W_r+ar) = ar, the right side gives 0. So ar = 0 for almost every r > 0, a contradiction. ∎
+
+---
+
+## 8. Match with the question
+
+Verbatim (T. Hurth, K. Khanin, B. Navarro Lameda, F. Nazarov, J. Stat. Phys. 190 (2023), Paper No. 165, concluding remark 2 of Section 1): "We believe that a similar factorization formula can be proved in the fully continuous case. For this, one would need to assume that the correlations of the disorder field {ξ(x,t)} are decaying sufficiently fast." Precise form on the sheet: for a stationary field ξ with fast decaying correlations, small β and every σ < 1, is
+(t−s)^θ sup_{|x−y|<(t−s)^σ}⟨|δ^{y,t}_{x,s}|⟩ → 0 for some θ = θ(σ) > 0?
+
+| part | status |
+|---|---|
+| Poisson field ξ(x,t)dt = η({t}×U(x)) (independent in time, finite range in space, not Gaussian) | **answered: yes**, for every σ < 1, every θ < ϑ(σ), in the whole L² region λ(β)² < γ_d, which contains all small \|β\| (Theorem 2(a)) |
+| the full sub-ballistic range \|y−x\| = o(t−s) | yes (Theorem 2(b)); optimal (Theorem 3) |
+| Gaussian fields, white in time | the project's earlier paper; σ < 3/4: Cosco–Nakajima–Nakashima (2022) |
+| fields correlated in time | **open** |
+| weak disorder outside the L² region | not treated; an unrefereed deposit (Section 10) claims a version with factors on disjoint windows there, and that the L¹ version with two infinite factors fails at some points of that region |
+
+This removes the item "non-Gaussian fields, for instance rates for the Poisson environment" from the list "Still open" on the sheet, for fields that are independent in time.
+
+---
+
+## 9. Remark: other shot-noise fields (not part of the claims)
+
+The proof uses only the following properties of the environment: (1) independence in time; (2) invariance under translations, shears (r,z) ↦ (r,z−br) and time reversal; (3) ⟨e_{s,t}(ω)⟩ = 1 and ⟨e_{s,t}(ω)e_{s,t}(ω̃)⟩ = exp(∫_s^tℛ(ω_r−ω̃_r)dr) with a function ℛ ≥ 0 that is even, bounded, integrable and has compact support; (4) E₀exp((1+κ)∫_0^∞ℛ(X_r)dr) < ∞ for some κ > 0. (Replace Γv by ℛ and γ/Γ by 1+κ.) For instance, let η be a Poisson random measure on ℝ×ℝ^d×𝕄 with intensity ds dz μ(dm), μ finite,
+and let e_{s,t}(ω) = exp(β∫_{(s,t]}φ(ω_r−z,m)dη−(t−s)∫∫(e^{βφ(z,m)}−1)dzμ(dm)) with bounded profiles φ ≥ 0 supported in a fixed ball; then ℛ(z) = ∫∫(e^{βφ(w,m)}−1)(e^{βφ(w+z,m)}−1)dwμ(dm), and (1)–(3) hold (time reversal and evenness of ℛ are automatic, as ℛ(−z) = ℛ(z) by a change of variables). One can add an independent Gaussian part that is white in time. I have not written out this generality.
+
+---
+
+## 10. Sources, credit, novelty
+
+- *Qualitative local limit theorem at the diffusive scale:* V. Vargas, Ann. Inst. H. Poincaré Probab. Statist. 42 (2006), 521–534, DOI 10.1016/j.anihpb.2005.08.002, Theorem 2.9 (|y−x| ≤ A√t, no rate); quoted as Theorem 4.3.1 in F. Comets, C. Cosco, *Brownian polymers in Poissonian environment: a survey*, arXiv:1805.10899. The scheme (discard the middle, decouple the ends, pass to the limits) goes back to Ya. G. Sinai, Fund. Math. 147 (1995), 173–180, and Vargas.
+- *Shear invariance* of the Poisson environment: Comets–Cosco, (4.1.3)–(4.1.5).
+- *Sub-ballistic range without rates:* Y. Shmalo, Zenodo, 4 December 2026, DOI 10.5281/zenodo.24847035, Theorem 1.3 and Corollary 1.4 (a manuscript generated with AI tools, unrefereed). Claimed there, in the whole weak-disorder region and without rates: convergence in L^p for some p ∈ (1,2) with factors on disjoint time windows, tilted at all endpoints and untilted for |y−x| = o(t−s); with infinite factors only convergence in L^{p/2}, hence in probability. In the L² region this and the L² convergence of the factors imply Theorem 2(b) above. It uses the same shear and a Cameron–Martin argument; our proof is independent of it. Its Theorem 1.5 claims that outside the L² region the L¹ statement with two infinite factors fails at some points of weak disorder.
+- *Gaussian case with the same exponents:* the project's earlier paper on N215 (Theorems 1.1, 1.2, Proposition 1.3 there); C. Cosco, S. Nakajima, M. Nakashima, Stochastic Process. Appl. 151 (2022), 127–173, Theorem B.1 (σ < 3/4). The present proof replaces the chaos expansions used there by conditional expectations and second moments, which are the same for the Poisson environment (Lemma 1(i)).
+
+**NEW AS FAR AS WE CAN TELL:** the rates in Theorems 1 and 2 for the Poisson environment; Theorem 3 for this environment. **Not new:** the case |y−x| = O(√T) without a rate (Vargas); Theorem 2(b), which follows from the claims of the unrefereed deposit, if these are correct.
+*Searches (21 December 2026):* arXiv API abs:"local limit theorem" AND abs:polymer (11 entries), abs:"directed polymer(s)" since 1 September 2026; web queries "Poissonian environment … rate of convergence … factorization" and three others; Zenodo; Crossref. A last query to the arXiv API at 21:50 PT was refused (rate limit) and could not be repeated. F. Comets, Q. Liu, *Rate of convergence for polymers in a weak disorder* (arXiv:1605.05108), has the rate n^{−(d−2)/4} for W_n → W_∞ in the
+discrete case; no rate for the point-to-point function in the Poisson case was found.
+
+---
+
+## 11. Edge cases and sanity checks
+
+- *β = 0.* e ≡ 1 and all partition functions are 1; δ = 0.
+- *β < 0.* λ = e^β−1 ∈ (−1,0); only Γ = λ² enters. Lemma 1 holds for all real β.
+- *T close to 1.* τ = ¼T^{4/(d+2)} ≤ T/4 for all T ≥ 1; Lemmas 4 and 5 hold for all τ > 0 in the stated ranges.
+- *Mean values.* ⟨Z^{y,t}_{x,s}⟩/p_T(y−x) = 1, whereas ⟨Z^{∞,(a)}_{x,s}Z^{y,t,(a)}_{−∞}⟩ need not be 1, since the two families of paths overlap in the time interval (s,t). By Theorem 1 it differs from 1 by at most CT^{−(d−2)/(d+2)}. Heuristic check: it equals E e^{Γ·overlap} for a forward path from (x,s) and an independent backward path from (y,t), both with drift a; at each time of (s,t) their difference is a centred Gaussian vector with
+ covariance T·Id, so the expected overlap is ≤ CT·T^{−d/2} = CT^{−(d−2)/2}, which is smaller.
+- *Exponent.* (d−2)/(d+2) balances τ^{−(d−2)/4} against τ/T; for d = 3 it is 1/5. In Lemma 8 S^{−(d−2)/4} is balanced against |a|S^{1/2}.
+- *Large tilts.* For |a| > 1 Theorem 2 makes no statement; trivially ⟨|δ|⟩ ≤ 1+M.
+
+---
+
+## 12. The steps an auditor should attack hardest
+
+1. Lemma 5: for given (i,j,k), k > i ≥ j, that the long gap j lies in the first chain and that the gap k decouples the two chains; the count of the gaps to the right of r_i; the case k = n+1 (then the second chain is empty and contributes 1).
+2. Proposition 6(a): 𝒴 is the conditional expectation of 𝒳_T; ⟨𝒴²⟩ in terms of A_{0,τ}+A_{T−τ,T}.
+3. Proposition 6(b): the density h and the use of Hölder's inequality with γ/Γ > 1 (this is where the openness of the L² region is used).
+4. Lemma 7: the backward path with drift.
+5. Theorem 3, Step 1: independence of the truncated pairs; Step 2: the formula for ⟨e_{0,t}(ω)η(𝒜)⟩.
+
+---
+
+## 13. Proposed sheet text (LaTeX)
+
+```latex
+\textbf{Poisson environment: yes, with rates.} Let $\eta$ be a Poisson random measure on $\R\times\R^d$, $d\ge3$, with intensity $ds\,dz$, let $U(x)$ be the ball of volume $1$ centred at $x$, and let the polymer weight of a path be $\exp(\beta\eta(\{(r,z):s<r\le t,\ z\in U(\omega_r)\})-\lambda(t-s))$, $\lambda=e^\beta-1$. Let $\lambda^2<\gamma_d:=\sup\{\gamma:E_0e^{\gamma\int_0^\infty|U(0)\cap U(X_r)|dr}<\infty\}$,
+$X$ a Brownian motion with covariance $2I$ (the $L^2$ region; it contains all small $|\beta|$). Then for $t-s\ge1$ and $|y-x|\le t-s$
+\[ \langle|\delta^{y,t}_{x,s}|\rangle\le C(t-s)^{-\frac{d-2}{d+2}}+C\Bigl(\frac{|y-x|}{t-s}\Bigr)^{\frac{d-2}d}. \]
+So the formula of the Question holds for every $\sigma<1$ with every $\theta<\min\{\frac{d-2}{d+2},(1-\sigma)\frac{d-2}d\}$, and in the whole range $|y-x|=o(t-s)$. With point-to-line limits tilted by the velocity $(y-x)/(t-s)$ the first term alone bounds the error at all endpoints. If $\beta\ne0$, the untilted formula fails along every ray $y-x=a(t-s)$, $a\ne0$.
+
+\emph{Proof in brief.} The shear $(r,z)\mapsto(r,z-ar)$ preserves the law of $\eta$ and reduces the tilted statement to $x=y$. There one takes the conditional expectation given the environment in the windows $(0,\tau)$ and $(t-\tau,t)$; the $L^2$ error is an expectation of $e^{\lambda^2\cdot\mathrm{overlap}}$ for two independent bridges that meet in the middle window, which is $O(\tau^{-(d-2)/2})$ by a chain expansion in which one gap is long. Decoupling the two ends costs $O(\tau/t)$,
+the infinite limits cost $O(\tau^{-(d-2)/4})$, and $\tau\approx t^{4/(d+2)}$. The tilt is removed by a Cameron--Martin estimate.
+
+\emph{Credit.} At the diffusive scale and without a rate this is Vargas \cite{Var06}, Theorem~2.9; for $|y-x|=o(t-s)$ a version without rates, with factors on disjoint time windows, is claimed in the unrefereed deposit \cite{Sh26}. The rates and the failure along ballistic rays are new as far as we can tell.
+
+\emph{Still open:} fields correlated in time; weak disorder outside the $L^2$ region; the optimal exponents.
+
+\bibitem{Var06} V.~Vargas, \emph{A local limit theorem for directed polymers in random media: the continuous and the discrete case}, Ann.\ Inst.\ H.\ Poincar\'e Probab.\ Statist.\ \textbf{42} (2006), 521--534.
+```

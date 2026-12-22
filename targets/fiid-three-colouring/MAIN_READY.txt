@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claims: (Theorem 1) chi_IID(T_4) = 3, i.e. T_4 has a factor-of-IID proper 3-colouring (Thornton, Problem 4.1); (Theorem 2) approximate FIID k-colourings of T_d force k(1-1/k)^{d/2} >= 1; (Theorem 3) chi_IID(T_6) = 4 and chi_IID(T_5) <= 4 (certificate in exact arithmetic in code_A).
+Time: Mon Dec 21 09:51:11 PM PST 2026
+md5 of constructor_A.md: 9275f6de307c0b1a5c7dd49f7dcedb2b

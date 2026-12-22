@@ -69,11 +69,17 @@ So **E|f−Ef| ≤ E 𝔅(∇f)**, and it is enough to show 𝔅(u) ≤ √(π/2
 - Direct maximization of E|f−Ef|/E|∇f| over f on {−1,1}ⁿ, n ≤ 8: largest value found 1.0000. For tanh(aS_n): 0.857, 1.020, 1.130, 1.192 for n = 10, 10², 10³, 10⁴, increasing towards 1.2533 from below, as predicted.
 - Consistency: the known upper bound π/2−0.00013 (Ivanisvili–Stone) and the Gaussian lower bound √(π/2) are respected. Ivanisvili–Stone's remark that a fixed-time estimate cannot give √(π/2) is not contradicted, because here the direction u is fixed during the time integration (the sign comparison at a *fixed* s is in general false; Tomar, Remark 4.8). For Boolean f the better constant 1 is known (Durcik–Ivanisvili–Roos–Xie).
 - Reception (Dec 21, 2026): one version, no erratum, no withdrawal, no published objection; the only criticism found is the machine review answered in 5.1. The public table maintained by T. Tao and collaborators (entry 11a) lists √(π/2) with a mark for "claim" and refers to Tomar.
-- A public Lean 4 formalization of Tomar's proof exists (repository hamming-cube-poincare-lean, version of Dec 2, 2026). I read its formal statements: cube, average, D_j with the factor ½, Euclidean length of the gradient, and "for every n and f, avg|f−avg f| ≤ √(π/2)·avg|∇f|" are exactly N206; the best constant is stated as an infimum over all dimensions.
+- A public Lean 4 formalization of Tomar's proof exists (repository hamming-cube-poincare-lean, version of Dec 2, 2026). I read its formal statements: cube, average, D_j with the factor ½, Euclidean length of the gradient, and "for every n and f, avg|f−avg f| ≤ √(π/2)·avg|∇f|" are exactly N206; the best constant is stated as an infimum over all dimensions. I also **rebuilt it from source** (commit a414cc1b37, in `/tmp`): the build succeeds, and both theorems depend only on the three standard axioms (propext, Classical.choice, Quot.sound). This is additional evidence from an independent route; the verdict rests on Sections 4 and 5.
+- Later citation: J. Fu, L. Gao, arXiv:2612.30314, introduction: "For real-valued functions, two recent preprints by Tomar and Han and Wang improved the bound π/2 to the sharp bound √(π/2)" (opened).
 
 ## 7. Comparison with the first check
 
-(to be completed after all verdicts of this task are written)
+First check: `sweep2_G.md`, block N206 (proposal SOLVED). Read after the text above was written.
+
+- *Verdict:* the same. Its four-step outline agrees with Sections 4 and 5. It works with the operator ∇Δ^{−1}(f−Ef) through duality; I also give the direct route (5.1), which does not need Theorem 2.4.
+- *Difference on priority:* the first check calls Tomar's preprint the "second proof". Tomar's proof is the earlier one: its version with the sharp constant was public by Oct 23, 2026, two weeks before Han–Wang. The sheet should name both.
+- *Where this check goes further:* the Fubini argument in Theorem 4.5, a proof of Hurwitz's identity and of unimodality on ℤ, exact rational tests, the answer to the online objection, and the rebuilt formal proof.
+- *Open question noted in both checks:* the sharp constant for complex-valued f. It is not part of N206; the comparison of signs is the only step that uses real coefficients.
 
 ## 8. Proposed text for the sheet
 

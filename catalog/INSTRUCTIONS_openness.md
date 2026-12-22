@@ -61,6 +61,13 @@ Never write company names (technology companies, AI labs, their products or emai
 - Clarification (coordinator, 2026-12-20): an undisputed human-written preprint by students counts under the first bullet
   when the work was done under the documented supervision of established researchers in the area, and the project has
   checked all of its proofs line by line in an independent check that found no gap (first applied to N177, P124-Q1).
+- Clarification (coordinator, 2026-12-21): an undisputed unrefereed manuscript that contains a complete human-readable proof counts
+  as SOLVED (preprint) if two independent checkers of this project have each read the complete proof line by line, without finding a
+  gap; this holds also when the authors disclose automated assistance. The proof must not rest on a machine-checked formalization
+  or on a computation that was not verified here. The sheet then says: preprint, date and version, "proof checked independently twice
+  by this project", and "automated assistance disclosed by the authors" where this applies. If a serious objection to the manuscript
+  becomes known, the status goes back to UNCLEAR. (First applied to N032.) If the curator of this collection is a co-author of the
+  manuscript, the sheet records this conflict of interest.
 
 ## Repository hygiene
 Do not save third-party paper sources (arXiv TeX/PDF downloads) inside the repository except under data/src/ or data/pdf/ (git-ignored); put them in /tmp. Keep data files small (< 1 MB each); do not save large .npy/.npz arrays.

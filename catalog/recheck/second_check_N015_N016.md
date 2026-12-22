@@ -99,13 +99,19 @@ Consistency with known facts:
 - *Weak type.* Theorem 1 gives |{|Sh| > λ}| ≤ (2/λ)‖h‖₁; the constants known from radial functions (1/log 2) and from laminates (2, Guerra) do not exceed 2.
 - *Symmetric matrices.* Guerra (arXiv:2608.23388) proved the case φ = Du by a different method (Morse theory).
 
-Reception (searches of Dec 21, 2026): no withdrawal, no erratum, no published objection; the only objection found is the machine review answered in 5.2. The public table of optimization constants maintained by T. Tao and collaborators lists the constant as settled (entry 54a, since Dec 7, 2026). Memana–Trudinger–Yung (arXiv:2610.19410, Section on the inequality for L_t) reprove the pointwise bound of Lemma 3 and Theorem 1 in their own notation, quoting Lemma 4, and use them; Braides–Kristensen–Scalabrino (2610.32444), Moen–Pérez Moreno (2610.31888), Cantero–Clop–Faraco–Horas (2611.23073) quote the result. A public Lean 4 formalization of all numbered results exists (repository lean4-iwaniec, November 2026). I read its formal statements: the definitions of a₊, a₋, L, B_p, of the transform (multiplier ξ̄/ξ) and of its norm (supremum over Schwartz functions) are faithful. Its report finds the same implicit steps as Section 5 and no error.
+Reception (searches of Dec 21, 2026): no withdrawal, no erratum, no published objection; the only objection found is the machine review answered in 5.2. The public table of optimization constants maintained by T. Tao and collaborators lists the constant as settled (entry 54a, since Dec 7, 2026). Memana–Trudinger–Yung (arXiv:2610.19410, Section on the inequality for L_t) reprove the pointwise bound of Lemma 3 and Theorem 1 in their own notation, quoting Lemma 4, and use them; Braides–Kristensen–Scalabrino (2610.32444), Moen–Pérez Moreno (2610.31888), Cantero–Clop–Faraco–Horas (2611.23073) quote the result. A public Lean 4 formalization of all numbered results exists (repository lean4-iwaniec, November 2026). I read its formal statements: the definitions of a₊, a₋, L, B_p, of the transform (multiplier ξ̄/ξ) and of its norm (supremum over Schwartz functions) are faithful. I also **rebuilt it from source** (commit f310788a42, in `/tmp`): the build succeeds, and Theorem 1 and both parts of Corollary 2 depend only on the three standard axioms (propext, Classical.choice, Quot.sound). This is additional evidence; the verdict rests on the proof read in Section 4. The report of the formalization finds the same implicit steps as Section 5 and no error.
 
 Sources opened: both versions of the paper; Baernstein–Montgomery-Smith (arXiv:math/9709215, Sections 1, 5, 6, 8); Guerra (arXiv:2608.23388); Cassese (arXiv:2608.03488). Kinderlehrer–Stampacchia, Chapter I, Lemma 2.1 and Theorem 2.3, was not available to me; it is quoted only for the existence and characterization of the projection onto a closed convex set, which is standard.
 
 ## 8. Comparison with the first check
 
-(to be completed after all verdicts of this task are written)
+First check: `sweep2_A.md`, blocks N015 and N016 (proposal SOLVED for both). Read after the text above was written.
+
+- *Verdict:* the same for both problems. The outline of the proof there (steps 1–4) agrees with Section 4 in every formula; its Mellin identity ∫₀^∞t^{−p−1}L(tA)dt is mine after t → 1/t.
+- *Where this check goes further:* the first check quotes Burkholder's pointwise inequality, the passage from the torus to the plane and the density argument; they are proved in 5.4. New here: closedness of the constraint set, the explicit mirror case and the answer to the online objection (5.2), the search for counterexamples from exact extremals, the comparison with the known failures of quasiconvexity in other sizes, and the rebuilt formal proof.
+- *Small correction to the first check:* it says that the paper calls itself a preliminary version. This notice is in v1 only; v2 does not have it.
+- *N016:* both checks note that the composition with heat extensions is not treated in the paper. Section 6 adds that the monotone-in-time version is false in general (numerical), so the literal route is closed and not only unused.
+- *Openness check* (quoted in the sheet N015): no conflict; it found no gap either.
 
 ## 9. Proposed text for the sheets
 

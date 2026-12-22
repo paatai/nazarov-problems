@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Claims (N017, p=2), CONDITIONAL on Theorem 3.1 of arXiv:2612.32079v1: (A) non-degenerate smooth kernels, all n, arbitrary measures: norm ~ A_2 (one-tailed) + tests on p*1_Q, deg p <= n; (B) n=1: norm ~ A_2 + tests on intervals; (C) doubling measures, all smooth kernels: norm <= C(A_2^(1/2) + tests on cubes), equivalence for Stein elliptic kernels. UNCONDITIONAL: (D1) A_2 is not necessary for kernels with a zero direction; (D2) tests alone do not suffice for general kernels.
+constructor_A.md ready: Mon Dec 21 09:53:12 PM PST 2026; md5 6c73b4d44b38070c2fdf6f414520ef4d

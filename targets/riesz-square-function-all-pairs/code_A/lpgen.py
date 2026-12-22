@@ -24,13 +24,14 @@ class Family:
     """functionals for one k: polynomial atoms at 1 (order j=0..n), pairs at lambda (0.5<lam<1 or lam>1)"""
     def __init__(self,k,lams=(),polydeg=None):
         self.k=k; n=int(math.floor(k-1e-12)) if k>0 else -1
+        if abs(k-1)<1e-12: n=1   # B0 family: degree-1 constant term is removed by adding a positive multiple of P_x
         if polydeg is None: polydeg=n
         self.n=min(polydeg,n); self.lams=list(lams)
         # unknown vector: q_0..q_n (binomial basis), then c_lam
         m=self.n+1+len(self.lams)
         rows=[]
         # moments i<k
-        for i in range(int(math.ceil(k-1e-12)) if k>0 else 0):
+        for i in range(int(math.ceil(k-1e-9)) if k>0 else 0):
             r=np.zeros(m)
             for j in range(self.n+1):
                 r[j]=binom(i,j)-((-1)**i if j==i else 0)

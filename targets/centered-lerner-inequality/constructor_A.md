@@ -427,3 +427,19 @@ Zbarsky \cite{Zb} (with a constant depending on $K$). The reduction (1) is from 
 
 Bibliography entries needed: [IJN13], [IJN17], [Ko], [IZ], [PL], [Zb] as in the sheet; for the Prékopa–Leindler inequality: A. Prékopa, Logarithmic concave measures with application to stochastic programming, Acta Sci. Math. (Szeged) 32 (1971), 301–316; L. Leindler, On a certain converse of Hölder's inequality II,
 Acta Sci. Math. (Szeged) 33 (1972), 217–223; A. Prékopa, On logarithmic concave measures and functions, Acta Sci. Math. (Szeged) 34 (1973), 335–343.
+
+---
+
+## Errata after the audit (21 December 2026, 21:51 PT)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found no mathematical error. The text above is unchanged (md5 before this section: e2deacdf0179d8086d08aee151eef621); it is to be read with the following corrections.
+The status line "not yet audited" is superseded by `AUDIT.md`.
+
+- **E1 (F1 of the audit).** Lines 9, 20, 30, 40, 50, 60, 70, 79, 89, 98, 108, 117, 127, 137, 147, 157, 168, 178, 189, 199, 210, 221, 231, 241 and 250 of this file begin with a stray line number and a bar ("    10|", …). These are not part of the text or of the formulas.
+- **E2 (F2).** "Bodies K other than balls" in the status paragraph, in Section 12 ("What stays open") and in the LaTeX text of Section 15 ("What remains") must read "bodies K other than ellipsoids, n ≥ 3": by 3.4 everything proved for balls holds for all their linear images.
+- **E3 (F3).** Section 13, "Credit for the method": S. Korry does not iterate M_0; he uses superharmonicity and the maximum principle. The limit of the iterates is used by Zbarsky. That for balls it is the least superharmonic (almost everywhere) majorant is a theorem of J. Kinnunen and O. Martio
+  (*Maximal operator and superharmonicity*, Theorem 2.5), who credit P. Koosis for continuous functions in the plane.
+- **E4 (F4).** Section 13: to the works that cite both papers of Zbarsky add J. Wu, arXiv:2612.32660v1 (19 December 2026); it concerns upper norms for radii in a short interval and cites them only in passing. To the background on fixed points add J. Martín and J. Soria, Ann. Acad. Sci. Fenn. Math. 31 (2006), 39–46
+  (arXiv:math/0409017), Theorem 3.5: a rearrangement invariant space contains a nonconstant fixed point of M_0 (balls) if and only if n ≥ 3 and it contains L^{n/(n−2),∞} ∩ L^∞.
+- **E5 (F5).** For n = 1 every body is a multiple of one interval, so the independence of K is trivial there; it has content for n ≥ 2. For signed or complex f also the stronger inequality holds: ‖f‖_p ≤ C‖M_0|f| − f‖_p, because |M_0|f| − f| ≥ M_0|f| − |f| ≥ 0 a.e.
+- **E6 (F2, F6).** The LaTeX text of Section 15 was not copied to the sheet N023 word for word. The sheet contains the same theorem; for balls it uses the shorter proof of the blind reconstruction (averages over the heat kernel instead of the averages A_s), and for other bodies Lemmas 6.2 and 7.1 of this file.
