@@ -25,3 +25,8 @@ Notation: rho = radial, h = support, phi = log rho, psi = log h, a = log R(rho^2
 7. Near-solution (icosahedral, degree 6): D_phi/D_psi = 1.74, where D_psi = E_u tan^2 alpha = E|grad psi|^2, D_phi = E_w tan^2 alpha = E|grad phi|^2; T1/D_psi = 0.25; <grad psi,grad phi>/D_psi = 1.07.
 8. **Candidate B (smoothness).** For a solution psi = -M phi + const (linearized), M = 2R with multipliers m_k, so sum m_k^(-2) k(k+1)|psi_k|^2 = D_phi. m_k^(-2) = 1.78, 2.56, 3.34, 4.13, ... = 0.393 (k+1/2).
    For convex bodies one expects ">": it is trivial if D_phi < 1.78 D_psi (position: no degree 2), and D_phi/D_psi is at most about 3 (caps). At the near-solution the left side is 1.77 times the right side.
+9. **GL-invariant candidate.** I(K) = mean of log(hA) for the cone measure of K° minus mean for the cone measure of K; second order sum (k(k+1)-6)(1+m_k)|phi_k|^2; I = 0 for solutions. I > 0 for all 50 tested bodies.
+   Numerically the mean over K° is always >= log(3|K|/4), the mean over K always <= log(3|K|/4) + 0.0007.
+10. **New necessary conditions for a solution** (C = h A): (a) I(K°) is contained in (pi^2/C) K, so C^2 |K°| <= pi^2 |K|;
+   (b) C <= rho(x) |K|x^perp| for all x (because IK is contained in Pi K). So C <= min_x rho_K(x)|K|x^perp|. With Fei's C >= 3|K|/4:
+   **(Z2)** if min_x rho_K(x)|K|x^perp| <= 3|K|/4 for every K = -K in R^3, Problem 5 is solved in R^3. Equality for ellipsoids and for the octahedron. To be tested first.

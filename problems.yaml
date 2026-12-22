@@ -1995,7 +1995,7 @@ problems:
   - Jones energy
   - T1 theorem
   recorded: '2026-12-22 09:03 PT'
-  recorded_commit: '62f90187'
+  recorded_commit: '441acdbe'
 - id: N059
   slug: structure-of-symmetric-measures
   title: Structure of \(\varphi\)-symmetric measures
