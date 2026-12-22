@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Deep reading A for N186: C. D. Long, "Stopping-time moments of Bernoulli factories"
 
-22 December 2026. Started 02:05 PT. The verdicts of Parts 1 and 2 were on file at 02:15 PT (first version), before I opened the section "Our progress" of the sheet and the sweep report; Part 3 and the comparison were written afterwards. Final version: 02:19 PT.
+22 December 2026. Started 02:05 PT. The verdicts of Parts 1 and 2 were on file at 02:15 PT (first version), before I opened the section "Our progress" of the sheet and the sweep report; Part 3 and the comparison were written afterwards. Final version: 02:20 PT.
 
 **Independence.** I am not a blind reader. In the night of 21–22 December, for the audit of `paper/factory-moments` (version 2), I had already read this preprint and its proofs, and I had seen parts of the sweep notes, a few lines of `catalog/recheck/sweep2_G.md`, and `targets/factory-moments/AUDIT.md`, `constructor_C.md`, `constructor_D.md`. The coordinator was told at 02:05 PT. For this report I read the TeX source again from the first to the last line and derived every step myself. I have not opened the report of the second reader.
 
@@ -122,7 +122,7 @@ For a node of tree i with height a_iA the three contributions to the error on it
 2. *Lemma 2.6 for arbitrary witness points.* The averaging over descendants needs the lemma for every tuple. The proof uses only |λ_± ∓ D/√n_j| ≤ 1/(D√n_j), which holds on the whole witness intervals.
 3. *Theorem 2.5, the bound independent of L.* The path sum of the charges is at most 1 plus one more charge, and the constant in (\*) does not depend on L.
 4. *Proposition 2.4 near the endpoints.* The window for |z|/s and the equivalence of norms have to be uniform in p; see 1.5.
-5. *Theorem 1.1, passage to the infinite horizon.* A limit of factories could lose mass at infinity. It does not, because b(p) < ∞ forces termination; for budgets b(p) = ∞ the statement would fail. Example: f = ¼ on [0,½), f = ¾ on (½,1], f(½) = ½, b(½) = ∞; sequential tests satisfy all finite constraints for a suitable finite b off ½, but an exact factory at ½ would make f continuous there.
+5. *Theorem 1.1, passage to the infinite horizon.* A limit of factories could lose mass at infinity. It does not, because b(p) < ∞ forces termination; for infinite budgets the statement would fail. Example: b ≡ ∞. Then only the tests with w = 0 remain, they are trivial because V_{0,0} = 0, and every f passes them; but a discontinuous f has no exact factory (f and 1−f are suprema of polynomials, hence lower semicontinuous).
 
 ## 1.12. Attempts to refute
 

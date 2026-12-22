@@ -16,3 +16,10 @@ i*sigma, multiplicity 40, T=1, sigma=1         N= 40  S: min 0.506 mean 0.524 ma
 i*sigma, multiplicity 40, T=1, sigma=10        N= 40  S: min 0.530 mean 0.538 max 0.547   largest single 0.68   chain basis 0.62 
 i*sigma, multiplicity 40, T=1, sigma=40        N= 40  S: min 0.597 mean 0.607 max 0.617   largest single 0.88   chain basis 0.82 
 i*sigma, multiplicity 40, T=1, sigma=150       N= 40  S: min 0.967 mean 0.970 max 0.973   largest single 1.43   chain basis 1.78 
+i*sigma, multiplicity 40, T=1, sigma=1000      N= 40  S: min 0.965 mean 0.968 max 0.972   largest single 1.42   chain basis 1.77 
++-i*sigma, multiplicities 20+20, sigma=5       N= 40  S: min 0.436 mean 0.504 max 0.556   largest single 0.67   chain basis 0.60 
++-i*sigma, multiplicities 20+20, sigma=60      N= 40  S: min 0.433 mean 0.571 max 0.667   largest single 0.73   chain basis 1.24 
+5 clusters of multiplicity 8, spacing 1        N= 40  S: min 0.436 mean 0.504 max 0.555   largest single 0.67   chain basis 0.59 
+5 clusters of multiplicity 8, spacing 10       N= 40  S: min 0.436 mean 0.502 max 0.552   largest single 0.67   chain basis 0.59 
+5 clusters of multiplicity 8, spacing 40       N= 40  S: min 0.452 mean 0.483 max 0.508   largest single 0.63   chain basis 0.70 
+5 clusters of multiplicity 8, spacing 200      N= 40  S: min 0.371 mean 0.466 max 0.535   largest single 0.61   chain basis 0.52 

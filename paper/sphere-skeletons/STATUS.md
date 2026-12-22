@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 **Status: new version (version 3), draft, waiting for two paper audits.** 22 December 2026, 02:19 PT.
 
 - Title: "Skeletons of gravitational allocation for random points on the sphere", 42 pp. Problem N069 (Nazarov, Sodin and Volberg, Question 12.6).
-- `main.tex` md5 fb4db3abcda5cc01b8794c4fcaed17b2, `main.pdf` md5 b63ee91f4b6a14795e291377c873a43e. Four pdflatex runs; no errors, warnings, undefined references, overfull or underfull boxes; no auxiliary files here.
+- `main.tex` md5 00aa5ebea3e6433c74b354f4eb594a37, `main.pdf` md5 83060f5c719786a3a69a9d9c185f27ba. Four pdflatex runs; no errors, warnings, undefined references, overfull or underfull boxes; no auxiliary files here.
 - Version 2.1 (34 pp., `main.tex` md5 1b3e96fe8ac357b976d45b2a1213bb2e): `git show 6cd191ba:paper/sphere-skeletons/main.tex`; its status file is `STATUS_v2.md`. Version 2 passed two paper audits; `AUDIT_paper_*` and
   `code_audit*/` belong to versions 1 and 2. What changed, with a table of old and new numbers: `REVISIONS.md`, last section.
 
