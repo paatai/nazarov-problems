@@ -27,3 +27,18 @@ Every mechanism ends in excess at O(log n) scales with O(1) excess per scale, i.
 
 ## Decision
 Main line: I2, a Key Lemma for flat convex arcs, with a complete proof for every compact subset (corners, Cantor subsets, all τ ∈ (0,1], explicit exponent). After that, if time permits: record the exact obstruction for closed convex curves (square boundary) and for corners in general.
+
+---
+
+## Addendum (05:38 PT, after the main result; nothing here is used in `constructor_A2.md`)
+
+**The ideal reference measure.** Let E = K∖W, W a neighbourhood of the base point x_0 in K, and let ω be the harmonic measure at x_0 of Ω_E, the unbounded component of ℂ∖E (assume x_0 ∈ Ω_E, E regular). Then for y ∈ E
+ ∫ log|X − y| dω(X) − log|x_0 − y| = −g_{Ω_E}(x_0, ∞) < 0,
+because z ↦ log|z−y| − ∫log|X−y| dω_z(X) is harmonic in Ω_E, vanishes on E and is log|z| + O(1) at ∞, so it equals g_{Ω_E}(z,∞) (check for the circle: log|z−y| − log|1−y/z| = log|z|). So a reference distributed like ω gains on every point outside W. On a line, two references with the weights of [AN] do the same job (the far field of ω is matched to first order, and the second-order term has the good sign); on flat convex arcs this is Theorem A. For turning > π/4, two references near x_0 have a second-order far field of the wrong sign in the cone around the normal, and references on the far side are needed.
+
+**Is there a Key Lemma for large turning (boundary of a square)?** Open. Evidence (`code_A2/explore_large_turning.py`, exact minimization over all switching sequences, τ = 1): simulated annealing over 20–40 mutually Δ-separated points finds max log I_1 ≈ 2.1–3.0 for Δ = 0.02 and 0.005 on a segment, the circle, an L-shape and the boundary of a square alike; sequences with a dense block of far points in the bad cone, interleaved with points near x_0, give very negative log I_1 (−50 to −820), also on a non-convex Z-shaped arc: the reference moves into the block and gains on it. So no failing configuration was found; the searches are small and prove nothing.
+Heuristic: to lose, the player must be kept near x_0 by nearby points while many far points in the bad cone arrive; but far points close to each other let a reference inside their cluster gain, and an adversary cannot place many far points without clusters. This suggests the question: does the Key Lemma for mutually separated points hold on every Jordan curve and arc whose exterior is a John domain? (It fails for points of the closed disc, where the base point can be surrounded.) A positive answer would settle N162 for outer boundaries with corners (and for snowflakes) without any information on the distribution of Leja points; the natural strategy keeps the reference distribution close to ω.
+
+**Smallest missing statements for corners** (either one would be decisive):
+ (LL) the corner local law |D_m(s)| ≤ C log m of `constructor_A2.md`, Section 7.1 (for the energy method), or
+ (KL) the Key Lemma for mutually separated points on the boundary of a square (for the deterministic method).

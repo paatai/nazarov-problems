@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Started 04:34 PT, Tuesday 22 December 2026; end time in MAIN_READY.txt.
 
-**STATUS: PROVED [claimed; audit pending].** Theorem 5 is the statement of `../boltzmann-shock-profiles/blind_statements_A2.md`; the proof below was found and written without access to the proof in that folder (files with the ending A2 or B2 were not opened, except the statements). Theorem 6 (bounds of all moments, entropy bound for the density) is additional. Not claimed: uniqueness, monotonicity, smoothness or stability of the profile; a pointwise bound of the density; other collision kernels.
+**STATUS: PROVED [claimed; audit pending].** Theorem 5 is the statement of `../boltzmann-shock-profiles/blind_statements_A2.md`; the proof below was found and written without access to the proof in that folder (files with the ending A2 or B2 were not opened, except the statements). Theorem 6 (bounds of all moments, entropy bound for the density) and Theorem 7 are additional. Theorem 7 is stronger: bounded density, Gaussian tails, and convergence to M_± in L¹ (with Gaussian weight) as x → ±∞. Not claimed: uniqueness, monotonicity, smoothness, L^∞ bounds or stability of the profile; other collision kernels.
 
 ---
 
@@ -26,6 +26,11 @@ Started 04:34 PT, Tuesday 22 December 2026; end time in MAIN_READY.txt.
 > (e) There are R₁, C₁, depending only on (j,P,E), such that ∫_Iρ dx ≤ C₁(1+|I|) for every interval I, and ∫_ℝρ log₊(ρ/R₁)dx ≤ C₁.
 > (f) ∫|v|³f(x,v)dv ≥ c₁ > 0 for a.e. x, c₁ depending only on (j,P,E).
 >
+> **Theorem 7 (Gaussian tails, bounded density, strong limits).** In addition, with constants R₂,R₃,c₉ > 0 depending only on (j,P,E) and absolute constants c₄,C:
+> (g) ∫(e^{b₀|v|²}−1)f(x,v)dv ≤ C j²/P for all x, where b₀ = c₄/a², a = u₋+T₋/u₋.
+> (h) j²/P ≤ ρ(x) ≤ R₂ for all x; ∫_{ℝ²}f(x,ξ,v_⊥)dv_⊥ ≤ R₃ for all x and a.e. ξ; ν(f)(x,v) ≥ c₉(1+|v|) for all x, v.
+> (i) f ∈ C^{1/2}(ℝ;L¹(ℝ³)), and for every b < b₀: ∫e^{b|v|²}|f(x,v)−M_±(v)|dv → 0 as x → ±∞.
+>
 > **Lemma S (weak limits, axially symmetric form of S2).** Let μ be a finite measure on ℝ³ with ∫|v|dμ < ∞, invariant under rotations about e₁. Let Π be the image of |v−v_*|μ(dv)μ(dv_*)dσ in the variables (v,v_*,v′,v′_*), let Π′ be the image of Π under (v,v_*,v′,v′_*) ↦ (v′,v′_*,v,v_*), and suppose ∫(dΠ/dλ−dΠ′/dλ)log(dΠ/dΠ′)dλ < ∞, λ = Π+Π′. Then μ is a multiple of a Dirac mass or absolutely continuous with respect to dv.
 
 There is no smallness condition.
@@ -36,6 +41,7 @@ There is no smallness condition.
 |---|---|---|---|
 | T5 | existence of the profile, (a)–(c) | [proved] | §§3–8 |
 | T6 | (d)–(f) | [proved] | §§5, 7 |
+| T7 | (g)–(i) | [proved] | §9 |
 | S1 | energy bound for smooth solutions | [proved] | Prop. 5.3; the proof for (1) itself is the same without the truncations |
 | S | Lemma S | [proved] | §7.1 |
 | FS | finite systems: orbit between two rest points (Theorem 2 of `../boltzmann-shock-profiles/constructor_A.md`) | [known in this project; proof included] | §4 |
@@ -64,8 +70,8 @@ If e is a unit vector then σ·e is uniformly distributed on [−1,1] (Archimede
 (2.5) For s ≥ 2: E_σ(|v′|^s+|v′_*|^s) ≤ (4/(s+2))𝓔^{s/2}.
 (By (2.1) the left side is twice the mean of z^{s/2} on an interval with centre 𝓔/2 contained in [0,𝓔]. By convexity it is at most twice the mean over [0,𝓔].)
 
-(2.6) *The kernel K.* For s ≥ 2 there is C_s with ∫_{|t|≤√𝓔}|t|^{−1}sup_{|t|≤z≤√𝓔}(z^se^{−τz/2|t|})dt ≤ C_s𝓔^{s/2}K(τ), K(τ) := (1+log₊(1/τ))e^{−τ/4}, τ > 0.
-(Put t = √𝓔t′, z = √𝓔ζ; the factor is 𝓔^{s/2}. For t′ ≤ τ, ζ^se^{−τζ/2t′} ≤ e^{−τ/4}ζ^se^{−τζ/4t′} ≤ C_se^{−τ/4}(t′/τ)^s since ζ ≥ t′, and ∫₀^τ(t′/τ)^sdt′/t′ = 1/s. For τ < t′ ≤ 1 the supremum is ≤ 1, and ∫_τ^1dt′/t′ = log(1/τ).)
+(2.6) *The kernel K.* For s ≥ 2: ∫_{|t|≤√𝓔}|t|^{−1}sup_{|t|≤z≤√𝓔}(z^se^{−τz/2|t|})dt ≤ C𝓔^{s/2}K(τ), K(τ) := (1+log₊(1/τ))e^{−τ/4}, τ > 0, with C independent of s.
+(As z^s ≤ 𝓔^{(s−2)/2}z² let s = 2. Put t = √𝓔t′, z = √𝓔ζ; the factor is 𝓔. For t′ ≤ τ, ζ²e^{−τζ/2t′} ≤ e^{−τ/4}ζ²e^{−τζ/4t′} ≤ Ce^{−τ/4}(t′/τ)² since ζ ≥ t′, and ∫₀^τ(t′/τ)²dt′/t′ = ½. For τ < t′ ≤ 1 the supremum is ≤ 1, and ∫_τ^1dt′/t′ = log(1/τ).)
 
 *Entropy.* For A,B > 0 and L ≥ 2
 (2.7) (A−B)log(A/B) ≥ ½log L·(A−LB).
@@ -81,7 +87,7 @@ For Z ∈ ℝ², w ∈ ℝ² with (Z±w)/2 ∈ Par let v ~ κ_{(Z+w)/2}, v_* ~ �
 **Lemma 3.1.** *For every Z the measure 𝒲_Z is invariant under (w,w′) ↦ (w′,w), (w,w′) ↦ (−w,w′) and (w,w′) ↦ (w,−w′). It does not charge ℓ×ℝ² and ℝ²×ℓ for a line ℓ.*
 *Proof.* The measure g dvdv_*dσ is invariant under (v,v_*,σ) ↦ (v′,v′_*,(v−v_*)/g). In the variables z it is a constant times dZ𝒲_Z(dw,dw′) after integration over the angles. So the first symmetry holds for a.e. Z. For φ,ψ ∈ C_c(ℝ²) the function Z ↦ ∬φ(w)ψ(w′)𝒲_Z(dw,dw′) is continuous, because the law of w′ depends continuously on (Z,w) as long as the rings exist, and {w: (Z+w)/2 ∈ ∂Par or (Z−w)/2 ∈ ∂Par} is a null set. So it holds for every Z. The other two are obvious (exchange of v,v_*, and σ → −σ). 𝒲_Z(ℓ×ℝ²) = 0 as dw(ℓ) = 0; then use the first symmetry. ∎
 
-**3.2. Lattice and rates.** Let n be a large integer, N := n, η := 1/n, κ_n := n^{−n}, and let ϵ = ϵ_n > 0 be so small that all finitely many requirements below hold ("ϵ small" always means: smaller than a positive number depending on n). Let
+**3.2. Lattice and rates.** Let n be a large integer, N := n, η := 1/n, and let ϵ = ϵ_n ∈ (0,e^{−n³}] be so small that all finitely many requirements below hold ("ϵ small" always means: smaller than a positive number depending on n). Let κ_n := ϵ_ne^{−n³} and
 D_n := {(ξ,e): |ξ| ≥ η, e ≥ ξ²+η², e ≤ N²}, 𝖵 = 𝖵_n := {z ∈ ϵ(ℤ+½)×ϵℤ: z+[−2ϵ,2ϵ]² ⊂ D_n}.
 This is a finite set, symmetric under ξ → −ξ. For i ∈ 𝖵 write i = (ξ_i,e_i), |v_i| := √e_i. Let □ := [−ϵ,ϵ)². For i,j,k,l ∈ 𝖵 with i+j = k+l =: Z put
 (3.1) Γ_{ij}^{kl} := (2ϵ)^{−2}𝒲_Z((i−j+□)×(k−l+□)), and Γ_{ij}^{kl} := 0 if i+j ≠ k+l.
@@ -179,7 +185,7 @@ The function K̃(y) := K(c₃|y|) satisfies Σ_{k∈ℤ}‖K̃‖_{L²[k,k+1]} �
 (5.6) dΨ_s/dy ≤ −c_sm_{s+1}+C_sP(P/ρ)^{(s−1)/2}+ζ_n(s), ζ_n(s) → 0 *(n → ∞; ζ_n(s) depends on n, s, j, P, E only).*
 *Proof.* *Step 1: (5.6).* Let |v_*| ≤ |v|, z(v),z(v_*) ∈ D_n, 𝗉_s := E_σ[g1_𝒜(|v′|^s+|v′_*|^s−|v|^s−|v_*|^s)]. There is A = A_s ≥ 2 with 𝗉_s ≤ −c_s|v|^{s+1} if |v_*| ≤ |v|/A and |v| ≥ Aη. Indeed then g ≥ |v|/2, r ≥ |v|/4, by (3.3) P_σ(𝒜^c) ≤ 32/A+2N^{−2}+2A^{−2}, and by (2.5)
 𝗉_s ≤ g|v|^s[(4/(s+2))(1+A^{−2})^{s/2}−1+P_σ(𝒜^c)], where 4/(s+2) < 1. In all other cases 𝗉_s ≤ 2g𝓔^{s/2} ≤ C_s|v|^{s+1}.
-By (3.5), ΣQ_i|v_i|^s = Σ over unordered pairs. Fix v = v_i and sum over v_* with |v_*| ≤ |v|. By Proposition 5.3 Σ_{|v_j|>|v|/2A}F_j ≤ 4A²C₀P/|v|². So there is B = B_s such that for |v| ≥ B(P/ρ)^{1/2} and |v| ≥ Aη the good targets have mass ≥ ρ/2, and the bad ones have mass ≤ δ_sρ with δ_s as small as we like; the sum is ≤ −c_sρ|v|^{s+1}. For |v| < B(P/ρ)^{1/2} it is ≤ C_sρ|v|^{s+1} ≤ C_sρ(P/ρ)^{(s−1)/2}|v|². For |v| < Aη it is ≤ C_sρη^{s−1}|v|². Summing over v_i with the weights F_i, using m₂ ≤ C₀P, and dividing by ρ we get (5.6); ζ_n(s) contains the term with η^{s−1}, the term κ_nN^s from β, and the error of replacing lattice values, ≤ C_sϵN^{s+1}ρ ≤ C_sϵN^{s+3}P.
+By (3.5), ΣQ_i|v_i|^s = Σ over unordered pairs. Fix v = v_i and sum over v_* with |v_*| ≤ |v|. By Proposition 5.3 Σ_{|v_j|>|v|/2A}F_j ≤ 4A²C₀P/|v|². So there is B = B_s such that for |v| ≥ B(P/ρ)^{1/2} and |v| ≥ Aη the good targets have mass ≥ ρ/2, and the bad ones have mass ≤ δ_sρ with δ_s as small as we like; the sum is ≤ −c_sρ|v|^{s+1}. For |v| < B(P/ρ)^{1/2} it is ≤ C_sρ|v|^{s+1} ≤ C_sρ(P/ρ)^{(s−1)/2}|v|². For |v| < Aη it is ≤ C_sρη^{s−1}|v|². Summing over v_i with the weights F_i, using m₂ ≤ C₀P, and dividing by ρ we get (5.6); ζ_n(s) contains the term with η^{s−1}, the term κ_nN^s from β, and the error of replacing lattice values, ≤ C_sϵN^{s+1}ρ ≤ C_sϵN^{s+3}P; all these tend to 0.
 *Step 2.* Let B′ := (C_sPa^{s−1}+ζ_n(s))/c_s. By (5.1) and |Ψ_s| ≤ m_{s+1}, dΨ_s/dy ≤ −c_s(|Ψ_s|−B′). If Ψ_s(y₀) > B′ then Ψ_s(y)−B′ ≥ (Ψ_s(y₀)−B′)e^{c_s(y₀−y)} for y ≤ y₀; if Ψ_s(y₀) < −B′ then −Ψ_s(y)−B′ grows exponentially for y ≥ y₀. Both contradict the boundedness of the orbit. So |Ψ_s| ≤ B′, and integration of (5.6) gives ∫_Ym_{s+1}dy ≤ C_sPa^{s−1}(1+|Y|). With Hölder's inequality and m₂ ≤ C₀P: ∫_Ym_sdy ≤ C_sPa^{s−2}(1+|Y|) for all s ≥ 2.
 *Step 3.* For |v_i| ≥ 4a, L_i ≥ c₃ρ|v_i|. Indeed, the mean velocity of 𝖲 is u_𝖲e₁ with |u_𝖲| ≤ (ρP)^{1/2}/0.99ρ ≤ 1.02a by (5.1), and by Jensen's inequality Σ_{j∈𝖲}F_j𝐄_{ij}g ≥ 0.99ρ(|v_i|−1.1a); then argue as for (5.3). As for (5.4), with (2.6) for the exponent s and 𝓔^{s/2} ≤ C_s(|v_k|^s+|v_l|^s), Σ_i(|v_i|^s/|ξ_i|)e^{−τ|v_i|/|ξ_i|}𝖦_i ≤ C_sK(τ)ρm_s; here β = κ_n and its part is ≤ κ_n(N^s/η)e^{−τ}ρ ≤ K(τ)ρm_s for n ≥ n₀(s), since m_s ≥ ρ(m₂/ρ)^{s/2} ≥ Pn^{2−s}. So as in (5.5)
 m_s(y) ≤ (4a)^{s−2}C₀P+C_s∫_ℝK(c₃|y−y′|)m_s(y′)dy′,
@@ -275,3 +281,51 @@ Apply Proposition 7.3 with x_n := b_n. For the limit f we get, by (i),
 *Conclusion.* ν(G_k)G_k → Q⁺(M₊,M₊) = ν(M₊)M₊ in L¹. ν(G_k) → ν(M₊) locally uniformly and ν(M₊) > 0. So G_k → M₊ in L¹_loc, and in L¹(ℝ³) by the bound of the second moments. This contradicts ‖G_k−M₊‖_{L¹} > ϵ′.
 
 This proves (c). With Proposition 7.3, Theorems 5 and 6 are proved. ∎
+
+---
+
+## 9. Bounded density, Gaussian tails, strong limits (Theorem 7)
+
+In this section F = F^n is one of the orbits of Section 6 (so ∫𝔇dx ≤ H), except in 9.1, where F is any orbit. n ≥ n₀; constants c₈,c₉,… and R₂,R₃ depend on (j,P,E) only; o(1) → 0 as n → ∞, uniformly in the orbit and in x.
+
+**9.1. Gaussian tails.** *There are absolute constants c₄,C > 0 such that, with b₀ := c₄/a², Σ_iF_i(x)(e^{b₀e_i}−1) ≤ Cb₀P = Cc₄ρ_* for every orbit, all x and n ≥ n₀.*
+*Proof.* For an integer q ≥ 2 and b ∈ (0,b₀] let
+𝖾(t) := Σ_{p=1}^q(bt)^p/p!, 𝖾̂(t) := Σ_{p=2}^q(bt)^p/p!, 𝖤 := ΣF_i𝖾(e_i), 𝖨 := ΣF_i|v_i|𝖾(e_i), 𝖪 := ΣF_iξ_i𝖾̂(e_i).
+All constants below, and n₀, are independent of q and b. *Bootstrap hypothesis:* 𝖤(y) ≤ ρ(y)/16 for all y. We show that it implies
+(9.1) 𝖤(y) ≤ C₁₀bP for all y, C₁₀ absolute.
+Since P = a²ρ_* ≤ a²ρ, the right side is ≤ C₁₀c₄ρ ≤ ρ/32 if c₄ ≤ 1/(32C₁₀). The hypothesis holds for small b (F is bounded), sup_y𝖤/ρ is a continuous function of b; so (9.1) holds for b = b₀ and all q, and q → ∞ proves the claim.
+*Step 1.* Write z = |v|², z_* = |v_*|². By (2.5) with s = 2p, E_σ[𝖾̂(|v′|²)+𝖾̂(|v′_*|²)] ≤ Σ_{p=2}^q(2/(p+1))b^p(z+z_*)^p/p!. As (p−1)/(p+1) ≥ 1/3 and 2/(p+1) ≤ 2/3 for p ≥ 2, the binomial formula gives
+E_σ[𝖾̂(|v′|²)+𝖾̂(|v′_*|²)]−𝖾̂(z)−𝖾̂(z_*) ≤ −⅓(𝖾̂(z)+𝖾̂(z_*))+⅔𝖾(z)𝖾(z_*).
+Use (3.5) with φ_i = 𝖾̂(e_i). With g ≤ |v|+|v_*| the last term contributes at most ⅔𝖨𝖤 ≤ ρ𝖨/24. By Jensen's inequality Σ_jF_j𝐄_{ij}g ≥ ρ(|v_i|−a)−ϵρ ≥ ρ(½|v_i|−a1_{|v_i|<2a})−ϵρ. The set 𝒜^c contributes at most Σ_iF_i𝖾̂(e_i)Σ_jF_j𝐄_{ij}[gP_σ(𝒜^c)]; by (2.4) and the proof of (3.3), gP_σ(𝒜^c) ≤ 16η+C(1+min(z,z_*))/N, so this is ≤ o(1)ρ𝖤. The errors from the lattice and from κ_n are ≤ bPa·o(1)·ρ, because 𝖾̂ and 𝖾̂′ are bounded by b(1+N²)e^{b₀N²} on [0,N²] and ϵ,κ_n ≤ e^{−n³}. Finally 𝖾̂(t) ≤ C(ba²)bt for t ≤ 4a², |v|𝖾̂(z) = |v|𝖾(z)−b|v|³, m₃ ≤ CPa, and 𝖤 ≤ 𝖨/a+CbP. Dividing by ρ:
+d𝖪/dy ≤ −(1/12)𝖨+CbPa.
+As |𝖪| ≤ 𝖨, the argument of Step 2 of Proposition 5.4 gives |𝖪| ≤ CbPa and ∫_Y𝖨dy ≤ CbPa(1+|Y|). So ∫_Y𝖤dy ≤ CbP(1+|Y|).
+*Step 2.* For |v_i| ≥ 4a, L_i ≥ c₃ρ|v_i| (Step 3 of Proposition 5.4). By (2.6), whose constant does not depend on s, applied to every power, gE_σ[(𝖾(|v′|²)/|ξ′|)e^{−τ|v′|/2|ξ′|}] ≤ CK(τ)𝖾(𝓔), and 𝖾(z+z_*) ≤ (1+𝖾(z))(1+𝖾(z_*))−1. So, as for (5.4), Σ_i(𝖾(e_i)/|ξ_i|)e^{−τ|v_i|/|ξ_i|}𝖦_i ≤ CK(τ)(2ρ𝖤+𝖤²+bPρ) ≤ CK(τ)ρ(𝖤+bP). (Replacing 𝖾(e_i) by 𝖾(|v′|²) costs a factor ≤ 1+ϵe^{b₀N²+1}/η² ≤ 2.) With Duhamel's formula and Σ_{|v_i|<4a}F_i𝖾(e_i) ≤ CbP we get 𝖤(y) ≤ CbP+C∫_ℝK(c₃|y−y′|)𝖤(y′)dy′, and (9.1) follows from Step 1 as in the proof of Proposition 5.3. ∎
+
+**9.2. Damping of all velocities.** *(i) L_i ≥ c₉ for all i ∈ 𝖵. (ii) L_i ≥ c₈ρ|v_i| if |v_i| ≥ 2400η.*
+*Proof.* Let δ, ℓ be as in Propositions 5.5, 5.6; ℓ ≥ c. First,
+(9.2) Σ_jF_j|v_j−w| ≥ 2c₁₁ for all w ∈ ℝ³ (v_j on its ring, average over the angle).
+Indeed c₀ ≤ Σξ_j|v_j−ue₁|²F_j ≤ (Σ|v_j−ue₁|F_j)^{1/2}(Σ|v_j|²|v_j−ue₁|³F_j)^{1/2}, and the last factor is bounded (moments, and ρu⁴ ≤ Pa²); so Σ|v_j−ue₁|F_j ≥ 4c₁₁; and Σ|v_j−ue₁|F_j ≤ Σ|v_j−w|F_j+ρ|w−ue₁| ≤ 2Σ|v_j−w|F_j.
+(α) *|v_i| < δ/2.* Use only the targets with δ < |v_j| ≤ N/51. For them g ≥ |v_j|/2−ϵ, r ≥ δ/5, P_σ(𝒜) ≥ ½. So L_i ≥ ¼ℓ−o(1) ≥ c₁₂.
+(β) *All i.* For j ∈ 𝖲, Σ_{k,l}Γ_{ij}^{kl} ≥ ½𝐄_{ij}[g1_{g≥512η}], and Σ_{j∈𝖥}F_j(N+|v_j|) = o(1) by the moment bounds. So L_i ≥ ½Σ_jF_j𝐄_{ij}g−256ηρ−o(1) ≥ ½ρ|v_i−ue₁|−256ηρ−o(1).
+(γ) *|v_i| ≥ δ/2.* The targets with g < 512η have |v_j| ≥ δ/4, so their mass is ≤ C. So L_i ≥ ½Σ_jF_j𝐄_{ij}g−o(1) ≥ ½max(ρ|v_i−ue₁|,2c₁₁)−o(1).
+(α) and (γ) give (i). For (ii) let first |v_i−ue₁| ≥ ½|v_i|. If |v_i| ≥ δ/2, (γ) gives L_i ≥ ¼ρ|v_i|−o(1) ≥ ρ|v_i|/8. If 2400η ≤ |v_i| < δ/2, (β) gives L_i ≥ (¼−256/2400)ρ|v_i|−o(1); together with L_i ≥ c₁₂ this is ≥ cρ|v_i|. Now let |v_i−ue₁| < ½|v_i|. Then |v_i| ≤ 2u = 2j/ρ, so ρ|v_i| ≤ 2j and L_i ≥ c₉ ≥ (c₉/2j)ρ|v_i|. ∎
+
+**9.3. A bound for the gain without weight.** *For all v ≠ v_* and τ > 0: gE_σ[|ξ′|^{−1}e^{−τ|v′|/2|ξ′|}] ≤ CK₀(τ), K₀(τ) := (1+τ^{−1/2})e^{−τ/4}.*
+*Proof.* Given ξ′ = t, v′_⊥ is uniformly distributed on a circle of radius r_t := (r²−(t−m)²)^{1/2}. So P_σ(|v′_⊥| ≤ z | ξ′ = t) ≤ Cz/r_t, and E_σ[e^{−τ|v′_⊥|/4|t|} | ξ′ = t] ≤ min(1,C|t|/(τr_t)). As |v′| ≥ |t| and |v′| ≥ |v′_⊥|, the left side is ≤ e^{−τ/4}∫_{m−r}^{m+r}|t|^{−1}min(1,C|t|/(τr_t))dt. The part |t| ≤ τr is ≤ (C/τ)∫_{|t|≤τr}dt/r_t ≤ C(1+τ^{−1/2}), because r_t² ≥ r·dist(t,{m−r,m+r}). The part |t| > τr is ≤ ∫_{τr<|t|≤3r}dt/|t| ≤ C(1+τ^{−1/2}) if |m| ≤ 2r; if |m| > 2r then |t| ≥ r on the interval, and it is ≤ 2. ∎
+
+**9.4. The density.** *ρ(x) ≤ R₂ for all x.*
+*Proof.* Let R := supρ < ∞ (R ≤ Pn²) and use the variable y. For |v_i| ≥ 2400η we use 9.2(ii) in Duhamel's formula, for |v_i| < 2400η we use L_i/(ρ|ξ_i|) ≥ c₉/(2400ηR), by 9.2(i). As for (5.4), 9.3 gives Σ_i|ξ_i|^{−1}e^{−τ|v_i|/|ξ_i|}𝖦_i ≤ CK₀(τ)ρ². Moreover Σ_{|v_i|<2400η}|ξ_i|^{−1}𝖦_i ≤ Cρ², because gE_σ[η^{−1}1_{|v′|≤2401η}] ≤ η^{−1}g·min(1,Cη²/g²) ≤ C by (2.4). So, with an absolute constant A₁,
+(9.3) ρ(y) ≤ A₁∫_ℝK₀(c₈|y−y′|)ρ(y′)dy′+A₁∫_ℝe^{−c₁₃|y−y′|/(ηR)}ρ(y′)dy′.
+In the variable y (6.2) reads ∫_ℝlog₊(ρ/R₁)dy ≤ H/c₅. So for X > R₁ the set {y: ρ(y) > X} has measure at most Λ_X := H/(c₅log(X/R₁)). Choose y₀ with ρ(y₀) ≥ R/2 and split the integrals at ρ(y′) ≤ X and ρ(y′) > X:
+R/2 ≤ A₁X‖K₀(c₈|·|)‖_{L¹}+A₁R sup_{|𝖹|≤Λ_X}∫_𝖹K₀(c₈|y|)dy+2A₁XηR/c₁₃+A₁RΛ_X.
+Choose X, depending only on (j,P,E), so large that the second and the fourth term are ≤ R/16 each. For n ≥ n₀ the third one is ≤ R/16. So R ≤ CX. ∎
+
+**9.5. The marginal in ξ.** *Σ_{i:ξ_i∈𝖩}F_i(x) ≤ R₃|𝖩| for every x and every interval 𝖩 with |𝖩| ≥ ϵ.*
+*Proof.* By 9.2(i), F_i(x) ≤ ∫₀^∞e^{−c₉t}𝖦_i(x−tξ_i)dt. If k is the lattice point belonging to z(v′), then ξ_k = ξ₀ means that ξ′ lies in a certain interval of length ϵ, so by (2.1) 𝐄[g1_{ξ_k=ξ₀}] ≤ ϵ. So Σ_{i:ξ_i=ξ₀}𝖦_i ≤ ϵρ²+κ_nρ ≤ 2ϵR₂² (κ_n ≤ ϵe^{−n³}, n ≥ n₀). Hence Σ_{i:ξ_i=ξ₀}F_i ≤ 2ϵR₂²/c₉. Sum over the ≤ 2|𝖩|/ϵ columns in 𝖩. ∎
+
+**9.6. Proof of Theorem 7.** Let f be the limit in 8.2. By Proposition 7.3(ii), 9.1, 9.4 and 9.5 the bounds in (g) and the first two bounds in (h) hold for a.e. x. The bound ν(f)(x,v) ≥ c(1+|v|) follows from ν(f) ≥ ρ|v−ue₁| ≥ ρ_*(|v|−a) and from (9.2) for f(x,·), whose proof uses only the fluxes and the moments.
+(i) By (h) and (g), ‖Q⁺(f,f)(x,·)‖_{L¹}+‖ν(f)f(x,·)‖_{L¹} ≤ C for a.e. x. As ∂_xf = ξ^{−1}Q(f,f), for a.e. x,x′ and every δ′ > 0
+‖f(x,·)−f(x′,·)‖_{L¹} ≤ C|x−x′|/δ′+2·2δ′R₃,
+where the second term comes from {|ξ| ≤ δ′}. With δ′ = |x−x′|^{1/2}: ‖f(x,·)−f(x′,·)‖_{L¹(ℝ³)} ≤ C|x−x′|^{1/2} for |x−x′| ≤ 1. So after a change on a null set of x, f ∈ C^{1/2}(ℝ;L¹(ℝ³)), and all bounds hold for every x. If ‖f(x_k,·)−M₊‖_{L¹} ≥ ϵ′ for some x_k → ∞, then ‖f(x,·)−M₊‖_{L¹} ≥ ϵ′/2 on intervals of a fixed length around x_k, which contradicts (c). So f(x,·) → M_± in L¹(ℝ³) as x → ±∞. By (g), also ∫(e^{b₀|v|²}−1)M_±dv < ∞, and for b < b₀, R > 0
+∫e^{b|v|²}|f−M_±|dv ≤ e^{bR²}‖f−M_±‖_{L¹}+e^{−(b₀−b)R²}∫_{|v|>R}e^{b₀|v|²}(f+M_±)dv,
+where the last integral is bounded for R ≥ 1, uniformly in x. ∎

@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Independent reading 3: Sections 1.5 and 9 (complements) of `paper/bonnesen-counterexample`
 
-22 December 2026, 05:22–05:37 PT. Text read: `main.tex` md5 cc2110650223f7510a40534371220230 (26 pages, FINAL).
+22 December 2026, 05:22–05:38 PT. Text read: `main.tex` md5 cc2110650223f7510a40534371220230 (26 pages, FINAL).
 
-**Verdict: ACCEPT WITH FIXES. Fatal 0, major 0, minor 7.** All statements of Section 1.5 and all proofs of Section 9 are correct and complete; the seven points concern wording, one missing reference and notation. They are applied (`code_audit3/fixes.diff`, tested; new `main.tex` md5 14e473a34598260af85bf7d28d8c3361, 26 pages, no warnings). No theorem, no formula of a proof and no number of a statement, equation or section changed.
+**Verdict: ACCEPT WITH FIXES. Fatal 0, major 0, minor 7.** All statements of Section 1.5 and all proofs of Section 9 are correct and complete; the seven points concern wording, one missing reference and notation. They are applied (`code_audit3/fixes.diff`, tested; new `main.tex` md5 14e473a34598260af85bf7d28d8c3361, 26 pages, no warnings). No theorem and no number of a statement, equation or section changed; in the proofs only two letters are different (points 6, 7) and one reference is added (point 5).
 
 **Independence.** Every step was derived from the printed text before any other file of the folder was opened. `STATUS.md` and `REVISIONS.md` were read after that, for the merge. Not read: `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `SECOND_CHECK_optional.md`, `code_second_check/`, the target folders (of `code_audit2/fixes.diff` only the first three lines, for the format). Of Sections 2–8 I checked again what Section 9 uses: formulas (2.1)–(2.3), Lemmas 2.1, 2.2, 2.3 and 2.5, and the last paragraph of Section 7 (the axis of a body of revolution that is not a ball).
 
@@ -63,3 +63,7 @@ Novelty ("as far as we know"): two searches on 22 December 2026 (web, arXiv) fou
 - `check_theorem4.py`: pairs of profiles with exactly equal projections, d = 3, 4, 5 and (i,j) = (1,1), (1,2); M computed from the volume formula of Lemma 2.3 only. The quotient of M_{K₁} − M_{K₂} by ½γr^{2i+2j} tends to 1 with an error of order r², for example 1.0057, 1.0017, 1.0005 for r = 0.2, 0.1, 0.05 (d = 3).
 - `check_theorem5.py`: D𝒜, D²𝒜 and D²ℬ at the ball by differences, d = 3, 5, 7 and x = 0.35, 0.8; relative errors below 2·10⁻¹².
 - `check_algebra.py`: the identities behind (9.1), (9.9), (9.14) and the differential equation for w.
+
+## Outside this folder (not changed)
+
+The condition d ≥ 3 of point 1 is also not written in two sentences of sheet N109 (`problem.tex`, line 49, "A body of revolution with a real-analytic boundary …", and line 209, "With (iii) below this gives …") and in point (1) of the complements in its index text. The theorem on the sheet has it. Adding "in ℝ^d, d ≥ 3" is enough.

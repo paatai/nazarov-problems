@@ -1549,7 +1549,7 @@ problems:
   year: 2012
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: solved for d = 1 and d = 2, for d ≥ 3 in the range 1/p + 1/q ≤ d/(d − 1). Let T be a Calderón–Zygmund operator on ℝᵈ whose standard kernel is bounded qualitatively, as in the source, and let 1 < p, q < ∞, with 1/p + 1/q ≤ d/(d − 1) if d ≥ 3. Suppose that every dyadic cube Q supports functions b¹_Q ∈ L^p and b²_Q ∈ L^q of mean one such that T b¹_Q ∈ L^{q′}(Q) and T*b²_Q ∈ L^{p′}(Q), with normalized norms bounded uniformly in Q; the last two conditions are tested on Q only, not on 2Q. Then T is bounded on L²(ℝᵈ), with norm controlled by d, α, p, q and the implied constants. Proof: a cut-off that does not vary where b_Q is concentrated turns b_Q into a buffered test function, and the theorem of Hytönen and Nazarov for buffered systems applies. A second proof replaces their Cotlar inequality by one that needs no buffer and uses their theorem for maximal truncations. The same holds for the truncations T_δ, uniformly in δ, if T_δ and its adjoint are tested (this sentence was checked by the hostile audit and by both paper audits, but not reconstructed independently). New as far as we can tell. Known before without buffer: 1/p + 1/q ≤ 1 (Auscher–Yang, Auscher–Routin), and p, q ≤ 2 with 1/p + 1/q < 1 + 1/(d max(p, q)) (Martikainen–Mourgoglou–Tolsa for antisymmetric kernels; Merlo–Mourgoglou–Puliatti, unrefereed, in general); so the gain for d = 1 is small. Open: d ≥ 3 and 1/p + 1/q > d/(d − 1)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: for d ≤ 2 the buffer is not needed, for d ≥ 3 it can be dropped if and only if 1/p + 1/q ≤ d/(d − 1) (1 < p, q < ∞; every pair is decided). Setting, as in the source: T is a Calderón–Zygmund operator on ℝᵈ whose standard kernel is bounded qualitatively; every dyadic cube Q supports functions b¹_Q ∈ L^p and b²_Q ∈ L^q of mean one with T b¹_Q ∈ L^{q′}(Q) and T*b²_Q ∈ L^{p′}(Q), with normalized norms bounded uniformly in Q, tested on Q only and not on 2Q; the question is whether the norm of T on L² is controlled by these constants. In the range above the answer is yes: a cut-off that does not vary where b_Q is concentrated makes the test functions buffered, and the theorem of Hytönen and Nazarov for buffered systems applies. The same holds for the truncations T_δ, uniformly in δ (checked by the hostile audit and by both paper audits; reconstructed independently only for 1/p + 1/q ≤ 1). Beyond this range the answer is no: there are smooth kernels with uniform Calderón–Zygmund constants and uniform test functions for which ‖T‖ is arbitrarily large, and also one standard kernel with |K| ≤ 1 for which T is not bounded. The counterexample is a multiscale operator for which T b_Q is not better than b_Q, corrected at much finer scales: the surplus is carried out of Q along curves, which is cheap because curves have codimension d − 1. The test functions of the counterexample are given on the dyadic cubes, and for p, q < 2 (always the case if d = 3) also on all cubes. New as far as we can tell. Known before without buffer: 1/p + 1/q ≤ 1 (Auscher–Yang, Auscher–Routin), and p, q ≤ 2 with 1/p + 1/q < 1 + 1/(d max(p, q)) (Martikainen–Mourgoglou–Tolsa for antisymmetric kernels; Merlo–Mourgoglou–Puliatti, unrefereed, in general). Open variants with stronger hypotheses, for d ≥ 3 and 1/p + 1/q > d/(d − 1): the same test functions for all truncations of T at once (the formulation of the last two papers), and antisymmetric kernels'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: H. Martikainen, M. Mourgoglou, X. Tolsa, J. Funct. Anal. 274 (2018); unbuffered testing in a range beyond duality
@@ -1561,20 +1561,21 @@ problems:
   papers:
   - local-tb-unbuffered
   target: local-tb-unbuffered
-  progress: partial
-  result: partial
-  short_title: 'Local Tb theorem with L^p test functions: testing Tb_Q on the cube Q itself suffices for all exponents if d = 1, 2, and for 1/p + 1/q ≤ d/(d − 1) if d ≥ 3'
+  progress: full
+  result: solved
+  short_title: 'Local Tb theorem with L^p test functions: testing Tb_Q on the cube Q itself suffices for all exponents if d ≤ 2; for d ≥ 3 exactly if 1/p + 1/q ≤ d/(d − 1), with counterexamples beyond'
   keywords:
   - local Tb theorem
   - Calderón–Zygmund operators
   - accretive systems
   - testing conditions
-  - Cotlar inequality
-  - maximal truncations
+  - counterexample
+  - multiscale construction
+  - stopped random walk
   - Hardy–Littlewood–Sobolev inequality
   - cut-off functions
-  recorded: '2026-12-21 23:47 PT'
-  recorded_commit: '69d4f753'
+  - Cotlar inequality
+  recorded: '2026-12-22 05:38 PT'
 - id: N050
   slug: rectifiability-from-a-bounded-n-riesz-transform
   title: Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version

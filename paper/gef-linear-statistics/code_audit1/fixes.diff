@@ -9,6 +9,15 @@
  \end{abstract}
  
  \maketitle
+@@ -227,7 +227,7 @@
+ 
+ Large deviations of additive functionals of stationary Gaussian processes go back to Donsker and Varadhan \cite{DV}. For quadratic functionals Bryc and Dembo \cite{BD} and Bercu, Gamboa and Rouault \cite{BGR} proved large deviation principles in which the limit of the exponential moments is not steep, so that the rate function has a linear part. These works do not treat the logarithm, which is unbounded below, or weights that vary in space.
+ 
+-Theorem~\ref{thm:macro} is close to known results on random polynomials. Let $P_N$ be the Taylor polynomial of $F$ of degree $N$. The empirical measures of the zeros of $P_N(\sqrt N\,\cdot)$ satisfy a large deviation principle with speed $N^2$. This is due to Zeitouni and Zelditch \cite{ZZ} for a class of weights that does not contain this case, and to Butez \cite[Theorem~5.2]{ButT} in this case; see also \cite{But}. Ghosh and Nishry \cite{GN19} used the truncation of $F$ at the degree $\alpha r^2$ and the same functional to study the number of zeros in a disc, and Nishry and Wennman \cite{NW} brought the functional into the form of a Dirichlet integral with an obstacle; see also Dinh, Ghosh and Wu \cite{DGW}. An upper bound of the form $e^{-c'r^4}$ for the probabilities is stated without proof in \cite[Section~8.5]{GN19}. We prove Theorem~\ref{thm:macro} directly from the joint density of the zeros of a random polynomial.
++Theorem~\ref{thm:macro} is close to known results on random polynomials. Let $P_N$ be the Taylor polynomial of $F$ of degree $N$. The empirical measures of the zeros of $P_N(\sqrt N\,\cdot)$ satisfy a large deviation principle with speed $N^2$. This is due to Zeitouni and Zelditch \cite{ZZ} for a class of weights that does not contain this case, and to Butez \cite[Theorem~5.2]{ButT} in this case; see also \cite{But}. Ghosh and Nishry \cite{GN19} used the truncation of $F$ at the degree $\alpha r^2$ and the same functional to study the number of zeros in a disc, and Nishry and Wennman \cite{NW} brought the functional into the form of a Dirichlet integral with an obstacle; see also Dinh, Ghosh and Wu \cite{DGW}. For smooth $h$ the upper bound $\PP\{|\nbar(r,h)|>cr^2\}\le e^{-c'r^4}$ follows from a theorem of Drewitz, Liu and Marinescu on Gaussian holomorphic sections \cite[Theorem~1.2 and Example~3.5]{DLM}; a bound of this form was stated before, without proof, in \cite[Section~8.5]{GN19}. For compact manifolds the corresponding bound is due to Shiffman, Zelditch and Zrebiec \cite[Theorem~1.5]{SZZ}. We prove Theorem~\ref{thm:macro} directly from the joint density of the zeros of a random polynomial.
+ 
+ Our two correlation inequalities (Lemma~\ref{lem:corr}) are related to the following results for finite Gaussian vectors. The special case $w=0$ of the first one is due to Wei \cite{Wei}. The second one is the complex form of an inequality of Lan, Ouimet and Sun \cite{LOS}. The first one in general rests on the FKG inequality \cite{FKG}. For positive exponents a correlation inequality of Barthe and Cordero-Erausquin \cite{BCE} for plurisubharmonic functions implies that $p(s)$ is the supremum over $L$ of the expressions in Theorem~\ref{thm:p} for $s>0$ as well; we do not need this. The decomposition of $F$ into independent parts by means of white noise is due to Tsirelson \cite{Ts08,Ts19}.
+ 
 @@ -599,13 +599,13 @@
  \[
  \Sigma_N'=\pi^{-n}\prod_{k=0}^nk!\ e^{N^2/2}\int_{B_N}\prod_{i<j}|z_i-z_j|^2\prod_ie^{-V(z_i)}dA(z_i).
@@ -65,3 +74,23 @@
  
  Suppose that the theorem is false. Then there are $\eps>0$ and $r_j\to\infty$, $t_j\to\infty$ for which the inequality fails, and $t_j\le(1-\eps)\frac{r_j^3}\pi\|h\|_{L^1}$ if $M_+=0$. We pass to a subsequence for which $t_j/r_j\to\kappa\in[0,\infty]$ and $t_j/r_j^3\to c\in[0,\infty]$. Let $\Pi_j=-\log\PP\{r_j\,\nbar(r_j,h)>t_j\}$ and $R_j=R_+(r_j,t_j)$. We show that $\Pi_j/R_j\to1$ in all cases, which is a contradiction. All probabilities below are non-increasing in $t$.
  \begin{enumerate}
+@@ -1153,6 +1162,9 @@
+ \bibitem{DV}
+ M.~D.~Donsker, S.~R.~S.~Varadhan, \emph{Large deviations for stationary Gaussian processes}, Comm. Math. Phys. \textbf{97} (1985), no.~1-2, 187--210.
+ 
++\bibitem{DLM}
++A.~Drewitz, B.~Liu, G.~Marinescu, \emph{Gaussian holomorphic sections on noncompact complex manifolds}, J. Inst. Math. Jussieu \textbf{24} (2025), no.~4, 1197--1262. The numbers of the theorem and of the example are those of arXiv:2302.08426.
++
+ \bibitem{FKG}
+ C.~M.~Fortuin, P.~W.~Kasteleyn, J.~Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm. Math. Phys. \textbf{22} (1971), no.~2, 89--103.
+ 
+@@ -1186,6 +1198,9 @@
+ \bibitem{SW}
+ K.~Seip, R.~Wallst\'en, \emph{Density theorems for sampling and interpolation in the Bargmann--Fock space. II}, J. Reine Angew. Math. \textbf{429} (1992), 107--113.
+ 
++\bibitem{SZZ}
++B.~Shiffman, S.~Zelditch, S.~Zrebiec, \emph{Overcrowding and hole probabilities for random zeros on complex manifolds}, Indiana Univ. Math. J. \textbf{57} (2008), no.~5, 1977--1997. The theorem number is that of arXiv:0805.2598.
++
+ \bibitem{Ts08}
+ B.~Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, preprint, 2008, arXiv:0801.1050.
+ 

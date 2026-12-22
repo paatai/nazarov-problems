@@ -65,3 +65,20 @@ for count, i in enumerate(order, 1):
     l2 = rng.uniform(1e7, 1e8); y = wrap(l2*t); F += Hh[i]*np.exp(1j*(mu0+k[i]*lam)*t)*ps*(D(y, L2)**(2*M2)/m2-1); inS |= abs(y) <= 2*e2
     if count in (1, 100, 500, len(order)):
         print('    after %4d children: share of S=%.4f; sup|F|=%.1f, sup off S=%.2e, L1 mean=%.4f' % (count, inS.mean(), abs(F).max(), abs(F[~inS]).max(), abs(F).mean()))
+
+print('(6) estimate (3.1), part with H, 60 digits: 625 * sum |H_n| (1+|n|)^4 for eps=0.5, L=13')
+from mpmath import mp, mpf, mpc, sin as msin, exp as mexp, pi as mpi
+mp.dps = 60
+def fft(a):
+    n = len(a)
+    if n == 1: return a
+    e, o = fft(a[::2]), fft(a[1::2]); w = mexp(-2j*mpi/n); z = mpc(1); lo, hi = [], []
+    for x, y in zip(e, o): lo.append(x+z*y); hi.append(x-z*y); z *= w
+    return lo+hi
+mf = lambda x: mexp(-1/x) if x > 0 else mpf(0)
+mz = lambda x: mf(2-abs(x))/(mf(2-abs(x))+mf(abs(x)-1))
+def weighted(M, eps=mpf(1)/2, L=13, n=4096):
+    xs = [2*mpi*i/n if i <= n//2 else 2*mpi*i/n-2*mpi for i in range(n)]
+    V = [mpf(1) if x == 0 else (msin(L*x/2)/(L*msin(x/2)))**(2*M) for x in xs]; b = sum(V)/n
+    Hh = fft([v/b*(1-mz(x/eps)) for v, x in zip(V, xs)]); return 625*sum(abs(h)/n*(1+min(i, n-i))**4 for i, h in enumerate(Hh) if min(i, n-i) < 3*n//8)
+for M in (5, 10, 20, 30, 40): print('    M=%d: %s' % (M, mp.nstr(weighted(M), 3)))

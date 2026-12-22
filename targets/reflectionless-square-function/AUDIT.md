@@ -24,7 +24,7 @@ No fix changes a statement or an argument.
 
 **Independence.** Audit B did not open audit A or any `blind_*` file before its final version. The blind reconstruction used only `blind_statements_A.md`. The recorder is the author of audit B; the other two files were opened after audit B was final.
 
-**Part 2** (`constructor_A2.md`: small scales for all k, and the exponent 2k/3 itself) is not part of this verdict. It is in its own checks.
+**Part 2** (`constructor_A2.md`: small scales for all k, and the exponent 2k/3 itself): see "Verdict on part 2" below.
 
 ## The one step that is numerical in the blind reconstruction: a second complete proof
 *Claim.* Let d <= 11, 0 <= κ < 2, 3 < s < d-3-κ. Then the argument θ of k_l(ξ) lies in (0,π) for all l >= 0 and ξ > 0.
@@ -121,3 +121,74 @@ Multiplier formula to 14 digits; identity for non-radial densities; sign of the 
 
 ## Recorded
 Part 1 recorded at 04:51 PT. Sheets N052 (Theorems I and II), N047 (Theorem at the beginning of the progress section) and N055 (Theorem and Corollary); status partial on all three; literature status unchanged. N051 is not affected. One dated line each in `catalog/openness/B_riesz.md` (P082-Q2/P083-Q3/P118-Q1; P092-Q2/P104-Q1; P104-Q3).
+
+---
+
+# Part 2: planarity at small scales, and the exponent 2k/3 (N052(a), N055)
+
+## Verdict on part 2 (22 December 2026, 05:38 PT): VERIFIED — N052 and N055 stay partial
+
+Object: `constructor_A2.md` with the corrections in `errata_A2.md`. Notation as above; δ_ν(x,r) is the distance between r^{-k}ν(x+r·) and the multiples of H^k on k-planes through 0 (plus a second moment term), χ_R a smooth cut-off.
+
+| Statement | Hostile audit A2 (05:23 PT) | Blind reconstruction A2 (level 1; 05:28 PT) |
+|---|---|---|
+| Theorem A2.1, under (P): ∫∫ δ_ν(x,r)^2 (dr/r) dν <= C R^{-2(k-s)} μ(B(0,2R)) for ν = χ_Rμ; δ_μ(x,r) -> 0 as r -> 0 for μ-a.e. x | VALID | VALID, own complete proof, different |
+| Theorem A2.2, under (P): limsup R^{-2k/3} μ(B(0,R)) = infinity for every nice reflectionless μ != 0 | VALID; a further, shorter proof is in the report, Section 4 | VALID, own complete proof, different; it does not use Theorem A2.1 |
+| Section 4 of `constructor_A2.md` (notes) | not audited as a proof | not part of the statements |
+
+**Theorem A2.1 now has two proofs, Theorem A2.2 has three.** No statement had to be corrected.
+
+**Independence.** The blind reader opened only `blind_statements_A2.md` and `blind_statements_A.md`. The audit was final before the recorder opened the blind reconstruction. The facts (F1)–(F7) given to the blind reader are results of part 1: Lemma 6.2 and Proposition 6.3(a); Proposition 6.3(b) with every C_1 > 0 (checked in the audit of part 2); (3.8), 4.1(a), 6.1; 4.4; 4.5; 5.1; Theorems 1 and 5(a). All of them are verified above.
+
+## How the proofs differ
+1. *Theorem A2.1.* First proof: all estimates carry a weight r^{2τ}. The square functions with the moment condition at the exponent k-τ are bounded; the change of the moment condition costs a factor τ^2, and an inequality for the heat kernels of k-planes loses only 1/τ (Lemmas A–C). Second proof: the square functions with the moment condition at the exponent k are bounded directly (Fatou's lemma as κ -> 2(k-s)). Then a one-scale estimate, δ^2 <= C·(averages of the square functions) + η·(averages of δ^2), is proved by compactness and linearization at a plane, and the last term is absorbed. No heat kernel is used.
+2. *Linearization.* Both proofs find that harmonics of degree 3 are needed: with degree at most 2 all harmonic height functions remain, with degree 3 only affine ones. Checked numerically and in exact arithmetic for k = 2, 3, 4 (`code_audit_A2/kernel_k.py`, `code_blind_A2/check_linear.py`).
+3. *Theorem A2.2.* All proofs use that at the growth exponent 2k/3 the critical bound is invariant under scaling, so that only the third power of M_* = limsup R^{-2k/3}μ(B(0,R)) enters. First proof: the integral of δ_μ^2 is finite, so blow-downs of μ are multiples of H^k on planes, and M_* = 0. Second proof: if M_* > 0, there are sets of measure about R^{2k/3} at arbitrarily large distance from 0, and each contributes a fixed amount to a finite integral. Third proof: the scales r >= R/A contribute little for large R, which gives M_*^3 <= o(1)·M_*^3 as A -> infinity.
+The sheet N052 follows the second proof of Theorem A2.1, the sheet N055 the second proof of Theorem A2.2.
+
+## Third reading of `blind_reconstruction_A2.md` (22 December 2026, 05:32–05:36 PT)
+The reader is the recorder, who also wrote the audit. **No gap and no error.**
+
+| Section | What was checked | Result |
+|---|---|---|
+| 1 | admissible functions, number κ', passage κ -> κ_c, scaling (1.4) | correct |
+| 2.1–2.4 | growth of h_κ; uniform bound of J with Hardy's inequalities; finite critical square function with the constant Λ_0^3 | correct |
+| 2.5, 2.6 | mass far from 0; lower bound at one scale, with the factor 2^{i(k-1)} that compensates the number of scales; upper bound at large scales; rigidity | correct |
+| 3.1–3.3 | bound (3.1); averaging operator (3.2) with a cut-off weight; Lemmas 3.1, 3.2 (stability of planes) | correct |
+| 3.4 | finiteness of I_ε, absorption, limit ε -> 0; pointwise statement | correct |
+| 3.5–3.7 | normalization; growth (3.6); the limit is a plane through 0 (one homogeneity at the centre excludes other planes and point masses); comparison of planes; tails | correct |
+| 3.8 | Lemma 3.4: one fine scale t with mollification at t^2; gain t^{2-τ/2} | correct |
+| 3.9, 3.10 | uniform convergence of the functionals; heights in L^2; form of the limit | correct |
+| 3.11–3.13 | equations (3.17), (3.18); constant density from degree 1, affine heights from degrees 1 and 3; contradiction | correct |
+
+## Files of part 2
+| File | md5 | Remarks |
+|---|---|---|
+| `constructor_A2.md` | 0e40260663450aaac7385bf7bb3955ff | audited version ebcc6b8b38eeb5d1f73425a7f20267aa; after that only the section "Errata after the audit" was added |
+| `errata_A2.md` | 269473946f2b0de7ddc70cdae18f4ba1 | corrections by the author; read by the auditor, all correct |
+| `blind_statements_A2.md` | da8c18580e30a138db6b29bd641a7def | level 1 |
+| `audit_hostile_A2.md` | 60fc39393268ca47649851a13670eef3 | final, 05:23 PT |
+| `blind_reconstruction_A2.md` | 6b0cb1a680647f87476f36a4b73f0192 | final, 05:28 PT |
+| `code_A2/`, `code_audit_A2/`, `code_blind_A2/` | | checks; no proof depends on them |
+
+## Fixes required by the audit
+| Fix | Where it is done |
+|---|---|
+| F1 (title), F3 (last sentence of Theorem A2.2) | errata 2, 3 of `constructor_A2.md` |
+| F2 (credits: Jaye–Nazarov–Tolsa, Theorem 3.2; Tolsa's α-coefficients) | errata 4; sheet N052 |
+| F4 (the multiple of H^k may tend to 0; both theorems are empty for k = 2, s < 4/3+η_d) | sheets N052 and N055 |
+| F5 (definitions on the sheets) | sheet N052, Theorem III; δ is not used on N055 |
+
+All fixes are applied.
+
+## Known and new (part 2)
+Both theorems are new as far as we can tell (searches by the author, the auditor and the blind reader, 22 December 2026). Related: Jaye–Nazarov–Tolsa 2018, Theorem 3.2 (β-coefficients, integer dimension); Tolsa 2009; Chousionis–Garnett–Le–Tolsa 2016; Azzam–David–Toro 2016 (doubling measures).
+
+## Open after part 2
+The list "Open" above is unchanged. Not treated: the critical exponent 2k/(3s+3-2k) for all large R.
+
+## Not part of this record
+`constructor_A3.md` (gaps in the support, 05:23 PT) has not been checked by anybody.
+
+## Recorded
+Part 2 recorded at 05:38 PT. Sheets N052 (Theorem III, step (vii) of the outline, credits, 2 new references) and N055 (part (b) of the Theorem now for every g <= 2k/3, outline), one sentence on N047. Status partial on all three; literature status unchanged. One dated line each in `catalog/openness/B_riesz.md` (P092-Q2/P104-Q1; P104-Q3).

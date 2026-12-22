@@ -90,8 +90,7 @@ For all $n\ge1$, all symmetric convex bodies $K\subset\R^n$ and all $1<p<\infty$
 Consequently $\eps^*_K(p,\lambda)\le\bigl(\frac p{p-1}\bigr)^{1/p}-1$ for all $\lambda\in[0,1]$.
 \end{theorem}
 
-So for fixed $p$ and $\lambda\in(0,1]$ the number $\eps^*_K(p,\lambda)$ lies between two positive constants that depend neither on $n$ nor on $K$. This answers the question about the dependence on $n$. 
-The next theorem concerns the dependence on $\lambda$ for a fixed dimension.
+So for fixed $p$ and $\lambda\in(0,1]$ the number $\eps^*_K(p,\lambda)$ lies between two positive constants that depend neither on $n$ nor on $K$. This answers the question about the dependence on $n$. The next theorem concerns the dependence on $\lambda$ for a fixed dimension.
 
 \begin{theorem}\label{thm:small}
 Let $n\ge1$ and $1<p<\infty$, and let $K\subset\R^n$ be a symmetric convex body.
@@ -132,7 +131,7 @@ For Euclidean balls and $\lambda=1$ the best constant in \eqref{eq:lower} is $(\
 
 \emph{Upper bounds for operator norms.} The norm of $M_0$ on $L^p(\R^n)$ is bounded independently of $n$ for Euclidean balls and $p>1$ (Stein \cite{St82,SS}), for all $K$ and $p=2$ (Bourgain \cite{Bo86a}), for all $K$ and $p>\frac32$ (Bourgain \cite{Bo86b}, Carbery \cite{Ca}), for the unit balls of $\ell^n_q$, $1\le q<\infty$, and $p>1$ (M\"uller \cite{Mu}), and for cubes and $p>1$ (Bourgain \cite{Bo14}). See the survey \cite{DGM}, and \cite{KMPW} and the unrefereed preprint \cite{KNW} for discrete analogues. These theorems do not give lower bounds for $\nm{M_\lambda f}_p/\nm f_p$. But one idea is common: in Bourgain's proof for $p=2$ the averages over $x+rK$ are compared with the Poisson semigroup, by means of the decay of the Fourier transform of $\one_K$. We compare them with the heat semigroup. We do not need a bound for a maximal function of the difference; a bound in $\ell^p$ over the dyadic scales suffices. This is elementary, and it works for all $K$ and all $p>2$.
 
-As far as we know, Theorem~\ref{thm:main}, Theorem~\ref{thm:upper} for bodies other than cubes, Theorem~\ref{thm:small}(a) and~(c), and the results of Section~\ref{sec:joint} are new. The problem sheet \cite{N029} contains the first three of them, with short versions of the proofs.
+As far as we know, Theorem~\ref{thm:main}, Theorem~\ref{thm:upper} for bodies other than cubes, Theorem~\ref{thm:small}(a) and~(c), and the results of Section~\ref{sec:joint} are new. The problem sheet \cite{N029} contains the first three of them, with short versions or sketches of the proofs.
 
 \subsection{Ideas of the proofs}
 \emph{Theorem~\ref{thm:main}.} By a linear change of variables we may assume that the uniform distribution on $K$ has the identity as its covariance matrix. Then $K$ contains the Euclidean unit ball. Let $u_t=e^{t\Delta/2}f$, $h=M_\lambda f-f$ and
@@ -281,7 +280,7 @@ Let $K$ be in normal position, $3\le p<\infty$, $0<\lambda\le1$, $0\le f\in L^p(
 \end{proposition}
 
 \begin{proof}
-$h\in L^p$, because $M_\lambda$ is bounded on $L^p(\R^n)$ (only $h\in L^p$ is used, not the size of the norm), and $h\ge0$ almost everywhere. We apply $P_t$ to \eqref{eq:basic}. Since $P_t$ commutes with translations and with $A_r$,
+We have $h\ge0$ almost everywhere. If $h\notin L^p(\R^n)$, there is nothing to prove; so let $h\in L^p(\R^n)$. We apply $P_t$ to \eqref{eq:basic}. Since $P_t$ commutes with translations and with $A_r$,
 \begin{equation}\label{eq:ut}
 A_ru_t(x+v)\le u_t(x)+P_th(x)\qquad\text{for all }x\in\R^n,\ t,r>0\text{ and }\nm v_K\le\lambda r .
 \end{equation}
@@ -388,7 +387,7 @@ Let $K\subset\R^n$ be a symmetric convex body in normal position, $0<\lambda\le1
 \end{theorem}
 
 \begin{proof}
-Let $p\ge3$ and $h=M_\lambda f-f$. By \eqref{eq:basic} with $v=0$ the hypothesis of Proposition~\ref{prop:B} holds. Let $C_p$ be the constant of Proposition~\ref{prop:B}. If $C_p\cB_p(f)\le\frac12\nm f_p$, then $\nm h_p\ge\frac1{2C_p}\nm f_p\ge\frac{\mu^2}{2C_p}\nm f_p$. Otherwise $\cB_p(f)^p>(2C_p)^{-p}\nm f_p^p$, and Proposition~\ref{prop:A} gives $\nm h_p\ge c_p\mu^2\nm f_p$. This proves \eqref{eq:diffmu}. Since $(\alpha+\beta)^p\ge\alpha^p+\beta^p$ for $\alpha,\beta\ge0$,
+Let $p\ge3$ and $h=M_\lambda f-f$. We may assume $h\in L^p(\R^n)$. By \eqref{eq:basic} with $v=0$ the hypothesis of Proposition~\ref{prop:B} holds. Let $C_p$ be the constant of Proposition~\ref{prop:B}. If $C_p\cB_p(f)\le\frac12\nm f_p$, then $\nm h_p\ge\frac1{2C_p}\nm f_p\ge\frac{\mu^2}{2C_p}\nm f_p$. Otherwise $\cB_p(f)^p>(2C_p)^{-p}\nm f_p^p$, and Proposition~\ref{prop:A} gives $\nm h_p\ge c_p\mu^2\nm f_p$. This proves \eqref{eq:diffmu}. Since $(\alpha+\beta)^p\ge\alpha^p+\beta^p$ for $\alpha,\beta\ge0$,
 \[
 \nm{M_\lambda f}_p^p=\nm{f+h}_p^p\ge\nm f_p^p+\nm h_p^p\ge\bigl(1+c_p^p\,\mu^{2p}\bigr)\nm f_p^p .
 \]

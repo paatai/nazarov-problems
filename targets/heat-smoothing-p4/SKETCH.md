@@ -33,3 +33,17 @@ R(f) = E|f|^{p-2} f Lf / (d E|f|^p), f with Hermite degrees in [d, D]:
    It cannot hold for 1 < p < 2 (counterexamples in high-dimensional Gauss space).
 Possible reason (to test): for f = sum f_n (chaos components) the array E f_a f_b f_c f_e / E h_a h_b h_c h_e is a moment array of a positive measure
    (then every inequality for level multipliers on L^4 reduces to one variable).
+
+## 05:40 PT. State
+SEMIGROUP FORM of the reduction, p = 4 (code_A/semigroup_nd.py): sup ||e^{-tL}f||_4/||f||_4 over degrees [d,D] in the plane = value in one variable to 1e-16
+  for (d,D,t) = (2,8,.05), (2,8,.3), (3,9,.1), (4,12,.02), (4,12,.2); the same for p = 2.5, 3 (fine quadrature). For p = 4/3 the plane value is LARGER
+  (0.0645 against 0.0623, d=2, D=6, t=.2, quadrature converged to 1e-4), in agreement with the known failure for p < 2.
+=> Conjecture (1D_p), p >= 2: this supremum does not depend on the dimension.
+THEOREM (proved, to be written): (1D_p) implies the heat smoothing conjecture in Gauss space, every dimension, every p > 2, with the constant of the
+  known one-variable theorem (decay with constant 2 in one variable -> all dimensions by (1D_p) -> tensor powers remove the 2).
+Dead ends for proving (1D_p):
+- moment representation of the four-fold correlations by one-variable ones: false (levels {1,3}, numerical, moment_test.py);
+- projection onto one direction: false at p = 4. Exact example f = y(6 - x^2 - y^2): R_4(f) = 49/15, every projection is sin(theta)(5t - t^3)
+  with R_4 = 89/27 > 49/15 (checked by hand). Also false at p = 2 (exact certificate, projection_exact.py).
+Norming form (N_p) (cube, proved equivalent to the conjecture): signed powers sgn(g)|g|^{2/p} of polynomials g of degree <= k stay at L^p distance
+  >= c |g|_2^{2/p} from the tail space T_{Ck}.

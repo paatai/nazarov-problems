@@ -185,3 +185,17 @@ If $\mu(B(0,R))=O(R^{2k/3})$, the integral over all $R^d$ and all scales is fini
 ```
 
 **For N052, after item (6) of [A, 14.1]:** replace ``for every $g<\frac{2k}3$'' in the statement about the upper limit by ``for $g=\frac{2k}3$ (and hence for every smaller $g$)''.
+
+---
+
+# Errata after the audit (22 December 2026)
+
+Added by the recorder after the hostile audit and the blind reconstruction. No statement, constant or argument changes. The audited text is everything above this section (md5 ebcc6b8b38eeb5d1f73425a7f20267aa).
+
+1. The eleven points of `errata_A2.md` (md5 269473946f2b0de7ddc70cdae18f4ba1) belong to the corrected text.
+2. *Title.* Read "for non-integer s with s<=3, or s>=d-3, or d<=11".
+3. *Theorem A2.2, last sentence.* Read "for every nice reflectionless μ != 0".
+4. *Credit, Lemma B (Section 2.2).* For integer n and measures with finite n-density, a bound of β-coefficients by a square function is Theorem 3.2 of B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018), 60–112. Coefficients that measure the distance to multiples of H^k on planes go back to X. Tolsa, Proc. Lond. Math. Soc. (3) 98 (2009), 393–426; for AD-regular measures and square functions see V. Chousionis, J. Garnett, T. Le, X. Tolsa, Trans. Amer. Math. Soc. 368 (2016), 6063–6102.
+5. *Other proofs.* Theorem A2.1 has a second proof and Theorem A2.2 two more: `blind_reconstruction_A2.md`, Sections 2 and 3, and `audit_hostile_A2.md`, Section 4. Theorem A2.2 does not need Theorem A2.1.
+6. *Sections 4 and 5.* Section 4 contains notes only; nothing of it is recorded. The texts of Section 5 are replaced by the sheets N052 and N055.
+

@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 ## Independent reading of the complements (22 December 2026, 05:37 PT)
 
 Before: `main.tex` md5 cc2110650223f7510a40534371220230, 26 pages, 24 references. After: `main.tex` md5 14e473a34598260af85bf7d28d8c3361, 26 pages, 25 references.
-`AUDIT_paper_3_complements.md` (Sections 1.5 and 9): ACCEPT WITH FIXES, fatal 0, major 0, minor 7, all applied. No theorem, no formula of a proof and no number of a statement, equation or section changed. Exact text: `code_audit3/fixes.diff`.
+`AUDIT_paper_3_complements.md` (Sections 1.5 and 9): ACCEPT WITH FIXES, fatal 0, major 0, minor 7, all applied. No theorem and no number of a statement, equation or section changed; in the proofs only two letters (points 6, 7) and one reference (point 5). Exact text: `code_audit3/fixes.diff`.
 
 | Point | Place | Change |
 |---|---|---|

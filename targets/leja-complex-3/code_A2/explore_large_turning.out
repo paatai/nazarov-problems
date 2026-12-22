@@ -6,3 +6,12 @@ annealing: best log I_1 found (tau = 1), points mutually Delta-separated
   circle   q= 40 Delta=0.005  best log I_1 =  2.58   log(1/Delta) = 5.30
   bent90   q= 20 Delta=0.020  best log I_1 =  2.20   log(1/Delta) = 3.91
   bent90   q= 40 Delta=0.005  best log I_1 =  2.44   log(1/Delta) = 5.30
+  square   q= 20 Delta=0.020  best log I_1 =  2.14   log(1/Delta) = 3.91
+  square   q= 40 Delta=0.005  best log I_1 =  2.41   log(1/Delta) = 5.30
+structured sequences with a dense far block: largest log I_1 over 40 random interleavings
+  L       Delta=1/64    max log I_1 =   -50.69   log(1/Delta) = 4.16
+  L       Delta=1/256   max log I_1 =  -270.60   log(1/Delta) = 5.55
+  square  Delta=1/64    max log I_1 =   -61.09   log(1/Delta) = 4.16
+  square  Delta=1/256   max log I_1 =  -460.01   log(1/Delta) = 5.55
+  Z       Delta=1/64    max log I_1 =  -196.61   log(1/Delta) = 4.16
+  Z       Delta=1/256   max log I_1 =  -822.05   log(1/Delta) = 5.55

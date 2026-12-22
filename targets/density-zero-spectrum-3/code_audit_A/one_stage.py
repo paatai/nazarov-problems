@@ -4,10 +4,11 @@ def f(u): return np.where(u>0,np.exp(-1/np.where(u>0,u,1)),0.)
 def eta(u): return f(u)/(f(u)+f(1-u))
 def gauss(a,b,n):
     x,w=np.polynomial.legendre.leggauss(n); return (a+b)/2+(b-a)/2*x,(b-a)/2*w
-s,ws=gauss(-1,1,400); ps=f(1-s*s); ps/=np.sum(ws*ps)
+s,ws=gauss(-1,1,800); ps=f(1-s*s); ps/=np.sum(ws*ps)
 def psih(u):
     u=np.asarray(u,float); out=np.empty(u.size); v=u.ravel()
     for i in range(0,v.size,20000): out[i:i+20000]=np.cos(np.outer(v[i:i+20000],s))@(ws*ps)
+    out[np.abs(v)>1000]=0.                               # |psih(u)| ~ exp(-sqrt u) < 1e-13 there; the quadrature is not valid beyond
     return out.reshape(u.shape)
 chi=lambda x: eta(1-np.abs(x)); rho=lambda t: eta(2-2*np.abs(t))
 def Phi(x,a,b,u,v): return eta((x-a+v)/(v-u))*eta((b+v-x)/(v-u))
@@ -54,4 +55,4 @@ def run(T,kap,M,A,seed=0):
     print(f"T={T:4d} Lam={Lam:.0f} w={w:.1e} |supp|={pulses:.3f} (bound {8*T/np.pi/A*N:.3f}) | band {band/emax:.1e} old zone: enlarged cut-off {old/emax:.1e}, same cut-off {wrong/emax:.1e} | "
           f"copies m=1: at {res[0]/emax:.1e} off {res[1]/emax:.1e}; m=M/2,M: at {res[2]/emax:.1e} off {res[3]/emax:.1e}; m>M (all points) {res[5]/emax:.1e}; m=20M {res[7]/emax:.1e}; gap {g/emax:.1e}",flush=True)
 if __name__=='__main__':
-    for T in (16,32,64,128,256): run(T,20,3,12)
+    for T in (16,32,64,128): run(T,20,3,12)

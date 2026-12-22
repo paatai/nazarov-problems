@@ -60,17 +60,18 @@ def cold(xi, en, J, R):                      # follow the solutions of the momen
             if g[2]*j > 0: cur.append((b, k, g[1]))
         if prev is not None and len(prev) == len(cur):
             for (b0, k0, d0), (b1, k1, d1) in zip(prev, cur):
-                if d0*d1 < 0:                   # refine by bisection in kappa along the curve
-                    lo, hi = k0, k1
-                    for _ in range(80):
-                        km = (lo+hi)/2; bm = brentq(lambda b: val(b, km)[0], min(b0, b1)-1, max(b0, b1)+1, xtol=1e-14); dm = val(bm, km)[1]
-                        lo, hi = (km, hi) if dm*d0 > 0 else (lo, km)
-                    e = bm*xi-km*en; w = np.exp(e-e.max()); a = np.array([np.log(j/(w@xi))-e.max(), bm, -km])
-                    if not any(np.hypot(a[1]-q[1], a[2]-q[2]) < 1e-3*(1+np.hypot(a[1], a[2])) for q in out): out.append(a)
+                if d0*d1 < 0:                   # polish with Newton in (beta, kappa)
+                    bm, km = (b0+b1)/2, (k0+k1)/2
+                    for _ in range(200):
+                        e = bm*xi-km*en; w = np.exp(e-e.max()); c1, c2 = xi*(xi-A), xi*(en-B)
+                        d = np.linalg.solve([[w@(c1*xi), -(w@(c1*en))], [w@(c2*xi), -(w@(c2*en))]], [-(w@c1), -(w@c2)]); q = max(1, np.abs(d).max()/2); bm += d[0]/q; km += d[1]/q
+                        if np.abs(d).max() < 1e-12: break
+                    e = bm*xi-km*en; a = np.array([np.log(j/(np.exp(e-e.max())@xi))-e.max(), bm, -km])
+                    if np.abs(d).max() < 1e-9 and not any(np.hypot(a[1]-q[1], a[2]-q[2]) < 1e-3*(1+np.hypot(a[1], a[2])) for q in out): out.append(a)
         prev = cur
     return out
 
-tot, cnt, wrong, conn, fail, inad, cnti, dimbad, two, extra = 0, {}, 0, 0, 0, 0, {}, 0, 0, 0
+tot, cnt, wrong, conn, fail, inad, cnti, dimbad, two, extra, nottested = 0, {}, 0, 0, 0, 0, {}, 0, 0, 0, 0
 for trial in range(NTR):
     n = int(rng.integers(5, 8)); xi = rng.choice([-1, 1], n, p=[.35, .65])*rng.uniform(.3, 3, n)
     if (xi > 0).all() or (xi < 0).all(): continue
@@ -86,9 +87,10 @@ for trial in range(NTR):
     if not adm: inad += 1; cnti[(len(R), s)] = cnti.get((len(R), s), 0)+1; continue
     tot += 1; cnt[(len(R), s)] = cnt.get((len(R), s), 0)+1; wrong += (s != 0)
     if len(R) != 2 or s != 0: continue
-    two += 1; F = [np.exp(phi@a) for a in R]; h = lambda f: (xi*(f*np.log(f)-f)).sum()
-    if h(F[0]) < h(F[1]): F = F[::-1]; R = R[::-1]
+    two += 1; F = [np.exp(phi@a) for a in R]; h = lambda a: (xi*np.exp(phi@a)*(phi@a-1)).sum()      # no underflow in log f
+    if h(R[0]) < h(R[1]): F = F[::-1]; R = R[::-1]
     dimbad += (neg(R[1])-neg(R[0]) != 1)      # dim W^u(M) = n^- - neg(M)
+    if min(f.min()/f.max() for f in F) < 1e-12: nottested += 1; continue      # too cold for the integration in double precision
     B = null_space((xi[:, None]*phi).T); st = [R[0]]
     def X(t, f): st[0] = maxw(phi.T@f, phi, st[0]); return (np.exp(phi@st[0])-f)/xi
     for i0, sg in ((0, 1), (1, -1)):
@@ -107,4 +109,4 @@ print("admissible J:", tot, "| (number of Maxwellians, sum of indices): count ->
 print("admissible J with sum of indices different from 0:", wrong, "| second search for very cold Maxwellians needed:", extra)
 print("J not admissible:", inad, "| (number, sum of indices): count ->", dict(sorted(cnti.items())))
 print("two Maxwellians:", two, "| dim W^u(M-)+dim W^s(M+) different from dim Lambda+1:", dimbad)
-print("one-dimensional manifold: connecting orbit found:", conn, " not found:", fail)
+print("one-dimensional manifold: connecting orbit found:", conn, " not found:", fail, " (not integrated because a component is below 1e-12:", nottested, "systems)")

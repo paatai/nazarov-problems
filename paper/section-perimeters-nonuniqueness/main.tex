@@ -893,3 +893,109 @@ Let $\fB_{\Gamma_\tau}(g,\mu)=(0,0)$. By \eqref{e:shown}, $\fM_{c,\tau,\delta}(\
 \begin{remark}\label{r:necessary}
 The two relations \eqref{e:Di} are only necessary conditions for the regularity of $g$ at the poles. This is sufficient, because the index of $\fB_\Gamma$ is known.
 \end{remark}
+
+\section{Proofs of the theorems}\label{s:proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:first}]
+Let $c$, $\delta$ and $\Gamma_\tau$ be as in Proposition~\ref{p:sign}. The operator $\fB_{\Gamma_\tau}$ depends continuously on $\tau$ in the operator norm (Lemma~\ref{l:bound}), and so $\mu(\tau)$ is a continuous function on $[-\tau_*,\tau_*]$. It changes its sign, hence $\mu(\tau_0)=0$ for some $\tau_0$. By \eqref{e:mu} there is $g\in\cM_4$ with $\T_{\omega_\Gamma}g=0$ and $\ell(g)=1$, where $\Gamma=\Gamma_{\tau_0}\in\cGr$. So $g\not\equiv0$, and $g\in C^\infty(\Sp)$ by Lemma~\ref{l:elliptic}(i). By Lemma~\ref{l:var}(i) the body $K=K_\Gamma$ and the function $g$ have the required properties.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Fix $c$ and $\delta$ as in Proposition~\ref{p:sign} and write $\Gamma^1_\tau=\Gamma_{c,\tau,\delta}$ for $|\tau|\le\tau_*$. Let $\Gamma^0(x)=|x|$ and
+\[
+\Gamma_{s,\tau}=(1-s)\Gamma^0+s\,\Gamma^1_\tau\in\cGr\qquad(0\le s\le1,\ |\tau|\le\tau_*).
+\]
+We write $\T_{s,\tau}$ for $\T_\omega$ with $\omega=\omega_{\Gamma_{s,\tau}}$. These weights form a compact set in $C^\infty(\US)$, and as elements of $C^{m_0}(\US)$ they depend real-analytically on $s$ for fixed $\tau$ and on $\tau$ for fixed $s$. For $s=0$ the weight is $1$, so $\T_{0,\tau}=R$, and all blocks are bijective. In the whole proof $j$ denotes a number in $4\N=\{4,8,12,\dots\}$.
+
+\emph{Step 1: high modes.} There is $j_0$ such that the block $\T_{s,\tau}|\cM_j$ is bijective for all $j\ge j_0$, $s\in[0,1]$ and $|\tau|\le\tau_*$. Indeed, if $g\in\cM_j$ and $\T_{s,\tau}g=0$, then $\nr g0\le C\nr g{-1}\le C'j^{-1}\nr g0$ by Lemma~\ref{l:elliptic}(ii), because $g$ contains only spherical harmonics of degree at least $j$. So $g=0$ if $j>C'$, and the index of the block is $0$.
+
+\emph{Step 2: a suitable $s$.} For each of the finitely many $j$ with $8\le j<j_0$ the family $s\mapsto\T_{s,0}|\cM_j$ is not singular at $s=0$. By Section~\ref{ss:border} it is singular only for finitely many $s\in[0,1]$. The operators $\fB_{\Gamma_{s,\tau}}$ depend continuously on $(s,\tau)$, and for $s=1$ they are bijective for all $|\tau|\le\tau_*$. So there is $s_0<1$ such that, with the notation $\Gamma_\tau=\Gamma_{s_0,\tau}$ from now on,
+\begin{enumerate}
+\item[($\alpha$)] the blocks $\T_{\omega_{\Gamma_0}}|\cM_j$ are bijective for all $j\ge8$;
+\item[($\beta$)] $\fB_{\Gamma_\tau}$ is bijective for all $|\tau|\le\tau_*$, and the number $\mu_0(\tau)$ with $\fB_{\Gamma_\tau}(g,\mu_0(\tau))=(0,1)$ for some $g\in\cM_4$ satisfies $\mu_0(-\tau_*)<0<\mu_0(\tau_*)$.
+\end{enumerate}
+The functions $\Gamma_\tau$ are affine in $\tau$. Let $\mathbf A_j(\tau)=\T_{\omega_{\Gamma_\tau}}|\cM_j$.
+
+\emph{Step 3: the singular parameters.} By ($\alpha$), for $8\le j<j_0$ the family $\mathbf A_j$ is singular only at finitely many points of $[-\tau_*,\tau_*]$. Consider $j=4$. By ($\beta$) a function $g\ne0$ in the kernel of $\mathbf A_4(\tau)$ satisfies $\ell(g)\ne0$. So the kernel has dimension at most one, $(f_c,\ell)$ is a smooth bordering of $\mathbf A_4$ at each of its singular points, and the corresponding matrix $S(\tau)$ is the number $\mu_0(\tau)$. Since $\mu_0$ is real-analytic and $\mu_0(\pm\tau_*)\ne0$, $\mathbf A_4$ also has only finitely many singular points in $[-\tau_*,\tau_*]$, namely the zeros of $\mu_0$. We choose $\tau'\in(0,\tau_*)$ such that no $\mathbf A_j$ is singular at $\pm\tau'$ and $\mu_0(-\tau')<0<\mu_0(\tau')$. Let $\tau_1<\dots<\tau_p$ be the points of $(-\tau',\tau')$ at which at least one of the families $\mathbf A_j$ is singular.
+
+\emph{Step 4: parities.} If $\mathbf A_j$ is singular at $\tau_i$, we fix a smooth bordering of $\mathbf A_j$ at $\tau_i$ with functions $f_k,\psi_k\in\cM_j\cap C^\infty(\Sp)$; for $j=4$ we take $(f_c,\ell)$. Let $\pi_{i,j}\in\{0,1\}$ be the order of the zero of the corresponding determinant at $\tau_i$, modulo $2$. If $\mathbf A_j$ is not singular at $\tau_i$, let $\pi_{i,j}=0$. Let $\mathcal J$ be the set of all $j\in4\N$ for which $\sum_i\pi_{i,j}$ is odd. By Step~1, $\mathcal J\subset[4,j_0)$. The function $\mu_0$ has opposite signs at $\pm\tau'$, so the sum of the orders of its zeros in $(-\tau',\tau')$ is odd. Hence $4\in\mathcal J$.
+
+\emph{Step 5: part \textup{(a)}.} Let $n$ be the largest element of $\mathcal J$ of the form $4(2m+1)$, $m\ge0$. The space $X=X_n^-$ is the sum of the spaces $\cM_{(2m+1)n}$, $m\ge0$. For $m\ge1$ the number $(2m+1)n$ is again $4$ times an odd number, and it is larger than $n$, so it is not in $\mathcal J$. Therefore $\sum_i\sum_{m\ge0}\pi_{i,(2m+1)n}$ is odd, and there is an $i$ for which $\sum_{m\ge0}\pi_{i,(2m+1)n}$ is odd. By Section~\ref{ss:border} the borderings of the blocks $\mathbf A_{(2m+1)n}$ that are singular at $\tau_i$ form a smooth bordering of $\T_{\omega_{\Gamma_\tau}}|X$ at $\tau_i$, and $\det S$ is the product of their determinants. So $\det S$ has a zero of odd order at $\tau_i$. By Proposition~\ref{p:bif} there is $\eps_0>0$ such that for every $\eps\in(0,\eps_0)$ there are $\tau\in(-\tau',\tau')$ and $g\in X_n^-\cap C^\infty(\Sp)$ with
+\[
+\per_{\Gamma_\tau+g}=\per_{\Gamma_\tau-g},\qquad\big|(\ell_k(g))_k\big|=\eps,\qquad\nr g{C^m}\le C_m\eps\quad(m\in\N).
+\]
+If $\eps$ is small, then $\Gamma_\tau\pm g\in\cG$. Let $K_1$ and $K_2$ be the bodies with the gauge functions $\Gamma_\tau+g$ and $\Gamma_\tau-g$. Then $\per_{K_1}=\per_{K_2}$, and $K_1\ne K_2$ since $g\ne0$. Moreover, $(\Gamma_\tau+g)\circ R_{\pi/n}=\Gamma_\tau-g$, so $K_2$ is the image of $K_1$ under the rotation $U=R_{\pi/n}^{-1}$. This proves (a). The set $\{K_1,K_2\}$ determines $\Gamma_\tau$ and, up to the sign, $g$. So different values of $\eps$ give different pairs, and for small $\eps$ the two gauge functions are close to each other in $C^m(\Sp)$.
+
+\emph{Step 6: part \textup{(b)}.} Let $n$ be the largest element of $\mathcal J$. The space $X=X_n^+$ is the sum of $\cM_0$, $\cM_n$ and the spaces $\cM_{mn}$, $m\ge2$. The block of $\cM_0$ is never singular by Lemma~\ref{l:mode0}(ii), and $mn\notin\mathcal J$ for $m\ge2$. As in Step~5 we find a point $\tau_i$ at which $\det S$ has a zero of odd order, and Proposition~\ref{p:bif} gives for all small $\eps>0$ a number $\tau\in(-\tau',\tau')$ and a function $g\in X_n^+\cap C^\infty(\Sp)$ with
+\[
+\per_{\Gamma_\tau+g}=\per_{\Gamma_\tau},\qquad\big|(\ell_k(g))_k\big|=\eps,\qquad\nr g{C^m}\le C_m\eps\quad(m\in\N).
+\]
+Let $K_1$ and $K_2$ be the bodies with the gauge functions $\Gamma_\tau$ and $\Gamma_\tau+g$. Then $K_1$ is a body of revolution, $\per_{K_1}=\per_{K_2}$ and $K_1\ne K_2$. Suppose that $K_2$ is invariant under all rotations about a line. Since $K_2=-K_2$, this line contains the origin; let it be $\R e$, $|e|=1$. If $e=\pm e_3$, then $\Gamma_\tau$ and $\Gamma_\tau+g$ belong to $\cGr$, and Lemma~\ref{l:mode0}(i) gives $g=0$, a contradiction. Let $e\ne\pm e_3$. Since $g\in X_n^+$, $K_2$ is invariant under the rotation $R_{2\pi/n}$. As $n\ge4$, the lines $\R e$ and $\R R_{2\pi/n}e$ are different, and $K_2$ is invariant under all rotations about both of them. These rotations generate the group of all rotations. So $K_2$ is a ball with centre $0$, in particular it is invariant under the rotations about $\R e_3$, and we get the same contradiction as before. Hence $K_2$ is not a body of revolution. The statements on the number of the pairs and on their distance follow as in Step~5.
+\end{proof}
+
+\section{Numerical illustrations}\label{s:num}
+
+The computations in this section are evidence and are not used in the proofs. The scripts are in the directory \texttt{code/}.
+
+\subsection{A pair with aspect ratio 3}\label{ss:pair}
+The bodies in the proof of Theorem~\ref{t:main} are long, but the phenomenon is not restricted to extreme shapes. Let
+\[
+K(a)=\Big\{\sqrt{\rho^2+a^2}+\sqrt{\tfrac{z^2}9+a^2}\le a+\sqrt{1+a^2}\Big\},\qquad a>0;
+\]
+this is a smoothed double cone whose radius is $1$ at the equator and whose height is $6$. We discretized the block of the mode $4$ with spherical harmonics of degree at most $90$. Its determinant changes its sign at $a\approx0.15542$, where the kernel has dimension one. Near this value Newton's method, in the space $X_4^+$ with the modes $0,4,\dots,20$ and with harmonics of degree at most $60$, gives for $a=0.155578$ a body $K_2$ whose radial function is $(1+h)$ times the radial function of $K_1=K(a)$, where $\max|h|=3.2\cdot10^{-3}$. The maxima of the modes $4,8,12,16,20$ of $h$ are $3\cdot10^{-3}$, $9\cdot10^{-5}$, $6\cdot10^{-6}$, $6\cdot10^{-7}$ and $7\cdot10^{-8}$. The perimeters of the central sections of $K_1$ lie between $8$ and $13$. In random directions, and with a different quadrature, they agree with those of $K_2$ up to $4\cdot10^{-9}$. For comparison, for the first-order perturbation alone the difference is up to $3\cdot10^{-4}$. On the grid of the computation the curvatures of all central sections of $K_2$ are positive. (Script \texttt{pair\_aspect3.py}.)
+
+\subsection{Constant perimeters}\label{ss:numconst}
+We looked for convex bodies with constant section perimeters in two symmetry classes: the symmetry of a square prism, with gauge functions that are spherical polynomials of degree at most $14$, and the symmetry of the cube, with degree at most $18$. The gauge function had the mean value $1$, and the coefficient $s$ of one $L^2$-normalized harmonic was prescribed: the zonal harmonic of degree $2$ in the first class and the harmonic of degree $4$ in the second one. Convexity is a system of linear inequalities for the gauge function. Among the convex bodies with given $s$ we minimized the root mean square of $\log\per_K$ minus its mean value. The minimum found was never smaller than $0.2\,|s|$, for $|s|$ up to $0.29$ and for bodies whose largest and smallest radii differ by factors up to $2.8$. The minimizations are local. A body with constant perimeters and $s\ne0$ would give the minimum $0$. So this experiment points to a positive answer to the question in Section~\ref{ss:constant}. (Script \texttt{constant\_perimeters\_search.py}.)
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begingroup\raggedright
+\begin{thebibliography}{ANRY23}
+
+\bibitem[ANRY23]{ANRY23}
+M.~A. Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[Bom93]{Bom93}
+J.~Boman, \emph{An example of non-uniqueness for a generalized Radon transform}, J. Anal. Math. \textbf{61} (1993), 395--401.
+
+\bibitem[Gar06]{Gar06}
+R.~J. Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Gar26]{Gar26}
+R.~J. Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version~3.0, September~14, 2026.
+
+\bibitem[Ham82]{Ham82}
+R.~S. Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), no.~1, 65--222.
+
+\bibitem[HNRZ]{HNRZ}
+R.~Howard, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Determining starlike bodies by the perimeters of their central sections}, preprint (unpublished).
+
+\bibitem[H\"or85]{Hor85}
+L.~H\"ormander, \emph{The Analysis of Linear Partial Differential Operators~III: Pseudo-Differential Operators}, Grundlehren Math. Wiss. \textbf{274}, Springer, Berlin, 1985.
+
+\bibitem[P]{P1}
+Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}, companion paper, 2026.
+
+\bibitem[Qui80]{Qui80}
+E.~T. Quinto, \emph{The dependence of the generalized Radon transform on defining measures}, Trans. Amer. Math. Soc. \textbf{257} (1980), no.~2, 331--346.
+
+\bibitem[Rus08]{Rus08}
+A.~Rusu, \emph{Determining starlike bodies by their curvature integrals}, Ph.D. thesis, University of South Carolina, 2008.
+
+\bibitem[RY13]{RY13}
+D.~Ryabogin and V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), no.~8, 2869--2874; arXiv:1201.0544.
+
+\bibitem[RYZ13]{RYZ13}
+D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications (D.~Bilyk, L.~De Carli, A.~Petukhov, A.~M. Stokolos and B.~D. Wick, eds.), Springer Proc. Math. Stat. \textbf{25}, Springer, New York, 2013, 327--337.
+
+\bibitem[SSV12]{SSV12}
+R.~L. Schilling, R.~Song and Z.~Vondra\v{c}ek, \emph{Bernstein Functions: Theory and Applications}, 2nd ed., De Gruyter Stud. Math. \textbf{37}, De Gruyter, Berlin, 2012.
+
+\bibitem[Yas10]{Yas10}
+V.~Yaskin, \emph{On perimeters of sections of convex polytopes}, J. Math. Anal. Appl. \textbf{371} (2010), no.~2, 447--453.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

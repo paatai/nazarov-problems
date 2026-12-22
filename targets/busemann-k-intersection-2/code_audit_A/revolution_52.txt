@@ -1,0 +1,2 @@
+ellipsoids of revolution (all ratios with equality must be 1), then random bodies: maxima
+(n,k)=(5,2) beta=1.0 eig.err 1.6e-16 | ellipsoids |A-1|<=2.2e-16 | max A-1=-2.20e-09  max A3-1=-2.77e-05  max C-1=-4.64e-10  max B-1=-1.34e-09 (I_kK exists: 233), sign changes: 167 of 400

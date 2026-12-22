@@ -1,11 +1,10 @@
 # Curated by Paata Ivanisvili
-# Checks for the new Sections 11 and 12 of version 4 (formulas as printed). Evidence only; no proof uses them.
-# Part A: exact integer/rational arithmetic (separation condition, the example floor((3/2)^j), the combinatorics of Theorem I).
-# Part B: ball arithmetic (python-flint): the certificate of Proposition 11.2, and the certificate of Proposition 11.6.
+# Tests of the formulas in Sections 11 and 12 of version 4, as printed. Evidence only: no proof in the paper uses them.
+# A: exact rational arithmetic (R(eta), the example floor((3/2)^j), Step 2 of the proof of Theorem I).
+# B: ball arithmetic (python-flint): Proposition 11.2, Remark 11.3, Proposition 11.4, Remark 12.1(b), Proposition 11.5.
 import math, random
 from fractions import Fraction as Fr
-import flint
-from flint import acb, arb, acb_series, ctx
+from flint import acb, arb, acb_series, acb_mat, ctx
 
 random.seed(20261222)
 bad = []
@@ -13,76 +12,62 @@ def check(name, ok):
     if not ok:
         bad.append(name)
 
-# ---------------------------------------------------------------- Part A
-def R(theta):
+# ------------------------------------------------------------------ A
+def R(eta):                                   # least r >= 1 with eta^r < 1 - eta
     r = 1
-    while (theta - 1) * theta ** (r - 1) <= 1:
+    while eta ** r >= 1 - eta:
         r += 1
     return r
 
-def separated(k, r, L=0):
-    # k_0 = L, k_j = 0 for j < 0; condition k_i - k_{i-1} > k_{i-r}, 1 <= i <= n
-    kk = [L] + list(k)
-    return all(kk[i] - kk[i - 1] > (kk[i - r] if i >= r else 0) for i in range(1, len(kk)))
+def separated(k, r):                          # (11.4): k_i - k_{i-1} > k_{i-r} for r < i <= n   (k = [k_1, ..., k_n])
+    return all(k[i] - k[i - 1] > k[i - r] for i in range(r, len(k)))
 
-check("R values", (R(Fr(2)), R(Fr(3, 2)), R(Fr(7, 5)), R(Fr(21, 10))) == (2, 3, 4, 1))
-seq = [(3 ** j) // (2 ** j) for j in range(1, 1001)]
-check("floor((3/2)^j): ratio >= 7/5, j <= 1000", all(5 * seq[j + 1] >= 7 * seq[j] for j in range(999)))
-check("floor((3/2)^j): first terms", seq[:7] == [1, 2, 3, 5, 7, 11, 17])
-check("floor((3/2)^j): 3/2-(2/3)^j > 7/5 for j >= 6", Fr(3, 2) - Fr(2, 3) ** 6 > Fr(7, 5))
-check("floor((3/2)^j): r = 4 works, r = 3 does not", separated(seq, 4) and not separated(seq, 3))
+check("values of R", (R(Fr(2, 5)), R(Fr(1, 2)), R(Fr(2, 3)), R(Fr(5, 7))) == (1, 2, 3, 4))
+seq = [3 ** j // 2 ** j for j in range(1, 1001)]
+check("k_j <= 5/7 k_{j+1}", all(7 * seq[j] <= 5 * seq[j + 1] for j in range(999)))
+check("first terms", seq[:6] == [1, 2, 3, 5, 7, 11])
 cnt = 0
-for _ in range(3000):
-    th = Fr(random.randint(105, 320), 100); k = [random.randint(1, 6)]
+for _ in range(4000):
+    eta = Fr(random.randint(20, 95), 100); k = [random.randint(1, 6)]
+    for _ in range(random.randint(0, 14)):
+        k.append(math.ceil(k[-1] / eta) + random.choice([0, 0, 0, 1, 2, random.randint(0, k[-1])]))
+    check("Theorem H: k_j <= eta k_{j+1} implies (11.4) with r = R(eta)", separated(k, R(eta))); cnt += 1
+print("A1: R(eta), floor((3/2)^j) for j <= 1000, %d lacunary sequences" % cnt)
+
+sets = heads = longest = 0
+while sets < 4000:
+    eta = Fr(random.randint(20, 90), 100); r = R(eta); M = r + 3
+    lo, hi = eta, Fr(1)                       # eta' in (eta,1) with eta'^r < 1 - eta'
+    e1 = (lo + hi) / 2
+    while e1 ** r >= 1 - e1:
+        hi = e1; e1 = (lo + hi) / 2
+    ak = Fr(random.randint(5, 60)); c = Fr(999, 1000) / (4 * M); lam = Fr(random.randint(-30, 30), 10)
+    Lk = max(Fr(random.randint(20, 300), 10), (1 - eta) * abs(lam) / (e1 - eta))          # "k sufficiently large"
+    a = M * ak; La = Lk + abs(lam); om = Fr(random.randint(1000, 2000), 1000) / (4 * a); L = math.floor(4 * a * La)
+    t = Fr(random.randint(0, 900), 10); k = []
     for _ in range(random.randint(1, 14)):
-        k.append(math.ceil(th * k[-1]) + random.choice([0, 0, 0, 1, 2, random.randint(0, k[-1])]))
-    check("lacunary => separated with R(theta)", separated(k, R(th))); cnt += 1
-print("A1: R(theta), floor((3/2)^j) and %d random lacunary sequences checked" % cnt)
+        l = c / ak * Fr(random.choice([100, 100, random.randint(0, 100)]), 100)
+        m0, m1 = math.ceil((t + lam) / om), math.floor((t + l + lam) / om)                # t <= m omega - lambda <= t + l
+        check("at most one lattice point", m1 <= m0)
+        k += [m for m in range(m0, m1 + 1) if m * om > La]
+        t = (t + l) / eta + Fr(random.choice([0, 0, random.randint(0, 200)]), 100)
+    check("L < k_1", not k or k[0] > L)
+    check("k_j <= eta' k_{j+1}", all(k[j] <= e1 * k[j + 1] for j in range(len(k) - 1)))
+    check("(11.4) with r = R", separated(k, r))
+    sets += 1; heads += len(k); longest = max(longest, len(k))
+print("A2: Theorem I, Step 2: %d spectral sets, %d head terms (at most %d in one head)" % (sets, heads, longest))
 
-# Theorem I: random spectral sets, exact rational arithmetic; Steps 1 and 3 of the proof.
-tested = pts = 0
-while tested < 1500:
-    th = Fr(random.randint(110, 350), 100); th1 = (1 + th) / 2
-    r = 2
-    while (th1 - 1) * th1 ** (r - 1) <= 2:
-        r += 1
-    a = Fr(random.randint(5, 60)); c = Fr(1, 8 * (r + 3)); a1 = (r + 3) * a
-    lam = Fr(random.randint(-30, 30), 10); Lam = Fr(random.randint(60, 300), 10)          # Lambda_k >= 2|lambda|
-    t = Fr(random.randint(0, 900), 10); iv = []
-    for _ in range(random.randint(1, 12)):
-        l = c / a * Fr(random.randint(0, 100), 100); iv.append((t, l)); t = th * (t + l) + Fr(random.choice([0, 0, random.randint(0, 200)]), 100)
-    s = [(t + lam, l) for t, l in iv]; W = Lam + abs(lam)
-    i0 = next((i for i, (x, l) in enumerate(s) if x >= th1 * W), None)
-    near = s if i0 is None else s[:i0]
-    Lp = max([W] + [x + l for x, l in near if x + l > 0])
-    check("Lambda' <= theta' W + 1", Lp <= th1 * W + 1)
-    if i0 is None:
-        continue
-    for i in range(max(i0, 1), len(s)):
-        check("(a)", s[i][0] >= th1 * (s[i - 1][0] + s[i - 1][1]))
-    check("(b)", s[i0][0] >= th1 * Lp)
-    om = 1 / (4 * a1) * Fr(random.randint(1000, 2000), 1000); L = math.floor(4 * a1 * Lp); k = []
-    for x, l in s[i0:]:
-        lo, hi = math.ceil(x / om), math.floor((x + l) / om)
-        check("one lattice point per interval", hi - lo <= 0)
-        k += [m for m in range(lo, hi + 1) if m >= L + 1]
-    if k:
-        check("k_1 >= theta' L/2", k[0] >= th1 * L / 2)
-        check("separated with r", separated(k, r, L)); pts += len(k)
-    tested += 1
-print("A2: Theorem I, Steps 1 and 3: %d spectral sets, %d head terms" % (tested, pts))
-
-# ---------------------------------------------------------------- Part B
+# ------------------------------------------------------------------ B
 def coeffs(arcs, l, Q):
-    # Taylor coefficients of exp(l*(H[chi_F]-H[chi_F](0))), F^c = union of arcs (a,b) in R/Z; H[chi_F] = nu + 2 sum_m chi_F^(m) z^m
+    # Taylor coefficients of Omega/Omega(0) = exp(l (H[chi_F] - |F|)), l = log(1/rho), T\F = union of the arcs (a,b)
     pi = arb.pi(); s = [acb(0)] * (Q + 1)
     for m in range(1, Q + 1):
         z = acb(0)
-        for a, b in arcs:
-            z += (acb(0, -2 * m) * pi * arb(a)).exp() - (acb(0, -2 * m) * pi * arb(b)).exp()
+        for x, y in arcs:
+            z += (acb(0, -2 * m) * pi * arb(x)).exp() - (acb(0, -2 * m) * pi * arb(y)).exp()
         s[m] = -2 * z / (acb(0, 2 * m) * pi)
     old = ctx.cap; ctx.cap = Q + 1
-    e = acb_series([acb(l) * c for c in s], Q + 1).exp(); out = [e[i] for i in range(Q + 1)]
+    e = acb_series([acb(l) * u for u in s], Q + 1).exp(); out = [e[i] for i in range(Q + 1)]
     ctx.cap = old
     return out
 
@@ -94,90 +79,126 @@ def random_arcs(m, beta):
     return out
 
 def n2(v):
-    return sum((abs(c) ** 2 for c in v), arb(0))
+    return sum((abs(u) ** 2 for u in v), arb(0))
 def f(x):
     return float(x.mid())
+def gram_det(vs):
+    n = len(vs)
+    if n == 0:
+        return arb(1)
+    G = acb_mat(n, n)
+    for i in range(n):
+        for j in range(n):
+            G[i, j] = sum((x * y.conjugate() for x, y in zip(vs[i], vs[j])), acb(0))
+    return G.det().real
 
-ctx.prec = 1400
-models = 0; worst = 0.0
-for trial in range(24):
-    L0 = random.choice([0, 0, 2, 5]); th = random.choice([1.4, 1.5, 1.8, 2.2, 3.0])
-    k = [L0 + random.randint(1, 3)]
-    while k[-1] < 90:
-        k.append(math.ceil(max(th * k[-1], k[-1] + 1)))
-    arcs = random_arcs(random.randint(1, 12), random.choice([0.05, 0.15, 0.3])); beta = sum(b - a for a, b in arcs); nu = 1 - beta
-    l = random.choice([5.0, 20.0, 60.0]); d = coeffs(arcs, l, k[-1])
-    G2 = []; acc = arb(0)
-    for c in d:
-        acc += abs(c) ** 2; G2.append(acc)
-    check("Gamma <= rho^-(1-nu)", f(G2[-1]) <= math.exp(2 * beta * l) * (1 + 1e-9))
-    ctx.cap = L0 + 1; inv = acb_series(d[:L0 + 1], L0 + 1).inv() if L0 else None
+ctx.prec = 1600
+models = 0; ratio = 0.0
+for trial in range(30):
+    L = random.choice([0, 0, 2, 5]); q = random.choice([1.4, 1.5, 1.8, 2.2, 3.0]); k = [L + random.randint(1, 3)]
+    while k[-1] < 80:
+        k.append(math.ceil(max(q * k[-1], k[-1] + 1)))
+    arcs = random_arcs(random.randint(1, 12), random.choice([0.05, 0.15, 0.3])); beta = sum(y - x for x, y in arcs); nu = 1 - beta
+    l = random.choice([5.0, 20.0, 60.0]); d = coeffs(arcs, l, k[-1]); G2 = []; acc = arb(0)
+    for u in d:
+        acc += abs(u) ** 2; G2.append(acc)
+    check("(11.2)", f(G2[-1]) <= math.exp(2 * beta * l) * (1 + 1e-9))
+    old = ctx.cap; ctx.cap = L + 1
+    inv = acb_series(d[:L + 1], L + 1).inv() if L else None
+    ctx.cap = old
     v = [acb(0)] * (k[-1] + 1)
-    for j in range(L0 + 1):
-        v[j] = inv[j] if L0 else acb(1)
-    ctx.cap = 10
-    S2 = n2(v); check("S_L", f(S2) <= (2.0 ** L0 * math.exp(2 * beta * l)) ** 2 * (1 + 1e-9)); prod = S2; prev = L0
+    for j in range(L + 1):
+        v[j] = inv[j] if L else acb(1)
+    S2 = n2(v); prod = S2; prev = L
+    check("S_L", f(S2) <= (2.0 ** L * math.exp(2 * beta * l)) ** 2 * (1 + 1e-9))
     for ki in k:
         p = ki - prev - 1; Ri = sum((v[m] * d[ki - m] for m in range(prev + 1)), acb(0))
-        for q in range(p + 1):
-            v[ki - q] = -Ri * d[q].conjugate() / G2[p]
+        for qq in range(p + 1):
+            v[ki - qq] = -Ri * d[qq].conjugate() / G2[p]
         prod *= G2[ki] / G2[p]; prev = ki
-        check("norm step", f(n2(v)) <= f(prod) * (1 + 1e-9))
-    for kk in list(range(1, L0 + 1)) + k:
-        check("coefficient of psi v", f(abs(sum((v[m] * d[kk - m] for m in range(kk + 1)), acb(0)))) < 1e-60)
+        check("(c) in Prop. 11.2", f(n2(v) / prod) <= 1 + 1e-9)
+    J = list(range(1, L + 1)) + k
+    check("(b) in Prop. 11.2", max(f(abs(sum((v[m] * d[j - m] for m in range(j + 1)), acb(0)))) for j in J) < 1e-60)
+    C = {j: [d[j - m].conjugate() if m <= j else acb(0) for m in range(k[-1] + 1)] for j in [0] + J}
+    mu2 = gram_det([C[j] for j in J]) / gram_det([C[j] for j in [0] + J])                 # Remark 11.3
+    check("mu_J <= ||v_n||", f(mu2 / n2(v)) <= 1 + 1e-9); check("mu_J >= 1", f(mu2) >= 1 - 1e-9)
+    check("D(C_1..C_L) = ||v_0||^2", abs(f(gram_det([C[j] for j in range(1, L + 1)]) / S2) - 1) < 1e-9)
     r = 1
-    while not separated(k, r, L0):
+    while not separated(k, r):
         r += 1
-    check("product <= S Gamma^r", f(prod) <= f(S2 * G2[k[-1]] ** r) * (1 + 1e-9)); models += 1
-print("B1: Proposition 11.2: %d models" % models)
+    top = arb(1)
+    for ki in k[-min(r, len(k)):]:
+        top *= G2[ki]
+    check("proof of Prop. 11.4", f(prod / (S2 * top)) <= 1 + 1e-9); models += 1
+print("B1: (11.2), Propositions 11.2 and 11.4, Remark 11.3: %d models" % models)
+
+# Remark 12.1(b): sup_y Gamma_y(A+s)/Gamma_y(A+s-kappa-1) = largest generalized eigenvalue; least-norm w from the Gram matrix
+models = 0
+for trial in range(25):
+    kap = random.randint(0, 8); A = kap + random.randint(0, 25); s = random.randint(1, 4)
+    arcs = random_arcs(random.randint(1, 8), random.choice([0.1, 0.3])); l = random.choice([3.0, 8.0]); d = coeffs(arcs, l, A + s)
+    get = lambda q: d[q] if q >= 0 else acb(0)
+    v = [acb(random.gauss(0, 1), random.gauss(0, 1)) for _ in range(kap + 1)]
+    rows = lambda lo, hi: [[get(A + j - m) for m in range(lo, hi + 1)] for j in range(1, s + 1)]   # functional g -> (psi g)^(A+j)
+    T, V = rows(kap + 1, A + s), rows(0, kap)
+    b = [sum((x * y for x, y in zip(V[j], v)), acb(0)) for j in range(s)]
+    GT = acb_mat(s, s); GA = acb_mat(s, s)
+    for i in range(s):
+        for j in range(s):
+            GT[i, j] = sum((x * y.conjugate() for x, y in zip(T[i], T[j])), acb(0))
+            GA[i, j] = GT[i, j] + sum((x * y.conjugate() for x, y in zip(V[i], V[j])), acb(0))
+    y = GT.solve(acb_mat(s, 1, [-u for u in b]))
+    w = [sum((T[j][m].conjugate() * y[j, 0] for j in range(s)), acb(0)) for m in range(len(T[0]))]
+    check("equations for w", max(f(abs(sum((x * z for x, z in zip(T[j], w)), acb(0)) + b[j])) for j in range(s)) < 1e-60)
+    X = GT.solve(GA); lam = max(abs(complex(e)) for e in X.eig(tol=1e-20, multiple=True)) if s > 1 else abs(complex(X[0, 0]))
+    val = f((n2(v) + n2(w)) / n2(v))
+    check("(12.1)", val <= lam * (1 + 1e-8)); models += 1
+print("B2: (12.1): %d models" % models)
 
 ctx.prec = 2600
 models = 0
-for theta, F_arc in ((2.0, 0.35), (2.5, 0.3), (3.0, 0.4), (1.7, 0.5)):
-    # F = arc around the point 1 of length F_arc with some small holes; z_0 = s in (0,1) real
-    h = F_arc / 2; holes = [(0.3 * h, 0.3 * h + 0.002), (-0.5 * h - 0.001, -0.5 * h)]
-    arcs = [(h, 1 - h)] + holes; r = 1
-    while (theta - 1) * theta ** (r - 1) < 3:
+for eta, F_arc in ((0.5, 0.35), (0.4, 0.3), (1 / 3, 0.4), (0.6, 0.5)):
+    h = F_arc / 2; holes = [(0.3 * h, 0.3 * h + 0.002), (-0.5 * h - 0.001, -0.5 * h)]; arcs = [(h, 1 - h)] + holes
+    r = 1
+    while 3 * eta ** r > 1 - eta:
         r += 1
-    k0 = min(theta - 1, (theta - 1) ** 2)
-    def eps(s):
-        # harmonic measure of F^c at the point s: int_a^b (1-s^2)/|1-s e(-x)|^2 dx = [arctan((1+s)/(1-s) tan(pi x))/pi] with the branch on (-1/2,1/2]
-        g = lambda x: math.atan((1 + s) / (1 - s) * math.tan(math.pi * x)) / math.pi if abs(x) < 0.5 else 0.5 * (1 if x > 0 else -1)
-        return 1 - (2 * g(h) - sum(g(b) - g(a) for a, b in holes))
+    gam = min(1 / eta - 1, (1 / eta - 1) ** 2); lim = min(1 / (2 * (r + 1)), gam / 2)
+    g = lambda s, x: math.atan((1 + s) / (1 - s) * math.tan(math.pi * x)) / math.pi
+    eps = lambda s: 1 - (2 * g(s, h) - sum(g(s, y) - g(s, x) for x, y in holes))           # harmonic measure of T\F at the point s
     s = 0.5
-    while eps(s) > min(1 / (2 * (r + 1)), k0 / 2) and s < 0.9999:
+    while eps(s) > lim and s < 0.9999:
         s = 1 - (1 - s) / 1.3
     e = eps(s)
-    if e > min(1 / (2 * (r + 1)), k0 / 2):
+    if e > lim:
         continue
-    al = 0.5 * math.sqrt(1 - s * s)
-    q = [random.randint(1, 3)]
-    while len(q) < 40:
-        q.append(math.ceil(theta * q[-1]))
-    for ql in [x for x in q if s ** (k0 * x - 1) < al]:
-        l = (math.log(al) - (k0 * ql - 1) * math.log(s)) / e                             # log(1/rho): s^(k0 ql -1) rho^-eps = alpha
-        k = [x - ql for x in q if x > ql][:4]
+    al = 0.5 * math.sqrt(1 - s * s); beta = sum(y - x for x, y in arcs); Q = [random.randint(1, 3)]
+    while len(Q) < 40:
+        Q.append(math.ceil(Q[-1] / eta))
+    for ql in [x for x in Q if s ** (gam * x - 1) < al]:
+        l = (math.log(al) - (gam * ql - 1) * math.log(s)) / e                             # s^(gamma q_l - 1) rho^-eps = alpha
+        k = [x - ql for x in Q if x > ql][:4]
         if 2 * k[-1] > 1500 or l > 400:
             break
-        d0 = coeffs(arcs, l, 2 * k[-1]); beta = sum(b - a for a, b in arcs)
-        Om0 = arb(l * (1 - beta)).exp(); Omz = arb(l * (1 - e)).exp()                    # Omega(0), Omega(z_0)
-        d = [c * Om0 / Omz for c in d0]; A2 = []; acc = arb(0)
-        for c in d:
-            acc += abs(c) ** 2; A2.append(acc)
-        check("A <= rho^-eps", math.log(f(A2[-1])) / 2 <= e * l * (1 + 1e-6) + 1e-6)
+        O0, Oz = arb(l * (1 - beta)).exp(), arb(l * (1 - e)).exp()                        # Omega(0), Omega(z_0)
+        neg = 40 + int(60 / (1 - s)); d = [u * O0 / Oz for u in coeffs(arcs, l, 2 * k[-1])]; A2 = []; acc = arb(0)
+        for u in d:
+            acc += abs(u) ** 2; A2.append(acc)
+        check("A(inf) <= rho^-eps", math.log(f(A2[-1])) / 2 <= e * l + 1e-6)
         P = [k[0] - 1] + [k[i] - k[i - 1] - 1 for i in range(1, len(k))]
-        check("A(p_i) >= alpha", all(f(A2[p]) >= al * al * (1 - 1e-9) for p in P))
-        neg = 2 * k[-1]                                                                   # frequencies -neg..k_J of v (tail s^neg neglected)
-        v = {-m: arb(s) ** m / Omz for m in range(neg + 1)}; nv0 = sum((abs(c) ** 2 for c in v.values()), arb(0)); bound = nv0; pk = 0
+        check("(11.5)", all(p >= gam * ql - 1 - 1e-9 and f(A2[p]) >= al * al * (1 - 1e-9) for p in P))
+        neg = min(neg, 2 * k[-1]); v = {-m: arb(s) ** m / Oz for m in range(neg + 1)}; bound = n2(v.values())
         for ki, p in zip(k, P):
-            Ri = sum((acb(c) * d[ki - m] for m, c in v.items() if ki - m < len(d)), acb(0))
+            Ri = sum((acb(u) * d[ki - m] for m, u in v.items() if ki - m < len(d)), acb(0))
             for qq in range(p + 1):
                 v[ki - qq] = -Ri * d[qq].conjugate() / A2[p]
             bound *= (A2[2 * ki].sqrt() + arb(s) ** ki * arb(e * l).exp()) ** 2 / A2[p]
-            check("norm (11.9)", f(sum((abs(c) ** 2 for c in v.values()), arb(0)) / bound) <= 1 + 1e-6)
+            check("(11.7)", f(n2(v.values()) / bound) <= 1 + 1e-6)
+        Omv = lambda n: Oz * sum((acb(u) * d[n - m] for m, u in v.items() if 0 <= n - m < len(d)), acb(0))
+        check("(11.6) at k_i", all(f(abs(Omv(ki))) < 1e-6 for ki in k))
+        check("(11.6) at -m", all(abs(complex(Omv(-m)) - s ** m) < 1e-6 for m in range(0, 6)))
         num = 1.0
         for ki, p in zip(k, P):
             num *= math.sqrt(f(A2[2 * ki] / A2[p]))
-        check("telescoping", num <= (math.exp(e * l) / al) ** r * (1 + 1e-6)); models += 1
-print("B2: Proposition 11.6: %d models" % models)
+        check("cancellation in Step 3", num <= (math.exp(e * l) / al) ** r * (1 + 1e-6)); models += 1
+print("B3: Proposition 11.5, Steps 1-3: %d models" % models)
 print("FAILED: %s" % sorted(set(bad)) if bad else "all checks passed")

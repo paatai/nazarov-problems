@@ -1,0 +1,9 @@
+Mach 2.0: density 1.01->2.26 (Rankine-Hugoniot 2.29); fluxes/(j,P,E): [1.    0.999 1.001], spread [0.003 0.003 0.004]
+   sup int|v|^2 f/P = 2.250 (Maxwellians: 1.261, 2.239); max of int_s^(s+1)int|v|^3.5 f / a^3.5 = 2.77; u/a in [0.378,0.875]; max rho/rho_+ = 1.007
+   energy of the particles with |xi|<r|v|, sup over x, divided by r*sup int|v|^2 f, for r=.05,.1,.2,.4: [0.7   0.68  0.666 0.681]
+Mach 5.0: density 1.00->3.60 (Rankine-Hugoniot 3.57); fluxes/(j,P,E): [1.005 1.    1.002], spread [0.008 0.004 0.004]
+   sup int|v|^2 f/P = 2.506 (Maxwellians: 1.047, 2.453); max of int_s^(s+1)int|v|^3.5 f / a^3.5 = 2.76; u/a in [0.267,0.984]; max rho/rho_+ = 1.024
+   energy of the particles with |xi|<r|v|, sup over x, divided by r*sup int|v|^2 f, for r=.05,.1,.2,.4: [0.807 0.774 0.788 0.801]
+Mach 20.0: density 1.00->3.91 (Rankine-Hugoniot 3.97); fluxes/(j,P,E): [0.996 0.996 0.997], spread [0.004 0.004 0.004]
+   sup int|v|^2 f/P = 2.534 (Maxwellians: 1.003, 2.497); max of int_s^(s+1)int|v|^3.5 f / a^3.5 = 3.01; u/a in [0.247,1.003]; max rho/rho_+ = 1.018
+   energy of the particles with |xi|<r|v|, sup over x, divided by r*sup int|v|^2 f, for r=.05,.1,.2,.4: [0.815 0.794 0.804 0.821]

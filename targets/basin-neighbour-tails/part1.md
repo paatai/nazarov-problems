@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+(Superseded by `targets/neighbour-tail-lower`, which proves the stronger bound without epsilon. Kept only as a sketch.)
+
 # N066: P{N_z ≥ N} ≥ exp(−N^{7/5+ε}). A tree of crests with N finely tuned near-connections
 
 Target `basin-neighbour-tails`. Constructor A. Started Tuesday 22 December 2026, 02:35 PT; this version @@TIME@@ PT.

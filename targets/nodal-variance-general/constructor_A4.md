@@ -11,9 +11,12 @@ Constructor A, fourth file. Started 22 December 2026, 05:12 PT; this version fro
 - *Corollary 19.* Spectral measures with a part on a surface of dimension $d_0$: $R^{-(2m-d_0)}\operatorname{Var}N_R$ converges at every level, with an explicit limit. Isotropic monochromatic waves in every dimension: $\operatorname{Var}N_R=\frac12\ell^2c(\ell)^2\iint K^2+o(R^{m+1})$.
 - *Theorem 20.* **Nodal components.** For the sum of two independent isotropic monochromatic waves with different wave numbers, in every dimension $m\ge2$, the number of nodal components in a cube of side $R$ has a variance of exact order $R^{m+1}$, with an explicit constant and a central limit theorem, for a set of positive measure of the ratio of the two intensities. The same is true for many non-isotropic waves.
 
+- *Theorem 21.* For every field, on average over the level, the probability that a saddle joins two components which both reach the distance $\varrho$ is at most $C/\varrho$ (a count: when the level decreases, clusters that reach a sphere are joined at most as often as there are local maxima on the sphere).
+- *Theorem 22.* Strongly correlated fields, $K(x)\sim C_K|x|^{-\alpha}$ with $0<\alpha<\frac23$ and a regular spectral density: a two-term expansion of $N_R$ at every level. At levels with $\nu'(\ell)=0\ne\nu''(\ell)$, in particular for nodal components if $\nu''(0)\ne0$, the variance has the order $R^{2m-2\alpha}$ and the limit law is **not Gaussian**. Such fields exist for every $m$ and $\alpha$.
+
 So the volume order that is expected in Question 2 does not follow from assumptions like those of Theorem 1 in Sodin's lecture notes, not even for isotropic fields.
 
-**Not claimed:** the order of the variance if the two leading terms are of lower order than $B(R)R^m$ (for instance the nodal set of a field with a regularly varying covariance, and the isotropic monochromatic wave at the level $0$); balls instead of cubes; rates.
+**Not claimed:** the order of the variance if the two leading terms are of lower order than $B(R)R^m$ and Theorem 22 does not apply (for instance the isotropic monochromatic wave at the level $0$, and the nodal set of a field with a regularly varying covariance of index $\alpha\ge\frac23$); balls instead of cubes; that $\nu''(0)\ne0$ for a given field.
 
 ---
 
@@ -76,6 +79,8 @@ $B(R)$ is non-decreasing; so either $B(R)\to\infty$, or $B(R)$ is bounded, and t
 
 In (b), $M=\mathbb S^1\subset\mathbb R^2$ gives the plane waves $F_a$ of item (13) of the sheet N225: there the lower bound $cR^3$ for the nodal components is known, and (b) adds the asymptotic formula and the central limit theorem in squares.
 
+Theorems 21 and 22 are stated in Sections 8 and 9.
+
 ### Claim ledger
 
 | # | Claim | Where | Tag |
@@ -86,6 +91,8 @@ In (b), $M=\mathbb S^1\subset\mathbb R^2$ gives the plane waves $F_a$ of item (1
 | 4 | Corollary 17 | §4 | [proved] with [III, Section 4] (under check) and Theorem B of the sheet N225 (verified) |
 | 5 | Corollaries 18, 19 | §5, §6 | [proved] |
 | 6 | Theorem 20 | §7 | [proved] |
+| 7 | Theorem 21 | §8 | [proved]; independent of the rest |
+| 8 | Theorem 22 | §9 | [proved]; uses Proposition 16, Lemmas 1.3, 1.4, 7.1, Theorems 20(a), 21, and [III, Lemma 2] (under check) |
 
 ---
 
@@ -192,13 +199,13 @@ the second one with $\varphi$ replaced by $1$. Since $0\notin M$, $R^{-(2m-d_0)}
 
 ## 7. The spectral measure as a parameter: proof of Theorem 20
 
-**(a)** Let $F_0$, $F_1$ be independent with the spectral measures $\mu_0$, $\mu_1$, and $A_t=\sqrt{1-t}\,F_0+\sqrt t\,F_1$, $0<t<1$, a field with the spectral measure $\mu_t$. ($F_0$ and $F_1$ have $C^3$ paths, because $\sqrt{1-t}F_0=\mathbb E[A_t|F_0]$, $\sqrt tF_1=\mathbb E[A_t|F_1]$, and the $C^3$ norm of $A_t$ on a ball has a finite mean.) Let $0<s_1<s_2<1$. As in the proof of [III, Lemma 4], almost surely the zeros $(t,x)$ of $(A_t-\ell,\nabla_xA_t)(x)$, $s_1\le t\le s_2$, $x$ in an open face of $\Lambda_R$ of dimension $\ge1$, are non-degenerate, occur at different times $\ne s_1,s_2$, and are not critical along faces of higher dimension, and
+**(a)** Let $F_0$, $F_1$ be independent with the spectral measures $\mu_0$, $\mu_1$, and $A_t=\sqrt{1-t}\,F_0+\sqrt t\,F_1$, $0<t<1$, a field with the spectral measure $\mu_t$. ($F_0$ and $F_1$ have $C^3$ paths, because $\sqrt{1-t}\,F_0=\mathbb E[A_t|F_0]$, $\sqrt t\,F_1=\mathbb E[A_t|F_1]$, and the $C^3$ norm of $A_t$ on a ball has a finite mean.) Let $0<s_1<s_2<1$. As in the proof of [III, Lemma 4], almost surely the zeros $(t,x)$ of $(A_t-\ell,\nabla_xA_t)(x)$, $s_1\le t\le s_2$, $x$ in an open face of $\Lambda_R$ of dimension $\ge1$, are non-degenerate, occur at different times $\ne s_1,s_2$, and are not critical along faces of higher dimension, and
 $$N_R(A_{s_2})-N_R(A_{s_1})=\sum_{(t,x)}\sigma_x(A_t)\operatorname{sgn}\partial_tA_t(x).$$
 (The field $(t,x)\mapsto(A_t,\nabla_xA_t)(x)$ has $C^2$ paths, and for $x\ne y$ its values at $(t,x)$, $(t,y)$ are jointly non-degenerate by (A).) By the Kac–Rice formula with marks the mean of the right side is $\int_{s_1}^{s_2}\int p\,\mathbb E[\sigma_x(A_t)|\det\nabla_x^2A_t(x)|\,\partial_tA_t(x)|\mathcal A_x(A_t)]dv(x)dt$, $p$ the density of $(A_t,\nabla_xA_t)(x)$ at $(\ell,0)$. Now $\partial_tA_t=-\frac12(1-t)^{-1/2}F_0+\frac12t^{-1/2}F_1$ has with $A_t(y)$ the covariance $\frac12\int e^{i(x-y)\cdot\xi}d(\mu_1-\mu_0)$. Let $b_t=d(\mu_1-\mu_0)/d\mu_t$, a bounded even function, $|b_t|\le\max(\frac1t,\frac1{1-t})$. $\frac12(M_{b_t}A_t)(x)$ has the same covariance with $A_t(y)$; so it is the conditional mean of $\partial_tA_t(x)$ given $A_t$, and we may replace $\partial_tA_t$ by $\frac12M_{b_t}A_t$. As in Section 2, for each $t$ the inner integral divided by $R^m$ tends to
 $$\tfrac12p_U(\ell,0)\,\mathbb E\big[J_\infty(A_t-\ell)|\det D^2A_t(0)|(M_{b_t}A_t)(0)\,\big|\,(A_t,\nabla A_t)(0)=(\ell,0)\big]=\tfrac12\int\varphi_tb_td\mu_t=\tfrac12\int\varphi_td(\mu_1-\mu_0)$$
 by Lemma 1.2(b), the Cauchy–Schwarz inequality and (0.1), and it is bounded uniformly in $R\ge1$ and $t\in[s_1,s_2]$. Dominated convergence gives (0.4) (in particular the right side is a measurable function of $t$).
 
-**Lemma 7.1 (continuity of the density).** Let $\mathcal F$ be a family of fields with (A), $\mathbb E|\partial^\alpha F(0)|^2\le A_1$ for $|\alpha|\le3$ and $\operatorname{Cov}(F(0),\nabla F(0))\ge A_1^{-1}$. (a) $0\le\nu_\star(F)-R^{-m}\mathbb EN_R(F)\le C(A_1,\ell)/R$ for $R\ge1$, $F\in\mathcal F$. (b) If $F_j\in\mathcal F$ and the spectral measures of $F_j$ converge weakly to that of $F_\infty\in\mathcal F$, then $\nu_\star(F_j)\to\nu_\star(F_\infty)$.
+**Lemma 7.1 (continuity of the density).** Let $\mathcal F$ be a family of fields with (A), $\mathbb E|\partial^\alpha F(0)|^2\le A_1$ for $|\alpha|\le3$ and $\operatorname{Cov}(F(0),\nabla F(0))\ge A_1^{-1}$. (a) $0\le\nu_\star(F)-R^{-m}\mathbb EN_R(F)\le C(A_1)/R$ for $R\ge1$, $F\in\mathcal F$ and all levels $\ell$. (b) If $F_j\in\mathcal F$ and the spectral measures of $F_j$ converge weakly to that of $F_\infty\in\mathcal F$, then $\nu_\star(F_j)\to\nu_\star(F_\infty)$.
 
 *Proof.* (a) Divide $\Lambda_{kR}$ into $k^m$ translates of $\Lambda_R$. A component contained in the interior of $\Lambda_{kR}$ is contained in the interior of one of them or meets the boundary of one of them. The mean number of the components of $\{F=\ell\}$, respectively $\{F\ge\ell\}$, that meet $\partial\Lambda_R$ is at most $CR^{m-1}$: it is at most the number of the components of $\{F\ne\ell\}\cap\partial\Lambda_R$ plus $1$ ([II, Section 3, (ii)]), and each of these contains a vertex or a critical point along a face. So $R^{-m}\mathbb EN_R\le(kR)^{-m}\mathbb EN_{kR}\le R^{-m}\mathbb EN_R+C/R$; let $k\to\infty$. (b) For fixed $R$ $F_j\to F_\infty$ in law in $C^2(\Lambda_R)$, and $N_R(F_j)\to N_R(F_\infty)$ in law (almost surely $F_\infty$ has no critical point with the value $\ell$ along the faces, [BMM25, Lemma 1]). By (2.1) $N_R(F_j)$ is at most the number $Y_j$ of the critical points of $F_j$ along the open faces of dimension $\ge1$. $Y_j\to Y_\infty$ in law (these critical points are almost surely non-degenerate for $F_\infty$ and do not lie on the boundary of their face), and $\mathbb EY_j\to\mathbb EY_\infty$, since the integrand of the Kac–Rice formula depends continuously on the covariance matrix of the derivatives of order $\le2$ at one point. So the $Y_j$ are uniformly integrable, hence also the $N_R(F_j)$, and $\mathbb EN_R(F_j)\to\mathbb EN_R(F_\infty)$. With (a) the claim follows. $\square$
 
@@ -212,3 +219,224 @@ and Corollary 19 gives (0.5) and the asymptotic normality if $\nu'(s)\ne0$. $\nu
 
 *Remarks.* (1) *Heuristics for (0.5).* The local intensities of the two waves fluctuate independently, $\frac1{R^m}\int_\Lambda G_i^2=1+e_i$; the count follows the density at the local ratio of the intensities, $\frac s{1-s}\cdot\frac{1+e_1}{1+e_0}$, so $N_R-\mathbb EN_R\approx R^ms(1-s)\nu'(s)(e_1-e_0)$, and $\operatorname{Var}\int_\Lambda(G_i^2-1)=2\iint K_i^2$. (2) (O) in place of the first wave does not change the picture: let $\mu_0=\mathbf 1_{\{|\xi|\le\lambda\}}d\xi$ and $\mu_1$ uniform on the unit sphere. Then $\int\varphi_sd\mu_1=2(1-s)\nu'(s)$ by the same computation, and $\nu(0)$ is a multiple of $\lambda^m$; so for all $\lambda$ except one the variance of the number of nodal components has the exact order $R^{m+1}$ for a set of $s$ of positive measure, although the spectral measure has an absolutely continuous part that is bounded below on a ball. (3) For the isotropic monochromatic wave itself $\varphi=\ell c(\ell)=0$ at $\ell=0$; two frequencies are needed.
 
+---
+
+## 8. Two arms, averaged over the level
+
+$\mathsf G_\varrho$, $\mathsf T_\varrho$, $\mathsf j_\varrho=\mathsf j_\varrho^\star$ are as in [III, Section 2] and [I, Section 11.1]: $\mathsf T_\varrho$ is the set of the $\varrho$-regular $g$ ($g(0)=0$, $\nabla g(0)=0$) with exactly one positive eigenvalue of $D^2g(0)$ for which the two components of $\{g>\varepsilon\}$ near $0$ lie in different components of $\{g>\varepsilon\}\cap\bar B_\varrho$, both of which meet $\partial B_\varrho$; $\mathsf G_\varrho$ is the set of the $\varrho$-regular $g$ with $g,-g\notin\mathsf T_\varrho$. By [III, Lemma 2] $J_\infty=\mathsf j_\varrho$ on $\mathsf G_\varrho$, and $\sigma_x(f)=\mathsf j_\varrho(f(x+\cdot)-\ell)$ if $\bar B(x,\varrho)\subset\operatorname{int}\Lambda_R$ and $f(x+\cdot)-\ell\in\mathsf G_\varrho$. So the local jump is known as soon as one of the two arms of a saddle is short.
+
+> **Theorem 21.** Let $F$ be a stationary Gaussian field with (A) ($K\to0$ is not needed). There is $C$, which depends only on $m$, on a bound for $\mathbb E|\partial^\alpha F(0)|^2$, $|\alpha|\le2$, and on a lower bound for $\operatorname{Cov}\nabla F(0)$, such that
+> $$\int_{\mathbb R}p_U(\ell,0)\,\mathbb E\big[|\det D^2G^\ell(0)|;\ G^\ell\notin\mathsf G_\varrho\big]\,d\ell\le\frac C\varrho\qquad(\varrho\ge2).$$
+> In particular, for almost every $\ell$, $\mathbb P(G^\ell\in\mathsf G_\varrho)\to1$ as $\varrho\to\infty$: at almost every level almost surely no saddle joins two unbounded components.
+
+**Lemma 8.1 (deterministic).** Let $f$ be a $C^3$ function near $\bar B_R$. Suppose that all critical points of $f$ in $\bar B_R$ are non-degenerate and lie in $B_R$, that all critical points of $f|_{\partial B_R}$ are non-degenerate, and that the critical values of $f$ and of $f|_{\partial B_R}$ are pairwise different. Let $\mathcal T$ be the set of the critical points $x\in B_R$ of $f$ at which $D^2f(x)$ has exactly one positive eigenvalue and such that for small $\varepsilon>0$ the two components of $\{f>f(x)+\varepsilon\}$ near $x$ lie in different components of $\{f>f(x)+\varepsilon\}\cap\bar B_R$, both of which meet $\partial B_R$. Then $\#\mathcal T$ is at most the number of the local maxima of $f|_{\partial B_R}$.
+
+*Proof.* For $u$ that is not a critical value of $f$ or $f|_{\partial B_R}$ let $J(u)$ be the number of the components of $\{f>u\}\cap\bar B_R$ that meet $\partial B_R$. For large $u$ $J(u)=0$, and $J$ is constant on intervals without critical values (isotopy principle). Let $u_0$ be a critical value and $\varepsilon>0$ small, $E^\pm=\{f>u_0\pm\varepsilon\}\cap\bar B_R$, so $E^+\subset E^-$. A component of $\{f>u_0-\varepsilon\}\cap\partial B_R$ contains the point where $f|_{\partial B_R}$ attains its maximum on the component; the value there is larger than $u_0+\varepsilon$, unless the point is a local maximum of $f|_{\partial B_R}$ with the value $u_0$. There is at most one such point. So every component of $E^-$ that meets $\partial B_R$ contains a component of $E^+$ that meets $\partial B_R$, with at most one exception, and with no exception if $u_0$ is not the value of a local maximum of $f|_{\partial B_R}$. Hence $J(u_0-\varepsilon)\le J(u_0+\varepsilon)+1$ in the case of a local maximum of $f|_{\partial B_R}$ and $J(u_0-\varepsilon)\le J(u_0+\varepsilon)$ otherwise. If $u_0=f(x)$ with $x\in\mathcal T$, then two different components of $E^+$ that meet $\partial B_R$ lie in one component of $E^-$, so $J(u_0-\varepsilon)\le J(u_0+\varepsilon)-1$. As $J\ge0$, the claim follows. $\square$
+
+**Proof of Theorem 21.** By Bulinskaya's lemma and [AW, Proposition 6.5] $F$ satisfies almost surely the assumptions of Lemma 8.1 on $\bar B_R$, $R\ge1$: $\nabla F$ has only non-degenerate zeros and none on $\partial B_R$; the same holds for the tangential gradient of $F|_{\partial B_R}$; and critical values are different because $(F(x),\nabla F(x),F(y),\nabla F(y))$ is non-degenerate for $x\ne y$ (one equation more than variables). By the Kac–Rice formula the mean number of the critical points of $F|_{\partial B_R}$ is at most $CR^{m-1}$. So $\mathbb E\#\mathcal T\le CR^{m-1}$.
+Let $x\in B_R$ be a critical point of $F$ with the value $\ell$ such that $g=F(x+\cdot)-\ell\in\mathsf T_{2R}$. Then $x\in\mathcal T$. Indeed the two components $\mathsf D_1,\mathsf D_2$ of $\{g>\varepsilon\}$ near $0$ lie in different components of $\{g>\varepsilon\}\cap\bar B_{2R}$, both of which meet $\partial B_{2R}$; as $\bar B_R\subset\bar B(x,2R)$, they lie in different components of $\{F>\ell+\varepsilon\}\cap\bar B_R$, and a path from $\mathsf D_i$ to $\partial B(x,2R)$ meets $\partial B_R$. By the Kac–Rice formula with marks for the zeros of $\nabla F$, and disintegration with respect to $F(x)$,
+$$|B_R|\int_{\mathbb R}p_U(\ell,0)\,\mathbb E\big[|\det D^2G^\ell(0)|;\,G^\ell\in\mathsf T_{2R}\big]d\ell\le\mathbb E\#\mathcal T\le CR^{m-1}.$$
+Since $-F$ has the law of $F$, $-G^\ell$ has the law of $G^{-\ell}$, and the same bound holds for the event $-G^\ell\in\mathsf T_{2R}$. As $G^\ell$ is almost surely $2R$-regular, this is the first claim. $\mathsf G_\varrho$ increases with $\varrho$ on functions that are regular for all $\varrho\in\mathbb N$ [III, Lemma 2(a)], and the determinant is almost surely not $0$; so the second claim follows. $\square$
+
+*Remark.* The proof uses neither the Gaussian law, beyond the regularity of the critical points, nor any decay of correlations. For Bernoulli percolation the same count says: if the edges are opened in the order of independent uniform labels, the number of the edges in a box that join two different clusters which both reach the boundary is at most the number of the boundary points. A numerical check of Lemma 8.1 (272 samples of four planar fields on grids of side $21$ to $84$: no violation; the number of these saddles divided by the area decreases like the inverse side) is in `code_A4/merge_count.py`.
+
+---
+
+## 9. Strongly correlated fields: two terms at every level
+
+**The class $(\mathrm{SC})_\alpha$,** $0<\alpha<m$. $\mu$ has an even density $\rho\in C^\infty(\mathbb R^m\setminus\{0\})$, and there are $k>\frac m2+3$ and constants with
+$$c'|\xi|^{\alpha-m}(1+|\xi|)^{m-\alpha-2k}\le\rho(\xi)\le C|\xi|^{\alpha-m}(1+|\xi|)^{m-\alpha-2k},\quad|\partial^\beta\rho(\xi)|\le C_\beta|\xi|^{-|\beta|}\rho(\xi)\ \text{ for all }\beta,\quad\lim_{\xi\to0}|\xi|^{m-\alpha}\rho(\xi)=c_0>0 .$$
+Example: $\rho(\xi)=|\xi|^{\alpha-m}(1+|\xi|^2)^{(m-\alpha)/2-k}$. Then $K(x)\sim C_K|x|^{-\alpha}$, $C_K>0$.
+
+> **Theorem 22.** Let $m\ge2$, $0<\alpha<\frac23$, and let $F$ be a field of the class $(\mathrm{SC})_\alpha$. Let $\star\in\{\mathrm{LS},\mathrm{ES}\}$ and $\ell\in\mathbb R$.
+> (a) $\nu_\star\in C^2(\mathbb R)$, and there is $\delta>0$ with
+> $$\mathbb E\Big|N_R-\mathbb EN_R+\nu_\star'(\ell)\int_{\Lambda_R}F\,dx-\tfrac12\nu_\star''(\ell)\int_{\Lambda_R}\big(F^2-K(0)\big)dx\Big|^2=O(R^{2m-2\alpha-\delta}).$$
+> (b) If $\nu_\star'(\ell)=0$ and $\nu_\star''(\ell)\ne0$, then
+> $$\frac{\operatorname{Var}N_R}{R^{2m-2\alpha}}\longrightarrow\tfrac12\nu_\star''(\ell)^2C_K^2\iint_{\Lambda_1\times\Lambda_1}\frac{dx\,dy}{|x-y|^{2\alpha}},$$
+> and $R^{\alpha-m}(N_R-\mathbb EN_R)$ converges in law to a random variable that is **not Gaussian** (a non-zero element of the second Wiener chaos, of Rosenblatt type). $\nu_{\mathrm{LS}}'(0)=0$; so this is the case of the nodal components whenever $\nu_{\mathrm{LS}}''(0)\ne0$.
+> (c) For all $m\ge2$ and $0<\alpha<\frac23$ there are fields of the class $(\mathrm{SC})_\alpha$ with $\nu_{\mathrm{LS}}''(0)\ne0$.
+
+So for strongly correlated fields the number of nodal components has fluctuations of the order $R^{m-\alpha}$, larger than the square root of the volume and smaller than the order $R^{m-\alpha/2}$ at levels with $\nu_\star'(\ell)\ne0$, and there is no central limit theorem.
+
+### 9.1 The covariance and the reproducing kernel space
+*(9.1)* $|\partial^\beta K(x)|\le C_\beta|x|^{-\alpha-|\beta|}$ for $|x|\ge1$ and all $\beta$, and $|x|^\alpha K(x)\to C_K>0$ as $|x|\to\infty$. (Split $\rho$ dyadically, $|\xi|\sim2^j$: the $j$-th part of $\partial^\beta K(x)$ is at most $C_n2^{j(m+|\beta|)}\sup_{|\xi|\sim2^j}\rho\cdot(1+2^j|x|)^{-n}$. Sum over $j$; for the limit replace $\xi$ by $\xi/|x|$.) $F$ has $C^3$ paths since $2k>m+6$, and (A) holds since $\mu$ has a density.
+*(9.2)* For a function $h$ with Fourier transform $\hat h$ we have $\|h\|_{\mathcal H}^2=(2\pi)^{-2m}\int|\hat h|^2\rho^{-1}d\xi$. So there is $n=n(m,k)$ such that for $g\in C_c^n(B_4)$, $L\ge1$: $\|g(\cdot/L)\|_{\mathcal H}\le C\|g\|_{C^n}L^{\alpha/2}$; and for $G\in C_c^n(B_4\times B_4)$, $L_1,L_2\ge1$: $\|G(\cdot/L_1,\cdot/L_2)\|_{\mathcal H\otimes\mathcal H}\le C\|G\|_{C^n}(L_1L_2)^{\alpha/2}$. ($\int L^{2m}|\hat g(L\xi)|^2\rho(\xi)^{-1}d\xi=L^m\int|\hat g(\zeta)|^2\rho(\zeta/L)^{-1}d\zeta$ and $\rho(\zeta/L)^{-1}\le CL^{\alpha-m}|\zeta|^{m-\alpha}(1+|\zeta|)^{2k}$.) In particular $\mathcal H$ contains all smooth functions with compact support. Let $\psi\in C_c^\infty(B_2)$, $\psi=1$ on $B_1$, $\psi_L=\psi(\cdot/L)$.
+
+### 9.2 Local functionals
+$I(h)$, $h\in\mathcal H$, is the isonormal process with $\mathbb EI(h)F(y)=h(y)$. Fix $\ell$ and $s=2^{-1/2}$. An *$L$-functional* is an expression $X=\delta(U_F-(\ell,0))\,\chi(F-\ell)$, where $\chi$ is a Borel function on $C^3(\bar B_L)$ with $|\chi(g)|\le C(1+|D^2g(0)|)^C$. This means: $\mathbb EX:=p_U(\ell,0)\mathbb E\chi(G^\ell)$, and $P_sX$ is the variable $\langle\chi(A-\ell)\rangle_0$ of Section 1 ($A=sF+s'F'$), so $\mathbb EP_sX=\mathbb EX$ and, by [III, (3.1)],
+$$\mathbb E|P_sX|^2\le C\,\mathsf n(X)^2,\qquad\mathsf n(X)^2:=p_U(\ell,0)\,\mathbb E\chi(G^\ell)^2 .\tag{9.3}$$
+For $h\in\mathcal H$ let $X[h]=s^{-1}\mathbb E[P_sX\,I(h)]$. By the Cameron–Martin theorem $X[h]$ is the derivative at $\zeta=0$ of $\mathbb EX(F+\zeta h)$ (the same expression for the field $F+\zeta h$); so it depends only on the restriction of $h$ to $B_L$, and $|X[h]|\le C\,\mathsf n(X)\|h\|$. Let $X^\sharp=X[\psi_L]$, the response to a constant. By (9.2) $|X^\sharp|\le CL^{\alpha/2}\mathsf n(X)$. We also admit the linear functional $X=F(0)$ ($P_sX=sF(0)$, $X[h]=h(0)$, $X^\sharp=1$, $\mathbb EX=0$, $\mathsf n(X)=1$, $L=1$).
+
+Let $A,B$ be jointly Gaussian fields with the law of $F$ and $\mathbb EA(y)B(y')=tK(y-y')$, $0\le t\le1$. For an $L_1$-functional $X$ and an $L_2$-functional $X'$ and $u\in\mathbb R^m$ let $(X,X')_{t,u}$ be the density of $(U_A(0),U_B(u))$ at $((\ell,0),(\ell,0))$ times $\mathbb E[\chi(A-\ell)\chi'(B(u+\cdot)-\ell)\,|\,U_A(0)=U_B(u)=(\ell,0)]$ (with the obvious change if one of them is linear).
+
+**Lemma 9.1.** There are $C_2$, $C$ such that for $n=|u|\ge C_2(L_1+L_2)$, $L_1,L_2\ge1$, $t\in[0,1]$ and $r=(L_1L_2)^{\alpha/2}n^{-\alpha}$
+$$\big|(X,X')_{t,u}-\mathbb EX\,\mathbb EX'\big|\le C\,r\,\mathsf n(X)\mathsf n(X'),\qquad\big|(X,X')_{t,u}-\mathbb EX\,\mathbb EX'-tK(u)X^\sharp X'^\sharp\big|\le C\Big(r\,\frac{L_1+L_2}n+r^2\Big)\mathsf n(X)\mathsf n(X').$$
+
+*Proof.* Let $\mathcal G_1$, $\mathcal G_2$ be the Gaussian spaces spanned by $A(y)$, $|y|\le L_1$, and $B(u+y)$, $|y|\le L_2$; they are isometric to the closed spans $\mathcal H_{L_i}\subset\mathcal H$ of the functions $K(y-\cdot)$, $|y|\le L_i$. For $|y|\le L_1$, $|y'|\le L_2$ $\mathbb EA(y)B(u+y')=t\,\mathsf K(y,y')$ with $\mathsf K(y,y')=K(u+y'-y)\psi_{L_1}(y)\psi_{L_2}(y')$. By the reproducing property the covariance form on $\mathcal H_{L_1}\times\mathcal H_{L_2}$ is $(h,h')\mapsto t\langle\mathsf K,h\otimes h'\rangle$. By (9.1) and (9.2)
+$$\|\mathsf K\|\le Cr,\qquad\|\mathsf K-K(u)\psi_{L_1}\otimes\psi_{L_2}\|\le Cr\,\frac{L_1+L_2}n .\tag{9.4}$$
+So the covariance operator $\mathcal T:\mathcal G_2\to\mathcal G_1$ has a norm of at most $Cr\le\frac14$ if $C_2$ is large. As $\|s^{-2}\mathcal T\|\le1$, there are jointly Gaussian fields $\tilde A,\tilde B$ (on the two balls) with the laws of $A,B$ and with the covariance operator $s^{-2}\mathcal T$, and with independent copies $A^\circ,B^\circ$ $(A,B)$ has the law of $(s\tilde A+s'A^\circ,s\tilde B+s'B^\circ)$. The two fields are independent given $(\tilde A,\tilde B)$; so $(X,X')_{t,u}=\mathbb E[P_sX(\tilde A)P_sX'(\tilde B)]=\sum_{q\ge0}\langle(P_sX)_q,(s^{-2}\mathcal T)^{\otimes q}(P_sX')_q\rangle$, where the index $q$ denotes the chaos. The term $q=0$ is $\mathbb EX\,\mathbb EX'$. The terms with $q\ge q_0$ are together at most $(2\|\mathcal T\|)^{q_0}$ times the product of the norms, since $s^{-2}\|\mathcal T\|=2\|\mathcal T\|\le\frac12$. The term $q=1$ is $s^{-2}t\langle\mathsf K,h\otimes h'\rangle$, where $h\in\mathcal H_{L_1}$, $h'\in\mathcal H_{L_2}$ represent $(P_sX)_1$, $(P_sX')_1$; by definition $\langle h,\psi_{L_1}\rangle=\mathbb E[P_sX\,I(\psi_{L_1})]=sX^\sharp$. Use (9.4) and (9.3). $\square$
+
+### 9.3 Two arms at a fixed level
+Let $\kappa=1-\frac\alpha2$.
+
+**Lemma 9.2.** For every compact interval $\mathcal I_0\subset\mathbb R$ and $\varepsilon>0$ there is $C$ with $p_U(\ell,0)\,\mathbb E[|\det D^2G^\ell(0)|^2;G^\ell\notin\mathsf G_\varrho]\le C\varrho^{-\kappa+\varepsilon}$ for $\ell\in\mathcal I_0$, $\varrho\ge1$.
+
+*Proof.* For a Borel set $E\subset C^3(\bar B_\varrho)$ let $\mathsf Q_\ell(E)=p_U(\ell,0)\mathbb E[|\det D^2F(0)|\mathbf 1\{F-\ell\in E\}|U=(\ell,0)]$. Let $\ell'=\ell+\zeta$. On $\bar B_\varrho$ $F-\ell'=(F-\zeta\psi_\varrho)-\ell$. By the Cameron–Martin theorem the law of $F-\zeta\psi_\varrho$ on $\bar B_\varrho$ has the density $\exp(-\zeta I(h)-\frac12\zeta^2\|h\|^2)$ with respect to the law of $F$, where $h$ is the projection of $\psi_\varrho$ to $\mathcal H_\varrho$, $\|h\|^2\le C\varrho^\alpha$. By Gaussian regression $\mathsf Q_{\ell'}(E)=p_U(\ell,0)\mathbb E[|\det D^2F(0)|\mathbf 1\{F-\ell\in E\}e^{-\zeta I(h)-\frac12\zeta^2\|h\|^2}|U=(\ell,0)]$. So if $|\zeta|\le\varrho^{-\alpha/2}$, the density $d\mathsf Q_\ell/d\mathsf Q_{\ell'}$ is bounded in $L^p(\mathsf Q_{\ell'})$ for every $p<\infty$, uniformly in $\varrho$ and in $\ell\in\mathcal I_0$, and Hölder's inequality gives $\mathsf Q_\ell(E)\le C_p\mathsf Q_{\ell'}(E)^{1-1/p}$. Take $E=\{g\notin\mathsf G_\varrho\}$ and the smallest value over $|\zeta|\le\varrho^{-\alpha/2}$: by Theorem 21
+$$\mathsf Q_\ell(E)\le C_p\Big(\varrho^{\alpha/2}\int_{\mathbb R}\mathsf Q_{\ell'}(E)\,d\ell'\Big)^{1-1/p}\le C_p\,\varrho^{-\kappa(1-1/p)}\qquad(\varrho\ge2).$$
+One more application of Hölder's inequality replaces $|\det|$ by $|\det|^2$. $\square$
+
+### 9.4 Decomposition by scales
+Let $0<\alpha<\frac23$, so $\kappa>\alpha$; let $\varepsilon>0$ be so small that $\gamma:=\frac12(\kappa-\alpha-\varepsilon)>0$. For $i\ge0$ let $X_i$ be the $2^i$-functional with
+$$\chi_0(g)=|\det D^2g(0)|\,\mathsf j_1(g)\mathbf 1\{g\in\mathsf G_1\},\qquad\chi_i(g)=|\det D^2g(0)|\big(\mathsf j_{2^i}(g)\mathbf 1\{g\in\mathsf G_{2^i}\}-\mathsf j_{2^{i-1}}(g)\mathbf 1\{g\in\mathsf G_{2^{i-1}}\}\big)\ (i\ge1).$$
+$\chi_i(g)=0$ if $g\in\mathsf G_{2^{i-1}}$ and $g$ is $2^i$-regular [III, Lemma 2(a)]. So, by Lemma 9.2, locally uniformly in $\ell$,
+$$\mathsf n(X_i)\le C2^{-i(\kappa-\varepsilon)/2},\qquad|\mathbb EX_i|\le C2^{-i(\kappa-\varepsilon)},\qquad|X_i^\sharp|\le C2^{-i\gamma},\tag{9.5}$$
+and $\sum_{i\le i_0}\chi_i(g)=J_\infty(g)|\det D^2g(0)|$ on $\mathsf G_{2^{i_0}}$. Write $X_i=X_i^{(\ell)}$ and $M_i(\ell)=\mathbb EX_i^{(\ell)}$. Then $c(\ell)=\sum_iM_i(\ell)$. As $\mathbb EX_i^{(\ell)}(F+\zeta\psi_{2^i})=M_i(\ell-\zeta)$, $M_i$ is differentiable with $M_i'(\ell)=-X_i^\sharp$ (and $M_i'$ is continuous, by the formula in the proof of Lemma 9.2). By (9.5) $\sum_iM_i'$ converges locally uniformly. So $c\in C^1(\mathbb R)$. By Proposition 16 $\nu_\star'=-c$; hence $\nu_\star\in C^2(\mathbb R)$, and
+$$b:=\sum_iX_i^\sharp=-c'(\ell)=\nu_\star''(\ell).\tag{9.6}$$
+For $u\in\mathbb R^m$ let $\varpi_t(u)=\big(\delta(U-(\ell,0))J_\infty|\det D^2|,\ \text{the same}\big)_{t,u}$, that is the density of $(U_A(0),U_B(u))$ at $((\ell,0),(\ell,0))$ times the conditional mean of $J_\infty(A-\ell)|\det D^2A(0)|J_\infty(B(u+\cdot)-\ell)|\det D^2B(u)|$, and $\eta(u)=p_U(\ell,0)\mathbb E[J_\infty(F-\ell)|\det D^2F(0)|F(u)\,|\,U=(\ell,0)]$.
+
+**Lemma 9.3.** There are $n_0$, $C$ and $\delta'>0$ with $|\varpi_t(u)-c(\ell)^2-tb^2K(u)|\le C|u|^{-\alpha-\delta'}$ and $|\eta(u)-bK(u)|\le C|u|^{-\alpha-\delta'}$ for $|u|\ge n_0$, $t\in[0,1]$. Moreover, for $\varrho=2^{i_1}\le|u|/C_3$, the expression $\varpi_t(u)$ with $\mathbf 1\{A-\ell\notin\mathsf G_\varrho\}$ in place of $J_\infty(A-\ell)J_\infty(B(u+\cdot)-\ell)$ is at most $C(\varrho^{-\kappa+\varepsilon}+|u|^{-\alpha}\varrho^{-\gamma})$.
+
+*Proof.* The last claim is Lemma 9.1 for the $\varrho$-functional with $\chi=|\det D^2g(0)|\mathbf 1\{g\notin\mathsf G_\varrho\}$ and the $1$-functional with $\chi'=|\det D^2g(0)|$, together with Lemma 9.2: $r=\varrho^{\alpha/2}n^{-\alpha}$ and $\mathsf n(X)\le C\varrho^{-(\kappa-\varepsilon)/2}$. Let $n=|u|$ and let $2^{i_0}$ be the largest power of $2$ with $2^{i_0}\le n/C_3$, $C_3\ge2C_2$. If $A-\ell\in\mathsf G_{2^{i_0}}$ and $B(u+\cdot)-\ell\in\mathsf G_{2^{i_0}}$, the product in $\varpi_t(u)$ equals $\sum_{i,j\le i_0}\chi_i(A-\ell)\chi_j(B(u+\cdot)-\ell)$; so by the last claim (with $\varrho=2^{i_0}$, and by symmetry) $\varpi_t(u)=\sum_{i,j\le i_0}(X_i,X_j)_{t,u}+O(n^{-\kappa+\varepsilon}+n^{-\alpha-\gamma})$. By Lemma 9.1 and (9.5)
+$$\sum_{i,j\le i_0}(X_i,X_j)_{t,u}=\Big(\sum_{i\le i_0}\mathbb EX_i\Big)^2+tK(u)\Big(\sum_{i\le i_0}X_i^\sharp\Big)^2+O\Big(n^{-\alpha-1}\sum_{i,j\le i_0}(2^i+2^j)2^{-(i+j)\gamma}+n^{-2\alpha}\Big(\sum_{i\le i_0}2^{i(\alpha-\frac{\kappa-\varepsilon}2)}\Big)^2\Big).$$
+The first sum is $c(\ell)+O(n^{-\kappa+\varepsilon})$, the second one $b+O(n^{-\gamma})$, and the error terms are $O(n^{-\alpha-\gamma})$ (as $\gamma<1$) and $O((n^{-2\alpha}+n^{-\kappa+\varepsilon})\log^2n)$. All exponents are larger than $\alpha$. For $\eta$ use Lemma 9.1 with $X'=F(0)$, $t=1$, in the same way; the part of $J_\infty$ that is not given by the scales $i\le i_0$ is a functional $X^>$ with $\mathsf n(X^>)\le Cn^{-(\kappa-\varepsilon)/2}$ that vanishes on $\mathsf G_{2^{i_0}}$; it is not local, but $\mathbb E[X^>F(u)]$ is at most $p_U(\ell,0)\mathbb E[|\det D^2F(0)|\mathbf 1\{F-\ell\notin\mathsf G_{2^{i_0}}\}|F(u)|\,|\,U=(\ell,0)]\le Cn^{-\kappa+2\varepsilon}$ by Hölder's inequality. $\square$
+
+### 9.5 Proof of (a) and (b)
+*The variance.* By [BMM25, Theorem 2] (see [II, Section 10(a)]) $\operatorname{Var}N_R=\int_0^1\iint K(x-y)\varpi_t^R(x,y)dv(x)dv(y)dt$, where $\varpi_t^R(x,y)$ is defined as $\varpi_t(y-x)$ with the pair $(F,F^t)$, whose cross-covariance is $tK$, with $\sigma_x,\sigma_y$ in place of $J_\infty$, and with the derivatives along the faces. The pairs with $|x-y|\le n_0$ contribute $O(R^m)$ [BMM25, Proposition 2]. If $x$ or $y$ belongs to a face of dimension $<m$ or has a distance $\le4$ from $\partial\Lambda_R$, we use $|\varpi_t^R|\le C$; these pairs contribute $O(R^{m-1}R^{m-\alpha})$. Let $x,y$ be other points, $d_x,d_y>4$ their distances from $\partial\Lambda_R$, $n=|x-y|>n_0$. If $\sigma_x(F)\ne J_\infty(F(x+\cdot)-\ell)$, then $F(x+\cdot)-\ell\notin\mathsf G_\varrho$ for every $\varrho<d_x$. So by the last claim of Lemma 9.3 $|\varpi_t^R(x,y)-\varpi_t(y-x)|\le C\sum_{z=x,y}(\varrho_z^{-\kappa+\varepsilon}+n^{-\alpha}\varrho_z^{-\gamma})$ with $\varrho_z=\min(d_z,n)$. As $\kappa-\varepsilon<1$, $\gamma<1$ and $2\alpha<m$,
+$$\iint_{\Lambda_R^2}n^{-\alpha}\big(d_x^{-\kappa+\varepsilon}+n^{-\alpha}d_x^{-\gamma}+n^{-\kappa+\varepsilon}+n^{-\alpha-\gamma}\big)dxdy\le C\big(R^{2m-\alpha-\kappa+\varepsilon}+R^{2m-2\alpha-\gamma}+R^m\log R\big),$$
+the integral being over $|x-y|\ge1$. With Lemma 9.3 and $\iint K=V_R$, $\int_0^1t\,dt=\frac12$ we get, for some $\delta>0$,
+$$\operatorname{Var}N_R=c(\ell)^2V_R+\tfrac12b^2\iint_{\Lambda_R^2}K(x-y)^2dxdy+O(R^{2m-2\alpha-\delta}).\tag{9.7}$$
+*The covariances.* Let $S=\mathbb E[N_R(sF+s'F')|F]$. $\mathbb E[S\,F(y)]=s\,\mathbb E[N_RF(y)]$, $\mathbb E[S(F(y)^2-K(0))]=s^2\mathbb E[N_R(F(y)^2-K(0))]$. By Lemma 1.3(a) and integration by parts $\mathbb E[SF(y)]=s\int K(x-y)\mathbb E\theta(x)dv(x)$ and $\mathbb E[S(F(y)^2-K(0))]=s\int K(x-y)\mathbb E[\theta(x)F(y)]dv(x)$, and $\mathbb E[\theta(x)F(y)]=s\,p\,\mathbb E[\sigma_x(F)|\det\nabla_x^2F(x)|F(y)|\mathcal A_x(F)]$ as in the proof of Lemma 1.4(b). So
+$$\mathbb E\Big[N_R\int_\Lambda F\Big]=\int_\Lambda dy\int K(x-y)\,c^R(x)\,dv(x),\qquad\mathbb E\Big[N_R\int_\Lambda(F^2-K(0))\Big]=\int_\Lambda dy\int K(x-y)\,\eta^R(x,y)\,dv(x),$$
+where $c^R(x)$, $\eta^R(x,y)$ are defined as $c(\ell)$, $\eta(y-x)$ with $\sigma_x$ in place of $J_\infty$. As before, $|c^R(x)-c(\ell)|\le Cd_x^{-\kappa+\varepsilon}$ and $|\eta^R(x,y)-\eta(y-x)|\le C\varrho_x^{-\kappa+2\varepsilon}$ for the inner points. So the first covariance is $c(\ell)V_R+O(R^{2m-2\alpha-\delta})$, and by Lemma 9.3 the second one is $b\iint_{\Lambda_R^2}K^2+O(R^{2m-2\alpha-\delta})$. Since $\int_\Lambda F$ and $\int_\Lambda(F^2-K(0))$ are uncorrelated with the variances $V_R$ and $2\iint K^2$, the left side in (a) is
+$$\operatorname{Var}N_R-2c(\ell)^2V_R-b^2\iint K^2+c(\ell)^2V_R+\tfrac12b^2\iint K^2+O(R^{2m-2\alpha-\delta})=O(R^{2m-2\alpha-\delta}).$$
+*(b)* $\iint_{\Lambda_R^2}K^2\sim C_K^2R^{2m-2\alpha}\iint_{\Lambda_1^2}|x-y|^{-2\alpha}$ since $2\alpha<m$. $R^{\alpha-m}\int_{\Lambda_R}(F^2-K(0))dx$ converges in law to the double Wiener–Itô integral of $c_0\,\kappa_1(\xi+\eta)|\xi|^{(\alpha-m)/2}|\eta|^{(\alpha-m)/2}$ (Dobrushin–Major, Taqqu [DM79, Ta79]; substitute $\xi\to\xi/R$ in the spectral representation, the kernels converge in $L^2$). A non-zero element of the second chaos is not Gaussian. $c_{\mathrm{LS}}(0)=0$ by Proposition 16. $\square$
+
+### 9.6 Proof of (c)
+Let $\rho_0$ belong to $(\mathrm{SC})_\alpha$, let $\rho_1(\xi)=|\xi|^{\alpha-m}\chi_1(|\xi|)$ with $\chi_1\in C_c^\infty(\mathbb R)$, $0\le\chi_1\le1$, $\chi_1=1$ near $0$, let $F_1$ be a field with the spectral density $\rho_1$ and the covariance $K_1\in C^\infty$, $\rho_1^\epsilon(\xi)=\epsilon^{-m}\rho_1(\xi/\epsilon)$, $0<\epsilon\le1$, the spectral density of $F_1(\epsilon\,\cdot)$, and $\rho_\tau=\rho_0+\tau\rho_1^\epsilon$, $0\le\tau\le M$. $\rho_\tau$ belongs to $(\mathrm{SC})_\alpha$ (with constants that depend on $\epsilon$; only the bounds named below are used uniformly). Let $\nu(\epsilon,\tau)$ be the density of nodal components for $\rho_\tau$ and $\nu_0(\ell)$ the density of the components of the level set $\ell$ for $\rho_0$. As $\epsilon\to0$, $F_1(\epsilon\,\cdot)$ tends on every cube to a random constant $\zeta\sim\mathcal N(0,K_1(0))$; by Lemma 7.1(a) (its bound is uniform in $\epsilon$ and in the level) and the proof of Lemma 7.1(b) $\nu(\epsilon,M)\to\mathbb E\nu_0(\sqrt M\zeta)$. Since $\nu_0(\ell)\to0$ as $|\ell|\to\infty$, we can fix $M$ with $\mathbb E\nu_0(\sqrt M\zeta)\le\frac12\nu_0(0)$; so $|\nu(\epsilon,M)-\nu(\epsilon,\tau_0)|\ge\frac14\nu_0(0)>0$ for small $\epsilon$ and a small $\tau_0>0$ that does not depend on $\epsilon$ (Lemma 7.1). By (0.4) (in the form $\nu(\epsilon,M)-\nu(\epsilon,\tau_0)=\frac12\int_{\tau_0}^M\int\varphi_\tau\rho_1^\epsilon d\xi d\tau$; a constant factor in the spectral measure does not change nodal sets, and the proof in Section 7 applies to $F_0+\sqrt\tau F_1(\epsilon\,\cdot)$ directly) there are $\tau\in(\tau_0,M)$ with $|\int\varphi_\tau\rho_1^\epsilon d\xi|\ge c'$, $c'$ independent of $\epsilon$.
+*Claim: $\int\varphi_\tau\rho_1^\epsilon d\xi=K_1(0)\,b_\tau+O(\epsilon^\gamma)$ uniformly in $\tau\in[\tau_0,M]$, $b_\tau$ the number (9.6) for $\rho_\tau$, $\ell=0$, $\star=\mathrm{LS}$.* All constants in Sections 9.1 (for the bounds (9.2)), 9.2 (for the bounds of $P_sX$ and $X[h]$), 9.3 and (9.5) are uniform in $\epsilon,\tau$, because they depend only on upper bounds for the variances of the derivatives of the field, on the lower bound $\rho_\tau\ge\rho_0$, and on Theorem 21. By (0.1) with $b=\rho_1^\epsilon/\rho_\tau$, $\int\varphi_\tau\rho_1^\epsilon d\xi=\sum_iX_i[h]$ with $h(y)=\int e^{iy\cdot\xi}\rho_1^\epsilon d\xi=K_1(\epsilon y)$, $\|h\|^2=\int(\rho_1^\epsilon)^2/\rho_\tau\,d\xi\le K_1(0)/\tau_0$. For $2^i>1/\epsilon$: $|X_i[h]|\le C2^{-i(\kappa-\varepsilon)/2}$ and $|X_i^\sharp|\le C2^{-i\gamma}$; the sums over these $i$ are $O(\epsilon^\gamma)$. For $2^i\le1/\epsilon$: $X_i[h]-K_1(0)X_i^\sharp=X_i[(h-K_1(0))\psi_{2^i}]$, and by (9.2) $\|(K_1(\epsilon\,\cdot)-K_1(0))\psi_{2^i}\|\le C\epsilon2^i2^{i\alpha/2}$; so the sum over these $i$ is at most $C\sum\epsilon2^{i(1-\gamma)}\le C\epsilon^\gamma$. This proves the claim. So for small $\epsilon$ there are $\tau$ with $b_\tau\ne0$. $\square$
+
+*Remarks.* (1) The restriction $\alpha<\frac23$ comes from the bound of Lemma 9.2 only: if the two-arm quantity there is $O(\varrho^{-\kappa})$ with some $\kappa>\alpha$ (for instance because the level is not critical and arms decay fast), the proof gives (a), (b) for $\alpha<\frac m2$. (2) For the clusters of the Gaussian free field on $\mathbb Z^d$, $d\ge3$ ($\alpha=d-2$), expansions of this kind and non-Gaussian limits at special levels for $d=3$ are due to McAuley and Muirhead [MM25], who use the decay of arm probabilities at non-critical levels.
+
+---
+
+## 10. Numerical test (evidence only; no proof uses it)
+
+Theorem 20(c) for $m=2$, $\lambda=4$: `code_A4/two_waves.py`, `code_A4/two_waves_regression.py` with outputs. Counted are the nodal domains that do not touch the boundary of a square of side $R$ (grid of mesh $0.15$); this is the number of the nodal components inside the square. Let $D(s)=s(1-s)\nu'(s)$, measured by a finite difference in $s$.
+- *Two values of $s$.* At $s=0.2$ $D\approx0.038$, and $\operatorname{Var}N_R/R^2=0.26,\,0.44,\,0.74$ for $R=60,120,240$ (statistical errors $7$ to $12$ per cent). At $s=0.6$, where $D\approx0$, $\operatorname{Var}N_R/R^2=0.083,\,0.096,\,0.108$.
+- *Regression.* By Theorems 15 and 20(c) $N_R-\mathbb EN_R=-D\int_{\Lambda_R}(G_1^2-1)+D\int_{\Lambda_R}(G_\lambda^2-1)+o(R^{3/2})$. The slopes of the regression of $N_R$ on the two integrals, compared with $D$:
+
+| $s$ | $R$ | samples | $D$ | slope on $\int(G_1^2-1)$ | slope on $\int(G_\lambda^2-1)$ | residual variance$/R^2$ |
+|---|---|---|---|---|---|---|
+| $0.2$ | $60$ | $300$ | $0.0375(5)$ | $-0.0395(12)$ | $0.0378(25)$ | $0.053$ |
+| $0.2$ | $120$ | $250$ | $0.0391(3)$ | $-0.0379(10)$ | $0.0359(19)$ | $0.048$ |
+| $0.2$ | $240$ | $150$ | $0.0390(2)$ | $-0.0404(11)$ | $0.0395(21)$ | $0.059$ |
+| $0.6$ | $120$ | $200$ | $0.0016(4)$ | $0.0002(15)$ | $-0.0016(28)$ | $0.104$ |
+
+The slopes are $\mp D$ within the errors, and the residual variance is of the order $R^2$. (The generator of the waves was checked separately: the sample variance of $\int(G^2-1)$ divided by $2\iint K^2$ is $0.99(3)$, $1.02(3)$, $0.97(4)$ in three cases.)
+
+---
+
+## 11. Bearing on Question 2 and on the sheet N225
+
+*The question* (Sodin's lecture notes, §1.5): "Find the asymptotics of the variance of $N(R;F)$ as $R\to\infty$. It is likely that under some assumptions, similar to those of Theorem 1, the variance of the random variable $N(R;F)$ also grows as $\operatorname{vol}B(R)$." Here cubes are used instead of balls, because the covariance formula of [BMM25] is about boxes.
+1. *Which assumption gives the volume order?* A finite Bessel constant, for instance a bounded spectral density with compact support: then the order is exactly $R^m$ at every level, with an asymptotic formula and a central limit theorem (Corollary 17). No further hypothesis is needed.
+2. *Assumptions like those of Theorem 1 do not suffice,* not even for isotropic fields and nodal components: Theorem 20(c), and Theorem 22(b), (c) for fields with an absolutely continuous spectral measure.
+3. *All other spectral measures (under (A)):* the two leading chaoses (Theorem 15). They determine the variance at the scale $B(R)R^m$, which is the largest possible one.
+4. *Items under "What remains" on the sheet:* (i) "For the waves $F_a$ in (13), the order of the variance; it is at least $R^3$, and for squares at most $R^{7/2}$": in squares $R^{-3}\operatorname{Var}N$ converges for every bounded density $a$ on the circle (Corollary 19), and for the waves in (13) the limit is positive, since the lower bound $cR^3$ holds in squares as well (its proof compares two laws on a disc that contains the square). (ii) "For the fields of Theorem B whose covariance is not integrable, the order of the variance": Corollary 17 for bounded densities; for regularly varying covariances of index $\alpha<d$ the exact order at every level with $\nu'(\ell)\ne0$ (Corollary 18), and at the remaining levels, the nodal level of the level-set count included, for $\alpha<\frac23$ in the class $(\mathrm{SC})_\alpha$, if $\nu''(\ell)\ne0$ (Theorem 22). The "good threshold" for the level is no longer needed.
+5. *Open:* the order of the variance if the leading terms vanish, above all the isotropic monochromatic wave at the nodal level (between $cR$ and $CR^{5/2}$ in the plane) and regularly varying covariances with $\frac23\le\alpha<\frac m2$ at levels with $\nu'(\ell)=0$, where the order $R^{2m-2\alpha}$ is to be expected; spectral densities with a singularity at a frequency $\xi_0\ne0$; balls.
+6. *Improvement of [III].* Theorem 13 of [III] holds without (O) (Corollary 17), and its proof becomes independent of [I, Theorem 3].
+
+## 12. Literature and credit
+
+*Searches* (22 December 2026, arXiv by keyword, in addition to those listed in [I, Section 14]): "Gaussian field" with "long-range", "components" and "excursion"; "strongly correlated" with "Gaussian field" and "level sets"; "nodal" with "superposition" and "random waves"; "nodal domains" with "spectral measure"; "component count" with "Gaussian"; "excursion sets" with "non-central limit"; "Rosenblatt" with "nodal". No competing result was found.
+
+*What was known.*
+- *Isotropic plane wave:* Theorem A of the sheet N225 (`targets/level-count-clt/`): the statement of Corollary 19 for $m=2$ and the isotropic wave, in all convex domains. The second proof there (`blind_reconstruction_A.md` of that folder) has the same structure as our proof of Theorem 15: the gradient of the smoothed count is a measure on the critical points at the level, its norm is estimated by the $L^2$ restriction estimate for the circle, the density is replaced by a stationary one, and only its first chaos has spectral mass on the circle. This mechanism, also in the form of [I, Theorem 1] and [II, Theorem 12], should be credited to that file. New here is that it works for every spectral measure and in every dimension, with the function $\varphi$ in place of a constant.
+- *Beliaev, McAuley, Muirhead:* the covariance formula and the stabilisation of the local jump [BMM25]; lower bounds for the variance at levels with $\nu'(\ell)\ne0$ for the plane wave and for planar fields with a singular spectral density at $0$ [BMM22]; the expectation that for regularly varying covariances the order is $R^{2m-\alpha}L(R)$ "for most levels, with the possibility of a finite number of anomalous levels", and "It is unclear whether a CLT holds in this case" [BMM25, Section 1.2.1]; differentiability of the densities in the plane, and its relation to infinite four-arm saddles [BMM20].
+- *McAuley, Muirhead [MM25]:* clusters of the Gaussian free field on $\mathbb Z^d$, $d\ge3$: chaos expansion, suppressed fluctuations for the sign clusters, non-Gaussian limits for $d=3$ at special levels.
+- *Kurlberg, Wigman [KW18]:* the mean density as a function of the spectral measure.
+- *Alexander [Al95]:* for stationary labelled graphs with finite energy at most one infinite cluster at all levels simultaneously.
+
+*New as far as we can tell:* Theorem 15 (beyond the isotropic plane wave), Corollaries 17–19 (the asymptotic formulas), Theorems 20, 21, 22. For the isotropic plane wave Corollary 19 is not new.
+
+## 13. Steps that an auditor should attack
+
+1. Lemma 1.2 and Lemma 1.3(c): the count is about components contained in a box; the jump at infinity is $0$ if a saddle joins two unbounded components; so no uniqueness hypothesis is needed. ([BMM25, Lemma 3].)
+2. [BMM25, Remark 14]: that their results hold under (A), if the support of $\mu$ contains neither an open set nor a sphere. All examples except part of Corollary 19 and Theorem 20(b) satisfy their original condition.
+3. Theorem 15(b): the remainder is compared with $B(R)R^m$, and $\int_{[-R,R]^m}\tilde\rho^2\le CB(R)$ (Lemma 1.1(c)); the order of the limits.
+4. Lemma 1.4(b): the conditional mean of $M_bF$ given $A$.
+5. Corollary 19: slow decay of $\kappa_R$ along the axes; estimate (6.1).
+6. Theorem 20(a): the derivative with respect to the spectral measure and the constant $\frac12$; (0.5), and the consistency with the heuristics and the numerical test.
+7. Lemma 9.1: the case $t$ close to $1$; the realisation of $(A,B)$ by $(\tilde A,\tilde B)$.
+8. Lemma 9.2: the change of the level by $\varrho^{-\alpha/2}$ at bounded cost, and the use of Theorem 21.
+9. Section 9.5: the boundary terms; $\kappa>\alpha$ is needed in (9.5), $2\alpha<m$ in the double integrals.
+10. Section 9.6: uniformity in $\epsilon$.
+
+## 14. Proposed text for the sheet N225
+
+(It replaces the text proposed in [III, Section 8].)
+
+```latex
+\begin{quote}
+\textbf{Theorem C (Q2, bounded spectral densities, every level).} Let $d\ge2$, and let $F$ be a stationary centred Gaussian field on $\R^d$ with
+$C^3$ paths whose spectral measure has a density $\rho$ with $\sum_{z\in\Z^d}\sup_{z+[0,1]^d}\rho<\infty$, for instance a bounded density with
+compact support. (Instead of this one can assume that $\sup_{|y-x|\le1}|K(y)|$ is integrable in $x$, $K$ the covariance.) Let $N_\star(R)$,
+$\star\in\{\mathrm{LS},\mathrm{ES}\}$, be the number of components of $\{F=\ell\}$, respectively $\{F\ge\ell\}$, inside a cube of side $R$. Then for every $\ell$
+$\operatorname{Var}N_\star(R)=c^2\operatorname{Var}\int_{[0,R]^d}F\,dx+\sigma_o^2R^d+o(R^d)\asymp R^d$, and
+$(N_\star(R)-\E N_\star(R))/(\operatorname{Var}N_\star(R))^{1/2}$ converges in law to $\mathcal N(0,1)$. For the nodal set $c=0$, and
+$R^{-d}\operatorname{Var}N(R)\to\sigma^2>0$; the same holds at every level if $\rho$ is continuous at $0$. The covariance need not be integrable.
+\end{quote}
+
+\begin{quote}
+\textbf{Theorem D (Q2, all other spectral measures, every level).} Let $F$ be a stationary centred Gaussian field on $\R^d$, $d\ge2$, with $C^3$
+paths, spectral measure $\mu$ whose support contains an open set or a sphere about $0$, and covariance $K$ with $\partial^\alpha K(x)\to0$ as $|x|\to\infty$,
+$|\alpha|\le2$. Let $\nu(\ell)$ be the mean number of components per unit volume; $\nu$ is Lipschitz continuous.
+\begin{itemize}
+\item[(a)] Let $B(R)$ be the smallest number with $\sum_{p\in\mathcal P}\sup_{|q-p|\le1}|h(q)|^2\le B(R)\|h\|^2$ for all $h$ in the reproducing kernel space
+of $F$ and all sets $\mathcal P$ of points with mutual distances $\ge1$ in a cube of side $R$. Then $\operatorname{Var}N_\star(R)\le CB(R)R^d$. If $B(R)\to\infty$, there
+are a number $c$ ($c=-\nu'(\ell)$ for almost every $\ell$, $c=0$ for the nodal set) and an even function $\varphi\in L^2(\mu)$ with
+\[
+\operatorname{Var}N_\star(R)=c^2\operatorname{Var}\int_{[0,R]^d}F\,dx+\frac12\iint\Bigl|\int_{[0,R]^d}e^{ix\cdot(\xi-\eta)}dx\Bigr|^2\varphi(\xi)^2\,d\mu(\xi)\,d\mu(\eta)+o(B(R)R^d),
+\]
+and $N_\star(R)$ is asymptotically normal if the two leading terms are together at least of the order $B(R)R^d$.
+\item[(b)] If $K(x)\sim|x|^{-\alpha}L(|x|)$, $0<\alpha<d$, $L>0$ slowly varying, then $N_\star(R)-\E N_\star(R)=c\int_{[0,R]^d}F\,dx+o(\cdot)$ in $L^2$, relative to the
+standard deviation of the integral. So $\operatorname{Var}N_\star(R)\sim c^2\operatorname{Var}\int F\asymp R^{2d-\alpha}L(R)$ with a central limit theorem if $c\ne0$.
+\item[(c)] If $\mu$ is the sum of a bounded density with compact support and of $a\,\sigma_M$, $a$ bounded, $\sigma_M$ the surface measure of a compact $C^1$
+submanifold $M=-M$ of dimension $k<d$ that does not contain $0$, then $R^{-(2d-k)}\operatorname{Var}N_\star(R)$ converges for every $\ell$. For the isotropic monochromatic
+wave in $\R^d$, normalised by $K(0)=1$, $\operatorname{Var}N_\star(R)=\frac12\ell^2c^2\iint K(x-y)^2dxdy+o(R^{d+1})$; for $\ell=0$ this is $o(R^{d+1})$.
+\item[(d)] \emph{Nodal components: isotropic fields with a variance of order $R^{d+1}$.} Let $G_1$, $G_\lambda$ be independent isotropic monochromatic waves in $\R^d$
+with wave numbers $1$ and $\lambda\ne1$, $F_s=\sqrt{1-s}\,G_1+\sqrt s\,G_\lambda$, and let $\nu(s)$ be the mean number of nodal components of $F_s$ per unit
+volume. For almost every $s\in(0,1)$
+\[
+\operatorname{Var}N(R;F_s)=2s^2(1-s)^2\nu'(s)^2\iint_{[0,R]^{2d}}\bigl(K_1(x-y)^2+K_\lambda(x-y)^2\bigr)dx\,dy+o(R^{d+1}),
+\]
+with a central limit theorem if $\nu'(s)\ne0$. Since $\nu(1)=\lambda^d\nu(0)$, this is the case for a set of $s$ of positive measure. So assumptions like those of
+Theorem~1 in \cite{Sod16} do not imply the volume order, not even for isotropic fields. The waves $F_a$ in (13) behave in the same way:
+$R^{-3}\operatorname{Var}N(R;F_a)$ converges in squares to a positive number, and $N(R;F_a)$ is asymptotically normal.
+\end{itemize}
+\end{quote}
+
+\begin{quote}
+\textbf{Theorem E (Q2, strongly correlated fields: two terms at every level).} Let $d\ge2$, $0<\alpha<\frac23$, and let $F$ have a spectral density $\rho$ that is smooth off
+$0$ with $|\partial^\beta\rho(\xi)|\le C_\beta|\xi|^{-|\beta|}\rho(\xi)$, comparable to $|\xi|^{\alpha-d}$ near $0$ and to $|\xi|^{-2k}$ near infinity, $2k>d+6$, and such that
+$|\xi|^{d-\alpha}\rho(\xi)$ has a limit at $0$. So $K(x)\sim C_K|x|^{-\alpha}$. Then $\nu\in C^2(\R)$, and for every $\ell$ and some $\delta>0$
+\[
+\E\Bigl|N_\star(R)-\E N_\star(R)+\nu'(\ell)\int F\,dx-\frac12\nu''(\ell)\int\bigl(F^2-K(0)\bigr)dx\Bigr|^2=O(R^{2d-2\alpha-\delta}),
+\]
+the integrals over the cube. If $\nu'(\ell)=0\ne\nu''(\ell)$, the variance has the order $R^{2d-2\alpha}$, and the limit law is not Gaussian. For the nodal set
+$\nu'(0)=0$; there are such fields with $\nu''(0)\ne0$, for every $d$ and $\alpha$ as above.
+\end{quote}
+```
+
+*Proof in brief.* The gradient of the count, smoothed by an independent copy of the field, is an integral over the critical points at the level, each weighted by the change of the count when the field is increased there. In a box this change depends only on the field near the point, with probability close to $1$: a component is counted only if it is contained in the box, so a saddle that joins two unbounded components changes nothing. So the gradient is, up to a small error, given by a stationary field $\Theta$. The square of its norm is a double integral of $K$ against the covariance of $\Theta$, and $B(R)$ bounds the corresponding operator. The part of $\Theta$ of order $0$ and $1$ in the chaos expansion gives the two leading terms. The part of order $\ge2$ has correlations of the order $K^2$, and $\int K^3$ is of lower order. The function $\varphi$ is the first chaos of $\Theta$; it is identified by adding an independent small field, which changes the mean count by $\frac12\int\varphi\,d\beta$, $\beta$ the added spectral measure. For Theorem E the local jump is needed with a rate. If the level is lowered, the number of saddles in a ball at which two components are joined that both reach the boundary is at most the number of local maxima on the sphere. So the probability of such a saddle is on average over the level at most $C/\varrho$ for the radius $\varrho$; a shift of the level by $\varrho^{-\alpha/2}$ changes the law of the field in the ball only by a bounded factor, which gives the bound $\varrho^{-1+\alpha/2+\varepsilon}$ at each level.
+
+## 15. References
+
+As in [I], [II], [III], and
+- [BMM22] D. Beliaev, M. McAuley, S. Muirhead, *Fluctuations of the number of excursion sets of planar Gaussian fields*, Probab. Math. Phys. 3 (2022), no. 1, 105–144; arXiv:1908.10708.
+- [MM25] M. McAuley, S. Muirhead, *Limit theorems for the number of sign and level-set clusters of the Gaussian free field*, arXiv:2501.14707 (v2, 2026).
+- [KW18] P. Kurlberg, I. Wigman, *Variation of the Nazarov–Sodin constant for random plane waves and arithmetic random waves*, Adv. Math. 330 (2018), 516–552.
+- [Al95] K. S. Alexander, *Simultaneous uniqueness of infinite clusters in stationary random labeled graphs*, Comm. Math. Phys. 168 (1995), no. 1, 39–55; erratum 172 (1995), 221.
+- [DM79] R. L. Dobrushin, P. Major, *Non-central limit theorems for non-linear functionals of Gaussian fields*, Z. Wahrsch. Verw. Gebiete 50 (1979), no. 1, 27–52.
+- [Ta79] M. S. Taqqu, *Convergence of integrated processes of arbitrary Hermite rank*, Z. Wahrsch. Verw. Gebiete 50 (1979), no. 1, 53–83.
+- `targets/level-count-clt/` (Theorem A of the sheet N225).

@@ -40,3 +40,19 @@ for nu in (0.15, 0.3, 0.6):
                 assert s[-1] <= exp((1-nu)*Y)*(1+1e-9) and d >= pr*(1-1e-6)
                 row.append(f"A={A}: {log(1/d)/Y:.3f}/{log(1/pr)/Y:.3f} (6, {ks[-1]})")
             print(f"  nu={nu} arcs={m} Y={Y} T1 loss {3*(1-nu):.2f} | "+" | ".join(row))
+
+# Remark (3) of Section 8: u is replaced by U = g2*u with g2 in H^infinity, |g2| <= 1, g2(0) != 0 (here g2 has zeros in the disc).
+print("U = g2*u, g2(z) = (z-0.6)(z+0.3i)/(1.6*1.3), theta = 1.5, 6 heads; loss exponents log(|g2(0)|/dist)/Y / product of Lemma 1")
+g2 = np.polynomial.polynomial.polymul([-0.6, 1], [0.3j, 1])/(1.6*1.3)
+for nu in (0.15, 0.3, 0.6):
+    for Y in (6.0, 10.0):
+        row = []
+        for A in (0.25, 1, 4, 16):
+            ks = [ceil(A*Y)]
+            while len(ks) < 6: ks.append(ceil(theta*ks[-1]))
+            U = np.convolve(coefficients(nu, 3, Y, ks[-1]), g2)[:ks[-1]+1]; s = np.sqrt(np.cumsum(abs(U)**2)); kk = [0]+ks
+            d = distance(U, ks)                          # distance of the constant 1; that of C_0 = g2(0) is |g2(0)| d
+            pr = np.prod([s[kk[i]-kk[i-1]-1]/s[kk[i]] for i in range(1, len(kk))])
+            assert s[-1] <= exp((1-nu)*Y)*(1+1e-9) and d >= pr*(1-1e-6)
+            row.append(f"A={A}: {log(1/d)/Y:.3f}/{log(1/pr)/Y:.3f}")
+        print(f"  nu={nu} arcs=3 Y={Y} | "+" | ".join(row))

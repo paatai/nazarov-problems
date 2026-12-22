@@ -8,10 +8,10 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
-- **Solved in this repository:** 88 (71 answered positively or constructively, 17 disproved).
-- **Partially solved in this repository:** 73 (the question itself remains open).
+- **Solved in this repository:** 89 (72 answered positively or constructively, 17 disproved).
+- **Partially solved in this repository:** 72 (the question itself remains open).
 - **Open, with no verified result of this project:** 3 (2 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 147 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 148 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 88 | answered by this project (71 solved, 17 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 73 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 89 | answered by this project (72 solved, 17 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 72 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 2 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 1 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -58,7 +58,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N041 | partial | The Mateu–Prat–Verdera conjecture (a bounded s-Riesz transform implies finite Wolff energy, s not an integer) is true in ℝ^d for d ≤ 50, and in every dimension for s ≤ 13 and for d−s ≤ 3 | partial: the conjecture is proved in ℝ^d for all non-integer s ∈ (1, d) if d ≤ 50, and in every dimension if s ≤ 13 or d − s ≤ 3 (and for some further pairs). For these pairs the boundedness of the s-Riesz transform in L²(μ), μ non-atomic, implies the Wolff … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) |
 | N045 | partial | For non-integer s the s-Riesz transform of a nonzero s-dimensional measure in ℝ^d is unbounded, if d ≤ 50, and in every dimension if s ≤ 13 or d−s ≤ 3 | partial: proved in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 50, and in every dimension if s ≤ 13 or d − s ≤ 3 (and for some further pairs). For these pairs a finite measure μ with ℋ^s(supp μ) < ∞ is zero if it has growth μ(B(x, r)) ≤ Λr^s and a bounded … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) |
 | N047 | partial | Maximum principle for the s-Riesz transform for 1 < s < 4/3 in every dimension d ≥ 3; sharp constants on planes, lower bounds for all s | partial: the maximum principle sup_{ℝᵈ}\|Rˢμ\| ≤ C(d, s) sup_{supp μ}\|Rˢμ\|, for all μ ≥ 0 with continuous compactly supported density, holds for 1 < s < 4/3 in every dimension d ≥ 3, and for 4/3 ≤ s < 4/3 + η_d with some η_d > 0 that is not explicit. This is … | [The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds](paper/riesz-max-principle/main.pdf) |
-| N049 | partial | Local Tb theorem with L^p test functions: testing Tb_Q on the cube Q itself suffices for all exponents if d = 1, 2, and for 1/p + 1/q ≤ d/(d − 1) if d ≥ 3 | partial: solved for d = 1 and d = 2, for d ≥ 3 in the range 1/p + 1/q ≤ d/(d − 1). Let T be a Calderón–Zygmund operator on ℝᵈ whose standard kernel is bounded qualitatively, as in the source, and let 1 < p, q < ∞, with 1/p + 1/q ≤ d/(d − 1) if d ≥ 3. Suppose … | [The local Tb theorem without buffer: the sharp range of exponents](paper/local-tb-unbuffered/main.pdf) |
+| N049 | solved | Local Tb theorem with L^p test functions: testing Tb_Q on the cube Q itself suffices for all exponents if d ≤ 2; for d ≥ 3 exactly if 1/p + 1/q ≤ d/(d − 1), with counterexamples beyond | solved: for d ≤ 2 the buffer is not needed, for d ≥ 3 it can be dropped if and only if 1/p + 1/q ≤ d/(d − 1) (1 < p, q < ∞; every pair is decided). Setting, as in the source: T is a Calderón–Zygmund operator on ℝᵈ whose standard kernel is bounded … | [The local Tb theorem without buffer: the sharp range of exponents](paper/local-tb-unbuffered/main.pdf) |
 | N050 | partial | A set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ and bounded n-Riesz transform is n-rectifiable, for 1 < n < d − 1 if d ≤ 52, and in every dimension if n ≤ 13 or d−n ≤ 3 | partial: the answer is yes for all integers 1 < n < d − 1 if d ≤ 52, and in every dimension if n ≤ 13 or d − n ≤ 3 (and for some further pairs). For these pairs every ℋⁿ-measurable set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ whose n-Riesz transform is bounded on L²(ℋⁿ\|E) … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) |
 | N051 | partial | AD-regular reflectionless measures for the n-Riesz transform are flat if n = d − 1; in higher codimension if uniform or in an (n+1)-plane, and for d ≤ 11 if conical or on a Lipschitz graph | partial: the answer is yes for n = d − 1, for every d ≥ 3. Every (d − 1)-AD-regular measure on ℝᵈ that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; the L²(μ) bound in the definition of a good measure is not needed. This answers … | [Ahlfors–David regular reflectionless measures of codimension one are flat](paper/flat-reflectionless-measures/main.pdf) |
 | N052 | partial | Reflectionless measures for the s-Riesz transform: zero for 1 < s < 4/3; AD-regular ones are flat if s = d − 1, and in higher codimension if uniform or, for d ≤ 11, conical or on a Lipschitz graph | partial: the answer to (a) is yes for 1 < s < 4/3 in every dimension d ≥ 3, and for 4/3 ≤ s < 4/3 + η_d with some η_d > 0 that is not explicit: the only measure μ on ℝᵈ with μ(B(x, r)) ≤ rˢ for all balls that is reflectionless for the s-Riesz transform is … | [Ahlfors–David regular reflectionless measures of codimension one are flat](paper/flat-reflectionless-measures/main.pdf) |
@@ -245,6 +245,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/local-asymmetry-smooth/` — N084: The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp
 - `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
 - `targets/natural-upper-tail-high-dim/` — N095: Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan's ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold
+- `targets/neighbour-tail-upper/`
 - `targets/nodal-bilipschitz/` — N082: The NPS quasiconformal factorization map is not uniformly Lipschitz
 - `targets/nodal-concentration-log/` — N087: Exponential concentration of the number of nodal domains of random spherical harmonics: the optimal exponent of ε is 1; N225: Number of components of level sets of Gaussian fields: volume-order variance and central limit theorem for bounded spectral densities; exact variance for the random plane wave off the nodal level
 - `targets/nodal-small-diameter-components/`
@@ -276,7 +277,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-147 final papers (each passed two independent paper audits), 3114 pages in total.
+148 final papers (each passed two independent paper audits), 3128 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -315,6 +316,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf) | N118 | 20 | final |
 | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf) | N112 | 45 | final |
 | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) | N108, N112, N113 | 14 | final |
+| [Sums and convolutions of two central Cantor sets](paper/cantor-sums/main.pdf) | — | 15 | in preparation |
 | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf) | N054 | 20 | final |
 | [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) | N023 | 13 | final |
 | [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) | N121 | 18 | final |
@@ -323,14 +325,14 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The coefficient problem in general Banach spaces](paper/coefficient-problem-banach/main.pdf) | N141, N142 | 11 | final |
 | [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) | N139, N141, N142 | 17 | final |
 | [The factorization formula for Brownian polymers in random fields correlated in time](paper/coloured-noise-factorization/main.pdf) | — | 21 | final |
-| [The smallest volume of bodies of constant width in high dimensions](paper/constant-width-minimal-volume/main.pdf) | — | 14 | in preparation |
+| [The smallest volume of bodies of constant width in high dimensions](paper/constant-width-minimal-volume/main.pdf) | — | 14 | final |
 | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) | N215 | 12 | final |
 | [On the dimension dependence of convex body domination](paper/convex-body-domination/main.pdf) | N032 | 17 | final |
 | [Non-homogeneous self-similar measures whose convolutions lose correlation dimension](paper/correlation-dimension-nonhomogeneous/main.pdf) | N188 | 17 | final |
 | [The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2](paper/cube-poincare-duality/main.pdf) | N205, N207 | 18 | final |
 | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) | N033, N034 | 18 | final |
 | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) | N161 | 22 | final |
-| [From the dimension-free dilation inequality to the sharp one: what is needed](paper/dilation-from-dimension-free/main.pdf) | — | 10 | in preparation |
+| [From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property](paper/dilation-from-dimension-free/main.pdf) | — | 10 | in preparation |
 | [Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates](paper/dilation-lifting/main.pdf) | N104 | 21 | final |
 | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 32 | final |
 | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) | N137 | 19 | final |
