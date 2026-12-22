@@ -7,8 +7,8 @@ Problems: N080 N081 N083 N107 N120 N123 N124 N128 N135 N136 N137 N140 N143 N144 
 FINAL VERSION, 22 December 2026, @@TIME@@ PT.
 
 **Result.**
-- No earlier proof and no stronger result for 25 of the 26 problems.
-- **N107**: two things change. (a) The scalar periodic case I^mK = cK is now stated and proved in version 2 of a preprint that we cite in version 1 (Section 1.1). (b) A manuscript whose title could mean the full answer is not accessible from this machine (Section 1.2). Both are later than our result of 7 December. The sheet and the paper are corrected after this report (log of N107).
+- No earlier proof and no stronger result was found for 25 of the 26 problems.
+- **N107**: two things change. (a) The scalar periodic case I^mK = cK is now stated and proved in version 2 of a preprint that we cite in version 1 (Section 1.1). (b) A manuscript whose title could mean the full answer is not accessible from this machine (Section 1.2). Both are later than our result of 7 December. The sheet and the paper have been corrected (Section 1.1).
 - **N166**: one optional line of related work (Section 1.3).
 - Outside this list: eight public notes of 16–18 December on the fifth Busemann–Petty problem (**N112**) deserve a line on that sheet (Section 4).
 
@@ -30,12 +30,12 @@ FINAL VERSION, 22 December 2026, @@TIME@@ PT.
 
 **Our dates.** Answer recorded on 7 December, 12:28 PT; paper final on 7 December, 14:06 PT. So ours is eight days earlier than version 2, and version 1 is already credited.
 
-**What becomes wrong in our files.** The numbering of version 1 ((1.6), (1.12), Theorem 1.2, Lemma 7.1, (7.3)) is not that of version 2, and some sentences are true only for version 1.
+**What was wrong in our files** (corrected on 22 December, 02:15 PT: sheet N107; paper, version 1.1, with `REVISIONS.md`; four catalogue files). The numbering of version 1 ((1.6), (1.12), Theorem 1.2, Lemma 7.1, (7.3)) is not that of version 2, and some sentences are true only for version 1.
 - `problems/N107*/problem.tex`: "1 ≤ m ≤ n−2 (different operators)" (lines 100–103); "What remains open: (a) Periodic points of period m ≥ 3 globally" and the quotation from July 2026 (lines 105–113); the credit (lines 128–130); the bibliography (lines 155–156).
 - `paper/intersection-twisted/main.tex`: lines 115, 117 ("This consequence is not stated in [Lin26]"), 119, and the bibliography (lines 730–731).
 - `catalog/openness/D_convex.md` line 152 ("periodic points of other operators").
 
-**Recommended action.** Credit line and citation update. Proposal: "The scalar case I^mK = cK was stated and proved independently by Lin and Tang [LT26, Theorem 1.1 with (7.31)] in the second version of their preprint (15 December 2026); the first version [Lin26, 18 November 2026] contained the monotonicity from which it follows." Cite both versions with their numbers.
+**Action.** Done. The sheet and the paper now cite both versions with their own numbers and dates, say that the scalar case is stated and proved in version 2, and name as new only the twisted case, the description of the twists and the dynamics.
 
 ### 1.2 N107: a manuscript that we could not read
 
@@ -45,7 +45,7 @@ FINAL VERSION, 22 December 2026, @@TIME@@ PT.
 
 **Assessment.** By its title it may treat I^mK = cK or the full question. It was registered six days after our result, so our priority is not touched, but "new as far as we can tell" should be checked against it.
 
-**Recommended action.** One sentence on the sheet: the title suggests the periodic case; the text was not available to us.
+**Action.** Done: one item on the sheet (the title suggests the periodic case; the text was not available to us).
 
 ### 1.3 N166 (and N167): Cesàro means for inner symbols
 
@@ -65,7 +65,7 @@ FINAL VERSION, 22 December 2026, @@TIME@@ PT.
 - **N081, N083.** Z. Wang, arXiv:2609.11444 (known): harmonic functions, not eigenfunctions. Muirhead–Wigman, arXiv:2604.22567 (known): random eigenfunctions. New: D. Goel, Zenodo 25323553 (17 December 2026): length of nodal sets on surfaces with boundary; W. Jiang, J. Ye, Zenodo 22905335 (22 September 2026): the same for metrics with isolated non-analytic points. Neither treats the distribution of signs.
 - **N107.** Spektor, arXiv:2607.09412 and Lin–Xiong, arXiv:2510.26381 (known). New: S. Chen, *Rigidity and iteration of centroid bodies*, Zenodo 23903157 (3 November 2026): the analogous question for the centroid body operator; fixed points in dimensions 3–25 and in all large dimensions, convergence of the iterates in large dimensions. A possible reference for the introduction of our paper.
 - **N120.** Myroshnychenko–Ryabogin–Tatarko–Yaskin, arXiv:2611.11635 (known).
-- **N123, N124.** Known: Stancu, arXiv:2612.31613 (18 December 2026); Fish–Ryabogin–Sun–Yaskin, arXiv:2610.10229; Zawalski, arXiv:2507.11850; the talk of Shaw, 10.14288/1.0452427 (30 April 2026); Dann–Herscovici–Myroshnychenko, arXiv:2605.09776. New: W. Xie, Zenodo 24911243 (7 December 2026): stability from cap data; two preprints on Ulam's floating body problem, arXiv:2611.18381 and arXiv:2611.11309.
+- **N123, N124.** Known: Stancu, arXiv:2612.31613 (18 December 2026); Fish–Ryabogin–Sun–Yaskin, arXiv:2610.10229; Zawalski, arXiv:2507.11850; the talk of Shaw, 10.14288/1.0452427 (30 April 2026); Dann–Herscovici–Myroshnychenko, arXiv:2605.09776. New: W. Xie, Zenodo 24911243 (7 December 2026): stability from cap data; on Ulam's floating body problem: arXiv:2611.18381, arXiv:2611.11309 and two public notes of 16–17 December 2026 (`Destopirow/open-math-notes`, `ulam-finite-density-tests` and `ulam-half-density-two-observables`). None treats the homothety of a body and its body of flotation.
 - **N128.** Saucedo–Tikhonov, arXiv:2603.21950 and Limani, arXiv:2604.24900: nothing on the logarithmic integral.
 - **N135–N137.** Kolomoitsev–Liflyand, arXiv:2004.12236; Liflyand–Podkorytov 2026 (hyperbolic crosses): other sets.
 - **N140.** Krachun–Balitskiy on the affine plank conjecture (server hexagonmath.org, 2612.01526v2); U. Erol, Zenodo 25323539 (17 December 2026) on multiple plank coverings: other problems.
@@ -113,12 +113,12 @@ Columns: number of queries on Zenodo (Z), on all DataCite repositories (D), HAL 
 
 **For every problem also:** one to four patterns on titles and abstracts of these complete lists: the server hexagonmath.org (6,064 texts, September–December 2026); DOI prefix 10.83295 (734 texts); arXiv postings of 1 November – 21 December 2026 in math.CA, CV, FA, MG, SP (2,662); the 10,342 Zenodo records of one author, most of them removed later; @@AUTHORS@@ Shared by all problems: 20 queries on Crossref posted content, 16 on OSF, 18 on figshare, 18 on public code repositories, 52 title words in the DOI prefix 10.13140 (373 titles).
 
-**Not in any earlier sweep:** N107, N120, N124, N135, N136, N137, N152, N163, N166, N167. For these the older literature was covered by the citing papers and the web search as well.
+**Not in any earlier sweep:** N107, N120, N124, N135, N136, N137, N152, N163, N166, N167. For these I also looked at the older literature (citing papers, except for N135–N137; web search).
 
 ## 4. Seen on the way, for other problems
 
-- **N112 (fifth Busemann–Petty problem).** The public code repository `Destopirow/open-math-notes` (section "Convex geometry and intersection bodies") has eight notes of 16–18 December 2026. Unrefereed, automated assistance disclosed, with written proofs. I read the first one in full and found no error; of the others only the statements.
-  - `busemann-petty-fifth-four-dimensional-rotational` (16 December, 14:52 UTC): in ℝ⁴ a strictly convex C² body of revolution that solves the equation is an ellipsoid. We have this without smoothness since 10 December, 15:34 UTC. So it is an independent proof of a special case, six days later.
+- **N112 (fifth Busemann–Petty problem).** The public code repository `Destopirow/open-math-notes` (section "Convex geometry and intersection bodies") has eight notes of 16–18 December 2026. Unrefereed, automated assistance disclosed, with written proofs. I read the first one once, without checking every estimate; of the others only the statements.
+  - `busemann-petty-fifth-four-dimensional-rotational` (16 December, 14:52 UTC): in ℝ⁴ a strictly convex C² body of revolution that solves the equation is an ellipsoid. We have this without smoothness since 10 December, 15:34 UTC. So this is a special case, published six days later.
   - `busemann-petty-fifth-polar-regularity`, `…-dimension-three-regularity` (16 December, 20:01 and 21:27 UTC): a solution with C^{1,1} radial function is smooth with positive curvatures, for every n ≥ 3. Not on our sheet.
   - `…-brunn-local-patch`, `…-single-exceptional-equator`, `…-contact-orders` (16 December): local curvature conditions that imply C^{1,1}; a relation between the orders of contact at pole and equator.
   - `…-split-gauge` (17 December): if K = {g_A(x)^p + g_B(y)^p ≤ 1} with arbitrary origin-symmetric convex bodies A, B in orthogonal subspaces, then p = 2 and A, B are ellipsoids. Not contained in our result on O(p)×O(q)-invariant bodies.

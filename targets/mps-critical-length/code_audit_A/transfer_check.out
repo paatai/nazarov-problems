@@ -28,3 +28,5 @@ Curated by Paata Ivanisvili
   L= 1.0 integers             sup|F| 3.93; max (r(n)+1)|E(n)| 0.175 <= 1.37; min k Re int e(lambda_k t) F phi = 1.048 (c_0 = 0.405)
   L= 1.0 dilation 1.9         sup|F| 3.93; max (r(n)+1)|E(n)| 0.166 <= 1.37; min k Re int e(lambda_k t) F phi = 0.696 (c_0 = 0.405)
   L= 1.0 dyadic jumps 1/2     sup|F| 3.93; max (r(n)+1)|E(n)| 0.164 <= 1.37; min k Re int e(lambda_k t) F phi = 0.568 (c_0 = 0.405)
+  L= 1.0 random gaps [1,2]    sup|F| 3.93; max (r(n)+1)|E(n)| 0.164 <= 1.37; min k Re int e(lambda_k t) F phi = 0.789 (c_0 = 0.405)
+  L= 1.0 clusters, wide gaps  sup|F| 3.93; max (r(n)+1)|E(n)| 0.163 <= 1.37; min k Re int e(lambda_k t) F phi = 0.493 (c_0 = 0.405)

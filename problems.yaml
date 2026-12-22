@@ -3177,6 +3177,7 @@ problems:
   - modulus of continuity
   - counterexample
   recorded: '2026-12-22 02:15 PT'
+  recorded_commit: 'a5bf5d07'
   paper: boundary-doubling-cones
 - id: N100
   slug: boundary-uniqueness-conjecture-lin-for-harmonic
