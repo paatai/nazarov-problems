@@ -53,6 +53,13 @@ for n in (50, 200, 800):
     for K in (1, 2, 5):
         nm = np.array([np.linalg.norm(a[5-K:5+K+1, 5-K:5+K+1], 2) for a in d2]); tau = np.sum(wx*nm**3)/2; txt.append("K=%d: %.3f" % (K, (2*n+1)*tau*np.sqrt(n)/K**4.5))
     print("   n = %4d: sup of n sin|d|^2/(1+|k-l|+|k+l|) = %.3f;  D tau n^(1/2)/K^(9/2): %s" % (n, q.max(), ", ".join(txt)))
+from scipy.special import eval_jacobi, gammaln
+n, th = 30, np.linspace(.05, 3.05, 31); d = np.abs(dmat(n, th, 6, 6))**2; worst = 0
+for k in range(-6, 7):
+    for l in range(-6, 7):
+        al, be, m = abs(k-l), abs(k+l), n-max(abs(k), abs(l)); lh = (al+be+1)*np.log(2)-np.log(2*m+al+be+1)+gammaln(m+al+1)+gammaln(m+be+1)-gammaln(m+al+be+1)-gammaln(m+1)
+        t = np.cos(th); worst = max(worst, np.abs(d[:, k+6, l+6]-2/(2*n+1)*(1-t)**al*(1+t)**be*eval_jacobi(m, al, be, t)**2/np.exp(lh)).max())
+print("   |d^n_{kl}|^2 = (2/D) w p_m^2 with orthonormal Jacobi polynomials, n = 30, |k|, |l| <= 6: largest error %.1e" % worst)
 print("3. second-order entropy inequality, K = 1, F = indicator of {a_0^2 > q|a|^2}, q = 0.33 and 0.8 (invariant under rotations about x), s_0 = 0.01")
 xg, wg = leggauss(400); pg = 2*np.pi*(np.arange(60)+.5)/60; X = np.sqrt(1-xg**2); om = np.stack([np.repeat(xg, 60), np.outer(X, np.cos(pg)).ravel(), np.outer(X, np.sin(pg)).ravel()], 1); wo = np.repeat(wg, 60)/120
 F1 = (om[:, 0]**2 > 1/3).astype(float); F2 = (om[:, 0]**2 > .8).astype(float); s0 = .01
