@@ -2,6 +2,19 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/triangle-dissection
 
+## Version 1.2 (03:09 PT, 22 December 2026): five congruent convex pieces are impossible (He); a withdrawn reference; the paper stays FINAL
+
+Reason: Z. He, *No equilateral triangle splits into five congruent convex pieces*, version 1.0, 10 December 2026, 7 pp. (unrefereed; DOI 10.5281/zenodo.25035492, record removed from the repository, text on the author's site). The finite computation in it was repeated by this project with an independent exact program (`catalog/recheck/sweep3_F.md`, Section 2.1; `catalog/recheck/code_N230_five/`). The old sentence "No impossibility result is known for polygonal or disconnected pieces" is no longer correct. The paper [Bee26] was withdrawn by its author on 24 September 2026 ("Lemma 9 is not correct as stated. The theorem has meantime been proved by Vico Bonfioli").
+
+1. Section 1.2, last item on triangular pieces. Old: "See \cite{Bee26} for isosceles triangles." New: "The same statement for isosceles triangles was announced in \cite{Bee26}; that paper was withdrawn on 24~September 2026, with a reference to a proof by Bonfioli \cite{Bon26}."
+2. Section 1.2, last sentence. Old: "No impossibility result is known for polygonal or disconnected pieces." New: "No integer is known to lie outside~$S$. Besides the results for triangular pieces and for pieces made of grid cells one impossibility result is known: according to an unrefereed manuscript of He \cite{He26} (10~December 2026), $\Delta$ cannot be cut into $5$ congruent convex pieces."
+3. Bibliography, new entries [Bon26] (V. Bonfioli, DOI 10.5281/zenodo.23400433) and [He26] (Z. He, with the address of the text).
+4. Version line "Version 1.2, 22 December 2026" on the first page.
+
+No theorem, proof or number of a statement changed. The number 5 stays admissible, because pieces may be disconnected; 7 is not touched. **The new sentences were not read by the paper auditors.**
+
+md5: `main.tex` 7744ab67955ba885e2668c7befa7606c, `main.pdf` 2fbc027948bad3d91568f1d4f004d60b (10 pages). Version 1.1: `main.tex` d9dcbc7230cb5cc8b6f72803004cb328, `main.pdf` e3bf0682412872b2c174098c316c5438. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
 ## Version 1.1 (01:01 PT, 22 December 2026): one credit added (Ferudun, OEIS A397706); the paper stays FINAL
 
 Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, sheet N230.

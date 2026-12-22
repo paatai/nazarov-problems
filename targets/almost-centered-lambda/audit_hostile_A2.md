@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of the addendum `constructor_A2.md` (Theorem S, Corollaries S1 and S2)
 
-Audited file: `constructor_A2.md`, md5 `c7aa0fd1e00d33cff2331ecab8c07106` (unchanged during the audit). Audit: 22 December 2026, 01:40–03:15 PT. No `blind_*` file of this target was opened. Notation: \(n\ge3\), \(p_0=\frac n{n-2}\), \(\Gamma\) the fundamental solution, \(N=\Gamma*\mathbf 1_\Omega\).
+Audited file: `constructor_A2.md`, md5 `c7aa0fd1e00d33cff2331ecab8c07106` (unchanged during the audit). Audit: 22 December 2026, 01:40–03:20 PT. No `blind_*` file of this target was opened. Notation: \(n\ge3\), \(p_0=\frac n{n-2}\), \(\Gamma\) the fundamental solution, \(N=\Gamma*\mathbf 1_\Omega\).
 
 ## 1. Verdicts
 
@@ -13,7 +13,7 @@ Audited file: `constructor_A2.md`, md5 `c7aa0fd1e00d33cff2331ecab8c07106` (uncha
 | Corollary S1: \(\int_{\partial\Omega}\frac{dS}{|\partial_\nu u|}\ge\frac n{n-2}|\Omega|\) | **VALID** | new as far as I can tell |
 | Corollary S2: the same for fixed points of \(M_0^K\), every \(K\) | **VALID** | new as far as I can tell |
 
-**Required fix: one, a credit (§3.1).** No mathematical gap. §5 of the addendum is marked there as heuristics; I agree with it as heuristics and it is not audited as a proof.
+**Required fix: one, a credit (§3.1).** No mathematical gap. §5 of the addendum is marked there as heuristics; I agree with it as heuristics and it is not audited as a proof. An optional addition for this section (a version of Theorem S with an error term) is in §5a.
 
 ## 2. Line-by-line check
 
@@ -51,7 +51,7 @@ Audited file: `constructor_A2.md`, md5 `c7aa0fd1e00d33cff2331ecab8c07106` (uncha
 - **Planar analogue, known:** Z. Błocki and W. Zwonek, *Estimates for the Bergman kernel and the multidimensional Suita conjecture*, New York J. Math. 21 (2015), 151–161, Theorem 3: \(e^{-2t}|\{G<t\}|\) is non-decreasing for the Green function of a planar domain. There the isoperimetric inequality is enough, because the flux and the area scale in the same way. They conjecture the version for the pluricomplex Green function in \(\mathbb C^n\) and show that it is equivalent to a lower bound for \(\int_{\partial\Omega}d\sigma/|\nabla G|\), the analogue of S1. This paper should be cited.
 - Agostiniani–Mazzieri (arXiv:1606.02489) and their \(p\)-versions (Fogagnolo–Mazzieri–Pinamonti): exponents \(\beta\ge\frac{n-2}{n-1}\); \(\beta=-2\) is not covered, as the addendum says. Borghini–Mascellani–Mazzieri (arXiv:1705.09940): sphere theorems and the capacity–volume inequality, not S1. Oronzio (arXiv:2504.04093): volume comparison \(|\{4\pi G\ge\frac1t\}|\ge\frac{4\pi}3t^3\) for the Green function with one pole on 3-manifolds of non-negative scalar curvature; an equality in \(\mathbb R^3\). Błocki, Math. Z. 308 (2024): counterexamples to Talenti's estimate for Monge–Ampère equations; not Theorem S.
 - *Fixed points:* Korry; Martín–Soria; Zbarsky (no fixed points in \(L^p\), \(p\le\frac n{n-2}\), for every \(K\)). S2 is a quantitative form of this.
-- Searches: arXiv abstracts (20 queries: superharmonic, capacitary or equilibrium potential, level sets, volume, rearrangement, hitting probability, Heintze–Karcher, isocapacitary, Newtonian potential), Crossref (7 queries), six web searches.
+- Searches of 22 December 2026: arXiv abstracts (20 queries: superharmonic, capacitary or equilibrium potential, level sets, volume, rearrangement, hitting probability, Heintze–Karcher, isocapacitary, Newtonian potential), Crossref (7 queries), web.
 
 **Novelty verdict:** Step 1 KNOWN. Theorem S, S1, S2: NEW AS FAR AS I CAN TELL; the proof is short and a specialist in potential theory may know the statement.
 
@@ -60,6 +60,20 @@ Audited file: `constructor_A2.md`, md5 `c7aa0fd1e00d33cff2331ecab8c07106` (uncha
 1. Step 1, \(n=3,4,5\), 150 random unions of balls each: the largest value of \(|\nabla N|^2/(\frac{n-2}nN)\) is \(1.02\)–\(1.03\), at balls that touch the point (exact value \(1\); the excess is the discretization), the median \(0.26\)–\(0.41\).
 2. Theorem S, \(n=3\), 12 random systems of 2–8 charges, not collinear, half of them smoothed, 24 levels over four decades, \(4.2\cdot10^6\) points each: no increase of \(t^3|\{f>t\}|\) beyond \(2.7\) standard errors in 276 comparisons.
 3. S1 for 1200 random ellipsoids, \(n=3,\dots,6\): the quotient of the two sides is at least \(1.01\).
+
+4. The inequality (E2) of Section 5a, `center_free_hardy.py`, `center_free_hardy.txt`, \(n=3\): the quotient \(\int(-\Delta g)W_g\,dx\,/\int g^3dx\) is negative for one Gaussian (\(-0.447\) on the grid, exact value \(-\frac49\)), for two Gaussians, for a narrow one on a wide one (\(-0.29\)) and for five random sums (\(-0.59\) to \(-1.39\)).
+
+## 5a. Addition of the auditor (optional): Theorem S with an error term for arbitrary \(g\ge0\)
+
+§5 of the addendum asks for a version for functions that are not superharmonic. The proof of Step 2 gives one. Let \(0\le g\in C_c^\infty(\mathbb R^n)\), \(n\ge3\), \(V(t)=|\{g>t\}|\), \(N_t=\Gamma*\mathbf 1_{\{g>t\}}\), \(q=p_0-1=\frac2{n-2}\).
+
+(E1) For a.e. \(t>0\): \(\ -tV'(t)\ge p_0V(t)-\frac{p_0}t\int_{\{g<t\}}N_t\,\Delta g\,dx\).
+
+(E2) \(\int_{\mathbb R^n}(-\Delta g)\,W_g\,dx\le0\), where \(W_g(x)=\int\Gamma(x-y)\bigl(g(y)^q-g(x)^q\bigr)_+dy\).
+
+*Proof.* Let \(t\in(0,\max g)\) be a regular value, \(\Omega=\{g>t\}\), \(X=\int_{\partial\Omega}N_t|\nabla g|\,dS>0\). Green's identity of Step 2 reads \(X=tV+\int_{\{g<t\}}N_t\Delta g\,dx=:tV(1+\delta)\), \(\delta>-1\). Step 1 and Cauchy–Schwarz give \(V^2\le\frac{n-2}nX\int_{\partial\Omega}|\nabla g|^{-1}dS\), so \(-tV'\ge\frac{p_0V}{1+\delta}\ge p_0V(1-\delta)\). This is (E1); for \(t>\max g\) it is trivial. Hence the measure \(d(t^{p_0}V)\) is at most \(p_0t^{p_0-2}\int_{\{g<t\}}N_t\Delta g\,dx\,dt\). Its total mass is \(0\), because \(g\) is bounded and has compact support. Fubini's theorem and \(\int_{g(x)}^\infty t^{p_0-2}N_t(x)\,dt=\frac1qW_g(x)\) give (E2). ∎
+
+For radial decreasing \(g\), (E2) is Hardy's inequality \(\int|x|^2|\nabla\varphi|^2dx\ge\frac{n^2}4\int\varphi^2dx\) with the sharp constant, for \(\varphi=g^{p_0/2}\) (short computation with Newton's theorem). So (E2) is a sharp inequality of Hardy type without a centre. (If \(\Delta g\le0\), then the last term of (E1) is \(\ge0\) and (E1) is the inequality used in Step 2.) For the endpoint \(p=\frac n{n-2}\) in N029 the error is \(\int(\Delta g)_+W_g\,dx\). What is missing is a bound of it by \(C\int(M_0g-g)(M_0g)^q\,dx\): near a small structure in the field of a large one \(W_g\) is much larger than the natural weight, and there one has to use averages over larger balls. I did not carry this out.
 
 ## 6. Accepted wording
 

@@ -2776,21 +2776,33 @@ problems:
   year: 2007
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: c(ε) = c_γ ε^{3+γ} for every γ > 0 (the power 15 reduced to 3 + γ; first step ε⁹/log²); the optimal exponent remains open; paper final'
-  progress: partial
-  result: partial
-  short_title: Exponential concentration of the number of nodal domains of random spherical harmonics
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the optimal exponent is 1. Let f_n be the random spherical harmonic of degree n, N(f_n) the number of its nodal lines and a = lim 𝔼N(f_n)/n². There are absolute constants c, C > 0 such that for all small ε and all n ≥ n₀(ε): ℙ{|N(f_n)/n² − a| > ε} ≤ 2 exp(−c ε n / log^{5/2}(1/ε)) and ℙ{N(f_n)/n² < a − ε} ≥ exp(−C ε n). So the theorem of Nazarov and Sodin holds with c(ε) = c_p ε^p for every p > 1 and for no p < 1; before, the best power was 15 in the literature and 3 + γ in this collection. Main tool: if a law on the spherical harmonics of degree n has relative entropy at most η(2n+1) with respect to the law of f_n, then the mean of N changes by at most C η log^{5/2}(1/η) n². Proof: the count is split by the size of the nodal lines into averages over the sphere of local functionals; the first two orders vanish by symmetry and scaling, and the third one is small because a spherical harmonic has few parameters and many places. Lower bound: a large variance for the harmonics concentrated near one great circle removes most nodal domains from a band of width ε, at the cost ε n. New as far as we can tell. Open: p = 1 itself (the logarithm), a lower bound for the upper tail, and the random plane wave. Nothing is said for n < n₀(ε), so no bound for the variance follows. Earlier result, uniform in n ≥ 1, around the median and with a prefactor independent of ε: exponent 3 + γ for every γ > 0 (paper final)'
+  openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: L. Priya, Ann. Inst. Henri Poincaré Probab. Stat. 62 (2026); local versions, with the exponent 16
+    url: https://doi.org/10.1214/25-aihp1574
+    locator: Theorems 1.6, 1.9, 1.10
+  - label: Y. Rozenshein, Int. Math. Res. Not. IMRN (2017); arithmetic random waves on the d-dimensional torus, with the exponent (d+2)² − 1
+    url: https://doi.org/10.1093/imrn/rnw226
+    locator: Theorem 1.3
+  papers:
+  - nodal-concentration
+  target: nodal-concentration-exponent
+  progress: full
+  result: solved
+  short_title: 'Exponential concentration of the number of nodal domains of random spherical harmonics: the optimal exponent of ε is 1'
   keywords:
   - random spherical harmonics
   - nodal domains
   - concentration of measure
+  - large deviations
+  - optimal exponent
+  - relative entropy
+  - Föllmer drift
+  - second-order concentration
   - Gaussian random fields
   - Nazarov–Sodin theory
-  - large deviations
-  openness_file: catalog/openness/C2_nodal.md
-  target: nodal-concentration
-  recorded: 2026-12-06 13:46 PT
-  recorded_commit: 50e6901
+  recorded: '2026-12-22 03:10 PT'
 - id: N088
   slug: variance-bn-2-and-gaussian-fluctuations-of-n-f-n
   title: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit)

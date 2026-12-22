@@ -286,3 +286,5 @@ The new idea is the use of positivity: the evaluation at a second word y is repl
 [QLB] *Quantitative lower bounds for trace reconstruction*, manuscript without named human authors, 24 September 2026, DOI 10.83295/x4x9-capg. [BVW] A. Burudgunte, P. Valiant, H. Wang, *Quasipolynomial trace reconstruction*, arXiv:2607.04073v1. [UB1] *A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction*, manuscript without named human authors, 5 October 2026, DOI 10.83295/argy-99np. [UB2] *Uniform quasipolynomial-time trace reconstruction*, same kind, DOI 10.83295/wutv-gb4e.
 
 *Reception, 22 December 2026:* an arXiv query (three search strings, newest first) shows no later paper on the worst-case problem; arXiv:2607.04073 is still at version 1.
+
+*Final version of Part 2: 03:09 PT, 22 December 2026.*

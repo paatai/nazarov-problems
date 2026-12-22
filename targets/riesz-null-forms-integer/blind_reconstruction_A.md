@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1): positive quadratic forms for the s-Riesz transform
 
 Started 22 December 2026, 01:17 PT. First full version 22 December 2026, before 04:00 PT. Read for this task: the common rules and the statements file of this target only.
-STATUS OF THIS VERSION: Theorems 1 and 3 written with proofs; the computer part of Theorem 1(b) is complete except for the certificates marked "pending" in Section 7; Theorem 2 in progress (Section 9).
+STATUS OF THIS VERSION: Theorems 1 and 3 written with proofs; the computer part of Theorem 1(b) is complete except for the certificates marked "pending" in Section 7; Theorem 2 deduced from positivity and the black boxes; for (v) one black box is still to be compared with its source (Section 9).
 
 ## 0. Verdicts (first version)
 
@@ -15,7 +15,9 @@ STATUS OF THIS VERSION: Theorems 1 and 3 written with proofs; the computer part 
 | Theorem 1 (c), d-s <= 3 | VALID, proof without computer, explicit B | Section 4 |
 | Theorem 1 (a), s <= 13, every d | VALID, computer-assisted (one exact certificate, s = 13, all real d >= 19) + Section 6 | Sections 7, 8 |
 | Theorem 1 (b), d <= 50 | VALID as soon as the pending certificates of Section 7 are in | Sections 7, 8 |
-| Theorem 2 | in progress | Section 9 |
+| Theorem 2 (i), (ii), (iii) | VALID (black boxes: Jaye–Nazarov–Tolsa Thm 3.1; Mattila Thm 6.9) | 9.1–9.7 |
+| Theorem 2 (iv) | VALID (black box: bilateral weak geometric lemma = uniform rectifiability) | 9.8 |
+| Theorem 2 (v) | reduced to the black boxes (Jaye–Nazarov–Tolsa Thm 3.2, Mattila Thm 6.2, Edelen–Naber–Valtorta); the statement of the last one is still to be checked in the source | 9.9 |
 
 ## 1. Homogeneous B and their multipliers
 
@@ -251,7 +253,7 @@ K(x-y).K(x-z) may be replaced by p_s/3 = (1/3c) sum_cyc B, hence by B_x(y,z)/c. 
 **9.2 Lower bound.** If nu is finite, has growth and nu(B(x,eps)) = 0, then Q_x(nu) >= sum_{l,m} int b_l(tau)|nu^_{lm}(tau)|^2 dtau, nu^_{lm}(tau) = int |y-x|^{-s-i tau}Y_{lm}((y-x)/|y-x|) dnu(y). *Proof.* We may assume that nu has compact support (dominated convergence on the left, Fatou on the right). Let nu_del be nu convolved with a smooth
 approximate identity; its growth constant is at most that of nu. (A3) holds for nu_del. The part |y-z| < th of Q_x(nu_del) is at most C_eps int int_{|y-z|<th}|y-z|^{1-s} dnu_del dnu_del <= C th uniformly in del, and off this set B_x is bounded and continuous, so Q_x(nu_del) -> Q_x(nu). The transforms converge pointwise; Fatou. []
 
-**9.3 Square functions.** Let Phi in C_c^infinity(0,infinity), Y a normalised real harmonic of degree l, and if l != 1 assume int_0^infinity Phi(r)r^{s-1}dr = 0. Put
+**9.3 Square functions.** Let Y be a normalised real harmonic of degree l and let Phi be one of the following: (a) Phi in C_c^infinity(0,infinity), and int_0^infinity Phi(r)r^{s-1}dr = 0 if l != 1; (b) l = 1 and Phi(r) = r phi(r), phi in C_c^infinity([0,infinity)). Put
 
     N_{Phi,Y}mu(x,t) = t^{-s} int Phi(|y-x|/t) Y((y-x)/|y-x|) dmu(y).
 
@@ -259,10 +261,56 @@ For finite mu with growth Lam
 
     int int_0^infinity |N_{Phi,Y}mu(x,t)|^2 (dt/t) dmu(x) <= C ( liminf_{eps->0} int |R_eps mu|^2 dmu + Lam^2 mu(R^d) ).      (9.2)
 
-*Proof.* For nu as in 9.2, int_0^infinity N_{Phi,Y}nu(x,t)t^{-i tau}dt/t = Phi~(tau) nu^_Y(tau), Phi~(tau) = int_0^infinity Phi(w)w^{s+i tau-1}dw, a Schwartz function that vanishes at 0 if l != 1. So |Phi~|^2 <= C b_l by (A3), and Plancherel and 9.2 give int |N nu|^2dt/t <= C Q_x(nu). Use this for nu = mu_{x,eps}: N mu_{x,eps}(x,t) = N mu(x,t) for t > eps/a_0, supp Phi in [a_0,A_0].
-Integrate in x, use (9.1) and let eps -> 0 (monotone convergence on the left). []
+*Proof.* F(v) = e^{sv}Phi(e^v) is a Schwartz function on R in both cases, so Phi~(tau) = int_0^infinity Phi(w)w^{s+i tau-1}dw = int F(v)e^{i tau v}dv is a Schwartz function, and Phi~(0) = 0 if l != 1. By (A3), |Phi~|^2 <= C b_l. For nu as in 9.2, int_0^infinity N_{Phi,Y}nu(x,t)t^{-i tau}dt/t = Phi~(tau) nu^_Y(tau)
+(absolutely convergent: nu is finite and lives off B(x,eps)), so by Plancherel and 9.2 int_0^infinity |N_{Phi,Y}nu(x,t)|^2dt/t <= C Q_x(nu). Use this for nu = mu_{x,eps}, integrate in x and use (9.1). As eps -> 0, N_{Phi,Y}mu_{x,eps}(x,t) -> N_{Phi,Y}mu(x,t) for all x,t (Phi is bounded, mu is finite without atoms). Fatou. []
 
-(9.2) is the only place where positivity is used. For l = 1 it controls the square function with the kernels t^{-s-1}(y-x)phi(|y-x|/t), phi in C_c^infinity(0,infinity).
+(9.2) is the only place where positivity is used. Taking for Y the d coordinate functions, case (b) controls the square function with the vector kernels t^{-s-1}(y-x)phi(|y-x|/t).
+
+**9.4 Growth.** *If mu has no atoms and R_mu is bounded on L^2(mu) with norm N, then mu has growth Lam <= CN.* This is the argument of David; a proof for the truncated operators: let N > 0 (if the norm is 0 use every N > 0). It is enough to show mu(Q) <= C N l(Q)^s for closed cubes Q. Fix an integer A = A(d,s) with A^{s/2} >= 2 and A > 100, a small eta = eta(d) with 1/eta an integer, and put lam = mu(Q)/l(Q)^s.
+Divide Q into cubes of side eta l(Q)/A; let Q' be one with maximal mass, mu(Q') >= (eta/A)^d mu(Q), and let Q* in Q be a closed cube of side l(Q)/A that contains all points of Q at distance <= l(Q)/(5A) from Q'. *Claim:* mu(Q\Q*) <= C_0 N^2 lam^{-2} mu(Q). If not, some small cube Q'' that meets Q\Q* has mu(Q'') >= C_0N^2lam^{-2}(eta/A)^d mu(Q), and dist(Q',Q'') >= l(Q)/(6A).
+Let e be the unit vector from the centre of Q'' to that of Q'. For x in Q', y in Q'' we have K(x-y).e >= c(A)l(Q)^{-s}, if eta is small. So |R_eps(1_{Q''}mu)| >= c l(Q)^{-s}mu(Q'') on Q' for small eps, hence l(Q)^{-2s}mu(Q'')^2mu(Q') <= C N^2mu(Q''), i.e. mu(Q')mu(Q'') <= C N^2 l(Q)^{2s}. The lower bounds give C_0 (eta/A)^{2d} N^2 l(Q)^{2s} <= C N^2 l(Q)^{2s}: false for large C_0 = C_0(A,d,s).
+Now let lam_0 = mu(Q_0)/l(Q_0)^s > C_1N and iterate, Q_{i+1} = Q_i*. Then lam_{i+1} >= A^s(1-C_0N^2/lam_i^2)lam_i >= A^{s/2}lam_i if C_1^2 >= 2C_0, and mu(Q_i) >= prod_i(1-C_0C_1^{-2}A^{-si}) mu(Q_0) >= mu(Q_0)/2 if C_1 is large. The cubes Q_i shrink to a point, which would be an atom. So lam_0 <= C_1N. []
+
+**9.5 Theorem 2(i).** *Black box (Jaye–Nazarov–Tolsa, Theorem 3.1).* Let s be not an integer, phi in C^infinity([0,infinity)) nonnegative, nonincreasing, supp phi in [0,2), phi = 1 on [0,1), 𝒟 a dyadic lattice; phi_Q(y) = phi(|y-x_Q|/(2 d^{1/2} l(Q))), I_mu(Q) = int phi_Q dmu, D_mu(Q) = I_mu(Q)/l(Q)^s, B_Q = B(x_Q,4d^{1/2}l(Q)), S^A_mu(Q) = int_{AB_Q} int_{l(Q)/A}^{A l(Q)} |int (x-y)t^{-s-1}phi(|x-y|/t)dmu(y)|^2 (dt/t) dmu(x).
+There are C, A depending on s, d such that for every measure mu with sup_Q D_mu(Q) < infinity: sum_Q D_mu(Q)^2 I_mu(Q) <= C sum_Q S^A_mu(Q).
+Let mu be finite with growth Lam; then sup D_mu(Q) <= C Lam. The sets AB_Q x (l(Q)/A,A l(Q)) have overlap <= C(A), so by (9.2), case (b), sum_Q S^A_mu(Q) <= C(liminf int |R_eps mu|^2dmu + Lam^2mu(R^d)). On the other side, if 2^k <= r < 2^{k+1}, x in closure(Q), l(Q) = 2^{k+1}, then B(x,r) lies in {phi_Q = 1}, so mu(B(x,r))/r^s <= 2^s D_mu(Q) and
+
+    int int_0^infinity (mu(B(x,r))/r^s)^2 (dr/r) dmu(x) <= C int sum_Q D_mu(Q)^2 phi_Q dmu = C sum_Q D_mu(Q)^2 I_mu(Q).
+
+This is (i). []
+
+**9.6 Theorem 2(ii).** By 9.4 mu has growth Lam <= CN. The measure 1_Q mu is finite with growth Lam, and int |R_eps(1_Q mu)|^2 1_Q dmu <= N^2 mu(Q). Apply (i) to 1_Q mu. []
+
+**9.7 Theorem 2(iii).** By (i) with liminf int |R_eps mu|^2dmu <= N^2 mu(R^d) < infinity, int_0^infinity (mu(B(x,r))/r^s)^2dr/r < infinity for mu-a.e. x; since mu(B(x,r))/r^s >= 2^{-s}mu(B(x,q))/q^s for q <= r <= 2q, it follows that mu(B(x,r))/r^s -> 0 as r -> 0, for x in a set G with mu(R^d\G) = 0. By Mattila's Theorem 6.9(1) (if the upper s-density of mu is <= lam on A, then
+mu(A) <= 2^s lam H^s(A)) applied to A = G cap supp mu and all lam > 0, and H^s(supp mu) < infinity, mu(G cap supp mu) = 0. So mu = 0. []
+
+**9.8 Theorem 2(iv).** Let s = n be an integer, E = supp mu, C_0^{-1}r^n <= mu(B(x,r)) <= C_0r^n for x in E, 0 < r <= diam E. For x in E, t > 0 let bb(x,t) be the infimum over n-planes P of sup_{y in E cap B(x,t)} dist(y,P)/t + sup_{y in P cap B(x,t)} dist(y,E)/t.
+*Lemma.* For every eps > 0 there are del > 0 and finitely many pairs (Phi_i,Y_i) of type (a), depending only on eps, n, d, C_0, such that: if x in E, 0 < t <= del diam E and
+
+    sum_i int_{B(x,t/del)} int_{del t}^{t/del} |N_{Phi_i,Y_i}mu(y,r)|^2 (dr/r) dmu(y) <= del t^n,
+
+then bb(x,t) <= eps.
+*Proof.* Let (Phi_i,Y_i), i = 1,2,..., run through a countable family of pairs of type (a) such that the Y_i run through a basis of each harmonic space and, for each of these Y, the Phi_i with supp in [1/M,M] are uniformly dense in all admissible Phi with support in (1/M,M), M = 2,3,... If the lemma is false for (n,d,C_0,eps), then after translation and scaling there are mu_k, regular with constant C_0 for radii <= k, 0 in E_k,
+sum_{i<=k} int_{B(0,k)}int_{1/k}^k |N_i mu_k|^2(dr/r)dmu_k <= 1/k and bb_{E_k}(0,1) > eps. A subsequence converges weakly to nu, which is regular with a constant C(C_0,n) for all radii, and E_k -> Sig := supp nu locally in the Hausdorff metric. N_i mu_k -> N_i nu locally uniformly on R^d x (0,infinity) (the kernels are continuous with compact support), so N_i nu(x,r) = 0 for all i, x in Sig, r > 0; by density
+N_{Phi,Y}nu(x,r) = 0 for all pairs of type (a), x in Sig, r > 0. Fix x in Sig and Y of degree l, and let m_Y be the signed Radon measure on (0,infinity) with int F dm_Y = int F(|y-x|)Y((y-x)/|y-x|)dnu(y). It annihilates all Phi in C_c^infinity(0,infinity) with int Phi w^{n-1}dw = 0, so m_Y = c_Y w^{n-1}dw. Since the harmonics span a dense subspace of C(S^{d-1}), nu(x+lam A) = lam^n nu(x+A)
+for all lam > 0 and Borel sets A, for every x in Sig. Hence x+lam(Sig-x) = Sig for all x in Sig, lam > 0: with two points Sig contains the two rays, hence the line, through them. A closed set with this property is an affine subspace; as nu is regular of dimension n, Sig is an n-plane. Then bb_{E_k}(0,1) -> 0, a contradiction. []
+*Carleson packing.* Let X in E, 0 < R <= diam E. By the lemma and Fubini (int int 1[|x-y| < t/del, del t < r < t/del] t^{-n}dmu(x)dt/t <= C_del)
+
+    int_{B(X,R)} int_0^{min(R,del diam E)} 1[bb(x,t) > eps] (dt/t) dmu(x) <= C_del sum_i int_{B(X,C_del R)} int_0^{R/del} |N_i mu(y,r)|^2 (dr/r) dmu(y).
+
+Here mu may be replaced by mu' = 1_{B(X,C'_del R)}mu. mu' has growth C C_0, mu'(R^d) <= C_del R^n and int |R_eps mu'|^2dmu' <= N^2mu'(R^d). By (9.2) the right side is <= C(N^2+1)R^n. The remaining scales del diam E < t <= R contribute at most log(1/del)mu(B(X,R)). So {bb > eps} is a Carleson set for every eps > 0, with constants that depend only on eps, n, d, C_0, N (n, d determine B up to the choice made here):
+E satisfies the bilateral weak geometric lemma. By David–Semmes, Part II, Chapter 2, E is uniformly n-rectifiable, with constants that depend only on these data. []
+
+**9.9 Theorem 2(v).** Let mu = H^n restricted to E: a finite Borel measure without atoms; by 9.4 it has growth Lam <= CN. *Black box (Jaye–Nazarov–Tolsa, Theorem 3.2):* for integer s = n and with the notation of 9.5, sum_Q be_mu(Q)^2D_mu(Q)^2I_mu(Q) <= C sum_Q S^A_mu(Q) for every mu with sup D_mu(Q) < infinity, be_mu(Q)^2 = I_mu(Q)^{-1} inf_L int (dist(y,L)/l(Q))^2phi_Q dmu, L over n-planes. As in 9.5, with
+be_2(x,r)^2 = inf_L r^{-n}int_{B(x,r)}(dist(y,L)/r)^2dmu(y) and Th(x,r) = mu(B(x,r))/r^n,
+
+    int int_0^infinity be_2(x,r)^2 Th(x,r) (dr/r) dmu(x) <= C sum_Q be_mu(Q)^2D_mu(Q)^2I_mu(Q) <= C(N^2+Lam^2)mu(R^d) < infinity.      (9.3)
+
+(For 2^k <= r < 2^{k+1} and Q as in 9.5: be_2(x,r)^2Th(x,r) <= C be_mu(Q)^2D_mu(Q)^2.) Hence for mu-a.e. x and every th > 0
+
+    int_0^infinity be_2(x,r)^2 1[Th(x,r) >= th] dr/r <= th^{-1} int_0^infinity be_2^2 Th dr/r < infinity.      (9.4)
+
+By Mattila, Theorem 6.2, 2^{-n} <= limsup_{r->0} (2r)^{-n}H^n(E cap B(x,r)) <= 1 for H^n-a.e. x in E. The step from (9.4) and these density bounds to the rectifiability of mu is a rectifiability theorem for measures with a density cut-off in the beta numbers (Edelen–Naber–Valtorta; without the cut-off, i.e. when int_0^1 be_2^2dr/r < infinity a.e., it is Theorem 1.1 of Azzam–Tolsa). (Exact statement: to be checked in the source; see the next version.)
 
 ## 10. Log
 

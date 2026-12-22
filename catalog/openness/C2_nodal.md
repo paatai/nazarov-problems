@@ -88,7 +88,7 @@
 
 ### P040-Q1 / P067-Q15: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$
 - Statement: In $\mathbb P\{|N(f_n)/n^2-a|>\varepsilon\}\le C(\varepsilon)e^{-c(\varepsilon)n}$ for Gaussian spherical harmonics of degree $n$ (Nazarov–Sodin, Amer. J. Math. 131 (2009)), prove $c(\varepsilon)\ge c_0\varepsilon^{p}$ for some $p<15$. The best $p$ is unknown.
-- Status: STILL OPEN
+- Status: STILL OPEN in the literature; solved by this project (the optimal exponent is $1$), see the last line of this block.
 - Evidence: The exponent in the literature is still about 15–16:
   - $\varepsilon^{15}$ in Nazarov–Sodin 2009;
   - Rozenshein (IMRN 2017) carries the method to arithmetic random waves, with no better $\varepsilon$-dependence;

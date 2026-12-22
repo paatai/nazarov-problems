@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 L=20.0 chains=64 modes=49 grid=560 sweeps=6000
  theta  delta=2pi*E[w]/L   se     2pi*p_1    J(delta)  d^2/(2c1)  (2/3)d^3   J_G(d)   d_Gauss  drift  acc
   0.00     0.0044    0.0031     0.0000     0.0000     0.0000     0.0000     0.0001    0.000   0.0080  1.00

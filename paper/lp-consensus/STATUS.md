@@ -1,3 +1,7 @@
+## Version 1.2 (03:09 PT, 22 December 2026): credit line for a later note on the star (Z. He); the paper stays FINAL
+
+Section 1.4 mentions a later unrefereed note of Z. He (21 December 2026, preprint WRS-P011937), which answers the question by the example of Theorem A. One reference added. No theorem, proof or number of a statement changed. **The new sentence was not read by the paper auditors.** Exact text: `REVISIONS.md`, section "Version 1.2". 15 pages. `main.tex` md5 `cd08dee48a0ca9811ef9f6ed79cfe38e`, `main.pdf` md5 `258c0ac74b5d0d2946b0980f62b74165`.
+
 ## Version 1.1 (02:59 PT, 22 December 2026): Question 6.1 of Gan, Peres and Zuo has a negative answer (Z. He); the paper stays FINAL
 
 Changed: Question 6.3 (worst-profile versions) now says that its boundary analogue, Question 6.1 of Gan, Peres and Zuo, has a negative answer according to a preprint of Z. He (21 December 2026, unrefereed; the argument was read twice by this project), and that our examples concern the question without boundary; a pointer to Question 6.3 in Section 1.4; reference [He] added. Acknowledgments: standard acknowledgment sentence.

@@ -220,3 +220,15 @@ $2\le j\le8$ and $n\le256$." → "… for $n\in\{1,\dots,64,100,127,128,255,256\
 of these cases with $2\le j\le8$ and $n\ge2(j-1)$." Nothing else changed. Three pdflatex passes: no warnings, no over/underfull boxes, no '??';
 auxiliary files removed; metadata unchanged (Author 'Curated by Paata Ivanisvili', Creator/Producer empty); 14 pages, 672 lines.
 
+## Version 1.1 (03:09 PT, 22 December 2026): a later manuscript with the same theorem (Z. He); the paper stays FINAL
+
+Reason: Z. He, *Integer-Zygmund Bernoulli factories with the full endpoint rate*, version 1.0, 10 December 2026, 8 pp. (unrefereed; DOI 10.5281/zenodo.25034628, record removed from the repository, text on the author's site). Its Theorem 1 is the sufficiency part of Conjecture 34 for every integer order (`catalog/recheck/sweep3_C.md`, Section 1.1; `catalog/recheck/sweep3_F.md`, Section 1.3). The first version of this paper is of 6 December 2026. The proof in the manuscript was not checked.
+
+1. Section 1, "Novelty", new sentences at the end: "An unrefereed manuscript of He \cite{He}, dated 10~December 2026 and thus later than the first version of this paper (6~December 2026), also states that Conjecture~34 holds for every integer order. It uses a different construction; we have not checked it."
+2. Bibliography, new entry [He].
+3. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+4. Version line "Version 1.1, 22 December 2026" on the first page.
+
+No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.**
+
+md5: `main.tex` f345aa5d72266b4d59d91bfe0b150246, `main.pdf` 112d679c8609f5b6758057dedb4cd047 (14 pages). Version 1: `main.tex` 9a815943d5f890c36c7b65781b80a061, `main.pdf` 62d6b9b74ab1bb8db557623ee5beb618. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

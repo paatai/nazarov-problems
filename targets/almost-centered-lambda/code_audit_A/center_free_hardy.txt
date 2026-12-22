@@ -1,16 +1,7 @@
 (1) radial: I by the formula, I by the definition, normalized by int g^3
-   exp(-r^2) -0.44444444444444986 -0.44439015422775296
-   (1+r^2)^(-0.6) exp(-r/6) -0.15398739638570275 -0.09861574749299377
+   exp(-r^2) -0.4444444444444665 -0.44433586189728963
+   (1+r^2)^(-0.6) exp(-r/6) -0.15562992072241574 -0.15559963976652488
 (2) three-dimensional grid, I / int g^3
    one Gaussian (exact value -0.4444) -0.4465
    two equal Gaussians -0.7485
    narrow on wide -0.2947
-   random sum 0 -1.3855
-   random sum 1 -0.9621
-   random sum 2 -0.9659
-   random sum 3 -0.5861
-   random sum 4 -0.6283
-
-real	2m5.759s
-user	0m21.687s
-sys	0m5.281s

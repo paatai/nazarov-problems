@@ -178,3 +178,15 @@ preprint WRS-P011775, version~1.0, first published on 21~December 2026, \url{htt
 No theorem, proof or number of a statement changed. Reference [6] of version 1 is now [7]. **The new sentences were not read by the paper auditors.**
 
 md5: `main.tex` 5604ab1112a4766576cd47ff1c84eb1e, `main.pdf` 9f1a9f9127c9a7b09c14533b9e30babc (15 pages, before 14; the last page has two references). Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (03:09 PT, 22 December 2026): credit line for a later note on the star (Z. He); the paper stays FINAL
+
+Reason: Z. He, *A star obstruction to comparing consensus times from the same initial profile*, version 1.0, 2 pp., first published on 21 December 2026 (preprint WRS-P011937, unrefereed). It answers the question of this paper by the example of Theorem A. It is later than this paper and does not contain Theorem B (all three parameters fixed). Every step was checked by one reader of this project: correct (`catalog/recheck/sweep3_F.md`, Section 1.2).
+
+1. Section 1.4, end of the first paragraph. New sentence after "while $\E\tau_2(\frac14;g_0)=O(N\log n)$.": "A later note of Z.~He \cite{He2} (21~December 2026, not refereed) answers \cite[Question~6.1]{ANP} by the star of Theorem~\ref{thm:A}, with $p_1=2$ and either a fixed $p_2>2$ and tolerances $\epsilon$ that tend to $0$, or $\epsilon=\frac16$ and $p_2\to\infty$."
+2. Bibliography, new entry [7]; Hoeffding is now [8].
+3. Version line "Version 1.2, 22 December 2026" on the first page.
+
+No theorem, proof or number of a statement changed. **The new sentence was not read by the paper auditors.**
+
+md5: `main.tex` cd08dee48a0ca9811ef9f6ed79cfe38e, `main.pdf` 258c0ac74b5d0d2946b0980f62b74165 (15 pages). Version 1.1: `main.tex` 5604ab1112a4766576cd47ff1c84eb1e, `main.pdf` 9f1a9f9127c9a7b09c14533b9e30babc. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

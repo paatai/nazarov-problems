@@ -1,3 +1,8 @@
+## Version 1.2 (03:09 PT, 22 December 2026): five congruent convex pieces are impossible (He, unrefereed); a withdrawn reference; the paper stays FINAL
+
+Section 1.2 no longer says that no impossibility result is known for polygonal pieces: by an unrefereed manuscript of Z. He (10 December 2026) an equilateral triangle cannot be cut into 5 congruent convex pieces. It also says that the paper [Bee26] on isosceles triangles was withdrawn, and names Bonfioli's proof. Two references added.
+No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2". 10 pages. `main.tex` md5 `7744ab67955ba885e2668c7befa7606c`, `main.pdf` md5 `2fbc027948bad3d91568f1d4f004d60b`.
+
 ## Version 1.1 (01:01 PT, 22 December 2026): one credit added (Ferudun, OEIS A397706); the paper stays FINAL
 
 For connected pieces, parts (a) and (c) of Theorem A are contained in an earlier computation of A. Ferudun (sequence A397706 in the On-Line Encyclopedia of Integer Sequences, 29 September 2026), which counts the tilings of the triangle of side n by n congruent polyiamonds moved by symmetries of the grid; there are none for n = 7 and n = 11. For disconnected cell-made pieces and for tile-made pieces nothing earlier is known to us. The paragraph on credits and novelty says so; one reference added.

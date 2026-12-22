@@ -4,7 +4,7 @@
 # (2) not radial: sums of Gaussians on a 3d grid; W = 2 int_{g(x)}^infty t N_t(x) dt with N_t = Gamma * 1_{g>t} by zero-padded FFT, 48 levels.
 import numpy as np
 from scipy.fft import rfftn, irfftn
-r = np.linspace(1e-6, 12, 240001); h = r[1]-r[0]; tr = lambda y: h*(y.sum()-(y[0]+y[-1])/2)
+r = np.linspace(1e-6, 90, 900001); h = r[1]-r[0]; tr = lambda y: h*(y.sum()-(y[0]+y[-1])/2)
 print('(1) radial: I by the formula, I by the definition, normalized by int g^3')
 for name, g, g1 in [('exp(-r^2)', np.exp(-r**2), -2*r*np.exp(-r**2)), ('(1+r^2)^(-0.6) exp(-r/6)', (1+r**2)**-.6*np.exp(-r/6), (1+r**2)**-.6*np.exp(-r/6)*(-1.2*r/(1+r**2)-1/6))]:
     H = np.cumsum(g**2*r**2)*h-g**2*r**3/3; W = H/r; lap = np.gradient(r**2*g1, h)/r**2; n3 = 4*np.pi*tr(g**3*r**2)

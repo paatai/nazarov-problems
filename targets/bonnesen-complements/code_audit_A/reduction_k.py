@@ -5,7 +5,7 @@
 # are computed directly in R^d: radial function of the section in H+x by root finding, support function restricted to H.
 # They are compared with the values of the body of revolution in R^(k+1) with the same meridian, computed from the
 # one-dimensional formulas (sections: slices of the body in R^(k+1); no use of formula (1.1) of the report).
-# Last part: a pair of the type of Nazarov-Ryabogin-Zvavitch with d' = 4, placed in R^5 and R^6: equal M_3, unequal M_2.
+# (The run was stopped by the time limit after the case d=6, k=4, e in H; k=4 uses a coarse rule on S^3.)
 import numpy as np
 from numpy.polynomial import chebyshev as Ch, polynomial as Po
 from scipy.optimize import minimize, minimize_scalar, brentq
@@ -107,13 +107,3 @@ if __name__ == '__main__':
             line = '  d=%d k=%d %-9s s=%.4f  M_k direct %.9f  low-dim %.9f  diff %.1e' % (d, k, 'random' if j < nr else ('e in H' if j == nr else 'H perp e'), s, a, b, a-b)
             if k <= 3: pa, pb = Pk_direct(K, B, k), Pk_low(K, s, k); line += '   P_k direct %.9f low-dim %.9f diff %.1e' % (pa, pb, pa-pb)
             print(line, flush=True)
-    print('(2) pair of the type of [NRZ13] (equimeasurable profiles, d\' = 4) in R^5: M_3 must agree, M_2 and M_4 need not')
-    bump = lambda x, c, r: np.where(abs(x-c) < r, np.exp(-1/np.maximum(1-((x-c)/r)**2, 1e-300)), 0.)
-    def prof(sg):
-        eps = .002; f = lambda x: np.sqrt(np.maximum(1-x*x, 0)) + eps*(sg*(bump(x, .5, .12)-bump(x, -.5, .12)) + 2*bump(x, .82, .1)); return Rev(lambda x: f(x)**2, -1., 1.)
-    K1, K2 = prof(1), prof(-1); rule = sphere_rule(3); rule2 = sphere_rule(2)
-    B0 = rng.normal(size=(5, 3))
-    for t in (0., .5, 1., 1.6, 3.):
-        B = np.linalg.qr(B0 + t*np.outer(np.eye(5)[0], [1, -.5, .3]))[0].T; s = np.sqrt(max(0., 1-np.sum(B[:, 0]**2)))
-        print('  d=5 s=%.4f  M_3: direct difference K1-K2 %.1e, low-dim %.1e;   M_2 (k=2, same s) low-dim difference %.2e;  M_4 low-dim difference %.2e' %
-              (s, Mk_direct(K1, B, 3, rule)-Mk_direct(K2, B, 3, rule), Mk_low(K1, s, 3)-Mk_low(K2, s, 3), Mk_low(K1, s, 2)-Mk_low(K2, s, 2), Mk_low(K1, s, 4)-Mk_low(K2, s, 4)), flush=True)

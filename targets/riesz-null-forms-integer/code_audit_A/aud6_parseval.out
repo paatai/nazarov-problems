@@ -1,0 +1,5 @@
+  kernel of [I]    (s,d)=(3,6) a=(1.2, 0.8, 1.0): raw ratio at smallest eps -1.3e-03; extrapolated ratio-1 = +2.0e-06
+  kernel of [I]    (s,d)=(3,7) a=(1.7, 0.9, 1.4): raw ratio at smallest eps -1.7e-03; extrapolated ratio-1 = +1.4e-08
+  kernel of [I]    (s,d)=(5,12) a=(2.9, 1.5, 2.6): raw ratio at smallest eps -1.7e-03; extrapolated ratio-1 = -7.1e-08
+  form of order 5  (s,d)=(5,9) a=(1.7, 0.9, 1.4): raw ratio at smallest eps -3.6e-03; extrapolated ratio-1 = -1.1e-07
+  form of order 5  (s,d)=(5,12) a=(2.9, 1.5, 2.6): raw ratio at smallest eps -2.3e-03; extrapolated ratio-1 = -1.4e-07

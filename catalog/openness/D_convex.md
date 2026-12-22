@@ -225,9 +225,10 @@ New findings that change catalogue assessments:
   - ANRY 2023 survey, Problem 1: "Does there exist a convex body K ⊂ R³ for which all maximal sections and all projections have the same area … but which is not a ball?", followed by "We do not know the answer to any of these questions even in a small neighborhood of the unit ball."
   - NRZ 2013: "in any dimension d ≥ 3, it is not even known whether the conditions M_K ≡ c₁, P_K ≡ c₂ are incompatible for c₁ < c₂."
 - Best known results now: c₁ = c₂ ⇒ ball; each condition separately has non-ball solutions.
-- Searches done (2026-12-06): the same as in the P073-Q1 block. MathOverflow 70391 and MathOverflow 450310 (2023, about the perimeter analogue, unanswered) are not relevant.
+- Searches done (2026-12-06): the same as in the P073-Q1 block. MathOverflow 70391 and MathOverflow 450310 (2023, about the perimeter analogue; no answer there, but see the last line of this block) are not relevant.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=at the ball, both linearizations (Radon and cosine transforms) vanish on odd perturbations, so the problem is decided at second order;
   suggested angle=a second-order (Lyapunov–Schmidt) analysis of odd perturbations of the ball in R³, starting with bodies of revolution.
+- 2026-12-22 (03:10 PT): credit on sheet N110; status unchanged. MathOverflow 450310 (perimeters instead of areas) has a claimed negative answer: Z. He, "What maximal section perimeters fail to determine", version 1.0, 7 December 2026, DOI 10.5281/zenodo.24913750 (record removed; text WRS-P004127), unrefereed, not checked, Theorem 1: arbitrarily close to the ball of ℝ³ there are smooth strictly convex bodies, not balls, whose largest perimeter among parallel sections is 2π in every direction.
 
 ### P116-Q1: Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question)
 - Statement: For a convex body K ⊂ R^n with centroid at 0, a k-dimensional subspace E, and θ ∈ E ∩ S^{n−1}, find the sharp c(n,k) with vol_k(K ∩ E ∩ {⟨x,θ⟩ ≥ 0}) ≥ c(n,k)·vol_k(K ∩ E).
@@ -299,6 +300,7 @@ New findings that change catalogue assessments:
   - MathOverflow/MSE "perimeter central sections ball" (0/0).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the perimeter involves derivatives of ρ_K, so the near-ball problem is not a perturbation of an injective Radon-type equation;
   suggested angle=try non-C¹ bodies of revolution, which the HNRZ theorem excludes.
+- 2026-12-22 (03:10 PT): credit on sheet N114; status unchanged. Z. He, "What maximal section perimeters fail to determine" (7 December 2026, DOI 10.5281/zenodo.24913750, record removed; text WRS-P004127; unrefereed, not checked): non-balls near the ball with constant largest perimeters of parallel sections. By the local theorem of this project such bodies are not symmetric about any point, so the question on central sections is not touched.
 
 ### P137-Q4: Gardner's Problem 7.6 (uniqueness)
 - Statement: If origin-symmetric convex bodies K₁, K₂ ⊂ R³ have central sections of equal perimeter for every plane through 0, must K₁ = K₂?
@@ -457,6 +459,7 @@ New findings that change catalogue assessments:
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the minimizers are non-smooth, and no symmetrization preserves constant width;
   suggested angle=none for a short effort. The gap 0.41275 to 0.41986 is being closed by certified computation.
 - 2026-12-22: status now PARTIALLY SOLVED. n = 3 (Meissner's conjecture) is solved: M. Liu, preprint of 12 December 2026 (version 1, DOI 10.5281/zenodo.25122121), Theorem 1.1, minimum volume (π/12)(8 − 3√3·arccos(1/3))·w³ and equality exactly for the two Meissner tetrahedra; unrefereed; automated assistance disclosed by the author; complete proof read line by line by two readers of this project, no gap (`catalog/recheck/deep_check_N122_A.md`, `catalog/recheck/deep_check_N122_B.md`); no objection found. For every n ≥ 4 the problem is open.
+- 2026-12-22 (03:10 PT): credits on sheet N122, all unrefereed and not checked; status unchanged. "Local volume minimality of Meissner's bodies", note curated by A. Prymak, Hexagon 2611.01235v1 (28 November 2026): vol(K) − vol(M) ≥ c·δ(K,M)^{3/2} near each Meissner tetrahedron, exponent sharp. H. Wang, Hexagon 2610.00561 (v2, 28 October 2026): certified order of the volumes of explicit four-dimensional bodies; Hexagon 2610.00650 (v2, 1 December 2026): the simplex-symmetric body U_4 is not a local minimizer, and by a theorem of A. Prymak in the appendix neither is U_n for n ≥ 4.
 
 ### P144-Q1: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
 - Statement: If an origin-symmetric planar convex body K satisfies K^D = λK for some D ∈ (0, 1/2) and λ > 0, with no closeness to the disc assumed, must K be an ellipse? Other restricted versions are non-symmetric K with D bounded away from 1/2, and higher dimensions.
@@ -481,6 +484,7 @@ New findings that change catalogue assessments:
   - MathOverflow "homothety conjecture floating body" (0), "floating body" (6, including 507367 on Zindler curves, which is not relevant), "bodies of flotation" (0); MSE (0/22/0, irrelevant).
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium-low; key difficulty=a global, non-perturbative statement for a single D;
   suggested angle=for symmetric K, the rescaled K^D tends, as D → 1/2, to a multiple of the polar intersection body (Zawalski's limiting case), so the limit equation is the planar fifth Busemann–Petty problem. Its non-elliptic Radon-curve solutions may continue to symmetric counterexamples for D near 1/2, which ANRSY's local theorem does not exclude.
+- 2026-12-22 (03:10 PT): credit on sheet N123 (a neighbouring question). T. de Groot, L. Price, "Analytic symmetric floating bodies", Hexagon 2610.00629v1 (29 October 2026, 11 pp.; unrefereed, statement read only): in every dimension n ≥ 3 origin-symmetric strictly convex bodies of revolution with real-analytic boundary, near the ball but not balls, that float in equilibrium in every orientation (the body of buoyancy is a ball).
 
 ### P144-Q2: a continuum of affinely inequivalent non-elliptic solutions
 - Statement: For fixed odd l = 4k+1 ≥ 5, can the bifurcating solutions K_s (ρ_s = 1 + s·cos(lθ) + φ_s, s small) of K^D = λK be chosen to depend continuously on s, giving a continuum of pairwise affinely inequivalent convex bodies?
@@ -493,3 +497,4 @@ New findings that change catalogue assessments:
 - Searches done (2026-12-06): the same as for P144-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=high; key difficulty=α(s) is chosen by an intermediate-value argument, so continuity of α(s) and of φ_{s,α} is not automatic;
   suggested angle=prove that the corrector φ_{s,α} depends continuously on (s, α). Then either use the crossing lemma (the zero set of the error E(s, α) on [s₁, s₂] × [α_l − η, α_l + η] contains a connected set joining s = s₁ to s = s₂), or use the implicit function theorem if ∂_α(E/s) ≈ μ_l′(α_l) ≠ 0. The ratio of the l-th Fourier coefficient to the 0-th is then a continuous affine invariant on a connected set, taking all values in an interval.
+- 2026-12-22 (03:10 PT): credit on sheet N124 (a similar bifurcation for another equation): T. de Groot, L. Price, "Analytic symmetric floating bodies", Hexagon 2610.00629v1 (29 October 2026; unrefereed, statement read only), see P144-Q1.

@@ -36,7 +36,7 @@
 
 \title{Consensus times of asynchronous $\ell^p$-energy minimization\\ are not monotone in $p$}
 \author{Curated by Paata Ivanisvili}
-\date{Version 1.1, 22 December 2026}
+\date{Version 1.2, 22 December 2026}
 
 \begin{document}
 \maketitle
@@ -132,7 +132,7 @@ Gan~\cite{Gan} compared worst-case profiles. Let $\mathsf T_p(G,\epsilon)=\sup_{
 \[
 \mathsf T_p(G,\epsilon)\le C_p\log\Bigl(\frac{en}{\epsilon}\Bigr)\,\mathsf T_2(G,\epsilon).
 \]
-As Gan notes \cite[Section~9]{Gan}, this ``compares independently maximized worst-profile times. It is therefore a partial answer to \cite[Question~6.1]{ANP}, which asks for a comparison for each common initial profile.'' Our theorems show that the comparison for each common initial profile is false, so a positive comparison needs a weaker formulation, such as a worst-profile one. There is no conflict with Gan's bound: on $\Br_n$ the worst-profile time for $p=2$ is at least of order $Nn$ (Remark~\ref{rem:worst}), while $\E\tau_2(\frac14;g_0)=O(N\log n)$.
+As Gan notes \cite[Section~9]{Gan}, this ``compares independently maximized worst-profile times. It is therefore a partial answer to \cite[Question~6.1]{ANP}, which asks for a comparison for each common initial profile.'' Our theorems show that the comparison for each common initial profile is false, so a positive comparison needs a weaker formulation, such as a worst-profile one. There is no conflict with Gan's bound: on $\Br_n$ the worst-profile time for $p=2$ is at least of order $Nn$ (Remark~\ref{rem:worst}), while $\E\tau_2(\frac14;g_0)=O(N\log n)$. A later note of Z.~He \cite{He2} (21~December 2026, not refereed) answers \cite[Question~6.1]{ANP} by the star of Theorem~\ref{thm:A}, with $p_1=2$ and either a fixed $p_2>2$ and tolerances $\epsilon$ that tend to $0$, or $\epsilon=\frac16$ and $p_2\to\infty$.
 
 Gan, Peres and Zuo~\cite{GPZ} study the dynamics with prescribed boundary values. In \cite[Section~6]{GPZ} they write: ``As conjectured in~\cite{ANP} for the $\epsilon$-consensus time of $\ell^p$-energy minimizing dynamics, we also conjecture that the $\epsilon$-approximation time should be approximately monotonically decreasing with respect to $p$.'' Question~6.1 of~\cite{GPZ} asks for a worst-profile comparison $T_{p_2}(G,B,\epsilon)\le C_{p_1,p_2}T_{p_1}(G,B,\epsilon)$ of approximation times. Our single-profile results do not decide such worst-profile questions; see Question~\ref{q:worst}. Theorems~\ref{thm:A} and~\ref{thm:B} are proved in Sections~\ref{sec:star} and~\ref{sec:broom}; Section~\ref{sec:numerics} reports simulations and Section~\ref{sec:open} lists open questions.
 
@@ -576,6 +576,11 @@ arXiv:2512.05424 (2025); version~2 (2026).
 Z.~He,
 \emph{Pinned $p$-mean relaxation on finite graphs},
 preprint WRS-P011775, version~1.0, first published on 21~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011775/v/1/}.
+
+\bibitem{He2}
+Z.~He,
+\emph{A star obstruction to comparing consensus times from the same initial profile},
+preprint WRS-P011937, version~1.0, first published on 21~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011937/v/1/}.
 
 \bibitem{Hoe}
 W.~Hoeffding,

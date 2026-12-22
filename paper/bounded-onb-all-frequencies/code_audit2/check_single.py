@@ -1,88 +1,104 @@
-"""Single eigenfunctions of (D+D*)/2 can be large (question at the end of Section 1).
+"""Single eigenfunctions of (D+D*)/2 can be large, even for real separated frequencies.
 
-Landau's function f(w) = w^n q(1/w)/q(w), q = Taylor polynomial of degree n of (1-w)^(-1/2),
-is a finite Blaschke product with f(1) = 1, |f'(1)| <= n and
-sum of the first n+1 Taylor coefficients at w = 1:  L_n = sum_{k<=n} (binom(2k,k)/4^k)^2 ~ (1/pi) log n.
-For odd n and m let Theta = -f(u_m), u_m(l) = ((1-il/2m)/(1+il/2m))^m, and let Z be the set of
-the poles of Theta (n*m points of the upper half-plane).  Then 0 is an eigenvalue of (D+D*)/2 on
-H(Z) in L^2(0,infinity), and the normalized eigenfunction satisfies
-    |v(x)|^2 = |1 + Theta_x(0)|^2 / |Theta'(0)|,   Theta_x(0) = 1 - int_0^x k_0.
-Test 1: direct computation in L^2(0,R) (QR, eigenvalue problem) against this formula.
-Test 2: the limit m -> infinity, x in (n, n+1): x |v|^2 -> (x/f'(1)) (L_n - 1)^2.
+This answers the question at the end of Section 1 (see optional_E.diff, Proposition 2.11).
+J = (-1/2, 1/2), dl = 1/10, r_j = (-1)^j dl/|j| for 1 <= |j| <= n, r_0 = 1 - (sum of the others),
+R(z) = sum_j r_j/(z - 2 pi j).  R has exactly one zero xi_k in (2 pi k - pi, 2 pi k + pi), 1 <= |k| <= n.
+Z = {0, xi_k (1 <= |k| <= n), 2 pi j (n < |j| <= M)}.  For M -> infinity the normalized even function v
+in the kernel of (D+D*)/2 tends to  const * (1 + r_0 + 2 dl sum_{j<=n} cos(2 pi j x)/j).
+
+Part 1: this set, matrices (D+D*)/2 = ((xi+eta)/2 * Gram) against the formula.
+Part 2: the perturbed lattice 2 pi k - eps sgn(k) (-1)^k, |k| <= M (no proof; logarithmic growth).
+Part 3: complex frequencies from Landau's functions on a half-line, direct computation against
+        |v(x)|^2 = |1 + Theta_x(0)|^2/|Theta'(0)|.
 """
 import numpy as np
-from numpy.polynomial import polynomial as Po
+import scipy.linalg as sl
+from scipy.optimize import brentq
+
+
+def kernel_function(xi, ngrid=2001):
+    """normalized eigenvector with the eigenvalue next to 0; returns the eigenvalue, |v(0)|, sup d|v|^2,
+    the maximum over all eigenvectors and the mean over all eigenvectors of sup d|v|^2."""
+    d = xi[None, :] - xi[:, None]
+    G = np.sinc(d / (2 * np.pi))
+    lam, V = sl.eigh(0.5 * (xi[:, None] + xi[None, :]) * G, G)
+    x = np.linspace(-0.5, 0.5, ngrid)
+    F = np.abs(np.exp(1j * np.outer(x, xi)) @ V)
+    s = ((0.5 - np.abs(x))[:, None] * F ** 2).max(axis=0)
+    j = np.argmin(np.abs(lam))
+    return lam[j], F[ngrid // 2, j], s[j], s.max(), s.mean()
+
+
+def example(n, dl):
+    j = np.arange(-n, n + 1)
+    with np.errstate(divide="ignore"):
+        r = np.where(j == 0, 0.0, (-1.0) ** j * dl / np.abs(j))
+    r[n] = 1 - r.sum()
+    R = lambda z: np.sum(r / (z - 2 * np.pi * j))
+    y = 2 * np.pi * (np.arange(0, n + 1) + 0.5)
+    low = min(R(t) * t for t in y)
+    zeros = []
+    for k in range(1, n + 1):
+        p = 2 * np.pi * k
+        left = r[n + k] > 0            # R -> -infinity to the left of the pole
+        a, b = (p - np.pi, p - 1e-9) if left else (p + 1e-9, p + np.pi)
+        zeros.append(brentq(R, a, b, xtol=1e-13))
+    return r, np.array(zeros), low
+
+
+print("Part 1: n, M, min z R(z) at the half-integers, eigenvalue, |v(0)|, limit by the formula, sup d|v|^2, mean")
+for dl in (0.1, 0.2):
+    for n, M in ((5, 20), (20, 80), (20, 320), (80, 320), (300, 900)):
+        r, z, low = example(n, dl)
+        far = 2 * np.pi * np.arange(n + 1, M + 1)
+        xi = np.concatenate([-far[::-1], -z[::-1], [0], z, far])
+        lam, v0, s, mx, mean = kernel_function(xi)
+        jj = np.arange(1, n + 1)
+        lim = (1 + r[n] + 2 * dl * np.sum(1 / jj)) / np.sqrt((1 + r[n]) ** 2 + 2 * dl ** 2 * np.sum(1.0 / jj ** 2))
+        print(f"  dl={dl} n={n:4d} M={M:4d}  {low:.3f}  {lam:.1e}  {v0:.5f}  {lim:.5f}  {s:.4f}  {mean:.4f}")
+
+print("Part 2: eps, M, |v(0)|, sup d|v|^2, mean over all eigenvectors")
+for eps in (0.5, 1.0, 1.4):
+    for M in (10, 40, 160, 640):
+        k = np.arange(-M, M + 1)
+        lam, v0, s, mx, mean = kernel_function(2 * np.pi * k - eps * np.sign(k) * (-1.0) ** k)
+        print(f"  eps={eps} M={M:4d}  {v0:.4f}  {s:.4f}  {mean:.4f}")
 
 
 def landau(n):
     a = np.ones(n + 1)
     for k in range(1, n + 1):
         a[k] = a[k - 1] * (2 * k - 1) / (2 * k)
-    L = np.sum(a ** 2)
-    fp = n - 2 * np.sum(np.arange(n + 1) * a) / np.sum(a)
-    return a, L, fp
+    return a, np.sum(a ** 2), n - 2 * np.sum(np.arange(n + 1) * a) / np.sum(a)
 
 
-def taylor_partial_sum(a, n):
-    """sum of the first n+1 Taylor coefficients of f at 0, by power series division."""
-    p, c = a[::-1], np.zeros(n + 1)
-    for k in range(n + 1):
-        c[k] = (p[k] - np.dot(a[1:k + 1], c[k - 1::-1][:k] if k else [])) / a[0]
-    return c.sum()
-
-
-for n in (3, 5, 9, 21, 101):
-    a, L, fp = landau(n)
-    print(f"n={n:4d}  L_n={L:.6f}  partial sum by division={taylor_partial_sum(a, n):.6f}  "
-          f"f'(1)={fp:.4f} <= n;  all zeros of q outside the disc: {np.abs(Po.polyroots(a)).min() > 1}")
-
-
-def frequencies(n, m):
+def halfline(n, m, Rr, panels=600):
     a, L, fp = landau(n)
     Z = []
-    for om in Po.polyroots(a):
+    for om in np.polynomial.polynomial.polyroots(a):
         for k in range(m):
             rho = om ** (1 / m) * np.exp(2j * np.pi * k / m)
             Z.append(-2j * m * (1 - rho) / (1 + rho))
-    return np.array(Z), L, fp
-
-
-def direct(n, m, R, panels=600):
-    Z, L, fp = frequencies(n, m)
+    Z = np.array(Z)
     t, w = np.polynomial.legendre.leggauss(16)
-    h = R / panels
+    h = Rr / panels
     x = (h * np.arange(panels)[:, None] + h * (t + 1) / 2).ravel()
-    ww = np.tile(w * h / 2, panels)
     B = np.exp(1j * np.outer(x, Z)) * np.sqrt(2 * Z.imag)
-    q, r = np.linalg.qr(np.sqrt(ww)[:, None] * B)
+    q, r = np.linalg.qr(np.sqrt(np.tile(w * h / 2, panels))[:, None] * B)
     ri = np.linalg.inv(r)
     D = r @ np.diag(Z) @ ri
     lam, V = np.linalg.eigh((D + D.conj().T) / 2)
-    F = np.abs(B @ (ri @ V)) ** 2
-    d = np.minimum(x, R - x)
     j = np.argmin(np.abs(lam))
-    val = (d * F[:, j]).max()
-    # formula: Theta_x(0) = 1 - int_0^x k_0, k_0 = sum of residues of 1 - Theta
+    val = (np.minimum(x, Rr - x) * np.abs(B @ (ri @ V[:, j])) ** 2).max()
     al = np.array([1j * (z - np.conj(z)) * np.prod([(z - np.conj(y)) / (z - y) for y in np.delete(Z, i)])
                    for i, z in enumerate(Z)])
-    # Theta = prod (l - conj z)/(l - z); 1 - Theta = -sum res/(l - z); transform of e^{izx} is 1/(i(l-z))
-    k0 = lambda X: (np.exp(1j * np.outer(X, Z)) @ (-al))
     X = np.linspace(0, n + 2, 4001)
     integ = (np.exp(1j * np.outer(X, Z)) - 1) @ (-al / (1j * Z))
     T = np.sum(2 * Z.imag / np.abs(Z) ** 2)
-    form = X * np.abs(1 + 1 - integ) ** 2 / T
-    print(f"n={n} m={m} #Z={len(Z)} cond={np.linalg.cond(r):.1e} eigenvalue next to 0: {lam[j]:.1e}; "
-          f"sup d|v|^2 direct {val:.4f}, formula {form.max():.4f} at x={X[form.argmax()]:.2f}; T={T:.4f} f'(1)={fp:.4f}; "
-          f"mean over all eigenfunctions of sup d|v|^2: {(d[:, None] * F).max(axis=0).mean():.4f}")
+    form = (X * np.abs(2 - integ) ** 2 / T).max()
+    print(f"  n={n} m={m} #Z={len(Z)}  sup d|v|^2 direct {val:.4f}, formula {form:.4f}")
 
 
-direct(3, 3, 40)
-direct(3, 7, 40)
-direct(5, 5, 60)
-direct(7, 5, 80)
-direct(9, 7, 100)
-
-print("limit m -> infinity:")
-for n in (5, 21, 101, 1001, 10001, 100001):
-    a, L, fp = landau(n)
-    print(f"n={n:7d}  sup x|v|^2 >= (n+1)/f'(1) (L_n-1)^2 = {(n + 1) / fp * (L - 1) ** 2:.3f}")
+print("Part 3: Landau's functions")
+for n, m, Rr in ((3, 7, 40), (5, 5, 60), (7, 5, 80), (9, 7, 100)):
+    halfline(n, m, Rr)

@@ -1,0 +1,22 @@
+(i) segment, D = 1.3, alpha = 0.4: h_Q against (0.16235+5.55751j)
+   atoms   1000 in Q    50  h_Q = (0.16181+5.53913j)   error 0.0184
+   atoms   4000 in Q   201  h_Q = (0.1626+5.56622j)   error 0.0087
+   atoms  16000 in Q   795  h_Q = (0.16214+5.55036j)   error 0.0071
+   atoms  64000 in Q  3198  h_Q = (0.16215+5.5508j)   error 0.0067
+(ii) rings: h_Q and U_Q on the arc 0.3 < arg z < 0.3+s of the unit circle
+   atoms   3303, s = 0.25: |U_Q| = 0.0129, h_Q = (0.4126+3.116j), expected (0.4064+3.1282j), error 0.0137
+   atoms   3303, s = 1.00: |U_Q| = 0.0042, h_Q = (1.4879-0.0888j), expected (1.493-0.0873j), error 0.0054
+   atoms  12974, s = 0.25: |U_Q| = 0.0046, h_Q = (0.4111+3.1285j), expected (0.4064+3.1282j), error 0.0046
+   atoms  12974, s = 1.00: |U_Q| = 0.0004, h_Q = (1.4912-0.0892j), expected (1.493-0.0873j), error 0.0027
+   atoms  51774, s = 0.25: |U_Q| = 0.0013, h_Q = (0.4049+3.1277j), expected (0.4064+3.1282j), error 0.0016
+   atoms  51774, s = 1.00: |U_Q| = 0.0009, h_Q = (1.4909-0.0865j), expected (1.493-0.0873j), error 0.0023
+(iii) three lines at 60 degrees, Q on one of them, 1 < distance to the centre < 1.5
+   line 0: |U_Q| = 0.0053, h_Q = (-3.2989-0.0002j), expected (-3.2899+0j), error 0.0091
+   line 1: |U_Q| = 0.0014, h_Q = (1.6394-2.8403j), expected (1.6449-2.8491j), error 0.0104
+   line 2: |U_Q| = 0.0429, h_Q = (1.6125+2.7927j), expected (1.6449+2.8491j), error 0.0650
+   line 0: |U_Q| = 0.0046, h_Q = (-3.2942+0.0001j), expected (-3.2899+0j), error 0.0043
+   line 1: |U_Q| = 0.0092, h_Q = (1.6435-2.8467j), expected (1.6449-2.8491j), error 0.0028
+   line 2: |U_Q| = 0.0059, h_Q = (1.6388+2.8387j), expected (1.6449+2.8491j), error 0.0121
+(iv) two parallel lines at distance 0.2, D = 1/2: U_Q on the two lines, expected -+ i pi/2 = 1.5708
+   lower: U_Q = (-0.0001+1.5558j), h_Q = (-0.8218+0j)
+   upper: U_Q = (0.0001-1.5558j), h_Q = (-0.821+0j)
