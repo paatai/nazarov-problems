@@ -19,7 +19,7 @@ First attempts that failed, and why:
 - few rounds (J at most 20) or rates that are too fast: density at most 0.28, the chains explode;
 - fixed thresholds computed for the infinite tree and applied to a finite graph: the fluctuations of the first rounds are amplified. This is a property of the finite simulation only.
 
-With J=100 rounds the densities are 0.2985 (d=7) and 0.2496 (d=10), and the condition holds with spectral radius about 0.945 and 0.973. Certificate with interval arithmetic: `code_A/`. Report: `constructor_A.md`.
+With J=100 rounds the densities are 0.2986 (d=7) and 0.2496 (d=10), and the condition holds with spectral radius about 0.945 and 0.973. Certificate with interval arithmetic: `code_A/`. Report: `constructor_A.md`.
 
 For d=8, 11, 14 the same rule fails clearly (numerically). Extracting two classes at the same time by a potential rule does not help for d=11: the rest has average degree at least 4.6, about 4.05 is needed.
 

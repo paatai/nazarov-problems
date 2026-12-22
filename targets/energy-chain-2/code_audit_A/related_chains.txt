@@ -1,0 +1,12 @@
+N=  50 (a) original          max|u|=   0.967  up to t=60.0
+N=  50 (b) reversed chain    max|u|=   1.515  up to t=60.0
+N=  50 (c) a=0.95, data 1    max|u|=  60.241  up to t=19.7  (exact blow-up time 1/(1-a) = 20)
+N=  50 (d) data of both signs max|u|=   1.394  up to t=60.0
+N= 200 (a) original          max|u|=   1.145  up to t=60.0
+N= 200 (b) reversed chain    max|u|=   1.589  up to t=60.0
+N= 200 (c) a=0.95, data 1    max|u|=  60.241  up to t=19.7  (exact blow-up time 1/(1-a) = 20)
+N= 200 (d) data of both signs max|u|=   1.630  up to t=60.0
+N= 800 (a) original          max|u|=   1.106  up to t=60.0
+N= 800 (b) reversed chain    max|u|=   1.840  up to t=60.0
+N= 800 (c) a=0.95, data 1    max|u|=  60.241  up to t=19.7  (exact blow-up time 1/(1-a) = 20)
+N= 800 (d) data of both signs max|u|=   1.861  up to t=60.0

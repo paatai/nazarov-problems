@@ -1,0 +1,5 @@
+kappa=1e+04 Lambda=    30: max (kappa J' - bound)/scale = -9.46e-07,  max (Phi - (1/2)Lam kap phi - J)/scale = -2.56e+01
+kappa=1e+06 Lambda=   100: max (kappa J' - bound)/scale = -1.05e-08,  max (Phi - (1/2)Lam kap phi - J)/scale = -1.20e+03
+kappa=1e+06 Lambda=  1000: max (kappa J' - bound)/scale = -9.93e-09,  max (Phi - (1/2)Lam kap phi - J)/scale = -1.20e+03
+kappa=1e+08 Lambda=  2048: max (kappa J' - bound)/scale = -4.75e-11,  max (Phi - (1/2)Lam kap phi - J)/scale = -7.60e+04
+kappa=1e+10 Lambda=  2048: max (kappa J' - bound)/scale = -7.21e-14,  max (Phi - (1/2)Lam kap phi - J)/scale = -5.50e+06

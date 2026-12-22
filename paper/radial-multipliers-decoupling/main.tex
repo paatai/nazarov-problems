@@ -65,7 +65,7 @@
 \keywords{radial Fourier multipliers, spherical measures, cone multipliers, local smoothing, wave equation, decoupling}
 
 \begin{abstract}
-Heo, Nazarov and Seeger reduced three problems to one $L^p$ inequality for sums of translated spherical measures in $\R^d$: the characterization of the radial Fourier multipliers of $L^p(\R^d)$, the weak type endpoint for cone multipliers, and the endpoint of local smoothing for the wave equation. They proved the inequality for $d\ge4$ and $p<\frac{2(d-1)}{d+1}$. We prove it, with arbitrary coefficients, for all $d\ge3$ and $1\le p<\frac{2(d+1)}{d+3}$. The only deep tool is the $\ell^2$ decoupling theorem for the cone. The same proof gives the range $1\le p<\frac{2d}{d+1}$ if one uses the critical local smoothing estimate and the reverse square function estimate for the cone; for these two estimates we refer to two recent unrefereed preprints. For $p\ge\frac{2d}{d+1}$ the inequality fails. In the corresponding ranges we obtain the characterization of all bounded radial multipliers, the weak type bound for cone multipliers of critical order, and the local smoothing estimate without loss of derivatives.
+Heo, Nazarov and Seeger reduced three problems to one $L^p$ inequality for sums of translated spherical measures in $\R^d$: the characterization of the radial Fourier multipliers of $L^p(\R^d)$, the weak type endpoint for cone multipliers, and the endpoint of local smoothing for the wave equation. They proved the inequality for $d\ge4$ and $p<\frac{2(d-1)}{d+1}$. We prove it, with arbitrary coefficients, for all $d\ge3$ and $1\le p<\frac{2(d+1)}{d+3}$. The only deep tool is the $\ell^2$ decoupling theorem for the cone. The same proof gives the range $1\le p<\frac{2d}{d+1}$ if one uses the critical local smoothing estimate and the reverse square function estimate for the cone; for these two estimates we refer to two recent unrefereed preprints. For $p\ge\frac{2d}{d+1}$ the inequality fails. In the corresponding ranges we obtain the characterization of all bounded radial multipliers, the weak type bound for cone multipliers of critical order, and the local smoothing estimate with the critical number of derivatives, that is, Sogge's conjecture without the additional loss of $\eps$ derivatives.
 \end{abstract}
 
 \maketitle
@@ -101,9 +101,9 @@ $\mathrm{Sph}(p_1,d)$ implies the second statement for $1<p<p_1$ \cite[Corollary
 \begin{equation}\label{eq:ls}
 \Bigl(\int_1^2\nm{W_tf}_{L^q(\R^d)}^q\,dt\Bigr)^{1/q}\le C\,\bnm{(I-\Delta)^{\alpha(q)/2}f}_{L^q(\R^d)} .
 \end{equation}
-Sogge \cite{So} had conjectured this estimate for $q>\frac{2d}{d-1}$ with $\alpha(q)+\eps$ in place of $\alpha(q)$, for every $\eps>0$. Roos and Seeger write (\cite[p.~26 of the arXiv version]{RS}; see also \cite[\S1, footnote~2]{GWZ}): ``Sogge's conjecture was refined by Heo, Nazarov and the second author who conjectured [this estimate] with $\eps=0$ for $p>\frac{2d}{d-1}$.''
+Sogge \cite{So} had conjectured this estimate for $q>\frac{2d}{d-1}$ with $\alpha(q)+\eps$ in place of $\alpha(q)$, for every $\eps>0$. Roos and Seeger write (\cite[p.~26 of the arXiv version]{RS}; see also \cite[\S1, footnote~2]{GWZ}): ``Sogge's conjecture was refined by Heo, Nazarov and the second author [\dots] who conjectured [this estimate] with $\eps=0$ for $p>\frac{2d}{d-1}$.''
 
-So one asks whether \eqref{eq:char}, $\mathrm{Sph}(p,d)$ and the two statements on $\rho_\lambda$ hold for all $d\ge2$ and $1<p<\frac{2d}{d+1}$, and \eqref{eq:ls} for all $d\ge2$ and $q>\frac{2d}{d-1}$. For $d=2$ the answer is known (Section~\ref{ss:known}). We consider $d\ge3$.
+So one asks whether \eqref{eq:char}, $\mathrm{Sph}(p,d)$ and the two statements on $\rho_\lambda$ hold for all $d\ge2$ and $1<p<\frac{2d}{d+1}$, and \eqref{eq:ls} for all $d\ge2$ and $q>\frac{2d}{d-1}$. For $d=2$ the answer is yes; except for the first statement on $\rho_\lambda$ this rests on a recent unrefereed preprint (Section~\ref{ss:known}). We consider $d\ge3$.
 
 \subsection{Results}
 Let $d\ge3$ and
@@ -122,28 +122,28 @@ $(\mathrm{RS})_d$: \emph{for all $0<c<C_1$ and $\eps>0$ there is a constant $C$ 
 \end{equation}
 \emph{we have} $\nm{\sum_\theta f_\theta}_{L^{\qc}}\le CD^\eps\nm{(\sum_\theta|f_\theta|^2)^{1/2}}_{L^{\qc}}$.
 
-\smallskip\noindent\emph{Convention.} In all statements $\ps$ stands for $\pst$. If $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ hold, then $\ps$ may also stand for $\pc$. We put $\qs=\ps'$.
+\smallskip\noindent\emph{Convention.} Outside the theorems of this section, where the hypotheses are written out, $\ps$ stands for $\pst$; if $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ hold, then $\ps$ may also stand for $\pc$. We put $\qs=\ps'$.
 
 \smallskip\noindent Section~\ref{ss:rest} says what is known about the two estimates.
 
 \begin{theorem}[spherical measures]\label{thm:sph}
-Let $d\ge3$, $1\le p<\ps$, and let $\psi$ be a radial Schwartz function on $\R^d$ with $\partial^\gamma\widehat\psi(0)=0$ for $|\gamma|<d$. Then \eqref{eq:sph} holds for all measurable $h$ for which the right-hand side is finite; the integral on the left converges absolutely at every point. In particular $\mathrm{Sph}(p,d)$ holds. If $\psi\not\equiv0$, then \eqref{eq:sph} fails for every $p\in[\pc,\infty)$.
+Let $d\ge3$, and let $1\le p<\pst$, or $1\le p<\pc$ if $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ hold. Let $\psi$ be a radial Schwartz function on $\R^d$ with $\partial^\gamma\widehat\psi(0)=0$ for $|\gamma|<d$. Then \eqref{eq:sph} holds for all measurable $h$ for which the right-hand side is finite; the integral on the left converges absolutely at every point. In particular $\mathrm{Sph}(p,d)$ holds. If $\psi\not\equiv0$, then \eqref{eq:sph} fails for every $p\in[\pc,\infty)$.
 \end{theorem}
 
 \begin{theorem}[radial multipliers]\label{thm:rad}
-Let $d\ge3$, $1<p<\ps$, and let $\eta\not\equiv0$ be a Schwartz function on $\R^d$. Then \eqref{eq:char} holds for all bounded measurable radial $m$, with constants that depend only on $d$, $p$ and $\eta$. If $0<a<b<\infty$, then
+Let $d\ge3$, and let $1<p<\pst$, or $1<p<\pc$ if $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ hold. Let $\eta\not\equiv0$ be a Schwartz function on $\R^d$. Then \eqref{eq:char} holds for all bounded measurable radial $m$, with constants that depend only on $d$, $p$ and $\eta$. If $0<a<b<\infty$, then
 \begin{equation}\label{eq:ann}
 \nm{K*f}_{L^p}\le C\,\nm K_{L^p}\nm f_{L^p}\qquad(f\in\cS(\R^d))
 \end{equation}
-for all radial $K\in L^p(\R^d)$ with $\widehat K$ supported in $\{a\le|\xi|\le b\}$. So a bounded radial function $m$ which is supported in this annulus is a Fourier multiplier of $L^p(\R^d)$ if and only if $\F^{-1}m\in L^p(\R^d)$. The inequality \eqref{eq:ann} fails for $\pc\le p\le2$.
+for all radial $K\in L^p(\R^d)$ with $\widehat K$ supported in $\{a\le|\xi|\le b\}$. So a bounded radial function $m$ which is supported in this annulus is a Fourier multiplier of $L^p(\R^d)$ if and only if $\F^{-1}m\in L^p(\R^d)$. The inequality \eqref{eq:ann} fails for $\pc\le p<\infty$.
 \end{theorem}
 
 \begin{theorem}[cone multipliers]\label{thm:cone}
-Let $d\ge3$ and $1<p<\ps$. The operator $T_{\rho_\lambda}$ on $\R^{d+1}$ is bounded from $L^p$ to $L^{p,\infty}$ if $\lambda=\lambda(p)$, and it is bounded on $L^p$ if $\lambda>\lambda(p)$.
+Let $d\ge3$, and let $1<p<\pst$, or $1<p<\pc$ if $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ hold. The operator $T_{\rho_\lambda}$ on $\R^{d+1}$ is bounded from $L^p$ to $L^{p,\infty}$ if $\lambda=\lambda(p)$, and it is bounded on $L^p$ if $\lambda>\lambda(p)$.
 \end{theorem}
 
 \begin{theorem}[local smoothing]\label{thm:ls}
-Let $d\ge3$ and $\qs<q<\infty$. Then \eqref{eq:ls} holds for all $f\in\cS(\R^d)$. Consequently, for all $L>0$,
+Let $d\ge3$, and let $\qst<q<\infty$, or $\qc<q<\infty$ if $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ hold. Then \eqref{eq:ls} holds for all $f\in\cS(\R^d)$. Consequently, for all $L>0$,
 \begin{equation}\label{eq:lsL}
 \frac1{2L}\int_{-L}^L\nm{W_tf}_{L^q(\R^d)}^q\,dt\le C\,\bnm{(I-L^2\Delta)^{\alpha(q)/2}f}_{L^q(\R^d)}^q .
 \end{equation}
@@ -156,7 +156,7 @@ All this follows from a discrete inequality. For $P=(y,r)\in\R^d\times[1,\infty)
 It is bounded and concentrated near the sphere with centre $y$ and radius $r$, so $\nm{F_P}_p^p$ is comparable to $r^{d-1}$ if $\chi\not\equiv0$. A smoothed spherical measure is essentially a sum of two such half-waves.
 
 \begin{theorem}[discrete inequality]\label{thm:disc}
-Let $d\ge3$, $1<p<\ps$ and $\chi\in C_c^\infty((0,\infty))$. There is a constant $C$ such that
+Let $d\ge3$, let $1<p<\pst$, or $1<p<\pc$ if $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ hold, and let $\chi\in C_c^\infty((0,\infty))$. There is a constant $C$ such that
 \begin{equation}\label{eq:disc}
 \Bnm{\sum_{P\in\cP}c_PF_P}_{L^p(\R^d)}^p\le C\sum_{P=(y,r)\in\cP}|c_P|^p\,r^{d-1}
 \end{equation}
@@ -166,17 +166,17 @@ for every finite set $\cP\subset\R^d\times[1,\infty)$ whose points have mutual d
 \subsection{What the results rest on}\label{ss:rest}
 For $\ps=\pst$ we use, apart from textbook facts, refereed theorems only: \cite[Theorem~1.2]{BD}, and, for Theorems~\ref{thm:rad} and~\ref{thm:cone}, \cite[Corollaries~1.3 and~1.4]{HNS2}. This is the range $p<\frac43$ for $d=3$ and $p<\frac{10}7$ for $d=4$; in Theorem~\ref{thm:ls} it is $q>4$ and $q>\frac{10}3$, respectively.
 
-$(\mathrm{LS})_d$ follows by rescaling from Theorem~1.2 of the unrefereed preprint \cite{LS}, whose main theorem is Sogge's conjecture (with the loss $\eps$) in all dimensions; see also the exposition \cite{Wa}. $(\mathrm{RS})_d$ is contained in Theorem~1 of the unrefereed preprint of Temur \cite{Te}, which uses results of \cite{LS}. In both texts the loss is a power of a logarithm. We use nothing else from them. So for $\pst\le p<\pc$, and in Theorem~\ref{thm:ls} for $\qc<q\le\qst$, \emph{our results rest on these two preprints}. For $d=3$ both estimates are also in two earlier unrefereed preprints: \cite[Proposition~10.1]{CLS} and \cite[Theorem~1]{Te3}, where the second text uses the first.
+$(\mathrm{LS})_d$ follows by rescaling from Theorem~1.2 of the unrefereed preprint \cite{LS}, whose main theorem is Sogge's conjecture (with the loss $\eps$) in all dimensions; see also the exposition \cite{Wa}. $(\mathrm{RS})_d$ is contained in Theorem~1 of the unrefereed preprint of Temur \cite{Te}; it is deduced there from results of \cite{LS}, so both estimates depend on \cite{LS}. In both texts the loss is a power of a logarithm. We use nothing else from them. So for $\pst\le p<\pc$, and in Theorem~\ref{thm:ls} for $\qc<q\le\qst$, \emph{our results rest on these two preprints}. For $d=3$ both estimates are also in two earlier unrefereed preprints: \cite[Proposition~10.1]{CLS} and \cite[Theorem~1]{Te3}, where the second text uses the first.
 
 \subsection{Earlier results}\label{ss:known}
-The equivalence \eqref{eq:char}, $\mathrm{Sph}(p,d)$ and the weak type bound of Theorem~\ref{thm:cone} were known for $d\ge4$ and $p<\frac{2(d-1)}{d+1}$, and \eqref{eq:ls} for $d\ge4$ and $q>\frac{2(d-1)}{d-3}$ \cite{HNS1,HNS2}. Roos and Seeger \cite[p.~26]{RS} write in May 2026 that ``no such endpoint bound is currently available in dimensions two and three''. For radial functions the counterpart of \eqref{eq:char} is due to Garrig\'os and Seeger \cite{GS}, in the full range $p<\pc$; the endpoint \eqref{eq:ls} for radial $f$ is in \cite{BGS}. In the range of \cite{HNS1} there are versions for quasiradial multipliers and for maximal operators by Kim \cite{Ki1,Ki2}, and for wave equations with variable coefficients by Lee and Seeger \cite{LeS}. Cladek \cite{Cl} proved \eqref{eq:ann} for $d=4$, $p<\frac{36}{29}$, and a restricted strong type version for $d=3$, $p<\frac{13}{12}$; she uses the product structure of the coefficients. Lee, Rogers and Seeger \cite[Theorem~1.4]{LRS} gave sufficient conditions of Besov type for $p<\pst$. If the weight $r^{d-1}$ in \eqref{eq:sph} is replaced by $r^{d-1+\eps}$, $\eps>0$, then the inequality follows for $p\le\pst$ from decoupling \cite[Problem~10]{GOPSS}, and for $p\le\pc$ from $(\mathrm{LS})_d$. The first statement on $\rho_\lambda$ follows for $p<\pst$ from \cite{BD} by standard reductions, and for $d=2$ from the square function estimate of Guth, Wang and Zhang \cite{GWZ} and \cite{Mo}.
+The equivalence \eqref{eq:char}, $\mathrm{Sph}(p,d)$ and the weak type bound of Theorem~\ref{thm:cone} were known for $d\ge4$ and $p<\frac{2(d-1)}{d+1}$, and \eqref{eq:ls} for $d\ge4$ and $q>\frac{2(d-1)}{d-3}$ \cite{HNS1,HNS2}. Roos and Seeger \cite[p.~26]{RS} write in May 2026 that ``no such endpoint bound is currently available in dimensions two and three''. For radial functions the counterpart of \eqref{eq:char} is due to Garrig\'os and Seeger \cite{GS}, in the full range $p<\pc$; the endpoint \eqref{eq:ls} for radial $f$ is in \cite{BGS}. In the range of \cite{HNS1} there are versions for quasiradial multipliers and for maximal operators by Kim \cite{Ki1,Ki2}, and for wave equations with variable coefficients by Lee and Seeger \cite{LeS}. Cladek \cite{Cl} proved \eqref{eq:ann} for $d=4$, $p<\frac{36}{29}$, and a restricted strong type version for $d=3$, $p<\frac{13}{12}$; she uses the product structure of the coefficients. The conjecture that \eqref{eq:ann} holds for all $d\ge2$ and $1<p<\pc$ is stated there in an equivalent form (\cite[Conjecture~1.1]{Cl}). Lee, Rogers and Seeger \cite[Theorem~1.4]{LRS} gave sufficient conditions of Besov type for $p<\pst$, and asked for a characterization like \eqref{eq:char} for some $p>1$ in dimensions two and three. If the weight $r^{d-1}$ in \eqref{eq:sph} is replaced by $r^{d-1+\eps}$, $\eps>0$, then the inequality follows for $p\le\pst$ from decoupling \cite[Problem~10]{GOPSS}, in a somewhat larger range from the local smoothing estimates of Gan, He, Li and Wu \cite[Theorem~1.3]{GHLW}, and for $p\le\pc$ from $(\mathrm{LS})_d$. The first statement on $\rho_\lambda$ follows for $p<\pst$ from \cite{BD} by standard reductions, and for $d=2$ from the square function estimate of Guth, Wang and Zhang \cite{GWZ} and \cite{Mo}.
 
 Further results are in unrefereed preprints of 2026. Lai \cite{La1} proved for $d=2$ the discrete inequality for all $p<\frac43$, with arbitrary coefficients, and deduced \eqref{eq:char} and $\mathrm{Sph}(p,2)$. By \cite[Corollary~1.3]{HNS2} and the arguments of \cite[\S10]{HNS1} this gives also the weak type bound and the endpoint of local smoothing for $d=2$. In \cite{La2} he proved \eqref{eq:ann} for $d\ge3$ and $1<p<\pc$, using $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$; there the coefficients have product form, and general $m$ and arbitrary coefficients are not considered. Goel \cite{Go} deduced from \cite{LS} the $L^p$ boundedness of $T_{\rho_\lambda}$ for $\lambda>\lambda(p)$, $1<p<\pc$, $d\ge2$.
 
-New, as far as we know, are $\mathrm{Sph}(p,3)$ for every $p>1$, $\mathrm{Sph}(p,d)$ for $d\ge4$ and $p\ge\frac{2(d-1)}{d+1}$, the corresponding cases of \eqref{eq:char}, of the weak type bound and of \eqref{eq:ls}, and the fact that for $p<\pst$ decoupling suffices.
+New, as far as we know, are $\mathrm{Sph}(p,3)$ for $1<p<\frac32$, $\mathrm{Sph}(p,d)$ for $d\ge4$ and $\frac{2(d-1)}{d+1}\le p<\pc$, the corresponding cases of \eqref{eq:char} for general $m$, of the weak type bound and of \eqref{eq:ls} (all this for $p\ge\pst$ under the hypotheses $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$), and the fact that for $p<\pst$ decoupling suffices.
 
 \subsection{The method, and credits}\label{ss:idea}
-As in \cite{HNS1} we sort the parameters $P$ by the size of $c_P$ and by their density, the largest ratio of the number of parameters in a ball of $\R^{d+1}$ to its radius. It then suffices to bound, for $|c_P|\le1$ and density at most $U$, the measure of the set where $|\sum c_PF_P|>\mu$ by $C_\delta\mu^{\delta-\ps}\sum r^{d-1}$. For $\mu<U^{1/\ps}$ the measure of the support is small enough. For $\mu\ge U^{1/\ps}$ we may lose a factor $\mu^\delta$, but nothing in the radii. So estimates with a loss $R^\eps$ can be used only for parameters in cubes whose side is a power of $\mu$. In such a cube $F_P$ becomes, in polar coordinates, a translate $t\mapsto\phi(t-\pi_\omega(P))$ of one function, $\pi_\omega(P)=r+\ang{y,\omega}$. Smooth cutoffs to finer and finer caps split the sum into a part which is small in $L^1$ and parts which are small in $L^2$, on cubes whose side $X$ is a power of $\mu$. This part of the proof, Sections~\ref{s:local}--\ref{s:level}, follows the scheme of Lai (\cite[Sections~3--5 and~11]{La1}, \cite[Sections~4, 5 and~9]{La2}). The inputs there are the theorem of \cite{GWZ} for $d=2$, and $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ for $d\ge3$. We add that decoupling can take their place if $p<\pst$.
+As in \cite{HNS1} we sort the parameters $P$ by the size of $c_P$ and by their density, the largest ratio of the number of parameters in a ball of $\R^{d+1}$ to its radius. It then suffices to bound, for $|c_P|\le1$ and density at most $U$, the measure of the set where $|\sum c_PF_P|>\mu$ by $C_\delta\mu^{\delta-\ps}\sum r^{d-1}$. For $\mu<U^{1/\ps}$ the measure of the support is small enough. For $\mu\ge U^{1/\ps}$ we may lose a factor $\mu^\delta$, but nothing in the radii. So estimates with a loss $R^\eps$ can be used only for parameters in cubes whose side is a power of $\mu$. In such a cube $F_P$ becomes, in polar coordinates, a translate $t\mapsto\phi(t-\pi_\omega(P))$ of one function, $\pi_\omega(P)=r+\ang{y,\omega}$. Smooth cutoffs to finer and finer caps split the sum into a part which is small in $L^1$ and parts which are small in $L^2$, on cubes whose side $X$ is a power of $\mu$. This part of the proof (Sections~\ref{s:local} and~\ref{s:iter}, and Section~\ref{s:level} except for Proposition~\ref{prop:global}) is due to Lai, and we follow his texts closely (\cite[Sections~3--5 and~11]{La1}, \cite[Sections~4, 5 and~9]{La2}). In particular, Proposition~\ref{prop:local} for $\ps=\pc$ is \cite[Lemmas~4.2 and~9.1]{La2}, Proposition~\ref{prop:iter} and its proof are those of \cite[Proposition~5.1]{La1} and \cite[Proposition~5.1]{La2} with minor changes, and the level set estimate and the summation in Section~\ref{s:level} are as in \cite[Section~9]{La2}. We give complete proofs. The inputs there are the theorem of \cite{GWZ} for $d=2$, and $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ for $d\ge3$. We add that decoupling can take their place if $p<\pst$.
 
 It remains to add the $L^2$ bounds for the cubes without a loss. For $d\ge4$ this is simple, and the idea is that of \cite{HNS1}. Two functions $F_P$, $F_{P'}$ at parameter distance $R$ have a scalar product of size $(rr')^sR^{-s}$, $s=\frac{d-1}2$, there are at most $UR$ parameters at distance $R$, and $\sum R^{1-s}$ converges. For $d=3$ it does not, and the $L^2$ bound is false (Remark~\ref{rem:false}). Lai met this difficulty in the plane. He removes from each packet, at a small cost in $L^1$, the directions in which it touches packets of other cubes or a much larger circle, step by step along a chain of scales, and in each step the squared $L^2$ norm grows at most by a factor close to $1$. For $d=3$ we follow Sections~9 and~10 of \cite{La1} closely: the common change of variables, the deletion operators, the chain of scales, the translated grid, the lists of contacts with much larger circles and the comparison of different groups of radii are taken from there. What is needed in addition is that few directions are lost. This is the new part of the proof, and it is elementary. If many parameters in a cube of side $H$ lost a large part of their about $H$ directions, then many parameters would have four contacts in general position with the same four parameters; but four such contacts determine the parameter up to two small balls. This is Lemma~\ref{lem:cube}; it takes the place of \cite[Proposition~7.1]{La1}, and it allows us to delete all contacts and not only a part of them. Lemma~\ref{lem:planes}, on contacts with much larger spheres, takes the place of \cite[Proposition~8.2]{La1}.
 
@@ -264,7 +264,7 @@ The phase is exactly $\rho(b-u\ang{\omega,\omega_*})=\rho(\varsigma+\frac{|\alph
 \end{equation}
 where the derivatives of $\tilde a$ of order $\le n$ are bounded, since $A\le C\sqrt u$.
 
-(a) Let $\Lambda=1+|\varsigma|$. Where $|\varsigma+\frac{|\alpha|^2}2|\ge c(\Lambda+|\alpha|^2)$, $n$ integrations by parts in $\rho$ give $C\int(\Lambda+|\alpha|^2)^{-n}d\alpha\le C\Lambda^{s-n}$. The remaining region, cut out by a smooth function of $\alpha/\sqrt\Lambda$, is $|\alpha|^2\sim\Lambda$. There the $\alpha$-gradient of the phase has size $\sqrt\Lambda$, and $n$ integrations by parts in $\alpha$ give $C\Lambda^{s-n/2}\le C\Lambda^{-N}$.
+(a) Let $\Lambda=1+|\varsigma|$. Where $|\varsigma+\frac{|\alpha|^2}2|\ge c(\Lambda+|\alpha|^2)$, $n$ integrations by parts in $\rho$ give $C\int(\Lambda+|\alpha|^2)^{-n}d\alpha\le C\Lambda^{s-n}$. The remaining region, cut out by a smooth function of $\alpha/\sqrt\Lambda$, is contained in $|\alpha|^2\le C\Lambda$, and for large $\Lambda$ in $|\alpha|^2\sim\Lambda$. For bounded $\Lambda$ it contributes $O(1)$. For large $\Lambda$ the $\alpha$-gradient of the phase has size $\sqrt\Lambda$ there, and $n$ integrations by parts in $\alpha$ give $C\Lambda^{s-n/2}\le C\Lambda^{-N}$.
 
 (b) In \eqref{eq:model} split smoothly into $|\alpha|\le2T$ and $|\alpha|\ge T$. In the first part $|\omega-\omega_*|\le2Tu^{-1/2}$, so $|\tilde a|\le CT^{-N}$, and the integral is $\le CT^{d-1-N}$. In the second part $\varsigma+\frac{|\alpha|^2}2\ge\frac{|\alpha|^2}4$, and $N$ integrations by parts in $\rho$ give $C\int_{|\alpha|\ge T}|\alpha|^{-2N}d\alpha\le CT^{d-1-2N}$. The region $|\omega-\omega_*|\ge\frac12$ contributes $O(R^{-N-d})$ to the integral, and $R\ge u\ge4T^2$.
 \end{proof}
@@ -386,7 +386,7 @@ Let again $q=\qs$. For $G\in\cS(\R^d)$ we have $\ang{G,F_P}=r^s\,\mathsf u(P)$ w
 \[
 \mathsf u(y,r)=\int\widehat G(\xi)\,\chi_1(|\xi|)\,e(\ang{y,\xi}+r|\xi|)\,d\xi=W_rT_{\chi_1(|\cdot|)}G(y),\qquad\chi_1(\rho)=\rho^{-s}\overline{\chi(\rho)} .
 \]
-Let $\varpi\in\cS(\R)$, $\supp\widehat\varpi$ compact, $|\varpi|\ge1$ on $[-2,2]$. By duality and by the sampling argument above it suffices to show
+Let $\varpi\in\cS(\R)$, $\supp\widehat\varpi\subset\{|\cdot|\le\frac{c_0}2\}$, $|\varpi|\ge1$ on $[-2,2]$. By duality and by the sampling argument above it suffices to show
 \[
 \nm{\varpi(r/L)\mathsf u}_{L^q(\R^{d+1})}\le CL^{\frac{d-1}{\ps}-s+\eps}\nm G_q .
 \]
@@ -401,7 +401,7 @@ For fixed $r$ the map $G\mapsto(\mathsf u_\theta(\cdot,r))_\theta$ is bounded fr
 
 \section{The iterated density decomposition}\label{s:iter}
 
-\begin{proposition}\label{prop:iter}
+\begin{proposition}[after {\cite[Proposition~5.1]{La1}, \cite[Proposition~5.1]{La2}}]\label{prop:iter}
 Let $V\ge2$ be a power of two, $1\le\mu\le V$, $E=\mu^{2-\ps}$, let $k\ge1$ and $B\ge10$ be integers, and put
 \begin{gather}
 Z_0=1,\qquad D_i=(VZ_{i-1})^B,\quad X_i=D_i^2,\quad Z_i=V^2D_i^2\qquad(1\le i\le k),\label{eq:scales}\\
@@ -828,7 +828,7 @@ H_j^{1-2\kappa}\le H_{j-1}\le H_j^{1-\kappa/2}\qquad(1\le j\le m).
 \end{equation}
 To see this let $\Lambda=\log\frac{\log T}{\log X}$, $m=\lceil\Lambda/\kappa\rceil$ and $H_j=2^{\lceil e^{j\Lambda/m}\log_2X\rceil}$ for $0<j<m$; then $\frac{\log H_j}{\log H_{j-1}}\in[1+0.9\kappa,1+1.2\kappa]$. We fix such a chain for every pair $(X,T)$. By \eqref{eq:chain} $\log H_j\ge(1+\frac\kappa2)^j\log X$. So for every constant $C'$ and every $c>0$, if $X$ is large in terms of $C'$ and $c$,
 \begin{equation}\label{eq:chainsum}
-C'^{\,j}\le H_j^{0.01},\qquad\sum_{l\le j}\log H_l\le\frac2\kappa\log H_j,\qquad\sum_{j\ge0}H_j^{-c}\le2X^{-c}.
+C'^{\,j}\le H_j^{0.01},\qquad\sum_{l\le j}\log H_l\le\frac3\kappa\log H_j,\qquad\sum_{j\ge0}H_j^{-c}\le2X^{-c}.
 \end{equation}
 
 \emph{Step 3 (choice of $x_*$).} Let $T_{\max}$ be the largest number $T$ of a nonempty group, and let $x_*$ be uniformly distributed in $[0,T_{\max})^4$. Call $P\in\cG$ \emph{bad} if for some $i\le k$ and some $j<m$, where $H_0<\dots<H_m$ is the chain from $X_i$ to $T$, the distance of $P$ from the boundary of the cube of $\gG_{x_*}(H_j)$ that contains $P$ is at most $H_j^{1-\kappa}$. By \eqref{eq:chainsum} the probability of this is at most $\sum_{i,j}8H_j^{-\kappa}\le16kX_1^{-\kappa}\le V^{-2}$. So we can fix $x_*$ such that the set $\cP'$ of the points that are not bad satisfies $\sum_{P\in\cP\setminus\cP'}r^2\le V^{-2}M$. We write $\gG(H)$ for $\gG_{x_*}(H)$. Two points of $\cP'\cap\cG$ which are in one cube of $\gG(H_j)$ but in different cubes of $\gG(H_{j-1})$ have distance at least $H_{j-1}^{1-\kappa}\ge H_j^{1-4\kappa}$.
@@ -858,9 +858,9 @@ Hence $|\pi_{\omega'}(P)-s_{P'}|\le T^{1/10}$, and \eqref{eq:plane} holds for $(
 \end{equation}
 with $C$ independent of $j$, and that the $\rho$-support of $h_P^{(j)}$ lies in the $2X^{-\kappa}$-neighbourhood of $I$.
 
-For $j=0$ this follows from the hypothesis $B_J(X^{1/2},h_P)\le1$. Let it hold up to $j-1$. Since $A_{j-1}\le A_j$, $S_J(A_j,h_P^{(j-1)})\le S_J(A_{j-1},h_P^{(j-1)})\le H_j^{1/10}$, and Lemma~\ref{lem:delete} applies in $Q$. The supports grow by at most $\sum_{j\ge1}H_j^{-\kappa}\le2X^{-\kappa}$. We iterate Lemma~\ref{lem:delete}(ii) and use \eqref{eq:chainsum} and $4\tau J/\kappa=0.04$:
+For $j=0$ this follows from the hypothesis $B_J(X^{1/2},h_P)\le1$. Let it hold up to $j-1$. Since $A_{j-1}\le A_j$, $S_J(A_j,h_P^{(j-1)})\le S_J(A_{j-1},h_P^{(j-1)})\le H_j^{1/10}$, and Lemma~\ref{lem:delete} applies in $Q$. The supports grow by at most $\sum_{j\ge1}H_j^{-\kappa}\le2X^{-\kappa}$. We iterate Lemma~\ref{lem:delete}(ii) and use \eqref{eq:chainsum} and $6\tau J/\kappa=0.06$:
 \[
-S_J(A_j,h_P^{(j)})\le C'^{\,j}\Bigl(\prod_{l\le j}H_l\Bigr)^{2\tau J}S_J(A_0,h_P)\le CH_j^{0.01+0.04}\le H_j^{1/10}.
+S_J(A_j,h_P^{(j)})\le C'^{\,j}\Bigl(\prod_{l\le j}H_l\Bigr)^{2\tau J}S_J(A_0,h_P)\le CH_j^{0.01+0.06}\le H_j^{1/10}.
 \]
 By Lemma~\ref{lem:delete}(i) $h_P^{(j)}=m_jh_P^{(j-1)}+e_j$ (we omit the index $P$) with $0\le m_j\le1$. So $1+\nm{h_P^{(j)}}_\infty\le(1+H_j^{-\kappa/2})(1+\nm{h_P^{(j-1)}}_\infty)$, and $1+\nm{h_P^{(j)}}_\infty\le2\prod_l(1+H_l^{-\kappa/2})\le3$. Finally
 \[
@@ -986,7 +986,7 @@ K*f=\int_0^\infty\!\!\int_{\R^d}k(r)f(y)\,(\chi^\vee*\sigma_r)(\cdot-y)\,dy\,dr 
 \]
 So \eqref{eq:ann} is a special case of \eqref{eq:sph0}. If $m$ is supported in the annulus and $K=\F^{-1}m\in L^p$, then $T_mf=K*f$ for $f\in\cS$, and $T_m$ is bounded by \eqref{eq:ann}. Conversely, if $T_m$ is bounded on $L^p$, take $f_0\in\cS$ with $\widehat{f_0}=1$ on the annulus; then $\F^{-1}m=T_mf_0\in L^p$.
 
-For the last statement let $a<\rho_0<b$, $\chi\in C_c^\infty((a,b))$, $\chi(\rho_0)=1$ and $K_N=\chi^\vee*H_N$ with $H_N$ from \eqref{eq:HN}. This is a radial function, $\widehat{K_N}$ is supported in the annulus, $\nm{K_N}_p\le C\nm{H_N}_p\le C(\log N)^{1/p}$ for $\pc\le p\le2$, and $|\widehat{K_N}|\ge c\log N$ on $\{|\xi|=\rho_0\}$. So \eqref{eq:ann} is false.\qed
+For the last statement let $a<\rho_0<b$, $\chi\in C_c^\infty((a,b))$, $\chi(\rho_0)=1$ and $K_N=\chi^\vee*H_N$ with $H_N$ from \eqref{eq:HN}. This is a radial function, $\widehat{K_N}$ is supported in the annulus, $\nm{K_N}_p\le C\nm{H_N}_p\le C(\log N)^{1/p}$ for $\pc\le p<\infty$, and $|\widehat{K_N}|\ge c\log N$ on $\{|\xi|=\rho_0\}$. So \eqref{eq:ann} is false.\qed
 
 \begin{remark}
 By \cite[Corollary~1.4]{HNS2} the analogue of \eqref{eq:char} for the norms $L^p\to L^{p,\nu}$, $p\le\nu\le\infty$, holds in the same range.
@@ -1019,7 +1019,7 @@ C2^{-\eps\ell}R^{-s+\frac{d-1}p}\Bigl(\int_R^{2R}\sum_{W\in\mathcal W_\ell}|W|\,
 We return to $g$. The total power of $R$ is $-1-\frac dp-s+\frac{d-1}p+\frac{d+1}p=\frac dp-\frac{d+1}2=\alpha$.
 \end{proof}
 
-Let $\beta\in C_c^\infty((\frac12,2))$ be such that $\sum_{k\in\Z}\beta(2^{-k}\rho)=1$ for $\rho>0$, and let $\beta^+\in C_c^\infty((\frac14,4))$ be $1$ on $\supp\beta$. Write $\Pi_k=T_{\beta(2^{-k}|\cdot|)}$, $\Pi_k^+=T_{\beta^+(2^{-k}|\cdot|)}$. The operators $W_t(I-\sum_{k\ge1}\Pi_k)$, $1\le t\le2$, are bounded on $L^q$ uniformly in $t$, since their kernels are $O((1+|x|)^{-d-1})$. For the rest we prove more than \eqref{eq:ls}, namely
+Let $\beta\in C_c^\infty((\frac12,2))$ be such that $\sum_{k\in\Z}\beta(2^{-k}\rho)=1$ for $\rho>0$, and let $\beta^+\in C_c^\infty((\frac14,4))$ be $1$ on $\supp\beta$. Write $\Pi_k=T_{\beta(2^{-k}|\cdot|)}$, $\Pi_k^+=T_{\beta^+(2^{-k}|\cdot|)}$. The operators $W_t(I-\sum_{k\ge1}\Pi_k)$, $1\le t\le2$, are bounded on $L^q$ uniformly in $t$, since their kernels are $O((1+|x|)^{-d-1})$. For the rest we prove more than \eqref{eq:ls}, namely the analogue of \cite[Theorem~10.1]{HNS1}:
 \begin{equation}\label{eq:lsk}
 \Bnm{\sum_{k\ge1}|W_t\Pi_kf|}_{L^q(\R^d\times[1,2])}\le C\Bigl(\sum_{k\ge1}2^{k\alpha q}\nm{\Pi_k^+f}_{L^q(\R^d)}^q\Bigr)^{1/q}.
 \end{equation}
@@ -1056,7 +1056,9 @@ The last step holds because the multipliers $(1+4\pi^2 2^{-2i}|\xi|^2)^{\alpha/2
 
 \bibitem{Cl} L.~Cladek, \emph{Radial Fourier multipliers in $\R^3$ and $\R^4$}, Anal.\ PDE \textbf{11} (2018), no.~2, 467--498; arXiv:1610.03201.
 
-\bibitem{CLS} \emph{Critical local smoothing for the three-dimensional wave equation}, manuscript without named authors, 165~pp., dated September 24, 2026; unrefereed preprint, DOI 10.83295/ty8r-9mmj.
+\bibitem{CLS} \emph{Critical local smoothing for the three-dimensional wave equation}, manuscript without named human authors, 165~pp., dated September 24, 2026; unrefereed preprint, DOI 10.83295/ty8r-9mmj.
+
+\bibitem{GHLW} S.~Gan, D.~He, X.~Li, S.~Wu, \emph{On local smoothing estimates for wave equations}, preprint, arXiv:2502.05973v2 (2026).
 
 \bibitem{GS} G.~Garrig\'os, A.~Seeger, \emph{Characterizations of Hankel multipliers}, Math.\ Ann.\ \textbf{342} (2008), no.~1, 31--68.
 
@@ -1082,7 +1084,7 @@ The last step holds because the multipliers $(1+4\pi^2 2^{-2i}|\xi|^2)^{\alpha/2
 
 \bibitem{LeS} S.~Lee, A.~Seeger, \emph{Lebesgue space estimates for a class of Fourier integral operators associated with wave propagation}, Math.\ Nachr.\ \textbf{286} (2013), no.~7, 743--755.
 
-\bibitem{LS} \emph{Local smoothing for the Euclidean wave equation}, manuscript without named authors, 59~pp., dated October 25, 2026; unrefereed preprint, a link is in the bibliography of \cite{Wa}.
+\bibitem{LS} \emph{Local smoothing for the Euclidean wave equation}, manuscript without named human authors, 59~pp., dated October 25, 2026; unrefereed preprint, a link is in the bibliography of \cite{Wa}.
 
 \bibitem{Mo} G.~Mockenhaupt, \emph{A note on the cone multiplier}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{117} (1993), no.~1, 145--152.
 

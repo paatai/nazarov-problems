@@ -26,8 +26,8 @@ $N(u;U)$ is the number of connected components of $\{u=0\}$ contained in $U$, an
 
 > **Corollary 4 (two-sided concentration at the natural speed).** (a) For $F$, $\ell$, $S$ as in Theorem 1: $\mathbb P\{|N(F-\ell;RS)-\nu(\ell)\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-cR^m}$ for $R\ge R_0$; for the upper tail the order $R^m$ is exact, and for the Bargmann–Fock field also for the lower tail. (b) For the ensembles of Theorem 2: $\mathbb P\{|N(f-\ell)-\mathbb EN(f-\ell)|>\varepsilon L^m\}\le Ce^{-cL^m}$. In particular, for Kostlan's ensemble, with $\nu_{BF}(\ell)$ the constant $\nu(\ell)$ of the Bargmann–Fock field, $\mathbb P\{|n^{-m/2}N(f_n-\ell)-\nu_{BF}(\ell)\operatorname{vol}(\mathbb S^m)|>\varepsilon\}\le Ce^{-cn^{m/2}}$, and for random trigonometric polynomials with flat coefficients on a cube, ball or annulus of size $T$, $\mathbb P\{|T^{-m}N(f_T)-\nu(2\pi)^m|>\varepsilon\}\le Ce^{-cT^m}$ (for all $T\ge1$ for which the set of frequencies is not empty). (c) For the fields of Theorem 3: $\mathbb P\{|N(F;[0,R]^m)-\nu R^m|>\varepsilon R^m\}\le Ce^{-cR^m}$, $R\ge1$.
 
-> **Theorem 5 (the cost of $\kappa$ components in a ball of radius 1).** Let $F$ be the Bargmann–Fock field on $\mathbb R^m$, $m\ge2$, and $B=B(0,1)$. There are $C,c,p>0$ such that for all integers $\kappa\ge2$
-> $$\exp(-C\kappa^{1+1/m}\log\kappa)\ \le\ \mathbb P\{N(F;B)\ge\kappa\}\ \le\ C\exp\Big(-c\,\frac{\kappa^{1+1/m}}{(\log\kappa)^p}\Big).$$
+> **Theorem 5 (the cost of $\kappa$ components in a bounded set).** Let $F$ be as in Theorem 1 (for example the Bargmann–Fock field) or as in Theorem 7 below, $\ell\in\mathbb R$, and let $U\subset\mathbb R^m$ be bounded, open and non-empty (for example a ball of radius $1$). There are $C,c,p>0$ such that for all integers $\kappa\ge2$
+> $$\exp(-C\kappa^{1+1/m}\log\kappa)\ \le\ \mathbb P\{N(F-\ell;U)\ge\kappa\}\ \le\ C\exp\Big(-c\,\frac{\kappa^{1+1/m}}{(\log\kappa)^p}\Big).$$
 
 > **Theorem 6 (core estimate).** Let $(X,f,\ell)$ be as in Theorem 1, 2, 3 or 7 and let $\kappa_a$ be the number of peaks of $f-\ell$ in the ball of radius $1$ (in natural units) about $a$. For every $\eta>0$ there are $C_0,c,C$ such that, for every finite set $\mathcal C\subset X$ with at most $k_0$ points in each ball of radius $1$ (Theorems 1, 3, 7; the constants depend on $k_0$), $\mathbb P^*\{\sum_{a\in\mathcal C:\kappa_a\ge C_0}\kappa_a\ge\eta|\mathcal C|\}\le Ce^{-c|\mathcal C|}$; in the case of Theorem 2 this holds for large $L$ if $\mathcal C$ is a maximal set of points with mutual distances $\ge1$.
 
@@ -51,7 +51,7 @@ So the new content is Sections 2–6 and 9, and the verifications in Sections 8 
 | Proposition 5.1, Proposition 5.2 (low peaks; Theorem 6 for heights above $e^{-\kappa_1L^q}$) | [proved] |
 | Proposition 6.1 (very low peaks, compact cases) | [proved] |
 | Theorems 1, 2, 3, 6, Corollary 4 | [proved], given the audited files [E], [BF], [BL] |
-| Theorem 5 | [proved] |
+| Theorem 5 | [proved] (for the fields of Theorem 7 with the changes (C1)–(C5) of Section 10) |
 | Theorem 7 | [proved], given [BF], [TU] |
 
 ---
@@ -370,21 +370,46 @@ So Proposition 5.2 holds with $h_{\max}=\infty$. In [BL] §8.7, case (R), the in
 
 ---
 
-## 9. The cost of $\kappa$ components in a ball: Theorem 5
+## 9. The cost of $\kappa$ components in a bounded set: Theorem 5
 
-$F$ is the Bargmann–Fock field, $\ell=0$, $B=B(0,1)$.
+Let $F,\ell,U$ be as in the theorem; constants may depend on them. For the fields of Theorem 7 we use the notation and the changes (C1)–(C5) of Section 10.
 
-**Upper bound.** Let $\kappa$ be large (for bounded $\kappa$ enlarge $C$). Every component of $\{F=0\}$ contained in $B$ has its peak in $B$. By Lemma 4.1(ii) with $\rho=1$ there is $c_8>0$ such that for $h=c_8\kappa^{1/m}$ at most $\kappa/2$ peaks in $B$ have a height $\le2h$, unless $\mathfrak e_0(F)>e^h$. So on $\{N(F;B)\ge\kappa,\mathfrak e_0(F)\le e^h\}$ at least $\kappa/2$ peaks have heights $>2h$, and since $\sum_{j\ge0}2^{-j/2}<4$, for some $j\ge0$ at least $\frac18 2^{-j/2}\kappa$ peaks have heights in $[h_j,2h_j]$, $h_j=2^{j+1}h$. Proposition 4.2 with one ball about $0$ gives
-$$\mathbb P\{N(F;B)\ge\kappa\}\le\mathbb P\{\mathfrak e_0(F)>e^h\}+\sum_{j\ge0}\Big[\mathbb P\{\mathfrak e_0(F)>e^{2\kappa_0h_j}\}+\exp\Big(-\frac{c_2h_j2^{-j/2}\kappa}{8(1+\log h_j)^p}\Big)\Big].$$
+**Upper bound.** Let $U\subset B(0,R_1)$, $R_1\ge1$, and let $\kappa$ be large (for bounded $\kappa$ enlarge $C$). The peak of a component $\Gamma\subset U$ of $\{F=\ell\}$ lies in the bounded component of $\mathbb R^m\setminus\Gamma$, hence in the convex set $B(0,R_1)$, and different $\Gamma$ have different peaks. By Lemma 4.1(ii) with $\rho=R_1$ (resp. by (C1)) there is $c_8>0$ such that for $h=c_8\kappa^{1/m}$ at most $\kappa/2$ peaks in $B(0,R_1)$ have a height $\le2h$, unless $\mathfrak e_0(F)>e^h$. So on $\{N(F-\ell;U)\ge\kappa,\ \mathfrak e_0(F)\le e^h\}$ at least $\kappa/2$ peaks in $B(0,R_1)$ have heights $>2h$, and since $\sum_{j\ge0}2^{-j/2}<4$, for some $j\ge0$ at least $\frac18 2^{-j/2}\kappa$ of them have heights in $[h_j,2h_j]$, $h_j=2^{j+1}h$. Proposition 4.2 with one ball about $0$, which contains $B(0,R_1)$, gives
+$$\mathbb P\{N(F-\ell;U)\ge\kappa\}\le\mathbb P\{\mathfrak e_0(F)>e^h\}+\sum_{j\ge0}\Big[\mathbb P\{\mathfrak e_0(F)>e^{2\kappa_0h_j}\}+\exp\Big(-\frac{c_2h_j2^{-j/2}\kappa}{8(1+\log h_j)^p}\Big)\Big].$$
 $h_j2^{-j/2}\kappa=2c_8\,2^{j/2}\kappa^{1+1/m}$, so the sum of the exponentials is at most $C\exp(-c\kappa^{1+1/m}(\log\kappa)^{-p})$. By Lemma 4.1(i) the other terms are at most $C\exp(-\theta_0e^{c\kappa^{1/m}})$ in total.
 
-**Lower bound.** Let $T_d$ be the Chebyshev polynomial of even degree $d\ge4$ and $P(x)=\sum_{i=1}^mT_d(\sqrt m\,x_i)-(m-\frac12)$ on the cube $|x_i|<1/\sqrt m$, which is contained in $B$. $T_d=1$ at the points $\cos(2\pi j/d)$, and $T_d$ vanishes at the end points of the interval between the two neighbouring zeros; for $1\le j\le\frac d2-1$ these intervals $J_j$ lie in $(-1,1)$ and are disjoint. In the centre (the point where all $T_d=1$) of a box $\prod J_{j_i}/\sqrt m$ we have $P=\frac12$, and on its boundary $P\le(m-1)-(m-\frac12)=-\frac12$. So if $G$ is continuous and $|G-P|<\frac12$ on $B$, every box contains a component of $\{G=0\}$, and $N(G;B)\ge(\frac d2-1)^m$ (for $G$ with $0$ as a regular value).
+**Lower bound: reduction.** By stationarity we may assume that $B_0:=B(0,r_0)\subset U$ for some $r_0\in(0,1]$. We show that for every large integer $d$ (even, for the fields of Theorem 1) there are $\epsilon\in(0,1)$, a continuous function $P$ on $\bar B_0$ and a real function $h$ in the Cameron–Martin space $H$ with
+- (a) $|h-\ell-\epsilon P|\le\epsilon/8$ on $B_0$; and $N(G;B_0)\ge c_9d^m$ for every $G\in C^1(B_0)$ which has $0$ as a regular value and satisfies $|G-P|<\frac12$;
+- (b) $\|h\|^2\le Cd^m$;
+- (c) $\mathbb P\{\sup_{B_0}|F|\le\epsilon/8\}\ge\exp(-Cd^{m+1}\log d)$.
 
-Let $P=\sum_{|\gamma|\le d}P_\gamma x^\gamma$; $|P_\gamma|\le C^d$. Write $F=e^{-|x|^2/2}\sum_\gamma\xi_\gamma x^\gamma/\sqrt{\gamma!}$ with independent $\xi_\gamma\sim N(0,1)$, let $\epsilon=C^{-d}(d!)^{-1/2}$, so that $b_\gamma:=\epsilon\sqrt{\gamma!}P_\gamma$ satisfies $|b_\gamma|\le1$, and let $D_1=A_3d$ with a large constant $A_3=A_3(m)$. Consider the event
-$$|\xi_\gamma-b_\gamma|\le\frac\epsilon{8(D_1+1)^m}\ \ (|\gamma|\le D_1;\ b_\gamma=0\text{ if }|\gamma|>d),\qquad\sum_{|\gamma|>D_1}\frac{|\xi_\gamma|}{\sqrt{\gamma!}}\le\frac\epsilon8 .$$
-On it $|\epsilon^{-1}e^{|x|^2/2}F-P|\le\frac14$ on $B$, so $N(F;B)\ge(\frac d2-1)^m$. As $\gamma!\ge|\gamma|!\,m^{-|\gamma|}$, the mean of the last sum is at most $\sum_{j>D_1}(j+1)^m(m^j/j!)^{1/2}\le\epsilon/16$ if $A_3$ is large, so the second condition has probability at least $\frac12$. It is independent of the first one, whose probability is at least $\big(\frac{c\,\epsilon}{(D_1+1)^m}\big)^{(D_1+1)^m}\ge\exp(-Cd^m\cdot d\log d)$. Given $\kappa$, choose the smallest even $d\ge4$ with $(\frac d2-1)^m\ge\kappa$; $d\le C\kappa^{1/m}$. $\square$
+The set $\{\sup_{B_0}|\cdot|\le\epsilon/8\}$ is symmetric. So the Cameron–Martin formula gives $\mathbb P\{\sup_{B_0}|F-h|\le\epsilon/8\}\ge e^{-\|h\|^2/2}\,\mathbb P\{\sup_{B_0}|F|\le\epsilon/8\}$ (the mean of $e^{-\hat h}$ over a symmetric event is the mean of $\cosh\hat h\ge1$, $\hat h$ the linear functional of $h$). On this event $|\epsilon^{-1}(F-\ell)-P|\le\frac14$ on $B_0$, and almost surely $\ell$ is a regular value of $F$. Hence $\mathbb P\{N(F-\ell;U)\ge c_9d^m\}\ge\exp(-C'd^{m+1}\log d)$. For given $\kappa$ take the smallest admissible $d$ with $c_9d^m\ge\kappa$; $d\le C\kappa^{1/m}$.
 
-*Remark.* This answers the question about the "heavy tail exponent" of one cell: $\log\mathbb P\{N(F;B)\ge\kappa\}=-\kappa^{1+1/m+o(1)}$. The exponent is larger than $1$ in every dimension. A strategy with a cost $\kappa^{\mathsf a}$, $\mathsf a<1$, which would have made the upper tail slower than $R^m$, does not exist. The bound $e^{-c\kappa^{2/m}\log\kappa}$ on the sheet (item (26)) is not sharp for $m\ge3$, and also not for $m=2$.
+*Topology.* Suppose that disjoint open boxes $\mathsf B\subset B_0$ are given with $P=\frac12$ at the centre and $P\le-\frac12$ on $\partial\mathsf B$. If $|G-P|<\frac12$, then $G>0$ at the centre and $G<0$ on $\partial\mathsf B$, so the component of $\{G>0\}$ that contains the centre has its closure in $\mathsf B$, and its boundary contains a component of $\{G=0\}$. So $N(G;B_0)$ is at least the number of the boxes.
+
+**Lower bound: the fields of Theorem 1.** Let $T_d$ be the Chebyshev polynomial of even degree $d\ge4$, $P(x)=\sum_{i=1}^mT_d(\sqrt m\,x_i/r_0)-(m-\frac12)$, and $\epsilon=C_5^{-d}(d!)^{-1/2}$.
+
+(a) $T_d=1$ at the points $\cos(2\pi j/d)$, and $T_d$ vanishes at the end points of the interval between the two neighbouring zeros; for $1\le j\le\frac d2-1$ these intervals $J_j$ lie in $(-1,1)$ and are disjoint. The boxes $\frac{r_0}{\sqrt m}\prod_iJ_{j_i}$ lie in $B_0$, $P=\frac12$ at the points where all $T_d=1$, and on the boundary $P\le(m-1)-(m-\frac12)=-\frac12$. So $N(G;B_0)\ge(\frac d2-1)^m\ge(\frac d4)^m$. Let $\Phi(z)=e^{z\cdot z/(4\alpha)}(\ell+\epsilon P(z))$, let $Q$ be its Taylor polynomial at $0$ of degree $4d$, and $h(z)=e^{-z\cdot z/(4\alpha)}Q(z)$. As $|T_d(\zeta)|\le(1+2|\zeta|)^d$, we have $|P(z)|\le C^dd^{d/2}$ for $|z|\le2\sqrt d$, and by Cauchy's estimates on complex lines, on $B_0$
+$$|h-\ell-\epsilon P|\le|Q-\Phi|\le(2\sqrt d)^{-4d}\sup_{|z|\le2\sqrt d}|\Phi|\le(4d)^{-2d}e^{d/\alpha}\big(|\ell|+C^dd^{d/2}\big),$$
+which is at most $\epsilon/8$ for $d\ge d_0(C_5)$.
+
+(b) By (P3) in Section 8.1, $\|h\|\le C(\sum_\gamma|\tilde Q_\gamma|^2\gamma!)^{1/2}$, where $\sum\tilde Q_\gamma z^\gamma$ is the part of degree at most $4d$ of $e^{z\cdot z/2}(\ell+\epsilon P(\sqrt{2\alpha}z))$. For the part of degree at most $4d$ of $z^\mu e^{z\cdot z/2}=\sum_kz^{\mu+2k}/(2^{|k|}k!)$, $|\mu|\le d$, the square of this norm is
+$$\sum_{|\mu|+2|k|\le4d}\frac{(\mu+2k)!}{4^{|k|}(k!)^2}\le2^{4d}\mu!\sum_{|k|\le2d}\prod_i\binom{2k_i}{k_i}4^{-k_i}\le2^{4d}(2d+1)^m\mu!,$$
+because $(a+b)!\le2^{a+b}a!\,b!$; for $\mu=0$ it is at most $(2d+1)^m$. The coefficients of $P(\sqrt{2\alpha}z)$ are at most $C^d$. So $\|h\|\le C|\ell|(2d+1)^{m/2}+\epsilon C^d(d!)^{1/2}\le Cd^{m/2}$ if $C_5$ is large.
+
+(c) Let $G_0$ be the stationary Gaussian field with the spectral density $C_\varrho e^{-\beta|\xi|^2}\ge\varrho$. It has the law of $F+F''$ with a Gaussian field $F''$ that is independent of $F$. By Anderson's inequality, applied conditionally on $F''$, $\mathbb P\{\sup_{B_0}|F|\le\epsilon/8\}\ge\mathbb P\{\sup_{B_0}|G_0|\le\epsilon/8\}$. In law $G_0(x)=\sigma e^{-|x|^2/(4\beta)}\sum_\gamma\xi_\gamma(2\beta)^{-|\gamma|/2}x^\gamma/\sqrt{\gamma!}$ with independent $\xi_\gamma\sim N(0,1)$ and a constant $\sigma$. Consider the event
+$$|\xi_\gamma|\le c_{10}\epsilon\ \ (|\gamma|\le2d),\qquad\sum_{|\gamma|>2d}|\xi_\gamma|(2\beta)^{-|\gamma|/2}(\gamma!)^{-1/2}\le\frac\epsilon{16\sigma} .$$
+If $c_{10}$ is small, it implies $\sup_{B_0}|G_0|\le\epsilon/8$. As $\gamma!\ge|\gamma|!\,m^{-|\gamma|}$, the mean of the last sum is at most $\sum_{j>2d}(j+1)^m(m/2\beta)^{j/2}(j!)^{-1/2}\le C^dd^{-d}\le\epsilon/(32\sigma)$ for $d\ge d_0(C_5)$. So the second condition has probability at least $\frac12$; it is independent of the first one, whose probability is at least $(c\epsilon)^{(2d+1)^m}\ge\exp(-Cd^m\cdot d\log d)$.
+
+**Lower bound: the fields of Theorem 7.** Let $P(x)=\sum_{i=1}^m\cos(dx_i)-(m-\frac12)$ and $\epsilon=e^{-C_5d}$.
+
+(a) $P=\frac12$ at the points $\frac{2\pi}dn$, $n\in\mathbb Z^m$, and $P\le-\frac12$ on the boundary of the cube of side $\pi/d$ about such a point; for large $d$ at least $c_9d^m$ of these disjoint cubes lie in $B_0$. Let $\psi(z)=e^{-z\cdot z}\sum_{k\le d}(z\cdot z)^k/k!$ and $h=\psi\cdot(\ell+\epsilon P)$. On $B_0$ we have $0\le1-\psi\le1/(d+1)!$, so $|h-\ell-\epsilon P|\le(|\ell|+2m)/(d+1)!\le\epsilon/8$ for $d\ge d_0(C_5)$.
+
+(b) Let $z=x+iy$, $|y|\le b_*/2$, and $s=|x|^2+|y|^2\ge|z\cdot z|$. Then $|\psi(z)|\le e^{2|y|^2-s}\sum_{k\le d}s^k/k!$. This is at most $e^{2|y|^2}$, and for $s\ge8d$ at most $e^{2|y|^2}(d+1)e^{-s}(es/d)^d\le e^{2|y|^2}(d+1)e^{-s/2}$. So the $L^1$ norms of $\psi$ on the planes $\operatorname{Im}z=y$ are at most $Cd^{m/2}$, and those of $h$ are at most $Cd^{m/2}(|\ell|+2m\epsilon e^{db_*/2})\le Cd^{m/2}$ if $C_5\ge b_*$. Now use $\|h\|\le C\sup_{|y|\le b_*/2}\|h(\cdot+iy)\|_{L^1}$, see (C4).
+
+(c) We may assume $\tau_*\le1$. Let $b_1,\dots,b_{n_0}\in B_0$ be such that the balls $B(b_i,\tau_*/32)$ cover $B_0$, let $\mathsf M$ be the supremum of $|F|$ on the union of the complex balls of radius $\tau_*/8$ about the $b_i$, and $\mathbb P\{\mathsf M\le C_M\}\ge\frac12$. Let $F(b_i+s)=\sum_\gamma X_{i,\gamma}s^\gamma$. If $\mathsf M\le C_M$, then for $|s|\le\tau_*/32$ the terms with $|\gamma|>D_2:=\lceil C_{13}d\rceil$ add up to at most $4^{-D_2}C_M\le\epsilon/16$. If moreover $|X_{i,\gamma}|\le\epsilon/(16(D_2+1)^m)$ for all $i$ and all $|\gamma|\le D_2$, then $\sup_{B_0}|F|\le\epsilon/8$. By Cauchy's estimates the standard deviations of these $X_{i,\gamma}$ are at most $e^{Cd}$, so each of the conditions has probability at least $e^{-C'd}$. They describe symmetric slabs, and $\{\mathsf M\le C_M\}$ is symmetric and convex. By Šidák's inequality ($\mathbb P(A\cap S)\ge\mathbb P(A)\mathbb P(S)$ for a symmetric convex set $A$ and a symmetric slab $S$) all conditions hold together with probability at least $\frac12\exp(-C'd\,n_0(D_2+1)^m)\ge\exp(-Cd^{m+1})$. In this case the lower bound in Theorem 5 holds without the factor $\log\kappa$. $\square$
+
+*Remark.* This answers the question about the "heavy tail exponent" of one cell: $\log\mathbb P\{N(F-\ell;U)\ge\kappa\}=-\kappa^{1+1/m+o(1)}$. The exponent is larger than $1$ in every dimension. A strategy with a cost $\kappa^{\mathsf a}$, $\mathsf a<1$, which would have made the upper tail slower than $R^m$, does not exist. The bounds $e^{-c\kappa^{2/m}}$ and $e^{-c\kappa^{2/m}\log\kappa}$ on the sheet (items (25) and (26)) are not sharp for $m\ge3$, and also not for $m=2$. For the fields of Theorem 3 the upper bound holds as well, at the level $0$, with the same proof.
 
 ---
 
@@ -432,13 +457,13 @@ With the lower tail (item (11) of the sheet, speed $R^m$) and the lower bound fo
 
 ## 12. What stays open
 
-- *Constants and the rate function.* Nothing is said about the dependence of $c$ on $\varepsilon$.
+- *Constants and the rate function.* Nothing is said about the dependence of $c$ on $\varepsilon$, nor about the exact power of $\log\kappa$ in Theorem 5.
 - *The last part of item (25)*, where $|\hat q|^{-2}$ is replaced by $|Q|^2|\hat q|^{-2}$ with a polynomial $Q$ (derivatives of the fields of Theorem 7). It is not claimed here.
 - *Fields in item (12) of the sheet without the condition (L)*: kernels that are only holomorphic in a tube, with no lower bound for $\hat q$. There the upper tail remains at the speed $R$.
 - *Finite-range fields with a $C^\infty$ kernel* and Gevrey kernels.
 - *Random real sections of $L^d$ over real projective manifolds* (item (22), speed $\sqrt d$). The method should apply (properties (P1)–(P3) with approximate windows from peak sections), but this has not been checked.
 - *Optimality of the upper tail for the trigonometric and band-limited ensembles.* A lower bound $e^{-CL^m}$ for the upper tail is known for Kostlan's ensemble and for the fields of Theorem 1; for (T) and (S) it is not proved here.
-- *Theorem 3 at levels $\ell\ne0$*, and convex sets in place of cubes there. Only the bulk would have to be written down; the core estimate holds at every level.
+- *Theorem 3 at levels $\ell\ne0$*, and convex sets in place of cubes there. Only the bulk would have to be written down: the proof of the core estimate works at every level (for (P0) use Bulinskaya's lemma).
 
 ## 13. Novelty and credit
 
@@ -458,7 +483,8 @@ With the lower tail (item (11) of the sheet, speed $R^m$) and the lower bound fo
 6. **Proposition 4.2, Step 4**: the density of $(\nabla\varphi_i,u_i)$, the factor $2^{|I|}$ for the random $\xi$, measurability.
 7. **Proposition 5.1**: the number of balls is at most $|\mathcal C|$ for every class; the sum over $j$; the energies.
 8. **Proposition 6.1**: the determinant (6.4), the degree $M(n+2)$, the parity argument for Kostlan's ensemble, and that $h\ge\kappa_1L^q$ makes all factors $e^{CL^q(2/3)^{l'}}$ harmless.
-9. **Sections 7, 8, 10**: that the cited proofs use the weaker core estimate exactly once, and that all other exceptional events there have the speed of the volume. ([BF] §11.5 needs the faces of the tiles only through means. This is why no core estimate on faces is needed.)
+9. **Section 9**: the norm of the shift $h$ (it must be at most a power of $d$ although $h\approx\ell$ with an error $e^{-cd\log d}$), and the small ball probabilities (Anderson's and Šidák's inequalities).
+10. **Sections 7, 8, 10**: that the cited proofs use the weaker core estimate exactly once, and that all other exceptional events there have the speed of the volume. ([BF] §11.5 needs the faces of the tiles only through means. This is why no core estimate on faces is needed.)
 
 ## 15. Proposed text for the N095 sheet (LaTeX)
 
@@ -478,9 +504,10 @@ stationary fields of (28) with a bounded, compactly supported spectral density t
 order $n^{m/2}$ is exact, at the level $0$ in both directions by (8) and (27). For all ensembles of (28) on $\mathbb T^m$ and $\mathbb S^m$, $\P\{|N(f_T-\ell)-\E N(f_T-\ell)|>\varepsilon T^m\}\le Ce^{-cT^m}$ for all $T\ge1$; for random trigonometric polynomials
 with flat coefficients on a cube, a ball or an annulus, and for the band-limited ensembles of (19) with $V=0$ on $\mathbb S^m$, the mean is $(\nu\operatorname{vol}(M)+o(1))T^m$ at the level $0$. So part (b) of the
 Problem holds for these ensembles in every dimension.
-(c) \emph{The cost of many components in one ball.} For the Bargmann--Fock field on $\R^m$ and $B=\{|x|<1\}$ there are $c,C,p>0$ with
+As $N^{\ge\delta}\le N$, all these upper tails hold also for the components of diameter at least $\delta$ (in natural units), with the same constants $\nu$.
+(c) \emph{The cost of many components in one cell.} For the fields of (26) and of the first part of (25), every $\ell\in\R$ and every bounded, open, non-empty $U\subset\R^m$ there are $c,C,p>0$ with
 \[
-\exp(-C\kappa^{1+1/m}\log\kappa)\le\P\{N(F;B)\ge\kappa\}\le C\exp\bigl(-c\,\kappa^{1+1/m}(\log\kappa)^{-p}\bigr)\qquad(\kappa\ge2).
+\exp(-C\kappa^{1+1/m}\log\kappa)\le\P\{N(F-\ell;U)\ge\kappa\}\le C\exp\bigl(-c\,\kappa^{1+1/m}(\log\kappa)^{-p}\bigr)\qquad(\kappa\ge2).
 \]
 ```
 
@@ -496,20 +523,23 @@ polynomials of degree $Ch$, with singular values at least $e^{-Ch}$. The main le
 are $\ge\eta$, then at most $C(\log t)^mk$ singular values on the polynomials of degree $\frac32t$ are $\ge Ct^C\eta^2$. (Consider the bilinear form $(p,p')\mapsto\sum_xc_xp(x)p'(x)$ on polynomials of
 degree $t/2$ and $t$; on the product of two spaces of codimension $k$ it is at most $\eta^2$, and Bessel's inequality bounds the Hilbert--Schmidt norm of the rest.) Iterating it a bounded number of
 times one finds $k\ge c\mathcal K(\log h)^{-p}$ of the points and Lagrange functions for them of degree at most $\epsilon h$ and size at most $e^{\epsilon h}$. Their squares, multiplied by a window,
-bound the joint density of the values and gradients of $F$ at these points by $e^{\epsilon hk}$, jointly for separated balls, and the Kac--Rice inequality shows that the $\mathcal K$ peaks cost at least $e^{-ck h}$.
+bound the joint density of the values and gradients of $F$ at these points by $e^{\epsilon hk}$, jointly for separated balls, and by the Kac--Rice inequality the probability of $\mathcal K$ such peaks in the ball is at most $e^{-ckh}$.
 So outside an event of probability $e^{-cR^m}$ the peaks of height at least $h_0$ are at most $\varepsilon R^m$, and the peaks of smaller height are bounded in number in every unit cell. On compact manifolds the heights
-above $cn$ (or $cT$) are treated with exact algebra, since there the functions are polynomials. The rest of the proof is that of (26)--(28).
+above $cn$ (or $cT$) are treated with exact algebra, since there the functions are polynomials. The rest of the proof is that of (26)--(28). For the upper bound in (c) note that at most $\kappa/2$ of $\kappa$ peaks in $U$ have a height below $c\kappa^{1/m}$. For the lower bound shift the field by a function
+that is close to $\ell+\epsilon T$ on $U$, where $T$ is a sum of Chebyshev polynomials (or cosines) in the single variables of degree $d\asymp\kappa^{1/m}$, and bound the probability of $\sup_U|F|\le\epsilon/8$ from below.
 ```
 
 *Novelty and credit:*
 
 ```latex
-(30) is new as far as we can tell. The speed $R^2$ of (25)--(28) was the best known in dimension $m\ge3$; in the literature there are, for fields that are not eigenfunctions, only super-polynomial
-two-sided bounds \cite{McA26}. The reduction to the count of peaks and the treatment of the bulk by Gaussian isoperimetry are those of (25)--(28) and go back to \cite{NS09}. The Jacobian formula for the
+(30) is new as far as we can tell. The speed $R^2$ of (25)--(28) was the best known in dimension $m\ge3$; for fields that are not eigenfunctions the only bounds for the upper tail of the
+component count that we found in the literature are super-polynomial \cite{McA26}. The reduction to the count of peaks and the treatment of the bulk by Gaussian isoperimetry are those of (25)--(28) and go back to \cite{NS09}. The Jacobian formula for the
 Lagrange functions is classical (Jacobi, Kronecker). New are the comparison of the singular values of an evaluation map at two degrees, without any separation of the nodes, the passage from peaks to
 well-conditioned points, and the sorting by heights.
 ```
 
 No new entry of the bibliography is needed.
 
-*Changes elsewhere on the sheet.* Head and "Answer": the upper tail holds at the natural speeds $R^m$, $n^{m/2}$, $L^m$, $T^m$ in every dimension for these classes; delete "for these fields and ensembles the natural speed of the upper tail remains open when $m\ge3$". "Open": the fields of (12) without the condition of (25); in the plane and in higher dimensions, finite-range fields with a $C^\infty$ kernel; the random real sections of $L^d$ (speed $\sqrt d$).
+*Changes elsewhere on the sheet.*
+- *Head ("Our progress") and "Answer".* The upper tail holds at the natural speeds $R^m$, $n^{m/2}$, $L^m$, $T^m$ in every dimension for these classes. Delete "for these fields and ensembles the natural speed of the upper tail remains open when $m\ge3$", and in the head the first item after "*Open:*" ("the upper tail at the natural speed in dimensions $m\ge3$ for analytic fields, for instance the Bargmann–Fock field, and for the ensembles of part (b)").
+- *"Still open".* (i) The passage "*in dimensions $m\ge3$*, the upper tail at the natural speeds: …, where we have the speeds $R^2$ ($R$ in (12)), $n$ and $T^2$" becomes "*in dimensions $m\ge3$*, the upper tail at the natural speed $R^m$ for the fields of (12) that are not covered by (30), where we have the speed $R$ (and $R^2$ for the last class in (25))". (ii) Delete the sentence "In (25)–(28) the natural speed would follow, by the proofs, from joint exponential tails … of great $k$-spheres, $2\le k\le m-1$, for Kostlan's ensemble"; it is settled by (30), also for the components of diameter at least $\delta$. (iii) In "for one cube $Q$, the order of $-\log\mathbb P\{N(F-\ell;Q)\ge k\}$" keep only (29), and add that in (25) (first part) and (26) this order is $k^{1+1/m}$ up to powers of $\log k$, by (30)(c). (iv) What stays open in part (b): the real algebraic ensembles of (15) at the speed $d^{m/2}$, and the ensembles of (19) on other manifolds, for $V\ne0$ and for windows.

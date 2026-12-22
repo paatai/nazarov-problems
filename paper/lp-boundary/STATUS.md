@@ -32,6 +32,5 @@ The version before: `main.tex` md5 `1bb748269633af926da1e29fb53061e3`, `main.pdf
 - Paper audit 1 (AUDIT_paper_1.md): PASS WITH MINOR REVISIONS (2 required, 5 optional).
 - Paper audit 2 (AUDIT_paper_2.md): PASS WITH MINOR REVISIONS (4 required, 6 optional).
 - Revisions: REVISIONS.md. All required items are applied, together with all of audit 1's optional items and audit 2's O1, O3, O5, O6.
-- Status: **revisions applied, awaiting confirmation by both auditors.**
 - Paper audit 1 re-review: **PASS** (2026-12-06 07:08 PT; optional wording note at l. 163). Paper audit 2 re-review: **PASS** (2026-12-06 07:21 PT; optional phrasing notes at l. 163, 432).
 - Status: **FINAL** (passed two independent paper audits).

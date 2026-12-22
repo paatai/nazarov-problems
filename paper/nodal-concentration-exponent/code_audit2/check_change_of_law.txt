@@ -1,0 +1,29 @@
+Part 1
+n=60: mean of f^2 1.014 (should be 1), mean of N/n^2 = 0.0685 +- 0.0008
+   A^2=   4 rho=0.15 dim=  2: decrease of the mean eps=0.0085 +- 0.0013 (eps/(a sin rho)=0.83), relative entropy 23.3 = 0.65 rho n A^2 =    46 eps n
+   A^2=   4 rho=0.30 dim=  6: decrease of the mean eps=0.0124 +- 0.0012 (eps/(a sin rho)=0.61), relative entropy 32.0 = 0.44 rho n A^2 =    43 eps n
+   A^2=   4 rho=0.60 dim= 22: decrease of the mean eps=0.0178 +- 0.0011 (eps/(a sin rho)=0.46), relative entropy 50.9 = 0.35 rho n A^2 =    48 eps n
+   A^2=  16 rho=0.15 dim=  2: decrease of the mean eps=0.0138 +- 0.0012 (eps/(a sin rho)=1.35), relative entropy 102.0 = 0.71 rho n A^2 =   123 eps n
+   A^2=  16 rho=0.30 dim=  6: decrease of the mean eps=0.0185 +- 0.0011 (eps/(a sin rho)=0.92), relative entropy 148.0 = 0.51 rho n A^2 =   133 eps n
+   A^2=  16 rho=0.60 dim= 22: decrease of the mean eps=0.0277 +- 0.0010 (eps/(a sin rho)=0.72), relative entropy 256.8 = 0.45 rho n A^2 =   155 eps n
+n=120: mean of f^2 0.999 (should be 1), mean of N/n^2 = 0.0664 +- 0.0005
+   A^2=   4 rho=0.15 dim=  4: decrease of the mean eps=0.0071 +- 0.0007 (eps/(a sin rho)=0.72), relative entropy 46.7 = 0.65 rho n A^2 =    54 eps n
+   A^2=   4 rho=0.30 dim= 12: decrease of the mean eps=0.0105 +- 0.0006 (eps/(a sin rho)=0.54), relative entropy 64.0 = 0.44 rho n A^2 =    51 eps n
+   A^2=   4 rho=0.60 dim= 42: decrease of the mean eps=0.0165 +- 0.0008 (eps/(a sin rho)=0.44), relative entropy 97.2 = 0.34 rho n A^2 =    49 eps n
+   A^2=  16 rho=0.15 dim=  4: decrease of the mean eps=0.0120 +- 0.0007 (eps/(a sin rho)=1.21), relative entropy 204.0 = 0.71 rho n A^2 =   141 eps n
+   A^2=  16 rho=0.30 dim= 12: decrease of the mean eps=0.0174 +- 0.0006 (eps/(a sin rho)=0.89), relative entropy 296.0 = 0.51 rho n A^2 =   142 eps n
+   A^2=  16 rho=0.60 dim= 42: decrease of the mean eps=0.0255 +- 0.0006 (eps/(a sin rho)=0.68), relative entropy 490.3 = 0.43 rho n A^2 =   160 eps n
+Part 2
+n=100: mean of N/n^2 = 0.06661 +- 0.00011, standard deviation of N = 37.3
+  l=2 s=+0.45: relative entropy eta (2n+1) with eta=0.0099, change of the mean of N/n^2 = -0.00147 +- 0.00021, divided by eta: -0.148 +- 0.021
+  l=2 s=+0.90: relative entropy eta (2n+1) with eta=0.0403, change of the mean of N/n^2 = -0.00580 +- 0.00025, divided by eta: -0.144 +- 0.006
+  l=2 s=-0.45: relative entropy eta (2n+1) with eta=0.0120, change of the mean of N/n^2 = -0.00176 +- 0.00023, divided by eta: -0.147 +- 0.019
+  l=2 s=-0.90: relative entropy eta (2n+1) with eta=0.0689, change of the mean of N/n^2 = -0.00955 +- 0.00023, divided by eta: -0.139 +- 0.003
+  l=4 s=+0.45: relative entropy eta (2n+1) with eta=0.0057, change of the mean of N/n^2 = -0.00124 +- 0.00022, divided by eta: -0.215 +- 0.038
+  l=4 s=+0.90: relative entropy eta (2n+1) with eta=0.0234, change of the mean of N/n^2 = -0.00370 +- 0.00024, divided by eta: -0.158 +- 0.010
+  l=4 s=-0.45: relative entropy eta (2n+1) with eta=0.0065, change of the mean of N/n^2 = +0.00035 +- 0.00021, divided by eta: +0.053 +- 0.032
+  l=4 s=-0.90: relative entropy eta (2n+1) with eta=0.0344, change of the mean of N/n^2 = -0.00181 +- 0.00022, divided by eta: -0.053 +- 0.006
+  l=6 s=+0.45: relative entropy eta (2n+1) with eta=0.0041, change of the mean of N/n^2 = +0.00004 +- 0.00022, divided by eta: +0.009 +- 0.054
+  l=6 s=+0.90: relative entropy eta (2n+1) with eta=0.0166, change of the mean of N/n^2 = -0.00050 +- 0.00022, divided by eta: -0.030 +- 0.013
+  l=6 s=-0.45: relative entropy eta (2n+1) with eta=0.0045, change of the mean of N/n^2 = +0.00002 +- 0.00022, divided by eta: +0.003 +- 0.047
+  l=6 s=-0.90: relative entropy eta (2n+1) with eta=0.0237, change of the mean of N/n^2 = -0.00079 +- 0.00022, divided by eta: -0.033 +- 0.009

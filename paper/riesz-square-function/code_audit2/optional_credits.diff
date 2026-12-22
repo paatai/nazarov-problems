@@ -1,0 +1,30 @@
+--- a/main.tex
++++ b/main.tex
+@@ -236,3 +236,3 @@
+ 
+-\emph{Positivity of quadratic forms.} Balodis and C\'ordoba \cite{BC07} used the Mellin transform and spherical harmonics about a fixed centre to prove that another quadratic form with Riesz transforms is positive on functions of constant sign; in degree one their multiplier is negative near zero. They apply the inequality to transport equations. The inequality $\cQ_x\ge0$ can be written as
++\emph{Positivity of quadratic forms.} Functions of three points that are positive definite in two of them for every fixed third point are used in the semidefinite programming bounds for spherical codes of Bachoc and Vallentin \cite{BV08}; energies with such kernels are studied by Bilyk, Ferizovi\'c, Glazyrin, Matzke, Park and Vlasiuk \cite{BFGMPV22}. Balodis and C\'ordoba \cite{BC07} used the Mellin transform and spherical harmonics about a fixed centre to prove that another quadratic form with Riesz transforms is positive on functions of constant sign; in degree one their multiplier is negative near zero. They apply the inequality to transport equations. The inequality $\cQ_x\ge0$ can be written as
+ \[
+@@ -875,3 +875,3 @@
+ \subsection{A second proof for AD-regular measures}\label{ss:second}
+-We give a second proof of Theorem~\ref{thm:integer}(a). It uses Lemma~\ref{lem:rigid} in place of Theorem~\ref{thm:JNT}. Let $\mu$ be $n$-AD-regular with the constant $C_0$, and let $E=\supp\mu$. For $x\in E$ and $t>0$ let
++We give a second proof of Theorem~\ref{thm:integer}(a). It uses Lemma~\ref{lem:rigid} in place of Theorem~\ref{thm:JNT}, and it proceeds through the bilateral weak geometric lemma. For $n=d-1$ another proof that establishes this lemma is due to Tolsa \cite{Tol25}. Let $\mu$ be $n$-AD-regular with the constant $C_0$, and let $E=\supp\mu$. For $x\in E$ and $t>0$ let
+ \[
+@@ -948,2 +948,5 @@
+ 
++\bibitem{BV08}
++C.~Bachoc and F.~Vallentin, \emph{New upper bounds for kissing numbers from semidefinite programming}, J. Amer. Math. Soc. \textbf{21} (2008), no.~3, 909--924; arXiv:math/0608426.
++
+ \bibitem{BC07}
+@@ -951,2 +954,5 @@
+ 
++\bibitem{BFGMPV22}
++D.~Bilyk, D.~Ferizovi\'c, A.~Glazyrin, R.~W.~Matzke, J.~Park and O.~Vlasiuk, \emph{Potential theory with multivariate kernels}, Math. Z. \textbf{301} (2022), no.~3, 2907--2935; arXiv:2104.03410.
++
+ \bibitem{Cao26}
+@@ -1071,2 +1077,5 @@
+ 
++\bibitem{Tol25}
++X.~Tolsa, \emph{Riesz transforms and the BAUPP and BWGL criteria for uniform rectifiability}, preprint, arXiv:2509.26547 (2025).
++
+ \bibitem{Tol26}

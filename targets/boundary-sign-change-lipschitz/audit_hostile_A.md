@@ -3,7 +3,8 @@ Curated by Paata Ivanisvili
 # Hostile audit A of `targets/boundary-sign-change-lipschitz/constructor_A.md`
 
 - **Audited file:** `constructor_A.md`, md5 `759292be1303be7dc7b22bdd0e528a74` (03:59 PT, 22 December 2026). Statements: `blind_statements_A.md`, md5 `2559ddee7d9a246b6f5fe70bbc8f3df6`.
-- **Time (PT):** Tuesday 22 December 2026, 04:00–04:35.
+- **Time (PT):** Tuesday 22 December 2026, 04:00–04:22.
+- **Addendum of the constructor:** `constructor_A2.md`, md5 `081b18f4971f6f12c4c12e80280e79fa` (04:17 PT), read after Sections 1–9 were written: **VALID**; it states the same consequence as Section 5. (Its last sentence refers to another target and was not checked here.)
 - **Not opened:** any blind reconstruction of this target.
 - **Code (evidence only):** `code_audit_A/one_generation.py`, output `one_generation.out`.
 
@@ -20,7 +21,7 @@ Curated by Paata Ivanisvili
 | First sentence of the question of Gallegos | answered: **no** for d ≥ 3 |
 | Novelty | **new as far as we can tell**; credits have to be added (Section 6) |
 
-No mathematical fix is required. Six fixes of the text are listed in Section 7. One consequence that the file does not mention: Theorem 2 also answers the **second** question in the same list (rectifiability), with "no", even for C¹ domains (Section 5).
+No mathematical fix is required. Six fixes of the text are listed in Section 7. One consequence that `constructor_A.md` does not mention: Theorem 2 also answers the **second** question in the same list (rectifiability), with "no", even for C¹ domains (Section 5).
 
 ## 2. The question in the source
 
@@ -82,11 +83,11 @@ Everything was derived again. I list what was checked beyond reading.
 
 ## 6. Novelty and credits
 
-*Searched (22 December 2026, 04:05–04:30 PT):* arXiv (17 queries: singular set, sign, nodal set, doubling index, critical set, unique continuation with boundary, Lipschitz, C¹, Dini, square Dini), all works on the server hexagonmath.org under analysis of PDEs, classical analysis and complex variables (718), the lists of World Research State, Crossref (3 queries), zbMATH (3), DataCite (3), web (3), the three works that cite [G] in one citation index (Cai; two papers of Kenig and Zhao; two other indices refused the queries), the thesis of Gallegos (2025), the survey of Kenig and Zhao (2026). No answer to the first or second question of [G] for d ≥ 3 and no example with ℋ^{d−2}(𝒵(h)) = ∞ was found. **New as far as we can tell:** Theorems 1 and 2, the corollary of Section 5.
+*Searched (22 December 2026, 04:05–04:20 PT):* arXiv (13 queries: singular set, sign, nodal set, doubling index, critical set, unique continuation with boundary, Lipschitz, C¹, Dini, square Dini, rectifiable), titles and abstracts of all works listed on hexagonmath.org under analysis of PDEs, classical analysis and complex variables (718), the complete lists of World Research State, Crossref (3 queries), zbMATH (3), DataCite (3), web (3), the three works that cite [G] in one citation index (Cai; two papers of Kenig and Zhao; two other indices refused the queries), the thesis of Gallegos (2025), the survey of Kenig and Zhao (2026). No answer to the first or second question of [G] for d ≥ 3 and no example with ℋ^{d−2}(𝒵(h)) = ∞ was found. **New as far as we can tell:** Theorems 1 and 2, the corollary of Section 5.
 
 *Credits that are missing.* The quadratic effect is classical in related problems, and this should be said:
-1. *Quasicircles.* There are k-quasicircles of Hausdorff dimension ≥ 1 + ck² (J. Becker, Ch. Pommerenke, Ann. Acad. Sci. Fenn. Ser. A I Math. 12 (1987), 329–333), and the dimension is at most 1 + k² (S. Smirnov, Acta Math. 205 (2010), 189–197). In the plane the zero set of a solution of div(A∇u) = 0 with |A − I| small is locally a quasiconformal image of a segment, so this is the interior analogue for nodal lines.
-2. *Square Dini condition.* For curves and surfaces: J. M. Anderson, J. Becker, F. D. Lesley, J. London Math. Soc. (2) 38 (1988), 453–462; T. Toro, Duke Math. J. 77 (1995), 193–227; M. Badger, J. T. Gill, S. Rohde, T. Toro, Trans. Amer. Math. Soc. 366 (2014), 1413–1431.
+1. *Quasicircles.* There are k-quasicircles of Hausdorff dimension ≥ 1 + ck² (J. Becker, Ch. Pommerenke, Ann. Acad. Sci. Fenn. Ser. A I Math. 12 (1987), 329–333), and the dimension is at most 1 + k² (S. Smirnov, Acta Math. 205 (2010), 189–197). In the plane the zero set of a solution of div(A∇u) = 0 with |A − I| small is, near a zero of order one, a quasiconformal image of a segment, and all quasicircles with small k occur in this way; so this is the interior analogue for nodal lines.
+2. *Square Dini condition* as the condition for finite length or measure of curves and surfaces: J. M. Anderson, J. Becker, F. D. Lesley, *On the boundary correspondence of asymptotically conformal automorphisms*, J. London Math. Soc. (2) 38 (1988), 453–462; T. Toro, *Geometric conditions and existence of bi-Lipschitz parameterizations*, Duke Math. J. 77 (1995), 193–227; M. Badger, J. T. Gill, S. Rohde, T. Toro, *Quasisymmetry and rectifiability of quasispheres*, Trans. Amer. Math. Soc. 366 (2014), 1413–1431.
 3. *Nodal sets with infinite measure in the interior.* W. Jiang, J. Wang, arXiv:2609.17224 (September 2026), Proposition A.1: in the plane there are continuous coefficients and a solution with bounded doubling index whose nodal set has infinite length; the proof uses an asymptotically conformal quasicircle of infinite length. The mechanism (small deviations that are not square summable) is the same; the statement concerns the nodal line in the interior, not a set of codimension two at the boundary.
 
 What is new is that the boundary of the domain can produce such a curve as the set where h changes sign, with estimates that are uniform in the generation.

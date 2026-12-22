@@ -1,0 +1,8 @@
+Lemma 2.4: D tau n^(1/2) (bounded in n) and the same divided by K^(9/2)
+  K= 1: 13.79  14.62  14.96   /K^4.5: 14.9606   check avg ||.||_HS^2 D/d^2 = ['1.000000', '1.000000', '1.000000']  max norm ['1.0000', '1.0000', '1.0000']
+  K= 3: 105.81  126.40  135.27   /K^4.5: 0.9642   check avg ||.||_HS^2 D/d^2 = ['1.000000', '1.000000', '1.000000']  max norm ['1.0000', '1.0000', '1.0000']
+  K= 6: 394.29  621.43  714.65   /K^4.5: 0.2251   check avg ||.||_HS^2 D/d^2 = ['1.000000', '1.000000', '1.000000']  max norm ['1.0000', '1.0000', '1.0000']
+  K=12: 708.60  2767.63  3987.96   /K^4.5: 0.0555   check avg ||.||_HS^2 D/d^2 = ['1.000000', '1.000000', '1.000000']  max norm ['1.0000', '1.0000', '1.0000']
+Erdelyi-Magnus-Nevai bound: largest ratio left side / right side 0.184 (<1)
+Lemma 2.3, n=400, R=2: lambda_k(R)^2 drops below 1e-13 at k=12; J_k(R)^2 at k=R: 1.24e-01
+Lemma 2.3, n=400, R=8: lambda_k(R)^2 drops below 1e-13 at k=20; J_k(R)^2 at k=R: 4.99e-02

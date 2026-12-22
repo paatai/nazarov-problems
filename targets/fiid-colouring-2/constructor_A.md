@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N193: factor-of-iid colourings of the trees of degree 7 and 10
 
-Problem N193 (Lyons and Nazarov 2011, Section 5). Start 02:20 PT, main proof complete 04:10 PT, 22 December 2026.
+Problem N193 (Lyons and Nazarov 2011, Section 5). Start 02:20 PT, main proof complete 04:20 PT, 22 December 2026.
 
 **Status: PROVED** (with a computer certificate in interval arithmetic). We prove $\chi_{\mathrm{IID}}(T_7)=4$ and $\chi_{\mathrm{IID}}(T_{10})=5$. Before, the values were known to lie in $\{4,5\}$ and $\{5,6\}$. The upper bounds are new; the lower bounds were known. The proof consists of a criterion (Theorem 2, proved without computer) and a verification of its hypothesis in two cases (Proposition 3, finite computation with directed rounding). Not claimed: the values for $d=5,8,9,11,12,13$ and $d\ge14$.
 
@@ -295,7 +295,7 @@ They were chosen such that in every round about one percent of the available nei
 
 The bound $0.995$ for $\eta$ was prescribed for the step length; the spectral radius of $M(x(t),t)$ itself is at most about $0.945$ for $(7,3)$ and $0.973$ for $(10,4)$ (floating point). The outputs are in `certificate_7.out` and `certificate_10.out`.
 
-4. `verify2.py` is a second program for the same check. It was written separately, encloses phase 1 with another interval library, treats all time intervals at the same time, and does not pass the upper bounds $\overline x_k$ from one interval to the next (it uses $\hat x_k$ in place of $\overline x_k$; Lemma 8 holds with the same proof). It takes only the grid $(t_k)$ from the first program. VERIFY2RESULT
+4. `verify2.py` is a second program for the same check. It was written separately, encloses phase 1 with another interval library, treats all time intervals at the same time, and does not pass the upper bounds $\overline x_k$ from one interval to the next (it uses $\hat x_k$ in place of $\overline x_k$; Lemma 8 holds with the same proof). It takes only the grid $(t_k)$ from the first program. Its results are the same: all conditions are verified, with largest $\eta$ equal to $0.994455$ for $(7,3)$ and $0.994963$ for $(10,4)$ (`verify2_7.out`, `verify2_10.out`).
 
 This proves Proposition 3. $\square$
 
@@ -310,7 +310,7 @@ This proves Proposition 3. $\square$
 ## 9. Checks that are not part of the proof
 
 * `formulas.py` (floating point, written independently of the certificate) computes the density of $I$, frequencies of classes and the fraction of uncoloured vertices at given times. `simulate_rule.cpp` runs the two-phase rule on a random regular multigraph with $3\cdot10^6$ vertices. For $(d,q,J)=(4,3,3)$ and $(6,4,4)$ with some thresholds all numbers agree up to errors of about $5\cdot10^{-4}$; for $(7,3,5)$, where (C) fails, the numbers of phase 1 agree. The outputs are in `formulas_check.out`.
-* For $J=100$ the density of $I$ is $0.2985$ for $d=7$ and $0.2496$ for $d=10$. Simulations on random regular graphs with $10^6$ vertices gave $0.2986$ and $0.2496$. (With fixed thresholds the finite graph amplifies the random fluctuations of the first rounds, for the same reason for which the interval widths grow. So in the simulation the thresholds were recomputed in every round from the current law of the degrees. On the infinite tree there are no such fluctuations.)
+* For the thresholds of Proposition 3 the density of $I$ is $0.2986$ for $d=7$ and $0.2496$ for $d=10$, and the fraction of the vertices that belong to $F$ and are uncoloured at time $0.03$ is $0.1367$ and $0.0873$. Simulations on random regular multigraphs with $10^6$ vertices (`simulate_adaptive.cpp`) gave $0.2986$, $0.2496$, $0.1372$ and $0.0871$. In this simulation the thresholds were recomputed in every round from the current law of the numbers of available neighbours, because on a finite graph fixed thresholds amplify the random fluctuations of the first rounds, for the same reason for which the interval widths grow. On the infinite tree there are no such fluctuations.
 
 ## 10. What this means for the question, and what stays open
 
@@ -354,7 +354,7 @@ Read or searched on 22 December 2026: arXiv listings for "factor(s) of iid" with
 *Proof in brief.*
 
 ```latex
-The lower bounds are those of (2). For the upper bounds the colouring is built in two phases. Phase~1 constructs an independent set $I$ by a local rule with $100$ rounds: in round $n$ an available vertex with $i$ available neighbours is activated with probability $\min(1,\max(0,c_n-i))$; an activated vertex without activated neighbours joins $I$, and its neighbours and all other activated vertices are no longer available. So vertices with few available neighbours are preferred, as in the algorithms of Wormald \cite{Wor}, Duckworth and Zito \cite{DZ} and Hoppen and Wormald \cite{HW}. Phase~2 colours the forest $F=T_d\setminus I$ with $k-1$ colours by the greedy rule with forced colours of (1), where vertices with many neighbours in $F$ tend to come first. Phase~1 leaves a branching structure with finitely many classes of directed edges: for every class the two sides of the edge are independent. So the scalar equation for the probability that a vertex is still uncoloured becomes a system $x=G(x,t)$ with explicit polynomials. If the matrix $\partial G/\partial x$ at the largest solution $x(t)$ has spectral radius less than $1$ for all $t\in[0,1)$, then the messages of phase~2 become constant almost surely, and the limit is an exact proper colouring. For $(d,k)=(7,4)$ and $(10,5)$ this condition was verified with interval arithmetic for explicit thresholds $c_n$. The densities of $I$ are about $0.2985$ and $0.2496$.
+The lower bounds are those of (2). For the upper bounds the colouring is built in two phases. Phase~1 constructs an independent set $I$ by a local rule with $100$ rounds: in round $n$ an available vertex with $i$ available neighbours is activated with probability $\min(1,\max(0,c_n-i))$; an activated vertex without activated neighbours joins $I$, and its neighbours and all other activated vertices are no longer available. So vertices with few available neighbours are preferred, as in the algorithms of Wormald \cite{Wor}, Duckworth and Zito \cite{DZ} and Hoppen and Wormald \cite{HW}. Phase~2 colours the forest $F=T_d\setminus I$ with $k-1$ colours by the greedy rule with forced colours of (1), where vertices with many neighbours in $F$ tend to come first. Phase~1 leaves a branching structure with finitely many classes of directed edges: for every class the two sides of the edge are independent. So the scalar equation for the probability that a vertex is still uncoloured becomes a system $x=G(x,t)$ with explicit polynomials. If the matrix $\partial G/\partial x$ at the largest solution $x(t)$ has spectral radius less than $1$ for all $t\in[0,1)$, then the messages of phase~2 become constant almost surely, and the limit is an exact proper colouring. For $(d,k)=(7,4)$ and $(10,5)$ this condition was verified with interval arithmetic for explicit thresholds $c_n$. The densities of $I$ are about $0.2986$ and $0.2496$.
 ```
 
 *Still open.*

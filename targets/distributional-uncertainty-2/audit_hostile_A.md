@@ -67,7 +67,7 @@ Accepted wording for the sheet, with two clarifications (normalisation and "inde
 
 Small corrections in `constructor_A.md` (none affects a proof): R denotes the real line, a radius (4.1, 4.2) and the residual set (Theorem 2, 4.3); in Corollary 4 the hypotheses K ≥ 1 and |Σ_k| ≤ b_k can be dropped; Section 6 should list the works above instead of "search incomplete".
 
-Outdated by this result: item (iii) of the sheet N130 ("every admissible constant exceeds 2π"; still true, now weaker) and the same remark in `paper/one-sided-morgan-distribution/main.tex`, if it is there.
+Outdated by this result: item (iii) of the sheet N130 ("every admissible constant exceeds 2π"; still true, now weaker) and the same remark in `paper/one-sided-morgan-distribution/main.tex`, line 155 (with Proposition 3.1 (i), also still true).
 
 ## 6. Addition of the auditor: the same argument for N134 (semi-one-sided problem). Needs a second check
 
@@ -90,3 +90,12 @@ Numerical check: `code_audit_A/semi_one_sided_example.py` (F(x) = (sin πx/(πx)
 ## 7. Files
 
 `code_audit_A/`: `multiplier_exact.py`, `finite_scale_jensen.py`, `semi_one_sided_example.py`, `results.log`.
+
+## 8. Comparison with the blind reconstruction (opened at 04:16 PT, after the verdicts were saved)
+
+`blind_reconstruction_A.md` (level 1, md5 005260eec1d61c280cb44bf6cc033940) finds S1–S4 VALID with complete proofs and asks for no correction. It agrees with this audit in the remark that |Σ_k| ≤ b_k and K ≥ 1 are not used.
+- Upper bound: the same idea (Jensen in the upper half-plane against the harmonic measure of ℝ₋∖E), but at all heights and with a contour integral at the end, so that no almost-everywhere choice of x_0 is needed.
+- Sharpness: a different proof. The Mellin transform diagonalizes the projections onto ℝ₊ in x and in ξ; the component of Mellin frequency λ has the share 1/(1+e^{2πλ}) of its energy on negative frequencies, and a function near the phase point (a,b) has λ ≈ 2πab. This explains the constant 4π² = 2π·2π.
+- One statement more, which I checked line by line: the approximants exist for all a, b ≥ B, not only for b large in terms of a. So for prescribed a_k, b_k → ∞ the limsup along (a_k,b_k) is 4π² for generic f. The points that matter: (1−δ)/(1−δ/2) ≤ 1−δ/2; |φ''|/φ'² ≤ C(δ)/(am); ∫(2πb+|λ|/a)^{−2}dλ = a/(πb), which cancels the factor 1/a from |G|² ≤ C/a. **VALID**; it is on the sheet.
+
+Final version: 04:22 PT.

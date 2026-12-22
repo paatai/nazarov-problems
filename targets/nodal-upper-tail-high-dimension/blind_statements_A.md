@@ -27,22 +27,22 @@ $$\mathbb P^*\Big\{\sum_{a\in\mathcal C}\kappa_a\mathbf 1\{\kappa_a\ge M\}\ge\et
 **Claim B (core estimate for the ensembles).** Let $\mathcal C\subset X$ be a maximal set of points with mutual geodesic distances at least $1/L$, and for $a\in\mathcal C$ let $\kappa_a$ be the number of peaks within the distance $1/L$ from $a$. For every $\eta>0$ there are $M,L_0<\infty$ and $c,C>0$, depending only on $\eta$ and the constants of the ensemble, such that for $L\ge L_0$
 $$\mathbb P^*\Big\{\sum_{a\in\mathcal C}\kappa_a\mathbf 1\{\kappa_a\ge M\}\ge\eta L^m\Big\}\le Ce^{-cL^m}.$$
 
-**Claim C (the cost of many components in one ball).** Let $F$ be the Bargmann–Fock field, $\ell=0$, $B=\{|x|<1\}$. There are $c,C,p>0$ such that for all integers $\kappa\ge2$
-$$\exp(-C\kappa^{1+1/m}\log\kappa)\le\mathbb P\{N(F;B)\ge\kappa\}\le C\exp\big(-c\,\kappa^{1+1/m}(\log\kappa)^{-p}\big).$$
+**Claim C (the cost of many components in a bounded set).** Let $F$ be the field of Section 1 or a field as in Claim E below, let $\ell\in\mathbb R$, and let $U\subset\mathbb R^m$ be bounded, open and non-empty. There are $c,C,p>0$ such that for all integers $\kappa\ge2$
+$$\exp(-C\kappa^{1+1/m}\log\kappa)\le\mathbb P\{N(F-\ell;U)\ge\kappa\}\le C\exp\big(-c\,\kappa^{1+1/m}(\log\kappa)^{-p}\big).$$
 
 **Claim D (upper tails).** (i) Let $S\ni0$ be a bounded open convex set and $\nu(\ell)=\lim_{t\to\infty}t^{-m}\mathbb EN(F-\ell;(0,t)^m)$. For every $\varepsilon>0$ there are $c,C>0$ and $R_0$ with $\mathbb P\{N(F-\ell;RS)>(\nu(\ell)+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR^m}$ for $R\ge R_0$. (ii) For the ensembles, for every $\varepsilon>0$ there are $c,C>0$, depending only on $\varepsilon$ and the constants of the ensemble, with $\mathbb P\{N(f-\ell;X)\ge\mathbb EN(f-\ell;X)+\varepsilon L^m\}\le Ce^{-cL^m}$ for all $L\ge1$.
 
 **Claim E (fields holomorphic in a strip).** Let $F=q*W$, $W$ white noise on $\mathbb R^m$, $q\not\equiv0$ real on $\mathbb R^m$ and holomorphic in $\{|\operatorname{Im}z|<\tau\}$, $\tau>0$, with $|q(z)|\le A(1+|\operatorname{Re}z|)^{-\gamma}$ there, $\gamma>m$, and $\int e^{-b|\xi|}|\hat q(\xi)|^{-2}d\xi<\infty$ for some $b<\infty$. Then (i) Claim A and (ii) the bound of Claim D(i) hold for $F$.
 
-**Claim F (stationary band-limited fields).** Let $F$ be a stationary Gaussian field on $\mathbb R^m$ whose spectral density is bounded, compactly supported, and bounded below by a positive constant on some ball. Then (i) Claim A holds for $F$; (ii) for $\ell=0$, $\nu=\nu(0)$ and every $\varepsilon>0$ there are $c,C>0$ with $\mathbb P\{N(F;[0,R]^m)>(\nu+\varepsilon)R^m\}\le Ce^{-cR^m}$ for $R\ge1$.
+**Claim F (stationary band-limited fields).** Let $F$ be a stationary Gaussian field on $\mathbb R^m$ whose spectral density is bounded, compactly supported, and bounded below by a positive constant on some ball. Let $\ell=0$ and $\nu=\nu(0)$. Then (i) Claim A holds for $F$; (ii) for every $\varepsilon>0$ there are $c,C>0$ with $\mathbb P\{N(F;[0,R]^m)>(\nu+\varepsilon)R^m\}\le Ce^{-cR^m}$ for $R\ge1$.
 
 ## 3. Textbook facts that may be used
 
-Standard facts on Gaussian measures (Fernique, isoperimetric inequality); the area formula and the Kac–Rice formula; Bézout's theorem for non-degenerate real solutions of $m$ polynomial equations in $m$ variables; elementary facts on Chebyshev polynomials.
+Standard facts on Gaussian measures (Cameron–Martin formula, Fernique's theorem, isoperimetric inequality, Anderson's and Šidák's inequalities); the area formula and the Kac–Rice formula; Bézout's theorem for non-degenerate real solutions of $m$ polynomial equations in $m$ variables; elementary facts on Chebyshev polynomials.
 
 ## 4. Verified reductions and facts (earlier results of this project; not to be proved again)
 
-- (R1) If Claim A holds for the field $F$ of Section 1 and the level $\ell$, then so does Claim D(i). If Claim F(i) holds at the level $0$, then so does Claim F(ii). (Gaussian isoperimetry; all exceptional events other than that of Claim A have probability at most $e^{-cR^m}$.)
+- (R1) If Claim A holds for the field $F$ of Section 1 and the level $\ell$, then so does Claim D(i). If Claim F(i) holds, then so does Claim F(ii). (Gaussian isoperimetry; all exceptional events other than that of Claim A have probability at most $e^{-cR^m}$.)
 - (R2) If Claim B holds for an ensemble and a level $\ell$, then so does Claim D(ii).
 - (R3) For the ensembles, the number of components of $X\setminus\{h=\ell\}$ is at most $CL^{qm}$ for every $h\not\equiv\ell$ in the span of the ensemble; $q=2$ for (K), $q=1$ for (T), (S).
 - (R4) For the fields of Claim E the implication (i) $\Rightarrow$ (ii) is *not* a recorded result; it is a part of the claim. Recorded for these fields and every $\ell$: almost surely $\ell$ is a regular value of $F$ and of its restrictions to the coordinate planes of all dimensions through the points of $\mathbb Z^m$; the mean number of components of $\{F=\ell\}$ in a unit cube of such a plane is finite; $\nu(\ell)$ exists and $\mathbb EN(F-\ell;(0,t)^m)\le\nu(\ell)t^m$ for all $t>0$; and $\sum_{u\in\mathbb Z^m}\sup_{u+[0,1]^m}(|h|+|\nabla h|)^2\le C\|g\|_{L^2}^2$ for $h=q*g$.

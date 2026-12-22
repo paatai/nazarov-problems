@@ -26,7 +26,7 @@
 \textbf{Source:} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233 \cite{NSV}. \S1 (``Motivation and the results''), paragraph after Theorem~B, p.~5 of arXiv v2.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved in the natural reading (the source asks for
-``results in that spirit'' and fixes no statement): rules for the Bang degree of products (in regular classes), quotients (in classes
+``results in that spirit'' and fixes no statement): rules for the Bang degree of products (in every class), quotients (in classes
 closed under division, for denominators bounded away from $0$), derivatives (in both directions) and linear combinations (through the
 Wronskian). Examples show that lower bounds for the denominator and for the oscillation, and some measure of linear independence,
 cannot be omitted --- see the section \emph{Our progress} below.
@@ -69,25 +69,24 @@ verified (passed hostile audit and blind reconstruction) --- solved in the natur
 
 \smallskip\noindent\textbf{Notation.} $A(j)=M_j/M_{j-1}$, a nondecreasing sequence. $N_A^{(\theta)}(\varepsilon)$ is the largest $N$ with
 $\sum_{\log(1/\varepsilon)<j\le N}1/A(j)<\theta$, and $N_A=N_A^{(e)}$; so $\mathfrak n_f=N_A(\|f\|)$. All norms are sup norms on $[0,1]$, and
-functions are real-valued. $\mathcal C_{\lambda A}$ is the class with $\lambda^jM_j$ in place of $M_j$. The class is \emph{regular} if
-$\gamma=\sup_{s\ge1}sA'(s)/A(s)<\infty$ \cite[\S1]{NSV}. The Bang degree depends only on $\|f\|$ and on the class; so each rule consists of a
+functions are real-valued. $\mathcal C_{\lambda A}$ is the class with $\lambda^jM_j$ in place of $M_j$. The Bang degree depends only on $\|f\|$ and on the class; so each rule consists of a
 class for the new function and a lower bound for its norm.
 
 \smallskip\noindent\textbf{Results.}
 \begin{itemize}
-\item[(1)] \emph{Products.} Let $\mathcal C_A$ be regular. There is $C=C(\gamma)$ such that for all nonzero $f,g\in\mathcal C_A$ with finite Bang
-degrees, $fg\in\mathcal C_{2A}$ and
+\item[(1)] \emph{Products.} For every class $\mathcal C_A$ and all nonzero $f,g\in\mathcal C_A$ with finite Bang degrees, $fg\in\mathcal C_{2A}$ and
 \[
-\log\frac1{\|fg\|}\le C(\mathfrak n_f+\mathfrak n_g+1),\qquad
-\mathfrak n^{(2A)}_{fg}\le N_A^{(2e)}\bigl(e^{-C(\mathfrak n_f+\mathfrak n_g+1)}\bigr),
+\log\frac1{\|fg\|}\le8(\mathfrak n_f+\mathfrak n_g+2),\qquad
+\mathfrak n^{(2A)}_{fg}\le N_A^{(2e)}\bigl(e^{-8(\mathfrak n_f+\mathfrak n_g+2)}\bigr),
 \]
-where $\mathfrak n^{(2A)}$ is the Bang degree in $\mathcal C_{2A}$. In the Cauchy classes $M_j=j!\,r^{-j}$, $r\le1$, the constant is absolute and
-the second bound is linear: $\mathfrak n^{(2A)}_{fg}<e^{2e/r}(C(\mathfrak n_f+\mathfrak n_g+1)+1)$. The proof uses, for intervals $I\subset[0,1]$ and
-measurable $E\subset I$ with $|E|>0$,
+where $\mathfrak n^{(2A)}$ is the Bang degree in $\mathcal C_{2A}$. In the Cauchy classes $M_j=j!\,r^{-j}$ the second bound is linear:
+$\mathfrak n^{(2A)}_{fg}<e^{2e/r}(8(\mathfrak n_f+\mathfrak n_g+2)+1)$. The proof uses an inequality of Remez type: for every class, every $f\not\equiv0$ in it with
+finite Bang degree, every interval $I\subset[0,1]$ and every measurable $E\subset I$ with $|E|>0$,
 \[
-\|f\|_I\le\Bigl(\frac{C|I|}{|E|}\Bigr)^{2(\mathfrak n_f+C)}\|f\|_E ,
+\|f\|_I\le\Bigl(\frac{200|I|}{|E|}\Bigr)^{\mathfrak n_f+1}\|f\|_E .
 \]
-which is \cite[Theorem~B]{NSV} in a normalization that is correct for every $f$ (see the remark on Theorem~B in N143).
+For $\mathfrak n_f\ge1$ this contains \cite[Theorem~B]{NSV}, where the exponent is $2\mathfrak n_f$ and the constant is $4e^{4+\gamma(2\mathfrak n_f)}$,
+$\gamma(n)=\sup_{1\le s\le n}sA'(s)/A(s)$ (see the remark on Theorem~B in N143). For $\mathfrak n_f=0$ the exponent $1$ is best possible.
 \item[(2)] \emph{Quotients.} Let $(M_i/i!)^{1/i}\le H(M_k/k!)^{1/k}$ for $1\le i\le k$; by Section~\ref{sec:prev} these are the classes closed
 under division. If $f,g\in\mathcal C_A$, $f\not\equiv0$ and $|g|\ge b$ on $[0,1]$, $0<b\le1$, then $\frac b2f/g\in\mathcal C_{\lambda A}$ with
 $\lambda=2H/b$, and its Bang degree there is at most $N_A^{(\lambda e)}\bigl(\frac b2e^{-(\mathfrak n_f+1)}\bigr)$. In the Cauchy classes this is a linear
@@ -110,9 +109,8 @@ such that for all $c_1,\dots,c_m$ with $\sum|c_i|=1$ the function $g=\sum c_if_i
 \mathfrak n_g\le N_A\Bigl(e^{-2^{m-1}(\log^+(1/\|W\|)+C)}\Bigr).
 \]
 Bounds for $\mathfrak n_{f_1},\dots,\mathfrak n_{f_m}$ alone do not suffice (Section~\ref{sec:prev}).
-\item[(5)] \emph{Zeros.} The multiplicity of each zero of $f$ in $[0,1]$ is at most $\mathfrak n_f$. The number of all zeros, counted with
-multiplicity, is at most $\mathfrak n_f$ if $|f|$ attains its maximum at an end-point of $[0,1]$, and at most $2\mathfrak n_f$ in general. (For the
-proof of Theorem~A in \cite{NSV} see the remark in N145.)
+\item[(5)] \emph{Zeros.} The number of zeros of $f$ in $[0,1]$, counted with multiplicity, is at most $\mathfrak n_f$. This is \cite[Theorem~A]{NSV}. The
+printed proof has a gap if $|f|$ has its maximum in $(0,1)$; a complete proof is on the sheet N143 (section on previous results) and in the paper cited below.
 \end{itemize}
 
 \noindent\emph{Main ideas of the proofs.}
@@ -121,10 +119,13 @@ proof of Theorem~A in \cite{NSV} see the remark in N145.)
 $|f|\le e^{-k}$ at all points of $[0,1]$ at distance at most $\frac1e\sum_{j=k}^N1/A(j)$ from $y$, $1\le k\le N$. This is better by a factor $e$ than
 the bound for $|f|$ that follows from \cite[Lemma~2.1]{NSV}. For the proof let $\varphi_j(h)$ be the supremum of $|f^{(j)}|/M_j$ at distance at most $h$ from
 $y$; then $\varphi_j(h)\le A(j+1)\int_0^h\varphi_{j+1}$ and $\varphi_j\le1$, and downward induction on $j$ compares $\varphi_j$ with an explicit piecewise
-exponential function. There is a version for small, nonzero derivatives at $y$. The lemma removes the rounding of
-$\log\|f\|^{-1}$ in the proofs of \cite{NSV}: no point of $[0,1]$ is flat of order $\mathfrak n_f+1$. The same recursion works along a path that starts at a
-maximum point of $|f|$ and meets zeros of $f,f',f'',\dots$ in this order; with Rolle's theorem this gives (5).
-\item \emph{(1).} The Remez-type inequality is proved as in \cite[\S4]{NSV}. It shows that $|f|$ and $|g|$ are not small outside a set of measure at most $\frac23$.
+exponential function. The lemma removes the rounding of $\log\|f\|^{-1}$ in the proofs of \cite{NSV}. The same recursion works along a path that meets
+zeros of $\dots,f'',f',f$ in this order and ends at a maximum point of $|f|$; with Rolle's theorem this gives (5) if this point is an end-point of $[0,1]$.
+\item \emph{(1).} The recursion also works if the values of $f^{(j)}$ at the points of the path are not zero, but at most $te^{j-N-1}M_{j+1}$, $0\le j<N$; then
+$1/A(j)$ has to be replaced by $1/A(j)-t$. Let $t=|E|/(4\mathfrak n_f+4)$, and let $P$ be the interpolation polynomial of $f$ at $N$ well-spaced points of $E$ on one side of a
+maximum point of $|f|$, with a suitable $N\le\mathfrak n_f+1$. By Rolle's theorem there are points $\xi_0\le\dots\le\xi_{N-1}$ with $f^{(j)}(\xi_j)=P^{(j)}(\xi_j)$. If all these
+values were at most $te^{j-N-1}M_{j+1}$, then $|f|$ would be too small at its maximum point. So $M_{j+1}|I|^{j+1}/(j+1)!$ is bounded by a multiple of $\|f\|_E$ for
+some $j<N$, and interpolation of degree $j$ gives the inequality of Remez type. It shows that $|f|$ and $|g|$ are not small outside a set of measure at most $\frac23$.
 \item \emph{(2).} The $k$-th Taylor coefficients of $1/g$ are bounded by $\sum_mb^{-m-1}\sum_{l_1+\dots+l_m=k}\prod_iM_{l_i}/l_i!$, and each product is at most
 $H^kM_k/k!$. Moreover $\|f/g\|\ge\|f\|>e^{-(\mathfrak n_f+1)}$.
 \item \emph{(3).} The mean value theorem gives $\|f'\|\ge\omega$; Landau's inequality gives
@@ -136,20 +137,23 @@ Landau's inequality passes from $g^{(j)}$ to $g$.
 \noindent\emph{Novelty and credit.} For the Bernstein degree the counterparts of (1)--(4) are in \cite{NYa} (Section~\ref{sec:prev}). The inclusion in (2)
 is classical, and for $A(j)/j$ increasing to $\infty$ the rule follows from \cite{GK14}. The first bound in (3) uses the shift rule
 \cite[Lemma~2.8]{Rai1}, \cite[(25)]{Ban53}; in the usual classes a bound of $\mathfrak n_f$ by the Bang degree of $f'$ also follows from
-\cite[Corollary~1.15]{Rai1}. The bound $2n$ for the number of zeros, with a rounded degree $n\ge\mathfrak n_f$, is \cite[Proposition~10.1]{Rai1}. As far as we can tell the
-other statements are new.
+\cite[Corollary~1.15]{Rai1}. The bound $2n$ for the number of zeros, with a rounded degree $n\ge\mathfrak n_f$, is \cite[Proposition~10.1]{Rai1}. The known
+inequalities of Remez type, \cite[Theorem~B]{NSV}, \cite[Theorem~5.1]{Rai3} and \cite[Theorem~B.1]{Rai1}, have twice the (rounded) degree as exponent and a
+constant that depends on the class. As far as we can tell the other statements are new.
 
 \noindent\emph{What remains open} (beyond the question of the source).
 \begin{itemize}
-\item Good constants; products with constants that do not depend on $\gamma$.
+\item Good constants.
 \item Quotients in classes that are not closed under division; there $f/g$ need not lie in a multiple of any $\mathcal C_{\lambda A}$. Quotients in which
-zeros of $g$ in $[0,1]$ cancel are not treated above.
+zeros of $g$ in $[0,1]$ cancel are reduced in the paper cited below (Remark~5.2) to denominators without zeros, but not bounded in terms of $\mathfrak n_f$ and $\mathfrak n_g$.
 \end{itemize}
-For an interior maximum of $|f|$ the bound $\mathfrak n_f$ for the number of zeros holds too; a proof, checked by a second reader, is on the sheet N143 (section on previous results).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit records: \texttt{targets/bang-degree-2/AUDIT.md} and \texttt{targets/bang-degree/AUDIT.md} (hostile audits and blind reconstructions, December 2026).
+\noindent Paper: Curated by Paata Ivanisvili, \emph{On the Bang degree of smooth functions: polynomials, arithmetic operations and changes of variable} (\texttt{paper/bang-degree/main.pdf}, 18~pp.; paper final, passed two independent paper audits). The same paper treats N143 and N145.
+
+\noindent Audit records: \texttt{targets/bang-degree-2/AUDIT.md} and \texttt{targets/bang-degree/AUDIT.md} (hostile audits and blind reconstructions, December 2026); for (1) in the
+present form, without the condition of regularity in \cite{NSV}, \texttt{paper/bang-degree/SECOND\_CHECK\_optional.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NSV} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233.
@@ -161,5 +165,6 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \bibitem{RS16} A.~Rainer, G.~Schindl, \emph{Equivalence of stability properties for ultradifferentiable function classes}, Rev.\ R.\ Acad.\ Cienc.\ Exactas F\'is.\ Nat.\ Ser.\ A Mat.\ RACSAM \textbf{110} (2016), no.~1, 17--32, DOI 10.1007/s13398-014-0216-0, arXiv:1407.6673.
 \bibitem{Rai1} A.~Rainer, \emph{Effective quasianalytic Remez inequalities on tame sets}, arXiv:2606.08183 (2026).
 \bibitem{Rai2} A.~Rainer, \emph{B\'ezout bounds and rational points on quasianalytic graphs}, arXiv:2610.21725 (2026).
+\bibitem{Rai3} A.~Rainer, \emph{Quantitative tame properties of differentiable functions with controlled derivatives}, Nonlinear Anal.\ \textbf{237} (2023), 113372; arXiv:2208.04006.
 \end{thebibliography}
 \end{document}

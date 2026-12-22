@@ -2,52 +2,50 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/radial-multipliers-decoupling
 
-**Status: draft 1, before the paper audits** (03:30 PT, Tuesday 22 December 2026).
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: "Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher". 23 pages, `amsart`.
-- Target: `targets/radial-multipliers-decoupling`; problems N157, N159, N160, N219 (Heo, Nazarov, Seeger, Acta Math. 206 (2011) and J. Geom. Anal. 21 (2011)).
-- Files:
+- **Title:** Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher. **Pages:** 24, `amsart`, 24 references. **Date:** 04:21 PT, 22 December 2026.
+- **Problems:** N157, N159, N160, N219 (Heo, Nazarov, Seeger, Acta Math. 206 (2011) and J. Geom. Anal. 21 (2011)). The paper answers all four for every d ≥ 3; the case d = 2 is due to X. Lai (preprint). **Target:** `targets/radial-multipliers-decoupling`, `AUDIT.md` e4ffc1b87bfd088376399125dc296ce6.
+- **Paper audits** of draft 1 (`main.tex` a697081fd1c329b58531625483691d0a, 23 pages): `AUDIT_paper_1.md` 0f4fe48deafbb3210e30925d1eafeabe (ACCEPT WITH FIXES, 0 fatal, 1 major, 8 minor); `AUDIT_paper_2.md` 86e32dabb76905b7fd4356bae36a1d93 (ACCEPT WITH FIXES, 0 fatal, 0 major, 9 minor; joins the major point of audit 1 after the comparison). The major point is the credit to X. Lai, not mathematics. Both auditors read every proof line by line, including d = 3, and found all of them complete and correct.
+- **Changes against draft 1:** `REVISIONS.md`. **Deviations from the audits:** none in substance; where both treat the same point, one text is used. Three small additions at the merge: "in an equivalent form" (Cladek's conjecture), "except for Proposition 5.1" (credit sentence), a shorter convention on p_♯.
 
 | File | md5 |
 |---|---|
-| `main.tex` (1101 lines) | a697081fd1c329b58531625483691d0a |
-| `main.pdf` (23 pages) | dc0f56fe42ffea223440231536c67955 |
+| `main.tex` (1103 lines) | 94e6e5681304d82ee65661bd63ee0ffc |
+| `main.pdf` (24 pages) | fe272566a63bc2f85ba6b2207a0b1d58 (changes with every build) |
 
-- Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed.
-
-## THE CASE d = 3 IS NOT RELEASED YET
-
-The case d = 3 with arbitrary coefficients (Section 6; with it Theorems 1.1–1.5 for d = 3) is complete in the text, but **it waits for the second blind reconstruction** (`blind_reconstruction_d3_C.md`, in progress, expected about 07:00 PT on 22 December 2026). This is said only here and not in the paper.
-So far for d = 3: `audit_hostile_d3_C.md` (VALID, of the text on which Section 6 is based), `audit_hostile_d3_A.md` and `audit_hostile_d3_B.md` (VALID, of the parallel proof in `blind_reconstruction_A.md`, Section 11b), `blind_reconstruction_d3_A.md` (with hints).
-
-*If a gap is found:* the case d ≥ 4 is independent of Section 6. Then replace "d ≥ 3" by "d ≥ 4" in the statements and drop Section 6. For d = 3 the results on radial multipliers would remain by another proof (product coefficients; `constructor_A.md`, `constructor_B.md`), which is not in the paper.
+Compilation: `TZ=America/Los_Angeles nice -n 10 pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. No proof uses a computation; the scripts in `code_audit1/` and `code_audit2/` are numerical tests of the auditors.
 
 ## What rests on what
 
 | Range (d ≥ 3) | Inputs |
 |---|---|
-| p < 2(d+1)/(d+3), q > 2(d+1)/(d−1) | refereed: Bourgain–Demeter, Theorem 1.2; Heo–Nazarov–Seeger 2011 (J. Geom. Anal.), Corollaries 1.3 and 1.4 |
-| 2(d+1)/(d+3) ≤ p < 2d/(d+1), 2d/(d−1) < q ≤ 2(d+1)/(d−1) | in addition two unrefereed preprints: (LS)_d = Theorem 1.2 of the manuscript of N158, rescaled; (RS)_d = Theorem 1 of F. Temur, arXiv:2611.07085 |
+| p < 2(d+1)/(d+3), q > 2(d+1)/(d−1); for d = 3: p < 4/3, q > 4 | **refereed only:** Bourgain–Demeter, Theorem 1.2; for (1.1) and for the cone multipliers also Heo–Nazarov–Seeger 2011 (J. Geom. Anal.), Corollaries 1.4 and 1.3 |
+| 2(d+1)/(d+3) ≤ p < 2d/(d+1), 2d/(d−1) < q ≤ 2(d+1)/(d−1) | in addition **two unrefereed preprints:** (LS)_d = Theorem 1.2 of the manuscript of N158 (25 October 2026), rescaled; (RS)_d = Theorem 1 of F. Temur, arXiv:2611.07085, which is deduced from that manuscript |
+| failure for p ≥ 2d/(d+1) | nothing |
 
-The paper says this in the abstract, in Section 1.2 (convention on p_♯) and, with the exact ranges, in Section 1.3. In the theorems the second range is conditional: "if (LS)_d and (RS)_d hold".
+The paper says this in the abstract, in each of Theorems 1.1–1.5 ("or p < p_c if (LS)_d and (RS)_d hold") and, with the exact ranges, in Section 1.3. Both preprints were read completely by at least two readers of the project (`AUDIT.md`). For d = 3 there is a second pair of unrefereed sources (Section 1.3), not used and not checked. If an error is found in one of the preprints, the first row of the table remains.
 
-## Sources (md5)
+## Who checked what
+
+| Part | Checks before the paper audits |
+|---|---|
+| Sections 2–5 and 7 for d ≥ 4; (1.1) for d ≥ 3 | hostile audits A1, A, B; blind reconstruction A (first row of the table above); for the second row audit B and the recorder's third reading |
+| **Section 6 (d = 3, arbitrary coefficients)** | hostile audits d3_A, d3_B (of a parallel proof), d3_C (of the text on which Section 6 is based); reconstructions d3_A, d3_B and d3_C (d3_C with its own incidence lemma; final 04:06 PT, 22 December); all VALID |
+| Section 7.4, second statement of Theorem 1.3; the common form of Proposition 5.1; the general exponent p_♯ in Sections 4 and 5 | none; written for the paper. Both paper auditors: complete and correct |
+
+All statements were read again by both paper auditors. The three additions at the merge named above were read only by the writer.
+
+## Sources
 
 | File in `targets/radial-multipliers-decoupling/` | md5 |
 |---|---|
-| `AUDIT.md` | 61a5d1714af8e1b5b1505f19fea35af7 |
-| `blind_reconstruction_A.md` | 491b58e95b4522b289db2881b5c2ce3b |
+| `blind_reconstruction_A.md` | 0ebad9474113d046cc19df711ddc1a21 |
 | `blind_reconstruction_d3_B.md` | a4809d2961af1d524fc8a725f0fc4bc4 |
-| `constructor_B.md` | 851b966a31bcd945070a8ca50bdad3d6 |
+| `blind_reconstruction_d3_A.md` | 773f2e528f9c74266759e9dc2c95fe0b |
+| `blind_reconstruction_d3_C.md` | 0756b9f5c685da043cc33717a3ed9511 |
 | `constructor_A.md` | 64e3bca4ab34981274157ca206710435 |
-| `audit_hostile_A1.md` | 064c5fb7250ea8281ac09d33846d96ac |
-| `audit_hostile_A.md` | e693a5b0faa9f22f263db30f3b08689f |
-| `audit_hostile_B.md` | c432b74d935988df4146c9dff47b1441 |
-| `audit_hostile_d3_A.md` | f70e47cc77f711d1cd72fe479aec678a |
-| `audit_hostile_d3_B.md` | 490dc7363bdee2c9ce7ec510b0e39fef |
-| `audit_hostile_d3_C.md` | c7c2c4efed47fe3cdb01d40bac815cb3 |
-
-Priority check of the two earlier manuscripts on d = 3 (bc-04a3f297): `catalog/recheck/check_d3_priority.md` (6510f6838a1b93f12913019ea4937e4c): they contain neither an estimate without loss, nor Sph(p,3) for any p > 1, nor bounds for cone multipliers. They are cited in Section 1.3 as a second source of the inputs for d = 3.
+| `constructor_B.md` | 851b966a31bcd945070a8ca50bdad3d6 |
 
 | Section | Source |
 |---|---|
@@ -56,32 +54,32 @@ Priority check of the two earlier manuscripts on d = 3 (bc-04a3f297): `catalog/r
 | 4 (iterated density decomposition) | blind A, Proposition 5 |
 | 5 (level sets, d ≥ 4, strong type) | blind A, Propositions 6, 8, 13 and Theorem 14 |
 | 6 (d = 3) | d3_B, Sections 2–6 |
-| 7 (applications) | blind A, Sections 9 and 11; `constructor_B.md`, Sections 12 and 14 |
+| 7 (applications) | blind A, Sections 9 and 11; `constructor_B.md`, Sections 12 and 14; Section 7.4, second part: new |
 
-## Deviations from the reports
+## Deviations from the reports of the target
 
 1. *One proposition for both cases* (Proposition 5.1: passage from the local L² bounds to the whole space). For d ≥ 4 it is a computation with scalar products, for d = 3 it is the deletion of contacts. Everything else is the same for all d ≥ 3.
-2. *General exponent.* Blind A works at the exponent 2(d+1)/(d−1). Sections 4 and 5 use only 1 < p_♯ < 2 and the two local estimates of Proposition 3.1, so they are written for both exponents (this was noted in all three audits of d = 3).
-3. *d = 3.* In d3_B the amplitudes have the scale X^(1/4); here X^(1/2), because the cubes for L² have the side X = D² (as in blind A). This enters only through A₀ ≤ A₁/2 (Section 6.5, Step 3). The three equal numbers κ = γ = η are one number κ. The errors are V^(−2) in place of U^(−1).
+2. *General exponent.* Blind A works at the exponent 2(d+1)/(d−1). Sections 4 and 5 use only 1 < p_♯ < 2 and the two local estimates of Proposition 3.1, so they are written for both exponents.
+3. *d = 3.* In d3_B the amplitudes have the scale X^(1/4); here X^(1/2), because the cubes for L² have the side X = D². This enters only through A₀ ≤ A₁/2 (Section 6.5, Step 3). The three equal numbers κ = γ = η are one number κ. The errors are V^(−2) in place of U^(−1).
 4. *Scalar products.* Lemma 2.2 contains blind A, Lemma 7, and d3_B, Lemma 3.2, in one statement for all d.
-5. *Consequences.* The characterization of radial multipliers and the weak type bound are deduced from the published Corollaries 1.4 and 1.3 of Heo, Nazarov and Seeger. The inequality for multipliers supported in an annulus and the endpoint of local smoothing are proved in full.
-   For local smoothing the gain 2^(−εℓ) comes from interpolation with an elementary L¹ bound (as in blind A, (11.1), and `constructor_A.md`, Lemma 12.1), not from the density; the discrete inequality is applied directly to half-waves, not to spherical measures.
-6. *Added:* boundedness of the cone multipliers above the critical order (Theorem 1.3, second statement). It follows from the weak type bound by interpolation with L² and a subordination formula (seven lines, Section 7.4). It is known for p < 2(d+1)/(d+3); beyond, it is claimed by D. Goel (credited). This short proof is not in the reports; please check it.
-7. *Left out:* the proof for product coefficients in dimension three; Theorem G of `constructor_A.md` (from one annulus and one exponent to all radial multipliers, d ≥ 2), which is not needed here; the proof of N159(a) from local smoothing alone (`constructor_B.md`, Section 13).
-8. Remark 6.1 (the L² bound is false for d = 3) has a complete proof; it was checked in `audit_hostile_d3_C.md` and is not used.
+5. *Consequences.* The characterization of radial multipliers and the weak type bound are deduced from Corollaries 1.4 and 1.3 of Heo, Nazarov and Seeger. The inequality for multipliers supported in an annulus and the endpoint of local smoothing are proved in full. For local smoothing the gain 2^(−εℓ) comes from interpolation with an elementary L¹ bound, not from the density.
+6. *Added:* boundedness of the cone multipliers above the critical order (Theorem 1.3, second statement), by interpolation of the weak type bound with L² and a subordination formula. The proof of N159(a) on the sheet uses (LS)_d alone; the one in the paper is shorter but uses (LS)_d and (RS)_d in the second range.
 
-## What a referee should check first
+## Results of the target that are not in the paper
 
-1. Proposition 3.1(a): order of the removal of the masks, Fourier supports, cancellation of the powers of Z.
-2. Proposition 4.1, Step 4: identity (4.11), and the cubes of side D², on which the third coordinate is bounded.
-3. Proof of Proposition 5.2: order of the choices δ → k → B → L₀; the constants do not depend on μ, U or the set.
-4. Lemma 6.3, Step 3: sizes of the error terms. Lemma 6.6: the constant 1 + 1/H. (6.17): bounds uniform in the number of steps.
-5. Section 6.5, Step 10: only the amplitude of the smaller sphere is removed near a contact.
-6. Section 7.4 (see deviation 6) and the use of Corollaries 1.3 and 1.4 of Heo, Nazarov and Seeger (stated there for d ≥ 2 under Sph(p₁,d), p₁ < 2d/(d+1)).
-7. Credits in Sections 1.4 and 1.5, in particular to X. Lai's two preprints.
+- Theorem G of `constructor_A.md`: from the annulus inequality at one exponent to all bounded radial multipliers, for every d ≥ 2 (Theorem 2 on the sheet N157). Not needed here, because Sph(p,d) is proved.
+- The proof for product coefficients in dimension three (`constructor_A.md`, `constructor_B.md`).
+- The proof of N159(a) from local smoothing alone (`constructor_B.md`, Section 13; sheet N159).
+- The bound H¹ → L^{1,∞} for the cone multiplier of order (d−1)/2, see `REVISIONS.md`, "Not used".
 
-## References
+## Priority and references
 
-Checked on 22 December 2026 with Crossref or arXiv: all journal data. Statements compared with the sources: Bourgain–Demeter, Theorem 1.2; Heo–Nazarov–Seeger (Acta), Theorems 1.1, 1.2 and the quotation (arXiv v2, p. 2); Heo–Nazarov–Seeger (J. Geom. Anal.), Hypothesis Sph, Theorem 0.1, Corollaries 1.3, 1.4 and the quotation (arXiv, pp. 2–4); Problem 10 in arXiv:1701.06637; Roos–Seeger, arXiv:2511.11283v2, p. 26; Guth–Wang–Zhang, footnote 2; Cladek, Theorems 1.2, 1.4; Kim, arXiv:1511.00019, Theorem 1.1; the two preprints of Lai (section numbers); Temur, arXiv:2611.07085, Theorem 1; the manuscript of N158, Theorem 1.2.
-The journal versions of the two papers of Heo, Nazarov and Seeger were not accessible from here; page numbers of quotations are those of the arXiv versions.
-The title of X. Wang's text (arXiv:2611.30274) contains the name of a company and is therefore not printed. No computation is used in the paper, so there is no folder `code/`.
+- Priority check of the two earlier manuscripts on d = 3: `catalog/recheck/check_d3_priority.md` (6510f6838a1b93f12913019ea4937e4c): they contain neither an estimate without loss, nor Sph(p,3) for any p > 1, nor bounds for cone multipliers. Both paper auditors searched again on 22 December 2026 and found nothing.
+- Journal data: Crossref (paper audits 1 and 2). Statements compared with the sources: see Section 2 of audit 1 and Section 4 of audit 2; at the merge also Cladek, Conjecture 1.1 (arXiv version), the question in Lee–Rogers–Seeger, and Gan–He–Li–Wu, Theorem 1.3.
+- The journal versions of the two papers of Heo, Nazarov and Seeger were not accessible from here; page numbers of quotations are those of the arXiv versions.
+- The title of X. Wang's text (arXiv:2611.30274) contains the name of a company and is therefore not printed. The entries [7], [14], [15] name the preprint server, which is needed to find them.
+
+## To be updated elsewhere
+
+- Sheets N157, N159, N160, N219: done (paragraph on the paper). N157 also: number of Cladek's conjecture.
+- `REPORT.md`, line 389 ("23", "in preparation"), and the other generated lists: 24 pages, final.

@@ -131,3 +131,13 @@ and equality holds for all $f$ in a residual subset of $L^2(\mathbb R)$, even wi
 ## 9. Second problem N131 (short look only)
 
 N131 asks for the sharp exponent kappa* in C(E,Sigma) <= A e^{(kappa*+delta)|E||Sigma|}; known: pi <= kappa* < 10.6, and intervals are optimal when one set is an interval. A lower bound above pi would refute the conjecture that two intervals are the worst case. Estimated by hand (heuristic, not a proof): combs of short intervals with matching periods in E and Sigma concentrate far worse than intervals of the same measures (deficit e^{-2 pi u} against a product 4u^2), and adding far pieces to an interval pair cannot raise the exponent, because the tails of the extremal function decay only like 1/|x|. No new idea; no result is claimed for N131.
+
+## Errata after the audit
+
+22 December 2026, 04:20 PT. Hostile audit A (`audit_hostile_A.md`) and blind reconstruction A (`blind_reconstruction_A.md`, level 1): all claims VALID. Nothing in the proofs changes.
+- E1. Notation: the letter R stands for the real line, for a radius (4.1, 4.2) and for the residual set (Theorem 2, 4.3, 4.4). Read "the residual set G" in the last three places and "the radius r" in 4.1 and 4.2.
+- E2. Theorem 1 and Theorem 2: a and b tend to infinity independently of each other.
+- E3. Corollary 4: the hypotheses K >= 1 and |Sigma_k| <= b_k are not used; every K > 0 is allowed.
+- E4. Theorem 2 holds along prescribed sequences: for any given a_k, b_k -> +infinity the limsup along (a_k, b_k) is 4 pi^2 for generic f. This does not follow from 4.2, where b must be large in terms of a. It follows from the second proof of the density statement (blind reconstruction, Section 3 and Section 7 (a); Mellin transform), which gives approximants for all a, b >= B.
+- E5. Section 6 (literature): the search was completed by the audit (its Section 4) and by the blind reconstruction (its Section 8). The verdict is now "new as far as we can tell; short, by classical means". Malman's paper arXiv:2310.20188 is accepted by Amer. J. Math. (2026).
+- E6. Section 8 (sheet text): the sheet has a later version of this text.

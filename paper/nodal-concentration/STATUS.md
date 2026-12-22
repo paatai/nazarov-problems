@@ -35,8 +35,10 @@ The version before: `main.tex` md5 `2a36bf9bef775492b9c9ad517d63095b`, `main.pdf
   paper, the code and this file where such names occur.
 - Build: pdflatex run three times after the revisions; final log clean (no errors, warnings, overfull/underfull boxes or undefined
   references); auxiliary files removed.
-- Status: **revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS
-  (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`); every requested change and the optional suggestions applied are listed in `REVISIONS.md`.
+- Status of version 1: **FINAL**. Both paper audits returned PASS WITH MINOR REVISIONS
+  (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`); every requested change and the optional suggestions applied are listed in `REVISIONS.md`,
+  and both auditors confirmed the revisions with PASS on 6 December 2026, 15:30 and 15:31 PT. (Line corrected on 22 December 2026, 04:20 PT:
+  it still said that the confirmation was awaited.)
 
 ## Contents (19 pages)
 1. Introduction: verbatim quotes of NS09 Theorem 1.1 and Remark 1.2 (arXiv version) and of the ICM 2010 restatement (Theorem 5.7,

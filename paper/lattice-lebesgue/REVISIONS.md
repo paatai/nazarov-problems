@@ -137,3 +137,56 @@ A.~E. Alsalem, \emph{A proof of the inverse and strong Littlewood conjectures}, 
 No theorem, proof or number changed.
 
 md5: `main.tex` b4b4c3fa6074e8289d5b61509f14d5fe, `main.pdf` 5d6b467a6a9862eb7fd94cd4b4531d8a. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 3.2 (04:19 PT, 22 December 2026): the later results on sets that are not convex; the paper stays FINAL
+
+Reason: sheet N223 (`targets/lebesgue-lipschitz-domains`, `targets/quasiperiodic-halos` and the later passes named there): the bound c lnⁿN for large classes of sets in every dimension, and for quasi-periodic sets with Hölder continuous profiles.
+
+1. Version line on the first page.
+   - Old: `\date{Version 3.1, 22 December 2026}`
+   - New: `\date{Version 3.2, 22 December 2026}`
+2. Abstract, new last sentence.
+   - Old: `it follows from the results above, and for polygons it is classical.
+\end{abstract}`
+   - New: `it follows from the results above, and for polygons it is classical. (Added in version~3.2: in later work the conjecture has been proved in every dimension for large classes of sets that are not convex, among them Lipschitz and H\"older domains and semialgebraic sets; in general it is still open. See the note at the end of Section~\ref{sec:results}.)
+\end{abstract}`
+3. Section 1.2 (known results), item "Exponent one", last sentence.
+   - Old: `it implies $L_N(W)/\ln N\to\infty$ for every such $W$.`
+   - New: `it implies $L_N(W)/\ln N\to\infty$ for every such $W$. (Added in version~3.2: for every bounded domain $W\subset\R^n$, $n\ge2$, and every set between $W$ and its closure, $L_N(W)/\ln N\to\infty$ is proved in \cite{N223}.)`
+4. Section 1.3 (results), dated note at the end, before Section 1.4.
+   - Old: `\subsection{What remains open}`
+   - New: `\emph{Note added in version~3.2 (December 2026).} The following is proved in \cite{N223}. Let $W\subset\R^n$ be bounded. In each of these cases there is $c>0$ such that $\|\Z^n\cap(NW+b)\|\ge c\ln^nN$ for all large real $N$ and all $b\in\R^n$.
+\begin{enumerate}[label=(\roman*)]
+\item For some $c_1,r_0>0$ the set $W\cap B(x,s)$ contains a ball of radius $c_1s$ for all $x\in W$ and $0<s\le r_0$. Examples are the John domains.
+\item $W$ satisfies an interior cone or horn condition. Examples are Lipschitz domains, H\"older domains, and unions of any number of convex sets in a fixed ball that all contain a ball of a fixed radius.
+\item For $V=W$ or $V=\R^n\setminus W$ there is a point $q$ of the closure of $V$ such that $V$ satisfies the condition in (i) or in (ii) near $q$ and such that a hyperplane through $q$ meets the closure of $V\cap B(q,r)$, for some $r>0$, only at $q$ and has this set on one side. Away from $q$ the set $W$ may be arbitrary.
+\item $W$ has interior points and is a polyhedron, convex or not, or a semialgebraic or subanalytic set.
+\end{enumerate}
+The bound survives, with a smaller constant, if at most $N^{n-\eps}$ lattice points are added or removed, where $\eps>0$ is fixed. It holds for almost every set $\{F>u\}$, $0<u<\max F$, if $F\ge0$ is H\"older continuous with compact support. For quasi-periodic sets see the note after Problem~\ref{prob:density}. The conjecture for all bounded sets that contain a ball is still open, already in the plane. The rest of this paper is not adapted to these results.
+
+\subsection{What remains open}`
+5. Section 10.3 (quasi-periodic protrusions), last paragraph, end.
+   - Old: `So this reduction is self-similar but does not close.`
+   - New: `So this reduction is self-similar but does not close. (Added in version~3.2: H\"older continuous profiles are treated by another method in \cite{N223}; see the note after Problem~\ref{prob:density}.)`
+6. Section 13 (open problems), dated note after the first problem.
+   - Old: `A positive answer to Problem~\ref{prob:MLBr} would settle all of these cases.
+\end{problem}`
+   - New: `A positive answer to Problem~\ref{prob:MLBr} would settle all of these cases.
+\end{problem}
+
+\emph{Note added in version~3.2 (December 2026).} The quasi-periodic case is settled for H\"older continuous profiles, also if they are not concave, for all Diophantine frequencies and in every dimension \cite{N223}. Let $F\colon\R^n\to[0,1]$ be H\"older continuous with exponent $a$ and with compact support, $F\not\equiv0$, and let $\alpha\in\R^n$ be such that for some $c_0>0$ and $s\ge1$ the distance of $l\alpha$ to $\Z^n$ is at least $c_0l^{-s}$ for all integers $l\ge1$. Then
+\[
+\|\{k\in\Z^n:\ \{k\cdot\alpha\}<F(k/N)\}\|\ge c\ln^nN\qquad\text{for all large real }N,
+\]
+with a constant $c>0$ that depends only on $n$, $a$ and $s$. Open are protrusions of positive density near every corner that are of none of the forms in Proposition~\ref{prop:E} and in \cite{N223}.`
+7. Bibliography, new entry.
+   - Old: `\bibitem[NP95]{NP}`
+   - New: `\bibitem[N223]{N223}
+Curated by Paata Ivanisvili, \emph{Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball}, problem sheet N223 (with proofs of the results quoted here) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NP95]{NP}`
+8. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` d1c20e21d30a21b896d3733713d6f835, `main.pdf` 2933de5d92fc94ca5a2d5a0b219cf31b. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

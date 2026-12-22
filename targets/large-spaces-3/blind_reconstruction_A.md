@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A, level 1: target `large-spaces-3` (problems N141, N142)
 
-FIRSTVERSIONLINE
+*Times (PT, 22 December 2026).* Start 03:31; the proofs of Sections 1–6 were on file at 03:46; numerical work from 03:46; search of the literature from 04:14 (Section 9); final version TIMEFINAL.
 
 *Input.* Only `blind_statements_A.md` (md5 283db502f13c30c75c488fe29c5e68b1) and the common rules were read. No other file of the target, no sheet, no paper of this repository on these problems and no git history was opened. The proofs in Sections 1–6 were on file before any search of the literature.
 
@@ -125,10 +125,51 @@ These functionals have norm at most 2. Σa² ≤ ½+Σ_n(2n/η_n+1)η_n² ≤ ½
 
 ## 7. Search for counterexamples and numerical evidence
 
-NUMERICSPLACEHOLDER
+Theorem 1 is proved in Sections 1–3, so there is no counterexample. The following runs were made as asked. They are evidence only; code and outputs are in `code_blind_A/`.
+
+* `small_m.py`: hill climbing over symmetric polytopes K ⊂ B₂^m with at most 14 vertices (12 for m = 4). d(K) and, for given a, inf{λ : …} are computed from vertices of dual polytopes, and a runs over a grid with refinement. The largest values of L(K)d(K) found are in the table.
+
+| m | largest L(K)d(K) found | d(K), L(K) there | upper bound √m |
+|---|---|---|---|
+| 2 | 1.2071 | 0.88–0.92, 1.31–1.37 | 1.4142 |
+| 3 | M3VAL | M3DL | 1.7321 |
+| 4 | M4VAL | M4DL | 2 |
+
+  Always 1 ≤ L(K)d(K) ≤ √m: take for a the minimizing b in the definition of d(K), respectively use Ball's plank theorem with Σ_ja_j ≤ √m. For m = 2 the value is (1+√2)/2, attained by the square with the vertices ±(sin θ, cos θ), ±(cos θ, −sin θ), θ = π/8, for which d = cos θ and L = √2 cos θ. So L(K) = 1/d(K) is false already for m = 2. The growth in the table is that of the trivial bound √m and says nothing about large m.
+* `lemma2.py`: Lemma 1 on 2·10⁶ random triples (real and complex); the inequality in Lemma 2 on random configurations. In the extremal configuration (x_j = α_j and f_j = cb_j on B, the remaining mass of f on coordinates with |h_j| ≤ |x_j| ≤ Kα_j−|h_j|) the gain is Kw up to rounding. So Lemma 2 is sharp for this choice of t and D_α.
+* `stages.py`: the complete construction of Proposition 3.1 for 400 coordinates, c = 1, 0.7, 0.4, three families a_j, three families z_j, real and complex, against four oracles that return an f with Σ|f_j|² ≤ 1 and Σb_j|f_j| ≥ c and put the remaining mass where it hurts. In all 216 runs every inequality of Lemmas 2 and 3 and of Proposition 3.1 holds.
 
 ## 8. Checks and limits
 
 * *Degenerate cases.* J finite; X not reflexive; z_j arbitrary large (D_α is finite because only coordinates with |x_j| < Kα_j count); K with empty interior in Corollary 3 (X = span K); a_j equal to 0 or 1.
 * *Where the hypotheses are used.* The Bessel inequality: Σ|h_j|² ≤ ‖h‖² in Lemma 2, and |f_j| ≤ ‖f‖ at the end of Proposition 3.1. Property (D): once per step, with weights proportional to the current levels on a finite set of bad coordinates. Convexity of the unit ball is used only through (D) and the triangle inequality.
 * *Not proved here and not claimed:* that (D) or finite largeness implies "large". Each stage of the proof divides the level by a constant K > 2/c², and about ln ln(1/a_j) stages are needed; the method gives no more than a power of the logarithm.
+
+## 9. Literature (consulted only after the proofs were on file)
+
+*Disclosure.* At 04:14 PT the first query returned, among third-party results, an extract from the start page of an older public copy of this repository: the lines of its table for N134 and N139–N142. For N141 and N142 the extract contained the titles, the key words and the word "partial", but no statement or proof. I did not open that result, and I stopped this query. The other queries did not return the repository.
+
+* F. L. Nazarov, *The Bang solution of the coefficient problem* (1997). Contains the conjecture "X is large if and only if (D) holds" (with the remark that many people do not believe it) and the question on finite subsystems. It also contains the theorem of de Leeuw, Kahane and Katznelson in an abstract form (Section 10.2 below), and a result with a logarithm: for X = U(𝕋) and Bessel systems with ∫|ψ_j| ≥ β, |(F,ψ_j)| ≥ a_j is solvable in U(𝕋) if Σa_j²|ln a_j|^γ < ∞ for some γ > 2. So the form of the conclusion of Theorem 1 is known for this space, with an exponent that does not depend on β. The method there (approximation of the standard sets of L^∞ by elements of U(𝕋)) is different and uses more than (D).
+* F. Lust-Piquard, J. Funct. Anal. 1997, doi:10.1006/jfan.1997.3111. Writes (D) as ‖b‖₂ ≤ K‖b‖_{X→ℓ¹}, which means that ℓ² is contained in the smallest Banach lattice of sequences that contains X, and asks whether inf{‖f‖_X : |g| ≤ |f|} is always equivalent to a norm. No general answer is given there.
+* S. V. Kislyakov, Ann. Inst. Fourier 38 (1988), 147–183, Part II, Section 1.3 ("Theorem on Massiveness"): largeness if random sums can be approximated in L² with error O(t^{−β}) by elements of X of norm t.
+* K. Ball: the plank theorem in every Banach space with Σt_j < 1 (1991), and in complex Hilbert spaces with Σt_j² = 1 (2001).
+
+*Verdict.* I found no result for all Banach spaces with (D), and nothing that contains Theorem 1, Theorem 5 or Proposition 6. The search was short (04:14–04:18 PT, seven queries). Nazarov's result for U(𝕋) should be quoted next to Theorem 1.
+
+## 10. By-products (not asked; they need their own check before any use)
+
+**10.1. (D) is a statement about random signs.** *If X satisfies the Bessel inequality and (D) with constant c, then for all finitely supported b_j ≥ 0 and independent random signs ε_j*
+E‖Σ_jε_jb_jx_j*‖_{X*} ≥ (c²/32)(Σb_j²)^{1/2}.
+Conversely such an estimate with a constant c₁ gives (D) with c₁, because |Σε_jb_jf_j| ≤ Σb_j|f_j|.
+
+*Proof.* Let Σb_j² = 1, let A₀ be the support of b, ϱ the left-hand side, and g_j(f) = |Re f_j|+|Im f_j|, so |f_j| ≤ g_j ≤ 2^{1/2}|f_j|. All suprema are over ‖f‖ ≤ 1. For A ⊂ A₀ we have E sup_f|Σ_Aε_jb_jf_j| ≤ ϱ (average over the signs outside A), and by the contraction principle for t ↦ |t| (Ledoux–Talagrand, Theorem 4.12), used for the real and for the imaginary parts, E sup_f|Σ_Aε_jb_jg_j(f)| ≤ 4ϱ. Given A_i, choose signs on A_i for which this supremum is at most 4ϱ, and let A_{i+1} be that one of the sets {ε_j = 1}, {ε_j = −1} in A_i with the larger sum of b_j². Then Σ_{A_i}b_j² ≥ 2^{−i}, and G_i = sup_fΣ_{A_i}b_jg_j(f) satisfies G₀ ≤ 2^{1/2} and G_{i+1} ≤ ½(G_i+4ϱ). So G_i ≤ 2^{1/2}2^{−i}+4ϱ. By (D) G_i ≥ c2^{−i/2}. Choose i with c/4 < 2^{−i/2} ≤ c/(2·2^{1/2}). Then 4ϱ ≥ 2^{−i/2}(c−2^{1/2}2^{−i/2}) ≥ (c/4)(c/2) = c²/8. ∎
+
+**10.2. A weaker condition in the theorem of de Leeuw, Kahane and Katznelson.** For A ≥ 1 let Δ(A) be the supremum, over finitely supported b_j ≥ 0 with Σb_j² = 1, of inf{(Σ_j(|f_j|−b_j)²)^{1/2} : f ∈ X, ‖f‖ ≤ A}. In the form given by Nazarov the theorem says (with a slightly larger function Δ) that ∫^∞Δ(A)A^{−1}dA < ∞ implies that X is large. *With the potential of Section 1 the condition ∫^∞Δ(A)(A ln A)^{−1}dA < ∞ is sufficient, also with arbitrary shifts z_j.*
+
+*Proof. One step.* Let 0 < δ ≤ 1, Δ(A) < δ/18^{1/2}, α_j ≥ 0, Σα_j² < ∞, T_j = (1+δ)α_j, D(F) = Σ_j(T_j−|x_j(F)|)₊². Let B be a finite set of indices with |x_j(F)| < α_j, and w = Σ_Bα_j² > 0. *There is h with ‖h‖ ≤ 3Aw^{1/2} and D(F+h) ≤ D(F)−½δ²w.* Take b = α1_B/w^{1/2} and f with ‖f‖ ≤ A, Σ(|f_j|−b_j)² ≤ δ²/18, and h = 3w^{1/2}f, e_j = |h_j|−3α_j1_B(j). So Σe_j² ≤ ½δ²w. For j ∉ B Lemma 1(a) bounds the mean increase of the term by |h_j|² = e_j². For j ∈ B, |x_j±h_j| ≥ |h_j|−|x_j| ≥ 2α_j+e_j and T_j ≤ 2α_j, so the new term is at most e_j², and the old one is at least δ²α_j². Hence the mean of D(F±h) is at most D(F)+½δ²w−δ²w.
+*One stage.* As in Lemma 3: for v > 0 there is F′ with Σ{α_j² : |x_j(F′)| < α_j} ≤ v and ‖F′−F‖ ≤ Σ3Aw_i^{1/2} ≤ 3Av^{−1/2}Σw_i ≤ 6Aδ^{−2}v^{−1/2}D(F).
+*Iteration.* Let A_s = exp((3/2)^s), V_s = exp(−8(3/2)^s), δ_s = max(5Δ(A_s),2^{−s}). Since Δ is decreasing, ∫_{A_{s−1}}^{A_s}Δ(A)(A ln A)^{−1}dA ≥ Δ(A_s)ln(3/2), so Σδ_s < ∞. Fix s₀ with δ_s ≤ 1 for s ≥ s₀, let τ_{s₀} = 1, τ_{s+1} = τ_s/(1+δ_s), τ = lim τ_s > 0, and let Σa_j² ≤ V_{s₀}. Start with F^{(s₀)} = 0 and use one stage with A_s, δ_s, α_j = τ_{s+1}a_j, v = τ_{s+1}²V_{s+1}. By induction Σ{a_j² : |x_j(F^{(s)})| < τ_sa_j} ≤ V_s, D(F^{(s)}) ≤ τ_s²V_s and
+‖F^{(s+1)}−F^{(s)}‖ ≤ 6A_sδ_s^{−2}τ_s²τ_{s+1}^{−1}V_sV_{s+1}^{−1/2} ≤ 12·4^sA_sV_s^{1/4} = 12·4^s exp(−(3/2)^s).
+So F = lim F^{(s)} exists, with a bound for ‖F‖ that depends only on Δ. For fixed j take s so large that V_s < a_j² and the tail of the last series from s on is at most ½τa_j. Then |x_j(F)| ≥ τ_sa_j−½τa_j ≥ ½τa_j. Scaling gives the assertion. ∎
+
+This shows where the logarithm in Theorem 1 comes from: (D) gives only one fixed quality of approximation, so each stage loses a constant factor. It does not settle N141, because (D) does not imply Δ(A) → 0: if the coordinates are tied in pairs, that is, K is the set of all Σ_iλ_i(e_{2i−1}+e_{2i})/2^{1/2} with Σλ_i² ≤ 1, then d(K) = 2^{−1/2}, but Σ_j(|v_j|−b_j)² ≥ ½ for b = e₁ and every v ∈ span K.

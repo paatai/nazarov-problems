@@ -1,0 +1,126 @@
+--- a/main.tex
++++ b/main.tex
+@@ -49,3 +49,3 @@
+ \begin{abstract}
+-Let $f_n$ be the Gaussian random spherical harmonic of degree $n$, and let $N(f_n)$ be the number of connected components of its zero set. Nazarov and Sodin proved that there is a constant $a>0$ such that $N(f_n)/n^2$ deviates from $a$ by more than $\varepsilon$ with probability at most $C(\varepsilon)e^{-c(\varepsilon)n}$. Their proof gives $c(\varepsilon)\gtrsim\varepsilon^{15}$, and they asked to reduce the power $15$. We show that the optimal power is $1$: for small $\varepsilon$ and $n\ge n_0(\varepsilon)$ this probability is at most $2\exp(-c\,\varepsilon n/\log^{5/2}(1/\varepsilon))$ and at least $e^{-C\varepsilon n}$, with absolute constants $c,C>0$. The upper bound follows from an inequality for the change of the mean of $N$ under a change of the law: if $\eta>0$ is small, $n\ge n_1(\eta)$, and a law on the spherical harmonics of degree $n$ has relative entropy at most $\eta(2n+1)$ with respect to the law of $f_n$, then the mean of $N$ changes by at most $C\eta\log^{5/2}(1/\eta)\,n^2$. For the proof we write $N$ as an average over the sphere of local functionals and expand to the second order along the F\"ollmer drift of the new law. The terms of order one and two at the starting point vanish by symmetry, and the third-order term is small because a spherical harmonic of degree $n$ has only $2n+1$ parameters. For the lower bound we enlarge the variance of those harmonics that are concentrated near a great circle.
++Let $f_n$ be the Gaussian random spherical harmonic of degree $n$, and let $N(f_n)$ be the number of connected components of its zero set. Nazarov and Sodin proved that there is a constant $a>0$ such that $N(f_n)/n^2$ deviates from $a$ by more than $\varepsilon$ with probability at most $C(\varepsilon)e^{-c(\varepsilon)n}$. Their proof gives $c(\varepsilon)\gtrsim\varepsilon^{15}$, and they asked to reduce the power $15$. We show that the optimal power is $1$: for small $\varepsilon$ and $n\ge n_0(\varepsilon)$ this probability is at most $2\exp(-c\,\varepsilon n/\log^{3/2}(1/\varepsilon))$ and at least $e^{-C\varepsilon n}$, with absolute constants $c,C>0$. The upper bound follows from an inequality for the change of the mean of $N$ under a change of the law: if $\eta>0$ is small, $n\ge n_1(\eta)$, and a law on the spherical harmonics of degree $n$ has relative entropy at most $\eta(2n+1)$ with respect to the law of $f_n$, then the mean of $N$ changes by at most $C\eta\log^{3/2}(1/\eta)\,n^2$. For the proof we write $N$ as an average over the sphere of local functionals and expand to the second order along the F\"ollmer drift of the new law. The terms of order one and two at the starting point vanish by symmetry, and the third-order term is small because a spherical harmonic of degree $n$ has only $2n+1$ parameters. For the lower bound we enlarge the variance of those harmonics that are concentrated near a great circle.
+ \end{abstract}
+@@ -85,3 +85,3 @@
+ \[
+-\P\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a\Bigr|>\eps\Bigr\}\le2\exp\Bigl(-\frac{c\,\eps}{\log^{5/2}(1/\eps)}\,n\Bigr).
++\P\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a\Bigr|>\eps\Bigr\}\le2\exp\Bigl(-\frac{c\,\eps}{\log^{3/2}(1/\eps)}\,n\Bigr).
+ \]
+@@ -115,3 +115,3 @@
+ \[
+-|\E_QN-\E N(f_n)|\le C\,\eta\log^{5/2}(1/\eta)\,n^2,
++|\E_QN-\E N(f_n)|\le C\,\eta\log^{3/2}(1/\eta)\,n^2,
+ \]
+@@ -134,3 +134,3 @@
+ 
+-\emph{Reduction to a change of the law.} If a deviation of size $\eps$ to one side has the probability $e^{-\eta D}$, then the law $Q$ of $f_n$ conditioned on this deviation has the relative entropy $\eta D$, and the mean of $N/n^2$ under $Q$ differs from $a$ by at least $\eps$. Theorem~\ref{thm:ent} says that the mean of $N/n^2$ changes by at most about $\eta$, so $\eps\lesssim\eta$ up to a logarithm. At most about $\eta n^2$ nodal lines have a diameter larger than $1/\eta$, because the total length of all nodal lines is of order $n^2$. We split the other nodal lines according to their diameter $L=1,2,4,\dots$ up to $1/\eta$.
++\emph{Reduction to a change of the law.} If a deviation of size $\eps$ to one side has the probability $e^{-\eta D}$, then the law $Q$ of $f_n$ conditioned on this deviation has the relative entropy $\eta D$, and the mean of $N/n^2$ under $Q$ differs from $a$ by at least $\eps$. Theorem~\ref{thm:ent} says that the mean of $N/n^2$ changes by at most about $\eta$, so $\eps\lesssim\eta$ up to a logarithm. At most about $\eta n^2$ nodal lines have a diameter larger than $1/\eta$, because the total length of all nodal lines is of order $n^2$. We split the other nodal lines according to their diameter $L=1,2,4,\dots$ up to $1/\eta$; in the proof all lines of diameter up to $\log(1/\eta)$ are treated together.
+ 
+@@ -366,10 +366,10 @@
+ \begin{gathered}
+-0<\eta\le\eta_0,\qquad n\ge\eta^{-12},\qquad\Ent(Q\,|\,\gamma)\le\eta D,\\
+-L\in\{1,2,4,8,\dots\},\qquad L\le2/\eta,\qquad\ell=\log(1/\eta)\ge1.
++0<\eta\le\eta_0,\qquad n\ge\eta^{-12},\qquad\Ent(Q\,|\,\gamma)\le\eta D,\qquad\ell=\log(1/\eta)\ge1,\\
++L\in\{L_0,2L_0,4L_0,\dots\},\qquad L\le2/\eta .
+ \end{gathered}
+ \end{equation}
+-The choice $Q=\gamma$ is allowed. If $\eta_0$ is small, then $L$ is at most a small multiple of $\nu$.
++Here $L_0$ is the power of $2$ with $\ell\le L_0<2\ell$; all nodal lines of diameter up to $L_0$ are treated together. The choice $Q=\gamma$ is allowed. If $\eta_0$ is small, then $L_0\le1/\eta$, and $L$ is at most a small multiple of $\nu$.
+ 
+ \subsection{Local functionals}
+-Let $\chi:[0,\infty)\to[0,1]$ be equal to $1$ on $[0,1]$ and to $0$ on $[2,\infty)$, and linear on $[1,2]$. Let $\chi_1=\chi$ and $\chi_L=\chi(\cdot/L)-\chi(2\,\cdot/L)$ for $L\ge2$. Then $0\le\chi_L\le1$, $\chi_L$ vanishes outside $(\frac L2,2L)$ if $L\ge2$ and outside $[0,2)$ if $L=1$, and
++Let $\chi:[0,\infty)\to[0,1]$ be equal to $1$ on $[0,1]$ and to $0$ on $[2,\infty)$, and linear on $[1,2]$. Let $\chi_{L_0}=\chi(\cdot/L_0)$ and $\chi_L=\chi(\cdot/L)-\chi(2\,\cdot/L)$ for $L>L_0$. Then $0\le\chi_L\le1$, $\chi_L$ vanishes outside $(\frac L2,2L)$ if $L>L_0$ and outside $[0,2L_0)$ if $L=L_0$, and
+ \begin{equation}\label{eq:part}
+@@ -377,3 +377,3 @@
+ \end{equation}
+-where the sum is over the powers of $2$ up to a power of two $L_1$. For a Jordan curve $\Gamma\subset X$ let
++where the sum is over the powers of $2$ from $L_0$ up to a power of two $L_1\ge L_0$. For a Jordan curve $\Gamma\subset X$ let
+ \[
+@@ -418,3 +418,3 @@
+ \begin{lemma}\label{lem:jensen}
+-There is an absolute constant $J$ such that for every $L\ge2$ there are $J$ equivariant families of geodesics $\mathbf c_j=\mathbf c_j^{(x,e)}:\R\to X$, parametrized by arc length, with $q_j=\mathbf c_j(0)\in B(x,4L)$ and the following property. For all $u\in\cH\setminus\{0\}$
++There is an absolute constant $J$ such that for every $L>L_0$ there are $J$ equivariant families of geodesics $\mathbf c_j=\mathbf c_j^{(x,e)}:\R\to X$, parametrized by arc length, with $q_j=\mathbf c_j(0)\in B(x,4L)$ and the following property. For all $u\in\cH\setminus\{0\}$
+ \[
+@@ -438,3 +438,3 @@
+ \begin{lemma}[large values]\label{lem:cut}
+-There is an absolute constant $A$ such that, with $M=A\ell/L$ and $\hat\psi_x^L=\min(\psi_x^L,M)$,
++There is an absolute constant $A$ such that, with $M=A$ for $L=L_0$, $M=A/L$ for $L>L_0$, and $\hat\psi_x^L=\min(\psi_x^L,M)$,
+ \[
+@@ -445,13 +445,13 @@
+ \begin{proof}
+-For $L=1$ we have $\hat\psi_x^1=\psi_x^1$ if $A$ is at least the constant in \eqref{eq:psibd}. Let $L\ge2$, let $C_2$ be the constant in the first inequality of Lemma~\ref{lem:jensen}, and let $A\ge12JC_2$. If $\psi_x^L>M$, then $L+T_x>\frac A{C_2}\ell L$, hence $T_x\ge\frac A{2C_2}\ell L\ge L$ and $\psi_x^L-\hat\psi_x^L\le2C_2L^{-2}\,T_x\one\{T_x\ge6J\ell L\}$. Since $T_x$ is a sum of $2J$ terms $T_{x,i}\ge0$, we have
+-\[
+-T_x\one\{T_x\ge6J\ell L\}\le2J\sum_iT_{x,i}\one\{T_{x,i}\ge3\ell L\}.
+-\]
+-Consider the terms $\log^-|f(q_j)|$. The point $q_j$ is uniformly distributed on $X$ if $(x,e)$ is a random frame, and $f(q_j)$ is the mode of order $0$ of $f$ at $q_j$. So Lemma~\ref{lem:local}(b) with $K=0$, $\theta=\frac12$ and $\Phi(z)=\log^-|z|\,\one\{\log^-|z|\ge3\ell L\}$ gives
+-\[
+-\E_Q\avg_x\log^-|f(q_j)|\,\one\{\log^-|f(q_j)|\ge3\ell L\}\le2\Bigl(\eta+\int_{|z|\le\eta^{3L}}|z|^{-1/2}d\gamma_1(z)\Bigr)\le2\bigl(\eta+2\eta^{3L/2}\bigr)\le6\eta .
+-\]
+-Consider the terms $\log^+S_j$. If $S\ge e^{3\ell L}$, then $\log S\le S\le e^{-3\ell L}S^2=\eta^{3L}S^2$. By Lemmas~\ref{lem:jensen} and~\ref{lem:local}(d)
+-\[
+-\E_Q\avg_x\log^+S_j(f)\,\one\{\log^+S_j(f)\ge3\ell L\}\le\eta^{3L}\,\frac{CL^2\,\E_Q|f|^2}D\le CL^2\eta^{3L}\le C\eta .\qedhere
++For $L=L_0$ we have $\hat\psi_x^L=\psi_x^L$ if $A$ is at least the constant in \eqref{eq:psibd}. Let $L>L_0$, so $L\ge2\ell$, let $C_2$ be the constant in the first inequality of Lemma~\ref{lem:jensen}, and let $A\ge12JC_2$. If $\psi_x^L>M$, then $L+T_x>\frac A{C_2}L$, hence $T_x\ge\frac A{2C_2}L\ge L$ and $\psi_x^L-\hat\psi_x^L\le2C_2L^{-2}\,T_x\one\{T_x\ge6JL\}$. Since $T_x$ is a sum of $2J$ terms $T_{x,i}\ge0$, we have
++\[
++T_x\one\{T_x\ge6JL\}\le2J\sum_iT_{x,i}\one\{T_{x,i}\ge3L\}.
++\]
++Consider the terms $\log^-|f(q_j)|$. The point $q_j$ is uniformly distributed on $X$ if $(x,e)$ is a random frame, and $f(q_j)$ is the mode of order $0$ of $f$ at $q_j$. So Lemma~\ref{lem:local}(b) with $K=0$, $\theta=\frac12$ and $\Phi(z)=\log^-|z|\,\one\{\log^-|z|\ge3L\}$ gives
++\[
++\E_Q\avg_x\log^-|f(q_j)|\,\one\{\log^-|f(q_j)|\ge3L\}\le2\Bigl(\eta+\int_{|z|\le e^{-3L}}|z|^{-1/2}d\gamma_1(z)\Bigr)\le2\bigl(\eta+2e^{-3L/2}\bigr)\le6\eta ,
++\]
++because $L\ge\ell$. Consider the terms $\log^+S_j$. If $S\ge e^{3L}$, then $\log S\le S\le e^{-3L}S^2$. By Lemmas~\ref{lem:jensen} and~\ref{lem:local}(d)
++\[
++\E_Q\avg_x\log^+S_j(f)\,\one\{\log^+S_j(f)\ge3L\}\le e^{-3L}\,\frac{CL^2\,\E_Q|f|^2}D\le CL^2e^{-3L}\le Ce^{-\ell}=C\eta .\qedhere
+ \]
+@@ -462,3 +462,3 @@
+ \[
+-K=\lceil C_3(L+\ell)\rceil,\qquad d=2K+1,\qquad\beta=\eta^{10},\qquad s_0=\beta^9,\qquad\bar B=\bar B(x,3L+2).
++K=\lceil C_3L\rceil,\qquad d=2K+1,\qquad\beta=\eta^{10},\qquad s_0=\beta^9,\qquad\bar B=\bar B(x,3L+2).
+ \]
+@@ -480,3 +480,3 @@
+ \item[(c)] If $\ba\notin\cN$, then $|\bar F(\ba)-F(\ba)|\le C\eta$.
+-\item[(d)] $\E_Q\avg_x|\hat\psi_x^L(f)-\bar F(\Pi_xf)|\le C\bigl(1+\frac\ell L\bigr)\eta$.
++\item[(d)] $\E_Q\avg_x|\hat\psi_x^L(f)-\bar F(\Pi_xf)|\le C\eta$.
+ \end{itemize}
+@@ -503,5 +503,5 @@
+ \[
+-C\eta+M\,\avg_xQ\{\Pi_xf\in\cN\}+CM\beta^{-8}64^{-K}\le C\eta+\frac{A\ell}L\cdot\frac2{5\ell}\bigl(d\eta+\eta^{5/2}\bigr)+CA\ell\,\eta^{-80}64^{-K}.
+-\]
+-Since $d\le C(L+\ell)$, the second term is at most $C(1+\frac\ell L)\eta$. The third one is at most $\eta$ if $C_3$ is large.
++C\eta+M\,\avg_xQ\{\Pi_xf\in\cN\}+CM\beta^{-8}64^{-K}\le C\eta+\frac{2M}{5\ell}\bigl(d\eta+\eta^{5/2}\bigr)+CA\,\eta^{-80}64^{-K}.
++\]
++Here $d\le CL$ and $ML\le2A\ell$, so the second term is at most $C\eta$. Since $L\ge\ell$, the third one is at most $\eta$ if $C_3$ is large.
+ \end{proof}
+@@ -509,3 +509,3 @@
+ \begin{proposition}\label{prop:scale}
+-Under the assumptions \eqref{eq:stand}, $\bigl|\E_Q\avg_x\psi_x^L(f)-\E_\gamma\avg_x\psi_x^L(f)\bigr|\le C\ell^{3/2}\bigl(1+\frac\ell L\bigr)\eta$.
++Under the assumptions \eqref{eq:stand}, $\bigl|\E_Q\avg_x\psi_x^L(f)-\E_\gamma\avg_x\psi_x^L(f)\bigr|$ is at most $C\ell^{3/2}\eta$ if $L=L_0$, and at most $C\ell^{1/2}\eta$ if $L>L_0$.
+ \end{proposition}
+@@ -513,3 +513,3 @@
+ \begin{proof}
+-By Lemmas~\ref{lem:cut} and~\ref{lem:few}(d), used for $Q$ and for $\gamma$, we can replace $\psi_x^L(f)$ by $\bar F(\Pi_xf)$; the error is at most $C(1+\frac\ell L)\eta$. Then we apply Proposition~\ref{prop:second}. Here $\log(2/s_0)\le C\ell$ and $Md\le C\frac\ell L(L+\ell)$, which gives the main term. By Lemma~\ref{lem:tau} and $K\le C/\eta$ we have $D\tau\le C\eta^{-9/2}n^{-1/2}\le C\eta^{3/2}\le\eta$. So $M\sqrt\ell\sqrt{\eta D\tau}\le CM\sqrt\ell\,\eta\le C\ell^{3/2}\eta$.
++By Lemmas~\ref{lem:cut} and~\ref{lem:few}(d), used for $Q$ and for $\gamma$, we can replace $\psi_x^L(f)$ by $\bar F(\Pi_xf)$; the error is at most $C\eta$. Then we apply Proposition~\ref{prop:second}. Here $\log(2/s_0)\le C\ell$. Moreover, $Md\le C\ell$ if $L=L_0$, and $Md\le C$ if $L>L_0$; this gives the main term. By Lemma~\ref{lem:tau} and $K\le C/\eta$ we have $D\tau\le C\eta^{-9/2}n^{-1/2}\le C\eta^{3/2}\le\eta$. So $M\sqrt\ell\sqrt{\eta D\tau}\le CM\sqrt\ell\,\eta\le C\ell^{1/2}\eta$.
+ \end{proof}
+@@ -521,3 +521,3 @@
+ \[
+-N(f)=\sum_{L\le L_1}\int_X\psi_x^L(f)\,dx+N_>(f),\qquad N_>(f)=\sum_\Gamma\Bigl(1-\chi\Bigl(\frac{\diam\Gamma}{L_1}\Bigr)\Bigr),
++N(f)=\sum_{L_0\le L\le L_1}\int_X\psi_x^L(f)\,dx+N_>(f),\qquad N_>(f)=\sum_\Gamma\Bigl(1-\chi\Bigl(\frac{\diam\Gamma}{L_1}\Bigr)\Bigr),
+ \]
+@@ -525,3 +525,3 @@
+ \[
+-|\E_QN-\E_\gamma N|\le Cn^2\sum_{L\le L_1}\ell^{3/2}\Bigl(1+\frac\ell L\Bigr)\eta+C\eta n^2\le C\ell^{5/2}\eta\,n^2,
++|\E_QN-\E_\gamma N|\le Cn^2\Bigl(\ell^{3/2}\eta+\sum_{L_0<L\le L_1}\ell^{1/2}\eta\Bigr)+C\eta n^2\le C\ell^{3/2}\eta\,n^2,
+ \]
+@@ -531,3 +531,3 @@
+ \begin{proof}[Proof of Theorem~\ref{thm:upper}]
+-Let $\eta=c_2\,\eps\log^{-5/2}(1/\eps)$, where $c_2>0$ is an absolute constant. If $c_2$ is small and $\eps_0$ is small depending on $c_2$, then $\eta\le\eta_0$, and the right side of the inequality in Theorem~\ref{thm:ent} is at most $\frac\eps4n^2$. Let $\mathcal A$ be one of the two events $\{N(f)>(a+\eps)n^2\}$ and $\{N(f)<(a-\eps)n^2\}$, and suppose that $\gamma(\mathcal A)>e^{-\eta D}$. The law $Q=\gamma(\,\cdot\,|\,\mathcal A)$ has the relative entropy $\log(1/\gamma(\mathcal A))<\eta D$. So $|\E_QN-\E_\gamma N|\le\frac\eps4n^2$ for $n\ge n_1(\eta)$. On the other hand, $|\E_QN-an^2|\ge\eps n^2$, and $|\E_\gamma N-an^2|\le\frac\eps4n^2$ if $n$ is large. This is a contradiction. Hence $\gamma(\mathcal A)\le e^{-\eta D}\le e^{-\eta n}$ for both events and $n\ge n_0(\eps)$.
++Let $\eta=c_2\,\eps\log^{-3/2}(1/\eps)$, where $c_2>0$ is an absolute constant. If $c_2$ is small and $\eps_0$ is small depending on $c_2$, then $\eta\le\eta_0$, and the right side of the inequality in Theorem~\ref{thm:ent} is at most $\frac\eps4n^2$. Let $\mathcal A$ be one of the two events $\{N(f)>(a+\eps)n^2\}$ and $\{N(f)<(a-\eps)n^2\}$, and suppose that $\gamma(\mathcal A)>e^{-\eta D}$. The law $Q=\gamma(\,\cdot\,|\,\mathcal A)$ has the relative entropy $\log(1/\gamma(\mathcal A))<\eta D$. So $|\E_QN-\E_\gamma N|\le\frac\eps4n^2$ for $n\ge n_1(\eta)$. On the other hand, $|\E_QN-an^2|\ge\eps n^2$, and $|\E_\gamma N-an^2|\le\frac\eps4n^2$ if $n$ is large. This is a contradiction. Hence $\gamma(\mathcal A)\le e^{-\eta D}\le e^{-\eta n}$ for both events and $n\ge n_0(\eps)$.
+ \end{proof}
+@@ -537,3 +537,3 @@
+ \[
+-\P\bigl\{|N(f_n)-\E N(f_n)|>\eps n^2\bigr\}\le2\exp\Bigl(-\frac{c\,\eps}{\log^{5/2}(1/\eps)}\,n\Bigr)\qquad(0<\eps\le\eps_0,\ n\ge\eps^{-13}).
++\P\bigl\{|N(f_n)-\E N(f_n)|>\eps n^2\bigr\}\le2\exp\Bigl(-\frac{c\,\eps}{\log^{3/2}(1/\eps)}\,n\Bigr)\qquad(0<\eps\le\eps_0,\ n\ge\eps^{-13}).
+ \]

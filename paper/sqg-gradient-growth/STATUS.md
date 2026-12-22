@@ -11,10 +11,10 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 ## Paper audits of version 2 (both of `main.tex` md5 c0fbe144fc208141b42b19e5fcb8d285, 11 pages)
 - `AUDIT_paper_3.md` (md5 7f9ec690c0d6fc3170e9f59751f092a3): ACCEPT WITH FIXES, 0 fatal, 0 major, 2 minor. `code_audit3/fixes.diff` md5 111d2981e3b4bf937d46f601716d9f05.
-- `AUDIT_paper_4.md` (md5 fadabd8c21d675d619f0b73a2eddbf80): ACCEPT WITH FIXES, 0 fatal, 0 major, 5 minor. `code_audit4/fixes.diff` md5 a0ba1e1a0e200663a50e233dddf404c7. At the time of the merge the report still had unfilled fields (end time, numerical section, list of files); its verdict, its five fixes and `fixes.diff` were complete.
+- `AUDIT_paper_4.md` (md5 7bb20625f902c3dfa916d520612a1a66): ACCEPT WITH FIXES, 0 fatal, 0 major, 5 minor. `code_audit4/fixes.diff` md5 a0ba1e1a0e200663a50e233dddf404c7. Final version of 03:21 PT; the merge used the draft of 02:46 PT, with the same verdict and the same fixes. The final version also checks the merged paper (md5 077bc4faf5dbc00844b0e69fe63b63f2, Section 8): 0 fatal, 0 major, 0 minor.
 
 **Applied:** all seven fixes, word for word (M1, M2 of audit 3; 1 to 5 of audit 4). They concern credit, references and wording; no statement, proof or number changed. The answer to every finding is in `REVISIONS.md`.
-**Deviations from the audits:** none. Not used, because the auditors call them optional: a sentence on the rate in the construction of Guo and Luo (audit 3; its author did not track all constants), and the equality G_𝕋 = G_ℝ (audit 4; only one person has read its proof, and the file with it is not in the folder).
+**Deviations from the audits:** none. Not used, because the auditors call them optional: a sentence on the rate in the construction of Guo and Luo (audit 3; its author did not track all constants), and the equality G_𝕋 = G_ℝ (audit 4; proof in `code_audit4/optional_equality.diff`; only its author has read it, so it needs a second check).
 **Both auditors read the parts that no one had checked before** (Section 5, that is Lemma 5.1 and Theorem 3, and Remark 3.5 (2)) and found them complete and correct.
 
 The files `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code/`, `code_audit1/`, `code_audit2/` belong to versions 1 and 1.1 and are no evidence for version 2, which contains no computation.

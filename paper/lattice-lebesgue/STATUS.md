@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 3.2 (04:19 PT, 22 December 2026): the later results on sets that are not convex; the paper stays FINAL
+
+New: a dated note at the end of Section 1.3 with the classes of sets for which the conjecture is now proved, a dated note after Problem 13.1 on quasi-periodic sets, one sentence in the abstract, one in the item "Exponent one" of Section 1.2, one at the end of Section 10.3, and one entry of the bibliography ([N223]). This settles the three sentences that the entry for version 3.1 below lists as outdated. **The paper is now much weaker than the sheet N223; a new version with these results would have to be rewritten.**
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 3.2".
+Acknowledgments: standard acknowledgment sentence.
+40 pages. `main.tex` md5 `d1c20e21d30a21b896d3733713d6f835`, `main.pdf` md5 `2933de5d92fc94ca5a2d5a0b219cf31b`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `b4b4c3fa6074e8289d5b61509f14d5fe`, `main.pdf` md5 `5d6b467a6a9862eb7fd94cd4b4531d8a`; its record follows.
+
 ## Version 3.1 (01:02 PT, 22 December 2026): one conditional result added to the known results; the paper stays FINAL
 
 A. E. Alsalem (arXiv:2612.03970v1, 2 December 2026, unrefereed), Theorem 3.15, states an inverse theorem for Littlewood's problem. If it is correct, L_N(W)/ln N tends to infinity for every bounded W in R^n, n >= 2, that contains a ball; the derivation is written out on the sheet N223. The item "Exponent one" of the known results says so; one reference added.

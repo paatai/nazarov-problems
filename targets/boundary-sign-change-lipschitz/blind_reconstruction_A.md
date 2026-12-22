@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): large sets of boundary points near which a harmonic function changes sign (N099)
 
-Work started 22 December 2026, 04:01 PT. From this repository only `blind_statements_A.md` (md5 2559ddee7d9a246b6f5fe70bbc8f3df6) was read. No hints were opened.
+Work started 22 December 2026, 04:01 PT. From this repository only `blind_statements_A.md` (md5 2559ddee7d9a246b6f5fe70bbc8f3df6) was read. The complete proofs (Sections 1-7) were on file at 04:13 PT. No hints were opened or needed. The literature search (Section 10) began at 04:17 PT; later changes in Sections 1-7 are small clarifications. No search result came from a copy of this repository.
 
 ## 1. Verdicts
 
@@ -61,7 +61,7 @@ $$|\nabla^i\mathcal E(y)|\le C\eta_kA\,\frac{|y-(p,0)|^{3-i}}{K\rho_k}\qquad(i=0
 So for $|x-p|\le\frac25K\rho_k$
 $$|g_k(x)-a\cdot(x-p)|\le C\eta_kA\frac{|x-p|^2}{K\rho_k},\quad|\nabla g_k(x)-a|\le C\eta_kA\frac{|x-p|}{K\rho_k},\quad|\nabla^2g_k(x)|\le\frac{C\eta_kA}{K\rho_k}.\tag{3.3}$$
 Consequences ($\eta_k$ small):
-- (L1) $\Gamma_k\cap B_2(p,\frac14K\rho_k)$ is one arc; it is a graph over an interval of the line $p+a^\perp$ with slope at most $C\eta_k$, and its curvature is at most $C\eta_k/(K\rho_k)$. For two points of this arc, the length of the arc between them is at most $1.1$ times their distance. The arc has length at most $K\rho_k$.
+- (L1) $\Gamma_k\cap B_2(p,\frac14K\rho_k)$ is one arc; it is a graph over an interval of the line $p+a^\perp$ with slope at most $C\eta_k$, and its curvature is at most $C\eta_k/(K\rho_k)$. (By (3.3) $g_k$ is strictly increasing in the direction $n_k(p)$, and it vanishes exactly on a graph $t=u(s)$, $|u|\le C\eta_ks^2/(K\rho_k)$, $|u'|\le C\eta_k$, where $s,t$ are the coordinates in the directions $a^\perp$, $a$; $s^2+u(s)^2$ is increasing in $|s|$.) For two points of this arc, the length of the arc between them is at most $1.1$ times their distance. The arc has length at most $K\rho_k$.
 - (L2) If $q\in\Gamma_k$, $|q-p|\le\frac14K\rho_k$, then $\frac1{1.1}\le A_k(q)/A_k(p)\le1.1$.
 - (L3) The map $(p,t)\mapsto p+t\,n_k(p)$ is a diffeomorphism of $\Gamma_k\times(-\rho_k,\rho_k)$ onto $N(\Gamma_k,\rho_k)$ (if $K$ is large). *Proof.* A point $x\in N(\Gamma_k,\rho_k)$ has a nearest point $p$ on the closed set $\Gamma_k$, and $x-p$ is orthogonal to $\Gamma_k$. If $x=p+tn_k(p)=q+t'n_k(q)$ with $|t|,|t'|<\rho_k$, then $|p-q|<2\rho_k$, and by (L1) both points lie on an arc with curvature much smaller than $1/\rho_k$ and small slope; so $p=q$. The differential is invertible since the curvature is smaller than $1/\rho_k$.
 
@@ -186,7 +186,7 @@ $$E_*\subset\mathcal Z(h):$$
 for $p=(x,y'',0)$ and small $r$ the segment from (iii), translated to the given $y''$, lies in $\Omega_f\cap B(p,r)$, and $h$ has a zero on it. Let $\tilde\mu$ be the image of $\mu\otimes\mathcal L^{d-3}|_{\{|y''|<1/8\}}$ on $E_*$ ($\tilde\mu=\mu$ for $d=3$). It is a finite nonzero measure, and by (iv)
 $$\tilde\mu(B(y,r))\le C_dM_k\,r^{d-2}\qquad(y\in\mathbb R^d,\ \rho_{k+1}\le r<\rho_k).\tag{7.1}$$
 
-**7.1 Theorem 1.** Let $\tau_0=\min(1,C_B)\tau_*$ and $0<\tau\le\tau_0$. Put $\tau_k=\tau/C_B'$ for all $k$, $C_B'=\max(1,C_B)$. (2.1) is trivially true, and $\tau_k\le\tau_*$. The partial sums of $f$ are smooth and have gradients bounded by $C_B\tau/C_B'\le\tau$, because the sets $\{\varphi_k\ne0\}$ are disjoint. So $\operatorname{Lip}f\le\tau$. Now $M_k=(1+c_\Lambda\tau^2/C_B'^2)^{-k}$. Choose an absolute constant $c>0$ with $K^{c\tau^2}\le1+c_\Lambda\tau^2/C_B'^2$ for $0<\tau\le1$. Then $M_k\le K^{-ck\tau^2}\le K^{c}\,(\rho_{k+1}/\rho_0)^{c\tau^2}\le C\,r^{c\tau^2}$ for $\rho_{k+1}\le r<\rho_k$, so (7.1) gives $\tilde\mu(B(y,r))\le Cr^{d-2+c\tau^2}$ for $r<\rho_0$. By the mass distribution principle $\mathcal H^{d-2+c\tau^2}(E_*)>0$, hence $\dim_H\mathcal Z(h)\ge d-2+c\tau^2$. $\square$
+**7.1 Theorem 1.** Let $\tau_0=\tau_*$ and $0<\tau\le\tau_0$. Put $\tau_k=\tau/C_B'$ for all $k$, $C_B'=\max(1,C_B)$. (2.1) is trivially true, and $\tau_k\le\tau_*$. The partial sums of $f$ are smooth and have gradients bounded by $C_B\tau/C_B'\le\tau$, because the sets $\{\varphi_k\ne0\}$ are disjoint. So $\operatorname{Lip}f\le\tau$. Now $M_k=(1+c_\Lambda\tau^2/C_B'^2)^{-k}$. Choose an absolute constant $c>0$ with $K^{c\tau^2}\le1+c_\Lambda\tau^2/C_B'^2$ for $0<\tau\le1$. Then $M_k\le K^{-ck\tau^2}\le K^{c}\,(\rho_{k+1}/\rho_0)^{c\tau^2}\le C\,r^{c\tau^2}$ for $\rho_{k+1}\le r<\rho_k$, so (7.1) gives $\tilde\mu(B(y,r))\le Cr^{d-2+c\tau^2}$ for $r<\rho_0$. By the mass distribution principle $\mathcal H^{d-2+c\tau^2}(E_*)>0$, hence $\dim_H\mathcal Z(h)\ge d-2+c\tau^2$. $\square$
 
 **7.2 Theorem 2.** Let $\omega$ and $\tau>0$ be given. Put
 $$\alpha_k=c_7\min\{\omega(\rho_k),\tau,1\},\qquad G=\{k\ge0:\ \alpha_j\le K^{(k-j)/4}\alpha_k\ \text{for all }0\le j<k\},$$
@@ -202,12 +202,23 @@ if $r\ge\rho_k$, then $\omega(\rho_k)\le\omega(r)$; if $r<\rho_k$, then $\omega(
 
 ## 8. Remarks
 
-To be completed.
+**8.1 The order $\tau^2$.** By (4.9)-(4.11) the length grows by at most the factor $1+C\tau_k^2+C\eta_k\tau_k/K$ in each step. So for $\tau_k=\tau$ the set $\Gamma_*$ has dimension at most $1+C\tau^2$: for this construction the exponent in Theorem 1 has the right order in $\tau$. In the same way, if $\sum_k\tau_k^2<\infty$ and the bumps are only used at the steps $k\in G$, the limit curve has finite length.
 
-## 9. Numerical checks
+**8.2 The point of the construction.** The slopes of the boundary do not add up, because the bumps of different steps are disjoint and stay at a distance from the curve that is comparable to their size. The curve feels them nevertheless, since $h$ is a nonlocal function of the boundary. The displacements $\psi_k$ are normal to the *current* curve, so the direction of the curve can turn by an unbounded angle in the course of the steps; for a sum of displacements in one fixed direction the length would grow only polynomially in $k$.
 
-To be completed.
+**8.3 Degenerate cases.** For $d=2$ there is no such effect: $\Gamma_k$ would be a point. The hypothesis "$\omega(r)/r$ nonincreasing" is used twice, for the modulus of $\nabla f$ and for the choice of $G$. The scales $k\notin G$ are those at which $\omega$ decreases almost as fast as $r$; there the curvature of $\Gamma_k$ left from earlier steps would dominate the new displacement, but these scales contribute little to $\int\omega^2\frac{dr}r$.
+
+**8.4 A consequence.** The set $\mathcal Z(h)$ in Theorem 2 is not $(d-2)$-rectifiable in the sense of a countable union of Lipschitz images of bounded sets of $\mathbb R^{d-2}$ up to a set of $\mathcal H^{d-2}$ measure $0$, since such sets are $\sigma$-finite for $\mathcal H^{d-2}$. So rectifiability, which holds for $C^{1,\mathrm{Dini}}$ domains, fails for some $C^1$ domains.
+
+## 9. Numerical checks (not used in the proofs)
+
+NUMERICS
 
 ## 10. Literature
 
-To be completed.
+- J. M. Gallegos, *Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant*, Calc. Var. 62 (2023), arXiv:2201.12307. Among the "Further questions": is the Minkowski dimension of the set where $u$ changes sign in every neighbourhood at most $d-2$ on compact sets, also for $C^1$ domains; is this set $(d-2)$-rectifiable? Theorem 1 gives a negative answer to the first question for Lipschitz domains with small constant (it does not concern $C^1$ domains), and Theorem 2 with 8.4 gives a negative answer to the second one, even for $C^1$ domains.
+- C. Kenig, Z. Zhao, *Examples of non-Dini domains with large singular sets*, arXiv:2212.01541: for every modulus with $\int_0\theta(r)\frac{dr}r=\infty$ there are $C^1$ domains for which the set of boundary points where the density of harmonic measure vanishes has infinite $\mathcal H^{d-2}$ measure. There the harmonic function is positive, so $\mathcal Z=\emptyset$: the effect is a zero of the gradient without change of sign, and the set is a countable union of $(d-2)$-planes. This is different from Theorem 2.
+- C. Kenig, Z. Zhao, *Boundary unique continuation on $C^1$-Dini domains and the size of the singular set*, Arch. Ration. Mech. Anal. 245 (2022), arXiv:2102.07281: finite $\mathcal H^{d-2}$ measure and rectifiability for $\int_0\theta\frac{dr}r<\infty$. For moduli with $\int_0\omega\frac{dr}r=\infty$ and $\int_0\omega^2\frac{dr}r<\infty$ neither this result nor Theorem 2 applies.
+- C. J. Bishop, P. W. Jones, *Wiggly sets and limit sets*, Ark. Mat. 35 (1997): a connected planar set which deviates from lines by $\beta_0$ at all points and scales has dimension at least $1+c\beta_0^2$ (quoted from memory, not used). The measure in 6.2 is a direct substitute, which also gives Theorem 2.
+
+I searched arXiv by title and abstract (boundary singular sets, zero sets near Lipschitz boundaries, unique continuation at the boundary, non-Dini domains) and found no source for Theorem 1 or Theorem 2.

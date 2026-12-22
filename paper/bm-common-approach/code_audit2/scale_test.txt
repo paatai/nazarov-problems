@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+A'/A =    4, q = 1e-02: (3.4) max of left/right = 0.246;  Lemma 3.1(d): max of integral - pi = 1.6185 (min -1.0415);  max L/(1/eps) = 1.2e+09
+A'/A =   32, q = 1e-02: (3.4) max of left/right = 0.230;  Lemma 3.1(d): max of integral - pi = 2.8341 (min -0.3494);  max L/(1/eps) = 1.2e+09
+A'/A =   32, q = 1e-03: (3.4) max of left/right = 0.244;  Lemma 3.1(d): max of integral - pi = 0.1532 (min -0.4409);  max L/(1/eps) = 1.2e+08
+A'/A =   32, q = 1e-04: (3.4) max of left/right = 0.215;  Lemma 3.1(d): max of integral - pi = 0.0033 (min -0.4322);  max L/(1/eps) = 1.2e+07
+A'/A =  256, q = 1e-05: (3.4) max of left/right = 0.210;  Lemma 3.1(d): max of integral - pi = 0.0369 (min -0.1018);  max L/(1/eps) = 1.2e+06

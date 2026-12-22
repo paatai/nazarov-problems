@@ -7238,6 +7238,8 @@ problems:
   - label: L. Li, arXiv:2611.08355 (2026 preprint); existence for every velocity in all dimensions, forcing white in time; uniqueness for d = 1
     url: https://arxiv.org/abs/2611.08355
     locator: Thm 3.1
+  papers:
+  - global-solutions-weak-disorder
   target: polymer-uniqueness-weak-disorder
   progress: full
   result: solved

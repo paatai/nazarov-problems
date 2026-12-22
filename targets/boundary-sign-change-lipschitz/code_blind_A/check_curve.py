@@ -1,11 +1,11 @@
 """Model of the iteration with the first order formula: a bump at q_i with int g_k phi_k = m A rho_k^4 tau changes g_k by
    - m A tau rho_k^4 / (2 pi |x-q_i|^3).
-To make the effect visible the strength m, the distance of the bumps and Lambda are not those of the proof (m=40, distance 2, Lambda=6, K=12).
+To make the effect visible the strength m, the distance of the bumps and Lambda are not those of the proof (m=12, distance 2, Lambda=6, K=12).
 Curves are followed for a window of the initial line {x_1=0}; Gamma_k is computed as a normal graph over Gamma_{k-1}.
 Printed: the factor length(Gamma_{k+1})/length(Gamma_k) - 1, divided by tau^2, for each step.  Lemma 5.1 predicts a positive constant that
 does not depend on k and tau (up to errors O(1/K), O(tau)), although the bumps of different steps are disjoint."""
 import numpy as np
-K,Lam,m=12,6,40.
+K,Lam,m=12,6,12.
 def run(tau,steps):
     Q=np.zeros((0,2)); W=np.zeros(0); out=[]; rho=1.
     n=4000; L=60.; s=np.linspace(-L,L,n); G=np.c_[0*s,s]

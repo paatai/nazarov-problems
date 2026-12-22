@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2 of version 2 of `paper/jlm-constants` (problem N076)
 
-**First version, 22 December 2026, 03:55 PT. It contains the verdict and the tested corrections; only additions may follow.**
+**Final version, 22 December 2026, 04:23 PT.** The first version with the same verdict and the same `fixes.diff` was saved at 03:49 PT; Section 8 (optional) and a part of Sections 5 and 7 are new.
 
 **Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 4** (and four missing arXiv numbers). No theorem, no proof and no constant changes in substance.
 
@@ -17,7 +17,7 @@ The question is in arXiv:1003.4237, Section 1.4.3, p. 8 of the PDF. The quotatio
 
 - *Range.* φ is defined there for α ≥ 1/2 (Theorem 1.3 of the survey), so the question is about 1/2 ≤ α ≤ 2. Theorem 1.1 covers this whole range and every δ > 0, for the same two-sided event.
 - *Value.* It is explicit for every α except α = 1. At α = 1 the value is −J(δ), a Legendre transform of a limit, with a variational formula, both asymptotics and a rate of convergence. The abstract, Section 1.2 and Section 1.5 say plainly that no closed formula is known. I see no overclaim.
-- *The sheet N076* states the same result; the paper does not claim more.
+- *The sheet N076* gives the same answer L(α,δ) for every α. The paper proves more than the sheet in three places, all listed in STATUS.md and all checked here: the full range √r ≪ t ≪ r in Theorem 1.3, the uniform error Ct log(t/r) in Theorem 1.4, and Corollary 1.5. These fill the two gaps between the scales that the sheet still lists under "What remains open" (r(log r)^{−15} to r, and r to r(log r)^{1/2}). That sentence of the sheet can now be replaced by Corollary 1.5.
 
 ## 2. Statements
 
@@ -108,12 +108,12 @@ All are in `code_audit2_v2/fixes.diff` (use `patch -p1` in the paper folder). Ea
 
 ## 5. Novelty
 
-Nothing found that contains Theorem 1.2, 1.3, 1.6 or 1.7, or Theorem 1.4 for 1 < α ≤ 4/3. The attribution to Ghosh and Nishry in the table and in Section 1.3 is fair. Searched on 22 December 2026, 03:35–03:46 PT:
+Nothing found that contains Theorem 1.2, 1.3, 1.6 or 1.7, or Theorem 1.4 for 1 < α ≤ 4/3. The attribution to Ghosh and Nishry in the table and in Section 1.3 is fair. Searched on 22 December 2026, 03:35–04:08 PT:
 
-- *arXiv* (12 queries: Gaussian entire function; Jancovici–Lebowitz–Manificat; random complex zeros/zeroes; Gaussian analytic functions with large deviation; zeros with moderate deviations; winding with large deviations; overcrowding; hole probability; charge fluctuations). All 22 papers with "Gaussian entire function" in the abstract were seen.
+- *arXiv* (15 queries: Gaussian entire function; Jancovici–Lebowitz–Manificat; random complex zeros/zeroes; Gaussian analytic functions with large deviation; zeros with moderate deviations; winding with large deviations; overcrowding; hole probability; charge fluctuations). All 22 papers with "Gaussian entire function" in the abstract were seen.
 - *Crossref* since 2019 (4 queries), *zbMATH* (3), *HAL* (3), *DataCite* (5, and 3 for Zenodo alone), a general web search (2).
 - *Hexagon*: catalogue and API, 20 queries (Gaussian entire, Jancovici, random zeros, winding, large deviation, classes 60F10 and 30B20): no related text.
-- *World Research State*: its public data files contain none of the key words. The site has no open full-text search. The sweep of its papers of today (`catalog/recheck/sweep3_G_he.md`, 02:42 PT) lists only near misses for N076.
+- *World Research State*: the complete index of its 12,195 papers and of its 17,678 questions (both read at 04:08 PT). No paper there takes a question from NS10, NSV08, NS11, GN18, GN19, FL22, BS17, BF18, Ts08, Ts19, Kr06, NY25 or AFH26. By title and by question there are only near misses (holes and overcrowding for determinantal processes, basins of the Gaussian entire function, the signed charge of zeros).
 - *Seen and not relevant for the claims*: arXiv:2610.23697 (sum rules), 2605.17296, 2602.24193 (holes for other weights), 2406.20003 and 2012.12298 (variance of the charge), 2303.14808 (real zeros), 2609.08991 and 2609.06583 (Hardy–Szegő zeros), 2610.34229 (annuli), Zenodo 25225186 and 25035326.
 
 ## 6. Style and build
@@ -133,12 +133,32 @@ Nothing found that contains Theorem 1.2, 1.3, 1.6 or 1.7, or Theorem 1.4 for 1 <
 - Theorem 1.4: for r = 30, 200, 1000 and t/r = 4 to 120, both signs, the two bounds of the proof differ from −r⁴Z by at most 20 t log(t/r), and the factor does not grow with r or t/r.
 - Section 6.4: in all of 1600 samples of the conditional law (r = 10, 16; t/r = 3, 5; both signs) the event ±(n(r) − r²) > t occurred.
 
-## 8. Files
+- `code_audit2_v2/check_p.py`, output `check_p.txt`: simulation of Φ(T) on 200,000 samples for T = 1 to 32. The slope of log E e^{θΦ(T)} in T is 0.00727 for θ = 1/2 and 0.0289 for θ = 1; (c₁/4π)θ² gives 0.00733 and 0.0293. The slope of Var Φ(T) is 0.0583; c₁/(2π) = 0.0586. So the constant in Theorem 1.2(c) at 0 is confirmed by a computation that uses only the covariance of the process.
+
+## 8. Optional addition: p is differentiable
+
+Section 1.5 says that it is not known whether p is differentiable. It is. The text with a complete proof is in `code_audit2_v2/optional_differentiability.diff`. **It has been read only by me and needs a second reader before it is used.** It is not a part of the verdict.
+
+*New Theorem 1.8.* (a) p is continuously differentiable on ℝ. Hence I and J are strictly convex, and every Q at which the maximum in Theorem 1.6(b) is attained has the mean flux e(Q) = p′(θ). (b) For |θ| ≤ Θ and all T ∈ ℕ, |p(θ) − T^{−1} log E e^{θν_T}| ≤ K(Θ)/T, and the same for Φ(T). For bounded θ this replaces the rate T^{−1/8} of Theorem 1.6(c) by 1/T.
+
+*Proof in three steps.*
+1. Lemma 7.5: the error Δ_{m,n} of one cut agrees with the error computed from the noise in D strips on each side, up to Ce^{−cD²}, outside an event of probability Ce^{−cD²}. This is the one-arc estimate in the proof of Lemma 2.5.
+2. Lemma 7.6: let ϱ_n be the law with density e^{θΦ(n)}/Z_n. The integral γ(m,n) of e^{q|Δ_{m,n}|}, q = 8Θ, against ϱ_m ⊗ ϱ_n is bounded uniformly in m and n. For a function of the noise near the cut, two further cuts and Hölder's inequality give the factor G^{1/2}, where G is the maximum of γ(k,l) over k + l < m + n. The factor e^{CD} of the density near the cut is beaten by e^{−cD²}. So γ(m,n) ≤ C·G^{1/2}, and induction on m + n gives the bound. It follows that Z_{m+n}/(Z_m Z_n) lies between two positive constants, which is (b).
+3. If p had a corner at θ₀ with one-sided derivatives x₁ < x₂, then by (b) every limit law μ of Φ(T)/T under ϱ_T would have atoms of mass at least e^{−2K} at x₁ and at x₂. Cutting [0,T] at λT and using step 2, μ would have an atom of mass at least c₀ at λx₁ + (1−λ)x₂ for every λ ∈ (0,1), with the same c₀. This is impossible.
+
+*What changes.* If it is accepted, the sentence "nor whether p is differentiable" on the sheet N076 changes too. In the paper: a theorem after Theorem 1.7, one sentence in Section 1.5, one in Section 4.1, and the new Section 7.5. No existing number changes. The diff applies to the audited file alone and after `fixes.diff`; both ways three runs give 24 pages without warnings.
+
+*Evidence.* In the simulation log Z_{2T} − 2 log Z_T stays bounded: for θ = 1 it is 0.013, 0.019, 0.018, 0.017, 0.016 for T = 1, 2, 4, 8, 16.
+
+## 9. Files
 
 | File | md5 |
 |---|---|
 | `code_audit2_v2/fixes.diff` | 3c09667c4adb745982c088bb4b9351ee |
+| `code_audit2_v2/optional_differentiability.diff` | 0d2e5d08dbb102a5062d0b464f0459e8 |
 | `code_audit2_v2/check_v2.py` | 9c5f2c7d88e80d2f4e29fe1e19070294 |
 | `code_audit2_v2/check_v2.txt` | 5b5b28ed99f39fd4b094e3f8b54ad43f |
+| `code_audit2_v2/check_p.py` | 00ebcc5e918ab609364eb87f704e1691 |
+| `code_audit2_v2/check_p.txt` | f8d8e86a8471cd899c5c2d9feab063af |
 
 `main.tex` was not changed by me. No git command that writes was run.

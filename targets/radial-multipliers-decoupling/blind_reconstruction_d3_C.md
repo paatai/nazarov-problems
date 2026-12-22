@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction d3-C: Hypothesis Sph(p,3) with arbitrary coefficients (N159(b), N160, N219)
 
-Started 01:51 PT, Tuesday 22 December 2026. Level 1 version saved at 03:00 PT; hints opened at 03:01 PT; first complete proof saved at 04:06 PT.
+Started 01:51 PT, Tuesday 22 December 2026. Level 1 version saved at 03:00 PT; hints opened at 03:01 PT; first complete proof saved at 04:06 PT; proofread version 04:21 PT.
 
 ## 0. Verdicts
 
 | Claim | Verdict | Where |
 |---|---|---|
-| (DI)$_p$: $\|\sum c_PF_P\|_p^p\le C_p\sum|c_P|^pr_P^2$ for all finite 1-separated $\mathcal P\subset\mathbb R^3\times[1,\infty)$, all $c_P$, $1<p<4/3$ | VALID, proved (level 2) | Sections 5–10, Theorem 10.1 |
+| (DI)$_p$: $\lVert\sum c_PF_P\rVert_p^p\le C_p\sum\lvert c_P\rvert^pr_P^2$ for all finite 1-separated $\mathcal P\subset\mathbb R^3\times[1,\infty)$, all $c_P$, $1<p<4/3$ | VALID, proved (level 2) | Sections 5–10, Theorem 10.1 |
 | D3(a): Sph($p$,3) for $1\le p<4/3$ and arbitrary $h$ | VALID, proved from (DI)$_p$ and A, Section 9 | Section 10 |
 | D3(b): $(1-\lvert\xi\rvert^2/\tau^2)_+^\lambda$ of weak type $(p,p)$ on $\mathbb R^4$, $1<p<4/3$, $\lambda=3(\frac1p-\frac12)-\frac12$ | VALID, from (a) and [HNS2, Corollary 1.3] | Section 10 |
 | D3(c): endpoint local smoothing, $4<q<\infty$, $\sigma=3(\frac12-\frac1q)-\frac12$ | VALID, from Theorem 10.1 (with the gain $u_0^{-\kappa_p}$) and B, Section 12 | Section 10 |
@@ -17,7 +17,7 @@ Started 01:51 PT, Tuesday 22 December 2026. Level 1 version saved at 03:00 PT; h
 
 A = `constructor_A.md`, B = `constructor_B.md`. Both are used as black boxes, as allowed; the places are listed in Section 13.
 
-**The idea in five lines.** The removed part $G_i$ of the constructors' decomposition is not small enough in $L^2$ because spheres which are almost internally tangent add up near the common normal direction. I delete from each sphere $P$ small caps around such directions. The deletion is made in phase space, for whole planks of parameters, along a ladder of distance scales $H_j$ from $X_i$ to $L$, and once more for tangencies between different radius scales. After it the $L^2$ norm is controlled by the $L^2$ norms over cubes of side $X_i$ (Section 8) and the scalar products of different radius scales are negligible (Section 9). What is deleted is small in $L^1$, because on average a sphere has near-tangencies in at most the proportion $H^{-1/200}$ of all directions; this is an incidence lemma for the light cone in $\mathbb R^4$, proved by counting quadruples in two ways (Section 6), with a simpler second moment argument for very different radii (Section 7).
+**The idea.** The removed part $G_i$ of the constructors' decomposition is not small enough in $L^2$ because spheres which are almost internally tangent add up near the common normal direction. I delete from each sphere $P$ small caps around such directions. The deletion is made in phase space, for whole planks of parameters, along a ladder of distance scales $H_j$ from $X_i$ to $L$, and once more for tangencies between different radius scales. After it the $L^2$ norm is controlled by the $L^2$ norms over cubes of side $X_i$ (Section 8) and the scalar products of different radius scales are negligible (Section 9). What is deleted is small in $L^1$, because on average a sphere has near-tangencies in at most the proportion $H^{-1/200}$ of all directions; this is an incidence lemma for the light cone in $\mathbb R^4$, proved by counting quadruples in two ways (Section 6), with a simpler second moment argument for very different radii (Section 7).
 
 ## 1. Reading and disclosures
 
@@ -232,7 +232,7 @@ Since $M_1K=L^{21\varepsilon_1}\le L^{\varepsilon_2}$ and $M_1^2L\le L^{1+\varep
 
 ## 8. One radius scale: planks, ladder, deletion
 
-**8.1 Grids and packets.** Fix a radius scale $L\ge L_0$ ($L_0$ is chosen in 9.3; $L_0\ge X_k^2$, $L_0\geq Z_k$) and $S_L=S_{L,j,u}$. Let $w$ be uniformly distributed in $[-L,0)^4$, $\mathcal D^w_H=\mathcal D_H+w$ ($\mathcal D_H$: the dyadic cubes of side $H$ in $\mathbb R^4$, half-open, nested). For $H\le L$ the translate is uniformly distributed modulo $H$, so
+**8.1 Grids and packets.** Fix a radius scale $L\ge L_0$ ($L_0$ is chosen in 9.2; $L_0\ge X_k^2$, $L_0\geq Z_k$) and $S_L=S_{L,j,u}$. Let $w$ be uniformly distributed in $[-L,0)^4$, $\mathcal D^w_H=\mathcal D_H+w$ ($\mathcal D_H$: the dyadic cubes of side $H$ in $\mathbb R^4$, half-open, nested). For $H\le L$ the translate is uniformly distributed modulo $H$, so
 
 (8.1) for $P,P'\in\mathbb R^4$ and $H\le L$ the probability that $P,P'$ lie in different cubes of $\mathcal D_H^w$ is $\le2|P-P'|/H$.
 
@@ -378,7 +378,7 @@ The second inequality is (8.2). The $G^{(i)}_P$, $i\ge1$, are packets at $P$ of 
 $$\Bigl\|\sum_nF_{P_n}\Bigr\|_p^p\le CNL^2\int_0^{\pi}\bigl(1+(\alpha^2s)^{-1}\bigr)^{p-1}\alpha\,d\alpha ,$$
 and the integral is finite for $p<2$. So a light ray is no obstruction for $p<3/2$. In Section 8 each of these spheres loses at the level $j$ only $O(K_j^{C})$ caps near $-\theta$, the proportion $H_j^{-1+C\varepsilon_1}$ of its area.
 
-**12.2 Random walks along a light ray** (Section 4). They destroy the $L^2$ bound, by a logarithm of the length. The tangencies are again near one direction, and the same $O(K_j^C)$ caps are deleted at each level. After the deletion the logarithm disappears, because pairs at distance $V\in[H_{j-1},H_j]$ are separated by the planks of the level $j$.
+**12.2 Random walks along a light ray** (Section 4). They destroy the $L^2$ bound, by a logarithm of the length. The tangencies are again near one direction, and the same $O(K_j^C)$ caps are deleted at each level. After the deletion the logarithm disappears: two points at a distance in $[H_j^{1-4\gamma},H_j]$ which interact at a cap $\tau$ lie in one $\tau$-plank of the level $j$ (up to the rare cut pairs), and such planks are deleted.
 
 **12.3 Complete bipartite tangencies: circle and hyperbola.** Let $\mathbb R^4=\Pi_1\oplus\Pi_2$ be orthogonal for $Q_L$, $\Pi_1$ spacelike, $\Pi_2$ of signature $(1,1)$; $A\subset\{x\in\Pi_1:Q_L(x)=\varrho^2\}$, $B\subset\{x\in\Pi_2:Q_L(x)=-\varrho^2\}$. Then $Q_L(x-x')=0$ for all $x\in A$, $x'\in B$: every sphere of $A$ is tangent to every sphere of $B$. With $\varrho\approx H$ both sets may have $\approx H$ points at distances $\ge1$. But for $P\in A$ the directions of tangency with $B$ lie on a curve in $S^2$, so they meet at most $CH^{1/2}$ of the $\approx H$ caps: the proportion is $H^{-1/2}$, and the $L^1$ cost of the deletion is small. (In the proof of Lemma 6.1 the quadruples of directions are then coplanar, i.e. the determinants vanish; the lemma uses that $\ge H^{1-c}$ caps cannot be covered by a neighbourhood of a plane section.) That a point $P$ with contacts in *most* directions is possible is shown by $B$ = $H$ points on the light cone of $P$; Lemma 6.1 says that only $H^{51c}$ points $P$ can have this property for a set $B$ of $H^{1+\eta}$ points.
 
@@ -392,7 +392,9 @@ and the integral is finite for $p<2$. So a light ray is no obstruction for $p<3/
 * `check_obstruction.py`: the mean of $J(\mathsf h)$ in Section 4 is constant (0.024 for $\sigma=0.3$, 0.039 for $\sigma=0.5$) for lags from 16 to $2^{20}$, and the $L^2$ ratio of the random walk is 1.084, 1.116, 1.133 for $N=100,1000,4000$, against 1.000 for the exact ray.
 * `check_lemmas.py`, `check_lemmas_output.txt`: (1) Lemma 5.4: $\|\mathcal VG\|_1/(r\delta^2)=7.65,\,6.52,\,6.29,\,6.25$ for $\delta\sqrt r=1,2,4,8$, the same for $r=10^3,10^4,10^5$. (2) Lemma 5.2 (ii): for $|\Delta y|=V+h$, $V=10^3$, $h=0$, and an amplitude vanishing for $|\omega-\omega_0|\le K'V^{-1/2}$, $V|\langle G,G'\rangle|=0.09,\ 6\cdot10^{-4},\ 5\cdot10^{-6},\ 5\cdot10^{-8}$ for $K'=1,2,3,4$, against $0.51$ without the cut. (A first version of this test used an amplitude which vanishes only at the point $\omega_0$; then the decay is only $K'^{-2}$. So the hypothesis of vanishing on the whole cap is really needed.)
 
-These tests are only consistency checks; the range of $N$ is too small to see effects of the size $\log N$ in $L^p$.
+* `check_exponents.py`, `check_exponents_output.txt`: exact verification (rational arithmetic) of all inequalities between the exponents of 5.2 which are used in Sections 5–9.
+
+The tests of the inequality itself are only consistency checks; the range of $N$ is too small to see effects of the size $\log N$ in $L^p$.
 
 ## 13. Imported facts, literature, disclosures
 
@@ -400,4 +402,12 @@ These tests are only consistency checks; the range of $N$ is too small to see ef
 **From `constructor_B.md`:** (LS)$_3$, (RS)$_3$ as hypotheses; Propositions 4.2, 5.1 (Section 11); Corollary 8.3, Proposition 9.1, Lemma 12.1 and the proof of Theorem 5 (for (c)). **Not used:** Propositions 7.1, 7.2, Lemma M.
 **From the literature:** [HNS2, Corollary 1.3] (Y. Heo, F. Nazarov, A. Seeger, *On radial and conical Fourier multipliers*, arXiv:1001.2789v1). I compared the quotation with the source at 04:14 PT: Corollary 1.3 there reads as quoted, for $d\ge2$; Hypothesis Sph($p,d$) is the inequality with $\int_1^\infty dr$ for $\psi=\psi_\circ*\psi_\circ$, $\psi_\circ$ radial, smooth, supported in a small ball, $\hat\psi_\circ$ vanishing of high order ($100d$) at 0.
 
-**13.2 Where the ideas come from.** The three sentences of `blind_hints_d3.md` (see Section 1) were known to me from 03:01 PT on. Everything before (Sections 2–4) was found without them. I did not search the literature for the statements proved here; I know the literature only through the two constructor files and the paper just named. No text of the public copy of this repository was seen.
+**13.2 Where the ideas come from.** The three sentences of `blind_hints_d3.md` (see Section 1) were known to me from 03:01 PT on. Everything before (Sections 2–4) was found without them. Before the proofs were written down (04:06 PT) I knew the literature only through the two constructor files. At 04:18 PT I made a short search of titles and abstracts on arXiv (radial Fourier multipliers, endpoint local smoothing, cone multipliers). The closest earlier result for $d=3$ is L. Cladek, *Radial Fourier multipliers in $\mathbb R^3$ and $\mathbb R^4$*, arXiv:1610.03201 (abstract read only): restricted strong type for compactly supported radial multipliers of $\mathbb R^3$, $1<p<13/12$, with bounds for multiple intersections of annuli that control numbers of tangencies. I found no paper with D3(a)–(d). No text of the public copy of this repository was seen.
+
+## 14. What to check first
+
+1. Lemma 6.1, Step 3: the point $x$ is determined up to $O(H^{34c})$ by four partners in general position (this uses $Q_L(x)=\mathsf q$ a second time), and Step 1 (a common partner set of size $\ge H^{1-3c}$ for many $X$ and *one* $P$).
+2. Lemma 8.1: the constant in front of the main term is 1 at each of the $J\approx\log\log L$ levels. This is due to $\sum\chi_\tau^2=1$ and to the use of $\chi_\tau^2$ in $\psi_P^{(j)}$. The errors are bounded by numbers which do not depend on the random translations; so the expectation may be taken although $A_P^{(i)}$ and the cutoffs of the lower levels depend on $w$.
+3. The order of the deletions: the cutoffs of the lower levels are smooth at the coarser scales $\delta_l>\delta_j$, $l<j$; therefore they do not disturb the estimates at the level $j$.
+4. Section 9: for a far pair of scales the tolerance must be a power of the smaller scale $t$, because the error is summed over all $L>t^{1/(1-c')}$; the sum over $Y\in S_t$ for fixed $P\in S_L$ gives $CuL^2t^{-\varepsilon_2N}$, which is charged to $M_L$. All larger scales $L'$ are treated together in Lemma 7.1; otherwise the $L^1$ cost would be multiplied by the number of scales $L'$, which is not bounded by a power of $t$.
+5. Constants: exponents (5.2) $\to$ $H_0$ (absolute) $\to$ $B$ (absolute) $\to$ $k,\varepsilon$ $\to$ $L_0\le U^{C_9}$ and $C$. No condition of the form "$H$ large" involves $\chi,k,\varepsilon$.

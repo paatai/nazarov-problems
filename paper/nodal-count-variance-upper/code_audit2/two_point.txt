@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+n =  3: largest error in (2.4), (2.5), reality, unitarity: 2.1e-14
+n =  8: largest error in (2.4), (2.5), reality, unitarity: 8.9e-14
+n = 15: largest error in (2.4), (2.5), reality, unitarity: 1.3e-13
+Lemma 2.2(b),(c): max |t_jk| D^(1/2) for D >= 16K, max |t_jk - varpi| D^(3/2)/K^2 for D >= 16K^2; (2.8): max tau D/K, max kappa^2 D/K^2
+  n =  400 K =  2 : 0.80  1.52  0.96  1.43
+  n =  400 K =  5 : 0.80  0.00  0.76  0.91
+  n = 2000 K =  5 : 0.80  1.55  0.76  0.92
+  n = 2000 K = 10 : 0.80  1.03  0.70  0.77
+  n =   oo K =  5 : 0.80  1.60  0.76  0.92
+  n =   oo K = 10 : 0.80  1.58  0.70  0.77
+  n =   oo K = 20 : 0.80  1.58  0.67  0.70
+formula (2.6): max over D >= 1 (both hemispheres) of D |omega (pi D/2)^(1/2) - exp(-i Phi)|
+  n =    5 : 0.334
+  n =   20 : 0.363
+  n =  100 : 0.373
+  n = 1000 : 0.374
+  n =   oo : 0.375

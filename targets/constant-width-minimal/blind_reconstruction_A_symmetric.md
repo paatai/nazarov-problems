@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A, symmetric bodies (level 1): the smallest volume of bodies of constant width with many symmetries
 
-Input: `blind_statements_A_symmetric.md` (md5 6a0a03b31769a6e64ba6649408f62775) and `/tmp/work/RULES_BLIND2.md`; I also know my own report `blind_reconstruction_A.md` and `blind_statements_A.md`. Nothing else of the target folder was opened, no sheet, no git history. Started 22 December 2026, 04:04 PT. First version with all proofs 04:16 PT; the literature search has not begun.
+Input: `blind_statements_A_symmetric.md` (md5 6a0a03b31769a6e64ba6649408f62775) and `/tmp/work/RULES_BLIND2.md`; I also know my own report `blind_reconstruction_A.md` and `blind_statements_A.md`. Nothing else of the target folder was opened, no sheet, no git history. Started 22 December 2026, 04:04 PT. First version with all proofs 04:14 PT, final version 04:19 PT.
 
 ## 0. Verdicts
 
@@ -124,7 +124,7 @@ Let $k=k_n$ with $k_n(\log n)/n\to0$. Then $\varepsilon_n:=\sup\Delta'(G)/n\to0$
 
 *Proof.* The upper bound is a black box. Let $\alpha,\beta>0$ with $\alpha^2+(\beta+\sqrt2)^2\le4$. $M_n$ contains all $v$ with $|v_+|\le\alpha$, $|v_-|\le\beta$. For $0<j<n$ the part of this set where a given set of $j$ coordinates is positive and the others are negative has the volume $2^{-j}\kappa_j\alpha^j\cdot2^{-(n-j)}\kappa_{n-j}\beta^{n-j}$. So $\operatorname{Vol}M_n\ge\binom nj2^{-n}\kappa_j\kappa_{n-j}\alpha^j\beta^{n-j}$. Let $j=\lfloor tn\rfloor$, $0<t<1$, and $\mathsf H(t)=-t\log t-(1-t)\log(1-t)$. By Stirling's formula $\frac1n\log\binom nj\to\mathsf H(t)$ and $\frac1n\log\frac{\kappa_j\kappa_{n-j}}{\kappa_n}\to\frac12\mathsf H(t)$, because $\kappa_m^{1/m}\sim(\frac{2\pi e}m)^{1/2}$. Hence
 $$\liminf_n\frac1n\log\frac{\operatorname{Vol}M_n}{\kappa_n}\ge\tfrac32\,\mathsf H(t)-\log2+t\log\alpha+(1-t)\log\beta .$$
-For $t=\alpha^{2/3}/(\alpha^{2/3}+\beta^{2/3})$ the right side is $\frac32\log(\alpha^{2/3}+\beta^{2/3})-\log2$. Take the supremum over $\alpha,\beta>0$; the function $\frac12(\alpha^{2/3}+\beta^{2/3})^{3/2}$ is continuous, so the supremum is $\log r_0$. $\square$
+For $t=\alpha^{2/3}/(\alpha^{2/3}+\beta^{2/3})$ the right side is $\frac32\log(\alpha^{2/3}+\beta^{2/3})-\log2$. So $\liminf_n(\operatorname{Vol}M_n/\kappa_n)^{1/n}\ge\frac12(\alpha^{2/3}+\beta^{2/3})^{3/2}$ for all admissible $\alpha,\beta>0$, and by continuity also for all admissible $\alpha,\beta\ge0$. The maximum of the right side is $r_0$. $\square$
 
 *The second part of (b).* Since $M_n$ is $G_n$-invariant, the smallest effective radius $\varrho_n$ of a $G_n$-invariant body of constant width $2$ is at most $(\operatorname{Vol}M_n/\kappa_n)^{1/n}$, and by the first part it is at least $e^{-\varepsilon_n}(\operatorname{Vol}M_n/\kappa_n)^{1/n}$. By Lemma 4.1 $\varrho_n\to r_0$. $\square$
 
@@ -139,3 +139,34 @@ $$\operatorname{Vol}_nK\ge\operatorname{Vol}_{m-1}P(x)\ge m^me^{-e(m)}\Phi_G(K)\
 $\kappa_{n+1}/\kappa_n$ is between two powers of $n$, so by Lemma 4.1 $\liminf_n\inf_K(\operatorname{Vol}_nK/\kappa_n)^{1/n}\ge r_0$. The bodies $U_n$ show that the limit superior is at most $r_0$. $\square$
 
 ---
+
+## 6. Checks
+
+Script `code_blind_A/symmetric_checks.py`, output in `symmetric_checks.txt`. No proof depends on it.
+
+1. *Proposition 2.1.* 20000 random concave families $\lambda$ with one to three blocks of sizes $2,\dots,11$, and random $q$: (i), (ii) and the monotonicity of $\theta''$ hold up to rounding errors ($10^{-14}$). The quotient of $-\langle q,\theta\rangle$ and its bound $\sqrt2\,|\theta''_-|\cdot\frac12|q-\sigma q|$ is at most $1$, and the value $1.000000$ occurs. So (iii) cannot be improved with this information.
+2. *Claim (a), random bodies.* $h(x)=|x|+g(x)$ with random odd invariant $g$ (combinations of products of power sums) in $\mathbb R^3$, $\mathbb R^4$, $\mathbb R^5$; the coefficients are chosen such that $h$ is just convex (tested at 6000 points). Smallest value of $\Phi_G(K)$ against $\Phi_G(M_n)$: $0.457$ and $0.430$ for the blocks $\{3\}$; $0.0779$ and $0.0688$ for $\{4\}$; $1.00000$ and $1.00000$ for $\{2,2\}$; $0.0086$ and $0.0072$ for $\{5\}$; $0.267$ and $0.232$ for $\{3,2\}$.
+3. *Claim (a), bodies near $M_n$.* $K=c_1M_n+c_2(-M_n)+c_3B^n$, $c_i\ge0$, $c_1+c_2+c_3=1$, has constant width $2$ and is invariant. For $n=3,5,8,12$ (one block) and seven choices of the $c_i$: $\log(\Phi_G(K)/\Phi_G(M_n))$ is $0$ for $K=\pm M_n$ and positive in all other cases, for instance $0.005,0.017,0.031,0.050$ for $c=(0.99,0.01,0)$.
+4. *Volumes.* $(m^m\Phi_G(M_m)/\kappa_m)^{1/m}$ (one block) is $0.942,0.911,0.898,0.893$ for $m=100,300,1000,4000$; $(\operatorname{Vol}M_m/\kappa_m)^{1/m}$, computed exactly, is $0.8934,0.8916,0.8910$ for $m=100,300,1000$. Both tend to $r_0=0.890712$. The inequality of Lemma 3.1 holds in all cases.
+5. *Lemma 3.2.* For $m=2000$ and $m=20000$, 40 random concave $p$ each, the points $y$ of the proof satisfy all inequalities (3.2).
+6. *Special cases.* $n_b=1$ for all $b$: $\Phi_G\equiv1$. One block, $n=2$: $\theta$ and $-\theta$ belong to the same orbit, so $h_K(\theta)=|\theta|$ and $\Phi_G(K)=\sqrt2$ for all $K$. In the same way $\Phi_G(K)$ does not depend on $K$ if all $n_b\le2$. So for such groups (a) says nothing about the volume; they have $k\ge\frac n2$ blocks and are excluded in (b).
+
+## 7. Remarks
+
+1. *The rate in (b).* $z\mapsto z^{2/3}\log(z+e^2)$ is concave on $(0,\infty)$, so $\sum_bn_b^{2/3}\log(n_b+1)\le k\,(\frac nk)^{2/3}\log(\frac nk+e^2)$. Hence one can take
+$$\varepsilon_n=C\Big(\frac{k_n\log(n+1)}n+\Big(\frac{k_n}n\Big)^{1/3}\log\Big(\frac n{k_n}+e^2\Big)\Big)$$
+with an absolute constant $C$. For one block, and in (c), this is $O(n^{-1/3}\log n)$.
+2. *(a) is sharp* for $M_n$ and $-M_n$, and Theorem 2.2 in the hyperplane $H\subset\mathbb R^{n+1}$ is sharp for $U_n$: the projection along $(1,\dots,1)$ does not change differences of coordinates, so $\Phi_G(U_n)=\Phi_G(M_{n+1})$.
+3. *What (a) uses about $K$:* the invariance, $h_K(\theta)+h_K(-\theta)=2|\theta|$, and $|q-\sigma q|\le2$ for the one permutation $\sigma$ that reverses the order in all blocks. Jung's theorem is not used in (a).
+4. *Consequence.* A body of constant width $2$ whose effective radius is smaller than $r_0$ by a fixed amount in high dimension cannot be invariant under a group $G$ with $o(n/\log n)$ blocks.
+
+## 8. Literature
+
+Search on 22 December 2026, 04:18–04:19 PT, after the first version with all proofs was on file (04:14 PT): web searches and the texts of the papers below. No result came from a copy of this repository.
+
+* A. Arman, A. Bondarenko, A. Prymak, D. Radchenko, *Small volume bodies of constant width with tetrahedral symmetries*, SIGMA 21 (2025), 109 (arXiv:2406.18428): construction of $U_n$, $\operatorname{Vol}U_n<\operatorname{Vol}(0.891B^n)$ for large $n$. Question 1.3: "Is $U_n$ the minimizer of the volume among all bodies of constant width in $\mathbb E^n$ having symmetries of a regular simplex?"
+* A. Prymak, *The minimum volume of a body of constant width with tetrahedral symmetry*, Hexagon preprint 2612.02994 (16 December 2026): the answer is yes for $n=3$ (for $n=2$ it is the theorem of Blaschke and Lebesgue).
+* H. Wang, *Symmetric volume descent from $U_4$ and a four-dimensional lower bound*, Hexagon preprint 2610.00650 (version 2 of 30 November 2026), with an appendix due to A. Prymak: for every fixed $n\ge4$ the body $U_n$ is not even a local minimizer among the bodies with its symmetries.
+* These papers contain no lower bound for the symmetric class in high dimension. The volume of permutohedra as a polynomial in the gaps (A. Postnikov, *Permutohedra, associahedra, and beyond*, arXiv:math/0507163) is known; it is not used here.
+
+**Verdict.** As far as I can tell Theorem 5 is new. Part (c) complements the negative answer for fixed $n\ge4$: $U_n$ is not the minimizer in its symmetry class, but its volume is minimal up to a factor $e^{o(n)}$. This is consistent with the section "Not claimed" of the statements file. (I read the preprints of 2026 only as far as the quoted statements.)

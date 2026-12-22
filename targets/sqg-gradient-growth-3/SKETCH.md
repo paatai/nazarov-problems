@@ -31,5 +31,17 @@ Checkerboard of small vortices ±Γ of radius r_v = (log M)^{-1/2} at (±π/2, �
 θ = vortices + b·sgn(sin y) smoothed at width h₀. At O = (0,0) the front along y = 0 is compressed exponentially; the plateaus ±b persist until front material returns to O, that is for R ≤ h₀^{-3+}. Viscosity: h₀/R ≥ κ·polylog. This would give the ratio R = M^{3/4-}.
 Needed: (a) regularity of the front along itself near O (energy estimate for h); (b) no return before the time T; (c) viscosity.
 
+## 5a. KEY LEMMA (04:20 PT): a Lyapunov functional for viscous fronts in a strain
+Exact solution: in the linear strain u = (λx, −λy) an x-independent odd increasing profile B(y,t) with B_t − λyB_y + κΛB = 0 solves the full equation (its own velocity is tangential). Let Y(·,t) be the inverse function of B(·,t), θ = B∘Z (so Z = Y(θ) is the height of the level of θ in the front B), w = θ − B, and
+ p(z,t) = ∫_{B(y,t)}^{θ(z,t)} (Y(q,t) − y) dq ≥ 0, 𝒫 = ∫p dz ( = ½∬(h−Y)² dq dx if the level curves of θ are graphs y = h(x,q,t)).
+If θ solves the equation with velocity u = (λx,−λy) + ∇^⊥Λ^{-1}θ + ũ, then
+ D_t p = −λp − w·(u₂+λy) − κ[(Z−y)Λθ − ∫_y^Z ΛB].
+- Self-interaction: ∫w ∂_xΛ^{-1}w = 0 (antisymmetry). With a cut-off χ(x) the error is ≤ C‖χ′‖_∞ b∫p, because w² ≤ C b p/(|y|+δ) and Schur's test applies.
+- Dissipation: ∫[(Z−y)Λ(B∘Z) − ∫_y^ZΛB] dz ≥ 0 for EVERY Z. Proof: symmetrize; with 𝔅′ = B, τ = y′−y, D = Z′−Z−τ the integrand is (B(Z′)−B(Z))D − ∫_0^D[B(Z′−D+s)−B(Z+s)]ds ≥ 0 because B increases.
+So 𝒫 decays at the rate λ, whatever the front does along itself. No derivative in x is needed. This removes the instability problem for monotone fronts.
+
+## 5b. Parameters
+Front of amplitude b and width h₀, b = h₀ = M^{-β}; final width κ·polylog; ratio M^{1-β}. Constraints seen so far: errors at the top of the box from the front on y = π: β ≥ 3/7 with the simplest B; β > 1/3 with a refined B. For β = 1/2 − ε all constraints have power-type room. Needed: a background with θ = const near the segment from O′ = (0,π) to O, and ‖θ − background‖₂ ≤ M^{-c} up to the time T = (1−β)λ^{-1}log M.
+
 ## 6. Beyond M
 Active layers (Silvestre, December 2026, unrefereed): a layer with a slowly growing wave creates a new hyperbolic point with the much larger rate b/width. J generations would give M^{J-}; nested layers present at time 0 give at most exp(c log² M). Needs control of the unstable modes at each generation.

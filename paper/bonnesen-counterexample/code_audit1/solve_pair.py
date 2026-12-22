@@ -29,8 +29,8 @@ for k in range(K):
     if k: PM[k * n:(k + 1) * n, k * N1 - 1] += IL[:, 0]
 # equations at 2n points of every panel (least squares): square collocation is unstable for this smoothing operator
 cz = -np.cos(np.pi * (np.arange(2 * n) + 0.5) / (2 * n)); z = (S.mid[:, None] + S.hw[:, None] * cz[None, :]).ravel(); x = x_of_z(B1, z); tau1, s1 = section(B1, x, True); nr = norm_row(S) @ PM; print('S(K_1) done', round(time.time() - t0), 's', flush=True)
-scal = lambda d: np.exp(-kap / d) * np.minimum(1, d ** 2 / kap) ** 1.5
-om = np.exp(-kap / np.repeat(np.array(de[1:]), N1)); rs = 1 / np.sqrt(scal(np.repeat(np.array(de[1:]), 2 * n))) / np.maximum(1 - x, 1e-3) ** 0.5        # scaling, constant on the panels; rows only with the square root of the local size, since zeta = 0 below the first panel is an error of relative size 1 there
+CAP = float(os.environ.get("CAP", "1e-6")); scal = lambda d: np.exp(-kap / d) * np.minimum(1, d ** 2 / kap) ** 1.5
+om = np.exp(-kap / np.repeat(np.array(de[1:]), N1)); rs = 1 / np.maximum(np.sqrt(scal(np.repeat(np.array(de[1:]), 2 * n))), CAP) / np.maximum(1 - x, 1e-3) ** 0.5        # scaling, constant on the panels; rows only with the square root of the local size, since zeta = 0 below the first panel is an error of relative size 1 there
 U = DD(np.zeros(K * N1)); B2 = B1; c = None; tau2, s2 = tau1, s1; W0 = 100.0
 for it in range(12):
     res = s2 - s1; J = jac(B2, x, tau2, B2) @ PM; A = np.vstack([J * rs[:, None], W0 * nr[None]]) * om; rhs = np.r_[-res.h * rs, W0 * (1.0 if c is None else c - float((nr * U.h).sum() + (nr * U.l).sum()))]
