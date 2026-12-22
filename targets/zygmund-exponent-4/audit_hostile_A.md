@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A.md` (multi-scale dust, first report)
 
-Target `zygmund-exponent-4`, problem N133. Object: `constructor_A.md`, md5 `0ab722f300847d65e66a4d826f675eec`; statements `blind_statements_A.md`. FINAL VERSION, 22 December 2026, 12:20 PT (first version 11:58 PT; since then only the test results in Section 4, the reference to `theorem_X.md` in Section 5 and one remark in Section 7 were added; the verdicts did not change). The second report `constructor_A2.md` is audited in `audit_hostile_A2.md`.
+Target `zygmund-exponent-4`, problem N133. Object: `constructor_A.md`, md5 `0ab722f300847d65e66a4d826f675eec`; statements `blind_statements_A.md`. FINAL VERSION, 22 December 2026, 12:16 PT (first version 11:58 PT; since then only the test results in Section 4, the reference to `theorem_X.md` in Section 5 and one remark in Section 7 were added; the verdicts did not change). The second report `constructor_A2.md` is audited in `audit_hostile_A2.md`.
 
 Not opened before this version was final: `blind_hints_A.md`, `blind_hints_A2.md`, `blind_statements_A2.md`, `blind_reconstruction_A.md`, `code_blind_A/`. Read: the two constructor files, the statements, `code_A/`, the sheet N133, Problem 8.4 in `paper/zygmund-exponent/main.tex`, and Theorem 1.4 of Nazarov 1993 in the original (page image).
 

@@ -160,3 +160,13 @@ Consequence: with part 1 the conjecture holds in the plane for every finite law 
   in the middle of a side, a step of s with a free side exists: done. Open: s-free regions with diagonal sides formed by the tips of hairpins of different strands (then s is locally dense; dense places do not percolate). A finite analysis
   or a compactness argument seems to be possible.
 - The same surgery works for every p as long as s is not crowded; it is not needed for p > p_c (part 3).
+
+## Part 4: P(max) = p_c in the plane. ALL STEPS FOUND (to be written in constructor_A_part4.md)
+1. mu(p_c) = 1 (thinning of an almost open path at p' > p_c), so up to e^{-cn} every maximal path has at most eps n sites that are not open.
+2. K-boxes in which s is open: s cap Q is a filling of its links L_Q. If it is not the unique longest open filling, the box is improvable (the end pays). So assume uniqueness in most boxes. The number of link data is e^{o(n)} for K large.
+3. Exactly local surgery: replace a segment s(i..j) by a longer isolated corridor from s_i to s_j with one symmetric 5 x 5 room; close the neighbours of the corridor and the old segment. Mapping the corridor back shows that the longest
+   fillings of the new environment are exactly the flips of the changed s. Multi-valued map: P <= e^{-c n} with c independent of K.
+4. Existence of surgery places at p_c: density of the sites on long open paths tends to 0 with the scale. Roll a ball of radius 100 along s (centres in a component X_c of the set of points at distance >= 100 from s). Every touching site s_m has
+   for each direction an entrance c next to s_m whose only other neighbour in s can be s_{m+2} (resp. s_{m-2}). Along a piece of length R of the boundary of X_c there are cR touching sites at mutual distance >= 100; if no two of them had index
+   distance <= R/4, s would have c R^2 sites in a box of side 4R, too many at p_c. So two touching sites are close along s; join them through the free tube along the boundary (contour of a tree of boxes), length >= R - 70.
+Then with parts 1 and 3 the conjecture holds in the plane for every law with finite support.

@@ -1,0 +1,12 @@
+    E=np.array([ends(K,S,T) for S,(_,T) in zip(Sg,MT)]); zi=np.where((y>=E[0,0]+h)&(y<=E[-1,0]-h))[0]; Sz=CubicSpline(E[:,0],Sg)(y[zi]); sig=CubicSpline(Sg,E[:,1])(Sz)
+                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/interpolate/_cubic.py", line 797, in __init__
+    x, dx, y, axis, _ = prepare_input(x, y, axis, xp=np_compat)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/interpolate/_cubic.py", line 56, in prepare_input
+    raise ValueError("`x` must contain only finite values.")
+ValueError: `x` must contain only finite values.
+
+real	0m8.928s
+user	0m2.654s
+sys	0m0.080s

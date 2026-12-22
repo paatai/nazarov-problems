@@ -1,0 +1,14 @@
+window (3,11): one variable: 2.309408
+classes 2727, blocks 133, largest 24 (11 s)
+largest lambda of the program: 2.309518 (optimal_inaccurate, residual 1.0e-11); one variable 2.309408; difference -1.1e-04  (148 s)
+smallest eigenvalue of the scaled matrices: -1.1e-06
+window (2,10): one variable: 1.612587
+classes 1948, blocks 111, largest 23 (5 s)
+largest lambda of the program: 1.612519 (optimal, residual 1.3e-12); one variable 1.612587; difference 6.8e-05  (41 s)
+smallest eigenvalue of the scaled matrices: -1.7e-07
+window (3,11): one variable: 2.309408
+classes 2727, blocks 133, largest 24 (4 s)
+lambda = 2.309300 (one variable 2.309408, difference 1.1e-04): largest t = 7.56e-07, optimal, residual 7.9e-13  (67 s)
+window (2,10): one variable: 1.612587
+classes 1948, blocks 111, largest 23 (3 s)
+lambda = 1.612500 (one variable 1.612587, difference 8.7e-05): largest t = 3.24e-08, optimal, residual 6.6e-13  (21 s)

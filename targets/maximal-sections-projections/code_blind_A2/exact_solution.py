@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# End-to-end test of Claim 1 (evidence only): Gauss-Newton for kappa-M_K(S) = |S^{d-2}| eps^2/2 on [S0,S1] among bodies of revolution with exactly constant P_K; unknown g = g0+spline.
+# End-to-end test (evidence only), d = 4: Newton's method for N_eps(g) = 1 on [0.4,0.8] with the RIGHT INVERSE OF SECTION 3: equation (3.4), solved forward (for alpha = 1 the kernel is 1), then f from beta.
 import numpy as np, sys, time
 from scipy.interpolate import CubicSpline, BSpline
 from scipy.special import gamma, roots_jacobi
@@ -25,23 +25,51 @@ class Body:                                                          # everythin
         return v
 _c={}
 def roots(al):
-    if al not in _c: _c[al]=roots_jacobi(120,al,0)
+    if al not in _c: _c[al]=roots_jacobi(400,al,0)
     return _c[al]
 def start():                                                         # Var g(St) = 1/(1-S^2) on [S0,S1] for d=4 (explicit), used as a rough start for d=3
     s=np.linspace(1e-4,.97,6001); W=(1+s**2)/(1-s**2)**2; cut=step((s-.03)/.3); bp=np.exp(-((s-.22)/.07)**2)*step((s-.03)/.1); idx=np.searchsorted(s,S0); f=lambda c: W*(cut+c*bp)**2
     c=brentq(lambda c: np.trapezoid(f(c)[:idx+1],s[:idx+1])-s[idx]/(1-s[idx]**2),0,9); ph=np.sqrt(f(c)); m=np.concatenate([[0],np.cumsum((ph[1:]/s[1:]+ph[:-1]/s[:-1])/2*np.diff(s))]); g=m+ph
     dg=np.gradient(g,s)*(1-step((s-.83)/.12)); g=np.concatenate([[0],np.cumsum((dg[1:]+dg[:-1])/2*np.diff(s))]); return CubicSpline(np.append(s,[.98,.99,1.]),np.append(g,[g[-1]]*3))(x)
-kn=np.linspace(.12,.93,46); kn=np.concatenate([[.12]*3,kn,[.93]*3]); B=np.array([np.nan_to_num(BSpline.basis_element(kn[i:i+5],extrapolate=False)(x)) for i in range(4,len(kn)-8)])
-Sg=np.linspace(S0,S1,64); St=np.linspace(S0+.0031,S1-.0031,37)
-for d,eps,itmax in ((4,.02,6),(4,.05,6),(3,.02,9)):
-    sph=2*np.pi**((d-1)/2)/gamma((d-1)/2); kap=np.pi**((d-1)/2)/gamma((d+1)/2); g0=start(); c=np.zeros(len(B)); n=len(c); D2=np.diff(np.eye(n),2,axis=0)
-    res=lambda c,pts: (lambda K: np.array([2*(kap-K.M(S))/(sph*eps**2)-1 for S in pts]))(Body(d,eps,g0+c@B)); r=res(c,Sg); hist=[np.abs(r).max()]; t0=time.time()
-    for it in range(itmax):
-        J=np.array([(res(c+1e-3*e,Sg)-r)/1e-3 for e in np.eye(n)]).T; mu=min(1e-3,1e-2*hist[-1]); dc=np.linalg.lstsq(np.vstack([J,mu*np.eye(n),mu*D2]),np.concatenate([-r,np.zeros(2*n-2)]),rcond=None)[0]; lam=1.
-        while True:
-            r2=res(c+lam*dc,Sg)
-            if np.abs(r2).max()<hist[-1] or lam<.05: break
-            lam/=2
-        c=c+lam*dc; r=r2; hist.append(np.abs(r).max())
-        if hist[-1]<1e-8: break
-    rt=res(c,St); print("d=%d eps=%.2f: max |2(kappa-M)/(|S^{d-2}|eps^2)-1| on [%.1f,%.1f]: %s; at 37 other points %.1e; max|g-g0|=%.3f; kappa-M=%.4e, spread of M there %.1e (%.0f s)"%(d,eps,S0,S1," ".join("%.1e"%h for h in hist),np.abs(rt).max(),np.abs(c@B).max(),sph*eps**2/2,np.ptp(rt)*sph*eps**2/2,time.time()-t0),flush=True)
+
+def cubic(F,h,y):                                                    # 4-point Lagrange weights: rows of an interpolation matrix from the grid i*h to the points y
+    n=len(F) if hasattr(F,'__len__') else F; M=np.zeros((len(y),n)); k=np.clip(np.floor(y/h).astype(int)-1,0,n-4); u=y/h-k
+    for a in range(4):
+        w=np.ones(len(y))
+        for b in range(4):
+            if b!=a: w*=(u-b)/(a-b)
+        M[np.arange(len(y)),k+a]=w
+    return M
+def ends(K,S,T):
+    C=np.sqrt(1-S*S); out=[]
+    for (XS,PS,R),sg in zip(K.half,(1,-1)):
+        E=lambda y: C*XS(y)-S*np.sqrt(1-y*y)*PS(y)-sg*K.eps*T; z=S
+        for _ in range(7): z-=E(z)/((E(z+1e-5)-E(z-1e-5))/2e-5)
+        out.append(z)
+    return out
+def Mt(K,S,T=-1.3):
+    for hh in (.3,.1,.03):
+        a,b,c=(K.A(S,K.eps*(T+q)) for q in (-hh,0,hh)); T,v=T+hh*(a-c)/(2*(a-2*b+c)),b-(a-c)**2/(8*(a-2*b+c))
+    return v,T
+d=4; Sa,Sb,Sc,Sd=.28,.40,.80,.95; ng=1601; h=1/(ng-1); y=np.arange(ng)*h; Cum=np.tril(np.ones((ng,ng)))*h; Cum-=np.diag(np.full(ng,h/2)); Cum[:,0]-=h/2; Cum[0]=0
+Sg=np.linspace(Sa,Sd,260); inn=(Sg>=Sb)&(Sg<=Sc); St=np.linspace(Sb,Sc,83)
+for eps in (.01,.02,.03):
+    g=-start(); hist=[]      # the sign of Section 3.3: E g(St) > g(S), so that xi_- < xi_+ and (3.4) can be solved forward
+    kap=4*np.pi/3; g00=g.copy()
+    for it in range(7):
+        K=Body(d,eps,g); MT=[Mt(K,S) for S in Sg]; res=np.array([2*(kap-v)/(4*np.pi*eps**2)-1 for v,_ in MT]); hist.append(np.abs(res[inn]).max())
+        if hist[-1]<2e-9 or it==6: break
+        if '-v' in sys.argv: print('   it',it,'res',hist[-1],'T',min(t for _,t in MT),max(t for _,t in MT),flush=True)
+        E=np.array([ends(K,S,T) for S,(_,T) in zip(Sg,MT)]); zi=np.where((y>=E[0,0]+h)&(y<=E[-1,0]-h))[0]; Sz=CubicSpline(E[:,0],Sg)(y[zi]); sig=CubicSpline(Sg,E[:,1])(Sz)
+        (X1,P1,R1),(X2,P2,R2)=K.half; w=(P1(y)/P2(y))**(d-2); dw=CubicSpline(y,w).derivative()(y); yy=np.maximum(y,h); q1=P1(y)*R1(y); q2=P2(y)*R2(y)
+        # unknown Phi = int_0^z q_+ beta: a second kind equation like (3.6); beta = Phi'/q_+
+        der=lambda u: CubicSpline(y,u).derivative()(y); k=q2*w/q1; m1=dw/(yy*q1); I_=np.eye(ng); JM=y[:,None]*(np.diag(m1)-Cum*der(m1))
+        A=I_[zi]-cubic(ng,h,sig)@(np.diag(k)-Cum*der(k)-Cum@(q2[:,None]*JM))
+        cut=step((Sz-Sa)/(Sb-Sa)*1.0)*(1-step((Sz-Sc)/.12)); ch=np.polynomial.chebyshev.Chebyshev.fit(Sg[inn],res[inn],18)                                          # smoothing of the residual on [S0,S1], as in the Nash-Moser scheme
+        ext=lambda S: np.where(S<Sb,3*ch(np.clip(2*Sb-S,Sb,Sc))-3*ch(np.clip(3*Sb-2*S,Sb,Sc))+ch(np.clip(4*Sb-3*S,Sb,Sc)),np.where(S>Sc,3*ch(np.clip(2*Sc-S,Sb,Sc))-3*ch(np.clip(3*Sc-2*S,Sb,Sc))+ch(np.clip(4*Sc-3*S,Sb,Sc)),ch(np.clip(S,Sb,Sc))))
+        rhs=eps*Sz*ext(Sz)*cut; Phi=np.zeros(ng); Phi[zi]=np.linalg.solve(A[:,zi],rhs)
+        co=1-step((y-.835)/.105); Ps=CubicSpline(y[:zi[-1]+1],Phi[:zi[-1]+1]); beta=np.where(y<=y[zi[-1]],Ps.derivative()(np.minimum(y,y[zi[-1]])),0)/q1; bs=CubicSpline(y,beta*co); L=P1(x)**(d-2)*(bs(x)-x*bs.derivative()(x)); xx=np.maximum(x,.05); f=-L/xx-CubicSpline(x,L/xx**2).antiderivative()(x); g=g+f
+        shift=(E[:,0]-E[:,1])/eps
+        if '-w' in sys.argv: np.savez('/tmp/bl110/d.npz',y=y,Phi=Phi,beta=beta,f=f,x=x,g=g-f,rhs=rhs,z=y[zi],S=Sz,sig=sig,res=res,Sg=Sg); sys.exit()
+        if '-v' in sys.argv: print('   shift',shift.min(),shift.max(),'beta',np.abs(beta).max(),'f',np.abs(f).max(),'at',x[np.abs(f).argmax()],'cond-check',np.abs(A[:,zi]@Phi[zi]-rhs).max(),flush=True)
+    rt=np.array([2*(kap-Mt(K,S)[0])/(4*np.pi*eps**2)-1 for S in St]); print("d=4 eps=%.2f: max |N_eps(g)-1| on [0.4,0.8] in Newton's iteration: %s; at 83 other points %.1e; max|g-g0| = %.4f; (xi_+-xi_-)/eps in [%.2f,%.2f]; kappa-M = %.3e, spread of M there %.1e"%(eps," ".join("%.1e"%q for q in hist),np.abs(rt).max(),np.abs(g-g00).max(),shift.min(),shift.max(),2*np.pi*eps**2,np.ptp(rt)*2*np.pi*eps**2),flush=True)

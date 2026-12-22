@@ -1,0 +1,1 @@
+559 levels in 160 sets, up to 16384 cells; largest: m*_j d_j/mu_{j-1} = 1.032 (allowed 2); (1-mu_j/mu_{j-1})/rho_j = 1.032 (allowed 2); (1+sum m*)d_j/mu_j = 1.270 (allowed 3); kappa rho_j mu_{j-1}/(mu_{j-1}-mu_j) = 1.123 (allowed 4)

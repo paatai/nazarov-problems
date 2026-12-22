@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+n=2 maxO=0 total MU (classes) 5 bad 0
+n=3 maxO=0 total MU (classes) 171 bad 0
+n=4 maxO=0 total MU (classes) 2820901 bad 0

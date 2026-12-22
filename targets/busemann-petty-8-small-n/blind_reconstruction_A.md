@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): Problem 8 of Busemann and Petty in ℝ⁴
 
-Input: `blind_statements_A.md` (md5 662b46981b4144406f7fd9837f4cdf35), opened 22 December 2026, 11:35 PT, and, with the permission given in the task, the recorded three-dimensional proof `targets/volume-product-intersection-body/constructor_A.md` as a model. The hints file was **not** opened. Complete proof of all claims, with the rigorous computation: 11:51 PT. First version of this report: 12:00 PT; final version: (not yet) PT.
+Input: `blind_statements_A.md` (md5 662b46981b4144406f7fd9837f4cdf35), opened 22 December 2026, 11:35 PT, and, with the permission given in the task, the recorded three-dimensional proof `targets/volume-product-intersection-body/constructor_A.md` as a model. The hints file was **not** opened. Complete proof of all claims, with the rigorous computation: 11:51 PT. First version of this report: 12:00 PT; final version: 12:17 PT.
 
 ## 0. Verdicts
 
@@ -107,11 +107,17 @@ y = x³−1, X = x⁶−1, Q = (a/3)y − W(x), G₁ = x⁶−2R₂x⁴, G₂ = 
 
 *Sign of Q.* Q(1) = 0, and (ax²)²/W'(x)² = x³(r₁+x)/(1+r₁) is larger than 1 for x > 1 and smaller than 1 for x < 1. So Q' = ax² − W' has the sign of x−1, and Q ≥ 0.
 
-**Lemma 6 (computation in ball arithmetic).** The 20 cells [R₁,R₂] in the first table below cover [½,0.9197] ⊃ [½,R_max]. For every cell the numbers of the two tables satisfy, with b, b₁, b₂ ≥ 0 (the multipliers α, b₁, b₂ are those listed with the respective constant), for all x ∈ I:
+**Lemma 6 (computation in ball arithmetic).** The 20 cells [R₁,R₂] in the main table below cover [½,0.9197] ⊃ [½,R_max]. For every cell the numbers of the two tables satisfy, with b, b₁, b₂ ≥ 0 (the multipliers α, b₁, b₂ are those listed with the respective constant), for all x ∈ I:
 
-(M) x⁴ ≤ M₄ + αy + b₁G₁ + b₂G₂;  (Q) Q ≤ Q̄ + αy + b₁G₁ + b₂G₂;  (V) y²/25 + (16/225)(y−cX−c₀)² ≤ v + αy + b₁G₁ + b₂G₂;
+(M) x⁴ ≤ M₄ + αy + b₁G₁ + b₂G₂;
 
-(z) B·min(1, M₄/(2R₁)^{1/2}) ≤ z_m;  (κ) log(1+D_m) ≥ ¾log M₄ + A' + C'v and 0 < κ ≤ D_m^{−1}log(1+D_m);
+(Q) Q ≤ Q̄ + αy + b₁G₁ + b₂G₂;
+
+(V) y²/25 + (16/225)(y−cX−c₀)² ≤ v + αy + b₁G₁ + b₂G₂;
+
+(z) B·min(1, M₄/(2R₁)^{1/2}) ≤ z_m;
+
+(κ) log(1+D_m) ≥ ¾log M₄ + A' + C'v and 0 < κ ≤ D_m^{−1}log(1+D_m);
 
 in all cells but the first: (J) 𝖩_{z_m}(p) ≤ A + Cv(p) and 𝖩_{z_m}(p) ≤ A' + C'v(p) for all p ∈ [0,1/z_m], and
 
@@ -175,6 +181,8 @@ F/(x−1)² = κ[24S² − 24Q̄·q − 16(S−kP)²] − (¾x²+½x+¼) − C[Y
 
 with S = W/(x−1), q = Q/(x−1)², P = 1+x+…+x⁵, Y = 1+x+x². S(x) is the mean of the increasing function W' over the interval between 1 and x, and q(x) = ∫₀¹(1−s)Q''(1+s(x−1))ds, where Q'' = 2ax − W'' is increasing, because W''(x) = r₁²/(2(r₁+x)²W'(x)) is decreasing. So S and q are increasing, and they are enclosed by their values at the end points; close to x = 1 these are enclosed by W'(1), W'(x) and by Q''(1)/2, Q''(x)/2. ∎
 
+A second program with its own interval arithmetic confirms all inequalities (Section 10).
+
 The multipliers were found by a floating-point search (`find_certificate.py`, `make_certificate.py`, `round_certificate.py`: for a fixed cell the largest min F over the multipliers is a convex problem). The search is not part of the proof.
 
 ## 7. End of the proof of Theorem B
@@ -199,20 +207,35 @@ Let K be as in Theorem A. By Section 1 every linear image of K satisfies the sam
 
 ## 9. Special cases and sharpness
 
-1. *Ellipsoids.* They satisfy the hypothesis of Theorem A, and both inequalities in the proof of Proposition 1 are equalities for them (h_K^nA_K^{n+1}h_K… is constant: for the ball this is clear, and L = J is invariant under linear maps for solutions of the equation). So L = J for every ellipsoid, and in Theorem B the position is essential for the equality case.
+1. *Ellipsoids.* The ball satisfies the hypothesis of Theorem A, hence every ellipsoid does (Section 1). For K = TBⁿ we have h_K(u) = |T^tu| and A_K(u) = |det T|κ_{n−1}/|T^tu|, so h_K A_K is constant and there is equality in Hölder's inequality; there is equality in the Blaschke–Santaló inequality, too. So L = J for every ellipsoid in every position (test: for the ellipsoids of revolution with the half axes (2,1,1,1) and (½,1,1,1) L and J agree to 10 digits; this also tests the constants in (2.1)). Therefore Theorem B is false without the word "isotropic", as far as the case of equality is concerned.
 2. *Second order at the ball.* For ρ = 1+εφ with φ of even degree k ≥ 2: L = ε²(k(k+2)/2 − 3/2)‖φ‖² + O(ε³) and J = (45/2)ε²(k+1)^{−2}‖φ‖² + O(ε³). For k = 2 both are (5/2)ε²‖φ‖², for k = 4 they are (21/2)ε²‖φ‖² and (9/10)ε²‖φ‖². So the inequality has no room in degree 2, which isotropy removes, and a factor 11.7 in degree 4.
-3. *Where the constants are sharp.* r = h for the cube and for B³×[−1,1], ρ = √5r for double cones (test below). The one-variable problem that remains after Sections 3–5 has room: over all laws of ρ with at most 4 atoms the quotient of the lower bound of log V and the upper bound of ¾log 𝔼ρ⁴ + J was at least 1.20 (floating-point minimization); the smallest value belongs to a ball with far points of very small measure.
+3. *Sharp steps.* r = min h for the cube and for B³×[−1,1], and max ρ = √5·r for double cones, by the cases of equality in Lemma 1.
+4. *Room in the remaining one-variable problem.* Over all laws of ρ with at most 4 atoms that satisfy the conditions of Section 6, the quotient of the lower bound of log V and the upper bound of ¾log 𝔼ρ⁴ + J is at least 1.20 (`moment_problem.py`, floating point). The smallest value belongs to a ball with far points of very small measure. Its size explains why few cells are enough.
 
-## 10. Checks by computer (evidence only, except Lemma 6)
+## 10. Checks by computer
 
-(to be completed in the final version)
+*Rigorous (part of the proof).* `verify_certificate.py certificate_short.json` (ball arithmetic, library FLINT): all 20 cells verified.
+*Second rigorous program.* `verify2.cpp` (input written by `to_text.py`; output `verify2.txt`) checks all inequalities of Lemma 6 again, with other means: long double intervals with outward rounding after every operation, its own series for the logarithm and for π, plain interval evaluation without derivative formulas (996 483 boxes). All 20 cells verified.
+*Negative control.* Eleven small wrong changes of single numbers of one cell (for example Q̄ − 0.001, k + 0.002, μ + 0.05) are all rejected by the first program, each at the inequality in which the number occurs.
+
+*Evidence only.*
+- `check_bodies.py` (outputs `check_bodies.txt`, `check_bodies_2.txt`): 50 polytopes in isotropic position: cube, cross-polytope, 24-cell, double cones, cylinder, products, joins, balls with spikes, a perturbation of degree 4, 36 random polytopes. All steps hold: min h/r ≥ 1.00, max ρ/(√5r) ≤ 1.00, 𝔼|∇W|²/D ≤ 1.00, Lemma 3 with the best k, k₀ (quotient ≥ 1.42), Lemma 4 (quotient ≤ 0.93). The quotient L/J is at least 13.0, and R ≤ 0.566.
+- `refute_revolution.py` (output `refute_revolution.txt`): minimization of L/J over isotropic bodies of revolution with piecewise linear profile. 42 runs from random starts; the smallest quotient found is 10.8, for a profile close to a truncated double cone (the second-order value at the ball is 11.7). (A first version of this program reported the value 0.13 for one profile. This was an error of the program: the body was a cylinder with the ratio 5·10⁶ of its dimensions, and the quadrature on the sphere failed before the body was rescaled; the mean of Z was 0.6 instead of 1. With the isotropic scale from exact one-dimensional integrals the same body has L/J = 23.5, like every cylinder.)
+
+*Files in* `code_blind_A/`: `find_certificate.py`, `make_certificate.py` → `certificate.json` (search); `round_certificate.py` → `certificate_short.json`, `certificate_table.md` (rounding); `verify_certificate.py`, `to_text.py`, `verify2.cpp` (rigorous checks); `check_bodies.py`, `refute_revolution.py`, `moment_problem.py` (evidence).
 
 ## 11. Literature
 
-(to be completed in the final version)
+Searched after the proofs were written down (12:09–12:10 PT; seven arXiv queries, two web searches).
+- *Problem 8.* M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, *A solution to the fifth and the eighth Busemann–Petty problems in a small neighborhood of the Euclidean ball*, arXiv:2101.08384 (Adv. Math. 390 (2021)): positive answer for all n ≥ 3 for bodies close to the ball. They state the invariance under T ∈ GL(n) with the constant C|det T|^{1−n}, as in Section 1. I found no global result for any n ≥ 3 in the literature.
+- *Proposition 1 is known.* With f_K = C A_K^{n+1} the affine surface area is Ω(K) = ∫f_K^{n/(n+1)}du = C^{n/(n+1)}∫A_K^n du, and the claim is the classical affine isoperimetric inequality Ω(K)^{n+1} ≤ n^{n+1}κ_n²|K|^{n−1} (Blaschke, Santaló, Petty). What is used here is the application to Problem 8.
+- *Lemma 1* is of a classical type (Hensley 1980 for sections of isotropic bodies).
+- *Verdict.* Theorems A and B for n = 4: new as far as I can tell.
 
 ## 12. What was used, disclosures
 
-- *Imported:* the Blaschke–Santaló inequality (Section 1), the Brunn–Minkowski theorem (Section 3), the spectrum of the Laplacian on S³ and the Funk–Hecke formula (Sections 4, 5), Hölder's and Jensen's inequalities; ball arithmetic of the library FLINT (Lemma 6).
-- *Files opened:* the common rules, `blind_statements_A.md`, `targets/volume-product-intersection-body/constructor_A.md` (allowed). From the latter: the plan (Proposition 1 against an inequality in isotropic position), the analogues of Lemmas 1–4, and the function under the Dirichlet integral. New here: the moment conditions 𝔼G₁, 𝔼G₂ ≤ 0 with multipliers, free coefficients k, d for the part of degree 2, the two-point bound (Lemma 5(ii)), and Lemma 5(i) without a smallness condition. No other file of the target folder, and none of the forbidden folders, was opened or listed. (When I looked up the size of the allowed file I saw the names of the files in its folder, not their contents.)
-- No git command that writes was used. Programs: `code_blind_A/`.
+- *Imported:* the Blaschke–Santaló inequality (Section 1), the Brunn–Minkowski theorem (Section 3), the spectrum of the Laplacian on S³ and the Funk–Hecke formula (Sections 4, 5), Hölder's and Jensen's inequalities; the arithmetic of the library FLINT in the first program, IEEE arithmetic in the second one (Lemma 6).
+- *Files opened:* the common rules, `blind_statements_A.md`, and `targets/volume-product-intersection-body/constructor_A.md` (allowed). From the latter: the plan (Proposition 1 against an inequality in isotropic position), the analogues of Lemmas 1–4, the function under the Dirichlet integral, and its errata on the classical origin of Proposition 1. What was added here: the moment condition 𝔼ρ⁶ = 2R𝔼ρ⁴ with multipliers, free coefficients k, d for the part of degree 2, the two-point bound (Lemma 5(ii)), and Lemma 5(i) without a smallness condition. No other file of the target folder and none of the forbidden folders was opened or listed. When I looked up the size of the allowed file, I saw the names of the files in its folder, not their contents.
+- The hints file `blind_hints_A.md` was not opened: level 1.
+- The searches showed no text from a copy of this repository.
+- No git command that writes was used.

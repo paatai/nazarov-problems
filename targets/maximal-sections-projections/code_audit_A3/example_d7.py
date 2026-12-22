@@ -10,7 +10,7 @@ from math import pi, sqrt, gamma as Gam
 from scipy.optimize import brentq
 d, m = 7, 2.5
 I = [(.32, .45), (.53, .62), (.70, .78)]; sg = [1, -1, 1]
-br = [0, .1, .20, .32, .45, .53, .62, .70, .78]; deg = [0, 16, 18, 16, 24, 16, 24, 16]
+br = [0, .1, .20, .32, .45, .53, .62, .70, .78]; deg = [0, 12, 14, 16, 18, 14, 18, 14]
 kind = ['c', 'g', 'g', 'I', 'g', 'I', 'g', 'I']; K = 6
 off = np.cumsum([0]+[n+1 for n in deg]); nu = off[-1]
 gl = np.polynomial.legendre.leggauss(48)
@@ -53,7 +53,7 @@ def part1():
                     e = np.zeros(j+1); e[j] = 1; D = C.chebder(e, k) if k else e
                     row[off[pp]+j] = si*C.chebval(x, D)*h**k*l**k/Gam(k+1)
             J0.append(row)
-    J0 = np.array(J0)*3
+    J0 = np.array(J0)*30
     # initial guess
     c = np.zeros(nu); vals = {}
     for (a, b), s in zip(I, sg): vals[a] = s*sqrt(q2(a)); vals[b] = s*sqrt(q2(b))
@@ -195,14 +195,14 @@ def jac(B, SS, bas):                                   # derivative of r with re
 
 
 def part3(eps, wp, t0):
-    bas = basis(); co = np.zeros(nb*3); T = np.cos(pi*(np.arange(24)+.5)/24)
+    bas = basis(); co = np.zeros(nb*3); T = np.cos(pi*(np.arange(16)+.5)/16)
     col = np.concatenate([(a+b)/2+(b-a)/2*T for a, b in I]); mk = lambda co: [(u, v, c0@co[nb*j:nb*j+nb]) for j, L in enumerate(bas) for u, v, c0 in L]
     hist = []
-    for it in range(4):
+    for it in range(3):
         B = Body(eps, wp, mk(co)); R = B.r(col); hist.append(np.abs(R).max())
-        if it == 3: break
+        if it == 2: break
         if it == 0: J = jac(B, col, bas); sv = np.linalg.svd(J, compute_uv=False)
-        co -= np.linalg.lstsq(J, R, rcond=1e-12)[0]
+        co -= np.linalg.lstsq(J, R, rcond=1e-5)[0]                # small singular values are cut off: they only fit the discretization errors
     rng = np.random.default_rng(3); test = np.concatenate([rng.uniform(a, b, 5) for a, b in I]); Rt = B.r(test)
     dwm = max(np.abs(C.chebval(np.linspace(-1, 1, 60), f)).max() for _, _, f in mk(co))
     y = np.linspace(.001, .999, 6000); qmin = min(B.geo(y, k)[1].min() for k in (0, 1))
@@ -235,7 +235,7 @@ if __name__ == '__main__':
             Z, W, V = nodes(S); g = V@c; x0 = W[2]@g; e.append(abs((W[2]@(g*g)-x0**2)/q(S)-1)); p = [i for i in range(len(deg)) if br[i] <= S][-1]
             Wm.append(van(np.array([S]), p)[0]@c[off[p]:off[p+1]]-x0)
         print("   I=[%.2f,%.2f]: |Var g(St)(1-S^2)-1| <= %.1e at 12 random S;  W between %.3f and %.3f;  W^2/B_7q >= %.3f" % (a, b, max(e), min(Wm), max(Wm), min(w*w/q2(S) for w, S in zip(Wm, T))))
-    wp = panels_w(c); np.save('/tmp/s6/c7.npy', c)
+    wp = panels_w(c)
     ywmax = max(np.abs(C.chebval(np.linspace(-1, 1, 200), f)).max() for _, _, f in wp); print("   max|w| = %.1f" % ywmax, " time %.0f s" % (time.time()-t0))
     SS = np.concatenate([np.linspace(a, b, 7) for a, b in I])
     for eps in (.002, .001, .0005):

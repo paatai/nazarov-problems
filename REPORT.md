@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 - **Solved in this repository:** 99 (81 answered positively or constructively, 18 disproved).
 - **Partially solved in this repository:** 63 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 186 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 187 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -177,7 +177,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N205 | solved | The constant s_p' in the L^p Poincaré inequality on the cube is not sharp for any p in (1, 2); the sharp constant is 1 for 4/3 ≤ p ≤ 2, in every dimension | solved: the answer to the authors' question is no. For every p in [4/3, 2], every dimension n and every real f on the cube, E\|f\|^p − \|E f\|^p ≤ E\|∇f\|^p, with equality for p < 2 only for constants and multiples of a coordinate function. So the sharp constant is … | [The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2](paper/cube-poincare-duality/main.pdf); [On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for 1<p<2](paper/poincare-cube-lp/main.pdf) |
 | N207 | partial | Best constants c_p, T_p in the L^p Poincaré inequality on the discrete cube: 1 for 4/3 ≤ p ≤ 2; between (2/π)^((4−3p)/2) and 1 for 1 < p < 4/3 | partial: c_p = T_p = 1 for every p in [4/3, 2]; for these p, every dimension n and every real f on the cube, E\|f\|^p − \|E f\|^p ≤ E\|∇f\|^p, with equality for p < 2 only for constants and multiples of a coordinate function. For 1 ≤ p ≤ 4/3, every n and every real … | [The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2](paper/cube-poincare-duality/main.pdf) |
 | N209 | solved | The two-point Bellman condition is not necessary for gradient inequalities on the cube | answer NO: there are obstacles, including the source's own L¹-Poincaré obstacle \|x\| − Λy, for which the cube inequality E Õ(f, \|∇f\|) ≤ F(E f) holds for all n and f but no real-valued two-point supersolution M ≥ Õ exists; the least supersolution is the value … | [The two-point Bellman condition is not necessary for gradient estimates on the Hamming cube](paper/two-point-bellman/main.pdf) |
-| N210 | partial | Exponentially many maximal self-avoiding paths: true in the plane if the largest value has probability < p_c^site(ℤ²) or close to 1; open in between and in dimension d ≥ 3 | partial: in the plane the conjecture holds, with at least 2^(δn) maximal self-avoiding paths of n sites outside an event of probability at most e^(−δn), for every finite law whose largest value has probability less than p_c^site(ℤ²), the critical probability … | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) |
+| N210 | partial | Exponentially many maximal self-avoiding paths: true in the plane unless P(largest value) is exactly the critical value of site percolation; open there and in dimension d ≥ 3 | partial: in the plane the conjecture holds, with at least 2^(δn) maximal self-avoiding paths of n sites outside an event of probability at most e^(−δn) for all large n, for every finite law for which the probability of the largest value is different from … | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) |
 | N211 | solved | Many maximal paths in last-passage percolation with countable or unbounded weights | solved: the DKNPS theorems (exponentially many maximal paths, point-to-anywhere and point-to-point, with probability at least 1 − e^{−δn}) extend to countable value sets and unbounded weights exactly under an exponential upper tail: for purely atomic … | [Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights](paper/lpp-weights/main.pdf) |
 | N213 | partial | Heat smoothing for functions on the Hamming cube with spectrum above level d: false for 1 < p < 2, open for p > 2; equivalent forms, special classes, and p = 4 in Gauss space on windows of degrees | partial (modest): equivalent forms, special levels, for p > 2 a reduction to one inequality for nonnegative functions and a special class of functions, and for p = 4 in Gauss space explicit rates in all dimensions on eight finite windows of Hermite degrees. … | [The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra](paper/heat-smoothing-real/main.pdf) |
 | N214 | solved | One force, one solution in weak disorder (d ≥ 3): for every velocity exactly one global solution of the random Hamilton–Jacobi equation, for Gaussian forcing white in time; open for forcing correlated in time | solved for Gaussian forcing that is white in time and of finite range in space. (a) For the random Hamilton–Jacobi equation on ℝ^d, d ≥ 3, with forcing βξ, ξ white in time and mollified in space by a bounded kernel φ ≥ 0 of compact support, and for every β … | [One force, one solution in weak disorder: global solutions of the random Hamilton–Jacobi equation in dimensions three and higher](paper/global-solutions-weak-disorder/main.pdf) |
@@ -217,7 +217,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-petty-5-linear/`
 - `targets/busemann-petty-5-r3/` — N112: The fifth Busemann-Petty problem (partial): the answer is yes in all dimensions n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 3 ≤ n < n₀
-- `targets/busemann-petty-8-large-n/`
+- `targets/busemann-petty-8-large-n/` — N113: The eighth Busemann-Petty problem has a positive answer in dimensions 3 and 4: only ellipsoids, no smoothness assumed; in higher dimensions solved for bodies of revolution
 - `targets/cauchy-pv-zero-density/`
 - `targets/centroid-circumcentre-diameter/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
@@ -273,7 +273,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-186 final papers (each passed two independent paper audits), 3934 pages in total.
+187 final papers (each passed two independent paper audits), 3959 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -424,7 +424,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps](paper/rademacher-fourier-exponent-two/main.pdf) | N080, N133 | 13 | final |
 | [Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher](paper/radial-multipliers-decoupling/main.pdf) | N157, N159, N160, N219 | 24 | final |
 | [On Nazarov's question about polynomials with random sparse spectrum](paper/random-sparse-zygmund/main.pdf) | N233 | 26 | final |
-| [Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for 1<s ≤ 4/3, and growth](paper/reflectionless-cubic-identity/main.pdf) | — | 24 | in preparation |
+| [Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for 1<s ≤ 4/3, and growth](paper/reflectionless-cubic-identity/main.pdf) | — | 25 | final |
 | [The first variation of the support of a reflectionless measure](paper/reflectionless-first-variation/main.pdf) | N051, N052 | 17 | final |
 | [Power growth of reflectionless measures for Riesz transforms](paper/reflectionless-growth/main.pdf) | N055 | 25 | final |
 | [Ahlfors–David regular reflectionless measures in codimension at least two](paper/reflectionless-higher-codimension/main.pdf) | N051, N052 | 22 | final |

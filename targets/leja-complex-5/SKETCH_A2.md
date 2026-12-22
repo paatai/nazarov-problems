@@ -14,3 +14,6 @@ Right angle, d_0 = 1, Q = 0.3 i on the other side, weight 0.85ab: all signs are 
 Vertex as base point: two rays, triangle inequality, reduces to the real line for every angle.
 
 **To do.** Strategy with incomplete reference sets (references may only be placed on nodes when they appear); transition from scale >> d_0 to scale << d_0 with O(1) switches; then I_tau <= C (D/Delta)^C for all points on the boundary of a convex polygon, hence polynomial Lambda_n for every uniformly perfect K on it.
+
+## Outcome (12:17 PT)
+Obstruction, written in `constructor_A2.md`. Proved: Lemma S (small modulus of continuity of log|w_m| along sides of polygons with interior angles < 3π/2, in the metric |dx|/d(x)) and Remark V (Key Lemma at a vertex). Missing for polynomial growth on the square: statement (P) on plateaus of log|w_m| near vertices. The deterministic Key Lemma with extra references of small weight (above) does not work: the references need not exist, and near a vertex their weights become too large.

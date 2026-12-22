@@ -95,6 +95,9 @@ bool boxB(const Box &x) {
   I s12 = isin(d12), s23 = isin(d23), s31 = isin(d31), c12 = icos(d12), c23 = icos(d23), c31 = icos(d31);
   I S12 = r[0] * r[1] * s12, S23 = r[1] * r[2] * s23, S31 = r[2] * r[0] * s31;
   I h = S23 * y[0] + S31 * y[1] + S12 * y[2]; if (h.lo > 0) { cnt[0]++; return true; }          // -a v in conv F with a>=0
+  { // for every i some j!=i satisfies B_ij = r_i y_j - r_j y_i cos D_ij <= 0 (constructor_A.md, (3.5))
+    I *cc[3][3]; cc[0][1] = cc[1][0] = &c12; cc[1][2] = cc[2][1] = &c23; cc[0][2] = cc[2][0] = &c31;
+    for (int i = 0; i < 3; i++) { int j = (i + 1) % 3, k = (i + 2) % 3; if ((r[i] * y[j] - r[j] * y[i] * (*cc[i][j])).lo > 0 && (r[i] * y[k] - r[k] * y[i] * (*cc[i][k])).lo > 0) { cnt[0]++; return true; } } }
   I C12 = meet(y[0] * y[1] + r[0] * r[1] * c12, -1, 1), C23 = meet(y[1] * y[2] + r[1] * r[2] * c23, -1, 1), C31 = meet(y[2] * y[0] + r[2] * r[0] * c31, -1, 1);
   // distances: |p_i-p_j|^2 = 2-2C
   double D = sqrt(8.0 / 3) - 1e-15; D = max(D, dn(sqrt(max(0.0, 2 - 2 * C12.hi - 1e-15)))); D = max(D, dn(sqrt(max(0.0, 2 - 2 * C23.hi - 1e-15)))); D = max(D, dn(sqrt(max(0.0, 2 - 2 * C31.hi - 1e-15))));

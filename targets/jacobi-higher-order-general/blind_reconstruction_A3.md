@@ -3,14 +3,14 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A3: arbitrary multiplicities for α ∈ ℓ⁶ (circle) and dj ∈ ℓ⁶ (line) (target `jacobi-higher-order-general`, problem N149), level 1
 
 - Statements: `blind_statements_A3.md`, md5 d2716f8dd14e53e27105ecb329c7144a. Read besides, as allowed: `blind_statements_A2.md` and my own report `blind_reconstruction_A2.md` (md5 2e26dcea48d19457d7b74e595d439a8a), quoted as [R2]. No other file of the folder was opened, and no hints were used. The sheet N149 was not opened for this task; I had read it for [R2].
-- First version: 12:07 PT, 22 December 2026 (all proofs). FINAL VERSION: 12:14 PT; since the first version some steps were written out, and Sections 10 and 11 were added.
+- First version: 12:07 PT, 22 December 2026 (all proofs). FINAL VERSION: 12:15 PT; since the first version some steps were written out, and Sections 10 and 11 were added.
 
 ## 1. Verdicts
 
 | Claim | Verdict |
 |---|---|
-| Theorem E | VALID, own complete proof (Sections 2–5) |
-| Theorem F | VALID, own complete proof (Sections 6, 7) |
+| Theorem E | VALID, own complete proof (Sections 2–5; it uses four facts from [R2], listed in 2.2) |
+| Theorem F | VALID, own complete proof (Sections 6, 7), for every admissible R |
 | Sharpness of α ∈ ℓ⁶ in Theorem E | VALID, own proof (Section 8), for every 0 < c_0 < ½; the theorem of the sheet is not used |
 | Lemma (energy inequality) | VALID, short proof by an explicit identity (Section 9); it gives the larger lower bound 0.28∫\|q'''\|²+5∫\|q\|⁸ |
 
@@ -26,9 +26,9 @@ No statement needs a correction.
 
 (A) ([R2], 2.2) For a finitely supported α on ℤ with |α_n| < 1 there is a sum of local terms H(α) = H_W(α) = Σ_nh(α_n,…,α_{n+M}), M = deg W, with H(α) = ∫W log|a|²dθ/2π ≥ 0, where a is the diagonal entry of the product of the normalized transfer matrices (|a| ≥ 1). For ‖α‖_∞ ≤ ½
 
-(2.1) H(α) = H_2(α)+H_4(α)+R(α), H_2(α) = ⟨Wα,α⟩ := ∫W|α̂|²dφ/2π, |R(α)| ≤ C‖α‖_6^6.
+(2.1) H(α) = H_2(α)+H_4(α)+H_{≥6}(α), H_2(α) = ⟨Wα,α⟩ := ∫W|α̂|²dφ/2π, |H_{≥6}(α)| ≤ C‖α‖_6^6.
 
-Here H_4 is a sum of translates of a form of finite range with two factors α and two factors ᾱ, and R is a sum of translates of an analytic function of finitely many α_n, ᾱ_n that vanishes to the order 6 at 0. H and (2.1) extend to α ∈ ℓ²(ℤ), ‖α‖_∞ ≤ ½.
+Here H_4 is a sum of translates of a form of finite range with two factors α and two factors ᾱ, and H_{≥6} is a sum of translates of an analytic function of finitely many α_n, ᾱ_n that vanishes to the order 6 at 0. H and (2.1) extend to α ∈ ℓ²(ℤ), ‖α‖_∞ ≤ ½.
 
 (B) ([R2], Lemma 1) Let α_n → 0, n_0 ≥ 0, α^{(N)} = α on [n_0,N) and 0 elsewhere. Then ∫W log w dθ/2π > −∞ if and only if sup_NH(α^{(N)}) < ∞.
 
@@ -60,7 +60,7 @@ Here H_4 is a sum of translates of a form of finite range with two factors α an
 
 *(Q3) All four indices are equal to k, m = m_k. If m ≥ 2, then κ_4 is of order 2m−2. If m = 1, then κ_4 = ½W″(θ_k) > 0 at the tuple.*
 
-*Proof.* If k_a = k_c, then the resonance gives θ_{k_b} ≡ θ_{k_d}, so k_b = k_d, and similarly for the other coincidences. So the three cases are exhaustive. (Q1): u, v ≢ 0 at the tuple, the cotangents are smooth, and W(φ_i) = x_i^{2m_i}σ. (Q2): u = x_c−x_a = x_b−x_d, and v ≢ 0 at the tuple. The function f_k = [W(φ_c)−W(φ_a)]cot((φ_c−φ_a)/2) of (x_a,x_c) is smooth, since the bracket vanishes for x_a = x_c, and its order is 2m−1, since the bracket has the order 2m_k. In the same way f_l = −[W(φ_d)−W(φ_b)]cot((φ_d−φ_b)/2), because u = −(φ_d−φ_b). Insert this in (2.2). (Q3): the bracket in (2.2) is of order 2m and vanishes for u = 0 and for v = 0 (then {x_a,x_b} = {x_c,x_d}); u and v are independent linear functions on the resonance set; so the bracket is uv times a smooth function, which has the order 2m−2. If m = 1, the leading part of the bracket is ½W″(θ_k)(x_c²+x_d²−x_a²−x_b²) = W″(θ_k)uv, and ⅛·W″·uv·4/(uv) = ½W″. ∎
+*Proof.* If k_a = k_c, then the resonance gives θ_{k_b} ≡ θ_{k_d}, so k_b = k_d, and similarly for the other coincidences. So the three cases are exhaustive. (Q1): u, v ≢ 0 at the tuple, the cotangents are smooth, and W(φ_i) = x_i^{2m_i}σ. (Q2): u = x_c−x_a = x_b−x_d, and v ≢ 0 at the tuple. The function f_k = [W(φ_c)−W(φ_a)]cot((φ_c−φ_a)/2) of (x_a,x_c) is smooth, since the bracket vanishes for x_a = x_c, and its order is 2m_k−1, since the bracket has the order 2m_k. In the same way f_l = −[W(φ_d)−W(φ_b)]cot((φ_d−φ_b)/2), because u = −(φ_d−φ_b). Insert this in (2.2). (Q3): the bracket in (2.2) is of order 2m and vanishes for u = 0 and for v = 0 (then {x_a,x_b} = {x_c,x_d}); u and v are independent linear functions on the resonance set; so the bracket is uv times a smooth function, which has the order 2m−2. If m = 1, the leading part of the bracket is ½W″(θ_k)(x_c²+x_d²−x_a²−x_b²) = W″(θ_k)uv, and ⅛·W″·uv·4/(uv) = ½W″. ∎
 
 ## 4. Expansion of H
 
@@ -70,7 +70,7 @@ Here H_4 is a sum of translates of a form of finite range with two factors α an
 
 *where C depends only on W and δ_0, and C(ε,Λ) on W, δ_0, ε, Λ.*
 
-*Proof.* By (2.1) R(α) is at most CΛ⁶. Expand H_4(Σβ_k+v). *Terms with at least two factors v:* at most Cδ²‖v‖_2². *Terms with one factor v:* by 2.3(a) at most C‖v‖_2Λ³ ≤ ε‖v‖_2²+C_εΛ⁶. *Terms with four factors β:* only resonant tuples count. We use Lemma 2 and 2.3(b).
+*Proof.* By (2.1) |H_{≥6}(α)| ≤ CΛ⁶. Expand H_4(Σβ_k+v). *Terms with at least two factors v:* at most Cδ²‖v‖_2². *Terms with one factor v:* by 2.3(a) at most C‖v‖_2Λ³ ≤ ε‖v‖_2²+C_εΛ⁶. *Terms with four factors β:* only resonant tuples count. We use Lemma 2 and 2.3(b).
 
 (1) A term with ∂^{j}β_k, j ≥ m_k, at one place and any derivatives at the three other places is at most C‖∂^{m_k}β_k‖_2Λ³ ≤ εD²+C_εΛ⁶, by 2.3(a) with the exponents 2, 6, 6, 6 and by 2.3(c). This settles (Q1), and also (Q2): in f_k the derivatives are ∂^iβ_k, ∂^{2m_k−1−i}β_k, and one of the numbers i, 2m_k−1−i is at least m_k. It settles the error terms in (Q3) for m_k = 1 (one derivative); the value ½W″(θ_k) at the tuple gives exactly ½W″(θ_k)‖β_k‖_4^4.
 
@@ -150,7 +150,7 @@ All sequences are extended by 0 to j ≤ 0. We write a ≈ b if a−b ∈ ℓ²(
 
 *(⟹)* Let Λ_A(J) < ∞. Choose n_0 with |dj_j| ≤ δ for j ≥ 2n_0. By Fact 4, sup_nH_A(x^{(n)}) < ∞, and ‖x^{(n)}‖_6 ≤ ‖dj‖_6. Let x^{(n)} = G(α^{(n)})+r^{(n)} as in Proposition 5. Then ‖(S−e^{iω})^{m_ω}α^{(n)}_ω‖_2, ‖α^{(n)}_ω‖_4 (m_ω = 1), ‖α^{(n)}‖_6 and ‖r^{(n)}‖_2 are bounded. A subsequence of α^{(n)} converges pointwise to a real sequence α; then α^{(n)}_ω → α_ω and r^{(n)} → r := dj1_{[2n_0,∞)}−G(α) pointwise. By Fatou's lemma α ∈ ℓ⁶, (S−e^{iω})^{m_ω}α_ω ∈ ℓ², α_ω ∈ ℓ⁴ if m_ω = 1, r ∈ ℓ². As G_{≥3}(α) ∈ ℓ², dj ≈ Lα+G_2(α). R(S)L−1 is a Laurent polynomial in S that vanishes to the order M ≥ m_ω at e^{iω}, so it is divisible by (S−e^{iω})^{m_ω}. Hence (R(S)L−1)α_ω ∈ ℓ², and R(S)Lα ≈ α. By (7.1) y := dj−Q(dj) ≈ Σ_ωLα_ω. Hence b_A(S)y ∈ ℓ², and b_{≥2}(S)y ∈ ℓ⁴, because b_{≥2}(S)Lα_ω is in ℓ² if m_ω ≥ 2 and in ℓ⁴ if m_ω = 1.
 
-*(⟸)* Let y = dj−Q(dj), b_A(S)y ∈ ℓ², b_{≥2}(S)y ∈ ℓ⁴. Q(dj) ∈ ℓ³, so y ∈ ℓ⁶. As in Section 5 take polynomials c_ω with Σ_ωc_ωb_ω = 1, b_ω = b_A/(z−e^{iω})^{m_ω}, where c_{−ω} has the conjugate coefficients of c_ω (replace c_ω by the mean of c_ω and the conjugate of c_{−ω}). Then y = Σξ^{(ω)}, ξ^{(ω)} = c_ω(S)b_ω(S)y ∈ ℓ⁶, (S−e^{iω})^{m_ω}ξ^{(ω)} ∈ ℓ², and ξ^{(ω)} ∈ ℓ⁴ if m_ω = 1. Let α^{(ω)} = R(S)ξ^{(ω)}, α = Σα^{(ω)} = R(S)y; α is real. The α^{(ω)} have the same three properties. LR(S)−1 is a Laurent polynomial in S that is divisible by (z−e^{iω})^{m_ω}, so Lα^{(ω)} ≈ ξ^{(ω)}, Lα ≈ y. Moreover u = R(S)dj = R(S)y+R(S)Q(dj) = α+(ℓ³), so Q(dj) = G_2(u) ≈ G_2(α) as in (7.1), and
+*(⟸)* Let y = dj−Q(dj), b_A(S)y ∈ ℓ², b_{≥2}(S)y ∈ ℓ⁴. Q(dj) ∈ ℓ³, so y ∈ ℓ⁶. As in Section 5 take polynomials c_ω with Σ_ωc_ωb_ω = 1, b_ω = b_A/(z−e^{iω})^{m_ω}. Then y = Σξ^{(ω)}, ξ^{(ω)} = c_ω(S)b_ω(S)y ∈ ℓ⁶, (S−e^{iω})^{m_ω}ξ^{(ω)} ∈ ℓ², and ξ^{(ω)} ∈ ℓ⁴ if m_ω = 1. Let α^{(ω)} = R(S)ξ^{(ω)}, α = Σα^{(ω)} = R(S)y; α is real, because y and the coefficients of R are real. The α^{(ω)} have the same three properties. LR(S)−1 is a Laurent polynomial in S that is divisible by (z−e^{iω})^{m_ω}, so Lα^{(ω)} ≈ ξ^{(ω)}, Lα ≈ y. Moreover u = R(S)dj = R(S)y+R(S)Q(dj) = α+(ℓ³), so Q(dj) = G_2(u) ≈ G_2(α) as in (7.1), and
 
 (7.2) dj = y+Q(dj) ≈ Lα+G_2(α).
 
@@ -166,7 +166,7 @@ Let A ≥ 0 have a zero of multiplicity 2m ≥ 6 at √2, A(−√2) ≠ 0, W(θ
 
 *(iii) holds:* take β_n = a_ne^{∓iπn/4} for the two points ±π/4 and 0 for the others. Then |(S−w)^mβ_n| = |Δ^ma_n| = O(n^{−m−1/6}), so it is in ℓ², and β ∈ ℓ⁸ ⊂ ℓ^{2m+2}.
 
-*(i) fails.* Let 𝔪(a,v) be the mean over n of h(α_n,…,α_{n+M}) for the 8-periodic sequence α_n = 2a cos(πn/4)+2a³v cos(3πn/4), a > 0 small, v ∈ ℝ. It is the limit of R^{−1}H(α1_{[0,R)}) for R → ∞, so 𝔪(a,v) ≥ 0 by 2.2(A). Expand in powers of a. The coefficient of a² is 2W(π/4) = 0. The coefficient of a⁴ is a sum of values of κ_4 at resonant tuples of the points ±π/4, which are 0 by Lemma 2, since m ≥ 2. In the coefficient of a⁶ we have the mean k_6 of H_6 along 2cos(πn/4), the term 2W_3v² of H_2, and the terms of H_4 with one wave ±3π/4 and three waves ±π/4. For the frequency τ = 3π/4 the only possibility is τ+(−π/4) = π/4+π/4, and by (2.2) in the form κ_4 = ⅛Σ_iW(φ_i)[1+cot((φ_i−φ_j)/2)cot((φ_i−φ_l)/2)] ([R2], Lemma 3; j, l are the indices of the other pair) κ_4 = ⅛W_3(1+cot²(π/4)) = ¼W_3. The factor τ can stand at a or b and, in the conjugate terms, at c or d; with the two signs of τ this gives 8·¼W_3v = 2W_3v. So
+*(i) fails.* Let 𝔪(a,v) be the mean over n of h(α_n,…,α_{n+M}) for the 8-periodic sequence α_n = 2a cos(πn/4)+2a³v cos(3πn/4), a > 0 small, v ∈ ℝ. It is the limit of R^{−1}H(α1_{[0,R)}) for R → ∞, so 𝔪(a,v) ≥ 0 by 2.2(A). Expand in powers of a. The coefficient of a² is 2W(π/4) = 0. The coefficient of a⁴ contains the mixed terms of H_2, which are 0, since the frequencies are different, and values of κ_4 at resonant tuples of the points ±π/4, which are 0 by Lemma 2, since m ≥ 2. In the coefficient of a⁶ we have the mean k_6 of H_6 along 2cos(πn/4), the term 2W_3v² of H_2, and the terms of H_4 with one wave ±3π/4 and three waves ±π/4. For the frequency τ = 3π/4 the only possibility is τ+(−π/4) = π/4+π/4, and by (2.2) in the form κ_4 = ⅛Σ_iW(φ_i)[1+cot((φ_i−φ_j)/2)cot((φ_i−φ_l)/2)] ([R2], Lemma 3; j, l are the indices of the other pair) κ_4 = ⅛W_3(1+cot²(π/4)) = ¼W_3. The factor τ can stand at a or b and, in the conjugate terms, at c or d; with the two signs of τ this gives 8·¼W_3v = 2W_3v. So
 
 0 ≤ lim_{a→0}a^{−6}𝔪(a,v) = k_6+2W_3(v²+v) for all v, and v = −½ gives k_6 ≥ ½W_3 > 0.
 
@@ -177,7 +177,9 @@ Now let α be the sequence of the example, n_0 large, α^{(N)} = α1_{[n_0,N)}. 
 For q ∈ H³(ℝ;ℂ) the functions ρRe(q̄′q″), Re(q̄²q′q″), |q′|²Re(q̄q′) are in W^{1,1}(ℝ), so the integrals of their derivatives are 0. With 2Re z·Re w = Re(zw)+Re(zw̄) one finds
 
 (ρRe(q̄′q″))′ = |q′|²Re(q̄q″)+Re(q̄q̄″q′²)+ρ|q″|²+ρRe(q̄′q‴),
+
 (Re(q̄²q′q″))′ = 2|q′|²Re(q̄q″)+Re(q̄²q″²)+Re(q̄²q′q‴),
+
 (|q′|²Re(q̄q′))′ = 2|q′|²Re(q̄q″)+Re(q̄q̄″q′²)+|q′|⁴.
 
 Add −10 times the first, −2 times the second and 7 times the third line to the integrand of the Lemma. Since 70ρ(Re q̄q′)²+30ρ(Im q̄q′)² = 50ρ²|q′|²+20ρRe(q̄²q′²), the result is
@@ -196,16 +198,16 @@ Programs and outputs in `code_blind_A3/`. Only `check_lemma.py` concerns an exac
 - `check_lemma.py`: symbolic check of the identity of Section 9. For 400 random periodic functions the energy is at least 1.1∫(\|q‴\|²+\|q\|⁸).
 - `check_g2.py`: formula (6.4) against the gradient of H_A for random α and four random polynomials A; error ≤ 2·10⁻⁷ for values up to 63.
 - `check_circle3.py`: κ_4 at four equal points of multiplicity 1, 2, 3, 4 has the order 0, 2, 4, 6. For slow waves of scale L = 50,…,3200 at points of multiplicity 3, 1, 2, 1 with fixed ℓ⁶ norms H grows from 0.26 to 1.00 as Σ½W″‖β_k‖_4^4 does, and the difference in Proposition 3 stays below 0.04. Section 8 with A = (x−√2)⁶: 𝔪(a,0)/a⁶ → 128 = ½W_3, so k_6 = ½W_3 there; the partial sums up to 2¹⁹ grow like log N, by 0.0642 per doubling after extrapolation (predicted 0.0647).
-- `check_line3.py`: dj = Lα+G_2(α), α a sum of waves j^{−s}cos(ωj), s = 0.19 (and s = 0.27 at a zero of multiplicity 2), zeros of A of multiplicity 6; 6 and 2 at ω and π−ω; 6 and 4. Q(dj) is computed from the definition. The increments of H_A of the truncations and of ‖b_A(S)(dj−Q(dj))‖_2² over dyadic blocks up to 10⁵ are small and decrease; for 6 and 2 those of H_A approach the convergent series given by the ℓ⁴ energy of the simple point. If G_2, or only its interaction of different waves, is left out of dj, both increments grow, for s = 0.19 by the factor 1.18 = 2^{1−4s}, as Theorem F predicts.
+- `check_line3.py`: dj = Lα+G_2(α), α a sum of waves j^{−s}cos(ωj), s = 0.19 (and s = 0.27 at a zero of multiplicity 2), zeros of A of multiplicity 6; 6 and 2 at ω and π−ω; 6 and 4. Q(dj) is computed from the definition. The increments of H_A of the truncations and of ‖b_A(S)(dj−Q(dj))‖_2² over dyadic blocks up to 10⁵ are small and decrease; for 6 and 2 those of H_A approach the convergent series given by the ℓ⁴ energy of the simple point. If G_2, or only its interaction of different waves, is left out of dj, both increments grow: for s = 0.19 by the factor 1.18 = 2^{1−4s}, and for the missing interaction in the case 6 and 2 by 1.05 (2^{0.08} is expected), as Theorem F predicts.
 
 *Special cases.* (i) α ∈ ℓ⁴: then b_{≥2}(S)α ∈ ℓ⁴ holds always, and Theorem E is the theorem of Golinskii and Zlatoš. In the same way Q(dj) ∈ ℓ² for dj ∈ ℓ⁴, and the condition of Theorem F is b_A(S)dj ∈ ℓ². (ii) All m_k ≤ 2: Theorem E is Theorem C for α ∈ ℓ⁶, and Theorem F is Theorem D′ with Q instead of B; under the conditions of either theorem Q(dj) ≈ G_2(α) ≈ B(dj). (iii) The interaction of points with ω_1+ω_2 ≡ π and different multiplicities is harmless, because the form b^± can be divided there without a loss. (iv) The known counterexample to the decomposition without α ∈ ℓ⁶ (Section 11) has the exponent 3/20 < 1/6, so it is not in ℓ⁶ and does not contradict Theorem E.
 
 ## 11. Literature (searched after the first version was saved)
 
-Nine arXiv queries and three web searches, 12:12 to 12:13 PT. No result showed text from this repository.
+Thirteen arXiv queries and two web searches, 12:12 to 12:13 PT. No result showed text from this repository.
 - *Theorem E for α ∈ ℓ⁴:* L. Golinskii, A. Zlatoš, Constr. Approx. 26 (2007), arXiv:math/0509192, Theorem 1.4 (arbitrary polynomial weights; the condition is ∏(S−w_k)^{m_k}α ∈ ℓ²). This must be cited as the predecessor.
 - *Form of the conditions:* M. Lukic, Constr. Approx. 38 (2013), arXiv:1210.6953, Conjecture 1.2, is the equivalence (i) ⟺ (iii) without α ∈ ℓ⁶; the condition of the type (ii) is discussed there, Section 2, for the multiplicities 2, 1.
 - *One critical point (K = 1), arbitrary m:* (ii) ⟹ (i), even for α ∈ ℓ^{2m+2}, is due to J. Yan, arXiv:1706.07925, Theorem 4. The converse is claimed in the preprint arXiv:2605.06722 (May 2026), Theorem 1.1, which I did not check. A single point with (S−w)α ∈ ℓ²: M. Lukic, arXiv:1310.6712.
 - *Failure without ℓ⁶:* J. Yan, arXiv:2607.26419 (July 2026), gives a counterexample to Lukic's conjecture with the multiplicities 3, 3 at 0 and π/2 and α_n = c(n+1)^{−3/20}(1+(−i)^n). He remarks that the exponent has to be at most 1/6 for the divergence of the sextic term. So the sharpness statement is close to his result, and he should be cited next to it; the example here has the borderline exponent 1/6, and the divergence comes from the non-critical frequency 3π/4.
 - *The line:* F. Nazarov, F. Peherstorfer, A. Volberg, P. Yuditskii, arXiv:math/0311469, prove Fact 4 and give no condition of the type of Theorem F. I found no such condition for zeros of multiplicity ≥ 6 in the interior.
-- *Verdict.* Theorem E for K ≥ 2 with some m_k ≥ 3, and Theorem F with some multiplicity ≥ 6, are new as far as I can tell. For K = 1 Theorem E is new only if arXiv:2605.06722 is not accepted.
+- *Verdict.* Theorem E for K ≥ 2 with some m_k ≥ 3, and Theorem F with some multiplicity ≥ 6, are new as far as I can tell. For K = 1, m ≥ 2, Theorem E follows from Yan's theorem and arXiv:2605.06722, if that preprint is correct; for K = m = 1 it is Simon's theorem.

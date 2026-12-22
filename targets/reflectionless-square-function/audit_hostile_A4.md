@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A4.md` and `constructor_A5.md` (N052(a), limits of the method for s >= 4/3)
 
-Audited versions: `constructor_A4.md` md5 956ed415a93798baf34228778c3875a1, `constructor_A5.md` md5 a67490f27527c3dee01c391e91d8ebab (both equal to the ready files), statements `blind_statements_A4.md` 6e65ce29..., `blind_statements_A5.md` 2de69016..., `errata_A.md` 62acb235.... Tuesday 22 December 2026, started 11:42 PT.
+Audited versions: `constructor_A4.md` md5 956ed415a93798baf34228778c3875a1, `constructor_A5.md` md5 a67490f27527c3dee01c391e91d8ebab (both equal to the ready files), statements `blind_statements_A4.md` 6e65ce29..., `blind_statements_A5.md` 2de69016..., `errata_A.md` 62acb235.... Tuesday 22 December 2026, started 11:42 PT; final version 12:16 PT.
 Disclosure: the two statements files were read because the task names them. No blind reconstruction was opened. Notation of the audited files: κ_c=2(2-s), τ=σ-2, 𝒦=𝒮+N.
 
 # 1. Verdicts
@@ -16,9 +16,9 @@ Disclosure: the two statements files were read because the task names them. No b
 | Corollary A4.4 | VALID |
 | Theorem A4.5 (non-negative densities, (S')) | VALID |
 | Theorem A5.1, Corollary A5.2 | VALID |
-| Remarks on what this means for N052(a) (A4: Comment 2 and 5.1; A5: 4.2; `errata_A.md`, item 1; last sentence of the A5 ready file) | TOO STRONG in two places; fixes W1–W3, no proof is affected |
+| Remarks on what this means for N052(a) (A4: Comment 2 and 5.1; A5: 4.2; `errata_A.md`, item 1; last sentence of the A5 ready file) | TOO STRONG; fixes W1–W3, no proof is affected |
 
-**No error in a proof was found.** The results are statements about one way to use the cubic identity. They say nothing about N052(a).
+**No error in a proof was found.** The results are statements about one way to use the cubic identity. They say nothing about N052(a). The two statements files agree with the theorems of the constructor files.
 
 # 2. Line by line
 
@@ -31,7 +31,7 @@ Disclosure: the two statements files were read because the task names them. No b
 **3.6.** Polar coordinates, the Mellin transform on κ_1<Re κ<κ_2, and L~(1-A)>0 recomputed: correct.
 **3.7.** See Section 3.2.
 **3.8.** N^- is integrable against G_R, N^+<=N_1^-+N_2^-; correct. 𝒦_1 need not be a function of the side lengths.
-**3.9.** (3.10): the density of ((gω)'',(gω_2)'') is bounded near (0,0) because 2(d-2)<2d-3; the three cases (a, b small or not) are fine. Weak-* convergence is used against 𝒦|y∧z|^{d-2} in L^1(|y∧z|^{-(d-2)}dydz), correct. γ is convex with γ'(π/2)=0; the formula for (a-|φ-φ'|)_+ needs a<=π/2, which holds. First variation at a null vector of a form that is non-negative on the cone, truncation, uniqueness theorem, differentiation in A_2: correct. The final reduction ρ->ρ_+=2max(ρ_o,0) is correct.
+**3.9.** (3.10): the density of ((gω)'',(gω_2)'') is bounded near (0,0) because the map from orthonormal pairs (dimension 2d-3) to R^{2(d-2)} is a submersion there; the three cases (a, b small or not) are fine. Weak-* convergence of B_h|y∧z|^{d-2} is used against 𝒦 in L^1(|y∧z|^{-(d-2)}dydz) on bounded sets, correct. γ is convex with γ'(π/2)=0; the formula for (a-|φ-φ'|)_+ needs a<=π/2, which holds. First variation at a null vector of a form that is non-negative on the cone, truncation, uniqueness theorem, differentiation in A_2: correct. The final reduction ρ->ρ_+=2max(ρ_o,0) is correct.
 **4.** ∬𝒮G is bounded uniformly in δ (inner integral O(r^ν), ν=1-κ/2-δ, both ranges of |η| checked), and M_l(0)>0 would give c/δ. Correct with (R1).
 **A5.** Every formula of 2.1–2.4 was recomputed: ψ_0e=-(1-κ/2); s-2-e=2σ-3; r(1-rc)u^{e-2}=((e+2)/e)ru^e-(1/e)∂_r(r^2u^e); ψ_0+(e+2)/e=τ/|e|, ψ_0+(s-1)/e=-τ/|e|; the inversion r->Y/r; the exponents at 0 and ∞ (-ζ, -ζ-1/2, (s+1)/2-2, (s-4)/2); the sign of Δ. Corollary: sizes of 𝒦_κ near 0, z, ∞; the strip |Im ξ|<min(κ/2,1-κ/2) contains ±iτ exactly because 2-s<κ<3-s (and 1<s<2). Correct.
 
@@ -61,11 +61,11 @@ With t(ω_1,ω_2)=w(ω_1,ω_2)+w(ω_2-ω_1,ω_2)+w(ω_2-ω_1,-ω_1) this is (3.4
 - The uniform bound for x_R(ω,ω) comes from (3.8) with ω_1=ω_2; it uses x_R(-ω,-ω)=x_R(ω,ω), which is the invariance under -1.
 - Mass could escape to |y|=∞ in the limit. Step 2 excludes this: ω->e_ω is equicontinuous in the seminorms for large R, because t is continuous and t(0,0)=0. Without Step 2 the conclusion of Step 4 would not follow from Step 3.
 - Step 3: V_w is in 𝔙 because the two pieces have integrable Fourier transforms (order δ'-δ>0 at the origin, δ>0 at infinity). The function q(V_w,g) vanishes for real w and is analytic, so it vanishes in the strip.
-- The ultrafilter is a convenience. All bounds are uniform in R, and only countably many pairs (f,g) are needed; a diagonal sequence does the same.
+- The ultrafilter is a convenience. All bounds are uniform in R, and only a separable part of 𝔙 is needed (functions f_ν with ν in L^1 and countably many e_ω); a diagonal sequence does the same.
 
 ## 3.3. The class of kernels
 
-*Is it the class that is used in `constructor_A.md`?* Not literally, and the text should say so in the first lines: [A] uses only pure powers. The kernels with κ_1<κ_2 are the natural candidates for an extension. The class is as large as one can wish in two respects, and restricted in three.
+*Is it the class that is used in `constructor_A.md`?* Not literally, and the text should say so in the first lines: [A] uses only pure powers. The kernels with κ_1<κ_2 are the natural candidates for an extension. The class is as large as one can wish in three respects, and restricted in three.
 - *Large (1).* K_W with arbitrary W' is the general rotation-equivariant vector kernel in R^d, d>=3. So all linear, translation- and rotation-equivariant choices of the second factor F in ∫R^sρ.F ρ are covered (as functions).
 - *Large (2), not in the file (mine): the correction need not be isometry invariant.* Let N(x;y,z) be any correction with ∭N ρ(x)ρ(y)ρ(z)=0 for all ρ and |N(x;y,z)|<=N*(|x-y|,|x-z|,|y-z|), where N* satisfies the size condition (S). Average over rotations and over translations by |a|<=L, and take a weak-* limit in L^∞(N*dxdydz) as L->∞. The limit is an invariant null kernel with the same bound, and non-negativity for almost every x is preserved, because 𝒮 is invariant. So Theorems A4.1 and A4.2 also exclude such corrections.
 - *Large (3): the class of densities.* It would be enough to have 𝒬_x(ρ)>=0 for ρ>=0 with ρ(B(y,r))<=r^s and x in supp ρ. This is not weaker than 𝒬_0(ρ)>=0 for all ρ>=0 in C_c^∞: multiply by a small constant and add a small bump at x. So Theorem A4.5 is about the right cone.
@@ -83,7 +83,7 @@ In words: the s-Riesz transform of a 2-plane vanishes on the plane, so a form of
 
 # 4. Required changes (wording only)
 
-**W1. "Null planes and positivity exclude each other" is not proved.** A5, 4.2 says this, `errata_A.md`, item 1, says that A4.3 is "a proof of a stronger statement" than the remark in [A, 10.4], and A4, Comment 2, says that A4.3 confirms that remark. The remark asks for homogeneous forms with M_l>=0 on the real line and M_l(iτ)=0 for all even l. Proposition A4.3 gives M_l(0)=0 for such forms. It does not exclude forms that vanish both at ξ=0 and at ξ=±iτ, for example multipliers of the type ξ^2(ξ^2+τ^2)·(positive function).
+**W1. "Null planes and positivity exclude each other" is not proved.** A5, 4.2 says this, `errata_A.md`, item 1, says that A4.3 is "a proof of a stronger statement" than the remark in [A, 10.4], and A4, Comment 2, says that A4.3 confirms that remark (and quotes it with M_l>0 instead of M_l>=0). The remark asks for homogeneous forms with M_l>=0 on the real line and M_l(iτ)=0 for all even l. Proposition A4.3 gives M_l(0)=0 for such forms. It does not exclude forms that vanish both at ξ=0 and at ξ=±iτ, for example multipliers of the type ξ^2(ξ^2+τ^2)·(positive function).
 This is not a detail: for 4/3<=s<3/2 and a pure power κ in (s,3-s) such forms would be a natural way to continue the argument of [A] beyond κ_c (compare [A, 10.5]). Theorem A4.2 does not apply to them, because κ_1=κ_2.
 *Correct wording:* "a non-negative homogeneous form has M_l(0)=0 for all even l; so forms with M_l>0 on the whole real line do not exist, with or without null planes. Whether there are forms with M_l>=0, M_l(0)=0 and M_l(iτ)=0 for all even l is open."
 *What can be said (mine, sketch only).* For null parts built from Ψ(p,u)=p^{-2σ}h(u/p) with h(x)=cx^e+(finitely many powers of higher order)+(a smooth function of x^2), and τ != 0, such forms do not exist. The contribution of a power u^{-b} to M_l(ξ) is of size l^{b-d} and depends on ξ only in relative order l^{-2} (Stirling's formula; `check_large_degree.py`). So M_l(0)=0 for large even l forces the value c=ψ_0 of [A]. Then M_l(ξ)=l^{s+κ-d-3}(βξ^2+γ_l+o(1)) for bounded complex ξ, with the constant β>0 of [A]. Now M_l(0)=0 gives γ_l->0, and M_l(iτ)=0 gives γ_l->βτ^2, a contradiction. But a general three-point null part, for example E(p,q,r)=r^{e-2}(p-q)^2 made null, changes β, and this argument says nothing about it.

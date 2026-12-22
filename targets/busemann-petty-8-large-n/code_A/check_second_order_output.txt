@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+3 ['k=2: V -2.000  Ury 2.000  cov -4.000', 'k=4: V 12.000  Ury 9.000  cov +3.000', 'k=6: V 17.500  Ury 20.000  cov -2.500', 'k=8: V 37.188  Ury 35.000  cov +2.188']
+4 ['k=2: V -2.500  Ury 2.500  cov -5.000', 'k=4: V 13.500  Ury 10.500  cov +3.000', 'k=6: V 20.357  Ury 22.500  cov -2.143', 'k=8: V 40.167  Ury 38.500  cov +1.667']
+5 ['k=2: V -3.000  Ury 3.000  cov -6.000', 'k=4: V 15.000  Ury 12.000  cov +3.000', 'k=6: V 23.125  Ury 25.000  cov -1.875', 'k=8: V 43.312  Ury 42.000  cov +1.312']
+6 ['k=2: V -3.500  Ury 3.500  cov -7.000', 'k=4: V 16.500  Ury 13.500  cov +3.000', 'k=6: V 25.833  Ury 27.500  cov -1.667', 'k=8: V 46.561  Ury 45.500  cov +1.061']
+8 ['k=2: V -4.500  Ury 4.500  cov -9.000', 'k=4: V 19.500  Ury 16.500  cov +3.000', 'k=6: V 31.136  Ury 32.500  cov -1.364', 'k=8: V 53.234  Ury 52.500  cov +0.734']
+12 ['k=2: V -6.500  Ury 6.500  cov -13.000', 'k=4: V 25.500  Ury 22.500  cov +3.000', 'k=6: V 41.500  Ury 42.500  cov -1.000', 'k=8: V 66.912  Ury 66.500  cov +0.412']
+30 ['k=2: V -15.500  Ury 15.500  cov -31.000', 'k=4: V 52.500  Ury 49.500  cov +3.000', 'k=6: V 87.045  Ury 87.500  cov -0.455', 'k=8: V 129.591  Ury 129.500  cov +0.091']
+n 3 k 4: finite difference 11.964, formula 12.000
+n 3 k 6: finite difference 17.460, formula 17.500
+n 4 k 4: finite difference 13.442, formula 13.500
+n 5 k 4: finite difference 14.925, formula 15.000
+n 5 k 6: finite difference 23.036, formula 23.125
+n 5 k 2: finite difference -2.981, formula -3.000
+n 8 k 4: finite difference 19.414, formula 19.500

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A2.md` (multi-scale dust, any number of scales)
 
-Target `zygmund-exponent-4`, problem N133. Object: `constructor_A2.md`, md5 `a5aaf3db93d227896dd76785c78341c8` (Theorem 6, Corollary 7). It uses (F1)–(F3), (3.1) and Lemma 1 of `constructor_A.md` (md5 `0ab722f300847d65e66a4d826f675eec`), which are audited in `audit_hostile_A.md`. FINAL VERSION, 22 December 2026, 12:20 PT (first version 12:02 PT; since then the test results in Section 3 were added, and the proof of Theorem X was moved to `theorem_X.md`; the verdicts did not change).
+Target `zygmund-exponent-4`, problem N133. Object: `constructor_A2.md`, md5 `a5aaf3db93d227896dd76785c78341c8` (Theorem 6, Corollary 7). It uses (F1)–(F3), (3.1) and Lemma 1 of `constructor_A.md` (md5 `0ab722f300847d65e66a4d826f675eec`), which are audited in `audit_hostile_A.md`. FINAL VERSION, 22 December 2026, 12:16 PT (first version 12:02 PT; since then the test results in Section 3 were added, and the proof of Theorem X was moved to `theorem_X.md`; the verdicts did not change).
 
 Not opened before this version was final: `blind_hints_A.md`, `blind_hints_A2.md`, `blind_statements_A2.md`, `blind_reconstruction_A.md`, `code_blind_A/`.
 
@@ -42,7 +42,11 @@ I found no gap. Section 4 contains an addition of mine, **Theorem X**: for small
 
 ## 3. Own numerics (evidence only)
 
-`code_audit_A2/batches_exact.py` (exact arithmetic, own code): (C1)–(C4), Lemma 9 (both claims), the measures "near $Z$" and "near $Z_B$" of 4.1, and the chain of 4.3 with its neighbours, for arbitrary divisions of $L\le4$ scales into batches, $Q_j\in\{17,18,20\}$, adversarial placements (holes at cell walls, chains at distance exactly $\frac{d_a}4$ and just above). *Running.*
+`code_audit_A2/batches_exact.py` (exact arithmetic, own code): (C1)–(C4), Lemma 9 (both claims), the measures "near $Z$" and "near $Z_B$" of 4.1, and the chain of 4.3 with its neighbours, for arbitrary divisions of $L\le4$ scales into batches, $Q_j\in\{17,18,20\}$, adversarial placements (holes at cell walls, chains at distance exactly $\frac{d_a}4$ and just above). 36 configurations with up to 23506 holes (2 of them with four scales, 19 with more than one batch), 223 filled holes: no assertion failed. The largest chain of attached holes was $0.279\,d_B^+$ (bound $0.31$). *Limits of this test:* $A\le1.06$ in all sets; a chain of positions that jumps between two separate arcs (4.3) did not occur, touching pairs of arcs did. The first run was stopped by hand in a slow configuration, the second after 75 seconds.
+
+`code_audit_A2/excluded_steps.py` (exact): for one arc of length $s\le\frac{t_B}4$ the excluded set of steps in 4.2 has measure at most $1.0\,s$ in 27206 cases (bound $2.4\,s$), and it is empty for $y<\frac{t_B}4$.
+
+`code_audit_A2/forest_adversary.py` (exact, for (D1) and (D2) of `theorem_X.md`, with the constants of the proof, $A=1$): 30 trees of attached holes that are built as large as possible, with up to 4212 descendants. Largest distance $1.003\,\varepsilon d_B^+$ (bound $1.2$), largest total length $0.078\,\beta_Bd_B^+$ (bound $1$). The other steps of `theorem_X.md` were not tested by machine, except for the numerical inequalities.
 
 ## 4. Addition by the auditor: small holes, all ratios (checked by nobody else)
 

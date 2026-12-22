@@ -27,7 +27,7 @@ if __name__ == '__main__':
     T = json.load(open('fields.json'))
     for ds in sys.argv[1:]:                                  # '4' : C = C_4 ;  '4:0.72' : C = 0.72
         ds, C = ds.split(':') if ':' in ds else (ds, None); d = int(ds); name = ds if C is None else ds+'_'+C; C = CD[d] if C is None else Fr(C); L1 = {tuple(map(int, k.split(','))): Fr(v[0]) for k, v in T[ds].items()}; L2 = {tuple(map(int, k.split(','))): Fr(v[1]) for k, v in T[ds].items()}; p = phi(d, L1, L2, C)
-        E = [max(k[i] for k in p)+1 for i in range(4)]
+        E = [4, 3, 4, 6]; assert all(k[i] < E[i] for k in p for i in range(4))
         with open('/tmp/cmw/phi_%s.txt' % name, 'w') as g:
             g.write('%d %d %d %d %d\n' % (d, *E))
             for i in range(E[0]):

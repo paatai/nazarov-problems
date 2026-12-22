@@ -1,0 +1,34 @@
+Curated by Paata Ivanisvili
+chains d=2 m=20 |L_m|=80 deficient=4 disjoint chains: yes
+chains d=2 m=50 |L_m|=200 deficient=4 disjoint chains: yes
+chains d=3 m=24 |L_m|=2306 deficient=188 disjoint chains: yes
+chains d=3 m=40 |L_m|=6402 deficient=316 disjoint chains: yes
+chains d=3 m=60 |L_m|=14402 deficient=476 disjoint chains: yes
+chains d=4 m=20 |L_m|=21440 deficient=3048 disjoint chains: yes
+chains d=4 m=26 |L_m|=47008 deficient=5208 disjoint chains: yes
+relink d=2 M=60 density=1.000 seed=0 case E: verified, live ends after the double layers: [240, 80, 28, 10, 4, 2, 0]
+relink d=2 M=60 density=1.000 seed=1 case I: verified, live ends after the double layers: [239, 81, 27, 9, 3, 1]
+relink d=2 M=60 density=1.000 seed=2 case E: verified, live ends after the double layers: [240, 80, 28, 10, 4, 2, 0]
+relink d=2 M=60 density=1.000 seed=3 case I: verified, live ends after the double layers: [239, 81, 27, 9, 3, 1]
+relink d=2 M=60 density=1.000 seed=4 case E: verified, live ends after the double layers: [240, 80, 28, 10, 4, 2, 0]
+relink d=2 M=60 density=1.000 seed=5 case I: verified, live ends after the double layers: [239, 81, 27, 9, 3, 1]
+relink d=2 M=60 density=0.600 seed=0 case E: verified, live ends after the double layers: [140, 48, 18, 6, 2, 0]
+relink d=2 M=60 density=0.600 seed=1 case I: verified, live ends after the double layers: [147, 51, 17, 7, 3, 1]
+relink d=2 M=60 density=0.600 seed=2 case E: verified, live ends after the double layers: [146, 52, 18, 6, 2, 0]
+relink d=2 M=60 density=0.600 seed=3 case I: verified, live ends after the double layers: [139, 47, 17, 7, 3, 1]
+relink d=2 M=60 density=0.600 seed=4 case E: verified, live ends after the double layers: [142, 48, 18, 6, 2, 0]
+relink d=2 M=60 density=0.600 seed=5 case I: verified, live ends after the double layers: [133, 45, 15, 5, 3, 1]
+relink d=3 M=60 density=1.000 seed=0 case E: verified, live ends after the double layers: [14402, 5102, 1954, 774, 302, 118, 44, 16, 6, 4, 2, 0]
+relink d=3 M=60 density=1.000 seed=1 case I: verified, live ends after the double layers: [14401, 4951, 1899, 751, 281, 109, 41, 17, 7, 3, 1]
+relink d=3 M=60 density=1.000 seed=2 case E: verified, live ends after the double layers: [14402, 5102, 1954, 774, 302, 118, 44, 16, 6, 4, 2, 0]
+relink d=3 M=60 density=1.000 seed=3 case I: verified, live ends after the double layers: [14401, 4951, 1899, 747, 281, 105, 39, 15, 7, 5, 3, 1]
+relink d=3 M=60 density=0.900 seed=0 case E: verified, live ends after the double layers: [13018, 4954, 1992, 778, 308, 118, 48, 20, 10, 4, 2, 0]
+relink d=3 M=60 density=0.900 seed=1 case I: verified, live ends after the double layers: [12947, 4959, 1991, 777, 305, 117, 43, 15, 5, 3, 1]
+relink d=3 M=60 density=0.900 seed=2 case E: verified, live ends after the double layers: [12990, 4934, 2006, 776, 306, 122, 48, 20, 8, 4, 2, 0]
+relink d=3 M=60 density=0.900 seed=3 case I: verified, live ends after the double layers: [12959, 5023, 2025, 781, 307, 123, 45, 17, 7, 3, 1]
+relink d=3 M=60 density=0.400 seed=0 case E: verified, live ends after the double layers: [5730, 2290, 882, 334, 124, 44, 16, 6, 4, 2, 0]
+relink d=3 M=60 density=0.400 seed=1 case I: verified, live ends after the double layers: [5795, 2307, 907, 355, 137, 51, 17, 7, 3, 1]
+relink d=3 M=60 density=0.400 seed=2 case E: verified, live ends after the double layers: [5728, 2282, 884, 338, 130, 48, 20, 8, 4, 2, 0]
+relink d=3 M=60 density=0.400 seed=3 case I: verified, live ends after the double layers: [5765, 2305, 895, 341, 131, 47, 17, 7, 3, 1]
+relink d=4 M=38 density=0.008 seed=0 case E: verified, live ends after the double layers: [1160, 446, 172, 70, 32, 16, 8, 4, 2, 0]
+relink d=4 M=38 density=0.008 seed=1 case I: verified, live ends after the double layers: [1197, 469, 183, 73, 29, 13, 7, 3, 1]

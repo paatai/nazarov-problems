@@ -21,7 +21,3 @@ log2=[0.693147180559945307,0.693147180559945312] pi=[3.141592653589793229,3.1415
 [0.9,0.9197] ok  boxes so far 996483
 range covered: yes
 ALL CELLS VERIFIED (second program)
-
-real	3m18.524s
-user	0m32.105s
-sys	0m0.012s

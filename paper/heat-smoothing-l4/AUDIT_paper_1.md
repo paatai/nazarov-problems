@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Paper audit 1: `paper/heat-smoothing-l4`
 
 * Audited version: `main.tex` md5 `6d68758d66cf0132763553f5e3b4204c` (draft 1, 12 pages); the text of `main.pdf` is the text of my own build.
-* Date: 22 December 2026, 11:45–12:20 PT. The other auditor's files were not opened.
+* Date: 22 December 2026, 11:45–12:17 PT. The other auditor's files were not opened.
 
 ## Verdict: ACCEPT WITH FIXES
 
@@ -47,9 +47,11 @@ Curated by Paata Ivanisvili
 | `code/check.py` (rerun) | all checks passed; output identical to `code/check.txt` |
 | `code_audit1/own_certificates.py` (own code, exact) | all eight windows: the full matrices over all ordered triples are symmetric and positive semidefinite, (1.6) holds for **all** graphs (143, 1377, 271, 2426, 440, 3788, 650, 901), not only for one of each class; κ_j is computed there from a generating function and not from (1.4). The numbers, matrices and tables of Theorem 2 and Section 4 are read from `main.tex` and agree |
 | `code_audit1/own_identities.py` (exact, except the last part) | for random f in V_{1,3}(R²) and V_{2,4}(R²) the integral E f³Lf−λE f⁴ is equal to the sum of the squares (3.2), built from the tensors; (5.1); the example in the plane by integration in x₁, x₂; the projection 25He₄−He₆. Floating point: n^{1/2}δ_α(n) for p = 3, 4, 6 and n ≤ 800 agrees with the limits of Proposition 6.2 to three digits |
-| `code_audit1/evidence_wide_windows.py` (floating point) | the numerical remark of Section 1.8. (2,10): largest λ 1.61252, one variable 1.61259. (3,11): one variable 2.30941; the maximisation of λ stopped with reduced accuracy at 2.30952, which is above the one-variable constant and so has an error of at least 10^{−4}; therefore I tested feasibility directly: λ = 2.3093 is feasible, but only with a margin of 7·10^{−7} for the scaled matrices. So the remark is confirmed as evidence, with "about 10^{−4}" (issue 11). For (4,6) the same program gives 3.3689, in accordance with λ = 3.36 |
+| `code_audit1/evidence_wide_windows.py` (floating point) | the numerical remark of Section 1.8. (2,10): largest λ 1.61252, one variable 1.61259. (3,11): one variable 2.30941; the maximisation of λ stopped with reduced accuracy at 2.30952, which is above the one-variable constant and so has an error of at least 10^{−4}; therefore I tested feasibility directly: λ = 2.3093 is feasible, but only with a margin of 7.6·10^{−7} for the scaled matrices. So the remark is confirmed as evidence, with "about 10^{−4}" (issue 11). For (4,6) the same program gives 3.3689, in accordance with λ = 3.36 |
 
-## 4. Credit and literature (sources opened: all except the books of Janson, Stein, Szegő and the paper of Larsson-Cohn)
+## 4. Credit and literature
+
+Opened: Mendel–Naor, Heilman–Mossel–Oleszkiewicz, both papers of Eskenazis–Ivanisvili (arXiv versions), Cortooms (version 2), Galatan, and the statements in the note of Heilman–Ivanisvili. Not opened: the books of Janson, Stein and Szegő, the papers of Larsson-Cohn, Nualart–Peccati and Schrijver. Of these the proofs use only Stein's theorem (Lemma 5.1) and the classical formulas (6.1), (6.2) for Laguerre polynomials.
 
 * **Mendel–Naor**, Remark 5.5: the quotation is verbatim, (99) and (106) are described correctly, the remark on Cattiaux is there.
 * **Heilman–Mossel–Oleszkiewicz**: Conjecture 1.1 and Theorem 1.2 with the constant 2(p−1)/(p²−2p+2) are quoted correctly. Missing: their Theorem 1.3 (all levels d for functions with values in {−1,0,1}); issue 4.
@@ -62,7 +64,7 @@ Curated by Paata Ivanisvili
 
 ## 5. Does the paper say clearly that the conjecture stays open?
 
-Yes. The last sentence of the abstract, Section 1.2, the text after Theorem 1, the text after Theorem 2 ("It gives nothing for functions without an upper bound on the degree, and nothing on the cube") and Section 1.8 say it. The title and the theorems do not suggest more. The only sentence that could be misread is the one on the equivalence in the abstract (issue 1). The paper claims nothing beyond the sheet N213, (vii)(e) and (viii), except the new form of the criterion, which is proved.
+Yes. The last sentence of the abstract, Section 1.2, the text after Theorem 1, the text after Theorem 2 ("It gives nothing for functions without an upper bound on the degree, and nothing on the cube") and Section 1.8 say it. The title and the theorems do not suggest more. The only sentence that could be misread is the one on the equivalence in the abstract (issue 1). The paper claims nothing beyond the sheet N213, (vii)(e) and (viii), except the new form of the criterion, which is proved, the remark on projections to lines and the two sentences after Theorem 3 (window factor (1+log₂d)^{−2}; 1 < p < 2), which are correct.
 
 ## 6. Issues (all MINOR)
 

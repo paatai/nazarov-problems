@@ -1,0 +1,4 @@
+amp 0.9 k  3: r0 in [0.10,1.90], max|h-1| 0.0112, max tan(alpha) 0.101 | int rho^n 0.98332558 = int cos(al) S 0.98332558 | int|grad Phi|^2 5.213e-03 = 5.213e-03, vs 2 int(1-cos)S 5.164e-03 | -A_tt/kap: min 0.9791 max 0.9904
+amp 0.9 k  7: r0 in [0.10,1.90], max|h-1| 0.0020, max tan(alpha) 0.043 | int rho^n 0.99681312 = int cos(al) S 0.99681312 | int|grad Phi|^2 9.251e-04 = 9.251e-04, vs 2 int(1-cos)S 9.237e-04 | -A_tt/kap: min 0.9900 max 0.9977
+amp 0.9 k 15: r0 in [0.10,1.90], max|h-1| 0.0004, max tan(alpha) 0.020 | int rho^n 0.99930130 = int cos(al) S 0.99930130 | int|grad Phi|^2 2.003e-04 = 2.003e-04, vs 2 int(1-cos)S 2.003e-04 | -A_tt/kap: min 0.9928 max 0.9995
+amp 0.9 k 16: r0 in [0.10,1.90], max|h-1| 0.0004, max tan(alpha) 0.019 | int rho^n 0.99938575 = int cos(al) S 0.99938577 | int|grad Phi|^2 1.761e-04 = 1.760e-04, vs 2 int(1-cos)S 1.760e-04 | -A_tt/kap: min 0.9928 max 1.0012

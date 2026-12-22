@@ -1,0 +1,28 @@
+Curated by Paata Ivanisvili
+(terminal output; the lines of runs 2-4 were cut after 200-260 characters. NC = int_E|v|^2/|v|^2, trivial bound 1.)
+
+1. python3 nonconc.py N 60 1 0.1 1 40 6 60
+NC = int_E|v|^2/|v|^2: 606 climbs (seed 1, 60 s), beta = 0.1, l in [1 n, 40], n <= 6, positions <= 60. Trivial bound: 1. Largest values:
+  0.4724  (300 bits: NC = 0.4724, log cost/l = 0.3389)  l = 6.000  K = [1, 2, 3, 4, 5, 6]  arcs (centre, length) [(0.7139, 0.0259), (0.6052, 0.0003), (0.637, 0.0002), (0.6392, 0.0499), (0.6145, 0.0016), (0.7021, 0.0221)]
+  0.4717  (300 bits: NC = 0.4717, log cost/l = 0.3710)  l = 6.000  K = [1, 2, 3, 4, 5, 6]  arcs (centre, length) [(0.4469, 0.1)]
+  0.4715  (300 bits: NC = 0.4714, log cost/l = 0.3662)  l = 6.000  K = [1, 2, 3, 4, 5, 6]  arcs (centre, length) [(0.6603, 0.0008), (0.5457, 0.0004), (0.52, 0.0008), (0.5466, 0.0021), (0.5632, 0.0022), (0.5815, 0.067), (0.6326, 0.0266)]
+  0.4652  (300 bits: NC = 0.4654, log cost/l = 0.3452)  l = 5.000  K = [1, 2, 3, 4, 5]  arcs (centre, length) [(0.7285, 0.0654), (0.7224, 0.0029), (0.7824, 0.0004), (0.7361, 0.0032), (0.7349, 0.0282)]
+  0.4651  (300 bits: NC = 0.4651, log cost/l = 0.3472)  l = 5.000  K = [1, 2, 3, 4, 5]  arcs (centre, length) [(0.269, 0.0549), (0.2795, 0.0007), (0.2678, 0.0443)]
+
+2. python3 nonconc.py N 40 2 0.1 1 60 3 60
+NC = int_E|v|^2/|v|^2: 366 climbs (seed 2, 40 s), beta = 0.1, l in [1 n, 60], n <= 3, positions <= 60. Trivial bound: 1. Largest values:
+  0.3822  (300 bits: NC = 0.3822, log cost/l = 0.1854)  l = 3.279  K = [1, 2, 3]  arcs (centre, length) [(0.5176, 0.0004), (0.5486, 0.0498), (0.5564, 0.0004), (0.5475, 0.0494)]
+  0.3807  (300 bits: NC = 0.3807, log cost/l = 0.1878)  l = 3.424  K = [1, 2, 3]  arcs (centre, length) [(0.5715, 0.0678), (0.5717, 0.0322)]
+  0.3639  (300 bits: NC = 0.3639, log cost/l = 0.1729)  l = 3.512  K = [2, 4, 6]  arcs (centre, length) [(0.0154, 0.0008), (0.7561, 0.0425), (0.4204, 0.0018), (0.7511, 0.0061), (0.2605, 0.0488)]
+
+3. python3 nonconc.py N 40 3 0.3 1 40 6 60
+NC = int_E|v|^2/|v|^2: 224 climbs (seed 3, 40 s), beta = 0.3, l in [1 n, 40], n <= 6, positions <= 60. Trivial bound: 1. Largest values:
+  0.9218  (300 bits: NC = 0.9217, log cost/l = 0.5756)  l = 6.000  K = [1, 2, 3, 4, 5, 6]  arcs (centre, length) [(0.3604, 0.0611), (0.4951, 0.1883), (0.335, 0.0505)]
+  0.9211  (300 bits: NC = 0.9210, log cost/l = 0.5855)  l = 6.000  K = [1, 2, 3, 4, 5, 6]  arcs (centre, length) [(0.1472, 0.0004), (0.3365, 0.0231), (0.2157, 0.2765)]
+  0.9010  (300 bits: NC = 0.9009, log cost/l = 0.5985)  l = 5.000  K = [1, 2, 3, 4, 5]  arcs (centre, length) [(0.0147, 0.2469), (0.9436, 0.0004), (0.1015, 0.0197), (0.142, 0.0008), (0.2948, 0.0006), (0.9094, 0.0289), (0.5182, 0.0003), (0.0022, 0.0023)]
+
+4. python3 nonconc.py N 30 4 0.3 2 48 6 60   and   python3 nonconc.py N 30 4 0.3 4 48 6 60
+NC = int_E|v|^2/|v|^2: 257 climbs (seed 4, 30 s), beta = 0.3, l in [2 n, 48], n <= 6, positions <= 60. Trivial bound: 1. Largest values:
+  0.7203  (300 bits: NC = 0.7203, log cost/l = 0.3103)  l = 12.000  K = [2, 3, 4, 5, 6, 7]  arcs (centre, length) [(0.3551, 0.0766), (0.1526, 0.0213), (0.3491, 0.1358), (0.1611, 0.0663)]
+NC = int_E|v|^2/|v|^2: 266 climbs (seed 4, 30 s), beta = 0.3, l in [4 n, 48], n <= 6, positions <= 60. Trivial bound: 1. Largest values:
+  0.5713  (300 bits: NC = 0.5713, log cost/l = 0.1599)  l = 24.000  K = [2, 5, 6, 7, 9, 11]  arcs (centre, length) [(0.0564, 0.0446), (0.3332, 0.0595), (0.3284, 0.1336), (0.3459, 0.0623)]

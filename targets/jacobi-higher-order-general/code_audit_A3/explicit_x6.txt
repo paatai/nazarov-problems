@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+    L    Gamma(a)   explicit Q   Q without its odd part   q_n^2/4 only
+   16         0.6207         0.6364         1.3534         2.6166
+   32         0.5806         0.5899         2.4423         5.6954
+   64         0.5446         0.5503         5.2171        13.3837
+  128         0.5158         0.5193        12.1377        32.4230

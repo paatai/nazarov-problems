@@ -1,0 +1,7 @@
+79 random heads, 123666 converged critical points; largest U/(1+(n/M)^(1/2)) over all of them:
+  1.0056 K = [1, 2, 3] M = 1 U = 2.7474, log cost - log D = -0.0000 (best 0.0000)
+  0.9516 K = [1, 2, 3, 4] M = 2 U = 2.2973, log cost - log D = -0.0000 (best 0.0000)
+  0.9272 K = [1, 2, 3] M = 2 U = 2.0629, log cost - log D = -0.0000 (best 0.0000)
+  0.9183 K = [2, 4, 7, 8, 9] M = 8 U = 1.6443, log cost - log D = -4.9452 (best -3.6495)
+  0.9072 K = [1, 4, 5, 6, 7] M = 2 U = 2.3416, log cost - log D = -2.3084 (best -1.8833)
+  0.9022 K = [5] M = 2 U = 1.5401, log cost - log D = -0.4281 (best 0.0000)

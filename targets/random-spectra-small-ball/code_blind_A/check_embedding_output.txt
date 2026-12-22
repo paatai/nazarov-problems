@@ -1,0 +1,15 @@
+p = 0.20: frequency of the configuration for n = 1e4..1e7: [0. 0. 0. 0.]
+p = 0.28: frequency of the configuration for n = 1e4..1e7: [0.02 0.   0.02 0.  ]
+p = 0.45: frequency of the configuration for n = 1e4..1e7: [1. 1. 1. 1.]
+frequencies of P: [292394 371222 582530 292395 371223 582531]
+eta = 0.40: measure on T 0.2796, on T^4 0.2802
+eta = 0.20: measure on T 0.1395, on T^4 0.1399
+eta = 0.10: measure on T 0.0698, on T^4 0.0700
+eta = 0.05: measure on T 0.0348, on T^4 0.0349
+Lemma 1, eta 0.9 tau 0.3 D 9 eta1 0.410: P(u2 <= eta1^2) = 0.2873, E phi: 0.46735 and 0.46753, bound 1.8462
+Lemma 1, eta 0.9 tau 0.1 D 18 eta1 0.297: P(u2 <= eta1^2) = 0.2074, E phi: 0.34805 and 0.34829, bound 1.4462
+Lemma 1, eta 0.5 tau 0.1 D 56 eta1 0.165: P(u2 <= eta1^2) = 0.1152, E phi: 0.20145 and 0.20172, bound 0.8999
+
+real	0m26.567s
+user	0m7.175s
+sys	0m1.414s

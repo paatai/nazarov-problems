@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1) of `blind_statements_A2.md` — N223, second part
 
-22 December 2026, Pacific time. Statement file md5 `88ed24483a170531005ccdfa151fade5`.
-Read: the statement file, the common rules, the sheet `problems/N223-*/problem.tex`, `paper/lattice-lebesgue` (version 4 and version 3.2). Sections 1–4 and 6–8 were first written with the definitions as I reconstructed them from the sheet and v3.2. At 11:22 PT I opened `blind_statements_A.md` (md5 `8afddfc8be82f6aba1dd889fe9c0de26`), because the statement file refers to it for definitions and it is not on the list of forbidden files. It contains only definitions and statements (windows, quadrants, matched edges, Lemma E, Theorem X, Theorem Y, Corollary Z), no proofs. My definitions agreed with it, except that its quadrants do not include complements (Lemma S below covers both) and τ = 0.017 for quadrants in Theorem X (I had used 0.0174 from v3.2); Section 7(b) uses 0.017. No other file of the target folder was opened, and no hints were used.
+22 December 2026, Pacific time. Statement file md5 `88ed24483a170531005ccdfa151fade5`. Work 09:12–09:32 and 11:13–12:45 PT; two technical interruptions. First version 11:24 PT. Section 5 written 12:10–12:20 PT.
+Read: the statement file, the common rules, the sheet `problems/N223-*/problem.tex`, `paper/lattice-lebesgue` (version 4 and version 3.2). Sections 1–4 and 6–8 were first written with the definitions as I reconstructed them from the sheet and v3.2. At 11:22 PT I opened `blind_statements_A.md` (md5 `8afddfc8be82f6aba1dd889fe9c0de26`), because the statement file refers to it for definitions and it is not on the list of forbidden files. It contains only definitions and statements (windows, quadrants, matched edges, Lemma E, Theorem X, Theorem Y, Corollary Z), no proofs. My definitions agreed with it, except that its quadrants do not include complements (Lemma S below covers both) and τ = 0.017 for quadrants in Theorem X (I had used 0.0174 from v3.2); Section 7(b) uses 0.017. No other file of the target folder was opened, and no hints (`blind_hints_A2.md`) were used. No literature search was needed. All statements are elementary consequences of the inequalities of McGehee, Pigno and Smith and of Hanson, of Theorem X, and of measure theory.
 
 ## Verdict table
 
@@ -13,7 +13,7 @@ Read: the statement file, the common rules, the sheet `problems/N223-*/problem.t
 | Theorem P1 | **VALID** | 2 |
 | Theorem P2 and Corollary | **VALID** (proved with the larger constant C_0²γ/2 in place of C_0²γ/8) | 3 |
 | Theorem Y′(b) | **VALID** | 4 |
-| Theorem Y′(a) | in progress (12:10 PT) | 5 |
+| Theorem Y′(a) | **VALID** (proof uses Theorem X and Lemma E of `blind_statements_A.md` as known, as allowed; not Theorem Y(a) itself) | 5 |
 | Theorem M (construction and lower bound) | **VALID** | 6 |
 | Proposition J (a), (b) | **VALID** ((b) given Theorem X, as the statement says) | 7 |
 | Lemma S and Example | **VALID** | 8 |
@@ -135,12 +135,74 @@ For the other z, (4.1) and (1)–(3) give ‖R‖ ≥ π^{−2}(1−√ε−o(1)
 
 ## 5. Theorem Y′(a)
 
-**Verdict: NOT RECONSTRUCTED** (only a reduction).
+**Verdict: VALID** (proof written 12:10–12:20 PT, level 1, no hints). It uses as known only Theorem X and Lemma E of `blind_statements_A.md`, as the task allows, together with the window sums of v3.2 (Lemma W). Theorem Y(a) itself is not used: its uniform lattice hypothesis is replaced by an average over z and over the points of tangency.
 
-The proof of Theorem Y(a) itself (sheet, item (x)(a)) is available to me only as an outline, and the exact sets B(x,h), g, λ, Λ of Theorem Y(a) are defined in `blind_statements_A.md`, which I did not open. What I can say:
+*Notation.* E = Q_0∩(W△Ω), R = R_{N,z}, R_Ω = ℤ²∩(NΩ+z), J = J_{N,z} = {k : (k−z)/N ∈ E}. Points are written y = p_0+(y_1,y_2), and t(y) = y_2−g(y_1) for 0 < y_1 ≤ r_0. P(ξ) = p_0+(ξ,g(ξ)). We take Ω above the arc; for Ω below, every half-plane S below is replaced by its complement, which is also a matched edge, and nothing else changes. g'' is continuous and does not vanish, so it has a constant sign. Hence |g'| increases on [0,r_0], and λξ ≤ |g'(ξ)| ≤ Λξ. Window sums (v3.2, Lemma W, L ≥ 8): β̂² ≤ m, m(x) = min(1,Ax^{−4}), A = (8/π)^4; Σ_jβ̂(j/L)² = 16L/3; Σ_jm(j/L)j² ≤ 47L³; Σ_jm(j/L) ≤ 7.2L; Σ_{|j|≥T}β̂(j/L)² ≤ 28.04(1+3/T)L⁴T^{−3}. Put m^♯_L(u) = m((|u|−½)_+/L). Then ∫_ℝm^♯_L ≤ 1+L·64/(3π) ≤ 7L, and ∫_{|u|≥U}m^♯_L ≤ 29L⁴U^{−3} for L ≥ 2^{14} and U ≥ L/3.
 
-* The mechanism of Section 4 carries over *if* the lattice proof of Y(a) uses the wrong points only through averages: for each pair (a,d) in a set P_N of about ¼log_2²N pairs, the average over the candidate centres v near the arc of δ_{a,d}(R△S_v, v), where S_v is the matched edge at v. By (E), the expectation over z of the part of such an average that comes from wrong points is at most C·(sup over the relevant x,h of |Q_0∩(W△Ω)∩B(x,h)|/(xh)) ≤ Cε, uniformly in (a,d). Markov's inequality, applied to the number of pairs (a,d) ∈ P_N at which this average exceeds a fixed threshold, then shows that for typical z all but √ε·#P_N pairs have a good centre, and Theorem X gives ‖R‖ ≥ κ(1−√ε)#P_N.
-* The missing step is to check, in the proof of Y(a), (i) that the deviation of the arc from its tangents is controlled at the scales used, with the constants that lead to c = 10^{−3}, and (ii) that the hypothesis enters only through such averages. Without the full proof of Y(a) I cannot verify (i) and (ii).
+*Constants.* δ* = 10^{−4}, θ = ½. Let ρ ∈ (0,1) be given. Choose:
+* M_0 with 203M_0^{−3} ≤ 10^{−5}ρ;
+* d_0 = 19, so that (16/3)2^{−d_0} ≤ δ*/9;
+* K ≥ max{20ΛM_0, 9·47.5Λ/δ*, (9·500/δ*)^{1/3}/r_0} with 600Λ⁵/(λK²) ≤ 10^{−5}ρ;
+* ε > 0 with 2·10^8(Λ/λ)ε ≤ 10^{−5}ρ;
+* s = s(ε) from the hypothesis. The hypothesis stays true if s is decreased, so we may take s ≤ min(r_0/64, 1/Λ);
+* u_0 = ⌈log_2(640/(λs))⌉.
+
+**Step 1: pairs and points of tangency.** Let P_N be the set of integer pairs (a,d) with d ≥ d_0, a−d ≥ u_0 and 2^{2a−d} ≤ N/K. With u = a−d the conditions read d ≥ d_0, u ≥ u_0, d+2u ≤ log_2(N/K). So #P_N = (¼−o(1))log_2²N as N → ∞, all other quantities being fixed. For (a,d) ∈ P_N let x_{ad} = 2^{d−a} = L_2/L_1 ≤ 2^{−u_0}; then L_2 ≤ L_1 ≤ 2^{2a−d} ≤ N/K. Let
+
+I = I_{a,d} = {ξ ∈ (0,r_0] : (5/6)x_{ad} ≤ |g'(ξ)| ≤ (6/5)x_{ad}} = [ξ_1, ξ_2].
+
+Since |g'| increases with derivative between λ and Λ: (5/6)x_{ad}/Λ ≤ ξ_1, ξ_2 ≤ (6/5)x_{ad}/λ, and |I| ≥ (11/30)x_{ad}/Λ. Since (6/5)x_{ad}/λ ≤ s/512, these points exist, and ξ ≤ r_0/8, |g(ξ)| ≤ Λξ²/2 ≤ ξ/2 ≤ r_0/8 for ξ ∈ I.
+
+**Step 2: a witness for every ξ ∈ I (deterministic).** Let ξ ∈ I, q = NP(ξ)+z, and v = v(ξ) the lattice point nearest to q, so |q_i−v_i| ≤ ½. Let α = g'(ξ). Then |α| ≤ 1, and 5/6 ≤ |α|L_1/L_2 ≤ 6/5. Let y_0 = (q_2−v_2)−α(q_1−v_1), so |y_0| ≤ 1, and
+
+S_ξ = {k : k_2−v_2 ≥ y_0+α(k_1−v_1)} = {k : k_2−q_2 ≥ α(k_1−q_1)},
+
+a matched edge at v for (a,d). *Claim:* δ_{a,d}(R△S_ξ, v) ≤ δ_{a,d}(J, v) + δ*/3.
+
+*Proof.* Let T = 7Nr_0/8 and box = {k : |k−q|_∞ < T}. Since |q−(Np_0+z)|_∞ ≤ Nr_0/8, we have box ⊂ NQ_0+z. Points of NQ_0+z that are not in J are in R exactly when they are in R_Ω. Hence R△S_ξ ⊂ J ∪ ((R_Ω△S_ξ)∩box) ∪ (ℤ²∖box).
+
+Inside the box, with u_1 = k_1−q_1, a point k is in R_Ω iff k_2−q_2 > N(g(ξ+u_1/N)−g(ξ)) (here ξ+u_1/N ∈ (−r_0,r_0)). By Taylor's formula this differs from αu_1 by at most Λu_1²/(2N). So in the column k_1 = v_1+j, where |u_1| ≤ |j|+½, the set (R_Ω△S_ξ)∩box has at most Λ(|j|+½)²/(2N)+1 points. With β̂ ≤ 1 in the second variable and (|j|+½)² ≤ 2j²+½:
+
+δ((R_Ω△S_ξ)∩box, v) ≤ (L_1L_2)^{−1}Σ_jβ̂(j/L_1)²[Λ(2j²+½)/(2N)+1] ≤ 47.5ΛL_1²/(NL_2) + (16/3)/L_2 ≤ 47.5Λ/K + (16/3)2^{−d_0}.
+
+A point outside the box has |k_i−v_i| ≥ T−½ =: T′ for some i. By the tail sum, δ(ℤ²∖box, v) ≤ (16/3)·28.04(1+3/T′)[(L_1/T′)³+(L_2/T′)³] ≤ 302(L_1/T′)³ ≤ 500/(r_0K)³ for large N. By the choice of the constants, the three bounds add up to at most δ*/3. ∎
+
+**Step 3: the wrong points on average.** Let A_{a,d}(z) = |I|^{−1}∫_Iδ_{a,d}(J, v(ξ))dξ. *Claim:* E_z[A_{a,d}] ≤ η_0 := 203M_0^{−3} + 2·10^8(Λ/λ)ε + 600Λ⁵/(λK²) for all (a,d) ∈ P_N.
+
+*Proof.* Since |k_i−v_i| ≥ |k_i−q_i|−½ and m is even and nonincreasing in |x|, w_{a,d}(k−v)² ≤ m^♯_{L_1}(k_1−q_1)m^♯_{L_2}(k_2−q_2), and k−q = (k−z)−NP(ξ). The identity ∫_{[0,1)²}Σ_kF(k−z)dz = ∫_{ℝ²}F holds for F ≥ 0. With Tonelli's theorem and u = Ny it gives
+
+E_z[A_{a,d}] ≤ N²/(L_1L_2|I|) ∫_EΨ(y)dy,  Ψ(y) = ∫_I m^♯_{L_1}(N(y_1−ξ))·m^♯_{L_2}(N(y_2−g(ξ)))dξ.
+
+Let I^+ = [ξ_1−M_0L_1/N, ξ_2+M_0L_1/N]. As 20ΛM_0L_1/N ≤ x_{ad}, we have I^+ ⊂ [ξ_−, ξ_+] with ξ_− = (3/4)x_{ad}/Λ and ξ_+ = (5/4)x_{ad}/λ ≤ s/512, and G := max_{I^+}|g'| ≤ (6/5)x_{ad}+ΛM_0L_1/N ≤ (5/4)x_{ad}.
+
+(B) *Points with y_1 ∉ I^+.* Here |y_1−ξ| ≥ M_0L_1/N for all ξ ∈ I. We integrate first over y_1, then over y_2. Their contribution, over all of ℝ² and without using E, is at most N²/(L_1L_2|I|)·|I|·(29L_1⁴(M_0L_1)^{−3}/N)·(7L_2/N) = 203M_0^{−3}.
+
+(A) *Points with y_1 ∈ I^+.* Let h_j = 2^jL_2/N. Layer 0 is {|t| ≤ h_0}, and layer j ≥ 1 is {h_{j−1} < |t| ≤ h_j}. In layer j, Ψ(y) ≤ C_12^{−3j}L_1/N with C_1 = 8·10^4. For j ≤ 2 this follows from Ψ ≤ ∫m^♯_{L_1}(N(y_1−ξ))dξ ≤ 7L_1/N. Let j ≥ 3 and ξ ∈ I. By the mean value theorem on I^+, |N(y_2−g(ξ))| ≥ N|t|−NG|y_1−ξ|. Either N|y_1−ξ| ≤ N|t|/(2G); then |N(y_2−g(ξ))| ≥ N|t|/2 > 2^{j−2}L_2, and the second factor is at most 1.01A·2^{8−4j}. Or N|y_1−ξ| > N|t|/(2G) > (2^j/5)L_1, because x_{ad} = L_2/L_1. Hence
+
+Ψ(y) ≤ 1.01A·2^{8−4j}·7L_1/N + 29L_1⁴(2^jL_1/5)^{−3}/N ≤ (7.7·10^4·2^{−4j}+3.7·10^3·2^{−3j})L_1/N.
+
+*Bands.* Let x_m = 8ξ_−64^{m−1}, 1 ≤ m ≤ m_* = 1+⌈log_64(ξ_+/ξ_−)⌉. The intervals [x_m/8, 8x_m] = [64^{m−1}ξ_−, 64^mξ_−] cover [ξ_−, ξ_+]. Since 64^{m_*−1} ≤ 64ξ_+/ξ_−, every x_m ≤ 512ξ_+ ≤ s, and Σ_mx_m ≤ (64/63)·512ξ_+ ≤ 521ξ_+. Also x_m² ≥ x_1² for all m. So for h ≤ x_1² = 36x_{ad}²/Λ² the hypothesis gives
+
+|E∩{y_1 ∈ I^+, |t| ≤ h}| ≤ Σ_m|E∩B(x_m,h)| ≤ εhΣ_mx_m ≤ 521εhξ_+,
+
+and for larger h the trivial bound 2ξ_+h holds. We sum over the layers; note N²(L_1L_2)^{−1}(L_1/N)(L_2/N) = 1 and ξ_+/|I| ≤ 3.5Λ/λ:
+
+(A) ≤ 3.5(Λ/λ)C_1[521εΣ_{j≥0}2^{−2j} + 2Σ_{j:h_j>x_1²}2^{−2j}].
+
+If h_j > x_1², then 2^j > 36N2^{d−2a}/Λ² ≥ 36K/Λ², so the last sum is at most (4/3)(Λ²/(36K))². Altogether (A) ≤ 2·10^8(Λ/λ)ε + 600Λ⁵/(λK²). ∎
+
+**Step 4: conclusion.** Call (a,d) ∈ P_N *bad* for z if A_{a,d}(z) > 2δ*/3. By Step 3, E_z[#bad pairs] ≤ (3η_0/(2δ*))#P_N, and by Markov's inequality
+
+|{z : #bad pairs > θ#P_N}| ≤ 3η_0/(2δ*θ) ≤ ρ,
+
+because η_0 ≤ 3·10^{−5}ρ by the choice of the constants. Let z be outside this set. For each good pair, the function ξ ↦ δ_{a,d}(J,v(ξ)) is a step function, so it takes a value ≤ A_{a,d}(z) ≤ 2δ*/3 at some ξ ∈ I. By Step 2, δ_{a,d}(R△S_ξ, v(ξ)) ≤ δ* there. Theorem X with the good pairs and these witnesses (matched edges, τ = 0.035, a,d ≥ d_0 ≥ 14) gives
+
+‖R_{N,z}‖ ≥ ¼(1−θ)#P_N(0.035−√δ*) = (1/320)(¼−o(1))log_2²N = (1.62·10^{−3}−o(1))ln²N ≥ 10^{−3}ln²N
+
+for N ≥ N_0(ρ). Since ρ is arbitrary, |{z : ‖ℤ²∩(NW+z)‖ < 10^{−3}ln²N}| → 0. ∎
+
+*Remarks.* (1) The constant 10^{−3} is not optimal: any c < (0.035/16)/(ln 2)² ≈ 4.55·10^{−3} can be reached in the same way, with δ* → 0 and θ → 0. (2) Only the right half of the arc (ξ > 0) and bands with h ≤ x² are used, exactly as allowed by the hypothesis. (3) No uniformity in z, and no lower bound on h such as L/N, is needed, as in Section 4.
+
 
 ## 6. Theorem M
 
@@ -207,4 +269,10 @@ Let S be given, and call a box *clean* if its lattice points all lie in S (when 
 
 So δ_{a,d}(R△S,v) ≥ 0.489·(6.4−0.004) > 3 > 1. ∎
 
-*The example.* Let 0 < ε < ½, N^ε ≤ L_1,L_2 ≤ N^{1−ε} (so L_i ≥ K_0² for large N), v ∈ ℤ², θ = F(v/N), and let Q be one of the boxes of Lemma S. Its lattice points form a product of two integer intervals of lengths M_i ≥ N^ε/K_0−1, and all of them lie within distance 20N^{1−ε} of v. So |F(k/N)−θ| ≤ η := 20‖∇F‖_∞N^{−ε} on Q. *Discrepancy:* for h ≥ 1, Σ_{k∈Q}e(hk·ϑ) is a product of two geometric sums, and dist(hϑ,ℤ²) ≥ c_0h^{−s} gives ‖hϑ_i‖ ≥ c_0h^{−s}/√2 for some i. Hence |Σ_{k∈Q}e(hk·ϑ)| ≤ M_1M_2h^s/(c_0 min M_i). By the Erdős–Turán inequality with H = (min M_i)^{1/(s+1)}, the discrepancy of ({k·ϑ})_{k∈Q} is at most C(min M_i)^{−1/(s+1)} ≤ C′N^{−ε/(s+1)}. So #(R∩Q) lies between #{k∈Q : {k·ϑ} < θ−η} and #{k∈Q : {k·ϑ} < θ+η}, that is, (θ ± (η + C′N^{−ε/(s+1)}))·#(ℤ²∩Q), within ε_0#(ℤ²∩Q) for large N, uniformly in v. By Lemma S, δ_{a,d}(R△S,v) ≥ 1 > 10^{−4} for all quadrants and matched edges S at every v and all these pairs. A lower bound of the form of Theorem X (Section 7(b)) can therefore use only pairs with min(a,d) < εlog_2N or max(a,d) > (1−ε)log_2N. In the range 14 ≤ a,d ≤ log_2N there are at most 4εlog_2²N + O(log N) of them, each contributing at most τ/4 < 0.005; so this lower bound is ≲ εln²N. In another lattice frame U ∈ GL_2(ℤ), UR = {m : {m·U^{−T}ϑ} < (F∘U^{−1})(m/N)}, and U^{−T}ϑ satisfies the same Diophantine condition (with c_0/‖U^T‖), so the same holds. ∎ (By the sheet, item (vii), the true norm of these sets is ≥ c ln²N; so Theorem X-type witnesses cannot detect it, which is the point of the example.)
+*The example.* Let 0 < ε < ½, N^ε ≤ L_1,L_2 ≤ N^{1−ε} (so L_i ≥ K_0² for large N), v ∈ ℤ², θ = F(v/N), and let Q be one of the boxes of Lemma S. Its lattice points form a product of two integer intervals of lengths M_i ≥ N^ε/K_0−1, and all of them lie within distance 20N^{1−ε} of v. So |F(k/N)−θ| ≤ η := 20‖∇F‖_∞N^{−ε} on Q. *Discrepancy:* for h ≥ 1, Σ_{k∈Q}e(hk·ϑ) is a product of two geometric sums, and dist(hϑ,ℤ²) ≥ c_0h^{−s} gives ‖hϑ_i‖ ≥ c_0h^{−s}/√2 for some i. Hence |Σ_{k∈Q}e(hk·ϑ)| ≤ M_1M_2h^s/(c_0 min M_i). By the Erdős–Turán inequality with H = (min M_i)^{1/(s+1)}, the discrepancy of ({k·ϑ})_{k∈Q} is at most C(min M_i)^{−1/(s+1)} ≤ C′N^{−ε/(s+1)}. So #(R∩Q) lies between #{k∈Q : {k·ϑ} < θ−η} and #{k∈Q : {k·ϑ} < θ+η}, that is, (θ ± (η + C′N^{−ε/(s+1)}))·#(ℤ²∩Q), within ε_0#(ℤ²∩Q) for large N, uniformly in v. By Lemma S, δ_{a,d}(R△S,v) ≥ 1 for all quadrants and matched edges S at every v and all these pairs. Since τ ≤ 0.035 < 1, these pairs contribute 0 to the bound of Theorem X, whatever witnesses are chosen. Pairs with max(L_1,L_2) ≥ K′N, for a large constant K′, contribute 0 as well. Indeed, R ⊂ [−C_RN, C_RN]². For a quadrant or matched edge S at v, the window mass μ(S∩C) of S in the box C of Lemma S is at least 6.4. The part of it in [−C_RN,C_RN]² has mass at most 8(2C_R+1)/K′, and the rest lies in S∖R, so δ ≥ 6.4−8(2C_R+1)/K′ ≥ 1. The remaining pairs with a,d ≥ 14 have min(L_1,L_2) < N^ε, or N^{1−ε} < max(L_1,L_2) < K′N. There are at most 4ε·log_2²N+O(log N) of them, each contributing at most τ/4 ≤ 0.035/4 < 0.009. So the best lower bound that Theorem X can give for R is ≤ 0.04ε·log_2²N+O(log N) ≲ εln²N. In another lattice frame U ∈ GL_2(ℤ), UR = {m : {m·U^{−T}ϑ} < (F∘U^{−1})(m/N)}, and U^{−T}ϑ satisfies the same Diophantine condition (with c_0/‖U^T‖), so the same holds. ∎ (By the sheet, item (vii), the true norm of these sets is ≥ c ln²N; so Theorem X-type witnesses cannot detect it, which is the point of the example.)
+
+## 9. Summary
+
+* All eight statements are proved: VALID. Corrections: none needed. P2 holds with the larger constant C_0²γ/2 (Section 3). Y′(a) holds with every c < 4.5·10^{−3} (Section 5, Remark 1).
+* **Route.** For typical translates, thin sections are counted by expectation. In P1 and P2 the fibre inequality (F) is applied to the columns. In Y′(b), Hardy's test function is used, and the wrong points enter only through their expected weighted number. In Y′(a), the points of tangency of matched slope are averaged, and then Markov's inequality over the pairs of scales and Theorem X are applied. Theorem M is an iterated mean-preserving modulation with a transition set that shrinks. In Proposition J(a), (F) is applied in a frame adapted to e; J(b) and Lemma S use Theorem X and window masses.
+* **Code (evidence only).** `code_blind_A2/edge_integral.py` computes the model integrals of matched edges and quadrants. `code_blind_A2/lemma_s_masses.py` computes the window masses used in Lemma S. Outputs are in the `.txt` files.

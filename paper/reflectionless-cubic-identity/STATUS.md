@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/reflectionless-cubic-identity
 
-Status: draft 1, before the paper audits
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title:** Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for 1 < s ≤ 4/3, and growth. **Pages:** 24, 17 references, `amsart`. **Draft 1:** 22 December 2026, 11:28 PT.
+- **Title:** Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for 1 < s ≤ 4/3, and growth. **Version 1:** 25 pages, 18 references, `amsart`, merged 22 December 2026, 12:20 PT. (Draft 1: 24 pages, 11:28 PT.)
 - **Problems:** N052(a), N047, N055; all three stay partial. The paper says what stays open in Section 1.6.
 - **Target:** `targets/reflectionless-square-function/` (record of 22 December 2026, 04:51 PT and 05:38 PT: VERIFIED, partial).
 
@@ -12,8 +12,11 @@ Status: draft 1, before the paper audits
 
 | File | md5 |
 |---|---|
-| `main.tex` | fba249c8b6e8bc3d7c32f597df70a1bf |
-| `main.pdf` (24 pages) | 30eaba0d2cfba5f195b807fb43681371 |
+| `main.tex` (1229 lines) | 107fe127537c5083588be3ae9446a34d |
+| `main.pdf` (25 pages) | cd907697d80a686aefc5099acfe9bdaa |
+| `AUDIT_paper_1.md` (0 fatal, 0 major, 9 minor) | 65c58a407701ec7986907f71e1193df4 |
+| `AUDIT_paper_2.md` (0 fatal, 0 major, 4 minor) | cda9d8ceeaa8536ceadb8e4aecf08490 |
+| audited draft 1, `main.tex` | fba249c8b6e8bc3d7c32f597df70a1bf |
 | source: `AUDIT.md` | cb82d2dc4022d920e3face0f6d5f9fec |
 | source: `constructor_A.md` / `errata_A.md` | 457dd5fbacb906f890c05e96dba47a9b / 62acb2355d11f026045f468f52fb24e8 |
 | source: `constructor_A2.md` / `errata_A2.md` | 0e40260663450aaac7385bf7bb3955ff / 269473946f2b0de7ddc70cdae18f4ba1 |
@@ -23,6 +26,10 @@ Status: draft 1, before the paper audits
 | quoted: `paper/riesz-square-function/main.tex` = [RSF] | b8ca2dae8913cc8caa06d9163398a2be |
 | quoted: `paper/riesz-max-principle/main.tex` = [MP] | d45f5bf1b5b4b7c8e22a0d8bcdee7516 |
 | quoted: `paper/reflectionless-growth/main.tex` = [PG] | def5dd6777232e9309c7583c82ec1763 |
+
+Every change: `REVISIONS.md`.
+
+**Deviations from the audits:** none in the required fixes. Where both audits treat the same point (three times, all in Sections 1.1 and 1.5), the shorter wording of audit 2 was taken. The optional remark of audit 1 (the bound on L²(μ) is automatic) is not in the paper; see `REVISIONS.md`.
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory: no errors, warnings, undefined references, overfull or underfull boxes. No git command that writes was run. **No proof uses a computation.** `code/` contains two small checks (evidence only): the identity of Theorem 7(b) for five triples (s,κ,l) in d = 3, agreement to about 1e-5, the error of the quadrature; the exponents and the kernel bound in the proof of Lemma 4.1.
 
@@ -38,9 +45,9 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | Theorem 6, stronger form Theorem 10.1 | Theorem A2.1 | N052 Theorem III | blind A2, Section 3 |
 | Theorem 7 (identity, sign) | Theorem 4 | N052, main ideas (i) | constructor A, 3.1–3.5; the classical integral is quoted from [RSF, (3.3)] |
 
-Statements are those of the record. Theorem 10.1 has the second moment term in δ (as recorded in part 2); the sheet and Theorem 6 state the version without it.
+Statements are those of the record. Theorem 10.1 has the second moment term in δ (as recorded in part 2); the sheet and Theorem 6 state the version without it. Both paper auditors derived every proof again, line by line, in the form printed here.
 
-## Check first: junctions and changes against the checked reports
+## Junctions and changes against the checked reports (all checked by both paper audits)
 
 1. **Section 2.2 and Lemma 4.1.** All errors of the mollification are measured by one number Ω_ε with the weight w(t) = min(t, t^(-γ)), γ = (s+1−k)/2, for all κ ≤ κ_c = 2(k−s). In constructor A the weight depends on κ and κ_1. The densities are normalized by r^(-σ) instead of r^(-s) with an extra factor r^(-κ).
 2. **Lemma 8.1.** Passage to σ = k: first ε → 0 along a sequence with Ω_ε → 0 (this uses Proposition 7.2), then κ → κ_c with Fatou's lemma.
@@ -48,20 +55,20 @@ Statements are those of the record. Theorem 10.1 has the second moment term in �
 4. **Lemma 2.2** (limits with varying exponents s_n) is used twice: for η_d and for the maximum principle.
 5. **Lemma 6.2.** The growth condition is λ(B(0,t)) ≤ A t^(k+1), and the bad pairs are defined with D_r and the exponent 1/4. Lemma 6.1 is [RSF, Lemma 6.1] with another hypothesis for the degrees 0 and 1, so the proof is printed.
 6. **Quotations in place of proofs of the reports:** the two inequalities (9.1) from [MP, Theorem E] (the reports prove a Cotlar type inequality themselves); the integral (3.2), the facts (3.3) and the monotonicity of A'(a+c)/Ψ'(a) from [RSF, (3.3), (4.1), Lemma 4.2].
-7. **Section 10** is a condensed version of blind A2, Section 3, with other letters (𝔐, 𝒮^(j), Θ, ϖ, Γ_i, G_1). Lemmas 10.5–10.7 are the delicate part.
+7. **Section 10** is a condensed version of blind A2, Section 3, with other letters (𝔐, 𝒮^(j), Θ, ϖ, Γ_i, G_1). Lemmas 10.5–10.7 are the delicate part. Since version 1 the norm ‖·‖_M is the rotation invariant one (audit 1, M1).
 
 ## Not in the paper
 
-- `constructor_A4.md` and `constructor_A5.md` (limits of the method; not checked at the time of the order) and `constructor_A3.md` (gaps in the support; unchecked).
+- `constructor_A4.md` and `constructor_A5.md` (limits of the method; their checks were running at the time of the merge) and `constructor_A3.md` (gaps in the support; unchecked).
 - Statements checked by the hostile audits only: the lower bound of Section 6 fails at κ = 2(k−s); k-planes with s−1 < k < s+1 are reflectionless in the sense of [JN18] although they are not nice; the conditional Proposition 10.1 of `constructor_A.md`.
 - Theorem 5(b) of `constructor_A.md` (estimate with respect to 2-planes for 1 < s < 2): it is contained in Theorem 10.1.
 - Theorem 3(a) at the critical exponent 2k/(3s+3−2k) itself: not treated in the target.
 
-## Place for the section "Limits of the method"
+## Limits of the method
 
-`main.tex` has two marked comment lines: before the Acknowledgments (new Section 11, label `s:limits`), and at the end of Section 1.6 (one sentence with a reference). The list of sections at the end of Section 1.7 then needs one more entry. At present the introduction only gives the recorded explanation: at σ = k multiples of ℋ^k on k-planes are not seen by the square functions, so κ < 2(k−s) is needed, and κ > s is possible only for s < 4/3 (Section 1.4).
+Version 1 has no section on this. If both checks of `constructor_A4.md` and `constructor_A5.md` are positive, at most one remark of two sentences can be added at the end of Section 1.4 or 1.6. The introduction gives only the recorded explanation: at σ = k multiples of ℋ^k on k-planes are not seen by the square functions, so κ < 2(k−s) is needed, and κ > s is possible only for s < 4/3 (Section 1.4).
 
 ## After acceptance
 
-- Links on the sheets N052, N047 and N055.
-- Outdated sentences in earlier papers (listed in `AUDIT.md`): `paper/riesz-max-principle` (abstract, lines 143, 618, 674: the case 1 ≤ s < d−1 is called open, and the compactness step for s ≥ 1 is called not verified); `paper/reflectionless-growth` (abstract, lines 151, 268, 1091: "Question 10.4 remains open").
+- Links on the sheets N052, N047 and N055: done with this version.
+- Outdated sentences in earlier papers (listed in `AUDIT.md`), not changed here: `paper/riesz-max-principle` (abstract, lines 143, 618, 674: the case 1 ≤ s < d−1 is called open, and the compactness step for s ≥ 1 is called not verified); `paper/reflectionless-growth` (abstract, lines 151, 268, 1091: "Question 10.4 remains open").

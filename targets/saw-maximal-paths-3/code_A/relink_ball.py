@@ -202,7 +202,7 @@ if __name__ == '__main__':
     for d, ms in ((2, (20, 50)), (3, (24, 40, 60)), (4, (20, 26))):
         for m in ms:
             L = layer(d, m); c, n = chains(L); print('chains d=%d m=%d |L_m|=%d deficient=%d disjoint chains: %s' % (d, m, len(L), n, 'yes' if c is not None else 'NO'), flush=True)
-    for d, M, dens, reps in ((2, 60, 1.0, 6), (2, 60, .6, 6), (3, 60, 1.0, 4), (3, 60, .9, 4), (3, 60, .4, 4), (4, 26, 1.0, 2), (4, 26, .7, 2)):
+    for d, M, dens, reps in ((2, 60, 1.0, 6), (2, 60, .6, 6), (3, 60, 1.0, 4), (3, 60, .9, 4), (3, 60, .4, 4), (4, 38, .008, 2)):
         for seed in range(reps):
             case = 'EI'[seed % 2]; r, h = run(d, M, dens, seed, case)
-            print('relink d=%d M=%d density=%.1f seed=%d case %s: %s, live ends after the double layers: %s' % (d, M, dens, seed, case, 'verified' if r else 'too few layers', h), flush=True)
+            print('relink d=%d M=%d density=%.3f seed=%d case %s: %s, live ends after the double layers: %s' % (d, M, dens, seed, case, 'verified' if r else 'too few layers', h), flush=True)

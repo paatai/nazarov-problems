@@ -1,0 +1,21 @@
+blocks=5 N=   57 theta alternating 0,1/2  rand  L2=   376.67 C1=  1048.62 | eta C1=0.50: sup|T|/C1= 1.324 err=8.485 | eta C1=0.10: sup|T|/C1= 1.842 err=3.418 | eta C1=0.02: sup|T|/C1= 1.979 err=0.927
+blocks=5 N=   57 theta alternating 0,1/2  one   L2=   186.57 C1=   614.16 | eta C1=0.50: sup|T|/C1= 0.631 err=2.996 | eta C1=0.10: sup|T|/C1= 0.803 err=1.060 | eta C1=0.02: sup|T|/C1= 0.864 err=0.232
+blocks=5 N=   57 theta alternating 0,1/2  alt   L2=   654.87 C1=  1688.74 | eta C1=0.50: sup|T|/C1= 1.208 err=16.542 | eta C1=0.10: sup|T|/C1= 1.461 err=5.685 | eta C1=0.02: sup|T|/C1= 1.521 err=1.241
+blocks=5 N=   57 theta alternating 0,1/2  altj  L2=   668.28 C1=  1378.25 | eta C1=0.50: sup|T|/C1= 1.677 err=22.335 | eta C1=0.10: sup|T|/C1= 2.372 err=7.325 | eta C1=0.02: sup|T|/C1= 2.574 err=1.969
+blocks=5 N=   57 theta random             rand  L2=   245.10 C1=   404.24 | eta C1=0.50: sup|T|/C1= 1.134 err=8.479 | eta C1=0.10: sup|T|/C1= 1.236 err=2.655 | eta C1=0.02: sup|T|/C1= 1.270 err=0.576
+blocks=5 N=   57 theta random             one   L2=   100.31 C1=   165.62 | eta C1=0.50: sup|T|/C1= 1.012 err=0.544 | eta C1=0.10: sup|T|/C1= 1.019 err=0.143 | eta C1=0.02: sup|T|/C1= 1.021 err=0.031
+blocks=5 N=   57 theta random             alt   L2=  1202.39 C1=  1982.44 | eta C1=0.50: sup|T|/C1= 1.046 err=11.628 | eta C1=0.10: sup|T|/C1= 1.079 err=3.784 | eta C1=0.02: sup|T|/C1= 1.088 err=0.826
+blocks=5 N=   57 theta random             altj  L2=  1202.39 C1=  1982.44 | eta C1=0.50: sup|T|/C1= 1.045 err=9.282 | eta C1=0.10: sup|T|/C1= 1.066 err=3.003 | eta C1=0.02: sup|T|/C1= 1.072 err=0.655
+blocks=7 N=  247 theta alternating 0,1/2  rand  L2=  2112.84 C1=  7152.56 | eta C1=0.50: sup|T|/C1= 0.813 err=22.056 | eta C1=0.10: sup|T|/C1= 1.069 err=6.147 | eta C1=0.02: sup|T|/C1= 1.133 err=1.312
+blocks=7 N=  247 theta alternating 0,1/2  one   L2=  1500.37 C1=  4443.69 | eta C1=0.50: sup|T|/C1= 1.009 err=34.954 | eta C1=0.10: sup|T|/C1= 1.182 err=5.859 | eta C1=0.02: sup|T|/C1= 1.228 err=0.968
+blocks=7 N=  247 theta alternating 0,1/2  alt   L2= 10490.33 C1= 17796.00 | eta C1=0.50: sup|T|/C1= 1.472 err=259.928 | eta C1=0.10: sup|T|/C1= 1.886 err=52.988 | eta C1=0.02: sup|T|/C1= 2.003 err=11.120
+blocks=7 N=  247 theta alternating 0,1/2  altj  L2= 10114.16 C1= 16549.19 | eta C1=0.50: sup|T|/C1= 1.378 err=233.553 | eta C1=0.10: sup|T|/C1= 1.888 err=66.690 | eta C1=0.02: sup|T|/C1= 2.050 err=14.154
+blocks=7 N=  247 theta random             rand  L2=   484.99 C1=   707.66 | eta C1=0.50: sup|T|/C1= 1.055 err=7.888 | eta C1=0.10: sup|T|/C1= 1.102 err=1.847 | eta C1=0.02: sup|T|/C1= 1.113 err=0.377
+blocks=7 N=  247 theta random             one   L2=   204.55 C1=   299.12 | eta C1=0.50: sup|T|/C1= 1.041 err=1.809 | eta C1=0.10: sup|T|/C1= 1.114 err=0.317 | eta C1=0.02: sup|T|/C1= 1.131 err=0.061
+blocks=7 N=  247 theta random             alt   L2=  6364.03 C1=  9262.06 | eta C1=0.50: sup|T|/C1= 0.985 err=50.094 | eta C1=0.10: sup|T|/C1= 1.007 err=11.507 | eta C1=0.02: sup|T|/C1= 1.012 err=2.373
+blocks=7 N=  247 theta random             altj  L2=  6565.80 C1=  9554.77 | eta C1=0.50: sup|T|/C1= 1.045 err=41.628 | eta C1=0.10: sup|T|/C1= 1.123 err=9.661 | eta C1=0.02: sup|T|/C1= 1.143 err=1.993
+blocks=9 N= 1013 theta alternating 0,1/2  rand  L2= 23256.15 C1= 32099.13 | eta C1=0.50: sup|T|/C1= 1.076 err=585.876 | eta C1=0.10: sup|T|/C1= 1.112 err=121.945 | eta C1=0.02: sup|T|/C1= 1.121 err=24.855
+blocks=9 N= 1013 theta alternating 0,1/2  one   L2=  8270.72 C1= 18973.02 | eta C1=0.50: sup|T|/C1= 1.201 err=423.432 | eta C1=0.10: sup|T|/C1= 1.432 err=106.412 | eta C1=0.02: sup|T|/C1= 1.490 err=22.595
+blocks=9 N= 1013 theta alternating 0,1/2  alt   L2=132949.00 C1=183465.02 | eta C1=0.50: sup|T|/C1= 1.236 err=8558.734 | eta C1=0.10: sup|T|/C1= 1.398 err=2420.578 | eta C1=0.02: sup|T|/C1= 1.438 err=512.253
+blocks=9 N= 1013 theta alternating 0,1/2  altj  L2=133245.90 C1=178564.11 | eta C1=0.50: sup|T|/C1= 1.227 err=6495.314 | eta C1=0.10: sup|T|/C1= 1.338 err=1762.666 | eta C1=0.02: sup|T|/C1= 1.365 err=373.042
+blocks=9 N= 1013 theta random             rand  L2=  3412.71 C1=  4364.47 | eta C1=0.50: sup|T|/C1= 1.117 err=43.995 | eta C1=0.10: sup|T|/C1= 1.195 err=7.812 | eta C1=0.02: sup|T|/C1= 1.215 err=1.589

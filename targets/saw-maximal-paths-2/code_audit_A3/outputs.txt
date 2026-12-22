@@ -24,6 +24,7 @@ K = 160, p = 0.90: 4 complete constructions (0 configurations discarded), mean n
 K = 200, p = 0.80: 0 complete constructions (4 configurations discarded), mean number of ports 0.0 on J and 0.0 on J', mean number of inner pairs 0.0, mean length of s'' 0: no failure
 K = 160, p = 0.90: 8 complete constructions (0 configurations discarded), mean number of ports 136.0 on J and 49.2 on J', mean number of inner pairs 45.8, mean length of s'' 9768: no failure
 K = 240, p = 0.75: 0 complete constructions (3 configurations discarded), mean number of ports 0.0 on J and 0.0 on J', mean number of inner pairs 0.0, mean length of s'' 0: no failure
+K = 280, p = 0.85: 1 complete constructions (2 configurations discarded), mean number of ports 52.0 on J and 44.0 on J', mean number of inner pairs 25.0, mean length of s'' 10723: no failure
 
 == mincut_check
 K = 240, p = 0.95, kappa_1 = 8, a = 0.10 K: 2 minimisers, mean T(J)/K = 2.09, largest distance from the boundary of S = 0.046 K, 3 pinched sites, violations of (NV): 0
