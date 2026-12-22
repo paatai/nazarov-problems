@@ -1,2 +1,11 @@
 Curated by Paata Ivanisvili
 # python3 z_climb.py Zp 60 71 0.5 40 7 60; python3 z_climb.py Z 60 73 0.2 40 7 60 (22 December 2026)
+Zp: 1411 climbs (seed 71, 60 s, 0.5 <= M <= 40, n <= 7, positions <= 60). Largest ratios (600-bit recheck at the end):
+  1.000000  M = 29.6153  K = [1, 2, 3, 4, 5, 6, 7]  atoms [(1.0, 0.36813)]  recheck 1.000000
+  1.000000  M = 36.1735  K = [1, 2, 3, 4, 5, 6, 7]  atoms [(1.0, 0.34012)]  recheck 1.000000
+  1.000000  M = 30.0208  K = [1, 2, 3, 4, 5, 6]  atoms [(1.0, 0.55981)]  recheck 1.000000
+  1.000000  M = 6.4685  K = [1, 2, 3, 4, 5, 6, 7]  atoms [(1.0, 0.87581)]  recheck 1.000000
+  1.000000  M = 31.2228  K = [1, 2, 3, 4, 5, 6]  atoms [(1.0, 0.25235)]  recheck 1.000000
+  1.000000  M = 7.3982  K = [1, 2, 3, 4, 5, 6]  atoms [(1.0, 0.74477)]  recheck 1.000000
+  1.000000  M = 14.2603  K = [1, 2, 3, 4, 5, 6]  atoms [(1.0, 0.2517)]  recheck 1.000000
+  1.000000  M = 24.4398  K = [1, 2, 3, 4, 5]  atoms [(1.0, 0.45714)]  recheck 1.000000

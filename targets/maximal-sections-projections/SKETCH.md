@@ -18,3 +18,8 @@ Started 22 December 2026, 09:00 PT; this version 10:06 PT. Notation: $M_K$ maxim
 5. **Alive: bodies of revolution on almost all directions.** At $u=\pm e$ and $u\perp e$ the mirror symmetry gives $M_K=P_K$. Is this the only obstruction? In $\mathbb R^4$ both conditions are local. With $p=\tan\phi$ ($\phi$ = angle of the normal with the axis) and
    $w=y^3$ ($y$ = distance from the axis), $P_K\equiv$ const is $w_1+w_2=2\sin^3\phi$ at equal $\phi$, and $M_K\equiv c_1$ on a range of directions is $p_1+p_2=2y/\sqrt{r_1^2-y^2}$ at equal $y$ (plus two scalar conditions). So solutions are invariant curves of a product of two involutions of the plane.
    Near the ball this map is close to the identity, and smooth invariant curves exist over every compact range. Expected theorem: for every $\delta>0$ there are smooth bodies of revolution near the ball with $P_K\equiv c_2$ everywhere and $M_K=c_1<c_2$ for all $u$ outside a set of measure $\delta$.
+
+## State 10:20 PT
+
+* Idea 5 is proved for hyperplanes in $\mathbb R^4$ and for 3-dimensional sections and projections in all $\mathbb R^d$, $d\ge4$: `constructor_A.md`, Theorems 1 and 3. The level curve $\mathcal C=0$ of the first integral is forced by one of the two scalar conditions.
+* Next: hyperplanes in $\mathbb R^3$. There the condition on $M_K$ is an integral equation of order one half; the limiting problem has a regular solution [numerical]. If it works out, it goes into `constructor_A2.md`.

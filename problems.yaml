@@ -7683,20 +7683,32 @@ problems:
   year: 2018
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a weak form of the conjecture for a class of laws. In d = 2, for every finite law whose top value has probability at least 0.99, there are at least 2^(c sqrt(n)/log n) maximal self-avoiding walks of n steps, except with probability exp(-3c sqrt(n)/log n), where c depends on the law (the conjecture asks for 2^(delta n) with failure probability exp(-delta n)). In this regime exponentially many open walks exist, with exponentially small failure probability, whenever the origin is connected to distance n/136 through sites of top value; only near-longest walks in large finite enclosed clusters remain. Also verified: the steps of Duminil-Copin–Kesten–Nazarov–Peres–Sidoravicius that do not use directedness carry over to self-avoiding walks; in every dimension, for every law whose top value percolates, the question is equivalent to a large-deviation statement (Sat) for open self-avoiding walks in supercritical site percolation; and three obstructions (exponentially many walks with no free turn, failure of the original local surgery, a tree no-go). A conditional assembly was withdrawn after both audits found a counterexample to one of its hypotheses. New as far as we can tell (modest). Open: the exponential count, i.e. (Sat) for confined clusters'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: in the plane the conjecture holds, with at least 2^(δn) maximal self-avoiding paths of n sites outside an event of probability at most e^(−δn), for every finite law whose largest value has probability less than p_c^site(ℤ²), the critical probability of site percolation (for example for a fair coin, since p_c^site(ℤ²) > 0.556), and for every finite law whose largest value has probability at least 1 − q₀, where q₀ > 0 is an absolute constant that is very small and not computed. Open: in the plane the laws with p_c^site(ℤ²) ≤ P(ω₀ = max) < 1 − q₀; in dimension d ≥ 3 every law that is not constant. MORE PRECISELY. In the first range every maximal path can be changed in at least δn disjoint squares of a fixed size, with the same length and weight, outside an event of probability at most e^(−δn). In the second range the result contains a statement on site percolation: for 1 − q₀ ≤ p < 1 the number N_n of open self-avoiding paths with n sites from 0 satisfies P(1 ≤ N_n ≤ 2^(δn)) ≤ e^(−δn), also when 0 lies in a finite open cluster. EVERY DIMENSION. For laws whose largest value has probability less than p_c^site(ℤ^d) the conjecture follows from a deterministic statement on re-linking a path in a cube, which is proved only for d = 2; if the largest value percolates, the conjecture is equivalent to the statement on open paths just quoted, in ℤ^d and with p = P(ω₀ = max). IDEA. A path that visits a square can be re-linked in a thin boundary layer so that any prescribed path is inserted inside; the constraint on the length is replaced by a price for each site, which is strictly between 0 and 1 below the percolation threshold; then one square is resampled at a time. EARLIER RESULTS, still the best for 0.99 ≤ P(ω₀ = max) < 1 − q₀ in the plane: at least 2^(c√n/log n) maximal paths except with probability e^(−3c√n/log n), and the exponential count when 0 is joined to distance n/136 through sites of the largest value. Also: the steps of Duminil-Copin–Kesten–Nazarov–Peres–Sidoravicius that do not use directedness carry over, and three obstructions to other approaches. NOVELTY. New as far as we can tell; the directed case is the theorem of the source, and in first-passage percolation the analogous results are due to Nakajima and Jacquet.'
   openness_file: catalog/openness/G_prob_comb.md
-  target: saw-maximal-paths
+  status_refs:
+  - label: 'A. Jacquet, Electron. J. Probab. 28 (2023) — closest analogue: in first-passage percolation every optimal path crosses linearly many translates of a pattern, except with exponentially small probability'
+    url: https://doi.org/10.1214/23-EJP1058
+    locator: Thm 1.4
+  - label: S. Nakajima, J. Stat. Phys. 174 (2019) — exponentially many optimal paths in first-passage percolation if the law has an atom
+    url: https://arxiv.org/abs/1709.03647
+    locator: abstract
+  papers:
+  - saw-maximal-paths
+  target: saw-maximal-paths-2
   progress: partial
   result: partial
-  short_title: Maximal self-avoiding paths - reduction and a weak exponential count
+  short_title: 'Exponentially many maximal self-avoiding paths: true in the plane if the largest value has probability < p_c^site(ℤ²) or close to 1; open in between and in dimension d ≥ 3'
   keywords:
   - self-avoiding walks
   - last-passage percolation
   - maximal paths
+  - number of optimal paths
   - site percolation
-  - multi-valued map principle
+  - greedy lattice paths
+  - resampling argument
   - large deviations
   - Peierls argument
+  - finite clusters
   recorded: '2026-12-21 22:49 PT'
   recorded_commit: '731647a8'
 - id: N211

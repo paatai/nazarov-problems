@@ -1,0 +1,12 @@
+eps=1e-04 gauss  large mass  0*eps: W'/W from 1.000 to 1.000;  (W'-int_(2,3) m)/W >= +0.4482;  share of the regions (2,3): 0.137 to 0.552
+eps=1e-04 gauss  large mass  1*eps: W'/W from 4.763 to 8.076;  (W'-int_(2,3) m)/W >= +4.4802;  share of the regions (2,3): 0.006 to 0.343
+eps=1e-04 two    large mass  1*eps: W'/W from 4.819 to 12.303;  (W'-int_(2,3) m)/W >= +4.8188;  share of the regions (2,3): 0.000 to 0.648
+eps=1e-04 scales large mass  1*eps: W'/W from 5.730 to 8.598;  (W'-int_(2,3) m)/W >= +5.3856;  share of the regions (2,3): 0.058 to 0.423
+eps=1e-04 coinc  large mass  1*eps: W'/W from 4.859 to 7.897;  (W'-int_(2,3) m)/W >= +4.7488;  share of the regions (2,3): 0.082 to 0.340
+eps=1e-04 gauss  large mass 10*eps: W'/W from 6.246 to 12.754;  (W'-int_(2,3) m)/W >= +5.9828;  share of the regions (2,3): 0.013 to 0.373
+eps=1e-05 gauss  large mass  0*eps: W'/W from nan to nan;  (W'-int_(2,3) m)/W >= +nan;  share of the regions (2,3): nan to nan
+eps=1e-05 gauss  large mass  1*eps: W'/W from 5.348 to 7.843;  (W'-int_(2,3) m)/W >= +5.0948;  share of the regions (2,3): 0.009 to 0.372
+eps=1e-05 two    large mass  1*eps: W'/W from 5.023 to 14.999;  (W'-int_(2,3) m)/W >= +5.0233;  share of the regions (2,3): 0.000 to 0.642
+eps=1e-05 scales large mass  1*eps: W'/W from 4.949 to 9.091;  (W'-int_(2,3) m)/W >= +4.5403;  share of the regions (2,3): 0.000 to 0.421
+eps=1e-05 coinc  large mass  1*eps: W'/W from 5.038 to 8.043;  (W'-int_(2,3) m)/W >= +4.9709;  share of the regions (2,3): 0.035 to 0.279
+eps=1e-05 gauss  large mass 10*eps: W'/W from 5.798 to 11.002;  (W'-int_(2,3) m)/W >= +5.6429;  share of the regions (2,3): 0.035 to 0.386

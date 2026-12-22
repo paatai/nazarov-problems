@@ -1,0 +1,1 @@
+dev <= 3.000:  3 runs, smallest 1-minTheta/maxTheta = 0.4166 (dev=0.5716, max Theta=2.42e-02, n=9); other runs: [np.float64(0.473), np.float64(0.511)]

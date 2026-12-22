@@ -1,0 +1,31 @@
+Lemma 1: inf_p R(p,1)
+  m=2: 2 lines                                     1.000000
+  m=2: 3 lines                                     1.112564
+  m=2: regular 3                                   1.333333
+  m=2: regular 12                                  1.446140
+  m=3: 3 lines (cube)                              1.000000
+  m=3: prism                                       1.000000
+  m=3: 4 generic lines                             1.019523
+  m=3: 5 generic lines                             1.199354
+  m=3: 7 lines                                     1.463050
+  m=3: two flags (4 lines, 3 in a plane and 1)     1.000000
+  m=3: 2+2 lines in two planes                     1.500000
+  m=4: 5 generic lines                             1.063797
+  m=4: 2+3 lines                                   1.196051
+Lemma 2: min over random laws of (left side)/(right side)
+  m=2: 2 lines               generic 1.00000  two-point 1.00000  signs 1.00000  one line 1.00000
+  m=2: 3 lines               generic 1.04726  two-point 1.02995  signs 1.04349  one line 1.04406
+  m=2: 5 lines               generic 1.17384  two-point 1.12569  signs 1.13586  one line 1.15422
+  m=3: 3 lines               generic 1.00000  two-point 1.00000  signs 1.00000  one line 1.00000
+  m=3: 4 generic lines       generic 1.06931  two-point 1.06366  signs 1.01833  one line 1.03081
+  m=3: 5 generic lines       generic 1.12483  two-point 1.15080  signs 1.20055  one line 1.08372
+  m=3: prism over 3 lines    generic 1.04175  two-point 1.01291  signs 1.03861  one line 1.02721
+  m=4: 5 generic lines       generic 1.06036  two-point 1.13848  signs 1.23848  one line 1.16694
+  prism, omega on the axis form (equality case): 1.000000000000
+  three lines, arbitrary law (equality for all laws?): 1.000000000000
+growth of N(omega) per step of T S (population 200000, mean removed)
+  3 lines, 3 lines                   1.2980 1.3057 1.3158 1.3232 1.3274 1.3293
+  3 lines, 2 lines                   1.1234 1.1277 1.1314 1.1327 1.1406 1.1447
+  2 lines, 2 lines                   1.0023 0.9991 0.9982 1.0002 1.0007 0.9993
+  hexagonal prism (m=3), 3 lines     1.2983 1.2803 1.2839 1.2894 1.2965 1.3024
+  hexagonal prism, segment           1.0932 1.0943 1.1028 1.1090 1.1127 1.1144

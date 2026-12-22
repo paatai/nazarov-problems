@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Problem id: N110 (Bonnesen: is a convex body with $M_K\equiv c_1$, $P_K\equiv c_2$ a ball?). Constructor A, 22 December 2026, 09:00–10:25 PT.
 
-**Status: PARTIAL (a theorem on a weakened form of the question; the question itself stays open).** In $\mathbb R^4$ we construct smooth convex bodies, arbitrarily close to the unit ball in $C^\infty$ and not balls, for which $P_K$ is constant on the whole sphere and $M_K$ is equal to a *smaller* constant $c_1<c_2$ for all directions outside a set of arbitrarily small measure (Theorem 1). In every dimension $d\ge4$ the same holds for sections and projections of dimension 3 (Theorem 2).
+**Status: PARTIAL (a theorem on a weakened form of the question; the question itself stays open).** In $\mathbb R^4$ we construct smooth convex bodies, arbitrarily close to the unit ball in $C^\infty$ and not balls, for which $P_K$ is constant on the whole sphere and $M_K$ is equal to a *smaller* constant $c_1<c_2$ for all directions outside a set of arbitrarily small measure (Theorem 1). In every dimension $d\ge4$ the same holds for sections and projections of dimension 3 (Theorem 3).
 Not claimed: anything about bodies with both functions constant everywhere, anything about hyperplane sections in $\mathbb R^3$ or in $\mathbb R^d$, $d\ge5$. Section 8 says what the theorems of `ball-chords-brightness` give for N110, what remains, and where the three proposed attacks stop.
 
 ## 1. Claims

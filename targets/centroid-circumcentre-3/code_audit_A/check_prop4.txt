@@ -1,0 +1,15 @@
+c_d (bisection with proved signs): c_3 = 0.5970825, c_4 = 0.6896416, c_5 = 0.7481239, c_6 = 0.7883975, c_7 = 0.8177922, c_10 = 0.8719470
+c_4 < 0.6897, c_5 < 0.7482: proved
+d =  5  r_d/sqrt3 = [0.3905931016 +/- 3.64e-11]   c_d/2 = 0.374062
+d =  6  r_d/sqrt3 = [0.4220107431 +/- 4.59e-11]   c_d/2 = 0.394199
+d =  7  r_d/sqrt3 = [0.4435444617 +/- 2.35e-11]   c_d/2 = 0.408896
+d = 19  r_d/sqrt3 = [0.5217295673 +/- 3.28e-11]   c_d/2 = 0.466623
+d = 20  r_d/sqrt3 = [0.5241324726 +/- 3.80e-11]   c_d/2 = 0.468336
+all d = 5,...,20 proved; r_d increasing; r_20 > sqrt(3)/2; so Delta_d > c_d/2 for every d >= 5
+d = 3  r_d/sqrt3 = 0.24645  c_d/2 = 0.29854
+d = 4  r_d/sqrt3 = 0.34032  c_d/2 = 0.34482
+diam Q (sampled) 1.732051, sqrt 3 = 1.732051
+points of Q outside the claimed sections: 0
+eps=0.30  |g-o|/diam >= 0.36141   (c_5/2 = 0.37406)
+eps=0.10  |g-o|/diam >= 0.38705   (c_5/2 = 0.37406)
+eps=0.03  |g-o|/diam >= 0.39027   (c_5/2 = 0.37406)
