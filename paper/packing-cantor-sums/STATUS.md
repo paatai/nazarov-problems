@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 1.2 (01:57 PT, 22 December 2026): a note on pairs with a very Liouville ratio (sheet N191, item (10)); the paper stays FINAL
+
+Section 6.3, paragraph after the proof of Proposition 6.4, said that the answer is not known for any pair with a very Liouville ratio. For every a the packing measure is positive for comeager many such b (sheet N191, item (10), `targets/packing-cantor-sums-2/AUDIT.md`); no explicit one is known. Changed: this sentence and a dated note in brackets at the end of the paragraph; reference [N191] added. The sentence after Problem 2 on the lower densities stays true and is unchanged.
+No theorem, proof or number of a statement changed. The author line is unchanged, the acknowledgment is the standard acknowledgment sentence (it was there before), and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+15 pages. `main.tex` md5 `e537bc1e88ae40d3fbf6adb88dd4fb4d`, `main.pdf` md5 `8f51f68968c3686944d4e4a89e71defd`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `a9b546860b5de23076a6422fc83ab359`, `main.pdf` md5 `f8ca43ffc67bb2ecf51379aa14918d4e`; its record follows.
+
 ## Version 1.1 (23:26 PT, 21 December 2026): one credit added; the paper stays FINAL
 
 Anttila and Fraser (arXiv:2610.26119, Theorem 2.1) are cited: the Assouad dimension of the sums is 1 for irrational θ. Reference [AF] added. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. No theorem, proof, number or other sentence changed. The new passage was not seen by the two paper audits. Exact text: `REVISIONS.md`, section "Version 1.1".

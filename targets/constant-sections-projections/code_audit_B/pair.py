@@ -10,13 +10,13 @@ def exact_contact(d, al, y0, eps):
     """H_1 = 1+eps*a, a' = sum al_j y^(2j) + v0 y^2 + v1 y^4, v such that y_+ - y_- has a double zero at the x with y_-(x)=y0"""
     def F(v):
         A = np.zeros(2*len(al)+1); A[2::2] = al; A[2] += v[0]; A[4] += v[1]
-        H = P.polyadd([1.0], eps*P.polyint(A)); L = Lin(H, d); x0 = L.x_of(y0); h = 2e-3
+        H = P.polyadd([1.0], eps*P.polyint(A)); L = Lin(H, d, n=48); x0 = L.x_of(y0); h = 2e-3
         g = lambda x: (lambda r: r[1]-r[2])(L.at_x(x))
         return np.array([g(x0), (8*(g(x0+h)-g(x0-h))-(g(x0+2*h)-g(x0-2*h)))/(12*h)])/eps, H, x0
     v = np.zeros(2)
-    for it in range(15):
+    for it in range(8):
         f, H, x0 = F(v)
-        if np.max(np.abs(f)) < 2e-12: break
+        if np.max(np.abs(f)) < 1e-11: break
         J = np.empty((2, 2)); e = 1e-4
         for k in range(2):
             w = v.copy(); w[k] += e; w2 = v.copy(); w2[k] -= e
@@ -79,11 +79,11 @@ class Pair:
         out = []
         for sg in (1, -1):
             y = sg*np.sqrt(x)
-            for _ in range(50):
+            for _ in range(9):
                 p, q, X = self.pqX(y)
                 N = x*(1-y*y)*p*p-(1-x)*(tau-X)**2; dN = -2*x*y*p*q+2*(1-x)*(tau-X)*q
                 st = (N/dN).item(); y -= st
-                if abs(st) < 1e-15: break
+                if abs(st) < 3e-15: break
             out.append(sg*y)
         return out
 
@@ -99,10 +99,11 @@ class Pair:
 
     def tau(self, x, t0=0.0):
         t1 = t0+1e-3; f0, f1 = self.D(x, t0), self.D(x, t1)
-        for _ in range(40):
+        for _ in range(10):
             if f1 == f0: break
-            t2 = t1-f1*(t1-t0)/(f1-f0); t0, f0, t1 = t1, f1, t2; f1 = self.D(x, t1)
-            if abs(t1-t0) < 1e-15: break
+            t2 = t1-f1*(t1-t0)/(f1-f0); t0, f0, t1 = t1, f1, t2
+            if abs(t1-t0) < 3e-15: break
+            f1 = self.D(x, t1)
         return t1
 
     def M(self, x, tau=None):

@@ -66,7 +66,7 @@ This agrees with Section 6.2 and with Corollary 8.17 of the paper (there the ver
 ## 6. Numerics (evidence only)
 Own programs. Critical points: roots of a polynomial of degree 5. Both descending separatrices of every saddle: adaptive method of order 8, relative tolerance 10^{−11}. Tested for every triple: Lemma 1 (sign and formula (3.4)), Lemmas 2 and 3, Theorem 1, Theorem 2, and the statements (1)–(3), (5) of Section 4.
 
-*Run with 40 digits for the algebra* (80 digits for nearly colliding points; `three_check_mp.py`, `.log`, `three_check_mp80.log`), 800 triples per family; the last column counts violations of any tested statement.
+*Run with 40 digits for the algebra* (80 digits for nearly colliding points; `three_check_mp.py`, `.log`, `three_check_mp80.log`), 800 triples per family; the last column counts violations of any tested statement. (With 40 digits 187 of the 1600 nearly colliding triples had given no conclusion, because the roots of the polynomial cluster; with 80 digits all of them did. The table has the 80-digit numbers for these two families.)
 | Family | saddles | one / two maxima | violations |
 |---|---|---|---|
 | uniform | 1636 | 764 / 36 | 0 |
@@ -77,9 +77,11 @@ Own programs. Critical points: roots of a polynomial of degree 5. Both descendin
 | nearly equilateral | 2074 | 326 / 474 | 0 |
 | a pair within 10^{−5}–10^{−1} of antipodal | 1600 | 800 / 0 | 0 |
 
-*Run in double precision* (`three_check.py`, `.log`), 8800 triples, among them 3200 uniform ones with 6531 saddles and 131 with two maxima (4.1 %; the paper has 4.2 %): no violation of Theorem 1 or Theorem 2.
+*Runs in double precision* (`three_check.py`). A first run with 8800 triples, among them 3200 uniform ones with 6531 saddles and 131 with two maxima (4.1 %; the paper has 4.2 %), gave no violation of Theorem 1 or Theorem 2. Its log was overwritten; `three_check.log` belongs to a smaller run of the corrected program: @@SMALL@@
 
-*A false alarm, for the record.* A first version of the second program reported 42 violations of Lemma 3 and 82 wrong signs for two nearly colliding points. They were rounding errors of my program: there the opposite side passes the saddle at a distance of about 10^{−9}, and arccos(q_k·p) returns 0. With 40 digits Lemma 3 holds in all these cases (2376 of 2376 tests in a separate sample; the arccos formula fails in 74 of them). The program now uses the chord.
+*A false alarm, for the record.* In the first run the program reported 42 violations of Lemma 3 and 82 wrong signs for two nearly colliding points. They were rounding errors of my program: there the opposite side passes the saddle at a distance of about 10^{−9}, and arccos(q_k·p) returns 0. With 40 digits Lemma 3 holds in all 2376 tests of a separate sample of this kind, while the arccos formula fails in 74 of them. The program now uses the chord.
+
+*Symbolic check* (`identities.py`, `.log`): the factorisation in Lemma 1, F(2/g_k) in Lemma 3 and the identities (1)–(3) of Section 4 hold exactly.
 
 ## 7. Novelty and credit
 Three web searches and four queries of the DOI registry on 22 December 2026 (skeleton or basins of three points on the sphere; Weinstein skeleton of a section of O(3); stagnation points of three vortices): no determination of the skeletons for three points. Kidambi's thesis (1999) counts the critical points (his Proposition 4.3) and studies streamlines, which are the level lines of U, not the gradient lines. Tyurin (Izv. Math. 87 (2023), Section 4) states that the skeleton of a generic section of O(3) has two vertices and three edges; by Theorem 2 this is true exactly for the configurations with two maxima. New as far as I can tell: Lemma 1, Theorem 1, Theorem 2.

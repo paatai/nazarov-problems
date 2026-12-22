@@ -269,7 +269,7 @@ Let 𝐁_𝓔 = 𝐁^{(2)}_𝓔. 𝐁_{{−1,1}} ≤ 𝐁_{[−1,1]} is trivial.
 
 **Proposition 9.1.** Theorem 5 becomes false if one requires w̃ = w. For w = 1 on the left half and w = 2 on the right half of I, x = (¼,−5/12) and C = 5, the payoff of every sign strategy with w̃ = w is ≤ −3/4, but there are data (w,φ,ε) with ⟨φ⟩_I = ¼, y_0 = −5/12, ε_J ∈ [−1,1] and payoff arbitrarily close to −107/144 = −3/4+1/144.
 
-(If signs with w̃ = w could reach (b) and (c) for every δ, their payoffs would come arbitrarily close to −107/144.)
+(If (b) and (c) hold for sign data with w̃ = w, then their payoff is at least the payoff of (w,φ,ε) minus (1+C)δ. For small δ this contradicts the gap 1/144.)
 
 Proof. *Constant weight 1, C > 2.* Put s = 1−2/C and define g in the coordinates (u,v) by g = 1−(C/2)|u+v| outside ◊ and in ◊ by
 
@@ -286,7 +286,15 @@ A(k) = ½g(u+k,v)+g(u−k,v), B(l) = ½g(u,v+l)+g(u,v−l).
 Both functions are concave. B(½) = ½·(−3/2)+0 = −3/4. At l = ½ the one-sided slopes of B are −5/4+13/10 = 1/20 from the left and −5/4−13/10 from the right, so max B = −3/4. For A: on the line v = 2/3, g = −1−(13/6)u′ for u′ ∈ [0,1], g = −2/3−1/(3(1+u′))−(5/2)u′ for u′ ∈ [−3/5,0] and g = −1/4−(5/12)u′ for u′ ∈ [−1,−3/5]. Hence A(1/3) = ½·(−49/36)−1/12 = −55/72, A′(1/3) = −13/12−4/3+5/2 = 1/12, and A′ = −13/12+5/12 < 0 just after k = 13/30. By concavity max A ≤ −55/72+(1/12)(13/30−1/3) = −34/45 < −3/4.
 For the multiplier −3/5 take the split x±y, y = (5/24,−1/8): x+y has u = −1/12, v = 1, x_1 = 11/24, it is not in ◊ and U = 1−55/24 = −31/24; x−y has u = −1/4, v = 1/3, by symmetry it belongs to the second region with (u,v) replaced by (1/3,−1/4), and U ≥ g = 1/9−5/24 = −7/72. Continue with nearly optimal sign strategies on the two halves. The payoff is arbitrarily close to a number ≥ ½(−31/24)−7/72 = −107/144. ∎
 
-@@NUM@@
+**Numerical checks** (`code_blind_A_twosided/check_twosided.py`, `grid.c`; outputs for two seeds in `output_seed1.txt`, `output_seed2.txt`). They are not used in the proofs.
+
+1. Closed form for the constant weight, C ≤ 2 (1−C/2+(C/2)(x_2²−x_1²) in ◊): error 10^{−15}.
+2. Inequality (5.1) on 60 random weight trees of height ≤ 4 for each seed, for all lattice moves of the cone, points outside ◊ included: the largest value of right side minus left side is 7·10^{−15} for (f_1,f_2) = (U_J,U_J) and 0 for the children.
+3. Independent value iteration with sign moves and with all moves of the cone: the two functions agree exactly on the lattice, and they agree with the envelope computation up to 10^{−11}.
+4. No strict touching: for lattice points z* the largest t for which f ≤ ℓ−t|z−z*|² near z*, ℓ(z*) = f(z*), is possible for some affine ℓ (a linear program) was ≤ 0 in all cases.
+5. Convexity of x_2 ↦ U_J on ◊ fails. For w with the values 1, 1, 1, 2 on the four quarters and C = 4, U_J exceeds its convex envelope on a line x_1 = const by 6.3·10^{−3}, for the lattice sizes 40, 80, 160, 320; on random trees the defect was up to 7·10^{−2}. For constant weights the defect is 0.
+6. Theorem 5 from the definitions: for 180 sets of data with multipliers in [−1,1] (five weights, four values of C, for each seed) explicit functions w̃, φ̃ and signs with 2^{14} cells were built and evaluated through the Haar expansion. Distribution, the set of all pairs (⟨w̃⟩_J, min_J w̃) and the mean of φ̃ agree exactly, and the payoff of the signs was larger than that of the multipliers in all cases, also when the latter was within 0.04 of the optimum.
+7. The numbers in Proposition 9.1, in exact arithmetic.
 
 ## 10. Literature (searched after version 1 of the proofs was saved, 22 December 2026, 01:48–01:50 PT)
 

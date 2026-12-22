@@ -1,0 +1,27 @@
+1. Lemma 2.1
+   q=  1  |H^T H - 1| = 0.0e+00, largest row sum without the first column 0.0000 (< 2.4143)
+   q=  2  |H^T H - 1| = 2.2e-16, largest row sum without the first column 0.7071 (< 2.4143)
+   q=  4  |H^T H - 1| = 2.2e-16, largest row sum without the first column 1.2071 (< 2.4143)
+   q= 64  |H^T H - 1| = 2.2e-16, largest row sum without the first column 2.1124 (< 2.4143)
+   q=256  |H^T H - 1| = 2.2e-16, largest row sum without the first column 2.2633 (< 2.4143)
+   300 random vectors M: largest row sum 4.277 A (bound 8 A)
+2. Cut-off function of Section 2.2
+   max of psi'' theta on (1,2): 6.000000 (bound 6)
+3. Lemma 2.3 in the plane: smallest second moment and Z
+   12 families: smallest second moment 0.9959 (bound 0.5), smallest Z 0.9996 (bound exp(-2/27) = 0.9286)
+4. Example after Proposition 3.1 (one point with multiplicity N = 7, a = 2)
+   integral of eta = 7.00000 (N = 7)
+   largest V(b+iy)/(a y) = 0.9643 (bound 1), smallest V = 6.35e-04 (bound 0)
+5. Optional part A: identity behind (5.3), K(0,0) = 2 n alpha on a half-line
+   n=2: 8.000000, 2 n alpha = 8.0
+   n=4: 16.000000, 2 n alpha = 16.0
+   n=6: 24.000000, 2 n alpha = 24.0
+6. Optional part A: Lemma 5.3 for polynomials and for two clusters, sup |f|^2 / (n^2 ||f||^2) at 2 and 2+1/(8n^2)
+   n= 4: polynomials 0.3333 0.3466;  two clusters at distance 6n 0.1691 0.1727
+   n= 8: polynomials 0.3333 0.3473;  two clusters at distance 6n 0.1666 0.1701
+   n=16: polynomials 0.3333 0.3475;  two clusters at distance 6n 0.1674 0.1709
+   n=32: polynomials 0.3333 0.3475;  two clusters at distance 6n 0.1680 0.1716
+7. Optional part A: Lemma 7.1, norm of the cross-Gram matrix of P_{n-1} and e^{iDx} P_{n-1} times D/n^2
+   n= 4, D = 2, 4, 8, 16 n^2: 0.4068 0.4102 0.3602 0.3855
+   n= 8, D = 2, 4, 8, 16 n^2: 0.3558 0.3640 0.3748 0.3390
+   n=16, D = 2, 4, 8, 16 n^2: 0.3510 0.3336 0.3406 0.3495

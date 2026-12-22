@@ -2,21 +2,28 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction C — the version with a weight (problem N187), level 3
 
-FOURTH VERSION, 22 December 2026, 02:10 PT. Written from `blind_statements_C.md` and my own reports A and B (quoted as [A], [B]) alone. Sections 1 and 2 contain complete proofs.
+Written on Tuesday 22 December 2026 (Pacific time) from `blind_statements_C.md` and my own reports `blind_reconstruction_A.md`, `blind_reconstruction_B.md` (quoted as [A], [B]) alone. All statements marked VALID or proved have complete proofs below.
 
 ## 0. Verdicts
 
 | Statement | Verdict |
 |---|---|
-| **Theorem U** (new): for **every** finite Ξ the space H(Ξ) has a basis which is orthonormal in L²(3I) and satisfies sup_I\|u_j\| ≤ C, C **absolute**. So the single weight w = 1_{3I} works for all Ξ and all N, without any loss | **proved**, Section 1 |
-| **Theorem 9**, first part (there is a weight w_N depending only on N) | **VALID**; it follows from Theorem U with w_N = 1_{3I} for all N, and the factor (1+log(1+log N))^4 can be omitted |
-| **Theorem 9**, second part (the special weight w_N(x) = exp(−2e^{−2A}cosh(2A(x−½)))1_{3I}(x)) | **VALID**, complete proof in Section 2; the exponent 4 can be replaced by ½ |
+| **Theorem U** (new). For **every** finite Ξ the space H(Ξ) has a basis which is orthonormal in L²(3I) and satisfies sup_I\|u_j\| ≤ C, C **absolute**. So the one weight w = 1_{3I} works for all Ξ and all N, without any loss | **proved**, Section 1 |
+| **Theorem 9, first part** (there is a weight w_N depending only on N) | **VALID**; it follows from Theorem U with w_N = 1_{3I} for all N, and the factor (1+log(1+log N))^4 can be omitted |
+| **Theorem 9, second part** (one can take w_N(x) = exp(−2e^{−2A}cosh(2A(x−½)))1_{3I}(x)) | **VALID**, complete proof in Section 2; for this weight the exponent 4 can be replaced by ½ |
 
-Theorem U answers the question in the weighted form completely, with the most natural weight. It also contains the first part of Theorem 5, Theorem 7 and Corollary 8 of part B and Theorem 3 and Corollary 4 of part A, all with absolute constants. The proof uses none of them. It is short; its only deep ingredient is the Carleson–Hunt theorem.
+Theorem U answers the question in the weighted form completely, with the most natural weight. It contains, with absolute constants, Theorem 3 and Corollary 4 of part A and the first part of Theorem 5, Theorem 7 and Corollary 8 of part B. Its proof uses only Theorem 2 (absorption) from the earlier parts. The only deep ingredient is the Carleson–Hunt theorem.
+
+**Route to Theorem U.**
+1. On H = H(Ξ) ⊂ L²(J), J = (a,b), the operator D = −i d/dx is a self-adjoint operator plus boundary terms of rank two.
+2. *An exact identity:* if K is the reproducing kernel of H ⊂ L²(J), then ∫_J(x−a)|K(x,a)|²dx + ∫_J(b−x)|K(x,b)|²dx = N. So the boundary terms are small inside J, for every Ξ.
+3. The eigenfunctions of a self-adjoint operator A_s = Re D + s(boundary terms), 0 ≤ s ≤ 1, form an orthonormal basis. Inside J they are plane waves plus a truncated Fourier integral of K(·,a), K(·,b), evaluated at the eigenvalue.
+4. The average over s turns the sum over the eigenvalues into an integral dλ, because at most two eigenvalues cross a given λ. The Carleson–Hunt theorem bounds this integral of a supremum over x.
+5. So the average of sup|v_j|² over the basis is bounded. Absorption gives a bound for every function.
 
 ## 1. One weight for all frequency sets, without loss
 
-For a finite multiset Z of N ≥ 1 **complex** numbers let H(Z) = span{x^re^{iζx} : ζ ∈ Z, 0 ≤ r < m(ζ)}. (These are exactly the finite-dimensional translation invariant spaces of continuous functions on ℝ. For the question of the sheet only real Z are needed.)
+For a finite multiset Z of N ≥ 1 **complex** numbers let H(Z) = span{x^re^{iζx} : ζ ∈ Z, 0 ≤ r < m(ζ)}. (These are exactly the finite-dimensional translation invariant spaces of continuous functions on ℝ; P. M. Anselone, J. Korevaar, Proc. Amer. Math. Soc. 15 (1964), 747–752. For the question of the sheet only real Z are needed.)
 
 **Theorem U.** *There is an absolute constant C_U with the following property. Let Z be a finite multiset of N ≥ 1 complex numbers, let J = (a,b) be a bounded interval and d(x) = min(x−a, b−x). Then H(Z) has a basis u_1,…,u_N which is orthonormal in L²(J) and satisfies*
 
@@ -24,13 +31,11 @@ For a finite multiset Z of N ≥ 1 **complex** numbers let H(Z) = span{x^re^{iζ
 
 **Corollary.** *For every finite multiset Ξ of real numbers H(Ξ) has a basis u_1,…,u_N, orthonormal in L²(3I), with sup_I|u_j| ≤ C_U.* (Take J = (−1,2); then d ≥ 1 on I.)
 
-*Idea.* On H = H(Z) ⊂ L²(J) the operator D = −i d/dx differs from a self-adjoint operator A only by boundary terms of rank two. The eigenfunctions of A form an orthonormal basis. Away from the end points they are plane waves up to an error, which is a truncated Fourier integral of two fixed functions k_a, k_b, evaluated at the eigenvalue. Two things are needed. (1) k_a and k_b are not large inside J; this follows from an exact identity (Lemma 1.2). (2) A sum over the eigenvalues must be compared with an integral dλ. For this we let A vary in a one-parameter family and average (Lemma 1.3). The Carleson–Hunt theorem then bounds the average of sup|v_j|² over the basis, and absorption (Theorem 2 of [A]) gives the bound for every function.
-
 ### 1.0 Tools
 
-- **(CH)** (Carleson–Hunt theorem for p = 2) There is a constant C_0 with ‖sup_{n≥0}|S_ng|‖_{L²(𝕋)} ≤ C_0‖g‖_{L²(𝕋)} for all g ∈ L²(𝕋), S_ng(θ) = Σ_{|k|≤n}ĝ(k)e^{ikθ}. Sources: L. Carleson, *On convergence and growth of partial sums of Fourier series*, Acta Math. 116 (1966), 135–157; R. A. Hunt, *On the convergence of Fourier series*, in: Orthogonal Expansions and their Continuous Analogues (Proc. Conf., Edwardsville, Ill., 1967), Southern Illinois Univ. Press 1968, 235–255. (Check of the source: Section 5.)
-- **(R)** (Rellich) If A_0, B are self-adjoint operators on a finite-dimensional Hilbert space, then A_0+sB, s ∈ ℝ, has an orthonormal basis of eigenvectors v_j(s) with eigenvalues λ_j(s) such that all v_j and λ_j are real-analytic functions of s ∈ ℝ. Source: T. Kato, *Perturbation Theory for Linear Operators*, Chapter II, §6.1–6.2.
-- **(Abs)** (absorption, Theorem 2 of [A] with C_2 = 8) If f_1,…,f_N is an orthonormal basis of an N-dimensional inner product space of bounded functions on a set X and N^{−1}Σ_j sup_X|f_j|² ≤ M², then the space has an orthonormal basis g_1,…,g_N with sup_X|g_j| ≤ 8M.
+- **(CH)** (Carleson–Hunt theorem for p = 2) There is a constant C_0 with ‖sup_{n≥1}|S_ng|‖_{L²(𝕋)} ≤ C_0‖g‖_{L²(𝕋)} for all trigonometric polynomials g, S_ng(θ) = Σ_{|k|≤n}ĝ(k)e^{ikθ}, 𝕋 = ℝ/2πℤ with normalized measure. Sources: L. Carleson, *On convergence and growth of partial sums of Fourier series*, Acta Math. 116 (1966), 135–157; R. A. Hunt, *On the convergence of Fourier series*, in: Orthogonal Expansions and their Continuous Analogues (Proc. Conf., Edwardsville, Ill., 1967), Southern Illinois Univ. Press 1968, 235–255; in this form L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Graduate Texts in Math. 249, Springer 2014, Theorem 4.3.14 (for every 1 < p < ∞ and all smooth functions on 𝕋; I checked the wording there).
+- **(R)** (Rellich) If A_0, B are self-adjoint operators on a finite-dimensional Hilbert space, then A_0+sB, s ∈ ℝ, has an orthonormal basis of eigenvectors v_j(s) with eigenvalues λ_j(s) such that all v_j and λ_j are real-analytic functions of s ∈ ℝ. Source: T. Kato, *Perturbation Theory for Linear Operators*, Chapter II, Theorem 6.1 and §6.2 (checked).
+- **(Abs)** (absorption, Theorem 2 of [A], C_2 = 8) If f_1,…,f_N is an orthonormal basis of an N-dimensional inner product space of bounded functions on a set X and N^{−1}Σ_j sup_X|f_j|² ≤ M², then the space has an orthonormal basis g_1,…,g_N with sup_X|g_j| ≤ 8M.
 
 **Lemma 1.1 (continuous form of (CH)).** *Let C_H = 2πC_0². For every compact interval S with left end point σ and every continuous function f on S*
 
@@ -40,7 +45,7 @@ For a finite multiset Z of N ≥ 1 **complex** numbers let H(Z) = span{x^re^{iζ
 
 |∫_0^x f_M(t)e^{−iλt}dt| ≤ |P_m(θ)|·|∫_0^{1/M}e^{−iλt}dt| + ‖f‖_∞/M ≤ (|P_m(θ)| + ‖f‖_∞)/M.
 
-The polynomial g(θ) = Σ_kc_ke^{i(k+M)θ} has its frequencies in [M,2M−1], so S_{M+m−1}g(θ) = e^{iMθ}P_m(θ) for 1 ≤ m ≤ M. Hence max_m|P_m| ≤ sup_n|S_ng|, and by (CH) ∫_{−π}^{π}max_m|P_m(θ)|²dθ ≤ 2πC_0²Σ_k|c_k|². With λ = −Mθ
+The polynomial g(θ) = Σ_kc_ke^{i(k+M)θ} has its frequencies in [M,2M−1], so S_{M+m−1}g(θ) = e^{iMθ}P_m(θ) for 1 ≤ m ≤ M; and P_0 = 0. Hence max_m|P_m| ≤ sup_{n≥1}|S_ng|, and by (CH) ∫_{−π}^{π}max_m|P_m(θ)|²dθ ≤ 2πC_0²Σ_k|c_k|². With λ = −Mθ
 
 ∫_{|λ|≤πM}M^{−2}max_m|P_m(−λ/M)|²dλ ≤ 2πC_0²·M^{−1}Σ_k|f(k/M)|²,
 
@@ -54,7 +59,7 @@ K(x,y) = Σ_je_j(x)\overline{e_j(y)} (x, y ∈ ℝ), f(y) = ⟨f,K(·,y)⟩ (f �
 
 So ∫_JK(x,x)dx = N, and ∫_J|K(x,y)|²dx = K(y,y) for y ∈ ℝ. Let k_a = K(·,a), k_b = K(·,b). The space H is invariant under D = −i d/dx.
 
-**Lemma 1.2.** (a) K(·,·) *satisfies* (d/dx)K(x,x) = |k_b(x)|² − |k_a(x)|² *for x ∈ ℝ.*
+**Lemma 1.2.** (a) (d/dx)K(x,x) = |k_b(x)|² − |k_a(x)|² *for x ∈ ℝ.*
 
 (b) ∫_J(x−a)|k_a(x)|²dx + ∫_J(b−x)|k_b(x)|²dx = N.
 
@@ -70,7 +75,7 @@ N = ∫_JK(x,x)dx = (ℓ/2)(K(b,b)+K(a,a)) − ∫_J(x−c)(|k_b|²−|k_a|²)dx
 
 and c+ℓ/2 = b, c−ℓ/2 = a. ∎
 
-*Remark.* K(a,a) can be as large as N²/ℓ (one point of multiplicity N). So k_a can be very large near a. By (b) the mass of k_a at distance ≥ δ from a is nevertheless at most N/δ. This is what makes a fixed interval J possible.
+*Remark.* K(a,a) can be as large as N²/ℓ (one point of multiplicity N). So k_a can be very large near a. By (b) the mass of |k_a|² at distance ≥ δ from a is nevertheless at most N/δ. This is what makes a fixed interval J possible.
 
 ### 1.2 Self-adjoint operators
 
@@ -106,7 +111,7 @@ For S ∈ 𝒮 with left end point σ and p ∈ {a,b} let 𝒞_{p,S}(λ) = sup_{
 
 F = Σ_{S∈𝒮}|S|F_S.
 
-By the Cauchy–Schwarz inequality F_S ≤ |S|(K(a,a)+K(b,b)), so the series converges uniformly, and F is continuous. By Lemma 1.1, (1.3), d(x) ≤ x−a, d(x) ≤ b−x and Lemma 1.2(b)
+Each F_S is continuous, and F_S ≤ |S|(K(a,a)+K(b,b)) by the Cauchy–Schwarz inequality. So the series converges uniformly, and F is continuous. By Lemma 1.1, (1.3), d(x) ≤ x−a, d(x) ≤ b−x and Lemma 1.2(b)
 
 ∫_ℝF dλ ≤ C_HΣ_S|S|∫_S(|k_a|²+|k_b|²)dx ≤ C_H∫_J((x−a)|k_a|²+(b−x)|k_b|²)dx = C_HN. (1.4)
 
@@ -120,7 +125,7 @@ sup_{x∈J}d(x)|v(x)|² ≤ Σ_S sup_{x∈S}d(x)|v(x)|² ≤ 4Σ_S|S||v(y_S)|² 
 
 ### 1.4 End of the proof of Theorem U
 
-Apply (1.5) to v = v_j(s) and sum over j. For every s, Σ_j|v_j(s)(y_S)|² = K(y_S,y_S), and Σ_S|S|K(y_S,y_S) ≤ ∫_JK(x,x)dx = N. By Lemma 1.3 and (1.4)
+Apply (1.5) to v = v_j(s) and sum over j. For every s, Σ_j|v_j(s)(y_S)|² = K(y_S,y_S), and Σ_S|S|K(y_S,y_S) ≤ ∫_JK(x,x)dx = N. The function F does not depend on s. By Lemma 1.3 and (1.4)
 
 ∫_0^1Σ_jsup_{x∈J}d(x)|v_j(s)(x)|²ds ≤ 4N + 20·2∫F dλ ≤ (4+40C_H)N.
 
@@ -132,11 +137,23 @@ Apply (Abs) to X = J and the space {d^{1/2}f : f ∈ H} with the inner product t
 
 ### 1.5 Remarks
 
-1. *Reality of the frequencies is not used.* Only the invariance of H under d/dx enters. For N = 1 and H = span{e^{κx}}, κ > 0, the normalized function has |u(x)|² = 2κe^{−2κ(b−x)}/(1−e^{−2κℓ}) ≥ 1/(e·d(x)) at the point with b−x = 1/(2κ) (if κℓ ≥ 1). So for complex exponents the order d(x)^{−1/2} is best possible.
-2. *J cannot be replaced by I.* For one point of multiplicity N, J = (0,1): N^{−1}Σ_jsup_J|u_j|² ≥ K(0,0)/N = N for every orthonormal basis of the space of polynomials of degree < N in L²(0,1).
-3. *Other pairs of intervals.* If I′ ⊂ J and dist(I′,∂J) ≥ δ, then sup_{I′}|u_j| ≤ C_Uδ^{−1/2}, whatever the lengths of I′ and J are.
-4. *Not every inner product works.* See Section 3: between c‖·‖²_{L²(I)} and C‖·‖²_{L²(3I)} there are inner products for which every orthonormal basis has an element with sup_I|u_j| ≥ cN^{1/4}. So the choice of L²(J) is essential, and Theorem U is not a consequence of soft arguments.
-5. *Why the average over s.* The numbers m_j(s) are not bounded: Σ_jm_j(s) = K(a,a)+K(b,b), which can be of order N². For a single operator A_s nothing prevents a large m_j to meet a large value F(λ_j). The average over s excludes this for most s.
+1. *Reality of the frequencies is not used.* Only the invariance of H under d/dx enters. For complex exponents the order d(x)^{−1/2} is best possible: for N = 1 and H = span{e^{κx}}, κ ≥ 1/ℓ, the normalized function satisfies |u(x)|² = 2κe^{−2κ(b−x)}/(1−e^{−2κℓ}) ≥ 1/(e·d(x)) at the point with b−x = 1/(2κ).
+2. *J cannot be replaced by I.* For one point of multiplicity N and J = (0,1) every orthonormal basis of the space of polynomials of degree < N satisfies N^{−1}Σ_jsup_J|u_j|² ≥ K(0,0)/N = N.
+3. *Other pairs of intervals.* If I′ ⊂ J and dist(I′,∂J) ≥ δ, then sup_{I′}|u_j| ≤ C_Uδ^{−1/2}, whatever the lengths of I′ and J are. In particular sup_{I′}|u_j| ≤ C_U|I′|^{−1/2} for the basis of H(Ξ) ⊂ L²(3I′), for every interval I′.
+4. *Why the average over s.* The numbers m_j(s) are not bounded: Σ_jm_j(s) = K(a,a)+K(b,b), which can be of order N². For a single operator A_s nothing in the proof prevents a large m_j from meeting a large value F(λ_j). The average over s excludes this for most s.
+5. *Where the supremum costs something.* Without the supremum over x Lemma 1.1 is Plancherel's theorem. The Carleson–Hunt theorem is needed because sup_x stands inside the sum over the eigenvalues.
+
+### 1.6 An elementary variant: exponential tails instead of compact support
+
+If the weight may have exponential tails, then the same idea works without the Carleson–Hunt theorem, without averaging and without absorption. This does not answer the question of the statements file (the weight is not ≤ 1_{3I}), but it shows that the sharp cut-off is the only difficult point.
+
+**Proposition 1.4.** *Let Ξ be a finite multiset of N ≥ 1 real numbers, κ > 0 and w(x) = e^{−2κ|x|} on ℝ. Then H(Ξ) has a basis v_1,…,v_N, orthonormal in L²(ℝ,w), with |v_j(x)| ≤ 2eκ^{1/2}e^{κ|x|} for all x ∈ ℝ and all j.*
+
+*Proof.* H = H(Ξ) ⊂ L²(w). Let P be the orthogonal projection of L²(w) onto H and Tf = P(sgn(x)f) for f ∈ H. T is self-adjoint and ‖T‖ ≤ 1. For f, g ∈ H
+
+⟨Df,g⟩_w − ⟨f,Dg⟩_w = −i∫(f\bar g)′w dx = i∫f\bar g w′dx = −2iκ⟨Tf,g⟩_w,
+
+so A = ½(D+D*) = D+iκT is self-adjoint. Let v_1,…,v_N be an orthonormal basis of eigenvectors of A. For v = v_j, Av = λv means v′ = iλv+κTv, so |(e^{−iλx}v)′| = κ|Tv|. Let x ∈ ℝ and let L ∋ x be an interval of length 1/κ. For y ∈ L, |v(x)| ≤ |v(y)|+κ∫_L|Tv|dt. Square this and average over y ∈ L: |v(x)|² ≤ 2κ∫_L(|v|²+|Tv|²)dt. Since w(x) ≤ e²w(t) for t ∈ L, w(x)|v(x)|² ≤ 2e²κ(‖v‖_w²+‖Tv‖_w²) ≤ 4e²κ. ∎
 
 ## 2. Theorem 9
 
@@ -200,7 +217,7 @@ if C_0 ≥ C_6e².
 
 |ψ_y(f)|² ≤ (3/2)e²‖f‖_w², Σ_y|ψ_y(f)|² ≤ C(K+1)(3/2)e²‖f‖_w², (3/4)sup_I|f| ≤ max{(3/2)^{1/2}e‖f‖_w, 3n^{1/2}max_y|ψ_y(f)|};
 
-here d(x) ≥ ¾ was used for φ(x) ∈ I, that is, for −¼ ≤ x ≤ 5/4. So Theorem 1 of [A] applies to the vectors which represent ((3/2)e²)^{−1/2}ψ_y in (H(Λ),⟨·,·⟩_w), with B = max(1, C(K+1)). It gives an orthonormal basis with |ψ_y(v)|² ≤ C·C_1(B)²/n, C_1(B)² = C(1+log B). ∎
+here d(x) ≥ ¾ was used for φ(x) ∈ I, that is, for −¼ ≤ x ≤ 5/4. So Theorem 1 of [A] applies to the vectors which represent ((3/2)e²)^{−1/2}ψ_y in (H(Λ),⟨·,·⟩_w), with B = max(1, C(K+1)). It gives an orthonormal basis with |ψ_y(v)|² ≤ C·C_1(B)²/n for all its elements v, C_1(B)² = C(1+log B). ∎
 
 Take such a basis in every H(Λ_j) ⊂ L²(w), and let e_1,…,e_N be all these functions. With K_j = max(1,diam Λ_j/N_j), Lemma 2.3, Jensen's inequality for the concave function log, (2.3) and (2.1)
 
@@ -220,4 +237,41 @@ sup_I|u_j| ≤ C(1+log(1+log N))^{1/2}. ∎
 
 *With the weaker form of Theorem 1 quoted in the statements file*, C_1(B) = C(1+log B)^4, the same proof gives exactly the fourth power: in (2.5) use the concavity of t ↦ (7+log t)^8 on [1,∞).
 
-(Sections 3–6: attempts to refute, numerical checks, literature, comments — in preparation.)
+I did not try to remove the remaining factor for this special weight. After Theorem U it has no importance.
+
+## 3. Attempts to refute Theorem U, special cases
+
+- *One point of multiplicity N.* K(a,a) = N²/ℓ, so ‖k_a‖ is of order N, not N^{1/2}. But (x−a)|k_a|² has the integral N/2, by the Christoffel formula for Legendre polynomials, in agreement with Lemma 1.2(b). (For real Z the two terms in Lemma 1.2(b) are equal, because f(x) ↦ \overline{f(a+b−x)} maps H to H.)
+- *Arithmetic progression with step 2π/ℓ.* The exponentials are orthogonal, k_a is a Dirichlet kernel, both terms of Lemma 1.2(b) are N/2.
+- *A resonance between Ξ and the fixed interval J.* This was my main doubt. My first proof (01:25 PT) worked only for an interval J depending on Ξ, found by averaging ∂_aK(x,x) = |K(x,a)|² over the end points. A search for bad sets Ξ for J = (−1,2), N ≤ 12, then gave at most 0.57 for N^{−1}∫_I(|k_a|²+|k_b|²)dx. Lemma 1.2(b) explains this: the ratio is at most 1 for every Ξ. So there is no resonance.
+- *Is the statement trivial?* No: for other inner products between c‖·‖²_{L²(I)} and ‖·‖²_{L²(3I)} the conclusion can fail.
+
+**Example 3.1.** *Let N = 2^m ≥ 2. There are Ξ with N points and an inner product ⟨·,·⟩ on H(Ξ) with ½‖f‖²_{L²(I)} ≤ ⟨f,f⟩ ≤ ‖f‖²_{L²(3I)} such that every orthonormal basis of (H(Ξ),⟨·,·⟩) has an element with sup_I|u| ≥ cN^{1/4}, c > 0 absolute.*
+
+*Proof.* Let ξ_k = M^k, 1 ≤ k ≤ N, and write f = Σ_kf_ke^{iξ_kx}. If M = M(N) is large, then ½‖f‖²_{L²(I)} ≤ Σ|f_k|² and 2Σ|f_k|² ≤ ‖f‖²_{L²(3I)}, and sup_I|f| ≥ ½Σ_k|f_k| (choose nested intervals on which Re f_ke^{iξ_kx} ≥ |f_k|/2^{1/2}, one k after the other). Let 𝓗 be a symmetric Hadamard matrix of order N (Sylvester) and P = ½(1+N^{−1/2}𝓗), an orthogonal projection. Let ⟨f,g⟩ = Σ_{k,l}(1+P)_{lk}f_k\bar g_l; then Σ|f_k|² ≤ ⟨f,f⟩ ≤ 2Σ|f_k|². Let U be the matrix whose columns are the coefficient vectors of an orthonormal basis (u_j). Then U*(1+P)U = 1, so UU* = (1+P)^{−1} = 1−P/2. All entries of 1−P/2 outside the diagonal have modulus N^{−1/2}/4. Hence
+
+N(N−1)N^{−1/2}/4 ≤ Σ_{k,l}|(UU*)_{kl}| ≤ Σ_j(Σ_k|U_{kj}|)² ≤ 4Σ_jsup_I|u_j|². ∎
+
+## 4. Numerical checks (folder `code_blind_C/`)
+
+They are sanity checks; no proof depends on them.
+
+- `check_identity.py` (60 digits). Lemma 1.2(b) for 13 multisets with N ≤ 10, real and complex, with multiplicities: left+right−N is at most 10^{−51}. Lemma 1.2(a) at random points: error 10^{−26}. Proposition 1.4 with κ = 1 for 8 multisets with N ≤ 12: max_jsup_xe^{−|x|}|v_j(x)| ≤ 1.00 (proved 2e).
+- `check_theorem_U.py` (double precision, J = (−1,2)). All steps of Section 1 for 22 multisets with N ≤ 70: one point with multiplicity, two clusters, arithmetic progressions with several steps (also the orthogonal step 2π/3), clusters plus progressions, ±2^j with multiplicities, random clusters, random points, complex exponents, real exponentials. Results: interlacing in Lemma 1.3 holds in all cases; (1.2) holds up to the quadrature error; (1.5) holds for all computed eigenfunctions; N^{−1}∫F dλ ≤ 3.7; the average over s of N^{−1}Σm_jF(λ_j) is at most 2N^{−1}∫F dλ, as proved; N^{−1}Σ_jsup_Jd|v_j|² is between 0.36 and 0.96 for each of the nine values of s used, and the average over s of N^{−1}Σ_jsup_I|v_j|² is at most 0.64; for the final basis sup_Jd^{1/2}|u_j| ≤ 1.21 and sup_I|u_j| ≤ 0.99.
+
+## 5. Literature
+
+Theorem U was on file at 01:44 PT. I searched for the problem and for similar results only after that. At 01:27 PT I had looked up the exact statement of the Carleson–Hunt theorem, nothing else. No page of a copy of this repository was opened, and no preprint of 2026 was used.
+
+- *The source of the question.* F. Nazarov, R. Oberlin, C. Thiele, *A Calderón–Zygmund decomposition for multiple frequencies and an application to an extension of a lemma of Bourgain*, Math. Res. Lett. 17 (2010), 529–545. In the introduction they ask for a perturbation of the inner product of H which permits an orthonormal basis of functions with a universal L^∞ bound, independent of N. They can construct one if the frequencies are separated by |I|^{−1} or if all of them lie in an interval of length C_εN^{1−ε}|I|^{−1}, and write that they do not know a construction in general. The proof of their Theorem 1.1 uses the inner product of L²(3I) and the bound (N). Theorem U says that this inner product itself has the desired basis, for all frequency sets. Proposition 1.4 is a very short answer if exponential tails are allowed.
+- *Lemma 1.2.* The formula (∂_x+∂_y)K(x,y) = K(x,b)K(b,y)−K(x,a)K(a,y), whose diagonal case is (a), and the formulas for ∂_aK, ∂_bK belong to the circle of the Krein–Sobolev identity for resolvents of truncated convolution operators and of the Christoffel–Darboux and Gohberg–Semencul formulas; see for example the introduction and Section 2 of D. Alpay, I. Gohberg, M. A. Kaashoek, L. Lerer, A. Sakhnovich, *Krein systems*, arXiv:0903.4778. I did not find (b) in the literature.
+- *Lemma 1.3* is the finite-dimensional form of the spectral averaging known from the theory of rank one perturbations.
+- *Bounded orthonormal bases of other finite-dimensional function spaces:* J. Bourgain, Proc. Amer. Math. Soc. 93 (1985), 277–283 (homogeneous polynomials on the sphere of ℂ²). The method there (explicit flat sums) is different.
+- I found no published result that contains Theorem U or Theorem 9. Later papers on multi-frequency Calderón–Zygmund decompositions that came up in the search quote the decomposition, not the question on bases.
+
+## 6. Comments on the statements
+
+1. Theorem 9 is correct as stated. The factor (1+log(1+log N))^4 can be removed, and the weight can be chosen independent of N: w_N = 1_{3I}. So the first item of "What is not claimed" should be replaced by Theorem U.
+2. For the special weight of the statement the proof gives the exponent ½, if Theorem 1 of part A is used with C_1(B) = C(1+log B)^{1/2} ([A], Section 4).
+3. Theorem U makes Theorem 3, Corollary 4, Theorem 7 and Corollary 8 hold with absolute constants (no dependence on K or on the number of groups), for the inner product of L²(3I). Theorem 1, Theorem 2 and Theorem 6 keep their own interest; only Theorem 2 is used in the proof of Theorem U.
+4. No extra hypothesis is needed anywhere. The frequencies may even be complex in Theorem U.

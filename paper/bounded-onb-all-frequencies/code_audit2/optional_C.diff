@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -327,7 +327,7 @@
+ \subsection{Remarks}
+ 
+ \begin{remark}\label{rem:sharpB}
+-\emph{The order in $B$.} Nets on spheres are used in the same way in \cite[Lemma~3]{KS1} and \cite{KS2}. Let $B\ge5$ and let $N\ge1$ be the integer with $5^N\le B<5^{N+1}$. Let $(a_y)$ be a maximal subset of the unit sphere of $\R^N$ in which any two points have distance at least $\frac12$. It has at most $5^N\le B$ elements, because the balls of radius $\frac14$ about its points are disjoint and lie in a ball of radius $\frac54$. Since these are unit vectors, the hypotheses of Theorem~\ref{thm:flat}(b) hold with this $B$. For every unit vector $v$ there is a $y$ with $|v-a_y|\le\frac12$, and then $\ip v{a_y}=1-\frac12|v-a_y|^2\ge\frac78$. Since $N>\log_5B-1$ and $N\ge1$, we have $N\ge c(1+\log B)$. So the factor $(1+\log B)^{1/2}$ in (b) cannot be replaced by a factor of smaller order.
++\emph{The order in $B$.} Nets on spheres are used in the same way in \cite[Lemma~3]{KS1} and \cite{KS2}. Let $B\ge5$ and let $N\ge1$ be the integer with $5^N\le B<5^{N+1}$. Let $(a_y)$ be a maximal subset of the unit sphere of $\R^N$ in which any two points have distance at least $\frac12$. It has at most $5^N\le B$ elements, because the balls of radius $\frac14$ about its points are disjoint and lie in a ball of radius $\frac54$. Since these are unit vectors, the hypotheses of Theorem~\ref{thm:flat}(b) hold with this $B$. For every unit vector $v$ there is a $y$ with $|v-a_y|\le\frac12$, and then $\ip v{a_y}=1-\frac12|v-a_y|^2\ge\frac78$. Since $N>\log_5B-1$ and $N\ge1$, we have $N\ge c(1+\log B)$. So the factor $(1+\log B)^{1/2}$ in (b) cannot be replaced by a factor of smaller order. The same holds in every larger dimension $N'$. Let $\cH$ be the orthogonal sum of $q=\lfloor N'/N\rfloor$ copies $\cH_1,\dots,\cH_q$ of $\R^N$ and of a space of dimension $N'-qN$, and take a copy of the family $(a_y)$ in every $\cH_i$. Then the hypotheses hold with the same $B$. Let $(v_j)$ be an orthonormal basis of $\cH$. Since $\sum_j\sum_i|P_{\cH_i}v_j|^2=qN\ge N'/2$, there are $i$ and $j$ with $|P_{\cH_i}v_j|^2\ge1/(2q)\ge N/(2N')$, and then $|\ip{v_j}a|\ge\frac78(N/(2N'))^{1/2}\ge c((1+\log B)/N')^{1/2}$ for some vector $a$ of the copy in $\cH_i$.
+ \end{remark}
+ 
+ \begin{remark}\label{rem:olevskii}

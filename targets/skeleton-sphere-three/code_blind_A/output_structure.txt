@@ -1,0 +1,2 @@
+{'roots': 40000, 'crit': 40000, 'types': 39985, 'far': 23528, 'axes': 160000, 'gam': 320000, 'delt': 136062, 'rechecked': 40, 'wrong': 0}
+configurations with 3 and 5 critical points: {3: 16457, 5: 23543}

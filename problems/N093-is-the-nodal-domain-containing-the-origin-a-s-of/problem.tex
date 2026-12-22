@@ -34,7 +34,11 @@ components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ 
 no.~3, 205--278; arXiv:1507.02017, DOI~10.15407/mag12.03.205; \S1.1.3 ``What can be said about the constant $\nu$?''
 (p.~4 of the arXiv v1 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, $m=2$: the answer to (a) is yes, and all level lines are
+bounded, for all fields whose spectral measure lies between two positive multiples of the spectral measure of a nonnegative covariance, under mild regularity
+conditions. The covariance of the field itself may change sign, as for $(b-|x|^2)e^{-|x|^2/2}$, $b>2$. If the field has the symmetries of the square and its covariance is
+$O(|x|^{-\beta})$ with $\beta>4$, then $\P\{\operatorname{vol}(G_0)>t\}\le C't^{-c'}$ with some $c'>0$. The random plane wave remains open
+(see Section~\ref{sec:ours}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -82,7 +86,8 @@ paths and covariances $K_i(t)=o(1/\log|t|)$. Here $\{F\le\ell\}$ has an unbounde
 \item \emph{$m=2$, nonnegative covariance: positive.} Alexander \cite[Theorem~3.4]{Ale96} proved that all level lines of a stationary
 $C^1$ Gaussian field are bounded if its covariance is nonnegative and tends to $0$ at infinity; no symmetry is needed. So $G_0$ is a.s.\
 bounded. For fields that are moreover symmetric and have fast decay of correlations, the tail is polynomial in both directions. The
-Russo--Seymour--Welsh theory of Beffara--Gayet \cite[Theorem~1.3]{BG17} gives a polynomial bound for the probability that a nodal domain
+Russo--Seymour--Welsh theory of Beffara--Gayet \cite[Theorem~1.3]{BG17} (box-crossing property; decay $|x|^{-\beta}$, $\beta>4$, is enough for it by
+Rivera--Vanneuville \cite[Theorem~1.1]{RV19}) gives a polynomial bound for the probability that a nodal domain
 reaches from the unit square to distance $R$; hence $\P\{\operatorname{vol}(G_0)>t\}\le Ct^{-c}$ with an unspecified $c>0$, since
 $\operatorname{vol}(G_0)\le\pi\operatorname{diam}(G_0)^2$. In the other direction, Dewan and Muirhead \cite[Theorem~1.2 and
 Corollary~1.9]{DM23} prove that this probability is at least $cR^{-1/3}$ if $F=q*W$ ($W$ white noise) with $q$ of bounded support, and that
@@ -93,7 +98,8 @@ components of $\{F\le\ell\}$, $\ell\le0$, are bounded almost surely (Muirhead \c
 No positivity of the covariance is assumed; an example is $K_i(t)=\cos(t)e^{-t^2}$. According to the author these are the first smooth
 fields without positive correlations for which this is proved. Their covariance $K_1(x_1)+K_2(x_2)$ does not tend to $0$ along the
 coordinate axes.
-\item \emph{$m=2$, sign-changing covariance that tends to $0$: open.} Notably the random plane wave (spectral measure on a circle).
+\item \emph{$m=2$, sign-changing covariance that tends to $0$: no answer in the literature} (for a class of such fields see Section~\ref{sec:ours}).
+Notably the random plane wave (spectral measure on a circle).
 Alexander \cite[Theorem~3.10]{Ale96} proves an alternative for stationary $C^2$ fields whose covariance tends to $0$ and whose spectral
 measure has an absolutely continuous part with a density that is bounded below by a radial non-increasing function that does not decay
 too fast (more slowly than exponentially, roughly speaking): either all level lines are bounded, or the field is \emph{treelike}, that is, there is a nonempty interval of
@@ -104,17 +110,142 @@ included, that only the level $0$ is in doubt: for $a>0$ all components of $\{F\
 conjecture that ``$\{f = 0\}$ has no unbounded
 connected components'' for $D_4$-symmetric fields such as the random plane wave, and prove only the versions for
 half-planes, slabs and quarter-planes.
-\item \emph{What remains}: (a) for planar fields with a covariance that changes sign and tends to $0$ (in particular the random plane
-wave), and for the monochromatic wave in moderate dimensions $m\ge3$; (b) efficient tail estimates: the exact exponents for nonnegative
-planar covariances, and any estimate in the other cases.
+\item \emph{What remains open in the literature}: (a) for planar fields with a covariance that changes sign and tends to $0$ (in particular the
+random plane wave), and for the monochromatic wave in moderate dimensions $m\ge3$; (b) efficient tail estimates: the exact exponents for nonnegative
+planar covariances, and any estimate in the other cases. Section~\ref{sec:ours} contains a partial answer to (a) and (b).
 \item \emph{Most recent confirmation of openness}: Muirhead--Wigman, Probab.\ Theory Related Fields (2025)
 \cite{MW25}: ``for the band-limited random plane waves $h_\alpha$ (in particular, the notoriously difficult
 monochromatic case $h_1$), it is not known whether there is percolation at criticality''. Searches of Dec.~6, 2026 (the
-162 works citing \cite{NS16}, arXiv, zbMATH) found no resolution for the random plane wave.
+162 works citing \cite{NS16}, arXiv, zbMATH) found no resolution for the random plane wave; searches of Dec.~22, 2026
+(arXiv, works citing \cite{MRV23}) neither.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:ours}
+verified (passed hostile audit and blind reconstruction) --- partial result for $m=2$.
+
+\begin{quote}
+\textbf{Planar fields whose covariance may change sign} (December 2026).
+
+Let $F$ be a centred stationary Gaussian field on $\R^2$ with covariance $k$ and spectral measure $\rho$. Assume that
+$\int|\lambda|^8d\rho<\infty$, that $\rho$ has no atoms, that near $0$ it has a density bounded below by a positive constant, and that
+\[
+c_1\rho_0\le\rho\le c_2\rho_0\qquad(0<c_1\le c_2<\infty)\tag{$*$}
+\]
+for some finite symmetric measure $\rho_0$ whose Fourier transform $k_0$ is nonnegative on $\R^2$. (If $k_0$ is integrable, then the conditions on the
+atoms and on the density near $0$ follow from $(*)$.) Such fields satisfy $(\rho1)$--$(\rho4)$.
+\begin{itemize}
+\item[(1)] \emph{Boundedness.} Almost surely all nodal domains and all level lines of $F$ are bounded; in particular
+$\P\{\operatorname{vol}(G_0)<\infty\}=1$. Nothing is assumed about the sign of $k$, about symmetries or about a rate of decay.
+\item[(2)] \emph{Tails.} Assume in addition that the law of $F$ is invariant under the symmetries of the square, that $\partial^\alpha k(x)\to0$ as
+$|x|\to\infty$ for $|\alpha|\le2$, and that $|k(x)|\le C|x|^{-\beta}$ for $|x|\ge1$ with some $\beta>4$. Then there are $c'>0$ and $C'<\infty$ with
+\[
+\P\{\operatorname{diam}(G_0)>R\}\le C'R^{-c'},\qquad\P\{\operatorname{vol}(G_0)>t\}\le C't^{-c'/2}\qquad(R,t\ge1).
+\]
+Moreover, the box-crossing property holds at level $0$: for every $\varrho>0$ there is $c(\varrho)>0$ such that for all large $s$ the set $\{F>0\}$
+joins the left and the right side of $[0,\varrho s]\times[0,s]$ inside this rectangle with probability between $c(\varrho)$ and $1-c(\varrho)$. Here
+$c(\varrho)$ depends only on $\varrho$ and $c_2/c_1$, and $c'$ depends only on $\beta$ and $c_2/c_1$.
+\item[(3)] \emph{A substitute for the Fortuin--Kasteleyn--Ginibre (FKG) inequality.} We call an event increasing if it arises from the events
+$\{F(x)>t\}$, $x\in\R^2$, $t\in\R$, by countable unions and intersections. For all increasing events $E_1,\dots,E_j$
+\[
+\P(E_1\cap\dots\cap E_j)\ge\prod_{i=1}^j\P(E_i)^{c_2/c_1}.
+\]
+\end{itemize}
+\end{quote}
+
+\noindent\emph{Examples.} Part (1) applies to
+\begin{itemize}
+\item every $\rho$ with a density between $c(1+|\lambda|^2)^{-N}$ and $C(1+|\lambda|^2)^{-N}$, where $N>5$ and $0<c\le C$;
+\item $F=h+\varepsilon M$ with any $\varepsilon>0$, where $h$ has a bounded, compactly supported spectral density (for instance a random wave with
+frequencies in a thin annulus) and $M$ is an independent field with spectral density $(1+|\lambda|^2)^{-6}$;
+\item $k(x)=(b-|x|^2)e^{-|x|^2/2}$ with any $b>2$. This function is a covariance if and only if $b\ge2$, and it is negative for $|x|^2>b$.
+\end{itemize}
+Part (2) applies to the last example, and to the fields of the first two kinds that satisfy its additional conditions (for instance to $h+\varepsilon M$
+if $h$ is isotropic with a compactly supported spectral density of class $C^5$).
+
+\smallskip\noindent\emph{Not covered.} Condition $(*)$ forces spectral mass near $0$: $\rho(\{|\lambda|<\epsilon\})\ge c\,\epsilon^2$ for small $\epsilon$. So
+the random plane wave is not covered. Neither are bounded spectral densities that jump to $0$ at the boundary of their support, for example the uniform
+density on a disc.
+
+\medskip
+\noindent\emph{Proof of (3).} Let $p=c_1/c_2$. In law $F=F_1+F_2$ with independent centred stationary Gaussian fields $F_1$, $F_2$ whose spectral measures are
+$c_1\rho_0$ and $\rho-c_1\rho_0$. Both sides of (3) are continuous along monotone sequences of events. So by the monotone class theorem we may assume that
+the events depend only on the values of $F$ at finitely many points $x_1,\dots,x_n$. Then $E_i$ says that the vector $(F(x_a))_a$ lies in an increasing
+subset of $\R^n$, which we also call $E_i$. Let $K$ and $K_2$ be the covariance matrices of $(F(x_a))_a$ and $(F_2(x_a))_a$. From $c_1\rho_0\ge p\rho$ we get
+$\rho-c_1\rho_0\le(1-p)\rho$, and so $K_2\le(1-p)K$ as quadratic forms.
+
+\emph{Step 1.} Given $F_2$, the vector $(F(x_a))_a$ is Gaussian with covariances $c_1k_0(x_a-x_b)\ge0$, shifted by a fixed vector. By Pitt's theorem
+\cite{Pit82} it is positively associated, so $\P(E_1\cap\dots\cap E_j\mid F_2)\ge\prod_i\P(E_i\mid F_2)$.
+
+\emph{Step 2.} Let $F_1^{(1)},\dots,F_1^{(j)}$ be copies of $F_1$, independent of each other and of $F_2$, and let $X_i$ be the vector of the values of
+$F_1^{(i)}+F_2$ at $x_1,\dots,x_n$. Then $\E\prod_i\P(E_i\mid F_2)=\P(X_1\in E_1,\dots,X_j\in E_j)$. The covariance matrix $T$ of $(X_1,\dots,X_j)$ has the
+blocks $K$ on the diagonal and $K_2$ elsewhere. With the identity matrix $I_j$ and the $j\times j$ matrix $J$ whose entries are all $1$,
+\[
+T-p\,(I_j\otimes K)=I_j\otimes\bigl((1-p)K-K_2\bigr)+J\otimes K_2\ge0 .
+\]
+Under this condition the reverse H\"older inequality for Gaussian vectors \cite[Theorem~1(ii)]{CDP15}, a form of Borell's reverse hypercontractivity
+\cite{Bor82}, gives $\P(X_1\in E_1,\dots,X_j\in E_j)\ge\prod_i\P(X_i\in E_i)^{1/p}$. Each $X_i$ has the law of $(F(x_a))_a$. This proves (3). $\square$
+
+\medskip
+\noindent\emph{Proof of (1).} Almost surely $\nabla F\ne0$ on $Z(F)$. So a component of $\{F=a\}$ lies in a component of $\{F>0\}$ if $a>0$, in one of $\{F<0\}$ if
+$a<0$, and in the boundary of a component of $\{F>0\}$ if $a=0$. It remains to exclude unbounded components of $\{F>0\}$ and $\{F<0\}$. Suppose that
+$\{F>0\}$ has an unbounded component with positive probability. $F$ is ergodic, because $\rho$ has no atoms, and $-F$ has the law of $F$. So almost surely
+both sets have unbounded components, and by a theorem of Severo \cite[Theorem~1.1]{Sev24}, which does not assume positive correlations, each of them has
+exactly one. For an arc $I$ of the circle $S_n=\{|x|=n\}$ let $A^\pm(I)$ be the event that an unbounded component of $\{\pm F>0\}\cap\{|x|\ge n\}$ meets $I$, and
+let $q(I)=1-\P(A^+(I))=1-\P(A^-(I))$. Up to null sets $A^+(I)$ is increasing. Clearly $q(S_n)\to0$ as $n\to\infty$.
+
+\emph{Cutting an arc.} Divide $I$ into two arcs $I'$ and $I''$. If neither $A^+(I')$ nor $A^+(I'')$ occurs, then $A^+(I)$ does not occur. The complements of
+these events are decreasing, so (3), applied to $-F$, gives $(q(I')q(I''))^{c_2/c_1}\le q(I)$. When the point of division moves along $I$, $q(I')$ and $q(I'')$ change
+monotonically and continuously, because $F\ne0$ almost surely at a given point, and each of them is at least $\frac12$ in the limit when its arc shrinks to a
+point. So if $q(I)\le\frac12$, then $q(I')=q(I'')$ for a suitable point, and both are at most $q(I)^{p/2}$. We cut $S_n$ in this way (with one fixed end point) and then
+each of the two parts. This gives arcs $I_1,I_2,I_3,I_4$ of $S_n$ in cyclic order with $q(I_i)\le q(S_n)^{p^2/4}\to0$.
+
+\emph{Four arms} (Zhang's argument). So for large $n$ the event $A^+(I_1)\cap A^-(I_2)\cap A^+(I_3)\cap A^-(I_4)$ has positive probability. On this event let
+$C_1,C_3$ be unbounded components of $\{F>0\}\cap\{|x|\ge n\}$ that meet $I_1,I_3$, and $D_2,D_4$ unbounded components of $\{F<0\}\cap\{|x|\ge n\}$ that meet
+$I_2,I_4$. If $C_1=C_3$, then a path in $C_1$ from $I_1$ to $I_3$, closed by a path in $\{|x|<n\}$, would separate $D_2$ or $D_4$ from infinity. So
+$C_1\ne C_3$, and in the same way $D_2\ne D_4$. If $C_1,C_3$ were parts of one component of $\{F>0\}$ and $D_2,D_4$ parts of one component of $\{F<0\}$, then
+for large $N$ there would be a curve in $\{F>0\}\cap\{|x|\le N\}$ and a curve in $\{F<0\}\cap\{|x|\le N\}$ whose end points alternate on $S_N$. Such curves
+intersect, which is impossible. So $\{F>0\}$ or $\{F<0\}$ has two unbounded components, a contradiction. $\square$
+
+\medskip
+\noindent\emph{Idea of the proof of (2).} By duality and symmetry $\{F>0\}$ crosses every square with probability $\frac12$. Tassion's argument \cite{Tas16}
+passes from squares to longer rectangles. On each scale it combines a bounded number of crossing events whose probabilities have a lower bound that does not
+depend on the scale; there (3) replaces the FKG inequality. Between the scales it uses that events in distant annuli are almost independent. By the
+covariance formula of Beliaev, Muirhead and Rivera \cite[Corollary~1.2]{BMR20}, which needs no sign condition, the error on the scale $s$ is at most
+$Cs^{4-\beta}$. This gives the box-crossing property. So for every large $s$, with probability at least $c>0$, the annulus $\{s\le\max(|x_1|,|x_2|)\le2s\}$ contains a
+closed curve around $0$ on which $F<0$. For about $\log R$ such annuli with $R^{1/2}\le s\le R/8$ these events are almost independent. So with probability at
+least $1-C'R^{-c'}$ one of them occurs, and then the component of $\{F>0\}$ that contains $0$, if there is one, has diameter at most $R$. The same holds for
+$-F$.
+
+\medskip
+\noindent\emph{Why the random plane wave needs a different idea.} For it (3) is false with every exponent. With wave number $1$ the mean of $F$ over the circle
+$|x|=r$ is $J_0(r)F(0)$, and $J_0(1)>0>J_0(3)$. So $\{F>0$ on $|x|=1\}$ and $\{F>0$ on $|x|=3\}$ are increasing events of positive probability that exclude
+each other. Inequality (3) is false with every exponent also for $k(x)=(2-|x|^2)e^{-|x|^2/2}$, whose spectral density vanishes at $0$. Take a rapidly
+decreasing function $\psi\ge0$, $\psi\not\equiv0$, with compactly supported Fourier transform, and a fixed $\omega\ne0$. The two increasing events
+$\bigl\{\int F(x)\,\psi(\epsilon x)\,(1\pm\cos\langle x,\omega\rangle)\,dx>0\bigr\}$ have probability $\frac12$, and the probability of their intersection
+tends to $0$ as $\epsilon\to0$.
+
+\medskip
+\noindent\emph{Credit and novelty.} If $k\ge0$, we can take $\rho_0=\rho$. Then (3) is the FKG inequality, (1) is a case of Alexander's theorem
+\cite[Theorem~3.4]{Ale96} if $k\to0$, and the box-crossing property was proved under the same condition $\beta>4$ by Rivera and Vanneuville
+\cite[Theorem~1.1]{RV19}. We know of no earlier proof that the nodal domains are bounded for a smooth planar field whose covariance changes sign and tends to
+$0$. For the class above (1) confirms Alexander's conjecture that no stationary Gaussian field on $\R^2$ is treelike. Box-crossing estimates
+without positive association are known for additive fields \cite[Theorem~1.8]{Mui22} and for the Ising model at high temperature (Beffara and Gayet
+\cite[Theorem~1]{BG26}; they describe level lines of smooth Gaussian fields as beyond what they were able to do, and an application to lattice Gaussian fields
+in earlier versions of their paper is not part of version~3). They also report an unpublished result of H.~Vanneuville (2024): a lower bound for the crossing
+probabilities of rectangles at all scales for the sign of a Gaussian field that need not be positively associated, under conditions on the decay of
+correlations that depend on the shape of the rectangle. This may overlap with (2). The ingredients (Pitt, Borell, Zhang, Tassion, Severo) are known. Inequality (3)
+is new as far as we can tell.
+
+\medskip
+\noindent\emph{What remains open.} Part (a) for planar covariances that change sign and are covered neither by (1) nor by \cite{Mui22}, in particular for the
+random plane wave; (a) for the monochromatic wave in moderate dimensions $m\ge3$; in (b) the exponents, and upper bounds for planar fields outside the class of (2) and the known cases with
+nonnegative covariance.
+
+\medskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip
+\noindent Audit record: \texttt{targets/nodal-domain-bounded/AUDIT.md}; the same folder contains two complete proofs of (1) and (2).
 
 \begin{thebibliography}{99}
 \bibitem{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected
@@ -139,5 +270,20 @@ DOI 10.1214/23-aop1633; arXiv:2010.11770.
 \bibitem{MW25} S.~Muirhead, I.~Wigman, \emph{The giant component of excursion sets of spherical Gaussian ensembles:
 existence, uniqueness, and volume concentration}, Probab.\ Theory Related Fields (2025), DOI 10.1007/s00440-025-01367-8;
 arXiv:2406.09659.
+\bibitem{RV19} A.~Rivera, H.~Vanneuville, \emph{Quasi-independence for nodal lines}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{55} (2019),
+no.~3, 1679--1711; DOI 10.1214/18-AIHP931; arXiv:1711.05009.
+\bibitem{Sev24} F.~Severo, \emph{Uniqueness of unbounded component for level sets of smooth Gaussian fields}, Int.\ Math.\ Res.\ Not.\ IMRN
+\textbf{2024}, no.~11, 9002--9009; DOI 10.1093/imrn/rnad262; arXiv:2208.04340.
+\bibitem{Tas16} V.~Tassion, \emph{Crossing probabilities for Voronoi percolation}, Ann.\ Probab.\ \textbf{44} (2016), no.~5, 3385--3398;
+DOI 10.1214/15-AOP1052; arXiv:1410.6773.
+\bibitem{BMR20} D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann.\ Probab.\
+\textbf{48} (2020), no.~6, 2845--2893; DOI 10.1214/20-AOP1438; arXiv:1811.08169.
+\bibitem{BG26} V.~Beffara, D.~Gayet, \emph{Percolation without FKG}, arXiv:1710.10644, version~3 (June 2026).
+\bibitem{Pit82} L.~D.~Pitt, \emph{Positively correlated normal variables are associated}, Ann.\ Probab.\ \textbf{10} (1982), no.~2, 496--499;
+DOI 10.1214/aop/1176993872.
+\bibitem{Bor82} C.~Borell, \emph{Positivity improving operators and hypercontractivity}, Math.\ Z.\ \textbf{180} (1982), no.~3, 225--234;
+DOI 10.1007/BF01318906.
+\bibitem{CDP15} W.-K.~Chen, N.~Dafnis, G.~Paouris, \emph{Improved H\"older and reverse H\"older inequalities for Gaussian random vectors}, Adv.\
+Math.\ \textbf{280} (2015), 643--689; DOI 10.1016/j.aim.2014.09.029; arXiv:1306.2410.
 \end{thebibliography}
 \end{document}

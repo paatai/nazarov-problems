@@ -1,0 +1,66 @@
+--- a/main.tex
++++ b/main.tex
+@@ -149,9 +149,9 @@
+ 
+ Theorem~\ref{thm:flat} is related to a problem of Olevskii \cite[p.~58]{Ol}, which in the form of \cite[Remark~3.7]{Pi} asks whether every positive semidefinite matrix $G\le\mathrm{Id}$ is the Gram matrix of functions on $(0,1)$ that are bounded by an absolute constant. The problem was repeated as open by Kashin and Szarek \cite{KS1,KS2} and by Kashin \cite{Ka}. An unrefereed preprint by Liehr, Taylor and Yu \cite{LTY} solves it, with the constant $1$, by means of a theorem of Ball and Prodromou \cite{BP}. Theorem~\ref{thm:flat} contains a finite form of this statement with some absolute constant (Remark~\ref{rem:olevskii}): if $G$ has rank $N$, then the functions can be taken constant on $N$ intervals of equal length. We do not see how to derive Theorem~\ref{thm:flat} from \cite{BP} or \cite{LTY}. For one vector in place of a basis, (a) follows from \cite{BP} with the constant $1$: every $N$-dimensional subspace of $\R^n$ contains a unit vector with coordinates of modulus at most $N^{-1/2}$. For $N$ vectors of norm at most $1$ in $\R^N$ without the hypothesis \eqref{eq:bessel}, the best general bound in (b) is of the order $(\log(N+1)/N)^{1/2}$; see \cite{KS2}.
+ 
+-Uniformly bounded orthonormal bases have also been studied in spaces of polynomials and of holomorphic sections. A theorem of Ovsepian and Pe\l czy\'nski \cite{OP} characterizes the infinite-dimensional separable closed subspaces of $L^2(\mu)$, $\mu$ a probability measure, that have such a basis. For finite-dimensional spaces one asks for a bound that does not depend on the dimension. Rudin asked this for the homogeneous holomorphic polynomials of degree $n$ on the unit sphere of $\C^d$, with a bound independent of $n$. The answer is positive: see Bourgain \cite{Bo1,Bo2} for $d=2$ and $d=3$, and the unrefereed preprints of Gon\c calves, Ferreira and Radziwi\l\l{} \cite{GFR} and of Wang, Zhang and Zhu \cite{WZZ} for all $d$. Shiffman \cite{Sh} conjectured that the spaces of holomorphic sections of the powers of a positive line bundle over a compact K\"ahler manifold have uniformly bounded orthonormal bases, and he found uniformly bounded orthonormal systems whose size is a fixed proportion of the dimension; Marzo and Ortega-Cerd\`a \cite{MO} obtained every proportion less than $1$. All these constructions for finite-dimensional spaces start from explicit functions in the spaces, and we did not find a statement like Theorem~\ref{thm:flat} there.
++Uniformly bounded orthonormal bases have also been studied in spaces of polynomials and of holomorphic sections. A theorem of Ovsepian and Pe\l czy\'nski \cite{OP} characterizes the infinite-dimensional separable closed subspaces of $L^2(\mu)$, $\mu$ a probability measure, that have such a basis. For finite-dimensional spaces one asks for a bound that does not depend on the dimension. Rudin asked this for the homogeneous holomorphic polynomials of degree $n$ on the unit sphere of $\C^d$, with a bound independent of $n$. The answer is positive: see Bourgain \cite{Bo1,Bo2} for $d=2$ and $d=3$, and the unrefereed preprints of Gon\c calves, Ferreira and Radziwi\l\l{} \cite{GFR} and of Wang, Zhang and Zhu \cite{WZZ} for all $d$. Shiffman \cite{Sh} conjectured that the spaces of holomorphic sections of the powers of a positive line bundle over a compact K\"ahler manifold have uniformly bounded orthonormal bases, and he found uniformly bounded orthonormal systems whose size is a fixed proportion of the dimension; Marzo and Ortega-Cerd\`a \cite{MO} obtained every proportion less than $1$. All these constructions for finite-dimensional spaces start from explicit functions in the spaces, and we did not find a statement like Theorem~\ref{thm:flat} there. In Section~\ref{s:sections} we show that Theorem~\ref{thm:flat} implies the conjecture of Shiffman.
+ 
+-The use of Haar matrices in Section~\ref{ss:absorption} is due to Olevskii; see also Ovsepian and Pe\l czy\'nski \cite{OP}. Least superharmonic majorants were used by Koosis \cite{Ko} for the construction of entire functions of small exponential type with a prescribed majorant on the real line. The $\dbar$-method for the construction of entire functions with prescribed values is standard in interpolation theory. As far as we know, Theorems~\ref{thm:main}--\ref{thm:3I}, Corollary~\ref{cor:two}, and the use of the contact set of an obstacle problem for cutting a frequency set are new.
++The use of Haar matrices in Section~\ref{ss:absorption} is due to Olevskii; see also Ovsepian and Pe\l czy\'nski \cite{OP}. Least superharmonic majorants were used by Koosis \cite{Ko} for the construction of entire functions of small exponential type with a prescribed majorant on the real line. The $\dbar$-method for the construction of entire functions with prescribed values is standard in interpolation theory. As far as we know, Theorems~\ref{thm:main}--\ref{thm:3I} and~\ref{thm:sections}, Corollary~\ref{cor:two}, and the use of the contact set of an obstacle problem for cutting a frequency set are new.
+ 
+ \subsection{What stays open}\label{ss:open}
+ Theorem~\ref{thm:main} gives the existence of a basis. The authors of \cite{NOT} wrote about a construction, and we do not have an explicit basis for general frequencies: the choices in the proof of Theorem~\ref{thm:flat} are not explicit.
+@@ -658,6 +658,51 @@
+ 
+ The proof of (a) shows where many groups cause a loss: a basis function may have components of comparable size in all groups. For the inner product $\ip\cdot\cdot_*$ this does not happen, because different groups are orthogonal and one can choose the basis group by group before the absorption.
+ 
++\section{Another application of Theorem~\ref{thm:flat}: holomorphic sections}\label{s:sections}
++
++Theorem~\ref{thm:flat} uses no structure of the space. It applies whenever the supremum norm is controlled by finitely many functionals that satisfy a good Bessel inequality.
++
++\begin{proposition}\label{prop:norming}
++There is an absolute constant $C$ with the following property. Let $V$ be a vector space over $\F$ of bounded $\F$-valued functions on a set $X$, with an inner product and with $\dim V=N\ge1$. Let $A,B>0$, and let $\Psi$ be a finite set of linear functionals on $V$ with
++\[
++\sup_X|f|\le A\max_{\psi\in\Psi}|\psi(f)|,\qquad\sum_{\psi\in\Psi}|\psi(f)|^2\le BN\,\|f\|^2\qquad(f\in V).
++\]
++Then $V$ has an orthonormal basis $u_1,\dots,u_N$ with $\sup_X|u_j|\le CAB^{1/2}$ for all $j$.
++\end{proposition}
++
++\begin{proof}
++We write $\psi(f)=\ip f{a_\psi}$ with $a_\psi\in V$. Then \eqref{eq:bessel} holds with $BN$ in place of $B$, and \eqref{eq:flatB} gives an orthonormal basis with $|\psi(u_j)|\le CB^{1/2}$ for all $j$ and $\psi$.
++\end{proof}
++
++Let $(M,\omega)$ be a compact K\"ahler manifold of complex dimension $m$, and let $L$ be a positive holomorphic line bundle over $M$ with a smooth Hermitian metric $h$. The space $H^0(M,L^k)$ of the holomorphic sections of $L^k$ has the inner product $\int_Mh^k(s,s')\,dV$, where $dV=\omega^m/m!$.
++
++\begin{theorem}\label{thm:sections}
++There is a constant $C$, depending only on $M$, $\omega$, $L$ and $h$, such that for every $k\ge1$ with $H^0(M,L^k)\ne\{0\}$ this space has an orthonormal basis $s_1,s_2,\dots$ with $\sup_M|s_j|_{h^k}\le C$ for all $j$.
++\end{theorem}
++
++This was conjectured by Shiffman \cite[Section~1]{Sh}. If $M$ is the complex projective space of dimension $d-1$ and $L$ is the hyperplane bundle with the Fubini--Study metric, then $H^0(M,L^k)$ is the space of the homogeneous holomorphic polynomials of degree $k$ on $\C^d$, and the norms are, up to constant factors, those of $L^2$ and $L^\infty$ of the unit sphere. In this case the theorem is the solution of Rudin's problem in \cite{Bo1,Bo2,GFR,WZZ}, where the bases are explicit. Our proof gives only the existence.
++
++\begin{proof}[Proof of Theorem~\ref{thm:sections}]
++In this proof $c$ and $C$ are positive constants that depend only on $M$, $\omega$, $L$ and $h$. We write $|s|$ for $|s|_{h^k}$ and $\|s\|_\infty=\sup_M|s|$. Let $\mathrm d$ be the distance on $M$ that belongs to the K\"ahler metric.
++
++\emph{Local estimates.} By compactness there is an $r_0\in(0,1]$ such that every $x\in M$ has a neighbourhood $U$ with the following two objects. First, a holomorphic chart $z$ from $U$ onto the ball $\{|z|<r_0\}$ of $\C^m$ with $z(x)=0$, such that $\mathrm d(y,y')$ and $|z(y)-z(y')|$, and also $dV$ and the Lebesgue measure, are comparable on $U$ with constants $c$, $C$. Secondly, a holomorphic frame $e$ of $L$ over $U$ with $|e|_h^2=e^{-\varphi}$, $|\varphi|\le C|z|^2$ and $|\nabla\varphi|\le C|z|$. One obtains $e$ from any frame $e'$ with $|e'|_h^2=e^{-\varphi'}$ by multiplication by $\exp(\frac12\varphi'(0)+\sum_i\frac{\partial\varphi'}{\partial z_i}(0)z_i)$, which removes the terms of order zero and one of $\varphi'$. Let $k\ge r_0^{-2}$, $s\in H^0(M,L^k)$ and $s=f\,e^{\otimes k}$ on $U$. Then $|s|=|f|e^{-k\varphi/2}$, and $k\varphi$ is bounded for $|z|<k^{-1/2}$. As $|f|^2$ is subharmonic, we get for $0<\delta\le1$
++\begin{equation}\label{eq:meansection}
++|s(x)|^2=|f(0)|^2\le C\delta^{-2m}k^m\int_{\{|z|<\delta k^{-1/2}\}}|s|^2\,dV .
++\end{equation}
++By Cauchy's estimates $|\nabla f|\le Ck^{1/2}\|s\|_\infty$ for $|z|\le\frac12k^{-1/2}$, and there $|\nabla(k\varphi)|\le Ck^{1/2}$. Hence
++\begin{equation}\label{eq:lipsection}
++\bigl||s(y)|-|s(x)|\bigr|\le C\,k^{1/2}|z(y)|\,\|s\|_\infty\qquad\text{if }|z(y)|\le\tfrac12k^{-1/2}.
++\end{equation}
++
++\emph{The functionals.} Let $0<\delta\le1$, and let $Y\subset M$ be a maximal set of points whose mutual distances are at least $\delta k^{-1/2}$. Let $|s|$ attain its maximum at $x$. There is a $y\in Y$ with $\mathrm d(x,y)<\delta k^{-1/2}$. By \eqref{eq:lipsection} we have $|s(y)|\ge\frac12\|s\|_\infty$, if $\delta$ is smaller than a certain constant. We fix such a $\delta$. The balls of radius $\frac12\delta k^{-1/2}$ about the points of $Y$ are pairwise disjoint. So \eqref{eq:meansection}, with $c\delta$ in place of $\delta$, gives
++\[
++\|s\|_\infty\le2\max_{y\in Y}|s(y)|,\qquad\sum_{y\in Y}|s(y)|^2\le C\,k^m\int_M|s|^2\,dV\qquad(s\in H^0(M,L^k)).
++\]
++We choose a unit vector in the fibre of $L^k$ over every point of $M$. This turns the sections into bounded functions on $M$ with the same moduli, and the values at the points of $Y$ into linear functionals. By the theorem of Riemann and Roch and Kodaira's vanishing theorem $\dim H^0(M,L^k)\ge ck^m$ for all large $k$. So Proposition~\ref{prop:norming} with $A=2$ and with a constant $B$ gives the theorem for all $k\ge k_0$, where $k_0$ depends only on $M$, $\omega$, $L$ and $h$. For the other $k$ we take arbitrary orthonormal bases.
++\end{proof}
++
++The positivity of $L$ was used only for the lower bound of the dimension.
++
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 

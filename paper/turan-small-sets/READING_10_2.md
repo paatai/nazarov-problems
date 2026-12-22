@@ -35,11 +35,11 @@ Text read: `main.tex` md5 6264d8a1e28c3d9368585b14a2570e45, `main.pdf` md5 33bd7
 
 **The proposition does not depend on an unread proof.** For real frequencies, (10.1) with the same constants 30k² and 6 follows from Corollary 2.1 of Lorch and Russell. *Derivation.* k = 1: |f| is constant. Let k ≥ 2 and s = 0.0232. If a ≥ s/k², then 3.77(k/√a)^{1/2} ≤ 9.7k ≤ 30k². If a < s/k², apply the corollary to the interval [s/k², 1+a] ⊂ [a, 1+a], whose length is at least 1−s/4; it gives |f(0)| ≤ 16k max|f| ≤ 30k² max|f|. Their proof was read in full by the auditor, by the author of the text and by the reader of reading B, who found another derivation (with k₀ = 1 and the constants 20k and 3.4); it quotes an extremal polynomial from Lachance, Saff and Varga (1979), which was not looked up.
 
-## Reading B: the report of the independent reader (unchanged text)
+## Reading B: the report of the independent reader (unchanged, except for the level of the headings)
 
 End of reading: Tue Dec 22 01:42:12 AM PST 2026 (Pacific time)
 
-### Report on Section 10.2, "Exceptional sets made of few intervals" (version 2.1, 22 December 2026)
+### Referee report on Section 10.2, "Exceptional sets made of few intervals" (version 2.1, 22 December 2026)
 
 **(a) Verdict: CORRECT WITH SMALL CORRECTIONS.** I found no mathematical error in (10.1), (10.2), Propositions 10.2 and 10.3 and Remark 10.4. To correct: the case x = 0 and an unchecked hypothesis in Proposition 10.3, and two badly worded sentences outside the section (abstract; item (4) of Section 12).
 

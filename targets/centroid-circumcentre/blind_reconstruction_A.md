@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): centroid, incentre and circumcentre of a convex body
 
-First version, 22 December 2026, 02:05 PT. Basis: `blind_statements_A.md` and the common rules only.
+First version 22 December 2026, 01:43 PT; final version @@FINAL@@ PT. Basis: `blind_statements_A.md` and the common rules only.
 
 **Disclosure.** (1) Before I had read the rule against it, I listed the target folder once (01:00 PT). I saw the file names `constructor_A.md`, `MAIN_READY.txt`, `code_A`; I opened none of them. (2) In an earlier task of the same night (another problem) I had read a project note with one line saying that the planar bound $|g-o|\le0.4278\,R$ is due to Dutkevich (1976) and Scott (1989). It contains nothing about proofs or about $d\ge3$.
 
@@ -25,7 +25,11 @@ No correction of the statements is needed. All proofs below are complete.
 
 ## 1. Two tools
 
-**Standard facts.** (F1) If $B(i,r)$ is a largest ball in $K$, there are unit vectors $u_1,\dots,u_m$ with $i+ru_j\in\partial K$ and $0\in\operatorname{conv}\{u_j\}$; the hyperplane through $i+ru_j$ with normal $u_j$ supports $K$. (F2) If $B(o,R)$ is the circumball, then $o\in\operatorname{conv}(K\cap\partial B(o,R))$; $o\in K$. (F3) If $p\in K$, then $X=p+\tau(Y-p)$ with $Y\in\partial K$, $\tau\in[0,1]$ independent, $\tau$ with density $d\,\tau^{d-1}$ (polar coordinates at $p$). So $\mathbb E\tau=\frac d{d+1}$, $\mathbb E\tau^2=\frac d{d+2}$. In particular the height of $g$ above the lowest point is at most $\frac d{d+1}$ of the width in that direction, with equality only for a cone whose apex is the only lowest point.
+**Standard facts.** (F1) If $B(i,r)$ is a largest ball in $K$, there are unit vectors $u_1,\dots,u_m$ with $i+ru_j\in\partial K$ and $0\in\operatorname{conv}\{u_j\}$; the hyperplane through $i+ru_j$ with normal $u_j$ supports $K$. (F2) If $B(o,R)$ is the circumball, then $o\in\operatorname{conv}(K\cap\partial B(o,R))$, hence $o\in K$; by Carathéodory's theorem finitely many of these points suffice. (F3) If $p\in K$, then $X=p+\tau(Y-p)$ with $Y\in\partial K$, $\tau\in[0,1]$ independent, $\tau$ with density $d\,\tau^{d-1}$ (polar coordinates at $p$). So $\mathbb E\tau=\frac d{d+1}$, $\mathbb E\tau^2=\frac d{d+2}$. In particular the height of $g$ above the lowest point is at most $\frac d{d+1}$ of the width in that direction, with equality only for a cone whose apex is the only lowest point.
+
+(F4) *Jung's theorem:* points $x_1,\dots,x_k\in\mathbb R^n$ with $|x_i-x_j|\le D$ lie in a ball of radius $\sqrt{\frac n{2(n+1)}}D$. (Proof: let $B(0,\rho')$ be their circumball; by (F2) and Carathéodory $0=\sum_{j\le n+1}\mu_jy_j$ with $y_j$ among the points, $|y_j|=\rho'$, $\mu_j\ge0$, $\sum\mu_j=1$. Take $l$ with $\mu_l\ge\frac1{n+1}$. Then $2\rho'^2=\sum_j\mu_j|y_j-y_l|^2\le(1-\mu_l)D^2$.)
+
+(F5) *Minkowski's theorem on mixed volumes* (D. Hug, W. Weil, *A Course on Convex Geometry*, lecture notes, version of 24 January 2011, Theorem 3.3.5, looked up): for non-empty compact convex sets in $\mathbb R^n$ there are numbers $V(K_1,\dots,K_n)\ge0$, symmetric, linear in each argument for combinations with non-negative coefficients, monotone in each argument, with $V(K,\dots,K)=|K|$ and $|\sum_i\alpha_iK_i|=\sum_{i_1,\dots,i_n}\alpha_{i_1}\cdots\alpha_{i_n}V(K_{i_1},\dots,K_{i_n})$ for $\alpha_i\ge0$. This is the only theorem used beyond the list of black boxes; it enters in Theorem 3 only.
 
 **Lemma 1 (cell field).** Let $Q\subset\mathbb R^n$ be a convex body, $n\ge1$, and let $q_1,\dots,q_m$ be distinct vectors of the same length $\rho>0$ with $0\in\operatorname{conv}\{q_j\}$. Put $N(x)=\max_j\langle x,q_j\rangle$, $Q_j=\{x\in Q:\langle x,q_j\rangle=N(x)\}$ and $y(x)=N(x)q_j$ on $Q_j$. Then $N\ge0$, and for every Lipschitz $F\ge0$ on $Q$
 $$\int_{\partial Q}F\langle y,\nu\rangle\,dS\ \ge\ \int_Q\big(\rho^2F+\langle y,\nabla F\rangle\big)dx .$$
@@ -54,7 +58,7 @@ $$K_\varepsilon=\{(t,y,z)\in\mathbb R\times\mathbb R^{d-2}\times\mathbb R:\ 0\le
 
 Let $o=0$, $D=\operatorname{diam}K$, $R_1=\sqrt{\frac{d-1}{2d}}D$. $B(i,r)\subset B(0,R)$ gives $|i|\le R-r<R$. If $R\le R_1$ the second bound follows.
 
-Let $R>R_1$. Take $p_1,\dots,p_m\in K$, $|p_j|=R$, $\mu_j>0$, $\sum\mu_j=1$, $\sum\mu_jp_j=0$. Let $n$ be a unit vector and $P$ the orthogonal projection onto $n^\perp$. By Jung's theorem in dimension $d-1$ there is $c\in n^\perp$ with $|Pp_j-c|\le R_1$ for all $j$. Averaging, $\sum\mu_j|Pp_j|^2+|c|^2\le R_1^2$, so
+Let $R>R_1$. Take $p_1,\dots,p_m\in K$, $|p_j|=R$, $\mu_j>0$, $\sum\mu_j=1$, $\sum\mu_jp_j=0$. Let $n$ be a unit vector and $P$ the orthogonal projection onto $n^\perp$. By (F4) in dimension $d-1$ there is $c\in n^\perp$ with $|Pp_j-c|\le R_1$ for all $j$. Averaging, $\sum\mu_j|Pp_j|^2+|c|^2\le R_1^2$, so
 $$\sum_j\mu_jt_j^2\ge R^2-R_1^2=:k,\qquad t_j=\langle p_j,n\rangle,\quad\sum\mu_jt_j=0 .$$
 Let $a=\max t_j$, $-b=\min t_j$. From $(a-t_j)(b+t_j)\ge0$ we get $ab\ge\sum\mu_jt_j^2\ge k$, and $b\le R$, so $h_K(n)\ge a\ge k/R$. This holds for all $n$: $B(0,k/R)\subset K$ and $r\ge k/R$. Hence
 $$|i-o|\le R-r\le R-\frac{R^2-R_1^2}R=\frac{R_1^2}R<R_1 .$$
@@ -69,15 +73,18 @@ We show $\int_K(t-\gamma)dx\le0$. Points below $t=-\sigma$ contribute negatively
 
 **Step 1: $\rho=0$ or $T\le h$.** By (F3) the centroid of $K^+$ has height at most $-\sigma+\frac d{d+1}(T+\sigma)$. If $T\le h$ this is $\le\gamma$; it is $<\gamma$ if $\rho>0$, because then $K^+$ has at least two lowest points. If $\rho=0$, then $\sigma=1$ and the height is $\le\frac{d-1}{d+1}<c_d$ (the last inequality follows from Step 5). From now on $\rho>0$ and $h<T\le1$.
 
-**Step 2: sections.** Let $q_j=p_j'$. Then $|q_j|=\rho$, $\sum\lambda_jq_j=0$, and $C=\operatorname{conv}\{q_j\}\ni0$ satisfies $C\subset K_{-\sigma}$. For a convex body $Q\subset\mathbb R^n$ let $S(Q)=\int_{\partial Q}h_C(\nu)dS=nV(Q[n-1],C)$ (for $n=1$: the length of $C$). By Minkowski's theorem on mixed volumes (non-negative coefficients, monotonicity), for $0\le\theta\le1$
+**Step 2: sections.** Let $q_j=p_j'$. Then $|q_j|=\rho$, $\sum\lambda_jq_j=0$, and $C=\operatorname{conv}\{q_j\}\ni0$ satisfies $C\subset K_{-\sigma}$. For a convex body $Q\subset\mathbb R^n$ let $S(Q)=nV(Q,\dots,Q,C)$ with $n-1$ entries $Q$ (for $n=1$: the length of $C$). By (F5), for $0\le\theta\le1$,
 $$|\theta Q+(1-\theta)C|\ge\theta^n|Q|+(1-\theta)\theta^{n-1}S(Q),\qquad S(\theta Q)=\theta^{n-1}S(Q),\qquad Q\subset Q'\Rightarrow S(Q)\le S(Q').$$
+Moreover
+$$S(Q)\ge\int_{\partial Q}h_C(\nu)\,dS\tag{4.0}$$
+(in fact with equality, which is not needed). *Proof of (4.0).* Let $w:Q\to C$ be a Lipschitz map. For small $\varepsilon>0$ the map $x\mapsto x+\varepsilon w(x)$ is injective with values in $Q+\varepsilon C$, so $|Q+\varepsilon C|\ge\int_Q\det(I+\varepsilon Dw)=|Q|+\varepsilon\int_Q\operatorname{div}w+O(\varepsilon^2)$. On the other hand $|Q+\varepsilon C|=|Q|+\varepsilon S(Q)+O(\varepsilon^2)$. So $S(Q)\ge\int_{\partial Q}\langle w,\nu\rangle dS$. Every measurable $w:\partial Q\to C$ is an $L^1$ limit of such maps (approximate it by Lipschitz maps, extend them to $Q$, compose with the nearest-point map onto $C$). Choose for $w(x)$ a vertex of $C$ with $\langle w(x),\nu(x)\rangle=h_C(\nu(x))$. $\square$
 
-**Lemma 2.** If $Q\subset B^n(0,\bar R)$ then $S(Q)\ge\frac\rho{\bar R}|Q|$, with strict inequality if $n\ge2$.
-*Proof.* Lemma 1 with $F=1$: $\int_{\partial Q}\langle N(x)q_j,\nu\rangle dS\ge\rho^2|Q|$. Here $0\le N\le\rho\bar R$, so $\frac{N(x)}{\rho\bar R}q_j\in[0,q_j]\subset C$ and $\langle\frac N{\rho\bar R}q_j,\nu\rangle\le h_C(\nu)$. This gives the inequality. Let $n\ge2$ and suppose equality. Then $\frac N{\rho\bar R}\langle q_j,\nu\rangle=h_C(\nu)$ almost everywhere on $\partial Q$, and $N<\rho\bar R$ outside the finite set $\{\bar Rq_j/\rho\}$. If $\langle q_j,\nu\rangle>0$, the left side is $<\langle q_j,\nu\rangle\le h_C(\nu)$. So $\langle q_j,\nu\rangle\le0$, $h_C(\nu)=0$ almost everywhere, $S(Q)=0<|Q|$, a contradiction. $\square$
+**Lemma 2.** If $Q\subset B^n(0,\bar R)$ then $\int_{\partial Q}h_C(\nu)dS\ge\frac\rho{\bar R}|Q|$, with strict inequality if $n\ge2$. By (4.0) the same holds for $S(Q)$.
+*Proof.* Lemma 1 with $F=1$: $\int_{\partial Q}\langle N(x)q_j,\nu\rangle dS\ge\rho^2|Q|$. Here $0\le N\le\rho\bar R$, so $\frac{N(x)}{\rho\bar R}q_j\in[0,q_j]\subset C$ and $\langle\frac N{\rho\bar R}q_j,\nu\rangle\le h_C(\nu)$. This gives the inequality. Let $n\ge2$ and suppose equality. Then $\frac N{\rho\bar R}\langle q_j,\nu\rangle=h_C(\nu)$ almost everywhere on $\partial Q$, and $N<\rho\bar R$ outside the finite set $\{\bar Rq_j/\rho\}$. If $\langle q_j,\nu\rangle>0$, the left side is $<\langle q_j,\nu\rangle\le h_C(\nu)$. So $\langle q_j,\nu\rangle\le0$ and $0\le h_C(\nu)\le0$ almost everywhere, and the integral is $0$, a contradiction. $\square$
 
 **Step 3: two monotone quantities.** For $-\sigma<t<T$ put $\tau=t+\sigma$, $a(t)=A(t)/\tau^{d-2}$, $\beta(t)=S(K_t)/\tau^{d-2}$. For $-\sigma<t<s<T$ let $\theta=\frac{t+\sigma}{s+\sigma}$; convexity gives $K_t\supset\theta K_s+(1-\theta)C\supset\theta K_s$. With Step 2:
 $$\beta(t)\ge\beta(s),\qquad a(t)\ge\theta a(s)+(1-\theta)\beta(s),\qquad a(s)\le\frac{R_s}\rho\beta(s).\tag{4.1}$$
-Let $\beta=\beta(h)>0$. Then:
+Let $\beta=\beta(h)$; $\beta>0$ by Lemma 2, because $h<T$ and so $K_h$ has interior points. Then:
 - for $h\le s<T$: $a(s)\le\frac{R_s}\rho\beta$, strictly if $d\ge3$;
 - $e(t):=\frac{a(t)-\beta}\tau$ is non-increasing on $(-\sigma,h]$, because $a(t)-\beta\ge\theta a(s)+(1-\theta)\beta-\beta=\theta(a(s)-\beta)$ for $t<s\le h$.
 
@@ -125,7 +132,7 @@ With $1-h'=d^{-4/3}$ we have $r'\ge d^{-2/3}$ and $c_d\ge1-\frac1d-3d^{-4/3}$. S
 
 ## 6. Proposition 5
 
-$s(K)\in K$ and $i\in\operatorname{int}K$ give the strict trivial bound. Let $d\ge3$, $L>0$, $\Delta_L\subset\mathbb R^2$ the triangle with vertices $a=(0,0)$, $b_\pm=(\pm L,1)$, and
+$\nabla h_K(u)\in K$ for almost all $u$, so the mean $s(K)$ is in $K$; with $i\in\operatorname{int}K$ this gives the strict trivial bound. Let $d\ge3$, $L>0$, $\Delta_L\subset\mathbb R^2$ the triangle with vertices $a=(0,0)$, $b_\pm=(\pm L,1)$, and
 $$K=\{(x,s,z)\in\mathbb R\times\mathbb R\times\mathbb R^{d-2}:\ (x,s)\in\Delta_L,\ |z|\le\varepsilon(1-\varepsilon s)\},\qquad v=e_s,\quad w_K(v)=1 .$$
 *Incentre.* The mean distance of $(x,s)$ to the two sides through $a$ is $c's$, $c'=L/\sqrt{1+L^2}$. As in Section 3 the radius of a ball with centre $(x,s,z)$ is at most $\min\{c's,\varepsilon(1-\varepsilon s)/\sqrt{1+\varepsilon^4}\}$, with equality on the axis for small $s$. The unique incentre has height $O(\varepsilon)$.
 *Steiner point.* $s(\cdot)$ is continuous in the Hausdorff metric (second formula), so for $\varepsilon\to0$ it tends to $s(\Delta_L)$. For a polytope $s=\sum_p\sigma(N_p)p$, where $N_p$ is the normal cone of the vertex $p$ in the unit sphere. $h_{\Delta_L}(u)$ depends only on the projection of $u$ to the plane, whose direction is uniformly distributed, so $\sigma(N_p)$ is the outer angle divided by $2\pi$. The angle at $a$ is $2\arctan L$; so $\sigma(N_a)=\frac1\pi\arctan\frac1L$ and the height of $s(\Delta_L)$ is $1-\frac1\pi\arctan\frac1L$.
@@ -137,7 +144,7 @@ $\pm p\in L_h\subset B(0,1)$, so $o=0$, $R=1$; by symmetry $g$ is on the axis $\
 $$g(h)=\frac{\frac\pi4r^2+\frac13h^2r}{\frac{2\pi}3(1-h)+\frac23hr}.$$
 $g(h)<0.58$ is equivalent (divide by $\sqrt{1-h}$; $0.58\cdot\frac23=0.38\overline6$) to
 $$l(h):=\pi\sqrt{1-h}\,\big(\tfrac h4-0.136\overline6\big)<q(h):=h\sqrt{1+h}\,\big(0.38\overline6-\tfrac h3\big).$$
-$q>0$ on $(0,1]$, and $l\le0$ for $h\le0.5466$. $l$ has its maximum $0.0923$ at $h=0.8489$ and decreases afterwards. $q'/q=\frac1h+\frac1{2(1+h)}-\frac1{1.16-h}$ changes sign once, from $+$ to $-$. So on $[0.5466,0.9]$: $q\ge\min(q(0.5466),q(0.9))=0.107>0.0923$; on $[0.9,0.95]$: $l\le l(0.9)=0.0878<0.0928=q(0.95)$; on $[0.95,1]$: $l\le l(0.95)=0.0709<0.0754=q(1)$. The supremum is attained or approached inside a compact interval of $(0,1)$ or at the ends, where $g(0)=\frac38$, $g(1^-)=\frac12$; so $\sup g<0.58$. By Step 5 (i), $c_3\ge e_3=\frac{3\pi}{16}>0.589$. $\square$
+$q>0$ on $(0,1]$, and $l\le0$ for $h\le0.5466$. $l$ has its maximum $0.0923$ at $h=0.8489$ and decreases afterwards. $q'/q=\frac1h+\frac1{2(1+h)}-\frac1{1.16-h}$ changes sign once, from $+$ to $-$. So on $[0.5466,0.9]$: $q\ge\min(q(0.5466),q(0.9))=0.107>0.0923$; on $[0.9,0.95]$: $l\le l(0.9)=0.0878<0.0928=q(0.95)$; on $[0.95,1]$: $l\le l(0.95)=0.0709<0.0754=q(1)$. $g$ extends continuously to $[0,1]$ with $g(0)=\frac38$, $g(1)=\frac12$, so the supremum is the maximum over a compact interval and is $<0.58$. By Step 5 (i), $c_3\ge e_3=\frac{3\pi}{16}>0.589$. $\square$
 
 ## 8. Numerical checks
 In progress (code in `code_blind_A/`).

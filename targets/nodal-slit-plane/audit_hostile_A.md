@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `nodal-slit-plane` (N093, part (a), plane cut along a ray)
 
-December 22, 2026, 01:24–01:53 PT. Two versions of `constructor_A.md` were audited completely:
+December 22, 2026, 01:24–01:54 PT. Two versions of `constructor_A.md` were audited completely:
 
 - **current version** ("general version"), md5 `485c925492604885b29550541ce39068` (01:26 PT): law invariant under *one* rotation by an angle $\alpha\notin\pi\mathbb Z$;
 - the version named in the task, md5 `6b0a0b489ea9f2f7373f6e1c6aab6cdf` (01:23 PT): isotropic fields, and a Theorem 4 for the symmetries of the square or the triangle under a uniqueness assumption. The current version contains it and needs no uniqueness.
@@ -113,7 +113,7 @@ So stationarity, ergodicity, all isometries, symmetry of the signs and planarity
 Status word: *partial*. The text of Section 11 is acceptable after F1 and F4. Proposed form:
 ```latex
 \begin{theorem*}[the plane cut along a ray]
-Let $F$ be a centred stationary Gaussian field on $\R^2$ whose spectral measure $\rho$ has no atoms and satisfies $\int|\lambda|^6d\rho<\infty$. Assume that the law
+Let $F$ be a centred stationary Gaussian field on $\R^2$ whose spectral measure $\rho\ne0$ has no atoms and satisfies $\int|\lambda|^6d\rho<\infty$. Assume that the law
 of $F$ is invariant under the rotation by some angle that is not a multiple of $\pi$. This holds for isotropic fields, for instance the random plane wave, and
 for fields with the symmetries of the square. Then almost surely, simultaneously for all rays $r\subset\R^2$, all connected components of $\{x\notin r:F(x)\ne0\}$
 are bounded; in particular all nodal domains of $F$ in half-planes and in sectors of angle less than $2\pi$ are bounded. If the law of $F$ is also invariant under a

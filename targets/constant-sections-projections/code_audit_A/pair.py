@@ -25,7 +25,7 @@ print('kernel element: E(1)=%.3e, max |zeta| at y=%.4f, zeta(1)/max=%.4f' % (flo
 def resid(c): 
     K2 = Body(r['H1'], gr, np.asarray(c, LD)); return K2, np.array([K2.M(x, m[1])[0] - m[0] for x, m in zip(xc, M1)])
 c = np.asarray(c0, LD)
-cuts = [3e-1, 1e-1, 3e-2, 3e-2, 1e-2, 1e-2, 3e-3, 3e-3, 1e-3, 1e-3, 3e-4, 3e-4, 1e-4]
+cuts = [float(v) for v in sys.argv[8].split(",")] if len(sys.argv) > 8 else [1e-4, 1e-4, 1e-4, 1e-5, 1e-5]
 best = (9, None)
 for it, cut in enumerate(cuts):
     K2, R = resid(c); print('   Newton %d (cut %.0e): max |M2-M1| at the collocation directions %.3e   weighted %.2e  [%.0fs]' % (it, cut, abs(R).max(), abs(R*scale).max(), time.time() - t0), flush=True)

@@ -49,6 +49,8 @@ Notation: f(x) = Σ_{j≤n} b_j e^{λ_jx} with arbitrary complex b_j, λ_j; E_a 
 | Theorem 5, Corollaries 6, 3′, Proposition 7 | valid | not among the statements | read | no |
 | unions of at most m intervals | valid (Section 8) | – | found it (conflict of interest: not an independent check) | item (vi) |
 
+The printed form of the last result (`paper/turan-small-sets`, Section 10.2) was read line by line by a further, independent reader: correct, with four small corrections (`paper/turan-small-sets/READING_10_2.md`). For real frequencies Halász's inequality with the same constants also follows from Corollary 2.1 of Lorch and Russell, so this result does not rest on his unread proof.
+
 **Not recorded as proved.** The better rate for unions of at most m intervals, exp(6n√(m(m+1)x/(1−x))) with the factor (30n²)^m (audit, Section 8, improvement 1), has been checked by one reader only. It is not on the sheet.
 
 ## Fixes

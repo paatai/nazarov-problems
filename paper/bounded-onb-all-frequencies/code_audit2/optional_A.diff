@@ -1,0 +1,154 @@
+--- a/main.tex
++++ b/main.tex
+@@ -44,7 +44,7 @@
+ \keywords{exponential sums, uniformly bounded orthonormal bases, Nikolskii-type inequality, frequency groups, obstacle problem, largest subharmonic minorant, entire functions of exponential type, flat vectors}
+ 
+ \begin{abstract}
+-Let $H$ be the span of the exponentials $e^{i\xi_jx}$, $1\le j\le N$, with real frequencies $\xi_1<\dots<\xi_N$, let $I$ be an interval of length one, and let $3I$ be the concentric interval of length three. Nazarov, Oberlin and Thiele considered perturbations of the inner product of $H$ that permit an orthonormal basis of functions with a uniform bound independent of $N$. They could construct such a basis if the frequencies are well separated or well localized, but not in general. We prove that such a perturbation always exists: there are an absolute constant $C$, an inner product on $H$ that lies between $C^{-1}\|\cdot\|^2_{L^2(I)}$ and $C\|\cdot\|^2_{L^2(3I)}$, and an orthonormal basis for it that is bounded by $C$ on $I$. Frequencies with multiplicities are allowed. The proof has two parts. First, every set of $N$ frequencies can be cut into consecutive groups of total diameter $O(N)$ such that the $L^2$ norm of an exponential sum on an interval and the $L^2$ norms of its components in the groups control each other, after a small enlargement of the interval, with absolute constants. The cuts are made on the contact set of an obstacle problem for subharmonic functions. Second, every $N$-dimensional subspace of $\C^n$ has an orthonormal basis of vectors all of whose coordinates are $O(N^{-1/2})$. If the frequencies lie in $k$ intervals of total length at most $KN$, $K\ge1$, then the inner product of $L^2(3I)$ itself has an orthonormal basis that is bounded on $I$ by an absolute constant times $(Kk)^{1/2}$. This contains the case of two polynomial clusters of any sizes at any distance. The proofs give the existence of the bases, not explicit formulas.
++Let $H$ be the span of the exponentials $e^{i\xi_jx}$, $1\le j\le N$, with real frequencies $\xi_1<\dots<\xi_N$, let $I$ be an interval of length one, and let $3I$ be the concentric interval of length three. Nazarov, Oberlin and Thiele considered perturbations of the inner product of $H$ that permit an orthonormal basis of functions with a uniform bound independent of $N$. They could construct such a basis if the frequencies are well separated or well localized, but not in general. We prove that such a perturbation always exists: there are an absolute constant $C$, an inner product on $H$ that lies between $C^{-1}\|\cdot\|^2_{L^2(I)}$ and $C\|\cdot\|^2_{L^2(3I)}$, and an orthonormal basis for it that is bounded by $C$ on $I$. Frequencies with multiplicities are allowed. The proof has two parts. First, every set of $N$ frequencies can be cut into consecutive groups of total diameter $O(N)$ such that the $L^2$ norm of an exponential sum on an interval and the $L^2$ norms of its components in the groups control each other, after a small enlargement of the interval, with absolute constants. The cuts are made on the contact set of an obstacle problem for subharmonic functions. Second, every $N$-dimensional subspace of $\C^n$ has an orthonormal basis of vectors all of whose coordinates are $O(N^{-1/2})$. If the frequencies lie in $k$ intervals of total length at most $KN$, $K\ge1$, then the inner product of $L^2(3I)$ itself has an orthonormal basis that is bounded on $I$ by an absolute constant times $(k+\log K)^{1/2}$. This contains the case of two polynomial clusters of any sizes at any distance. For every set of $N$ frequencies the inner product of $L^2(3I)$ has an orthonormal basis that is bounded on $I$ by an absolute constant times $(1+\log N)^{1/2}$. The proofs give the existence of the bases, not explicit formulas.
+ \end{abstract}
+ 
+ \maketitle
+@@ -122,12 +122,12 @@
+ \begin{theorem}\label{thm:3I}
+ There is an absolute constant $C$ such that the following holds for every multiset $\Xi$ of $N\ge1$ real numbers.
+ \begin{enumerate}
+-\item[(a)] If $\Xi$ is contained in the union of $k\ge1$ intervals of total length at most $KN$, $K\ge1$, then $H(\Xi)$ has a basis $u_1,\dots,u_N$, orthonormal in $L^2(3I)$, with $\sup_I|u_j|\le C\,(Kk)^{1/2}$ for all $j$.
+-\item[(b)] $H(\Xi)$ has a basis $u_1,\dots,u_N$, orthonormal in $L^2(3I)$, with $\sup_I|u_j|\le C\,\bigl(1+\log^+(\diam\Xi/N)\bigr)^{1/2}$ for all $j$.
++\item[(a)] If $\Xi$ is contained in the union of $k\ge1$ intervals of total length at most $KN$, $K\ge1$, then $H(\Xi)$ has a basis $u_1,\dots,u_N$, orthonormal in $L^2(3I)$, with $\sup_I|u_j|\le C\,(k+\log K)^{1/2}$ for all $j$.
++\item[(b)] $H(\Xi)$ has a basis $u_1,\dots,u_N$, orthonormal in $L^2(3I)$, such that for all $j$ one has $\sup_I|u_j|\le C\,\bigl(1+\log^+\min\{N,\diam\Xi/N\}\bigr)^{1/2}$.
+ \end{enumerate}
+ \end{theorem}
+ 
+-Here $\log^+t=\max(\log t,0)$. The well localized case of \cite{NOT} is contained in (b). Let $\cP_d$ be the space of polynomials of degree at most $d$.
++Here $\log^+t=\max(\log t,0)$. By (b), for every $\Xi$ there is a basis that is orthonormal in $L^2(3I)$ and bounded on $I$ by $C(1+\log N)^{1/2}$; the inequality \eqref{eq:nikolskii} gives only the bound $CN^{1/2}$. The well localized case of \cite{NOT} is contained in (b) too. Let $\cP_d$ be the space of polynomials of degree at most $d$.
+ 
+ \begin{maincor}\label{cor:two}
+ There is an absolute constant $C$ such that for all integers $n,m\ge1$ and all real $D\ne0$ the space $\cP_{n-1}\oplus e^{iDx}\cP_{m-1}$ has a basis that is orthonormal in $L^2(3I)$ and bounded by $C$ on $I$.
+@@ -142,6 +142,8 @@
+ 
+ \emph{Theorem~\ref{thm:main}.} We apply Theorem~\ref{thm:cut} with $\eps=\frac14$. For a group of $n$ frequencies in an interval of length $\ell$, normalized Taylor coefficients at the points of a net of spacing comparable to $1/\max(n,\ell)$ satisfy a Bessel inequality, and \eqref{eq:flatB} gives an orthonormal basis of the group whose elements are bounded on $I$ by $C(1+\ell/n)^{1/2}$. Single groups may be very sparse, that is, $\ell/n$ may be large. But by \eqref{eq:sumdiam} the average of the squares of the bounds over all $N$ functions is bounded, and Haar matrices finish the proof.
+ 
++\emph{Theorem~\ref{thm:3I}.} Now the functionals of all groups are treated at the same time. For (a) we bound the sum of the moduli of the $k$ components by a constant times a maximum over $4^k$ choices of phases. This number enters the bound of Theorem~\ref{thm:flat}(b) only through its logarithm. For (b) we cut $\Xi$ at all gaps that are longer than a certain power of $N$. The parts are almost orthogonal in $L^2(3I)$, because an exponential sum with $N$ terms cannot be concentrated on a part of $3I$ whose length is much smaller than $N^{-2}$. So the parts can be treated separately.
++
+ \subsection{Earlier work}\label{ss:earlier}
+ We found no paper that answers the question of \cite{NOT} or takes it up again, except the following. In \cite{P} explicit weights $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ and explicit bases, orthonormal in $L^2(w)$ and bounded on $I$, are given for arithmetic progressions, for well separated frequencies, for polynomial clusters that are far from each other, and for two polynomial clusters of which one has bounded size. For the well separated case see also Demeter \cite{De}.
+ 
+@@ -156,7 +158,7 @@
+ \subsection{What stays open}\label{ss:open}
+ Theorem~\ref{thm:main} gives the existence of a basis. The authors of \cite{NOT} wrote about a construction, and we do not have an explicit basis for general frequencies: the choices in the proof of Theorem~\ref{thm:flat} are not explicit.
+ 
+-A second question is whether the perturbed inner product can be given by a weight. \emph{Is there an absolute constant $C$ such that for every frequency set $\Xi$ there are a measurable function $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ and a basis of $H(\Xi)$, orthonormal in $L^2(w)$ and bounded by $C$ on $I$?} The answer is positive for the sets treated in \cite{P} and, with $w=\one_{3I}$, for the sets in Theorem~\ref{thm:3I}(a) if $K$ and $k$ are bounded. For general $\Xi$ we have only the bound in Theorem~\ref{thm:3I}(b), which grows with $\diam\Xi/N$. The difficulty is that different groups of frequencies are not orthogonal in $L^2(w)$: near the end points of the support of $w$ large groups interact over long distances.
++A second question is whether the perturbed inner product can be given by a weight. \emph{Is there an absolute constant $C$ such that for every frequency set $\Xi$ there are a measurable function $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ and a basis of $H(\Xi)$, orthonormal in $L^2(w)$ and bounded by $C$ on $I$?} The answer is positive for the sets treated in \cite{P} and, with $w=\one_{3I}$, for the sets in Theorem~\ref{thm:3I}(a) if $K$ and $k$ are bounded. For general $\Xi$ and $w=\one_{3I}$ we have only the bound $C(1+\log N)^{1/2}$ of Theorem~\ref{thm:3I}(b). The difficulty is that different groups of frequencies are not orthogonal in $L^2(w)$: near the end points of the support of $w$ large groups interact over long distances.
+ 
+ \section{Flat orthonormal bases: proof of Theorem~\ref{thm:flat}}\label{s:flat}
+ 
+@@ -576,6 +578,7 @@
+ \[
+ \sum_{\psi\in\Psi}|\psi(f)|^2\le C_4T\int_{I_1}|f|^2\,dx,\qquad\sup_I|f|\le4\max_{\psi\in\Psi}|\psi(f)|,\qquad\max_{\psi\in\Psi}|\psi(f)|^2\le C_4\,n\int_{I_1}|f|^2\,dx .
+ \]
++If $f\in H(\Lambda')$ for a frequency set $\Lambda'\subset\Lambda$, then the last inequality holds with $\#\Lambda'$ in place of $n$.
+ \end{lemma}
+ 
+ \begin{proof}
+@@ -591,11 +594,38 @@
+ \[
+ \sum_{p\in\mathcal N}\sum_{k\ge0}|\psi_{p,k}(f)|^2\le\frac4{\pi\rho^2}\int_{-\rho}^\rho\int_{-1/4}^{5/4}|f(x+iy)|^2\,dx\,dy\le\frac{8e}{\pi\rho}\int_{I_1}|f|^2\,dx=\frac{16eC_3T}\pi\int_{I_1}|f|^2\,dx .
+ \]
+-By the same lemma and \eqref{eq:BE} with $\delta=\frac18$, $|\psi_{p,k}(f)|\le\sup_{D(p,\rho)}|f|\le e^{1/2}\sup_{I_2}|f|\le e^{1/2}(8n)^{1/2}\|f\|_{L^2(I_1)}$. So the first and the third inequality hold for every finite set of these functionals.
++By the same lemma and \eqref{eq:BE} with $\delta=\frac18$, $|\psi_{p,k}(f)|\le\sup_{D(p,\rho)}|f|\le e^{1/2}\sup_{I_2}|f|\le e^{1/2}(8n)^{1/2}\|f\|_{L^2(I_1)}$; in the last step $n$ can be replaced by $\#\Lambda'$ if $f\in H(\Lambda')$. So the first and the third inequality and the last statement hold for every finite set of these functionals.
+ 
+ For $x\in I$ there is a $p\in\mathcal N$ with $|x-p|\le\rho/4$, and Taylor's formula gives $|f(x)|\le\sum_k2^{-k}|\psi_{p,k}(f)|$. Since $H(\Lambda)$ is finite-dimensional, there is a number $C_\Lambda$ with $|f|\le C_\Lambda\sup_I|f|$ on all discs $D(p,\rho)$, $f\in H(\Lambda)$. By Cauchy's estimates $|\psi_{p,k}(f)|\le2^{-k}C_\Lambda\sup_I|f|$. Choose $k_0$ such that $\sum_{k>k_0}4^{-k}C_\Lambda\le\frac12$. Then $\sup_I|f|\le2\max_p\sum_{k\le k_0}2^{-k}|\psi_{p,k}(f)|\le4\max_{p,\,k\le k_0}|\psi_{p,k}(f)|$. So $\Psi=\{\psi_{p,k}:p\in\mathcal N,\ k\le k_0\}$ has all the properties. The number of the functionals depends on $\Lambda$, but the constants do not.
+ \end{proof}
+ 
++The last lemma of this section is used only for Theorem~\ref{thm:3I}(b).
++
++\begin{lemma}\label{lem:endpoints}
++There are absolute constants $c_1\in(0,1]$ and $C$ such that for every frequency set $\Lambda$ with $n$ elements and all $f\in H(\Lambda)$
++\[
++|f(x)|\le C\,n\,\|f\|_{L^2(3I)}\qquad(-1-c_1n^{-2}\le x\le2+c_1n^{-2}).
++\]
++\end{lemma}
++
++\begin{proof}
++\emph{Half-lines.} First we show that
++\begin{equation}\label{eq:halfline}
++|f(x)|^2\le2n\alpha\int_0^\infty|f(x-t)|^2e^{-2\alpha t}\,dt\qquad(f\in H(\Lambda),\ x\in\R,\ \alpha>0).
++\end{equation}
++Let $\mu_1,\dots,\mu_n$ be the numbers $\alpha+i\lambda$, $\lambda\in\Lambda$, each of them repeated $m(\lambda)$ times. The functions $f(x-t)e^{-\alpha t}$ of $t$ with $f\in H(\Lambda)$ form an $n$-dimensional space $W\subset L^2(0,\infty)$. The Laplace transform maps $W$ onto the space of the rational functions that vanish at infinity and whose poles are, with multiplicities, among $-\mu_1,\dots,-\mu_n$. So there are $e_1,\dots,e_n\in W$ with the Laplace transforms
++\[
++\hat e_k(s)=\frac{(2\alpha)^{1/2}}{s+\mu_k}\prod_{j<k}\frac{s-\bar\mu_j}{s+\mu_j}\qquad(1\le k\le n).
++\]
++They are orthonormal in $L^2(0,\infty)$. This follows from Plancherel's theorem: the products have modulus $1$ for $\re s=0$ and $\int_\R2\alpha|iy+\mu_k|^{-2}dy=2\pi$; and for $j<k$ the function $\hat e_k\overline{\hat e_j}$ is equal on the imaginary axis to the function $-2\alpha(s+\mu_k)^{-1}(s+\mu_j)^{-1}\prod_{j<i<k}(s-\bar\mu_i)(s+\mu_i)^{-1}$, which is holomorphic for $\re s\ge0$ and $O(|s|^{-2})$ at infinity, so its integral over the imaginary axis is zero. Moreover, $e_k(0)=\lim_{s\to+\infty}s\,\hat e_k(s)=(2\alpha)^{1/2}$. For $g=\sum_kb_ke_k\in W$ therefore $|g(0)|^2=2\alpha|\sum_kb_k|^2\le2n\alpha\int_0^\infty|g|^2dt$. This is \eqref{eq:halfline}.
++
++\emph{The interval.} Let $\alpha=C_5n$ with a large absolute constant $C_5$, let $c_1=1/(8C_5)$, $J_*=[-1-c_1n^{-2},2+c_1n^{-2}]$ and $S=\sup_{J_*}|f|^2$. Let $x\in J_*$ and $x\ge\frac12$. For $0\le t\le1$ the point $x-t$ is in $J_*$, and it is in $3I$ except for a set of $t$ of length at most $c_1n^{-2}$. For $t\ge1$ we have $|f(x-t)|^2\le(Ct)^{2n-2}S\le e^{C_5nt}S$ by \eqref{eq:turan} for the intervals $[x-1,x]\subset[x-t,x]$. So \eqref{eq:halfline} gives
++\[
++|f(x)|^2\le2C_5n^2\Bigl(\|f\|_{L^2(3I)}^2+\frac{c_1}{n^2}S+S\int_1^\infty e^{-C_5nt}\,dt\Bigr)\le2C_5n^2\|f\|_{L^2(3I)}^2+\frac S2 .
++\]
++For $x<\frac12$ we apply this to the function $f(1-\cdot)$. Hence $S\le4C_5n^2\|f\|_{L^2(3I)}^2$.
++\end{proof}
++
+ \section{All frequency sets: proof of Theorem~\ref{thm:main}}\label{s:main}
+ 
+ Let $\Xi$ be a multiset of $N\ge1$ real numbers. We apply Theorem~\ref{thm:cut} with $\eps=\frac14$ and get the groups $\Xi_1,\dots,\Xi_r$. Let $n_i=\#\Xi_i$ and $T_i=\max(n_i,\diam\Xi_i)$. By \eqref{eq:sumdiam}
+@@ -638,22 +668,53 @@
+ \sum_{l=1}^{k''}\int_{I_1}|v_{(l)}|^2dx\le C\sum_{i=1}^r\int_{I_1^{1/4}}|v_i|^2dx\le C\int_{3I}|v|^2dx .
+ \end{equation}
+ 
+-\emph{The basis.} Let $n_l=\#\Lambda_l$ and $T_l=\max(n_l,\diam\Lambda_l)$. By \eqref{eq:merged}, $\sum_lT_l\le(K+41)N$. Let $\Psi_l$ be the set of functionals of Lemma~\ref{lem:functionals} for $\Lambda_l$ and $T_l$, and let $\cH$ be $H(\Xi)$ with the inner product of $L^2(3I)$. We consider all functionals $v\mapsto T_l^{-1/2}\psi(v_{(l)})$ with $1\le l\le k''$ and $\psi\in\Psi_l$. By Lemma~\ref{lem:functionals} and \eqref{eq:mergedL2}
++\emph{The basis.} Let $n_l=\#\Lambda_l$ and $T=(K+41)N$. By \eqref{eq:merged} there are real numbers $c_l$ such that all the frequency sets $\Lambda_l-c_l$ are contained in $[-\frac T2,\frac T2]$. Let $\Lambda$ be their union, with the sums of the multiplicities. Then $\#\Lambda=N\le T$. Let $\Psi$ be the set of functionals of Lemma~\ref{lem:functionals} for $\Lambda$ and $\ell=T$. For $v\in H(\Xi)$ let $g_l(x)=e^{-ic_lx}v_{(l)}(x)$. Then $g_l\in H(\Lambda_l-c_l)\subset H(\Lambda)$ and $|g_l|=|v_{(l)}|$ on $\R$. For $\omega\in\Omega=\{1,i,-1,-i\}^{k''}$ let $v_\omega=\sum_l\omega_lg_l\in H(\Lambda)$. Let $\cH$ be $H(\Xi)$ with the inner product of $L^2(3I)$. We consider all functionals $v\mapsto\psi(v_\omega)$ on $\cH$ with $\psi\in\Psi$ and $\omega\in\Omega$. By the last statement of Lemma~\ref{lem:functionals}, the Cauchy--Schwarz inequality and \eqref{eq:mergedL2}
++\[
++|\psi(v_\omega)|\le\sum_{l=1}^{k''}(C_4n_l)^{1/2}\|v_{(l)}\|_{L^2(I_1)}\le(C_4N)^{1/2}\Bigl(\sum_{l=1}^{k''}\|v_{(l)}\|_{L^2(I_1)}^2\Bigr)^{1/2}\le(C_6N)^{1/2}\|v\|_{L^2(3I)} .
++\]
++As $\sum_{\omega\in\Omega}\omega_l\overline{\omega_{l'}}=0$ for $l\ne l'$, the first inequality in Lemma~\ref{lem:functionals} and \eqref{eq:mergedL2} give
++\[
++\sum_{\omega\in\Omega}\sum_{\psi\in\Psi}|\psi(v_\omega)|^2=4^{k''}\sum_{l=1}^{k''}\sum_{\psi\in\Psi}|\psi(g_l)|^2\le4^kC_4T\sum_{l=1}^{k''}\int_{I_1}|v_{(l)}|^2dx\le C\,4^kKN\int_{3I}|v|^2dx .
++\]
++So Theorem~\ref{thm:flat}(b) can be applied to the functionals $(C_6N)^{-1/2}\psi(v_\omega)$ with $B=C\,4^kK$. It gives an orthonormal basis $u_1,\dots,u_N$ of $\cH$ such that, for $v=u_j$ and for all $\psi$ and $\omega$,
++\[
++|\psi(v_\omega)|\le(C_6N)^{1/2}\cdot C\Bigl(\frac{1+\log(C4^kK)}N\Bigr)^{1/2}\le C\,(k+\log K)^{1/2} .
++\]
++Let $v=u_j$ and $x\in I$. For every $l$ there is an $\omega_l\in\{1,i,-1,-i\}$ with $|g_l(x)|\le\sqrt2\,\re(\omega_lg_l(x))$. For this $\omega$ the second inequality in Lemma~\ref{lem:functionals} gives
++\[
++|u_j(x)|\le\sum_{l=1}^{k''}|g_l(x)|\le\sqrt2\,|v_\omega(x)|\le4\sqrt2\,\max_{\psi\in\Psi}|\psi(v_\omega)|\le C\,(k+\log K)^{1/2}.\qedhere
++\]
++\end{proof}
++
++For (b) we need the following lemma.
++
++\begin{lemma}\label{lem:far}
++Let $\Xi$ be a frequency set with $N$ elements, let $c_1$ be the constant of Lemma~\ref{lem:endpoints}, and let $0<\eps\le c_1N^{-2}$. Let $\Xi=\Xi'\cup\Xi''$ with $\min\Xi''-\max\Xi'>10N/\eps$. Then
++\[
++\Bigl|\int_{3I}f\,\bar g\,dx\Bigr|\le C\,\eps N^2\,\|f\|_{L^2(3I)}\,\|g\|_{L^2(3I)}\qquad(f\in H(\Xi'),\ g\in H(\Xi'')).
++\]
++\end{lemma}
++
++\begin{proof}
++We use the groups $\Xi_1,\dots,\Xi_r$ and the functions $m_j=M_j-M_{j-1}$ and $\kappa_j$ of Section~\ref{s:groups} for this $\eps$. By \eqref{eq:sumdiam} no group contains points of $\Xi'$ and of $\Xi''$. So $\Xi'=\Xi_1\cup\dots\cup\Xi_p$ with $1\le p<r$. Let $\Phi=m_1+\dots+m_p=M_p-M_0$ and $\kappa=\kappa_1+\dots+\kappa_p$. On $\R$ we have $|\Phi|\le|\chi_p-\chi_0|+e_p+e_0\le C$. By \eqref{eq:components}, $\kappa*f=f$ for $f\in H(\Xi')$. Let $\kappa^*(t)=\overline{\kappa(-t)}$. Its Fourier transform on $\R$ is $\overline\Phi$, and $\kappa^**g=0$ for $g\in H(\Xi'')$; the proof is the same as that of \eqref{eq:components}, because by \eqref{eq:jets} the entire function $\overline{\Phi(\bar z)}$ vanishes at every $\xi\in\Xi''$ at least to the order $m(\xi)$.
++
++Let $f$ and $g$ be as in the lemma. We insert $f=\kappa*f$ and change the order of the integrations:
+ \[
+-\sum_{l=1}^{k''}\sum_{\psi\in\Psi_l}\frac{|\psi(v_{(l)})|^2}{T_l}\le C\sum_{l=1}^{k''}\int_{I_1}|v_{(l)}|^2dx\le C\int_{3I}|v|^2dx\qquad(v\in H(\Xi)).
++\int_{3I}f\,\bar g\,dx=\int_\R f\,\overline G\,dy,\qquad G=\kappa^**(g\one_{3I}).
+ \]
+-So \eqref{eq:flatB}, with an absolute constant in place of $B$, gives an orthonormal basis $u_1,\dots,u_N$ of $\cH$ with $|\psi((u_j)_{(l)})|\le C(T_l/N)^{1/2}$ for all $j$, $l$ and $\psi\in\Psi_l$. By Lemma~\ref{lem:functionals}, $\sup_I|(u_j)_{(l)}|\le C(T_l/N)^{1/2}$. Since $u_j=\sum_l(u_j)_{(l)}$, the Cauchy--Schwarz inequality gives
++As $\kappa^*$ vanishes outside $[-\eps,\eps]$, we have $G(y)=(\kappa^**g)(y)=0$ if $[y-\eps,y+\eps]\subset3I$, and $G(y)=0$ if $[y-\eps,y+\eps]\cap3I=\emptyset$. So $G$ vanishes outside the two intervals $U_b=[b-\eps,b+\eps]$, $b\in\{-1,2\}$, and on $U_b$ it depends only on $g$ on the set $3I\cap[b-2\eps,b+2\eps]$ of length $2\eps$. By Plancherel's theorem and Lemma~\ref{lem:endpoints}, applied twice,
+ \[
+-\sup_I|u_j|\le C\sum_{l=1}^{k''}\Bigl(\frac{T_l}N\Bigr)^{1/2}\le C\Bigl(\frac{k''}N\sum_{l=1}^{k''}T_l\Bigr)^{1/2}\le C\,\bigl(k(K+41)\bigr)^{1/2}\le C\,(Kk)^{1/2}.\qedhere
++\|G\|_{L^2(U_b)}\le\sup_\R|\Phi|\,(2\eps)^{1/2}\sup_{3I}|g|\le C\,\eps^{1/2}N\|g\|_{L^2(3I)},\qquad\|f\|_{L^2(U_b)}\le(2\eps)^{1/2}\sup_{U_b}|f|\le C\,\eps^{1/2}N\|f\|_{L^2(3I)} .
+ \]
++The Cauchy--Schwarz inequality finishes the proof.
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:3I}\textup{(b)}]
+-Let $T=\max(N,\diam\Xi)$, let $\Psi$ be the set of functionals of Lemma~\ref{lem:functionals} for $\Lambda=\Xi$, and let $\cH$ be $H(\Xi)$ with the inner product of $L^2(3I)$. We write $(C_4N)^{-1/2}\psi(f)=\ip f{a_\psi}$ with $a_\psi\in\cH$. By the third inequality in the lemma $|a_\psi|\le1$, and by the first one \eqref{eq:bessel} holds with $B=T/N\ge1$. Theorem~\ref{thm:flat}(b) gives an orthonormal basis $u_1,\dots,u_N$ of $\cH$ with
++The case $k=1$, $K=\max(1,\diam\Xi/N)$ of (a) gives a basis with the bound $C(1+\log^+(\diam\Xi/N))^{1/2}$. It remains to find a basis that is orthonormal in $L^2(3I)$ and bounded on $I$ by $C(1+\log N)^{1/2}$. For $N=1$ this is trivial. Let $N\ge2$ and $\eps=c_2N^{-4}$, where $c_2\in(0,c_1]$ is an absolute constant that we choose below. We cut $\Xi$ at all gaps that are longer than $10N/\eps$. The parts have at most $N$ points, and their diameters are at most $10N^2/\eps=10N^6/c_2$. By what has been proved, the space $H(\Xi^\circ)$ of every part $\Xi^\circ$ has a basis that is orthonormal in $L^2(3I)$ and bounded on $I$ by $C(1+\log N)^{1/2}$. Let $f_1,\dots,f_N$ be the union of these bases. This is a basis of $H(\Xi)$. Let $\int_{3I}f_i\bar f_j\,dx=\delta_{ij}+E_{ij}$. If $f_i$ and $f_j$ belong to the same part, then $E_{ij}=0$. Otherwise there is a cut between the two parts, and Lemma~\ref{lem:far} gives $|E_{ij}|\le C\eps N^2=Cc_2N^{-2}\le\frac12N^{-2}$, if $c_2$ is small enough. For $q\ge1$ the entries of the matrix $E^q$ have at most the modulus $N^{q-1}(\frac12N^{-2})^q\le2^{-q}N^{-2}$. So the matrix $\mathrm{Id}+E$ is positive definite, and the entries of
+ \[
+-|\psi(u_j)|\le(C_4N)^{1/2}\cdot C\Bigl(\frac{1+\log(T/N)}N\Bigr)^{1/2}\le C\Bigl(1+\log^+\frac{\diam\Xi}N\Bigr)^{1/2}
++A=(\mathrm{Id}+E)^{-1/2}=\sum_{q\ge0}\binom{-1/2}qE^q
+ \]
+-for all $j$ and all $\psi\in\Psi$, and the second inequality in the lemma finishes the proof.
++differ from those of the identity by at most $N^{-2}$. The functions $u_i=\sum_jA_{ij}f_j$ form a basis of $H(\Xi)$ that is orthonormal in $L^2(3I)$, and $\sup_I|u_i|\le(1+N\cdot N^{-2})\max_j\sup_I|f_j|\le C(1+\log N)^{1/2}$.
+ \end{proof}
+ 
+ The proof of (a) shows where many groups cause a loss: a basis function may have components of comparable size in all groups. For the inner product $\ip\cdot\cdot_*$ this does not happen, because different groups are orthogonal and one can choose the basis group by group before the absorption.

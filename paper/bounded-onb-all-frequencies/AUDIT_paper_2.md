@@ -2,13 +2,14 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: "Bounded orthonormal bases for exponential sums with arbitrary frequencies"
 
-First version 01:45 PT, 22 December 2026. The report of the other paper audit was not opened.
+First version 01:34 PT, final version 01:58 PT, 22 December 2026. The report and the folder of the other paper audit were not opened.
 
 - **Audited file:** `main.tex`, md5 `bac6b093a9312d2828c2e441cb6aaf4f` (16 pages), at the start and at the end.
 - **Verdict: ACCEPT WITH FIXES. 0 FATAL, 0 MAJOR, 9 MINOR.**
 - All proofs were read line by line and re-derived. Every numbered statement is correct as printed, its hypotheses are stated, its proof is complete, and the constants are absolute where the paper says so.
 - The nine minor points: one short argument in Lemma 2.1, two wordings (abstract, Remark 4.2), six points of credit and literature. No statement and no number of a statement changes.
 - **Fixes:** `code_audit2/fixes.diff` (use `patch -p1` in the folder of the paper). Tested on a copy: 17 pages, three runs, no error, no warning, no overfull or underfull line.
+- **Optional, not needed for acceptance (Section 7):** three separate diffs with complete proofs. A: Theorem 4 with the better bounds (k+log K)^{1/2} and C(1+log N)^{1/2} for every Ξ. B: Theorem 3 implies a conjecture of Shiffman (2015) on orthonormal bases of holomorphic sections. C: Theorem 3(b) is sharp in every dimension. They need a second check before they are used.
 
 ## 1. The statements
 
@@ -107,3 +108,27 @@ Author line and `pdfauthor` are exactly as required. There is one unnumbered Ack
 ## 6. Novelty
 
 Searches for: flat orthonormal bases of subspaces, uniformly bounded orthonormal bases of finite-dimensional spaces, bounded Christoffel function and bounded bases, partitions of frequency sets into almost orthogonal clusters, papers that cite [NOT]. I found no earlier proof of Theorems 1–4 and Corollary 5. The nearest results are those in F6 (all for special spaces, by explicit functions), [LTY] (one representation by functions on (0,1), no orthonormal basis), and random bases with a logarithmic loss.
+
+## 7. Optional additions (separate diffs, complete proofs, second check needed)
+
+Each diff applies after `fixes.diff`, in any order and in any combination (all combinations compiled, 17 to 19 pages, no warning). No number of an existing statement changes. The numbers of Theorems 1, 3, 4 and Corollary 5, which the companion paper cites, stay; what it quotes from Theorem 4 stays true.
+
+**A. `optional_A.diff`: better bounds in Theorem 4 for the inner product of L²(3I).**
+- (a) C(k+log K)^{1/2} in place of C(Kk)^{1/2}. Proof: put all merged groups on one common interval by modulations, use the functionals of Lemma 5.2 for v_ω = Σ_l ω_l e^{−ic_l x} v_(l) with ω ∈ {1,i,−1,−i}^k, and apply Theorem 3(b). The norms are ≤ (CN)^{1/2}, the Bessel constant is ≤ C4^kK after normalization, and Σ_l|v_(l)(x)| ≤ √2 max_ω|v_ω(x)|. The case k = 1 contains the old part (b).
+- (b) C(1+log⁺min{N, diam Ξ/N})^{1/2}, hence C(1+log N)^{1/2} for every Ξ, without the diameter. Proof: a new Lemma 5.3 (|f(x)| ≤ Cn‖f‖_{L²(3I)} up to the distance c/n² outside 3I, by the inequality |h(0)|² ≤ 2ΣRe μ_j‖h‖² for exponential sums on a half-line and Turán's lemma); a new Lemma 7.1 (two parts of Ξ on the two sides of a gap longer than 10N/ε have cosine at most CεN² in L²(3I), by the multipliers of Section 4); then cut at the gaps longer than CN⁵, use the first bound in each part, and orthonormalize symmetrically.
+- This also improves the sentence in Section 1.5 on what is known for the weight 1_{3I}.
+
+**B. `optional_B.diff`: new Section 8 with Proposition 8.1 and Theorem 6.** Form (1.6) gives: if finitely many functionals ψ satisfy sup_X|f| ≤ A max|ψ(f)| and Σ|ψ(f)|² ≤ BN‖f‖² on an N-dimensional space of bounded functions, then there is an orthonormal basis bounded by CAB^{1/2}. For H⁰(M, L^k), L a positive line bundle over a compact Kähler manifold, the values at a net of mesh ck^{−1/2} have this property (sub-mean value inequality, Cauchy's estimates, dim H⁰(M, L^k) ≥ ck^m). So these spaces have orthonormal bases that are bounded uniformly in k. Shiffman conjectured this in Contemp. Math. 644 (2015); I found proofs only for projective space (Rudin's problem, F6) and for a proportion less than 1 of the dimension. This may deserve an entry of its own. If B is used, one sentence should be added to the abstract by hand.
+
+**C. `optional_C.diff`: Remark 2.7.** With orthogonal sums of the example, the order ((1+log B)/N)^{1/2} in Theorem 3(b) is best possible for all N ≥ log_5 B, not only for one N.
+
+`code_audit2/checks.py` (output `checks.txt`) contains numerical sanity checks of Lemmas 2.1 and 2.3, of the cut-off function, of the example after Proposition 3.1, and of Lemmas 5.3 and 7.1 of part A. They are evidence only.
+
+## 8. Files (md5)
+
+- `main.tex` (audited): bac6b093a9312d2828c2e441cb6aaf4f
+- `code_audit2/fixes.diff`: 999ae9143ef0be5a77772ec02948a431 (gives `main.tex` with md5 df61983cff1f5a52e4b081b9372e1f6a)
+- `code_audit2/optional_A.diff`: f4d30b95f61272583ab715fcdbee0f46
+- `code_audit2/optional_B.diff`: 5eacaea8796902dcbc50e670771054b7
+- `code_audit2/optional_C.diff`: c292360bae4b9f0f1a184f3375e06bfd
+- `code_audit2/checks.py`: 1fc2f3dcd469d3093b2040d981d72101

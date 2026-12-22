@@ -402,7 +402,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Status: PARTIALLY SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - Heo–Nazarov–Seeger, Acta Math. 206 (2011), prove the endpoint for $d\ge4$, $p>\frac{2(d-1)}{d-3}$.
-  - The $\varepsilon$-loss conjecture (P062-Q2) is UNCLEAR in `E2_approx_fourier.md`, because of an unrefereed, machine-generated October 2026 preprint that claims it in all dimensions. That preprint's main theorem keeps the $\varepsilon$-loss, and per E2 its §8 shows that the endpoint fails for $p\le p_c=\frac{2d}{d-1}$, outside the conjectured range. This item is therefore unaffected, and there is no conflict with E2.
+  - The $\varepsilon$-loss conjecture (P062-Q2) is SOLVED (preprint) since 2026-12-22, after two complete independent readings (see `E2_approx_fourier.md`). On 2026-12-06 it was UNCLEAR there, because of an unrefereed, machine-generated October 2026 preprint that claims it in all dimensions. That preprint's main theorem keeps the $\varepsilon$-loss, and per E2 its §8 shows that the endpoint fails for $p\le p_c=\frac{2d}{d-1}$, outside the conjectured range. This item is therefore unaffected, and there is no conflict with E2.
   - $\varepsilon$-loss results:
     - $d=2$: Guth–Wang–Zhang, Ann. of Math. 192 (2020), arXiv:1909.10693;
     - $p\ge\frac{2(d+1)}{d-1}$: Bourgain–Demeter;
@@ -1039,6 +1039,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Searches done (all 2026-12-06): as for P004-Q4 (same literature): arXiv abs:"log-integrability" (21); abs:"Zygmund" AND abs:"lacunary" AND abs:"Fourier" (6, nothing on β*); OpenAlex fulltext.search "Zygmund lacunary" (19); WebSearch (5, paraphrased).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the upper bound comes from a two-step Turán-type argument whose loss seems intrinsic, while the lower bound uses only arcs;
   suggested angle=look for better lower-bound examples using non-arc sets E adapted to a random Zygmund spectrum (pushing β* above 1 may be easier than lowering 2).
+- 2026-12-22: status unchanged (STILL OPEN in the literature; partial results of this project on the sheet N133). Reference added: O. Kovrizhkin, J. Math. Anal. Appl. 288 (2003), 606–633, Lemma 1, has the exponent 2 with a logarithm in place of ε. This project: log C(E,Λ) ≤ C·R(Λ)²/μ(E)² with an absolute constant, so the exponent 2 holds without loss, and 4/p in place of 4/p+ε when DΛ ∈ Λ(p) (sheet N133, "The power 2 without loss"; `targets/hadamard-log-power/second_check_proposition_B.md`). β* ∈ [1,2] is unchanged.
 - Our progress (verified, from `problems.yaml`): N133 — partial; see [sheet](problems/N133-optimal-exponent-in-the-quantitative-zygmund-the/problem.pdf), `targets/zygmund-exponent/AUDIT.md`.
 
 ### P005-Q5: Semi-one-sided uniqueness without the logarithmic factor
@@ -1981,7 +1982,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Statement: Using the real-variable (Hilbert-transform) method of Havin–Mashreghi–Nazarov, prove the Beurling–Malliavin theorem in the form stated in P038 (§3.4, p. 730): if Ω = |log ω| ∈ L¹(dP) and the Dirichlet-type energy E(Ω/x) < ∞, then for every p ∈ [1, ∞) the space L^p_ω contains a nonzero function with spectrum of arbitrarily small width, and (p = ∞) for every ε > 0 the regularized majorant ω_ε(x) = |Ext ω|(x + iε) is fully admissible (ω itself if Ω ∈ Lip₁(ℝ)).
 - Status: STILL OPEN.
 - Evidence:
-  - No elementary or real-variable proof of the energy theorem has been found.
+  - No elementary or real-variable proof of the energy theorem has been found in the literature (for the solution of this project see the last line of this block).
   - The real-variable method has been extended only from Lipschitz Ω to the classes V_β: I. Vasilyev, "A generalization of the Beurling–Malliavin majorant theorem", Anal. PDE 17 (2024) 3355–3369, arXiv:2203.16674. Theorem 1.1 covers Ω ∈ L¹(dP) ∩ V_β, meaning Ω is β-Hölder on each dyadic block J_j with constants κ_j satisfying Σ_j 2^{−|j|} κ_j^{1/(1−β)} < ∞. This class does not contain general finite-energy Ω.
   - The Belov–Havin survey, arXiv:1309.7130, gives no elementary proof.
 - Most recent confirmation of openness: Limani, arXiv:2604.24900 (April 2026), on BM1 under the energy condition: "The proof is, again, long, and we refer the reader to [Koosis] and [Havin–…] for details."
@@ -3976,6 +3977,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=every known lower-bound proof goes through a covering lemma with exponential overlap, while known dimension-free maximal estimates are upper bounds;
   suggested angle=numerically evaluate \(\|M_uf\|_p/\|f\|_p\) for radial test functions (Gaussians, ball indicators, truncated powers) for the uncentered ball operator as \(n\) grows. This decides between exponential decay and a dimension-free bound before attempting a proof.
 - 2026-12-21: consequence of the theorem under P089-Q1 for part (b): for \(n\ge3\), \(1<p<n/(n-2)\) and every \(K\), \(\varepsilon(n,p,\lambda)\ge\varepsilon(n,p,0)\ge c(n,p)>0\) for all \(\lambda\in[0,1]\), because \(M_\lambda\ge M_0\); so there is no decay as \(\lambda\to0\) in this range (sheet N029, item (v)). For balls and \(p\ge n/(n-2)\) a quantitative lower bound as \(\lambda\to0\) is still missing.
+- 2026-12-22: part (a) for \(\lambda=1\) and Euclidean balls is settled by this project: \(\inf_{f\ge0}\|M_1f\|_p^p/\|f\|_p^p=\frac p{p-1}\) for every \(n\ge1\) and \(1<p<\infty\), so there is no dependence on \(n\) (new for \(n\ge2\) as far as we can tell; \(n=1\): Lerner, J. Anal. Math. 112 (2010)). For every symmetric convex \(K\) the gain at \(\lambda=1\) is at most \((p/(p-1))^{1/p}-1\). Still open: the sharp constant for cubes and \(n\ge2\); sharp constants for \(\lambda<1\); part (b) as above (sheet N029, item (ix)).
 - Our progress (verified, from `problems.yaml`): N029 — partial; see [sheet](problems/N029-the-true-dependence-of-a-n-p-1-on-the-dimension/problem.pdf), `targets/uncentered-maximal-dimension/AUDIT.md`.
 
 ### P108-Q2: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
@@ -4242,7 +4244,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Searches done (2026-12-06): as for P117-Q1, P117-Q2 and P120-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=as P117-Q2;
   suggested angle=test whether the Beckmann-boundary and Fourier-positivity method of Han–Wang (arXiv:2611.09620) extends from p = 1 to p ∈ (1,2).
-- 2026-12-21: the status stays PARTIALLY SOLVED; p = 1 is settled (P120-Q1). Corollary, derived by two readers of this project (sheet N207, item (6)): c_p, T_p ≥ (2/π)^{(4−3p)/2} for 1 < p ≤ 4/3, so c_p and T_p tend to √(2/π) as p → 1. It combines the bound ‖∇Δ^{−1}(g − Eg)‖_∞ ≤ √(π/2)‖g‖_∞ of Tomar and of Han–Wang with the quartic inequality of this project (N207, item (2), q = 4). Open: c_p and T_p for 1 < p < 4/3.
+- 2026-12-21: the status stays PARTIALLY SOLVED; p = 1 is settled (P120-Q1). Corollary, derived by two readers of this project (sheet N207, now item (5), with a complete proof since 2026-12-22): c_p, T_p ≥ (2/π)^{(4−3p)/2} for 1 < p ≤ 4/3, so c_p and T_p tend to √(2/π) as p → 1. It combines the bound ‖∇Δ^{−1}(g − Eg)‖_∞ ≤ √(π/2)‖g‖_∞ of Tomar and of Han–Wang with the quartic inequality of this project (N207, item (2), q = 4). Open: c_p and T_p for 1 < p < 4/3.
 - 2026-12-22: the status stays PARTIALLY SOLVED. The bound (2/π)^{(4−3p)/2} ≤ c_p ≤ T_p ≤ 1 for 1 ≤ p ≤ 4/3 now has a complete proof in this project (sheet N207, item (5), `targets/poincare-cube-lp-2/AUDIT.md`; hostile audit and blind reconstruction passed); it no longer rests on the two preprints. Exact values: √(2/π) at p = 1, and 1 for 4/3 ≤ p ≤ 2. Open: c_p and T_p for every p with 1 < p < 4/3. A search on 2026-12-22 found nothing new for 1 < p < 4/3.
 - Our progress (verified, from `problems.yaml`): N207 — partial; see [sheet](problems/N207-best-constants-c-p-t-p-in-the-l-p-poincar-sobole/problem.pdf), `targets/cube-poincare-duality/AUDIT.md`.
 

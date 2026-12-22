@@ -464,7 +464,7 @@
 - Searches done (2026-12-06): as for P117-Q1, P117-Q2 and P120-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=as P117-Q2;
   suggested angle=test whether the Beckmann-boundary and Fourier-positivity method of Han–Wang (arXiv:2611.09620) extends from p = 1 to p ∈ (1,2).
-- 2026-12-21: the status stays PARTIALLY SOLVED; p = 1 is settled (P120-Q1). Corollary, derived by two readers of this project (sheet N207, item (6)): c_p, T_p ≥ (2/π)^{(4−3p)/2} for 1 < p ≤ 4/3, so c_p and T_p tend to √(2/π) as p → 1. It combines the bound ‖∇Δ^{−1}(g − Eg)‖_∞ ≤ √(π/2)‖g‖_∞ of Tomar and of Han–Wang with the quartic inequality of this project (N207, item (2), q = 4). Open: c_p and T_p for 1 < p < 4/3.
+- 2026-12-21: the status stays PARTIALLY SOLVED; p = 1 is settled (P120-Q1). Corollary, derived by two readers of this project (sheet N207, now item (5), with a complete proof since 2026-12-22): c_p, T_p ≥ (2/π)^{(4−3p)/2} for 1 < p ≤ 4/3, so c_p and T_p tend to √(2/π) as p → 1. It combines the bound ‖∇Δ^{−1}(g − Eg)‖_∞ ≤ √(π/2)‖g‖_∞ of Tomar and of Han–Wang with the quartic inequality of this project (N207, item (2), q = 4). Open: c_p and T_p for 1 < p < 4/3.
 - 2026-12-22: the status stays PARTIALLY SOLVED. The bound (2/π)^{(4−3p)/2} ≤ c_p ≤ T_p ≤ 1 for 1 ≤ p ≤ 4/3 now has a complete proof in this project (sheet N207, item (5), `targets/poincare-cube-lp-2/AUDIT.md`; hostile audit and blind reconstruction passed); it no longer rests on the two preprints. Exact values: √(2/π) at p = 1, and 1 for 4/3 ≤ p ≤ 2. Open: c_p and T_p for every p with 1 < p < 4/3. A search on 2026-12-22 found nothing new for 1 < p < 4/3.
 
 ### P120-Q3: Discrete surface-measure constant σ(p) (is σ(1) = 1?)

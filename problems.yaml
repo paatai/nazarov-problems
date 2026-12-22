@@ -4146,23 +4146,32 @@ problems:
   year: 1993
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the optimal exponent beta* in the quantitative Zygmund theorem still lies in [1, 2], but the exponent 1 (up to a logarithm) is proved for natural classes. A one-step bound depending on the finest scale of E (using the periodic estimate inside the proof of Nazarov, now given a complete proof) yields log C(E, Lambda) <= (32R/mu) log(A R^3 K/mu^5) + O(log(R/mu)) for unions of at most K arcs, and the same with N in place of K for every set E when the spectrum lies in an interval of length N (new as far as we can tell; for single arcs exponent 1 is known in a stronger form, Mandelbrojt and Belov–Mikheev). Also: the lower bound beta* >= 1 already for B2 (R = 1) spectra on arcs; the dimension-lemma route that improved the Rademacher exponent cannot work here (a bad subspace of dimension of order 1/mu is unavoidable); a doubling lemma would give beta* = 1 and a gain of order mu^(1+alpha) per step would give beta*
-    <= 1 + alpha; and exponent 1 holds on periodic multi-scale Swiss-cheese sets with at most n levels of holes, uniformly in the scale ratio. Open: beta* < 2 for general sets (multi-scale dust).'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the optimal exponent β* in the quantitative Zygmund theorem still lies in [1, 2]. (a) The power 2 holds without loss: C(E,Λ) ≤ exp(C·R(Λ)²/μ(E)²) with an absolute constant C, for every measurable set E of positive measure and every spectrum Λ with 1 ≤ R(Λ) < ∞, where R(Λ) is the largest number of representations of a nonzero integer as a difference of two elements of Λ. So β = 2 is admissible, and if ‖f‖₂ = 1, then |f| < e^(−t) on a set of measure at most C·R(Λ)·t^(−1/2). If the differences λ−λ'', λ ≠ λ'', form a Λ(p)-set with constant K, p > 2, then C(E,Λ) ≤ exp(C(p)·R(Λ)²K⁴/μ(E)^(4/p)). Known before: the exponent 2+ε (Nazarov, 1993), a logarithm in place of ε (Kovrizhkin, 2003), and 4/p+ε (Nazarov, preprint 1995; Sartori, 2023). New as far as we can tell: the exponents without loss; a complete proof is on the sheet. (b) The exponent 1, up to a logarithm, holds for natural classes, with R = R(Λ) and μ = μ(E): log C(E,Λ) ≤ (16R/μ)·log(A₁KR³/μ⁵) + log(A₁R/μ²) for unions of at most K arcs, and the same with N in place of K for every set E when the spectrum lies in an interval of length N (new as far as we can tell; for single arcs the exponent 1 is known in a stronger form, Mandelbrojt, Belov and Mikheev); also on periodic multi-scale Swiss-cheese sets with at most about R/μ levels of holes, uniformly in the ratio of the scales. Also: the lower bound β* ≥ 1 already for B₂ spectra (R = 1) on arcs; in this method an exceptional subspace of dimension of order 1/μ is unavoidable; a doubling inequality would give β* = 1, and a gain of measure of order μ^(1+α) per step would give β* ≤ 1+α. Open: whether β* < 2, that is, whether the power 2 can be lowered for general sets (multi-scale dust), and whether β* > 1.'
   openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: O. Kovrizhkin, J. Math. Anal. Appl. 288 (2003), 606–633 — the exponent 2 with a logarithm in place of ε, also for real frequencies
+    url: https://doi.org/10.1016/j.jmaa.2003.09.015
+    locator: Lemma 1
+  - label: A. Sartori, Comm. Math. Phys. 402 (2023), 1513–1549 — the exponent 4/p+ε when the differences form a Λ(p)-set (integers p > 2)
+    url: https://doi.org/10.1007/s00220-023-04752-3
+    locator: Theorem 4.3 and Appendix A (arXiv v3)
   target: zygmund-exponent
   progress: partial
   result: partial
-  short_title: Exponent 1 in the quantitative Zygmund theorem for finite unions of arcs and bounded spectra
+  short_title: 'Quantitative Zygmund theorem: the power 2 of 1/|E| holds without loss of ε; the exponent 1, up to a logarithm, for finite unions of arcs and for bounded spectra'
   keywords:
   - lacunary Fourier series
   - Zygmund theorem
   - uncertainty principle
-  - Turan lemma
+  - Turán lemma
   - exponential polynomials
   - Sidon sets
+  - B₂ sets
+  - Λ(p)-sets
   - Remez inequality
-  recorded: 2026-12-07 21:46 PT
-  recorded_commit: 928b131
+  - Gram determinants
+  - log-integrability
+  recorded: '2026-12-22 01:57 PT'
 - id: N134
   slug: semi-one-sided-uniqueness-without-the-logarithmi
   title: Semi-one-sided uniqueness without the logarithmic factor

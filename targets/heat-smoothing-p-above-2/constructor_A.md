@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # constructor_A — N213 for p > 2: reductions, a class of tails with linear rate, and why K-closedness cannot prove the conjecture
 
-Problem: N213 (heat smoothing conjecture of Mendel and Naor, real functions), exponents p > 2; lead 11 of the literature sweep of 21 December 2026. Times (PT, Tuesday 22 December 2026): started 00:25, written 01:50–02:15.
+Problem: N213 (heat smoothing conjecture of Mendel and Naor, real functions), exponents p > 2; lead 11 of the literature sweep of 21 December 2026. Times (PT, Tuesday 22 December 2026): started 00:25, first draft 01:52, checked and revised afterwards; the final time is in `MAIN_READY.txt`.
 
 **STATUS: OBSTRUCTION / PARTIAL. The conjecture is neither proved nor disproved for any p > 2.** What is proved:
 - **Theorem A.** For p > 2 the conjecture is *equivalent* to a statement about low-degree functions only: the power sgn(g)|g|^{2−2/p} of a function g of degree k with ‖g‖_2 ≤ 1 can be approximated in L^{p'} by functions of degree Ck, with C independent of n, k, g.
@@ -111,8 +111,7 @@ Hence φ(G) = Eφ_0G ≤ (1 + 2Λ)(‖A‖_1 + t‖B‖_2) for every decompositi
 ## 7. The obstruction: what was tried, and where it stops
 
 1. **K-closedness of tails** (lead 11): impossible, Theorem C.
-2. **One function of one complex variable.** For f ∈ T_d and h = M_b(g), P(z) = E h·T_zf (T_zw_S = z^{|S|}w_S) is a polynomial with a zero of order d at 0, and one wants |P(1−C/d)| ≤ ½. All known information about P is an upper bound for |P| near the unit circle: |P(z)| ≤ exp(2kδ) on the circles |z − 1 + δ| = δ [Cor26]; I also derived the rate d/log²d from complex interpolation between L^p and L²
-   and Weissler's complex hypercontractive inequality. In the variable ζ = 1/(1−z) the bound is k/Re ζ, a subharmonic function in the half-plane. The largest subharmonic function below it with a logarithmic pole of strength d at ζ = 1 solves an obstacle problem; to leading order its "dipole moment" m(y) at distance y satisfies dm/dy = −c(km)^{1/2}/y, so √m decreases linearly in log y.
+2. **One function of one complex variable.** For f ∈ T_d and h = M_b(g), P(z) = E h·T_zf (T_zw_S = z^{|S|}w_S) is a polynomial with a zero of order d at 0, and one wants |P(1−C/d)| ≤ ½. The information about P used in [Cor26] is an upper bound for |P| near the unit circle: |P(z)| ≤ exp(2kδ) on the circles |z − 1 + δ| = δ. In the variable ζ = 1/(1−z) the bound is k/Re ζ, a subharmonic function in the half-plane. The largest subharmonic function below it with a logarithmic pole of strength d at ζ = 1 solves an obstacle problem; to leading order its "dipole moment" m(y) at distance y satisfies dm/dy = −c(km)^{1/2}/y, so √m decreases linearly in log y.
    So this information alone gives the rate d/log²d and not more. [heuristic computation] A proof of the full conjecture has to use more about h than bounds for |P|.
 3. **Where the logarithm comes from.** The norms ‖e^{iθN}h‖_q may grow like e^{ck|θ|} for all 1/k ≤ |θ| ≤ 1, for example for h(x) = cos(νx)e^{μx} on the Gaussian line with ν ≈ μ ≈ √k: h is a sum of two wave packets, one of which moves to places where the weight is larger, for θ > 0 and for θ < 0 respectively. For such h the conjecture is nevertheless true: the two packets have to be treated separately. In general one would need a
    decomposition of M_b(g) into pieces that move with a definite rate, with a bounded sum of norms. Theorem D separates one half of this difficulty: the oscillation of g itself is harmless, because only |f|^{p/2−1}, a nonnegative function of small energy, has to be captured.
@@ -121,7 +120,7 @@ Hence φ(G) = Eφ_0G ≤ (1 + 2Λ)(‖A‖_1 + t‖B‖_2) for every decompositi
    of the degree among the factors.
 
 **Smallest missing lemma:** (ML_p) for one p, for example p = 4: *for every W ≥ 0 on Ω_n with E W² = 1 and E WNW ≤ k there is G of degree ≤ Ck with E WG² ≤ 1 and E W^{3/2}G ≥ c.* In other words, W^{1/2} has a non-negligible projection on the functions of degree ≤ Ck in the space L²(W).
-*Evidence for it:* it holds whenever θ_T ≥ c for a tree of depth ≤ Ck (choose G = Σ_ωλ_ω1_ω with λ_ω as in the proof of Theorem B); up to the factor log²k in the degree it is consistent with [Cor26]. *Evidence against it:* none was found; an example must contain about log k scales on which log W fluctuates, and all examples I could analyse (products, superpositions of functions with separated level sets, thin shells in R^m) satisfy it with constants. No numerical search was made: the relevant dynamic range is out of reach for small n.
+*What is known about it:* it holds whenever θ_T ≥ c for a tree of depth ≤ Ck (choose G = Σ_ωλ_ω1_ω with λ_ω as in the proof of Theorem B). I have neither a proof nor a counterexample in general, and no converse to Theorem D: it is not excluded that (HS_p) is true and (ML_p) false. No numerical search was made.
 
 ## 8. Checks
 

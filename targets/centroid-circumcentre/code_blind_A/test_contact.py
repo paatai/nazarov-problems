@@ -9,7 +9,8 @@ from constants import c
 rng = np.random.default_rng(5)
 
 def balanced(m, n):
-    """m unit vectors in R^n with 0 in their convex hull"""
+    """m unit vectors in R^n with 0 in their convex hull (for m <= n in a random subspace of dimension m-1)"""
+    if 2 < m <= n: return balanced(m, m-1)@np.linalg.qr(rng.normal(size=(n, m-1)))[0].T
     while True:
         q = rng.normal(size=(m, n)); q /= np.linalg.norm(q, axis=1)[:, None]
         if m == 2: q[1] = -q[0]; return q

@@ -244,6 +244,7 @@
 - Searches done (all 2026-12-06): as for P004-Q4 (same literature): arXiv abs:"log-integrability" (21); abs:"Zygmund" AND abs:"lacunary" AND abs:"Fourier" (6, nothing on β*); OpenAlex fulltext.search "Zygmund lacunary" (19); WebSearch (5, paraphrased).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the upper bound comes from a two-step Turán-type argument whose loss seems intrinsic, while the lower bound uses only arcs;
   suggested angle=look for better lower-bound examples using non-arc sets E adapted to a random Zygmund spectrum (pushing β* above 1 may be easier than lowering 2).
+- 2026-12-22: status unchanged (STILL OPEN in the literature; partial results of this project on the sheet N133). Reference added: O. Kovrizhkin, J. Math. Anal. Appl. 288 (2003), 606–633, Lemma 1, has the exponent 2 with a logarithm in place of ε. This project: log C(E,Λ) ≤ C·R(Λ)²/μ(E)² with an absolute constant, so the exponent 2 holds without loss, and 4/p in place of 4/p+ε when DΛ ∈ Λ(p) (sheet N133, "The power 2 without loss"; `targets/hadamard-log-power/second_check_proposition_B.md`). β* ∈ [1,2] is unchanged.
 
 ### P005-Q5: Semi-one-sided uniqueness without the logarithmic factor
 - Statement: Is there an absolute C with the following property? If Φ majorizes |f| in distribution on ℝ, Ψ majorizes |f̂| in distribution on ℝ_−, and liminf_{a,b→∞} e^{Cab}(∫_a^∞Φ² + ∫_b^∞Ψ²) = 0, then f ≡ 0. (P005 Theorem 2.4 has e^{97ab log ab}.)

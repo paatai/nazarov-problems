@@ -12,17 +12,24 @@ def gap(K, z):
     return (tp + tm) / (1 - z), tp, -tm, p
 
 
-def tune(d, z0, P, Q, amp):
+def tune(d, z0, P, Q, amp, n=28, width=.12):
+    """secant iteration in theta for: min over z of (T_+-T_-)/(1-z) equals 0 (vectorised, one Chebyshev fit per theta)"""
+    from numpy.polynomial import chebyshev as Ch
+    x = np.cos(np.pi * (np.arange(n) + .5) / n); zz = z0 + width * x
     def low(th):
         K = Body(d, poly_a(d, z0, P, Q, amp, th)[0])
-        f = lambda z: float(gap(K, np.array([z]))[0][0]) / abs(amp)
-        r = minimize_scalar(f, bounds=(z0 - .12, z0 + .12), method="bounded", options=dict(xatol=1e-11))
-        return r.fun, r.x
-    ths = np.linspace(-.01, .01, 9); v = [low(t)[0] for t in ths]
-    for a, b, va, vb in zip(ths, ths[1:], v, v[1:]):
-        if va * vb < 0:
-            th = brentq(lambda t: low(t)[0], a, b, xtol=1e-15); return th, low(th)[1]
-    raise SystemExit("no double zero in range; minima %s" % v)
+        c = Ch.chebfit(x, gap(K, zz)[0] / abs(amp), n - 1); dc = Ch.chebder(c)
+        r = Ch.chebroots(dc); r = r[np.abs(r.imag) < 1e-9].real; r = r[np.abs(r) < .9]
+        s = r[np.argmin(np.abs(r))]
+        for _ in range(4):
+            s = s - Ch.chebval(s, dc) / Ch.chebval(s, Ch.chebder(dc))
+        return Ch.chebval(s, c), z0 + width * s
+    t0, t1 = 0.0, 1e-3; f0, f1 = low(t0)[0], low(t1)[0]
+    for _ in range(12):
+        t2 = t1 - f1 * (t1 - t0) / (f1 - f0); t0, f0 = t1, f1; t1 = t2; f1 = low(t1)[0]
+        if abs(f1) < 1e-15 or abs(t1 - t0) < 1e-15:
+            break
+    return t1, low(t1)[1]
 
 
 if __name__ == "__main__":

@@ -124,8 +124,22 @@ Together $\int(M_\lambda u_R)^p\le(1+\lambda)^{np}(|B|+\omega\log2R)+C_n$. Divid
 
 ## 6. Tests
 
-In progress.
+Code and logs in `code_blind_A/`. Sanity checks only, not part of the proofs. Counterexamples were looked for first: thin bodies (excluded by affine invariance), spikes, fast oscillation, functions that vary slowly over many scales, indicators of balls, powers $|x|^{-\beta}$ near the critical exponents.
+
+* `local_lemma.py` ($n=1$, $K=[-1,1]$): the quantity $\Gamma b/(\lambda^2V^2)$ of Lemma 1 stays bounded below for $\lambda=0.4,\dots,0.05$ for smooth, discontinuous, oscillating and random functions. For $1-((x-c)/a)^2$ it converges to the value given by the second order expansion (computed 312 281 and 21 431 at $\lambda=0.05$; limits 318 505 and 21 938), so the order $\lambda^2$ of the local gain is right.
+* `radial_tests.py` ($n=3$, balls, radial non-increasing $f$, exact formula for the means).
+  *Upper bound:* for $f=(1+|x|^2)^{-\beta/2}$, $p=4$, $\max(M_\lambda f/f-1)/\lambda^2$ tends to $\frac{\beta(n+2)}{2(n-2-\beta)}$ (computed at $\lambda=0.01$: 9.87, 16.9, 40.3 for $\beta=0.8,0.875,0.95$; limits 10, 17.5, 47.5).
+  *Lower bound:* minimizing $\|M_\lambda f\|_p^p/\|f\|_p^p-1$ over radial profiles for $p=4$ gives $29.65\lambda^2$ and $29.92\lambda^2$ at $\lambda=0.0125$ and $0.00625$; the minimizers approach the power $|x|^{-n/p}$, for which the limit is $30\lambda^2$. For $\lambda\ge0.05$ indicator-like functions are better, and the ratio is at least $1.3\lambda^2$.
+  *$p=2<3$:* the smallest ratio is much larger than $\lambda^2$ (0.42 and 0.20 at $\lambda=0.2$ and $0.05$).
+
+**Remark on the endpoint (not claimed in the statements, not proved here).** For $p=\frac n{n-2}$ the same minimization gives $1.22\lambda$ and $1.37\lambda$ at $\lambda=0.025$ and $0.0125$, while the ratio divided by $\lambda^2$ doubles. This suggests that the order at the endpoint is $\lambda$, that is, that the upper bound of Proposition 3 is sharp. A heuristic reason: with the radius $r(x)=(\mu/f(x))^{1/(n-2)}$ the weight $f^{p-1}r^2$ is constant exactly for $p=\frac n{n-2}$, so the second order loss $\int f^{p-1}r^2\Delta f$ vanishes, and only the gain of order $\lambda$ remains.
 
 ## 7. Literature
 
-Not searched yet.
+Searched on 22 December 2026 from 01:34 PT, after the proofs were on file (01:23 PT). No result from a web copy of this repository was opened or seen.
+
+* **Known (qualitative form of Theorem 1).** P. Ivanisvili, B. Jaye, F. Nazarov, *Lower bounds for uncentered maximal functions in any dimension*, Int. Math. Res. Not. IMRN 2017, no. 8, pp. 2464 ff., DOI 10.1093/imrn/rnw106, arXiv:1602.05895, Theorem 1: for every $p\in(1,\infty)$, $\lambda\in(0,1]$ and every $K$ there is $A(n,p,\lambda)>1$ with $\|M_\lambda f\|_p\ge A(n,p,\lambda)\|f\|_p$. The authors write that the dependence on $\lambda$ in their argument "is essentially qualitative, as we rely on a compactness argument", and they give the function $\min(|x|^{2-n},1)$ for $\lambda=0$, $p>\frac n{n-2}$.
+* S. Zbarsky, arXiv:1908.08487 (centred operator, fixed points, all bodies); P. Ivanisvili, S. Zbarsky, arXiv:1807.04399, and F. J. Pérez Lázaro, arXiv:1908.08425 (centred operator on the line); W.-Y. Pan, X.-H. Dong, arXiv:2210.00526, and W.-Y. Pan, arXiv:2211.15147 (uncentred operator on metric measure spaces, fixed points); A. K. Lerner, arXiv:2601.19272 (restricted reverse weak type; there $\lambda$ is another parameter). None treats the dependence on $\lambda$.
+* Searches: arXiv (11 queries: almost centred, uncentred lower bounds, fixed points, bounded below, authors), works citing the first paper (8), Zbarsky (2 and 4), Martín–Soria 2004 (6); web (2 queries).
+
+**Verdict.** The existence of a positive constant for each $\lambda$ is known. The quantitative bound $1+c\lambda^2$ (Theorem 1), its sharpness for balls (Theorem 2) and the endpoint bounds (Proposition 3) were not found: new as far as I can tell.

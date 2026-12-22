@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Sixth file of this target (all stationary Gaussian fields with a non-singular spectral measure): constructor_A6.md, statements in blind_statements_F.md.
+Theorem H: d >= 2, F stationary Gaussian on R^d with C^3 paths, spectral measure not singular with respect to Lebesgue measure. Then the number of components of {F = l} or of {F >= l} in a ball or cube of size R has variance >= c R^d, for every level l.
+Corollary H1: the constant sigma^2 in Theorem 3 of Beliaev-McAuley-Muirhead (AIHP 61 (2025)) is always positive. This answers their Question 1, and N225 Q2 for all fields with C^3 paths and integrable covariance (cubes).
+Contains the lower bounds (3), (4), (8) of the sheet N225 and Theorem F of constructor_A4.md.
+Not claimed: singular spectral measures (plane waves), exact orders for long-range fields.
+Time: Tuesday 22 December 2026, 01:57 PT
+md5 constructor_A6.md: 2cd8557c177cca934d4543257a30d527
+md5 blind_statements_F.md: 21eb3ed59b6911883d241b1cc0c85780

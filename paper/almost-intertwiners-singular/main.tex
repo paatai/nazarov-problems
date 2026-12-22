@@ -35,6 +35,7 @@
 
 \title[Almost intertwiners and a conjecture of Kapustin]{Almost intertwiners of singular unitary operators\\ and a conjecture of Kapustin}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 
 \subjclass[2020]{Primary 47A40, 47B47; Secondary 47A55, 47B38}
 \keywords{Wave operators, singular spectral measure, Ces\`aro means, commutators of finite rank, intertwining operators}
@@ -151,7 +152,9 @@ We do not know the answers to the following questions.
 \item Does every singular measure $\mu$ without atoms admit a bounded operator $X$ on $L^2(\mu)$ with $\rank(XU-UX)=3$ for which the Ces\`aro means of \eqref{eq:seq} do not tend to zero? The theorem of Kapustin \cite{K12} quoted above, about the divergence of the averages in rank two, holds for every operator $U_1$ with a singular continuous spectral measure.
 \item Can both averaged wave operators exist and be different, if $U_1$, $U_2$ are singular and $K$ has finite rank? Kapustin \cite[p.~50]{K11} expected that they are equal whenever both exist.
 \end{enumerate}
-Our results are negative. They do not describe the operators $X$ for which $K$ has a given rank $r\ge2$, and in this sense the question of Nazarov and Volberg remains open. For rank two Kapustin \cite{K13} studied the averaged wave operators by means of truncated Toeplitz operators. He also proved that, for a measure $\mu$ without atoms, an operator $K\in\fS_2$ on $L^2(\mu)$ with the kernel $k$ has the form $XU-UX$ with a bounded operator $X$ if and only if the integral operators with the kernels $(\bar\xi-\bar z)(|\xi-z|^2+\eps^2)^{-1}k(\xi,z)$ are bounded uniformly in $\eps>0$ \cite[Theorem~1.1]{K15}.
+Our results are negative. They do not describe the operators $X$ for which $K$ has a given rank $r\ge2$; such a description has been found since (see the note below). For rank two Kapustin \cite{K13} studied the averaged wave operators by means of truncated Toeplitz operators. He also proved that, for a measure $\mu$ without atoms, an operator $K\in\fS_2$ on $L^2(\mu)$ with the kernel $k$ has the form $XU-UX$ with a bounded operator $X$ if and only if the integral operators with the kernels $(\bar\xi-\bar z)(|\xi-z|^2+\eps^2)^{-1}k(\xi,z)$ are bounded uniformly in $\eps>0$ \cite[Theorem~1.1]{K15}.
+
+\emph{Note added in version~1.1 (December 2026).} Almost intertwiners are overlaps \cite[Part~A]{N013}. If $K=XU_1-U_2X$ is compact, then $X=c\,J_2^*J_1$ with a number $c$, where the isometries $J_1$, $J_2$ identify $U_1$, $U_2$ with the restrictions of two unitary operators $V_1$, $V_2$ on one Hilbert space to reducing subspaces, and $V_1-V_2$ is compact and has the same rank as $K$. So the examples of this paper give examples with $X=I$ (compare Remark~\ref{rem:identity}): for every $r\ge3$ there are singular unitary operators $V_1$, $V_2$ on one Hilbert space such that $\rank(V_1-V_2)=r$ and the Ces\`aro means of $V_2^nV_1^{-n}-V_2^{-n}V_1^n$ do not tend to zero. In contrast to Remark~\ref{rem:identity}, it is not claimed that these operators are unitarily equivalent or have no eigenvalues. For finite rank there is also an exact criterion, in terms of one analytic matrix function, for the existence of a bounded $X$ with a given $K$. A criterion by testing conditions on the spectral measures is still missing for $r\ge2$.
 
 \subsection{Notation}
 The scalar product $(\cdot,\cdot)$ is linear in the first variable. The first variable of a kernel is the input variable: the operator with the kernel $k$ maps $f$ to $\int k(\xi,\cdot)f(\xi)\,d\mu(\xi)$. We write $\N=\{1,2,\dots\}$.
@@ -717,6 +720,9 @@ M.~T.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real varia
 
 \bibitem{LSSU}
 M.~T.~Lacey, E.~T.~Sawyer, C.-Y.~Shen and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math. J. \textbf{163} (2014), no.~15, 2795--2820; arXiv:1201.4319.
+
+\bibitem{N013}
+Curated by Paata Ivanisvili, \emph{Operators that almost intertwine two singular unitary operators}, problem sheet N013 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem{NV}
 F.~Nazarov and A.~Volberg, \emph{The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces $K_\theta$}, J. Anal. Math. \textbf{87} (2002), 385--414.

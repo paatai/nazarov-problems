@@ -26,7 +26,7 @@ Calculus of the Bang degree, and its behaviour under real-analytic changes of va
 - New as far as we can tell: the sharper form of Bang's lemma, the product rule with the unrounded degree, the quotient, derivative and Wronskian rules for Bang degrees; the lower bounds for compositions for all weights, the criterion for algebra weights, and the two constructions that show that there is no dichotomy for general logarithmically convex weights.
 
 ## Open
-- N144: constants; products with constants independent of the regularity constant; classes not closed under division; quotients with cancelling zeros; Theorem A of [NSV] for an interior maximum.
+- N144: constants; products with constants independent of the regularity constant; classes not closed under division; quotients with cancelling zeros. (Theorem A of [NSV] for an interior maximum: proved on the sheet N143, checked by a second reader, `catalog/recheck/second_check_N143_repair.md`.)
 - N145: a criterion for weights with sup A(j)/j = ∞ and liminf A(j)/j < C₁(φ).
 
 ## Record

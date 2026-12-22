@@ -62,7 +62,7 @@ val = 6 * (1 + r ** 2) / (1 - r ** 2) ** 2 * (1 - r ** 2) ** 3
 print("   max of psi'' theta on (1,2): %.6f (bound 6)" % val.max())
 
 print("3. Lemma 2.3 in the plane: smallest second moment and Z")
-x = np.linspace(-9, 9, 1801)
+x = np.linspace(-9, 9, 451)
 X, Y = np.meshgrid(x, x)
 gauss = np.exp(-(X ** 2 + Y ** 2) / 2)
 

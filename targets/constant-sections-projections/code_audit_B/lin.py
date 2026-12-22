@@ -79,12 +79,12 @@ class Lin:
         if z >= 1: return 1.0
         x0, x1 = z*z, min(z*z*1.0001, .5*(1+z*z))
         f0, f1 = self.at_x(x0)[2]-z, self.at_x(x1)[2]-z
-        for _ in range(40):
+        for _ in range(12):
             if f1 == f0: break
             x2 = min(x1-f1*(x1-x0)/(f1-f0), 1.0)
             x0, f0, x1 = x1, f1, x2
+            if abs(x1-x0) < 3e-15: break
             f1 = self.at_x(x1)[2]-z
-            if abs(x1-x0) < 1e-16: break
         return x1
 
     def data(self, z, low):

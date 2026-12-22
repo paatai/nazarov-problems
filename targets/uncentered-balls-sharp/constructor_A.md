@@ -169,3 +169,13 @@ up to $1$. The upper bound $\varepsilon^*_K(n,p,1)\le(\frac p{p-1})^{1/p}-1$ hol
 $\theta^{-J}\mathbf 1_{E_J}$, $|E_J|=\theta^J$, $J\to\infty$, $\theta\to1$); in particular the conjecture $c_{\rm ball}(n,p)\to\infty$ in (iv) is false.
 ```
 In (iv) *delete* "we conjecture $c_{\rm ball}(n,p)\to\infty$, i.e. ..." and add "(the infimum over all $f$ does not grow, see (ix))". In "Still open" *replace* "the exact order of $\varepsilon^*(n,p,1)$ in $p$ and its sharp value (for cubes, whether ... is attained)" *by* "the sharp value of $\varepsilon^*(n,p,1)$ for cubes and $n\ge2$", and *delete* "for balls, whether $\varepsilon^*$ indeed tends to infinity".
+
+## Errata after the audit
+
+22 December 2026, 02:00 PT, added by the recorder; the text above is unchanged (audited version: md5 e0cdf71e28cef33aaa24694a3c6dd682).
+
+1. (F1, scope.) "Question (a) is answered completely" and "no dependence on $n$" refer to $\lambda=1$ and to Euclidean balls (ellipsoids) only. Two consequences for the order in $n$ are missing above: for $\lambda=1$ and *every* symmetric convex body the gain lies between two positive constants that depend only on $p$ (item (vii) of the sheet and Theorem 3(c)); for balls the same holds for every fixed $\lambda\in(0,1]$ (item (viii) of the sheet and $M_\lambda\le M_1$).
+2. (F3, credits.) For $n=1$ the lower bound in Theorem 3(a) is Lerner's (J. Anal. Math. 112 (2010), Section 4). If every set $\{f>t\}$ has a cover by disjoint balls on which the average of $f$ is $t$, the constant $\frac p{p-1}$ follows from Pan and Dong, Theorem 3.6. The functions in Theorem 3(c) are of the type that is extremal for dyadic maximal operators (Melas, Nikolidakis and Stavropoulos, Proc. AMS 141 (2013)); for $n=1$ and for boxes such sets are in problem N024 of this collection, whose paper asked for the constant for balls (Problem 6.2). Theorem 3(c) is elementary.
+3. (F4, wording.) In Theorem 1 the balls are *not* centred on the medial axis in general; this is true if the complement is finite. For a general bounded open $U$ the measure is $m=\frac1n\Delta\psi$ with the convex function $\psi(a)=\frac12(|a|^2-d(a)^2)$, $d$ the distance to the complement (`blind_reconstruction_A.md`, Section 2). It has the density $\frac{n-1}n$ near a flat piece of the boundary. It is the limit of the measures of §6.
+4. (F6.) Remarks 3 and 4 of §8 are only outlined; they are not on the sheet. The factor $\lambda^n$ in remark 2 of §8 can probably be replaced by $\lambda$, see `addendum_B.md` (not yet checked by a second reader).
+5. The proof on the sheet is not the proof of §§3--6. It is a short form of Section 2 of `blind_reconstruction_A.md`.

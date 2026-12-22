@@ -156,7 +156,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 - Status: PARTIALLY SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - Heo–Nazarov–Seeger, Acta Math. 206 (2011), prove the endpoint for $d\ge4$, $p>\frac{2(d-1)}{d-3}$.
-  - The $\varepsilon$-loss conjecture (P062-Q2) is UNCLEAR in `E2_approx_fourier.md`, because of an unrefereed, machine-generated October 2026 preprint that claims it in all dimensions. That preprint's main theorem keeps the $\varepsilon$-loss, and per E2 its §8 shows that the endpoint fails for $p\le p_c=\frac{2d}{d-1}$, outside the conjectured range. This item is therefore unaffected, and there is no conflict with E2.
+  - The $\varepsilon$-loss conjecture (P062-Q2) is SOLVED (preprint) since 2026-12-22, after two complete independent readings (see `E2_approx_fourier.md`). On 2026-12-06 it was UNCLEAR there, because of an unrefereed, machine-generated October 2026 preprint that claims it in all dimensions. That preprint's main theorem keeps the $\varepsilon$-loss, and per E2 its §8 shows that the endpoint fails for $p\le p_c=\frac{2d}{d-1}$, outside the conjectured range. This item is therefore unaffected, and there is no conflict with E2.
   - $\varepsilon$-loss results:
     - $d=2$: Guth–Wang–Zhang, Ann. of Math. 192 (2020), arXiv:1909.10693;
     - $p\ge\frac{2(d+1)}{d-1}$: Bourgain–Demeter;

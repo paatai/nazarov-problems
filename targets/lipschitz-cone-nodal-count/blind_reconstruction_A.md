@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) of the statements in `blind_statements_A.md`
 
-Statements file: md5 83cf1be02ee86efe359810d882f2dd80. No other file of the target folder, no catalogue sheet and no related folder was opened. Times are Pacific times of Tuesday 22 December 2026: start 00:12, this version 01:52.
+Statements file: md5 83cf1be02ee86efe359810d882f2dd80. No other file of the target folder, no catalogue sheet and no related folder was opened. Times are Pacific times of Tuesday 22 December 2026: start 00:12, this version 01:55.
 
 ## 0. Verdicts
 
@@ -10,15 +10,15 @@ Statements file: md5 83cf1be02ee86efe359810d882f2dd80. No other file of the targ
 |---|---|---|
 | Theorem 1 ($d=3$) | VALID | Sections 1–8 |
 | Theorem 2 ($d\ge4$) | VALID | Section 9 |
-| Corollary 3, bound $\sup_{\Omega_f\cap B_r}|h|\le C_Kr^K$ | VALID | Section 10 |
-| Corollary 3 (a), negative answer to the question on $\sup_r N_h(x_0,r)$ | VALID | Section 10; wording of the question: Section 13 |
+| Corollary 3, bound $\sup_{\Omega_f\cap B_r}\lvert h\rvert\le C_Kr^K$ | VALID | Section 10 |
+| Corollary 3 (a), negative answer to the question on $\sup N_h(x_0,r)$ | VALID | Section 10; source of the question: Section 13 |
 | Corollary 3 (b), failure of strong unique continuation at the boundary | VALID | Section 10 |
 
 No hypothesis is missing and no correction of the statements is needed. The proof gives slightly more: $\int_{B_{3r/2}}h^2/\int_{B_r}h^2\to\infty$ (this is what makes Theorem 2 a two-line consequence), and slopes at most $C/b$ on the scales where the order of vanishing is between $b$ and $b+1$.
 
 **Route.** In the variable $t=\log(1/|y|)$ the domain is a slowly varying family of cones over spherical caps $D_a$ (latitude $>a$). For $a=0$ the exponents of homogeneous solutions are the integers. When $a$ grows from $0$ to about $C/b$, an exponent that starts at $b$ meets an exponent that starts at $b+1$ (Lemma 2, Sturm comparison). We follow the $p$-th exponent, $p=b(b+1)/2$, up to the meeting point and the $(p+1)$-st exponent back to $a=0$. Along this path eigenvalues of different azimuthal type cross many times; at each place the leading term is turned inside the (nearly) degenerate eigenspace by a small non-axisymmetric perturbation of the boundary (Lemmas 6 and 7). Each small move is inserted into the given domain at a very small scale; the finitely many conditions "all lower coefficients vanish and the leading vector is the prescribed one" are solved by linear algebra and Brouwer's theorem (Lemma 9). Infinitely many moves give Theorem 1.
 
-**What the statements file told me.** The list of admitted facts (Dirichlet Laplacian on a spherical cap, associated Legendre equation, Brouwer) and the folder name suggest circular cones and a fixed point argument. This influenced the choice of caps in Lemma 2; my first version used cross-sections close to lunes. The mechanism (crossing of the $p$-th and $(p+1)$-st exponents, turning inside the eigenspace, count of free parameters) is not indicated there.
+**What the statements file told me.** The list of admitted facts (Dirichlet Laplacian on a spherical cap, associated Legendre equation, Brouwer) and the folder name suggest circular cones and a fixed point argument. This influenced the choice of caps in Lemma 2; my first version used cross-sections close to lunes. The mechanism (crossing of the $p$-th and $(p+1)$-st exponents, turning inside the eigenspace, count of free parameters) is not indicated there. In earlier tasks and in a file status listing I saw names of other folders of the repository, not their contents.
 
 ## 1. Conventions and standard facts
 
@@ -76,7 +76,7 @@ Hence $\nu_{m_0,k_0}(a)>\nu_{b,1}(a)$ as soon as $(q^2-1)\big[\frac{b^2}3-2b-\fr
 
 *Conclusion.* Suppose $\mu_p<\mu_{p+1}$ on $[0,a_b]$. A label is among the first $p$ ones at $a$ iff $\nu_\ell(a)<\frac12(\mu_p+\mu_{p+1})(a)$, and equality never holds; by continuity the set of the first $p$ labels does not depend on $a\in[0,a_b]$. At $a=0$ it contains $(m_0,k_0)$ and not $(b,1)$. So $\nu_{m_0,k_0}(a_b)\le\mu_p(a_b)<\mu_{p+1}(a_b)\le\nu_{b,1}(a_b)$, a contradiction. Hence $\mu_p=\mu_{p+1}$ somewhere in $(0,a_b]$. ∎
 
-(Numerical sanity check, not used: for $b=20,40,60$ and cap $a_b$ the exponents are $\nu_{m_0,k_0}=30.92,51.91,72.35$ and $\nu_{b,1}=27.29,46.08,65.31$, in agreement with the two bounds; these two exponents cross at $a\approx2.5/b,\ 2.2/b,\ 2.0/b$.)
+(Numerical sanity check, not used: for $b=20,40,60$ and cap $a_b$ the exponents are $\nu_{m_0,k_0}=30.92,51.91,72.35$ and $\nu_{b,1}=27.29,46.08,65.31$, in agreement with the two bounds; these two exponents cross at $a\approx2.5/b,\ 2.2/b,\ 2.0/b$. For $b=200$: $213.1053$ (lower bound $213.1052$) and $203.32$ (upper bound $209.94$), crossing at $1.79/b$.)
 
 ## 4. Linear theory on the logarithmic cylinder
 
@@ -266,8 +266,8 @@ Let $h$ be from Theorem 1 or 2 and $A>0$. There is $\rho_A\in(0,1/2)$ with $H_h(
 $$\sup_{B_r}|h|^2\le C_dr^{-d}H_h(2r)\le C\,r^{A-d}.$$
 Take $A=2K+d$; for $\frac12<r<1$ use $\sup|h|<\infty$. So $\sup_{\Omega_f\cap B_r}|h|\le C_Kr^K$ for $0<r<1$.
 
-(a) $\sup_{0<r<1/2}N_h(0,r)=\infty$ for a harmonic function that vanishes on the boundary of a $C^1$ graph domain with Lipschitz constant $\le\epsilon$, $\epsilon$ arbitrary; for $d=3$ the boundary is smooth except at one point.
-(b) $h\not\equiv0$, $h=0$ on $S_f$, and $h$ vanishes at $0\in S_f$ of infinite order. ∎
+(a) $x_0=0\in S_f\cap B_{1/4}$ and $\sup_{0<r<1/16}N_h(0,r)=\infty$, where $f\in C^1$ has Lipschitz constant $\le\epsilon$, $\epsilon$ arbitrary; for $d=3$ the function $f$ is smooth except at one point. So the supremum in the question is infinite.
+(b) $h\not\equiv0$, $h=0$ on $S_f$, and $h$ vanishes at $0\in S_f$ of infinite order. ($\Omega_f$ itself has an edge at $|y|=1$, $y_d=f(y')$. If one wants a $C^1$ domain in the global sense, take a $C^1$ domain $\Omega'\subset\Omega_f$ with $\Omega'\cap B_{1/2}=\Omega_f\cap B_{1/2}$ and restrict $h$; it does not vanish identically there by analyticity, and it is zero on the open piece $S_f\cap B_{1/2}$ of $\partial\Omega'$.) ∎
 
 ## 11. Constants and order of choice
 
@@ -275,11 +275,11 @@ Take $A=2K+d$; for $\frac12<r<1$ use $\sup|h|<\infty$. So $\sup_{\Omega_f\cap B_
 |---|---|---|
 | $22$ and $200$ in Lemma 2 | absolute | $b\ge200$ |
 | $C_M,K_M,\varepsilon_M$ (Lemmas 3, 4) | $M$ | $a\in[0,1/8]$, $\kappa$ (dependence on $d$ explicit) |
-| $\eta_0,C_1$ (Lemma 6) | base, bound for $\|G\|_{C^2}$ | $u_1$, $G$ in a bounded set |
-| $C_3$ (bound for $\|G_z\|_{C^2}$) | base | $z\in\bar B$, unit vectors $e_1,e_2$ |
+| $\eta_0,C_1$ (Lemma 6) | base, bound for $\lVert G\rVert_{C^2}$ | $u_1$, $G$ in a bounded set |
+| $C_3$ (bound for $\lVert G_z\rVert_{C^2}$) | base | $z\in\bar B$, unit vectors $e_1,e_2$ |
 | $\eta=1/T_*$, then $\varepsilon$ and $R_0$ (Lemma 7) | base, $\delta$ | $a_1,a_2,e_1,e_2,z$, all $r>0$ |
-| $Q$, $\sup|\mathsf M(z)^{-1}|$ (Lemma 9) | the fixed family $V_z$ | $z\in\bar B$ |
-| $C$ in (7.1), $N$, $T_0$ (Lemma 9) | state, base, $T_*$, $Q$, $\kappa'$, $t_*$ | $z\in\bar B$, $|q|\le Q$; $C$ and $N$ do not depend on $T$ |
+| $Q$, $\sup\lvert\mathsf M(z)^{-1}\rvert$ (Lemma 9) | the fixed family $V_z$ | $z\in\bar B$ |
+| $C$ in (7.1), $N$, $T_0$ (Lemma 9) | state, base, $T_*$, $Q$, $\kappa'$, $t_*$ | $z\in\bar B$, $\lvert q\rvert\le Q$; $C$ and $N$ do not depend on $T$ |
 | $\varrho(T),C_T$ (continuity in $z$) | in addition $T$ | $z$; used only for continuity at fixed $T$ |
 | $n$ (Lemma 10) | $b,\delta_b$ | – |
 | $\kappa_j,T_j$ | everything chosen before step $j$ | – |
@@ -292,7 +292,7 @@ Order: $\epsilon\to b_0\to\delta_b\to$ for each level the function $\varepsilon^
 2. *One-dimensional clusters.* For $|J|=1$ the leading coefficient cannot change its sign, and the lemma does not claim this ($e_2=e_1$).
 3. *Infinite conical ends.* In Lemma 7 the outer cone is $D_{a_1}$, not $D_a$. An estimate uniform on the whole half-line needs a weight at a fixed distance from the cluster; therefore $\kappa_0=\mu-\gamma/2$ is used in Step 3, and the critical weight $\mu-K\eta$ only for equal caps in Lemma 6.
 4. *All radii.* The lower bound for $H(3r/2)/H(r)$ is proved for every $r$, including the radii inside a transition (Lemma 7(v), Lemma 9(iii)); a bound only on a sequence of radii would give $\limsup$ instead of $\lim$.
-5. *Consistency with positive results.* At level $b$ slopes of order $1/b$ are used, and $\sum1/b=\infty$. This leaves room for the known boundedness of the doubling index for $C^{1,Dini}$ boundaries: $\nabla f$ cannot have a Dini modulus here. The known almost monotonicity $N_h(0,r)\le(1+\varepsilon)N_h(0,2r)$, with $\varepsilon$ of the order of the Lipschitz constant (Section 13), allows with slopes $C/b$ and $N_h\sim b$ a growth of $N_h$ by a bounded amount per dyadic scale; the growth here is much slower. In $d=2$ the exponents $k\pi/(\pi-2a)$ of a sector are simple with fixed ratios, so there is no crossing; the statements make no claim for $d=2$.
+5. *Consistency with positive results.* At level $b$ slopes of order $1/b$ are used, and $\sum1/b=\infty$. This leaves room for the known boundedness of the doubling index for $C^{1,Dini}$ boundaries: $\nabla f$ cannot have a Dini modulus here. The known almost monotonicity $N_h(0,r)\le(1+\varepsilon)N_h(0,2r)$, with $\varepsilon$ of the order of the Lipschitz constant (Section 13), allows with slopes $C/b$ and $N_h\sim b$ a growth of $N_h$ by a bounded amount per dyadic scale; the growth here is much slower. In $d=2$ the exponents $k\pi/(\pi-2a)$ of a sector are simple with fixed ratios, so there is no crossing; this agrees with the positive answer for $d=2$.
 6. *Hadamard formula.* The sign in (5.2) plays no role, only that $G\mapsto B(G)u$ is onto for $u\ne0$. This is (5.1), which is elementary for caps.
 7. *Unique continuation* is used only in the form: a harmonic function with zero Cauchy data on an open piece of a sphere vanishes (Lemma 8), and real analyticity.
 
@@ -300,15 +300,16 @@ Order: $\epsilon\to b_0\to\delta_b\to$ for each level the function $\varepsilon^
 
 Sources: only arXiv pages, five arXiv source files and the arXiv listing interface, 01:49–01:52. No general web search was made, and no text of an older copy of this repository appeared.
 
-* **The question in Corollary 3(a).** A. Logunov, E. Malinnikova, N. Nadirashvili, F. Nazarov, *The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions*, arXiv:2104.09012v1, Section 3.2. $H_h$ and $N_h$ are defined there exactly as in the statements file. After Lemma 4 ($N_h(x_0,r)\le(1+\varepsilon)N_h(x_0,2r)$ if the Lipschitz constant is small) the authors write: "Thus for $C^{1,Dini}$ domains, we know that the doubling index over balls centered on $\partial\Omega\cap B$ stays uniformly bounded. We do not know if this is still true for Lipschitz domains." So (a) is right in substance. It is a remark, not a numbered question; I suggest to quote it.
+* **The question in Corollary 3(a).** A. Logunov, E. Malinnikova, N. Nadirashvili, F. Nazarov, *The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions*, arXiv:2104.09012v1, Section 3.2. $H_h$ and $N_h$ are defined there exactly as in the statements file. After Lemma 4 ($N_h(x_0,r)\le(1+\varepsilon)N_h(x_0,2r)$ if the Lipschitz constant is small) the authors write: "Thus for $C^{1,Dini}$ domains, we know that the doubling index over balls centered on $\partial\Omega\cap B$ stays uniformly bounded. We do not know if this is still true for Lipschitz domains." So the reference in the statements file (remark after Lemma 4) is correct, and (a) answers it. I compared the arXiv version only, not the journal version.
 * **The same question in the form of infinite order.** J. M. Gallegos, *Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant*, arXiv:2201.12307v3 (Calc. Var., doi 10.1007/s00526-022-02426-x), "Further questions", last item: "Can there exist points with vanishing order $\infty$ in $\Sigma$ in the Lipschitz case?" Theorem 1 answers: yes, already for $C^1$ boundaries. This should be cited next to (b).
 * D. Kriventsov, Z. Li, *Asymptotic expansions for harmonic functions at conical boundary points*, arXiv:2307.10517: at a boundary point with a tangent cone (Lipschitz graph) the doubling index has a limit in $[0,\infty]$, and the authors remark that infinite order is not excluded by their theorem. Theorem 1 shows that the value $\infty$ occurs with a half-space as tangent cone. (By their theorem $\limsup N_h=\infty$ would already give $\lim N_h=\infty$; the proof above does not use this.)
 * **Compatibility.** Bounded doubling index for $C^{1,Dini}$ boundaries (Adolfsson–Escauriaza, Kukavica–Nyström, Kenig–Zhao, as quoted in the papers above): our $\nabla f$ has no Dini modulus. In the paper of Gallegos the order of vanishing is bounded outside a set of dimension $\le d-1-\epsilon$; our bad set is one point ($d=3$) or has dimension $d-3$ near $0$ ($d\ge4$).
-* The non-Dini examples of C. Kenig and Z. Zhao (arXiv:2212.01541) concern the size of the singular set, not infinite order.
+* Different problems: the non-Dini examples of C. Kenig and Z. Zhao (arXiv:2212.01541) concern the size of the singular set (according to Kriventsov and Li the functions there still have unique blow-ups); G. Qin and W. Zhan (arXiv:2608.01683, abstract) treat the half-space without zero Dirichlet data.
 * I found no paper that contains Theorem 1 (listing searches for: unique continuation at the boundary; boundary unique continuation; doubling index and boundary; vanishing order and boundary; nodal sets in Lipschitz domains; singular set and Dini). A search by words in titles and abstracts is of course no proof of novelty.
 
 ## 14. Suggestions for the statements (no corrections)
 
 1. State the stronger conclusion $H_h(3r/2)/H_h(r)\to\infty$ (or $H_h(\lambda r)/H_h(r)\to\infty$ for the $\lambda$ one proves) in Theorem 1; then Theorem 2 follows by adding variables, while the statement with the factor 2 alone does not suffice formally.
 2. In Theorem 2 one can add that $N_h(x,r)\to\infty$ at all points $x\in S_f$ with $x_1=x_2=0$.
-3. In Corollary 3(a) quote the remark of the paper literally, and cite the explicit question of Gallegos for (b).
+3. Next to Corollary 3(b) cite the explicit question of Gallegos and the remark of Kriventsov and Li.
+4. In Corollary 3(b) the word \"$C^1$ domain\" is meant locally, near the point $0$ (the set $\Omega_f$ has an edge on the unit sphere); see the remark in Section 10.

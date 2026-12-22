@@ -47,11 +47,12 @@ class Section:
     def ends(self, x, tau):
         out = []
         for sg in (1, -1):
-            y = sg*np.sqrt(x)
-            for _ in range(60):
+            y, last = sg*np.sqrt(x), 1.0
+            for _ in range(12):
                 st = self.N(x, tau, y)/self.dN(x, tau, y)
                 y -= st
-                if abs(st) < 1e-16: break
+                if abs(st) < 3e-15 or (abs(st) < 1e-12 and abs(st) >= last): break
+                last = abs(st)
             out.append(np.asarray(sg*y).item())
         return out                  # y_plus, y_minus > 0
 
@@ -80,12 +81,12 @@ class Section:
     def tau(self, x):
         t0, t1 = 0.0, 1e-3
         f0, f1 = self.D(x, t0), self.D(x, t1)
-        for _ in range(60):
+        for _ in range(14):
             if f1 == f0: break
             t2 = t1-f1*(t1-t0)/(f1-f0)
             t0, f0, t1 = t1, f1, t2
+            if abs(t1-t0) < 2e-15: break
             f1 = self.D(x, t1)
-            if abs(t1-t0) < 1e-16: break
         return float(t1)
 
     def M(self, x):

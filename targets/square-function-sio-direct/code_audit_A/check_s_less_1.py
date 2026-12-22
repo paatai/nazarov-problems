@@ -6,7 +6,8 @@ import numpy as np
 rng = np.random.default_rng(1)
 g, w = np.polynomial.legendre.leggauss(400)
 bump = np.exp(-1/(1-g**2)); bump /= (w*bump).sum()
-def h(u): return np.tensordot(np.cos(np.multiply.outer(u, g)), w*bump, axes=1)
+U = np.linspace(0, 60, 60001); TAB = np.concatenate([np.cos(np.multiply.outer(p, g))@(w*bump) for p in np.array_split(U, 60)])
+def h(u): return np.interp(np.abs(u), U, TAB)   # |log(a/b)| <= 21 here
 # triangles: uniform + graded towards the degenerate ones
 def tri(N):
     a = np.concatenate([10**rng.uniform(-9, 0, N), rng.uniform(0, 1, N)])

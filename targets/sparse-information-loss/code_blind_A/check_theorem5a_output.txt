@@ -1,0 +1,9 @@
+120 random pairs, 2^9 leaves; maximal quotients (Ncal replaced by a lower bound):
+  (8.1): sum int (Delta sigma)^2 w / (Ncal^2 sigma(R))              = 0.366   (proved: <= 1)
+  (8.2): sum x_I |int Delta sigma Delta w| / (Ncal^2 sigma(R))      = 0.350   (proved: <= 5)
+  drift: E sum |D(I_k)| / Ncal^2                                    = 0.386   (proved: <= 11)
+  Theorem 5(a): ||A_S|| / (Lambda (1+log2(A/a)) Ncal), Lambda = 2   = 0.434   (proved: <= absolute constant)
+
+real	0m51.600s
+user	0m6.182s
+sys	0m0.008s

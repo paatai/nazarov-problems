@@ -71,3 +71,11 @@ since $(p-1)(p-2)\ge\frac29p^2$ for $p\ge3$. As $\frac12-\frac1{16}-\frac3{16}=\
 ## 7. Additions after `MAIN_READY.txt` (credit)
 
 For Theorem 3(c) of the main report: near-extremal functions of the same type (nested levels, a small part of each cell removed) were already used in this project for intervals and for boxes with parallel sides, see problem N024 and the target `maximal-lower-bound`; there the constant $(\frac p{p-1})^{1/p}$ is shown to be sharp on the line and for parallelepipeds in every dimension. The case of homothets of one body $K$ in the main report is easier than the case of all boxes, because small and large bodies can be separated by their diameter (Lemma 3). The lower bounds (Theorems 1, 2, 3(a),(b)) are not affected.
+
+## Errata after the audit
+
+22 December 2026, 02:00 PT, added by the recorder; the text above is unchanged (audited version: md5 7eb73422a369abc922113f2908ff5b3a; Section 7 was added after the audit and contains credits only).
+
+1. (F2.) $\mathcal W(K)\ge1$ for *every* symmetric convex body $K$: take $\varphi=1$ on a bounded open set $U$ and $\varphi=0$ elsewhere; then $\mathcal A_U\varphi=1$ on $U$. So $\max(1,\mathcal W(K))=\mathcal W(K)$, and $\mathcal W(\text{ball})=1$ exactly. The random tests in Section 5 (ratio at most $0.57$) do not come near the constant and are no evidence for a bound of $\mathcal W$.
+2. $\mathcal W([-1,1]^n)>1$ for all $n\ge2$: if $\mathcal W(K)=1$, then $\int_{\{M^Kf>t\}}f\le t|\{M^Kf>t\}|$ for all $f\ge0$ (audit, Section 3), and this is false for cubes and $n\ge2$ (item (ii) of the sheet). Whether $\sup_n\mathcal W([-1,1]^n)$ is finite is open.
+3. Theorem A2.1 has a further use: applied to $(N-f)\mathbf 1_U$ it gives Theorem 2 of the main report in three lines (audit, Section 3.1).

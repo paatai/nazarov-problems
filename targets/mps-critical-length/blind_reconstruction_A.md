@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): the L¹ norm of exponential sums with 1-separated frequencies on short intervals (N138)
 
-Tuesday 22 December 2026. Level 1: only `blind_statements_A.md` (R1, R2), then `blind_statements_A2.md` (R3, R4), and the rules file were read; no other file of this folder was opened or listed, no history, no search in the repository. The verdicts and proofs of R1 and R2 were on file at 01:48 PT, before the second statements file was opened. In the present version R1 and R3 are proved by one common proposition (§2); the first version proved R1 alone in the same way, with blocks of length 4^j.
+Tuesday 22 December 2026. Level 1: only `blind_statements_A.md` (R1, R2), then `blind_statements_A2.md` (R3, R4), and the rules file were read; no other file of this folder was opened or listed, no history, no search in the repository. The verdicts and proofs of R1 and R2 were on file at 01:48 PT, before the second statements file was opened. The present version was on file at 01:57 PT, before the literature search (§7). In it R1 and R3 are proved by one common proposition (§2); the first version proved R1 directly in the same way, with blocks of length 4^j and c = L³cos²α/2304 (L ≤ 1).
 
 ## 0. Verdicts
 
 | Statement | Verdict | Proof |
 |---|---|---|
-| R1 | **VALID**, with c = c_0L³cos²α for 0 < L ≤ 1, c_0 > 0 absolute | §§2, 3 |
+| R1 | **VALID**. Stronger: c = c_0L cos α for all L > 0, c_0 > 0 absolute, and the frequencies need not be separated | §§2, 3 |
 | R2 | **VALID** (both parts) | §4 |
 | R3 | **VALID** | §§2, 3 |
 | R4 | **VALID**; N_0 depends only on B/η: N_0 = exp(240B/η) | §5 |
@@ -29,11 +29,11 @@ As in the second statements file φ̂(y) = ∫_ℝφ(t)e(yt)dt. ‖·‖_2 is th
 
 **Proposition 3.** Let L, A, B > 0, K = (π²/4)(L+1) and C = 28AK+34BK^{1/2}. Let λ_1 < … < λ_N be 1-separated, |u_j| ≤ 1, φ_0,φ_1,… ∈ 𝒲_L(A,B), m(j) = ⌊log_2 j⌋ and
 
-    P_k = Σ_{j=1}^N(u_j/j)φ̂_{m(j)}(λ_k−λ_j)      (1 ≤ k ≤ N).
+    P(λ) = Σ_{j=1}^N(u_j/j)φ̂_{m(j)}(λ−λ_j)      (λ ∈ ℝ).
 
 For every ε ∈ (0,1] there is a function F with F = 0 outside I_L, ‖F‖_∞ ≤ 2A/ε and
 
-    |∫F(t)e(λ_kt)dt−P_k| ≤ Cε/k      (1 ≤ k ≤ N).
+    |∫F(t)e(λt)dt−P(λ)| ≤ Cε/k      for 1 ≤ k ≤ N and all real λ ≥ λ_k.
 
 *Idea.* This is the construction of McGehee, Pigno and Smith, multiplied on the block m by the cutoff φ_m. The errors have one-sided spectrum; the cutoff moves a small part of it across, and the decay |y|^{−3/2} makes this part harmless. No orthogonality on I_L is needed, only the upper estimate of Lemma 1, which holds on every interval.
 
@@ -49,38 +49,44 @@ Let F = Σ_{m=0}^Mφ_mf_mE_m.
 
 *F is bounded.* Let F_0 = φ_0f_0 and F_m = F_{m−1}e^{−εh_m}+φ_mf_m; then F_M = F. Let R = A/(1−e^{−ε}) ≤ 2A/ε. We show |F_m| ≤ R a.e. on I_L. For m = 0 this is clear. If it holds for m−1, then, with s = |f_m(t)| ∈ [0,1] and |e^{−εh_m(t)}| = e^{−εs}, |F_m(t)| ≤ Re^{−εs}+As ≤ R, because 1−e^{−εs} ≥ s(1−e^{−ε}) = sA/R by concavity.
 
-*The coefficients.* As ∫φ_mf_me(λ_kt)dt = Σ_{j∈B_m}(u_j/j)φ̂_m(λ_k−λ_j), the difference to be estimated is Σ_{m<M}r_{m,k} with
+*The coefficients.* Let λ ≥ λ_k. As ∫φ_mf_me(λt)dt = Σ_{j∈B_m}(u_j/j)φ̂_m(λ−λ_j), the difference to be estimated is Σ_{m<M}r_m with
 
-    r_{m,k} = ∫φ_mf_m(E_m−1)e(λ_kt)dt.
+    r_m = ∫φ_mf_m(E_m−1)e(λt)dt.
 
 Let μ = m(k), so 2^{−μ} < 2/k.
 
-* *m ≥ μ−1.* By (1) and (2), |r_{m,k}| ≤ A·K^{1/2}2^{−m/2}·3.5εK^{1/2}2^{−m/2} = 3.5AKε2^{−m}. The sum over these m is ≤ 14AKε2^{−μ} ≤ 28AKε/k.
-* *0 ≤ m ≤ μ−2.* If j ∈ B_m, then j < 2^{μ−1} and k ≥ 2^μ, so x := λ_k−λ_j ≥ k−j > 2^{μ−1}. By (2) and the Cauchy-Schwarz inequality
+* *m ≥ μ−1.* By (1) and (2), |r_m| ≤ A·K^{1/2}2^{−m/2}·3.5εK^{1/2}2^{−m/2} = 3.5AKε2^{−m}. The sum over these m is ≤ 14AKε2^{−μ} ≤ 28AKε/k.
+* *0 ≤ m ≤ μ−2.* If j ∈ B_m, then j < 2^{μ−1} and k ≥ 2^μ, so x := λ−λ_j ≥ λ_k−λ_j ≥ k−j > 2^{μ−1}. By (2) and the Cauchy-Schwarz inequality
 
       |∫φ_m(E_m−1)e(xt)dt| = |∫_0^∞(E_m−1)^(−ξ)φ̂_m(x+ξ)dξ| ≤ ‖E_m−1‖_2(∫_x^∞B²y^{−3}dy)^{1/2} ≤ 3.5εK^{1/2}2^{−m/2}·B/(√2x) ≤ 3.5εK^{1/2}2^{−m/2}·√2B2^{−μ}.
 
-  As Σ_{j∈B_m}1/j ≤ 1, |r_{m,k}| has the same bound. As Σ_{m≥0}2^{−m/2} ≤ 3.42, the sum over these m is ≤ 17BK^{1/2}ε2^{−μ} ≤ 34BK^{1/2}ε/k. ∎
+  As Σ_{j∈B_m}1/j ≤ 1, |r_m| has the same bound. As Σ_{m≥0}2^{−m/2} ≤ 3.42, the sum over these m is ≤ 17BK^{1/2}ε2^{−μ} ≤ 34BK^{1/2}ε/k. ∎
 
 ## 3. R1 and R3
 
 **R3.** Let C be as in Proposition 3, ε = min(1, η/(2C)), F as there, and g = Σ_kb_kū_ke(λ_kt), b_k ≥ 0. Then
 
-    (2A/ε)∫_{I_L}|g|dt ≥ Re∫gF dt = Σ_kb_kRe(ū_k∫Fe(λ_kt)dt) ≥ Σ_kb_k(Re(ū_kP_k)−Cε/k) ≥ (η/2)Σ_kb_k/k .
+    (2A/ε)∫_{I_L}|g|dt ≥ Re∫gF dt = Σ_kb_kRe(ū_k∫Fe(λ_kt)dt) ≥ Σ_kb_k(Re(ū_kP(λ_k))−Cε/k) ≥ (η/2)Σ_kb_k/k .
 
 So R3 holds with c = ηε/(4A). ∎
 
-**R1.** The left side of R1 increases with L, so let L ≤ 1. Let φ(t) = (1−2|t|/L)_+. Then φ is supported on I_L, 0 ≤ φ ≤ 1, φ̂(y) = (L/2)sinc²(Ly/2) ≥ 0, φ̂(0) = L/2 and φ̂(y) ≤ min(L/2, 2/(π²Ly²)) ≤ (1/(2L))|y|^{−3/2}. So φ ∈ 𝒲_L(1,1/(2L)). Use Proposition 3 with u_j = 1 and φ_m = φ for all m. As φ̂ ≥ 0,
+**Theorem R1⁺.** There is an absolute constant c_0 > 0 such that for all L > 0, all real numbers λ_1 < … < λ_N (without any separation), and all θ, α < π/2, a_j as in R1
 
-    P_k = Σ_j(1/j)φ̂(λ_k−λ_j) ≥ φ̂(0)/k = L/(2k).
+    ∫_{I_L}|Σ_ja_je(λ_jt)|dt ≥ c_0L cos α·Σ_j|a_j|/ν(j) ≥ c_0L cos α·Σ_j|a_j|/j .
 
-Here C = 28K+17K^{1/2}/L ≤ C′/L with an absolute constant C′, since K ≤ π²/2. Let ε = L²cos α/(4C′+1). Then the errors r_k = ∫Fe(λ_kt)dt−P_k satisfy |r_k| ≤ (L/4)cos α/k ≤ ½cos α·P_k. Let f = Σa_ke(λ_kt). If a_k ≠ 0, then Re(e^{−iθ}a_k) = |a_k|cos(θ_k−θ) ≥ |a_k|cos α, and P_k ≥ 0. So
+Here ν(j) is the number of points s_i ≤ λ_j, where s_1 = λ_1 and s_{i+1} = min{λ_l : λ_l ≥ s_i+1/L} as long as such λ_l exist (so ν(j) counts clusters of length 1/L). The second inequality is clear: ν(j) ≤ j, because the s_i are different elements of {λ_1,…,λ_j}. This contains R1.
 
-    (2/ε)∫_{I_L}|f|dt ≥ Re e^{−iθ}∫fF dt = Σ_kRe(e^{−iθ}a_k(P_k+r_k)) ≥ Σ_k|a_k|(cos α·P_k−|r_k|) ≥ ½cos αΣ_k|a_k|P_k ≥ (L/4)cos αΣ_k|a_k|/k .
+*Proof.* **(a) Reduction to a_j ≥ 0.** Let f = Σa_je(λ_jt) and x_j = Re(e^{−iθ}a_j) ≥ cos α|a_j|. Then ½(e^{−iθ}f(t)+conj(e^{−iθ}f(−t))) = Σx_je(λ_jt), and I_L is symmetric. So ∫_{I_L}|f| ≥ ∫_{I_L}|Σx_je(λ_jt)|dt, and it is enough to treat the coefficients x_j ≥ 0 and α = 0.
 
-So R1 holds with c = εL cos α/8 = c_0L³cos²α. ∎
+**(b) Reduction to L = 1.** Put t = Lt′ and replace λ_j by Lλ_j. This gives the factor L and does not change ν(j).
 
-*The condition α < π/2 is needed for L < 1.* For α = π/2 (θ = π/2) all real coefficients would be allowed. Take a real even function u ∈ C^∞(ℝ/ℤ), u ≢ 0, that vanishes on I_L mod 1, and its Fourier partial sums S_n. Then e((n+1)t)S_n(t) has real coefficients and the frequencies 1,…,2n+1, and ∫_{I_L}|S_n| ≤ C_An^{−A} for every A, but Σ|a_j|/j ≥ |û(k_0)|/(n+1+k_0) for some fixed k_0.
+**(c) L = 1, a_j ≥ 0.** The points s_1 < … < s_n are 1-separated. Let φ(t) = (1−2|t|)_+. Then φ = 0 outside I_1, 0 ≤ φ ≤ 1, φ̂(y) = ½sinc²(y/2) ≥ 0 and φ̂(y) ≤ min(½,2/(π²y²)) ≤ ½|y|^{−3/2}. So φ ∈ 𝒲_1(1,½). Apply Proposition 3 to the frequencies s_i with u_i = 1 and φ_m = φ; now C is an absolute constant, C ≥ 1. Let ε = 1/(π²C). If ν(j) = i, then s_i ≤ λ_j < s_i+1, and since all terms of P are ≥ 0 and φ̂(y) ≥ ½(2/π)² for |y| ≤ 1,
+
+    P(λ_j) = Σ_{i′}(1/i′)φ̂(λ_j−s_{i′}) ≥ φ̂(λ_j−s_i)/i ≥ 2/(π²i),      |∫Fe(λ_jt)dt−P(λ_j)| ≤ Cε/i = 1/(π²i).
+
+So (2/ε)∫_{I_1}|f|dt ≥ Re∫fF dt = Σ_ja_jRe∫Fe(λ_jt)dt ≥ Σ_ja_j/(π²ν(j)), and c_0 = ε/(2π²) is admissible. ∎
+
+*Sharpness.* (i) N = 1 gives c ≤ L, so the order of c in L is right. (ii) Let L < 1. Then the inequality fails for α = π/2, and for every κ < 1 the best constant satisfies c(L,α) ≤ C(L,κ)(cos α)^κ, so the power of cos α in R1⁺ cannot be lowered. *Proof.* Take a real even function u ∈ C^∞(ℝ/ℤ), u ≢ 0, that vanishes on I_L mod 1. Its Fourier coefficients r_k are real; let r_{k_0} ≠ 0. The sums S_n = Σ_{|k|≤n}r_ke(kt) satisfy ∫_{I_L}|S_n| ≤ C_An^{−A} for every A. The sum e((n+1)t)S_n(t) has real coefficients (α = π/2 with θ = π/2) and the frequencies 1,…,2n+1, but Σ|a_j|/j ≥ |r_{k_0}|/(n+1+k_0). For π/4 ≤ α < π/2 take the coefficients r_k+i cot α|r_k|; they lie in the sector of half-angle α around i. Then the left side is ≤ C_An^{−A}+cot αΣ|r_k|, the right side is still ≥ c(L,α)|r_{k_0}|/(n+1+k_0), and n = ⌈(cos α)^{−1/A}⌉ gives c(L,α) ≤ C(cos α)^{1−1/A}. ∎
 
 ## 4. R2
 
@@ -120,3 +126,9 @@ Sum over 1 ≤ k ≤ N. By |Σ_{k=1}^Ne(k(t+½))| ≤ 1/(2s) and (b)
 So the hypothesis fails for every N > exp(240B/η), whatever A is. ∎
 
 *Remark.* The reason is that the class 𝒲_1 does not contain 1_{I_1}, for which φ̂(k−j) = 0 for integers k ≠ j; at the point t = ½, where the sum Σ(−1)^je(−jt)/j is large, all φ_m must vanish. For L > 1 the statement would be false: let φ = 1_{I_1}∗ρ with an even smooth probability density ρ supported on [−(L−1)/2,(L−1)/2]. Then φ ∈ 𝒲_L(1,B_L), φ̂(0) = 1 and φ̂(n) = 0 for integers n ≠ 0, so for λ_j = j, all unimodular u_j and all N the hypothesis holds with η = 1 and φ_m = φ.
+
+## 6. Numerical checks (`code_blind_A/`)
+
+* `check_construction.py`: the function F of Proposition 3 for 216 models (L ∈ {½,1,2}, N ≤ 63, four types of 1-separated sets, u_j = 1 or random, φ_m triangular or random, ε ∈ {1, 0.3, 0.1}): max|F| ≤ 0.70·2A/ε, and the error of the coefficients is at most 0.013·Cε/k. R2: 400 random models, no violation; max of sinc on [1,∞) is 0.1284.
+* `check_lp.py`: by linear programming, for u_j = (−1)^j the largest η/B in the hypothesis of R3 is 9.5, 6.4, 4.5, 3.2, 2.2 for N = 1, 3, 7, 15, 31 (times H_N: between 8.7 and 11.7), while for u_j = 1 it stays between 9.4 and 10.7. This agrees with R4. For R1 with a_j ≥ 0, N ≤ 48, the smallest value of the norm divided by LΣa_j/j is ≥ 0.49 for L = 1 and ≥ 0.6 for L = ½, ¼.
+* `check_clusters.py`: R1⁺ for 28 sets with clusters: the norm is ≥ 0.45·LΣa_j/ν(j).

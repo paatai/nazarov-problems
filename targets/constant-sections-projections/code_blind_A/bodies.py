@@ -68,8 +68,8 @@ class Body:
             t = c[:, None] + R[:, None] * np.sin(th)
             w, dw, x, m = self.fun(t)
             G = z[:, None] * (1 - t * t) * w * w - (1 - z[:, None]) * (x - p[:, None]) ** 2
-            G = np.maximum(G, 0); co = R[:, None] * np.cos(th)
-            G0 = G / co ** 2
+            co = np.maximum(R[:, None] * np.cos(th), 1e-9)
+            G0 = np.where(G > 0, G, co ** 2) / co ** 2      # nodes of zero-length pieces carry weight 0
             Xi += (W * G0 ** (self.nu - 1) * co ** (2 * self.nu - 1) * (x - p[:, None]) * m).sum(1)
             J += (W * G0 ** self.nu * co ** (2 * self.nu + 1) * m).sum(1)
         return Xi, J

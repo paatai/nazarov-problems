@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 1.1 (01:57 PT, 22 December 2026): a dated note on the operators X (sheet N013, Part A); the paper stays FINAL
+
+Section 1.5 said that the paper does not describe the operators X for a given rank of K and that in this sense the question of Nazarov and Volberg remains open. Such a description has been found since (sheet N013, Part A, `targets/almost-intertwiners-rank-r/AUDIT.md`). Changed: this sentence; a dated note at the end of Section 1.5 with the structure theorem, the examples with X = I for every rank r ≥ 3 (they complement Remark 4.2, which is unchanged) and what is still missing for r ≥ 2; reference [N013] added, so three later references are renumbered. The two questions listed in Section 1.5 are still open.
+No theorem, proof or number of a statement changed. The author line is unchanged, the acknowledgment is the standard acknowledgment sentence (it was there before), and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+16 pages. `main.tex` md5 `90cbd684dc886f59e63b7ebce33bf509`, `main.pdf` md5 `3d350b7050cf0f3d2a66166e85e587f0`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `517fc370fa7d9b00b32f14e40dc8a520`, `main.pdf` md5 `e6b7f0fdf69d07392890c73dc1624ab0`; its record follows.
+
 # STATUS — paper/almost-intertwiners-singular
 
 **Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)** (21 December 2026, PT).
