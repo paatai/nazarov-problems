@@ -38,3 +38,4 @@ Step 7: A_K(q) ~ int z^9(...): coefficients in proportion ['539', '5024', '15840
 Step 8: second tau-derivative of ell_m(f^eps): 0
         ell_m(p) X z/(3X^2-Y^2) = const: 360448/1240029
         ell_m(f^eps) = (1/2) * 56320/177147 * xi; (1/2) Laplacian of it = ell_m(p): True
+Step 9: Delta_x p = p_tt: 16 coefficient identities; Delta_u p = |x|^2 p_tt: 16 identities; (1/2) Delta f_* = p_0: all true

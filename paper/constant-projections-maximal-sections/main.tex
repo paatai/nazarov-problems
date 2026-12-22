@@ -65,8 +65,8 @@
 \keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, body of revolution, Nash--Moser theorem, isoparametric hypersurface, Cartan's cubic}
 
 \begin{abstract}
-For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant. This question is open in every dimension $d\ge3$, also for bodies close to a ball, and we do not answer it. We prove two results around it. First, for every $d\ge3$ there are smooth convex bodies of revolution, arbitrarily close to the unit ball but not balls, for which $P_K$ is constant and $M_K$ is equal to a smaller constant for all directions outside a set of arbitrarily small measure. The same holds for sections and projections of every dimension $k\ge2$. Second, let $K$ be invariant under a closed subgroup of $O(d)$ that has an orbit of codimension at most one in the sphere, and let $P_K$ and $M_K$ be constant. Then $K$ is a ball if $d\notin\{5,8,14,26\}$, and in these four dimensions $K$ is a ball if it is close to the unit ball in the Hausdorff metric. %R8
-In dimension $8$ the condition of closeness is not needed. %R8
+For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant. This question is open in every dimension $d\ge3$, also for bodies close to a ball, and we do not answer it. We prove two results around it. First, for every $d\ge3$ there are smooth convex bodies of revolution, arbitrarily close to the unit ball but not balls, for which $P_K$ is constant and $M_K$ is equal to a smaller constant for all directions outside a set of positive but arbitrarily small measure. The same holds for sections and projections of every dimension $k\ge2$. Second, let $K$ be invariant under a closed subgroup of $O(d)$ that has an orbit of codimension at most one in the sphere, and let $P_K$ and $M_K$ be constant. Then $K$ is a ball if $d\notin\{5,8,14,26\}$, and in these four dimensions $K$ is a ball if it is close to the unit ball in the Hausdorff metric.
+In dimension $8$ the condition of closeness is not needed.
 The four dimensions belong to the groups that act transitively on the level sets of Cartan's cubic.
 \end{abstract}
 
@@ -129,7 +129,6 @@ c_2-c_1=\int_0^1\frac{M_K-A_K}{s^2}\dd s ,
 \end{equation}
 where $M_K$ and $A_K$ are regarded as functions of $s=\sqrt6\tr u^3$.
 
-%R8 begin
 In dimension $8$ closeness to the ball is not needed, and constancy near one orbit is sufficient. We write $\R^8$ for the space of traceless Hermitian complex $3\times3$ matrices with $|x|^2=\tr x^2$, on which $SU(3)$ acts by conjugation.
 
 \begin{theorem}\label{t:eight}
@@ -137,17 +136,15 @@ Let $K\subset\R^8$ be an $SU(3)$-invariant convex body such that $P_K-M_K$ is co
 \end{theorem}
 
 So in Theorem~\ref{t:coh} the dimension $8$ can be removed from the list of the exceptional dimensions. Theorem~\ref{t:eight} should be compared with Theorem~\ref{t:most}: for bodies of revolution both functions can be constant, with $c_1<c_2$, for most directions; for $SU(3)$-invariant bodies this is impossible even for the directions near a single orbit.
-%R8 end
 
-%R8 (if Section 8 is removed, add $\R^8$ here and in Section 9)
 Our results say nothing about invariant bodies in $\R^5$, $\R^{14}$ and $\R^{26}$ that are not close to a ball.
 
 \subsection{What was known}\label{ss:known}
-Each of the two conditions alone has many solutions. Non-spherical convex bodies of constant brightness go back to Blaschke; see \cite{Gar06}. Bodies of revolution with constant $M_K$ that are not balls were found by Nazarov, Ryabogin and Zvavitch, first for $d=4$ \cite[Theorem~1]{NRZ13} and then for all $d\ge3$ \cite[Theorem~1]{NRZ14}; this answered a question of Klee \cite{Kle69}. Their projection functions are not constant, because a body of revolution is a ball if both functions are constant. Section problems for bodies of revolution in $\R^4$ are treated as dynamical systems in \cite{HR26}. For the uniqueness question, whether $M_K$ and $P_K$ determine $K$, the answer is negative in every dimension $d\ge3$; see \cite{NRZ13} for even $d$ and \cite{BQ} for odd $d$. If one of the two functions is replaced by the function $A_K$ of the sections through an interior point $0$ of $K$, there are positive results. If $A_K$ and $M_K$ are constant, then $K$ is a ball \cite[Theorem~3]{MM96}. If $A_K$ and $P_K$ are constant and $d\le20$, then $K$ is a ball \cite[Theorem~1.2]{BC}.
+Each of the two conditions alone has many solutions. Non-spherical convex bodies of constant brightness go back to Blaschke; see \cite{Gar06}. Bodies of revolution with constant $M_K$ that are not balls were found by Nazarov, Ryabogin and Zvavitch, first for $d=4$ \cite[Theorem~1]{NRZ13} and then for all $d\ge3$ \cite[Theorem~1]{NRZ14}; this answered a question of Klee \cite{Kle69}. Their projection functions are not constant, because a body of revolution is a ball if both functions are constant \cite[Theorem~A]{CS}. For sections of bodies of revolution in $\R^4$ by the hyperplanes that are tangent to a ball see \cite{HR26}. For the uniqueness question, whether $M_K$ and $P_K$ determine $K$, the answer is negative in every dimension $d\ge3$; see \cite{NRZ13} for even $d$ and \cite{BQ} for odd $d$. If one of the two functions is replaced by the function $A_K$ of the sections through an interior point $0$ of $K$, there are positive results. If $A_K$ and $M_K$ are constant, then $K$ is a ball \cite[Theorem~3]{MM96}. If $A_K$ and $P_K$ are constant and $d\le20$, then $K$ is a ball \cite[Theorem~1.2]{BC}.
 
 Near the ball Bonnesen's question is decided at second order, because $M_K$ and $P_K$ determine only the even part of the first-order term of $h_K$. If $h_K=1+\eps\varphi+O(\eps^2)$ and $\varphi$ is odd, then the coefficient of $\eps^2$ in $P_K-M_K$ is, up to a constant factor, the variance $V_\varphi(u)$ of the derivative $\partial_u\varphi$ on $\bS^{d-1}\cap u^\perp$; see \cite[Theorem~B]{CS} for $d=3$. It is not known whether $V_\varphi$ can be constant for an odd function $\varphi\in C^\infty(\bS^{d-1})$ that is not linear; for polynomials on $\bS^2$ this is impossible \cite[Theorem~C]{CS}. In the class of Section~\ref{s:cartan} it is impossible as well (Proposition~\ref{p:second}).
 
-The update of Gardner's book from September 2026 says about the parts (ii) and (iii) of its Problem~8.9 that they ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is the question of this paper \cite[p.~278]{GRYZ12}. The report \cite{BIRS26} of a workshop in 2026 mentions ``the Klee and Bonnesen problems'' among the problems that have been resolved, without a statement or a reference; we understand this as a reference to \cite{NRZ13,NRZ14}. As far as we know, the theorems of this paper are new.
+The update of Gardner's book from September 2026 says about the parts (ii) and (iii) of its Problem~8.9 that they ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is the question of this paper \cite[Section~4]{GRYZ12}. The report \cite{BIRS26} of a workshop in 2026 mentions ``the Klee and Bonnesen problems'' among the problems that have been resolved, without a statement or a reference; we understand this as a reference to \cite{NRZ13,NRZ14}. As far as we know, the theorems of this paper are new.
 
 \subsection{Ideas of the proofs}\label{ss:ideas}
 \emph{Theorem~\ref{t:most}.} For a body of revolution let $p(y)$ be the radius of curvature in the directions of the parallels, as a function of the latitude $y=\ip ve$ of the outer normal $v$. The function $P_K$ is constant if $p(y)^{d-1}+p(-y)^{d-1}=2$. This leaves one free function $w$ on $[0,1]$: we take $p(\pm y)^{d-1}=1\pm\eps w(y)$. Then $M_K=\kappa_{d-1}+\eps^2\Psi(\eps,w)$, where $\Psi$ is smooth up to $\eps=0$, and the leading term is a variance:
@@ -158,19 +155,17 @@ where $t\in[0,1]$ is random with a density proportional to $(1-t^2)^{(d-4)/2}$. 
 \begin{equation}\label{e:intro}
 \iint G(S\alpha)\big(G(S)-G(S\beta)\big)\KK(\alpha,\beta)\dd\alpha\dd\beta=f(S),\qquad G(S)=Sg'(S),
 \end{equation}
-where $f\ge0$ is given. This is a Volterra equation with a maximum principle, and it has a solution $G>0$ on the whole interval. In particular $g(S)-\E g(St)>0$.
+where $f\ge0$ is given. This is a Volterra equation with a maximum principle. For a suitable start near $0$ it has a solution $G\ge0$, $G\not\equiv0$, up to the right end of the interval. In particular $g(S)-\E g(St)>0$ on the interval.
 
 This inequality is what we need for the exact equation. The maximal section orthogonal to $u$ has two ends in the plane of $e$ and $u$. The latitudes of the normals at the two ends are $y_+$ and $-y_-$, and $y_--y_+=2\eps(1-S^2)\big(g(S)-\E g(St)\big)+O(\eps^2)$. The linearization of the equation $\Psi(\eps,w)=\mathrm{const}$ compares the values of a fractional integral of the unknown function at $y_-$ and at $y_+$. So it is a difference equation with a step of order $\eps$, and the step has a fixed direction. In a norm with an exponential weight the step is a contraction with the factor $1-c\eps$, while the right side has the factor $\eps$. Hence there is a right inverse with bounds that do not depend on $\eps$. A Nash--Moser theorem with constants that are uniform in $\eps$ gives exact solutions for all small $\eps>0$.
 
 \emph{Theorem~\ref{t:coh}.} By the theorems of M\"unzner and Cartan on isoparametric hypersurfaces the only case that is not settled by a centre of symmetry or by a mirror hyperplane is the case of the four groups above. Let $\Lambda(x)$ be the difference of the largest and the smallest eigenvalue of $x$. This function is linear on each Weyl chamber, and a boundary point of an invariant convex body and its outer normal lie in the same chamber. So the divergence theorem gives $\int\Lambda\dd S_K=\int_K\Delta\Lambda$, where $S_K$ is the surface area measure. This is a linear relation between $P_K$ and $A_K$. We compute it explicitly from the Laplace transform of the cone of positive definite matrices. If $P_K$ and $M_K$ are constant, it expresses the mean value of $P_K-A_K$ by the function $M_K-A_K$. Let $I$ be the mean value of $|\nabla\vr|^2$ on the sphere, multiplied by $\frac12\kappa_{d-1}$, where $\vr$ is the radial function of $K$. Near the ball the mean value of $P_K-A_K$ is at least $(1-o(1))I$, while the expression in $M_K-A_K$ is at most $(\Theta+o(1))I$ with a constant $\Theta<1$, by an estimate in spherical harmonics. So $I=0$.
 
-%R8 begin
 \emph{Theorem~\ref{t:eight}.} For $SU(3)$ the formula of Harish-Chandra makes all quantities explicit in the plane of diagonal matrices. The linear relation says that a second derivative of $P_K-A_K$ at the orbit $\{\det u=0\}$ is $9$ times the value of $P_K-A_K$ there, while the Cauchy--Schwarz inequality bounds the corresponding derivative of $M_K-A_K$ by $4$ times this value.
-%R8 end
 
 \subsection{Organization}
-Sections~\ref{s:rev}--\ref{s:exact} contain the proofs of Theorems~\ref{t:most} and~\ref{t:lower}. Theorem~\ref{t:coh} is proved in Section~\ref{s:cartan} and %R8
-Theorem~\ref{t:eight} in Section~\ref{s:eight}. These sections do not use Sections~\ref{s:rev}--\ref{s:exact}. %R8
+Sections~\ref{s:rev}--\ref{s:exact} contain the proofs of Theorems~\ref{t:most} and~\ref{t:lower}. Theorem~\ref{t:coh} is proved in Section~\ref{s:cartan} and
+Theorem~\ref{t:eight} in Section~\ref{s:eight}. These sections do not use Sections~\ref{s:rev}--\ref{s:exact}.
 The appendix contains a proof of the Nash--Moser theorem in the form that we need.
 
 \section{Bodies of revolution}\label{s:rev}
@@ -397,7 +392,7 @@ We integrate over $0<\psi<\pi$ and $0<a<\alpha$. The last term gives $0$. The se
 \begin{equation}\label{e:product}
 \mu_a\mu_b=(1+a+b)\,\mu_{a+b}\,M(a,b)\qquad(a,b\ge0).
 \end{equation}
-Let $X$ be a standard Gaussian vector in $\R^{d-1}$, and let $\omega,\omega'$ be independent random points of $\bS^{d-2}$, independent of $X$. For fixed $X\ne0$ the numbers $|\ip X\omega|/|X|$ and $|\ip X{\omega'}|/|X|$ are independent with the density $\rho$. So $\E|\ip X\omega|^a|\ip X{\omega'}|^b=\mu_a\mu_b\,\E|X|^{a+b}$. On the other hand, for fixed $\omega,\omega'$ the pair $(\ip X\omega,\ip X{\omega'})$ is Gaussian with the variances $1$ and the covariance $\ip\omega{\omega'}$. It has the same distribution as $(\ip Y{e_1},\ip Y{e_2})$, where $Y$ is a standard Gaussian vector in $\R^3$ and $e_1,e_2\in\bS^2$ with $\ip{e_1}{e_2}=\ip\omega{\omega'}$; here $\ip\omega{\omega'}$ has the density $\frac12\rho$ on $[-1,1]$. We write $Y=|Y|\zeta$. Then $|\ip\zeta{e_2}|$ is uniformly distributed in $[0,1]$, and for given $\zeta$ and $e_2$ the number $|\ip\zeta{e_1}|$ has the density $F(\cdot,|\ip\zeta{e_2}|)$. So the same expectation is $M(a,b)\,\E|Y|^{a+b}$. For $b=0$ we get $\mu_a\E|X|^a=\frac1{1+a}\E|Y|^a$. This proves \eqref{e:product}.
+Let $X$ be a standard Gaussian vector in $\R^{d-1}$, and let $\omega,\omega'$ be independent random points of $\bS^{d-2}$, independent of $X$. For fixed $X\ne0$ the numbers $|\ip X\omega|/|X|$ and $|\ip X{\omega'}|/|X|$ are independent with the density $\rho$. So $\E|\ip X\omega|^a|\ip X{\omega'}|^b=\mu_a\mu_b\,\E|X|^{a+b}$. On the other hand, for fixed $\omega,\omega'$ the pair $(\ip X\omega,\ip X{\omega'})$ is Gaussian with the variances $1$ and the covariance $\ip\omega{\omega'}$. It has the same distribution as $(\ip Y{e_1},\ip Y{e_2})$, where $Y$ is a standard Gaussian vector in $\R^3$ and $e_1,e_2\in\bS^2$ with $\ip{e_1}{e_2}=\ip\omega{\omega'}$; here $\ip\omega{\omega'}$ has the density $\frac12\rho$ on $[-1,1]$. We write $Y=|Y|\zeta$. Then $|\ip\zeta{e_2}|$ is uniformly distributed in $[0,1]$, and for given $\zeta$ and $e_2$ the number $|\ip\zeta{e_1}|$ has the density $F(\cdot,|\ip\zeta{e_2}|)$. So the same expectation is $M(a,b)\,\E|Y|^{a+b}$. For $b=0$ we have $M(a,0)=\frac1{1+a}$, because $|\ip\zeta{e_1}|$ is uniformly distributed in $[0,1]$, too; so $\mu_a\E|X|^a=\frac1{1+a}\E|Y|^a$ for all $a\ge0$. We use this with $a+b$ in place of $a$. This proves \eqref{e:product}.
 
 An integration by parts in $\beta$ and \eqref{e:Uends} give $\int_0^1\beta^{b+1}\partial_\beta U(\alpha,\beta)\dd\beta=P(\alpha)-(b+1)\int_0^1\beta^bU(\alpha,\beta)\dd\beta$, and an integration by parts in $\alpha$ gives $\int_0^1\alpha^{a-1}U(\alpha,\beta)\dd\alpha=\frac1a\big(1-\int_0^1\alpha^aF(\alpha,\beta)\dd\alpha\big)$. Hence
 \[
@@ -519,7 +514,7 @@ Here we exchanged the integrals and used Lemma~\ref{l:near}(ii); with $y=t+\lamb
 \[
 k_\pm(S,t)=\frac{\Gamma(\nu+1)}{(d-1)p_H(\pm t)^{d-2}t^2}\int_0^1(1-\lambda)^{\nu-1}\Big[Q_\pm(S,\tau,y)^{\nu-1}(p_Hq_H)(\pm y)\,y\Big]_{y=t+\lambda(y_\pm-t)}\dd\lambda .
 \]
-The functions $k_\pm$ are smooth and positive for $S\in[S_*,S^*]$, $t\in[y_1,1]$. Lemma~\ref{l:frac} with $\varrho=\nu+1$ gives $J_+=\cJ_\eps E$ with $a(\eps;S)=k_+(S,y_+)$ and $\kp(\eps;S,t)=\kp[k_+](S,y_+,t)$. The reflection $y\mapsto-y$ changes $\eps$ into $-\eps$ and $k_-,y_-$ into $k_+,y_+$. So $J_-=\cJ_{-\eps}E$. By \eqref{e:Psi} we have to divide by $\eps^2$.
+The functions $k_\pm$ are smooth and positive for $S\in[S_*,S^*]$ and $t\in[\frac12S_*,1]$, and $y_\pm>\frac12S_*$ if $\eps_1$ is small. As $\eta$ and $E$ vanish on $[0,y_1]$, Lemma~\ref{l:frac} with $\varrho=\nu+1$ and $J=[\frac12S_*,1]$ gives $J_+=\cJ_\eps E$ with $a(\eps;S)=k_+(S,y_+)$ and $\kp(\eps;S,t)=\kp[k_+](S,y_+,t)$. The reflection $y\mapsto-y$ changes $\eps$ into $-\eps$ and $k_-,y_-$ into $k_+,y_+$. So $J_-=\cJ_{-\eps}E$. By \eqref{e:Psi} we have to divide by $\eps^2$.
 \end{proof}
 
 \subsection{A difference equation}
@@ -869,7 +864,7 @@ $\displaystyle\E[P_K-A_K]=\kappa_n\,\E\Big[\vr^n\Big(\sqrt{1+|\nabla\vr|^2/\vr^2
 By Cauchy's formula $\E P_K=\kappa_n\cH^n(\partial K)/|\bS^n|$, and $\cH^n(\partial K)=\int_{\bS^n}\vr^n\sqrt{1+|\nabla\vr|^2/\vr^2}$. Moreover $\E A_K=\kappa_n\E\vr^n$. The inequality follows from \eqref{e:grad}.
 \end{proof}
 
-The next lemma is false for general convex bodies near the ball, for instance if $\partial K$ contains a part of a cylinder. For invariant bodies it holds because the curvature of $\partial K$ in the direction of $\nabla\theta$ has the correct mean value on short intervals.
+The next lemma is false for general convex bodies near the ball, for instance if the part of $\partial K$ in a thin slab $\{|\ip xu|\le t_1\}$ is a cylinder with the axis $\R u$. For invariant bodies it holds because the curvature of $\partial K$ in the direction of $\nabla\theta$ has the correct mean value on short intervals.
 
 \begin{lemma}\label{l:concave}
 For every $\eta>0$ there are $\eps>0$ and $t_0>0$ such that for every invariant convex body $K$ with $(1-\eps)B\subset K\subset(1+\eps)B$ and every $u\in\bS^n$ the function $a_u(t)+\frac{1-\eta}2\,\omega\,t^2$ is concave on $[-t_0,t_0]$.
@@ -883,7 +878,7 @@ There are invariant bodies $K_i\to K$ with smooth support functions and positive
 -a_u''(t)\ge(1-o(1))\int_{C_u}\mathrm{II}(y',y')\dd v-o(1).
 \end{equation}
 
-\emph{The integrand.} Let $0<\kappa<\frac1{10}$ be fixed; $o_\kappa(1)$ is like $o(1)$, but it may depend on $\kappa$. Let $v\in C_u$ with $\kappa\le\theta(v)\le\frac\pi3-\kappa$, and let $\alpha=\alpha(v)=\ip{\nabla\theta(v)}u^2$. We regard $h=h_K|_{\bS^n}$ as a function of $\theta$. The principal radii of curvature at $y$ are the eigenvalues of $\nabla^2h+h$ at $N$. By (C3) these are $r_0=h''+h$ in the direction $\nabla\theta(N)$, and $h+h'\cot(\theta-\frac{k\pi}3)$ in the orthogonal directions, all at $\theta=\theta(N)$. Since $\ip yN=h$ and $|y|^2=h^2+h'^2$, we have $h'=o(1)$, and the other radii are $1+o_\kappa(1)$. As $\nabla\theta(N)=\nabla\theta(v)+o_\kappa(1)$ and $y'=u+o(1)$, for small $\eps$ and $t_0$ (depending on $\kappa$)
+\emph{The integrand.} Let $0<\kappa<\frac1{10}$ be fixed (this number has nothing to do with the volumes $\kappa_j$); $o_\kappa(1)$ is like $o(1)$, but it may depend on $\kappa$. Let $v\in C_u$ with $\kappa\le\theta(v)\le\frac\pi3-\kappa$, and let $\alpha=\alpha(v)=\ip{\nabla\theta(v)}u^2$. We regard $h=h_K|_{\bS^n}$ as a function of $\theta$. The principal radii of curvature at $y$ are the eigenvalues of $\nabla^2h+h$ at $N$. By (C3) these are $r_0=h''+h$ in the direction $\nabla\theta(N)$, and $h+h'\cot(\theta-\frac{k\pi}3)$ in the orthogonal directions, all at $\theta=\theta(N)$. Since $\ip yN=h$ and $|y|^2=h^2+h'^2$, we have $h'=o(1)$, and the other radii are $1+o_\kappa(1)$. As $\nabla\theta(N)=\nabla\theta(v)+o_\kappa(1)$ and $y'=u+o(1)$, for small $\eps$ and $t_0$ (depending on $\kappa$)
 \begin{equation}\label{e:IIlow}
 \mathrm{II}(y',y')\ge\frac{(\alpha-\kappa)_+}{r_0}+1-\alpha-\kappa .
 \end{equation}
@@ -957,7 +952,7 @@ whether it is close to a ball or not. We used the closeness only in order to est
 \end{remark}
 
 \subsection{Proof of Theorem \ref{t:coh}}
-Let $\Gamma_0$ be the identity component of $\Gamma$. It has finite index in $\Gamma$, so it has an orbit of codimension at most one, too. If an orbit of $\Gamma_0$ is open in $\bS^{d-1}$, then $\Gamma_0$ is transitive on the sphere and $K$ is a ball. Otherwise the orbits of codimension one are compact connected hypersurfaces of $\bS^{d-1}$ with constant principal curvatures. By the theorems of M\"unzner \cite{Mun80,Mun81} the number $g$ of the different principal curvatures is $1$, $2$, $3$, $4$ or $6$, there is a homogeneous polynomial $F_\Gamma$ of degree $g$ on $\R^d$ such that the hypersurface and its parallel hypersurfaces are level sets of $F_\Gamma$ in the sphere, and all level sets are connected. So the orbits of $\Gamma_0$ are the level sets of $F_\Gamma$, and the radial function of $K$ is a function of $F_\Gamma$.
+Let $\Gamma_0$ be the identity component of $\Gamma$. It has finite index in $\Gamma$, so it has an orbit of codimension at most one, too. If an orbit of $\Gamma_0$ is open in $\bS^{d-1}$, then $\Gamma_0$ is transitive on the sphere and $K$ is a ball. Otherwise the orbits of codimension one are compact connected hypersurfaces of $\bS^{d-1}$ with constant principal curvatures. By the theorems of M\"unzner \cite{Mun80,Mun81} the number $g$ of the different principal curvatures is $1$, $2$, $3$, $4$ or $6$, there is a homogeneous polynomial $F_\Gamma$ of degree $g$ on $\R^d$ such that the hypersurface and its parallel hypersurfaces are level sets of $F_\Gamma$ in the sphere, and all level sets are connected. So the orbits of $\Gamma_0$ in the spheres with the centre $0$ are the level sets of $F_\Gamma$ in these spheres, and $K$ is a union of such sets.
 
 \emph{$g$ is even.} Then $F_\Gamma(-v)=F_\Gamma(v)$, so $K=-K$. As $P_K$ is constant, $K$ is a ball by Aleksandrov's projection theorem \cite[Theorem~3.3.6]{Gar06}.
 
@@ -965,7 +960,6 @@ Let $\Gamma_0$ be the identity component of $\Gamma$. It has finite index in $\G
 
 \emph{$g=3$.} By Cartan's theorem \cite{Car39}, $d\in\{5,8,14,26\}$, and up to an isometry of $\R^d$ that fixes $0$ and a constant factor $F_\Gamma$ is the polynomial $F$ of Section~\ref{ss:cubic}. So after an isometry $K$ is a $G$-invariant convex body, and the inclusions $(1-\eps)B\subset K\subset(1+\eps)B$ are preserved. By Proposition~\ref{p:near}, $K$ is a ball if $\eps$ is the smallest of the four numbers in this proposition. In particular the case $g=3$ does not occur if $d\notin\{5,8,14,26\}$. \qed
 
-%R8 begin
 \section{Dimension 8: proof of Theorem \ref{t:eight}}\label{s:eight}
 
 We use the notation of Section~\ref{ss:cubic} for $\FF=\C$, that is, $m=2$, $n=7$, $E=\R^8$ and $G=SU(3)$, but none of the results on bodies near the ball. The proof is elementary; it uses two classical integral formulas.
@@ -1071,7 +1065,6 @@ As $P_K\ge A_K$, we get $(P_K-A_K)(q)=0$. By \eqref{e:diff8}, $x\wedge N=0$ almo
 By the proof of Theorem~\ref{t:coh} an invariant body under a group $\Gamma\subset O(8)$ with an orbit of codimension at most one is, up to an isometry, $SU(3)$-invariant if it is not covered by the cases of even $g$ and of $g=1$. So the condition of closeness in Theorem~\ref{t:coh}(b) is not needed for $d=8$.
 
 The proof uses that for $m=2$ the relation $\ell_m(P_K-A_K)=0$ contains only the second derivative at the orbit $\{F=0\}$. For $m=4$ and $m=8$ it contains derivatives of higher order, and for $m=1$ it is not local.
-%R8 end
 
 \section{Open questions}\label{s:open}
 
@@ -1166,13 +1159,13 @@ R.~J. Gardner, D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{A problem of Klee o
 R.~S. Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), no.~1, 65--222.
 
 \bibitem[HC57]{HC57}
-Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer. J. Math. \textbf{79} (1957), 87--120. %R8
+Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer. J. Math. \textbf{79} (1957), 87--120.
 
 \bibitem[HR26]{HR26}
 J.~Haddad and D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, unrefereed preprint, 2026, arXiv:2605.00299.
 
 \bibitem[IZ80]{IZ80}
-C.~Itzykson and J.-B. Zuber, \emph{The planar approximation. II}, J. Math. Phys. \textbf{21} (1980), no.~3, 411--421. %R8
+C.~Itzykson and J.-B. Zuber, \emph{The planar approximation. II}, J. Math. Phys. \textbf{21} (1980), no.~3, 411--421.
 
 \bibitem[Kle69]{Kle69}
 V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly \textbf{76} (1969), no.~5, 539--542.

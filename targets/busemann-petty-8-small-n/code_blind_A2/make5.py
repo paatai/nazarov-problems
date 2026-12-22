@@ -3,6 +3,7 @@
 usage: python3 make5.py [output file]   (about 8 minutes)"""
 from search5 import *
 OUT=sys.argv[1] if len(sys.argv)>1 else 'certificate5.json'; D0=1.004; LMAX=2.2193; t0=time.time(); rec=[]; strips=[]; stat=[0,0]
+def save(f,strips,rec): f.write('{"note": "Curated by Paata Ivanisvili",\n"strips": [\n'+',\n'.join(json.dumps(z) for z in strips)+'],\n"cells": [\n'+',\n'.join(json.dumps(z) for z in rec)+']}\n')
 def ball(l2,rs):
     lo,hi=Nrange(1.0,l2); Nm=hi[0]; ra=rs; x=grid(ra,l2,260); y,X,W,Q,G=funcs(x,1.0,l2,1.0,Nm,ra,None); ac,Gc,th2=curve(1.0,l2,1.0,Nm); far=abs(ac-1)>1e-3
     Cs=max(3.0,(Gc[far]/(ac[far]-1)**2).max())*1.0005; v2=Nm**.8; xf=grid(ra,l2,1500); yf,Xf,Wf,Qf,Gf=funcs(xf,1.0,l2,1.0,Nm,ra,None); q=lpsup(Qf,yf,Gf); q[0]=max(q[0],0)*1.01+3e-6
@@ -54,4 +55,4 @@ if __name__=='__main__':
             if w<2e-4: print('STUCK at',l1,flush=True); sys.exit(1)
         strips.append(dict(l1=l1,l2=l2,lo=lo,hi=hi)); rec+=c; stat[1]+=1
         print('[%.5f,%.5f] N[%.5f,%.5f] sub-cells %d total %d gam %.2f calls %d %.0fs'%(l1,l2,Nl,Nh,len(c),len(rec),gs[0],stat[0],time.time()-t0),flush=True); l1=l2
-    json.dump(dict(strips=strips,cells=rec),open(OUT,'w')); print('DONE strips',len(strips),'records',len(rec),flush=True)
+    save(open(OUT,'w'),strips,rec); print('DONE strips',len(strips),'records',len(rec),flush=True)

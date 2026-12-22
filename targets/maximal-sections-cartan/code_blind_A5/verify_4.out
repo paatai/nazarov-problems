@@ -19,3 +19,4 @@ Step 6: PROVED with theta = 9/10, e >= 2/15: 2400 cells; smallest M11 0.00301
 Step 8: second tau-derivative of ell_m(f^eps): 0
         ell_m(p) X z/(3X^2-Y^2) = const: 640/2187
         ell_m(f^eps) = (1/2) * 320/729 * xi; (1/2) Laplacian of it = ell_m(p): True
+Step 9: Delta_x p = p_tt: 4 coefficient identities; Delta_u p = |x|^2 p_tt: 4 identities; (1/2) Delta f_* = p_0: all true

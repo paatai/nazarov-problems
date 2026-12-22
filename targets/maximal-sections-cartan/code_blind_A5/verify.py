@@ -128,3 +128,26 @@ for j in range(k + 1):
 exc = sp.expand(sum(ellE(j, -1) * sp.diff(Gj[j], t, 2) for j in range(k + 1))); print('Step 8: second tau-derivative of ell_m(f^eps):', exc); assert exc == 0
 X = sp.symbols('X'); pk = sum(Lam[j] * sum(R_(c) * t ** d for d, c in R[0, 2 * j].items()) for j in range(k)) + Lam[k] * R_(cc) * (4 * t / 3) ** (2 * k) / (1 - t ** 2); rt = sp.cancel(pk * (1 - t ** 2) / (3 - t ** 2)); print('        ell_m(p) X z/(3X^2-Y^2) = const:', rt); assert rt.is_number
 c_f = sp.expand(sum(ellE(j, -1) * Gj[j] for j in range(k + 1))); print('        ell_m(f^eps) = (1/2) * %s * xi; (1/2) Laplacian of it = ell_m(p):' % c_f, sp.simplify(sp.Rational(m, 4) * c_f - 2 * R_(cm) * rt) == 0); assert sp.simplify(sp.Rational(m, 4) * c_f - 2 * R_(cm) * rt) == 0
+# ---- Step 9.  independent check of Step 1: p(x;eps,t)=int_G delta(<x,g u_eps>-t)dg satisfies  Delta_x p = p_tt  and, as a function of u=r u_eps (homogeneous of degree -1 in (u,t)),
+#               Delta_u p = |x|^2 p_tt.  These equations determine all coefficients from R_00 and R_11;  R_00 is checked against phi by (1/2) Delta f_* = p_0.
+X, Ys, ep, ts = sp.symbols('X Ys epsilon t_'); zs = X ** 2 - Ys ** 2; Om = {(i, j): sum(R_(c) * Ys ** d * X ** (2 * k - 2 - i - d) for d, c in cs.items()) / X ** (2 * k - 1) for (i, j), cs in R.items()}
+Om.update({(i, 2 * k - i): R_(cc) * comb(2 * k, i) * (4 * Ys / 3) ** (2 * k - i) / zs / X ** (2 * k - 1) for i in range(2 * k + 1)}); lp = lambda f: sp.diff(f, X, 2) + 3 * sp.diff(f, Ys, 2) + m * ((1 / X + 2 * X / zs) * sp.diff(f, X) - 6 * Ys / zs * sp.diff(f, Ys))
+n1 = 0
+for (i, j) in list(Om):
+    if i + j + 2 <= 2 * k: assert sp.cancel(sp.together(lp(Om[i, j]) - 4 * (i + 2) * (i + 1) * (Om[i + 2, j] + (Om[i + 2, j - 2] / 3 if j >= 2 else 0)))) == 0; n1 += 1
+ser_ = lambda f: sp.series(f, ep, 0, 2 * k + 2).removeO(); base = {}
+for j in range(2 * k + 1):
+    for i in range(2 * k + 1 - j):
+        if (i + j) % 2 == 0: base[i, j] = sp.Poly(ser_((sp.sqrt(3) * sp.tan(ep)) ** j * 2 ** i / sp.cos(ep) ** (i + 1)), ep)
+p2 = {}                      # coefficients of eps^a t^i, a+i<=2k
+for (i, j), P_ in base.items():
+    for (ax,), c in P_.terms():
+        if ax + i <= 2 * k: p2[ax, i] = p2.get((ax, i), 0) + c * Om[i, j]
+tn = sp.Poly(sp.series(3 * m * sp.tan(3 * ep), ep, 0, 2 * k).removeO(), ep); n2 = 0; dd_ = 3 * m + 2
+for ax in range(2 * k - 1):
+    for i in range(2 * k - 1 - ax):
+        if (ax + i) % 2: continue
+        lhs = (ax + 2) * (ax + 1) * p2.get((ax + 2, i), 0) - sum(c * b * p2.get((b, i), 0) for (g,), c in tn.terms() for b in [ax - g + 1] if b >= 1) + ((i + 1) ** 2 - (dd_ - 2) * (i + 1)) * p2.get((ax, i), 0) - (X ** 2 + Ys ** 2 / 3) * (i + 2) * (i + 1) * p2.get((ax, i + 2), 0)
+        assert sp.cancel(sp.together(sp.expand(lhs))) == 0; n2 += 1
+fs = R_(cm) / (2 * k) * X * phi.subs(t, Ys / X); assert sp.cancel(sp.together(lp(fs) / 2 - 2 * R_(cm) * Om[0, 0])) == 0
+print('Step 9: Delta_x p = p_tt: %d coefficient identities; Delta_u p = |x|^2 p_tt: %d identities; (1/2) Delta f_* = p_0: all true' % (n1, n2))
