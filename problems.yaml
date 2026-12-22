@@ -1617,6 +1617,7 @@ problems:
   - fractional Laplacian
   - David–Semmes problem
   recorded: '2026-12-22 03:59 PT'
+  recorded_commit: '8aea3d1a'
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
   title: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -1668,6 +1669,7 @@ problems:
   - rotation-invariant measures
   - Newton's shell theorem
   recorded: '2026-12-22 03:59 PT'
+  recorded_commit: '8aea3d1a'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?

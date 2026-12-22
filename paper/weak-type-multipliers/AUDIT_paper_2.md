@@ -30,7 +30,7 @@ Every inequality was derived again. "Twice" means: hostile audit and blind recon
 | **Proposition 7.1** (example) | writer only | **proof complete and correct.** Concavity of the function in (U3), both bounds A ≤ −2/3 and B ≤ 3/4 − √290/12 < −2/3, and −29/44 were checked by hand and in rational arithmetic (`code_audit2/check_examples.py`) |
 | **Remark 7.2** (two weights) | once | **correct** as stated, for step weights |
 
-Numerical control, not needed for the proofs: `code_audit2/lattice_prop46.c` computes V_J on lattices for random weight trees of depth 1 to 3 with random sets T. Over about 6·10⁷ admissible pairs with midpoint in S, the largest value of ½(V_{J₊}(P₊) + V_{J₋}(P₋)) − V_J(P) is 0 up to rounding.
+Numerical control, not needed for the proofs: `code_audit2/lattice_prop46.c` computes V_J on lattices for random weight trees of depth 1 to 3 with random sets T. Over about 6·10⁷ admissible pairs with midpoint in S, the largest value of ½(V_{J₊}(P₊) + V_{J₋}(P₋)) − V_J(P) is 0 up to rounding. The small violations for depth 3 that STATUS.md reports from another lattice program do not occur here.
 
 **Comparison with the sheet N026 and with `targets/weak-type-multipliers/AUDIT.md`.** Theorems 1–3 are the statements of the sheet; Theorem 1(a) is more detailed (distributions on dyadic intervals), as in Theorem 5(a) of the target. No claim goes beyond them, except Remark 4.7 and the converse in (a), which are proved. The example has other numbers than the one on the sheet; both are correct. The list of open points agrees with the sheet.
 
@@ -54,7 +54,7 @@ Numerical control, not needed for the proofs: `code_audit2/lattice_prop46.c` com
 | [RV] | abstract and list of references | consistent with the text: the proof uses the formula |
 | [BD] | no | standard theorem; bibliographic data correct |
 
-Search for earlier work on the question with weights: citations of [NRVV15], [NRVV18], [Os17], [Os21], several web searches: nothing. "New as far as we know" is justified.
+Search for earlier work on the question with weights: my own search consisted of four web searches and the lists of references of the papers above; nothing was found. The works citing [NRVV15], [NRVV18], [Os17] and [RV] were checked in the target audit (`audit_hostile_A.md`), not again here. "New as far as we know" is justified.
 
 ## 3. Findings (all MINOR)
 

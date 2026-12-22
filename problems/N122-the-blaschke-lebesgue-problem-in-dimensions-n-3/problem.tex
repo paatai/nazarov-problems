@@ -38,7 +38,10 @@ width}, Int. Math. Res. Not. IMRN \textbf{2025}, no.~4, rnaf020, DOI 10.1093/imr
 \textbf{Literature status:} PARTIALLY SOLVED: the case $n=3$, Meissner's conjecture, is solved \cite{Liu26} (preprint; the
 proof was checked independently twice by this project). For every $n\ge4$ the problem is open (see
 Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, for large $n$ only. Let $r_n$ be the
+smallest effective radius of a body of constant width $2$ in $\R^n$ (defined below). Then $r_\infty=\lim_{n\to\infty}r_n$ exists; this is
+the first half of a problem of Schramm (1988). Moreover $0.7919<r_\infty<0.8908$, where the upper bound is known \cite{ABNPR25}.
+Nothing is proved here for a fixed $n\ge4$.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -128,11 +131,18 @@ that are close enough to $M$, where $\delta$ is the Hausdorff distance up to rig
 points of a volume minimizer, one point is non-regular and at the other the minimal principal curvature equals $1/w$. They
 conjecture that iterating the dimension-raising construction of Lachand-Robert and Oudet, starting from a segment, yields
 minimizers in all dimensions.
-\item \textbf{High dimensions.} Schramm \cite{Sch88}: $r_n\ge\sqrt{3+\frac2{n+1}}-1$. Arman--Bondarenko--Nazarov--Prymak--Radchenko
+\item \textbf{High dimensions.} Schramm \cite{Sch88}: $r_n\ge\sqrt{3+\frac2{n+1}}-1$. He asked whether the sequence $(r_n)$ is
+decreasing \cite[Problem~1]{Sch88} and wrote: ``Show that $\lim_{n\to\infty}r_n$ exists and compute it'' \cite[Problem~2]{Sch88}. In August
+2026 the existence of the limit was still recorded as not known \cite[\S1]{HPS26}; see Section~\ref{sec:our}. Arman--Bondarenko--Nazarov--Prymak--Radchenko
 \cite{ABNPR25}: for all sufficiently large $n$ there is a body of constant width $2$ with volume $<0.9^n\,\mathrm{Vol}(\mathbb
 B^n)$; more precisely $r_n\le\frac12(n+1)^{1/n}s$, where $\frac12s=0.89071\ldots$ is the least positive root of
 $8x^6-76x^4+54x^2+1=0$; consequently there is $\varepsilon>0$ with $r_n\le1-\varepsilon$ for all $n\ge2$, answering
-Schramm's question. The openness check found no improvement of Schramm's lower bound.
+Schramm's question. We found no earlier improvement of Schramm's lower bound for large $n$.
+\item \textbf{The sphere.} For $0<w<\pi$ let $\sigma_n(w)$ be the infimum of $(\mu_n(K)/\mu_n(B_n(w/2)))^{1/n}$ over all spherical bodies
+$K\subset S^n$ of constant width $w$; here $\mu_n$ is the rotation invariant measure on $S^n$ and $B_n(w/2)$ is a ball of radius $w/2$.
+Hall--Prymak--Sujsuntinukul \cite[Theorem~1.1]{HPS26} prove $0<\liminf\sigma_n(w)\le\limsup\sigma_n(w)<1$ for every $w$ and remark that the
+existence of the limit is not known. For $w=\frac\pi2$ the minimum is $2^{-n-1}$ of the sphere, attained by orthants: Radchenko
+\cite{Rad26} (unrefereed; not checked by this project).
 \item \textbf{Dimension $4$.} An unrefereed, computer-assisted preprint \cite{Wan26} (December 2026; automated assistance disclosed;
 not checked by this project) states $0.206553<m_4(1)<0.221836$. The upper bound comes from a body with the symmetries of a regular
 simplex.
@@ -144,16 +154,100 @@ A.~Prymak which says the same for $U_n$ and every $n\ge4$ \cite[Theorem~A.1]{Wan
 \end{itemize}
 
 \subsection*{What remains open}
-For every $n\ge4$: the value of $m_n(w)$ and the minimizers. For large $n$ only
-$\sqrt3-1\le\liminf r_n\le\limsup r_n\le0.89071\ldots$ is known. The proof in \cite{Liu26} is three-dimensional, and nothing is
+For every $n\ge4$: the value of $m_n(w)$ and the minimizers. For large $n$: the value of $r_\infty=\lim r_n$, which exists and
+satisfies $0.7919<r_\infty<0.8908$ (Section~\ref{sec:our}), and whether $(r_n)$ is decreasing. The proof in \cite{Liu26} is three-dimensional, and nothing is
 claimed there for $n\ge4$.
 
 \smallskip
 \noindent\emph{Most recent confirmation of openness.} Duan--Zhang \cite[\S1]{DZ26} (October 2026): ``For dimensions $n\geq 3$,
 however, the problem remains open to the present day.'' For $n=3$ this was written before \cite{Liu26}; for $n\ge4$ it is current.
 
-\section{Our progress}
-No progress yet. (For $n=3$ the contribution of this project is the two independent checks of the proof in \cite{Liu26}.)
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction); partial result --- for large $n$ the exponential rate of the minimal volume
+exists, and it is larger than Schramm's lower bound.
+
+\smallskip
+Let $\kappa_n=\mathrm{Vol}(\mathbb B^n)$; so $r_n^n\kappa_n$ is the smallest volume of a body of constant width $2$ in $\R^n$. For such
+a body $K$ let $F_K(y)=\max_{q\in K}|y-q|$, $y\in\R^n$. Then $K=\{F_K\le2\}$.
+\begin{theorem*}[1]
+$r_{kn}\le(8n)^{1/n}r_n$ for all integers $n,k\ge1$. The limit $r_\infty=\lim_{n\to\infty}r_n$ exists, and $r_\infty\le(8n)^{1/n}r_n$
+for every $n$.
+\end{theorem*}
+\begin{theorem*}[2]
+$r_\infty\ge\frac{14\sqrt2}{25}=0.7919\ldots$
+\end{theorem*}
+\begin{theorem*}[3]
+For every $w\in(0,\pi)$ the limit of $\sigma_n(w)$ as $n\to\infty$ exists.
+\end{theorem*}
+\begin{theorem*}[4]
+$\displaystyle r_\infty=\inf_{n\ge1}\,\inf_K\,\Bigl(\frac n{2\pi e}\Bigr)^{1/2}\inf_{t>0}\Bigl(\int_{\R^n}e^{t(4-F_K(y)^2)}\,dy\Bigr)^{1/n}$,
+where $K$ runs over the bodies of constant width $2$ in $\R^n$.
+\end{theorem*}
+\noindent So the minimal volume is $(r_\infty+o(1))^n\kappa_n$ with $0.7919<r_\infty<0.8908$, and Schramm's lower bound
+$\sqrt3-1=0.7320\ldots$ is not the exponential rate. By Theorem~4 every single body in any dimension gives an upper bound for $r_\infty$.
+
+\smallskip
+\noindent\emph{Proof of Theorem 1.} Let $K\subset\R^n$ have constant width $2$ and volume $r_n^n\kappa_n$. Let $F=F_K$ and $R=\min F$. We may
+assume that the smallest ball containing $K$ is centred at $0$; then $F(0)=R$, and $1\le R<\sqrt2$ by Jung's theorem. $F$ is convex. By the
+Brunn--Minkowski inequality $\log\mathrm{Vol}\{F\le s\}$ is a concave function of $s>R$. Let $\theta$ be its right derivative at $s=2$. If
+$F(x)\le2+\tau$ and $\lambda=\frac{2-R}{2-R+\tau}$, then $F(\lambda x)\le\lambda(2+\tau)+(1-\lambda)R=2$. So
+$\mathrm{Vol}\{F\le2+\tau\}\le\lambda^{-n}\mathrm{Vol}(K)$ and $\theta\le\frac n{2-R}\le1.71\,n$. By concavity
+$\mathrm{Vol}\{F\le s\}\le e^{\theta(s-2)}\mathrm{Vol}(K)$ for all $s>R$. With $t=\theta+\frac12$ we get
+\begin{equation}\label{eq:mgf}
+\int_{\R^n}e^{t(2-F(y))}dy=\int_R^\infty te^{t(2-s)}\,\mathrm{Vol}\{F\le s\}\,ds\le2t\,e^{(2-R)/2}\,\mathrm{Vol}(K)\le8n\,\mathrm{Vol}(K).
+\end{equation}
+\emph{Products.} The set $P=k^{-1/2}(K\times\dots\times K)\subset\R^{kn}$ has diameter $2$. By a classical theorem (Meissner, Jessen) it is
+contained in a body $L$ of constant width $2$. We do not know $L$, but every $X=k^{-1/2}(y_1,\dots,y_k)\in L$ has distance at most $2$ from
+every point of $P$. The maximum of the distance splits over the factors, so $\sum_iF(y_i)^2\le4k$ and hence $\sum_iF(y_i)\le2k$. By
+\eqref{eq:mgf} and Chebyshev's inequality for exponentials
+\[
+\mathrm{Vol}(L)\le k^{-kn/2}\int_{(\R^n)^k}\prod_{i=1}^ke^{t(2-F(y_i))}\,dy\le k^{-kn/2}\bigl(8n\,r_n^n\kappa_n\bigr)^k\le(8n)^k\,r_n^{kn}\,\kappa_{kn}.
+\]
+The last step holds because $k^{-1/2}(\mathbb B^n\times\dots\times\mathbb B^n)\subset\mathbb B^{kn}$. So $r_{kn}\le(8n)^{1/n}r_n$.
+
+\noindent\emph{Other dimensions.} Let $K\subset\R^M$ have constant width $2$ and volume $r_M^M\kappa_M$, and let $L\supset K\times\{0\}$ have
+constant width $2$ in $\R^{M+1}$. Every $(x,z)\in L$ satisfies $F_K(x)^2+z^2\le4$, so $L\subset K\times[-2,2]$ and
+$r_{M+1}^{M+1}\le4\frac{\kappa_M}{\kappa_{M+1}}r_M^M\le2\sqrt{M+2}\;r_M^M$. For $N=kn+j$ with $0\le j<n$ this gives
+$r_N^N\le(2\sqrt{N+2})^n(8n)^kr_n^{kn}$. For $N\to\infty$ we obtain $\limsup_Nr_N\le(8n)^{1/n}r_n$. This holds for every $n$, and
+$(8n)^{1/n}\to1$. \hfill$\square$
+
+\smallskip
+\noindent\emph{Main steps for Theorem 2.} Let the smallest ball containing $K$ be centred at $0$, so $|q|^2\le2$ for $q\in K$. Let $h$ be the
+support function of $K$, and let $p(u)$ be the point of $K$ with outer normal $u\in S^{n-1}$. Then $p$ is Lipschitz, $p(-u)=p(u)-2u$, and
+the principal radii of curvature $\rho_i(u)\in[0,2]$ at $p(u)$ and at $p(-u)$ add up to $2$. Put $\alpha=\frac{14}{25}$, $\beta=\frac7{25}$ and
+$S(u)=\alpha u+\beta p(u)$.
+\begin{itemize}
+\item There is an absolute $\varepsilon>0$ such that $S(u)\in K$ whenever $|h(u)-1|\le\varepsilon$. One has to show $|S(u)-q|\le2$ for $q\in K$.
+This follows from $|q|^2\le2$, $|p(u)-q|\le2$ and $|u-zq|\le|u-zp(u)|+2z$, if $z\in[0,1]$ is chosen suitably in terms of $|p(u)|^2$; in the end
+one polynomial of degree four has to be positive on $[0,1]$.
+\item The mean of $h$ over the sphere is $1$, and $|\nabla h|\le\sqrt2$. So by the Poincar\'e inequality $|h(u)-1|\le\varepsilon$ holds outside a
+set of measure $O(1/n)$, which is symmetric.
+\item $S(u)$ is the boundary point of $\alpha\mathbb B^n+\beta K$ with outer normal $u$. So the volume of the set of all $\lambda S(u)$,
+$0\le\lambda\le1$, $|h(u)-1|\le\varepsilon$, is at least $\frac\alpha n\int\prod_i(\alpha+\beta\rho_i(u))\,du$. We combine $u$ with $-u$ and use
+$(\alpha+\beta\rho)(\alpha+2\beta-\beta\rho)\ge\alpha^2+2\alpha\beta$ for $0\le\rho\le2$. This gives
+$\mathrm{Vol}(K)\ge c\,(\alpha^2+2\alpha\beta)^{n/2}\kappa_n$ with an absolute $c>0$, and $\alpha^2+2\alpha\beta=\bigl(\frac{14\sqrt2}{25}\bigr)^2$.
+\end{itemize}
+For $\beta=0$ this is Schramm's bound. The gain comes from the second summand.
+
+\smallskip
+\noindent\emph{On Theorems 3 and 4.} Theorem~4 follows from the same estimate of $\mathrm{Vol}(L)$ with $\sum_iF(y_i)^2\le4k$ in place of
+$\sum_iF(y_i)\le2k$. For Theorem~3 let $w\le\frac\pi2$ first. A closed set $K\subset S^n$ has constant width $w$ if and only if
+$K=\{x\in S^n:\langle x,q\rangle\ge\cos w\text{ for all }q\in K\}$. The points $k^{-1/2}(q_1,\dots,q_k)$ with $q_i\in K$ form a set of diameter $w$ on a sphere,
+and the proof of Theorem~1 works with the concave function $\min_{q\in K}\langle y,q\rangle-|y|\cos w$ and the Gaussian measure. For $w>\frac\pi2$ one
+passes to the polar body, which has constant width $\pi-w$.
+
+\smallskip
+\noindent\emph{Novelty.} All this is new as far as we can tell, except that for $w=\frac\pi2$ Theorem~3 is contained in \cite{Rad26}. The questions are
+Schramm's, and so is the case $\beta=0$ of the proof of Theorem~2.
+
+\smallskip
+\noindent\emph{Dimension three.} For $n=3$ the contribution of this project is the two independent checks of the proof in \cite{Liu26}.
+
+\smallskip
+\noindent Audit records: \texttt{targets/constant-width-minimal/AUDIT.md}.
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{ABNPR25}
 \bibitem[ABNPR25]{ABNPR25} A.~Arman, A.~Bondarenko, F.~Nazarov, A.~Prymak, D.~Radchenko, \emph{Small volume bodies of
@@ -169,6 +263,8 @@ Applications, Birkh\"auser, Basel, 1983, 49--96.
 \bibitem[DZ26]{DZ26} B.~Duan, D.~Zhang, \emph{On the $n$-dimensional Blaschke--Lebesgue problem}, arXiv:2610.38257 (2026).
 \bibitem[Gru07]{Gru07} P.~M.~Gruber, \emph{Convex and Discrete Geometry}, Grundlehren Math. Wiss. \textbf{336}, Springer,
 Berlin, 2007.
+\bibitem[HPS26]{HPS26} A.~Hall, A.~Prymak, C.~Sujsuntinukul, \emph{Exponential bounds for the spherical Blaschke--Lebesgue problem},
+arXiv:2606.30960v2 (11~August 2026).
 \bibitem[Jia26]{Jia26} Y.~Jiang, \emph{A $0.41275$ lower bound for the three-dimensional Blaschke--Lebesgue problem},
 arXiv:2610.13964 (2026).
 \bibitem[Liu26]{Liu26} M.~Liu, \emph{The minimum volume of a body of constant width in three dimensions}, preprint, version~1
@@ -180,6 +276,8 @@ Geometry with Applications}, Birkh\"auser/Springer, Cham, 2019.
 \bibitem[Nis27]{Nis27} A.~Nishioka, \emph{An improved lower bound for the three-dimensional Blaschke--Lebesgue problem from
 spectral and dual perspectives}, J. Math. Anal. Appl. \textbf{566} (2027), no.~1, 131038, DOI 10.1016/j.jmaa.2026.131038;
 arXiv:2606.01754.
+\bibitem[Rad26]{Rad26} D.~Radchenko, \emph{The solid angle of a self-dual cone}, Hexagon preprint 2612.02091v1 (14~December 2026), 4~pp.;
+unrefereed.
 \bibitem[Sch88]{Sch88} O.~Schramm, \emph{On the volume of sets having constant width}, Israel J. Math. \textbf{63} (1988),
 178--182.
 \bibitem[Sym26]{Sym26} \emph{The minimum volume of a body of constant width with tetrahedral symmetry}, note curated by A.~Prymak,

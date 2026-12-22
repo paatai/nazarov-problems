@@ -3,3 +3,4 @@ n=4: 3121 solutions for 953 sign patterns, 397 not tensor products
    p=4: smallest quotient over the solutions found 1.9997, after descent 1.9467; Theorem F gives 0.3000
    p=8: smallest quotient over the solutions found 1.9995, after descent 1.8415; Theorem F gives 0.1400
    p=16: smallest quotient over the solutions found 1.9182, after descent 1.7322; Theorem F gives 0.0664
+n=5: 2923 solutions for 1263 sign patterns, 995 not tensor products
