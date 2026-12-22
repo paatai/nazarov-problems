@@ -31,7 +31,7 @@ The first and the last answer are opposite and do not contradict each other: a v
 | `blind_statements_A.md` | 8b0df822951938890fdfc7e42e1e8bb9 | 21 Dec, 23:41 |
 | `audit_hostile_A.md` | e4d5a49b4ecffe2a4ce78dba014e59d3 | 22 Dec, 00:51 |
 | `blind_reconstruction_A.md` | 06e50d264f642d3370acb4054b30b8f7 | 22 Dec, 00:40 |
-| `PAPER_SNIPPET.md` (for `paper/skeleton-topology`) | ebd227664348fa745053d0fc6b9d7813 | 22 Dec, 01:16 |
+| `PAPER_SNIPPET.md` (for `paper/skeleton-topology`) | d66662d63bad98a083f5a7482118173d | 22 Dec, 01:19 |
 
 `code_A/`, `code_audit_A/`: floating point, evidence only; no proof uses them.
 
@@ -75,6 +75,6 @@ N068 stays "solved" (answer yes, for finite sets of basins). The weaker version 
 
 ## Outdated sentences elsewhere
 - `targets/skeleton-topology-2/AUDIT.md`: row "Theorem U" and "What stays open" (updated on 22 December).
-- `paper/skeleton-topology/main.tex`, draft of version 3: the paragraph after the question in Section 1.2, the remark on readings, the open problems; see `PAPER_SNIPPET.md`. Not changed here.
+- `paper/skeleton-topology`: version 2 called this question open. The draft of version 3 (01:16 PT) already contains the theorem, with a full form of the third proof; that form still needs the paper audits. See `PAPER_SNIPPET.md`. The paper was not changed here.
 
 Recorded on the sheet N068 on 22 December 2026, 01:16 PT.

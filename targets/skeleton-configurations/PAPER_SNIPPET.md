@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Snippet for `paper/skeleton-topology`, version 3: finite subgraphs of the skeleton
 
-22 December 2026, @@SNT@@ PT. The result is verified (hostile audit and blind reconstruction, `AUDIT.md` in this folder) and stands on the sheet N068 as Theorem D.
+22 December 2026, 01:19 PT. The result is verified (hostile audit and blind reconstruction, `AUDIT.md` in this folder) and stands on the sheet N068 as Theorem D.
 
 **State of the draft.** The draft of 01:16 PT (`main.tex`, md5 dfed55c1f2a7c59729148e664506fe34) already contains the theorem (`thm:sub`), a full proof (`sec:subgraphs`), both references, and the open question on induced subgraphs. I compared it with the record: the statement agrees with Theorem D. So only the points in Section 3 are left.
 

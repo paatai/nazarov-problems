@@ -189,3 +189,12 @@ saddle must come from a local maximum in $D$.
 
 \emph{Still open:} whether the digon with a loop occurs for $N=3$; the classification for $N\ge4$.
 ```
+
+## 13. Errata after the audit (22 December 2026, added by the recorder)
+The audited version of this file has the md5 6bef601cbe4a9daa7493ab7825fb6d67. The proofs are unchanged; no gap was found. The following points concern the wording (`audit_hostile_A.md`, Section 2) and are applied on the sheet N069.
+1. (F1) *Morse–Smale.* Theorem 3 is about Morse–Smale configurations. For N ≥ 4 it is not known that almost every configuration is Morse–Smale, so for N ≥ 4 the theorem alone is not an almost sure statement. Section 12 (sheet text) must say this under "Still open", as Section 9 does. (For N = 3 almost every configuration is Morse–Smale, `paper/sphere-skeletons`, Theorem 1.10(b).)
+2. (F2) *Isthmuses.* Section 9 lists "whether isthmuses occur on the sphere for some N ≥ 4" as open. This is withdrawn: the auditor has a proof that they occur for every N ≥ 13 (`audit_hostile_A.md`, Section 5, S3). It has one reader only; until a second reader has confirmed it, the question is neither listed as open nor as settled.
+3. (F3) *Credits.* The planar version (`skeleton-topology-2`, problem N068) came first. The reduction in Section 5 and the comparison argument in Section 4.3 are its transfer to the sphere. New are Theorem 1 and the condition on the area. Nearest work outside the project: H. Deng, X. Jiang, X. Yang, J. Zou, arXiv:2611.38451 (November 2026, preprint, automated assistance disclosed by the authors), on first Neumann eigenfunctions; a different problem, and it does not imply Theorem 2.
+4. (F4) *Section 12.* Read "a vertex of degree at most one" for "a vertex of degree one", and define q after replacing Φ(η) by Φ(rη), r < 1; the bound 2λ−δ(P) is uniform as r → 1, because P increases with r and δ is increasing.
+5. (F5) *N = 3 in Section 12.* "every skeleton" → "the skeleton of every Morse–Smale configuration", that is, almost surely the skeleton.
+6. *Size of the area (addition).* The bound 2π is what the method gives; it is not claimed to be necessary, only that some bound is. Numerically (not proved) the inequality of Theorem 1 already fails for a suitable ψ that is not univalent with ∫ρ = 0.70π (audit), and Theorem 2 for a suitable domain of area 2.964π (blind reconstruction, Section 7). For spherical caps the threshold is exactly 3π.
