@@ -32,7 +32,7 @@ differences of $p_n$ and $q_n$ are in $\ell^2$, the exact condition is $2(p_n-1)
 through the gaps of the local periodic matrices (Section~\ref{sec:our}). On the circle, Lukic's modification of Simon's conjecture (the condition is a decomposition of the Verblunsky coefficients into pieces that oscillate at the
 critical points) is true for two opposite critical points with multiplicities $2$ and $1$. In general the decomposition is neither sufficient (Yan \cite{Yan26}) nor necessary; the same holds for Jacobi matrices with spectrum
 $[-2,2]$, for example for $A=(x-\sqrt2)^6$ and for $A=(2-x)^2(x-1)^4$. If the zeros of $A$ in $(-2,2)$ have multiplicity at most $6$ and those at $\pm2$ at most $2$, then for coefficients of bounded variation modulo a period the
-exact condition on the Verblunsky coefficients is this decomposition with one explicit cubic term added. Open: general $J$ for all other $A$ with a zero of multiplicity at least $4$ in $[-2,2]$.
+exact condition on the Verblunsky coefficients of the corresponding measure on the circle is this decomposition with one explicit cubic term added. Open: general $J$ for all other $A$ with a zero of multiplicity at least $4$ in $[-2,2]$.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -245,7 +245,7 @@ in \eqref{eq:lj} fails for some $\alpha$ of this kind. The same holds if $x_0$ h
 
 \medskip So Lukic's modified conjecture is false in both directions, also for real coefficients. In Theorem~10(a) with $A=(x-\sqrt2)^6$ the critical points are $\pm\frac\pi4$, $0$, $\pi$ with multiplicities $3,3,1,1$; in the example of
 Theorem~10(b) they are $0$, $\pm\frac\pi3$, $\pi$ with multiplicities $3,2,2,1$. The mechanism: three waves at critical frequencies open a gap of the local periodic matrix at an energy where $A$ need not vanish, and $\mathcal N_3$ closes
-it. For instance, if the pieces of $\beta$ add up to $2c_0r_n\cos(\theta_0n)$ and $3\theta_0$ is not critical, then $\mathcal N_3(\beta)_n=-c_0^3r_n^3\cos(3\theta_0n)/(2\sin^2\theta_0)$. We conjecture that \eqref{eq:C} is the right condition for
+it up to terms of order five. For instance, if the pieces of $\beta$ add up to $2c_0r_n\cos(\theta_0n)$ and $3\theta_0$ is not critical, then $\mathcal N_3(\beta)_n=-c_0^3r_n^3\cos(3\theta_0n)/(2\sin^2\theta_0)$. We conjecture that \eqref{eq:C} is the right condition for
 all real $\alpha\to0$ and all $A$ as in Theorem~11. For zeros of higher multiplicity we do not have a precise conjecture.
 
 \subsection*{Outline of the proofs}
@@ -364,10 +364,10 @@ $-\sqrt2$, where $A\ne0$, has the length
 with $u=2c$, $v=\sqrt2\,c$; this is $2\sqrt2\,c^3+O(c^5)$. For $\alpha'$ one has $u=2c-c^3$, $v=\sqrt2(c+\frac12c^3)$, and the length is $O(c^5)$. The coefficients of the matrix near the site $n$ differ from the frozen ones by $O(n^{-s-1})$.
 So in Theorem~6 the terms at $-\sqrt2$ are comparable to $n^{-6s}$ for $\alpha$, and all terms are summable for $\alpha'$. Part (b) is similar, with period $3$; there the gap at $-1$ has the length $8\sqrt3\,b_nc_n^2$ to leading order.
 
-(b) \emph{The gaps to third order.} Let $\alpha$ be $P$-periodic, $P=2N$, $a_h=\frac1P\sum_{n=0}^{P-1}\alpha_ne^{i\pi hn/N}$ and $a=\max_h|a_h|$. For small $a$ the gap of the matrix \eqref{eq:ger} at $2\cos\theta_h$, $\theta_h=\frac{\pi h}N$,
+(b) \emph{The gaps to third order.} Let $\alpha$ be $P$-periodic, $P=2N$, $a_h=\frac1P\sum_{n=0}^{P-1}\alpha_ne^{i\pi hn/N}$, $a=(a_h)$ and $\eta=\max_h|a_h|$. For small $\eta$ the gap of the matrix \eqref{eq:ger} at $2\cos\theta_h$, $\theta_h=\frac{\pi h}N$,
 $1\le h\le N-1$, has the length
 \[
-8\sin\theta_h\,|a_h-T_h(a)|+O\bigl(a^2|a_h|+a^5\bigr),
+8\sin\theta_h\,|a_h-T_h(a)|+O\bigl(\eta^2|a_h|+\eta^5\bigr),
 \]
 and the edges are $2\cos\omega_0$ and $-2\cos\omega_N$, where $\omega_h=2|a_h-T_h(a)|$ up to the same error. Here $T_h(a)$ is the sum of the products $a_{j_1}a_{j_2}a_{j_3}$ with the coefficients of \eqref{eq:n3}, over the triples with
 $j_1+j_2+j_3\equiv h$ and no $j_i\equiv\pm h$ modulo $P$. This follows from a normal form, computed to third order, of the product of the Szeg\H{o} transfer matrices over a period near $\theta_h$; the trace of this product is the discriminant of

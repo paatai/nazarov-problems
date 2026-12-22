@@ -4,13 +4,17 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Version 1.1 (05:52 PT, 22 December 2026).** Dated notes in the abstract, in Section 1.3 and in Remark 9.5: the question for metrics has been answered since, also in the negative (companion paper `paper/nodal-count-near-round-metrics`). No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact text: `REVISIONS.md`.
+
 - Title: "Small potentials on the sphere and eigenfunctions with few nodal domains". 18 pages, `amsart`. Final version of 22 December 2026, 00:42 PT.
 - Target: `targets/nodal-count-small-potentials` (problem N092, question of Nazarov and Sodin, ICM 2010, Section 6.5; later versions 2016 and 2020). Linked from the sheet N092.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 255b518a4a01e2043cfe8b0f23fe9cff |
-| `main.pdf` (18 pages) | bffb3f33c15b7ce1b4ced1625c4c6717 |
+| `main.tex` (version 1.1) | 1587a6b2e9f5d54b7e6596d2380a5f2d |
+| `main.pdf` (version 1.1, 18 pages) | ee4745e6ef6d506e229609c5e157a853 |
+| `main.tex` of the final version of 00:42 PT, which the audits led to | 255b518a4a01e2043cfe8b0f23fe9cff |
+| `REVISIONS.md` | e8784d1bde1f0199326e13502d890324 |
 | `code/count_nodal_domains.py` | 74cac01bc8871f3686b923a77f22f18a |
 | `code/output.txt` | a852d39b4156af16c3da6aabdf5a75d4 |
 | `AUDIT_paper_1.md` (ACCEPT WITH FIXES; 11 minor points) | 8d0fcc1b4d0298060fbd3ec4c22f3c2d |

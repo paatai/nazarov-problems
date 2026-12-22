@@ -55,7 +55,7 @@ The end states in all these theorems are close to each other. Later stability pa
 
 ## 3. Infinite Mach number, exact solutions and older claims
 
-None of the following papers proves existence of a complete shock profile for the Boltzmann equation.
+None of the following papers proves existence of a complete shock profile for the Boltzmann equation. We looked for papers of the 1960s to 1990s that claim existence for all Mach numbers and found none; the titles that sound like such a claim are listed below with what the papers really do.
 
 *Infinite Mach number.*
 - H. Grad, SIAM-AMS Proc. 1 (1969) 269–308: conjecture that the profile is a Dirac mass plus a regular part. [A]
@@ -76,6 +76,8 @@ None of the following papers proves existence of a complete shock profile for th
 - S. Takahashi, A. Sakurai, in: Shock Waves (2009), doi 10.1007/978-3-540-85181-3_57, with K. Maeno and others 2003, doi 10.1063/1.1581584, and R. Nagai and others 2003, doi 10.1007/s00193-003-0208-z: solutions of a 13-moment approximation, and only up to certain Mach numbers. Their summary says that the existence problem "has been still open. Additionally even for any approximated equation, e.g., BGK model, no satisfactory answer has obtained". [A]
 - M. D. Arthur, C. Cercignani, Z. Angew. Math. Phys. 31 (1980) 634–645, doi 10.1007/BF01596163: *non*-existence of steady supersonic flow in a half-space. [A]
 - J. T. Montgomery, Phys. Fluids 18 (1975) 148–152, doi 10.1063/1.861120: weak shocks for higher-order fluid equations (Burnett and others). [A]
+
+- Titles only, no existence claim visible: S. P. Radev, Vestnik Leningrad. Univ. 22 (1967) no. 13, 130–137 (moderate Mach numbers), Zbl 0173.28401; Hang Shifang, Acta Math. Sci. 1 (1981) 67–76, doi 10.1016/S0252-9602(18)30748-3 (model equation and shock structure), Zbl 0516.76064. [T]
 
 *Cut-off in velocity space.* No theorem on strong shocks was found for the Boltzmann equation with bounded velocities either. L. Arkeryd, A. Nouri, J. Stat. Phys. 99 (2000) 993–1019, doi 10.1023/A:1018655815285, treat the Milne (half-space) problem with large data for an operator that is truncated for large velocities and for small $v_1$; this is the nearest result on an unbounded interval. [F] Large data in a slab, no shocks: L. Arkeryd, C. Cercignani, R. Illner, Comm. Math. Phys. 142 (1991) 285–296, doi 10.1007/BF02102064 (measure solutions, reduced collision rate for small $v_1$); L. Arkeryd, A. Nouri 1995, 1998, 2000 (Section 8).
 

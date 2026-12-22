@@ -129,12 +129,14 @@ as $r\to\infty$, (a) when $t\asymp r$ (large deviations) and (b) when $t/r\to\in
   and Dembo \cite[Theorem~2.1]{BD97} and Bercu, Gamboa and Rouault \cite{BGR97} prove the principle with the Legendre transform of the limit of the exponential moments as the rate
   function also in cases where this limit is not steep; then the rate function has a linear part. The logarithm and weights that vary in space are not treated there.
 \item \emph{What remained before our work:} sharp results for every $t\gtrsim r$. No lower bounds for the probabilities were
-  stated in the literature, and the only upper bounds were the Offord-type estimate and the remark of \cite[\S8.5]{GN19},
-  stated without proof; for $t\gtrsim r^3$ the indicator results above imply some bounds, which are not stated in the
+  stated in the literature, and the only upper bounds were the Offord-type estimate, the remark of \cite[\S8.5]{GN19},
+  stated without proof, and, for $t=cr^3$ and smooth $h$, the bound $e^{-c'r^4}$ that follows from a theorem of Drewitz, Liu and Marinescu \cite[Theorem~1.2 and Example~3.5]{DLM25}
+  (for compact manifolds: Shiffman, Zelditch and Zrebiec \cite[Theorem~1.5]{SZZ08}); for $t\gtrsim r^3$ the indicator results above imply some bounds, which are not stated in the
   literature.
-\item \emph{Most recent confirmation of openness:} the survey sentence quoted above. No later unconditional large or huge
+\item \emph{Most recent confirmation of openness:} the survey sentence quoted above. Apart from \cite{DLM25}, no later unconditional large or huge
   deviation result for smooth linear statistics of GEF zeros was found (GN 2019, the Ghosh--Nishry survey \cite{GN18}, OpenAlex,
-  arXiv, zbMATH and web searches, 2026-12-06; repeated on 2026-12-21 and 2026-12-22).
+  arXiv, zbMATH and web searches, 2026-12-06; repeated on 2026-12-21 and 2026-12-22; \cite{DLM25} was found by a paper audit on
+  2026-12-22, the searches had missed it).
 \end{itemize}
 
 \section{Our progress}
@@ -362,7 +364,7 @@ $\E e^{\theta r^2\bar n(r,h)}\le e^{C_\theta r^2}$ for $0<\theta<4/A_+$, and Mar
 
 \smallskip\noindent\emph{Credit for the second and third pass.} \emph{Theorem ($t=cr^3$).} The large deviation principle for polynomials is due to Zeitouni--Zelditch and Butez; truncation at degree $\alpha r^2$ and the
 functional are used by Ghosh and Nishry \cite{GN19}; its form with an obstacle is due to Nishry and Wennman \cite{NW24} and, on compact surfaces, to Dinh, Ghosh and Wu
-\cite{DGW24}. An upper bound of order $e^{-c'r^4}$ for the probabilities is stated without proof in \cite[\S8.5]{GN19}. The existence of the limit for unconditioned linear statistics,
+\cite{DGW24}. An upper bound of order $e^{-c'r^4}$ for the probabilities follows from \cite[Theorem~1.2]{DLM25} and is stated without proof in \cite[\S8.5]{GN19}. The existence of the limit for unconditioned linear statistics,
 its value and the properties of $J_h$ are new as far as we can tell; the proof combines known tools. (b) is new as far as we can tell, apart from the standard
 tools and the cited interpolation theorem. In the second pass, the upper bound for the probabilities in the polynomial-scale case $\lambda=\tau r^\beta$ follows in one line
 from the statement of Krishnapur's overcrowding theorem \cite[Theorem~3]{Kri06}, whose proof of that half is omitted in the arXiv text, and for $h\ge0$ the whole
@@ -378,7 +380,8 @@ answer can depend on the regularity of its boundary.
 \smallskip
 {\raggedright\noindent
 Audit records: \texttt{targets/gef-linear-statistics-critical/AUDIT.md} ($t=\kappa r$ and the formula for all $t$); \texttt{targets/gef-linear-statistics-2/AUDIT.md} (theorem at $t=cr^3$); \texttt{targets/gef-deviations/AUDIT.md} (first and second pass).\\
-Paper on the first and second pass: Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function} (\texttt{paper/gef-deviations/main.pdf}, version~2.4, 25~pp.; versions~1 and~2 passed two independent paper audits each). The theorems above answer two questions in its list of open problems, on the rate function at speed $r^2$ and on macroscopic deviations; version~2.1 adds a note on the second one, versions~2.2 and~2.3 add a sentence on the deviations of $n(r)$ (problem N076), and version~2.4 adds a note on the first one.\par}
+Paper on the first and second pass: Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function} (\texttt{paper/gef-deviations/main.pdf}, version~2.5, 25~pp.; versions~1 and~2 passed two independent paper audits each). The theorems above answer two questions in its list of open problems, on the rate function at speed $r^2$ and on macroscopic deviations; version~2.1 adds a note on the second one, versions~2.2 and~2.3 add a sentence on the deviations of $n(r)$ (problem N076), version~2.4 adds a note on the first one, and version~2.5 adds the reference \cite{DLM25}.\\
+Paper on the third and fourth pass, with complete proofs of the theorems on $t=\kappa r$ and $t=cr^3$ and of the formula for all $t$: Curated by Paata Ivanisvili, \emph{Rate functions for smooth linear statistics of zeros of the Gaussian entire function} (\texttt{paper/gef-linear-statistics/main.pdf}, 27~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}
 \bibitem{BCE25} F.~Barthe and D.~Cordero-Erausquin, \emph{A Gaussian correlation inequality for plurisubharmonic functions}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025),
@@ -398,6 +401,7 @@ Electron.\ J.\ Probab.\ \textbf{21} (2016), no.~73; DOI 10.1214/16-EJP5; arXiv:1
 arXiv:2402.11672.
 \bibitem{DV85} M.~D.~Donsker and S.~R.~S.~Varadhan, \emph{Large deviations for stationary Gaussian processes}, Comm.\ Math.\ Phys.\ \textbf{97} (1985), 187--210;
 DOI 10.1007/BF01206186.
+\bibitem{DLM25} A.~Drewitz, B.~Liu and G.~Marinescu, \emph{Gaussian holomorphic sections on noncompact complex manifolds}, J. Inst. Math. Jussieu \textbf{24} (2025), no.~4, 1197--1262; arXiv:2302.08426 (theorem numbers of the arXiv version).
 \bibitem{FKG71} C.~M.~Fortuin, P.~W.~Kasteleyn and J.~Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm.\ Math.\ Phys.\ \textbf{22} (1971), 89--103;
 DOI 10.1007/BF01651330. For densities on $\R^N$: C.~J.~Preston, ibid.\ \textbf{36} (1974), 233--241; S.~Karlin and Y.~Rinott, J.\ Multivariate Anal.\ \textbf{10} (1980), 467--498.
 \bibitem{GN18} S.~Ghosh and A.~Nishry, \emph{Point processes, hole events, and large deviations: random complex zeros and Coulomb
@@ -416,6 +420,7 @@ Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, N
 \textbf{77} (2024), no.~3, 1766--1849; DOI 10.1002/cpa.22142; arXiv:2009.08774.
 \bibitem{NSV08} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random
 complex zeroes}, Comm.\ Math.\ Phys.\ \textbf{284} (2008), 833--865; arXiv:0707.3863.
+\bibitem{SZZ08} B.~Shiffman, S.~Zelditch and S.~Zrebiec, \emph{Overcrowding and hole probabilities for random zeros on complex manifolds}, Indiana Univ.\ Math.\ J.\ \textbf{57} (2008), no.~5, 1977--1997; arXiv:0805.2598 (theorem numbers of the arXiv version).
 \bibitem{So00} M.~Sodin, \emph{Zeros of Gaussian analytic functions}, Math.\ Res.\ Lett.\ \textbf{7} (2000), 371--381;
 arXiv:math/0007030.
 \bibitem{Ts08} B.~Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, preprint (2008);
