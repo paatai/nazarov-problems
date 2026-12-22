@@ -4031,7 +4031,7 @@ problems:
   - local rigidity
   - bodies of revolution
   recorded: '2026-12-09 05:14 PT'
-  recorded_commit: '23199a79'
+  recorded_commit: 'e0125f7d'
   paper: bonnesen-sections
 - id: N111
   slug: gr-nbaum-s-inequality-for-sections-fradelizi-mey
@@ -7496,7 +7496,7 @@ problems:
   - k-decks
   - quasipolynomial bounds
   recorded: '2026-12-22 09:04 PT'
-  recorded_commit: 'cc5bc841'
+  recorded_commit: 'e0125f7d'
 - id: N204
   slug: improved-beckner-inequalities-on-the-hamming-cub
   title: Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2}

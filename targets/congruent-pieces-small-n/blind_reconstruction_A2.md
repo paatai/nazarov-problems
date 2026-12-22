@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Start 09:21 PT, 22 December 2026. Statements file: `blind_statements_A2.md`, md5 b7e0f075dc35d64795306d5578ae8ed0. Facts used: Statements 1 and 2 of `blind_statements_A.md`, the sheet N230.
 
-**Version 3 (11:00 PT).** Level 1 until 10:22 PT, then level 2 (details in Section 8).
+**Final version (10:47 PT).** Level 1 until 10:22 PT, then level 2 (details in Section 8).
 
 ## Verdict table
 
