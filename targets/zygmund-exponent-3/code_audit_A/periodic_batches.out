@@ -6,3 +6,5 @@ n=8 Q=262144 levels in the batch=4 : n rho=3.1e-05, n tau_n(Q)/Q=1.2e-04, sum of
 n=8 Q=262144 levels in the batch=64 : n rho=3.1e-05, n tau_n(Q)/Q=1.2e-04, sum of rho=0.0020/n : good steps worst 0.95 mean 1.00 ; kept/density 0.998
 n=16 Q=131101 levels in the batch=1 : n rho=1.2e-04, n tau_n(Q)/Q=1.2e-04, sum of rho=0.0001/n : good steps worst 1.00 mean 1.00 ; kept/density 0.999
 n=16 Q=131101 levels in the batch=4 : n rho=1.2e-04, n tau_n(Q)/Q=1.2e-04, sum of rho=0.0005/n : good steps worst 1.00 mean 1.00 ; kept/density 1.000
+n=16 Q=131101 levels in the batch=64 : n rho=1.2e-04, n tau_n(Q)/Q=1.2e-04, sum of rho=0.0078/n : good steps worst 0.93 mean 0.99 ; kept/density 0.992
+n=64 Q=4096 levels in the batch=1 : n rho=1.6e-02, n tau_n(Q)/Q=1.1e-01, sum of rho=0.0156/n : good steps worst 1.00 mean 1.00 ; kept/density 0.982

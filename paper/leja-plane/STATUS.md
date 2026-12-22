@@ -2,11 +2,11 @@ Curated by Paata Ivanisvili
 
 # Status — paper/leja-plane
 
-**Status: draft 1, before the paper audits.** Written 22 December 2026, 06:28–06:41 PT.
+**Status: draft 1, before the paper audits.** Written 22 December 2026, 06:28–06:42 PT.
 
 - Title: "Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets", 15 pages, amsart.
 - Problem N162 (after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2). Targets: `targets/leja-complex-2` (parts B, C and the disc for all τ) and `targets/leja-complex-3` (part A: most fundamental polynomials, criterion, asymptotics off K; part A2: convex arcs). A separate paper: `paper/leja-complex` (final, four audits) is not changed; it is cited as [9].
-- md5 of `main.tex`: aaabc9fd8bd8e3ea91f68e2d02e72a20; of `main.pdf`: 2b60b2946150d2301450d566798f56ec.
+- md5 of `main.tex`: 9768b8df218b76df8e8c6421f9f3c640; of `main.pdf`: 3d1016d8f56ebd4c8c2059c0481e05d9.
 - Build: pdflatex, three runs, TZ=America/Los_Angeles, in /tmp; no errors, warnings, undefined references or overfull boxes.
 
 ## Theorems

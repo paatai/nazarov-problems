@@ -83,7 +83,7 @@ Section 1.5 discusses B^{2α}_{∞,1}, B^{2α}_{∞,∞} and F^{2α}_{∞,1}. On
 ## 3. Sources, data, form
 
 - Opened and compared: Holtz–Nazarov–Peres, arXiv v3 (the quotation on p. 28 word for word, the model with one fair toss per round, Theorems 8 and 13, Result 11, p. 4); Nacu–Peres (Propositions 22, 23, Question 3); Taylor (Theorem 1.1, Propositions 3.3, 4.3); Long (Theorems 1.1, 2.1, 2.2, 2.5, Propositions 1.2, 2.4, 2.7, 2.8); Łatuszyński and others (Lemma 2.1); Koskela and others; `paper/factory-moments` (Theorems A, B, 7.6, Proposition 7.9, Remark 7.10: numbers from a fresh compilation). The statements agree with their use.
-- All 14 references with a DOI agree with Crossref (authors, volume, number, pages, year).
+- All 13 references with a DOI agree with Crossref (authors, volume, number, pages, year; Crossref has no pages for McLeish).
 - arXiv, 22 December 2026: the 40 titles with "Bernoulli factory", and those with "new coins from old" and "dice enterprise", contain no earlier characterization.
 - Form: author line, `pdfauthor`, acknowledgment as required; no internal words; no warnings.
 - Control at 2,000,000 random points (many close to 0, 1 and 1/2): no violation of (2.1), (2.2), (a), (b), of the constants of Lemma 2.1(a), of s^N ≤ e^{64} and the factor 3 in Lemma 2.2, of L ≤ 36D (largest quotient 5.2), and of the inequality for |1−z| in Lemma 7.1(b).

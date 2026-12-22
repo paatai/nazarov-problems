@@ -4067,6 +4067,7 @@ problems:
   - Nash–Moser theorem
   - local uniqueness near the ball
   recorded: '2026-12-22 06:42 PT'
+  recorded_commit: 'a7ded645'
 - id: N116
   slug: the-planar-barker-larman-problem
   title: the planar Barker–Larman problem
@@ -4422,6 +4423,7 @@ problems:
   - HCIZ integral
   - quasipolynomials
   recorded: '2026-12-22 06:42 PT'
+  recorded_commit: 'a7ded645'
 - id: N126
   slug: level-sets-of-cauchy-integrals-of-measures-proje
   title: 'Level sets of Cauchy integrals of measures: projections and capacity'

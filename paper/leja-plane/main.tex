@@ -553,7 +553,7 @@ Then $\sum_{z\in Z}\Phi_{a,b}(z)\le C_2N$.
 \end{lemma}
 
 \begin{proof}
-In this proof $C$ is absolute. For a real point $z\in Z$ either $z>0.9b>e^{-\lambda}b$ or $z<-0.9a$, so $\Phi_{a,b}(z)\le0$ by (F1), or $\Phi_{a,b}(z)=-\infty$. So we consider the points of $Z\cap\HH$.
+In this proof $C$ is absolute, and (F1)--(F6) refer to Lemma~\ref{lem:Phi}. For a real point $z\in Z$ either $z>0.9b>e^{-\lambda}b$ or $z<-0.9a$, so $\Phi_{a,b}(z)\le0$ by (F1), or $\Phi_{a,b}(z)=-\infty$. So we consider the points of $Z\cap\HH$.
 
 \emph{Points with $|z|\ge8M$.} By (F3), those with $t\le0.73$ or $t\ge\pi-0.73$ contribute at most $0$, and the others at most $(M/|z|)^2$. By (C1), at most $CN$ of the latter lie in $\{2^i\cdot8M\le|z|<2^{i+1}\cdot8M\}$, and each contributes at most $4^{-i}/64$. The sum is at most $CN$.
 
@@ -606,7 +606,7 @@ Let $x_j\in\D$. By (b) and \eqref{eq:angle} it is enough that the angle $\theta$
 (L) and the rules for $[-a]$ follow by reflection.
 \end{proof}
 
-The \emph{cost} of node $j\ne k$ is $\log\frac{|z_j-q|}{|z_j|}$ if the old state is $[q]$, and $\Phi_{a,b}(z_j)$ if it is $[-a,b]$. For an event let $R$ be the product of the quotients (old value)/(new value) of the references that are replaced, where in (S4) $b$ is replaced by $a'$, and $R=1$ for (S3).
+By Lemma~\ref{lem:exist} the states are well defined. The \emph{cost} of node $j\ne k$ is $\log\frac{|z_j-q|}{|z_j|}$ if the old state is $[q]$, and $\Phi_{a,b}(z_j)$ if it is $[-a,b]$. For an event let $R$ be the product of the quotients (old value)/(new value) of the references that are replaced, where in (S4) $b$ is replaced by $a'$, and $R=1$ for (S3).
 
 \begin{lemma}\label{lem:cost}
 In a single state, a node at which nothing changes has cost at most $0$. The cost of an event is at most $\log R+\log9$, and $R\ge1$.
