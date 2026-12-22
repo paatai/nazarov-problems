@@ -1,0 +1,41 @@
+PASS pi/3+1/2 < pi/2
+PASS eta slope 8
+PASS 1/2+1/8 = 5/8
+PASS m=max(1,floor(M/8pi))>=M/16pi
+PASS X<g^2/1600 contradiction
+PASS 16/19
+PASS 1/log(19/16)<=6
+PASS Harnack 2 and 5
+PASS gradient 160, osc 80
+PASS 80+24pi<=160
+PASS |4 zbar z|<3/8
+PASS T_q norm 1/32, series 1/31
+PASS grad log phi0 <= 4/15 <= 1/2
+PASS max/min phi 16/15
+PASS log(4b)<=3 log b for b>=3
+PASS log(4+b)<=2log(3+b), b>=0
+PASS 3/32 < 1/8
+PASS j01<2.405, j^2<5.79, j^2/16<1/2
+PASS 4 sqrt2 < 6
+PASS R1^2 <= 1/16 < 1/8
+PASS sigma: 2 sigma^2 lambda = 1/8
+PASS sqrt2 s_a = 1/32
+PASS 1536 = 3/4 / t
+PASS c0: 9*6400 = 57600; r1-r0 >= 3/32
+PASS Lemma 3.4 radii: 1/32 <= r0/2
+PASS 3 sqrt2/5 <= 1
+PASS (pi+1)/3 < 3/2 and pi+1<2pi
+PASS sqrt2(3/4+8t) < 2
+PASS 3/4+34t<1, 24t<=1/4-
+PASS 26t<1/64
+PASS alpha = log(4/3)/log 18
+PASS 6.5+N < kappa/4
+PASS n=floor(rho)-7 >= rho/2 for rho>=16
+PASS log(k/64)>=log(k)/7 for k>=128
+PASS log k <= k and log^2 k <= k (k>=1)
+PASS 1+log128<6
+PASS (16/15)^2<2, [30/32,32/30]
+PASS log2-2 < -1
+PASS Lemma 7.3: 32^-K, 128^-K
+PASS second proof radii
+PASS j_{k,1}>k, k=1..40

@@ -1,0 +1,3 @@
+Lemma 7.1: largest log-growth/valence = 1.19, bound from the proof 21.9
+Lemma 7.2: largest valence/(1+log growth of Re W) = 1.44 (bounded, as claimed)
+ALL OK

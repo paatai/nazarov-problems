@@ -1,0 +1,10 @@
+parallel  k=64: 0.931 k=128: 1.124 k=256: 1.386 k=512: 1.741 k=1024: 2.214
+radial    k=64: 0.602 k=128: 0.722 k=256: 0.887 k=512: 1.112 k=1024: 1.412
+random    k=64: 0.770 k=128: 0.836 k=256: 0.917 k=512: 1.006 k=1024: 1.110
+dyadic    k=64: 0.567 k=128: 0.564 k=256: 0.563 k=512: 0.565 k=1024: 0.567
+distortion bound of E(ii) and norm 1/3 of E(iii): True | phi in [1/2,3/2]: phi^2 in [1/4,9/4], 9/4 <= 4; (3+b)^2 >= 3+b+log 3: True
+max T_A 1 (bound Lambda/2): Lambda=1.0: 0.256 <= 0.5 Lambda=2.0: 0.251 <= 1.0 Lambda=5.0: 0.305 <= 2.5 Lambda=3.0: 0.278 <= 1.5 | constant A = 1/Lambda I gives Lambda/4
+
+real	0m7.249s
+user	0m8.245s
+sys	0m0.360s

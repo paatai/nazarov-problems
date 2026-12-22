@@ -1,0 +1,6 @@
+L=1.0  matrices 400000  max |dbar|/|d| = 0.0000  bound 0.0000  ok
+L=1.2  matrices 165450  max |dbar|/|d| = 0.4302  bound 0.4339  ok
+L=2.0  matrices 258630  max |dbar|/|d| = 0.8121  bound 0.8165  ok
+L=5.0  matrices 307134  max |dbar|/|d| = 0.9844  bound 0.9847  ok
+radial scalar A >= 1/L: sup T_A 1 = int_0^1 s/(2a) ds <= L/4 <= L/2
+FAILURES: 0

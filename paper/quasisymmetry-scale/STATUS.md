@@ -477,3 +477,8 @@ system clock; the writer performed no git operations).
 
 (History) Version 2: awaiting two independent paper audits (version 2 finished 13:34 UTC); audit 1 returned PASS, audit 2 PASS
 WITH FIXES. Items 1–10 above were flagged for the auditors.
+
+## Note added on 21 December 2026 (16:22 PT)
+
+Two notes were added to the final version (end of Section 1.2 on the scope, and Section "Open questions"), together with one reference: the companion paper `paper/local-asymmetry-sharp` answers Question (a) and the first two open problems. No theorem or proof changed.
+Current files: `main.tex` md5 a9fb7b963573b7f8c5defd9e828ae815, `main.pdf` md5 3cd40d038d58112da77def1dbbcfa260, 28 pages. The paper stays FINAL.

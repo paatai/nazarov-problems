@@ -185,6 +185,8 @@ The closest result we found is a deterministic statement in the recent work of M
 \subsection{Scope}
 Our answer to the question of \cite[\S7.2]{NPS} is partial. Question~(b) is answered affirmatively, and Question~(b$_c$) is answered affirmatively for every $c>0$ (Corollary~\ref{cor:C}), with a constant $C=8.1\,k(c)$ that grows linearly in $c$. Question~(a) remains open: we do not know whether a bound $C/\log\lambda$ with a fixed $C$ is possible on caps centred at zeros with $r_i\sqrt{\lambda_{n_i}}\to\infty$ (by Lemma~\ref{lem:C} it makes little difference whether one requires the centre to be a zero), nor what the slowest admissible rate of decay of the radii is. Corollary~\ref{cor:D} gives radii $c_n/n$ with $c_n\to\infty$ on which the positivity fraction tends to zero, but not at the rate $C/\log\lambda$. Section~\ref{sec:beyond} separates what we can prove about obstructions from heuristics, and Section~\ref{sec:open} lists open problems.
 
+\smallskip\noindent\emph{Note added on 21 December 2026.} Question~(a) has been answered since: by the companion paper \cite{SLA}, functions $f_i$ and caps $D_i$ as in Question~(a) exist, with a fixed constant $C$, if and only if the numbers $r_i\sqrt{\lambda_{n_i}}$ are bounded. The examples for the ``if'' part are those of the present paper.
+
 \subsection{Organization}
 Section~\ref{sec:prelim} fixes notation and recalls classical facts, including properties of Bessel functions of higher order and of the error function. Section~\ref{sec:transplant} proves the integral formula. Section~\ref{sec:proofA} proves Theorem~\ref{thm:A}, with all constants, and Section~\ref{sec:perradius} proves Theorem~\ref{thm:Ap}. Section~\ref{sec:jump} constructs the jump function, Section~\ref{sec:proofB} proves Theorem~\ref{thm:B}, and Section~\ref{sec:proofBk} proves Theorem~\ref{thm:Bk} and Corollaries~\ref{cor:C} and~\ref{cor:D}. Section~\ref{sec:propB} proves Proposition~\ref{prop:B}, Corollary~\ref{cor:Bp} and Lemma~\ref{lem:C}. Section~\ref{sec:beyond} proves Proposition~\ref{prop:E} and the other obstructions and collects heuristics, and Section~\ref{sec:open} lists open problems. Appendix~\ref{app:numerics} reports numerical checks; they are evidence only, and no proof depends on them.
 
@@ -1019,7 +1021,7 @@ Nothing in this subsection is proved.
 
 \section{Open questions}\label{sec:open}
 
-Our answer to the question of \cite[\S7.2]{NPS} is partial. Question~(b) is answered affirmatively, and Question~(b$_c$) for every $c>0$, but Question~(a), the optimal rate of decay of the radii, remains open. We list the problems that we consider most natural.
+Our answer to the question of \cite[\S7.2]{NPS} is partial. Question~(b) is answered affirmatively, and Question~(b$_c$) for every $c>0$, but Question~(a), the optimal rate of decay of the radii, remains open. We list the problems that we consider most natural. (\emph{Note added on 21 December 2026.} The companion paper \cite{SLA} answers Question~(a) and Problems~\ref{prob:large} and~\ref{prob:lower}: the answer to Problem~\ref{prob:large} is negative, and the answer to Problem~\ref{prob:lower} is affirmative, with $a(c)$ independent of $c$.)
 
 \begin{problem}[radii much larger than the wavelength]\label{prob:large}
 Is there $C<\infty$ such that, for some radii $r_n$ with $nr_n\to\infty$ and for infinitely many $n$, there are $f_n\in\cH_n$, $f_n\not\equiv0$, and zeros $x_n$ of $f_n$ with $\ratio(f_n,B(x_n,r_n))\le C/\log n$? Is $r_n=n^{-\gamma}$ possible for some $\gamma<1$?
@@ -1175,6 +1177,9 @@ F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry o
 
 \bibitem[Pi]{Pi}
 J.~Piepenbrink, \emph{Nonoscillatory elliptic equations}, J. Differential Equations \textbf{15} (1974), no.~3, 541--550, \href{https://doi.org/10.1016/0022-0396(74)90072-2}{doi:10.1016/0022-0396(74)90072-2}.
+
+\bibitem[SLA]{SLA}
+Curated by Paata Ivanisvili, \emph{The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces}, companion paper, 2026.
 
 \bibitem[Sz]{Sz}
 G.~Szeg\H{o}, \emph{Orthogonal polynomials}, 4th ed., American Mathematical Society Colloquium Publications 23, American Mathematical Society, Providence, RI, 1975.

@@ -1,15 +1,13 @@
 Curated by Paata Ivanisvili
 
-# Status — paper/local-asymmetry-sharp: draft 1, before the paper audits
+# Status — paper/local-asymmetry-sharp: FINAL
 
-- **Paper:** "The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces", author line "Curated by Paata Ivanisvili", 19 pages.
-- **Target:** `targets/local-asymmetry-sharp` (problems N081 and N083(a)). All statements of the paper are verified there (`AUDIT.md`: hostile audit A,
-  blind reconstruction A, coordinator's verdict 2026-12-21 14:26 PT), up to the deviations listed below, which the paper auditors should check.
-- **Not in the draft:** the extensions E1 (measurable coefficients, every K) and E2 (log² in Theorem C). They are not stated. See the last section
-  for the places where they would go.
-- **Files:** `main.tex` (md5 49ae6c610f3512c3ea1f46b71236440a), `main.pdf` (md5 469c9eeb15f10ffd95e50a9263d70b71), this file. Compiled with
-  `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull or underfull boxes, no warnings.
-  Auxiliary files removed. No code: the paper contains no numerics.
+- **FINAL** (21 December 2026, 16:22 PT). Two independent paper audits: `AUDIT_paper_1.md` (ACCEPT WITH FIXES: fatal 0, major 3, minor 6) and `AUDIT_paper_2.md` (ACCEPT WITH FIXES: fatal 0, major 1, minor 8; its Part 2 checks the merged text, fatal 0,
+  major 0, minor 9). No error in a theorem or in a proof was found. All fixes are in: `code_audit1/fixes.diff`, then `code_audit2/fixes_after1.diff`. After that only the abstract was shortened (no new statement).
+- **Paper:** "The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces", author line "Curated by Paata Ivanisvili", 21 pages.
+- **Target:** `targets/local-asymmetry-sharp` (problems N081 and N083(a)). The extensions E1 (measurable coefficients, every K) and E2 (log² in Theorem C) are now in the paper; they are verified in the target folder (hostile audit B and blind reconstruction B).
+- **Files:** `main.tex` (md5 51e8a621b89a969a282ab3e7de79b6ac), `main.pdf` (md5 63be7ceeb4b2ba022744fcaf72322f9e). Compiled with `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes, no warnings. No code: the paper contains no numerics.
+- The rest of this file describes draft 1 (before the audits); the numbering of some statements has changed since.
 
 ## Map from the paper to the sources
 
