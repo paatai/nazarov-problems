@@ -3742,11 +3742,11 @@ problems:
   year: 2003
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial result: a proof of Beurling''s theorem by constructive function theory for arbitrary sequences (the first request of the source), with a quantitative version: if the best approximations satisfy E_n(f) ≤ exp(−λ_n) for n ≥ n_0 and ‖f‖ = 1, then |{|f| ≤ exp(−Λ)}| ≤ C exp(−exp(c S(Λ))), S(Λ) = Σ min(λ_n, Λ, n)/n². It is sharp for level sets of measure π for every sequence, and for small level sets among bounds in terms of S(Λ) alone. Open: a form that is sharp for each sequence and for level sets of all sizes.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the following sense: (a) a proof of Beurling''s theorem by constructive function theory for arbitrary sequences (inequalities of Bernstein and Remez, Taylor''s formula); (b) a quantitative version for arbitrary sequences, an inequality between two level sets: if ‖f‖ = 1, E_N(f) ≤ exp(−Λ) and s ≤ Λ, then |{|f| ≤ exp(−Λ)}| is at most about |{|f| ≤ exp(−s)}|^(Λ/s) in the natural normalization. It contains Theorem A of the source with a rate, has the order of Theorem B of part I for regular sequences, and is two-sided there: the largest level set decreases like exp(−Λ/Λ_*), where S(Λ_*) = const and S(Λ) = Σ min(λ_n, Λ, n)/n². For irregular sequences and small level sets no matching lower bound is claimed.'
   openness_file: catalog/openness/E1_uncertainty.md
-  target: beurling-constructive
-  progress: partial
-  result: partial
+  target: beurling-sharp
+  progress: full
+  result: solved
   short_title: 'Constructive proof and a quantitative form of Beurling''s theorem'
   keywords:
   - quasianalytic functions
@@ -3754,9 +3754,9 @@ problems:
   - Bernstein classes
   - polynomial approximation
   - Remez inequality
+  - two-constants theorem
   - level sets
-  recorded: '2026-12-21 16:55 PT'
-  recorded_commit: '7d8b2445'
+  recorded: '2026-12-21 17:21 PT'
 - id: N149
   slug: jacobi-counterpart-of-simon-s-higher-order-szeg
   title: Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩

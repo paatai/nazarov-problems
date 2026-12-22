@@ -1,0 +1,150 @@
+% Curated by Paata Ivanisvili
+% Text for the N148 sheet from hostile audit A of targets/beurling-sharp/constructor_A.md (md5 4e77d7081b645e1c95d400187c09113a).
+% It merges targets/beurling-constructive/code_audit_A/n148_text.tex (first part, verified) with the results of targets/beurling-sharp, and replaces
+% that text (it is on the sheet since commit 7d8b2445). Only macros of the sheet are used. Every statement is a statement of the two constructor files,
+% with the corrections of the audits; level sets are called L_s(f), because E_n(f) is the error of approximation.
+% LABEL = current label of the target; the disclosure sentence and the line "Audit record" are to be set by the coordinator.
+% If the coordinator prefers PARTLY SOLVED, replace "solved in the following sense" by "partly solved" in (i) and "Answer." by "Partial answer." in (iii).
+
+% ======================================================================================================================
+% (i) HEADER LINE (replaces the line "\textbf{Our progress:} ..." of the sheet)
+% ======================================================================================================================
+\textbf{Our progress:} LABEL; solved in the following sense --- a proof of Beurling's theorem by constructive methods, for arbitrary sequences,
+and a quantitative version, for arbitrary sequences, that contains Theorem~A of the source with a rate, has the order of Theorem~B of part~I for
+regular sequences, and is two-sided for regular sequences; for irregular sequences and small level sets no matching lower bound is claimed --- see the
+section \emph{Our progress} below.
+
+% ======================================================================================================================
+% (ii) ITEM "Regular sequences" of the section "Previous results" (replaces the present item; only the last sentence is new)
+% ======================================================================================================================
+\item \textbf{Regular sequences.} Under a regularity condition on $(e_n)$ the ``if'' part is older than Beurling's theorem. Bernstein
+\cite[Section~7]{Ber24} proved, by weighted polynomial approximation on the real axis, that $f$ is determined on the whole segment by its value and
+the values of its derivatives at one point if $E_n(f)<1/\varphi(n)$ for all $n$, where $\varphi(x)=\prod_j(1+x^2/\beta_j^2)$ and
+$\sum_j1/\beta_j=\infty$. He considered it probable that the divergence of $\int^\infty x^{-2}\log\varphi(x)\,dx$ is the only condition that is needed
+\cite[p.~410]{Ber24}. Mandelbrojt \cite{Man35} proved the corresponding theorem for Fourier series with coefficients $O(e^{-p(n)})$, where $tp'(t)$
+increases to $\infty$ and $\int^\infty t^{-2}p(t)\,dt=\infty$. A smooth function that vanishes on a set of positive measure has a zero of infinite
+order, so these theorems contain the ``if'' part for such sequences. A quantitative form for regular sequences follows from \cite[Theorem~B]{NSV}, because
+Bernstein's inequality turns the bounds for $E_n(f)$ into bounds for the derivatives of $f$.
+
+% ======================================================================================================================
+% (iii) SECTION (replaces the section "Our progress")
+% ======================================================================================================================
+\section{Our progress}
+\textbf{Answer.} The two requests of \cite[\S6.1]{BNS} are answered in the following sense. (a) Beurling's theorem has a short proof, for arbitrary
+sequences, that uses only Bernstein's inequality, Taylor's formula and Remez's inequality. (b) An inequality between two level sets, valid for
+arbitrary sequences, gives a quantitative version. It contains \cite[Theorem~A]{BNS}, with a rate; for regular sequences it has the order of
+\cite[Theorem~B]{NSV}, and there it is two-sided.
+
+\smallskip\noindent\emph{Setting.} We work on the circle $\mathbb T=\R/2\pi\Z$. Here $E_n(f)$ is the error of best uniform approximation of
+$f\in C(\mathbb T)$ by trigonometric polynomials of degree at most $n$, $\|\cdot\|$ is the maximum norm and $|E|$ is Lebesgue measure. Let $n_0\ge1$ be
+an integer and let $5\le\lambda_{n_0}\le\lambda_{n_0+1}\le\cdots\le\infty$ be \emph{any} nondecreasing sequence. We call $f\in C(\mathbb T)$
+\emph{admissible} if $\|f\|=1$ and $E_n(f)\le e^{-\lambda_n}$ for all $n\ge n_0$. For $5\le s,\Lambda\le\infty$ put
+\[
+S(\Lambda)=\sum_{n\ge n_0}\frac{\min(\lambda_n,\Lambda,n)}{n^2},\qquad L_s(f)=\{x\in\mathbb T:|f(x)|\le e^{-s}\},\qquad
+N(s)=\min\{n\ge n_0:\lambda_n\ge s\}.
+\]
+Two regularity conditions, with a constant $A\ge2$, are used in Theorem~3 only: (R) $N(2s)\le A\,N(s)$ for all $s\ge5$; (R$'$)
+$\lambda_{2n}\le A\lambda_n<\infty$ for all $n\ge n_0$. Both hold, for instance, for $\lambda_n=\beta n$, $n/\log n$ and $\beta\sqrt n$.
+
+\begin{quote}
+\textbf{Theorem 1 (arbitrary sequences).} There is an absolute constant $C$ such that the following holds for all $n_0$, $(\lambda_n)$ and $\Lambda$.
+\begin{itemize}
+\item[(1)] If $f$ is admissible and $|f|\le e^{-\Lambda}$ on a measurable set $E$ with $|E|>0$, then
+$S(\Lambda)\le C+C\log\log\frac C{|E|}$ and $\min(\lambda_n,\Lambda)\le C\,n\log\frac C{|E|}$ for all $n\ge n_0$.
+\item[(2)] If $S(\Lambda)\le\frac1{10}$, there is an admissible $f$ with $|f|\le e^{-\Lambda}$ on $\{\frac\pi2\le|x|\le\pi\}$.
+\item[(3)] For every $\delta\in(0,\frac1{13}]$ there are $n_0$, $(\lambda_n)$ and an admissible $f$ such that $f=0$ on a set of measure $2\delta$ and
+$S(\infty)\ge\log\log\frac1\delta$.
+\end{itemize}
+\textbf{Theorem 2 (two levels).} Let $\|f\|=1$, $5\le s\le\Lambda<\infty$, $N\ge1$, $E_N(f)\le e^{-\Lambda}$, $0<\varepsilon\le1$,
+$h=\min(1,\frac{\varepsilon s}{4N})$ and $p=\frac{\Lambda-1}{(1+\varepsilon)(s+2)}$. If $|L_s(f)|\le h/4$, then $|L_\Lambda(f)|\le2h\bigl(2|L_s(f)|/h\bigr)^p$. If
+$\varepsilon=1$ and $p\ge2$, then always $|L_s(f)|\ge|L_\Lambda(f)|+\min\bigl(|L_\Lambda(f)|,h/32\bigr)$.
+
+\textbf{Theorem 3 (regular sequences).} Let $A\ge2$. There are $C_A,c_A>0$ and absolute constants $C,c>0$ such that:
+\begin{itemize}
+\item[(a)] If (R) holds and $S(\Lambda_0)\ge C_A$, then $|L_\Lambda(f)|\le e^{-c\Lambda/\Lambda_0}$ for all admissible $f$ and all
+$\Lambda\ge\Lambda_0$. Hence $1=\|f\|\le(C/|E|)^{C\Lambda_0}\sup_E|f|$ for all measurable $E$ with $|E|>0$.
+\item[(b)] If (R$'$) holds and $S(\Lambda_1)\le c_A$, there is an admissible $f$ with $|L_\Lambda(f)|\ge e^{-\Lambda/\Lambda_1}$ for all $\Lambda\ge5$.
+\end{itemize}
+\textbf{Theorem 4 (two very different degrees).} There is an absolute constant $c>0$ with the following property. Let $\|f\|=1$, $0<\beta\le1$, $n,n'\ge1$,
+$5\le\ell\le2n$, $\beta n'\le\ell'\le2n'$, $\ell'\ge8\ell$, $E_{n'}(f)\le e^{-\ell'}$, $m=|L_\ell(f)|$, $m'=|L_{\ell'}(f)|$. If $0<m\le c\beta^2$ and
+$m'>0$, then $\log\frac1{m'}\ge c\beta\min\bigl(\frac{n'}n,m^{-1/2}\bigr)\log\frac1m$.
+\end{quote}
+
+\noindent The exponent $p\approx\Lambda/s$ in Theorem~2 is best possible: $|L_s(f)|\approx4e^{-s/(2n)}$ for $f(x)=\cos^{2n}(x/2)$, a trigonometric
+polynomial of degree $n$. With $\lambda_n=\infty$ for $n\ge n_0$, Theorems~1(1) and~3(a) contain Remez's inequality.
+
+\smallskip\noindent\emph{The interval.} If $f\in C[-1,1]$, then $x\mapsto f(\cos x)$ is an even function on $\mathbb T$ with the same approximation
+errors. A set $B\subset[-1,1]$ and its preimage $\widetilde B$ satisfy $2|B|\le|\widetilde B|\le C|B|^{1/2}$, and the functions in (2), (3) and
+Theorem~3(b) are even. So Theorems~1 and~3 hold for $C[-1,1]$ and algebraic polynomials with other constants, with $[-1,0]$ in (2).
+
+\smallskip\noindent\emph{Beurling's theorem.} Let $1\ge e_n\downarrow0$ and $\ell_n=\log\frac1{e_n}$. If $\sum\ell_n/n^2=\infty$, then also
+$\sum\min(\ell_n,n)/n^2=\infty$, because each $n$ with $\ell_n>n$ makes the indices in $[n,2n]$ contribute at least $\frac14$. So (1) with $\Lambda=\infty$,
+applied to $f/\|f\|$ and $\lambda_n=\ell_n-\log\frac1{\|f\|}$ for large $n$, shows that no $f\in\mathcal F_{\{e_n\}}$ vanishes on a set of positive measure. If
+$\sum\ell_n/n^2<\infty$, we take $f$ from (2) with $\Lambda=\infty$, $\lambda_n=\max(\ell_n,5)$ and $n_0$ large; then $t\mapsto e_{n_0}f(\arccos t)$ belongs to
+$\mathcal F_{\{e_n\}}$ and vanishes on $[-1,0]$.
+
+\smallskip\noindent\emph{Theorem~A of the source.} Let $E_{n_j}(f)\le e^{-\beta n_j}$ and $n_{j+1}/n_j\to\infty$. By (1) the measures of the sets
+$\{|f|\le E^*_{n_j}(f)\}$ tend to $0$. Theorem~4 with $n=n_j$, $n'=n_{j+1}$ gives \cite[Theorem~A]{BNS}, now with a rate.
+
+\smallskip\noindent\emph{Proof in brief.} \emph{Theorem~1.} (1) Let $P$ be a trigonometric polynomial of degree at most $n$ with $|P|\le2$, and let
+$|P|\le e^{-\mu}$ on an arc $I$, $|I|\le c\mu/n$. Comparison with the Taylor polynomial of degree about $\mu/5$ at the centre of $I$ and the inequalities
+of Bernstein and Remez give $|P|\le5e^{-\mu/2}$ on the concentric arc $3I$. Let $\mu_k=5\cdot4^k$, let $N_k$ be the first $n$ with
+$\min(\lambda_n,\Lambda)\ge\mu_k$, and $q_k=\min(\mu_k/N_k,1)$. If $|f|\le9e^{-\mu_{k+1}/2}$ on an arc, this step for the best approximation of degree
+$N_k$ gives $|f|\le9e^{-\mu_k/2}$ on an arc that is longer by $cq_k$ at both ends. The arcs never cover the circle, so the sum of these $q_k$ is bounded. Arcs
+that are short compared with $q_k$ grow faster, from $|S|$ to $cq_k^{1/4}|S|^{3/4}$; this gives the double logarithm. An arc to start with is found at every
+level by averaging, and $S(\Lambda)\le C+C\sum_kq_k$. The second bound in (1) is Remez's inequality. (2) $f$ is an infinite convolution of normalized indicator
+functions of the intervals $[-e/\xi_j,e/\xi_j]$, divided by its maximum, or a Fourier partial sum of it; $\xi_j$ is the first $n\ge n_0$ with
+$2\min(\lambda_n,\Lambda)+3\log n>j-1$. (3) $f(x)=\cos^{2j}(x/2)(1-\chi(x))$ with a cut-off function $\chi$ near $\pi$.
+
+\emph{Theorem~2.} Let $P$ be the best approximation of degree $N$ and $F=\{|P|\le e^{-s-1}\}$. If $p>1$, then $L_\Lambda(f)\subset F\subset L_s(f)$, and $F$
+consists of finitely many points and arcs. Let $H$ be one of the arcs, $b=|H|$, $y$ an end point of $H$, $K=L_\Lambda(f)\cap H$, $a=|K|>0$, and let $U$ be the
+logarithmic potential of the equilibrium measure of $K$. The capacity of $K$ is at least $a/4$, so $U\le\log\frac4a$ everywhere. In the disc $D=\{|z-y|<h\}$ we
+have $\log|P|\le Nh+0.01\le\frac{\varepsilon s}4+0.01$. The maximum principle in $D\setminus K$ for $\log|P|+\kappa(U-\log\frac2h)$, with $\kappa$ such that the
+boundary values on $K$ are at most $Nh$, together with $|P(y)|=e^{-s-1}$ and $U(y)\ge\log\frac1b$, gives $a\le2h(2b/h)^p$. We sum over $H$. For the second claim
+we use this bound with $b\le h/16$.
+
+\emph{Theorem~3.} (a) Let $s_k=5\cdot16^k$ and $h_k=\min\bigl(1,s_k/(4N(s_{k+1}))\bigr)$. Then $S(\Lambda_0)\le C+C\sum h_k$, summed over $s_{k+1}\le\Lambda_0$.
+If $|L_{s_{k+1}}(f)|>c_Ah_k$ for all these $k$, then by the second part of Theorem~2 the numbers $|L_{s_k}(f)|-|L_{s_{k+1}}(f)|$ add up to more than $2\pi$. So
+$|L_t(f)|\le c_Ah_k$ for some $t=s_{k+1}\le\Lambda_0$. From here on we use the first part for the levels $16^jt$, $16^{j+1}t$ and $\varepsilon=2^{-j}$. By (R)
+each step loses a factor that depends on $A$ only, and $\log(1/|L_{16^jt}(f)|)\ge c16^j$ follows. (b) Let $K=2A^2$ and $N_1=N(\Lambda_1)$. One can assume that
+$N_1<\infty$; if $N_1=n_0$, we take $\cos^{2n_0}(x/2)$. Let $N_1>n_0$. By (2), for the sequence $K\lambda_n$ ($n<N_1$), $\infty$ ($n\ge N_1$), there is an even trigonometric polynomial $g$ of degree $N_1$ with
+$\|g\|=1$, $E_n(g)\le e^{-K\lambda_n}$ for $n_0\le n<N_1$, and $|g|\le e^{-K\Lambda_1}$ for $|x|\ge\frac\pi2$. We take $f=gT/\|gT\|$. Here $T(x)$ is the
+probability of at least $d=\lceil2K\Lambda_1\rceil$ successes in $4d-1$ trials with success probability $\cos^2(x/2)$, a trigonometric polynomial of degree
+$4d-1<N_1$ with $1-T\le e^{-K\Lambda_1}$ for $|x|\le\frac\pi2$ and $T\le(2|x-\pi|)^{2d}$.
+
+\emph{Theorem~4.} We use Theorem~2 with $N=n'$, $\varepsilon=1$ and the levels $\max(\ell,8n'm^{1/2})$ and $\ell'$. Full proofs are in
+\texttt{targets/beurling-constructive} (Theorem~1) and \texttt{targets/beurling-sharp} (Theorems~2--4), file \texttt{constructor\_A.md}.
+
+\smallskip\noindent\emph{In which sense this is sharp.}
+(i) \emph{Regular sequences.} Let (R) and (R$'$) hold, and let $M(\Lambda)$ be the supremum of $|L_\Lambda(f)|$ over all admissible $f$. If $S(\Lambda_0)\ge C_A$
+and $S(\Lambda_1)\le c_A$, then $c\Lambda/\Lambda_0\le\log\frac1{M(\Lambda)}\le\Lambda/\Lambda_1$ for $\Lambda\ge\Lambda_0$. So $M(\Lambda)$ decreases
+exponentially, with the rate $1/\Lambda_*$, where $S(\Lambda_*)=\mathrm{const}$. The value of this constant is not determined, and it matters:
+$\Lambda_*=\beta n_0e^{C/\beta}$ for $\lambda_n=\beta n$, and $\Lambda_*=n_0^C$ for $\lambda_n=n/\log n$, with different $C$ in the two bounds.
+(ii) \emph{Level sets of measure $\pi$.} For every sequence, $M(\Lambda)\ge\pi$ if $S(\Lambda)\le\frac1{10}$, and $M(\Lambda)<\pi$ if $S(\Lambda)$ is larger than an
+absolute constant. (iii) \emph{All sequences at once.} By (3) the double logarithm in
+(1) cannot be replaced by a function of $|E|$ of smaller order. (iv) \emph{The yardstick of the source.} The source finds the estimate that follows from Beurling's
+proof essentially weaker than \cite[Theorem~A]{BNS} and \cite[Theorem~B]{NSV}. Theorem~2 implies the first of them (by Theorem~4), and for regular
+sequences it gives the order of the second one (Theorem~3(a)). We do not claim that the rate in Theorem~4 is sharp.
+
+\smallskip\noindent\emph{Credit and novelty.} Theorem~3(a) is known in substance: by Bernstein's inequality an admissible function belongs to a regular
+Denjoy--Carleman class, with Bang degree less than $\Lambda_0$ if $S(\Lambda_0)$ is large, and \cite[Theorem~B]{NSV} applies. Jaye and Mitkovski \cite{JM}
+used this route for $L^2$ functions. Theorem~2 is a quantitative form of the comparison lemma of \cite[\S3]{BNS}; its proof is a two-constants argument, which we
+also used for the question in \cite[\S6.2]{BNS} (sheet N146). The spreading step in Theorem~1 is a variant of the lemma of \cite[\S2]{BNS}, which goes back to
+Nadirashvili. To add up the lengths of the steps is the idea of Bang's proof of the Denjoy--Carleman theorem, see \cite[\S2]{NSV}. The truncated sequence
+$\min(\lambda_n,n)$ occurs in Beurling's proof, see \cite[Section~VII.B.2--3]{Koo}. The construction in (2) is standard. New as far as we can tell are the
+constructive proof for arbitrary sequences, the first bound in (1) and its sharpness (2), (3), Theorem~2, the lower bound in Theorem~3(b), and the rate in
+Theorem~4.
+
+\smallskip\noindent\emph{What remains.} For irregular sequences and small level sets, a lower bound that matches Theorem~2, and the sharp rate in Theorem~4;
+the value of the constant in $S(\Lambda_*)=\mathrm{const}$; a proof of Theorem~2 without potential theory; a constructive proof of Beurling's more general
+theorem, in which polynomials are replaced by functions that are analytic on one side of the interval.
+
+% The coordinator adds here the standard disclosure sentence and the audit record.
+
+% ======================================================================================================================
+% (iv) BIBLIOGRAPHY ENTRIES (all four are already on the sheet; no change)
+% ======================================================================================================================
+\bibitem{Ber24} S.~Bernstein, \emph{Le probl\`eme de l'approximation des fonctions continues sur tout l'axe r\'eel et l'une de ses applications}, Bull.\ Soc.\ Math.\ France \textbf{52} (1924), 399--410, DOI 10.24033/bsmf.1059.
+\bibitem{Man35} S.~Mandelbrojt, \emph{Quasi-analycit\'e des s\'eries de Fourier}, Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.\ (2) \textbf{4} (1935), no.~3, 225--229.
+\bibitem{Koo} P.~Koosis, \emph{The logarithmic integral. I}, Cambridge Stud.\ Adv.\ Math.\ \textbf{12}, Cambridge Univ.\ Press, 1988.
+\bibitem{JM} B.~Jaye, M.~Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022}, no.~16, 12148--12179, DOI 10.1093/imrn/rnab075, arXiv:1808.02149.

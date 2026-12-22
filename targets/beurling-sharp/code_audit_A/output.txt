@@ -1,0 +1,30 @@
+== check_two_levels.py
+Theorem 1(a): 1048 admissible tests, max of log(lhs/rhs) = -1.806 (must be <= 0) at (np.int64(1), 51, 347.792239954232, 356.128278768036, np.float64(0.5), np.float64(0.17264578903294764), np.float64(0.15192989317212677))
+   smallest ratio  [log 1/|E_L| / log 1/|E_s|] / (L/s) = 0.857
+Theorem 1(b): 1511 tests, min of lhs/rhs = 1.536 (must be >= 1)
+cos^{2n}(x/2): |E_t| = 4 arcsin(e^{-t/2n}); exponent log(|E_L|/4)/log(|E_s|/4) divided by L/s:
+   n=5 s=60 L=600: 1.0000;  p/(L/s) of Theorem 1 with eps=.1: 0.8783
+   n=20 s=400 L=4000: 1.0000;  p/(L/s) of Theorem 1 with eps=.1: 0.9043
+   n=100 s=3000 L=9000: 1.0000;  p/(L/s) of Theorem 1 with eps=.1: 0.9084
+== check_counting.py
+Lemma 4.1: largest S/(42+2048 sum h_k) over 3000 sequences: 0.1319 (must be <= 1)
+c_2 (t_0 = 80): 0.2041; q_0 >= 5.643
+constants of Section 5: ok
+beta n, beta=.5          n0=10: S(100)=2.02, S(1000)=3.17, S(10000)=4.33, S(100000)=5.48 ; Theorem 2 needs L0 >= about 0.26 for cos^{2n0}
+n/log n                  n0=40: S(100)=0.72, S(1000)=1.02, S(10000)=1.24, S(100000)=1.42 ; Theorem 2 needs L0 >= about 1.02 for cos^{2n0}
+30 sqrt n                n0=5: S(100)=4.10, S(1000)=6.40, S(10000)=7.21, S(100000)=7.28 ; Theorem 2 needs L0 >= about 0.13 for cos^{2n0}
+infinity (polynomials)   n0=10: S(100)=3.35, S(1000)=5.66, S(10000)=7.96, S(100000)=10.26 ; Theorem 2 needs L0 >= about 0.26 for cos^{2n0}
+== check_theorem3.py
+d=80: sup_{|x|<=pi/2}(1-T) = 2.5214e-20 <= e^{-d/2} = 4.2484e-18
+d=81: sup_{|x|<=pi/2}(1-T) = 1.4851e-20 <= e^{-d/2} = 2.5768e-18
+d=120: sup_{|x|<=pi/2}(1-T) = 1.6816e-29 <= e^{-d/2} = 8.7565e-27
+violations: 0
+constants of Section 6: ok
+== check_partI_and_lacunary.py
+beta n             A=2: max log(lhs/rhs) derivatives -0.574 (<=0); min log(prod/..) 1.693 (>=0); S(2aJ)=2.624 <= 25.807
+beta n, beta=.05   A=2: max log(lhs/rhs) derivatives -0.496 (<=0); min log(prod/..) 1.693 (>=0); S(2aJ)=0.260 <= 22.547
+n/log n            A=3: max log(lhs/rhs) derivatives -0.399 (<=0); min log(prod/..) 2.684 (>=0); S(2aJ)=0.945 <= 36.377
+7 sqrt n           A=4: max log(lhs/rhs) derivatives -0.399 (<=0); min log(prod/..) 3.386 (>=0); S(2aJ)=4.895 <= 49.686
+infinity           A=2: max log(lhs/rhs) derivatives -0.399 (<=0); min log(prod/..) 1.693 (>=0); S(2aJ)=4.556 <= 86.505
+Lemma T: 891 tests, violations: 0
+S2, two steps: n2=17370, d1=10, d2=15, rho1=0.04145, rho2=5.48e-6; max |f2-f1|/e^{-beta n1-2} = 2.157e-20; violations: 0
