@@ -186,7 +186,7 @@ So for quasianalytic weights with $A(j)/j\to\infty$ the Bang degree is invariant
 \end{equation}
 and every number larger than $e^{e(\kappa-1)}$ is the limit of this quotient for some admissible weight (Corollary~\ref{c:jlogj}).
 
-The lower bounds rest on the following estimates for compositions.
+The proofs of the lower bounds rest on estimates from below for $\sup\{\norm{(f\circ\vf)^{(j)}}:f\in\cC_A\}$. One of them, for real-analytic $\vf$ and with a factor $q^j$ for every $q<\kappa$, is Lemma~\ref{l:jensen}. Two others hold for all $C^\infty$ diffeomorphisms.
 
 \begin{theorem}\label{t:lower}
 Let $\vf$ be a $C^\infty$ diffeomorphism of $[0,1]$ onto itself and $\kappa=\max\abs{\vf'}$.
@@ -214,7 +214,7 @@ Part (2) contains the last statement of Theorem~\ref{t:threshold}. So for quasia
 \emph{The source.} \cite{NSV} proves Theorem~A (Theorem~\ref{t:zeros}) and Theorem~B, which is Theorem~\ref{t:remez} with $\nn_f$ in place of $\nn_f+C$ in the exponent and with the explicit constant $4e^{4+\gamma}$. Bang \cite{Ban} contains an asymptotic statement of the type of Theorem~A for the zeros on a half-line \cite[Theorem~V]{Ban}. The following small points in the printed proofs matter for us.
 \begin{enumerate}
 \item The proof of Theorem~A in \cite[Section~3]{NSV} compares levels $e^{-j}$ with integers $j$. Let $l=\log(1/\norm f)$, let $N$ be the number of zeros and let $B_f$ be the function used there. If $B_f$ has its maximum at an end-point of $[0,1]$, the comparison gives $\sum_{\lceil l\rceil<j\le N}1/A(j)<e$; the claim is this inequality with $\lfloor l\rfloor$ in place of $\lceil l\rceil$. For an interior maximum the last inequality on p.~67 replaces $\sum_{K<j\le N_2}$ by $\sum_{N_1<j\le N_1+N_2}$, where $K=\lfloor l\rfloor$ and $N_1,N_2$ are the numbers of zeros on the two sides of the maximum. This is not justified if $K\ge1$, because the second sum has more terms: for $f=\frac4ex(1-x)$ and $M_j=2^j$ one has $K=N_1=N_2=1$, the first sum is empty and the second is $\frac12$. The theorem is true; we prove it in Section~\ref{s:zeros}.
-\item As printed, Theorem~B fails if $\nn_f=0$. For $A(j)=j/e$, $f=\frac12+\frac3{10}x$ and $E=[0,\frac1{10}]$ we have $\nn_f=0$ and $\norm f=0.8>0.53=\norm f_E$. Its proof treats $\log(1/\norm f)$ as an integer; the bound $\min B_f>e^{-\nn_f-1}$ used in the proof of \cite[Claim~4.10]{NSV} fails for $M_j=e^{-j}$ and $f=0.99\,e^{-2}(1+x+x^2/2)$. Theorem~\ref{t:remez} holds for every $f\not\equiv0$ with finite Bang degree. We do not know whether \cite[(1.8)]{NSV} holds as printed when $\nn_f\ge1$ and $\log(1/\norm f)$ is not an integer.
+\item As printed, Theorem~B fails if $\nn_f=0$. For $A(j)=j/e$, $f=\frac12+\frac3{10}x$ and $E=[0,\frac1{10}]$ we have $\nn_f=0$ and $\norm f=0.8>0.53=\norm f_E$. Its proof treats $\log(1/\norm f)$ as an integer; the bound $\min B_f>e^{-\nn_f-1}$ used in the proof of \cite[Claim~4.10]{NSV} fails for $M_j=e^{-j}$ and $f=0.99\,e^{-2}(1+x+x^2/2)$. Theorem~\ref{t:remez} holds for every $f\not\equiv0$ with finite Bang degree. We do not know whether the inequality of Theorem~B, \cite[(1.8)]{NSV}, holds as printed when $\nn_f\ge1$ and $\log(1/\norm f)$ is not an integer.
 \end{enumerate}
 
 \emph{Bernstein degree.} Novikov and Yakovenko \cite{NY} proved that the Bernstein degree of a product is at most a constant times the sum of the Bernstein degrees of the factors (corollary of Lemma~3), and that $\BB_f$ is bounded in terms of $\BB_{f'}$ for slightly different pairs of domains (Theorem~4). They also obtained lower bounds for $\BB_{fg}$, which give upper bounds for analytic quotients (Lemma~4), and lower bounds for $\BB_{f'g-fg'}$ (Theorem~4$'$). Theorems~\ref{t:prod}--\ref{t:lin} are the counterparts for the Bang degree. Further estimates are in the thesis of Roytvarf \cite{Roy}, as quoted in \cite{NSV}.
@@ -229,7 +229,7 @@ As far as we know the following are new: the form of Bang's lemma in Proposition
 
 \subsection{Open questions}\label{s:open}
 \begin{enumerate}
-\item Is there a rule for products in which the constant does not depend on the regularity constant $\gamma$? Does \cite[(1.8)]{NSV} hold as printed when $\nn_f\ge1$ (see Section~\ref{s:known})?
+\item Is there a rule for products in which the constant does not depend on the regularity constant $\gamma$? Does the inequality \cite[(1.8)]{NSV} hold as printed when $\nn_f\ge1$ (see Section~\ref{s:known})?
 \item Rules for quotients in classes that are not closed under division; there $f/g$ need not lie in a multiple of any $\cC_{\lambda A}$. Quotients in which zeros of $g$ in $[0,1]$ cancel are reduced in Remark~\ref{r:cancel} to denominators without zeros, but not bounded in terms of $\nn_f$ and $\nn_g$.
 \item For which quasianalytic weights with $\liminf_jA(j)/j<\infty=\sup_jA(j)/j$ is there an admissible weight with a linear bound? By Theorem~\ref{t:linear} this is not determined by $\sup_jA(j)/j$ or $\sup_k(M_k/k!)^{1/k}$ alone.
 \item The constants in Theorems~\ref{t:prod}--\ref{t:lin}, and versions of Section~\ref{s:up} for functions of several variables.

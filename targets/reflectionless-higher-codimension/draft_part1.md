@@ -5,7 +5,8 @@ Curated by Paata Ivanisvili
 Constructor A. Started Tuesday 22 December 2026, 00:07 PT. This version: VERSION_TIME.
 
 **Status: PARTIAL.** The question (is every n-AD-regular reflectionless measure in R^d, 2<=n<=d-2, a multiple of H^n on an n-plane?) is **not** settled here. Proved for all 2<=n<=d-1: a convexity property of the potential with a sharp case of equality, a quasi-minimality property of the support modulo 2, a flatness criterion of Alt–Caffarelli–Friedman type, and for d=n+2 a half-space theorem.
-Proved for *good pairs* (n,d) (min(n,d-n)<=3, or d<=11, see 1.2): flatness if the potential has an affine minorant on the support that touches it (in particular if the potential is constant on the support, for all cones, and for measures with nearly equal regularity constants c_0, C_0), and a dichotomy for the singular set: **either μ is flat, or every blow-down of μ has a singular set S that contains 0 and has infinite H^{n-1} measure in every ball centred on S.**
+Proved for *good pairs* (n,d) (min(n,d-n)<=3, or d<=11, see 1.2): **μ is flat as soon as the boundary modulo 2 of its support has locally finite mass** — for instance if the support is a Lipschitz graph, a bi-Lipschitz image of R^n or a properly embedded Lipschitz submanifold, or if the set S of its singular points is empty or satisfies H^{n-1}(S∩B)<∞ for all balls B. So a non-flat example must have a non-empty singular set with H^{n-1}(S∩B)=∞ for every ball B centred on S.
+Also for good pairs: flatness if the potential has an affine minorant on the support that touches it (in particular if the potential is constant on the support, for all cones, and for measures with nearly equal regularity constants c_0, C_0), and connectedness properties of the support.
 What is missing for the full answer is stated as one precise lemma in Section 10. *Not claimed:* flatness in general; existence of non-flat examples; anything about measures that are not AD-regular.
 
 The results for good pairs use the positivity of a quadratic form proved in `targets/riesz-square-function/constructor_A.md` (audited in this project, not refereed). The codimension one case n=d-1 (Theorem 1 of `targets/constant-potential-flat`, also audited here and not refereed) is used in the equality case of Theorem 1 and in Theorems 3 and 4. Uniform rectifiability (N046) is not used.
@@ -42,13 +43,16 @@ If the left side is 0 for one X and one E, then μ is flat.
 **Theorem 5 (good pairs).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0). If there are x in Σ and ℓ in R^d with u(y)>=u(x)+ℓ.(y-x) for all y in Σ, then μ is flat. In particular μ is flat
 (i) if u is constant on Σ; (ii) if μ is n-homogeneous about a point of Σ (a cone); (iii) if C_0<=(1+ε)c_0, where ε=ε(n,d)>0.
 
-**Theorem 6 (good pairs).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0).
-(a) Every connected component of Σ is unbounded, and so is every component of {x in Σ: u(x)<=c}, c in R.
-(b) S is porous in Σ and μ(S)=0. There are K,c>0, depending on d,n,c_0,C_0, such that for x in S and r>0 there is y in S with r<=|y-x|<=Kr and u(y)<=u(x)-c|y-x|. Every component of S is unbounded, and H^1(S∩B(x,r))>=cr for x in S, r>0.
-(c) If x in S and r>0, then the boundary modulo 2 of Σ has infinite mass in B(x,r), and H^{n-1}(S∩B(x,r))=∞.
-(d) If μ is not flat, then every blow-down μ_∞ of μ has 0 in S(μ_∞). So *μ is flat if it has one blow-down μ_∞ with H^{n-1}(S(μ_∞)∩B(0,1))<∞.*
+**Theorem 6 (good pairs; boundary modulo 2).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0). Then μ(S)=0 and S is porous in Σ; let ∂[Σ] be the boundary of the n-chain modulo 2 defined by Σ, a flat (n-1)-chain supported in S.
+(a) If x in S and r>0, then ∂[Σ] has infinite mass in B(x,r), and H^{n-1}(S∩B(x,r))=∞.
+(b) If ∂[Σ] has finite mass in every ball, then μ is flat. In particular μ is flat if S=∅; if H^{n-1}(S∩B)<∞ for every ball B; if Σ=f(R^n) with a bi-Lipschitz map f: R^n->R^d (for example a Lipschitz graph, with any constant); or if Σ is a properly embedded n-dimensional Lipschitz submanifold of R^d.
+(c) Consequently, if μ is not flat, then S != ∅ and H^{n-1}(S∩B(x,r))=∞ for all x in S, r>0.
 
-(For flat μ and for S=∅ the statements about S are void.)
+**Theorem 7 (good pairs; connectedness and descent).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0).
+(a) Every connected component of Σ is unbounded, and so is every component of {x in Σ: u(x)<=c}, c in R.
+(b) There are K,c>0, depending on d,n,c_0,C_0, such that for x in S and r>0 there is y in S with r<=|y-x|<=Kr and u(y)<=u(x)-c|y-x|. Every component of S is unbounded, and H^1(S∩B(x,r))>=cr for x in S, r>0.
+
+
 
 ---
 
@@ -64,6 +68,7 @@ If the left side is 0 for one X and one E, then μ is flat.
 | Theorem 4 | [proved, given codimension one] | [CF], [BR, Theorem 2] |
 | Theorem 5 | [conditional on the positivity theorem of [RSF] for good pairs] | [RSF, Theorem 2', (5.5), Lemma 6.1], [BR, Theorem 2] |
 | Theorem 6 | [conditional on the same] | Theorems 2, 5; Fleming's rectifiability theorem |
+| Theorem 7 | [conditional on the same] | Theorems 2, 5 |
 | Flatness of all measures in 𝓡(d,n,c_0,C_0), 2<=n<=d-2 | [open] | Section 10 |
 | Search for reflectionless unions of T^2-orbits in R^4, n=2 | [numerical], negative, no claim | `code_A/` |
 | Other approaches | [failed], see 10.3 | |

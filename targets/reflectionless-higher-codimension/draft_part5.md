@@ -33,7 +33,7 @@ By (3.3) and Φ=-|.|^{1-n}/(n-1) the bracket is -(n-1)(u(y)-u(x)). ∎
 
 (7.5) |I_x(f)|<=C, C independent of a,b,T.
 
-*Proof.* If |log(p/q)|<=1, |f(z)-f(y)|<=C G(log p)|y-z|/p with G(t)=sup_{|t'-t|<=1}|F'(t')|; so this part is <=C∫G(log p)p^{-n-1}∫_{|z-y|<=Cp}|y-z|^{1-n}dμ(z)dμ(y)<=C∫G(log p)p^{-n}dμ(y)<=C. If |log(p/q)|>=1, use (7.1) and |F(t)-F(t')|<=min(1,|t-t'|/T): the part is <=C∬_{R^2}e^{-|t-t'|}|t-t'|G_2(t)dt dt'+C with G_2 supported in intervals of total length <=CT and bounded by C/T, up to pairs with |t-t'|>=T, which contribute <=Ce^{-T/2}(T+1). ∎
+*Proof.* If |log(p/q)|<=1, |f(z)-f(y)|<=C G(log p)|y-z|/p with G(t)=sup_{|t'-t|<=1}|F'(t')|; so this part is <=C∫G(log p)p^{-n-1}∫_{|z-y|<=Cp}|y-z|^{1-n}dμ(z)dμ(y)<=C∫G(log p)p^{-n}dμ(y)<=C. If |log(p/q)|>=1, use (7.1), |F(t+τ)-F(t)|<=min(1,|τ|/T), and the fact that this difference vanishes unless one of the two ramps meets the interval between t and t+τ, that is, except for a set of t of measure <=2(T+|τ|). As μ({e^t<=|y-x|<e^{t+1}})<=Ce^{nt}, this part is <=C∫_{|τ|>=1/2}e^{-|τ|}((|τ|+1)/T)(T+|τ|+1)dτ<=C, because T>=1. ∎
 
 If ψ is supported in {α<=|w|<=β}, then V^ψ_r(fμ)(x)=V^ψ_rμ(x) for e^a/α<=r<=e^b/β. So by (7.2)
 

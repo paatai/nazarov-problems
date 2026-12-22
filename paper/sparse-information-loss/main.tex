@@ -1,0 +1,956 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On the information lost when Calderon-Zygmund operators are replaced by sparse operators},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\tn}[1]{|\!|\!|#1|\!|\!|}
+\newcommand{\nw}[1]{\|#1\|_{\sigma\to w}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title[Information lost by sparse operators]{On the information lost when Calder\'on--Zygmund operators\\ are replaced by sparse operators}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 42B35, 47A30}
+\keywords{Sparse domination, Calder\'on--Zygmund operators, Hilbert transform, martingale transforms, two-weight inequalities, $A_2$ weights, $A_\infty$ constants, $T1$ theorem, paraproducts}
+
+\begin{abstract}
+Lerner and Nazarov asked how much information is lost when Calder\'on--Zygmund operators are replaced by sparse operators in the theory of weighted norm inequalities. The question is informal. We answer four precise versions of it. (1) For all Calder\'on--Zygmund operators together nothing is lost: an inequality that depends only on $|f|$ and monotonically on $|Tf|$ holds uniformly for all normalized operators if and only if it holds uniformly for all sparse operators. This is known in substance. (2) For the operators with $T1=T^*1=0$ and two weights there is a loss: for one pair of weights all these operators, and all martingale transforms, are bounded on $L^2$ with one constant, while a sparse operator is unbounded. The loss is at most of order $r$ for sparse families in which consecutive cubes have ratio of sides at most $2^r$, and this order is attained. (3) On $L^2(w)$ the loss against the operators with $T1=T^*1=0$, or against the martingale transforms, is at most of order $1+\log[w]_{A_2}$, and the logarithm is attained. (4) For the Hilbert transform $H$ alone the norm of a sparse operator on $L^2(w)$ is at most a multiple of $[w]_{A_2}^{1/4}\|H\|_{L^2(w)}$ and of $\|H\|_{L^2(w)}^{3/2}$, and neither exponent can be lowered.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+Let $\av fQ=|Q|^{-1}\int_Qf$ be the average of $f$ over the cube $Q\subset\R^n$. For a family $\cS$ of dyadic cubes let
+\[
+\cA_{\cS,m}[f_1,\dots,f_m]=\sum_{Q\in\cS}\prod_{i=1}^m\av{f_i}Q\one_Q,\qquad\cA_\cS=\cA_{\cS,1}.
+\]
+Lerner and Nazarov \cite[Theorem~13.2]{LN} proved that an $m$-linear Calder\'on--Zygmund operator $T$ satisfies the pointwise bound $|T[f_1,\dots,f_m]|\le C(T)\sum_{j=1}^{3^n}\cA_{\cS_j,m}[|f_1|,\dots,|f_m|]$ with sparse families $\cS_j$ that depend on the functions. The next section of \cite{LN} begins as follows.
+\begin{quote}
+The result of the previous section shows that, when building the theory of weighted norm inequalities for Calder\'on-Zygmund operators, we can (at least, as a first approximation) forget about the Calder\'on-Zygmund theory altogether and just consider sparse operators ${\mathcal A}_{\mathcal S,m}$ instead. How much information will be lost on this way? This question is still awaiting its answer because the fit is pretty tight but not perfectly tight. At this point we prefer to abstain from discussing this issue in the hope that more light will be shed on it in the near future.
+\end{quote}
+The question fixes neither the operators nor the inequalities nor a way to measure the loss. In this paper we fix these three things in four ways and answer each of the resulting questions.
+\begin{enumerate}
+\item[(1)] All Calder\'on--Zygmund operators together, against all sparse operators. Here nothing is lost (Theorem~\ref{t:class}). This is known in substance.
+\item[(2)] The operators with $T1=T^*1=0$, and the martingale transforms, in two-weight inequalities. Here the loss can be infinite (Theorem~\ref{t:two}). We determine its order in terms of the ratios of the sides of consecutive cubes of the sparse family (Theorem~\ref{t:size}).
+\item[(3)] The same classes in one-weight $L^2$ inequalities. The largest loss has the order $\log[w]_{A_2}$ (Theorem~\ref{t:one}).
+\item[(4)] The Hilbert transform alone in one-weight $L^2$ inequalities. The largest loss has the order $[w]_{A_2}^{1/4}$ (Theorem~\ref{t:H}).
+\end{enumerate}
+Other precise versions are possible, and some of them are open; see Section~\ref{s:open}.
+
+\subsection{Definitions}\label{ss:def}
+We use the norm $|x|=\max_i|x_i|$ on $\R^n$. Cubes are half-open and have sides parallel to the axes; $\ell_Q$ is the side of $Q$, $c_Q$ its centre, and $tQ$ the concentric cube of side $t\ell_Q$. Dyadic lattices $\cD$ are understood as in \cite[Definition~2.1]{LN}; in particular every cube of $\cD$ is divided into $2^n$ cubes of $\cD$, two cubes of $\cD$ are nested or disjoint, and every compact set is contained in a cube of $\cD$. A family $\cS\subset\cD$ is \emph{$\Lambda$-Carleson} if
+\[
+\sum_{Q'\in\cS,\,Q'\subset Q}|Q'|\le\Lambda|Q|\qquad\text{for all }Q\in\cD,
+\]
+and \emph{$\eta$-sparse} if there are disjoint sets $E_Q\subset Q$, $Q\in\cS$, with $|E_Q|\ge\eta|Q|$. A family is $\Lambda$-Carleson if and only if it is $\Lambda^{-1}$-sparse \cite[Section~6.1]{LN}.
+
+\emph{Calder\'on--Zygmund operators.} Except in Section~\ref{s:class}, a Calder\'on--Zygmund operator is a bounded linear operator $T$ on $L^2(\R^n)$ with a kernel $K$, that is, $Th(x)=\int K(x,y)h(y)\,dy$ for all $h\in L^2$ with bounded support and almost all $x\notin\supp h$, such that $|K(x,y)|\le C_K|x-y|^{-n}$ and
+\begin{equation}\label{e:mod}
+|K(x,y)-K(x',y)|\le\omega\Bigl(\frac{|x-x'|}{|x-y|}\Bigr)\frac1{|x-y|^n}\quad\text{if }|x-x'|\le\tfrac12|x-y|,
+\end{equation}
+and the same for $K(y,x)$ in place of $K(x,y)$. Here $\omega$ is a nondecreasing function on $(0,1]$; we call it a modulus of continuity of $T$. Let
+\[
+\tn T=\|T\|_{L^2\to L^2}+C_K+\int_0^1\omega(t)\frac{dt}t ,
+\]
+the infimum over all admissible $C_K$ and $\omega$. This quantity controls the sparse bound of $T$: $|Tf|\le C_n\tn T\,\cA_\cS|f|$ with a sparse family that depends on $f$ \cite{Lac17,HRT,Ler16}. For a cube $P$ and $x\in P$ let
+\begin{equation}\label{e:T1}
+T1(x)=T\one_{2P}(x)+\int_{\R^n\setminus2P}\bigl(K(x,y)-K(c_P,y)\bigr)dy .
+\end{equation}
+Another cube $P$ changes this function by a constant. So $T1$ is a function on $\R^n$ modulo constants. Let $\|T1\|_*$ be its norm in $L^\infty$ modulo constants, and let
+\[
+\cK_0=\{T:\ \tn T\le1,\ T1=T^*1=0\text{ modulo constants}\}.
+\]
+The class $\cK_0$ contains multiples of the Hilbert and Riesz transforms, and of all operators with $\tn T<\infty$ that commute with translations.
+
+\emph{Martingale transforms.} For a cube $I\in\cD$ let $h_I^e$, $1\le e<2^n$, be its Haar functions, $|h_I^e|=|I|^{-1/2}\one_I$, and let $\Delta_Ih=\sum_e(h,h_I^e)h_I^e$; so $\Delta_Ih=\av h{I'}-\av hI$ on each of the $2^n$ children $I'$ of $I$. Let $\cM_\cD$ be the set of all operators $h\mapsto\sum_{I\in\cD}\sum_e\eps_{I,e}(h,h_I^e)h_I^e$ with real numbers $|\eps_{I,e}|\le1$.
+
+\emph{Weights.} A weight is a nonnegative locally integrable function; $\sigma(E)=\int_E\sigma$. Let $L_0^\infty$ be the set of the bounded functions with bounded support. For $1<p<\infty$ and weights $\sigma,w$ let $\|T\|_{p;\sigma\to w}$ be the best constant $A$ in
+\[
+\|T(f\sigma)\|_{L^p(w)}\le A\|f\|_{L^p(\sigma)}\qquad(f\in L_0^\infty),
+\]
+and $\nw T=\|T\|_{2;\sigma\to w}$. Here $f\sigma\in L^1$; the operators above are of weak type $(1,1)$, so $T(f\sigma)$ is defined. If $\sigma=w^{-1}$, then $\nw T$ is the norm of $T$ on $L^2(w)$. Let $[w]_{A_2}=\sup_Q\av wQ\av{w^{-1}}Q$ over all cubes. We write $C,c$ for positive constants; an index shows on which parameters they depend, and they may change from line to line.
+
+\subsection{Results}
+\emph{All operators together.} We call $\Phi$ an ($m$-linear) \emph{monotone inequality} if it assigns a number $\Phi(\vec f;g)\in[0,\infty]$ to all $\vec f=(f_1,\dots,f_m)\in(L_0^\infty)^m$ and all measurable $g:\R^n\to[0,\infty]$ such that
+\begin{enumerate}
+\item[(M1)] $\Phi(\vec f;g)\le\Phi(\vec f;g')$ if $g\le g'$ almost everywhere;
+\item[(M2)] $\Phi(\vec f;g)$ depends only on $|f_1|,\dots,|f_m|$ and $g$;
+\item[(M3)] there are numbers $1\le\kappa(1)\le\kappa(2)\le\dots<\infty$ with $\Phi(\vec f;N(g_1+\dots+g_N))\le\kappa(N)\max_k\Phi(\vec f;g_k)$.
+\end{enumerate}
+For a class $\cT$ of operators let $\|\cT\|_\Phi=\sup\{\Phi(\vec f;|T[\vec f]|):T\in\cT,\ \vec f\in(L_0^\infty)^m\}$. So $\|\cT\|_\Phi\le A$ means that the inequality $\Phi\le A$ holds uniformly for $\cT$. Examples of monotone inequalities are the quotients $\|g\|_{L^q(w)}/\prod_i\|f_i\|_{L^{p_i}(v_i)}$, $0<q\le\infty$, with arbitrary weights (we put $\frac00=0$, $\frac c0=\infty$ and $\frac c\infty=0$), the quotients with $L^{q,\infty}(w)$ in place of $L^q(w)$, modular quotients $\int\Psi(g)w/\int\Psi_1(|f|)v$ with an increasing function $\Psi$ such that $\Psi(0)=0$ and $\Psi(2t)\le C\Psi(t)$, and suprema of families of such functionals with common numbers $\kappa(N)$, for instance over all weights of some class.
+
+\begin{theorem}\label{t:class}
+Let $m\ge1$ and $\Lambda>1$, let $\rho$ be a modulus of continuity in the sense of \cite[Section~8]{LN} with $\int_0^1\rho(t)\log\frac1t\frac{dt}t<\infty$, and let $CZ_m(\rho)$ be the class of the $m$-linear Calder\'on--Zygmund operators with the modulus $\rho$ and all constants equal to $1$ $($see Section~\ref{s:class}$)$. Let $CZ_m^+(\rho)$ be the subclass of the operators with nonnegative kernels that are smooth off the diagonal, and let $Sp_m(\Lambda)$ be the class of all $\cA_{\cS,m}$, where $\cS$ is a $\Lambda$-Carleson family in some dyadic lattice. There is an integer $N=N(n,m,\rho,\Lambda)$ such that for every monotone inequality $\Phi$
+\[
+\kappa(N)^{-1}\|CZ_m(\rho)\|_\Phi\le\|Sp_m(\Lambda)\|_\Phi\le\kappa(N)\|CZ_m^+(\rho)\|_\Phi\le\kappa(N)\|CZ_m(\rho)\|_\Phi .
+\]
+\end{theorem}
+
+So a monotone inequality holds uniformly for all normalized Calder\'on--Zygmund operators if and only if it holds uniformly for all sparse operators. The next statement shows what has to be added to the operators with $T1=T^*1=0$ in order to obtain the sparse operators.
+
+\begin{proposition}\label{p:para}
+Let $0<\delta\le1$ and $\Lambda>1$. Let $\cT^\delta$ be the set of the Calder\'on--Zygmund operators with $\|T\|_{L^2\to L^2}\le1$, $C_K\le1$ and the modulus of continuity $t^\delta$, let $\cT_0^\delta=\{T\in\cT^\delta:T1=T^*1=0\}$, and let $\cP=\{\Pi_b:\|b\|_{BMO}\le1\}$, where $\Pi_b$ is the paraproduct of David and Journ\'e, $\Pi_b1=b$, $\Pi_b^*1=0$. There is $N=N(n,\delta,\Lambda)$ such that for every linear monotone inequality $\Phi$ any two of the three numbers
+\[
+\|Sp_1(\Lambda)\|_\Phi,\qquad\|\cT^\delta\|_\Phi,\qquad\max\bigl(\|\cT_0^\delta\|_\Phi,\|\cP\|_\Phi,\|\cP^*\|_\Phi\bigr)
+\]
+differ at most by the factor $\kappa(N)$.
+\end{proposition}
+
+\emph{Two weights.} The next theorem shows that the paraproducts cannot be omitted.
+
+\begin{theorem}\label{t:two}
+There are strictly positive, locally bounded weights $\sigma,w$ on $\R^n$ and a $\frac38$-sparse family $\cS$ of cubes of a dyadic lattice $\cD$ such that
+\begin{enumerate}
+\item[(a)] $\nw T\le C_n(\tn T+\|T1\|_*)$ for every Calder\'on--Zygmund operator $T$, and $\nw T\le C_n$ for every $T\in\cM_\cD$;
+\item[(b)] $\cA_\cS(f\sigma)\notin L^2(w)$ for some $f\ge0$ in $L^2(\sigma)$;
+\item[(c)] there is a Calder\'on--Zygmund operator $T$ with $\tn T<\infty$, $T^*1=0$ and $\nw T=\infty$.
+\end{enumerate}
+With the same family $\cS$ the following holds.
+\begin{enumerate}
+\item[(d)] There are strictly positive, locally bounded weights $\sigma,w$ such that $\nw T\le C_n$ and $\|T\|_{w\to\sigma}\le C_n$ for all $T\in\cK_0\cup\cM_\cD$, but $f\mapsto\cA_\cS(f\sigma)$ is not bounded from $L^2(\sigma)$ to $L^{2,\infty}(w)$, and $f\mapsto\cA_\cS(fw)$ is not bounded from $L^2(w)$ to $L^{2,\infty}(\sigma)$.
+\item[(e)] For every $1<p<\infty$ there are strictly positive, locally bounded weights $\sigma,w$ such that $\sup\{\|T\|_{p;\sigma\to w}:T\in\cK_0\cup\cM_\cD\}<\infty$, but $\|\cA_\cS\|_{p;\sigma\to w}=\infty$.
+\end{enumerate}
+\end{theorem}
+
+By (c), in (a) it is not enough that $T1\in BMO$. If $T1$ and $T^*1$ are bounded, there are sharper sparse bounds in which the averages are replaced by the mean oscillations $\Omega(u;Q)=\av{|u-\av uQ|}Q$: one has $|(Tf_1,f_2)|\le C\sum_{Q\in\cS}|Q|\,\Omega(f_1;Q)\,\Omega(f_2;Q)$ with a sparse family that depends on $f_1,f_2$ \cite[Theorem~1.2]{Li26}. They do not repair the loss.
+
+\begin{proposition}\label{p:osc}
+For every integer $N\ge4$ there are bounded weights $\sigma,w$ with bounded support, a $\frac38$-sparse family $\cS$ of dyadic cubes and $f,g\in L_0^\infty$ with $\|f\|_{L^2(\sigma)}=\|g\|_{L^2(w)}=1$ such that $\nw T\le C_n$ for all $T\in\cK_0$, but
+\[
+\sum_{Q\in\cS}|Q|\,\Omega(f\sigma;Q)\,\Omega(gw;Q)\ge c_nN .
+\]
+\end{proposition}
+
+For a given sparse family the loss can be bounded in terms of the geometry of the family. For $Q\in\cS$ the \emph{children} of $Q$ in $\cS$ are the maximal cubes of $\cS$ strictly inside $Q$. If $Q\in\cS$ is not maximal in $\cS$, let $\widehat Q$ be the smallest cube of $\cS$ that strictly contains $Q$.
+
+\begin{theorem}\label{t:size}
+Let $\cS$ be a $\Lambda$-Carleson family in a dyadic lattice and let $r\ge1$ be an integer. Assume that
+\begin{enumerate}
+\item[(i)] $\ell_{\widehat Q}\le2^r\ell_Q$ for every $Q\in\cS$ that is not maximal, or
+\item[(ii)] every $Q\in\cS$ has at most $2^r$ children in $\cS$.
+\end{enumerate}
+\begin{enumerate}
+\item[(a)] For all weights $\sigma,w$
+\[
+\nw{\cA_\cS}\le C(n,\Lambda)\,r\,\sup_{T\in\cK_0}\nw T .
+\]
+More precisely, if $\cS$ is finite, there are $M=M(\Lambda)$ operators $T_k$ with $\tn{T_k}\le C(n,\Lambda)\,r$ and $T_k1=T_k^*1=0$ and measurable sets $E_k$ such that
+\begin{equation}\label{e:dom}
+\cA_\cS h\le\sum_{k=1}^M\one_{E_k}T_k(\one_{E_k}h)\qquad\text{for all }0\le h\in L^1_{\mathrm{loc}} .
+\end{equation}
+\item[(b)] The order $r$ is sharp: for every integer $N\ge4$ there are a $\frac38$-sparse family that satisfies \textup{(i)} with $r=N+3$ and \textup{(ii)} with $r=n(N+1)$, and bounded weights $\sigma,w$, such that $\nw T\le C_n$ for all $T\in\cK_0$ and $\nw{\cA_\cS}\ge c_nN$.
+\item[(c)] The order $r$ belongs to the normalization by the Dini integral. Let $0<\delta\le1$, and let $\cK_\delta$ be the set of all $T$ with $T1=T^*1=0$, $\|T\|_{L^2\to L^2}\le1$, $C_K\le1$ and the modulus of continuity $\delta t^\delta$. In \textup{(a)}
+\[
+\nw{\cA_\cS}\le C(n,\delta,\Lambda)\,2^{C(\Lambda)\delta r}\sup_{T\in\cK_\delta}\nw T .
+\]
+On the other hand, for every integer $r\ge4$ there are a $\frac38$-sparse family that satisfies \textup{(i)} with $r+3$ and \textup{(ii)} with $n(r+1)$ in place of $r$, and bounded weights $\sigma,w$, such that $\nw T\le1$ for all $T\in\cK_\delta$ and $\nw{\cA_\cS}\ge c(n,\delta)\,2^{\delta r}$.
+\end{enumerate}
+\end{theorem}
+
+\emph{One weight.} By the $A_2$ theorem both $\nw T$ for $T\in\cK_0$, $\sigma=w^{-1}$, and $\nw{\cA_\cS}$ are at most $C[w]_{A_2}$, and the first power is sharp for both \cite{Hyt12,Ler13a,Pet07}. For an individual weight the two sides can be different, but not very different.
+
+\begin{theorem}\label{t:one}
+\begin{enumerate}
+\item[(a)] Let $\cS\subset\cD$ be a $\Lambda$-Carleson family and let $\sigma,w$ be weights such that $0<a\le\av\sigma Q\av wQ\le A<\infty$ for all $Q\in\cS$. Then
+\[
+\nw{\cA_\cS}\le C_n\Lambda\Bigl(1+\log_2\frac Aa\Bigr)\min\Bigl\{\sup_{T\in\cM_\cD}\nw T,\ \sup_{T\in\cK_0}\nw T\Bigr\}.
+\]
+In particular, for every $w\in A_2$,
+\[
+\|\cA_\cS\|_{L^2(w)}\le C_n\Lambda\bigl(1+\log_2[w]_{A_2}\bigr)\min\Bigl\{\sup_{T\in\cM_\cD}\|T\|_{L^2(w)},\ \sup_{T\in\cK_0}\|T\|_{L^2(w)}\Bigr\}.
+\]
+\item[(b)] For every integer $N\ge4$ there are a weight $w$ on $\R^n$, bounded and bounded away from $0$, and a $\frac38$-sparse family $\cS\subset\cD$ such that $c_n4^{nN}\le[w]_{A_2}\le C_n4^{nN}$,
+\[
+\|T\|_{L^2(w)}\le C_n(\tn T+\|T1\|_*)\,[w]_{A_2}^{1/2}\ \text{ for every Calder\'on--Zygmund operator $T$},\qquad\sup_{T\in\cM_\cD}\|T\|_{L^2(w)}\le C_n[w]_{A_2}^{1/2},
+\]
+and $\|\cA_\cS\|_{L^2(w)}\ge c_n[w]_{A_2}^{1/2}\log[w]_{A_2}$.
+\end{enumerate}
+\end{theorem}
+
+For the class $\cK_0$ part (a) is based on the following statement on the maximal function $Mf(x)=\sup_{Q\ni x}\av{|f|}Q$ (all cubes $Q$ that contain $x$).
+
+\begin{theorem}\label{t:max}
+For all weights $\sigma,w$ the norm of $f\mapsto M(f\sigma)$ from $L^2(\sigma)$ to $L^2(w)$ is at most $C_n\sup_{T\in\cK_0}\nw T$.
+\end{theorem}
+
+So for the weights in Theorem~\ref{t:two}(d) the maximal function is bounded in both directions, and the unboundedness of the sparse operator is not caused by it. For one operator Theorem~\ref{t:max} is false; see Section~\ref{ss:known}.
+
+\emph{One operator.} For a single operator more than a logarithm can be lost. Let $Hf(x)=\mathrm{p.v.}\int\frac{f(y)}{x-y}\,dy$.
+
+\begin{theorem}\label{t:H}
+\begin{enumerate}
+\item[(a)] For every $w\in A_2(\R)$ and every $\Lambda$-Carleson family $\cS$ in a dyadic lattice of $\R$
+\[
+\|\cA_\cS\|_{L^2(w)}\le C\Lambda\,[w]_{A_2}^{1/4}\,\|H\|_{L^2(w)}\qquad\text{and}\qquad\|\cA_\cS\|_{L^2(w)}\le C\Lambda\,\|H\|_{L^2(w)}^{3/2} .
+\]
+\item[(b)] For every integer $N\ge1$ there are a weight $w$ on $\R$, bounded and bounded away from $0$, and a $\frac78$-sparse family $\cS$ of dyadic intervals such that
+\[
+2N^2\le[w]_{A_2}\le CN^2,\qquad\|H\|_{L^2(w)}\le CN,\qquad\|\cA_\cS\|_{L^2(w)}\ge N^{3/2} .
+\]
+\end{enumerate}
+The same statements hold for the maximal function $M$ in place of $\cA_\cS$, without the factor $\Lambda$.
+\end{theorem}
+
+So neither the exponent $\frac14$ nor the exponent $\frac32$ can be lowered.
+
+\subsection{What was known}\label{ss:known}
+\emph{All operators.} Theorem~\ref{t:class} is known in substance. The first inequality is a formal consequence of \cite[Theorem~13.2]{LN}; for the second one it suffices to note that a sparse operator with smooth bumps in place of the indicators is a Calder\'on--Zygmund operator. For the two-weight strong type inequality the equivalence is stated by Lacey \cite[Theorem~D]{Lac13}, who attributes it to Lerner \cite[Theorem~1.1]{Ler13b}. For a Banach function space $X$ with the Fatou property Rutsky \cite{Rut16} and Nieraeth \cite[Theorem~1.2]{Nie} proved that all Calder\'on--Zygmund operators are bounded on $X$ if and only if all sparse operators are uniformly bounded on $X$; if $X$ is order-continuous, then $\sup_\cS\|\cA_\cS\|_{X\to X}\le C\|T\|_{X\to X}^2$ for every non-degenerate linear operator $T$ \cite[Theorem~A]{Nie}. Proposition~\ref{p:para} is an immediate consequence of \cite{DJ84}. Its dyadic analogue is due to Fragkiadaki and Holmes Fay \cite[Section~2.3]{FHF}: a sparse operator is the sum of a dyadic paraproduct, its adjoint and a martingale transform. They suggest to separate these three parts by showing that each of them is equivalent to the norms of sparse operators. Theorem~\ref{t:one} shows how far this is possible on $L^2(w)$: the martingale transforms alone control the sparse operators up to one logarithm, and not without it.
+
+\emph{Two weights.} That the Hilbert transform can be bounded for two weights when the maximal function, and hence some sparse operators, are not was shown by Reguera and Scurry \cite[Theorem~1.9]{RS} with measures of Lacey, Sawyer and Uriarte-Tuero \cite[Section~10]{LSU12}: a Cantor measure and point masses at the zeros of its Hilbert transform. These measures are adapted to one operator. By Theorem~\ref{t:max} such an example is impossible for the class $\cK_0$. In the other direction, Hoang and Moen \cite{HM} found weights for which $M$ is bounded in both directions and an explicit sparse operator is not. Two-weight bounds for all sparse square functions do not imply the boundedness of $H$ (Kakaroumpas \cite[Proposition~1.8]{Kak22}). A characterization of the pairs of weights on the line for which all martingale transforms are uniformly bounded is due to Nazarov, Treil and Volberg \cite{NTV99}. Sparse bounds with mean oscillations go back to Benea and Bernicot \cite{BB18}; for recent results see Lerner \cite{Ler26}, Li \cite{Li26} and Di Plinio \cite{DiP26}, and see Conde-Alonso, Lorist and Rey \cite{CLR} for sparse bounds adapted to Hardy spaces (these four papers are unrefereed preprints).
+
+\emph{One weight.} Hyt\"onen and P\'erez \cite[Theorem~1.3]{HP13} proved mixed bounds in terms of $[w]_{A_2}$ and the $A_\infty$ constants of $w$ and $w^{-1}$, and deduced that for every fixed Calder\'on--Zygmund operator $T$ the inequality $[w]_{A_2}\le C\|T\|_{L^2(w)}$ is false \cite[(1.5)]{HP13}. Their argument is the last step in the proof of Theorem~\ref{t:H}(a). The first step is the inequality $\int_IM(w\one_I)\le C\|H\|_{L^2(w)}w(I)$. A form of it, with an integral of $|H(w\one_I)|$ over $2I$ on the right side, is due to Fujii \cite{Fuj78}, see \cite[Remark~2.3]{Tsu14}. The example in Theorem~\ref{t:H}(b) uses the idea of \cite{LSU12,RS} to put mass at the zeros of the Hilbert transform of a Cantor measure; the new point is that it can be carried out with one $A_2$ weight and with control of all constants. For matrix weights a loss in the power of the characteristic is known: compare \cite{DP26} (unrefereed preprint) with \cite{NPTV,DPTV}.
+
+As far as we know, Theorems~\ref{t:two}--\ref{t:H} and Proposition~\ref{p:osc} are new.
+
+\subsection{Ideas of the proofs}
+\emph{Theorems~\ref{t:two}, \ref{t:size}(b), (c) and~\ref{t:one}(b)} rest on one construction (Section~\ref{s:constr}) and one estimate (Proposition~\ref{p:main}). In a cube $R$ there is a chain of $N$ nested cubes over which $\sigma$ has the same average $x$, and $w$ is concentrated on a very small cube $F(R)$ at the end of the chain. A sparse operator adds up the $N$ averages on $F(R)$. An operator with bounded $T1$ does not notice that $\sigma$ is constant on a large scale. Only a fraction $\eps=2^{-n(N-1)}$ of the mass of $\sigma$ in $R$ is used in this way. The rest is concentrated in small cubes that are spread evenly over $R$, and the construction is repeated in each of them, $1/\eps$ times. To prove that all operators with bounded $T1$ are bounded, we replace $f\sigma$ on every level by its averages. The differences of these averages are martingale differences, and what remains is a constant function, on which $T$ is bounded by a constant.
+
+\emph{Theorem~\ref{t:size}(a).} We smooth the sparse operator and subtract bumps so that $T1=T^*1=0$. The bumps are hidden in the parts of the cubes that are free of smaller cubes of the family. We do this in three ways with disjoint exceptional sets; then for any two points $x,y$ one of the three kernels is nonnegative at $(x,y)$ and at least as large as the kernel of the sparse operator.
+
+\emph{Theorem~\ref{t:one}(a)} uses principal cubes and the testing theorem for positive dyadic operators. The logarithm comes from sorting the cubes by the size of $\av\sigma Q\av wQ$.
+
+\emph{Theorem~\ref{t:H}.} The upper bound follows from $[w]_{A_2}^{1/2}\le2\|H\|_{L^2(w)}$ and from the bound of the $A_\infty$ constants by $C\|H\|_{L^2(w)}$. In the example $w$ is large only near the zeros of $H\gamma$, where $\gamma$ is a Cantor measure and $w^{-1}$ is equal to $\gamma$ plus a small part whose Hilbert transform near these zeros is nearly a multiple of $H\gamma$.
+
+\section{Tools}\label{s:tools}
+
+\subsection{Sparse families}
+Let $\cS$ be a family of cubes of a dyadic lattice. The first generation of $\cS$ below $Q\in\cS$ consists of the children of $Q$ in $\cS$; the $k$-th generation consists of the children of the cubes of the $(k-1)$-st one.
+
+\begin{lemma}\label{l:gen}
+Let $\cS$ be finite and $\Lambda$-Carleson. For $Q\in\cS$ and $k\ge1$ the union of the $k$-th generation of $\cS$ below $Q$ has measure at most $\frac{\Lambda-1}k|Q|$.
+\end{lemma}
+
+\begin{proof}
+Let $U_k$ be this union. The cubes of one generation are disjoint, and $U_1\supset U_2\supset\dots$. So $k|U_k|\le\sum_{i\ge1}|U_i|=\sum_{Q'\in\cS,\,Q'\subsetneq Q}|Q'|\le(\Lambda-1)|Q|$.
+\end{proof}
+
+For infinite families we use \cite[Lemma~6.6]{LN}: a $\Lambda_0$-Carleson family is, for every integer $k\ge2$, a union of $k$ families that are $(1+\frac{\Lambda_0-1}k)$-Carleson. By the Three Lattice Theorem \cite[Theorem~3.1]{LN}, for a dyadic lattice $\cD$ the family $\{3Q:Q\in\cD\}$ is a union of $3^n$ dyadic lattices $\cD^{(j)}$. If $\cS\subset\cD$ is $\Lambda$-Carleson, then
+\begin{equation}\label{e:three}
+\{3Q:Q\in\cS\}\cap\cD^{(j)}\text{ is }3^n\Lambda\text{-Carleson for every }j .
+\end{equation}
+Indeed, if $3Q\subset R\in\cD^{(j)}$, then $Q\subset R$, and the maximal cubes $Q$ of this kind are disjoint; so $\sum_{Q\in\cS,\,3Q\subset R}|3Q|\le3^n\Lambda|R|$.
+
+\begin{lemma}\label{l:smooth}
+Let $\cQ$ be a $\Lambda$-Carleson family in a dyadic lattice and $L\ge1$. For $Q\in\cQ$ let $a_Q,b_Q$ be functions with support in $3Q$ such that $|a_Q|,|b_Q|\le1$ and $a_Q,b_Q$ have the Lipschitz constant $L/\ell_Q$. Then
+\[
+Th=\sum_{Q\in\cQ}\frac1{|Q|}\Bigl(\int hb_Q\Bigr)a_Q
+\]
+is a Calder\'on--Zygmund operator with $\|T\|_{L^2\to L^2}\le C_n\Lambda$, $C_K\le C_n$ and the modulus of continuity $C_n\min(1,Lt)$. In particular $\tn T\le C_n(\Lambda+1+\log L)$.
+\end{lemma}
+
+\begin{proof}
+Let $K(x,y)=\sum_Q|Q|^{-1}a_Q(x)b_Q(y)$. If $x,y\in3Q$, then $\ell_Q\ge|x-y|/3$, and for each side length at most $3^n$ cubes $Q$ of the lattice satisfy $x\in3Q$. Hence $|K(x,y)|\le\sum3^n\ell_Q^{-n}\le C_n|x-y|^{-n}$, where the sum is over the side lengths that are at least $|x-y|/3$. Let $|x-x'|\le\frac12|x-y|$. If one of the points $x,x'$ and the point $y$ lie in $3Q$, then $\ell_Q\ge|x-y|/6$. So
+\[
+|K(x,y)-K(x',y)|\le\sum_{\ell_Q\ge|x-y|/6}2\cdot3^n\ell_Q^{-n}\min\Bigl(2,\frac{L|x-x'|}{\ell_Q}\Bigr)\le\frac{C_n}{|x-y|^n}\min\Bigl(1,\frac{L|x-x'|}{|x-y|}\Bigr),
+\]
+and the same holds in the variable $y$. Let $E_Q\subset Q$ be disjoint sets with $|E_Q|\ge\Lambda^{-1}|Q|$. Then $|(Th,g)|\le9^n\sum_Q|Q|\av{|h|}{3Q}\av{|g|}{3Q}\le9^n\Lambda\sum_Q\int_{E_Q}Mh\,Mg\le C_n\Lambda\|h\|_2\|g\|_2$. The last assertion follows from $\int_0^1\min(1,Lt)\frac{dt}t=1+\log L$.
+\end{proof}
+
+\subsection{Calder\'on--Zygmund operators}
+
+\begin{lemma}\label{l:T1}
+For every Calder\'on--Zygmund operator $T$ and every cube $R$ we have $|T\one_R|\le C_n(\tn T+\|T1\|_*)$ almost everywhere on $\frac12R$.
+\end{lemma}
+
+\begin{proof}
+We use \eqref{e:T1} with $P=R$. For $x\in\frac12R$ we have $|x-c_R|\le\frac14\ell_R\le\frac12|y-c_R|$ if $y\notin2R$, so the integral in \eqref{e:T1} is at most $\int_{|y-c_R|\ge\ell_R}\omega\bigl(\frac{\ell_R}{4|y-c_R|}\bigr)|y-c_R|^{-n}dy\le C_n\int_0^1\omega(t)\frac{dt}t$. Moreover $|T\one_{2R\setminus R}|\le C_K(\ell_R/4)^{-n}|2R|$ on $\frac12R$. Hence $T\one_R$ differs on $\frac12R$ from a constant $b$ at most by $C_n(\tn T+\|T1\|_*)$. Since the average of $|T\one_R|^2$ over $\frac12R$ is at most $2^n\|T\|^2_{L^2\to L^2}$, the same bound holds for $|b|$.
+\end{proof}
+
+We also use the following standard facts.
+\begin{enumerate}
+\item[(F1)] A Calder\'on--Zygmund operator with $\tn T\le1$, and every $T\in\cM_\cD$, is bounded on $L^p(\R^n)$, $1<p<\infty$, with a norm at most $C_{n,p}$.
+\item[(F2)] Let $T\in\cM_\cD$ and let $h$ be integrable with support in a cube $J\in\cD$. If $x\notin J$, then $|Th(x)|\le C_n\int|x-y|^{-n}|h(y)|\,dy$. Indeed, only the cubes $I$ that contain $x$ and meet $J$ contribute; those that contain two given points $x,y$ are nested, their sides are at least $|x-y|$, and $|\sum_e\eps_{I,e}h_I^e(x)h_I^e(y)|\le2^n|I|^{-1}$.
+\item[(F3)] \cite{DJ84} If $b\in BMO$, then $\Pi_b$ is a Calder\'on--Zygmund operator with $\Pi_b1=b$ and $\Pi_b^*1=0$, whose $L^2$ norm, size constant and constant in the modulus of continuity $Ct$ are at most $C_n\|b\|_{BMO}$. For a Calder\'on--Zygmund operator with the modulus $t^\delta$ we have $\|T1\|_{BMO}\le C(n,\delta)$ if $\|T\|_{L^2\to L^2},C_K\le1$.
+\item[(F4)] The testing theorem for positive dyadic operators \cite{NTV99,LSU09}, \cite[Theorem~2.1]{Tre15}. Let $\cS\subset\cD$ be finite, and suppose that for all $R\in\cD$
+\[
+\Bigl\|\sum_{Q\in\cS,\,Q\subset R}\av\sigma Q\one_Q\Bigr\|_{L^2(w)}\le A\,\sigma(R)^{1/2},\qquad\Bigl\|\sum_{Q\in\cS,\,Q\subset R}\av wQ\one_Q\Bigr\|_{L^2(\sigma)}\le A\,w(R)^{1/2} .
+\]
+Then $\nw{\cA_\cS}\le CA$ with an absolute constant $C$.
+\item[(F5)] The norms $\|T\|_{p;\sigma\to w}$ of a linear operator do not decrease if $\sigma$ or $w$ increases, and they are subadditive in $\sigma$ and in $w$. (If $\sigma\le\sigma'$, then $f\sigma=f'\sigma'$ with $\int|f'|^p\sigma'\le\int|f|^p\sigma$.) Moreover $\|T\|_{s\sigma\to tw}=(st)^{1/2}\nw T$ for $s,t>0$. If $\sigma$ and $w$ are locally bounded, then $\|T\|_{p;\sigma\to w}=\|T^*\|_{p';w\to\sigma}$ with $p'=p/(p-1)$. The classes $\cK_0$, $\cM_\cD$ and $\{\cA_\cS\}$ are invariant under $T\mapsto T^*$.
+\end{enumerate}
+
+\section{All operators together}\label{s:class}
+
+\subsection{Definitions}
+Let $\rho:[0,\infty)\to[0,\infty)$ be continuous, increasing and subadditive, $\rho(0)=0$, $\rho\not\equiv0$. An $m$-linear operator $T$ on $(L_0^\infty)^m$ belongs to $CZ_m(\rho)$ if there is a kernel $K(x,\vec y)$, $\vec y=(y_1,\dots,y_m)$, such that $T[\vec f](x)=\int K(x,\vec y)\prod_if_i(y_i)\,d\vec y$ for almost all $x\notin\bigcap_i\supp f_i$ for which the integral converges absolutely, and
+\begin{gather}
+|K(x,\vec y)|\le\bigl(\max_i|x-y_i|\bigr)^{-nm},\label{e:K1}\\
+|K(x',\vec y)-K(x'',\vec y)|\le(t\ell_Q)^{-nm}\rho(t^{-1})\quad\text{if }x',x''\in Q,\ t\ge2\text{ and }y_i\notin tQ\text{ for some }i,\label{e:K2}\\
+\bigl|\{|T[\vec f]|>\alpha\}\bigr|\le\Bigl(\frac1\alpha\prod_i\|f_i\|_1\Bigr)^{1/m}\quad(\alpha>0).\label{e:K3}
+\end{gather}
+
+\begin{lemma}\label{l:weak}
+If $\cS$ is $\Lambda$-Carleson, then $|\{\cA_{\cS,m}[\vec f]>\alpha\}|\le C(n,m,\Lambda)\bigl(\alpha^{-1}\prod_i\|f_i\|_1\bigr)^{1/m}$ for $f_i\ge0$ and $\alpha>0$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $\|f_i\|_1=1$. Let $\lambda=\alpha^{1/m}$, and let $O_i$ be the union of the maximal cubes $J\in\cD$ with $\av{f_i}J>\lambda$; so $|O_i|\le\lambda^{-1}$. Let $g_i=f_i$ off $O_i$ and $g_i=\av{f_i}J$ on these cubes $J$. Then $\|g_i\|_1=1$ and $g_i\le2^n\lambda$. If $x\notin O=\bigcup O_i$ and $x\in Q\in\cS$, then every cube $J$ that meets $Q$ lies in $Q$, so $\av{f_i}Q=\av{g_i}Q$. Hence off $O$ we have $\cA_{\cS,m}[\vec f]=\cA_{\cS,m}[\vec g]\le(2^n\lambda)^{m-1}\cA_\cS g_1$. By Lemma~\ref{l:smooth} (or directly) $\|\cA_\cS g_1\|_2\le C_n\Lambda\|g_1\|_2\le C_n\Lambda\lambda^{1/2}$, and Chebyshev's inequality gives $|\{x\notin O:\cA_{\cS,m}[\vec f]>\lambda^m\}|\le C(n,m,\Lambda)\lambda^{-1}$.
+\end{proof}
+
+\begin{lemma}\label{l:pos}
+Let $\cS$ be $\Lambda$-Carleson, and let $\varphi_Q\in C_c^\infty(\R^n)$, $Q\in\cS$, be translates and dilates of one function with $\one_Q\le\varphi_Q\le\one_{3Q}$. There is $c=c(n,m,\rho,\Lambda)>0$ such that
+\[
+T_\cS[\vec f]=c\sum_{Q\in\cS}\varphi_Q\prod_{i=1}^m\frac1{|Q|}\int f_i\varphi_Q
+\]
+belongs to $CZ_m^+(\rho)$, and $c\,\cA_{\cS,m}[\vec f]\le T_\cS[\vec f]$ for $f_i\ge0$.
+\end{lemma}
+
+\begin{proof}
+The last statement holds because $\varphi_Q\ge\one_Q$. Let $s=\max_i|x-y_i|>0$. If a term of the kernel does not vanish at $(x,\vec y)$, then $3\ell_Q\ge s$, and at most $3^n$ cubes of each side length have this property. So the kernel is smooth off the diagonal, it is at most $cCs^{-nm}$, and its gradient is at most $cCs^{-nm-1}$. For \eqref{e:K2} let $x\in Q$ and $y_i\notin tQ$, $t\ge2$; then $|x-y_i|\ge\frac{t-1}2\ell_Q\ge\frac t4\ell_Q$. So the difference in \eqref{e:K2} is at most $cC(t\ell_Q)^{-nm}t^{-1}$. Since $\rho$ is increasing and subadditive, $\rho(1)\le\lceil1/s\rceil\rho(s)\le\frac2s\rho(s)$ for $0<s\le1$, that is, $t^{-1}\le2\rho(t^{-1})/\rho(1)$. Finally $T_\cS[|\vec f|]\le c\,3^{nm}\sum_{Q\in\cS}\prod_i\av{|f_i|}{3Q}\one_{3Q}$, and \eqref{e:K3} follows from \eqref{e:three} and Lemma~\ref{l:weak} if $c$ is small.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:class}}
+Let $T\in CZ_m(\rho)$ and $\vec f\in(L_0^\infty)^m$. By \cite[Theorem~13.2]{LN} there are $3^n$ families $\cS_j$ in dyadic lattices, each of them $14\cdot3^n$-Carleson, with $|T[\vec f]|\le C\sum_j\cA_{\cS_j,m}[|\vec f|]$ almost everywhere, $C=C(n,m,\rho)$. By \cite[Lemma~6.6]{LN} each $\cS_j$ is a union of $C(n,\Lambda)$ families that are $\Lambda$-Carleson. So for a suitable $N$ we have $|T[\vec f]|\le N(g_1+\dots+g_N)$, where each $g_k$ is $\cA_{\cS,m}[|\vec f|]$ with a $\Lambda$-Carleson family $\cS$. By (M1), (M3) and (M2), $\Phi(\vec f;|T[\vec f]|)\le\kappa(N)\max_k\Phi(|\vec f|;g_k)\le\kappa(N)\|Sp_m(\Lambda)\|_\Phi$. Conversely let $\cS$ be $\Lambda$-Carleson and let $T_\cS$, $c$ be as in Lemma~\ref{l:pos}. Then $|\cA_{\cS,m}[\vec f]|\le c^{-1}T_\cS[|\vec f|]\le N(g_1+\dots+g_N)$ with $g_1=\dots=g_N=T_\cS[|\vec f|]$ if $N\ge1/c$, and so $\Phi(\vec f;|\cA_{\cS,m}[\vec f]|)\le\kappa(N)\Phi(|\vec f|;T_\cS[|\vec f|])\le\kappa(N)\|CZ_m^+(\rho)\|_\Phi$. The third inequality is trivial. \qed
+
+\begin{remark}[the meaning of Theorem~\ref{t:class}]\label{r:M}
+Let $\cT,\cT'$ be nonempty classes of operators on $(L_0^\infty)^m$. The following are equivalent.
+\begin{enumerate}
+\item[(A)] There is $N_0$ with $\|\cT\|_\Phi\le\kappa_\Phi(N_0)\|\cT'\|_\Phi$ for all monotone inequalities $\Phi$, where $\kappa_\Phi$ belongs to $\Phi$ as in \textup{(M3)}.
+\item[(B)] There is $N_1$ such that for all $T\in\cT$ and $\vec f$ there are $T_k'\in\cT'$ and $\vec f^{(k)}$ with $|f^{(k)}_i|=|f_i|$, $k\le N_1$, and $|T[\vec f]|\le N_1\sum_{k\le N_1}|T_k'[\vec f^{(k)}]|$ almost everywhere.
+\end{enumerate}
+That (B) implies (A) is the argument above. For the converse let $\Phi_0(\vec f;g)$ be the smallest integer $\lambda\ge1$ such that $g\le\lambda\sum_{k\le\lambda}|T_k'[\vec f^{(k)}]|$ almost everywhere for some $T_k'\in\cT'$ and some $\vec f^{(k)}$ with $|f_i^{(k)}|=|f_i|$, and $\infty$ if there is none. If $\Phi_0(\vec f;g_k)\le\lambda$ for $k\le N$, then $\Phi_0(\vec f;N(g_1+\dots+g_N))\le N\lambda$. So $\Phi_0$ is a monotone inequality with $\kappa(N)=N$, and $\|\cT'\|_{\Phi_0}=1$. Hence (A) gives (B) with $N_1=N_0$. So Theorem~\ref{t:class} says no more than the two pointwise bounds from which it was derived. In particular it says nothing about single operators or about smaller classes.
+\end{remark}
+
+\subsection{Proof of Proposition~\ref{p:para}}
+Let $C$ be a large constant that depends on $n$ and $\delta$. An operator $T\in\cT^\delta$ satisfies \eqref{e:K1}--\eqref{e:K3} for $m=1$ with the modulus $\rho(t)=Ct^\delta$ and with the constant $C$ in the weak type bound. So $|Tf|$ is dominated by sparse operators as in the proof of Theorem~\ref{t:class}. By Lemma~\ref{l:smooth} the operator $T_\cS$ of Lemma~\ref{l:pos} belongs to $C\cT^\delta$, since $\min(1,Lt)\le Lt^\delta$. So the first two numbers differ at most by a factor $\kappa(N)$. Let $T\in\cT^\delta$, $b_1=T1$ and $b_2=T^*1$. By (F3) the operator $T_0=T-\Pi_{b_1}-\Pi_{b_2}^*$ satisfies $T_01=T_0^*1=0$, and $C^{-1}T_0\in\cT_0^\delta$, $C^{-1}b_i$ has $BMO$ norm at most $1$. Since $|Tf|\le|T_0f|+|\Pi_{b_1}f|+|\Pi_{b_2}^*f|$, (M1) and (M3) bound the second number by the third one. Conversely $\cT_0^\delta$, $\cP$ and $\cP^*$ are contained in $C\cT^\delta$. Finally the first and the third number are compared by applying the pointwise bounds one after the other, with one use of (M1)--(M3). \qed
+
+\section{The construction}\label{s:constr}
+
+\subsection{Cubes}
+We fix integers $N\ge2$ and $r\ge4$ and put
+\[
+\eps=2^{-n(N-1)},\qquad K=1/\eps=2^{n(N-1)},\qquad x_j=4^{nj}\quad(j\ge0).
+\]
+Let $R$ be a cube with centre $q$. For $i\ge1$ let $D_i(R)=q+2^{-i}\ell_R[-1,1)^n$. So $D_1(R)=R$, and $D_i(R)$ is the union of the $2^n$ cubes
+\[
+R_i^e=q+2^{-i}\ell_R\bigl(-e+[0,1)^n\bigr),\qquad e\in\{0,1\}^n .
+\]
+We call $C(R)=D_N(R)$ the \emph{core} of $R$ and put $F(R)=q+2^{-N-1}\ell_R[-1,0)^n\subset C(R)$. Then
+\begin{equation}\label{e:core}
+|C(R)|=\eps|R|,\qquad|F(R)|=4^{-n}\eps|R| .
+\end{equation}
+For $1\le i<N$ we divide each of the sets $R_i^e\setminus D_{i+1}(R)$ into cubes of side $2^{-r-i}\ell_R$ (this is possible, since $r\ge1$). We call the cubes that we obtain in this way for all $i$ and $e$ the \emph{cells} of $R$. They form a partition of $R\setminus C(R)$. If $P=b+\ell_P[0,1)^n$ is a cell, we put $P'=b+\ell_P[\frac14,\frac12)^n$. If $R$ belongs to a dyadic lattice, then the cubes $R_i^e$, $F(R)$, the cells $P$ and the cubes $P'$ belong to the same lattice. For a cell $P$ of $R$
+\begin{gather}
+2^{r-1}\ell_P\le|y-q|\le2^r\ell_P\quad\text{for all $y$ in the closure of }P,\label{e:G1}\\
+|x-y|\ge\tfrac14\ell_P\quad\text{for $y$ in the closure of $P'$ and }x\notin P.\label{e:G2}
+\end{gather}
+
+Let $Q_0$ be a cube of side $1$ and $\cR_0=\{Q_0\}$. For $0\le j<K$ let $\cP_j$ be the set of all cells of all cubes of $\cR_j$, and let $\cR_{j+1}=\{P':P\in\cP_j\}$. We write $\cP(R)$ for the set of the cells of $R$. Put
+\[
+G_j=\bigcup\cR_j,\quad B_j=G_j\setminus G_{j+1},\quad F_j=\bigcup_{R\in\cR_j}F(R),\quad E_j=B_j\setminus F_j\quad(0\le j<K),\qquad E_K=B_K=G_K .
+\]
+Then $Q_0$ is the disjoint union of $B_0,\dots,B_K$. Since $x_{j+1}|P'|=x_j|P|$ and the cells of $R$ cover $R\setminus C(R)$, we get by induction
+\begin{equation}\label{e:mass}
+x_k|G_k\cap R|=(1-\eps)^{k-j}x_j|R|\qquad(R\in\cR_j,\ j\le k\le K).
+\end{equation}
+Finally let
+\[
+\cS_{N,r}=\{R\}\cup\{R_i^e:2\le i\le N,\ e\in\{0,1\}^n\},\quad\text{the union over all }R\in\cR_j,\ 0\le j<K .
+\]
+
+\begin{lemma}\label{l:family}
+The family $\cS_{N,r}$ is $\frac38$-sparse. It satisfies condition \textup{(i)} of Theorem~\ref{t:size} with $r+3$ and condition \textup{(ii)} with $n(r+1)$ in place of $r$. For every $R\in\bigcup_{j<K}\cR_j$ exactly $N$ cubes of $\cS_{N,r}$ among $R$ and the cubes $R_i^e$ contain $F(R)$.
+\end{lemma}
+
+\begin{proof}
+Let $E(R)$ be the set $R\setminus D_2(R)$ without the cubes $P'$, $P\in\cP(R)$, let $E(R_i^e)$ be the set $R_i^e\setminus D_{i+1}(R)$ without these cubes if $2\le i<N$, and $E(R_N^e)=R_N^e$. A cube of $\cS_{N,r}$ that lies strictly inside $R$ or $R_i^e$ is contained in one of the sets that we removed. So the sets $E(\cdot)$ are disjoint. The sets $R\setminus D_2(R)$ and $R_i^e\setminus D_{i+1}(R)$ are unions of cells and have measure $(1-2^{-n})|R|$ and $(1-2^{-n})|R_i^e|$, and the cubes $P'$ fill $4^{-n}$ of the measure of the cells. This gives the sparseness, since $(1-2^{-n})(1-4^{-n})\ge\frac38$. The smallest cube of $\cS_{N,r}$ that strictly contains $R_2^e$ is $R$, the one for $R_{i+1}^e$ is $R_i^e$, and for $P'\in\cR_{j+1}$, $j+1<K$, it is $R$ if $P\subset R\setminus D_2(R)$ and $R_i^e$ if $P\subset R_i^e\setminus D_{i+1}(R)$, $i\ge2$. The ratios of the sides are $4$, $2$, $2^{r+3}$ and $2^{r+2}$. The cube $R$ has at most $2^n+(1-2^{-n})2^{n(r+1)}\le2^{n(r+1)}$ children, and $R_i^e$ has at most $1+(1-2^{-n})2^{nr}\le2^{nr}$. The cubes that contain $F(R)$ are $R$ and $R_i^e$, $2\le i\le N$, with $e=(1,\dots,1)$.
+\end{proof}
+
+\subsection{Weights}
+Let $1<p<\infty$ and $c_1\ge1$. We call a pair of weights $\sigma,w$ that vanish outside $Q_0$ \emph{admissible} with the constants $p,c_1$ if
+\begin{enumerate}
+\item[(A1)] $\sigma\le c_1x_j$ on $B_j$, $0\le j\le K$;
+\item[(A2)] for every $j\le K$ there is $X_j\in[x_j,c_1x_j]$ with $\sigma(R)=X_j|R|$ for all $R\in\cR_j$;
+\item[(A3)] $w\le c_1x_j^{1-p}$ on $F_j$, $0\le j<K$, and $w\le c_1\eps x_j^{1-p}$ on $E_j$, $0\le j\le K$.
+\end{enumerate}
+
+\emph{The main example.} Let $\sigma_0=x_j$ on the cores of the cubes of $\cR_j$, $0\le j<K$, $\sigma_0=x_K$ on $G_K$, and $\sigma_0=0$ on the rest of $Q_0$; let $\sigma_1=\sigma_0$ on $\{\sigma_0>0\}$ and $\sigma_1=1$ on the rest of $Q_0$. Let $w_p=x_j^{1-p}$ on $F_j$, $0\le j<K$, and $w_p=\eps x_j^{1-p}$ on $E_j$, $0\le j\le K$. Outside $Q_0$ all these weights are $0$. By induction, beginning with $\cR_K$, we get for $R\in\cR_j$, $j<K$,
+\begin{equation}\label{e:const}
+\sigma_0(R)=x_j|R|,\qquad\sigma_0(R_i^e)=x_j|R_i^e|\quad(2\le i\le N),\qquad\sigma_0(P)=x_j|P|\quad(P\in\cP(R)),
+\end{equation}
+because $\sigma_0(P)=\sigma_0(P')=x_{j+1}|P'|=x_j|P|$, and $R$ and $R_i^e$ consist of cells of $R$ and of a part of the core. So $(\sigma_0,w_p)$ is admissible with $c_1=1$. The number $\sigma_1(R)/|R|-x_j=|\{\sigma_0=0\}\cap R|/|R|\in[0,1]$ is the same for all $R\in\cR_j$, since these cubes are similar copies of each other. So $(\sigma_1,w_p)$ is admissible with $c_1=2$. The weights are bounded, and $\sigma_1$ and $w_p$ are positive on $Q_0$. By \eqref{e:core} and \eqref{e:mass}
+\begin{equation}\label{e:sumF}
+\sigma_0(Q_0)=1,\qquad\sum_{j<K}x_j|F_j|=4^{-n}\sum_{j<K}\eps(1-\eps)^j=4^{-n}\bigl(1-(1-\eps)^K\bigr)\in\bigl[4^{-n}(1-e^{-1}),4^{-n}\bigr].
+\end{equation}
+
+\begin{lemma}\label{l:lower}
+Let $\cS=\cS_{N,r}$ and $\sigma\in\{\sigma_0,\sigma_1\}$. Then $\|\cA_\cS\|_{p;\sigma\to w_p}\ge c_nN$ for $1<p<\infty$. For $p=2$ the norm of $g\mapsto\cA_\cS(gw_2)$ from $L^2(w_2)$ to $L^{2,\infty}(\sigma)$ is at least $c_nN$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:family} and \eqref{e:const}, $\cA_\cS\sigma_0\ge Nx_j$ on $F_j$, $j<K$. So \eqref{e:sumF} gives $\int(\cA_\cS\sigma_0)^pw_p\ge\sum_{j<K}(Nx_j)^px_j^{1-p}|F_j|\ge c_nN^p$. Let $f=\one_{\{\sigma_0>0\}}$. Then $f\sigma=\sigma_0$ and $\|f\|_{L^p(\sigma)}=1$. This proves the first statement. For the second one let $g=\sum_{j<K}x_j\one_{F_j}$. Then $gw_2=1$ on $\bigcup_{j<K}F_j$, and $\|g\|^2_{L^2(w_2)}=\sum_{j<K}x_j|F_j|\le1$. Since $\cA_\cS$ is symmetric,
+\[
+\int\cA_\cS(gw_2)\,\sigma_0\,dx=\int gw_2\,\cA_\cS\sigma_0\,dx\ge\sum_{j<K}Nx_j|F_j|\ge c_nN .
+\]
+For $h\ge0$ and $E=\{\sigma_0>0\}$ we have $\int_Eh\sigma\le\int_0^\infty\min\bigl(\sigma(E),\|h\|^2_{L^{2,\infty}(\sigma)}t^{-2}\bigr)dt=2\sigma(E)^{1/2}\|h\|_{L^{2,\infty}(\sigma)}$. Here $\sigma=\sigma_0$ on $E$ and $\sigma(E)=1$. We take $h=\cA_\cS(gw_2)$.
+\end{proof}
+
+\section{The main estimate}\label{s:main}
+
+We keep the notation of Section~\ref{s:constr}; $N\ge2$, $r\ge4$ and $Q_0$ are fixed.
+
+\begin{proposition}\label{p:main}
+Let $2\le p<\infty$, and let $(\sigma,w)$ be admissible with the constants $p,c_1$. The constants $C$ below depend only on $n$, $p$ and $c_1$.
+\begin{enumerate}
+\item[(a)] Let $T$ be a Calder\'on--Zygmund operator with $\|T\|_{L^2\to L^2}\le1$, $C_K\le1$, $\|T1\|_*\le1$ and a modulus of continuity $\omega$ such that $\int_0^1\omega(t)\frac{dt}t\le1$. Then $\|T\|_{p;\sigma\to w}\le C\kappa$ with $\kappa=1+N\omega(2^{3-r})$.
+\item[(b)] Let $T\in\cM_\cD$, where $\cD$ is a dyadic lattice that contains $Q_0$. Then $\|T\|_{p;\sigma\to w}\le C$.
+\item[(c)] Without the condition on $T1$ we have $\|T(f\sigma)\|_{L^p(\R^n\setminus Q_0)}\le C\kappa\|f\|_{L^p(\sigma)}$ for $T$ as in \textup{(a)}. The same holds with $\kappa=1$ for $T$ as in \textup{(b)}.
+\end{enumerate}
+\end{proposition}
+
+If $r=N$, then $\kappa\le C$, because $\omega(2^{3-N})\,(N-3)\log2\le\int_{2^{3-N}}^1\omega(t)\frac{dt}t\le1$ for $N\ge4$.
+
+In the proof $f\in L_0^\infty$, and $\av fR^\sigma=\sigma(R)^{-1}\int_Rf\sigma$. For $0\le j<K$ and $P\in\cP_j$ put
+\[
+X=4^{-n}X_{j+1}\in[x_j,c_1x_j],\qquad U_P=f\sigma\one_{P'},\qquad\alpha_P=X\av f{P'}^\sigma,\qquad\beta_P=X\av{|f|}{P'}^\sigma .
+\]
+By (A2), $\sigma(P')=X_{j+1}|P'|=X|P|$. Hence
+\begin{equation}\label{e:ab}
+\int U_P=\alpha_P|P|,\qquad\int|U_P|=\beta_P|P|,\qquad|P|\beta_P^p=X^{p-1}\sigma(P')\bigl(\av{|f|}{P'}^\sigma\bigr)^p\le Cx_j^{p-1}\int_{P'}|f|^p\sigma .
+\end{equation}
+
+\subsection{Averages over the cells}\label{ss:avg}
+Let $T$ be as in (a), without the condition on $T1$. Let $0\le j<K$, $\widetilde\omega(t)=\omega(\min(2t,\frac12))$ and
+\[
+\theta_j(x,y)=\sum_{P\in\cP_j,\ |x-c_P|\ge\ell_P}\widetilde\omega\Bigl(\frac{\ell_P}{|x-c_P|}\Bigr)\frac{\one_P(y)}{|x-c_P|^n},\qquad\Theta_jg(x)=\int\theta_j(x,y)g(y)\,dy .
+\]
+Note that $\int_0^1\widetilde\omega(t)\frac{dt}t\le\int_0^{1/2}\omega(t)\frac{dt}t+2\,\omega(\tfrac12)\log2\le2$ and $\widetilde\omega\le\omega(\frac12)\le2$.
+
+\begin{lemma}\label{l:schur}
+The operator $\Theta_j$ is bounded on $L^p(\R^n)$ for all $1\le p\le\infty$ with a norm at most $C_n\kappa$.
+\end{lemma}
+
+\begin{proof}
+By Schur's test it suffices to estimate $\int\theta_j(x,y)\,dx$ and $\int\theta_j(x,y)\,dy$. If $y\in P\in\cP_j$, then
+\[
+\int\theta_j(x,y)\,dx=\int_{|x-c_P|\ge\ell_P}\widetilde\omega\Bigl(\frac{\ell_P}{|x-c_P|}\Bigr)\frac{dx}{|x-c_P|^n}=C_n\int_0^1\widetilde\omega(t)\frac{dt}t\le C_n .
+\]
+For the second integral we first show that for every cube $R\in\cR_i$, $i<K$, and every $x\in\R^n$
+\begin{equation}\label{e:IR}
+I_R(x):=\sum_{P\in\cP(R),\ |x-c_P|\ge\frac12\ell_P}|P|\,\widetilde\omega\Bigl(\frac{\ell_P}{|x-c_P|}\Bigr)\frac1{|x-c_P|^n}\le C_n\kappa .
+\end{equation}
+Let $q$ be the centre of $R$. Consider first the cells with $|x-c_P|\ge|x-q|$. For them $|c_P-q|\le2|x-c_P|$, and by \eqref{e:G1} $\ell_P\le2^{1-r}|c_P-q|\le2^{2-r}|x-c_P|$. So these cells contribute at most $\omega(2^{3-r})\,2^n\sum_P|P||c_P-q|^{-n}$. The cells in $D_i(R)\setminus D_{i+1}(R)$ satisfy $|c_P-q|\ge2^{-i-1}\ell_R$ and have together the measure at most $(2^{1-i}\ell_R)^n$; so the last sum is at most $4^nN$. Now consider the cells with $|x-c_P|<|x-q|$, and let $\tau=2^{-r}|x-q|$. By \eqref{e:G1} $\ell_P\le2^{1-r}|c_P-q|\le4\tau$. If $|x-c_P|\ge\frac12|x-q|$, then $|x-c_P|\ge\tau$. If $|x-c_P|<\frac12|x-q|$, then $|c_P-q|\ge\frac12|x-q|$, so $\ell_P\ge2^{-r}|c_P-q|\ge\frac12\tau$ and $|x-c_P|\ge\frac12\ell_P\ge\frac14\tau$. So $|x-c_P|\ge\frac14\tau$ in both cases. The cells with $2^{s-2}\tau\le|x-c_P|<2^{s-1}\tau$, $s=0,1,\dots$, lie in a ball of radius $(2^{s-1}+2)\tau\le2^{s+2}\tau$; they are disjoint, so $\sum|P||x-c_P|^{-n}\le32^n$ for them. Hence these cells contribute at most $32^n\sum_{s\ge0}\widetilde\omega(2^{4-s})\le C_n$, because $\sum_{i\ge1}\omega(2^{-i})\log2\le\int_0^1\omega(t)\frac{dt}t\le1$. This proves \eqref{e:IR}.
+
+Let $x\in\R^n$. We define cubes $S_0=Q_0\supset S_1\supset\dots$ as follows: if $i<j$ and $x$ lies in a cell $P$ of $S_i$, then $S_{i+1}=P'$; otherwise the sequence ends with $S_i$. So $S_i\in\cR_i$. Let $R\in\cR_j$ and let $i$ be the largest index such that $S_i$ is defined and $R\subset S_i$. If $i<j$, then $R\subset P'$ for a cell $P$ of $S_i$, and $x\notin P$, since otherwise $S_{i+1}=P'\supset R$. So
+\begin{equation}\label{e:split}
+\text{every }R\in\cR_j\text{ is either }S_j\text{ or lies in }P'\text{ for a cell $P$ of some $S_i$, $i<j$, with }x\notin P .
+\end{equation}
+In the second case let $P_1$ be a cell of $R$. Then $\ell_{P_1}\le\frac12\cdot2^{-r}\ell_{P'}\le\frac13\ell_P$, and by \eqref{e:G2} $|x-c_{P_1}|\ge\frac14\ell_P$, so $|x-c_P|\le|x-c_{P_1}|+\frac12\ell_P\le3|x-c_{P_1}|$. Therefore $\theta_j(x,y)\le3^n\widetilde\omega(\ell_P/|x-c_P|)|x-c_P|^{-n}$ for $y\in P_1$. By \eqref{e:mass} $|G_j\cap P'|\le4^{-n(j-i-1)}|P'|=4^{-n(j-i)}|P|$, and $|x-c_P|\ge\frac12\ell_P$. So the cubes $R\in\cR_j$ that belong to a given $i$ contribute to $\int\theta_j(x,y)\,dy$ at most $3^n4^{-n(j-i)}I_{S_i}(x)$, and $S_j$ contributes at most $I_{S_j}(x)$. By \eqref{e:IR} the sum over $i$ is at most $C_n\kappa$.
+\end{proof}
+
+We say that a cell $P\in\cP_j$ is \emph{near} $x$ if $|x-c_P|<\ell_P$.
+
+\begin{lemma}\label{l:near}
+Every $x\in\R^n$ has at most $C_n$ near cells in $\cP_j$. They are cells of the cube $S_j$ defined in the proof of Lemma~\ref{l:schur} (there are none if $S_j$ is not defined); in particular, if $x\in R\in\cR_j$, they are cells of $R$. If $x\in F_j$, there are none.
+\end{lemma}
+
+\begin{proof}
+Let $P_1$ be a cell of $R\in\cR_j$. If $R\ne S_j$, then by \eqref{e:split} and \eqref{e:G2} $|x-c_{P_1}|\ge\frac14\ell_P=\ell_{P'}\ge\ell_R>\ell_{P_1}$ for some cell $P$ with $R\subset P'$. So near cells are cells of $S_j$. If $P_1$ and $P_2$ are near cells, then $|c_{P_1}-c_{P_2}|<\ell_{P_1}+\ell_{P_2}$, and \eqref{e:G1} gives $2^{r-1}\ell_{P_2}\le2^r\ell_{P_1}+\ell_{P_1}+\ell_{P_2}$, so $\ell_{P_2}\le4\ell_{P_1}$, since $r\ge4$. So the near cells have comparable sides and lie in a ball with a comparable radius. Finally let $x\in F(R)$, $R\in\cR_j$, and let $q$ be the centre of $R$. Then $S_j=R$. For a cell $P$ of $R$ we have $|x-q|\le2^{-N-1}\ell_R\le\frac12|c_P-q|$, so $|x-c_P|\ge\frac12|c_P-q|\ge2^{r-2}\ell_P>\ell_P$.
+\end{proof}
+
+Let $P\in\cP_j$ and $|x-c_P|\ge\ell_P$. By \eqref{e:ab} the function $U_P-\alpha_P\one_P$ has integral $0$, and $|y-c_P|\le\frac12\ell_P\le\frac12|x-c_P|$ for $y\in P$. So the smoothness of the kernel in the second variable gives
+\begin{equation}\label{e:repl}
+|T(U_P-\alpha_P\one_P)(x)|\le2\beta_P|P|\,\omega\Bigl(\frac{\ell_P}{2|x-c_P|}\Bigr)\frac1{|x-c_P|^n} .
+\end{equation}
+Consequently, for every set $\cQ\subset\cP_j$ and every $x\in\R^n$,
+\begin{equation}\label{e:avg}
+\Bigl|T\Bigl(\sum_{P\in\cQ}U_P\Bigr)-T\Bigl(\sum_{P\in\cQ}\alpha_P\one_P\Bigr)\Bigr|(x)\le2\,\Theta_j\Bigl(\sum_{P\in\cQ}\beta_P\one_P\Bigr)(x)+\sum_{\substack{P\in\cQ\\P\text{ near }x}}\bigl(|TU_P(x)|+|T(\alpha_P\one_P)(x)|\bigr).
+\end{equation}
+
+\begin{lemma}\label{l:outside}
+\begin{enumerate}
+\item[(a)] For $\cQ\subset\cP_j$ the norm of $T(\sum_{P\in\cQ}U_P)$ in $L^p(\R^n\setminus\bigcup\cQ)$ is at most $C\kappa\bigl(\sum_{P\in\cQ}|P|\beta_P^p\bigr)^{1/p}$.
+\item[(b)] For $R\in\cR_j$, $0\le j\le K$, we have $\int_{\R^n\setminus R}|T(f\sigma\one_R)|^pdx\le C\kappa^px_j^{p-1}\int_R|f|^p\sigma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By (F1) and Lemma~\ref{l:schur} the functions $T(\sum\alpha_P\one_P)$ and $\Theta_j(\sum\beta_P\one_P)$ satisfy this bound. If $x\notin P$, then $|TU_P(x)|\le(\ell_P/4)^{-n}\int|U_P|=4^n\beta_P$ by \eqref{e:G2}. By Lemma~\ref{l:near} the $p$-th power of the last sum in \eqref{e:avg} is at most $C\sum_P(\beta_P^p\one_{\{|x-c_P|<\ell_P\}}+|T(\alpha_P\one_P)|^p)$, and its integral is at most $C\sum_P|P|\beta_P^p$.
+
+(b) $f\sigma\one_R=f\sigma\one_{R\cap B_j}+\sum_{P\in\cP(R)}U_P$, without the sum if $j=K$. By (A1) $\int_{B_j\cap R}|f\sigma|^p\le(c_1x_j)^{p-1}\int_R|f|^p\sigma$, so the first part satisfies the bound by (F1). For the second part use (a) and \eqref{e:ab}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{p:main}(a) and (c)}
+Part (c) is Lemma~\ref{l:outside}(b) for $j=0$. Let $\|T1\|_*\le1$. For $0\le j\le K$ we estimate $T(f\sigma)$ on $B_j$, where $f\sigma=\sum_{k\le j}f\sigma\one_{B_k}+U_j$ with $U_j=f\sigma\one_{G_{j+1}}=\sum_{P\in\cP_j}U_P$ for $j<K$ and $U_K=0$. We write $p'=p/(p-1)$.
+
+\emph{Step 1: the parts on $B_k$, $k\le j$.} We have $w\le c_1x_j^{1-p}$ on $B_j$ and $\sigma\le c_1x_k$ on $B_k$. So
+\[
+\|T(f\sigma\one_{B_k})\|_{L^p(w\one_{B_j})}\le Cx_j^{-1/p'}\|f\sigma\one_{B_k}\|_p\le C\Bigl(\frac{x_k}{x_j}\Bigr)^{1/p'}\|f\one_{B_k}\|_{L^p(\sigma)}\le C2^{-n(j-k)}\|f\one_{B_k}\|_{L^p(\sigma)},
+\]
+because $1/p'\ge\frac12$. By Young's inequality in $\ell^p$ the sum over $j$ of the $p$-th powers of $\sum_{k\le j}\|T(f\sigma\one_{B_k})\|_{L^p(w\one_{B_j})}$ is at most $C\|f\|^p_{L^p(\sigma)}$.
+
+\emph{Step 2: $U_j$ on $E_j$, $j<K$.} We use \eqref{e:avg} with $\cQ=\cP_j$ on $B_j$. The points of $B_j$ do not lie in $P'$ for any $P\in\cP_j$. So by Lemma~\ref{l:outside}(b) for the cube $P'\in\cR_{j+1}$ the integral of $|TU_P|^p$ over $B_j$ is at most $C\kappa^px_{j+1}^{p-1}\int_{P'}|f|^p\sigma$. With Lemma~\ref{l:near}, (F1), Lemma~\ref{l:schur} and \eqref{e:ab} we obtain
+\[
+\int_{B_j}|TU_j|^pdx\le C\kappa^p\sum_{P\in\cP_j}|P|\beta_P^p+C\kappa^px_{j+1}^{p-1}\int_{G_{j+1}}|f|^p\sigma\le C\kappa^px_j^{p-1}\int_{G_{j+1}}|f|^p\sigma .
+\]
+Since $w\le c_1\eps x_j^{1-p}$ on $E_j$, we have $\int_{E_j}|TU_j|^pw\le C\kappa^p\eps\|f\|^p_{L^p(\sigma)}$. The sum over the $K=1/\eps$ values of $j$ is at most $C\kappa^p\|f\|^p_{L^p(\sigma)}$.
+
+\emph{Step 3: $U_j$ on $F_j$, $j<K$.} By Lemma~\ref{l:near} there are no near cells, so $|TU_j|\le|T\widetilde f|+2\,\Theta_j^0\widetilde g$ on $F_j$, where $\widetilde f=\sum_{\cP_j}\alpha_P\one_P$, $\widetilde g=\sum_{\cP_j}\beta_P\one_P$, and $\Theta_j^0\le\Theta_j$ is the operator with $\omega(\frac12\,\cdot\,)$ in place of $\widetilde\omega$. We compare with the averages over the cubes of $\cR_j$: let
+\[
+h=X\sum_{R\in\cR_j}\av fR^\sigma\one_R,\qquad h^*=X\sum_{R\in\cR_j}\av{|f|}R^\sigma\one_R,\qquad d=\widetilde f-h,\qquad d^*=\widetilde g-h^* .
+\]
+On $P\in\cP(R)$ we have $d=X(\av f{P'}^\sigma-\av fR^\sigma)$, and $d=-X\av fR^\sigma$ on $C(R)$. Moreover $X|C(R)|=\eps X|R|\le C\eps\sigma(R)$. So \eqref{e:ab} gives
+\[
+\|d\|_p^p\le Cx_j^{p-1}\Bigl[\sum_{R\in\cR_j}\sum_{P\in\cP(R)}\sigma(P')\bigl|\av f{P'}^\sigma-\av fR^\sigma\bigr|^p+\eps\sum_{R\in\cR_j}\sigma(R)\bigl|\av fR^\sigma\bigr|^p\Bigr].
+\]
+The last sum is at most $\|f\|^p_{L^p(\sigma)}$. For the first one we have
+\begin{equation}\label{e:mart}
+\sum_{j<K}\sum_{R\in\cR_j}\sum_{P\in\cP(R)}\sigma(P')\bigl|\av f{P'}^\sigma-\av fR^\sigma\bigr|^p\le2^p\|f\|^p_{L^p(\sigma)} .
+\end{equation}
+To see this let $D_jf=\sum_{R\in\cR_j}\bigl[(f-\av fR^\sigma)\one_{R\cap B_j}+\sum_{P\in\cP(R)}(\av f{P'}^\sigma-\av fR^\sigma)\one_{P'}\bigr]$. These are martingale differences: $D_jf=E_{j+1}f-E_jf$, where $E_jf=\av fR^\sigma$ on $R\in\cR_j$ and $E_jf=f$ outside $G_j$ is a conditional expectation with respect to $\sigma$. So $f\mapsto(D_jf)_j$ has norm at most $1$ from $L^2(\sigma)$ to $\ell^2(L^2(\sigma))$. It has norm at most $2$ from $L^\infty$ to $\ell^\infty(L^\infty)$, and \eqref{e:mart} follows by interpolation. The same estimates hold for $d^*$ with $|f|$ in place of $f$. Since $w\le c_1x_j^{1-p}$ on $F_j$, we get
+\[
+\sum_{j<K}\int_{F_j}\bigl(|Td|+\Theta_j|d^*|\bigr)^pw\le C\kappa^p\sum_{j<K}x_j^{1-p}\bigl(\|d\|_p^p+\|d^*\|_p^p\bigr)\le C\kappa^p\|f\|^p_{L^p(\sigma)} .
+\]
+It remains to show that for every $j<K$
+\begin{equation}\label{e:h}
+\int_{F_j}\bigl(|Th|^p+(\Theta_j^0h^*)^p\bigr)dx\le C\kappa^p\eps\bigl(\|h\|_p^p+\|h^*\|_p^p\bigr).
+\end{equation}
+Indeed, $\|h\|_p^p+\|h^*\|_p^p\le2X^p\sum_{\cR_j}|R|(\av{|f|}R^\sigma)^p\le Cx_j^{p-1}\|f\|^p_{L^p(\sigma)}$. So by \eqref{e:h} the integral of $|Th|^p+(\Theta_j^0h^*)^p$ over $F_j$ with the weight $w$ is at most $C\kappa^p\eps\|f\|^p_{L^p(\sigma)}$, and the sum over the $K$ values of $j$ is at most $C\kappa^p\|f\|^p_{L^p(\sigma)}$.
+
+\emph{Proof of \eqref{e:h}.} Let $R\in\cR_j$ have the centre $q$. We have $F(R)\subset\frac12R$ and $|F(R)|\le\eps|R|$. \emph{The part of $h$ and $h^*$ on $R$.} These functions are constant on $R$. By Lemma~\ref{l:T1} $|T\one_R|\le C$ on $\frac12R$; this is the only place where the condition on $T1$ is used. By Lemma~\ref{l:schur} $\Theta_j\one_R\le C_n\kappa$. So $\int_{F(R)}(|T(h\one_R)|^p+(\Theta_j(h^*\one_R))^p)\le C\kappa^p\eps\int_R(h^*)^p$. \emph{The part of $h$ off $R$.} Let $u=T(h\one_{\R^n\setminus R})$. If $x\in\frac12R$ and $y\notin R$, then $|x-q|\le\frac14\ell_R\le\frac12|y-q|$. So for $x,x'\in\frac12R$
+\[
+|u(x)-u(x')|\le2\int_{|y-q|\ge\ell_R/2}\omega\Bigl(\frac{\ell_R}{4|y-q|}\Bigr)\frac{|h(y)|}{|y-q|^n}dy\le C_n\inf_RMh,
+\]
+since the kernel in this integral is a nonincreasing function of $|y-q|$ with integral at most $C_n$. Moreover $u=Th-T(h\one_R)$, where $|T(h\one_R)|\le C|h|$ on $\frac12R$. Averaging over $x'\in\frac12R$ we get $|u|^p\le C|R|^{-1}\int_R(|Th|^p+|h|^p+(Mh)^p)dx'$ on $F(R)$. Since $|F(R)|\le\eps|R|$, the sum over $R\in\cR_j$ of the integrals of $|u|^p$ over $F(R)$ is at most $C\eps(\|Th\|_p^p+\|h\|_p^p+\|Mh\|_p^p)\le C\eps\|h\|_p^p$. \emph{The part of $h^*$ off $R$.} Let $x\in F(R)$ and $x'\in\frac12R$, and let $P\in\cP_j$ be a cell of another cube of $\cR_j$. Then $|x-c_P|\ge\frac14\ell_R$ and $|x-x'|\le\frac12\ell_R$, so $|x'-c_P|\le3|x-c_P|$, and $P$ is not near $x'$ by Lemma~\ref{l:near}. Since $\omega(\frac12t)\le\widetilde\omega(\frac13t)$, we get $\Theta_j^0(h^*\one_{\R^n\setminus R})(x)\le3^n\Theta_jh^*(x')$. Averaging over $x'$ we see that the sum over $R$ of the integrals of $(\Theta_j^0(h^*\one_{\R^n\setminus R}))^p$ over $F(R)$ is at most $C\eps\|\Theta_jh^*\|_p^p\le C\kappa^p\eps\|h^*\|_p^p$. This proves \eqref{e:h} and the proposition for $T$ as in (a). \qed
+
+\subsection{Proof of Proposition~\ref{p:main}(b)}
+Let $T\in\cM_\cD$, $j<K$ and $P\in\cP_j$. If $x\notin P$, only cubes $I$ that strictly contain $P$ contribute to $TU_P(x)$; their Haar functions are constant on $P$, so $TU_P(x)=T(\alpha_P\one_P)(x)$ by \eqref{e:ab}. If $x\in P\setminus P'$, two more cubes can contribute to $TU_P(x)$, namely $P$ and the child of $P$ that contains $P'$. Their contribution is at most $C_n|P|^{-1}\int|U_P|=C_n\beta_P$, and cubes $I\subset P$ do not contribute to $T(\alpha_P\one_P)(x)$. So for every $\cQ\subset\cP_j$
+\begin{equation}\label{e:dyad}
+T\Bigl(\sum_{P\in\cQ}U_P\Bigr)=T\Bigl(\sum_{P\in\cQ}\alpha_P\one_P\Bigr)\ \text{off }\bigcup\cQ,\qquad\bigl|TU_j-T\widetilde f\bigr|\le C_n\widetilde g\ \text{ on }B_j,\qquad TU_j=T\widetilde f\ \text{ on }F_j .
+\end{equation}
+The first equality for $\cQ=\cP(Q_0)$ and (F1) prove (c), as in Lemma~\ref{l:outside}(b). Step 1 is unchanged. By \eqref{e:dyad}, (F1) and \eqref{e:ab}, $\int_{B_j}|TU_j|^p\le C\sum_{\cP_j}|P|\beta_P^p\le Cx_j^{p-1}\int_{G_{j+1}}|f|^p\sigma$, and Step 2 follows as above. In Step 3 write $\widetilde f=h+d$ as above. The function $d$ is estimated in the same way. The function $h$ is constant on every $R\in\cR_j$. So $(h,h_I^e)=0$ for $I\subset R$, and $Th$ is constant on $R$. Hence $\int_{F_j}|Th|^p\le\eps\|Th\|_p^p\le C\eps\|h\|_p^p$, which replaces \eqref{e:h}. \qed
+
+\section{Two weights}\label{s:two}
+
+\subsection{Gluing}
+For $N\ge4$ let $z_N=(4^N,0,\dots,0)$ and $Q^{(N)}=z_N+[0,1)^n$. Let $\cD$ be a dyadic lattice that contains all cubes $2^{-k}(z+[0,1)^n)$, $k\ge0$, $z\in\Z^n$, let $V=\R^n\setminus\bigcup_{N\ge4}Q^{(N)}$, and let
+\begin{equation}\label{e:S}
+\cS=\bigcup_{N\ge4}\cS^{(N)},
+\end{equation}
+where $\cS^{(N)}$ is the family $\cS_{N,N}$ of Section~\ref{s:constr} for $Q_0=Q^{(N)}$. By Lemma~\ref{l:family} $\cS\subset\cD$ is $\frac38$-sparse.
+
+\begin{lemma}\label{l:glue}
+Let $2\le p<\infty$, $c_1\ge1$ and $\mathcal I\subset\{4,5,\dots\}$. Let $\sigma=w=1$ on $V$. For $N\in\mathcal I$ let $(\sigma,w)$ on $Q^{(N)}$ be admissible with the constants $p,c_1$ $($Section~\ref{s:constr} with the parameters $N$ and $r=N)$, and let $\sigma=w=0$ on $Q^{(N)}$ for $N\notin\mathcal I$. Then $\|T\|_{p;\sigma\to w}\le C(n,p,c_1)(\tn T+\|T1\|_*)$ for every Calder\'on--Zygmund operator $T$, and $\|T\|_{p;\sigma\to w}\le C(n,p,c_1)$ for every $T\in\cM_\cD$.
+\end{lemma}
+
+\begin{proof}
+By homogeneity let $\tn T+\|T1\|_*<1$ in the first case; then $T$ satisfies the hypotheses of Proposition~\ref{p:main}(a), and $\kappa\le C$, since $r=N$. Let $f\in L_0^\infty$ and $f_N=f\one_{Q^{(N)}}$. Since $x_j\ge1$, we have $w\le c_1$ on $\R^n$.
+\begin{enumerate}
+\item[1.] By (F1) $\|T(f\one_V)\|_{L^p(w)}\le C\|f\one_V\|_{L^p(dx)}=C\|f\one_V\|_{L^p(\sigma)}$.
+\item[2.] $\|T(f_N\sigma)\|_{L^p(w\one_{Q^{(N)}})}\le C\|f_N\|_{L^p(\sigma)}$ by Proposition~\ref{p:main}(a), (b).
+\item[3.] Let $W_N=\{x\notin Q^{(N)}:|x-z_N|<\frac12 4^N\}$. Then $\frac12 4^N<|x|<\frac32 4^N$ on $W_N$. So the sets $W_N$ are disjoint and contained in $V$, where $w=1$, and $\|T(f_N\sigma)\|_{L^p(W_N)}\le C\|f_N\|_{L^p(\sigma)}$ by Proposition~\ref{p:main}(c).
+\item[4.] If $|x-z_N|\ge\frac12 4^N$, then $|T(f_N\sigma)(x)|\le C|x-z_N|^{-n}\int|f_N|\sigma\le C|x-z_N|^{-n}\|f_N\|_{L^p(\sigma)}\sigma(Q^{(N)})^{1/p'}$ by the size of the kernel or by (F2). By (A2) $\sigma(Q^{(N)})\le c_1$. So the norm of $T(f_N\sigma)$ in $L^p(w)$ over this set is at most $C4^{-nN/p'}\|f_N\|_{L^p(\sigma)}$.
+\end{enumerate}
+In 2 and 3 the sets belonging to different $N$ are disjoint, so the $p$-th powers can be added. The norms in 4 are summable.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:two}}
+We use the family \eqref{e:S}.
+
+\emph{(a), (b).} Let $\sigma=w=1$ on $V$ and $(\sigma,w)=(\sigma_1,w_2)$ on every $Q^{(N)}$. These weights are strictly positive, and they are locally bounded, since only finitely many of the cubes $Q^{(N)}$ meet a given bounded set. (a) is Lemma~\ref{l:glue}. For (b) let $A_N=\{x\in Q^{(N)}:\sigma_0>0\}$ and $f=\sum_NN^{-1}\one_{A_N}$. Then $\|f\|^2_{L^2(\sigma)}=\sum_NN^{-2}<\infty$ by \eqref{e:sumF}, and by the proof of Lemma~\ref{l:lower} $\int_{Q^{(N)}}\cA_\cS(f\sigma)^2w\ge N^{-2}\int(\cA_{\cS^{(N)}}\sigma_0)^2w_2\ge c_n$ for every $N$. So $\cA_\cS(f\sigma)\notin L^2(w)$.
+
+\emph{(c).} Let $T_\cS$ be the operator of Lemma~\ref{l:pos} with $m=1$ for the family \eqref{e:S}, without the factor $c$. By Lemma~\ref{l:smooth} $\tn{T_\cS}\le C_n$, and $T_\cS\ge\cA_\cS$ on nonnegative functions. So $\nw{T_\cS}=\infty$ by (b). The kernel of $T_\cS$ is symmetric; let $b=T_\cS1=T_\cS^*1\in BMO$. By (F3) the operators $\Pi_b$, $\Pi_b^*$ and $T_0=T_\cS-\Pi_b-\Pi_b^*$ satisfy $\tn{\,\cdot\,}<\infty$, $T_01=0$ and $\Pi_b^*1=0$. So $\nw{T_0}<\infty$ and $\nw{\Pi_b^*}<\infty$ by (a). Hence $\nw{\Pi_b}=\infty$, and $T=\Pi_b$ has the properties in (c).
+
+\emph{(d).} Let $\sigma=w=1$ on $V$, $(\sigma,w)=(\sigma_1,w_2)$ on $Q^{(N)}$ for odd $N$, and $(\sigma,w)=(w_2,\sigma_1)$ on $Q^{(N)}$ for even $N$. Let $V_{\mathrm{odd}}$ and $V_{\mathrm{ev}}$ be the unions of $V$ with the cubes $Q^{(N)}$ for odd and for even $N$. Let $T\in\cK_0\cup\cM_\cD$. By Lemma~\ref{l:glue}, for functions supported in $V_{\mathrm{odd}}$ the norm of $T(f\sigma)$ in $L^2(w\one_{V_{\mathrm{odd}}})$ is at most $C_n\|f\|_{L^2(\sigma)}$. By Lemma~\ref{l:glue} for the pair $(w,\sigma)$ on $V_{\mathrm{ev}}$, for $T^*$ and by (F5), the same is true with $V_{\mathrm{ev}}$ in place of $V_{\mathrm{odd}}$. If $N\ne M$, then the distance of $Q^{(N)}$ and $Q^{(M)}$ is at least $c4^{\max(M,N)}$. By the size of the kernel or by (F2) and since $\sigma(Q^{(N)}),w(Q^{(M)})\le2$, the norm of $f\mapsto T(f\sigma\one_{Q^{(N)}})$ from $L^2(\sigma)$ to $L^2(w\one_{Q^{(M)}})$ is at most $C_n4^{-n\max(M,N)}$, and the sum over $M\ne N$ is finite. Together $\nw T\le C_n$, and $\|T\|_{w\to\sigma}=\nw{T^*}\le C_n$. By Lemma~\ref{l:lower} the norm of $f\mapsto\cA_\cS(fw)$ from $L^2(w)$ to $L^{2,\infty}(\sigma)$ is at least $c_nN$ for every odd $N$, and the norm of $f\mapsto\cA_\cS(f\sigma)$ from $L^2(\sigma)$ to $L^{2,\infty}(w)$ is at least $c_nN$ for every even $N$.
+
+\emph{(e).} Let $p\ge2$, $\sigma=w=1$ on $V$ and $(\sigma,w)=(\sigma_1,w_p)$ on every $Q^{(N)}$. The first claim is Lemma~\ref{l:glue}, the second one is Lemma~\ref{l:lower}. For $1<p<2$ let $(\sigma^*,w^*)$ be the pair for $p'$ and put $\sigma=w^*$, $w=\sigma^*$. By (F5) $\|T\|_{p;\sigma\to w}=\|T^*\|_{p';\sigma^*\to w^*}$, and the same holds for $\cA_\cS$. \qed
+
+\subsection{Proof of Proposition~\ref{p:osc}}
+Let $\sigma=\sigma_0$ and $w=w_2$ for the parameters $N$ and $r=N$ on a unit cube $Q_0$. By Proposition~\ref{p:main}(a) $\nw T\le C_n$ for $T\in\cK_0$. Let $\cS$ consist of the cubes $R$ and $R_i^e$, $R\in\cR_j$, $0\le j<K$, $2\le i<N$, $e=(1,\dots,1)$. Let $f=\one_{Q_0}$ and $g=A\sum_{j<K}x_j\one_{F_j}$, where $A$ is such that $\|g\|_{L^2(w)}=1$; by \eqref{e:sumF} $A\ge1$. Let $Q\in\cS$ be one of the cubes $R$, $R_i^e$. On the set $E(Q)$ in the proof of Lemma~\ref{l:family}, which has measure at least $\frac38|Q|$, both $f\sigma$ and $gw$ vanish. A function $u\ge0$ that vanishes on a subset of $Q$ of measure at least $\frac38|Q|$ satisfies $\Omega(u;Q)\ge\frac38\av uQ$. By \eqref{e:const} $\av{f\sigma}Q=x_j$. Since $gw=A\ge1$ on $F(R)\subset Q$, we have $\av{gw}Q\ge|F(R)|/|Q|$. So by \eqref{e:sumF}
+\[
+\sum_{Q\in\cS}|Q|\,\Omega(f\sigma;Q)\,\Omega(gw;Q)\ge\tfrac9{64}\sum_{j<K}\sum_{R\in\cR_j}(N-1)\,x_j|F(R)|=\tfrac9{64}(N-1)\sum_{j<K}x_j|F_j|\ge c_nN .
+\]
+This proves the proposition. \qed
+
+\subsection{Proof of Theorem~\ref{t:size}}\label{ss:size}
+\emph{The upper bound in \textup{(a)}.} Let first $\cS$ be finite. Let $k_0=\max(1,\lceil8(\Lambda-1)\rceil)$, and divide $\cS$ into $k_0$ classes $\cS_a$ according to the number, modulo $k_0$, of the cubes of $\cS$ that strictly contain $Q$. Let $Q\in\cS_a$. The maximal cubes of $\cS_a$ strictly inside $Q$ are the cubes of the $k_0$-th generation of $\cS$ below $Q$. Let $U(Q)$ be their union; by Lemma~\ref{l:gen} $|U(Q)|\le\frac18|Q|$. In the case (i) these cubes have sides at least $2^{-rk_0}\ell_Q$; in the case (ii) there are at most $2^{rk_0}$ of them. Let $s=rk_0+3$, and let $\mathcal J(Q)$ be the set of the dyadic subcubes $J$ of $Q$ of side $2^{-s}\ell_Q$ that do not meet $U(Q)$. We claim that they cover at least $\frac34$ of $Q$. In the case (i) they cover $Q\setminus U(Q)$. In the case (ii) a dyadic subcube of side $2^{-s}\ell_Q$ that meets $U(Q)$ is contained in $U(Q)$ or contains one of the at most $2^{rk_0}$ cubes; the latter subcubes have together at most the measure $2^{rk_0-ns}|Q|\le\frac18|Q|$.
+
+Every $J\in\mathcal J(Q)$ has $4^n\ge4$ dyadic subcubes of side $\frac14\ell_J$; we choose three different ones, $J^1,J^2,J^3$. For $k=1,2,3$ let
+\[
+H_k=\bigcup_{Q\in\cS_a}\ \bigcup_{J\in\mathcal J(Q)}J^k,\qquad E_k=\R^n\setminus H_k .
+\]
+The sets $Q\setminus U(Q)$, $Q\in\cS_a$, are pairwise disjoint. So $H_1,H_2,H_3$ are pairwise disjoint, and every point lies in at most one of them. Hence
+\begin{equation}\label{e:three-sets}
+\text{for any two points }x,y\text{ there is }k\in\{1,2,3\}\text{ with }x,y\in E_k .
+\end{equation}
+Let $\varphi_Q$ be as in Lemma~\ref{l:pos}, and let $\chi_{J^k}\in C_c^\infty(J^k)$ be translates and dilates of one function with $0\le\chi_{J^k}\le1$, so that $\int\chi_{J^k}=c_n|J|$. Let
+\[
+b_{Q,k}=\varphi_Q-\lambda_{Q,k}\sum_{J\in\mathcal J(Q)}\chi_{J^k},\qquad T_kh=\sum_{Q\in\cS_a}\frac1{|Q|}\Bigl(\int h\,b_{Q,k}\Bigr)b_{Q,k},
+\]
+where $\lambda_{Q,k}\le C_n$ is the number for which $\int b_{Q,k}=0$. Then $T_k1=T_k^*1=0$. The functions $b_{Q,k}$ are supported in $3Q$, they are bounded by $C_n$, and they have the Lipschitz constant $C_n2^s/\ell_Q$. So Lemma~\ref{l:smooth} gives $\tn{T_k}\le C_n(\Lambda+1+s)\le C(n,\Lambda)\,r$. If $x\in E_k$, then $b_{Q,k}(x)=\varphi_Q(x)\ge\one_Q(x)$ for all $Q\in\cS_a$. So for $h\ge0$ by \eqref{e:three-sets}
+\[
+\cA_{\cS_a}h(x)=\sum_{Q\in\cS_a}\int\frac{\one_Q(x)\one_Q(y)}{|Q|}h(y)\,dy\le\sum_{k=1}^3\one_{E_k}(x)\sum_{Q\in\cS_a}\int_{E_k}\frac{b_{Q,k}(x)b_{Q,k}(y)}{|Q|}h(y)\,dy=\sum_{k=1}^3\one_{E_k}T_k(\one_{E_k}h)(x).
+\]
+The sum over $a$ is \eqref{e:dom} with $M=3k_0$. We apply \eqref{e:dom} to $h=|f|\sigma$, $f\in L_0^\infty$. Since $|\one_{E_k}f|\le|f|$, we obtain $\|\cA_\cS(f\sigma)\|_{L^2(w)}\le\sum_k\nw{T_k}\|f\|_{L^2(\sigma)}$, and this is the norm inequality. If $\cS$ is infinite, we apply it to the families $\{Q\in\cS:Q\subset Q_*,\ \ell_Q\ge\delta\}$ with $Q_*\in\cD$ and $\delta>0$. They are $\Lambda$-Carleson and inherit (i) and (ii), because a cube of $\cS$ that lies between two cubes of such a family belongs to it. Then we use monotone convergence.
+
+\emph{\textup{(b)}.} Take $\cS_{N,N}$, $\sigma_0$ and $w_2$ on a unit cube and use Lemma~\ref{l:family}, Proposition~\ref{p:main}(a) with $\kappa\le C$, and Lemma~\ref{l:lower}.
+
+\emph{\textup{(c)}.} By Lemma~\ref{l:smooth} the operators $T_k$ have $L^2$ norm and size constant at most $C(n,\Lambda)$ and the modulus of continuity $C_n\min(1,C_n2^st)\le C_n2^{s\delta}t^\delta$. So $T_k\in C(n,\delta,\Lambda)2^{s\delta}\cK_\delta$, and the upper bound follows as above, since $s=rk_0+3$ and $k_0=k_0(\Lambda)$. For the lower bound let $r\ge4$, and let $N$ be the integer part of $2^{\delta(r-3)}/\delta$. If $N\ge2$, take $\cS_{N,r}$, $\sigma_0$ and $w_2$. For $T\in\cK_\delta$ we have $\omega(t)=\delta t^\delta$, $\int_0^1\omega(t)\frac{dt}t=1$ and $N\omega(2^{3-r})\le1$. So $\nw T\le C_n$ by Proposition~\ref{p:main}(a), and $\nw{\cA_\cS}\ge c_nN\ge c(n,\delta)2^{\delta r}$. We divide $w$ by $C_n^2$. If $N=1$, then $2^{\delta r}\le16\delta\le16$, and we may take $\cS=\{Q_0\}$ and $\sigma=w=\one_{Q_0}$. \qed
+
+\section{One weight: martingale transforms, and the example}\label{s:one}
+
+\subsection{Sorting}
+For a dyadic lattice $\cD$, a weight $\sigma$ and $R\in\cD$ with $\sigma(R)>0$ let $\cF_\sigma(R)$ be the family of the \emph{principal cubes}: $R\in\cF_\sigma(R)$, and with $F$ also the maximal cubes $F'\in\cD$, $F'\subset F$, with $\av\sigma{F'}>2\av\sigma F$ belong to $\cF_\sigma(R)$; we call these $F'$ the cubes chosen in $F$.
+
+\begin{lemma}\label{l:sort}
+Let $\cS\subset\cD$ be $\Lambda$-Carleson, let $0<a\le\av\sigma Q\av wQ\le A<\infty$ for $Q\in\cS$, and let $\cN\ge0$ be such that for all $R\in\cD$ with $\sigma(R)>0$ and $w(R)>0$, respectively,
+\begin{equation}\label{e:princ}
+\sum_{F\in\cF_\sigma(R)}\av\sigma F^2\,w(F)\le\cN^2\sigma(R),\qquad\sum_{F\in\cF_w(R)}\av wF^2\,\sigma(F)\le\cN^2w(R).
+\end{equation}
+Then $\nw{\cA_\cS}\le C\Lambda(1+\log_2\frac Aa)\,\cN$ with an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+By monotone convergence we may assume that $\cS$ is finite. Let $R\in\cD$, $\sigma(R)>0$, and for $k=0,1,2,\dots$ let $\cS_k$ be the set of all $Q\in\cS$ with $Q\subset R$ and $2^ka\le\av\sigma Q\av wQ<2^{k+1}a$. At most $1+\log_2\frac Aa$ of these families are not empty. Let $g_k=\sum_{Q\in\cS_k}\av\sigma Q\one_Q$. By the Carleson condition
+\[
+\int g_k^2w\le2\sum_{Q\in\cS_k}\av\sigma Q\sum_{Q'\in\cS_k,\,Q'\subset Q}\av\sigma{Q'}\av w{Q'}|Q'|\le2^{k+2}a\Lambda\sum_{Q\in\cS_k}\av\sigma Q|Q| .
+\]
+For $F\in\cF_\sigma(R)$ let $\cS_{k,F}$ be the set of all $Q\in\cS_k$ for which $F$ is the smallest cube of $\cF_\sigma(R)$ that contains $Q$. For these $Q$ we have $\av\sigma Q\le2\av\sigma F$. Let $R_1,R_2,\dots$ be the maximal cubes of $\cS_{k,F}$. Then
+\[
+2^ka\sum_{Q\in\cS_{k,F}}\av\sigma Q|Q|\le2\av\sigma F\Lambda\sum_i2^ka|R_i|\le2\av\sigma F\Lambda\sum_i\av\sigma{R_i}w(R_i)\le4\Lambda\av\sigma F^2w(F).
+\]
+We sum over $F$ and use \eqref{e:princ}: $\int g_k^2w\le16\Lambda^2\cN^2\sigma(R)$. So the norm of $\sum_{Q\in\cS,\,Q\subset R}\av\sigma Q\one_Q$ in $L^2(w)$ is at most $4\Lambda(1+\log_2\frac Aa)\cN\sigma(R)^{1/2}$. The same holds with $\sigma$ and $w$ exchanged, and (F4) gives the claim.
+\end{proof}
+
+\subsection{Theorem~\ref{t:one}(a) for martingale transforms}
+Let $\cN_0=\sup_{T\in\cM_\cD}\nw T<\infty$. We prove \eqref{e:princ} with $\cN^2=5\cN_0^2$. First, for $I\in\cD$ we apply $Th=(h,h_I^e)h_I^e$ to $h=f\sigma$ with $f=|I|^{1/2}h_I^e$. Since $|f|=\one_I$, we get $\av\sigma I^2w(I)\le\cN_0^2\sigma(I)$, that is,
+\begin{equation}\label{e:A2N}
+\av\sigma I\av wI\le\cN_0^2\qquad(I\in\cD).
+\end{equation}
+Let $R\in\cD$, $\sigma(R)>0$ and $\cF=\cF_\sigma(R)$. For $F\in\cF$ let $P_F$ be the sum of all $\Delta_I$, $I\in\cD$, for which $F$ is the smallest cube of $\cF$ that contains $I$ (to be precise, we first consider only cubes $I$ with $\ell_I\ge\delta$, and let $\delta\to0$ at the end). If $F'$ is one of the cubes chosen in $F$, then $P_F(\sigma\one_R)=\sum_{F'\subsetneq I\subset F}\Delta_I\sigma=\av\sigma{F'}-\av\sigma F\ge\frac12\av\sigma{F'}$ on $F'$. For independent random signs $\eps_F$ the operators $\sum_F\eps_FP_F$ belong to $\cM_\cD$. So
+\[
+\frac14\sum_{F\in\cF,\,F\ne R}\av\sigma F^2w(F)\le\sum_{F\in\cF}\|P_F(\sigma\one_R)\|_{L^2(w)}^2=\E\Bigl\|\sum_F\eps_FP_F(\sigma\one_R)\Bigr\|^2_{L^2(w)}\le\cN_0^2\sigma(R).
+\]
+The term with $F=R$ in \eqref{e:princ} is $\av\sigma R^2w(R)\le\cN_0^2\sigma(R)$ by \eqref{e:A2N}. This is the first inequality in \eqref{e:princ}. The second one follows by symmetry: in the proof we may use multipliers with finitely many nonzero coefficients; they are self-adjoint with bounded kernels of bounded support, so their norms from $L^2(w)$ to $L^2(\sigma)$ are at most $\cN_0$. Now Lemma~\ref{l:sort} gives the first statement of (a) with $\cM_\cD$ and an absolute constant. If $\sigma=w^{-1}$, then $1\le\av\sigma Q\av wQ\le[w]_{A_2}$ by the Cauchy--Schwarz inequality. For the class $\cK_0$ see Section~\ref{s:max}.
+
+\subsection{Proof of Theorem~\ref{t:one}(b)}
+We use the construction of Section~\ref{s:constr} for a unit cube $Q_0$, a dyadic lattice $\cD\ni Q_0$ and $r=N\ge4$. For $R\in\cR_j$, $0\le j<K$, we put
+\[
+\begin{aligned}
+\sigma&=\eps^2x_j,&w&=x_j^{-1}&&\text{on }F(R),\\
+\sigma&=x_j,&w&=\eps^2x_j^{-1}&&\text{on }C(R)\setminus F(R),\\
+\sigma&=\eps x_j,&w&=\eps x_j^{-1}&&\text{on }P\setminus P',\ P\in\cP(R),
+\end{aligned}
+\]
+and $\sigma=x_K$, $w=\eps^2x_K^{-1}$ on $G_K$, $\sigma=w=\eps$ on $\R^n\setminus Q_0$. So $\sigma w=\eps^2$ on $\R^n$. Let $W=w/\eps$. Then $W^{-1}=\sigma/\eps$, and $W$ is bounded and bounded away from $0$. By (F5) $\|T\|_{L^2(W)}=\eps^{-1}\nw T$ for every linear operator $T$. The weight $W$ has the properties in (b), with $4^{n(N-1)}$ in place of $4^{nN}$, which changes only the constants. We prove this in four steps.
+
+\emph{$(\sigma,w)$ is admissible on $Q_0$ with $p=2$ and $c_1=3$.} (A1) and (A3) are clear. By similarity $\sigma(R)/|R|=:X_j$ is the same for all $R\in\cR_j$. By \eqref{e:core} and since $x_{j+1}|P'|=x_j|P|$, the numbers $\mu_j=X_j/x_j$ satisfy $\mu_K=1$ and
+\[
+\mu_j=\eps(1-4^{-n})+4^{-n}\eps^3+(1-\eps)\bigl[\eps(1-4^{-n})+\mu_{j+1}\bigr]\qquad(j<K).
+\]
+Since $\eps\le\frac18$ and $1-4^{-n}\ge\frac34$, we have $(1-\eps)\mu_{j+1}+\eps\le\mu_j\le(1-\eps)\mu_{j+1}+3\eps$. By induction $1\le\mu_j\le3$.
+
+\emph{Upper bounds.} Let $T$ be a Calder\'on--Zygmund operator with $\tn T+\|T1\|_*<1$, or $T\in\cM_\cD$. If $f$ is supported in $Q_0$, then by Proposition~\ref{p:main} the norms of $T(f\sigma)$ in $L^2(w\one_{Q_0})$ and in $L^2(\R^n\setminus Q_0)$ are at most $C_n\|f\|_{L^2(\sigma)}$, and $w=\eps\le1$ off $Q_0$. If $f$ vanishes on $Q_0$, then $\|T(f\sigma)\|_{L^2(w)}\le\|T(\eps f)\|_{L^2(dx)}\le C_n\eps^{1/2}\|f\|_{L^2(\sigma)}$, because $w\le1$. So $\nw T\le C_n$ and $\|T\|_{L^2(W)}\le C_n\eps^{-1}=C_n2^{n(N-1)}$.
+
+\emph{Lower bound for $\cA_\cS$, $\cS=\cS_{N,N}$.} Let $R\in\cR_j$, $j<K$. Each of the $N$ cubes $Q\in\{R,R_i^e\}$ of Lemma~\ref{l:family} that contain $F(R)$ consists of cells $P$ of $R$, for which $\sigma(P)\ge\sigma(P')=X_{j+1}|P'|\ge x_j|P|$, and of the part $Q\cap C(R)$, where $\sigma=x_j$ except on $F(R)$; and $|F(R)|\le2^{-n}|Q\cap C(R)|$. So $\av\sigma Q\ge\frac12x_j$ and $\cA_\cS(\sigma\one_{Q_0})\ge\frac N2x_j$ on $F(R)$. By \eqref{e:sumF}
+\[
+\int\cA_\cS(\sigma\one_{Q_0})^2w\ge\frac{N^2}4\sum_{j<K}x_j|F_j|\ge c_nN^2,\qquad\text{while}\quad\int\one_{Q_0}\sigma=X_0\le3 .
+\]
+So $\|\cA_\cS\|_{L^2(W)}=\eps^{-1}\nw{\cA_\cS}\ge c_nN2^{n(N-1)}$.
+
+\emph{The $A_2$ constant.} We have $[W]_{A_2}=\eps^{-2}\sup_Q\av\sigma Q\av wQ$ over all cubes $Q$, and we show that this supremum lies between $c_n$ and $C_n$. For $Q=R_N^e$, $R\in\cR_0$, $e=(1,\dots,1)$, we have $\av\sigma Q\ge\frac12$ and $\av wQ\ge|F(R)|/|Q|=2^{-n}$. For the upper bound let $Q$ be a cube with side $\ell$. If $Q\cap Q_0=\emptyset$, the product is $\eps^2$. If $\ell\ge1$, then $\av\sigma Q\le\eps+\sigma(Q_0)\le4$ and $w\le1$. Let $\ell<1$ and $Q\cap Q_0\ne\emptyset$. Among the cubes of $\bigcup_j\cR_j$ that meet $Q$ and have a side at least $\ell$ we choose a cube $R\in\cR_j$ with the largest $j$. If $j\ge1$, then $R=P'$ for a cell $P\in\cP_{j-1}$, and $\ell\le\ell_R=\frac14\ell_P$, so $Q\subset P$ up to a set of measure $0$ by \eqref{e:G2}, and $\sigma=\eps x_{j-1}\le x_j$, $w=\eps x_{j-1}^{-1}\le4^nx_j^{-1}$ on $Q\setminus R$. If $j=0$, then $\sigma=w=\eps$ on $Q\setminus R$. On $R\cap B_j$ we have $\sigma\le x_j$ and $w\le x_j^{-1}$. If $j<K$ and $Q$ meets $P'$ for some cells $P$ of $R$, then $\ell_{P'}<\ell$ by the choice of $j$, so these cells have sides at most $4\ell$ and are contained in the closure of $9Q$; moreover $\sigma(P')\le3x_{j+1}|P'|=3x_j|P|$, and $w\le x_{j+1}^{-1}\le x_j^{-1}$ on $P'$. Together $\av\sigma Q\le x_j+3\cdot9^nx_j$ and $w\le4^nx_j^{-1}$ on $Q$, so $\av\sigma Q\av wQ\le C_n$.
+
+Hence $[W]_{A_2}$ is comparable to $\eps^{-2}=4^{n(N-1)}$, and $\log[W]_{A_2}\le C_nN$. This proves (b). \qed
+
+\section{The maximal function, and the class \texorpdfstring{$\cK_0$}{K0}}\label{s:max}
+
+Let $\cN_1=\sup_{T\in\cK_0}\nw T<\infty$. The operator $f\mapsto\av{f\sigma}Q\one_Q$ has the norm $(\av\sigma Q\av wQ)^{1/2}$ from $L^2(\sigma)$ to $L^2(w)$. So Theorem~\ref{t:size}(a) for the family $\{Q\}$ gives
+\begin{equation}\label{e:A2K}
+\av\sigma Q\av wQ\le C_n\cN_1^2\qquad\text{for every cube }Q .
+\end{equation}
+
+\subsection{Averages of martingale transforms}
+For integers $i_0<i_1$ and $u\in[0,2^{i_1})^n$ let $\cD_u$ be the set of all cubes $u+2^i(z+[0,1)^n)$, $z\in\Z^n$, $i_0\le i\le i_1$. These cubes are nested or disjoint.
+
+\begin{lemma}\label{l:shift}
+For every $u\in[0,2^{i_1})^n$ let $T^u=\sum_{I\in\cD_u,\,\ell_I>2^{i_0}}\eps_I(u)\Delta_I$ with real numbers $|\eps_I(u)|\le1$ that depend measurably on $u$. Then the average $\overline T$ of $T^u$ over $u\in[0,2^{i_1})^n$ belongs to $C_n\cK_0$.
+\end{lemma}
+
+\begin{proof}
+Clearly $\|\overline T\|_{L^2\to L^2}\le1$. Let $\Delta_{c,i}(x,y)$ be the kernel of $\Delta_I$ for $I=c+[0,2^i)^n$. This cube belongs to $\cD_u$ if and only if $u\equiv c$ modulo $2^i\Z^n$, that is, for $2^{n(i_1-i)}$ points $u\in[0,2^{i_1})^n$. So $\overline T$ has the kernel
+\[
+\overline K(x,y)=\sum_{i=i_0+1}^{i_1}2^{-ni}\int_{\R^n}\eps_i(c)\,\Delta_{c,i}(x,y)\,dc,
+\]
+where $\eps_i(c)\in[-1,1]$ is the mean value of $\eps_{c+[0,2^i)^n}(u)$ over these $u$. We have $|\Delta_{c,i}|\le2^n2^{-ni}$, and $\Delta_{c,i}(x,y)\ne0$ only if $x,y\in c+[0,2^i)^n$. Hence $|\overline K(x,y)|\le\sum_{2^i>|x-y|}2^n2^{-ni}\le C_n|x-y|^{-n}$. Let $|x-x'|\le\frac12|x-y|$. If $\Delta_{c,i}(x,y)\ne\Delta_{c,i}(x',y)$, then $2^i>\frac12|x-y|$, $y\in c+[0,2^i)^n$, and for some $k\le n$ one of the numbers $c_k,c_k+2^{i-1},c_k+2^i$ lies between $x_k$ and $x_k'$; the set of these $c$ has measure at most $3n|x-x'|2^{i(n-1)}$. So
+\[
+|\overline K(x,y)-\overline K(x',y)|\le\sum_{2^i>|x-y|/2}2^{-ni}\cdot2^{n+1}2^{-ni}\cdot3n|x-x'|2^{i(n-1)}\le C_n\frac{|x-x'|}{|x-y|^{n+1}} .
+\]
+The kernel is symmetric. Since $\Delta_I1=0$ and $\overline K(x,\cdot)$ has bounded support, $\overline T1=\overline T^*1=0$.
+\end{proof}
+
+\begin{lemma}\label{l:maxtest}
+$\displaystyle\int_R\bigl(M(\sigma\one_R)\bigr)^2w\,dx\le C_n\cN_1^2\,\sigma(R)$ for every cube $R$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma(R)>0$, $\mu=\sigma\one_R$, $A=2^{n+2}$ and $\lambda_k=A^k\av\sigma R$, $k\ge0$. We choose $i_1$ with $2^{i_1}\ge2\ell_R$ and any $i_0<i_1$. For $k\ge1$ let $\cQ_k^u$ be the set of the maximal cubes $Q\in\cD_u$ with $\av\mu Q>\lambda_k$, and let $O_k^u$ be their union. The cubes of $\cD_u$ of side $2^{i_1}$ have averages at most $2^{-n}\av\sigma R$, so every $Q\in\cQ_k^u$ has a parent in $\cD_u$, and $\lambda_k<\av\mu Q\le2^n\lambda_k$. For $k\ge1$ let $E_k^uh=\av hQ$ on $Q\in\cQ_k^u$, and off $O_k^u$ let $E_k^uh$ be the average of $h$ over the cube of $\cD_u$ of side $2^{i_0}$ that contains the point. Let $E_0^uh$ be the average over the cube of side $2^{i_1}$. Then $E_{k+1}^u-E_k^u$ is the sum of the operators $\Delta_I$ over the cubes $I\in\cD_u$, $\ell_I>2^{i_0}$, that are contained in a cube of $\cQ_k^u$ (no condition if $k=0$) but in no cube of $\cQ_{k+1}^u$. For different $k$ these sets of cubes are disjoint. So for all signs $\eps_k=\pm1$ and every $k_2$ the averages of $\sum_{k\le k_2}\eps_k(E_{k+1}^u-E_k^u)$ over $u$ belong to $C_n\cK_0$ by Lemma~\ref{l:shift}. Let $d_k(x)$ be the average of $(E_{k+1}^u\mu-E_k^u\mu)(x)$ over $u$. Averaging $\|\sum_k\eps_kd_k\|_{L^2(w)}^2\le C_n\cN_1^2\sigma(R)$ over the signs we get
+\begin{equation}\label{e:dk}
+\int\sum_{k=0}^{k_2}d_k^2\,w\,dx\le C_n\cN_1^2\sigma(R).
+\end{equation}
+
+Let $\pi_k(x)$ be the proportion of the $u\in[0,2^{i_1})^n$ with $x\in O_k^u$. On $O_{k+1}^u$ we have $E_{k+1}^u\mu>\lambda_{k+1}$ and $E_k^u\mu\le2^n\lambda_k$; at the other points $E_{k+1}^u\mu-E_k^u\mu\ge-2^n\lambda_k$ (for $k\ge1$ this difference vanishes off $O_k^u$, and $E_0^u\mu\le\lambda_0$). So $d_k\ge\lambda_{k+1}\pi_{k+1}-2^n\lambda_k$.
+
+Let $C_3=(8n)^n$. \emph{If $k\ge1$ and $x$ lies in a cube $Q$ with $\ell_Q\ge2^{i_0}$ and $\av\mu Q>C_3\lambda_k$, then $\pi_k(x)\ge\frac34$.} Indeed, let $4n\ell_Q\le2^i<8n\ell_Q$. Since $C_3\av\sigma R|Q|<\mu(Q)\le\sigma(R)$, we have $2^i<\ell_R\le2^{i_1}$. The proportion of the $u$ for which $Q$ is not contained in one cube of the grid $u+2^i\Z^n$ is at most $n\ell_Q2^{-i}\le\frac14$. For the other $u$ the cube $I\supset Q$ of the grid satisfies $\av\mu I\ge\av\mu Q|Q|/|I|>\lambda_k$, so $x\in O_k^u$.
+
+Let $M_0\mu(x)=\sup\{\av\mu Q:x\in Q,\ \ell_Q\ge2^{i_0}\}$. Suppose that $M_0\mu(x)>C_3\lambda_1$, and let $k\ge1$ be the largest integer with $M_0\mu(x)>C_3\lambda_k$; since $M_0\mu$ is bounded, $k-1\le k_2$ if $k_2$ is large. Then $d_{k-1}(x)\ge\frac34\lambda_k-2^n\lambda_{k-1}=\frac12\lambda_k$, and $M_0\mu(x)\le C_3\lambda_{k+1}\le2C_3A\,d_{k-1}(x)$. So by \eqref{e:dk} the integral of $(M_0\mu)^2w$ over $\{M_0\mu>C_3\lambda_1\}$ is at most $C_n\cN_1^2\sigma(R)$. On the rest of $R$ we have $M_0\mu\le C_3A\av\sigma R$, and $\av\sigma R^2w(R)\le C_n\cN_1^2\sigma(R)$ by \eqref{e:A2K}. Finally let $i_0\to-\infty$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:max}}
+The testing inequality of Lemma~\ref{l:maxtest} implies the boundedness by a theorem of Sawyer \cite{Saw82}. For the convenience of the reader we give the short proof. Every cube is contained in a cube of comparable size of one of $3^n$ dyadic lattices \cite[Section~3]{LN}. So it suffices to consider $M_\cD h=\sup_{Q\in\cD}\av{|h|}Q\one_Q$ for a dyadic lattice $\cD$. Let $0\le f\in L_0^\infty$. For $k\in\Z$ let $Q_i^k$, $i=1,2,\dots$, be the maximal cubes $Q\in\cD$ with $\av{f\sigma}Q>2^k$, let $E_i^k$ be the set of the points of $Q_i^k$ that lie in no $Q_{i'}^{k+1}$, and let $\nu_{i,k}=w(E_i^k)\av\sigma{Q_i^k}^2$. The sets $E_i^k$ are disjoint, and
+\[
+\int(M_\cD(f\sigma))^2w\le4\sum_{i,k}2^{2k}w(E_i^k)\le4\sum_{i,k}\nu_{i,k}\Bigl(\frac1{\sigma(Q_i^k)}\int_{Q_i^k}f\sigma\Bigr)^2 .
+\]
+By Lemma~\ref{l:maxtest}, $\sum_{Q_i^k\subset R}\nu_{i,k}\le\int_R(M(\sigma\one_R))^2w\le C_n\cN_1^2\sigma(R)$ for $R\in\cD$. So the dyadic Carleson embedding theorem in $L^2(\sigma)$ bounds the right side by $C_n\cN_1^2\|f\|_{L^2(\sigma)}^2$. \qed
+
+\subsection{Theorem~\ref{t:one}(a) for the class \texorpdfstring{$\cK_0$}{K0}}
+Along a decreasing chain of cubes of $\cF_\sigma(R)$ the averages of $\sigma$ grow at least by the factor $2$. So $\sum_{F\in\cF_\sigma(R)}\av\sigma F^2\one_F\le\frac43(M(\sigma\one_R))^2$ on $R$, and Lemma~\ref{l:maxtest} gives the first inequality in \eqref{e:princ} with $\cN=C_n\cN_1$. The operators that were used in this section, namely the averages in Lemma~\ref{l:shift} and the operators $T_k$ in Theorem~\ref{t:size}(a) for one cube, are self-adjoint and have bounded kernels, so their norms from $L^2(w)$ to $L^2(\sigma)$ are at most $C_n\cN_1$. So the second inequality in \eqref{e:princ} follows by symmetry, and Lemma~\ref{l:sort} completes the proof of Theorem~\ref{t:one}(a). \qed
+
+\section{The Hilbert transform alone}\label{s:H}
+
+In this section $n=1$, $Hf(x)=\mathrm{p.v.}\int\frac{f(y)}{x-y}dy$, $\sigma=w^{-1}$, and $C$ denotes absolute constants.
+
+\subsection{An inequality of \texorpdfstring{$L\log L$}{L log L} type}
+
+\begin{lemma}\label{l:LlogL}
+Let $I$ be an interval and let $f\ge0$ be a bounded function that vanishes outside $I$. Then
+\[
+\int_IMf\,dx\le C\Bigl(\int_I|Hf|\,dx+\int_If\,dx\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume that $I=(0,1)$. Let $a=\int f$ and $g=f-a\one_I$.
+
+\emph{Step 1: $\|Hg\|_{L^1(\R)}\le C(\int_I|Hf|+a)$.} Since $\int g=0$, we have $|Hg(x)|\le C|x-\frac12|^{-2}\|g\|_1$ outside $(-1,2)$. On $(-1,2)$ we have $|Hg|\le|Hf|+a\bigl|\log|\frac x{x-1}|\bigr|$. So we have to estimate the integral of $|Hf|$ over $(1,2)$ and over $(-1,0)$. On $(1,2)$ we have $Hf\ge0$ and
+\[
+\int_1^2Hf\,dx=\int_0^1f(y)\log\frac{2-y}{1-y}\,dy\le a\log2+\int_0^1f(y)\log\frac1{1-y}\,dy .
+\]
+Let $\psi(x)=\min(1,\max(0,3x-1))$ on $I$ and $\psi=0$ outside $I$. Integration by parts gives
+\[
+H\psi(y)=\log\frac1{1-y}+3\int_{1/3}^{2/3}\log|y-x|\,dx\qquad(0<y<1),
+\]
+and the last term is at most $1+\log6\le3$ in modulus. Since $\int fH\psi=-\int\psi Hf$ and $0\le\psi\le\one_I$, we get $\int f(y)\log\frac1{1-y}dy\le\int_I|Hf|+3a$. The interval $(-1,0)$ is treated in the same way.
+
+\emph{Step 2.} We have $\|g\|_1\le2a$. Let $\phi\in C_c^\infty(-1,1)$, $\phi\ge0$, $\phi\ge\frac12$ on $(-\frac34,\frac34)$, $\phi_t(x)=t^{-1}\phi(x/t)$. By the theorem of Fefferman and Stein \cite{FS72} on the Hardy space $H^1(\R)$, $\|\sup_t|\phi_t*g|\|_1\le C(\|g\|_1+\|Hg\|_1)$. If $x\in I$ and $J\ni x$ is an interval, then $\av fJ\le C\phi_{2|J|}*f(x)$, since $f\ge0$. So $Mf\le C\sup_t|\phi_t*g|+Ca$ on $I$. We integrate over $I$ and use Step 1.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:H}(a)}
+Let $w\in A_2$ and $\|H\|=\|H\|_{L^2(w)}$. Since $H^*=-H$ on $L^2(dx)$, also $\|H\|_{L^2(\sigma)}=\|H\|$.
+
+\emph{Step 1: $[w]_{A_2}\le4\|H\|^2$.} Let $I_-,I_+$ be the halves of an interval $I$. On $I_+$ we have $H(\sigma\one_{I_-})\ge\sigma(I_-)/|I|=\frac12\av\sigma{I_-}$. So $\frac14\av\sigma{I_-}^2w(I_+)\le\|H\|^2\sigma(I_-)$, that is, $\av\sigma{I_-}\av w{I_+}\le4\|H\|^2$. The same holds with $I_-$ and $I_+$ exchanged. Hence $\av\sigma I\av wI\le\frac12[w]_{A_2}+2\|H\|^2$, and we take the supremum over $I$. In particular $\|H\|\ge\frac12$.
+
+\emph{Step 2: for every interval $I$}
+\begin{equation}\label{e:FW}
+\int_IM(\sigma\one_I)\,dx\le C\|H\|\,\sigma(I),\qquad\int_IM(w\one_I)\,dx\le C\|H\|\,w(I).
+\end{equation}
+Let $f_k=\min(\sigma,k)\one_I$. By the Cauchy--Schwarz inequality
+\[
+\int_I|Hf_k|\,dx\le\Bigl(\int|Hf_k|^2w\Bigr)^{1/2}\sigma(I)^{1/2}\le\|H\|\Bigl(\int f_k^2w\Bigr)^{1/2}\sigma(I)^{1/2}\le\|H\|\,\sigma(I),
+\]
+because $f_k^2w\le\sigma\one_I$. By Lemma~\ref{l:LlogL} $\int_IMf_k\le C(\|H\|+1)\sigma(I)\le C\|H\|\sigma(I)$. Let $k\to\infty$. The second inequality follows by symmetry.
+
+\emph{Step 3.} We may assume that $\cS\subset\cD$ is finite. Let $E_Q\subset Q$ be disjoint sets with $|E_Q|\ge\Lambda^{-1}|Q|$. For $R\in\cD$ we have, with sums over cubes of $\cS$,
+\begin{align*}
+\int\Bigl(\sum_{Q\subset R}\av\sigma Q\one_Q\Bigr)^2w&\le2\sum_{Q\subset R}\av\sigma Q\sum_{Q'\subset Q}\av\sigma{Q'}\av w{Q'}|Q'|\le2\Lambda[w]_{A_2}\sum_{Q\subset R}\av\sigma Q|Q|\\
+&\le2\Lambda^2[w]_{A_2}\sum_{Q\subset R}\int_{E_Q}M(\sigma\one_R)\,dx\le C\Lambda^2[w]_{A_2}\|H\|\,\sigma(R),
+\end{align*}
+and the same with $\sigma$ and $w$ exchanged. By (F4) $\|\cA_\cS\|_{L^2(w)}\le C\Lambda[w]_{A_2}^{1/2}\|H\|^{1/2}$. By Step 1 this is at most $2C\Lambda\|H\|^{3/2}$ and at most $2C\Lambda[w]_{A_2}^{1/4}\|H\|$. For $M$ we use that $Mf\le C\sum_{i\le3}\cA_{\cS_i}|f|$ with $\frac12$-sparse families $\cS_i$ that depend on $f$. \qed
+
+\subsection{The example}
+Let $N\ge1$. Let $\cC_0=\{[0,1)\}$, and for $k<N$ let every $I=[a,a+\ell)\in\cC_k$ have the two children
+\[
+I_1=[a+\tfrac14\ell,a+\tfrac5{16}\ell),\qquad I_2=[a+\tfrac34\ell,a+\tfrac{13}{16}\ell)
+\]
+in $\cC_{k+1}$. So $|I|=16^{-k}$ for $I\in\cC_k$, and all these intervals are dyadic. Put $Z_I=I\setminus(I_1\cup I_2)$ for $k<N$ and $Z_I=I$ for $k=N$, and let $\cS=\bigcup_{k<N}\cC_k$. This family is $\frac78$-sparse, since the sets $Z_I$ are disjoint and $|Z_I|=\frac78|I|$.
+
+Let $\gamma$ be the measure with the density $8^N$ on the intervals of $\cC_N$ and $0$ elsewhere. So $\gamma(I)=2^{-k}$ and $\av\gamma I=8^k$ for $I\in\cC_k$. Let $I\in\cC_k$, $k<N$. On the interval $[a+\frac38\ell,a+\frac58\ell]$ between its children $H\gamma$ is strictly decreasing. At the left end the masses of $I_1$ and $I_2$ contribute at least $4\cdot8^k-\frac43\cdot8^k$, at the right end at most $\frac85\cdot8^k-\frac83\cdot8^k$, and the rest of $\gamma$ contributes at most $\sum_{l=1}^k2^{-l}16^l/7\le0.17\cdot8^k$ in modulus, because the two children of an interval $J$ have distance $\frac7{16}|J|$. So $H\gamma$ has exactly one zero $\zeta_I$ in this interval. Let
+\[
+\eta=\frac1{32\sqrt N},\qquad J_I=(\zeta_I-\eta|I|,\zeta_I+\eta|I|).
+\]
+The distance of $J_I$ from $I_1\cup I_2$ is at least $\frac1{32}|I|$, and $|(H\gamma)'|\le C8^k/|I|$ on $J_I$. So
+\begin{equation}\label{e:zero}
+|H\gamma|\le C\eta8^k\qquad\text{on }J_I,\ I\in\cC_k,\ k<N .
+\end{equation}
+We define $w=\sigma^{-1}$ by $\sigma=8^N$ on the intervals of $\cC_N$, $\sigma=\frac1N$ outside $[0,1)$, and
+\[
+\sigma=\frac{8^k}N\ \text{ on }Z_I\setminus J_I,\qquad\sigma=\frac{\eta8^k}{N^2}\ \text{ on }J_I\qquad(I\in\cC_k,\ k<N).
+\]
+
+\emph{Lower bounds.} On $J_I$, $I\in\cC_k$, both $\cA_\cS(\sigma\one_{[0,1)})$ and $M(\sigma\one_{[0,1)})$ are at least $\av\sigma I\ge\av\gamma I=8^k$, and $w(J_I)=2N^2\,128^{-k}$. So the integrals of their squares with the weight $w$ are at least $\sum_{k<N}2^k\,64^k\cdot2N^2\,128^{-k}=2N^3$. On the other hand $\sigma([0,1))\le1+\frac1N\sum_{k<N}2^k8^k\,\frac78\,16^{-k}\le2$. So the norms of $\cA_\cS$ and $M$ on $L^2(w)$ are at least $N^{3/2}$.
+
+\emph{The $A_2$ constant.} We have $\av\sigma{[0,1)}\ge1$ and $\av w{[0,1)}\ge w(J_{[0,1)})=2N^2$. For the upper bound let first $R\subset[0,1)$ be an interval, and let $I\in\cC_k$ be the smallest interval of $\bigcup_j\cC_j$ that contains $R$. We have $\sigma(I)\le2\cdot2^{-k}$ and $w(I)\le CN^2128^{-k}$. If $k=N$, then $\sigma$ is constant on $R$. If $k<N$ and $|R|\ge|I|/128$, then $\av\sigma R\av wR\le CN^2$. Let $k<N$ and $|R|<|I|/128$. If $R$ meets no child of $I$, then $\sigma\le8^k/N$ and $w\le N^2/(\eta8^k)$ on $R$, and the product is at most $N/\eta=32N^{3/2}$. If $R$ meets a child $I_i$, then $R$ does not meet $J_I$, and $R\cap I_i$ is an interval of length at most $\frac18|I_i|$ at one end of $I_i$. So $\sigma\le8\cdot8^k$ and $w\le N8^{-k}$ on $R$. Finally let $R\not\subset[0,1)$. If $|R|<\frac18$, then $\sigma=\frac1N$ on $R$. If $|R|\ge\frac18$, then $\av\sigma R\le1+8\sigma([0,1))$ and $\av wR\le N+8w([0,1))\le CN^2$. Hence $2N^2\le[w]_{A_2}\le CN^2$.
+
+\subsection{The norm of \texorpdfstring{$H$}{H}}
+It remains to show that $\|H\|_{L^2(w)}=\|H\|_{\sigma\to w}\le CN$. Let
+\[
+\rho=8^k\text{ on }Z_I\ (I\in\cC_k,\,k<N),\qquad\rho=1\text{ off }[0,1),\qquad\rho=0\text{ on the intervals of }\cC_N,
+\]
+let $v=1/\rho$ where $\rho>0$ and $v=8^{-N}$ on the intervals of $\cC_N$, and let $\lambda=\eta^{-1}8^{-k}$ on $J_I$, $I\in\cC_k$, $k<N$, and $\lambda=0$ elsewhere. We also write $\gamma$ for the density of $\gamma$, and $\gamma(E),\rho(E)$ for the integrals over $E$. Then $\sigma\le\gamma+N^{-1}\rho$ and $w\le N^2\lambda+Nv$.
+
+\begin{proposition}\label{p:four}
+$\|H\|^2_{\gamma\to\lambda}\le C$, $\ \|H\|^2_{\rho\to\lambda}\le CN$, $\ \|H\|^2_{\gamma\to v}\le CN$, $\ \|H\|^2_{\rho\to v}\le CN^2$.
+\end{proposition}
+
+With (F5) we get $\|H\|_{\sigma\to w}\le C(N\cdot1+N^{1/2}\cdot N^{1/2}+N^{1/2}\cdot N^{1/2}+1\cdot N)\le CN$, and Theorem~\ref{t:H} is proved.
+
+To prove the proposition we treat $\gamma$ and $\rho$ together. Let $\nu\in\{\gamma,\rho\}$, and let $A=1$ for $\nu=\gamma$ and $A=N$ for $\nu=\rho$. For $Q\in\cC_j$ let $m_j=\nu(Q)$. So
+\begin{equation}\label{e:mj}
+m_j=2^{-j}\ (\nu=\gamma),\qquad m_j=\tfrac78(N-j)2^{-j}\ (\nu=\rho),\qquad\text{hence }m_j\le A2^{-j} .
+\end{equation}
+For $I\in\cC_k$ let $I^{(l)}\in\cC_l$, $0\le l\le k$, be the interval that contains $I$, and for $1\le l\le k$ let $I^{[l]}$ be the other child of $I^{(l-1)}$. Then
+\begin{equation}\label{e:dist}
+|x-y|\ge7\cdot16^{-l}\ (x\in I^{(l)},\ y\in I^{[l]}),\qquad|x-y|\ge\tfrac3{16}16^{-l}\ (x\in I^{(l+1)},\ y\notin I^{(l)}).
+\end{equation}
+Let $f\in L_0^\infty$ and write $\|f\|=\|f\|_{L^2(\nu)}$, $\|f\|_E=\|f\one_E\|_{L^2(\nu)}$.
+
+\begin{proof}[Proof of $\|H\|^2_{\nu\to v}\le CAN$]
+We call the sets $Z_I$, $I\in\cC_k$, $0\le k\le N$, and $\R\setminus[0,1)$ the pieces; $\R\setminus[0,1)$ and $Z_{[0,1)}$ have the level $0$, and $Z_I$ has the level $k$ if $I\in\cC_k$. On a piece of level $k$ we have $\nu\le8^k$ and $v=8^{-k}$. So if the levels of two pieces $S,S'$ differ at most by one, the boundedness of $H$ on $L^2(dx)$ gives
+\begin{equation}\label{e:near}
+\int_S|H(f\nu\one_{S'})|^2v\,dx\le C\|f\|_{S'}^2 .
+\end{equation}
+Let $x\in Z_I$, $I\in\cC_k$. We apply \eqref{e:near} to the parts of $f\nu$ on $Z_I$, on $Z_{I^{(k-1)}}$ (on $\R\setminus[0,1)$ if $k=0$) and on $Z_{I_1},Z_{I_2}$ (if $k<N$). The sum of these contributions over all $I$ is at most $C\|f\|^2$. The other parts of $f\nu$ are: the parts on $I_i\setminus Z_{I_i}$, whose distance from $Z_I$ is at least $\frac3{16}|I_i|$; the parts on $I^{[l]}$, $1\le l\le k$; the parts on $Z_{I^{(l)}}$, $l\le k-2$, whose distance from $I$ is at least $\frac3{16}16^{-l-1}$; and the part on $\R\setminus[0,1)$ if $k\ge1$. By the Cauchy--Schwarz inequality and \eqref{e:mj} they contribute to $|H(f\nu)(x)|$ at most
+\[
+C\sum_{l\le k}16^l(A2^{-l})^{1/2}\Phi_l=CA^{1/2}\sum_{l\le k}128^{l/2}\Phi_l,\qquad\Phi_l=\|f\|_{I^{(l)}}\ (1\le l\le k),\quad\Phi_0=\|f\| .
+\]
+The square of the right side is at most $CA\,128^{k/2}\sum_{l\le k}128^{l/2}\Phi_l^2$, and $v(Z_I)\le128^{-k}$. An interval of $\cC_l$ contains $2^{k-l}$ intervals of $\cC_k$. So the sum over $I\in\cC_k$ of these contributions is at most $CA\sum_{l\le k}2^{k-l}128^{-(k-l)/2}\|f\|^2\le CA\|f\|^2$, and the sum over $k\le N$ is at most $CAN\|f\|^2$. On $\R\setminus[0,1)$, where $v=1$, the parts of $f\nu$ on $\R\setminus[0,1)$ and $Z_{[0,1)}$ are estimated by \eqref{e:near}, and the rest contributes to $|H(f\nu)(x)|$ at most $C(1+|x|)^{-1}\nu([0,1))^{1/2}\|f\|$, whose square has the integral $CA\|f\|^2$.
+\end{proof}
+
+\begin{proof}[Proof of $\|H\|^2_{\nu\to\lambda}\le CA$]
+Let $I\in\cC_k$, $k<N$, and $x\in J_I$. We have $\lambda(J_I)=2\cdot128^{-k}$. We divide $f\nu$ into its parts on $Z_I$, on $Z_{I^{(l)}}$, $l<k$, on $\R\setminus[0,1)$, and on the intervals of
+\[
+\cQ(I)=\{I_1,I_2\}\cup\{I^{[l]}:1\le l\le k\}.
+\]
+
+\emph{The parts on $Z_I$, $Z_{I^{(l)}}$ and $\R\setminus[0,1)$.} They are $0$ for $\nu=\gamma$. Let $\nu=\rho$. The part on $Z_I$ contributes at most $C\eta^{-1}8^{-k}\int_{Z_I}|f\rho|^2dx=C\eta^{-1}\|f\|^2_{Z_I}$ to $\int_{J_I}|H(f\rho)|^2\lambda$, and $\eta^{-1}\le32N$. The distance from $J_I$ to $Z_{I^{(l)}}$, $l<k$, and to $\R\setminus[0,1)$ is at least $c16^{-l}$ and $c$, respectively, and $\rho(Z_{I^{(l)}})\le2^{-l}$. So these parts contribute at most $C\|f\|+C\sum_{l<k}128^{l/2}\|f\|_{Z_{I^{(l)}}}$ to $|H(f\rho)(x)|$. We square, use the Cauchy--Schwarz inequality as above, multiply by $\lambda(J_I)$ and sum over $I\in\cC_k$ and over $k<N$. Since $\sum_{k\ge l}2^{k-l}128^{-(k-l)/2}\le C$ and the sets $Z_Q$ are disjoint, the result is at most $C\|f\|^2$.
+
+\emph{Martingale differences.} For $Q\in\cC_j$ with $\nu(Q)>0$ let $[f]_Q=\nu(Q)^{-1}\int_Qf\nu$ and
+\[
+\Delta_Qf=(f-[f]_Q)\one_{Z_Q}+\sum_{i=1,2}([f]_{Q_i}-[f]_Q)\one_{Q_i}
+\]
+(without the sum if $j=N$ or $\nu(Q_i)=0$). These functions have mean value $0$ with respect to $\nu$, they are orthogonal in $L^2(\nu)$, and $f-[f]_Q=\sum_{Q'\subset Q}\Delta_{Q'}f$ holds $\nu$-almost everywhere on $Q$; here and below $Q'$ runs over the intervals of $\bigcup_j\cC_j$ with $\nu(Q')>0$. Let $\delta_Q=\|\Delta_Qf\|_{L^2(\nu)}$ and $e_Q^2=\sum_{Q'\subset Q}\frac{|Q'|}{|Q|}\delta_{Q'}^2$. Then
+\begin{equation}\label{e:bessel}
+\sum_Q\delta_Q^2\le\|f\|^2,\qquad\sum_Qe_Q^2\le\tfrac{16}{15}\|f\|^2 .
+\end{equation}
+
+\emph{Oscillation.} Let $Q\in\cQ(I)$, $Q\in\cC_j$, $\nu(Q)>0$. The distance of $x$ from $Q$ is at least $\frac12|Q|$. Since $\int\Delta_{Q'}f\,\nu=0$,
+\[
+\Bigl|\int_Q\frac{f(y)-[f]_Q}{x-y}\,\nu(y)\,dy\Bigr|\le\frac C{|Q|^2}\sum_{Q'\subset Q}|Q'|\,\nu(Q')^{1/2}\delta_{Q'}\le\frac C{|Q|}\Bigl(\sum_{Q'\subset Q}\frac{|Q'|}{|Q|}\nu(Q')\Bigr)^{1/2}e_Q\le CA^{1/2}128^{j/2}e_Q ,
+\]
+because the last sum is at most $\sum_{i\ge j}16^{j-i}\nu(Q)\le2A2^{-j}$. We have $e_{I_i}\le4e_I$ and $e_{I^{[l]}}\le4e_{I^{(l-1)}}$. So these terms contribute at most $CA^{1/2}\sum_{l\le k}128^{l/2}e_{I^{(l)}}$ to $|H(f\nu)(x)|$. As above, after squaring, multiplication by $\lambda(J_I)$ and summation over all $I$ we get at most $CA\sum_Qe_Q^2\le CA\|f\|^2$.
+
+\emph{Averages.} Let $h_Q(x)=\int_Q\frac{\nu(y)}{x-y}dy$. There remains the sum
+\[
+\sum_{Q\in\cQ(I)}[f]_Qh_Q=[f]_I\sum_{Q\in\cQ(I)}h_Q+\sum_{Q\in\cQ(I)}([f]_Q-[f]_I)h_Q ,
+\]
+where the terms with $\nu(Q)=0$ are omitted. We begin with the second sum. We have $|h_Q|\le2\cdot16^jm_j$ for $Q\in\cC_j$ and $|[f]_{Q_i}-[f]_Q|\le\nu(Q_i)^{-1/2}\delta_Q$. So the terms with $Q=I_i$ are at most $2\cdot16^{k+1}m_{k+1}^{1/2}\delta_I\le CA^{1/2}128^{k/2}\delta_I$. For $1\le l\le k$ we have $|[f]_{I^{[l]}}-[f]_I|\le2\sum_{i=l}^km_i^{-1/2}\delta_{I^{(i-1)}}$. By \eqref{e:mj} $m_{l}\le4m_{l+1}$ if $l+1\le N-1$, and so $\sum_{l\le i}16^lm_l\le\frac43\,16^im_i$ for $i\le k\le N-1$. Hence
+\[
+\sum_{l=1}^k\bigl|[f]_{I^{[l]}}-[f]_I\bigr||h_{I^{[l]}}|\le4\sum_{i=1}^km_i^{-1/2}\delta_{I^{(i-1)}}\sum_{l\le i}16^lm_l\le C\sum_{i=1}^k16^im_i^{1/2}\delta_{I^{(i-1)}}\le CA^{1/2}\sum_{i=1}^k128^{i/2}\delta_{I^{(i-1)}} .
+\]
+As before, these terms contribute at most $CA\sum_Q\delta_Q^2\le CA\|f\|^2$.
+
+The first sum is estimated with the zeros of $H\gamma$. \emph{We claim that $|\sum_{Q\in\cQ(I)}h_Q|\le\beta_k8^k$ on $J_I$, where $\beta_k=C\eta$ for $\nu=\gamma$ and $\beta_k=C(1+\eta(N-k))$ for $\nu=\rho$.} For $\nu=\gamma$ the sum is $H\gamma$, and this is \eqref{e:zero}. Let $\nu=\rho$, and let $g_Q(x)=\int_Q\frac{d\gamma(y)}{x-y}$. If $Q\in\cC_j$, then
+\begin{equation}\label{e:hg}
+h_Q=\tfrac78(N-j)g_Q+O(8^j)\qquad\text{on }J_I .
+\end{equation}
+Indeed, for $j\le i<N$ and every $Q'\in\cC_i$ with $Q'\subset Q$ the function $8^i\one_{Z_{Q'}}$ and the measure $\frac78\gamma\one_{Q'}$ have the same mass $\frac78 2^{-i}$. So the difference of their potentials at $x$ is at most $C2^{-i}|Q'||Q|^{-2}$. The sum over the $2^{i-j}$ intervals $Q'$ and over $i\ge j$ is at most $C\sum_{i\ge j}2^{-j}16^{2j-i}\le C8^j$. This is \eqref{e:hg}. Since $H\gamma=\sum_{Q\in\cQ(I)}g_Q$ on $J_I$,
+\[
+\sum_{Q\in\cQ(I)}h_Q=\tfrac78(N-k-1)H\gamma+\tfrac78\sum_{l=1}^k(k+1-l)\,g_{I^{[l]}}+O(8^k).
+\]
+By \eqref{e:dist} $|g_{I^{[l]}}|\le8^l$, so the last sum is $O(8^k)$, and \eqref{e:zero} proves the claim.
+
+By the claim the terms $[f]_I\sum_Qh_Q$ contribute to $\int|H(f\nu)|^2\lambda$ at most
+\[
+\sum_{k<N}\sum_{I\in\cC_k}2\cdot128^{-k}\,64^k\beta_k^2[f]_I^2=2\sum_{k<N}\beta_k^2\,\frac{2^{-k}}{m_k}\sum_{I\in\cC_k}\nu(I)[f]_I^2\le2\|f\|^2\sum_{k<N}\beta_k^2\,\frac{2^{-k}}{m_k} .
+\]
+For $\nu=\gamma$ the last sum is $\sum_{k<N}C\eta^2\le C$. For $\nu=\rho$ it is at most $C\sum_{k<N}\bigl(\frac1{N-k}+\eta^2(N-k)\bigr)\le C(1+\log N+\eta^2N^2)\le CN$, because $\eta^2=1/(1024N)$. This proves $\|H\|^2_{\nu\to\lambda}\le CA$, Proposition~\ref{p:four} and Theorem~\ref{t:H}.
+\end{proof}
+
+\begin{remark}
+For the weight in Theorem~\ref{t:H}(b) the supremum of $\|T\|_{L^2(w)}$ over $T\in\cK_0$ is at least $cN^{3/2}$, by Theorem~\ref{t:max}. So the Hilbert transform is far from being extremal in $\cK_0$ for this weight, in accordance with Theorem~\ref{t:one}(a).
+\end{remark}
+
+\section{Remarks and open questions}\label{s:open}
+
+\begin{enumerate}
+\item[1.] \emph{Other single operators.} Theorem~\ref{t:H} concerns the Hilbert transform. We do not know the largest loss on one weight for other single operators, for instance for one Riesz transform in $\R^n$, $n\ge2$, and for $p\ne2$. For two weights and one operator the loss can be infinite \cite{RS}.
+\item[2.] \emph{The exponent $p$.} The two-weight results hold for $1<p<\infty$: this is Theorem~\ref{t:two}(e), and \eqref{e:dom} gives the upper bound in Theorem~\ref{t:size}(a) for all norms $\|\cdot\|_{p;\sigma\to w}$ and for weak type norms. We do not know the analogues of Theorems~\ref{t:one} and~\ref{t:H} for $p\ne2$.
+\item[3.] \emph{The class $\cK_0$.} We do not know a description of the pairs of weights for which all operators in $\cK_0$ are bounded, nor a family of positive operators that is equivalent to $\cK_0$ in two-weight inequalities. For all martingale transforms on the line see \cite{NTV99}.
+\item[4.] \emph{Fixed moduli of continuity.} In Theorem~\ref{t:size}(c) the exponents $\delta r$ and $C(\Lambda)\delta r$ are different. The exact exponential rate is open.
+\item[5.] \emph{Families that depend on the function.} We compare operators with the supremum over all sparse families, or with one given family. The pointwise bound allows a family that depends on $f$. So it contains more information than the uniform bounds for all $\cA_\cS$, and we do not measure this difference.
+\item[6.] \emph{Inequalities that use cancellation.} Condition (M2) cannot be omitted in Theorem~\ref{t:class}. Let $n=1$, $f=\one_{[0,1)}-\one_{[-1,0)}$ and $\cS=\{[0,2^k):0\le k\le M\}$, a $2$-Carleson family. Then $\|\cA_\cS f\|_1=M+1$, while $\|Tf\|_1\le C_\delta$ for all $T\in\cT^\delta$, since $f$ is a multiple of an atom of $H^1(\R)$. For sparse bounds adapted to such inequalities see \cite{CLR}.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{BB18} C.~Benea and F.~Bernicot, \emph{Conservation de certaines propri\'et\'es \`a travers un contr\^ole \'epars d'un op\'erateur et applications au projecteur de Leray--Hopf}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{68} (2018), no.~6, 2329--2379.
+\bibitem{CLR} J.~M. Conde-Alonso, E.~Lorist and G.~Rey, \emph{Cancellative sparse domination}, unrefereed preprint (2026), arXiv:2603.08446.
+\bibitem{DJ84} G.~David and J.-L. Journ\'e, \emph{A boundedness criterion for generalized Calder\'on--Zygmund operators}, Ann.\ of Math.\ (2) \textbf{120} (1984), no.~2, 371--397.
+\bibitem{DiP26} F.~Di Plinio, \emph{Sparse domination modulo polynomials}, unrefereed preprint (2026), arXiv:2610.09771.
+\bibitem{DP26} K.~Domelevo and S.~Petermichl, \emph{A surprising bound for the $2\times2$ matrix weighted martingale multiplier}, unrefereed preprint (2026), arXiv:2611.29784.
+\bibitem{DPTV} K.~Domelevo, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The matrix $A_2$ conjecture fails, i.e.\ $3/2>1$}, Invent.\ Math.\ (2026), DOI 10.1007/s00222-026-01466-w; arXiv:2402.06961.
+\bibitem{FS72} C.~Fefferman and E.~M. Stein, \emph{$H^p$ spaces of several variables}, Acta Math.\ \textbf{129} (1972), 137--193.
+\bibitem{FHF} V.~Fragkiadaki and I.~Holmes Fay, \emph{Paraproducts, Bloom BMO and sparse BMO functions}, Rev.\ Mat.\ Iberoam.\ \textbf{39} (2023), no.~6, 2079--2118.
+\bibitem{Fuj78} N.~Fujii, \emph{Weighted bounded mean oscillation and singular integrals}, Math.\ Japon.\ \textbf{22} (1977/78), no.~5, 529--534.
+\bibitem{HM} C.~Hoang and K.~Moen, \emph{Muckenhoupt--Wheeden conjectures for sparse operators}, preprint (2016), arXiv:1609.03889.
+\bibitem{Hyt12} T.~P. Hyt\"onen, \emph{The sharp weighted bound for general Calder\'on--Zygmund operators}, Ann.\ of Math.\ (2) \textbf{175} (2012), no.~3, 1473--1506.
+\bibitem{HP13} T.~Hyt\"onen and C.~P\'erez, \emph{Sharp weighted bounds involving $A_\infty$}, Anal.\ PDE \textbf{6} (2013), no.~4, 777--818.
+\bibitem{HRT} T.~P. Hyt\"onen, L.~Roncal and O.~Tapiola, \emph{Quantitative weighted estimates for rough homogeneous singular integrals}, Israel J.\ Math.\ \textbf{218} (2017), no.~1, 133--164.
+\bibitem{Kak22} S.~Kakaroumpas, \emph{Two-weight estimates for sparse square functions and the separated bump conjecture}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{375} (2022), no.~5, 3003--3037.
+\bibitem{Lac13} M.~T. Lacey, \emph{On the separated bumps conjecture for Calder\'on--Zygmund operators}, Hokkaido Math.\ J.\ \textbf{45} (2016), no.~2, 223--242.
+\bibitem{Lac17} M.~T. Lacey, \emph{An elementary proof of the $A_2$ bound}, Israel J.\ Math.\ \textbf{217} (2017), no.~1, 181--195.
+\bibitem{LSU09} M.~T. Lacey, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{Two weight inequalities for discrete positive operators}, preprint (2009), arXiv:0911.3437.
+\bibitem{LSU12} M.~T. Lacey, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{A two weight inequality for the Hilbert transform assuming an energy hypothesis}, J.\ Funct.\ Anal.\ \textbf{263} (2012), no.~2, 305--363.
+\bibitem{Ler13a} A.~K. Lerner, \emph{A simple proof of the $A_2$ conjecture}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2013}, no.~14, 3159--3170.
+\bibitem{Ler13b} A.~K. Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic positive operators}, J.\ Anal.\ Math.\ \textbf{121} (2013), 141--161.
+\bibitem{Ler16} A.~K. Lerner, \emph{On pointwise estimates involving sparse operators}, New York J.\ Math.\ \textbf{22} (2016), 341--349.
+\bibitem{Ler26} A.~K. Lerner, \emph{Sparse domination of Calder\'on--Zygmund operators by mean oscillations}, unrefereed preprint (2026), arXiv:2605.25919.
+\bibitem{LN} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; numbering of arXiv:1508.05639.
+\bibitem{Li26} J.~Li, \emph{Local endpoint characterizations via oscillatory sparse domination}, unrefereed preprint (2026), arXiv:2611.33783.
+\bibitem{NPTV} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306.
+\bibitem{NTV99} F.~Nazarov, S.~Treil and A.~Volberg, \emph{The Bellman functions and two-weight inequalities for Haar multipliers}, J.\ Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928.
+\bibitem{Nie} Z.~Nieraeth, \emph{The Muckenhoupt condition}, J.\ Funct.\ Anal.\ \textbf{290} (2026), no.~1, 111209; numbering of arXiv:2405.20907.
+\bibitem{Pet07} S.~Petermichl, \emph{The sharp bound for the Hilbert transform on weighted Lebesgue spaces in terms of the classical $A_p$ characteristic}, Amer.\ J.\ Math.\ \textbf{129} (2007), no.~5, 1355--1375.
+\bibitem{RS} M.~C. Reguera and J.~Scurry, \emph{On joint estimates for maximal functions and singular integrals on weighted spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), no.~5, 1705--1717.
+\bibitem{Rut16} D.~V. Rutsky, \emph{$A_1$-regularity and boundedness of Riesz transforms in Banach lattices of measurable functions}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{447} (2016), 113--122; English transl., J.\ Math.\ Sci.\ (N.Y.) \textbf{229} (2018), no.~5, 561--567.
+\bibitem{Saw82} E.~T. Sawyer, \emph{A characterization of a two-weight norm inequality for maximal operators}, Studia Math.\ \textbf{75} (1982), no.~1, 1--11.
+\bibitem{Tre15} S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators}, in: Operator-related function theory and time-frequency analysis, Abel Symp.\ \textbf{9}, Springer, 2015, pp.~185--195.
+\bibitem{Tsu14} Y.~Tsutsui, \emph{$A_\infty$ constants between BMO and weighted BMO}, Proc.\ Japan Acad.\ Ser.\ A Math.\ Sci.\ \textbf{90} (2014), no.~1, 11--14.
+\end{thebibliography}
+
+\end{document}

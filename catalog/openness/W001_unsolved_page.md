@@ -87,7 +87,7 @@
 - Best known results now:
   - $S\supseteq\{k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2\}$, since $n\in S$ implies $nk^2\in S$.
   - For $n\le20$ the open values are 7, 11, 13, 14, 17, 19 (my tabulation of the known constructions).
-  - No impossibility result is known for polygonal or disconnected pieces. For triangular tiles, primes $N>3$ are impossible.
+  - No impossibility result is known for polygonal or disconnected pieces (written on 6 December 2026; for 5 convex pieces see the last line of this block). For triangular tiles, primes $N>3$ are impossible.
 - Searches done (2026-12-06):
   - MathOverflow:
     - "equilateral triangle congruent" → 30;

@@ -6,3 +6,4 @@
    two equal Gaussians -0.7485
    narrow on wide -0.2947
    random sum 0 -1.3855
+   random sum 1 -0.9621
