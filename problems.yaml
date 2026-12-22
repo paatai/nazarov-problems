@@ -3697,7 +3697,7 @@ problems:
   - bodies of revolution
   - Petty projection inequality
   recorded: '2026-12-22 04:02 PT'
-  recorded_commit: '8b6c5009'
+  recorded_commit: '15abc3b4'
 - id: N109
   slug: bonnesen-klee-uniqueness-from-maximal-sections-a
   title: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions

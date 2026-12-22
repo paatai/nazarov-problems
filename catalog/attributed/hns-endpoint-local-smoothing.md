@@ -1,6 +1,6 @@
 # Endpoint (ε = 0) local smoothing conjecture for the wave equation (Heo–Nazarov–Seeger)
 
-**Status: PARTIALLY SOLVED** (updated 2026-12-22; see sheet N219). For \(d=2\) the conjecture holds for all \(4<p<\infty\), by a theorem of Lai (preprint of December 2026; proof checked twice by this project) and the method of Heo–Nazarov–Seeger. For \(d\ge4\) it was known for \(p>\frac{2(d-1)}{d-3}\) (Heo–Nazarov–Seeger 2011); this project has the whole range \(p>\frac{2d}{d-1}\) (for \(p\le\frac{2(d+1)}{d-1}\) on the basis of the manuscript of N158). Open for \(d=3\). Before Lai's preprint: Roos–Seeger (2025): "no such endpoint bound is currently available in dimensions two and three".
+**Status: PARTIALLY SOLVED in the literature; ANSWERED with this project: true for every \(d\ge2\)** (updated 2026-12-22; see sheet N219). For \(d=2\) the conjecture holds for all \(4<p<\infty\), by a theorem of Lai (preprint of December 2026; proof checked twice by this project) and the method of Heo–Nazarov–Seeger. For \(d\ge4\) it was known for \(p>\frac{2(d-1)}{d-3}\) (Heo–Nazarov–Seeger 2011); this project has the whole range \(p>\frac{2d}{d-1}\) for every \(d\ge3\) (for \(p\le\frac{2(d+1)}{d-1}\) on the basis of the manuscript of N158 and of a preprint of Temur). Nothing remains open. Before Lai's preprint: Roos–Seeger (2025): "no such endpoint bound is currently available in dimensions two and three".
 
 ## Origin
 Y. Heo, F. Nazarov, A. Seeger, *Radial Fourier multipliers in high dimensions*, Acta Math. 206 (2011). They refine Sogge's local smoothing conjecture to its endpoint form, and prove that form for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\).
@@ -24,7 +24,7 @@ For \(d\ge2\) and \(p>\frac{2d}{d-1}\),
 with no \(\varepsilon\)-loss. In GWZ's normalisation for \(d=2\): the planar local smoothing estimate holds with \(\alpha=\frac12-\frac2p\) for all \(p>4\).
 
 ## Known
-- **Endpoint (\(\varepsilon=0\)) form:** known for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\) (HNS, via Wolff-type \(\ell^p\) decoupling), and for all \(4<p<\infty\) if \(d=2\) (see above); by this project for all \(p>\frac{2d}{d-1}\) if \(d\ge4\). For general functions nothing is known for \(d=3\).
+- **Endpoint (\(\varepsilon=0\)) form:** known for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\) (HNS, via Wolff-type \(\ell^p\) decoupling), and for all \(4<p<\infty\) if \(d=2\) (see above); by this project for all \(p>\frac{2d}{d-1}\) if \(d\ge3\).
 - **Sogge's \(\varepsilon\)-loss version:**
   - all \(p\) when \(d=2\) (Guth–Wang–Zhang 2020);
   - \(p\ge\frac{2(d+1)}{d-1}\) (Bourgain–Demeter decoupling);
@@ -32,4 +32,4 @@ with no \(\varepsilon\)-loss. In GWZ's normalisation for \(d=2\): the planar loc
 - **Radial and \(L^p_{\rm rad}(L^2_{\rm sph})\) versions:** proved (Müller–Seeger).
 
 ## Assessment
-Precise, and famous-hard: it strengthens the local smoothing conjecture, which was open for \(d\ge3\) until October 2026 (see sheet N158). Not a near-term target. A modest but precise sub-goal would be any endpoint bound for \(d=3\), or extending the HNS range in high dimensions using modern decoupling.
+Precise, and famous-hard: it strengthens the local smoothing conjecture, which was open for \(d\ge3\) until October 2026 (see sheet N158). (Assessment of 6 December 2026; since then answered, see above.)

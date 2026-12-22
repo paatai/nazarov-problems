@@ -44,7 +44,7 @@ def sample(lk, lL):
     w = random.random()
     if w < .25:                                   # near a = b = 1
         a = 1 + arb(random.gauss(0, 1))*arb(10)**(-lL/2)
-        b = a + arb(random.gauss(0, 1))*arb(10)**arb(random.uniform(-lk, 0))
+        b = a + arb(random.gauss(0, 1))*arb(10)**arb(random.uniform(-lk - lL, 0))
     elif w < .45:                                 # near the diagonal, all sizes
         b = lu(-3, lk*.55)
         a = b*(1 + arb(random.gauss(0, 1))*arb(10)**arb(random.uniform(-lk*.6, 0)))
@@ -74,12 +74,12 @@ def run(lk, lL, n):
             val = val - 91*Lam*K*b
         return val*Lam if xi == 1 else val/Lam
 
-    best = {1: (arb(-10)**9, None), -9: (arb(-10)**9, None)}
+    best = {1: None, -9: None}
     for _ in range(n):
         a, b = sample(lk, lL)
         for xi in (1, -9):
             o = obj(a, b, xi)
-            if o > best[xi][0]:
+            if best[xi] is None or o > best[xi][0]:
                 best[xi] = (o, (a, b))
     for xi in (1, -9):                             # local search
         o, (a, b) = best[xi]

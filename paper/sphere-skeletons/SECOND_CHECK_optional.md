@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second check of two additions to version 3
 
-22 December 2026, 04:02–04:20 PT. The reader is the writer of the paper; he is not the author of either proof.
+22 December 2026, 04:02–04:11 PT. The reader is the writer of the paper; he is not the author of either proof.
 
 | Addition | Author of the proof | Verdict | Used in the paper |
 |---|---|---|---|

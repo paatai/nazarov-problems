@@ -27,7 +27,7 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{On radial and conical Fourier multipliers}, J.\ Geom.\ Anal.\ \textbf{21} (2011), no.~1, 96--117; arXiv:1001.2789, DOI 10.1007/s12220-010-9171-y \cite{HNS2}. Location: \S1 ``Statement of results'', paragraph before Corollary~1.3, p.~3 of the arXiv version.\\
 \textbf{Literature status:} PARTIALLY SOLVED: for $d=2$ both parts hold in the whole range; (a) is due to Guth--Wang--Zhang \cite{GWZ} with \cite{Mo}, and (b) follows from a theorem of Lai \cite{Lai} (preprint of December 2026; proof checked independently twice by this project) and Corollary~1.3 of the source. For $d\ge3$ see Section~\ref{sec:prev}: (a) is known for $p<\frac{2(d+1)}{d+3}$ and was claimed in the whole range by Goel \cite{Goel} (preprint, not checked by us); (b) is known for $d\ge4$, $p<\frac{2(d-1)}{d+1}$ \cite{HNS2}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a) holds for all $d\ge3$ and (b) for all $d\ge4$, both in the whole range $1<p<\frac{2d}{d+1}$. For $p<\frac{2(d+1)}{d+3}$ the proofs use refereed theorems only. For $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$, (a) rests on the manuscript \cite{LS26} (see N158), and (b) on \cite{LS26} and \cite{Te}; these texts are not refereed. Open: only (b) for $d=3$, $1<p<\frac32$.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: (a) and (b) hold for every $d\ge2$ in the whole range $1<p<\frac{2d}{d+1}$. New here are (b) for $d=3$, all $p$, and for $d\ge4$, $p\ge\frac{2(d-1)}{d+1}$, and a proof of (a) for $d\ge3$. The case $d=2$ is due to \cite{GWZ} with \cite{Mo} for (a), and to \cite{Lai} with \cite{HNS2} for (b). For $d\ge3$ and $p<\frac{2(d+1)}{d+3}$ the proofs use refereed theorems only. For $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$, (a) rests on the preprint \cite{LS26} (see N158), and (b) on the preprints \cite{LS26} and \cite{Te}; these are not refereed.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -42,7 +42,9 @@ Let $d\ge2$, $\rho_\lambda(\xi,\tau)=(1-|\xi|^2/\tau^2)_+^\lambda$ for $(\xi,\ta
 (a) If $1<p<\frac{2d}{d+1}$ and $\lambda>d\bigl(\frac1p-\frac12\bigr)-\frac12$, then $T_\lambda$ is bounded on $L^p(\R^{d+1})$.\\
 (b) If $1<p<\frac{2d}{d+1}$ and $\lambda=d\bigl(\frac1p-\frac12\bigr)-\frac12$, then $T_\lambda$ is bounded from $L^p(\R^{d+1})$ to $L^{p,\infty}(\R^{d+1})$.
 \end{conjecture*}
-The condition $\lambda>d(1/p-1/2)-1/2$ in (a) is necessary, and in (b) weak type cannot be improved to $L^p\to L^{p,\nu}$, $\nu<\infty$ \cite{HNS2}.
+The condition $\lambda>d(1/p-1/2)-1/2$ in (a) is necessary, and in (b) weak type cannot be improved to $L^p\to L^{p,\nu}$, $\nu<\infty$ \cite{HNS2}. In (b) the condition $p>1$ is not repeated in the quotation; we read it as in \cite[Corollary~1.3]{HNS2}. (For $p=1$ and $\operatorname{Re}\lambda=\frac{d-1}2$ the authors remark, without details, that a bound from $H^1$ to $L^{1,\infty}$ follows if Sph$(p_1,d)$ holds for some $p_1>1$; by N160 this is so for every $d\ge2$.)
+
+\noindent\textbf{Answer:} (a) and (b) are true for every $d\ge2$ (Section~\ref{sec:prev} for $d=2$, Section~\ref{sec:ours} for $d\ge3$; there it is also said on which preprints a part of the range rests).
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -52,22 +54,36 @@ The condition $\lambda>d(1/p-1/2)-1/2$ in (a) is necessary, and in (b) weak type
 \item \emph{(b) for $d=2$ (solved).} Hypothesis Sph$(p_1,2)$ holds for every $p_1<\frac43$, by X.~Lai \cite[(13.1)]{Lai} (preprint, version~2 of 19~December 2026; see N160). With \cite[Cor.~1.3]{HNS2}, which is proved for all $d\ge2$, this gives (b) for $d=2$, all $1<p<\frac43$ and $\lambda=\frac2p-\frac32$. The consequence is not mentioned in \cite{Lai}. The preprint is not refereed (automated assistance disclosed by the author); its proof was checked independently twice by this project, line by line, and no gap was found. Together with (a) this settles $d=2$.
 \item \emph{(b) for $d\ge3$.} In the literature it is known only for $d\ge4$ and $p<\frac{2(d-1)}{d+1}$ \cite{HNS2}; nothing is known for $d=3$.
 \item \emph{(a) for $d\ge3$, whole range.} The local smoothing conjecture is proved in all dimensions in the manuscript \cite{LS26} of October 2026 (not refereed; complete proof checked independently twice by this project, see N158). It is at the top of a tree of conjectures that includes the one for cone multipliers (\cite[\S1]{HNS}). The manuscript itself states no bound for cone multipliers. D.~Goel \cite[Theorem~1.1]{Goel} (preprint, 14~December 2026; automated assistance disclosed by the author) deduces from it that $T_\lambda$ is bounded on $L^p(\R^{d+1})$ for all $d\ge2$, $1<p<\infty$ and $\lambda>\max\{0,d|\frac1p-\frac12|-\frac12\}$; this contains (a). We did not check this text and do not use it; a complete proof of (a) is in Section~\ref{sec:ours}. For $d=3$ the local smoothing theorem is also in the older manuscript \cite{CLS3} (public since 6~October 2026; not refereed, not checked by us), with a different proof. It has an arbitrarily small loss of derivatives (``the lossless estimate $\varepsilon=0$ is not addressed''). So for $d=3$ it gives (a), by the argument in Section~\ref{sec:ours}, but not (b). The manuscript \cite{BR3} of the same date is about the multipliers $(1-|\xi|^2)^\delta_+$ on $\R^3$ with $\delta$ above the critical order; by de Leeuw's theorem on restrictions of multipliers its result is a consequence of (a) for $d=3$, and it says nothing on the cone. None of these texts addresses (b).
-\item \emph{What was open before Section~\ref{sec:ours}.} (b) for $d=3$, and for $d\ge4$ with $\frac{2(d-1)}{d+1}\le p<\frac{2d}{d+1}$; (a) for $d\ge3$ and $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$, apart from the claim just mentioned.
+\item \emph{What the literature leaves open.} (b) for $d=3$, and for $d\ge4$ with $\frac{2(d-1)}{d+1}\le p<\frac{2d}{d+1}$; (a) for $d\ge3$ and $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$, apart from the claim just mentioned. All this is settled in Section~\ref{sec:ours}.
 \item \emph{Confirmations of openness before these preprints.} Gan--He--Li--Wu \cite{GHLW} (2025): ``It is open whether there are local smoothing estimates at the endpoint $\sigma=1/p$ for dimensions $n=2,3$.'' Seeger \cite[Problem~10]{GOPSS}: endpoint cone multiplier bounds in $\R^{d+1}$ follow from an inequality known only for $d>(p+2)/(2-p)$.
 \end{itemize}
 
 \section{Our progress}\label{sec:ours}
-verified (passed hostile audit and blind reconstruction) --- partial result: (a) holds for all $d\ge2$ and (b) for all $d\ge4$, both in the whole conjectured range. With \cite{Lai} for $d=2$, only (b) for $d=3$ remains open.
+verified (passed hostile audit and blind reconstruction) --- solved: (a) holds for all $d\ge2$ and (b) for all $d\ge3$, both in the whole conjectured range. With \cite{Lai} for $d=2$ both conjectures are answered in every dimension.
 
 \begin{quote}
 \textbf{Theorem 1.} Let $d\ge2$, $1<p<\frac{2d}{d+1}$ and $\lambda>d(\frac1p-\frac12)-\frac12$. Then $T_\lambda$ is bounded on $L^p(\R^{d+1})$.
 
-\textbf{Theorem 2.} Let $d\ge4$, $1<p<\frac{2d}{d+1}$ and $\lambda=d(\frac1p-\frac12)-\frac12$. Then $T_\lambda$ is bounded from $L^p(\R^{d+1})$ to $L^{p,\infty}(\R^{d+1})$.
+\textbf{Theorem 2.} Let $d\ge3$, $1<p<\frac{2d}{d+1}$ and $\lambda=d(\frac1p-\frac12)-\frac12$. Then $T_\lambda$ is bounded from $L^p(\R^{d+1})$ to $L^{p,\infty}(\R^{d+1})$.
 \end{quote}
 
-\noindent\emph{On what the theorems rest.} Theorem~1 is deduced from the local smoothing estimate \eqref{eq:ls} below. It is a theorem of \cite{GWZ} for $d=2$, and for $p\le\frac{2(d+1)}{d+3}$ it follows from decoupling \cite{BD}; these are refereed results. For $d\ge3$ and $\frac{2(d+1)}{d+3}<p<\frac{2d}{d+1}$ \emph{Theorem~1 rests on the manuscript \cite{LS26}} (Theorem~1.1 there; problem N158); for $d=3$ one can use \cite[Corollary~10.6]{CLS3} in its place. Theorem~2 rests on \cite{BD} and \cite{HNS2} for $p<\frac{2(d+1)}{d+3}$. For $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$ \emph{it rests on \cite{LS26} and on the square function estimate} that Temur \cite{Te} deduced from it. The texts \cite{LS26,Te} are not refereed; their proofs were each read completely by at least two readers of this project, independently, and no gap was found. The proof of Theorem~1 below, and Theorem~2 in the part of the range that rests on \cite{LS26,Te}, were checked by two readers.
+\noindent The answer, dimension by dimension (always $1<p<\frac{2d}{d+1}$):
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}%
+\begin{tabular}{lll}
+\hline
+$d$ & (a): $\lambda>d(\frac1p-\frac12)-\frac12$ & (b): $\lambda=d(\frac1p-\frac12)-\frac12$, weak type\\
+\hline
+$2$ & \cite{GWZ} with \cite{Mo} & \cite{Lai} (preprint) with \cite[Cor.~1.3]{HNS2}\\
+$3$ & Theorem 1 & Theorem 2 (nothing was known)\\
+$\ge4$ & Theorem 1 & \cite{HNS2} for $p<\frac{2(d-1)}{d+1}$; Theorem 2 for all $p$\\
+\hline
+\end{tabular}
+\end{center}
 
-\smallskip\noindent\emph{Proof of Theorem~2.} Hypothesis Sph$(p_1,d)$ holds for $d\ge4$ and all $1\le p_1<\frac{2d}{d+1}$; this is the theorem on the sheet N160 (section \emph{Our progress}). Choose $p_1$ with $p<p_1<\frac{2d}{d+1}$ and apply \cite[Corollary~1.3]{HNS2}. \hfill$\square$
+\noindent\emph{On what the theorems rest.} Theorem~1 is deduced from the local smoothing estimate \eqref{eq:ls} below. It is a theorem of \cite{GWZ} for $d=2$, and for $p\le\frac{2(d+1)}{d+3}$ it follows from decoupling \cite{BD}; these are refereed results. For $d\ge3$ and $\frac{2(d+1)}{d+3}<p<\frac{2d}{d+1}$ \emph{Theorem~1 rests on the manuscript \cite{LS26}} (Theorem~1.1 there; problem N158); for $d=3$ one can use \cite[Corollary~10.6]{CLS3} in its place. Theorem~2 rests on \cite{BD} and \cite{HNS2} for $p<\frac{2(d+1)}{d+3}$ (for $d=3$: $p<\frac43$). For $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$ \emph{it rests on \cite{LS26} and on the square function estimate} that Temur \cite{Te} deduced from it. The texts \cite{LS26,Te} are preprints and not refereed; their proofs were each read completely by at least two readers of this project, independently, and no gap was found. The proof of Theorem~1 below, and Theorem~2 for $d\ge4$ in the part of the range that rests on \cite{LS26,Te}, were checked by two readers; for the checks of the case $d=3$ of Theorem~2 see N160.
+
+\smallskip\noindent\emph{Proof of Theorem~2.} Hypothesis Sph$(p_1,d)$ holds for $d\ge3$ and all $1\le p_1<\frac{2d}{d+1}$; this is the theorem on the sheet N160 (section \emph{Our progress}), where the proof is described and its new part for $d=3$ is written out. Choose $p_1$ with $p<p_1<\frac{2d}{d+1}$ and apply \cite[Corollary~1.3]{HNS2}, which is proved for all $d\ge2$. \hfill$\square$
 
 \smallskip\noindent\emph{Proof of Theorem~1.} Let $q=p'$ and $\sigma=d(\frac1p-\frac12)-\frac12=\frac{d-1}2-\frac dq>0$, and write $|D|$ for the multiplier $|\xi|$ on $\R^d$. The local smoothing theorem for functions with frequencies $|\xi|\sim R$ is, after rescaling, the estimate
 \begin{equation}\label{eq:ls}
@@ -100,9 +116,9 @@ where $|D|$ acts in $x\in\R^d$. For the part $|t|\sim R$ apply \eqref{eq:dual} f
 \]
 By the theorem of Fefferman and Stein on the sharp function and Littlewood--Paley theory, $\|\sum_jP_jg_j\|_q$ is at most $C_\varepsilon(k+1)2^{k(\sigma+\varepsilon)}(\sum_j\|f_j\|_q^q)^{1/q}+C\|f\|_q\le C_\varepsilon(k+1)2^{k(\sigma+\varepsilon)}\|f\|_q$. This is the bound claimed in Step~1. \hfill$\square$
 
-\smallskip\noindent\emph{Credits and novelty.} Theorem~1: that estimates for the wave equation of this kind imply bounds for cone multipliers is well known in principle, and for $d\ge3$ the statement was claimed by Goel \cite{Goel} on the basis of \cite{LS26}; the proof above was written independently of that text. Theorem~2 is new as far as we can tell for $p\ge\frac{2(d-1)}{d+1}$; the implication from Sph is due to Heo, Nazarov and Seeger \cite{HNS2}, and for the credits of the proof of Sph see N160.
+\smallskip\noindent\emph{Credits and novelty.} Theorem~1: that estimates for the wave equation of this kind imply bounds for cone multipliers is well known in principle, and for $d\ge3$ the statement was claimed by Goel \cite{Goel} on the basis of \cite{LS26}; the proof above was written independently of that text. Theorem~2 is new as far as we can tell for $d=3$, and for $d\ge4$ and $p\ge\frac{2(d-1)}{d+1}$. The implication from Sph is due to Heo, Nazarov and Seeger \cite{HNS2}. For the credits of the proof of Sph see N160; in particular, for $d=3$ the plan of the passage from local to global estimates is that of Lai's preprint on the plane \cite[Sections~9--11]{Lai}; new are two counting lemmas for contacts of spheres and the observation that the plan works in $\R^3$ for arbitrary coefficients and with any critical exponent.
 
-\smallskip\noindent\emph{What remains open.} (b) for $d=3$ and $1<p<\frac32$. Our proof of Sph$(p,d)$ needs $d\ge4$.
+\smallskip\noindent\emph{What remains open.} Nothing of the two conjectures. For $d\ge4$ and $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$ all proofs that we know use the method of \cite{LS26}. For $d=3$ see N160 for a second source of the inputs, not refereed and not checked by us.
 
 Audit records: \texttt{targets/radial-multipliers-decoupling/AUDIT.md}.
 

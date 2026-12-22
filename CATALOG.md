@@ -2873,7 +2873,7 @@ Main results: under Hypothesis Sph(p₁, d) (a convolution inequality for spheri
   > It is conjectured that $\rho_\la$ is a multiplier of $\cF L^p(\bbR^{d+1})$ if $\la >d(1/p-1/2)-1/2$ and $1<p<\frac{2d}{d+1}$; this condition is necessary. This conjecture is open in the full $p$-range. … For the endpoint $\la=d(1/p-1/2)-1/2$ one conjectures a weak type $(p,p)$ inequality for $p<\frac{2d}{d+1}$. This endpoint inequality cannot be replaced by a stronger statement such as $L^p\to L^{p,\nu}$ boundedness for $\nu<\infty$.
 - Restatement: For ρ_λ(ξ, τ) = (1 − |ξ|²/τ²)_+^λ on ℝ^{d+1}: (a) ρ_λ ∈ M_p for λ > d(1/p − 1/2) − 1/2, 1 < p < 2d/(d+1); (b) at the critical λ, T_{ρ_λ}: L^p → L^{p,∞} for p < 2d/(d+1).
 - Known in the paper: (b) under Sph(p₁, d) for p < p₁, hence for d ≥ 4, p < 2(d−1)/(d+1) (Corollary 1.3); (a) by Wolff (d = 2) and extensions (Łaba–Wolff, Garrigós–Seeger, Garrigós–Schlag–Seeger, Heo, P062).
-- Assessment: precision=precise, difficulty=famous-hard, note=equivalent in strength to local smoothing-type conjectures; the endpoint (b) in low dimensions is open. Since then: for \(d=2\) both parts hold in the whole range, (a) by Guth–Wang–Zhang and (b) by a theorem of Lai (preprint of December 2026; proof checked twice by this project); by this project (a) holds for all \(d\ge3\) and (b) for all \(d\ge4\), in the whole range (for \(p\ge\frac{2(d+1)}{d+3}\) on the basis of the manuscript of N158); open: (b) for \(d=3\); see sheet N159.
+- Assessment: precision=precise, difficulty=famous-hard, note=equivalent in strength to local smoothing-type conjectures; the endpoint (b) in low dimensions is open. Since then: for \(d=2\) both parts hold in the whole range, (a) by Guth–Wang–Zhang and (b) by a theorem of Lai (preprint of December 2026; proof checked twice by this project); by this project (a) and (b) hold for all \(d\ge3\), in the whole range (for \(p\ge\frac{2(d+1)}{d+3}\) on the basis of the manuscript of N158 and, for (b), of a preprint of Temur). So both conjectures are answered; see sheet N159.
 
 ##### P065-Q2: Range of validity of Hypothesis Sph(p, d) (implicit)
 - Type: implicit open hypothesis — all main results are proved conditionally on Sph(p₁, d) for some 1 < p₁ < 2d/(d+1), which is known only for d ≥ 4, p < 2(d−1)/(d+1).
@@ -2884,7 +2884,7 @@ Main results: under Hypothesis Sph(p₁, d) (a convolution inequality for spheri
   with Hypothesis Sph(p, d): "There is a constant $C$ so that for every $h\in L^{p}(\bbR^d\times \bbR^+;dy\, r^{d-1}dr)$ the inequality $\Big\| \int_{\bbR^d}\int_1^\infty h(y,r) \sigma_r*\psi(\cdot -y) \, dr dy \Big\|_{L^{p}(\bbR^d)} \le C \Big(\iint_{\bbR^d\times \bbR^+} |h(y,r)|^p dy\, r^{d-1}dr\Big)^{1/p}$ holds." and Theorem 0.1: "Hypothesis Sph(p,d) holds for $d\ge 4$, $1\le p<\frac{2(d-1)}{d+1}$."
 - Restatement: For which (p, d) does Sph(p, d) hold? Natural conjecture (not stated explicitly by the authors): all d ≥ 2 and 1 ≤ p < 2d/(d+1).
 - Known in the paper: d ≥ 4, p < 2(d−1)/(d+1) (from P062).
-- Assessment: precision=semi-precise (the conjectured range is only implicit), difficulty=hard, note=the same obstruction as P062-Q1; partial progress in d = 3, 4 (Cladek; Kim) should be checked. Since then: for \(d=2\) the hypothesis holds exactly for \(1\le p<\frac43\) (Lai, preprint of December 2026; proof checked twice by this project), and for \(d\ge4\) exactly for \(1\le p<\frac{2d}{d+1}\) (this project; for \(p\ge\frac{2(d+1)}{d+3}\) on the basis of the manuscript of N158); open: \(d=3\); see sheet N160.
+- Assessment: precision=semi-precise (the conjectured range is only implicit), difficulty=hard, note=the same obstruction as P062-Q1; partial progress in d = 3, 4 (Cladek; Kim) should be checked. Since then: for \(d=2\) the hypothesis holds exactly for \(1\le p<\frac43\) (Lai, preprint of December 2026; proof checked twice by this project), and for \(d\ge3\) exactly for \(1\le p<\frac{2d}{d+1}\) (this project; for \(p\ge\frac{2(d+1)}{d+3}\) on the basis of the manuscript of N158 and of a preprint of Temur). So the range is determined for every \(d\ge2\); see sheet N160.
 
 #### Soft remarks
 - §1, p. 3: "It is not presently clear how to deduce the global statement (ii) directly from (i), without going through (iv) or (v)." (direct proof that L^p → L^{p,ν} boundedness of the cone multiplier T implies the uniform bound for Σ α_k T^{τ_k}).
@@ -6588,7 +6588,7 @@ Search window: one session (about 2.5 h, 2026-12-06). The search is not exhausti
 | `lyons-nazarov-measurable-chromatic-free-group` | Correct value of the measurable chromatic number of the shift graph of \(\mathbb F_n\) | Bernshteyn, Adv. Math. 2019 (arXiv:1604.07349), and arXiv:2105.11557; Marks, ICM erratum | SOLVED: \((2+o(1))\,n/\ln n\) | precise / was hard |
 | `nps-higher-dim-positivity-volume` | \(n\ge3\): optimal lower bound for \(\mathrm{Vol}\{u>0\}\) for harmonic \(u\) with \(u(0)=0\), in terms of the doubling index (NPS 2005 §7.4) | Zhehui Wang arXiv:2609.11444 (2026) | SOLVED (preprint): \(c_n(\log(1+\mathcal N))^{1-n}\), sharp (unrefereed; proof read by two readers of this project; sheets N084, N227) | precise / hard |
 | `anp-lp-relaxation-monotonicity` | Is \(\mathbb E\tau_{p_2}(\epsilon)\le C\,\mathbb E\tau_{p_1}(\epsilon)\) for \(p_1<p_2\), for every graph, profile and \(\epsilon\)? (Amir–Nazarov–Peres Question 6.1). Also the boundary-value rate question | Gan arXiv:2609.03856 (2026) | OPEN (partial: worst-profile comparison with \(p_1=2\) and a log loss) | precise / medium–hard; **possibly tractable** |
-| `hns-endpoint-local-smoothing` | Wave-equation local smoothing with \(\varepsilon=0\) for \(p>\frac{2d}{d-1}\) | Guth–Wang–Zhang, Ann. of Math. 2020 (arXiv:1909.10693); Roos–Seeger arXiv:2511.11283 | PARTIALLY SOLVED (true for \(d=2\) and, by this project, for all \(d\ge4\), in the whole range \(p>\frac{2d}{d-1}\); open: \(d=3\); see sheet N219) | precise / famous-hard |
+| `hns-endpoint-local-smoothing` | Wave-equation local smoothing with \(\varepsilon=0\) for \(p>\frac{2d}{d-1}\) | Guth–Wang–Zhang, Ann. of Math. 2020 (arXiv:1909.10693); Roos–Seeger arXiv:2511.11283 | PARTIALLY SOLVED in the literature; ANSWERED with this project (true for every \(d\ge2\), in the whole range \(p>\frac{2d}{d-1}\); \(d=2\) from a theorem of Lai; see sheet N219) | precise / famous-hard |
 | `nazarov-lebesgue-constants-ball-lower-bound` | \(\int_{\mathbb T^n}\lvert\sum_{k\in\mathbb Z^n\cap NW}e^{ik\cdot x}\rvert\,dx\gtrsim_W\ln^nN\) for every bounded \(W\) containing a ball (Yudin: convex \(W\)); "a natural extension of the Littlewood conjecture" | Liflyand, Online J. Anal. Comb. 1 (2006), §4.2 | OPEN ("still open" in 2006; nothing later found) | precise / hard; **possibly tractable** (\(n=2\), special classes) |
 
 ## Most precise open items that may be tractable
@@ -7231,7 +7231,7 @@ Precise. Medium, and now solved. Of interest mainly as an example of a "left ope
 
 ### Endpoint (ε = 0) local smoothing conjecture for the wave equation (Heo–Nazarov–Seeger)
 
-**Status: PARTIALLY SOLVED** (updated 2026-12-22; see sheet N219). For \(d=2\) the conjecture holds for all \(4<p<\infty\), by a theorem of Lai (preprint of December 2026; proof checked twice by this project) and the method of Heo–Nazarov–Seeger. For \(d\ge4\) it was known for \(p>\frac{2(d-1)}{d-3}\) (Heo–Nazarov–Seeger 2011); this project has the whole range \(p>\frac{2d}{d-1}\) (for \(p\le\frac{2(d+1)}{d-1}\) on the basis of the manuscript of N158). Open for \(d=3\). Before Lai's preprint: Roos–Seeger (2025): "no such endpoint bound is currently available in dimensions two and three".
+**Status: PARTIALLY SOLVED in the literature; ANSWERED with this project: true for every \(d\ge2\)** (updated 2026-12-22; see sheet N219). For \(d=2\) the conjecture holds for all \(4<p<\infty\), by a theorem of Lai (preprint of December 2026; proof checked twice by this project) and the method of Heo–Nazarov–Seeger. For \(d\ge4\) it was known for \(p>\frac{2(d-1)}{d-3}\) (Heo–Nazarov–Seeger 2011); this project has the whole range \(p>\frac{2d}{d-1}\) for every \(d\ge3\) (for \(p\le\frac{2(d+1)}{d-1}\) on the basis of the manuscript of N158 and of a preprint of Temur). Nothing remains open. Before Lai's preprint: Roos–Seeger (2025): "no such endpoint bound is currently available in dimensions two and three".
 
 #### Origin
 Y. Heo, F. Nazarov, A. Seeger, *Radial Fourier multipliers in high dimensions*, Acta Math. 206 (2011). They refine Sogge's local smoothing conjecture to its endpoint form, and prove that form for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\).
@@ -7255,7 +7255,7 @@ For \(d\ge2\) and \(p>\frac{2d}{d-1}\),
 with no \(\varepsilon\)-loss. In GWZ's normalisation for \(d=2\): the planar local smoothing estimate holds with \(\alpha=\frac12-\frac2p\) for all \(p>4\).
 
 #### Known
-- **Endpoint (\(\varepsilon=0\)) form:** known for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\) (HNS, via Wolff-type \(\ell^p\) decoupling), and for all \(4<p<\infty\) if \(d=2\) (see above); by this project for all \(p>\frac{2d}{d-1}\) if \(d\ge4\). For general functions nothing is known for \(d=3\).
+- **Endpoint (\(\varepsilon=0\)) form:** known for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\) (HNS, via Wolff-type \(\ell^p\) decoupling), and for all \(4<p<\infty\) if \(d=2\) (see above); by this project for all \(p>\frac{2d}{d-1}\) if \(d\ge3\).
 - **Sogge's \(\varepsilon\)-loss version:**
   - all \(p\) when \(d=2\) (Guth–Wang–Zhang 2020);
   - \(p\ge\frac{2(d+1)}{d-1}\) (Bourgain–Demeter decoupling);
@@ -7263,7 +7263,7 @@ with no \(\varepsilon\)-loss. In GWZ's normalisation for \(d=2\): the planar loc
 - **Radial and \(L^p_{\rm rad}(L^2_{\rm sph})\) versions:** proved (Müller–Seeger).
 
 #### Assessment
-Precise, and famous-hard: it strengthens the local smoothing conjecture, which was open for \(d\ge3\) until October 2026 (see sheet N158). Not a near-term target. A modest but precise sub-goal would be any endpoint bound for \(d=3\), or extending the HNS range in high dimensions using modern decoupling.
+Precise, and famous-hard: it strengthens the local smoothing conjecture, which was open for \(d\ge3\) until October 2026 (see sheet N158). (Assessment of 6 December 2026; since then answered, see above.)
 
 ### Rigidity of reflectionless measures for the s-Riesz transform (Jaye–Nazarov question)
 

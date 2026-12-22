@@ -108,7 +108,7 @@ Accepted wording for the sheet:
 
 *Not to be claimed:* the bound without the logarithm; uniformity in $R\ge1$ (for $R<R_0(\varepsilon)$ item (1) of the sheet with $\varepsilon^{3+\gamma}$ remains the best bound); sharpness for the upper tail; anything about the variance.
 
-*Status of N225.* The power of $\varepsilon$ belongs to item (1), a partial result of this project towards the question on the variance; it is not one of the source questions. The order of $\operatorname{Var}N(R)$ at the nodal level and the question on level lines stay open. N225 stays **partial**.
+*Status of N225.* The power of $\varepsilon$ belongs to item (1), a partial result of this project around Question 2; it is not itself one of the source questions. Question 2 at the nodal level (the order of $\operatorname{Var}N(R)$, between $cR$ and $CR^{5/2}$) and Question 5 (no unbounded nodal line) stay open; Question 6 was solved in the literature before. N225 stays **partial**. The items on levels $\ell\ne0$ ((5)–(7), powers $3+\gamma$ and $8$) are not touched: the proof here uses the invariance of the count under $F\mapsto tF$ and the evenness in $F$, which hold only at the level $0$.
 
 *Sentences that become outdated:* the head and the remark after item (2) of the sheet N225 (power $3+\gamma$); `paper/nodal-concentration-exponent/main.tex`, open problem (4) ("We have not treated the random plane wave …"); `targets/nodal-concentration-exponent/AUDIT.md` (power for N225).
 

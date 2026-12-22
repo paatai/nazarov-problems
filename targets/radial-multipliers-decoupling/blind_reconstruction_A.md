@@ -641,3 +641,9 @@ Search on December 22, 2026, between 00:12 and 00:23 Pacific time (four queries)
 *Unrefereed work.* The preprint no. 2612.04130 (December 2026) announces the characterization for a fixed annulus for all $d\ge3$ and $1<p<\frac{2d}{d+1}$. According to its introduction it relies on two further unrefereed results (critical local smoothing for the wave equation, a reverse square function estimate for the cone). I saw only the abstract, the statements and the outline and did not check it. If it is correct, it contains Theorem U, part 1; with Theorem G it would give the global characterization in the same range. The preprint no. 2612.04146 treats $d=2$, $p<\frac43$. Neither is used here.
 
 *Verdict.* I found no refereed proof of Theorem U, of Theorem S, or of Corollary W in the stated ranges, and nothing refereed for $d=3$ beyond the restricted strong type estimate above. Theorem G is close to the reduction in [HNS, Sections 7, 8]; I did not find it stated in this form. The proofs above depend only on refereed work.
+
+---
+
+## Note of the recorder on Section 11b (22 December 2026; the text above is unchanged)
+
+*Credits.* The passage from local to global estimates in Section 11b follows Sections 9 and 10 of X. Lai, *Radial Fourier multipliers in the plane*, Hexagon preprint 2612.04146v2, closely, including the merging step (Lemma 21; his Section 9.3). New for $d=3$ are the counting Lemmas 20 and 11, in place of his Propositions 7.1 and 8.2. This correction was required by `audit_hostile_d3_B.md`, Section 5. A table is at the end of `blind_reconstruction_d3_B.md`, which contains the final version of the proof for $d=3$.
