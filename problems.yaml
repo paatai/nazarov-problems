@@ -266,7 +266,7 @@ problems:
   year: 2001
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answered for the interpretation proposed in the source: the supremum in the Bellman equation is 0 and is attained at a non-zero control, in the viscosity sense for functions that are not smooth. If the admissible moves are exactly those that run inside the state space (for example, if it is convex and all moves in it are admissible) and gains are additive, the equation is necessary and sufficient: the estimate holds if and only if the equation, with natural side conditions, has a solution, and then the Bellman function, smooth or not, is the least solution. In general a solution need not give the estimate (dyadic BMO on a parabolic strip; the inverse Hölder inequality of the source with a given exponent), and the Bellman function need not be a solution (an example on a non-convex state space; the distribution function for the dyadic square function). In the other four of the five problems of the source the equation is necessary and sufficient. New as far as we can tell in this generality; the method is standard in the theory of viscosity solutions, and without gains on convex domains the theorem is close to results of Oberman and Oberman–Ruan on convex envelopes; on convex domains the part on supersolutions is known in substance (Nazarov–Treil 1996). Open: for which non-convex state spaces the equation characterizes the dyadic Bellman function; uniqueness classes.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answered for the interpretation proposed in the source: the supremum in the Bellman equation is 0 and is attained at a non-zero control, in the viscosity sense for functions that are not smooth. If the admissible moves are exactly those that run inside the state space (for example, if it is convex and all moves in it are admissible) and gains are additive, the equation is necessary and sufficient: the estimate holds if and only if the equation, with natural side conditions, has a solution, and then the Bellman function, smooth or not, is the least solution. If all internal moves are admissible (there may be others) and the bonus is finite and locally bounded from below, solvability is still necessary: whenever the estimate holds, the equation has a solution, also for gains that are not additive. But in general a solution need not give the estimate (dyadic BMO on a parabolic strip; the inverse Hölder inequality of the source with a given exponent), and the Bellman function need not be a solution (an example on a non-convex state space; the distribution function for the dyadic square function). In the other four of the five problems of the source the equation is necessary and sufficient. New as far as we can tell in this generality; the method is standard in the theory of viscosity solutions, and without gains on convex domains the theorem is close to results of Oberman and Oberman–Ruan on convex envelopes; on convex domains the part on supersolutions is known in substance (Nazarov–Treil 1996). Open: for which non-convex state spaces the equation characterizes the dyadic Bellman function; uniqueness classes.'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: 'P. Ivanisvili, N. Osipov, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Trans. Amer. Math. Soc. 368 (2016); BMO class: Bellman function = minimal locally concave solution'
@@ -279,7 +279,7 @@ problems:
   target: bellman-equation-solvability
   progress: full
   result: solved
-  short_title: 'Is solvability of the Bellman equation necessary or sufficient? — answered for the reading of the source (viscosity sense): both for convex state spaces with additive gains, where the Bellman function is the least solution; in general a solution need not give the estimate, and the Bellman function need not be a solution'
+  short_title: 'Is solvability of the Bellman equation necessary or sufficient? — answered for the reading of the source (viscosity sense): both for convex state spaces with additive gains, where the Bellman function is the least solution; in general necessary (if all internal moves are admissible), but a solution need not give the estimate, and the Bellman function need not be a solution'
   keywords:
   - Bellman function
   - viscosity solutions
@@ -287,7 +287,7 @@ problems:
   - Bellman equation
   - stochastic control
   - least supersolution
-  recorded: '2026-12-21 17:11 PT'
+  recorded: '2026-12-21 18:50 PT'
   recorded_commit: 'ff057120'
 - id: N013
   slug: operators-that-almost-intertwine-two-singular-un
@@ -1479,7 +1479,7 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes in all three parts. There are a translation-invariant matching between the lattice √π Z² and the zeros of the Gaussian entire function, and a transportation of the measure m/π to the zeros, with tails C exp(−cR⁴), and the same holds for the infinite Ginibre process. By the hole probabilities the exponent R⁴ is optimal. The known bound for the zeros was exp(−cR⁴/log R); for the Ginibre process only polynomial moments were known. The matching with the zeros is a quasi-local function of independent labels with exponentially decaying correlations (sheet N073). For Gaussian perturbations of the lattice the question was answered by Elboim, Spinka and Yakir. New as far as we can tell, except that a manuscript of December 2026, which was removed from its repository, claimed both matchings by a different argument; so no priority is claimed for the statements. A talk of October 2026 (G. Pete, joint work with Á. Timár) announced a general criterion for factor matchings with the lattice; no text is available, and we do not know whether it covers these two processes. Open: a matching with these tails that is a function of the point set alone'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes in all three parts. There are a translation-invariant matching between the lattice √π Z² and the zeros of the Gaussian entire function, and a transportation of the measure m/π to the zeros, with tails C exp(−cR⁴), and the same holds for the infinite Ginibre process. By the hole probabilities the exponent R⁴ is optimal. The same tails are possible for every translation-invariant simple process of this intensity whose smooth linear statistics are sub-Gaussian at all scales ≥ 1. The known bound for the zeros was exp(−cR⁴/log R); for the Ginibre process only polynomial moments were known. The matching with the zeros is a quasi-local function of independent labels with exponentially decaying correlations (sheet N073). For Gaussian perturbations of the lattice the question was answered by Elboim, Spinka and Yakir. New as far as we can tell, except that a manuscript of December 2026, which was removed from its repository, claimed both matchings by a different argument; so no priority is claimed for the statements. A talk of October 2026 (G. Pete, joint work with Á. Timár) announced a general criterion for factor matchings with the lattice; no text is available, and we do not know whether it covers these two processes. Open: a matching with these tails that is a function of the point set alone'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: D. Elboim, Y. Spinka, O. Yakir, Optimal matchings of randomly perturbed lattices, Int. Math. Res. Not. IMRN 2026 — solves the part on Gaussian perturbations of the lattice (matching tails exp(−cr⁴)); the parts on GEF zeros and the Ginibre process are posed there as open questions
@@ -1499,7 +1499,7 @@ problems:
   - hole probability
   - Ginibre process
   - linear statistics of determinantal processes
-  recorded: '2026-12-21 18:06 PT'
+  recorded: '2026-12-21 18:50 PT'
   recorded_commit: 'ddbb51a8'
 - id: N064
   slug: tail-of-the-length-of-the-gradient-curve-to-the
@@ -3054,7 +3054,7 @@ problems:
   year: 2026
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. If K is an origin-symmetric convex body in the plane and K^D = lambda K for one D in (0, 1/2) and some lambda > 0, then K is an ellipse; no smoothness and no closeness to an ellipse is assumed. Proof: K^D = lambda K says that the chord with normal e at the level lambda h_K(e) has its midpoint at lambda X(e), where X(e) is the boundary point with normal e; hence for every quadratic form Q the derivative of Q along the boundary at X(e) is, up to a positive factor, the difference of the values of Q at the two ends of the chord. So the number of critical points of Q on the boundary cannot change when Q moves, and this forces an ellipse. Three independent proofs were found (constructor and two reconstructions). The same for the body of buoyancy: a planar convex body, symmetric or not, that is homothetic to its body of buoyancy for one density in (0, 1), with any centre of homothety and either sign of lambda, is an ellipse; this answers Question 2 of Zawalski in the plane. It is enough that for one density the body of buoyancy is an affine image of K. In dimension n = p + q >= 3 every convex body invariant under O(p) x O(q) (for q = 1: origin-symmetric bodies of revolution) that is homothetic to its body of flotation for one density is an ellipsoid; for the body of buoyancy this holds for all convex bodies in R^n with an unconditional linear image, and more generally for every K = −K such that the normals of the hyperplane reflections that preserve some linear image of K span R^n. New as far as we can tell, except for the body of buoyancy at density 1/2 (centroid body). The earlier partial results (rigidity in C^2 as D tends to 1/2, uniform C^3 rigidity near ellipses, with explicit constants) are special cases. Open: n >= 3 for other bodies; for the body of flotation, restricted versions for non-symmetric planar bodies'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. If K is an origin-symmetric convex body in the plane and K^D = lambda K for one D in (0, 1/2) and some lambda > 0, then K is an ellipse; no smoothness and no closeness to an ellipse is assumed. Proof: K^D = lambda K says that the chord with normal e at the level lambda h_K(e) has its midpoint at lambda X(e), where X(e) is the boundary point with normal e; hence for every quadratic form Q the derivative of Q along the boundary at X(e) is, up to a positive factor, the difference of the values of Q at the two ends of the chord. So the number of critical points of Q on the boundary cannot change when Q moves, and this forces an ellipse. Three independent proofs were found (constructor and two reconstructions). The same for the body of buoyancy: a planar convex body, symmetric or not, that is homothetic to its body of buoyancy for one density in (0, 1), with any centre of homothety and either sign of lambda, is an ellipse; this answers Question 2 of Zawalski in the plane. It is enough that for one density the body of buoyancy is an affine image of K. In dimension n = p + q >= 3 every convex body invariant under O(p) x O(q) (for q = 1: origin-symmetric bodies of revolution) that is homothetic to its body of flotation for one density is an ellipsoid; for the body of buoyancy this holds for all convex bodies in R^n with an unconditional linear image, and more generally for every K = −K such that the normals of the hyperplane reflections that preserve some linear image of K span R^n (for n >= 4: at least a hyperplane). New as far as we can tell, except for the body of buoyancy at density 1/2 (centroid body). The earlier partial results (rigidity in C^2 as D tends to 1/2, uniform C^3 rigidity near ellipses, with explicit constants) are special cases. Open: n >= 3 for other bodies; for the body of flotation, restricted versions for non-symmetric planar bodies'
   openness_file: catalog/openness/D_convex.md
   papers: [flotation-homothety-symmetric, flotation-homothety]
   target: flotation-homothety-revolution
@@ -3072,7 +3072,7 @@ problems:
   - outer billiards
   - planar convex geometry
   - Radon curves
-  recorded: '2026-12-21 18:13 PT'
+  recorded: '2026-12-21 18:50 PT'
   recorded_commit: '79a3e642'
 - id: N124
   slug: a-continuum-of-affinely-inequivalent-non-ellipti

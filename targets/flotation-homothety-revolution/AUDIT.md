@@ -47,3 +47,10 @@ Statement: let n ≥ 2 and let K ⊂ R^n be a convex body with an unconditional 
 - Hostile audit E of both proofs by a third worker (bc-e04fc90d; `audit_hostile_E.md`, md5 9549da6439d1ef8c68ae8ab9363b2e18): both VALID, four fixes of wording. For delta = |K|/2 the statement is known (unrefereed preprint of S. Chen, Theorems 10.1 and 10.4); for delta != |K|/2 it is new as far as we can tell, and it says more than the theorem on unconditional bodies only for n >= 4.
 
 **Coordinator's verdict (18:01 PT): VERIFIED** (two independent proofs and a hostile audit of both). Recorded on N123.
+
+## Normals that span a hyperplane, n >= 4: VERIFIED (21 December 2026, 18:49 PT)
+Statement: in the theorem "Fewer reflections" it is enough for n >= 4 that the normals span a subspace of dimension at least n-1.
+- Source: Section 6 of `audit_hostile_E.md` (a remark of the auditor).
+- Hostile audit F (`audit_hostile_F.md`, md5 c943d4f19bb2fefe46285be477d45190): VALID, no mathematical repair; the wording fixes F-2 to F-4 are taken over from `n123_text_R.tex`.
+- Blind reconstruction F, level 1 (`blind_statements_F.md`, `blind_reconstruction_F.md`, md5 ae1c15770bc80947ffc71d8575ec4135): VALID with an own proof.
+Recorded on the sheet N123. The paper `paper/flotation-homothety-symmetric` is unchanged.

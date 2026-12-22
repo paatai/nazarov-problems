@@ -34,7 +34,8 @@
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer for the reading proposed in the source (the supremum is attained at a non-zero control, in the viscosity
 sense): if the state space is convex, all moves in it are admissible and gains are additive, the equation is solvable if and only if the estimate holds, and
-the Bellman function is the least solution; in general a solution need not give the estimate, and the Bellman function need not be a solution --- see the section
+the Bellman function is the least solution. Solvability is necessary in much greater generality (under mild hypotheses the equation has a solution whenever the
+estimate holds), but in general a solution need not give the estimate, and the Bellman function need not be a solution --- see the section
 \emph{Our progress} below.
 
 \section{Statement}
@@ -81,8 +82,9 @@ verified (passed hostile audit and blind reconstruction)
 \smallskip\noindent\textbf{Answer.} We read the Bellman equation as \cite{NTV01} proposes: the supremum is $0$ and is attained at a non-zero control;
 for functions that are not smooth, in the viscosity sense. If the admissible moves are exactly those that run inside the state space (for example, if it is convex and all moves in it are admissible) and gains are
 additive, the equation is necessary and sufficient: the estimate holds if and only if the equation, with natural side conditions, has a solution, and
-then the Bellman function, smooth or not, is the least solution. In general a solution need not give the estimate, and the Bellman function need not
-be a solution. In four of the five problems of \cite{NTV01} the equation is necessary and sufficient; for the inverse H\"older inequality (\S3.2) with a
+then the Bellman function, smooth or not, is the least solution. Solvability remains necessary without these two hypotheses, if all internal
+moves are admissible and the bonus is finite and locally bounded from below: whenever the estimate holds, the equation has a solution (Proposition below). But in general a
+solution need not give the estimate, and the Bellman function need not be a solution. In four of the five problems of \cite{NTV01} the equation is necessary and sufficient; for the inverse H\"older inequality (\S3.2) with a
 given exponent it is not sufficient.
 
 \smallskip\noindent\emph{Setting.} Let $D\subset\R^d$ be the state space and $\Omega\ne\emptyset$ its interior. A \emph{chord} leads from $x$ to
@@ -114,6 +116,14 @@ $B\le V$ for every $V:D\to\R$, continuous in $\Omega$, that satisfies \textup{(P
 \textup{(E)} in $\Omega$. So for every $m:D\to\R$ that is locally bounded from above in $\Omega$, the estimate $B\le m$ holds if and only if
 \textup{(P)} has a solution $V\le m$. If $\mathcal C=\R^d$, then at almost every point of $\{x\in\Omega:B(x)>g(x)\}$ the function $B$ has a second order
 Taylor expansion and satisfies \textup{(E)} literally.}
+
+\smallskip\noindent\textbf{Proposition.} \emph{Let all internal moves from points of $\Omega$ be admissible. There may be other admissible moves, and the gains need not be
+additive. Let $g$ be finite on $D$ and locally bounded from below in $\Omega$. If $B$ is finite on $D$ and locally bounded in $\Omega$, then \textup{(P)} has a solution $V\le B$.}
+\emph{Proof.} At the points of $\Omega$ admit the internal moves only, with the gains $G_0(x,\alpha)=\min\{G(x,\alpha),\int_{-1}^1(1-|t|)f(x+t\alpha,\alpha)\,dt\}$ and
+$H_0(x,\beta)=\min\{H(x,\beta),\int_0^1h(x-t\beta,\beta)\,dt\}$; at the points of $D\setminus\Omega$ change nothing. The Bellman function $B_0$ of this problem satisfies $g\le B_0\le B$, so it
+is finite on $D$ and locally bounded in $\Omega$. The new gains are additive, and since $f$ and $h$ are continuous and homogeneous, $G_0(x,\alpha)\ge f(x,\alpha)-o(|\alpha|^2)$ and
+$H_0(x,\beta)\ge h(x,\beta)-o(|\beta|)$. By Theorem~1, $B_0$ solves (P) for the new problem. But (P1)--(P4) are the same conditions for both problems: they involve only $g$, $f$, $h$, the internal moves,
+and the moves from $D\setminus\Omega$ with their gains. So $V=B_0$ is a solution, and it is the least one.
 
 \smallskip\noindent\textbf{Theorem 2.} \emph{Neither hypothesis of Theorem~1 can be omitted.} In (a)--(c) all chords with positions in $D$ are admissible,
 $\mathcal C=\R^d$, $\mathcal K=\{0\}$ and $f=0$; in (a) and (b) $G=0$.
