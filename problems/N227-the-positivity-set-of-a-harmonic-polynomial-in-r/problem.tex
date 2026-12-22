@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -35,10 +36,11 @@
 (anchor \texttt{\#pr1}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q1.
 Related: the question of Nazarov--Polterovich--Sodin \cite[\S7.4]{NPS} on the positivity volume of harmonic functions,
 catalog id P034-Q4 (problem N084 of this collection).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes, for every $d>0$; more precisely, $m_N$ has the
-exact order $(\log N)^{-2}$. The lower bound also follows from Theorem~1.6 of the unrefereed preprint \cite{Wang}, which has priority; the
-proof here does not use it --- see the section \emph{Our progress} below.
+\textbf{Literature status:} SOLVED (preprint): yes, for every $d>0$. This follows from a theorem of Z.~Wang \cite[Thm.~1.6]{Wang}
+(version~2 of 22~September 2026; unrefereed; automated assistance disclosed by the author) by a short reduction; see Section~\ref{sec:prev}.\\
+\textbf{Our progress:} found already solved in the literature \cite{Wang}; the proof was checked independently twice by this project. We also have a proof of our
+own, by the same scheme, which is verified (passed hostile audit and blind reconstruction) and uses no statement of \cite{Wang}. It includes the exact order: the least
+measure $m_N$ defined below is comparable to $(\log N)^{-2}$ --- see Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -67,6 +69,7 @@ lower bound for the volume of the positivity set of a harmonic function in terms
 (\cite[\S7.4]{NPS}; catalog id P034-Q4, problem N084 of this collection).
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Before the solution}
 \begin{itemize}
 \item \emph{The general harmonic question.} Nazarov, Polterovich and Sodin \cite[\S7.4]{NPS}: ``Let $u$ be a non-zero
 harmonic function on $\mathbb B$ vanishing at the origin. What is the optimal bound for $\operatorname{Vol}(\{u>0\})$ in
@@ -76,40 +79,41 @@ being sharp.'' Here $\mathbb B\subset\R^n$, $n\ge3$, is the unit ball and
 $\beta(D,u)=\log\bigl(\max_D|u|/\max_{\frac12D}|u|\bigr)$. In the plane they prove
 $\operatorname{Area}(\{u>0\})\ge c_0/\log\max(\beta(\mathbb D,u),3)$ for harmonic $u$ on the unit disc $\mathbb D$ with
 $u(0)=0$, and harmonic polynomials show that the order $1/\log\beta$ is sharp \cite[Thms.~2.2 and 6.1]{NPS}.
-\item \emph{Refereed bound: the exponent $d=2$.} The following reduction is recorded in the catalog of this project (it
-is not stated in the literature). If $P>0$ on $B(0,\frac18)$, then $|\{P>0\}\cap B|\ge|B(0,\frac18)|$. Otherwise $P$ has
-a zero $p$ with $|p|<\frac18$. On every line through $p$ the restriction of $P$ is a polynomial of degree at most $N$, so
-Chebyshev's inequality gives $\max_{B(p,1/8)}|P|\le T_N(2)\max_{B(p,1/16)}|P|$ with $T_N(2)\le(2+\sqrt3)^N$, i.e.\
-$\beta(B(p,\frac18),P)\le N\log(2+\sqrt3)$. The bound of \cite[\S7.4]{NPS} with $n=3$, rescaled to
-$B(p,\frac18)\subset B$, then gives
-\[
-|\{x\in B:\ P(x)>0\}|\ \ge\ c\,N^{-2}
-\]
-with an absolute $c>0$. Thus the inequality asked for holds with $d=2$ (hence for all $d\ge2$); in the refereed literature the question is open for $0<d<2$ (for the answer see Section~\ref{sec:our}).
-\item \emph{Claimed solution (the reason for the status UNCLEAR).} Zhehui Wang \cite{Wang}, arXiv:2609.11444 (v1 10~Sep
-2026, v2 22~Sep 2026), claims \cite[Thm.~1.6]{Wang}: for $n\ge3$, a ball $B'=B(p,1)\subset\R^n$ and every non-zero
-harmonic $u:B'\to\R$ with $u(p)=0$ (the abstract states the hypothesis as $u:4B'\to\R$),
-\[
-\mathcal H^n\bigl(\{u>0\}\cap\tfrac12B'\bigr)\ \ge\ c\,\bigl(\log(1+\mathcal N)\bigr)^{1-n},\qquad
-\mathcal N=\log_2\frac{\sup_{B'}|u|}{\sup_{\frac12B'}|u|},
-\]
-with $c=c(n)>0$, and that the logarithmic order is optimal. Combined with the reduction above (take $B'=B(p,\frac18)$
-after rescaling; then $\mathcal N\le N\log_2(2+\sqrt3)$), this would give $|\{P>0\}\cap B|\ge c(\log N)^{-2}$ for
-$N\ge2$, a positive answer for every $d>0$ in a much stronger form. The application to Nazarov's question is a remark of
-this project's openness check, not a statement of \cite{Wang}. Not counted as solved: the 43-page preprint is
-unrefereed, it discloses AI assistance (``principally an AI tool''; the author states that he verified all proofs), and as
-of 6~Dec 2026 it has no citations, no zbMATH review and no independent check. For the same reason P034-Q4 (problem N084)
-has the status UNCLEAR.
-\item \emph{Work on polynomials.} No work specific to harmonic polynomials was found (searches of 6~Dec 2026 in OpenAlex
-full text and arXiv; the works citing \cite{NPS} were scanned in the openness check of P034-Q4).
-\item \emph{Most recent confirmation of openness:} \cite[\S7.4]{NPS}, ``we believe that this estimate is very far from
-being sharp'' (for general harmonic functions); nothing later is specific to polynomials.
-\item \emph{Best known results before this project:} refereed, $|\{P>0\}\cap B|\ge c\,N^{-2}$; claimed (unrefereed, AI assistance disclosed),
-$|\{P>0\}\cap B|\ge c\,(\log N)^{-2}$. See Section~\ref{sec:our}.
+\item \emph{The exponent $d=2$.} With the reduction below, the bound of \cite[\S7.4]{NPS} for $n=3$ gives $|\{P>0\}\cap B|\ge c\,N^{-2}$ with an
+absolute $c>0$. So the inequality asked for holds for all $d\ge2$. In the refereed literature the question is open for $0<d<2$.
+\item No work specific to harmonic polynomials was found.
 \end{itemize}
 
+\subsection*{The solution}
+\begin{theorem*}[Wang {\cite[Thm.~1.6]{Wang}}]
+Let $n\ge3$ and let $B'=B(p,1)$ be a unit ball in $\R^n$. There is a constant $c_n>0$, which depends only on $n$, such that every non-zero harmonic function
+$u:B'\to\R$ with $u(p)=0$ satisfies
+\[
+\bigl|\{u>0\}\cap\tfrac12B'\bigr|\ \ge\ c_n\,\bigl(\log(1+\mathcal N)\bigr)^{1-n},\qquad
+\mathcal N=\log_2\frac{\sup_{B'}|u|}{\sup_{\frac12B'}|u|}.
+\]
+\end{theorem*}
+\noindent The order $(\log(1+\mathcal N))^{1-n}$ is optimal for every $n\ge3$ \cite[Prop.~6.6]{Wang}.
+
+\smallskip\noindent\emph{Answer to the question.} If $P>0$ on $B(0,\frac12)$, then $|\{P>0\}\cap B|\ge\frac\pi6$. Otherwise $P$ has a zero $p$ with
+$|p|<\frac12$. Put $u(y)=P(p+\frac y2)$ for $|y|<1$. On every line through the origin $u$ is a polynomial of degree at most $N$ in one variable, so
+Chebyshev's inequality gives $\sup_{|y|<1}|u|\le(2+\sqrt3)^N\sup_{|y|<1/2}|u|$. Hence $\mathcal N\le N\log_2(2+\sqrt3)<1.9\,N$, and the theorem with $n=3$ gives
+\[
+|\{x\in B:\ P(x)>0\}|\ \ge\ \tfrac18\bigl|\{u>0\}\cap B(0,\tfrac12)\bigr|\ \ge\ \frac{c_3}{8\,(\log(1+1.9\,N))^2}\ \ge\ c_d\,N^{-d}
+\]
+for every $d>0$ and all $N\ge1$, where $c_d>0$ depends only on $d$. So the answer is \emph{yes}, and no part of the question remains open. The application to
+polynomials is not mentioned in \cite{Wang}; it is a remark of this project.
+
+\smallskip\noindent\emph{Why this counts as solved.} The preprint \cite{Wang} is not refereed; the author states that he verified all proofs. The proof of
+Theorem~1.6 and of its sharpness was read completely, line by line, by two readers of this project, independently of each other (December 2026). Both found
+the same small discrepancy and no other gap: the estimate \cite[Prop.~5.11]{DF88} is stated in its source for ``a suitable cube'', but it is used in
+\cite{Wang} for other cubes. A change of the base points repairs this. The two reports also contain proofs that avoid this estimate and the other quoted theorems, so
+that Theorem~1.6 rests on textbook facts only. Moreover, Section~\ref{sec:our} describes a verified proof that does not use \cite{Wang}. The observation that the method for nodal volumes also gives
+positivity sets is credited in \cite{Wang} to J.~Greilhuber, A.~Logunov and M.~Sodin. No objection was found in the literature (22~December 2026).
+
 \section{Our progress}\label{sec:our}
-verified (passed hostile audit and blind reconstruction) --- solved.
+The credit for the answer belongs to Z.~Wang \cite{Wang}. The following proof of this project has the same scheme; it is verified (passed hostile audit and
+blind reconstruction) and uses no statement of \cite{Wang}.
 
 \begin{quote}
 \textbf{Answer: yes, for every $d>0$. The measure can be small, but only like a power of $1/\log N$.}
@@ -128,9 +132,7 @@ $u(0)=0$, then
 |\{u>0\}\cap\tfrac12\mathbb B|\ \ge\ c_n\,(\log(3+\beta))^{1-n},\qquad\beta=\log\frac{\max_{\mathbb B}|u|}{\max_{\frac12\mathbb B}|u|}. \tag{$*$}
 \]
 
-\emph{Reduction.} If $P>0$ on the ball $B(0,\frac12)$, there is nothing to prove. Otherwise $P$ has a zero $p$ with $|p|<\frac12$. By Chebyshev's
-inequality on the lines through~$p$, $\max_{B(p,1/2)}|P|\le(2+\sqrt3)^N\max_{B(p,1/4)}|P|$. Now apply $(*)$ to $u(y)=P(p+\frac y2)$, for which
-$\beta\le N\log(2+\sqrt3)$.
+\emph{Reduction.} As in Section~\ref{sec:prev}; for $u(y)=P(p+\frac y2)$ one has $\beta\le N\log(2+\sqrt3)$.
 
 \emph{Proof of $(*)$ in brief.} Constants depend only on $n$. Rescale so that $u$ is harmonic in a ball of radius~$6$ about the origin. The frequency
 $\mathcal N(r)$ of $u$ on the sphere $|x|=r$ is nondecreasing. Let $\delta_j$ be the length of the interval of those $r\in[1,2)$ for which
@@ -157,11 +159,10 @@ $R=\frac1{10}\log N$ the Taylor polynomial of degree $N$ at the origin is so clo
 the tube. Add $\frac14$ and a small homogeneous harmonic polynomial of degree~$N$, and rescale the ball to the unit ball. The result is a harmonic
 polynomial $P$ of degree $N$ with $P(0)>0$ and $|\{P>0\}\cap B|\le C(\log N)^{-2}$.
 
-\emph{Credit.} Estimate $(*)$ and its sharpness for harmonic functions are claimed in Wang's preprint \cite[Thm.~1.6, Prop.~6.6]{Wang} (version~2,
-22 September 2026; version~1 treats only the volume of the nodal set). With the reduction above, $(*)$ answers the question. The priority is
-Wang's; the application to the present question is not mentioned in \cite{Wang}. The proof above was written with the outline of \cite{Wang} at hand
-and has the same scheme, but all steps are proved in full, no statement of \cite{Wang} is used, and no estimate of the volume of the nodal set is
-needed. The question and the planar case, including the
+\emph{Credit.} Estimate $(*)$ and its sharpness for harmonic functions are due to Wang \cite[Thm.~1.6, Prop.~6.6]{Wang} (version~2,
+22 September 2026; version~1 treats only the volume of the nodal set). The application to polynomials and their exact order are not mentioned in \cite{Wang}.
+The proof above was written with the outline of \cite{Wang} at hand and has the same scheme, but all steps are proved in full, and no estimate of the
+volume of the nodal set is needed. The question and the planar case, including the
 function $E$, are due to Nazarov, Polterovich and Sodin \cite{NPS}. Frequency layers were used before by Logunov, Priya and Sartori \cite{LPS}, for $n=2$ already in \cite[\S2]{NPS}, and
 bounded doubling at most points at the scale of the inverse frequency goes back to Donnelly and Fefferman \cite{DF88}.
 
@@ -172,7 +173,8 @@ part~(b).
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/positivity-volume-analytic/AUDIT.md}.
+\noindent Audit record: \texttt{targets/positivity-volume-analytic/AUDIT.md}. Checks of the proof in \cite{Wang}:
+\texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_\allowbreak N227\_A.md}, \texttt{deep\_check\_\allowbreak N227\_B.md}.
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
@@ -181,7 +183,7 @@ Wisconsin--Madison (undated; archived 2006--2010),
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
 Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~10.1353/ajm.2005.0030.
 \bibitem{Wang} Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions},
-arXiv:2609.11444 (2026), unrefereed preprint.
+arXiv:2609.11444v2 (22 September 2026), unrefereed preprint.
 \bibitem{DF88} H.~Donnelly, C.~Fefferman, \emph{Nodal sets of eigenfunctions on Riemannian manifolds}, Invent.\ Math.\ \textbf{93} (1988),
 no.~1, 161--183.
 \bibitem{LPS} A.~Logunov, L.~Priya, A.~Sartori, \emph{Almost sharp lower bound for the nodal volume of harmonic functions}, Comm.\ Pure

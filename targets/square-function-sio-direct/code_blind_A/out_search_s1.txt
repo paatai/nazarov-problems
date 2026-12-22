@@ -17,3 +17,5 @@ families (delta = 1/N): rho2, rho3(xi = 1, 2, 4), int R^2, int S^2, Lambda
   comb                             N =    72 : 0.423 | nan nan nan | 12.541 8.506 4.60
   comb                             N =   288 : 0.475 | nan nan nan | 12.474 6.743 4.42
   comb                             N =  1152 : 0.477 | nan nan nan | 21.173 11.691 5.72
+random search: maximize rho2 and rho3(xi=1) by perturbing points, N = 128, 256 (resolution 1/N)
+  rho2 N =  128 : best ratio 0.738

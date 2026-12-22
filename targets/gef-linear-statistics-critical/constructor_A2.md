@@ -107,3 +107,7 @@ The energy estimate in Lemma 15 is the standard splitting of the energy of the o
 3. (3.2) and Lemma 17: Λ may depend on s but not on F.
 4. (4.2): the change of variables and the sign of each term.
 5. (4.3): that E_RΞ is bounded although R has a density of size e^{O(ϱ²)}.
+
+## Errata and notes (22 December 2026, added after the audit had started; nothing above was changed)
+1. Section 7, last sentence: read "J_+(κ) = 4κ/A_+−P_+(4/A_+)+ϵ(κ) with ϵ(κ) > 0 and ϵ(κ) → 0 as κ → ∞" (J_+(κ) ≥ 4κ/A_+−P_+(4/A_+) always holds; equality for one κ would mean that the supremum is attained at 4/A_+, that is, κ ≥ κ_c).
+2. `constructor_A3.md`, Theorem 7, gives a second proof of Theorem 4(b), which does not use Lemma 14, and the better bound p'_±(s) ≤ ½log(1+πs/2) (no term γ/2). The bound in Corollary 5(b) improves accordingly (Corollary 8(c) there). Theorem 4(b) and Corollary 5 as stated above remain correct.

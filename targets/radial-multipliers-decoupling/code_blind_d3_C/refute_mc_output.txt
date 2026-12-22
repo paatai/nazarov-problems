@@ -13,3 +13,10 @@ bundle     extra=9 s=1.0 p=1.200 N= 512 #P= 4608 L=  512.0  ratio(c=1)=  0.210+-
 bundle     extra=25 s=1.0 p=1.200 N=   8 #P=  200 L=   10.0  ratio(c=1)=  0.196+-0.002  ratio(signs)=  0.214+-0.001
 bundle     extra=25 s=1.0 p=1.200 N=  32 #P=  800 L=   32.0  ratio(c=1)=  0.139+-0.002  ratio(signs)=  0.185+-0.001
 bundle     extra=25 s=1.0 p=1.200 N= 128 #P= 3200 L=  128.0  ratio(c=1)=  0.122+-0.002  ratio(signs)=  0.181+-0.001
+bundle     extra=25 s=1.0 p=1.200 N= 512 #P=12800 L=  512.0  ratio(c=1)=  0.115+-0.001  ratio(signs)=  0.180+-0.001
+hyperbola  extra=1 s=1.0 p=1.200 N=   8 #P=    8 L=   10.0  ratio(c=1)=  0.758+-0.002  ratio(signs)=  0.759+-0.002
+hyperbola  extra=1 s=1.0 p=1.200 N=  32 #P=   32 L=   32.0  ratio(c=1)=  0.685+-0.002  ratio(signs)=  0.720+-0.002
+hyperbola  extra=1 s=1.0 p=1.200 N= 128 #P=  128 L=  128.0  ratio(c=1)=  0.636+-0.002  ratio(signs)=  0.685+-0.002
+hyperbola  extra=1 s=1.0 p=1.200 N= 512 #P=  512 L=  512.0  ratio(c=1)=  0.619+-0.002  ratio(signs)=  0.685+-0.002
+hyperbola  extra=10 s=1.0 p=1.200 N=   8 #P=    8 L=   10.0  ratio(c=1)=  0.537+-0.003  ratio(signs)=  0.568+-0.002
+hyperbola  extra=10 s=1.0 p=1.200 N=  32 #P=   32 L=   32.0  ratio(c=1)=  0.542+-0.002  ratio(signs)=  0.620+-0.002

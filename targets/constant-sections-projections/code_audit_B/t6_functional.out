@@ -1,0 +1,14 @@
+mesh: 13 elements, 195 nodes
+(A4): max Q on [0,1) = 0.8506
+smallest singular values of the homogeneous equation: 3.6e-01 3.0e-01 1.9e-15
+(1) f=0, c=1: residual 1.1e-13;  E at z = .02 .04 .08 .16 .32 .64 1: 1.257e-15 2.446e-08 1.490e-04 1.360e-02 1.532e-01 5.999e-01 1.000e+00
+    flatness: -z log E(z) should tend to 2 log nu(0)/T''(0) = 0.6729: 0.6003 0.6877 0.7049 0.7010 0.6862 0.3827
+    manufactured flat solution recovered: max error 1.2e-13
+    f not flat, f = z(1-z), c=0: residual 3.5e-14, E(0) = 0.0000, -f(0)/... E(0) must be 0: |E(0)| = 4.8e-14, E'(0) = -2.5000, predicted f'(0)/(1-nu(0)) = -2.5000
+(2) hypotheses violated
+    nu(y0)=0.7<1:  f=0,c=1: residual 4.9e-10, max|E| = 5.6e+03 near y0 (no bounded solution; the iteration gives growth)
+    T'(y0)=1.35>1: residual 6.7e-13, E ~ z^gamma with gamma = 1.101, 1.082; log nu(0)/log T'(0) = 1.121: only finitely smooth, not flat
+    (A3) violated, (L1+L2)(1,t)=0.8t: smallest singular values 2.5e-01 2.2e-01 3.6e-02: the kernel disappears; E(1) is no longer free
+    (A4) violated, L1+L2 = -2(1-z) sin 3t: max Q = 1.15, smallest singular values 3.0e-01 2.5e-01 1.2e-15
+    (A4) violated, L1+L2 = -6(1-z) sin 3t: max Q = 1.89, smallest singular values 3.0e-01 1.2e-01 5.4e-14
+    (A4) violated, L1+L2 = -12(1-z) sin 3t: max Q = 2.99, smallest singular values 3.0e-01 4.5e-02 1.4e-12

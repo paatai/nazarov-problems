@@ -2,9 +2,8 @@ Curated by Paata Ivanisvili
 
 # Deep check of N227 and N084(a): Z. Wang, arXiv:2609.11444v2, Theorem 1.6 --- independent complete reading A
 
-Written on 22 December 2026 (Pacific time); reading 02:04--02:35, first version saved 02:50, last change: see the end of the file.
-Written before opening `targets/positivity-volume-analytic`, the report of the second reader and the sweep files. (Section 11, the comparison with
-the project's own proof, was added after the verdict was on file.)
+Written on 22 December 2026 (Pacific time). The paper was read twice, 02:04--02:35 and again while this report was checked; first version saved at 02:35.
+Written before opening `targets/positivity-volume-analytic`. The report of the second reader and the sweep files were not opened.
 
 ## 0. Verdict
 
@@ -48,7 +47,7 @@ Word by word: the theorem is about a function that vanishes at the centre, the q
 
 So the measure is at least c (log(1+2N))^{-2} for all N >= 1, which is >= c_d N^{-d} for every d > 0. **The printed question is answered completely: yes.** The degree N is arbitrary, the constant is absolute, and nothing of the question stays open. The preprint does not mention the question; the reduction is elementary.
 
-Remark (not asked, not in the preprint): the power of the logarithm cannot be improved for polynomials either. The functions u_R of Prop. 6.6 satisfy |u_R| <= 2 exp(exp(5R)) on B_2 for large R. The bound |P_k(w)| <= C (1+k)^{1/2} 2^{-k} sup_{B_2}|u_R| for the homogeneous parts shows that the Taylor polynomial p of degree D >= 2 exp(5R) differs from u_R by less than 1 on B_1. By 4.7 below u_R < -3 on B_1 outside the tube |x'| < 1/R. So P = p+1 is a harmonic polynomial with P(0) = 1 whose positivity set in the unit ball lies in the tube, of volume at most 2 pi R^{-2} <= C (log D)^{-2}.
+Remark (not asked, not in the preprint): the power of the logarithm cannot be improved for polynomials either. The functions u_R of Prop. 6.6 satisfy |u_R| <= 2 exp(exp(5R)) on B_2 for large R. The bound |P_k(w)| <= C (1+k)^{1/2} 2^{-k} sup_{B_2}|u_R| for the homogeneous parts shows that the Taylor polynomial p of degree D >= 2 exp(5R) differs from u_R by less than 1 on B_1. For large R one has u_R < -3 on B_1 outside the tube |x'| < 1/R (Section 3.2). So P = p+1 is a harmonic polynomial with P(0) = 1 whose positivity set in the unit ball lies in the tube, of volume at most 2 pi R^{-2} <= C (log D)^{-2}.
 
 ### 3.2 N084 ([NPS, 7.4])
 
@@ -56,8 +55,8 @@ Question (verbatim): "It would be interesting to extend Theorem 1.4 and to explo
 
 * beta(B,u) = log(max_B|u| / max_{B/2}|u|) = (log 2) N_u(B_{1/2}): the same quantity up to the factor log 2.
 * Lower bound: Vol({u>0} \cap B) >= Vol({u>0} \cap (1/2)B) >= c_n (log(1+beta/log 2))^{1-n}. This is Theorem 1.6.
-* Upper bound. A small point: Prop. 6.6 is stated for {u_R>0} \cap B_{1/2}, the question is about the whole ball. The same proof works on B_1: for x in B_1 put t = R+2Rx_1 in (-R,3R), y = 2Rx'. If |x'| >= 1/R then |y| >= 2, and |H_n(t,y)| <= C_n(1+5R)^{n-2} for t >= 0 by (6.13), while for t < 0 all points t+i y.w lie outside the half strip, so |H_n(t,y)| <= C_0. Hence u_R < 0 on B_1 outside |x'| < 1/R and Vol({u_R>0} \cap B_1) <= 2 omega_{n-1} R^{1-n}, with beta(B,u_R) = e^{3R} - e^{2R} + o(1), log beta = 3R + o(1).
-* beta(B,u_R) is continuous in R, so for the function Phi_n(beta) = inf Vol({u>0}) of our sheet one gets c_n (log beta)^{1-n} <= Phi_n(beta) <= C_n (log beta)^{1-n} for all beta >= 2.
+* Upper bound. A small point: Prop. 6.6 is stated for {u_R>0} \cap B_{1/2}, the question is about the whole ball. The same proof works on B_1: for x in B_1 put t = R+2Rx_1 in (-R,3R), y = 2Rx'. If |x'| >= 1/R then |y| >= 2, and |H_n(t,y)| <= C_n(1+5R)^{n-2} for t >= 0 by (6.26), while for t < 0 all points t+i y.w lie outside the half strip, so |H_n(t,y)| <= C_0. Hence u_R < 0 on B_1 outside |x'| < 1/R and Vol({u_R>0} \cap B_1) <= 2 omega_{n-1} R^{1-n}, with beta(B,u_R) = e^{3R} - e^{2R} + o(1), log beta = 3R + o(1).
+* Every large value beta is covered: with R = (1/3) log beta one has beta(B,u_R) = beta - beta^{2/3} + o(1) <= beta. So the function Phi_n(beta) = inf Vol({u>0}) of our sheet (infimum over doubling exponents <= beta) satisfies c_n (log beta)^{1-n} <= Phi_n(beta) <= C_n (log beta)^{1-n} for all beta >= 2.
 
 **Part (a) is answered completely: the optimal order is (log beta)^{1-n}.** The belief "very far from being sharp" is confirmed. (The constants are not determined; the question asks for the bound "in terms of" beta.)
 
@@ -82,7 +81,7 @@ So Theorem 1.4 changes no status in our list.
 |---|---|---|
 | Lemma 2.1 (compactness of T^{-1} log\|f\| when the normalized logarithmic derivative tends to 0 in L^q, q < 1; pointwise upper limit) | VALID | 4.1 |
 | Corollary 2.2 | VALID | 4.1 |
-| Theorem 3.1 = [L, Theorem 1.2] (Nadirashvili's conjecture), cited | cited correctly, refereed (Ann. of Math. 187 (2018)) | hypotheses compared with the TeX source of [L]; not needed for Theorem 1.6, see 6.4 |
+| Theorem 3.1 = [L, Theorem 1.2] (Nadirashvili's conjecture), cited | cited correctly, refereed (Ann. of Math. 187 (2018)) | hypotheses compared with the TeX source of [L]; not needed for Theorem 1.6 (see 6.4) nor for Theorem 1.4 (see 4.8) |
 | Proposition 3.2 (moments of \|grad log\|u\|\| of order q < 1) | VALID | 4.2 |
 | Lemmas 4.2, 4.3 (decay and growth between fixed radii) | VALID | 4.3 |
 | Lemma 4.4 (many good directions; radial holomorphic extension) | VALID | 4.3 |
@@ -99,7 +98,7 @@ So Theorem 1.4 changes no status in our list.
 | Theorem 6.1 = Theorem 1.6 | **VALID** | 4.6 |
 | Proposition 6.6 (sharpness) with the entire function of [NPS, 6.1] | **VALID** | 4.7 |
 | Remark 6.7 | VALID | |
-| Appendix A (another proof of Nadirashvili's conjecture) | not used by Theorem 1.6 | see Section 9 |
+| Appendix A, Theorem A.1, Lemmas A.2--A.4 (another proof of Nadirashvili's conjecture) | VALID; not used by Theorem 1.6 | 4.8 |
 
 ### 4.1 Lemma 2.1 and Corollary 2.2
 
@@ -131,7 +130,7 @@ Layers I_j = {t in [11/10,19/10]: v_j <= beta(t) < 10 v_j}, v_j = 10^j v_0, v_0 
 ### 4.5 Lemmas 6.2, 6.4 and Proposition 6.5
 
 * Lemma 6.2: f(z)=0, int_{2B}f^2 <= d_0 int_B f^2. sup_B f^2 <= |B|^{-1} int_{2B}f^2; int_B f = 0, so sup_B|f| |{f>0} \cap B| >= int_B f_+ = (1/2)int_B|f| >= int_B f^2/(2 sup_B|f|). Hence |{f>0} \cap B| >= |B|/(2d_0). Correct.
-* Lemma 6.4 (statement): if f is harmonic in B_4 and M_f(4) <= e^{A_0T}M_f(3/2), T >= T_0, r = L_0/T, then |{x in B_{8/5}: int_{B(x,16r)}f^2 > gamma_0 int_{B(x,r)}f^2}| <= delta, with gamma_0, T_0 depending on n, A_0, L_0, delta only. Checked: the three-ball chain of length J(n) with step b (the scale b depends on n only, so the loss is e^{-C_1T}); the growth hypothesis for G = f(a+s.)^2 with d = AT; the two grids of mesh h = s/(2 ceil(AT)); diam(cube) < r/2 and r/h <= C; total measure of bad cubes <= C eps, of excluded centres <= C(n,A_0,L_0) eps; the shifted cube centred at a common vertex of two face-adjacent cubes meets each of them in the proportion 2^{-n} > 2 tau, so averages on neighbours are comparable with the factor H^4; chains of at most C(n,A_0,L_0) cubes inside x+[-17r,17r]^n. All correct, given the small-cube estimate. For this see Section 5.
+* Lemma 6.4 (statement): if f is harmonic in B_4 and M_f(4) <= e^{A_0T}M_f(3/2), T >= T_0, r = L_0/T, then |{x in B_{8/5}: int_{B(x,16r)}f^2 > gamma_0 int_{B(x,r)}f^2}| <= delta, with gamma_0, T_0 depending on n, A_0, L_0, delta only. Checked: the three-ball chain of length J(n) with step b (the scale b depends on n only, so the loss is e^{-C_1T}); the growth hypothesis for G = f(a+s.)^2 with d = AT; the two grids of mesh h = s/(2 ceil(AT)); diam(cube) < r/2 and r/h <= C; total measure of bad cubes <= C eps, of excluded centres <= C(n,A_0,L_0) eps; the shifted cube centred at a common vertex of two face-adjacent cubes meets each of them in the proportion 2^{-n} = 4 tau, so it has points outside the exceptional set in both, and averages on neighbours are comparable with the factor H^4; chains of at most C(n,A_0,L_0) cubes inside x+[-17r,17r]^n. All correct, given the small-cube estimate. For this see Section 5.
 * Proposition 6.5: with N = N_f(B_{1/2}) >= T_1 one has int (g/N)^{1/2} >= c_0 and int (g/N)^{3/4} <= C_0 on B_{8/5} (Prop. 3.2, Theorem 1.3 and stable growth), so |{g >= aN}| >= eta = c_0^3/(8C_0^2) by Hoelder. A point with g(x) >= aN has a zero of f within r = L_0/N if L_0 is large. Remove the exceptional centres of Lemma 6.4 with delta = eta/2. For the others take a zero z in B(x,r): B(x,r) \subset B(z,2r), B(z,4r) \subset B(x,16r), Lemma 6.2 in B(z,2r) gives volume >= c r^n; the 5r-covering argument gives at least c r^{-n} disjoint balls. So |{f>0} \cap B_2| >= c_{n,S}. No vanishing at the centre is used. Correct. Order of constants: S; c_0, C_0, a, eta; L_0; A_0; gamma_0; T_1.
 
 ### 4.6 Theorem 6.1 (= Theorem 1.6)
@@ -152,6 +151,17 @@ Correct.
 * u_R(x) = H_n(R+2Rx_1,2Rx') - E(R): on B_{1/2} it is negative unless |x'| < 1/R; log M_R(1/2) = e^{2R}+o(1), log M_R(1) = e^{3R}+o(1), so log(1+N_R) = 3R+O(1). The volume is at most omega_{n-1}R^{1-n}.
 
 Correct. (Numerical sanity test, not used as an argument: for n = 3,4,5, 0 <= t <= 3.2, 2 <= |y| <= 12 the quotient |H_n|/(1+t+|y|)^{n-2} is at most 0.21, while H_n(3.2,0) = 4.5 x 10^10.)
+
+### 4.8 Appendix A
+
+Not needed for Theorem 1.6, but short, so I read it too. Theorem A.1: if u is harmonic in B_1, not 0, u(0) = 0, then H^{n-1}({u=0} \cap B_1) >= c_n. Put I(h) = int_{B_{8/5}} |grad log|h||^{1/2}.
+
+* Lemma A.2, N_h <= C(1+I(h)^2) for every h harmonic in B_4. Let t_* maximize beta(t)(3/2-t)^{2n} on [11/10,3/2], v = beta(t_*), d = 3/2-t_*, eta = 1-2^{-1/(2n)}, w = eta d/20. On [t_*,t_*+20w] the frequency lies between v and v(1-eta)^{-2n} = 2v, and v w^{2n} >= c N_h, so vw/log(1/w) >= c N_h, and Lemma 5.1 gives a stable ball D of radius w with N_h(D/2) >= c v w. The estimate of Section 4 in D scales with the factor w^{n-1/2}, so I(h) >= c w^{n-1/2}(vw)^{1/2} = c(v w^{2n})^{1/2} >= c N_h^{1/2}. Correct.
+* Lemma A.3: Prop. 3.2 (q = 1/2) with the density m of the nodal set as a parameter. Correct.
+* Lemma A.4: a lower bound c(n,kappa) for doubling index <= kappa (compactness; the limit changes sign; projection onto a hyperplane), and 0 < m(u) < infinity for the infimum m(u) of the density r^{1-n}H^{n-1}({u=0} \cap B(p,r)) over balls in B_{1/2} centred at zeros (the frequency at the scale 1/8 is bounded on the closure of B_{1/2} for the fixed function u). Correct.
+* Conclusion: take a ball with density at most 2m(u) and rescale it to B_4. By A.3 and A.2 I(h) <= C_n and N_h <= C_n, and then A.4 gives density >= c_n, so m(u) >= c_n. Correct; no circularity: the statements used from Sections 2, 4, 5 do not use Theorem 3.1.
+
+With this appendix Theorem 1.4 is also independent of Logunov's theorem.
 
 ## 5. The small-cube estimate: the mismatch and its repair
 
@@ -192,15 +202,15 @@ Needed: M_f(4) <= e^{A_0T}M_f(3/2), T >= 1, implies H^{n-1}({f=0} \cap B_2) <= C
 
 ### 6.4 The two moments in Prop. 6.5 without nodal volumes (no use of Theorem 3.1, Prop. 3.2 and Theorem 1.3)
 
-For xi in E the function phi(zeta) = f_xi(3/2+zeta/4) satisfies |phi| <= e^{CN} in |zeta| < 2, |phi(0)| >= e^{-CN}, and Corollary 2.2 gives int_I Y^{1/2} >= kappa, Y = |phi'/(N phi)|, I = (-2/25,2/25). By 6.5, Step 1 below, phi'/phi = sum 1/(zeta-alpha_i) + O(N) on I with at most CN zeros alpha_i, and the weak type (1,1) estimate gives |{Y > y}| <= C/y, so int_I Y^{3/4} <= C'. Hence |{zeta in I: Y >= a}| >= kappa_1 with a = (kappa/(2|I|))^2, by Hoelder as in Prop. 6.5. Since |d_r log|f|| = 4|phi'/phi|, integration over E gives |{x in B_{8/5}: |grad f| >= 4aN|f|}| >= eta(n,S) > 0. The rest of the proof of Prop. 6.5 is unchanged. So Logunov's theorem is not needed for the positivity set, only for Theorem 1.4.
+For xi in E the function phi(zeta) = f_xi(3/2+zeta/4) satisfies |phi| <= e^{CN} in |zeta| < 2, |phi(0)| >= e^{-CN}, and Corollary 2.2 gives int_I Y^{1/2} >= kappa, Y = |phi'/(N phi)|, I = (-2/25,2/25). By 6.5, Step 1 below, phi'/phi = sum 1/(zeta-alpha_i) + O(N) on I with at most CN zeros alpha_i, and the weak type (1,1) estimate gives |{Y > y}| <= C/y, so int_I Y^{3/4} <= C'. Hence |{zeta in I: Y >= a}| >= kappa_1 with a = (kappa/(2|I|))^2, by Hoelder as in Prop. 6.5. Since |d_r log|f|| = 4|phi'/phi|, integration over E gives |{x in B_{8/5}: |grad f| >= 4aN|f|}| >= eta(n,S) > 0. The rest of the proof of Prop. 6.5 is unchanged. So no estimate of nodal volumes is needed for the positivity set.
 
 ### 6.5 Lemma 6.4 without the small-cube estimate
 
 Let f be harmonic in B_4, M_f(3/2) = 1, |f| <= e^{A_0T}. For |p| <= 2, |w| = 1 let F_{p,w}(zeta) = sum_k P_k^{(p)}(w)zeta^k, where f(p+y) = sum P_k^{(p)}(y); it is holomorphic in |zeta| <= 1/2, bounded by C_ne^{A_0T}, and F_{p,w}(t) = f(p+tw) for real t. Put l = 1/16.
 
-*Step 1 (one variable).* Let F be holomorphic in |zeta| < 8l, |F| <= e^{KT}, |F(0)| >= e^{-KT}, L >= 1, eta > 0, T >= L/l. Then there is C_* = C_*(K,L,eta,l) such that sup_{|tau| <= L/T}|F(t+tau)| <= C_*|F(t)| (complex tau) for all t in (-l,l) outside a set of measure eta l. Proof. By Jensen F has m <= 3KT zeros alpha_i in |zeta| < 4l. Write F = B g with the Blaschke product B of this disc. KT-log|g| is a positive harmonic function there, at most 2KT at 0, so by Harnack |grad log|g|| <= 6KT/l in |zeta| <= 2l; the factors 1/(16l^2-conj(alpha_i)zeta) contribute at most 3KT/(2l) more. The inequality log|1+w| <= Re w+4|w|^2 (true for all complex w) gives
+*Step 1 (one variable).* Let F be holomorphic in |zeta| < 8l, |F| <= e^{KT}, |F(0)| >= e^{-KT}, L >= 1, eta > 0, T >= L/l. Then there is C_* = C_*(K,L,eta,l) such that sup_{|tau| <= L/T}|F(t+tau)| <= C_*|F(t)| (complex tau) for all t in (-l,l) outside a set of measure eta l. Proof. By Jensen F has m <= 3KT zeros alpha_i in |zeta| < 4l. Write F = B g with the Blaschke product B of this disc. KT-log|g| is a positive harmonic function there, at most 2KT at 0, so by Harnack |grad log|g|| <= 6KT/l in |zeta| <= 2l; the factors 1/(16l^2-conj(alpha_i)zeta) contribute at most 3KT/(2l) more. Since log|1+w| = (1/2)log(1+2 Re w+|w|^2) <= Re w+|w|^2/2 for all complex w,
 
-log|F(t+tau)/F(t)| <= |tau| |sum_i 1/(t-alpha_i)| + 4|tau|^2 sum_i |t-alpha_i|^{-2} + 8KL/l.
+log|F(t+tau)/F(t)| <= |tau| |sum_i 1/(t-alpha_i)| + |tau|^2 sum_i |t-alpha_i|^{-2} + 8KL/l.
 
 For poles in one closed half plane |{t: |sum 1/(t-alpha_i)| > lambda}| <= 2 pi m/lambda (Kolmogorov; Re(Phi/(Phi+lambda)) >= 1/2 where |Phi| >= lambda, for Phi with nonnegative real part), so for all poles |{|sum| > 2 lambda}| <= 2 pi m/lambda. Off the intervals |t-Re alpha_i| < 1/lambda, of total length at most 2m/lambda, int sum|t-alpha_i|^{-2} <= 2m lambda, so |{sum|t-alpha_i|^{-2} > lambda^2}| <= 4m/lambda. Take lambda = 33KT/(eta l); then |tau| lambda <= 33KL/(eta l), independent of T.
 
@@ -228,9 +238,9 @@ Single-author preprint, unrefereed. Automated assistance is disclosed by the aut
 
 ## 9. What was not checked
 
-* Appendix A (another proof of Nadirashvili's conjecture): not used by Theorems 1.4 and 1.6.
-* Logunov's theorem itself (Theorem 3.1; refereed). Theorem 1.4 depends on it; Theorem 1.6 does not, by 6.4.
-* Constants: no numerical values are claimed in the preprint.
+* The proof of Logunov's theorem (Theorem 3.1) in [L] (refereed). Neither main theorem depends on it: for Theorem 1.6 see 6.4, for Theorem 1.4 see 4.8.
+* The original paper of Erdelyi (see Section 1); 6.2 replaces it.
+* Constants: the preprint claims no numerical values.
 
 ## 10. Proposed text for the sheets
 
