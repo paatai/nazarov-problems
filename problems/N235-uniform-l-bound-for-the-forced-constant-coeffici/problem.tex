@@ -58,7 +58,7 @@ u_0'=f-u_0u_1,\qquad u_j'=u_{j-1}^2-u_ju_{j+1}\quad(j\ge1),\qquad 0\le u_j(0)\le
 \begin{problem*}
 Is $\sup_{j\ge0,\,t\ge0}u_j(t)\le C$ for an absolute constant $C$ (Nazarov suggests $C=100$)?
 \end{problem*}
-\noindent\emph{Basic facts} (openness check). The right-hand side is locally Lipschitz on $\ell^\infty$, so solutions exist
+\noindent\emph{Basic facts.} The right-hand side is locally Lipschitz on $\ell^\infty$, so solutions exist
 locally; $u_j\ge0$ is preserved; formally $\frac{d}{dt}\sum_ju_j^2=2fu_0$, so the chain conserves energy when $f=0$; and
 $u\equiv\sqrt c$ is the equilibrium for $f\equiv c$. The data have infinite energy, so the energy identity gives no bound.
 
@@ -83,14 +83,18 @@ the Katz-Pavlovich model.'' Tao \cite[footnote~13]{Tao} writes that the equation
 viscosity) are studied for $\lambda>1$: Katz--Pavlovi\'c \cite{KP}, Kiselev--Zlato\v s \cite{KZ},
 Cheskidov--Friedlander--Pavlovi\'c \cite{CFP1,CFP2} (forced inviscid model), Barbato--Flandoli--Morandin \cite{BFM},
 Cheskidov--Zaya \cite{CZ}. No work on the constant-coefficient chain ($\lambda=1$) with bounded, infinite-energy data was
-found (searches of 6~Dec 2026 in arXiv, MathOverflow and OpenAlex).
-\item \emph{Numerical experiments} (openness check; not proofs). RK4 on chains truncated at 360--3200 levels: for
+found (searches of December 2026).
+\item \emph{Another quadratic chain with constant coefficients.} Sprenger, Chong, Okyere, Herrmann, Kevrekidis and Hoefer
+\cite{Spr} study the Riemann problem for $2u_n'+u_{n+1}^2-u_{n-1}^2=0$, $n\in\Z$, the centred discretization of the Burgers
+equation, and observe numerically a blow-up in finite time for some data of mixed sign. That chain conserves $\sum_nu_n$
+instead of $\sum_nu_n^2$ and does not preserve positivity, so this says nothing about Problem~7.
+\item \emph{Numerical experiments} (made for this collection; evidence, not proofs). RK4 on chains truncated at 360--3200 levels: for
 $f\equiv1$, $u(0)=0$ a front moves with speed $2$ (front index $\approx2t$ up to $t=1400$); the overshoot at the front
 settles at $1.3274$, and the overall supremum is $1.4007$, reached in an early transient. Switching $f$ off at $t=300$
 leaves a slowly decaying pulse (maximum $1.11$ at $t=1400$). Square-wave and feedback forcings, random initial data, and
 1,024 random switching forcings combined with random initial data never exceeded $1.4022$.
 \item \emph{Most recent confirmation of openness:} the page itself (2006--2010); no later mention was found.
-\item \emph{Best known results now:} only positivity and the energy identity; no uniform $\ell^\infty$ bound is known.
+\item \emph{Best results in the literature:} only positivity and the energy identity; no uniform $\ell^\infty$ bound is known.
 \end{itemize}
 
 \section{Our progress}
@@ -131,6 +135,8 @@ including adversarially optimized ones, never produced $\sup_{j,t}u_j(t)$ above 
 \noindent Audit record: \texttt{targets/energy-chain/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's $L^\infty$ problem for a forced energy-preserving chain} (\texttt{paper/energy-chain/main.pdf}, 23~pp.; paper final, passed two independent paper audits).
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
 Wisconsin--Madison (undated; archived 2006--2010),
@@ -156,6 +162,9 @@ inviscid dyadic model}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{363} (2011), no.~4, 
 DOI~10.1090/S0002-9947-2010-05302-4; arXiv:0811.1689.
 \bibitem{CZ} A.~Cheskidov, K.~Zaya, \emph{Regularizing effect of the forward energy cascade in the inviscid dyadic
 model}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{144} (2016), no.~1, 73--85; DOI~10.1090/proc/12494; arXiv:1310.7612.
+\bibitem{Spr} P.~Sprenger, C.~Chong, E.~Okyere, M.~Herrmann, P.~G.~Kevrekidis, M.~A.~Hoefer, \emph{Hydrodynamics of a
+discrete conservation law}, Stud.\ Appl.\ Math.\ \textbf{153} (2024), no.~4, e12767; DOI~10.1111/sapm.12767;
+arXiv:2404.16750.
 \bibitem{Tao} T.~Tao, \emph{Finite time blowup for an averaged three-dimensional Navier--Stokes equation}, J.\ Amer.\
 Math.\ Soc.\ \textbf{29} (2016), no.~3, 601--674; DOI~10.1090/jams/838; arXiv:1402.0290.
 \end{thebibliography}

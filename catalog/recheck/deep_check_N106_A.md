@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Verdict: SOLVED (preprint), as far as one checker can decide it.** The manuscript contains a complete, short, human-readable proof of $|K||K^\circ|\ge4^n/n!$ for every $n$ and every origin-symmetric convex body. I re-derived every step and found no gap. The inequality uses only textbook tools (Stokes, Sard, Cauchy–Binet, Fatou, Fubini, polarity). The description of the equality cases uses in addition one refereed theorem (Hansen–Lima 1981). The machine-checked formalization was not used.
 The status policy asks for two independent checks; this is the first. Until the second one is done the sheet stays UNCLEAR.
-Checked on Monday 21 December 2026, 22:01–22:55 PT. Sources and scripts in /tmp only.
+Checked on Monday 21 December 2026, 22:01–22:51 PT. Sources and scripts in /tmp only.
 
 ## 1. Citation
 *The symmetric Mahler conjecture and its equality cases*, manuscript without named human authors, dated 22 September 2026, made public on 6 October 2026, 26 pages; PDF and TeX source are public. One version only: the file of the first release and the present file are identical (md5 `3c90158ddc070a787ad1219f3c007bd4`). Unrefereed, not on arXiv.
@@ -37,7 +37,7 @@ Numbers as in the PDF. $b_1,\dots,b_m$ are non-zero rows that span $\mathbb R^d$
 | Lemma 8.2 (medians give the three-ball property) | VALID | $t=d_1-r_1>0$ implies $d_j+t\le r_j$, $j=2,3$ |
 | Theorem 8.3 (cited) | statement confirmed in the source | A. B. Hansen, Å. Lima, Acta Math. 146 (1981), Corollary 7.4: "Every finite dimensional Banach space with the 3.2.I.P. can be obtained by forming $l_1$- and $l_\infty$-sums of the real line" (real spaces, closed balls, any radii). Refereed; its proof was not re-derived. Needed for the equality cases only |
 | Proposition 8.4, Theorem 1.1 | VALID | $Q=TH$ gives $K=T^{-\top}H^\circ$, and $H^\circ$ is a Hanner polytope |
-| Corollary 1.2 (even functions, constant $4^n$; not part of N106) | VALID | proved again directly: apply Theorem 1.1 to $\{(x,s)\in\mathbb R^{n+m}:\|s\|_1\le1-\varphi(x)/m\}$, let $m\to\infty$ |
+| Corollary 1.2 (even functions, constant $4^n$; not part of N106) | VALID | proved again directly: apply Theorem 1.1 to $\{(x,s)\in\mathbb R^{n+m}:\lVert s\rVert_1\le1-\varphi(x)/m\}$, let $m\to\infty$ |
 | Corollary 1.3 (entropy and transport; not part of N106) | follows from the cited equivalence | definitions and statement compared in arXiv:2109.00871v3 (Theorem 1.3) and arXiv:1304.0630 (Lemma 4, proof of Proposition 7); the proof of the equivalence was not checked |
 
 ## 4. The proof in my own words
@@ -45,7 +45,7 @@ Numbers as in the PDF. $b_1,\dots,b_m$ are non-zero rows that span $\mathbb R^d$
 $$F(e^{i\theta})=\varepsilon\lambda(t)+it,\quad t\ \text{uniform on }[-1,1],\ \varepsilon=\pm1\ \text{an independent fair sign},\qquad \overline D=\{v+it:|t|\le1,\ |v|\le\lambda(t)\},$$
 with $\lambda$ even, concave, positive inside, $\lambda(\pm1)=0$.
 
-**Step 2: mass at an isolated zero.** Let $f:\mathcal U\subset\mathbb C^d\to\mathbb C^N$ be holomorphic with only zero $0$, with leading part $H$ homogeneous of degree $k$ and $H\ne0$ off $0$, and let $\{|f|^2\le s\}$ be compact for $s<1$. Then
+**Step 2: mass at an isolated zero.** Let $f:\mathcal U\subset\mathbb C^d\to\mathbb C^N$ be holomorphic with $0$ as its only zero, with leading part $H$ homogeneous of degree $k$ and $H\ne0$ off $0$, and let $\{|f|^2\le s\}$ be compact for $s<1$. Then
 $$\int_{|f|<1}\sum_{|I|=d}|\det\partial f_I|^2\,dV\ \ge\ \frac{(\pi k)^d}{d!}.$$
 The left side is $\frac1{d!}\int(dd^c\tau)^d$, $\tau=|f|^2$. By Stokes, $s^{-d}\int_{\tau<s}(dd^c\tau)^d$ is the flux of $\gamma\wedge(d\gamma)^{d-1}$, $\gamma=d^c\log\tau$, through $\{\tau=s\}$. As $\log\tau$ is plurisubharmonic, this is at least the flux through a small sphere, and for radius $\to0$ that is the flux belonging to $\log|H|^2$. The function $\log|H|^2-k\log|z|^2$ is invariant under $z\mapsto\zeta z$ ($\zeta\in\mathbb C\setminus\{0\}$); contraction with the field $iz$ shows that it does not change the flux. So the flux is that of $k\log|z|^2$, which is $(\pi k)^d$. (This is the inequality "volume of an analytic set in the unit ball $\ge$ multiplicity at the centre times $\pi^d/d!$".)
 
@@ -61,8 +61,8 @@ $$1\ \le\ S=\frac{d!}{4^d}\int_A|\Sigma_X|\,dX\ \le\ \frac{d!}{4^d}\,|A|\,|A^\ci
 
 **Equality.** If $P(K)=4^n/n!$, then $B=K\oplus_1[-1,1]$, with $B^\circ=K^\circ\times[-1,1]$, is extremal in dimension $n+1$. For polytopes $B_j\to B$ the uncovered volume $\int_{B_j}(|B_j^\circ|-|\Sigma_{j,X}|)dX$ tends to $0$. By compactness, for all $X\in\operatorname{int}B$ and $\xi\ne0$ there is a representation $\xi=\sum\alpha_ic_i$, $c_i\in K^\circ\times\{\pm1\}$, $\sum\alpha_i=p_{B^\circ}(\xi)$, which minimizes $\sum\alpha_i\lambda(c_i\cdot X)$ among all positive representations. Let $X=(\delta u,1-\delta)\to(0,1)$: as $\lambda(1-\delta c)/\lambda(1-\delta)\to c$, the comparison with $(x-y,\|x\|-\|y\|)=\|x\|(\frac x{\|x\|},1)+\|y\|(-\frac y{\|y\|},-1)$ becomes linear in $u$. Convex separation gives a point $m$ between each two of $0,x,y$ in the norm with unit ball $K^\circ$. So three balls that meet pairwise have a common point, and the theorem of Hansen and Lima says that $K^\circ$ is a linear Hanner body.
 
-## 5. A second derivation of the inequality (own cross-check; uses only Steps 1 and 2)
-It avoids Lemma 5.2 and the combinatorics of Proposition 6.1. Write $\zeta=v+it\in D$ and $J_k(v,t)=\int_0^vk^2|g|^{2k-2}|g'|^2(v'+it)\,dv'$; for $z=Y+iX\in\Omega$ let $\Phi_k(X,Y)=\sum_jJ_k(b_jY,b_jX)\,b_j\in\mathbb R^d$, $\tau_k=\sum_j|g(b_jz)|^{2k}$.
+## 5. A second derivation of the inequality (cross-check; uses only Steps 1 and 2)
+This is the volume version of the fibre map that one of the public illustrations describes; the estimates below are mine. It avoids Lemma 5.2 and the combinatorics of Proposition 6.1. Write $\zeta=v+it\in D$ and $J_k(v,t)=\int_0^vk^2|g|^{2k-2}|g'|^2(v'+it)\,dv'$; for $z=Y+iX\in\Omega$ let $\Phi_k(X,Y)=\sum_jJ_k(b_jY,b_jX)\,b_j\in\mathbb R^d$, $\tau_k=\sum_j|g(b_jz)|^{2k}$.
 1. $dd^c|g|^{2k}=\frac14\Delta|g|^{2k}\,dv\wedge dt=dJ_k\wedge dt$, so $dd^c\tau_k=\sum_id\Phi_{k,i}\wedge dX_i$ and $\frac1{d!}(dd^c\tau_k)^d=\det(\partial_Y\Phi_k)\,dV$. For fixed $X$, $Y\mapsto\Phi_k(X,Y)$ is the gradient of a convex function, hence injective where the determinant is positive. So $\frac1{d!}\int_E(dd^c\tau_k)^d=\int_A|\Phi_k(X,E_X)|\,dX$ for $E\subset\Omega$.
 2. Since $g'/g=\pi^2/(8\arctan g)$, one has, for $v>0$, $k^2|g|^{2k-2}|g'|^2=\frac k2\,\partial_v|g|^{2k}\cdot\frac{\pi^2}{8\operatorname{Re}\arctan g}$, and $\operatorname{Re}\arctan g\to\frac\pi4$ when $|g|\to1$, uniformly for $|t|\le1-\delta$. Hence $|J_k|\le\frac{\pi k}4(1+\epsilon)|g|^{2k}+\epsilon$ for $|t|\le1-\delta$ and $k\ge k_0(\delta,\epsilon)$. Here $\pi/4$ is exactly the constant that the lens produces.
 3. On $\{\tau_k<1\}$ and for $\max_j|b_jX|\le1-\delta$: $\Phi_k\in\big(\sum_j|J_k(b_jz)|\big)C\subset\big(\frac{\pi k}4(1+\epsilon)+m\epsilon\big)C$.
@@ -76,21 +76,22 @@ No gap, nothing to repair. Routine points that the manuscript leaves to the read
 
 ## 7. Attempts to refute
 *Known cases.* $n=1$: $S=1$. $n=2$: equality only for parallelograms (Mahler, Reisner). $n=3$: Hanner polytopes are the linear images of cube and octahedron, as in Iriyeh–Shibata. Unconditional bodies (Saint-Raymond, Meyer, Reisner) and zonoids (Reisner; the only Hanner zonoids are parallelepipeds): no conflict. $S$, $\Sigma_X$ and $P$ are covariant under $b_j\mapsto b_jT^{-1}$.
+*Limits and constructions.* The only constructed object is the explicit map $F$; there are no flows, transport maps or capacities, and measurability is trivial (finitely many closed conditions). There are three limits: $k\to\infty$ (bounded functions on a finite measure space), polytopes to $K$ (homothetic sandwich, so no smoothness or general position is needed), and $j\to\infty$ in the equality part (compactness, with the full inequality $|h\cdot Y|\le\lambda(h\cdot X)$ preserved for all $h$).
 *Non-symmetric bodies.* The method cannot give the false bound $8$ for a triangle ($P=27/4$). It needs $F(0)=0$ and a uniform height on $[-\alpha,\beta]$; the mean value property forces $\alpha=\beta$, so all strips must have a common centre. For a non-symmetric $A$ it only gives the symmetric statement for $A\cap(-A)$. The simplices use $\pm b_i$, which again needs symmetry.
 
 *Numerical tests* (one process; $d=2,3,4$):
 
 | test | result |
 |---|---|
-| homogeneous flux in Lemma 4.1, 9 random maps, $d\le3$, $k\le5$ | exact value $(\pi k)^d/d!$ within the statistical error (at most 0.8 %) |
-| Lemma 4.1 for $f_k$, $k=1,2,4,10,40$, 6 random polytopes | normalized mass between $1.000$ and $1.063$ ($\pm0.008$), never significantly below $1$ |
-| Lemma 5.1 with the disc instead of the lens (there $S=1$ is exact) | $S=1$ within $\pm0.003$ standard error scale, 16 cases, $d\le4$ |
-| $S$ for 42 random polytopes, two independent computations (random angles; $\int\lvert\Sigma_X\rvert$) | they agree; $1\le S\le1.14\le P\,d!/4^d$ |
+| homogeneous flux in Lemma 4.1, 9 random maps, $d\le3$, $k\le5$ | equal to $(\pi k)^d/d!$ within 3 standard errors (at most 0.8 %) |
+| Lemma 4.1 for $f_k$, $k=1,2,4,10,40$, 6 polytopes, $d=2,3$ | normalized mass between $1.000$ and $1.063$ ($\pm0.008$), never below $1$; it approaches $S$ |
+| Lemma 5.1 with the disc instead of the lens ($\max_j\log\lvert b_jz\rvert$ is homogeneous, so no mass is lost and $S=1$ exactly) | 16 cases, $d\le4$: $S=1$ within 2.5 standard errors (one is about $0.002$); a sharp test of all constants in Lemmas 4.1 and 5.1 |
+| $S$ for 42 random polytopes, two independent computations (random angles; $\int\lvert\Sigma_X\rvert$) | they agree within 3 standard errors; $1\le S\le P\,d!/4^d$ in all cases, largest $S=1.14$; $S=1$ for parallelepipeds |
 | the same to four digits, two hexagons | $1.0541(4)$ and $1.0540$; $1.0311(4)$ and $1.0314$ |
 | all symmetric hexagons (grid on the 2-parameter family) | $1.0059\le S\le1.0540$, always $S\le P/8$ |
-| bodies close to Hanner polytopes (most dangerous case), $d=2$ and $3$, 24 cases | $S-1>0$ always, from $5\cdot10^{-2}$ down to $2.1(2)\cdot10^{-5}$; in the plane $S-1\sim h^{3/2}$ |
+| bodies close to Hanner polytopes (most dangerous case), $d=2$ (16 cases, all degenerate directions) and $d=3$ (18 cases) | $S-1$ positive in every case, from $5\cdot10^{-2}$ down to $2.1(2)\cdot10^{-5}$; for a perturbation of size $h$ of the square $S-1\approx c\,h^{3/2}$ |
 | all types of Hanner polytopes, $d\le4$, 400 points $X$ each | $\lvert\Sigma_X\rvert=\lvert A^\circ\rvert$ to $10^{-9}$ for every $X$, as the theorem forces |
-| unconditional polytopes, zonotopes, polars of zonotopes, $d=3,4$ | $1.02\le S\le1.14$, $S\le P\,d!/4^d$ |
+| unconditional polytopes, zonotopes, polars of zonotopes, $d=3,4$ | 12 cases: $1.018<S<1.137$, $S\le P\,d!/4^d$ |
 | estimate 2 of Section 5 | total $J_k/(\pi k/4)=1.001$–$1.010$ at $k=320$ for $t=0,\,0.5,\,0.9,\,0.99$ |
 
 Remark for the next reader: for $d\ge3$ the set $\Sigma_X$ is in general not convex (random examples). The manuscript does not claim convexity; one public illustration describes the limiting fibre as a convex hull, which is right only in the plane. The proof needs only $\Sigma_X\subset A^\circ$.
@@ -98,11 +99,11 @@ Remark for the next reader: for $d\ge3$ the set $\Sigma_X$ is in general not con
 ## 8. Provenance and reception
 Manuscript without named human authors; automated assistance disclosed at the release. No revision, erratum or withdrawal up to 21 December 2026 (withdrawals of other manuscripts of the same release do not concern this one). A machine-checked formalization accompanies it, and third parties report successful re-runs; not used here. The curator is not an author.
 *Expository.* R. Assouline had public notes (October 2026) that follow the whole argument and said that he had not completely verified it; the page was not reachable at the time of this check (HTTP 404). E. Kienzle illustrates the related symplectic construction and says that he did not check the details. B. Grechuk's web note (2 December 2026) reports the theorem as proved, without a check. G. Kalai (blog, 7 October 2026): the results need to be verified by human mathematicians.
-*Citing papers.* M. Winter, arXiv:2610.09990 (if the theorem is correct, Kalai's flag conjecture follows); Y. Lian, F. Xue, arXiv:2610.34396 (Makai's inequality in all dimensions and other consequences, stated as implications); H. Li, Y. Wan, Y. Zhang, arXiv:2612.28784 (mention).
-*Objections.* None found: arXiv listings "Mahler conjecture" (45), "volume product" (89), "Hanner" (43), "symmetric Mahler" (5), nine web searches, the issue lists of the release and of a community copy. No refereed version and no other complete human verification found.
+*Citing papers.* M. Winter, arXiv:2610.09990 (if the theorem is correct, Kalai's flag conjecture follows); Y. Lian, F. Xue, arXiv:2610.34396 (Makai's inequality in all dimensions and other consequences, stated as implications); H. Li, Y. Wan, Y. Zhang, arXiv:2612.28784 (mention); D. M. Jimenez Cuevas, arXiv:2612.27953 ("currently undergoing community verification").
+*Objections.* None found: arXiv listings "Mahler conjecture" (45), "volume product" (89), "Hanner" (43), "symmetric Mahler" (5), eleven web searches, the issue lists of the release and of a community copy. No refereed version and no other complete human verification found.
 
 ## 9. Comparison with earlier files
-`E.md` and `sweep2_D.md` record the claim and contain no check of the proof; their verdict CLAIMED was correct at that time. This file is the first line-by-line check.
+`E.md` and `sweep2_D.md` record the claim and contain no check of the proof; their verdict CLAIMED was correct at that time. This file is the first line-by-line check. A parallel file `deep_check_N106_B.md` appeared in the folder while I was working; I did not open it; the comparison is left to the second checker.
 
 ## 10. Proposed text for the sheet (to be used after the second check)
 Literature status: `SOLVED (preprint, 2026; proof checked independently twice by this project)`.
@@ -116,7 +117,7 @@ have uniformly distributed height, a lower bound for the complex Monge--Amp\`ere
 that turns boundary probabilities into volumes of simplices contained in $K^*$. The equality cases use a theorem of Hansen
 and Lima \cite{HL81}. The proof was checked independently twice by this project; the machine-checked formalization that
 accompanies the manuscript was not used.
-\item \textbf{Consequences.} Kalai's flag conjecture \cite{Win26} and Makai's inequality in all dimensions \cite{LX26}.
+\item \textbf{Consequences} (preprints, not checked here). Kalai's flag conjecture \cite{Win26}, Makai's inequality \cite{LX26}.
 ```
 ```latex
 \bibitem[SM26]{SM26} (no named human authors) \emph{The symmetric Mahler conjecture and its equality cases}, unrefereed

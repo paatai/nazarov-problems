@@ -16,7 +16,7 @@ If the curator prefers to count an exact variational identity as an answer to "d
 
 ## 2. Source
 
-A. Coja-Oghlan, W. Perkins, *Spin systems on Bethe lattices*, Comm. Math. Phys. **372** (2019), no. 2, 441–523, DOI 10.1007/s00220-019-03544-y; refereed. arXiv:1808.03440 has only v1 (Aug 10, 2018). I read the **accepted manuscript** (56 pages, July 3, 2019), which is open in the NSF Public Access Repository, record 10137795. The publisher's typeset version was not accessible.
+A. Coja-Oghlan, W. Perkins, *Spin systems on Bethe lattices*, Comm. Math. Phys. **372** (2019), no. 2, 441–523, DOI 10.1007/s00220-019-03544-y; refereed. arXiv:1808.03440 has only v1 (Aug 10, 2018). I read the **accepted manuscript** (56 pages, July 3, 2019), which is open in the NSF Public Access Repository, record 10137795. The publisher's typeset version was not accessible; no erratum is recorded in the publisher's metadata.
 
 **Quoted (accepted manuscript).** Theorem 1.4: "For all d ≥ 3 and λ > 0 we have lim_{n→∞} (1/n) E[log Z(𝔾)] = Φ_{d,λ}, with Φ_{d,λ} = min_{π∈𝔇*_λ} E[ℬ(μ^π)]." Corollary 1.5: "For all d ≥ 3 we have lim_{n→∞} (1/n) E[α(𝔾)] = lim_{λ→∞} λ·(Φ_{d,λ+1} − Φ_{d,λ})."
 
@@ -56,7 +56,7 @@ Let G be a graph with n vertices, i_k the number of independent sets of size k, 
 | Step | Verdict | What was checked |
 | --- | --- | --- |
 | (7.38) α_λ = λ ∂_λ log Z_λ | VALID | direct |
-| (7.39) α_λ/n → α/n uniformly in G ("well known", no proof given) | VALID, proof supplied | α log λ ≤ log Z_λ ≤ n log 2 + α log λ for λ ≥ 1; log Z is convex in log λ and Z₁ ≥ 1, so α ≥ α_λ ≥ (log Z_λ − log Z₁)/log λ ≥ α − n log 2/log λ |
+| (7.39) α_λ/n → α/n uniformly in G ("well known", no proof given) | VALID, proof supplied | α log λ ≤ log Z_λ ≤ n log 2 + α log λ for λ ≥ 1; log Z is convex in log λ and log Z₁ ≤ n log 2, so α ≥ α_λ ≥ (log Z_λ − log Z₁)/log λ ≥ α − n log 2/log λ |
 | (7.40) (1−ε)α ≤ (λ/(1+λ))α_λ ≤ λ(log Z_{λ+1} − log Z_λ) ≤ α | VALID WITH FIX | α_t is nondecreasing, so λ∫_λ^{λ+1} α_t dt/t lies between λα_λ/(λ+1) and α_{λ+1}. The text prints the upper bound α_λ; it must be α_{λ+1} ≤ α. The factor 1−ε uses α ≥ n/(d+1) |
 | (7.41), (7.42): expectation, n → ∞ with Theorem 1.4, then λ → ∞ | VALID | gives (1−ε) limsup E α/n ≤ λ(Φ_{d,λ+1}−Φ_{d,λ}) ≤ liminf E α/n for λ ≥ λ₀(ε,d) |
 

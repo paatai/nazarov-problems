@@ -1,0 +1,3 @@
+family k=1: 10 start pairs, intervals so far 0, t=0.7s
+family k=2: 115 start pairs, intervals so far 2800, t=14.7s
+family k=3: 1070 start pairs, intervals so far 41200, t=168.9s

@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target large-spaces-2 (N141, N142, N139), constructor A. Time: Mon Dec 21 10:54:21 PM PST 2026
+Claims (blind_statements_A.md, all proved in constructor_A.md):
+1, 1', Cor. 1: (D) implies large for every X isomorphic to Y* with Y 2-uniformly PL-convex (complex) or 2-uniformly convex (real).
+2: hereditary (D) implies large, constant 32 c^-3.  3: (D) implies largeness outside a set of indices of a^2-mass s, every X.
+4: finitely C-large implies C'-large for characters and every homogeneous Banach space on the circle.
+5, 6: for homogeneous X, uniform solvability of finite systems (int|psi_j| >= beta; or (D) with constant c) implies largeness for infinite systems.
+7 (added): converse of 5 for U(T); so N139 is equivalent to its version for finite systems with a bound C(beta).
+md5 of constructor_A.md: 2b9088d7e3024d0027b87624f4bea59a

@@ -57,7 +57,8 @@ Prove a genuinely quantitative uniqueness theorem in this doubly one-sided setti
 \item \textbf{Semi-one-sided case} ($f$ on $\R$, $\hat f$ on $\R_-$): \cite[Theorem~2.4]{N93}, $\liminf_{a,b\to+\infty}e^{97ab\log ab}(\int_a^\infty\Phi^2+\int_b^\infty\Psi^2)=0$ implies $f\equiv0$ (see N134). This gives the ``intermediate statement'' quoted above, i.e.\ (c) when the decay of $f$ is two-sided.
 \item \textbf{Doubly one-sided case.} Only the one-sided Amrein--Berthier theorem \cite[\S2.5]{N93}: $\mu(\operatorname{supp}f\cap\R_-)$ and $\mu(\operatorname{supp}\hat f\cap\R_-)$ cannot both be finite (cf.\ \cite{AB,Ben} for the two-sided version).
 \item \textbf{Pointwise one-sided decay.} Morgan's theorem \cite{Mor}, \cite[\S2.3, (B)]{N93}: $f(x)=O(e^{-B|x|^p})$, $\hat f(x)=O(e^{-B'|x|^{p'}})$ as $x\to-\infty$ with $B^{1/p}B'^{1/p'}>b_2(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\sin\frac\pi{p'}$ imply $f\equiv0$, and $b_2(p)$ is sharp. The proof uses analytic continuation and the Phragm\'en--Lindel\"of principle, which have no analogue for smallness in distribution. Extensions (distributions, quadratic forms, higher dimension) are in \cite{BD,Dem}; for the critical case \cite[\S1.6]{Dem} states: ``Unlike the case of Morgan's Theorem, we do not know examples of solutions for $ab=\sin(\pi/p)$.''
-\item \textbf{Most recent confirmation of openness.} No paper treating one-sided decay in distribution was found; recent Morgan/Hardy-type papers are pointwise, discrete or dynamical, e.g.\ \cite{CGP,Lys,JPR,HW} (openness check of 6 December 2026). Questions (a)--(c) remain open.
+\item \textbf{One-sided decay of tails.} Malman \cite[Theorems~A and~B]{Mal}: if $f\in L^2(\R)$ and $\int_x^\infty|f|=O(e^{-c\sqrt x})$ for some $c>0$, then up to a null set $\{\hat f\ne0\}$ is an open set on which $\log|\hat f|$ is locally integrable; the exponent $\frac12$ is critical. The hypothesis bounds $f$ near $+\infty$, whereas here only the distribution of the values of $f$ and $\hat f$ on half-lines is controlled.
+\item \textbf{Most recent confirmation of openness.} For conditions on two half-lines Kulikov, Nazarov and Sodin \cite[\S1.1]{KNS} (2023, published 2025) quote only the one-sided theorem on sets of finite measure mentioned above. No paper treating one-sided decay in distribution was found; recent Morgan/Hardy-type papers are pointwise, discrete or dynamical, e.g.\ \cite{CGP,Lys,JPR,HW} (openness check of 6 December 2026). Questions (a)--(c) remain open.
 \end{itemize}
 
 \section{Our progress}
@@ -71,6 +72,8 @@ Notation: $p\in(1,\infty)$, $p'=p/(p-1)$, $b_2(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\
 
 \noindent\emph{Credits.} (i) with the sharp constant is new as far as we can tell; with a non-sharp (half-plane) constant it follows from M.~M.~Dzhrbashyan's 1957 integral version of Morgan's theorem (Carleman's formula) combined with the rearrangement lemma, i.e.\ it is known in substance. (ii) is new (elementary); (iii) is known or known in substance.
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 Audit record: \texttt{targets/one-sided-distribution-uncertainty/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{A sharp one-sided Morgan theorem with one condition in distribution} (\texttt{paper/one-sided-morgan-distribution/main.pdf}, 20~pp.; paper final, passed two independent paper audits).
 
@@ -82,6 +85,8 @@ Paper: Curated by Paata Ivanisvili, \emph{A sharp one-sided Morgan theorem with 
 \bibitem{Ben} M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J.\ Math.\ Anal.\ Appl.\ \textbf{106} (1985), no.~1, 180--183, DOI 10.1016/0022-247X(85)90140-4.
 \bibitem{BD} A.~Bonami, B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect.\ Math.\ \textbf{2006}, Vol.\ Extra, 1--36.
 \bibitem{Dem} B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.) \textbf{119} (2009), DOI 10.24033/msmf.431.
+\bibitem{Mal} B.~Malman, \emph{Spectral clumping for functions and distributions decreasing rapidly on a half-line}, arXiv:2310.20188 (2023).
+\bibitem{KNS} A.~Kulikov, F.~Nazarov, M.~Sodin, \emph{Fourier uniqueness and non-uniqueness pairs}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{21} (2025), no.~1, DOI 10.15407/mag21.01.04; arXiv:2306.14013.
 \bibitem{CGP} E.~Cordero, G.~Giacchi, E.~Pucci, \emph{Anisotropic uncertainty principles for metaplectic operators}, arXiv:2601.16279 (2026).
 \bibitem{Lys} T.~K.~Lysen, \emph{A discrete Hardy uncertainty principle}, arXiv:2605.03679 (2026).
 \bibitem{JPR} T.~S.~Jensen, D.~Pilod, J.~P.~G.~Ramos, \emph{Discrete unique continuation for Schr\"odinger equations}, arXiv:2611.17073 (2026).

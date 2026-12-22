@@ -1,0 +1,439 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Marshall-Smith inequality for Bergman functions without univalence},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincor}[theorem]{Corollary}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\renewcommand{\H}{\mathbb{H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dA}{\,dA}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+
+\title[The Marshall--Smith inequality without univalence]{The Marshall--Smith inequality for Bergman functions\\ without univalence}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30H20; Secondary 30C62, 30C75}
+\keywords{Bergman space, sector, inverse image, extremal quasiconformal mapping, extremal dilatation, normal family}
+
+\begin{abstract}
+For $0<\eps<\pi$ let $\Sigma_\eps$ be the set of the points $w\ne0$ of the plane with $|\arg w|<\eps$. We prove that there is $\delta(\eps)>0$ such that
+$\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_{\D}|f|\,dA$
+for every holomorphic function $f$ in the unit disc $\D$ with $f(0)=0$. Marshall and Smith proved this for univalent functions and asked whether univalence can be dropped; the question was repeated by Nazarov and Sodin. Together with a theorem of Hamilton and Krushkal the result implies that the arguments of an extremal dilatation $\kappa$ of the disc are dense in the unit circle, unless $\kappa=k|\varphi|/\varphi$ with a constant $k$ and an integrable holomorphic function $\varphi$. This was conjectured by Ortel and Smith. More generally, for $p>0$ and $\beta>-1$ the inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$ holds if and only if $p(2-2\eps/\pi)<2+\beta$, and the condition is the same for univalent functions. The proof combines a bound for the integral means of functions that omit the sector, normal families, and an average over the affine maps of a half-plane.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $\D$ be the open unit disc, $\T$ the unit circle, and $A$ the area measure. We denote by $L^1_a$ the Bergman space of holomorphic functions $f$ in $\D$ with $\|f\|_1=\int_\D|f|\dA<\infty$. For $0<\eps<\pi$ let
+\[
+\Sigma_\eps=\{w\in\C\setminus\{0\}:|\arg w|<\eps\},\qquad \arg w\in(-\pi,\pi],
+\]
+be the open sector with vertex $0$ and opening $2\eps$ around the positive half-axis. Marshall and Smith \cite[Theorem~1.1]{MS} proved the following result.
+
+\begin{quoted}[Marshall and Smith]\label{t:MS}
+For every $\eps>0$ there is $\delta>0$ such that
+\begin{equation}\label{e:MS}
+\int_{f^{-1}(\Sigma_\eps)}|f|\dA\ge\delta\int_\D|f|\dA
+\end{equation}
+for every univalent $f\in L^1_a$ with $f(0)=0$.
+\end{quoted}
+
+They added that ``it is an open problem to prove \textup{(1.1)} without the restriction that $f$ be univalent'' \cite[p.~94]{MS}. Nazarov and Sodin \cite[Section~1]{NS} recalled Theorem~\ref{t:MS}, for an arbitrary sector with vertex $0$ and with a constant that depends only on its opening, and wrote:
+\begin{quote}
+It remains an open question whether (1.6) persists for arbitrary analytic functions $f$ in $\D$ vanishing at the origin.
+\end{quote}
+Here (1.6) is the inequality of Theorem~\ref{t:MS} for arbitrary sectors. In this paper we answer the question in the affirmative.
+
+\subsection{Results}
+
+\begin{theorem}\label{t:main}
+For every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
+\[
+\int_{f^{-1}(\Sigma_\eps)}|f|\dA\ge\delta(\eps)\int_\D|f|\dA
+\]
+for every holomorphic function $f$ in $\D$ with $f(0)=0$. If the right-hand side is infinite, then so is the left-hand side.
+\end{theorem}
+
+If $f$ is replaced by $e^{i\tau}f$, $\tau\in\R$, we obtain the same inequality, with the same constant, for every open sector with vertex $0$ and opening $2\eps$. Some normalization is necessary, since the inequality fails for $f=-1$.
+
+Theorem~\ref{t:main} is a special case of a result with weights and powers. For $p>0$, $\beta>-1$, a function $f$ holomorphic in $\D$ and a Borel set $E\subset\D$ we put
+\[
+m(f;E)=\int_E|f(z)|^p(1-|z|^2)^\beta\dA(z),\qquad A^p_\beta=\{f\text{ holomorphic in }\D:\ m(f;\D)<\infty\}.
+\]
+
+\begin{theorem}\label{t:weights}
+Let $p>0$, $\beta>-1$ and $0<\eps<\pi$.
+\begin{enumerate}
+\item[(a)] If
+\begin{equation}\label{e:cond}
+p\Bigl(2-\frac{2\eps}\pi\Bigr)<2+\beta ,
+\end{equation}
+then there is $\delta=\delta(p,\beta,\eps)>0$ such that $m\bigl(f;f^{-1}(\Sigma_\eps)\bigr)\ge\delta\,m(f;\D)$ for every $f\in A^p_\beta$ with $f(0)=0$.
+\item[(b)] If $p(2-2\eps/\pi)\ge2+\beta$, then no such $\delta$ exists, even for univalent functions. More precisely, there are functions $f_r$, $0<r<1$, each of them univalent and holomorphic in a neighbourhood of $\overline\D$, with $f_r(0)=0$ and
+\[
+\frac{m\bigl(f_r;f_r^{-1}(\Sigma_\eps)\bigr)}{m(f_r;\D)}\to0\qquad(r\to1).
+\]
+\end{enumerate}
+\end{theorem}
+
+For $p=1$ and $\beta=0$ condition \eqref{e:cond} reads $2\eps/\pi>0$ and holds for every $\eps$. In general the inequality holds for every $\eps\in(0,\pi)$ if and only if $\beta\ge2p-2$; if $\beta<2p-2$, it holds exactly for $\eps>\pi\bigl(1-\frac{2+\beta}{2p}\bigr)$.
+
+Our third result concerns extremal quasiconformal mappings. A \emph{dilatation} is a measurable function $\kappa$ on $\D$ with $\|\kappa\|_\infty<1$. For every dilatation $\kappa$ there is a unique quasiconformal homeomorphism $f^\kappa$ of $\D$ onto itself that fixes $1$, $i$ and $-1$ and satisfies $\bar\partial f^\kappa=\kappa\,\partial f^\kappa$. The dilatation $\kappa$ is \emph{extremal} if $\|\kappa\|_\infty\le\|\kappa_1\|_\infty$ for every dilatation $\kappa_1$ such that $f^{\kappa_1}=f^\kappa$ on $\T$.
+
+\begin{maincor}\label{c:extremal}
+Let $\kappa$ be an extremal dilatation, $k=\|\kappa\|_\infty>0$. Then either $\kappa=k|\varphi|/\varphi$ almost everywhere for some $\varphi\in L^1_a$, $\varphi\not\equiv0$, or for every non-empty open arc $I\subset\T$ the set $\{z\in\D:\kappa(z)\ne0,\ \kappa(z)/|\kappa(z)|\in I\}$ has positive area.
+\end{maincor}
+
+In other words, the arguments of an extremal dilatation that is not of the form $k|\varphi|/\varphi$, $\varphi\in L^1_a$, are dense in the unit circle. Ortel and Smith \cite[Theorem~1]{OS} proved the following. Let $C$ be the best constant in $\|f\|_1\le C\|\re f\|_1$, $f\in L^1_a$, $\im f(0)=0$, and let $\pi/2<\theta<\pi/2+\arctan\frac1{2C}$. If $\kappa/|\kappa|$ takes its values in $\Sigma_\theta$ at almost every point where $\kappa\ne0$, then $\kappa$ is extremal if and only if $\kappa=k|\varphi|/\varphi$ with $\varphi\in L^1_a$ and $0\le k<1$. They found it ``easy to conjecture'' that the number $\pi/2+\arctan\frac1{2C}$ may be replaced by $\pi$, ``but a proof of this is not known to us'' \cite[p.~499]{OS}. The statement with $\pi$ follows from Corollary~\ref{c:extremal}, which gives one implication, and from the theorem of Reich and Strebel \cite{RS} that the dilatations $k|\varphi|/\varphi$ are extremal. Huang \cite{Hu} replaced $\arctan\frac1{2C}$ by $\arcsin\frac1{2C-1}$ (see \cite[p.~95]{MS}). Marshall and Smith \cite[p.~95]{MS} restated the conjecture as a density statement and showed that it is equivalent to the validity of \eqref{e:MS} for all $f\in L^1_a$ with $f(0)=0$; we use only one direction of this equivalence, and we include the proof.
+
+\subsection{Earlier results}
+For \emph{univalent} functions and all $\eps$, part~(a) of Theorem~\ref{t:weights} was known for $p=1$, $\beta\ge0$ (Ramos Fern\'andez and P\'erez-Gonz\'alez \cite[Theorem~1.2]{RP}), for $p\ge1$, $\beta>2p-1$ (\cite[Teorema~1.1]{PR1}), and for $0<p\le1$, $\beta=0$ (\cite[Corollary~1.3]{PR2}). In the last paper \cite[p.~234]{PR2} the authors write, with $\alpha$ in the role of our $\beta$: ``We do not know what happens for values of $\alpha$ between $2p-2$ and $2p-1$. It is another open question to see whether or not the univalence hypothesis in Theorem~A can be dropped''; their Theorem~A is Theorem~\ref{t:MS} above. Theorem~\ref{t:weights}(a) answers both questions: for $\beta\ge2p-2$ the inequality holds for all $\eps$, with or without univalence.
+
+For functions that are not univalent, \eqref{e:MS} was known only for wide sectors. Marshall and Smith noted that the theorem of Ortel and Smith gives it for some $\eps<\pi/2$; explicit constants for $\eps>83.70^\circ$ are in \cite{Iva}.
+
+The failure of the inequality for $p>1$, $\beta=0$ and small $\eps$ is due to Marshall and Smith \cite[Example~4.3]{MS}, and for $p=1$, $-1<\beta<0$ and small $\eps$ to Ramos Fern\'andez and P\'erez-Gonz\'alez \cite[Section~4]{RP}. For $p\ge1$ and $\beta>-1$ the same example, the Riemann maps onto the complements of the sectors $1+\Sigma_{\eps_n}$, appears in \cite[p.~18]{PR1} with exactly the range of $\eps$ in Theorem~\ref{t:weights}(b); the estimates are stated there without details. We give a complete proof, with functions that are holomorphic across the circle, and include the remaining exponents $\frac12<p<1$.
+
+As far as we know, Theorem~\ref{t:main}, Theorem~\ref{t:weights}(a) for functions that are not univalent, and Corollary~\ref{c:extremal} are new.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Let $\alpha=2-2\eps/\pi$. Suppose that $f$ omits $\Sigma_\eps$. By the open mapping theorem $f$ has no zeros, so $-f=\varphi^\alpha$ with $\re\varphi\ge0$. The integral means of $\varphi$ grow at most like those of $(1-z)^{-1}$. Since $\alpha<2$, it follows that $f$ cannot carry a fixed part of its $L^1$ norm in a very thin annulus at the circle. In the general case condition \eqref{e:cond} plays the role of the inequality $\alpha<2$.
+
+If $f$ takes values in $\Sigma_\eps$ only on a set of small mass, then near most points and at most scales it is close, after rescaling, to a function that omits $\Sigma_\eps$. We make this precise with a local inequality (Lemma~\ref{l:local}), which is proved by normal families, and an average over all points and scales. In a half-plane the rescalings are the affine maps $w\mapsto x+yw$, and the average is an exact change of variables (Lemma~\ref{l:average}). We find that, for every $f$ and without any normalization, at least a fixed part of the mass of $f$ lies in a fixed compact disc, unless the sector carries a fixed part of the mass (Proposition~\ref{p:noescape}). The normalization $f(0)=0$ is used only at the end, where it excludes the constants.
+
+\subsection{What remains open}
+The constant $\delta(\eps)$ is obtained by compactness, and we have no explicit lower bound for it. The function $f(z)=z$ shows that $\delta(\eps)\le\eps/\pi$. We do not know the order of the best constant as $\eps\to0$.
+
+\section{A local inequality}\label{s:local}
+
+From now on $p>0$, $\beta>-1$ and $\eps\in(0,\pi)$ are fixed, and
+\[
+\alpha=2-\frac{2\eps}\pi=\frac{2(\pi-\eps)}\pi\in(0,2),\qquad q=\alpha p .
+\]
+In Sections~\ref{s:local}--\ref{s:proofa} we assume \eqref{e:cond}, that is, $q<2+\beta$. The constants $C_1,C_2,\dots$ depend only on $p$, $\beta$ and $\eps$; other dependences are indicated. For $0<\rho\le1$ let $\D_\rho=\{|z|<\rho\}$.
+
+\begin{lemma}\label{l:means}
+There are $\sigma>0$ and $C_1$, depending only on $p$, $\beta$ and $\eps$, with the following property. If $0<r<\rho\le1$ and $\varphi$ is holomorphic in $\D_\rho$ with $\re\varphi\ge0$, then
+\[
+\frac1{2\pi}\int_0^{2\pi}|\varphi(re^{i\theta})|^q\,d\theta\le C_1\Bigl(1-\frac r\rho\Bigr)^{-(1+\beta)+\sigma}|\varphi(0)|^q .
+\]
+Moreover $\sigma\le1+\beta$.
+\end{lemma}
+
+\begin{proof}
+If $q>1$ let $s=q$; if $q\le1$ choose $s>1$ so close to $1$ that $q(1-\frac1s)<1+\beta$. In both cases $s>1$, $s\ge q$, and
+\[
+\sigma:=1+\beta-q\Bigl(1-\frac1s\Bigr)
+\]
+is positive; for $q>1$ this is the inequality $q-1<1+\beta$. We use the norm of $L^s(\T,\frac{d\theta}{2\pi})$.
+
+Let $r<\rho'<\rho$. By the Schwarz formula, for $|z|<\rho'$,
+\[
+\varphi(z)=i\im\varphi(0)+\frac1{2\pi}\int_0^{2\pi}\frac{\rho'e^{it}+z}{\rho'e^{it}-z}\,\re\varphi(\rho'e^{it})\,dt .
+\]
+Here $\re\varphi(\rho'e^{it})\ge0$ has the mean value $\re\varphi(0)$. With $z=re^{i\theta}$ the modulus of the kernel is at most $2/|1-ae^{i(\theta-t)}|$, where $a=r/\rho'$. So Minkowski's inequality gives
+\begin{equation}\label{e:mink}
+\|\varphi(re^{i\,\cdot})\|_s\le|\varphi(0)|\Bigl(1+2\,\bigl\||1-ae^{i\,\cdot}|^{-1}\bigr\|_s\Bigr).
+\end{equation}
+For $|\theta|\le\pi$ we have $|1-ae^{i\theta}|\ge1-a$, and also $|1-ae^{i\theta}|\ge\frac{|\theta|}{2\pi}$: for $a\le\frac12$ the left-hand side is at least $\frac12$, and for $a\ge\frac12$ it is at least $2\sqrt a\,|\sin\frac\theta2|\ge\sqrt2\,\frac{|\theta|}\pi$. Hence $|1-ae^{i\theta}|\ge\frac1{4\pi}(1-a+|\theta|)$, and
+\[
+\int_{-\pi}^\pi|1-ae^{i\theta}|^{-s}\,d\theta\le2(4\pi)^s\int_0^\infty(1-a+\theta)^{-s}\,d\theta=\frac{2(4\pi)^s}{s-1}(1-a)^{1-s}.
+\]
+By \eqref{e:mink}, $\|\varphi(re^{i\,\cdot})\|_s\le C(s)(1-a)^{-(1-1/s)}|\varphi(0)|$. Let $\rho'\to\rho$. Since $q\le s$, H\"older's inequality gives $\|\varphi(re^{i\,\cdot})\|_q^q\le\|\varphi(re^{i\,\cdot})\|_s^q$, and $q(1-\frac1s)=1+\beta-\sigma$. This is the claim.
+\end{proof}
+
+\begin{lemma}[local inequality]\label{l:local}
+There is $C_2$ with the following property. Let $\frac12\le r<1$, $\rho=\frac{1+r}2$ and $\gamma>0$. There is $\eta=\eta(r,\gamma)>0$, depending also on $p$, $\beta$ and $\eps$, such that for every holomorphic function $G$ in $\D_\rho$ with $\int_{\D_\rho}|G|^p\dA<\infty$
+\begin{equation}\label{e:local}
+\frac1{2\pi}\int_0^{2\pi}|G(re^{i\theta})|^p\,d\theta\le C_2(1-r)^{-(1+\beta)+\sigma}|G(0)|^p+\gamma\int_{\D_\rho}|G|^p\dA+\frac1\eta\int_{\D_\rho\cap G^{-1}(\Sigma_\eps)}|G|^p\dA .
+\end{equation}
+\end{lemma}
+
+It is essential that $C_2$ does not depend on $r$.
+
+\begin{proof}
+Let $C_2=2^{1+\beta}C_1$. Suppose that for some $r$ and $\gamma$ there is no such $\eta$. Then for every $j\in\mathbb N$ there is a function $G_j$ for which \eqref{e:local} with $\eta=\frac1j$ fails. In particular $G_j\not\equiv0$. If $G_j$ is multiplied by a positive constant, then $G_j^{-1}(\Sigma_\eps)$ does not change and both sides of \eqref{e:local} are multiplied by the same factor. So we may assume that $\int_{\D_\rho}|G_j|^p\dA=1$. Since $|G_j|^p$ is subharmonic,
+\begin{equation}\label{e:subh}
+|G_j(z)|^p\le\frac1{\pi(\rho-|z|)^2}\qquad(z\in\D_\rho).
+\end{equation}
+By Montel's theorem we may assume that $G_j\to G$ locally uniformly in $\D_\rho$. The left-hand sides of \eqref{e:local} for $G_j$ are bounded, by \eqref{e:subh}. Since \eqref{e:local} fails for $G_j$ and $\eta=\frac1j$, it follows that
+\begin{equation}\label{e:nosector}
+\int_{\D_\rho\cap G_j^{-1}(\Sigma_\eps)}|G_j|^p\dA\to0\qquad(j\to\infty)
+\end{equation}
+and
+\begin{equation}\label{e:limit}
+\frac1{2\pi}\int_0^{2\pi}|G(re^{i\theta})|^p\,d\theta\ge C_2(1-r)^{-(1+\beta)+\sigma}|G(0)|^p+\gamma .
+\end{equation}
+So $G\not\equiv0$.
+
+\emph{$G$ omits $\Sigma_\eps$.} Otherwise the open set $G^{-1}(\Sigma_\eps)$ contains a closed disc $\Delta$ of positive radius. The compact set $G(\Delta)$ is contained in the open set $\Sigma_\eps$, and $0\notin G(\Delta)$. So $G_j(\Delta)\subset\Sigma_\eps$ for large $j$, and $\int_\Delta|G_j|^p\dA\to\int_\Delta|G|^p\dA>0$. This contradicts \eqref{e:nosector}.
+
+\emph{$G$ has no zeros.} If $G(z_0)=0$, then $G$ is not constant, so $G(\D_\rho)$ is a neighbourhood of $0$ and meets $\Sigma_\eps$, a contradiction.
+
+Hence $-G$ takes its values in $\{w\ne0:|\arg w|\le\pi-\eps\}$, where the principal branch of the logarithm is continuous. The function $\varphi=(-G)^{1/\alpha}$ is holomorphic in $\D_\rho$, and $|\arg\varphi|\le(\pi-\eps)/\alpha=\pi/2$. So $\re\varphi\ge0$ and $|G|^p=|\varphi|^q$. We have $1-\frac r\rho=\frac{1-r}{1+r}\ge\frac{1-r}2$, and the exponent $-(1+\beta)+\sigma$ lies in $(-(1+\beta),0]$. By Lemma~\ref{l:means} the left-hand side of \eqref{e:limit} is at most
+\[
+C_1\Bigl(\frac{1-r}2\Bigr)^{-(1+\beta)+\sigma}|G(0)|^p\le C_2(1-r)^{-(1+\beta)+\sigma}|G(0)|^p .
+\]
+As $\gamma>0$, this contradicts \eqref{e:limit}.
+\end{proof}
+
+\section{The mass near the circle}\label{s:circle}
+
+Let $\H=\{\im w>0\}$. For $f\in A^p_\beta$ let
+\[
+F(w)=f(e^{iw}),\qquad w=u+iv\in\H .
+\]
+$F$ is holomorphic and $2\pi$-periodic. If $z=e^{iw}$, then $|z|=e^{-v}$ and $dA(z)=e^{-2v}\,du\,dv$. For $0<v\le1$ we have $(1-e^{-2})v\le1-e^{-2v}\le2v$; so there is a constant $C_3\ge1$, depending only on $\beta$, with
+\begin{equation}\label{e:density}
+C_3^{-1}v^\beta\le(1-e^{-2v})^\beta e^{-2v}\le C_3v^\beta\qquad(0<v\le1).
+\end{equation}
+For $0<s\le1$ put
+\[
+M(s)=\int_0^s\!\int_0^{2\pi}|F(u+iv)|^p\,du\,v^\beta\,dv,\qquad M_\Sigma(s)=\int_0^s\!\int_0^{2\pi}|F(u+iv)|^p\,\one_{\{F(u+iv)\in\Sigma_\eps\}}\,du\,v^\beta\,dv .
+\]
+Both functions are non-decreasing, and by \eqref{e:density}
+\begin{equation}\label{e:compare}
+m\bigl(f;\{e^{-s}<|z|<1\}\bigr)\le C_3M(s),\qquad M(1)\le C_3\,m(f;\D),\qquad M_\Sigma(1)\le C_3\,m\bigl(f;f^{-1}(\Sigma_\eps)\bigr).
+\end{equation}
+
+\begin{lemma}\label{l:average}
+Let $h\colon\H\to[0,\infty]$ be a $2\pi$-periodic Borel function, $w=u+iv\in\H$ and $y_0>0$. Then
+\[
+\int_0^{y_0}\!\int_0^{2\pi}h(x+yw)\,dx\,y^\beta\,dy=v^{-1-\beta}\int_0^{y_0v}\!\int_0^{2\pi}h(x+iy)\,dx\,y^\beta\,dy .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $x+yw=(x+yu)+iyv$. Since $h$ is $2\pi$-periodic, the inner integral on the left is $\int_0^{2\pi}h(x+iyv)\,dx$. Substitute $y=y'/v$.
+\end{proof}
+
+\begin{proposition}\label{p:noescape}
+Assume \eqref{e:cond}. There are $\rho_0\in(0,1)$ and $C_4$, depending only on $p$, $\beta$ and $\eps$, such that for every $f\in A^p_\beta$
+\[
+m\bigl(f;\{\rho_0<|z|<1\}\bigr)\le\frac12\,m(f;\D)+C_4\,m\bigl(f;f^{-1}(\Sigma_\eps)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\lambda(z)=i\frac{1+z}{1-z}$, a conformal map of $\D$ onto $\H$ with $\lambda(0)=i$, and let
+\[
+v(z)=\im\lambda(z)=\frac{1-|z|^2}{|1-z|^2}.
+\]
+Let $\frac12\le r<1$, $\rho=\frac{1+r}2$, $\gamma>0$, and let $\eta=\eta(r,\gamma)$ be as in Lemma~\ref{l:local}. Put $V=\frac{1+\rho}{1-\rho}$ and $y_0=\frac1V$. For $z\in\D_\rho$ we have $\frac1V\le v(z)\le V$, hence $y_0v(z)\le1$.
+
+For $x\in[0,2\pi]$ and $0<y\le y_0$ the function $G_{x,y}(z)=F(x+y\lambda(z))$ is holomorphic in $\D$, hence bounded in $\D_\rho$, and $G_{x,y}(0)=F(x+iy)$. We apply \eqref{e:local} to $G_{x,y}$, multiply by $y^\beta$ and integrate over $x$ and $y$. By Tonelli's theorem and Lemma~\ref{l:average}, used for every fixed $z$ with $w=\lambda(z)$ and with $h=|F|^p$ or $h=|F|^p\one_{\{F\in\Sigma_\eps\}}$, we obtain
+\begin{multline}\label{e:averaged}
+\frac1{2\pi}\int_0^{2\pi}v(re^{i\theta})^{-1-\beta}M\bigl(y_0v(re^{i\theta})\bigr)\,d\theta\le C_2(1-r)^{-(1+\beta)+\sigma}M(y_0)\\
++\gamma\int_{\D_\rho}v^{-1-\beta}M(y_0v)\dA+\frac1\eta\int_{\D_\rho}v^{-1-\beta}M_\Sigma(y_0v)\dA .
+\end{multline}
+Since $y_0\le1$, $y_0v\le1$ and $v^{-1-\beta}\le V^{1+\beta}$ in $\D_\rho$, the right-hand side is at most
+\[
+C_2(1-r)^{-(1+\beta)+\sigma}M(1)+\pi V^{1+\beta}\Bigl(\gamma M(1)+\frac1\eta M_\Sigma(1)\Bigr).
+\]
+Next we bound the left-hand side from below. For every $\theta$ we have $v(re^{i\theta})\ge\frac{1-r}{1+r}\ge\frac{1-r}2$. If $\cos\theta\le0$, then $|1-re^{i\theta}|\ge1$ and $v(re^{i\theta})\le1-r^2\le2(1-r)$. So the left-hand side of \eqref{e:averaged} is at least
+\[
+\frac12\bigl(2(1-r)\bigr)^{-1-\beta}M(s_0),\qquad s_0=\frac{y_0(1-r)}2\in(0,1).
+\]
+It follows that
+\[
+M(s_0)\le2^{2+\beta}C_2(1-r)^\sigma M(1)+C(r)\Bigl(\gamma M(1)+\frac1\eta M_\Sigma(1)\Bigr),\qquad C(r)=2^{2+\beta}\pi\bigl((1-r)V\bigr)^{1+\beta},
+\]
+and by \eqref{e:compare}
+\[
+m\bigl(f;\{e^{-s_0}<|z|<1\}\bigr)\le C_3^2\bigl(2^{2+\beta}C_2(1-r)^\sigma+C(r)\gamma\bigr)m(f;\D)+\frac{C_3^2C(r)}\eta\,m\bigl(f;f^{-1}(\Sigma_\eps)\bigr).
+\]
+First fix $r$ such that $C_3^22^{2+\beta}C_2(1-r)^\sigma\le\frac14$; this is possible because $\sigma>0$ and $C_2$ does not depend on $r$. Then fix $\gamma$ with $C_3^2C(r)\gamma\le\frac14$. Now $\eta$ is fixed too. The proposition holds with $\rho_0=e^{-s_0}$ and $C_4=C_3^2C(r)/\eta$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:weights}(a) and of Theorem~\ref{t:main}}\label{s:proofa}
+
+\begin{proof}[Proof of Theorem~\ref{t:weights}\textup{(a)}]
+Suppose that the statement is false. Then there are $f_j\in A^p_\beta$ with $f_j(0)=0$, $m(f_j;\D)=1$ and $m(f_j;f_j^{-1}(\Sigma_\eps))\to0$. By Proposition~\ref{p:noescape}, $m(f_j;\{|z|\le\rho_0\})\ge\frac14$ for all large $j$. The function $(1-|z|^2)^\beta$ is bounded from below by a positive constant on every compact subset of $\D$, and $|f_j|^p$ is subharmonic. So the $f_j$ are locally uniformly bounded, and after passing to a subsequence $f_j\to f$ locally uniformly in $\D$. Then $f(0)=0$ and $m(f;\{|z|\le\rho_0\})\ge\frac14$. Hence $f$ is not constant, $f(\D)$ is a neighbourhood of $0$, and the open set $f^{-1}(\Sigma_\eps)$ is not empty. Let $\Delta$ be a closed disc of positive radius in it. As in the proof of Lemma~\ref{l:local}, $f_j(\Delta)\subset\Sigma_\eps$ for large $j$, so that
+\[
+m\bigl(f_j;f_j^{-1}(\Sigma_\eps)\bigr)\ge m(f_j;\Delta)\to m(f;\Delta)>0 .
+\]
+This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+For $p=1$ and $\beta=0$ condition \eqref{e:cond} holds for every $\eps\in(0,\pi)$. So Theorem~\ref{t:weights}(a) gives the inequality for $f\in L^1_a$ with $f(0)=0$. Let $f$ be any holomorphic function in $\D$ with $f(0)=0$. For $0<\rho<1$ we apply the inequality to the bounded function $z\mapsto f(\rho z)$ and substitute $w=\rho z$:
+\[
+\int_{\D_\rho\cap f^{-1}(\Sigma_\eps)}|f|\dA\ge\delta(\eps)\int_{\D_\rho}|f|\dA .
+\]
+Let $\rho\to1$ and use monotone convergence.
+\end{proof}
+
+\begin{remark}[a half-plane]\label{r:halfplane}
+The method gives a similar inequality in $\H$, where no normalization is needed. \emph{Assume \eqref{e:cond}. There is $C$ such that}
+\[
+\int_\H|F(w)|^p(\im w)^\beta\dA(w)\le C\int_{F^{-1}(\Sigma_\eps)}|F(w)|^p(\im w)^\beta\dA(w)
+\]
+\emph{for every holomorphic $F$ in $\H$ for which the left-hand side is finite.} To see this, let $M$ and $M_\Sigma$ be the two integrals. If $h\ge0$ is a Borel function on $\H$ and $w=u+iv\in\H$, then the change of variables of Lemma~\ref{l:average} gives
+\[
+\int_\H h(x+yw)\,y^\beta\,dx\,dy=v^{-1-\beta}\int_\H h(x+iy)\,y^\beta\,dx\,dy .
+\]
+We apply \eqref{e:local} to $z\mapsto F(x+y\lambda(z))$ for all $x\in\R$, $y>0$, multiply by $y^\beta$ and integrate. As in the proof of Proposition~\ref{p:noescape}, with the same notation,
+\[
+\frac12\bigl(2(1-r)\bigr)^{-1-\beta}M\le C_2(1-r)^{-(1+\beta)+\sigma}M+\pi V^{1+\beta}\Bigl(\gamma M+\frac1\eta M_\Sigma\Bigr).
+\]
+If $1-r$ and then $\gamma$ are small enough, this gives $M\le\frac12M+CM_\Sigma$, and $M<\infty$.
+
+On the other hand, if $q>2+\beta$, then the function $F(w)=-(1-iw)^{-\alpha}$ omits $\Sigma_\eps$, because $\re(1-iw)>0$ in $\H$ and so $|\arg F|>\pi-\alpha\frac\pi2=\eps$; and $\int_\H|1-iw|^{-q}(\im w)^\beta\dA(w)<\infty$. So the inequality in $\H$ fails for this $F$. This explains the threshold in \eqref{e:cond}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{t:weights}(b)}\label{s:sharp}
+
+Let now $q=\alpha p\ge2+\beta$. For $0<r<1$ put
+\[
+f_r(z)=1-(1-rz)^{-\alpha}\qquad(|z|<1/r)
+\]
+with the principal branch of the power. For $|z|<1/r$ the number $\zeta=1-rz$ lies in the right half-plane. There the map $\zeta\mapsto\zeta^{-\alpha}$ is injective, because $\arg\zeta^{-\alpha}=-\alpha\arg\zeta\in(-\pi,\pi)$. So $f_r$ is univalent and holomorphic in $\{|z|<1/r\}$, and $f_r(0)=0$. In this section $C$ and $c$ denote positive constants that depend only on $p$, $\beta$ and $\eps$, and we assume $r\ge\frac12$.
+
+\emph{Step 1: where $f_r$ lies in the sector.} Let $z\in\D$, $\zeta=1-rz$ and $\omega=-\zeta^{-\alpha}$, so that $f_r(z)=1+\omega$ and
+\[
+|\arg\omega|=\pi-\alpha|\arg\zeta| .
+\]
+We claim that
+\begin{equation}\label{e:angle}
+f_r(z)\in\Sigma_\eps\ \text{ and }\ |\zeta|^{-\alpha}\ge2\qquad\Longrightarrow\qquad|\arg\zeta|>\frac\pi2-\frac\pi\alpha|\zeta|^\alpha .
+\end{equation}
+Let $\vartheta\in[0,\pi]$ be the angle between $\omega$ and $1+\omega$. We have $\re\bigl((1+\omega)\bar\omega\bigr)\ge|\omega|^2-|\omega|>0$ and $|1+\omega|\ge\frac{|\omega|}2$, so $\vartheta<\frac\pi2$ and
+\[
+\sin\vartheta=\frac{|\im\omega|}{|\omega||1+\omega|}\le\frac1{|1+\omega|}\le\frac2{|\omega|},\qquad\vartheta\le\frac\pi2\sin\vartheta\le\frac\pi{|\omega|}=\pi|\zeta|^\alpha .
+\]
+Hence $\pi-\alpha|\arg\zeta|=|\arg\omega|\le|\arg(1+\omega)|+\vartheta<\eps+\pi|\zeta|^\alpha$. Since $(\pi-\eps)/\alpha=\pi/2$, this is \eqref{e:angle}.
+
+\emph{Step 2: coordinates.} We write $\zeta=te^{i\phi}$ with $t>0$, $|\phi|<\frac\pi2$. Then $dA(z)=r^{-2}t\,dt\,d\phi$ and
+\begin{equation}\label{e:Y}
+r^2(1-|z|^2)=r^2-|1-\zeta|^2=2t\cos\phi-t^2-(1-r^2)=:Y .
+\end{equation}
+Fix $t_1\in(0,\frac25]$ with $t_1^{-\alpha}\ge2$ and $\frac\pi\alpha t_1^\alpha\le\frac\pi6$, and let $1-r^2<\frac{t_1}4$.
+
+\emph{Step 3: a lower bound for the mass.} Let $2(1-r^2)\le t\le t_1$ and $|\phi|\le\frac\pi4$. Then $Y\ge(\sqrt2-\frac25-\frac12)t\ge\frac t2$ and $Y\le2t$. So $z\in\D$ and $c\,t^\beta\le(1-|z|^2)^\beta$. Moreover $|f_r(z)|\ge t^{-\alpha}-1\ge\frac12t^{-\alpha}$. Therefore
+\[
+m(f_r;\D)\ge c\,I_r,\qquad I_r=\int_{2(1-r^2)}^{t_1}t^{1+\beta-q}\,dt,
+\]
+and $I_r\to\infty$ as $r\to1$, because $1+\beta-q\le-1$.
+
+\emph{Step 4: an upper bound for the mass in the sector.} Where $t\ge t_1$ we have $|f_r|\le1+t_1^{-\alpha}$. The contribution of these points is at most $C$, since $\int_\D(1-|z|^2)^\beta\dA<\infty$. Let $z\in\D$, $t<t_1$ and $f_r(z)\in\Sigma_\eps$. By \eqref{e:angle} and the choice of $t_1$,
+\[
+\frac\pi2-|\phi|<\frac\pi\alpha t^\alpha\le\frac\pi6,\qquad\text{hence}\qquad|\phi|>\frac\pi3\quad\text{and}\quad\cos\phi\le\frac\pi\alpha t^\alpha .
+\]
+Since $Y>0$, \eqref{e:Y} gives $1-r^2<2t$ and $Y\le2t\cos\phi\le\frac{2\pi}\alpha t^{1+\alpha}$. For fixed $t$ we use $Y$ as a variable in place of $\phi$, separately for $\phi>0$ and for $\phi<0$. As $|dY/d\phi|=2t|\sin\phi|\ge t$ and $\beta>-1$, the integral of $(1-|z|^2)^\beta$ over the admissible $\phi$ is at most
+\[
+\frac Ct\int_0^{2\pi t^{1+\alpha}/\alpha}Y^\beta\,dY=C\,t^{-1+(1+\alpha)(1+\beta)}=C\,t^{\beta+\alpha(1+\beta)} .
+\]
+Since $|f_r|\le1+t^{-\alpha}\le2t^{-\alpha}$, we get
+\[
+m\bigl(f_r;f_r^{-1}(\Sigma_\eps)\bigr)\le C+C\int_{(1-r^2)/2}^{t_1}t^{1+\beta-q}\,t^{\alpha(1+\beta)}\,dt .
+\]
+
+\emph{Step 5: conclusion.} Let $\tau\in(0,1)$ and choose $t_2\in(0,t_1)$ with $t_2^{\alpha(1+\beta)}\le\tau$. The last integral is at most
+\[
+\tau\int_{(1-r^2)/2}^{t_1}t^{1+\beta-q}\,dt+C(\tau)\le\tau I_r+\tau\int_{(1-r^2)/2}^{2(1-r^2)}t^{1+\beta-q}\,dt+C(\tau).
+\]
+The integral on the right is at most $C(1-r^2)^{2+\beta-q}$. For $q=2+\beta$ this is $C$, and for $q>2+\beta$ it is at most $CI_r$ when $r$ is close to $1$, because $I_r\ge c(1-r^2)^{2+\beta-q}$ then. So $m(f_r;f_r^{-1}(\Sigma_\eps))\le C\tau I_r+C'(\tau)$ for $r$ close to $1$. With Step~3,
+\[
+\limsup_{r\to1}\frac{m\bigl(f_r;f_r^{-1}(\Sigma_\eps)\bigr)}{m(f_r;\D)}\le C\tau .
+\]
+As $\tau\in(0,1)$ is arbitrary, the limit is $0$. \qed
+
+\section{Extremal dilatations}\label{s:extremal}
+
+We use the following theorem. The necessity of the condition is due to Hamilton \cite{Ha} and Krushkal \cite{Kr}, its sufficiency to Reich and Strebel \cite{RS}; compare \cite[Theorem~1.2]{MS}.
+
+\begin{quoted}[Hamilton, Krushkal; Reich and Strebel]\label{t:HK}
+A dilatation $\kappa$ is extremal if and only if
+\begin{equation}\label{e:HK}
+\sup\Bigl\{\Bigl|\int_\D\kappa\varphi\dA\Bigr|:\ \varphi\in L^1_a,\ \|\varphi\|_1=1\Bigr\}=\|\kappa\|_\infty .
+\end{equation}
+\end{quoted}
+
+Corollary~\ref{c:extremal} follows from Theorem~\ref{t:HK} and the next proposition, in which $\|\kappa\|_\infty$ may be any positive number.
+
+\begin{proposition}\label{p:dense}
+Let $\kappa\in L^\infty(\D)$, $k=\|\kappa\|_\infty>0$, and assume \eqref{e:HK}. Then either $\kappa=k|\varphi|/\varphi$ almost everywhere for some $\varphi\in L^1_a$, $\varphi\not\equiv0$, or for every non-empty open arc $I\subset\T$ the set $\{\kappa\ne0,\ \kappa/|\kappa|\in I\}$ has positive area.
+\end{proposition}
+
+\begin{proof}
+There are $\varphi_j\in L^1_a$ with $\|\varphi_j\|_1=1$ and $|\int\kappa\varphi_j\dA|\to k$. We multiply the $\varphi_j$ by unimodular constants, so that $\int\kappa\varphi_j\dA\ge0$. Since $|\varphi_j(z)|\le\pi^{-1}(1-|z|)^{-2}$, we may assume that $\varphi_j\to\varphi$ locally uniformly in $\D$; by Fatou's lemma $\varphi\in L^1_a$.
+
+\emph{Case 1: $\varphi\not\equiv0$.} The functions $k|\varphi_j|-\re(\kappa\varphi_j)$ are non-negative almost everywhere, and their integrals $k-\int\kappa\varphi_j\dA$ tend to $0$. By Fatou's lemma $\int(k|\varphi|-\re(\kappa\varphi))\dA\le0$. So $\re(\kappa\varphi)=k|\varphi|\ge|\kappa\varphi|$ almost everywhere. Hence $\kappa\varphi=k|\varphi|$, and $\kappa=k|\varphi|/\varphi$ almost everywhere.
+
+\emph{Case 2: $\varphi\equiv0$.} Suppose that $\{\kappa\ne0,\kappa/|\kappa|\in I\}$ has area zero for some non-empty open arc $I$. We may assume that $I=\{e^{it}:|t-t_0|<2\eps\}$ with $0<\eps<\frac\pi4$. Put $\psi_j=\varphi_j-\varphi_j(0)$. Then $\psi_j(0)=0$. As $\varphi_j(0)\to0$, we have $\|\psi_j\|_1\to1$ and $\int\kappa\psi_j\dA\to k$.
+
+Let $S=e^{-it_0}\Sigma_\eps$. For almost every $z\in\psi_j^{-1}(S)$ we have
+\[
+\re(\kappa\psi_j)\le k|\psi_j|\cos\eps .
+\]
+This is clear if $\kappa(z)=0$. Otherwise, modulo $2\pi$, the argument of $\kappa(z)$ has distance at least $2\eps$ from $t_0$, and that of $\psi_j(z)$ has distance less than $\eps$ from $-t_0$; so the argument of $\kappa(z)\psi_j(z)$ has distance more than $\eps$ from $0$. At almost all other points we use $\re(\kappa\psi_j)\le k|\psi_j|$. Theorem~\ref{t:main} for the sector $S$ now gives
+\[
+k\|\psi_j\|_1-\re\int_\D\kappa\psi_j\dA\ge k(1-\cos\eps)\int_{\psi_j^{-1}(S)}|\psi_j|\dA\ge k(1-\cos\eps)\,\delta(\eps)\,\|\psi_j\|_1 .
+\]
+As $j\to\infty$ the left-hand side tends to $0$ and the right-hand side to $k(1-\cos\eps)\delta(\eps)>0$, a contradiction.
+\end{proof}
+
+The argument in Case~2 is that of Marshall and Smith \cite[pp.~95--96]{MS}. The first alternative cannot be omitted: a constant $\kappa\in(0,1)$ is extremal, with $\varphi\equiv1$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ha}
+R.~S.~Hamilton, \emph{Extremal quasiconformal mappings with prescribed boundary values}, Trans. Amer. Math. Soc. \textbf{138} (1969), 399--406.
+
+\bibitem{Hu}
+X.~Huang, \emph{The image domain of an extremal dilatation}, Adv. in Math. (China) \textbf{22} (1993), 435--440.
+
+\bibitem{Iva}
+Curated by Paata Ivanisvili, \emph{The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors}, preprint (2026).
+
+\bibitem{Kr}
+S.~L.~Krushkal, \emph{Extremal quasiconformal mappings}, Siberian Math. J. \textbf{10} (1969), no.~3, 411--418.
+
+\bibitem{MS}
+D.~E.~Marshall and W.~Smith, \emph{The angular distribution of mass by Bergman functions}, Rev. Mat. Iberoamericana \textbf{15} (1999), no.~1, 93--116.
+
+\bibitem{NS}
+F.~Nazarov and M.~Sodin, \emph{Coarse equidistribution of the argument of entire functions of finite order}, Mat. Fiz. Anal. Geom. \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341.
+
+\bibitem{OS}
+M.~Ortel and W.~Smith, \emph{The argument of an extremal dilatation}, Proc. Amer. Math. Soc. \textbf{104} (1988), no.~2, 498--502.
+
+\bibitem{PR1}
+F.~P\'erez-Gonz\'alez and J.~C.~Ramos Fern\'andez, \emph{Im\'agenes inversas de sectores de funciones en el espacio de Bergman con peso}, Rev. Colombiana Mat. \textbf{38} (2004), 17--25.
+
+\bibitem{PR2}
+F.~P\'erez-Gonz\'alez and J.~C.~Ramos Fern\'andez, \emph{Inverse images of sectors by functions in weighted Bergman--Orlicz spaces}, J. Aust. Math. Soc. \textbf{86} (2009), no.~2, 233--247.
+
+\bibitem{RP}
+J.~C.~Ramos Fern\'andez and F.~P\'erez-Gonz\'alez, \emph{The angular distribution of mass by weighted Bergman functions}, Divulg. Mat. \textbf{12} (2004), no.~1, 65--86.
+
+\bibitem{RS}
+E.~Reich and K.~Strebel, \emph{Extremal quasiconformal mappings with given boundary values}, Contributions to Analysis (a collection of papers dedicated to Lipman Bers), Academic Press, New York, 1974, 375--391.
+
+\end{thebibliography}
+
+\end{document}

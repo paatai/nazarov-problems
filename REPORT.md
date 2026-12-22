@@ -84,7 +84,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N092 | partial | Nodal components on a perturbed sphere — exponential lower tail for growing spectral windows (every metric and potential) and for single clusters of −Δ+V on the round sphere | partial, recorded from N095 (item (19)): reading (i) for windows of growing width, with an exponential lower tail and every potential. For every smooth metric g on S^2 of area 4π and every real V, the Gaussian combination f of the eigenfunctions of −Δ_g + V … | — |
 | N094 | partial | Variance of the number of nodal components — asymptotic formula for Kostlan's ensemble and on every real projective manifold; lower bound of volume order for the trigonometric ensembles, sharp up to logarithms for the cube cutoff; power-saving upper bound for band-limited ensembles | partial: for Kostlan's ensemble on S^m, lim n^{−m/2} Var N(f_n) = 2\|S^m\| σ²_BF(m) for every m ≥ 2, where σ²_BF(m) > 0 is the Bargmann–Fock constant of Beliaev–McAuley–Muirhead and McAuley, so Var N ≍ L^m (the natural guess) with an asymptotic formula; the … | — |
 | N095 | partial | Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan's ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold | partial: exponential concentration at the natural speed for the main examples in dimension two; in dimension m >= 3 the lower tail is at the natural speed and the upper tail at speed R^2; for fields with C^2 paths and a power-law spectral density both tails … | [The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed](paper/nodal-concentration-bf/main.pdf); [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf); [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) |
-| N096 | partial | Variance of the number of nodal domains of random spherical harmonics | partial: Var N(f_n) ≤ C_γ n^{10/3+γ} for every γ > 0 (via the concentration bound of N087; earlier n^{7/2}, both improving n^{4−2/15}) | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) |
+| N096 | partial | Variance of the number of nodal domains of random spherical harmonics | partial: Var N(f_n) ≤ C_γ n^{10/3+γ} for every γ > 0 (via the concentration bound of N087; earlier n^{7/2}, both improving n^{4−2/15}). Also a conditional remark on the lower half of the conjecture (verified): let P_n be the Legendre polynomial and D_n(s) = … | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) |
 | N099 | partial | Boundary doubling index at conical points - Dini-flat cones and stratified Dini-conical domains | partial: the boundary doubling index is bounded at every boundary point of a Lipschitz graph cone whose lateral boundary is Dini-flat, in every dimension and for every Lipschitz constant, and for every Lipschitz domain in the plane (conformal method, … | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) |
 | N100 | partial | Lin's boundary uniqueness conjecture in Lipschitz domains | partial, modest (an observation derived from Tolsa's local theorem): Lin's conjecture holds whenever σ(U ∩ K_τ0) = 0, where K_τ0 is the set of boundary points near which ∂Ω is not a Lipschitz graph of slope at most τ0(d) in any frame; hence for every … | — |
 | N104 | partial | Deriving the sharp dilation inequality from the dimension-free one | partial, for precisely defined classes of derivations: cylinder liftings are exact (known in substance), so the sharp inequality in all dimensions is equivalent to its 1/N-concave version for marginals; a Jensen barrier shows that no derivation which averages … | [Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates](paper/dilation-lifting/main.pdf) |
@@ -111,7 +111,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N131 | partial | Sharp exponent in the Amrein–Berthier–Nazarov uncertainty principle | partial: sharp exponent π when one set is an interval (corollary of Tikhonov–Yuditskii 2020); the π/2 conjecture fails for intervals (essentially known: Reznikov 2010) | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) |
 | N132 | partial | Quantitative Zygmund theorem for a union of two spectra | partial: the weak and strong forms are equivalent; a bound depending only on μ(E) for Λ2 ⊂ Λ1 + r uniformly in r (fixed r was known) and for finitely many translates of one Zygmund set, for anchored unions including any two lacunary sequences, and, for every … | [On Nazarov's question about unions of two Zygmund spectra](paper/zygmund-union/main.pdf) |
 | N133 | partial | Exponent 1 in the quantitative Zygmund theorem for finite unions of arcs and bounded spectra | partial: the optimal exponent beta* in the quantitative Zygmund theorem still lies in [1, 2], but the exponent 1 (up to a logarithm) is proved for natural classes. A one-step bound depending on the finest scale of E (using the periodic estimate inside the … | [On the optimal exponent in Nazarov's quantitative Zygmund theorem](paper/zygmund-exponent/main.pdf) |
-| N134 | partial | Semi-one-sided uniqueness: removing the logarithm in special cases | partial: the question (can the factor log(ab) in the exponent of Nazarov's semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed pi (Gaussian example); the logarithm is not needed when the far part of the … | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) |
+| N134 | partial | Semi-one-sided uniqueness: removing the logarithm in special cases | partial: the question (can the factor log(ab) in the exponent of Nazarov's semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed π (Gaussian example); the logarithm is not needed when the far part of the Fourier … | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) |
 | N135 | solved | Lebesgue constants of polygonal Fourier sums with an irrational slope | answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N136 | solved | Almost-sure liminf and limsup of I_λ(α)/log²λ coincide | answer YES: for almost every α the lower and the upper limit of I_λ(α)/log²λ are both equal to 2/π³, where I_λ(α) is the L¹ norm on [0, 1] of the exponential sum with the coefficients {αv} (fractional parts), 0 ≤ v ≤ λ; indeed for every irrational α of … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N137 | solved | Discrete versus continuous Lebesgue constants for convex domains | answer NO: let L_λ be the Lebesgue constant of the partial sums over the integer points of λW, that is, the L¹ norm of their Dirichlet kernel over the square [−1/2, 1/2]², and let L̃_λ be the L¹ norm over the same square of the Fourier transform of the … | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) |
@@ -211,7 +211,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/fiid-matching-subexponential/`
 - `targets/fiid-three-colouring/`
 - `targets/flat-orthonormal-bases/`
-- `targets/gef-linear-statistics-2/`
 - `targets/gradient-curve-tail-2/`
 - `targets/gradient-curve-tail-3/`
 - `targets/homogeneous-czo-wolff/` — N056: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
@@ -222,11 +221,11 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/leja-complex-2/`
 - `targets/leja-smooth-curves/`
 - `targets/local-tb-unbuffered/`
+- `targets/operator-carleson-curvature/`
 - `targets/p-harmonic-relaxation-2/`
 - `targets/poincare-cube-lp-2/`
 - `targets/polymer-factorization-poisson/`
 - `targets/quasiperiodic-halos/`
-- `targets/rademacher-exponent-2/`
 - `targets/radial-multipliers-decoupling/`
 - `targets/reflectionless-square-function/`
 - `targets/riesz-square-function/`
@@ -243,7 +242,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-115 final papers (each passed two independent paper audits), 2465 pages in total.
+115 final papers (each passed two independent paper audits), 2466 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -258,6 +257,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) | N022 | 13 | final |
 | [The Bellman equation of a dyadic estimate: necessity and sufficiency in the viscosity sense](paper/bellman-equation-viscosity/main.pdf) | N012 | 17 | final |
 | [The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors](paper/bergman-angular-mass/main.pdf) | N062 | 11 | final |
+| [The Marshall–Smith inequality for Bergman functions without univalence](paper/bergman-angular-mass-sectors/main.pdf) | — | 8 | in preparation |
 | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) | N185 | 14 | final |
 | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) | N155 | 18 | final |
 | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) | N148 | 15 | final |
@@ -329,7 +329,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf) | N130 | 20 | final |
 | [Packing measure of sums of Cantor sets: almost every pair, and the critical line](paper/packing-cantor-sums/main.pdf) | N191 | 15 | final |
 | [On the structure of φ-symmetric measures: the line, the honeycomb, and growth in the plane](paper/phi-symmetric-measures/main.pdf) | N059 | 19 | final |
-| [On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for 1<p<2](paper/poincare-cube-lp/main.pdf) | N205 | 21 | final |
+| [On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for 1<p<2](paper/poincare-cube-lp/main.pdf) | N205 | 22 | final |
 | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) | N135, N136 | 20 | final |
 | [The right tail of the free energy of directed polymers in weak disorder](paper/polymer-tails/main.pdf) | N216 | 16 | final |
 | [The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three](paper/positivity-volume-analytic/main.pdf) | N084, N227 | 17 | final |
@@ -349,7 +349,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 21 | final |
 | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 33 | final |
 | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) | N061 | 13 | final |
-| [Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations](paper/smooth-backward-nonuniqueness/main.pdf) | N181 | 19 | in preparation |
+| [Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations](paper/smooth-backward-nonuniqueness/main.pdf) | N181 | 20 | in preparation |
 | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf) | N181 | 26 | final |
 | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) | N031 | 23 | final |
 | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) | N069 | 34 | final |

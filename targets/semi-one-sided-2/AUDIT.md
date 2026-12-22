@@ -36,7 +36,7 @@ Curated by Paata Ivanisvili
 ## Fixes of the audit
 | Fix | Content | Status |
 |---|---|---|
-| F1 | "settles the lacunary head" was not proved for |F| near ½ | withdrawn in the errata of `constructor_A.md`; replaced by Theorem R |
+| F1 | "settles the lacunary head" was not proved for sets F of measure near ½ | withdrawn in the errata of `constructor_A.md`; replaced by Theorem R |
 | F2 | credit to Kozma–Olevskii | on the sheet (twice), errata |
 | F3 | scope: (G)-heads are thin, no new case of the question | on the sheet ("Limits"), errata |
 | F4 | outdated sentences on the sheet: end of item (4), "Still open", status line | changed |

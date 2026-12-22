@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claims: (1) for a = 0.2826, b = 0.3755 (d_a+d_b > 1, log b/log a irrational, thickness product 0.98015 < 1): C_a+C_b contains [0.68,1.32] and C_a+lambda C_b contains an interval for every lambda != 0 (exact-arithmetic certificate, independent second verifier); (2) Leb(C_{1/3}+lambda C_{1/4}) = 0 for a dense G_delta set of lambda, derived from the lower-density theorem in Science 394 (2026), 234-239, whose proof is repeated (N190).
+Time: Mon Dec 21 10:55:38 PM PST 2026
+md5 of constructor_A.md: 367fba57e76407e99a229b0407ef4a8e

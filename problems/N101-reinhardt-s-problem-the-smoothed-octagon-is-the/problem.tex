@@ -114,26 +114,26 @@ Equivalently: minimize the area $|K|$ subject to $\Delta(K)=1$.
 $\mathfrak M$ with $\mathfrak M\subset(1+\varepsilon)\mathfrak M_0$ and $\Delta(\mathfrak M)=\Delta(\mathfrak M_0)=1$ satisfies
 $\delta(\mathfrak M)\ge\delta(\mathfrak M_0)$, with equality only for affine images of the smoothed octagon $\mathfrak M_0$.
 \item \textbf{Optimal-control programme.} T.~C.~Hales reformulated the problem as an optimal control problem
-\cite{Hal11,Hal17}; see also Hales--Vajjha \cite{HV24} on packings of smoothed polygons.
-\item \textbf{Claimed solutions (2026), none refereed.}
+\cite{Hal11,Hal17}; Hales and Vajjha \cite{HV24} developed this theory in detail (preprint, 2024). Schmutz \cite[\S2.5]{Sch26} reports two
+points in \cite{HV24} that need correction: Theorem~8.3.1 is not correct as printed (he states a one-sided form, which suffices for its use),
+and the maximum principle has to be applied in the five-dimensional state space of \cite{Hal17}.
+\item \textbf{Claimed solutions (2026): claimed, unrefereed.}
  \begin{itemize}
- \item An AI-generated, machine-checked proof in Lean~4, in a public code repository (\texttt{lean4-\allowbreak smoothed-\allowbreak octagon}),
- entered in a public registry of formal proofs on 2026-11-09 and posted as an AI-generated preprint on a preprint server for
- AI-generated papers (identifier 2611.01240 on that server; it is not an arXiv identifier). According to the project's
+ \item T.-A.~Vu-Le: a formal proof, accepted by a proof assistant, in a public code repository
+ (\texttt{lean4-\allowbreak smoothed-\allowbreak octagon}), entered in a public registry of formal proofs on 9~November 2026 and also posted
+ as a preprint (identifier 2611.01240 on a server that is not arXiv). Automated assistance is disclosed by the author; the repository says that no person
+ has checked the proof. According to the project's
  openness check, which read the main formal statement, it bounds the density of every packing of the plane by congruent copies of
  a centrally symmetric convex body; for such bodies this is equivalent to the lattice statement, because packing density equals
  lattice packing density (L.~Fejes T\'oth \cite{FT50}, Rogers \cite{Rog51}; as Hales \cite[\S1]{Hal11} puts it, ``non-lattice
  packings of centrally symmetric convex domains in the plane cannot have greater density than'' the lattice packing density).
- \item Two further proofs, F.~Xue \cite{Xue26} (arXiv, Nov.~2026, about 430 pages) and L.~Schmutz \cite{Sch26} (Zenodo, Nov.~2026). Both
- declare substantial AI involvement (Xue: an AI model carried out the proofs of six of the cases and organized the manuscript; Schmutz:
- ``AI tools were used substantially in this work''), so they are not independent human proofs (correction from the literature re-check
- of 21~December 2026). A note of T.~C.~Hales (Hexagon preprint 2611.01057, 25~November 2026; primarily AI-generated, partly checked by a
- human) streamlines the three proofs.
- \item T.~C.~Hales, note ``Streamlining three recent proofs \ldots'' (Nov.~25, 2026) \cite{Hal26}, compares and streamlines
- the three proofs.
+ \item F.~Xue \cite[Theorem~1.1]{Xue26} (arXiv, November 2026, about 430 pages) and L.~Schmutz \cite[Theorem~1.1]{Sch26} (Zenodo, November 2026;
+ computer-assisted). Both state the conjecture with its equality case. Automated assistance is disclosed by the authors.
+ \item T.~C.~Hales \cite{Hal26} (25~November 2026) combines ideas of the three proofs in a single, shorter argument. Automated assistance is
+ disclosed by the author.
  \end{itemize}
-\item \textbf{Why UNCLEAR rather than SOLVED.} All three proofs are recent and unrefereed (one of them AI-generated, though
-formally verified); no refereed proof exists yet. If they are correct, the answer is
+\item \textbf{Why UNCLEAR rather than SOLVED.} All these proofs are recent and unrefereed (one of them is formally
+verified); no refereed proof exists yet. If they are correct, the answer is
 $\min\delta_L=\delta_{\rm oct}\approx0.902414$, attained only by affine images of the smoothed octagon.
 \item \textbf{Most recent confirmation of openness:} not applicable (the problem is claimed solved).
 \end{itemize}
@@ -146,7 +146,8 @@ No progress yet.
 62--67.
 \bibitem[Hal11]{Hal11} T.~C.~Hales, \emph{On the Reinhardt conjecture}, Vietnam J. Math. \textbf{39} (2011), no.~3, 287--307; arXiv:1103.4518.
 \bibitem[Hal17]{Hal17} T.~C.~Hales, \emph{The Reinhardt conjecture as an optimal control problem}, arXiv:1703.01352 (2017).
-\bibitem[Hal26]{Hal26} T.~C.~Hales, \emph{Streamlining three recent proofs \ldots}, note dated November 25, 2026.
+\bibitem[Hal26]{Hal26} T.~C.~Hales, \emph{Streamlining three recent proofs of the Reinhardt conjecture}, Hexagon 2611.01057v1 (25~November 2026),
+\url{https://hexagonmath.org/2611.01057v1}.
 \bibitem[HV24]{HV24} T.~C.~Hales, K.~Vajjha, \emph{Packings of smoothed polygons}, arXiv:2405.04331 (2024).
 \bibitem[Naz86]{Naz86} F.~L.~Nazarov, \emph{On the Reinhardt problem of lattice packings of convex regions. Local extremality of the
 Reinhardt octagon}, Zap. Nauchn. Sem. LOMI \textbf{151} (1986), 104--114 (Russian); English transl. in J. Soviet Math.

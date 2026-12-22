@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 (d,k) = (4,3): CERTIFIED.  B(end) <= -0.004398,  l1 error bound 1.2e-34
    phase: activate type (4, 3) for s-length 1/100   lower bounds: S >= 3.92071, h >= 3.76673, z_T >= 0.95126
    phase: activate type (3, 2) for s-length 9/5     lower bounds: S >= 0.10713, h >= 0.04432, z_T >= 0.00688

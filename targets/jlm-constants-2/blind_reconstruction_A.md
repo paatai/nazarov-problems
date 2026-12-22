@@ -178,7 +178,7 @@ In particular P{n(r) = ⌊r² + br^α⌋} = exp(−(2|b|³/3 + o(1))r^{3α−2})
 
 **(iii) Role of α > 1.** It is used twice: r^α log r = o(r^{3α−2}), and R^{−1}log r = o(ψ(p)). At α = 1 the main term and the error are r and r log r, so nothing follows there. This agrees with the section "Not claimed".
 
-**(iv) Why 4/3 does not appear.** Both propositions involve only the m ≈ 2δr^α coefficients whose Taylor terms compete with the N-th one. An argument that pays O(log r) for each of about r² coefficients has error r² log r, which is o(r^{3α−2}) only for α > 4/3.
+**(iv) Why 4/3 does not appear.** Both propositions involve only the m ≈ 2δr^α coefficients whose Taylor terms compete with the N-th one. An argument that pays O(log r) for each of about r² coefficients has error r² log r, which is o(r^{3α−2}) only for α > 4/3. The error term O(r² log² r) in the published Theorem 6 (§9) has this size.
 
 ## 8. Checks
 

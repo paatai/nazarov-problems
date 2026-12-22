@@ -26,7 +26,7 @@ def log_Rstar(delta, Lam):
 
 
 class Env:
-    def __init__(self, comps, delta, nK=28, nmin=0.12, growth=0.25):
+    def __init__(self, comps, delta, nK=40, nmin=0.08, growth=0.2):
         """comps: list of (centre, radius)"""
         self.comps, self.delta = comps, delta
         c = np.array([x[0] for x in comps], complex)
@@ -51,22 +51,28 @@ class Env:
         self.all = Elements.join(T, K)
         C = self.all.pot(self.all.p)
         psi = np.concatenate([np.zeros(len(T)), np.full(len(K), -delta)])
-        self.q, self.M = equilibrium(C, psi)
+        # write mu = s - eta + mu_K with s = normalised arc length, whose potential is exactly log^+|z|; the unknown
+        # correction is O(delta), so that the relative accuracy does not deteriorate for tiny delta
+        self.s = np.concatenate([half / np.pi, np.zeros(len(K))])
+        self.s /= self.s.sum()
+        q, self.M = equilibrium(C, psi + C @ self.s, tol=1e-7 * delta)
+        self.q = q
+        self.dq = q - self.s
         self.CK = C[self.nT:, self.nT:]
         qk, MK = equilibrium(self.CK)
         self.capK = np.exp(MK)
         self.feats, self.fsize = c, r
 
     def u(self, z):
-        act = self.q > 0
-        if not hasattr(self, '_red'):
-            e = self.all
-            self._red = Elements(e.p[act], e.tau[act], e.h[act], e.kind[act])
-            self._q = self.q[act]
-        return self._red.potsum(z, self._q) - self.M
+        return np.log(np.maximum(1.0, np.abs(np.asarray(z).ravel()))) + self.all.potsum(z, self.dq) - self.M
 
     def cap_level(self, t, eps=0.12, **kw):
-        return cap_sublevel(lambda z: self.u(z) + t, self.feats, self.fsize, eps=eps, **kw)
+        """capacity of {z in D: u_K <= -t}, t < delta; K itself is always counted as inside"""
+        def f(z):
+            v = self.u(z) + t
+            ink = (np.abs(z[:, None] - self.feats[None, :]) <= self.fsize[None, :]).any(1)
+            return np.where(ink, -1.0, v)
+        return cap_sublevel(f, self.feats, self.fsize, eps=eps, **kw)
 
 
 def ratios(env, c, eps=0.15):

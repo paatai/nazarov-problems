@@ -5,8 +5,9 @@ Curated by Paata Ivanisvili
 Problem: N049 (Hofmann's local Tb problem without buffering, super-duality range). Constructor A.
 Started Monday 21 December 2026, 20:26 PT; Part 2 begun 20:50 PT. The discussion of the Hytönen–Nazarov hypotheses is in `constructor_A.md` (Part 1).
 
-**Status of Theorem 1: PROVED.** The unbuffered conditions `b_Q ∈ L^p`, `1_Q T b_Q ∈ L^{q'}`, `b_Q ∈ L^q`, `1_Q T* b_Q ∈ L^{p'}` imply that `T` is bounded on `L^2(R^d)` if `1/p + 1/q <= d/(d-1)`. For `d = 1` and `d = 2` this is all `p, q ∈ (1,∞)`: Hofmann's problem is solved affirmatively, as it was asked, in dimensions one and two. For `d >= 3` the range is larger than that of Part 1 (`1 + 1/(d-1)` instead of `1 + 1/d`).
-What happens for `d >= 3` and `1/p + 1/q > d/(d-1)` is discussed in the last sections (work in progress).
+**Status: PROVED for `d = 1, 2` (all `p, q`), PARTIAL for `d >= 3`; plus a rigorous limit of the method for `d >= 3`.**
+Theorem 1: the unbuffered conditions `b_Q ∈ L^p`, `1_Q T b_Q ∈ L^{q'}`, `b_Q ∈ L^q`, `1_Q T* b_Q ∈ L^{p'}` (one dyadic grid, usual normalizations, `K` bounded qualitatively as in the source) imply that `T` is bounded on `L^2(R^d)` if `d <= 2` (all `p, q ∈ (1,∞)`), and if `d >= 3` and `1/p + 1/q <= d/(d-1)`. So Hofmann's problem without buffering is solved affirmatively in dimensions one and two. The proof is self-contained apart from the published theorem of Hytönen and Nazarov on maximal truncations [HN, Theorem 2.13].
+Proposition 4: for `d >= 3` and `1/p + 1/q > d/(d-1)` the central lemma (a cut-off adapted to the two test functions, estimated by absolute values) is false. So in that range a new idea is needed; the theorem itself is neither proved nor disproved there.
 
 ---
 
@@ -27,6 +28,21 @@ A *`(p,u)`-accretive system for `T` with constant `A`* is a family `{b_Q}_{Q∈D
 **Lemma 3 (cut-off adapted to two functions).** *Let `d >= 1`, `p, q ∈ (1,∞)`, `1/p + 1/q > 1`, and `1/p + 1/q <= d/(d-1)` if `d >= 3`. For every `κ ∈ (0,1)` there is `C = C(d,p,q,κ)` such that the following holds. Let `R ∈ D`, `f ∈ L^p(3R)`, `g ∈ L^q(R)`, `f, g >= 0`, `⨍_{3R} f^p <= 1`, `⨍_R g^q <= 1`. Then there is a Lipschitz function `η : R^d → [0,1]` with `η = 0` outside `R`, `|{x ∈ R : η(x) ≠ 1}| <= κ|R|`, and*
 
 `∫_{3R} ∫_R f(x) g(y) |η(x)-η(y)| |x-y|^{-d} dy dx <= C |R|`.   (1)
+
+**Proposition 4 (limit of the method).** *Let `d >= 3` and `1/p + 1/q > d/(d-1)`. For every `M` there are `f ∈ L^p(3R)`, `g ∈ L^q(R)`, `f, g >= 0`, with normalized norms at most `1`, such that every measurable `η : R^d → [0,1]` with `η = 0` outside `R = [0,1)^d` satisfies `∫_{3R}∫_R f(x)g(y)|η(x)-η(y)||x-y|^{-d} dy dx >= M∫_R η`.*
+
+---
+
+## Claim ledger
+
+| Claim | Tag |
+|---|---|
+| Lemma 3 | [proved] |
+| Proposition 2 | [proved] |
+| Theorem 1 (`d = 1, 2`: all `p, q`; `d >= 3`: `1/p+1/q <= d/(d-1)`) | [proved], given the published theorem [HN, Theorem 2.13] |
+| Same statement for truncations `T_δ`, uniformly in `δ` | [proved], given [HN, Theorem 2.13] |
+| Proposition 4 | [proved] |
+| Theorem 1 for `d >= 3`, `1/p+1/q > d/(d-1)` | open (not claimed) |
 
 ---
 
@@ -82,7 +98,7 @@ With `c = min(1/p', 1/q', σ-1) > 0` and `ω(t) = min(t,1/t)^c` we obtain
 
 If `d = 1`, then `e = 1`, `ω <= 1`, and the sum is at most `2CL∫F`. If `d >= 2`, then `2^{-ke} <= 1` and `Σ_{k∈Z} ω(t 2^{-k(d-1)}) <= C(c)` for every `t > 0`, and the sum is at most `C L ∫F`. In both cases (1) follows, since `∫F <= 3^d+1`. ∎
 
-**Remark (the lemma is sharp).** Let `d >= 3` and `σ = 1/p + 1/q > d/(d-1)`. Let `N_δ` be the `δ`-neighbourhood of a line segment that joins `R^c` with a point near the centre of `R`, or, to defeat all cut-offs with `|{η≠1}| <= κ|R|`, of a bounded number of parallel segments that fill `R` densely enough (depending on `κ`). Let `f = c δ^{-(d-1)/p}` and `g = c δ^{-(d-1)/q}` on `N_δ`. Every admissible `η` changes from `0` to `1` along one of the segments, and the interaction of adjacent pieces of length `δ` gives a lower bound `c' δ^{d-(d-1)σ} → ∞` for the left side of (1). So for `d >= 3` the exponent `d/(d-1)` is the limit of the cut-off method.
+**Remark.** For `d >= 3` the condition `1/p + 1/q <= d/(d-1)` in Lemma 3 cannot be dropped: see Proposition 4 in Section 4. (An earlier version of this file argued with a single thin wire. That argument was wrong: a thin wire can be cut out of `R` at a small cost. The correct example in Section 4 is a dense grid of wires with a power profile around them.)
 
 ---
 
@@ -130,7 +146,46 @@ By the weak type inequalities of `M_p : L^p → L^{p,∞}` and `M_{q'} : L^{q'} 
 
 The hypotheses are symmetric: `T*` has the kernel `K(y,x)`, which is standard with the same constants, `{b^2_Q}` is a `(q,p')`-accretive system for `T*`, and `{b^1_R}` is a `(p,q')`-accretive system for `(T*)* = T`. So Proposition 2 applies with `(T,p,q)` replaced by `(T*,q,p)`, and `{b^2_Q}` is a `(q,u)`-accretive system for `(T*)_#`, `0 < u < min(q,p')`.
 
-Both families are `(min(p,q),u)`-accretive systems, for `T_#` and `(T*)_#`, with a common `u > 1`. By the main theorem of Hytönen and Nazarov [HN, Theorem 2.13] (which needs no buffer: only `1_Q T_# b^1_Q` and `1_Q (T*)_# b^2_Q` enter), `||T||_{2→2} <= C(d,α,p,q,C_K,A)`. ∎
+Both families are `(min(p,q),u)`-accretive systems, for `T_#` and `(T*)_#`, with a common `u > 1`. By the main theorem of Hytönen and Nazarov [HN, Theorem 2.13] (which needs no buffer: only `1_Q T_# b^1_Q` and `1_Q (T*)_# b^2_Q` enter), `||T||_{2→2} <= C(d,α,p,q,C_K,A)`.
+
+*Remark on the qualitative norm.* The proof of [HN, Theorem 2.13] absorbs a small multiple of `||T||_{2→2}`, so it needs `||T||_{2→2} < ∞` qualitatively. A bounded kernel does not guarantee this. As in Part 1, Remark 3, one truncates at infinity: with `χ` smooth and non-increasing, `χ = 1` on `[0,1]`, `χ = 0` on `[2,∞)`, the operators `T^N` with kernels `K(x,y)χ(|x-y|/N)` have standard kernels with constants `<= C·C_K`, are bounded on `L^2` by Schur's test, and satisfy `(T^N)_# f <= 2 T_# f` and `((T^N)*)_# f <= 2 (T*)_# f` pointwise (every truncation of `T^N` is an average of differences of two truncations of `T`). So the systems above are accretive systems for `(T^N)_#` and `((T^N)*)_#` with constants independent of `N`, Theorem 2.13 gives `||T^N|| <= C`, and `N → ∞` gives the claim (pointwise convergence on compactly supported `L^2` functions and Fatou's lemma). ∎
 
 **Truncations.** The statement of Proposition B' of Part 1 (operators `T_δ` with the rough truncation of a standard kernel, constants independent of `δ`) holds in the range of Theorem 1, with the same proof: in the proof of Proposition 2 the smoothness of the kernel is used only for `|x-y| >= ℓ(R)`, and the commutator term uses only the size of the kernel. For `T_δ` one takes `ε >= 8√d δ` first, exactly as in Lemma 2 of Part 1. As explained in Part 1, Section 4, the kernel has to be bounded qualitatively (Fubini's theorem in Step 4 of the proof of Proposition 2).
+
+---
+
+## 4. The limit of the method: for `d >= 3` the cut-off lemma fails beyond `d/(d-1)`
+
+**Proposition 4.** *Let `d >= 3`, `p, q ∈ (1,∞)` and `σ = 1/p + 1/q > d/(d-1)`. Let `R = [0,1)^d`. For every `M < ∞` there are `f ∈ L^p(3R)`, `g ∈ L^q(R)`, `f, g >= 0`, `⨍_{3R} f^p <= 1`, `⨍_R g^q <= 1`, such that for **every** measurable `η : R^d → [0,1]` with `η = 0` outside `R`*
+
+`∫_{3R}∫_R f(x) g(y) |η(x)-η(y)| |x-y|^{-d} dy dx >= M ∫_R η`.   (9)
+
+So no cut-off with `∫_R η >= 1/2` satisfies (1) with a constant independent of `f, g`; the same is true under the weaker requirement `∫_R η g >= c` that the proof of Proposition 2 needs (since `∫_R ηg <= (∫_R η)^{1/q'}`). Consequently, for `d >= 3` and `σ > d/(d-1)` a proof along the lines of Proposition 2 has to use the cancellation of the kernel or the testing conditions at intermediate scales, not only sizes. This is a limit of the method, **not** a counterexample to the theorem.
+
+**Idea.** The left side of (9) is a cut in a network with conductances `W(x,y) = f(x)g(y)|x-y|^{-d}`. We take a grid of lines ("wires") that cross `R` from face to face, at mutual distance `h`, and `F = f^p = g^q ≈ (h/dist(x,wires))^a` with `d/σ < a < d-1`. Because `a < d-1`, `F` has bounded integral; because `aσ > d`, the thin core of a wire is a superconductor, so `η` must be small on it. Near a wire, `η` must then rise to `1`; the closer to the core this happens, the more it costs (short-range pairs), and the farther from the core, the more the removed tubes interact with the rest of `R` through the long-range pairs, of which there are `≈ log(1/h)` dyadic scales. The best compromise costs a positive power of `log(1/h)`. We prove this by constructing a flow (the dual problem).
+
+*Proof.* **Step 0 (duality).** Let `W(x,y) = f(x)g(y)|x-y|^{-d} 1_{3R}(x) 1_R(y)`. Suppose `Φ` is a bounded function on `R^d×R^d` with bounded support, antisymmetric, with `|Φ(x,y)| <= W(x,y) + W(y,x)`, and with `∫ Φ(x,y) dy = Λ` for a.e. `x ∈ R`. Then for every measurable `η : R^d → [0,1]` that vanishes outside `R`
+
+`2Λ ∫_R η = ∫∫ Φ(x,y)(η(x)-η(y)) dx dy <= ∫∫ (W(x,y)+W(y,x)) |η(x)-η(y)| dx dy = 2 ∫_{3R}∫_R f(x)g(y)|η(x)-η(y)||x-y|^{-d} dy dx`,   (10)
+
+by antisymmetry and because `η = 0` where the divergence of `Φ` is not `Λ`. So it suffices to construct such a flow with `Λ >= M`.
+
+**Step 1 (the functions).** Fix `a` with `d/σ < a < d-1` and put `A = aσ-(d-1) > 0`, `b = d-1-a/q > 0`. Let `h = 2^{-m}`; for `z ∈ Z = hZ^{d-1} + (h/2)(1,…,1)` let the wire be `R × {z}`. Write `x = (x_1,x')`, `t(x) = min_{z∈Z}|x'-z|`, and let `t_k = 2^{-k-1}h`, `δ = t_K` (`K` large, fixed last). Let `F(x) = min((h/t(x))^a, (h/δ)^a)` on `3R`. Divide space into *blocks*: in the cell `{|x'-z|_∞ <= h/2}`, level `0` is `{|x'-z| >= h/4}` with axial intervals of length `s_0 = h`; level `k`, `1 <= k < K`, is `{t_k/2 <= |x'-z| < t_k}` with axial intervals of length `s_k = t_k`; level `K` (the core) is `{|x'-z| < δ}` with axial intervals of length `s_K = δ`. Axial intervals are `[is_k,(i+1)s_k)`. The blocks inside `R` tile `R` up to a null set. A block of level `k` has diameter `<= C t_k` (`<= Ch` for `k = 0`) and volume `≈ t_k^d` (`≈ h^d` for `k=0`), and there `c F_k <= F <= C F_k`, `F_k = (h/t_k)^a` for `k >= 1`, `F_0 = 1`. Here and below `c, C` depend only on `d, p, q, a`. Since `a < d-1`, `∫_{3R} F <= C Σ_k 2^{k(a-d+1)} <= C`. Let `f = c_1 F^{1/p}` on `3R`, `g = c_1F^{1/q}` on `R`, with `c_1` so small that the norms are at most `1`.
+
+**Step 2 (long-range collection).** Fix `k_0 ∈ {1,…,K-2}` and put `V = (t_{k_0}/h)^{d-1}`, the volume fraction of level `k_0` up to constants. Let `𝓛` be the set of dyadic `ℓ` with `C_0h <= ℓ <= 1/8`, `L_h = |𝓛| >= log_2(1/h) - C`. For a block `B ⊂ R` and `ℓ ∈ 𝓛` let `T_ℓ(B)` be the set of blocks `B' ⊂ R` of level `k_0` with `ℓ <= dist(B,B') <= 2ℓ`. If `C_0` is large, `R` contains a cube of side `cℓ` all of whose points have distance between `5ℓ/4` and `7ℓ/4` from `B`; it contains `>= c(ℓ/h)^d` products of a cell and an axial interval of length `h`, each with level-`k_0` volume `≈ V h^d`. So `|∪T_ℓ(B)| >= cℓ^dV`. Every block `B ⊂ R` (of any level) sends, for each `ℓ ∈ 𝓛`, the amount `Λ|B||B'|/(L_h |∪T_ℓ(B)|)` to each `B' ∈ T_ℓ(B)`; so it sends `Λ|B|` in total.
+For `x ∈ B`, `y ∈ B' ∈ T_ℓ(B)` we have `|x-y| <= 3ℓ`, `f(x) >= c`, `g(y) >= cF_{k_0}^{1/q}`, hence `W(x,y) >= c (h/t_{k_0})^{a/q} ℓ^{-d}`, while the density of the flow on `B×B'` is at most `Λ/(cL_hℓ^dV)` per direction and scale. Since `V (h/t_{k_0})^{a/q} = (t_{k_0}/h)^b = 2^{-(k_0+1)b}`,
+
+the flow uses at most a fraction `C Λ 2^{k_0 b}/L_h` of the capacity.   (11)
+
+The total inflow into a block `B'` of level `k_0` is at most `Σ_{ℓ∈𝓛} Λ|B'|·Cℓ^d/(L_h c ℓ^d V) <= CΛ|B'|/V`. Per unit axial length of a wire this is at most `CΛ t_{k_0}^{d-1}/V = CΛh^{d-1}`.
+
+**Step 3 (radial transport).** Every block of level `k_0` passes the inflow from Step 2 to the blocks of level `k_0+1` of the same wire whose axial intervals lie in its own, in proportion to their length; every block of level `k`, `k_0 < k < K`, passes what it receives from level `k-1` on to level `k+1` in the same way. By conservation the flow from level `k` to level `k+1` is at most `CΛh^{d-1}` per unit axial length for all `k_0 <= k < K`. For `x` in a block of level `k >= 1` and `y` in an adjacent block of level `k+1` we have `|x-y| <= 3t_k`, `W(x,y) >= cF_k^σ t_k^{-d}`, and the flow density is at most `CΛh^{d-1}s_{k+1}/(|B||B'|) <= CΛh^{d-1}t_k^{1-2d}`. The ratio is at most `CΛ (t_k/h)^{aσ-(d-1)} <= CΛ 2^{-k_0A}`:
+
+the flow uses at most a fraction `CΛ2^{-k_0A}` of the capacity.   (12)
+
+**Step 4 (axial transport in the cores).** The core blocks of a wire inside `R` pass everything they receive in the direction of decreasing `x_1`, from one core block to the next, and the last one (at `x_1 = 0`) passes it to the core block `{x_1 ∈ [-δ,0)}` of the same wire, which lies in `3R \ R`. The flow through each of these steps is at most `CΛh^{d-1}`. For `x, y` in adjacent core blocks, at least one of them in `R`, `|x-y| <= 4δ` and `W(x,y) + W(y,x) >= c(h/δ)^{aσ}δ^{-d}`; the flow density is at most `CΛh^{d-1}δ^{-2d}`. So the flow uses at most a fraction `CΛ h^{d-1-aσ} δ^{aσ-d}` of the capacity, which tends to `0` as `δ → 0` with `h` and `k_0` fixed, because `aσ > d`.   (13)
+
+**Step 5 (conclusion).** Every block in `R` sends `Λ|B|` in Step 2 and passes on whatever it receives, so its net outflow is `Λ|B|`: `∫Φ(x,y)dy = Λ` for a.e. `x ∈ R`, where `Φ` is the sum of all flows, spread uniformly over pairs of blocks and antisymmetrized. The pairs of blocks used in Step 2 are at distance `>= C_0h > 0`, those used in Steps 3 and 4 are adjacent and of different types, so the three kinds of flow do not share pairs. Hence `|Φ| <= W(x,y) + W(y,x)` if `Λ = c_0 min(L_h 2^{-k_0b}, 2^{k_0A})` with `c_0` small, by (11), (12), and if `δ` is small enough, by (13). Choose `k_0` with `2^{k_0(A+b)} ≈ L_h`. Then `Λ >= c L_h^{A/(A+b)} → ∞` as `h → 0`. By (10), `∫_{3R}∫_R f(x)g(y)|η(x)-η(y)||x-y|^{-d} dy dx >= Λ∫_Rη` for all admissible `η`. ∎
+
+*Check against Lemma 3.* For `σ <= d/(d-1)` there is no `a` with `d/σ < a < d-1`, so the construction is impossible, as it must be. For `d = 2` the condition `σ > 2` never holds.
 

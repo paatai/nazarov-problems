@@ -117,116 +117,134 @@ def part1_random(trials=40):
 
 
 # ------------------------------------------------------------------ Part 2
-def lux(Phi, vals, mu):
-    """Luxemburg norm for atoms: value vals[i] on relative measure mu[i]."""
-    f = lambda lam: float((mu * Phi(vals / lam)).sum())
-    hi = float((mu * vals).sum())
-    while f(hi) > 1:
-        hi *= 2
-    lo = hi
-    while f(lo) <= 1:
-        lo /= 2
-    while hi / lo > 1 + 1e-10:
-        m = math.sqrt(lo * hi)
-        if f(m) <= 1:
-            hi = m
-        else:
-            lo = m
+def lux_rows(Phi, vals, mu):
+    """Row-wise Luxemburg norms: atoms vals[r, i] on relative measure mu[r, i]."""
+    f = lambda lam: (mu * Phi(vals / lam[:, None])).sum(axis=1)
+    hi = (mu * vals).sum(axis=1)
+    while True:
+        bad = f(hi) > 1
+        if not bad.any():
+            break
+        hi = np.where(bad, 2 * hi, hi)
+    lo = hi.copy()
+    while True:
+        bad = f(lo) <= 1
+        if not bad.any():
+            break
+        lo = np.where(bad, lo / 2, lo)
+    for _ in range(36):
+        m = np.sqrt(lo) * np.sqrt(hi)
+        ok = f(m) <= 1
+        hi, lo = np.where(ok, m, hi), np.where(ok, lo, m)
     return hi
 
 
 def realise(Phi, rho, N, eps_of_h, b=4):
-    """Main chain F_0>...>F_N, excursion chains Q_k^1>...>Q_k^{i0+m}; returns testing ratio and Lemma A sum."""
-    W = 1.0
-    nodes = []  # (parent index, measure, average)
-    atoms_v, atoms_m = [], []  # excursion atoms per k
-    par = -1
-    exc = []
+    """Main chain F_0 > ... > F_N (each a child of the previous one). Inside F_k a second child starts the
+    excursion chain Q_k^1 > ... > Q_k^{i0+m}, whose w-mass eps_k w(F_k) is spread evenly over Q_k^{i0}.
+    S = all these cubes. Returns the testing ratio for the optimal sigma, the sum of Lemma A and the largest
+    sum of Lemma B; asserts Lemma B with the constant 2."""
+    b = float(b)
+    W, massF, eps, i0, L, a = 1.0, [], [], [], [], []
     for k in range(N + 1):
-        meas = float(b) ** (-k)
-        nodes.append((par, meas, W / meas))
-        me = len(nodes) - 1
+        massF.append(W)
         e = eps_of_h(N - k) if k < N else 0.0
-        if e > 0:
-            i0 = max(1, math.floor(math.log(2 / e, b)))
-            m_extra = max(1, math.ceil(math.log(max(e * N * N, b), b)))
-            a = e * W / (meas * b ** (-i0))
-            atoms_v.append(a)
-            atoms_m.append(meas * b ** (-i0))
-            p = me
-            for i in range(1, i0 + m_extra + 1):
-                mm = meas * float(b) ** (-i)
-                av = e * W / mm if i <= i0 else a
-                nodes.append((p, mm, av))
-                exc.append((len(nodes) - 1, a, max(0, i0 - i)))
-                p = len(nodes) - 1
-            W *= 1 - e
-        else:
-            atoms_v.append(0.0)
-            atoms_m.append(0.0)
-        par = me
-    atoms_v.append(W / float(b) ** (-N))
-    atoms_m.append(float(b) ** (-N))
-    v, mu = np.array(atoms_v), np.array(atoms_m)
-    n = len(nodes)
-    norm = np.zeros(n)
-    # excursion cubes: value a on the fraction b^-(i0-i)
-    cache = {}
-    for idx, a, d in exc:
-        if d not in cache:
-            cache[d] = lux(Phi, np.array([1.0]), np.array([float(b) ** (-d)]))
-        norm[idx] = a * cache[d]
-    exc_set = {e[0] for e in exc}
-    main_idx = [i for i in range(n) if i not in exc_set]
-    for k, idx in enumerate(main_idx):
-        meas = nodes[idx][1]
-        sel = np.concatenate([np.arange(k, N + 1), [N + 1]])
-        norm[idx] = lux(Phi, v[sel], mu[sel] / meas)
-    parent = np.array([x[0] for x in nodes])
-    meas = np.array([x[1] for x in nodes])
-    avg = np.array([x[2] for x in nodes])
-    A = np.zeros(n)
-    for i in range(n):
-        A[i] = avg[i] + (A[parent[i]] if parent[i] >= 0 else 0.0)
-    cap = meas * norm ** (-(rho - 1))
-    order = np.argsort(-A, kind="stable")
-    rem = cap.copy()
+        eps.append(e)
+        i0.append(max(1, math.floor(math.log(2 / e, b))) if e > 0 else 0)
+        L.append(i0[-1] + max(1, math.ceil(math.log(max(e * N * N, b), b))) if e > 0 else 0)
+        a.append(e * W * b ** (k + i0[-1]) if e > 0 else 0.0)
+        W *= 1 - e
+    k = np.arange(N + 1)
+    massF, a, i0a = np.array(massF), np.array(a), np.array(i0)
+    avF = massF * b ** k
+    # atoms relative to F_k: excursion k' >= k has value a_k' on b^-(k'-k+i0_k'); the end has value avF[N]*(1) on b^-(N-k)
+    K, KK = np.meshgrid(k, k, indexing="ij")
+    vals = np.where(KK >= K, a[KK], 0.0)
+    mu = np.where((KK >= K) & (a[KK] > 0), b ** (-(KK - K + i0a[KK]).clip(-1).astype(float)), 0.0)
+    vals = np.hstack([vals, np.full((N + 1, 1), avF[N])])
+    mu = np.hstack([mu, (b ** (-(N - k).astype(float)))[:, None]])
+    normF = lux_rows(Phi, vals, mu)
+    dmax = int(i0a.max()) + 1
+    unit = lux_rows(Phi, np.ones((dmax, 1)), (b ** (-np.arange(dmax, dtype=float)))[:, None])  # value 1 on b^-d
+    exc = []  # per k: averages, norms, measures
+    for kk in range(N + 1):
+        i = np.arange(1, L[kk] + 1)
+        av = np.where(i <= i0[kk], a[kk] * b ** (-(i0[kk] - i).clip(0).astype(float)), a[kk])
+        exc.append((av, a[kk] * unit[(i0[kk] - i).clip(0)], b ** (-(kk + i).astype(float))))
+    AF = np.cumsum(avF)
+    capF = b ** (-k.astype(float)) * normF ** (-(rho - 1))
+    capE = [m * n ** (-(rho - 1)) for (_, n, m) in exc]
+    items = [(AF[kk], kk, 0) for kk in range(N + 1)]
+    for kk in range(N + 1):
+        c = AF[kk] + np.cumsum(exc[kk][0])
+        items += [(c[i], kk, i + 1) for i in range(L[kk])]
+    items.sort(key=lambda t: -t[0])
+    remF, remE = capF.copy(), [c.copy() for c in capE]
+    sF, sE = np.zeros(N + 1), [np.zeros(x) for x in L]
     tot = 0.0
-    for i in order:
-        path = []
-        j = i
-        while j >= 0:
-            path.append(j)
-            j = parent[j]
-        m = rem[path].min()
+    for c, kk, i in items:
+        m = remF[:kk + 1].min()
+        if i:
+            m = min(m, remE[kk][:i].min())
         if m > 0:
-            rem[path] -= m
-            tot += m * A[i] ** rho
-    lemA = sum((norm[i] / avg[i]) ** (-(rho - 1)) * avg[i] * meas[i] for i in main_idx)
-    return tot, lemA
+            remF[:kk + 1] -= m
+            if i:
+                remE[kk][:i] -= m
+                sE[kk][i - 1] += m
+            else:
+                sF[kk] += m
+            tot += m * c ** rho
+    inE = [np.cumsum(x[::-1])[::-1] for x in sE]  # sigma(Q_k^i)
+    massE = np.array([x[0] if len(x) else 0.0 for x in inE])
+    sigF = np.cumsum((sF + massE)[::-1])[::-1]
+    kapF = normF / avF
+    lemA = float((kapF ** (-(rho - 1)) * massF).sum())
+    # Lemma B. Main cubes with average more than doubling are the principal cubes (here all of them, as eps < 1/2);
+    # an excursion cube has average <= 2 avF, so pi(Q_k^i) = F_k.
+    sums = {}
+    for kk in range(N + 1):
+        if not L[kk]:
+            continue
+        av, nn, ms = exc[kk]
+        with np.errstate(divide="ignore"):
+            aQ = inE[kk] / ms * av ** (rho - 1)
+            lev = np.floor(-np.log2(aQ) / (rho - 1))
+        j = np.maximum(0, np.ceil(np.log2(avF[kk] / av) - 1e-9))
+        lk = math.floor(math.log2(kapF[kk]))
+        seen = set()
+        for i in range(L[kk]):
+            if np.isfinite(lev[i]) and lev[i] <= lk - 3 and (lev[i], j[i]) not in seen:
+                seen.add((lev[i], j[i]))
+                assert nn[i] / av[i] < 2 ** (lev[i] + 1) * (1 + 1e-9)
+                sums[(lev[i], j[i])] = sums.get((lev[i], j[i]), 0.0) + av[i] * ms[i]
+    lemB = max(sums.values()) if sums else 0.0
+    assert lemB <= 2 * (1 + 1e-9), "Lemma B"
+    return tot, lemA, lemB
 
 
 def part2():
-    L = lambda t: np.log(math.e + t)
+    LG = lambda t: np.log(math.e + t)
     LL = lambda t: np.log(math.e + np.log(math.e + t))
     fam = [
-        ("t log (loglog)^{1.5}", lambda t: t * L(t) * LL(t) ** 1.5),
-        ("t log^{1.3}", lambda t: t * L(t) ** 1.3),
-        ("t log  (divergent)", lambda t: t * L(t)),
+        ("t log (loglog)^{1.5}", lambda t: t * LG(t) * LL(t) ** 1.5),
+        ("t log^{1.3}", lambda t: t * LG(t) ** 1.3),
+        ("t log  (divergent)", lambda t: t * LG(t)),
     ]
-    print("Part 2: explicit weights, exact optimum in sigma: ratio without / with excursions (best of several), Lemma A sum")
+    print("Part 2: explicit weights, exact optimum in sigma:")
+    print("  testing ratio without / with excursions (largest over the tried parameters); (Lemma A sum); [largest Lemma B sum, must be <= 2]")
     for name, Phi in fam:
         for rho in (2.0, 3.0):
             line = []
-            for N in (10, 40, 160, 400):
+            for N in (10, 40, 100, 160, 240) if rho == 2.0 else (10, 40, 100, 160):  # 4^{rho N} must stay below 1e308
                 phi = lambda h: float(Phi(np.array(B ** h))) / B ** h
-                base, la = realise(Phi, rho, N, lambda h: 0.0)
-                best = 0.0
-                for c in (1.0, 4.0, 16.0, 64.0):
+                base, la, _ = realise(Phi, rho, N, lambda h: 0.0)
+                best, lb = 0.0, 0.0
+                for c in (1.0, 6.0, 40.0):
                     for q in (0.0, 1.0):
                         f = lambda h: min(0.45, c * (1 + math.log(phi(h))) ** q / phi(h) ** (rho - 1))
-                        best = max(best, realise(Phi, rho, N, f)[0])
-                line.append(f"N={N}: {base:7.2f}/{best:7.2f} ({la:5.2f})")
+                        r = realise(Phi, rho, N, f)
+                        best, lb = max(best, r[0]), max(lb, r[2])
+                line.append(f"N={N}: {base:.2f}/{best:.2f} ({la:.2f}) [{lb:.2f}]")
             print(f"  rho={rho:3.1f} {name:22s} " + "  ".join(line), flush=True)
 
 

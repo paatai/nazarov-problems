@@ -16,7 +16,7 @@ Prove or refute each claim from this file alone. No proof is given here.
   ((D) is the obvious necessary condition: C-large implies (D) with c = 1/C.)
 - T is the unit circle with normalized Lebesgue measure, f^(k) the Fourier coefficients. A **homogeneous Banach space on T** is a Banach space X in L^2(T), ||f||_2 <= ||f||_X, that is invariant under rotations, with rotations acting as isometries
   of X, and z -> f(z .) continuous from T to X for every f in X. Examples: C(T), the disc algebra, U(T).
-- U(T): functions with uniformly convergent Fourier series, ||f||_U = sup_{n <= m} || sum_{k=n}^m f^(k) z^k ||_oo.
+- U(T): functions f for which sum_{k=n}^m f^(k) z^k converges uniformly as n -> -oo, m -> +oo; ||f||_U = sup_{n <= m} || sum_{k=n}^m f^(k) z^k ||_oo.
 - For a complex Banach space Y and k > 0: Y is **2-uniformly PL-convex with constant k** if (1/2pi) int_0^{2pi} ||z + e^{it} h||^2 dt >= ||z||^2 + k ||h||^2 for all z, h in Y.
 
 ## Claims
@@ -44,10 +44,13 @@ countable Bessel system with inf_j int |psi_j| dm > 0. (The same is true if "Bes
 **Theorem 6 (the same for (D)).** Let X be a homogeneous Banach space on T. Suppose that for every c > 0 there is C(c) such that for every finite Bessel system in L^2(T) for which X satisfies (D) with constant c, X is C(c)-large.
 Then X is large for every countable Bessel system for which it satisfies (D).
 
+**Theorem 7 (converse of Theorem 5 for U(T)).** If U(T) is large for every countable Bessel system of real-valued functions with inf_j int |psi_j| dm > 0, then for every beta in (0,1] there is C(beta) such that U(T) is C(beta)-large for all
+finite Bessel systems of real-valued functions with int |psi_j| dm >= beta. (So the question N139, asked for all beta, is equivalent to its version for finite systems with a bound depending only on beta.)
+
 ## Published results that may be used as black boxes
 - F. Nazarov, *The Bang solution of the coefficient problem*, Algebra i Analiz 9 (1997), no. 2, 272-287 (the bound with a uniform constant for large spaces; definitions).
 - The minimax theorem (von Neumann, Ky Fan, Sion); the Paley-Zygmund inequality; Banach-Alaoglu; Cohen's factorization theorem (P. J. Cohen, Duke Math. J. 26 (1959), 199-205) or Kolmogorov's theorem on L^1 functions with slowly decaying
-  convex Fourier coefficients (Zygmund, *Trigonometric Series*, Ch. V, Thm 1.5); Fejer and de la Vallee-Poussin kernels.
+  convex Fourier coefficients (Zygmund, *Trigonometric Series*, Ch. V, Thm 1.5); Fejer and de la Vallee-Poussin kernels; Fejer's lemma (int u(M t) v(t) dt -> int u int v as M -> oo, normalized integrals).
 - Facts on PL-convexity (needed only for examples, not for the theorems): W. J. Davis, D. J. H. Garling, N. Tomczak-Jaegermann, J. Funct. Anal. 55 (1984), 110-150 (L^1 is 2-uniformly PL-convex).
 
 ## What is NOT claimed

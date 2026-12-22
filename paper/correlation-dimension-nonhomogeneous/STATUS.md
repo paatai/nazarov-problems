@@ -48,7 +48,41 @@ C = `constructor_A.md` (md5 695db88dd32cd87719bf6c2f197005ba, the audited versio
 | Lemma 2.5 | C Lemma B, B Lemma 1; part (b) and the bounds in (c) are standard | (a) twice |
 | Lemma 4.1, Proposition 9 | B Section 5 and Extras 1, 2 (pinned walk), written for general q and general weights | the stated cases: twice |
 
-A second blind reconstruction of the statements of C2 (`blind_reconstruction_A2.md`) was in progress when this file was written. Its first draft gives the preliminary verdict VALID for the statements behind Theorems 4, 5, 8, Corollary 6 and Proposition 7. It is not counted in the table, and it was not used for the text.
+The table shows the state when draft 1 was written. The blind reconstruction of the statements of C2 was finished later; see the next section.
+
+## After draft 1: second blind reconstruction, and text for the next version
+
+B2 = `blind_reconstruction_A2.md` (md5 9f0eabf408f7a98f862468c200aa1e58, final version of 22:38 PT): all statements of C2 that were given to it are VALID, with own proofs. `main.tex` is unchanged (it is with the paper auditors).
+
+**Checks, new state.**
+
+| Paper (draft 1) | Now |
+|---|---|
+| Theorem 4; Theorem 5; Corollary 6; Theorem 8 as stated in draft 1 | twice (B2, Sections 3, 4, 5, 6) |
+| Proposition 7, the equivalence | twice (B2, Section 5) |
+| Proposition 7, second assertion (different maps), and the remark after the proof | **one check** (not among the statements given to B2) |
+| Proposition 3 for general t | **one check** for these pairs; the two steps of the proof (comparison of affine copies, Baire) are Fact B and Lemma 4 of B2, used there for Theorem 4(c) |
+| Remark 4.2; Remark 5.1 for the pairs of Theorem 2(b) | **one check** |
+| Remark 7.1 | **one check**; correct but superseded, dropped in the next version (the words 1122 and 2211 coincide as well) |
+
+**`additions.tex`** (md5 8df5988179e9ced90f30663dbfb54f3b): text for the next version, with marks that say what each block replaces. It compiles on its own. A trial merge into a copy of draft 1 gives 16 pages without warnings.
+
+| Block | Content | Source | Checks |
+|---|---|---|---|
+| 1, 3 | Theorem 8 (a): D_q^+(Π_eμ) ≤ log(2^q−1)/(2(q−1)log(1/λ)), replaces the bound with z_q | B2, Section 8.1 (mirror symmetry) | B2, and the writer. The proof in the text is different and shorter: classes of words with equal maps, and Lemma 4.1 with θ = 2^{q−1} |
+| 1, 3 | (b): one dense G_δ set for all q > 1 | B2, Section 8.4 | B2, and the writer |
+| 1, 3 | (c): exact value for q = 2 and almost every γ | B2, Section 8.2, for λ ≤ 1/40 and e = e_0 | B2, and the writer. All constants were computed again; the same proof works for λ ≤ 1/10. The extension to all e = R_{kγ}e_0 (equation (7.2)) is by the writer |
+| 2 | Upper bound in Lemma 4.1 | writer, from the exact formula in the proof | writer; also compared with exact values for k < 60 |
+| 4a (optional) | the bound in Theorem 4(a) can be attained | B2, Section 8.5(a) | B2, and the writer |
+| 4b (optional) | Theorem 5 contains the strict inequalities in Theorem 2(b)(i) and (c) | target `AUDIT.md`, table of checks | recomputed by the writer |
+
+None of the blocks has been seen by the hostile audit of the target. A referee should check first: the constants 31/90 and 499/810 and the arcs in the proof of (c); the number 2^{L(w)} of words in a class in the proof of (a).
+
+Numerical evidence (not in the paper): for four random parameter sets and all words with S = 0 of length at most 12, the classes of equal projected maps are exactly the classes of equal |S| (60 digits). Measured exponents for q = 2 at e_0 and R_γe_0 lie slightly below the bound and increase to it.
+
+**Lemma 3 of B2 (merging, countable alphabet).** Not used. It needs that the tilted weights of the resonant pairs have sum 1. For Theorem 1 this sum is less than 1 (0.993 in (a), 0.955 in (c) with c = 1/100), and the bound has to be compared with 1. For the Hausdorff measures in Theorem 2(b)(ii) it is 0.823. So the lemma gives only the strict inequalities in Theorem 2(b)(i) and (c), without the bounds, and these are contained in Theorem 5 (Block 4b). The proof of Theorem 5 would not become shorter.
+
+**At the merge:** insert the blocks, replace the last test in `code/constants.py` (the new line is in the header of `additions.tex`; tested), and apply the fixes of the paper audits.
 
 ## Corrections from the checks
 

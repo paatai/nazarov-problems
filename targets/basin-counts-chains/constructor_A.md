@@ -118,3 +118,59 @@ Let R be a large integer, n = R², d = (log R)^{1/2}, D = d+1 (so D² ≤ 4 log 
 Given m ≥ 2 choose the smallest integer R ≥ R_1 with 3R(log R)^{1/2} ≥ m+1. Then R ≤ C(1+m/(log m)^{1/2}) and R(log R)^{3/2} ≤ C(1+m log m), so P⁰{M ≥ m} ≥ exp(−C'm log m). ∎
 
 *Remark.* The set S is the crest of [NSV], §9, with the flow read upwards. Only its area and the constancy of the areas of the basins are used: no zero of f is located and no separatrix is followed. The cost per unit of area is log R; this is why the bound is m log m and not m(log m)^{3/2}.
+
+## 8. What is lost, and heuristics for the true orders (not claimed)
+1. *N067(b), the factor log m.* The construction of §7 pays log R per unit of area. A cheaper structure would need a tree of short crests. Along a gradient curve that is flat (|∇U| ≤ m^{−c}) over a length m^c, U is close to −(distance)² near the curve, so one can leave it sideways only by a drop of order log m; and each branching of a crest seems to cost a drop bounded below. This suggests that most of the m zeros are reached either along long flat pieces (cost log m per unit of area) or at depth of order log m (cost log m per unit of area), i.e. that −log P⁰{M ≥ m} is of order m log m. A proof would need a bound e^{Ch} for the number of branches that can be reached with a drop h; this is not proved here.
+2. *N066.* In a basin of area π the set of points with travel time > t has area πe^{−2t} ([NSV], §8). N saddles with mutual distances ≳ 1 that are joined to one zero lie mostly at distance ≳ √N from it, and on a region where U ≥ −H the travel time from there is ≳ N/H. If each of the N separatrices has to hit a strand of width about e^{−2N/H}, the cost is about N²/H, and depth H on N unit cells costs about HN; the balance is N^{3/2}. So the truth may be exp(−N^{3/2+o(1)}), between the present bounds e^{−cN} and exp(−½N² log N(1+o(1))). This is a heuristic only.
+
+## 9. Edge cases and sanity checks
+1. *Small N, m:* the constant C takes care of N < N_0; for m ≥ 2 bounded, P⁰{M ≥ m} ≥ P⁰{M ≥ m_1} > 0 for m ≤ m_1 by the lower bound at m_1.
+2. *Overcrowding* (many zeros in few cells, as in the flower z(z^N−2^{−N}) of the project's N066 paper) is covered by Step 1 of §5; the bound e^{−cN} is far from sharp there.
+3. *A point o inside a visited R-cell:* at most 25 cells are lost; for n ≥ 50 this is harmless.
+4. *Loops* (a saddle with both descending separatrices ending at the same zero) and *double edges* do not matter: only distinct zeros b_k are counted, and a saddle is chosen for each of them.
+5. *Consistency of Theorem 3 with [NSV], Theorem 1.4:* a single gradient curve of diameter N is a chain of ≥ cN unit cells; Theorem 3 (with zeros replaced by cells) would give e^{−cN}, weaker than exp(−cN(log N)^{3/2}). The gain is that K may be a tree.
+6. *Consistency with simulations:* the project's simulation gives P⁰{M > m+1}/P⁰{M > m} decreasing slowly from 0.56 to 0.49 for m = 15,…,20, which fits both e^{−cm} and exp(−cm log m).
+7. *Numerics* (`code_A/check_crest.py`, evidence only): for f = F·(1+small) with R = 8, 12, 16 the ascending curves from a grid of points of S (d = √log R) all converge to one maximum near z = R, and the number of distinct zeros reached by descending curves from S is at least |S|/π.
+
+## 10. Match with the sheets
+*N067.* [NSV], §12.3: "It is also interesting to look at the decay of the tails of M." The sheet asks to "Determine the order of decay of P⁰{M > m} as m → ∞". **Answered up to a factor log m in the exponent:** e^{−Cm log m} ≤ P⁰{M > m} ≤ Ce^{−cm}. This replaces e^{−Cm²} ≤ … ≤ C exp(−c√m(log m)^{3/2}) of the sheet; in particular the exponent is m^{1+o(1)}. *Open:* the exact order (m or m log m or between).
+*N066.* Question 12.4: "Find the order of decay of P{N_z > N} as N → ∞." **Partial:** P{N_z > N} ≤ Ce^{−cN} instead of C exp(−c√N(log N)^{3/2}). *Open:* the order; the exponent lies between cN and ½N² log N(1+o(1)).
+
+## 11. Literature and novelty
+*Read:* [NSV] in full; the project's papers `gef-basins`, `basin-tails`, `gradient-curve-tail` and the constructor files of `basin-tails`, `maxima-basin-tails`. *Searches:* those of the project of 6 and 21 December 2026 (works citing [NSV] and Abreu 2022; "connectivity of the cosmic web", vertex degrees of Morse–Smale complexes, Weinstein skeleta; arXiv, OpenAlex, web); no tail bound for N_z or M in print.
+*Verdict:* Theorems 1–3 and Proposition 4: NEW AS FAR AS WE CAN TELL. *Credit:* the idea that ∇U must be small on a long gradient curve and that this is unlikely at separated points is that of [NSV], §6; here it is used with |∇e^U| = |f♯| in place of |∇U|, which makes the estimate stable near zeros and lets it be applied in every cell of a tree with constant cell size; the exponential moments of X_w replace the almost-independence theorem of [NSV], §3. The crest z^ne^{z/R} and the pinning of coefficients are from [NSV], §9. Proposition 4 (number of basins ≥ area of the ascending set divided by π) seems not to have been used before.
+
+## 12. Steps an auditor should attack hardest
+1. §5, Step 2: the choice of γ_u from (K3) (two arcs), the lower bound for the number of unit cells it meets, and Σ_{w∈𝒞_u}I_w ≤ 16E_u.
+2. §5, Step 3: the entropy count against (C_2ε^{1/4})^{n_1p_1}; the order of the constants (first C_2, λ_0, then R, then η).
+3. Lemma 5: the union bound over nets for different radii ϱ_j, the use of Lemma 1 for f♯ at points of different squares.
+4. Lemma 2(ii): operator norm of the covariance by absolute row sums, weights 3^{−k} against 5^{k/2}.
+5. Lemma 3: Hölder's inequality with 100 classes and the negative moments of |ξ_0(w)|.
+6. §6.1: that K for N_0 is compact and connected and that (K3) holds with at most two gradient arcs; the use of Lemma "NS" of [Iva].
+7. Lemma 6: uniqueness of the maximum; the Hessian bound 1−0.9/R²+5R^{−3} < 1.
+8. Lemma 7: the bounds for q_k(r) for k < n and k > 2n.
+9. The Palm formula in §7 for the shifted unit square.
+
+## 13. Proposed sheet text
+For N067:
+```latex
+\textbf{Part (b): the exponent is $m^{1+o(1)}$ (second pass).} There are absolute constants $C,c>0$ such that for every $m\ge2$
+\[
+e^{-Cm\log m}\ \le\ \P^0\{M\ge m\}\ \le\ Ce^{-cm}.
+\]
+\emph{Proof in brief.} \emph{Upper bound.} The gradient curves from the maximum to the $m$ zeros form a connected set $K$. If $K$ meets few unit
+cells, these contain too many zeros, which has probability $e^{-cm}$. Otherwise $K$ meets $n\ge\eta m$ cells of a large constant side $R$, and each of them is
+crossed by a gradient curve $\gamma$ of diameter $R/2$. Since $|\nabla e^U|=|f'-\bar zf|e^{-|z|^2/2}$ and $e^U$ is monotone on $\gamma$, the function
+$|f'-\bar zf|e^{-|z|^2/2}$ is at most $C(\log R)/R$ on a suitable set of radii in half of the $\ge R/2$ unit cells that $\gamma$ meets. This has
+probability at most $(C(\log R)/R)^{1/4}$ per cell, with independence up to constants for separated cells, and beats the number of lattice animals if
+$R$ is large. \emph{Lower bound.} If $p$ is a maximum and $A(p)$ the set of points whose gradient curve starts at $p$, then $M(p)\ge|A(p)|/\pi$,
+because all basins have area $\pi$. If $f$ is close to $z^{R^2}e^{z/R}$ up to a relative error $R^{-3}$ on $\{||z|-R|\le\sqrt{\log R}+1\}$, then $A(p)$ contains
+most of the annulus $\{||z|-R|\le\sqrt{\log R}\}$, of area about $4\pi R\sqrt{\log R}$; this event has probability at least $\exp(-CR(\log R)^{3/2})$.
+```
+For N066:
+```latex
+\textbf{Upper bound (second pass).} $\P\{N_z\ge N\}\le Ce^{-cN}$ for all $N\ge1$ with absolute constants $C,c>0$. (The $N$ separatrices from the
+saddles on the boundary of $B_z$ to its zero and to the zeros of the $N$ neighbours form a connected set with $N+1$ zeros in which every point is joined to the
+zero of $B_z$ by at most two gradient curves; the chain argument of N067(b) applies.) So
+$cN-C\le-\log\P\{N_z\ge N\}\le\frac12N^2\log N+4N^2$ for $N\ge100$; the order is open.
+```

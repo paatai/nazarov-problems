@@ -290,3 +290,10 @@ General searches used for several problems (arXiv API on 21 December 2026, numbe
    - *Why it suffices.* Lemmas 3.1 and 4.1 of hub preprint 2612.01998v2 (three pages, no computer certificates; I followed the proof of Lemma 4.1 line by line, not that of Lemma 3.1) give, outside a set of slopes of measure `O(n^{-2})`, `n |proj K_n| <= C (1 + E/D)` with `||E||_1 = O(log n)`. So `Fav(K_n) <= C delta^a + C log n/(n delta)`, that is, exponent `a/(1+a)` up to logarithms, and this exceeds `1/4` exactly when `a > 1/3`.
    - *Evidence.* Near the exceptional slope `1/2` the preprint shows `D ~ |slope - 1/2|`, so `a = 1` there. Its computer-assisted Proposition 4.2 gives integrability of `1/D` elsewhere, so also `a = 1`.
    - *Idea.* Every line in question meets the product Cantor set (thickness 2), so one path of the refinement equation always survives with weight at least `1/4` per step. One needs a lower bound for the chance that it reaches a region of positive density.
+
+---
+
+# 3. Corrections after the report (21 December 2026, 22:55 PT)
+
+- **N051/N052(b).** The preprint of Cheng and Wang, arXiv:2503.23318, used in the derivation above, was **withdrawn by its authors** (version 2, 16 May 2025). Their stated reason is not an error: "The main result of this paper has already been proved in [Tavares-Terracini, CVPDE, 2012] and [Tavares-Terracini-Verzini, CPAM, 2010]". I had read version 1 and had missed the withdrawal. Nobody should cite this preprint on a sheet.
+- The derivation is replaced by a self-contained proof (monotonicity formula of Weiss) in `targets/constant-potential-flat/constructor_A.md`, Theorem 3, which needs neither that preprint nor AD-regularity. Theorem 1 of the same file claims the full classification for `n = d-1` (in audit). So lead 2 of Section 2 is superseded.

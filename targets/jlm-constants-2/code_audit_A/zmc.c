@@ -23,8 +23,9 @@ static int N; static double *zr,*zi,*Br,*Bi,*Cr,*Ci,*Nr,*Ni,*sq,*isq,*gk; static
 /* C = B/(w-z) in scaled form: C_{k-1}=(B_k+z C_k)/sqrt k (top), C_k=(C_{k-1} sqrt k - B_k)/z (bottom); junction at the max of |b_k z^k| */
 static void deflate(double x,double y){
   double r2=x*x+y*y,p=1,mx=-1;int K=0;
-  if(r2<=N)for(int k=0;k<=N;k++){double g=(Br[k]*Br[k]+Bi[k]*Bi[k])*p;if(g>mx){mx=g;K=k;}p*=r2/(k+1);}
-  else for(int k=N;k>=0;k--){double g=(Br[k]*Br[k]+Bi[k]*Bi[k])*p;if(g>mx){mx=g;K=k;}p*=k/r2;}
+  int k0=(r2>=N)?N:(int)r2; /* weights p_k=|z|^{2k}/k! normalized at k0 (no overflow) */
+  for(int k=k0;k<=N;k++){double g=(Br[k]*Br[k]+Bi[k]*Bi[k])*p;if(g>mx){mx=g;K=k;}p*=r2/(k+1);}
+  p=1;for(int k=k0;k>=0;k--){double g=(Br[k]*Br[k]+Bi[k]*Bi[k])*p;if(g>mx){mx=g;K=k;}p*=k/r2;}
   Cr[N]=Ci[N]=0;
   for(int k=N;k>K;k--){double a=Br[k]+x*Cr[k]-y*Ci[k],b=Bi[k]+x*Ci[k]+y*Cr[k];Cr[k-1]=a*isq[k];Ci[k-1]=b*isq[k];}
   if(K>0){double ix=x/r2,iy=-y/r2;double a=-Br[0],b=-Bi[0];Cr[0]=a*ix-b*iy;Ci[0]=a*iy+b*ix;
@@ -34,16 +35,14 @@ static double build(double x,double y){ /* N_ = C*(w-z') */
   double s=0;Nr[0]=-(x*Cr[0]-y*Ci[0]);Ni[0]=-(x*Ci[0]+y*Cr[0]);s=Nr[0]*Nr[0]+Ni[0]*Ni[0];
   for(int k=1;k<=N;k++){Nr[k]=Cr[k-1]*sq[k]-(x*Cr[k]-y*Ci[k]);Ni[k]=Ci[k-1]*sq[k]-(x*Ci[k]+y*Cr[k]);s+=Nr[k]*Nr[k]+Ni[k]*Ni[k];}
   return s;}
-static void ratio(double zx,double zy,double *cx,double *cy){ /* c = B(z)/B'(z), for |z|^2>N summed from the top (no overflow) */
-  double fr,fi,dr=0,di=0,r2=zx*zx+zy*zy;
-  if(r2<=N){double tr=1,ti=0;fr=Br[0];fi=Bi[0];
-    for(int k=1;k<=N;k++){double pr=tr,pi=ti;tr=(pr*zx-pi*zy)*isq[k];ti=(pr*zy+pi*zx)*isq[k];
-      fr+=Br[k]*tr-Bi[k]*ti;fi+=Br[k]*ti+Bi[k]*tr;dr+=(Br[k]*pr-Bi[k]*pi)*sq[k];di+=(Br[k]*pi+Bi[k]*pr)*sq[k];}
-    double q=dr*dr+di*di;*cx=(fr*dr+fi*di)/q;*cy=(fi*dr-fr*di)/q;}
-  else{double ix=zx/r2,iy=-zy/r2,tr=1,ti=0;fr=Br[N];fi=Bi[N];dr=N*Br[N];di=N*Bi[N];
-    for(int k=N;k>=1;k--){double a=(tr*ix-ti*iy)*sq[k],b=(tr*iy+ti*ix)*sq[k];tr=a;ti=b;
-      double ur=Br[k-1]*tr-Bi[k-1]*ti,ui=Br[k-1]*ti+Bi[k-1]*tr;fr+=ur;fi+=ui;dr+=(k-1)*ur;di+=(k-1)*ui;}
-    double q=dr*dr+di*di,a=(fr*dr+fi*di)/q,b=(fi*dr-fr*di)/q;*cx=a*zx-b*zy;*cy=a*zy+b*zx;}}
+static void ratio(double zx,double zy,double *cx,double *cy){ /* c = B(z)/B'(z); terms normalized at k0 ~ |z|^2 (no overflow) */
+  double r2=zx*zx+zy*zy,ix=zx/r2,iy=-zy/r2;int k0=(r2>=N)?N:(int)r2;
+  double fr=Br[k0],fi=Bi[k0],dr=k0*Br[k0],di=k0*Bi[k0],tr=1,ti=0;   /* d = z B'(z) */
+  for(int k=k0+1;k<=N;k++){double a=(tr*zx-ti*zy)*isq[k],b=(tr*zy+ti*zx)*isq[k];tr=a;ti=b;
+    double ur=Br[k]*tr-Bi[k]*ti,ui=Br[k]*ti+Bi[k]*tr;fr+=ur;fi+=ui;dr+=k*ur;di+=k*ui;}
+  tr=1;ti=0;for(int k=k0;k>=1;k--){double a=(tr*ix-ti*iy)*sq[k],b=(tr*iy+ti*ix)*sq[k];tr=a;ti=b;
+    double ur=Br[k-1]*tr-Bi[k-1]*ti,ui=Br[k-1]*ti+Bi[k-1]*tr;fr+=ur;fi+=ui;dr+=(k-1)*ur;di+=(k-1)*ui;}
+  double q=dr*dr+di*di,a=(fr*dr+fi*di)/q,b=(fi*dr-fr*di)/q;*cx=a*zx-b*zy;*cy=a*zy+b*zx;}
 static double newton(int it){ /* zeros <- zeros of the reference polynomial B; returns the largest first correction */
   double mxc=0;for(int j=0;j<N;j++)for(int q=0;q<it;q++){double cx,cy;ratio(zr[j],zi[j],&cx,&cy);double ac=hypot(cx,cy);
     if(ac>0.5){cx*=0.5/ac;cy*=0.5/ac;}zr[j]-=cx;zi[j]-=cy;double rel=ac/fmax(1.0,hypot(zr[j],zi[j])/sqrt((double)N));if(q==0&&rel>mxc)mxc=rel;}

@@ -12,10 +12,18 @@ def fix(tag, old, new, where=FIX):
     where.append((tag, old, new))
 
 
-# m1: novelty claim; exponents close to 1 were known
+# m1: the uniformity in K for n = 2 follows from Zbarsky's Theorem 1 by compactness
 fix("m1",
-    r"the following is new: Theorem~\ref{thm:main} for $n\ge3$, the uniformity in $K$ for $n=2$,",
-    r"the following is new: Theorem~\ref{thm:main} for $n\ge3$ (only exponents close to $1$ were covered before), the uniformity in $K$ for $n=2$,")
+    r"Theorem~\ref{thm:main} shows this for $n=2$. For $n=1$ there is nothing to show,",
+    r"Theorem~\ref{thm:main} shows this for $n=2$. It also follows from his theorem by compactness: if $K_0\subset K\subset(1+\eta)K_0$, then $M_Kf\ge(1+\eta)^{-n}M_{K_0}f$ and $M_{K_0}f\ge(1+\eta)^{-n}M_Kf$. "
+    r"So the best constant in \eqref{eq:lerner} is a continuous function of $K$. It does not change under linear maps, and modulo linear maps the symmetric convex bodies in $\R^n$ form a compact space. For $n=1$ there is nothing to show,")
+fix("m1",
+    r"This is known from work of P\'erez L\'azaro and of Zbarsky, for $n=2$ with a constant that depends on $K$.",
+    r"This is known from work of P\'erez L\'azaro and of Zbarsky.")
+# m1 (n = 2) and m1' (exponents close to 1 were known): the list of new results
+fix("m1",
+    r"the following is new: Theorem~\ref{thm:main} for $n\ge3$, the uniformity in $K$ for $n=2$, Theorem~\ref{thm:sets}, and Propositions~\ref{prop:general}(b), \ref{prop:product} and~\ref{prop:cylinder}.",
+    r"the following is new: Theorem~\ref{thm:main} for $n\ge3$ (only exponents close to $1$ were covered before), Theorem~\ref{thm:sets}, and Propositions~\ref{prop:general}(b), \ref{prop:product} and~\ref{prop:cylinder}.")
 
 # m2: related lower bounds
 fix("m2",

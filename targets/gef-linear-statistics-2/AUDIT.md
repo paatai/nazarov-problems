@@ -11,7 +11,7 @@ Curated by Paata Ivanisvili
 | `constructor_A2.md` | e68f8b9e3facf7dc82fb14c1deac22ab | notes on the source of the large deviation principle |
 | `audit_hostile_A.md` | 4f0e8a2ef777245200135dacf97cac29 | hostile audit; Section 3.2: own proof of the two probabilistic bounds |
 | `blind_statements_A.md` | c1e673ad6780bcc71e8ac06f7faf33b5 | statements given to the blind reader (level 1) |
-| `blind_reconstruction_A.md` | 9ae58837df179be16e326e47de613472 | blind reconstruction; Section 9: own proof of the two probabilistic bounds |
+| `blind_reconstruction_A.md` | e56df6c1dc46476258c68c2f70b70789 (9ae58837df179be16e326e47de613472 when I checked Section 9; since then one reference was added, nothing else) | blind reconstruction; Section 9: own proof of the two probabilistic bounds |
 | `code_audit_A/` | | numerical checks (evidence only) |
 
 ## Verdicts: VERIFIED

@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -40,8 +41,8 @@ DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.4.4 ``Moderate deviations
 of $\log\P\{\pm r\,\bar n(r,h)>t\}$ in the three regimes with $t/r\to\infty$, and the order of magnitude for $t\asymp r$. For $r\ll t\ll r^3$ it is
 $-(1+o(1))4rt/A_\pm$, $A_+=\max(-\Delta h)$, $A_-=\max\Delta h$ (the sharp constant uses the Seip--Wallst\'en interpolation theorem). For $t=cr^3$ with
 fixed $c>0$ it is $-(J_{\pm h}(c)+o(1))\,r^4$, where $J_h(c)$ is the infimum of an explicit convex variational problem of obstacle type (third pass,
-December 2026). For $\lambda=t/r\gg r^2$ it is $-(1+o(1))(\lambda/M_\pm)^2\log(\sqrt\lambda/r)$ uniformly in $r\ge1$, $M_+=\max h$,
-$M_-=\max(-h)$, with a complete proof of the uniform overcrowding bound it needs. For $t\asymp r$ it is of order $-r^2$, with two-sided bounds on the rate
+December 2026). For $\lambda=t/r\gg r^2$ it is $-(1+o(1))(\lambda/M_\pm)^2\log(\sqrt\lambda/r)$ uniformly in $r\ge1$, if $M_+=\max h$, respectively
+$M_-=\max(-h)$, is positive, with a complete proof of the uniform overcrowding bound it needs. For $t\asymp r$ it is of order $-r^2$, with two-sided bounds on the rate
 constants that are sharp as $t/r\to\infty$ and, by the follow-up in problem N077, as $t/r\to0$; the exponential moments at speed $r^2$ have the
 threshold $4/A_+$, so Tsirelson's Gaussian asymptotics fail at $t=Kr$ for large $K$. Part of the results for $t\gtrsim r^3$ follows from
 Krishnapur (2006) (polynomial scales) and from Ghosh--Nishry (2019) (large $c$ at $t=cr^3$). Open: the exact rate function for $t\asymp r$. Paper on the
@@ -138,7 +139,68 @@ as $r\to\infty$, (a) when $t\asymp r$ (large deviations) and (b) when $t/r\to\in
 verified (passed hostile audit and blind reconstruction) --- partial result.
 
 \begin{quote}
-\textbf{Answer (partial): the order of magnitude in every regime $t\gtrsim r$; the exact first-order asymptotics for $r\ll t\ll r^3$ and, uniformly in $r$, for $t\gg r^3$; open: the rate function for $t\asymp r$ and the limit at $t=cr^3$ for fixed $c$.} Let $h\in C^2_0$ be real, $h\not\equiv0$, and put $A_+=\max(-\Delta h)$, $A_-=\max\Delta h$, $M_+=\max h$, $M_-=\max(-h)$. In this section $t$ is the threshold for $r\,\bar n(r,h)$ itself, i.e.\ $\sigma\|\Delta h\|_{L^2}$ times the $t$ of the Problem (this changes no order of magnitude), and $\lambda=t/r$ is the corresponding deviation of $\bar n(r,h)$.
+\textbf{Answer (partial).} The exact first-order asymptotics are known in the three regimes $r\ll t\ll r^3$, $t=cr^3$ and $t\gg r^3$; for $t\asymp r$ only the
+order of magnitude is known, with two-sided bounds. In this section $t$ is the threshold for $r\,\bar n(r,h)$ itself, i.e.\ $\sigma\|\Delta h\|_{L^2}$ times
+the $t$ of the Problem (this changes no order of magnitude), and $\lambda=t/r$ is the corresponding deviation of $\bar n(r,h)$. Put $A_+=\max(-\Delta h)$,
+$A_-=\max\Delta h$, $M_+=\max h$, $M_-=\max(-h)$.
+\end{quote}
+
+\subsection*{Macroscopic deviations: the limit at $t=cr^3$ (third pass)}
+For a compactly supported $v\in W^{1,2}(\C)$ with $v\le0$ and $\Delta v\ge-2$ in the sense of distributions (so that $\Delta v$ is a signed measure) put
+\[
+\mathcal E(v)=\frac1{2\pi}\int_\C|\nabla v|^2\,dA+\frac2\pi\int_\C|v|\,dA ,\qquad
+J_h(c)=\inf\Bigl\{\mathcal E(v):\ \frac1{2\pi}\int h\,\Delta v\ge c\Bigr\}.
+\]
+\begin{theorem*}
+Let $h\not\equiv0$ be real-valued, continuous and compactly supported, and let $c>0$; if $h\le0$, let $c<\frac1\pi\|h\|_{L^1}$. Then
+\[
+\lim_{r\to\infty}r^{-4}\log\P\{r\,\bar n(r,h)>cr^3\}=\lim_{r\to\infty}r^{-4}\log\P\{r\,\bar n(r,h)\ge cr^3\}=-J_h(c).
+\]
+On this range of $c$ the function $J_h$ is finite, positive, convex, continuous and strictly increasing, and $J_h(0+)=0$. If $h\le0$ and
+$c\ge\frac1\pi\|h\|_{L^1}$, then $\P\{r\,\bar n(r,h)>cr^3\}=0$ for all $r$. For lower deviations replace $h$ by $-h$.
+\end{theorem*}
+\noindent By monotonicity and continuity of $J_h$, $\log\P\{r\,\bar n(r,h)>t\}=-(J_h(c)+o(1))\,r^4$ whenever $t/r^3\to c$ and $c$ is in the range of the theorem.
+The value is the infimum of a variational problem; no closed formula is claimed.
+
+\smallskip\noindent\emph{Proof (main steps).} Let $q(w)=\frac12|w|^2$, $u=q+v$ and $\nu_u=\frac1{2\pi}\Delta u$. The conditions on $v$ say that $u$ is subharmonic, $u\le q$,
+and $u=q$ off a disc; $\nu_u$ is the limiting density of zeros at scale $r$, and $\frac1{2\pi}\int h\Delta v=\int h\,d\nu_u-\frac1\pi\int h\,dA$.
+
+(1) \emph{The function $J_h$.} It is convex, since $\mathcal E$ is convex and the constraint is affine. It is finite: if $\max h>0$, put a large mass on a small
+circle about a maximum point of $h$; if $h\le0$ and $\operatorname{supp}h\subset\{|w|<\rho\}$, take $u=\rho^2\max(0,e\log|w/\rho|)$ for $|w|\le\sqrt e\rho$ and $u=q$ beyond.
+It is positive: $\mathcal E(v_j)\to0$ implies $v_j\to0$ in $L^1$, so $\nu_{u_j}\to\frac1\pi dA$ and $\int h\,\Delta v_j\to0$. Since $\mathcal E(sv)\le s\mathcal E(v)$ for
+$0<s<1$, $J_h(sc)\le sJ_h(c)$; this gives $J_h(0+)=0$ and strict monotonicity. A finite convex function on an open interval is continuous.
+
+(2) \emph{Truncation.} Let $N=\lfloor ar^2\rfloor$, $F=P_N+T_N$, $P_N$ the Taylor polynomial of degree $N$, and let $h\in C^2_0$ (a continuous $h$ is approximated). Fix $B$.
+For $r\ge r_0(a,B)$, off an event of probability $3e^{-Br^4}$: $|T_N(rw)|\le e^{-ar^2}$ for $w$ in a disc that contains $\operatorname{supp}h$, and the functions
+$r^{-2}\log|P_N(rw)|$ and $r^{-2}\log|F(rw)|$ are bounded above on a larger disc and are at least $-B-1$ at some common point of the unit disc (if
+$\sup_{|z|\le r}|P_N|<e^{-Br^2}$, then $|\zeta_k|\le e^{-Br^2}$ for all $k\le r^2$). By Jensen's and the Poisson--Jensen formula their $L^2$ norms on $\operatorname{supp}h$ are bounded
+independently of $a$. They differ by at most $2e^{-ar^2/2}$ where the first one is $\ge-a/2$, and this fails only on a set of area $O(a^{-2})$. As
+$n(r,h)=\frac{r^2}{2\pi}\int r^{-2}\log|F(rw)|\,\Delta h(w)\,dA(w)$, the linear statistics of $F$ and of $P_N$ differ by $O(r^2/a)$.
+
+(3) \emph{The polynomial.} The zeros $w_j$ of $P_N(r\,\cdot)$ have the joint density
+$A\prod_{i\ne j}|w_i-w_j|\,\bigl(\int\prod_j|x-w_j|^2\,d\gamma_r(x)\bigr)^{-(N+1)}$, $d\gamma_r=\frac{r^2}\pi e^{-r^2|x|^2}dA$. Let $\nu=r^{-2}\sum_j\delta_{w_j}$, and let $u$ be the function
+with $\nu_u=\nu$, $\sup(u-q)=0$ and logarithmic growth. On the scale $r^4$, and after smoothing the point masses, the logarithm of the density is $-\mathcal E_a(u)$, where
+\[
+\mathcal E_a(u)=\frac1{2\pi}\int_\C|\nabla(u-q_a)|^2\,dA+\frac2\pi\int_{|w|<\sqrt a}(q-u)\,dA ,
+\]
+$q_a=q$ for $|w|\le\sqrt a$ and $q_a=\frac a2+a\log(|w|/\sqrt a)$ beyond; this is Green's formula. So for fixed $a$ the statistic of $P_N$ satisfies the claim with
+the infimum $J_{h,a}(c)$ of $\mathcal E_a$ under the same constraint, up to an arbitrarily small change of $c$. The lower bound for the probability follows
+from Jensen's inequality, applied to independent points with the law of a nearly optimal measure; for the upper bound one shows that few zeros are far away and compares
+the density with the energy after a small smoothing. (Both bounds are also contained in the large deviation principle for zeros of Weyl polynomials, see
+Section~\ref{sec:prev}; the proof does not depend on it.)
+
+(4) \emph{$J_{h,a}\to J_h$ as $a\to\infty$.} If $u=q$ off $\{|w|<\sqrt a\}$, then $q_a+v$ has the same energy and the same statistic. Conversely, let $\mathcal E_a(u)\le E$.
+For $4\le b\le a$ let $g_b=q$ for $|w|\ge\sqrt b$, $g_b=\frac b2+b\log(|w|/\sqrt b)$ for $\frac12\sqrt b\le|w|\le\sqrt b$, constant inside, and $\tilde u=\max(u,g_b)$.
+Then $\tilde u$ is admissible. Let $S_b=\{|w|<\sqrt b,\ u<g_b\}$. Since $|\nabla(q-g_b)|^2\le8(q-g_b)$, passing from $u$ to $\tilde u$ increases the energy by at most
+$\frac4\pi\int_{S_b}(q-u)$ and changes the statistic by at most $\|\Delta h\|_\infty\int_{S_b}(q-u)$. As $\int_{|w|<\sqrt a}(q-u)\le\frac\pi2E$, one of the scales $b=4b_0,4^2b_0,\dots$ makes the
+part of this integral over $|w|\ge\frac12\sqrt b$ small; on the rest of $S_b$ one has $q-u\ge0.19\,b$, and $\int_{|w|<\sqrt a/2}(q-u)^2\le CE^2$ by Poincar\'e's inequality. \qed
+
+\smallskip\noindent\emph{Checks.} With the constraint $\nu_u(\{|w|<1\})=0$ in place of the constraint on $h$ the infimum is $e^2/4$, the constant for the hole
+probability \cite{Nis10}. For $h\in C^2_0$, $J_h(c)\sim4c/A_+$ as $c\to0$, and for $M_+>0$, $J_h(c)\sim\frac{c^2}{2M_+^2}\log c$ as $c\to\infty$; these are the asymptotics
+found in the second pass, and they fit (b) and (d) below.
+
+\subsection*{The other regimes (first and second pass)}
+Here $h\in C^2_0$ is real, $h\not\equiv0$.
 \begin{itemize}
 \item[(a)] \emph{Large deviations, $t\asymp r$.} $\log\P\{\pm r\,\bar n(r,h)>t\}\asymp-r^2$. More precisely, let $\ell_\pm(\kappa)$ and $L_\pm(\kappa)$ be the lower and upper limits as $r\to\infty$ of $r^{-2}\bigl(-\log\P\{\pm r\,\bar n(r,h)>\kappa r\}\bigr)$. Then
 \[
@@ -151,7 +213,8 @@ with $c_\pm(\kappa)\gtrsim\kappa^2/\log(e/\kappa)$ for small $\kappa$ and $c_\pm
 \log\P\{r|\bar n(r,h)|>t\}=-(1+o(1))\,\frac{4rt}{\|\Delta h\|_\infty}.
 \end{gather*}
 The exponential moments $\log\E e^{\theta r^2\bar n(r,h)}$ are $O(r^2)$ for $0<\theta<4/A_+$ and at least of order $r^4$ for $\theta>4/A_+$; in particular Tsirelson's Gaussian asymptotics (Theorem~1.4) fail at $t=Kr$ for large $K$.
-\item[(c)] \emph{Macroscopic deviations, $t=cr^3$.} Let $M_\pm>0$. The lower and upper limits as $r\to\infty$ of $r^{-4}\bigl(-\log\P\{\pm r\,\bar n(r,h)>cr^3\}\bigr)$ are positive and finite for every $c>0$; for $c\le c_0(h,\delta)$ they lie in $[(4/A_\pm-\delta)c,(4/A_\pm+\delta)c]$, and as $c\to\infty$ both are asymptotic to $\frac{c^2}{2M_\pm^2}\log c$ (Corollary~B3 of the second pass).
+\item[(c)] \emph{Macroscopic deviations, $t=cr^3$}: the theorem above. (The second pass gave positive and finite lower and upper limits of
+$-r^{-4}\log\P$ for $M_\pm>0$, and their asymptotics as $c\to0$ and as $c\to\infty$.)
 \item[(d)] \emph{Huge deviations, $t\gg r^3$} (Theorem~B1 and Corollary~B2 of the second pass). If $M_\pm>0$, then, as $\lambda/r^2\to\infty$, uniformly in $r\ge1$,
 \[
 \log\P\{\pm\bar n(r,h)>\lambda\}=-(1+o(1))\Bigl(\frac{\lambda}{M_\pm}\Bigr)^2\log\frac{\sqrt\lambda}r ;
@@ -159,16 +222,25 @@ The exponential moments $\log\E e^{\theta r^2\bar n(r,h)}$ are $O(r^2)$ for $0<\
 in $t$-units, $\log\P\{\pm r\,\bar n(r,h)>t\}=-(1+o(1))\frac{t^2}{2M_\pm^2r^2}\log\frac t{r^3}$ as $t/r^3\to\infty$. If $M_\pm=0$, the probability vanishes once $\lambda\ge\frac{r^2}\pi\|h\|_{L^1}$. Two-sided: $\log\P\{|\bar n(r,h)|>\lambda\}=-(1+o(1))(\lambda/\|h\|_\infty)^2\log(\sqrt\lambda/r)$. For example, for fixed $\beta>2$ and $\tau>0$, $\log\P\{\pm\bar n(r,h)>\tau r^\beta\}=-(\frac\beta2-1)(\tau/M_\pm)^2r^{2\beta}\log r\,(1+o(1))$. All of (d) holds for every real continuous compactly supported $h$; for $h\in C^2_0$ the relative error is $O(\log\log Q/\log Q)$, $Q=\lambda/r^2$, uniformly in $r\ge1$ (Theorem~B4; checked by the hostile audit only).
 \end{itemize}
 
-\emph{Proof in brief.} For $t\lesssim r^3$, upper bounds on probabilities: Jensen's inequality over a cell of a lattice $y+L\Z^2$, which reduces the exponential moment to moments of $|F|$ at the lattice points, and Gaussian density bounds; the sharp constant needs lattices with $L^2\downarrow\pi$, i.e.\ the Seip--Wallst\'en interpolation theorem for the Fock space (with the elementary choice $L^2=3.17$ the constants are within the factor $0.991$). Lower bounds: a ``well'' --- suppressing the first Taylor coefficients of the recentred function near a maximum of $-\Delta h$ --- with a change of measure, and a Gaussian tilt for small deviations. For $t\gg r^3$ the cheapest strategy is overcrowding. Lower bound: about $\lambda/M_\pm$ zeros are placed near $rx_0$, where $\pm h(x_0)=M_\pm$, by letting one Taylor coefficient of the recentred function dominate all the others on every circle between two radii (Rouch\'e's theorem); then no other zero meets the support of $h(\cdot/r)$, which matters for signed $h$. Upper bound: $n(r,h)\le M_+\,n(R_0r)$ if $\operatorname{supp}h\subset D(0,R_0)$, and an overcrowding bound for discs, uniform in the ratio of the number of zeros to the area, proved from Jensen's and the Poisson--Jensen formulas, Parseval's identity, Cauchy's estimates and a small-ball bound. The large-$c$ part of (c) uses the same two estimates with $\lambda=cr^2$.
+\noindent\emph{Proof in brief of \textup{(a)}, \textup{(b)}, \textup{(d)}.} For $t\lesssim r^3$, upper bounds on probabilities: Jensen's inequality over a cell of a lattice $y+L\Z^2$, which reduces the exponential moment to moments of $|F|$ at the lattice points, and Gaussian density bounds; the sharp constant needs lattices with $L^2\downarrow\pi$, i.e.\ the Seip--Wallst\'en interpolation theorem for the Fock space (with the elementary choice $L^2=3.17$ the constants are within the factor $0.991$). Lower bounds: a ``well'' --- suppressing the first Taylor coefficients of the recentred function near a maximum of $-\Delta h$ --- with a change of measure, and a Gaussian tilt for small deviations. For $t\gg r^3$ the cheapest strategy is overcrowding. Lower bound: about $\lambda/M_\pm$ zeros are placed near $rx_0$, where $\pm h(x_0)=M_\pm$, by letting one Taylor coefficient of the recentred function dominate all the others on every circle between two radii (Rouch\'e's theorem); then no other zero meets the support of $h(\cdot/r)$, which matters for signed $h$. Upper bound: $n(r,h)\le M_+\,n(R_0r)$ if $\operatorname{supp}h\subset D(0,R_0)$, and an overcrowding bound for discs, uniform in the ratio of the number of zeros to the area, proved from Jensen's and the Poisson--Jensen formulas, Parseval's identity, Cauchy's estimates and a small-ball bound.
 
-\emph{Credit.} (a) and (b) are new as far as we can tell, apart from the standard tools and the cited interpolation theorem. At $t=cr^3$ an upper bound of order $e^{-c'r^4}$ for the probabilities is stated without proof in \cite[\S8.5]{GN19}; the matching lower bound and the constants $(4/A_\pm\pm\delta)c$ for small $c$ are new as far as we can tell. In the second pass, the upper bound for the probabilities in the polynomial-scale case $\lambda=\tau r^\beta$ follows in one line from the statement of Krishnapur's overcrowding theorem \cite[Theorem~3]{Kri06}, whose proof of that half is omitted in the arXiv text, and for $h\ge0$ the whole polynomial-scale case follows from that theorem; the large-$c$ asymptotics in (c) follow from Ghosh--Nishry \cite{GN19} in a few lines. New as far as we can tell: the uniform theorem (d) with a complete proof, including the uniform overcrowding bound, the two-circle event for signed $h$, and the rate.
+\smallskip\noindent\emph{Credit.} \emph{Theorem ($t=cr^3$).} The large deviation principle for polynomials is due to Zeitouni--Zelditch and Butez; truncation at degree $\alpha r^2$ and the
+functional are used by Ghosh and Nishry \cite{GN19}; its form with an obstacle is due to Nishry and Wennman \cite{NW24} and, on compact surfaces, to Dinh, Ghosh and Wu
+\cite{DGW24}. An upper bound of order $e^{-c'r^4}$ for the probabilities is stated without proof in \cite[\S8.5]{GN19}. The existence of the limit for unconditioned linear statistics,
+its value and the properties of $J_h$ are new as far as we can tell; the proof combines known tools. (a) and (b) are new as far as we can tell, apart from the standard
+tools and the cited interpolation theorem. In the second pass, the upper bound for the probabilities in the polynomial-scale case $\lambda=\tau r^\beta$ follows in one line
+from the statement of Krishnapur's overcrowding theorem \cite[Theorem~3]{Kri06}, whose proof of that half is omitted in the arXiv text, and for $h\ge0$ the whole
+polynomial-scale case follows from that theorem; the asymptotics of $J_h(c)$ as $c\to\infty$ follow from \cite{GN19} in a few lines. New as far as we can tell: the uniform theorem (d) with a
+complete proof, including the uniform overcrowding bound, the two-circle event for signed $h$, and the rate.
 
-\noindent\emph{Still open:} the exact rate function for $t\asymp r$, and the existence and value of the limit of $r^{-4}\log\P\{\pm r\,\bar n(r,h)>cr^3\}$ for fixed $c$.
-\end{quote}
+\smallskip\noindent\emph{Still open:} the exact rate function for $t\asymp r$, i.e.\ the limit of $r^{-2}\log\P\{\pm r\,\bar n(r,h)>\kappa r\}$ for fixed $\kappa>0$.
 
-{\raggedright
-Audit record: \texttt{targets/gef-deviations/AUDIT.md} (first pass, and ``Second pass'').\\
-Paper: Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function} (\texttt{paper/gef-deviations/main.pdf}, version~2, 25~pp.; paper final, passed two independent paper audits, both for version~1 and for version~2; version~2 contains the second pass).\par}
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip
+{\raggedright\noindent
+Audit records: \texttt{targets/gef-linear-statistics-2/AUDIT.md} (theorem at $t=cr^3$); \texttt{targets/gef-deviations/AUDIT.md} (first and second pass).\\
+Paper on the first and second pass: Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function} (\texttt{paper/gef-deviations/main.pdf}, version~2, 25~pp.; passed two independent paper audits, both for version~1 and for version~2). The theorem above answers the question on macroscopic deviations in its list of open problems.\par}
 
 \begin{thebibliography}{99}
 \bibitem{But16} R.~Butez, \emph{Large deviations for the empirical measure of random polynomials: revisit of the Zeitouni--Zelditch theorem},

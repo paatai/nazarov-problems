@@ -44,3 +44,15 @@ random symmetric set               N= 32 K= 0.49 minGS=4e-16 err=4e-13 | (7.1) 0
 random symmetric set               N= 64 K= 0.49 minGS=2e-29 err=9e-13 | (7.1) 0.324 | B(net)=  2.06 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.60 found 0.61
 random symmetric set               N=  8 K= 1.97 minGS=4e-02 err=2e-14 | (7.1) 0.368 | B(net)=  3.66 |a|max=0.45 | (7.2) 0.67 | sup_I: lower 0.60 random 1.31 found 0.70
 random symmetric set               N= 16 K= 1.75 minGS=2e-01 err=8e-14 | (7.1) 0.415 | B(net)=  3.47 |a|max=0.42 | (7.2) 0.67 | sup_I: lower 0.56 random 1.43 found 0.70
+random symmetric set               N= 32 K= 1.94 minGS=3e-02 err=4e-13 | (7.1) 0.439 | B(net)=  3.69 |a|max=0.41 | (7.2) 0.67 | sup_I: lower 0.55 random 1.85 found 0.72
+random symmetric set               N= 64 K= 1.97 minGS=2e-05 err=2e-13 | (7.1) 0.471 | B(net)=  3.72 |a|max=0.42 | (7.2) 0.67 | sup_I: lower 0.56 random 2.11 found 0.73
+time 149 s
+two clusters n+n, large D          N=  6 K=10.00 minGS=1e+00 err=1e-13 | (7.1) 0.372 | B(net)= 11.46 |a|max=0.38 | (7.2) 0.67 | sup_I: lower 0.50 random 0.98 found 0.71
+two clusters n+n, large D          N= 12 K=10.00 minGS=1e+00 err=2e-13 | (7.1) 0.295 | B(net)= 12.53 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.49 random 1.50 found 0.70
+two clusters n+n, large D          N= 24 K=10.00 minGS=1e+00 err=1e-12 | (7.1) 0.305 | B(net)= 12.75 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.46 found 0.71
+two clusters n+n, large D          N= 48 K=10.00 minGS=1e+00 err=3e-12 | (7.1) 0.312 | B(net)= 12.75 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.71 found 0.70
+two clusters n+n, large D          N=  6 K=30.00 minGS=1e+00 err=4e-13 | (7.1) 0.375 | B(net)= 31.51 |a|max=0.38 | (7.2) 0.67 | sup_I: lower 0.50 random 0.98 found 0.71
+two clusters n+n, large D          N= 12 K=30.00 minGS=1e+00 err=2e-13 | (7.1) 0.293 | B(net)= 34.56 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.49 random 1.50 found 0.71
+two clusters n+n, large D          N= 24 K=30.00 minGS=1e+00 err=2e-13 | (7.1) 0.306 | B(net)= 35.25 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.45 found 0.74
+two clusters n+n, large D          N= 48 K=30.00 minGS=1e+00 err=1e-11 | (7.1) 0.312 | B(net)= 35.25 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.71 found 0.72
+time 336 s

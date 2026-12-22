@@ -207,8 +207,11 @@ Along a subsequence `h_k -> h` in `C^1_loc(B*)`, `h` harmonic, `|grad h| <= 1`, 
 
 So `mu` is flat. QED
 
+*Remarks on the quantifiers.* (i) The tolerance `t` is fixed once and for all in Step 3; only the defect `1/k` of the slope tends to `0`. No slope is lost when one passes from the scale `t_k` to the scale `q_k`, however large `q_k/t_k` is: at the scale `q_k` the support is still regular near `x'_k` (Lemma 4.1), so `u_k` is `|h_k|` up to a constant on a ball of a fixed size, `h_k` is harmonic there, `|grad h_k| <= 1` everywhere and `|grad h_k(0)| >= 1-1/k`. The strong maximum principle then gives slope `1` on the whole ball in the limit. (ii) The points `x_k` may go to infinity, and `t_k` may tend to `0` or to infinity. This plays no role: if `q_k = infty` for one `k`, then `mu` itself, not a limit, is close to a plane at all large scales, and Theorem 2 applies to `mu`; and `q_k < infty` for all large `k` is impossible.
+
 ## 8. Proof of Theorem 3
 
+No lower bound for `mu` is assumed, and `G` may have positive Lebesgue measure a priori. This does no harm: `grad u` is used only as a bounded measurable function, (S) and (8.1) are integral identities, and Lemma 2.2 (first part) and the uniqueness argument in Section 2.1 use only `Delta u = w_d mu`, (S) and the Lipschitz bound, which is part of the definition of a stationary potential.
 Let `(mu,u)` be a stationary potential, `mu != 0`, `u >= u(x_0)` on `G`, `x_0 in G`. Let `x_0 = 0`, `u(0) = 0`, `Lambda` the Lipschitz constant, so `|u(x)| <= Lambda|x|`. For `r > 0` let
 `D(r) = int_{B_r}|grad u|^2`, `H(r) = int_{dB_r}u^2`, `W(r) = r^{-d}D(r) - r^{-d-1}H(r)`.
 
@@ -223,3 +226,39 @@ Let `(mu,u)` be a stationary potential, `mu != 0`, `u >= u(x_0)` on `G`, `x_0 in
 **(8.4) Translations.** Let `x_1,x_2 in G`, `s > 0`. The dilation about `x_1` by the factor `s`, followed by the dilation about `x_2` by the factor `1/s`, is the translation by `(1-1/s)(x_2-x_1)`. So `u` is invariant under translations by all multiples of `x_2-x_1`, hence under the linear span `V` of `G - G`. So `mu` and `G` are invariant under `V`; and `G` lies in `x_0+V`. So `G = x_0+V`, and `mu` is a constant multiple of `H^k` on `x_0+V`, `k = dim V`. As `u` is homogeneous of degree one about `x_0`, `mu(B(x_0,r)) = r^{d-1}mu(B(x_0,1))`. So `k = d-1`.
 
 **(8.5) End.** So `mu = c H^{d-1}|_{L}` with a hyperplane `L`. Both `u` and `m dist(.,L)`, `m = w_dc/2`, are stationary potentials of `mu` (for the second, the outer normal parts of `T` on both sides of `L` agree: `T nu = m^2 nu`). By the uniqueness argument in the proof of Proposition 4 (which uses only (S) and `Delta u = w_d mu`), they differ by a constant. QED
+
+## 9. How this bears on the sheets
+
+- **N052(b)** (Jaye–Nazarov 2019, Question 1.2(b)): "If `s in Z`, and `mu` is `s`-AD regular, then does `mu` coincide with a constant multiple of the `s`-dimensional Hausdorff measure restricted to an `s`-plane?" For `s = d-1` the answer is **yes** by Theorem 1. For `2 <= s <= d-2` it is reduced by Theorem 2 to the existence of one blow-down that is close to a plane. For `s = 1` it was known (Jaye–Nazarov; for `d = 2` it is also contained in Theorem 1).
+- **N051** (classification of reflectionless AD-regular measures, `2 <= n <= d-1`): solved for `n = d-1`. A good measure in the sense of Jaye–Nazarov 2014 satisfies the definition used here, because the two pairings agree up to sign by antisymmetry (recorded on the sheet of N051); the `L^2(mu)` bound is not needed.
+- Tolsa's Question 4.10 (ICM 2026), `n = d-1`, Ahlfors-regular case: yes. The version with polynomial growth only is not covered.
+- By Jaye–Nazarov 2019, Proposition 3.1, a classification of this kind implies: `(d-1)`-AD-regular measures with bounded `(d-1)`-Riesz transform are uniformly rectifiable. So Theorem 1 gives a proof of the theorem of Nazarov, Tolsa and Volberg by the reflectionless-measure method, as the source of N051 asks for. (I rely on the sheet for the statement of that proposition.)
+- **Earlier results of this project that are now contained in Theorem 1** (for AD-regular measures): N052, item (1) (UR domains, two-sided chord-arc and corkscrew domains) and the codimension-one part of item (4) (half-space theorem). Theorem 2 contains the flatness statement of item (4)(b) for supports within bounded distance of an `n`-plane. Item (4)(a) (convex hull) for `n <= d-2` is not contained.
+- The corollary announced in the literature report of 21 December (flatness if the support carries a weak `(1,p)`-Poincaré inequality) is a special case of Theorem 1.
+- Not covered: N052(a); N051 and N052(b) for `2 <= n <= d-2`; N047, N055.
+
+## 10. Literature and credit
+
+- *Searches (21–22 December 2026):* arXiv API: `reflectionless` with measure, 2026 (9); with flat (12); `"stationary harmonic functions"` (1); `"Riesz transform"` with flat and codimension (0); earlier the same evening: about 60 queries for N051/N052 (`catalog/recheck/sweep2_B.md`), citing works of the sources (first sweep). No classification for `n = d-1`, `d >= 3` was found; the surveys of Tolsa (2025, 2026) and Chen–Liu–Liu (arXiv:2609.32179) state it as open. Verdict: Theorems 1 and 2 are NEW AS FAR AS WE CAN TELL.
+- *Ingredients with a history.* The notion and the compactness scheme: Jaye–Nazarov (2013–2019). Points of the support touched by a half-space or a ball have a tangent measure on the boundary plane: Vihtilä 1996 (for bounded Riesz transforms); Lemma 2.3 is a version of this. Energy of the heights over a plane, compactness and the affine Liouville theorem as a way to improve flatness: this idea is also used, for measures with small oscillation of the Riesz transform, in the unrefereed 2026 preprint on N046 (DOI 10.83295/x64v-efgw), whose introduction I had read before; Lemma 3.2 is proved here from scratch and in a different form (flatness at all larger scales with a growth factor `2^{k/2}`, as for nonlocal minimal surfaces in Caffarelli–Roquejoffre–Savin 2010). Step 5 of Section 7 (slope close to its supremum, continuation to larger scales by regularity and the maximum principle) seems to be new in this context.
+- *Theorem 3 and Cheng–Wang.* The quantity `W` is the functional of Weiss with homogeneity one. For the case that `u` is constant on `G` an earlier derivation used L. Cheng, L. Wang, *A regularity theory for stationary two-valued harmonic functions*, arXiv:2503.23318v1: a nonnegative `u in L^1_loc(Omega)` with (i) `Delta u >= 0`, (ii) `int |grad u|^2 eta + u grad u.grad eta = 0`, (iii) `int |grad u|^2 div Y - 2 DY(grad u,grad u) = 0` is called stationary two-valued harmonic; Theorem 1.3: if such a `u` is in `C^alpha(Omega)` and nonzero, then it is locally Lipschitz, `{u = 0}` has dimension at most `n-1`, and outside a closed set of dimension at most `n-2` it is an analytic hypersurface near which `u = |Phi|` with `Phi` harmonic. **That preprint was withdrawn by its authors (version 2, 16 May 2025)**, because the main result was already known: Tavares–Terracini, Calc. Var. 45 (2012), 273–317, and Noris–Tavares–Terracini–Verzini, Comm. Pure Appl. Math. 63 (2010). The proof of Theorem 3 above does not use any of these papers.
+
+## 11. The steps an auditor should attack hardest
+
+1. Lemma 3.2, Step 4: the passage to the limit in the renormalized equation (tails with growth `|y|^{3/2}`), and that only test functions with integral zero are needed for the Liouville theorem.
+2. Lemma 3.2, Step 1: the comparison of planes with the growing factor `2^{k/2}`, and the trivial bound for large scales.
+3. Lemma 2.3: the inequality `|y+re| >= |y|/2` on the support, and the sign of the main term.
+4. Lemma 4.1(d): no holes; and (g): equality of the two boundary measures.
+5. Section 7, Step 5: that `r_0`, `c_1`, `s_1` do not depend on `t` and `k`; that `0 not in G_k`; that Lemma 2.6 is applied at `x'_k` and not at `0`.
+6. Section 2.1: the identification of (S) with the reflectionless condition, in particular the renormalization at infinity and the vector `A`.
+
+## 12. Proposed sheet text (N052, item (b); the same with `n` for `s` on N051)
+
+\begin{theorem*}
+Let $d\ge2$ and let $\mu$ be a $(d-1)$-AD-regular measure on $\mathbb R^d$ that is reflectionless for the $(d-1)$-Riesz transform. Then $\mu=c\,\mathcal H^{d-1}|_L$ for a hyperplane $L$ and a constant $c>0$.
+\end{theorem*}
+So the answer to (b) is yes for $s=d-1$. For every integer $1\le n<d$ there is $\varepsilon=\varepsilon(d,n,c_0,C_0)>0$ such that an $n$-AD-regular reflectionless measure $\mu$ is flat as soon as $\liminf_{R\to\infty}\inf_PR^{-n-2}\int_{B(x_0,R)}\operatorname{dist}(y,P)^2\,d\mu(y)<\varepsilon^2$ for one $x_0\in\operatorname{supp}\mu$ (infimum over $n$-planes): one flat blow-down is enough.
+
+\emph{Main ideas.} The reflectionless condition says that each coordinate function is harmonic on $\operatorname{supp}\mu$ for the jump kernel $|x-y|^{-n-1}$. (1) If the support is flat at a scale and at the larger scales up to a slowly growing factor, then it is flatter by a factor $2^{-1/2}$ at half the scale: divide the heights over the plane by the flatness; an energy estimate gives compactness, and the limit is a solution of $(-\Delta)^{1/2}f=\mathrm{const}$ on $\mathbb R^n$ with growth below $|x|^2$, hence affine. This gives the second statement and, in codimension one, regularity near flat scales: there the renormalized potential is $u=c+|h|$ with $h$ harmonic. (2) Let $n=d-1$. If $|\nabla u|$ attains its supremum off the support, then $u$ is affine in a component, all nearest points of the support lie in one direction, and $\mu$ is flat. (3) In general take points where $|\nabla u|$ is almost maximal. By (2) and compactness $u$ is close to $c+m|x\cdot e-a|$ at the scale of the distance to the support. At the first larger scale where this fails, (1) still gives $u=c+|h|$ near the point, and the maximum principle for $|\nabla h|^2$ together with (2) shows that it does not fail. So $\mu$ is flat at all large scales, and the second statement applies.
+
+A related statement needs no lower mass bound: if $u$ is Lipschitz, $\Delta u=\omega_d\mu$, $\operatorname{div}(2\nabla u\otimes\nabla u-|\nabla u|^2I)=0$ in $\mathbb R^d$, and $u|_{\operatorname{supp}\mu}$ attains its infimum, then $\mu$ is flat (monotonicity formula of Weiss).

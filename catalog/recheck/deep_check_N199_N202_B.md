@@ -18,7 +18,7 @@ Curated by Paata Ivanisvili
 - **[M1]** *Boundedness and persistence of weakly reversible mass-action systems*, manuscript without named human authors, 25 September 2026, DOI 10.83295/uqxj-jw3d. PDF md5 9f488ab6…; read from the TeX source, all three sections.
 - **[M2]** *Uniform permanence in weakly reversible mass-action systems*, manuscript without named human authors, 5 October 2026, DOI 10.83295/22ah-eh9h. PDF md5 1db8f22e…; read completely (TeX).
 - **[Mi]** M. Mislan, *Endotactic permanence and quantitative recovery with vanishing reverse rates*, 17 October 2026, version 1.0, DOI 10.5281/zenodo.23442568 (record 23442569). PDF md5 f1f1064f…; Part I read completely (TeX). Extensive automated assistance disclosed.
-- **[Co]** T. Correia, *Constructive quantitative permanence, …*, 13 December 2026, version 1.0, DOI 10.5281/zenodo.25154257 (record 25154258). PDF md5 64d5b683…; Sections 1.2, 2–5 and Proposition 6.1 read (TeX). Automated assistance disclosed; one named human author.
+- **[Co]** T. Correia, *Constructive quantitative permanence, …*, 13 December 2026, version 1.0, DOI 10.5281/zenodo.25154257 (record 25154258). PDF md5 64d5b683…; Sections 1.2 (Theorem 1), 2–5 and Proposition 6.1 read (TeX, compared with the PDF). Automated assistance disclosed; one named human author.
 - **[Cr]** G. Craciun, arXiv:1501.02860v3, 23 September 2026: used for comparison only.
 
 [M2] and [Mi] use the affine lemma of [M1] (Lemma 2.1, Corollary 2.2); [M2] reproves it. [Co] is self-contained and constructs the same kind of barrier in a different, explicit way. So there are two independent proofs of the decisive step.
@@ -83,29 +83,33 @@ Let x* > 0 be a complex-balanced equilibrium and w_{y→y′} = κ_{y→y′}x*^
 
 ## 6. Table of the proofs in the sources
 
-*(first version; to be completed)*
-
 | statement | verdict | what was checked |
 |---|---|---|
-| [M1] Lemma 2.1 | VALID | Section 3, Lemma A; closedness of A_λ by a diagonal choice of points; compactness of B_t; my explicit ρ_t confirms the result without it |
-| [M1] Corollary 2.2 | VALID | Section 3 |
-| [M1] Lemma 3.1 (cuts) | VALID | every source of a descending edge is above the cut, the source of the chosen ascending edge is below; summation by parts over the gaps |
-| [M1] Lemma 3.2 (right derivative) | VALID | inactive branches keep a gap; g+ετ cannot have its maximum before the end |
-| [M1] Proposition 3.3, Theorem 1.1 | VALID | Section 3 (plateau, first exit) |
-| [M1] Corollary 3.4, Remark 3.5 | VALID | Brouwer for φ_{1/n}; Section 4 |
-| [M2] §2 | VALID | same lemma, same proof as [M1] §2 |
-| [M2] Propositions 3.1, 3.2, Lemma 3.3 | VALID | constant label has the least constant value; strictness if r is not ⊥ S, because some reaction crosses a cut; uniform δ_h by compactness of {x ∈ B_h : label active} |
-| [M2] §4 | VALID | h_{j+1} = min(√h_j, h_P) reaches h_P after finitely many steps; no nesting of the plateaux is used |
-| [Mi] Definition 2.1 | VALID | equivalent to Definition 4.3 of the source, Section 2 |
-| [Mi] Lemma 3.1 | VALID | quoted from [M1] with correct hypotheses |
-| [Mi] Lemmas 4.1, 4.2, (drift), (margin) | VALID | Section 3; exponents ≥ 0 are used only in x^y ≥ h^{D_*} |
-| [Mi] §5, Theorem 2.2 | VALID | measurable rates: a.e. derivative of the envelope; h_n = h₀^{2^n}; uniform T_Q |
-| [Co] Lemma 2.2 | VALID | both competitors are leaves; lost offsets; swap of coordinates; margins ≥ η_b |
-| [Co] §3 (Farey tree) | VALID | unimodular neighbours, \|q−t\| = 1/(P_i(d₀+d₁)), separation ≥ 1/(8R²), error < 1/(2LP_n) |
-| [Co] §§4, 5, Theorem 1.2 | VALID | b^M = C^{2R}, b^{MH} = C; (2T)^R ≤ T^{2R}; geometric series |
-| [Co] Proposition 6.1 | VALID | compactness on [u,1] with radii below E(r), below the first later cut and below the distances to the end points |
+| [M1] **Lemma 2.1** (affine approximation) | VALID | every step as in Section 3, Lemma A. *Step 1:* only finitely many values of E are used to choose β_k; the inner tolerance s ↦ E(r(s)) is again arbitrary, so the induction hypothesis applies. *Step 2:* no strict inequality is needed at p_i = β_k or p_i = b, because the inner sequence may approach the cube from outside. *Step 3:* the set of limits A_λ is closed (diagonal choice of actual active points), so B_t is compact and does not meet {μ = t}. *Step 4:* L_j, R_j and the centres have the same order, consecutive intervals overlap, q_j ∈ I_{t_j}∩I_{t_{j+1}}. Second proof of Step 3 with an explicit radius: Lemma A (b) |
+| [M1] Corollary 2.2 (uniform in p) | VALID | the bad labels have a constant subsequence, E is evaluated at one slope |
+| [M1] (3.1)–(3.9), order of choices | VALID | D → E → Λ → H, h₀ → h; H depends on the slopes only; h also depends on x⁰ and on the rates |
+| [M1] Lemma 3.1 (cuts) | VALID | the source of every descending edge is above the cut, the source of the chosen ascending edge below it, so w_z ≤ δw_u for all of them, also in other linkage classes; summation by parts over the gaps α_{j+1}−α_j |
+| [M1] Lemma 3.2 (right derivative of a minimum) | VALID | inactive branches keep a positive gap for a short time; g+ετ has positive right derivative, so its maximum is at the right end |
+| [M1] Proposition 3.3, Theorem 1.1 | VALID | F ≤ M because a zero slope is active at x⁰; {F = M}∩∂B_h = ∅ since E(0) = ½; convexity; first exit; a bounded field gives a limit at a finite end time |
+| [M1] Corollary 3.4 (equilibria) | VALID | fixed points of φ_{1/n} on K∩(x⁰+S), mean value of f along short arcs |
+| [M1] Remark 3.5 (complex balance) | VALID | complete argument in Section 4 |
+| [M2] Lemma 2.1, Corollary 2.2 | VALID | same statement and proof as in [M1] |
+| [M2] Propositions 3.1, 3.2 | VALID | C_h ⊂ int B_{√h}; a label with r ⊥ S has on P a value ≥ F_h(c), so it is not active off the plateau; strictness: if r is not ⊥ S, some reaction crosses a cut; uniform δ_h because {x ∈ B_h : λ active} is compact |
+| [M2] Lemma 3.3, §4, Theorem 1.1 | VALID | finite entry from F_h ≤ M_h; h_{j+1} = min(√h_j, h_P) reaches h_P after finitely many steps; the plateaux need not be nested |
+| [Mi] Definition 2.1 | VALID | equivalent to Definition 4.3 of the source (Section 2) |
+| [Mi] Lemma 3.1, (3)–(5) | VALID | quoted from [M1] with the right hypotheses (m = d, [−1,1], tolerance (2)) |
+| [Mi] Lemma 4.1, (6), (7) | VALID | the witness for the lowest adverse source lies below all adverse sources; the lengths r·ν_e are kept; δ_h depends on the network and the rate box only |
+| [Mi] Lemma 4.2 | VALID | as [M2] Propositions 3.1, 3.2 |
+| [Mi] §5.1 (measurable rates) | VALID | Picard map with bounds uniform in the history; F_h∘x is absolutely continuous; at a.e. t *every* active branch has the derivative of the envelope, so no measurable selection is needed |
+| [Mi] §§5.2–5.4, Theorem 2.2 | VALID | h_n = h₀^{2^n}, C_{n+1} ⊂ int B_{h_n}; one N for a compact set Q; T_Q does not depend on the history |
+| [Co] Lemma 2 | VALID | both competitors are leaves of the tree; lost offsets at most (J+1)b^{−ℓ} and Jb^{−ℓ−1}; swap of two species; all margins exceed η_b since b ≥ 2(J+2n+1)/s |
+| [Co] §3 (explicit slopes) | VALID | neighbours in a Farey sequence are unimodular; \|q−t\| = 1/(P_i(d₀+d₁)) < 1/(4LP_n); first later cut ≥ q⁺+1/(8R²), M = 16R²; error < 1/(2LP_n); \|r·v\| ≥ 1/P_n for integer exponents |
+| [Co] §§4, 5, Theorem 1 | VALID | b^M = C^{2R}, b^{MH} = C; {X ≤ C} ⊂ K(C) ⊂ {X < C^R}; (2T)^R ≤ T^{2R} for T ≥ 2; geometric series for the entry time |
+| [Co] Proposition 6.1 (all real exponents) | VALID | compactness on [u,1] with radii smaller than E(r) for all leaves, than the distance to the first later cut and than the distances to u and 1 (so u and 1 are centres); then M large |
 
-**Fixes (none concerns a gap).** F1. [Mi] treats exponents ≥ 0 in the conventional proof and refers to a formalization for signed real exponents. The proof covers them if D_* is replaced by max_e|y_e|₁ and V contains the differences of the sources; see (3.2). F2. [Co] quotes Gopalkrishnan–Miller–Shiu with wrong bibliographic data (correct: SIAM J. Appl. Dyn. Syst. 13 (2014) 758–797).
+**Fixes (none concerns a gap).**
+F1. [Mi] writes the proof for exponents ≥ 0 and refers to a formalization for negative ones. That reference is not needed: the proof is valid for all real exponents if D_* is replaced by max_e|y_e|₁ (since |p·y| ≤ |y|₁ for p ∈ [−1,1]^d); V needs only the coordinate vectors and the differences of the sources. See (3.2).
+F2. [Co] quotes Gopalkrishnan–Miller–Shiu with wrong bibliographic data; correct: SIAM J. Appl. Dyn. Syst. 13 (2014) 758–797.
 
 ## 7. Attempts to refute
 
@@ -113,11 +117,62 @@ Let x* > 0 be a complex-balanced equilibrium and w_{y→y′} = κ_{y→y′}x*^
 
 ## 8. Provenance, objections, later versions
 
-*(in progress)*
+- **[M1], [M2].** Public since 6 October 2026, each in one version (1.0.0); the PDF files were not changed since then (repository history and landing pages checked on 21 December 2026, 22:50 PT). The repository marks withdrawn papers in their description files; these two carry no such notice. No named human authors, machine-generated text (disclosed), not refereed. A formalization of the theorem of [M1] exists; it was not used here.
+- **[Mi].** Version 1.0 of 17 October 2026; the same text in a preprint server, 2610.00321v1, 20 October 2026. No later version. Extensive automated assistance under human direction (disclosed), not refereed.
+- **[Co].** Version 1.0 of 13 December 2026, no later version. One named author, automated assistance disclosed, not refereed. It gives the priority for the qualitative theorem to [Mi] and proves everything again without using [M1], [M2], [Mi].
+- **Reactions.** E. Feliu (arXiv:2610.11679, 8 October 2026): the proofs "still await validation by the mathematical community". Liu–Huang (arXiv:2612.13307, 8 December 2026) use the theorem of [M1] and say that it is not refereed. A public list of such results (last update 16 December 2026): no expert review, no revision. **No objection, correction or withdrawal was found** (web searches with six phrasings; issue search of the repository, 0 hits for "permanence" and "mass-action"; landing pages of all four deposits).
+- **An older claim.** E. August, M. Barahona (IFAC Proceedings Volumes 43 (2010), no. 6, 42–47) stated boundedness and persistence with a wrong proof. The counterexample to their argument in [M1] is correct: for 2A ⇌ B with rates 1 at (a,b) = (T,T³), ab → ∞ but (a+b)′ = b−a² = T³−T² > 0.
+- The curator of the collection is not an author of any of these texts.
 
 ## 9. Proposed text for the sheets
 
-*(in progress)*
+All four: `\textbf{Literature status:} SOLVED (preprint).` The items "why it is not counted as solved", "claimed solution (why UNCLEAR)" and "what remains open" are removed; the refereed partial results stay as history. (On the N201 sheet the sentence that nothing beyond d = 2 was known for real exponents was wrong already before: Gopalkrishnan–Miller–Shiu and Boros–Hofbauer allow real exponents.)
+
+**Common status sentence:** *Not refereed; automated assistance disclosed by the authors (\cite{M1}, \cite{M2} have no named human authors). Proof checked independently twice by this project, line by line; no formalization was used in the check.*
+
+**N199.**
+```latex
+\item \textbf{Solution: the conjecture is true.} \cite[Theorem~1.1]{M1} (25 September 2026, version~1): for every finite weakly
+reversible network with any number of species, all positive constant rates and every positive initial state the solution exists for all
+$t\ge0$ and $\varepsilon\le c_i(t)\le1/\varepsilon$ for some $\varepsilon\in(0,1)$. Permanence on every positive class is also true:
+\cite[Theorem~1.1]{M2} for constant rates, \cite[Theorem~2.2]{Mis} and \cite[Theorem~1]{Cor26} for rates that vary in a fixed interval.
+\item \textbf{Idea.} There is a concave function $F_h(x)=\min_\lambda(r_\lambda\cdot x+c_\lambda(h))$ with a fixed finite set of slopes
+such that, for small $h$, every slope $r$ active at $x=(h^{p_1},\dots,h^{p_d})$, $\|p\|_\infty\le1$, satisfies: if $r\cdot(y-z)\ne0$ for
+complexes $y,z$, then $p\cdot(y-z)$ has the same sign and $|p\cdot(y-z)|\ge H$, where $H>0$ does not depend on $h$; the same for the
+coordinates. Weak reversibility gives $r\cdot\dot x\ge0$. So $\{F_h=\max F_h\}$, a compact convex polytope in $(0,\infty)^d$, is invariant,
+and it contains any given positive point if $h$ is small.
+```
+**N200.**
+```latex
+\item \textbf{Solution: the conjecture is true, with permanence.} \cite[Theorem~2.2]{Mis} (17 October 2026), based on
+\cite[Lemma~2.1, Corollary~2.2]{M1}; independently \cite[Theorem~1]{Cor26} (13 December 2026), with explicit constants. For every
+endotactic network with any number of species and all measurable rates with values in $[\eta,1/\eta]$, every positive stoichiometric class
+contains one compact convex set that is forward invariant and that every trajectory in the class enters; the entry time is uniform for
+compact sets of initial states and for all such rates.
+```
+**N201.**
+```latex
+\item \textbf{Solution: the conjecture is true, also for power-law systems.} \cite[Theorem~2.2]{Mis} (17 October 2026), based on
+\cite[Lemma~2.1, Corollary~2.2]{M1}, for real exponents $\ge0$; independently \cite[Theorem~1, Proposition~6.1]{Cor26} (13 December
+2026), for all real exponents. In every positive stoichiometric class there is one compact convex set that is forward invariant and absorbs
+all trajectories, uniformly for compact sets of initial states and for all measurable rates with values in $[\eta,1/\eta]$.
+```
+**N202.**
+```latex
+\item \textbf{Solution: the conjecture is true.} A complex-balanced system is weakly reversible, so by \cite[Theorem~1.1]{M1} (25 September
+2026) every positive trajectory stays in a compact subset of $(0,\infty)^d$. The entropy $\sum(x_i\log(x_i/x_i^*)-x_i+x_i^*)$ of Horn and
+Jackson is strictly decreasing except at equilibria, and every positive class contains exactly one positive equilibrium; hence every
+trajectory in the class converges to it \cite[Remark~3.5]{M1}. A different proof is proposed in \cite{Cra} (version~3, 23 September 2026);
+it was not needed and not checked for this verdict.
+```
+**Bibliography.**
+```latex
+\bibitem{M1} \emph{Boundedness and persistence of weakly reversible mass-action systems}, manuscript without named human authors, 25 September 2026, version~1, DOI 10.83295/uqxj-jw3d.
+\bibitem{M2} \emph{Uniform permanence in weakly reversible mass-action systems}, manuscript without named human authors, 5 October 2026, version~1, DOI 10.83295/22ah-eh9h.
+\bibitem{Mis} M.~Mislan, \emph{Endotactic permanence and quantitative recovery with vanishing reverse rates}, 17 October 2026, version~1.0, DOI 10.5281/zenodo.23442568.
+\bibitem{Cor26} T.~Correia, \emph{Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks}, 13 December 2026, version~1.0, DOI 10.5281/zenodo.25154257.
+```
+*Consequence for the project:* the partial result in `targets/endotactic-planar` (dim S ≤ 2) is contained in the theorem and is not new.
 
 ## 10. Comparison with report A
 

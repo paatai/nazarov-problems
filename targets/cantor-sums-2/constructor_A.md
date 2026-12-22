@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sums of two central Cantor sets: a named pair below the thickness line, and the pair (1/3, 1/4) (problem N190)
 
-Constructor A. Monday 21 December 2026; computations from 22:07 PT on, last revision of the text 22:39 PT.
+Constructor A. Monday 21 December 2026; computations from 22:07 PT on, last revision of the text 22:55 PT.
 
 **Status: PROVED** (to be audited). Theorem 1 is computer-assisted: the finite check was done in exact rational arithmetic and, by a second program with its own search, in integer interval arithmetic with outward rounding. Theorem 2 is proved without a computer; the published theorem on which it rests is proved here again, so nothing is used as a black box. Nothing is claimed about Leb(C_{1/3}+C_{1/4}), and nothing about pairs other than those named.
 
@@ -30,6 +30,7 @@ Constructor A. Monday 21 December 2026; computations from 22:07 PT on, last revi
 | Lemma 4 | the lower density of {Σε_k3^k}+{Σε_k4^k} is 0 (published theorem, proof repeated) | [proved] |
 | Theorem 2 | | [proved] |
 | `code_A/direct_test.py` | level intervals of C_a+C_b cover [0.68,1.32]; densities | [numerical], not used |
+| other pairs | a set L for a pair of Pisot numbers 1/a, 1/b with τ(a)τ(b) < 1 | [failed], see Section 7, item 7 |
 
 ---
 
@@ -135,10 +136,11 @@ so Z∩(0,∞) is a dense G_δ subset of (0,∞). For λ < 0, C_{1/4} = 1−C_{1
 
 1. *Boundary points of cells* belong to several cells; L is a union of closed cells, and Lemma 1 only needs one word for every point.
 2. *Points where s leaves [S_0,S_{5120}] inside a word:* allowed in Lemma 1; only the end point of the word must be in L. (In the certificate it does not happen: moves on C_a commute with moves on C_b, so the order can be chosen such that s stays in the range.)
-3. *Why cells must be deleted.* For s < 1−2a = 0.4348 the set sC_b fits into the central gap of C_a, and for s > 1/(1−2b) = 4.016 C_a fits into the central gap of sC_b; there C_a and sC_b+t are disjoint for x = ½ (t = (1−s)/2). The deleted cells lie around these two gaps and around their preimages under words.
+3. *Why cells must be deleted.* For s < 1−2a = 0.4348 the set sC_b fits into the central gap of C_a, and for s > 1/(1−2b) = 4.016 C_a fits into the central gap of sC_b; there C_a and sC_b+t are disjoint for x = ½ (t = (1−s)/2). The deleted cells lie around these two gaps (s ≤ 0.4350 and s ≥ 4.0128, |x−½| ≤ 0.006) and around preimages of them (3.0187 ≤ s ≤ 3.0855).
 4. *Direct test* (`direct_test.py`, floating point): the 2²² intervals of the levels (10,12) of C_a+C_b, of length 1.1·10⁻⁵, leave no gap in [0.68, 1.32]; for the pair (1/4,1/3) the same test finds 14 340 gaps.
 5. *Theorem 2, Step 1,* for N < 3^{15} the smallest quotient R(N)/N for N > 1000 is 0.763; the convergence to 0 along a subsequence is very slow, so Theorem 2 cannot be seen numerically at this scale.
 6. *Consistency of the two theorems.* By (iii) no λ ≠ 0 gives measure zero for the pair of Theorem 1. This agrees with the expectation of the source, which concerns Pisot numbers 1/a, 1/b: here 1/a = 5000/1413 is not an algebraic integer.
+7. *Failed attempt (floating point, nothing follows from it).* The same search with the x-range [0.3,0.7], correspondingly chosen s-ranges and the grid 5120×640 was made for eight pairs of Pisot numbers (1/a,1/b) with thickness products between 0.973 and 0.998, for example (1+√2, 2+√6) (for this pair also with 10240×1280 cells), and for six pairs of decimal numbers with products between 0.980 and 0.998. For all Pisot pairs and for five of the six other pairs cells continued to be deleted until the run was stopped after 20–40 seconds; the sixth, (1/a,1/b) = (3.53857, 2.663109), is close to the pair of Theorem 1 and was successful. The pair of Theorem 1 is favourable because log b/log a = 0.77508… is close to 31/40: up to small errors a and b are powers of one number (Pourbarat's γ^{−1}).
 
 ---
 

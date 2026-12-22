@@ -8,8 +8,9 @@ B  Theorem 4, size of the effect: critical gain c*(n) = n-2-alpha(K) for the cyl
    |y|^{-(n-2)+c} Psi(sqrt(n) t/|y|); compared with the needed 2/(n-1).  "inf" is the limit problem n -> infinity.
 C  Theorem 3(c): averages A_r h(x) - h(x) in R^3 for cube and cross-polytope.
 D  the exact laws used in A against direct quadrature in low dimension.
+E  as B for small n, on a wide grid and with radii q >= 1 included.
 
-Usage: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 10 python3 checks2.py [A B C D]
+Usage: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 10 python3 checks2.py [A B C D E]
 """
 import sys
 import numpy as np
@@ -202,6 +203,65 @@ def test_C():
         print("  cross-polytope, r=%.1f: at (1,1,1)/sqrt3: %+.3e, at e_1: %+.3e" % (r, cross_avg(d, r) - 1, cross_avg(e, r) - 1))
 
 
+def law_general(q, m, zeta):
+    """as law_ball, for all q > 0 and small m (mass < 1 if q > 1)."""
+    cosx = np.clip((1 + zeta ** 2 - q * q) / (2 * zeta), -1, 1)
+    full = np.exp(betaln(0.5, (m - 1) / 2))
+    half = 0.5 * full * betainc((m - 1) / 2, 0.5, 1 - cosx ** 2)
+    J = np.where(cosx >= 0, half, full - half)
+    ratio = np.exp(gammaln(m / 2 + 1) - gammaln((m + 1) / 2)) / np.sqrt(np.pi)
+    return zeta * (m - 1) * ratio * J / q ** m
+
+
+def test_E(ns=(10, 11, 12, 13, 14, 16)):
+    """refined value iteration for small n: wide nonuniform grid, radii q in [0.12, 2.5] (q >= 1 included)."""
+    print("E: small n, wide grid, all radii: c*(n) and needed 2/(n-1)")
+    qs = np.concatenate([np.linspace(0.12, 0.92, 15), 1 - np.geomspace(0.05, 1e-3, 6), [1.0, 1.03, 1.07, 1.15, 1.3, 1.6, 2.0, 2.5]])
+    for n in ns:
+        m = n - 1
+        un = np.linspace(-1, 1, 221)
+        edges = 60 * np.sinh(5.0 * un) / np.sinh(5.0)
+        s = 0.5 * (edges[1:] + edges[:-1])
+        a = np.sqrt(3.0 * n / (n + 1))
+        psi0 = (1 + s * s / n) ** (-(n - 2) / 2)
+        pre = []
+        for q in qs:
+            g, w = np.polynomial.legendre.leggauss(60)
+            lo = abs(1 - q)
+            mid, rad = (lo + 1 + q) / 2, (1 + q - lo) / 2
+            ze = mid + rad * np.sin(np.pi / 2 * g)
+            wz = w * rad * np.pi / 2 * np.cos(np.pi / 2 * g)
+            if q > 1:  # full spheres |z| < q - 1
+                g2, w2 = np.polynomial.legendre.leggauss(30)
+                ze = np.concatenate([ze, (q - 1) * (g2 + 1) / 2])
+                wz = np.concatenate([wz, w2 * (q - 1) / 2])
+            W = wz * law_general(q, m, ze)
+            pre.append(((s[:, None] + a * q) / ze[None, :], (s[:, None] - a * q) / ze[None, :], ze, W, 1 / (2 * a * q)))
+        i0 = len(s) // 2
+
+        def rate(c, iters=260):
+            psi = psi0.copy()
+            h = []
+            for _ in range(iters):
+                C = np.concatenate([[0], np.cumsum(psi * np.diff(edges))])
+                new = psi.copy()
+                for up, dn, ze, W, f in pre:
+                    np.maximum(new, (np.interp(up, edges, C) - np.interp(dn, edges, C)) @ (W * ze ** c) * f, out=new)
+                h.append(np.log(new[i0]))
+                psi = new
+            return (h[-1] - h[-61]) / 60
+
+        lo, hi = 0.08, 0.32
+        for _ in range(7):
+            mid = 0.5 * (lo + hi)
+            if rate(mid) > 3e-4:
+                lo = mid
+            else:
+                hi = mid
+        chk = np.sum(pre[7][3])
+        print("  n=%d: c* in [%.4f, %.4f], needed %.4f   (mass check %.6f)" % (n, lo, hi, 2 / (n - 1), chk), flush=True)
+
+
 def test_D():
     print("D: exact laws of Section 8 against direct quadrature in low dimension")
     g, w = np.polynomial.legendre.leggauss(400)
@@ -243,5 +303,5 @@ def test_D():
 
 
 if __name__ == "__main__":
-    for k in (sys.argv[1:] or ["A", "B", "C", "D"]):
+    for k in (sys.argv[1:] or ["A", "B", "C", "D", "E"]):
         globals()["test_" + k]()

@@ -116,8 +116,8 @@ v maximal) the testing constant is Σ_j1/ρ_j up to a constant, so it is bounded
   This is compatible with ∫|H(u)|²v ≥ ck²u(R): the strong norm comes from ~3^k generations, each with a share 3^{−k} of the mass, and λ²v{|H(u)| > λ} feels essentially one of them. (ii) K_1 ≥ c3^k (take I = P_K ∪ (adjacent canonical interval); table in Section 7), much larger than k²: no conflict with Theorem 1.
   (iii) The weak type inequality that fails uniformly for these weights is the one for H(·v): L²(v) → L^{2,∞}(u); for it Theorem 3 needs K_1 < ∞.
 - *One condition does not give the strong type:* u = 1_{[0,1)}, v(x) = x on [1,2^M): K_2 ≤ 1 even with ‖v‖_{L^∞(Q)}, weak constant 2, strong constant ≈ 1.5M (Section 7). So Theorem 3 cannot be improved to strong type, as it should be.
-- *One-weight corollary, against known results:* u = (M_Φv)^{1−p′} has K_2 ≤ 1, so ‖Tg‖^p_{L^{p,∞}(v)} ≤ C∫|g|^pM_Φv for Φ ∈ (I_{p′}); this is contained in the strong type theorem of Pérez (J. London Math. Soc. 49 (1994), 296–308) under the same integrability condition. As p → 1 the condition (I_{p′})
-  excludes Φ(t) = t loglog t, so there is no conflict with the failure of ‖Tf‖_{L^{1,∞}(v)} ≤ C∫|f|M_Φv for Φ(t) = o(t loglog t).
+- *One-weight corollary, against known results:* u = (M_Φv)^{1−p′} has K_2 ≤ 1, so Theorem 3 gives ‖Tg‖^p_{L^{p,∞}(v)} ≤ C∫|g|^pM_Φv for Φ ∈ (I_{p′}). For doubling Φ even the strong type is known, under literally the same condition ∫^∞(t/Φ(t))^{p′−1}dt/t < ∞ (Pérez–Trujillo-González, Tohoku Math. J. 55 (2003), 109–129,
+  Theorem 1.1). As p → 1 the condition (I_{p′}) excludes Φ(t) = t loglog t, so there is no conflict with the failure of ‖Tf‖_{L^{1,∞}(v)} ≤ C∫|f|M_Φv for Φ(t) = o(t loglog t) (Caldarelli–Lerner–Ombrosi).
 
 ## 5. Second check of the preprint (Y. Zhou)
 
@@ -193,7 +193,7 @@ Bibliography: \[Zh\] Y. Zhou, *The Separated Orlicz Bump Theorem in L²*, arXiv:
 ## 9. Literature search and comparison with the first check
 
 **Searches** (21 December 2026, 21:50–22:20 PT). arXiv, abstracts: "separated bump(s)" (5 hits), "entropy bump(s)" (6), "one-sided bump" (1), "bump conjecture" (7), "bump condition" with weights (21), "bump conditions" with two weight (17), "separated" with "bump" and Orlicz (2: Zhou, Kakaroumpas); all titles read. OpenAlex: works
-citing Treil–Volberg (43), Lerner 2022 (9), Rahm–Spencer (10), all titles read; the lists for the papers of Lacey, of Cruz-Uribe–Reznikov–Volberg and of Lacey–Spencer were refused (rate limit). Web: 3 queries (general proof; weak type for one bump; counterexamples). Crossref for the bibliographic data. Opened in full text: the source, Zhou v1 and v2, Treil–Volberg,
+citing Treil–Volberg (43), Cruz-Uribe–Reznikov–Volberg (43), Lerner 2022 (9), Rahm–Spencer (10), all titles read; the lists for Lacey 2016 and Lacey–Spencer were refused (rate limit). Web: 4 queries (general proof; weak type for one bump; counterexamples; one-weight case). Crossref for the bibliographic data. Opened in full text: the source, Zhou v1 and v2, Treil–Volberg,
 Cruz-Uribe–Reznikov–Volberg, Lacey 2016, Lacey–Spencer, Lerner 2013, 2016 (also the journal version), 2022, Lacey–Sawyer–Uriarte-Tuero, Li, Kakaroumpas, Reguera–Scurry, Hoang–Moen, Cen, Wu.
 **Result.** *Theorems 1, 2:* the only claim is Zhou's; nobody claims or uses a complete proof for all Φ (Cen: Section 8 "outlines a direct Orlicz argument"; Wu: "derived separated Orlicz bump estimates in L² from a separated entropy bound"). *Theorem 3:* known for log bumps (Cruz-Uribe–Pérez 1999; Cruz-Uribe–Reznikov–Volberg, Theorem 1.3), for loglog bumps with large
 exponent (there, Theorem 1.5) and under the ε-condition (the source, Theorem 3.2); for all Φ ∈ (I_{p′}) I found no statement: new as far as I can tell, but a short corollary. *Proposition A* above: elementary; I did not find it in the literature, and I claim nothing for it.

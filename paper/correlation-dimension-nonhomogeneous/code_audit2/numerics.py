@@ -105,7 +105,7 @@ al = 2 * 16**-s
 for nm, p, ph, D, bd in (
         ('(i)', .5 * 16**-sg, .5 * 36**-sg, 2 * sg, 2 * sg + log(2) / l24 - log(9 / 8) / (2 * l24)),
         ('(ii)', 16**-s, 36**-s, s, s + log(2) / l24 - log(4.5 * al * (1 - al)) / (2 * l24))):
-    N = 6
+    N = 7
     x, w = words(M2, [p, p, ph, ph], 24.0**-N / 2)
     y, v = words(G2, [.5, .5], 24.0**-N / 2)
     z, u = conv(x, w, y, v)
@@ -114,6 +114,19 @@ for nm, p, ph, D, bd in (
     naive = D + log(2) / l24
     table(f' {nm}: {len(z)} atoms', rs, I, 2, bd, naive)
     print('   I_2(nu,r) r^(-D(mu)-D(mu\')):', ' '.join(f'{a * r**-naive:.4f}' for a, r in zip(I, rs)))
+
+q = 3
+tau = bis(lambda x: 1 - 2 * 4**(-1 / q) * (16**(-x / q) + 36**(-x / q)), .01, 5)
+p, ph = 4**(-1 / q) * 16**(-tau / q), 4**(-1 / q) * 36**(-tau / q)
+th = (2 + 2**q) / 4
+N = 6
+x, w = words(M2, [p, p, ph, ph], 24.0**-N / 2)
+y, v = words(G2, [.5, .5], 24.0**-N / 2)
+z, u = conv(x, w, y, v)
+rs = 2 * 24.0**-np.arange(1, N)
+naive = tau / (q - 1) + log(2) / l24
+table(f' Theorem 2(c), q = 3, p = {p:.4f}: {len(z)} atoms', rs, Iq(z, u, rs, q), q,
+      naive - log(th * th / (2 * th - 1)) / (2 * (q - 1) * l24), naive)
 
 print('C. Theorem 8, lambda = 1/4')
 lam, gam, b = .25, 1.0, 1.0 + 0j
@@ -130,3 +143,6 @@ rs = 4.0**-np.arange(2, N - 5)
 for nm, e in (('e_0', e0), ('R_gamma e_0', e0 * rot), ('R_{-2 gamma} e_0', e0 * rot**-2), ('e_0 rotated by pi/2 + 0.123', e0 * np.exp(1j * (pi / 2 + .123)))):
     I = Iq((z * np.conj(e)).real, w, rs)
     table(f' e = {nm}', rs, I, 2, bd, .5)
+q = 4
+zq = bis(lambda t: (2**q - 2) * t * t / 4 - sqrt(1 - t * t), 0, 1)
+table(' e = e_0, q = 4', rs, Iq((z * np.conj(e0)).real, w, rs, q), q, .5 - log(1 / zq) / ((q - 1) * log(4)), .5)

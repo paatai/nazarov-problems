@@ -1,0 +1,8 @@
+k=3: n = floor(k ln k) = 3, verified for d = n+1 = 4 with 9 points
+k=4: n = floor(k ln k) = 5, verified for d = n+1 = 6 with 5 points
+k=5: n = floor(k ln k) = 8, verified for d = n+1 = 9 with 8 points
+k=6: n = floor(k ln k) = 10, verified for d = n+1 = 11 with 4 points
+k=7: n = floor(k ln k) = 13, verified for d = n+1 = 14 with 5 points
+k=8: n = floor(k ln k) = 16, verified for d = n+1 = 17 with 4 points
+k=500: n = floor(k ln k) = 3107, verified for d = n+1 = 3108 with 5 points
+k=1000: n = floor(k ln k) = 6907, verified for d = n+1 = 6908 with 5 points

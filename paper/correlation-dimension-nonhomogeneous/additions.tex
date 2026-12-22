@@ -1,0 +1,179 @@
+% Text for the next version of main.tex. NOT yet part of main.tex.
+% The numbers refer to draft 1 of main.tex (md5 6bf09482877ec74ffe7975f359030451).
+% The file compiles on its own. Only the text between BEGIN and END goes into main.tex.
+%
+% Block 1  Section 1.5: replaces Theorem 8 and the paragraph after it.
+% Block 2  Section 4.1: new statement of Lemma 4.1 and new last sentence of its proof (upper bound added).
+% Block 3  replaces Section 7 completely; Remark 7.1 is dropped.
+% Block 4  Section 1.4: two optional sentences (4a after Theorem 4, 4b after Theorem 5).
+% With Block 1, the last test in code/constants.py becomes
+%   show('log 3/(2 log 4)', l3 / (4 * l2), '0.39624')
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+% numbers of draft 1
+\newlabel{lem:pieces}{{2.1}{6}{}{}{}}
+\newlabel{lem:scales}{{2.2}{6}{}{}{}}
+\newlabel{lem:compare}{{2.4}{6}{}{}{}}
+\newlabel{lem:Dq}{{2.5}{7}{}{}{}}
+\newlabel{ss:estimate}{{4.2}{9}{}{}{}}
+\newlabel{thm:all}{{2}{2}{}{}{}}
+\newlabel{thm:pinning}{{5}{4}{}{}{}}
+\bibcite{HS}{HS}
+\bibcite{Sh15}{Sh15}
+\bibcite{SU}{SU}
+
+\begin{document}
+
+\noindent\textbf{Block 1} (Section 1.5; replaces Theorem 8 and the paragraph after it).
+\setcounter{section}{1}\setcounter{theorem}{7}\setcounter{equation}{7}
+
+%%% BEGIN BLOCK 1
+\begin{theorem}\label{thm:planar}
+Let $0<\lambda<\frac13$, $\gamma\in\R$ with $\gamma/\pi\notin\Q$, and $b\in\R^2\setminus\{0\}$. Let $\mu$ be the planar self-similar measure of
+\[
+f_1(z)=\lambda R_\gamma z,\qquad f_2(z)=\lambda R_{-\gamma}z+b
+\]
+with weights $\frac12,\frac12$. The system is strongly separated, and $D_q(\mu)=\dimH\mu=s:=\log2/\log(1/\lambda)<1$ for every $q>1$. Let $e_0$ be a unit vector orthogonal to $(\lambda R_\gamma-1)b$.
+\begin{enumerate}
+\item[(a)] For every $q>1$ and all $e=R_{k\gamma}e_0$, $k\in\Z$,
+\begin{equation}\label{eq:planarbound}
+D_q^+(\Pi_e\mu)\le d_q:=\frac{\log(2^q-1)}{2(q-1)\log(1/\lambda)}<s=\min(D_q(\mu),1) .
+\end{equation}
+These directions are dense, and they do not depend on $q$.
+\item[(b)] There is a dense $G_\delta$ set of unit vectors $e$ such that $D_q^-(\Pi_e\mu)\le d_q$ for all $q>1$.
+\item[(c)] Let $\lambda\le\frac1{10}$ and $b$ be fixed. Then for Lebesgue almost every $\gamma$ we have $D(\Pi_e\mu)=d_2=\log3/(2\log(1/\lambda))$ for all $e=R_{k\gamma}e_0$, $k\in\Z$.
+\end{enumerate}
+\end{theorem}
+
+As $q\to1$ the number $d_q$ tends to $s$, and as $q\to\infty$ it tends to $s/2$. For $\lambda=\frac14$ we have $s=\frac12$ and $d_2=0.396\ldots$. By \cite[Theorem~1.6]{HS}, $\dimH\Pi_e\mu=s$ for every $e$. For $1<q\le2$ we have $D_q(\Pi_e\mu)=s$ for almost every $e$ \cite[Theorem~3.1]{Sh15}. So for these $q$ the exceptional directions form a null set, but this set is dense, and for $D_q^-$ it is residual. An unrefereed preprint of Shmerkin and Usuki \cite[Theorem~1.5]{SU} proves $D_q(\Pi_e\mu)=\min(D_q(\mu),1)$ for all $q>1$ and all $e$ under the open set condition and a Diophantine condition on the rotation angles. This condition excludes the relation $\gamma+(-\gamma)=0$ of our example. So for planar measures at least some relations $\sum_in_i\gamma_i\in2\pi\Z$ between the rotation angles $\gamma_i$ of the maps, with integers $n_i\ge0$ that are not all zero, must be excluded.
+%%% END BLOCK 1
+
+\bigskip
+\noindent\textbf{Block 2} (Section 4.1; Lemma 4.1 with an upper bound, and the new last sentence of its proof).
+\setcounter{section}{4}\setcounter{lemma}{0}
+
+%%% BEGIN BLOCK 2a
+\begin{lemma}\label{lem:walk}
+Let $\theta>1$. For $k\ge0$ let $L_{2k}$ be the number of $i\in\{0,1,\dots,2k-1\}$ with $S_i=0$, and let $Z_{2k}(\theta)=\mathbf E[\theta^{L_{2k}};S_{2k}=0]$. Then
+\[
+\frac{2(\theta-1)}{2\theta-1}\Bigl(\frac{\theta^2}{2\theta-1}\Bigr)^k\le Z_{2k}(\theta)\le\Bigl(\frac{\theta^2}{2\theta-1}\Bigr)^k\qquad(k\ge0).
+\]
+\end{lemma}
+%%% END BLOCK 2a
+
+\noindent
+%%% BEGIN BLOCK 2b
+Since $a_0=1$ and $a_j\le0$ for $j\ge1$, the sum is at most $1$ and at least $\sum_{j\ge0}a_jt_\theta^j=(1-t_\theta)^{1/2}=1-\frac1\theta$, and the assertion follows.
+%%% END BLOCK 2b
+
+\bigskip
+\noindent\textbf{Block 3} (replaces Section 7, including Remark 7.1).
+\setcounter{section}{6}
+
+%%% BEGIN BLOCK 3
+\section{Proof of Theorem~\ref{thm:planar}}\label{s:planar}
+
+\emph{Separation.} Let $R=|b|/(1-\lambda)$ and $B_\varrho=\{z\in\R^2:|z|\le\varrho\}$. Then $f_1(B_R)=B_{\lambda R}\subset B_R$, and $f_2(B_R)=b+B_{\lambda R}\subset B_R$ because $|b|+\lambda R=R$. So $E\subset B_R$, $f_1(E)\subset B_{\lambda R}$ and $f_2(E)\subset b+B_{\lambda R}$. These two discs are disjoint, since $|b|=(1-\lambda)R>2\lambda R$. So the system is strongly separated. As $2\lambda^s=1$, Lemma~\ref{lem:Dq}(c) gives $D_q(\mu)=s$ for all $q>1$ and $\mu(B(x,r))\le Cr^s$ for $x\in\R^2$ and $0<r\le1$. The latter implies $\dimH\mu\ge s$, and $\dimH\mu\le s$ because $E$ is covered by $2^n$ discs of radius $\lambda^nR$ for every $n$. Finally, $s<1$ because $\lambda<\frac12$. Since $|\lambda R_\gamma b|<|b|$, we have $(\lambda R_\gamma-1)b\ne0$.
+
+\emph{Orbits of directions.} For a word $w$ over $\{1,2\}$ let $|w|$ be its length and let $S(w)$ be the number of letters $1$ minus the number of letters $2$. Rotations of the plane commute, so $f_w(z)=\lambda^{|w|}R_{S(w)\gamma}z+f_w(0)$ and
+\begin{equation}\label{eq:planarword}
+\Pi_e(f_w(z))=\lambda^{|w|}\,\Pi_{R_{-S(w)\gamma}e}(z)+\Pi_e(f_w(0))\qquad(|e|=1,\ z\in\R^2).
+\end{equation}
+Since $\mu\ge2^{-|w|}f_w\mu$ and $S$ takes all integer values, Lemma~\ref{lem:compare} gives $D_q^\pm(\Pi_e\mu)\le D_q^\pm(\Pi_{R_{k\gamma}e}\mu)$ for all $e$ and all $k\in\Z$. If we apply this to $R_{k\gamma}e$ and $-k$, we get the opposite inequality. So
+\begin{equation}\label{eq:planarorbit}
+D_q^\pm(\Pi_{R_{k\gamma}e}\mu)=D_q^\pm(\Pi_e\mu)\qquad(|e|=1,\ k\in\Z,\ q>1).
+\end{equation}
+
+\emph{A symmetry.} Let $z_2$ be the fixed point of $f_2$. In complex notation,
+\[
+z_2=\frac b{1-\lambda e^{-i\gamma}}=-\frac{(\lambda e^{i\gamma}-1)\,b}{|1-\lambda e^{i\gamma}|^2} ,
+\]
+so $e_0$ is orthogonal to $z_2$. Let $\sigma$ be the reflection in the line $\{z:|z|=|z-z_2|\}$. This line is parallel to $e_0$, hence $\Pi_{e_0}\circ\sigma=\Pi_{e_0}$. The map $\sigma f_1\sigma$ has the contraction ratio $\lambda$ and the rotation $R_{-\gamma}$, and it fixes $\sigma(0)=z_2$. So $\sigma f_1\sigma=f_2$, and therefore $\sigma f_w\sigma=f_{\bar w}$ for every word $w$, where $\bar w$ is the word $w$ with the letters $1$ and $2$ exchanged. If $S(w)=0$, then by \eqref{eq:planarword} we have $\Pi_{e_0}\circ f_w=h_w\circ\Pi_{e_0}$ with $h_w(x)=\lambda^{|w|}x+\Pi_{e_0}(f_w(0))$, and
+\[
+h_{\bar w}\circ\Pi_{e_0}=\Pi_{e_0}\circ\sigma f_w\sigma=\Pi_{e_0}\circ f_w\sigma=h_w\circ\Pi_{e_0}\circ\sigma=h_w\circ\Pi_{e_0} .
+\]
+Hence
+\begin{equation}\label{eq:mirror}
+h_{\bar w}=h_w\qquad\text{if }S(w)=0 .
+\end{equation}
+
+\emph{Proof of} (a). Let $\nu=\Pi_{e_0}\mu$ and $n=2k$, and let $\mathcal R_n$ be the set of all words $w$ of length $n$ with $S(w)=0$. For $w\in\mathcal R_n$ let $L(w)$ be the number of prefixes $w'\ne w$ of $w$ with $S(w')=0$; the empty word is one of them. Then $w=w_1\cdots w_{L(w)}$ with non-empty words $w_i$ such that $S(w_i)=0$ and $S(w')\ne0$ for all other non-empty prefixes $w'$ of $w_i$. If we replace some of the factors $w_i$ by $\bar w_i$, we obtain $2^{L(w)}$ words. They form a class of words in $\mathcal R_n$ with the same number $L$, and by \eqref{eq:mirror} with the same map $h_w=h_{w_1}\circ\dots\circ h_{w_{L(w)}}$. As $\mu=\sum_{|w|=n}2^{-n}f_w\mu$, we have $\nu\ge\sum_{w\in\mathcal R_n}2^{-n}h_w\nu$. The measure $\nu$ is concentrated on $[-R,R]$. So the sum of the terms of one class has the mass $2^{L(w)-n}$ and is concentrated on an interval of length $2R\lambda^n$. The class of $w$ has $2^{L(w)}$ elements, so by Lemma~\ref{lem:pieces}
+\[
+I_q(\nu,2R\lambda^n)\ge\sum_{w\in\mathcal R_n}2^{-L(w)}\,2^{(L(w)-n)q}=2^{-nq}\sum_{w\in\mathcal R_n}\theta^{L(w)},\qquad\theta=2^{q-1} .
+\]
+If $w$ is uniformly distributed in $\{1,2\}^n$, then the values of $S$ at the prefixes of $w$ form a simple random walk. So the last sum is $2^nZ_n(\theta)$. Since $\theta^2=4^{q-1}$ and $2\theta-1=2^q-1$, Lemma~\ref{lem:walk} gives
+\[
+I_q(\nu,2R\lambda^{2k})\ge4^{-(q-1)k}Z_{2k}(\theta)\ge\frac{2(\theta-1)}{2\theta-1}\,(2^q-1)^{-k}=\frac{2(\theta-1)}{2\theta-1}\,\lambda^{2k(q-1)d_q} .
+\]
+By Lemma~\ref{lem:scales} with $\kappa=\lambda^2$, $D_q^+(\nu)\le d_q$. By \eqref{eq:planarorbit} the same bound holds for all $e=R_{k\gamma}e_0$, $k\in\Z$, and these vectors are dense in the unit circle because $\gamma/\pi\notin\Q$. Finally, $d_q<s$ because $4^{q-1}-(2^q-1)=(2^{q-1}-1)^2>0$.
+
+\emph{Proof of} (b). Let $\Lambda$ be the set of the vectors $R_{k\gamma}e_0$, $k\in\Z$, and let $q>1$. By (a), for $e_1\in\Lambda$ and $n\ge1$ there is $r(e_1,n)\in(0,\frac1n)$ with $I_q(\Pi_{e_1}\mu,r(e_1,n))\ge r(e_1,n)^{(q-1)(d_q+1/n)}$. Let $U_n$ be the union of the sets $\{e:|e|=1,\ |e-e_1|<r(e_1,n)/(2R)\}$ over all $e_1\in\Lambda$. By Baire's theorem $G_q=\bigcap_nU_n$ is a dense $G_\delta$ subset of the unit circle. Let $e\in G_q$ and $n\ge1$, and let $e_1\in\Lambda$ with $2R|e-e_1|<r=r(e_1,n)$. For $z,z'\in E\subset B_R$ we have $|\Pi_e(z)-\Pi_e(z')|\le|\Pi_{e_1}(z)-\Pi_{e_1}(z')|+r$. So $I_q(\Pi_e\mu,2r)\ge I_q(\Pi_{e_1}\mu,r)\ge r^{(q-1)(d_q+1/n)}$, and $n\to\infty$ gives $D_q^-(\Pi_e\mu)\le d_q$.
+
+Let $G$ be the intersection of the sets $G_q$ over all rational $q>1$. This is again a dense $G_\delta$ set. For a probability measure $\kappa$, the number $I_q(\kappa,r)^{1/(q-1)}$ is non-decreasing in $q$ by Jensen's inequality, so $D_q^-(\kappa)$ is non-increasing in $q$. Let $e\in G$ and $q>1$. For all rational $q'\in(1,q)$ we get $D_q^-(\Pi_e\mu)\le D_{q'}^-(\Pi_e\mu)\le d_{q'}$, and $q'\to q$ gives $D_q^-(\Pi_e\mu)\le d_q$.
+
+\emph{Proof of} (c). We use complex notation. The map $z\mapsto bz$ carries the system with $b=1$ to the given one, so we may assume that $b=1$ and $e_0=i(\lambda e^{i\gamma}-1)/|\lambda e^{i\gamma}-1|$. By (a) and \eqref{eq:planarorbit} it suffices to show that $D_-(\Pi_{e_0}\mu)\ge d_2$ for almost every $\gamma\in[0,2\pi)$.
+
+Let $\omega=\omega_1\omega_2\cdots$ be a sequence of independent letters that are uniformly distributed in $\{1,2\}$. Let $S_j(\omega)=S(\omega_1\cdots\omega_j)$ for $j\ge0$, and
+\[
+X(\omega)=\lim_{n\to\infty}f_{\omega_1\cdots\omega_n}(0)=\sum_{j\ge1,\ \omega_j=2}\lambda^{j-1}e^{i\gamma S_{j-1}(\omega)},\qquad Y(\omega)=\Pi_{e_0}(X(\omega)) .
+\]
+The law of $X$ is $\mu$, so the law of $Y$ is $\Pi_{e_0}\mu$. By \eqref{eq:mirror}, $Y(\omega)$ does not change if the letters $1$ and $2$ are exchanged between two consecutive zeros of the sequence $S_0(\omega),S_1(\omega),\dots$. It does not change either if they are exchanged after the last zero, because $X(\bar\omega)=\sigma(X(\omega))$ for every sequence $\omega$ and $\Pi_{e_0}\circ\sigma=\Pi_{e_0}$.
+
+Let $\omega'$ be an independent copy of $\omega$. Let $N$ be the largest $n$ with $|S_j(\omega)|=|S_j(\omega')|$ for all $j\le n$, and $N=\infty$ if there is no largest $n$. Let $\ell_n(\omega)$ be the number of zeros among $S_0(\omega),\dots,S_{n-1}(\omega)$. There are $2^{\ell_n(\omega)}$ words of length $n$ for which $|S|$ takes the values $|S_0(\omega)|,\dots,|S_n(\omega)|$ at the prefixes, because the sign can be chosen after each of these zeros. So $\mathbf P(N\ge n)=2^{-n}\,\mathbf E\,2^{\ell_n}$. If $S_{2k}$ is the last of these zeros, then $\ell_n=\ell_{2k}+1$. By Lemma~\ref{lem:walk} with $\theta=2$,
+\begin{equation}\label{eq:meetlength}
+\mathbf P(N\ge n)\le2^{-n}\cdot2\sum_{0\le2k<n}Z_{2k}(2)\le2^{1-n}\sum_{0\le2k<n}\Bigl(\frac43\Bigr)^k\le8\cdot3^{-n/2}=8\,\lambda^{d_2n}\qquad(n\ge1).
+\end{equation}
+In particular, $N<\infty$ almost surely.
+
+Suppose that $N(\omega,\omega')=n<\infty$, and let $k=|S_n(\omega)|=|S_n(\omega')|$. Then $k\ge1$, since $S_n=0$ implies $|S_{n+1}|=1$. The exchanges above change neither $Y(\omega)$, $Y(\omega')$ nor $N$. So we may assume that $S_j(\omega),S_j(\omega')\ge0$ for $j\le n$. Then $\omega$ and $\omega'$ have the same first $n$ letters, $S_n(\omega)=S_n(\omega')=k$, and the next letters are different, say $\omega_{n+1}=2$ and $\omega'_{n+1}=1$. Let $v$ and $v'$ be the sequences $\omega$ and $\omega'$ without the first $n$ letters. Then $X(\omega)-X(\omega')=\lambda^ne^{ik\gamma}(X(v)-X(v'))$. Since $\Pi_{e_0}(z)=\operatorname{Re}(\overline{e_0}z)$,
+\begin{equation}\label{eq:transversal}
+|Y(\omega)-Y(\omega')|=\frac{\lambda^n|F(\gamma)|}{|\lambda e^{i\gamma}-1|},\qquad F(\gamma)=\operatorname{Im}\bigl((\lambda e^{-i\gamma}-1)\,e^{ik\gamma}(X(v)-X(v'))\bigr).
+\end{equation}
+As $v_1=2$ and $v'_1=1$, we have $X(v)-X(v')=1+\sum_{j\ge2}\lambda^{j-1}c_j(\gamma)$, where $c_j$ is a sum of at most two terms $\pm e^{im\gamma}$ with $|m|\le j-1$. So $F(\gamma)=-\sin k\gamma+G(\gamma)$ with
+\[
+G(\gamma)=\operatorname{Im}\Bigl(\lambda e^{i(k-1)\gamma}+\bigl(\lambda e^{i(k-1)\gamma}-e^{ik\gamma}\bigr)\sum_{j\ge2}\lambda^{j-1}c_j(\gamma)\Bigr).
+\]
+All frequencies in the term with index $j$ have absolute value at most $k+j-1\le jk$. Since $\lambda\le\frac1{10}$,
+\[
+|G|\le\lambda+\frac{2(1+\lambda)\lambda}{1-\lambda}\le\frac{31}{90}<0.35,\qquad|G'|\le k\Bigl(\lambda+2(1+\lambda)\sum_{j\ge2}j\lambda^{j-1}\Bigr)\le\frac{499}{810}\,k<0.62\,k .
+\]
+Let $0<\eps\le\frac1{20}$. If $|F(\gamma)|\le\eps$, then $|\sin k\gamma|<0.4$. The set $\{\gamma:|\sin k\gamma|<0.4\}$ consists of $2k$ arcs of the circle $\R/2\pi\Z$. On each of these arcs $\cos k\gamma$ has constant sign and $|\cos k\gamma|>0.91$, so $|F'|\ge(0.91-0.62)k>k/4$ and $F$ is strictly monotone. Therefore $|F|\le\eps$ holds only on an interval of length at most $8\eps/k$ in each arc. Hence the set of all $\gamma\in[0,2\pi)$ with $|F(\gamma)|\le\eps$ has measure at most $16\eps$. For $\eps>\frac1{20}$ its measure is at most $2\pi<126\eps$.
+
+The number $N$ does not depend on $\gamma$. If $N=n$ and $|Y(\omega)-Y(\omega')|\le r$, then $|F(\gamma)|\le2r\lambda^{-n}$ by \eqref{eq:transversal}. By Fubini's theorem and \eqref{eq:meetlength}, for $0<r\le1$,
+\[
+\int_0^{2\pi}I_2(\Pi_{e_0}\mu,r)\,d\gamma\le\sum_{n\ge1}\mathbf P(N=n)\min(2\pi,252\,r\lambda^{-n})\le2016\sum_{n\ge1}\lambda^{d_2n}\min(1,r\lambda^{-n})\le C\,r^{d_2},
+\]
+where $C$ depends only on $\lambda$. For the last inequality consider the $n$ with $\lambda^n\ge r$ and those with $\lambda^n<r$; both sums are geometric, since $0<d_2<1$. So the set of all $\gamma\in[0,2\pi)$ with $I_2(\Pi_{e_0}\mu,2^{-m})>m^22^{-d_2m}$ has measure at most $C/m^2$. By the Borel--Cantelli lemma, for almost every $\gamma$ we have $I_2(\Pi_{e_0}\mu,2^{-m})\le m^22^{-d_2m}$ for all large $m$, and therefore $D_-(\Pi_{e_0}\mu)\ge d_2$.\qed
+%%% END BLOCK 3
+
+\bigskip
+\noindent\textbf{Block 4} (Section 1.4; two optional sentences).
+
+\medskip
+\noindent 4a, after Theorem 4:
+
+\noindent
+%%% BEGIN BLOCK 4a
+The bound in (a) can be attained. Let $f_1(x)=g_1(x)=\rho x$ and $f_2(x)=g_2(x)=\rho x+1-\rho$ with $0<\rho\le\frac14$, and let $u_1,u_2,v_1,v_2$ be the words $1,2,2,1$ of length one. Then $t_*=1$, and $\mu*\mu'$ is the self-similar measure of the three strongly separated maps $\rho x+j(1-\rho)$, $j=0,1,2$, with weights $\frac14,\frac12,\frac14$. By Lemma~\ref{lem:Dq}(a) there is equality in (a) for every $q>1$.
+%%% END BLOCK 4a
+
+\medskip
+\noindent 4b, after the sentence ``For the pairs in Theorem 2(b)(i), with $q=2$, and in Theorem 2(c) it holds because simple random walk is recurrent'':
+
+\noindent
+%%% BEGIN BLOCK 4b
+In the notation of Section~\ref{ss:estimate}, the words that belong to $f_{16,0}\circ f_{36,0}$, $f_{16,1}\circ f_{36,0}$ and to $g_1\circ g_0$, $g_0\circ g_0$ form a doubled resonance with $t_*=1$. So Theorem~\ref{thm:pinning} contains the strict inequalities in these two cases, but not the explicit bounds, and it does not apply to the Hausdorff measures in Theorem~\ref{thm:all}(b)(ii).
+%%% END BLOCK 4b
+
+\end{document}
