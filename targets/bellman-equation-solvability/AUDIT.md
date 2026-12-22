@@ -19,6 +19,13 @@ Recorded on the sheet N012 and in `problems.yaml` (solved, for the interpretatio
 ## Second verdict (21 December 2026, 18:49 PT): Proposition N VERIFIED
 Statement: if all internal moves are admissible, g is finite on D and locally bounded from below in Omega, and B is finite on D and locally bounded in Omega, then (P) has a solution V <= B. So solvability is necessary for the estimate also when Theorem 1 does not apply.
 - Source: `audit_hostile_A.md`, Section 3 (Proposition N, found by the auditor).
-- Checks of the proof: paper audit 1 (`paper/bellman-equation-viscosity/AUDIT_paper_1.md`, Section 7: correct) and hostile audit B (`audit_hostile_B.md`, md5 32d487f0e44687dc3f875a8c9cb9d8c2): VALID WITH FIXES. The fixes concern the wording: not "always" (N1), the moves from D minus Omega keep their gains (N3), V <= B belongs to the conclusion (N4); the text on the sheet satisfies all three. The weaker hypothesis on the reduced problem in fix N2, and the weaker hypotheses in Section 3 of the blind reconstruction, have one check each and are not on the sheet.
+- Checks of the proof: paper audit 1 (`paper/bellman-equation-viscosity/AUDIT_paper_1.md`, Section 7: correct) and hostile audit B (`audit_hostile_B.md`, md5 32d487f0e44687dc3f875a8c9cb9d8c2): VALID WITH FIXES. The fixes concern the wording: not "always" (N1), the moves from D minus Omega keep their gains (N3), V <= B belongs to the conclusion (N4); the text on the sheet satisfies all three. The weaker hypothesis on the reduced problem in fix N2, and the weaker hypotheses in Section 3 of the blind reconstruction, had one check each at 18:49 PT and were not on the sheet; see the third verdict.
 - Blind reconstruction B, level 1 (`blind_statements_B.md`, `blind_reconstruction_B.md`, md5 92345b4cb34595155929528c7e15d5ce): VALID with an own complete proof.
 Recorded on the sheet N012. The paper `paper/bellman-equation-viscosity` does not contain the proposition.
+
+## Third verdict (21 December 2026, 18:55 PT): weaker hypotheses in Proposition N VERIFIED
+Statement: if all internal moves are admissible, g is finite in Omega (nothing is assumed about g on D minus Omega) and B is finite on D, then (P) has a solution V <= B (standing assumptions of the sheet: g is upper semicontinuous in Omega and B > -inf on D). The two local bounds of the earlier version are superfluous.
+- Source: Section 3 of `blind_reconstruction_B.md`.
+- Hostile audit C of that proof (`audit_hostile_C.md`, md5 130c6b62e8695b05098bcae7fb97595f): VALID, no gap.
+- Blind reconstruction C, level 1 (`blind_statements_C.md`, `blind_reconstruction_C.md`, md5 133b0895e1a3642b1dd7654b97f8bae4): VALID with an own, shorter proof (Baire's theorem on lines, then the vertices of a box). This proof is on the sheet; the coordinator checked it line by line.
+Recorded on the sheet N012 in place of the earlier version.
