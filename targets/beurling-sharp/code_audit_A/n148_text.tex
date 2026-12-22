@@ -11,7 +11,7 @@
 % ======================================================================================================================
 \textbf{Our progress:} LABEL; solved in the following sense --- a proof of Beurling's theorem by constructive methods, for arbitrary sequences,
 and a quantitative version, for arbitrary sequences, that contains Theorem~A of the source with a rate, has the order of Theorem~B of part~I for
-regular sequences, and is two-sided for regular sequences; for irregular sequences and small level sets no matching lower bound is claimed --- see the
+regular sequences, and is two-sided for regular sequences; two-sided bounds for small level sets and irregular sequences are not claimed --- see the
 section \emph{Our progress} below.
 
 % ======================================================================================================================
@@ -107,7 +107,8 @@ we use this bound with $b\le h/16$.
 If $|L_{s_{k+1}}(f)|>c_Ah_k$ for all these $k$, then by the second part of Theorem~2 the numbers $|L_{s_k}(f)|-|L_{s_{k+1}}(f)|$ add up to more than $2\pi$. So
 $|L_t(f)|\le c_Ah_k$ for some $t=s_{k+1}\le\Lambda_0$. From here on we use the first part for the levels $16^jt$, $16^{j+1}t$ and $\varepsilon=2^{-j}$. By (R)
 each step loses a factor that depends on $A$ only, and $\log(1/|L_{16^jt}(f)|)\ge c16^j$ follows. (b) Let $K=2A^2$ and $N_1=N(\Lambda_1)$. One can assume that
-$N_1<\infty$; if $N_1=n_0$, we take $\cos^{2n_0}(x/2)$. Let $N_1>n_0$. By (2), for the sequence $K\lambda_n$ ($n<N_1$), $\infty$ ($n\ge N_1$), there is an even trigonometric polynomial $g$ of degree $N_1$ with
+$N_1<\infty$; if $N_1=n_0$, we take $\cos^{2n_0}(x/2)$. Let $N_1>n_0$. By (2), for the sequence $K\lambda_n$ ($n<N_1$), $\infty$ ($n\ge N_1$), there is an
+even trigonometric polynomial $g$ of degree at most $N_1$ with
 $\|g\|=1$, $E_n(g)\le e^{-K\lambda_n}$ for $n_0\le n<N_1$, and $|g|\le e^{-K\Lambda_1}$ for $|x|\ge\frac\pi2$. We take $f=gT/\|gT\|$. Here $T(x)$ is the
 probability of at least $d=\lceil2K\Lambda_1\rceil$ successes in $4d-1$ trials with success probability $\cos^2(x/2)$, a trigonometric polynomial of degree
 $4d-1<N_1$ with $1-T\le e^{-K\Lambda_1}$ for $|x|\le\frac\pi2$ and $T\le(2|x-\pi|)^{2d}$.
@@ -121,8 +122,8 @@ and $S(\Lambda_1)\le c_A$, then $c\Lambda/\Lambda_0\le\log\frac1{M(\Lambda)}\le\
 exponentially, with the rate $1/\Lambda_*$, where $S(\Lambda_*)=\mathrm{const}$. The value of this constant is not determined, and it matters:
 $\Lambda_*=\beta n_0e^{C/\beta}$ for $\lambda_n=\beta n$, and $\Lambda_*=n_0^C$ for $\lambda_n=n/\log n$, with different $C$ in the two bounds.
 (ii) \emph{Level sets of measure $\pi$.} For every sequence, $M(\Lambda)\ge\pi$ if $S(\Lambda)\le\frac1{10}$, and $M(\Lambda)<\pi$ if $S(\Lambda)$ is larger than an
-absolute constant. (iii) \emph{All sequences at once.} By (3) the double logarithm in
-(1) cannot be replaced by a function of $|E|$ of smaller order. (iv) \emph{The yardstick of the source.} The source finds the estimate that follows from Beurling's
+absolute constant. (iii) \emph{All sequences at once.} By (3) the double logarithm in (1)
+cannot be replaced by a function of $|E|$ of smaller order if the bound is to hold for all sequences. For regular sequences Theorem~3(a) is much stronger. (iv) \emph{The yardstick of the source.} The source finds the estimate that follows from Beurling's
 proof essentially weaker than \cite[Theorem~A]{BNS} and \cite[Theorem~B]{NSV}. Theorem~2 implies the first of them (by Theorem~4), and for regular
 sequences it gives the order of the second one (Theorem~3(a)). We do not claim that the rate in Theorem~4 is sharp.
 
@@ -135,7 +136,7 @@ $\min(\lambda_n,n)$ occurs in Beurling's proof, see \cite[Section~VII.B.2--3]{Ko
 constructive proof for arbitrary sequences, the first bound in (1) and its sharpness (2), (3), Theorem~2, the lower bound in Theorem~3(b), and the rate in
 Theorem~4.
 
-\smallskip\noindent\emph{What remains.} For irregular sequences and small level sets, a lower bound that matches Theorem~2, and the sharp rate in Theorem~4;
+\smallskip\noindent\emph{What remains.} Two-sided bounds for small level sets and irregular sequences, in particular the sharp rate in Theorem~4;
 the value of the constant in $S(\Lambda_*)=\mathrm{const}$; a proof of Theorem~2 without potential theory; a constructive proof of Beurling's more general
 theorem, in which polynomials are replaced by functions that are analytic on one side of the interval.
 

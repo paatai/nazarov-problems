@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N148, hostile audit A of `targets/beurling-sharp/constructor_A.md`
 
-Audited file: md5 `4e77d7081b645e1c95d400187c09113a` (unchanged during the audit). Monday 21 December 2026, started 16:54 PT; first version with verdicts saved 17:09 PT. Blind reconstruction not opened.
+Audited file: md5 `4e77d7081b645e1c95d400187c09113a` (unchanged during the audit). Monday 21 December 2026, started 16:54 PT; first version with verdicts saved 17:09 PT, this version 17:22 PT. Blind reconstruction not opened.
 
 Notation: [BC] = `targets/beurling-constructive/constructor_A.md`; [BNS] = the source (part II, arXiv:math/0301217); [NSV] = part I (arXiv:math/0208233). Both papers were opened (TeX of the arXiv versions).
 
@@ -39,25 +39,32 @@ No mathematical error was found. All fixes concern wording, credits and the clai
 (Check of the last sentence: S(5) ≤ 5·2/n₀; |{cos^{2n₀}(x/2) ≤ e^{−Λ}}| ≥ 4e^{−Λ/(2n₀)}.)
 
 **F2 (interval).** Replace the last line of Section 1 by
-> Theorems 2 and 3, Corollary 4 and Proposition 7 hold for C[−1,1] and algebraic polynomials after a change of constants (Section 9). Theorems 1 and 5 hold there for the measure dx/√(1−x²); for Lebesgue measure one loses by (7.1).
+> Theorems 2 and 3, Corollary 4 and Proposition 7 hold for C[−1,1] and algebraic polynomials after a change of constants (Section 9). Theorems 1 and 5 hold there if the length |B| of a set B ⊂ [−1,1] is replaced by 2∫_B dx/√(1−x²); for the length itself one loses by (7.1).
 
 Reason: (7.1) loses a square root near ±1, so "everything" is not correct word for word (Theorem 5 on the interval needs m ≤ cβ⁴ and has m^{−1/4}).
 
-**F3 (credit for Theorem 2).** Add after Theorem 2, and use it in item (1) of the last section:
+**F3 (credit for Theorem 2).** Add after Theorem 2:
 > Theorem 2 is known in substance. By Bernstein's inequality an admissible function belongs to a regular Denjoy–Carleman class whose Bang degree is less than Λ₀ if S(Λ₀) ≥ C(A), and Theorem B of part I (see also its Corollary 5.5.1) gives the Remez form with a constant C(A) in place of C′ in the base. New are the proof without derivatives, from an inequality that holds for all sequences, and the lower bound of Theorem 3.
+
+Replace item (1) of the last section by
+> (1) For sequences with (R) and (R′) the bound for |E_Λ(f)| is two-sided for all Λ ≥ Λ₀, in the sense stated after Theorem 3. The upper bound has the order of Theorem B of part I and follows from it; the lower bound is new as far as we can tell.
 
 **F4 (sharpness for lacunary sequences).** Replace in item (2) of the last section "with an explicit rate (Theorem 5)" by
 > with an explicit rate (Theorem 5); we do not claim that the rate is sharp.
 
 It is not: see Section 6.
 
-**F5 (method).** Add at the end of item (4):
+**F5 (method, item (4) of the last section).** Replace "(4) All three follow from one inequality" by "(4) The upper bounds in (1)–(3) follow from one inequality" (the lower bounds do not). Add at the end of item (4):
 > The proof of Theorem 1 uses potential theory (equilibrium measure, maximum principle), not constructive function theory. The proof of Beurling's theorem by constructive methods is the one in [BC].
 
 **F6 (credit for the method).** Add to Section 2:
 > The comparison of log|P| with the potential of the equilibrium measure of the small set is the classical two-constants argument. The source suggests potential theory for the comparison of two levels (Section 6.2 there), and the same argument was used in our solution of that problem (N146).
 
-**F7 (small points).** (i) log⁺log t means max(0, log log t) for t > e and 0 for t ≤ e. (ii) Section 7, "contribute at least β/4": use Σ_{k=n}^{2n} k^{−2} ≥ 1/n − 1/(2n+1) > 1/(2n) (the bound 1/(4n) of Section 6 would give β/8). (iii) Section 5, q_j: the smallest possible value is attained for ε_j = 1, t_j = 5; actually t_j ≥ 80. No consequence.
+**F7 (small points, no consequence for the proofs).**
+- After Proposition 7 add: "Here log⁺log t = max(0, log log t) for t > e and log⁺log t = 0 for t ≤ e."
+- Section 7, replace "contribute at least β/4 for every j" by "contribute at least β/4 for every j, because Σ_{k=n}^{2n}k^{−2} ≥ 1/n − 1/(2n+1) > 1/(2n)". (The bound 1/(4n) of Section 6 would give β/8 only.)
+- Section 5, replace "(the smallest value is at ε_j = 1, t_j = 5)" by "(q_j increases with t_j and decreases with ε_j, and 79/14 is its value for ε_j = 1, t_j = 5; here t_j ≥ 80)".
+- E_n(f) (error of approximation) and E_s(f) (level set) are written with the same letter. Write L_s(f) for the level set throughout, as in the sheet text.
 
 ---
 
@@ -111,7 +118,7 @@ It is not: see Section 6.
 - λ_n = ∞ for n ≥ n₀: S(Λ) = log(Λ/n₀) + O(1), Λ₀ = Cn₀, and |{cos^{2n₀}(x/2) ≤ e^{−Λ}}| ≈ 4e^{−Λ/(2n₀)}: Remez's inequality with the right order.
 - λ_n = βn: Λ₀ = βn₀e^{C/β}. A function with these errors is at most (C/β)e^{βn₀/2} in the strip |Im z| < β/2, and the harmonic measure of a small set E seen from distance ≤ π is e^{−O(1/β)}/log(1/|E|): the two-constants theorem gives the same.
 - λ_n = n/log n: Λ₀ = n₀^C. The Bang degree of the Denjoy class A(j) = j log(ej) is also a power of the starting index [Rainer, arXiv:2606.08183, Proposition A.3].
-- λ_n = K√n: e^{−b/(1−cos x)}, divided by its maximum e^{−b/2}, has E_n ≈ exp(b/2 − c√(bn)). It is admissible only if b ≥ cK² and b ≤ Cn₀, that is, K² ≤ Cn₀; so there is no contradiction with Λ₀ = Cn₀ for K² ≥ C′n₀.
+- λ_n = K√n: the flat function e^{−b/|sin(x/2)|}, divided by its maximum e^{−b}, has E_n of the order exp(b − c√(bn)) (saddle point heuristics). It is admissible only if b ≥ c′K² and b ≤ c²n₀, that is, only if K² ≤ C′n₀. This agrees with Theorem 2, which excludes zeros of infinite order for K² ≥ C″n₀ (Λ₀ = Cn₀).
 
 ---
 
@@ -119,7 +126,9 @@ It is not: see Section 6.
 
 The source, verbatim: "Beurling's proof uses the Laplace transform combined with the harmonic estimation in the 'if part' and the Paley–Wiener theorem in the 'only if part'. One can extract a quantitative estimate from his proof which however is essentially weaker than Theorem A above and Theorem B from the part I [NSV] of this work. It seems to be interesting to obtain another proof of Beurling's theorem by means of the constructive function theory and to get its quantitative version in a sharp form."
 
-*For.* The source measures a quantitative version by two theorems. Theorem 1 holds for every sequence, and it yields Beurling's theorem with the double-logarithmic bound for every sequence (Proposition 7), Theorem A with a rate (Theorem 5, Corollary 6) and, for sequences with (R), the order of Theorem B of part I (Theorem 2). For regular sequences it is two-sided (Theorem 3). For level sets of measure π [BC] is two-sided for every sequence. This is what the audit of [BC] named as the condition for the label SOLVED.
+*Answer in short.* "Sharp form" is fair for sequences with (R) and (R′) (two-sided, up to the constant in S(Λ_*) = const), for level sets of measure π (two-sided, every sequence), and for bounds that hold for all sequences at once (the double logarithm). It is not fair as a statement about each irregular sequence and small level sets; the audited file says this in its last sentence ("Not claimed").
+
+*For.* The source measures a quantitative version by two theorems. Theorem 1 holds for every sequence, and it yields Beurling's theorem with the double-logarithmic bound for every sequence (Proposition 7), Theorem A with a rate (Theorem 5, Corollary 6) and, for sequences with (R), the order of Theorem B of part I (Theorem 2). For regular sequences it is two-sided (Theorem 3). For level sets of measure π [BC] is two-sided for every sequence. The audit of [BC] (its Section 7) named a bound with these properties as the step that is needed for the label SOLVED.
 
 *Against.* (1) For regular sequences the upper bound was known (Section 3). (2) For irregular sequences and small level sets no lower bound is given; in particular the rate in Theorem 5 is not sharp. (3) "Sharp form" is not defined in the source.
 
@@ -139,13 +148,15 @@ For n′/n ≥ 1/m the bound is β/(24em); Theorem 5 gives only cβm^{−1/2}log
 
 **S2 (this rate is sharp for very lacunary sequences).** Let 0 < β ≤ 1, n₁ ≥ 480, βn₁ ≥ 5, ρ₀ = 1, d_j = ⌊ρ_{j−1}n_j/48⌋, ρ_j = (ρ_{j−1}/17)exp(−(βn_j+2)/(2d_j)), and let n_{j+1} ≥ max(2n_j, 144βn_j/ρ_j) for all j. Then ρ_j ≥ (ρ_{j−1}/17)exp(−68β/ρ_{j−1}), and there is a real even f ∈ C(𝕋), ‖f‖ = 1, with E_n(f) ≤ e^{−βn_j} for n ≥ n_j and |f| ≤ e^{−βn_j} for |x| ≤ ρ_j, for all j ≥ 1.
 
-So, if M_j is the largest possible measure of {|f| ≤ e^{−βn_j}} for this sequence, S1 gives M_{j+1} ≤ exp(−cβ/M_j) as soon as M_j ≤ cβ² and n_{j+1}/n_j ≥ 1/M_j (for each f use min(n_{j+1}/n_j, 1/m_j) ≥ 1/M_j), while S2 gives M_j ≥ 2ρ_j with ρ_{j+1} ≥ exp(−C/ρ_j). Both bounds are iterated exponentials of height j.
+So, if M_j is the largest possible measure of {|f| ≤ e^{−βn_j}} for this sequence, S1 gives M_{j+1} ≤ exp(−cβ/M_j) as soon as M_j ≤ cβ² and n_{j+1}/n_j ≥ 1/M_j (for each f use min(n_{j+1}/n_j, 1/m_j) ≥ 1/M_j), while S2 gives M_j ≥ 2ρ_j with ρ_{j+1} ≥ exp(−C/ρ_j). For fixed β both bounds are iterated exponentials of height j.
 
 *Lemma T.* For 0 < ρ ≤ 1 and d ≥ 1 there is a real even T ∈ 𝒯_n, n ≤ 24d/ρ, with 0 ≤ T ≤ 1, 1−T ≤ e^{−d/2} for ρ ≤ |x| ≤ π, and T ≤ (17|x|/ρ)^{2d}. *Proof.* Let M = ⌈5/ρ⌉ ≤ 6/ρ, K(x) = (sin((M+1)x/2)/((M+1)sin(x/2)))² ∈ 𝒯_M, q = 1−K. Then 0 ≤ q ≤ 1; q ≤ M²x²/2, because the Fourier coefficients of K are nonnegative with sum 1; and K ≤ (π/((M+1)|x|))² ≤ 1/2 for |x| ≥ ρ. Let T = ℙ(X ≥ d), X ~ Bin(4d−1, q). As in Section 6 of the audited file, 1−T ≤ e^{−d/2} where q ≥ 1/2, and T ≤ (16q)^d ≤ (8M²x²)^d ≤ (17|x|/ρ)^{2d}. The degree is ≤ (4d−1)M ≤ 24d/ρ. ∎
 
-*Proof of S2.* Let T_j be the function of Lemma T for ρ_{j−1}, d_j; its degree is ≤ n_j/2. Let f_j = T₁⋯T_j ∈ 𝒯_{n_j} (as n_{i+1} ≥ 2n_i). For |x| ≤ ρ_j, |f_j| ≤ T_j ≤ e^{−βn_j−2}. As d_{j+1} ≥ ρ_jn_{j+1}/48 − 1 ≥ 3βn_j − 1 ≥ 2βn_j + 4, we have |f_{j+1}−f_j| = f_j(1−T_{j+1}) ≤ e^{−βn_j−2} on all of 𝕋: for |x| ≤ ρ_j by the bound for f_j, for the other x by the bound for 1−T_{j+1}. So f_j → F uniformly, ‖F−f_j‖ ≤ 1.01e^{−2}e^{−βn_j} ≤ 0.14e^{−βn_j}, and F(π) ≥ Π(1−e^{−d_j/2}) ≥ 0.99 because d₁ ≥ 10, d_{j+1} ≥ 2βn_j+4 ≥ 14. The function f = F/‖F‖ has the stated properties: E_n(f) ≤ 0.14e^{−βn_j}/0.99 for n ≥ n_j, and |f| ≤ (e^{−2}+0.14)e^{−βn_j}/0.99 for |x| ≤ ρ_j. Finally d_j ≥ ρ_{j−1}n_j/96 and βn_j+2 ≤ 1.4βn_j give (βn_j+2)/(2d_j) ≤ 68β/ρ_{j−1}. ∎
+*Proof of S2.* Let T_j be the function of Lemma T for ρ_{j−1}, d_j; its degree is ≤ n_j/2. Let f_j = T₁⋯T_j ∈ 𝒯_{n_j} (as n_{i+1} ≥ 2n_i). For |x| ≤ ρ_j, |f_j| ≤ T_j ≤ e^{−βn_j−2}. As d_{j+1} ≥ ρ_jn_{j+1}/48 − 1 ≥ 3βn_j − 1 ≥ 2βn_j + 4, we have |f_{j+1}−f_j| = f_j(1−T_{j+1}) ≤ e^{−βn_j−2} on all of 𝕋: for |x| ≤ ρ_j by the bound for f_j, for the other x by the bound for 1−T_{j+1}. So f_j → F uniformly, ‖F−f_j‖ ≤ Σ_{i≥j}e^{−βn_i−2} ≤ 1.01e^{−2}e^{−βn_j} ≤ 0.14e^{−βn_j}, and F(π) ≥ Π(1−e^{−d_j/2}) ≥ 0.99 because d₁ ≥ 10, d_{j+1} ≥ 2βn_j+4 ≥ 14. The function f = F/‖F‖ has the stated properties: E_n(f) ≤ 0.14e^{−βn_j}/0.99 for n ≥ n_j, and |f| ≤ (e^{−2}+0.14)e^{−βn_j}/0.99 for |x| ≤ ρ_j. Finally d_j ≥ ρ_{j−1}n_j/96 and βn_j+2 ≤ 1.4βn_j give (βn_j+2)/(2d_j) ≤ 68β/ρ_{j−1}. ∎
 
-With S1, S2 the source's own case (very lacunary sequences) would also have a two-sided form in the range n_{j+1}/n_j ≥ C/M_j. This would strengthen the label. It is not in the sheet text, because it has not been checked by a second person.
+With S1, S2 the source's own case (very lacunary sequences) has a two-sided form in the range n_{j+1}/n_j ≥ C/ρ_j. This would strengthen the label. It is not in the sheet text, because it has not been checked by a second person (the first two steps were tested numerically, `check_partI_and_lacunary.py`).
+
+**Remark (heuristic, not proved).** For general irregular sequences one should not expect that the iteration of Theorem 1 is sharp. If N(s_{k+1})/s_k is about |E_{s_k}|^{−1/2} for all k, Theorem 1 multiplies log(1/|E_s|) by about 8 when s is multiplied by 16. But a zero of fixed order gives the factor 16, and on the scales between |E_s| and h = s/N the best approximation is not only bounded by 1 but close to the previous one, which is not used in Theorem 1. So "What remains" must not say that only a lower bound is missing.
 
 ---
 
@@ -157,10 +168,10 @@ With S1, S2 the source's own case (very lacunary sequences) would also have a tw
 
 **What is new, as far as we can tell.** (1) Theorem 1: a two-level inequality with explicit threshold h ≈ εs/N, valid when s/N → 0. The comparison lemma of [BNS] has unspecified thresholds and needs δ ≥ δ₀ > 0 (s ≥ δ₀N). Our N146 result has the sharp power of the logarithm, but also needs δ ≥ δ₀. (2) Theorem 3, that is, the sharpness of the upper bound for each regular sequence. [NSV] does not discuss sharpness; for the *infinite-order* case see Matsaev–Sodin and Gaisin (rate of decrease near a zero of infinite order in non-quasianalytic classes), which is a different extremal problem. (3) The rate in Theorem A. (4) The derivation of all three regimes from one inequality.
 
-**Searches.** Six web searches (sharpness of the Bang degree and of Bang's theorem; comparison of sublevel sets of polynomials; quantitative forms of Beurling's theorem 2024–2026; optimal constants in the Jaye–Mitkovski theorem), in addition to the searches recorded in the audit of [BC]. Nothing found that contains Theorem 1, 3 or 5. Not seen: Beurling's lectures, Mergelyan's monograph (as in the audit of [BC]).
+**Searches.** Seven web searches (sharpness of the Bang degree, of Bang's theorem and of the Remez inequality in Denjoy–Carleman classes; comparison of sublevel sets of polynomials, two levels, Cartan and Remez estimates; quantitative forms of Beurling's theorem 2024–2026; optimal constants in the Jaye–Mitkovski theorem), in addition to the searches recorded in the audit of [BC]. Nothing found that contains Theorem 1, 3 or 5. Not seen: Beurling's lectures, Mergelyan's monograph (as in the audit of [BC]).
 
 ---
 
 ## 8. Sheet text
 
-`code_audit_A/n148_text.tex`; see its header for the changes. LABEL, the disclosure sentence and the audit record are left to the coordinator.
+`code_audit_A/n148_text.tex` merges the first part (which is already on the sheet) with the new results: header line, item "Regular sequences" (one new sentence), section "Our progress"; the four bibliography entries are already on the sheet. It contains fixes F1–F7 and nothing from Section 6. Compiled in a copy of the present sheet under /tmp: no error, no warning, no overfull line; the section takes about 2.6 pages, the sheet 6 pages. LABEL, the disclosure sentence and the audit record are left to the coordinator. If the label is PARTLY SOLVED, two words have to be changed (see the header of the file).
