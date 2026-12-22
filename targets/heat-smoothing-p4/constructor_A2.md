@@ -97,3 +97,15 @@ As in `constructor_A.md`. Sum-of-squares certificates with representation theory
 ```latex
 \item[(x)] \emph{Gauss space, $p=4$: finite windows of degrees, all dimensions.} Let $L=-\Delta+x\cdot\nabla$. For every $m$ and every real $f$ on $\R^m$ whose Hermite expansion has only degrees between $d$ and $D$ one has $\E f^3Lf\ge\lambda\,\E f^4$, and hence $\|e^{-tL}f\|_4\le e^{-\lambda t}\|f\|_4$, with $\lambda=\frac{23}{25},\frac{89}{100},\frac{44}{25},\frac{42}{25},\frac{257}{100},\frac{243}{100},\frac{84}{25},\frac{41}{10}$ for $(d,D)=(1,3),(1,5),(2,4),(2,6),(3,5),(3,7),(4,6),(5,7)$. The proof writes $\E f^3Lf-\lambda\,\E f^4$ as a sum of squares of contractions of the coefficient tensors of $f$ (projected to two-row Young shapes); the matching conditions do not involve $m$, and the positive definite matrices have rational entries and were verified in exact arithmetic by two independent programs. The constants are within $4\%$ of the best ones for one variable. If such certificates exist for all $d\le D$ with $\lambda\ge cd$, $c>0$, then the conjecture for $p=4$ is true in Gauss space in every dimension.
 ```
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## Errata after the audit (22 December 2026)
+
+The text above is unchanged (md5 1347ed0afe1c5d90ca412a5f5a781bc3). No proof is affected. Sources: `audit_hostile_A2.md` (F1–F3), `blind_reconstruction_A2.md`; summary in `AUDIT.md`.
+
+- **E1 (= F1; Section 6, item 1).** Five of the values "largest λ found by the semidefinite program" are too small. The program has the maxima 0.8732, 1.6878, 2.4443, 3.3689, 4.1581 for (1,7), (2,6), (3,7), (4,6), (5,7).
+- **E2 (= F2; status paragraph, Section 10).** The best constants are **not the same in all dimensions**. For (4,6) the best constant is larger than 3.41 for m = 1 and at most 3.4034 for m = 2 (exact example, `constructor_A.md`, errata E1). "Up to 4%" is right for the eight windows. For windows (d, d+2) with larger d this method loses more against one variable (about 6% at d = 10, floating point).
+- **E3 (= F3; Sections 7, 10).** Nothing follows for tails without an upper bound for the degree, and nothing for the cube.
+- **E4 (Section 1).** Larger constants with exact certificates are in `code_blind_A2/`: 0.9205, 0.892, 1.7635, 1.687, 2.573, 2.443, 3.368, 4.157.
+- **E5 (Section 10).** On the sheet the result is item (viii)(b), (c), with another wording.

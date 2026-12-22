@@ -1,13 +1,15 @@
 Curated by Paata Ivanisvili
 
-Folder: targets/ball-chords-brightness (problem N110 and a companion question of Gardner). Main proof complete: 22 December 2026, 06:47 PT.
+Folder: targets/ball-chords-brightness (problem N110 and a companion question of Gardner). Main proof complete: 22 December 2026, 06:47 PT; Theorem 4 added: 22 December 2026, 07:10 PT.
 
 1. Theorem 1. A convex body K in R^3 with o in its interior, all chords through o of equal length and all projections of equal area, is a ball centred at o.
    This answers Question 13 (Gardner) of the survey of Ryabogin, Yaskin and Zvavitch (2013) in the affirmative.
 2. Theorem 2. The same conclusion if all plane sections of K through o have equal area (instead of the chords).
-3. Proposition 3. If phi in C^3(S^2) is odd and the integral of (d_u phi)^2 over the great circle C_u does not depend on u, then phi = 0
+3. Proposition 3. If phi in C^3(S^{d-1}), d >= 3, is odd and the integral of (d_u phi)^2 over the great sphere C_u does not depend on u, then phi = 0
    (this is Lemma V of N110 without the mean term).
+4. Theorem 4. Near a ball the statement of Theorem 2 holds in R^d, d >= 3, for sections of dimension k through o, (d-1)/2 < k <= d-1. For k = d-1 closeness
+   can be replaced by: K contains a ball with centre o whose central sections have at least 4d/(d+1)^2 times the volume of those of K.
 
 Not claimed: Lemma V, N110 (Bonnesen's question).
 
-md5 of constructor_A.md: 4fb66dbdac9caceb9272611837c5e14c
+md5 of constructor_A.md: 5474f02ba8b419a8f3e02fb14b0c1e31 (version 2; Sections 3-7.2 are identical with version 1, md5 4fb66dbdac9caceb9272611837c5e14c)

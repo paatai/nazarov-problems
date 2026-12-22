@@ -1,0 +1,25 @@
+identities (1.2): largest errors 1.4e-09, 4.9e-08
+scale 2^-j: medians over 60 points of |R_t|/alpha, eigenvalues of B_t, growth exponent tr B_t (blocks: j=1-5 line, 6-9 square, 10-12 line)
+  j= 0.5  |R|/alpha 0.333   eigenvalues 0.00 0.00   exponent 0.00
+  j= 1.0  |R|/alpha 0.445   eigenvalues 0.00 0.31   exponent 0.31
+  j= 1.5  |R|/alpha 0.382   eigenvalues 0.00 0.67   exponent 0.67
+  j= 2.0  |R|/alpha 0.228   eigenvalues 0.00 0.73   exponent 0.73
+  j= 2.5  |R|/alpha 0.083   eigenvalues 0.00 0.85   exponent 0.85
+  j= 3.0  |R|/alpha 0.086   eigenvalues 0.00 1.00   exponent 1.00
+  j= 3.5  |R|/alpha 0.099   eigenvalues 0.01 1.00   exponent 1.01
+  j= 4.0  |R|/alpha 0.139   eigenvalues 0.02 1.00   exponent 1.01
+  j= 4.5  |R|/alpha 0.195   eigenvalues 0.03 1.00   exponent 1.03
+  j= 5.0  |R|/alpha 0.270   eigenvalues 0.07 1.00   exponent 1.07
+  j= 5.5  |R|/alpha 0.359   eigenvalues 0.15 1.00   exponent 1.15
+  j= 6.0  |R|/alpha 0.339   eigenvalues 0.46 1.00   exponent 1.46
+  j= 6.5  |R|/alpha 0.249   eigenvalues 0.66 1.00   exponent 1.66
+  j= 7.0  |R|/alpha 0.112   eigenvalues 0.79 1.00   exponent 1.79
+  j= 7.5  |R|/alpha 0.003   eigenvalues 0.91 1.00   exponent 1.91
+  j= 8.0  |R|/alpha 0.000   eigenvalues 1.00 1.02   exponent 2.02
+  j= 8.5  |R|/alpha 0.000   eigenvalues 1.00 1.20   exponent 2.20
+  j= 9.0  |R|/alpha 0.000   eigenvalues 0.51 1.00   exponent 1.51
+  j= 9.5  |R|/alpha 0.000   eigenvalues 1.01 2.19   exponent 3.20
+  j=10.0  |R|/alpha 0.000   eigenvalues 0.00 1.04   exponent 1.04
+  j=10.5  |R|/alpha 0.000   eigenvalues 0.00 1.03   exponent 1.03
+  j=11.0  |R|/alpha 0.000   eigenvalues 0.00 1.00   exponent 1.00
+  j=11.5  |R|/alpha 0.000   eigenvalues 0.00 1.26   exponent 1.26

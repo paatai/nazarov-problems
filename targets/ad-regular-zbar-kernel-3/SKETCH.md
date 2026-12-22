@@ -57,3 +57,24 @@ N4. LINE TYPE gamma = pi cot(pi t) - 1/t (this is forced as soon as one limit is
    Gamma_0 passes p_a and p_b in opposite directions, Gamma_pi too. Then the intersection number of Gamma_0 and Gamma_pi is +2, impossible in the plane. So no critical points; then B is entire, B = 0, nu(inside Gamma) = 0. So there are NO cycles in Omega around mass.
    Consequence: every component of E is unbounded; E is a union of continua with horizontal tangents a.e., so horizontal half-lines and lines; Theorem D => line.
 N5. Remaining for a full proof: rigorous N4 when parts of E are flat (|C'| << 1/d there); the two-type case in N2 for gamma not of line type.
+
+## KEY (line type, gamma = pi cot(pi t) - 1/t): a hidden positive quantity
+
+(L) at the poles t = n (all n in Z, n != 0): F^n dz is exact on Omega, F = e^C. So H_n' = F^n with H_n single valued, for POSITIVE and NEGATIVE n.
+   f_n := e^{2 i n Im C} = F^n * conj(F^{-n}) = (dH_n/dz) * conj(dH_{-n}/dz),   |f_n| = 1.
+   Stokes:  int_W f_n dA = (i/2) int_{bd W} H_n d conj(H_{-n}).   Near E nothing is lost: on a cell of size s, |H_n - const| <= s e^{n Re V}, |dH_{-n}| <= e^{-n Re V}|dz|: product s^2; number of cells C/s; total O(s) -> 0.
+   But every critical point p of C gives int f_n the POSITIVE stationary phase term (pi/n) |C''(p)|^{-1} e^{2 i n Im C(p)}  (log singularity with positive coefficient in the density of Im C).
+   Take W = {Re C > c} inside a good curve Gamma, c > max_Gamma Re C: the boundary terms are O(n^{-2}). So no critical points in W.
+   On the other hand: no critical points in W => C : W -> {Re w > c} is a covering => W = horoball at one point x of E, C univalent on W, contradiction with osc C = O(1) on good curves around x at all scales.
+   So: line type + uniformly non-flat is impossible (rigorous up to details).
+TODO: (i) line type with flat parts; (ii) uniformly non-flat with other gamma (two types: use zeros of P for both half axes; one type: gamma = 0).
+
+## 07:25 PT: a clean derivation of the positive identity for ALL AD-regular nu of line type
+
+For |t| small Phi_t in W^{1,2}_loc(C): dbar Phi_t = e^{tC}, d Phi_t = -t(u-gamma(t))e^{tC}. Jacobian identity, phi a cut-off with d phi supported off E (or on good curves where C is bounded):
+ (J)  int phi e^{tC + s conj C} [1 - t s (u-gamma(t))(conj u - gamma(s))] dA = B(t,s) := boundary integral of Phi_t, conj Phi_{conj s} over supp d phi.
+Left side converges and is holomorphic for |t + conj s| < t_1 (u is bounded!), a connected neighbourhood of the whole antidiagonal s = -conj t; right side is meromorphic in C^2. So (J) holds near (n,-n) for every n. Multiply by (t-n)(s+n), let (t,s) -> (n,-n):
+ (J_n)  int phi e^{2 i n Im C} dA = -(i/2) int H_n d phi ^ d conj(H_{-n}),  n in Z\{0}.
+No geometric assumption on E besides AD-regularity.
+Singular set Sigma := points of E near which F = e^C is not holomorphic. x in Sigma => e^{C}, e^{-C} not in L^1(B(x,r)) for all r. Outside Sigma, E is locally one horizontal segment of density 1. Sigma empty => E = line.
+Missing for line type with flat parts: a robust version of "no critical points in {Re C > c}" + "horoball" near Sigma when E has flat pieces and debris at all scales (epsilon-regularity near flat points).

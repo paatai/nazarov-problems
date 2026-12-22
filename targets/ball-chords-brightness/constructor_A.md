@@ -3,9 +3,11 @@ Curated by Paata Ivanisvili
 # Convex bodies in $\mathbb R^3$ with constant projections and constant chords (or sections) through a point are balls
 
 Problem id: N110 (Bonnesen's question on constant maximal sections and constant projections, Question 10 of the survey [RYZ12]); the results answer the companion question of Gardner
-in the same section of the survey, Question 13. Constructor A, 22 December 2026, 04:17–06:47 PT.
+in the same section of the survey, Question 13. Constructor A, 22 December 2026, 04:17–07:10 PT.
 
-**Status: PROVED** (Theorems 1 and 2, Proposition 3). N110 itself and Lemma V stay open; Section 9 says where the attempts stopped.
+Version 2. Sections 3–7.2 (Theorems 1 and 2) are identical with the version of 06:47 PT (md5 4fb66dbdac9caceb9272611837c5e14c); new are Proposition 3 in all dimensions (7.3) and Theorem 4 (7.4), and a factor in Section 9 is corrected.
+
+**Status: PROVED** (Theorems 1, 2 and 4, Proposition 3). N110 itself and Lemma V stay open; Section 9 says where the attempts stopped.
 
 ## 1. Claims
 
@@ -17,7 +19,10 @@ A *convex body* is a compact convex set with interior points; $S^2$ is the unit 
 
 No smoothness and no closeness to a ball is assumed. Theorem 1 is the affirmative answer to [RYZ12, Question 13].
 
-> **Proposition 3** (Lemma V without the mean term). For $u\in S^2$ let $C_u=S^2\cap u^\perp$, and let $\partial_u$ be the derivative in direction $u$. If $\varphi\in C^3(S^2)$ is odd and $\int_{C_u}(\partial_u\varphi)^2ds$ does not depend on $u$, then $\varphi=0$.
+> **Proposition 3** (Lemma V without the mean term, all dimensions). Let $d\ge3$. For $u\in S^{d-1}$ let $C_u=S^{d-1}\cap u^\perp$, and let $\partial_u$ be the derivative in direction $u$. If $\varphi\in C^3(S^{d-1})$ is odd and $\int_{C_u}(\partial_u\varphi)^2$ does not depend on $u$, then $\varphi=0$.
+
+> **Theorem 4** (all dimensions, near a ball). Let $d\ge3$ and let $k$ be an integer, $\frac{d-1}2<k\le d-1$. There is $\varepsilon>0$, depending only on $d$, with the following property. If $K\subset\mathbb R^d$ is a convex body between $(1-\varepsilon)B$ and $(1+\varepsilon)B$ ($B$ the unit ball), if all $k$-dimensional sections of $K$ through $o$ have the same $k$-volume and all projections of $K$ on hyperplanes have the same volume, then $K$ is a ball centred at $o$.
+> For $k=d-1$ it is enough, instead of the closeness to $B$, that $K$ contains a ball with centre $o$ whose central sections have at least $\frac{4d}{(d+1)^2}$ times the volume of the central sections of $K$.
 
 ## 2. Ledger
 
@@ -25,7 +30,7 @@ No smoothness and no closeness to a ball is assumed. Theorem 1 is the affirmativ
 |---|---|
 | Theorem 1 | [proved]; for $\frac94\le Q\le80$ one inequality between elementary functions of two real variables, (7.2), is checked in two ways: with a pocket calculator (Table 1, 23 lines) and by interval arithmetic (`code_A/verify_boxes.py`) |
 | Theorem 2 | [proved]; for $\frac{100}{81}\le Q\le80$ the corresponding inequality (7.3) is checked by interval arithmetic (same program) |
-| Proposition 3 | [proved] |
+| Proposition 3, Theorem 4 | [proved], no computation |
 | Tests of all lemmas on explicit bodies of revolution (Section 8) | [numerical], not part of the proof |
 | The same statement for the condition $\rho(\theta)^p+\rho(-\theta)^p=$ const, $1<p<2$ | [numerical], not claimed |
 | Lemma V, N110 | [failed], Section 9 |
@@ -228,16 +233,58 @@ So $\rho_K\equiv1$. $\square$ (Theorem 2)
 
 ### 7.3 Proposition 3
 
-Let $T=\nabla\varphi\otimes\nabla\varphi$, an even tensor field. By the tensor form of Funk's identity (`targets/bonnesen-constant-sections/constructor_A.md`, Lemma 7.1) $\int_{C_u}(\partial_u\varphi)^2ds=\frac12\int_{S^2}|\langle u,\theta\rangle|\,D(\theta)\,d\sigma(\theta)$ with
-$D=\operatorname{div}\operatorname{div}T+|\nabla\varphi|^2=\frac12\Delta|\nabla\varphi|^2+(\Delta\varphi)^2+\langle\nabla\varphi,\nabla\Delta\varphi\rangle+|\nabla\varphi|^2$. Bochner's formula on $S^2$, $\frac12\Delta|\nabla\varphi|^2=|\nabla^2\varphi|^2+\langle\nabla\varphi,\nabla\Delta\varphi\rangle+|\nabla\varphi|^2$, turns this into
-$$D=\Delta|\nabla\varphi|^2+2\det\nabla^2\varphi .$$
-$D$ is even and continuous, and the cosine transform is injective on even functions; so $D\equiv c$. (For $\varphi\in C^3$ all terms are continuous.) At a maximum point of $|\nabla\varphi|^2$ either $\nabla\varphi=0$, and then $\varphi$ is constant, or $0=\nabla|\nabla\varphi|^2=2\nabla^2\varphi\,\nabla\varphi$, so $\det\nabla^2\varphi=0$ and $c=\Delta|\nabla\varphi|^2\le0$. But $4\pi c=\int D=\int|\nabla\varphi|^2$. Hence $\nabla\varphi=0$, and $\varphi=0$ because $\varphi$ is odd. $\square$
+(In 7.3 and 7.4 the letter $n$ is the dimension of the sphere; $n_1$ is a normal vector, as before.) Let $n=d-1$, $S=S^n$. For $\theta\in S$ let $G(\theta)=|\langle u,\theta\rangle|$. In the sense of distributions $\nabla^2G+G\,g=2\,\delta_{C_u}\,u\otimes u$ ($g$ is the metric; for a smooth function $\gamma(\langle u,\theta\rangle)$ the left side is $\gamma''\,\nabla s\otimes\nabla s+(\gamma-s\gamma')g$, $s=\langle u,\theta\rangle$). So for every symmetric tangential $C^2$ tensor field $T$
+$$\int_{C_u}T(u,u)=\frac12\int_S|\langle u,\theta\rangle|\,(\operatorname{div}\operatorname{div}T+\operatorname{tr}T)\,d\sigma(\theta).$$
+Take $T=\nabla\varphi\otimes\nabla\varphi$ and $X=\Delta\varphi\in C^1$. By Bochner's formula $\frac12\Delta|\nabla\varphi|^2=|\nabla^2\varphi|^2+\langle\nabla\varphi,\nabla X\rangle+(n-1)|\nabla\varphi|^2$
+$$D:=\operatorname{div}\operatorname{div}T+\operatorname{tr}T=\langle\nabla X,\nabla\varphi\rangle+X^2+\tfrac12\Delta|\nabla\varphi|^2+|\nabla\varphi|^2=2\langle\nabla\varphi,\nabla X\rangle+X^2+|\nabla^2\varphi|^2+n|\nabla\varphi|^2 .$$
+$D$ is even and continuous, and the cosine transform is injective on even functions; so $D\equiv c$, and $c$ is the mean value of $|\nabla\varphi|^2$. At a point where $|X|$ is maximal, $\nabla X=0$ and $c\ge X^2+|\nabla^2\varphi|^2\ge(1+\frac1n)\max X^2$.
+On the other hand $n\int\varphi^2\le\int|\nabla\varphi|^2=-\int\varphi X$ because $\varphi$ is odd, so $\int|\nabla\varphi|^2\le\frac1n\int X^2$ and $c\le\frac1n\max X^2$. Hence $X=0$ and $\varphi=0$. $\square$
+
+(For $d=3$ also $D=\Delta|\nabla\varphi|^2+2\det\nabla^2\varphi$, and one can look at the maximum of $|\nabla\varphi|$ instead, where the determinant vanishes.)
+
+### 7.4 Theorem 4
+
+This is the same method in its shortest form: near a ball (and for $k=d-1$) the spectral gap of the sphere replaces the isoperimetric inequality.
+
+Let $n=d-1$, $p=k$, $m=n/p\in[1,2)$, $\omega=\sigma(S^n)$; $C$ stands for constants that depend only on $d$.
+
+**Setting.** The $k$-volume of $K\cap H$ is $\frac1{2k}\int_{S^n\cap H}(\rho_K^k+\rho_L^k)$, and the Radon transform over the $k$-dimensional subspaces is injective on even continuous functions. So after a dilatation (H1) holds: $\rho_K^p+\rho_L^p=2$. If $K$ is close to $B$, we have (with a new $\varepsilon$) $e^{-\varepsilon}\le\rho_K\le e^\varepsilon$. Lemmas 1 and 2 hold in $\mathbb R^d$ with the same proofs:
+$\rho_K\in C^{1,1}$, $s_K+s_L=2\varrho$ almost everywhere with a constant $\varrho$, $s_K,s_L>0$ almost everywhere, and with $a=\rho_K^p$, $b=2-a$, $\kappa=\frac ab$
+$$h_K(N)=\frac{\rho_K}{\sqrt{1+x}},\qquad s_K(N)=\frac{\rho_K^n(1+x)^{(n+2)/2}}{\det B},\qquad\tfrac12aB+\tfrac12b\tilde B=I+(1+p)\kappa\,v\otimes v .$$
+$\omega\varrho=S_K(S^n)=\int\rho_K^n\sqrt{1+x}\,d\sigma$ is the surface area of $K$. Assume $\rho_K\not\equiv1$, and define $\Omega$, $F=-\log\rho_K$, $U$, $q=Q^{-1/n}$, $\eta=1-q$ as before, with $Q=\operatorname{ess\,sup}_Us_K/h_K^n$. We claim that
+$$(n+1)\,q>1.\tag{7.4}$$
+Near the ball: $\varrho\le e^{n\varepsilon}$ and $s_K\le2\varrho$, so $Q\le3$ for small $\varepsilon$. For $k=d-1$ and $a_0:=\min\rho_K^n\ge\frac{4(n+1)}{(n+2)^2}$ (this is the hypothesis in the last sentence of the theorem): $K\subset2^{1/n}B$, so $\varrho\le2$ and $Q\le\frac{2\varrho}{a_0}\le\frac{(n+2)^2}{n+1}<(n+1)^n$.
+As in Lemma 3, $\det B\ge(1+x)^{n+1}/Q$ almost everywhere in $\Omega$, so $\operatorname{tr}B\ge nq(1+x)^{(n+1)/n}\ge nq+(n+1)qx$ and
+$$-\Delta F=n+x-\operatorname{tr}B\le n\eta-((n+1)q-1)x\le n\eta\quad\text{in }\Omega;\qquad Q>1 .$$
+
+**Upper bound.** The function that is $F$ on $\Omega$, $-F(-\theta)$ on $-\Omega$ and $0$ elsewhere is Lipschitz and odd. So $n\int_\Omega F^2\le\int_\Omega|\nabla F|^2=\int_\Omega F(-\Delta F)\le n\eta\int_\Omega F$, and with $|\Omega|\le\frac\omega2$: $\int_\Omega F^2\le\frac12\eta^2\omega$, $\int_\Omega|\nabla F|^2\le\frac12n\eta^2\omega$. Next
+$$2\varrho-2=\frac2\omega\int_\Omega\Big(\rho_K^n\sqrt{1+x}+\rho_L^n\sqrt{1+\kappa^2x}-2\Big)d\sigma .$$
+For $p=n$ the integrand is at most $\frac12(ax+b\kappa^2x)=\kappa x\le x$. For $p<n$ and $K$ near $B$ it is at most $(1+C\varepsilon)[n(n-p)F^2+x]$, because $e^{-nF}+(2-e^{-pF})^{n/p}=2+n(n-p)F^2+O(F^3)$. So
+$$2\varrho\le2+n\eta^2\ \ (p=n),\qquad2\varrho\le2+(1+C\varepsilon)\,n(1+n-p)\,\eta^2\ \ (p<n).\tag{7.5}$$
+
+**Lower bound.** Choose $\theta$ and $n_1=\tilde N(\theta)$ as in the proof of Lemma 6, and let $\tilde t=1+\kappa^2x$, $A=2-b\,\tilde t^{-p/2}\in[a,1)$. As there, $h_K(n_1)^p\ge A$, and the trace of the matrix identity gives $\frac12b(\det\tilde B)^{1/n}\le W:=1+\frac{1+p}n\kappa x-\frac12qa(1+\frac{n+1}nx)$. Hence (up to an arbitrarily small error, from the choice of $\theta$)
+$$2\varrho\ \ge\ \Phi:=QA^m+\frac{b^{n+m}\,\tilde t^{(n+2)/2}}{(2W)^n}.\tag{7.6}$$
+
+*Case $p=n$.* Let $\kappa_n=\frac{2(n+1)}{n^2+2n+2}$. We have $\kappa\ge\kappa_n$: near the ball this is clear, and in the other case $\kappa\ge\frac{a_0}{2-a_0}\ge\kappa_n$. Let $e=\frac n2+1+\frac1n$. Then $W\le\tilde t^e(1-\frac12qA)$. Indeed the right side is $(1-q)\tilde t^e+\frac12qb\,\tilde t^{1+1/n}\ge(1-q)(1+e\kappa^2x)+\frac12qb(1+\frac{n+1}n\kappa^2x)$, and by $a+b=2$, $b\kappa^2+a=2\kappa$ this exceeds $W$ by at least $\eta\kappa x(e\kappa-\frac{n+1}n)\ge0$.
+Since $b=(2-A)\tilde t^{n/2}$, the second term of $\Phi$ is at least $\frac{(2-A)^{n+1}}{(2-qA)^n}=(2-A)(1+\eta z)^{-n}$, $z=\frac A{2-A}\le1$. With $c=\frac{n(n+1)(n+2)}6$,
+$$(1-\eta)^{-n}\ge1+n\eta+\tfrac{n(n+1)}2\eta^2+c\,\eta^3,\qquad(1+\eta z)^{-n}\ge1-n\eta z+\tfrac{n(n+1)}2\eta^2z^2-c\,\eta^3z^3,$$
+so $2\varrho\ge2+n(n+1)\eta^2z+c\,\eta^3A(1-z^2)\ge2+n(n+1)\kappa_n\eta^2$, because $z\ge\kappa$. But $(n+1)\kappa_n>1$. This contradicts (7.5).
+
+*Case $\frac n2<p<n$, $K$ near $B$.* Here $a$, $b$, $\kappa$, $\tilde t$ are $1+O(\varepsilon)$ and $x=O(\varepsilon)$ (as $1+x=\rho_K^2/h_K(N)^2$). First, $\Phi$ increases with $x$: since $mp=n$,
+$$\partial_x\Phi=\tfrac n2Q+(2-q)^{-n}\Big[\frac{n+2}2-\frac{2(1+p)-(n+1)q}{2-q}\Big]+O(\varepsilon)\ \ge\ \tfrac n2\big(Q-(2-q)^{-n}\big)+2(2-q)^{-n-1}-C\varepsilon>0,$$
+because $1+p\le n$ and $\frac{2n-(n+1)q}{2-q}=n+1-\frac2{2-q}$. So $\Phi\ge\Phi|_{x=0}=Qa^m+b^m(1+\eta\frac ab)^{-n}$. Let $a=1-\alpha$, $b=1+\alpha$. The two inequalities for $(1-\eta)^{-n}$ and $(1+\eta z)^{-n}$ (now $z=\frac ab\le1$), together with
+$a^m+b^m\ge2+m(m-1)\alpha^2$ and $b^{m-1}-a^{m-1}\le2(1+C\varepsilon)(m-1)\alpha$, give
+$$2\varrho\ge2+(m-1)\big[m\alpha^2-2(1+C\varepsilon)n\eta\alpha\big]+(1-C\varepsilon)n(n+1)\eta^2\ \ge\ 2+(1-C\varepsilon)\,n(1+p)\,\eta^2,$$
+since $n(n+1)-\frac{m-1}mn^2=n(1+p)$. As $2p\ge n+1$, we have $1+p>1+n-p$, and this contradicts (7.5) if $\varepsilon$ is small.
+
+So $\rho_K\equiv1$. $\square$
 
 ## 8. Numerical tests (not part of the proof)
 
 * (3.2), (3.4), $h_K(N)$ and (3.1) for bodies without symmetry, against the curvature of the level set $\|y\|_K=1$ computed by finite differences: agreement to $10^{-5}$ or better.
 * The inequalities (4.1) and (5.3) and the estimate of $W/\tilde t$, at 400 random points of such bodies: no violation, the smallest slack about $10^{-5}$.
 * For 19 bodies of revolution that satisfy (H1) (not (H2)): $d\ge4^{-\eta}$, $\frac1{4\pi}S_K(S^2)-1\le D_p(\eta)$ and $s_K(n_1)+s_L(n_1)\ge\min f_p$ hold; the last one with equality when the extremal normal is the axis. So Lemma 6 is sharp, and the two sides of (7.1) are far apart for every non-trivial body that satisfies (H1).
+* The inequalities $\Phi\ge2+n(1+p)\eta^2(1-O(\varepsilon))$ and $\Phi\ge2+n(n+1)\kappa_n\eta^2$ of Section 7.4 on grids for $n\le40$ (`code_A/higher_dimension.py`): correct, with these constants.
 
 ## 9. Bearing on N110, and Lemma V
 
@@ -245,17 +292,18 @@ $D$ is even and continuous, and the cosine transform is injective on even functi
 If $\mathrm IK$ and $\Pi K$ are balls, then $K$ is a ball (Theorem 2). The third pair, $\mathrm CK$ and $\Pi K$, is Bonnesen's question N110. Consequence: a body $K\subset\mathbb R^3$, not a ball, with $M_K\equiv c_1$, $P_K\equiv c_2$ has no interior point through which all plane sections have the same area, and no equichordal point.
 
 **Why the method does not reach N110.** The proof uses that both hypotheses are pointwise relations between antipodal points (of the radial function, of the curvature as a function of the normal). The position of the maximal section in direction $u$ depends on the whole circle $C_u$, and there is no such relation for $M_K$.
-At second order at the ball one has $V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-2\pi m_u^2$, $m_u$ the mean of $\partial_u\varphi$ over $C_u$. Proposition 3 settles the case without the mean term. The mean term adds to $D[\varphi]$ the function $-2\pi\,\mathcal C^{-1}[m^2]$ ($\mathcal C$ the cosine transform), a non-local term of the same order: on the part of $\varphi$ of high frequency it acts as a first-order
+At second order at the ball one has $V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-2\pi m_u^2$, $m_u$ the mean of $\partial_u\varphi$ over $C_u$. Proposition 3 settles the case without the mean term. The mean term adds to $D$ the function $-4\pi\,\mathcal C^{-1}[m^2]$ ($\mathcal C$ the cosine transform), a non-local term of the same order: on the part of $\varphi$ of high frequency it acts as a first-order
 operator with the symbol $-2i|\xi|m(\xi/|\xi|)$, which is not a vector field, and the maximum principle fails.
 
 **Attempts on Lemma V that failed.**
-1. *Multiplier.* Without the mean term $\int_{S^2}(D-\bar D)(\Delta\varphi)^2\ge\frac34\int(\Delta\varphi)^4$. With the mean term the corresponding quartic form is negative for some $\varphi$ of degree 15: the first-order non-local operator does not cancel on triads of frequencies.
+1. *Multiplier.* Without the mean term $\int_{S^2}(D-\bar D)(\Delta\varphi)^2\ge\frac34\int(\Delta\varphi)^4$ for odd $\varphi\perp H_1$. With the mean term the corresponding quartic form is negative for some $\varphi$ of degree 15: the first-order non-local operator does not cancel on triads of frequencies.
 2. *Quantitative version.* The infimum of $\|\mathcal C^{-1}(V_\varphi-\bar V_\varphi)\|_{L^2}\,\|\Delta\varphi\|_{L^2}^{-2}$ over odd $\varphi\perp H_1$ of degree $\le L$ was computed for $L\le25$ [numerical]; its square times $4\pi$ is $0.39$ for $L=25$ and fits $0.247+3.57/L$; the minimizers are zonal. This suggests that Lemma V is true, even for $\varphi\in H^2(S^2)$. We have no proof.
 3. *Non-linear solutions.* A new wave added to $\varphi$ is seen by $\mathcal C^{-1}V$ at first order unless its direction $\nu$ satisfies $\partial_\nu\varphi=m_\nu$; so convex integration is possible at most in low regularity, and smooth solutions are overdetermined (they have to be smooth at both ends of the characteristics).
 
 Smallest missing step: Lemma V, unchanged.
 
-**Still open near the new theorems:** dimension $d\ge4$ (chords, or central hyperplane sections, together with constant brightness); the $i$-chord functions $\rho(\theta)^i+\rho(-\theta)^i$ for other $i$.
+**Still open near the new theorems.** (a) The global statements for $d\ge4$. For hyperplane sections ($k=d-1$) the two bounds of the method contradict each other also for $d=4,5,6$ without any extra hypothesis, at least for $Q\le d^{\,d-1}$, but not for $d=7$ [numerical, `code_A/higher_dimension.py`, not claimed].
+(b) Chords ($k=1$) and sections of dimension $k\le\frac{d-1}2$ in $\mathbb R^d$, $d\ge4$, even near the ball: for $k=1$, $d=4$ the leading terms of the two bounds compare the wrong way.
 
 ## 10. Literature and novelty
 
@@ -264,8 +312,8 @@ Gardner's update of *Geometric Tomography* (version 3.0, September 2026) does no
 * Constant width and constant brightness: Nakajima 1926 (smooth), Howard 2006. Constant width and an equichordal point (the difference body and the chordal symmetral are balls): [MM96]. $\mathrm IK$ and $\mathrm CK$ balls: [MM96, Theorem 3].
 * For two arbitrary bodies, equal central sections and equal projections do not imply congruence (Ryabogin–Yaskin 2013). Bodies with only one of the properties (H1), (H2) exist in abundance.
 
-Verdict: Theorem 1 NEW AS FAR AS WE CAN TELL (answers a printed question of Gardner). Theorem 2 NEW AS FAR AS WE CAN TELL (we did not find the question printed). Proposition 3 NEW AS FAR AS WE CAN TELL, short.
-Standard tools: Talenti's method of level sets, the isoperimetric inequality on the sphere, Cauchy's formula, injectivity of the Funk and cosine transforms.
+Verdict: Theorem 1 NEW AS FAR AS WE CAN TELL (answers a printed question of Gardner). Theorems 2 and 4 NEW AS FAR AS WE CAN TELL (we did not find these questions printed). Proposition 3 NEW AS FAR AS WE CAN TELL, short.
+Standard tools: Talenti's method of level sets, the isoperimetric inequality and the spectral gap of the sphere, Cauchy's formula, injectivity of the Radon and cosine transforms.
 
 ## 11. Steps an auditor should attack hardest
 
@@ -274,12 +322,13 @@ Standard tools: Talenti's method of level sets, the isoperimetric inequality on 
 3. Lemma 3 for $Q\ge9$ and the definition of $Q$ as a supremum over $U$ only.
 4. Lemma 7(b): the rearranged inequality (6.1), the comparison argument, the weighted inequality; Lemma 4 for $C^{1,1}$ functions.
 5. Lemma 8 and the final inequalities (7.2), (7.3): the code, and Table 1.
+6. Theorem 4: the exponents in dimension $n=d-1$, the sign of $\partial_x\Phi$, and the algebra for $p=n$.
 
 ## 12. Proposed text for the sheet N110 (section "Our progress")
 
 ```latex
-\item[(iv)] \emph{Sections or chords through a fixed point.} The third pair of the three classical bodies is settled in $\R^3$, and so is a companion
-question of Gardner \cite[Question~13]{RYZ12}.
+\item[(iv)] \emph{Sections or chords through a fixed point.} If the sections through a fixed point replace the maximal sections, the answer is yes in $\R^3$, and also for chords through a point; the
+latter is a companion question of Gardner \cite[Question~13]{RYZ12}.
 \begin{thm} Let $K\subset\R^3$ be a convex body with $o$ in its interior and with $P_K$ constant. If all chords of $K$ through $o$ have the same length,
 or if all sections of $K$ by planes through $o$ have the same area, then $K$ is a ball centred at $o$.
 \end{thm}
@@ -289,8 +338,11 @@ support function, $K\ne$ ball, and $Q$ the essential supremum of $s/h^2$ over th
 $\Delta\log\rho\le2(1-Q^{-1/2})$ for $Q\le9$, and the isoperimetric inequality on the sphere bounds the surface area of $K$ from above. At a normal where $Q$ is attained, the
 relation between the curvatures at the two ends of a chord bounds the sum of the values of $s$ at two opposite normals, which is constant, from below. The
 two bounds contradict each other for every $Q>1$; for $Q$ in a compact interval this is an inequality between elementary functions, checked with a table (chords) and by interval arithmetic (both cases).
-\item[(v)] \emph{Lemma V without the mean term.} If $\varphi\in C^3(S^2)$ is odd and $\int_{C_u}(\partial_u\varphi)^2$ is constant, then $\varphi=0$: this integral is the cosine
-transform of $\Delta|\nabla\varphi|^2+2\det\nabla^2\varphi$, and at a maximum of $|\nabla\varphi|$ the determinant vanishes.
+\item[(v)] \emph{Higher dimension.} Near a ball the same holds in $\R^d$, $d\ge3$, for sections of dimension $k$ through a point, $\frac{d-1}2<k\le d-1$: there is $\eps_d>0$ such that a convex body
+between $(1-\eps_d)B$ and $(1+\eps_d)B$, with constant $P_K$ and with $k$-dimensional sections through $o$ of constant $k$-volume, is a ball centred at $o$. For $k=d-1$ it is enough that $K$ contains a ball
+with centre $o$ whose central sections have at least $4d/(d+1)^2$ times the volume of those of $K$.
+\item[(vi)] \emph{Lemma V without the mean term.} If $\varphi\in C^3(S^{d-1})$ is odd, $d\ge3$, and $\int_{C_u}(\partial_u\varphi)^2$ is constant, then $\varphi=0$: the integral is the cosine
+transform of $\langle\nabla\varphi,\nabla X\rangle+\frac12X^2+\frac12|\nabla^2\varphi|^2+\frac{d-1}2|\nabla\varphi|^2$, $X=\Delta\varphi$, and one looks at the maximum of $|X|$.
 ```
 
 Bibliography: [RYZ12] D. Ryabogin, V. Yaskin, A. Zvavitch, *Harmonic analysis and uniqueness questions in convex geometry*, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. 25 (2013), 327–337. [MM96] E. Makai Jr., H. Martini, *On bodies associated with a given convex body*, Canad. Math. Bull. 39 (1996), 448–459.
@@ -298,4 +350,4 @@ Bibliography: [RYZ12] D. Ryabogin, V. Yaskin, A. Zvavitch, *Harmonic analysis an
 
 ## 13. Code
 
-`code_A/verify_boxes.py`: the interval-arithmetic verification (output `verify_boxes.out`; about two seconds). `code_A/table1.py`: Table 1 (output `table1.out`). `code_A/test_bodies.py`: tests on bodies of revolution (output `test_bodies.out`).
+`code_A/verify_boxes.py`: the interval-arithmetic verification (output `verify_boxes.out`; about two seconds). `code_A/table1.py`: Table 1 (output `table1.out`). `code_A/test_bodies.py`: tests on bodies of revolution (output `test_bodies.out`). `code_A/higher_dimension.py`: floating point tests for Theorem 4 and for higher dimension (output `higher_dimension.out`).

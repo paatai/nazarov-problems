@@ -1,4 +1,4 @@
-"""The block T_omega|M_4 in spherical harmonics, from the raw definition (2.4) of omega on great circles.
+"""The block T_omega|M_4 in spherical harmonics, from the raw definition (2.3) of omega on great circles.
 No use of Lemma 4.1, of the Volterra equation or of the pole conditions. Same bodies as in own_determinant.py."""
 import numpy as np, sys
 from own_determinant import Profile, Solver, Dmatrix, comp, X20, W20

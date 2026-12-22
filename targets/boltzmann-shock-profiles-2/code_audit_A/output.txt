@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+
+== check_estimates.cpp
+(1),(4): n, sup (g^2/4-p)/(xi^2+xi*^2) for min<=N/50, sup (-p)/(g(|xi|+|xi*|)), sup of P(A^c) minus the bound (3.3)
+  n=   100       1.792    0.4944    -0.0014
+  n=  1000       1.787    0.4933    -0.0000
+  n= 10000       1.779    0.4809    -0.0000
+(2),(3): tau, sup over random pairs of the quotient in (2.6) and in 9.3
+  tau= 1.0e-04    0.9121    0.1844
+  tau= 1.0e-03    0.8876    0.4313
+  tau= 1.0e-02    0.8448    0.8801
+  tau= 1.0e-01    0.7661    1.2703
+  tau= 1.0e+00    0.7189    0.8386
+  tau= 4.0e+00    0.1693    0.2666
+  tau= 1.6e+01    0.0047    0.0079
+  tau= 4.0e+01    0.0000    0.0000
+
+== gauss_dsmc.cpp (arguments 1 0 1 Mach 50 3)
+Mach   1.5 (flux error 0.015): c=0.1,0.25,0.5,1: sup_x 0.229 0.653 1.692 8.168 | M_-: 0.155 0.443 1.151 4.640 | M_+: 0.225 0.643 1.666 7.104 | sup rho/rho_+ 1.013 | sup marginal*a/rho_* 1.85
+Mach   3.0 (flux error 0.013): c=0.1,0.25,0.5,1: sup_x 0.256 0.707 1.716 6.199 | M_-: 0.120 0.332 0.796 2.413 | M_+: 0.253 0.700 1.695 5.618 | sup rho/rho_+ 1.009 | sup marginal*a/rho_* 2.94
+Mach  10.0 (flux error 0.011): c=0.1,0.25,0.5,1: sup_x 0.263 0.717 1.682 5.032 | M_-: 0.107 0.289 0.662 1.778 | M_+: 0.263 0.716 1.678 5.008 | sup rho/rho_+ 1.004 | sup marginal*a/rho_* 5.26
+Mach  50.0 (flux error 0.010): c=0.1,0.25,0.5,1: sup_x 0.265 0.720 1.683 4.975 | M_-: 0.105 0.284 0.649 1.721 | M_+: 0.264 0.717 1.676 4.949 | sup rho/rho_+ 1.003 | sup marginal*a/rho_* 18.17

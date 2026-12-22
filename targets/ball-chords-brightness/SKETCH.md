@@ -43,5 +43,6 @@ $r^2-1$, larger than $D(Q)$ for every $Q>1$. So $Q\le1$ and $K$ is a ball. Numer
 
 * The claim above is proved, for chords and for central sections: `constructor_A.md`, Theorems 1 and 2; short claims in `MAIN_READY.txt`. For $Q\ge9$ the plan needed one more step, a lower bound for $\min\rho$ from the
   supersolution inequality for $\rho^{-\gamma}$, $\gamma=1-3Q^{-1/2}$ (Lemmas 7, 8). The final elementary inequality is checked by hand for chords (Table 1) and by interval arithmetic in both cases.
-* Lemma V without the mean term: Proposition 3.
+* Lemma V without the mean term, in all dimensions: Proposition 3.
+* 07:10 PT: the method gives short exact estimates near a ball in all dimensions for sections of dimension $k>\frac{d-1}2$ through a point (Theorem 4); for hyperplane sections a mild lower bound for the inner ball is enough.
 * Lemma V itself and N110 stay open; what was tried is in Section 9 of `constructor_A.md`.

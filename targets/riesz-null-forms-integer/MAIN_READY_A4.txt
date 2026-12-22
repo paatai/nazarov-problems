@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+constructor_A4.md (Theorems 8-11): duality s <-> d-s for the three-point forms; all pairs with d-s <= 13 are positive.
+PRIORITY: the duality and the range d-s <= 13 were found and verified earlier in targets/square-function-sio-direct (constructor_A4.md, AUDIT.md Part 3, 06:50 PT). This file is an INDEPENDENT SECOND PROOF (no Fourier transform; Euler's transformation of 2F1 and the wave operator).
+New here only: Theorem 8(a) for every kernel with (A1), (A2) (from the larger to the smaller order); for even d the new kernels are rational functions, Box^k B; the duals (16,65), (15,76), (14,115) of the pairs of constructor_A3.md; Theorem 11 (no pair with s >= 61, d-s >= 32 is positive).
+Tests: code_A4/check_duality.py (exact), check_quadrature.py, check_fibre.py (numerical), ranges.py (bookkeeping), with outputs.
+Files: constructor_A4.md, blind_statements_A4.md, blind_hints_A4.md, code_A4/.
+Time: Tue Dec 22 07:11:21 AM PST 2026
+md5 of constructor_A4.md: f705cbcf31f027bd0d56bc262a8cf8cd

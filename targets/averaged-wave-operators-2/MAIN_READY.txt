@@ -1,22 +1,22 @@
 Curated by Paata Ivanisvili
-N013, averaged wave operators, second pass. Main proofs complete and re-read: 05:54 PT, 22 December 2026. Supplements: 07:00 PT.
-FINAL CLAIMS (main file with both supplements):
-1. Theorem A3 (item (a) of the sheet, in its original form with rank three; answer NO, with an exact criterion). For a finite measure mu on the
-   circle and U = multiplication by z on L^2(mu) the following are equivalent: (a) the averages of the past and of the future are asymptotically
-   equal for every bounded X; (b) the same for all X with rank(XU-UX) <= 3; (c) mu(B(x,2r))/mu(B(x,r)) -> 1 in mu-measure as r -> 0.
-   Three is optimal for singular mu (Bessonov). Version for pairs of unitary operators. Singular continuous measures of both kinds exist.
-2. Theorem B3 (item (b) of the sheet, answer YES). There is a singular measure without atoms such that for EVERY r >= 3 there is X with
+N013, averaged wave operators, second pass. FINAL VERSION: constructor_A_v2.md (self-contained, complete proofs, re-read), 07:10 PT, 22 December 2026.
+CLAIMS
+1. Theorem A (item (a) of the sheet, in its original form; answer NO, with an exact criterion). For a finite measure mu on the circle and
+   U = multiplication by z on L^2(mu) the following are equivalent: (a) the averages of the past and of the future are asymptotically equal for
+   every bounded X; (b) the same for all X with rank(XU-UX) <= 3; (c) mu(B(x,2r))/mu(B(x,r)) -> 1 in mu-measure as r -> 0.
+   Rank three is optimal for singular mu (Bessonov). Version for pairs of unitary operators. Singular continuous measures of both kinds exist.
+2. Theorem B (item (b) of the sheet; answer YES). There is a singular measure without atoms such that for EVERY r >= 3 there is X with
    rank(XU-UX) = r for which the averages of the past tend weakly to I and those of the future to 0. For r <= 2 impossible (Bessonov).
 3. Rank <= 2: known (Bessonov 2012); no counterexample of rank 2 exists.
 FILES
-constructor_A.md    main report, unchanged since 05:55 PT: Theorem A with rank <= 5, Theorem B with rank <= 5
-supplement_B3.md    Theorem B for every rank r >= 3 (uses Sections 3, 7-10 of the main file)
-supplement_A3.md    Theorem A with rank three (uses Sections 3, 4, 5.1 and Remark 6.2 of the main file; replaces Sections 5.2-6); sheet text in R9
-blind_statements_A.md, blind_hints_A.md, blind_statements_B3.md, blind_statements_A3.md, blind_hints_A3.md, code_A/
-Shortest way through the proofs of the final claims: main file 3, 4, 5.1, supplement_A3 (Theorem A3); main file 7-10, supplement_B3 (Theorem B3).
+constructor_A_v2.md        final version; only this file has to be audited (attack list: Section 17; sheet text: Section 18)
+blind_statements_A_v2.md   statements for a blind reconstruction; hints: blind_hints_A.md ((c) => (a), Theorem B), blind_hints_A3.md ((b) => (c))
+code_A/                    check_dual.py (Theorem A), check_rank3.py (Theorem B), outputs .txt; check_theorem_A.py, check_theorem_B.py: first version
+EARLIER STAGES (kept, not needed for an audit): constructor_A.md (05:55 PT, unchanged, both theorems with rank <= 5), supplement_A3.md, supplement_B3.md,
+blind_statements_A.md, blind_statements_A3.md, blind_statements_B3.md, SKETCH.md
 MD5
+6923084c56540f50c7b9ebb6c7a4045c  constructor_A_v2.md
+3dc97abab78ff8e868c9353782099d4d  blind_statements_A_v2.md
 cf789aa6bf67470e4f9640b16f43627b  constructor_A.md
+1e78f4b8d48c4fd91506a8b36e99a37f  supplement_A3.md
 89274656feb42beb2afad1ade1c57919  supplement_B3.md
-8f140fe843f9890cdc1c71d937b0cddd  supplement_A3.md
-7e1d07999ae1c7358dd6df7995d476b7  blind_statements_A3.md
-43b366afd8724821dbfd797421cc5109  blind_statements_B3.md

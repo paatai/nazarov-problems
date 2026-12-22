@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — zygmund-exponent-3 (problem N133, the exponent β* in the quantitative Zygmund theorem)
 
-Tuesday 22 December 2026. **First version 07:05 PT.** Final version: see the last line.
+Tuesday 22 December 2026. First version: 06:45 PT, md5 `1f8a520e5ab945861429c50e597fee99` (its header said 07:05 PT, which was wrong). Final version: see the last line. Sections 1–7 are unchanged since the first version, except for this paragraph; corrections to them are collected in Section 11. A second reader works with the text of Sections 3–5 of the first version.
 
 Audited file: `constructor_A.md`, md5 `f2ae08215dd116bb0e21ab52291aaee9` (this is the md5 in `MAIN_READY.txt`, 06:18 PT; the order of this audit named the earlier md5 `349401d7b67ba886fe673ddf8fb2ceb6`). Read before: sheet N133, `paper/zygmund-exponent` (Sections 5, 7, 8), `targets/hadamard-log-power/audit_hostile_A.md` (Section 7). I did not open any `blind_*` file of this folder. Notation of the target: 𝕋 = ℝ/ℤ, C(E,Λ), R(Λ), arc-set, θ-thin gap, cl_θ, M_θ.
 
@@ -128,16 +128,41 @@ So the simplest instances that remain are those with *irregular* positions (inst
 
 ## 8. Literature search
 
-(to be completed in the final version)
+22 December 2026, 06:44–06:50 PT. Eight web searches (quantitative Zygmund theorem and B₂ spectra; Remez and Turán type inequalities and thin gaps; Λ(p)-sets; spreading lemmas; propagation of smallness on porous sets); nine queries to the arXiv interface, sorted by date (metadata only; three of them gave no hits); OpenAlex: the eight works that it lists as citing Kovrizhkin (2003), and four searches from 2023 on; Crossref: two searches from 2024 on. I read the lists and the abstracts or excerpts, and searched the text of the four papers marked * for the relevant statements; I did not read any of them completely.
+
+Nearest results:
+- Kovrizhkin, J. Math. Anal. Appl. 288 (2003): exponent 2 with a logarithm; already on the sheet.
+- *Saucedo and Tikhonov, arXiv:2603.21950: quotes Nazarov's theorem with an unspecified constant C(|E|,N); already on the sheet.
+- *Nazarov, Nishry and Sodin, arXiv:1301.0529, Lemma 2.3 ("spreading lemma", after Nazarov 1993): the set grows by ½|(E+nτ)∖E| at the cost (Cn³/|(E+nτ)∖E|²)^{2n+1}. This is the nearest relative of Lemma 1. There the gain is the measure of the part of a translate outside E, and a logarithm of the gain enters the cost; Lemma 1 gains a fixed proportion at the cost e^{Cn}, for unions of arcs without thin gaps.
+- *arXiv:2606.24823 (June 2026; a proof of the Turán–Nazarov inequality for measurable sets) and *arXiv:2607.17505 (July 2026; Turán–Nazarov inequality for sets of fractional dimension): a fixed number of frequencies, not B₂ spectra; no statement on gaps.
+- Borichev, Nazarov and Sodin, arXiv:math/0301217 ("polynomial spreading lemma"): algebraic polynomials.
+
+I found no improvement of 1 ≤ β* ≤ 2, no growth lemma in terms of the lengths of gaps and components, and nothing on periodic holes for these spectra.
 
 ## 9. Wording accepted for the sheet
 
-(to be completed in the final version; provisional text)
+**(W1) Growth lemma.** "There is an absolute constant C with the following property. Let 0 < θ ≤ 1/16, and let G ≠ 𝕋 be a finite union of closed arcs such that every component g of 𝕋∖G satisfies |g| > θ(|c| + |c′|), where c and c′ are the components of G next to g (c = c′ if G is one arc). Then there is a finite union of closed arcs G₁ ⊃ G, depending only on G and θ, with |G₁| ≥ (1 + θ/16)|G| and ∫_{G₁}|f|² ≤ e^{CR(Λ)/|G|}∫_G|f|² for every Λ with 1 ≤ R(Λ) < ∞ and every f ∈ L²_Λ." New as far as we can tell; a short consequence of Steps 1 and 4 of the proof of the power 2 on the sheet and of growth at the median length of the components.
 
-*Without a further check:*
+**(W2) Thin gaps, known cases.** "Let cl_θ(F) be the set that is obtained from a finite union of closed arcs F by filling all gaps with |g| ≤ θ(|c| + |c′|) and repeating this until no such gap is left. Then ∫_{cl_θ(F)}|f|² ≤ e^A∫_F|f|² with A = CR²/|F|²; with A = C(R/|F|)log(2K) if F has at most K components; and with A = C(R/|F|)log(2R/|F|) if F is the closure of a periodic Swiss-cheese set that satisfies: central holes of one relative size ρ ≤ 1/(n+1) at every level, n = ⌊8R/|F|⌋; ρQ ∈ 4ℕ and (1−ρ)Q even, where Q is the ratio of consecutive scales; d₁ < |F|/2 for the coarsest scale d₁; an arc of M ≥ 8 cells of length d₁; at most n levels." These are not new: ∫_{cl_θ(F)}|f|² ≤ ‖f‖², so they repeat the bounds for C(F,Λ) that are already on the sheet.
 
-"Let 0<θ≤1/16. Let G ≠ 𝕋 be a finite union of arcs such that every gap g between neighbouring components c, c′ satisfies |g| > θ(|c|+|c′|). Then there is a finite union of arcs G₁ ⊃ G with |G₁| ≥ (1+θ/16)|G| and ∫_{G₁}|f|² ≤ e^{CR(Λ)/|G|}∫_G|f|² for all f ∈ L²_Λ. So a loss larger than e^{CR/|G|} in one growth step can come only from thin gaps. We do not know how to fill thin gaps at many scales with any exponent below 2."
+**(W3) The equivalence, only as a remark.** "The inequality of (W2) with e^{A_R|F|^{−β}} for *all* finite unions of arcs F is only another form of log C(E,Λ) ≤ A_R μ(E)^{−β}: to every F one can add a finite union of arcs of arbitrarily small measure whose θ-closure is 𝕋." No statement that β* "is reduced to" or "is decided by" thin gaps.
+
+**(W4) What is open.** "By the lemma, growth by a fixed proportion at the cost e^{CR/|G|} is in question only for sets with thin gaps. We do not know how to fill thin gaps at many scales with an exponent below 2." No statement that the periodic case is open for L ≫ n levels.
+
+**(W5) Only after a positive second reading:** Propositions A and B as stated in Sections 5 and 4 with the corrections of Section 11, marked "checked by a second reader, not reconstructed independently".
 
 ## 10. Code
 
-`code_audit_A/combinatorics.py/.out` (closure, Lemma 1, stages; exact integers), `dust.py/.out` (Section 3; exact rationals), `periodic_batches.py/.out` (Section 5, counting step).
+All in `code_audit_A/`, evidence only; no verdict depends on it. `combinatorics.py/.out`: closure, Lemma 1, stages of §4.5 (exact integers). `dust.py/.out`: Section 3 (exact rationals). `periodic_batches.py/.out`: the counting step (2) of Section 5 (exact integers, random sampling of points and steps). `growth_general.cpp/.out`: the claim |U∖H| ≥ γ|H| in the growth step of Section 4, for sets of cells on a circle with 4096 cells, 1500 random sets for each of η = 1/2, 1/4, 1/16; no violation, smallest value of max(|H∖F|/|F|, |U∖H|/|H|) equal to 34.9γ. (A run with 16384 cells was stopped by a time limit after η = 1/2; smallest value 36.7γ.)
+
+## 11. Corrections to the first version
+
+None of them changes a verdict or a proof.
+- **Section 4, second paragraph, "Sets of small measure do not help here …".** Replace the sentence by the following precise statement. *For all arc-sets F and D, |D_η(F∪D) ∖ D_{2η}F| ≤ (4/η)|D|.* Proof: let x ∈ D_η(F∪D) with the scale s. If |D∩[x−s,x]| ≤ ηs and |D∩[x,x+s]| ≤ ηs, then x ∈ D_{2η}F. Otherwise |D∩[x−s,x+s]| > ηs, half of η times the length of this arc; cover a compact part of the set of these x by such arcs with multiplicity at most 2. So adding a set of small measure, which makes the θ-closure equal to 𝕋 in Section 3, changes D_η only on a set of small measure.
+- **Same paragraph, last sentence.** "For an arc F of length less than ½, D_ηF is the arc F itself" is false for η close to 1. Correct: for an arc F with |F| < 1 − η, D_ηF is the interior of F. (If x lies in the gap or is an end point of F, the two conditions give |𝕋∖F| ≤ 2ηs ≤ η.)
+- **Section 4, remark (3):** "for small η" means η ≤ 1/6. **Remark (2):** delete the second half ("Lemma 1 itself … neighbourhood"); it is only a way of speaking.
+- **Section 5, step (2), last display:** the last term of the middle expression is 16c₀²/c₁ (as in the explanation below it), not 8c₀²/c₁. The sum is still < 0.38.
+- **Section 5, remark (4):** the proportion for Q = n², ρ = n^{−2} was 0.97 at worst for n = 128 and 0.93 for n = 256. These two runs are outside the hypotheses with the constant c₀ = 2^{−13}.
+- **Section 6, F4:** add that the holes are central (Definition 5.1 of the paper) and that Theorem 5.8 itself needs only M ≥ 3 and any L; M ≥ 8 and L ≤ n are the hypotheses of Corollary 5.9.
+
+Final version: 07:09 PT.

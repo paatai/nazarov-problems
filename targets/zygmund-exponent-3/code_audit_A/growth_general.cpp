@@ -1,5 +1,6 @@
 // Curated by Paata Ivanisvili
-// Audit A of zygmund-exponent-3: the measure gain in Lemma 1' of Section 4 of audit_hostile_A.md, tested on random multi-scale unions of cells of a circle with N cells.
+// Audit A of zygmund-exponent-3: the measure gain in the growth step of the proof of Proposition B (Section 4 of audit_hostile_A.md), tested on random multi-scale unions of cells
+// of a circle with N = 4096 cells. (A run with N = 16384 was stopped by a time limit after eta = 1/2: 1500 sets, smallest value 36.70.)
 // F = union of cells; H = F and all cells whose centre has F-density >= 1-eta on both sides at a common scale; U = extension of the short components of H (length <= 8 delta*) by 1/16 of
 // their length on both sides. Claim: H is the circle, or |H minus F| >= gamma |F|, or |U minus H| >= gamma |H|, gamma = eta/288. Printed: the smallest value of max(gain of H, gain of U)/gamma.
 // Second part: adding to F random sets of small measure does not enlarge the set of the points with density on both sides by more than a small amount (contrast: the theta-closure).

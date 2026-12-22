@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Status audit, group 3: N029, N067, N235, N049, N181, N188, N116, N099, N109, N092; later N161, N125, N115, N186, N095
 
-FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:19 PT (work from 05:48 PT). Of the later problems N161 (recorded 06:09 PT), N115 (06:34 PT) and N125 (06:40 PT) are included. N186 and N095 are still recorded as partial; they are looked at again at the end.
+FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:19 PT (work from 05:48 PT). Of the later problems N161 (recorded 06:09 PT), N115 (06:34 PT), N125 (06:40 PT) and N095 (07:10 PT) are included. N186 is still recorded as partial; it is looked at again at the end.
 
 Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again (exceptions: the short proof on the sheet N161, the proof of N125, and the proof for all cubes in N049).
 
@@ -10,7 +10,7 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 
 | Problem | Verdict | Why | Proposed change |
 |---|---|---|---|
-| N029 | **B** | Answers the question that the source asks in words (how does the gain depend on the dimension): no decay. If the question is read as in the title of the sheet ("on n and on λ"), the order in λ is known only in part | `short_title` (it says "order λ²" without the restrictions); sheet and `our_status` are right |
+| N029 | **B** | Answers the question that the source asks in words (how does the gain depend on the dimension): no decay. If the question is read as in the title of the sheet ("on n and on λ"), the order in λ is known only in part | `short_title` said "order λ²" without the restrictions: **applied** 06:41 PT; sheet and `our_status` are right |
 | N067 | **A** | Both points are answered: the mean is less than 8 (it is exactly 8 if a basin is counted once for each of its sectors), and −log P(M ≥ m) is of order m | none |
 | N235 | **B** | "u_j(t) ≤ 100, say": answered with an absolute constant; the literal number 100 is not proved | none: sheet, `our_status` and `short_title` say so |
 | N049 | **B** | Every pair (p,q) is decided for test functions on the dyadic cubes, which is the setting of the source. With test functions on every cube, as the problem is stated by Martikainen–Mourgoglou–Tolsa, the negative half is recorded only for p, q < 2; for max(p,q) ≥ 2 a proof exists that waited for a second check | **A** if my second reading below is accepted (texts below); otherwise "dyadic" in `short_title` |
@@ -19,23 +19,24 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 | N116 | **A** | The question asks for K₁ ≠ K₂ with equal chords, also near the unit disc; both are answered. K₂ is a rotation of K₁, which the question allows | none (optional: say in `short_title` that K₂ is a rotation of K₁) |
 | N099 | **A** | No for every d ≥ 3, for arbitrary and for small Lipschitz constant, even for C¹ domains; yes for d = 2 | none |
 | N109 | **A** | The printed question (Problem 2 of the survey, ℝ³, also near the ball) is answered, and so is the case of every odd dimension | none |
-| N092 | **B** | The question is vague. Disproved for individual eigenfunctions; for random combinations of eigenfunctions the expected law holds (windows of growing width; clusters on the round sphere) | `short_title` should say "individual eigenfunctions"; sheet and `our_status` are right |
+| N092 | **B** | The question is vague. Disproved for individual eigenfunctions; for random combinations of eigenfunctions the expected law holds (windows of growing width; clusters on the round sphere) | `short_title` should say "individual eigenfunctions": **applied** 07:01 PT (last words changed); sheet and `our_status` are right |
 | N161 | **B** | The question asks for a function F ∈ L²(ℝ), F ≠ 0, on a set of finite measure with a spectrum of uniform density zero; the answer is yes, with arbitrarily slow growth. If one reads it for indicator functions (the source has them in its theorem as an additional property), it is open | none: sheet, `our_status` and `short_title` say so |
 | N115 | **B** | The question itself ("Does it follow that K₁ = K₂?") is answered completely: no, even for C^∞ bodies of positive curvature, and even up to congruence. The source adds that the answer is unknown also near the unit ball; the counterexamples are far from the ball. Near the ball uniqueness holds in the C² sense; for bodies that are only Hausdorff-close to the ball it is open | `short_title` should say "far from the ball"; sheet and `our_status` are right |
+| N095 | **B** | The source says "other ensembles considered here" and gives no list and no condition. Proved for both of its examples (trigonometric polynomials, Kostlan's ensemble) and their limit fields, in every dimension, in both directions, at the natural speed. Read for all fields of its Theorem 1, the statement is false; which spectral measures are admissible is open | one sentence in `our_status` on parts without a blind reconstruction; sheet and `short_title` are right |
 | N125 | **A** | Problem 1 of the paper of 1992 is answered as printed: yes, for all n, l ≥ 1 with one absolute δ; also the inequality that the paper of 1993 asks for | none |
 
 No C. No earlier complete solution was found for any of these problems.
 
-The proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N029, N188, N092, N115, and two versions for N049; optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
+N029 and N092 are applied. The other proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N188, N115, N095, two versions for N049, optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
 
 ## Details for B, with replacement texts
 
 ### N029
 *Source* (arXiv:1602.05895, p. 2): "This dependence is a direct consequence of our use of the Besicovitch covering lemma, and we do not know what the true dependence should be." This sentence is about n only. About λ the source says that ε "must (in general) tend to zero as λ → 0" and that its own argument is qualitative. The quotation on the sheet is exact.
 *Reading used:* fixed λ ∈ (0,1] and p, dependence on n. Completely answered: two positive constants that depend neither on n nor on K; for λ = 1 and balls the exact constant.
-*Other reading:* the sharp dependence on n and λ. Open there: the order as λ → 0 for balls and p = n/(n−2) (between λ² and λ), for bodies other than ellipsoids if n ≥ 3 and p is large, and the best power of λ in bounds uniform in n. The sheet (head line, "Still open") and `our_status` name all of this.
-*Problem:* the `short_title` claims "order λ² in the centring parameter" without any restriction. This is proved only for balls, n ≥ 3 and p > n/(n−2); for all bodies there is only the lower bound cλ², and for p < n/(n−2) there is no decay at all.
-*Replacement for `short_title`* (198 characters):
+*Other reading:* the sharp dependence on n and λ. Known in part. Open there (record of 07:02 PT, which contains new results of this morning): the order at the critical exponent p₀(K), for balls n/(n−2) (between λ² and λ); above it for bodies that are neither of class C³ nor polytopes, and a logarithm for polytopes; the best power of λ in bounds uniform in n. The sheet (head line, "Still open") and `our_status` name all of this.
+*Problem:* the old `short_title` claimed "order λ² in the centring parameter" without any restriction; this is proved for balls and smooth bodies above the critical exponent only, and below it there is no decay at all.
+*Replacement for `short_title`* (198 characters; applied 06:41 PT):
 > Lower bounds for uncentered and almost centered maximal functions do not decay with the dimension, for any symmetric convex body (solved); the order in the centring parameter λ is known only in part
 
 ### N235
@@ -89,7 +90,7 @@ The `short_title` does not say that a case is open.
 *Source* (arXiv:1003.4237, p. 30): "It is tempting to expect that Theorem 5.7 models what is happening when M is the two-dimensional sphere S² endowed with a generic Riemannian metric g that is sufficiently close (with several derivatives) to the constant one." Exact. The source speaks of a "'randomly chosen' high-energy Laplace eigenfunction".
 *Reading used for "disproved":* individual eigenfunctions, reading (ii). The later texts of M. Sodin (2016, 2020) support this reading. Every neighbourhood of the round metric contains an open set in which the law fails for generic metrics; so "generic and sufficiently close" is refuted. Open there: generic metrics outside this open set; whether some portion of the eigenfunctions follows the law.
 *Other reading:* random combinations, reading (i). There the expectation is right for windows of growing width, for every metric (law of large numbers known, exponential lower tail new), and for single clusters of −Δ + V on the round sphere. Not settled: windows of bounded width on perturbed metrics (the law of large numbers is known in substance for clusters of Zoll metrics and indicated in the literature for unit windows and generic metrics; no bound with a rate), and the upper tail. Sheet and `our_status` say all this.
-*Replacement for `short_title`* (198 characters):
+*Replacement for `short_title`* (198 characters; applied 07:01 PT with "for small potentials in an open cone" at the end):
 > Perturbed sphere: most individual eigenfunctions violate the random-wave count of nodal components, for generic metrics in open sets that reach the round one and for an open cone of small potentials
 
 ### N161
@@ -107,6 +108,15 @@ The `short_title` does not say that a case is open.
 
 *Literature.* Gardner's update, Version 3.0 (14 September 2026), report on Problem 7.6: "The problem as stated, in all its versions, is still open." (read by me). Web search of 06:10 PT: no later text.
 
+### N095
+*Source* (arXiv:1507.02017v1, Section 1.6.3, pp. 14–15): "We were unable to prove the exponential concentration for other ensembles considered here. The difficulty is caused by the small components […]. Even in the univariate case, the question about the exponential concentration in Theorem 1 remains open". Exact. Section 2 of the source ("Examples") treats exactly two ensembles: trigonometric polynomials (degree at most n in each variable) and Kostlan's ensemble.
+*Reading used:* these two ensembles, their limit fields, and "suitable conditions on ρ" for stationary fields. Answered in every dimension m ≥ 2, at the speed that the sheet asks for in its restatement; m = 1 is known (Basu–Dembo–Feldheim–Zeitouni; Nguyen–Zeitouni).
+*Other reading:* all stationary fields of Theorem 1 of the source, or all tame ensembles. For the fields the bound is false in general (items (18), (23) of the sheet), so a condition is needed; a necessary and sufficient condition is open, and so is the upper tail for other ensembles (sections of L^d, other manifolds, clusters). Sheet and `our_status` say this in their first sentences. `short_title` names the classes (199 characters, no room for more).
+*Proposal.* The sheet says in its line on the audit records which parts have no blind reconstruction; `our_status` begins with "passed hostile audit and blind reconstruction" and does not say it. Add after "…and for small α the order n^(m+1) is right." (file `N095.yaml`):
+> (Two further readers have checked the proofs, but there is no blind reconstruction, for: the joint tails, the statement on αn^m components, the upper bound for κ components of band-limited fields, and in part (a) the fields with compactly supported spectral density at levels ℓ ≠ 0 or in sets other than cubes.)
+
+*Literature.* arXiv (newest papers on nodal components, concentration, Kostlan), web search 07:12 PT: nothing beyond the works named on the sheet.
+
 ## Remarks on A
 
 - **N067.** Source (arXiv:math/0510654v3, p. 52 of the PDF; ICM text, p. 14): "we expect that its average equals 8. It is also interesting to look at the decay of the tails of M." Exact. "Order of decay" is answered in the sense of the theorems of the source (different constants in the exponent of the two bounds).
@@ -119,7 +129,7 @@ The `short_title` does not say that a case is open.
 
 ## Literature (05:51–06:13 PT)
 
-No earlier complete solution was found for any of the ten problems, nor for N161, N115 and N125.
+No earlier complete solution was found for any of the ten problems, nor for N161, N115, N125 and N095.
 
 - *Queries for each problem.* arXiv (phrase queries; the newest papers since June 2025 for 14 groups of words), Crossref, zbMATH, DataCite (two queries per problem, 2025–2026), Hexagon, one web search or more (three for N181, two for N109). OpenAlex: the works since 2025 that cite the sources; for N067 the newest twelve of 75. (Several Crossref and zbMATH queries returned errors; they were not all repeated.)
 - *World Research State.* The site has no search page, and its robots file excludes the index. I searched the copy of the index that the third sweep had saved (12,195 titles, 17,678 questions; the same size at 06:02 PT) with patterns for each problem. The only near ones are the known text on N065 and a text on maximal section perimeters (N109: other quantity), both already in `sweep3_G_he.md` and `sweep3_B.md`.
@@ -131,7 +141,7 @@ No earlier complete solution was found for any of the ten problems, nor for N161
 
 ## House style
 
-All fifteen sheets (N186, N095 in their present form): author line and pdfauthor right, disclosure sentence exactly once, no e-mail address, no name of a company, product, model or assistant.
+All fifteen sheets (N186 in its present form): author line and pdfauthor right, disclosure sentence exactly once, no e-mail address, no name of a company, product, model or assistant.
 
 ## Changes made on the sheets (rebuilt: 0 overfull, 0 undefined)
 

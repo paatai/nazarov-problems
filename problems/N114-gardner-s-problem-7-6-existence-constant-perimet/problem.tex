@@ -38,9 +38,9 @@ Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/97831107
 preprint \cite{ANRY23}. The problem is from R.~J.~Gardner,
 \emph{Geometric Tomography}, 2nd ed., Problem~7.6, p.~289 \cite{Gar06}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- constant section perimeters force a ball
-in a $C^2$-neighbourhood of the ball, and for every convex body of revolution; without convexity there are non-ball examples arbitrarily
-close to the ball; the Hausdorff-local and global questions remain open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: an origin-symmetric convex body in $\R^3$ that is close to a ball in the Hausdorff distance and all of whose central sections have the same
+perimeter is a ball. This answers the local form of the question, which the survey asks explicitly (``even in a small neighborhood of the unit ball''). The global question, for bodies that are not close to a ball, is open. See the section \emph{Our progress}
+below; earlier results: bodies of revolution, and examples that show that convexity is needed (paper on these final).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -62,7 +62,7 @@ relative boundary) of the planar convex set $K\cap u^\perp$. In terms of the rad
 where $\partial_\tau$ is the derivative along the great circle $S^2\cap u^\perp$ and $d\theta$ is arc length.
 \begin{problem*}
 Does there exist an origin-symmetric convex body $K\subset\R^3$ that is not a Euclidean ball but has $\mathrm{per}_K(u)$
-independent of $u\in S^2$? The question is open also for bodies close to the unit ball.
+independent of $u\in S^2$? (The source asks this also for bodies in a small neighbourhood of the unit ball; this local form is answered in Section~\ref{sec:own}, Theorem~1: there is no such body.)
 \end{problem*}
 The uniqueness counterpart (do equal perimeters of central sections force $K_1=K_2$?) is problem N115; its answer is no, already for smooth bodies of positive curvature, one of which is a body of revolution.
 The bodies found there are far from the ball, and they give no information on the question of this sheet. By contrast,
@@ -87,8 +87,8 @@ for general (not necessarily origin-symmetric) convex bodies containing the orig
 the unit ball, in the $C^\infty$ sense, there are smooth strictly convex bodies, not balls, for which the largest perimeter among all plane sections parallel to $u^\perp$ is $2\pi$
 for every $u$. This answers a question of Nandakumar \cite{Nan23}, not the question of this sheet: if a convex body is symmetric about a point, then the largest of
 these perimeters belongs to the section through that point; so by the result~(i) below such bodies close to the ball are not symmetric about any point.
-\item \textbf{Local version.} Open: ``We do not know the answer to any of these questions even in a small neighborhood of
-the unit ball'' \cite[\S7]{ANRY23}. A catalogue remark explains the difficulty: the linearization at the ball is the
+\item \textbf{Local version.} Open in the literature: ``We do not know the answer to any of these questions even in a small neighborhood of
+the unit ball'' \cite[\S7]{ANRY23}. For the question of this sheet it is answered in Section~\ref{sec:own}. The difficulty is the following: the linearization at the ball is the
 spherical Radon transform (injective on even functions), but the perimeter involves derivatives of $\rho_K$, so a body
 close to the ball in the Hausdorff metric is not a small perturbation for the equation.
 \item \textbf{Most recent confirmation of openness:} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition:
@@ -97,38 +97,110 @@ in all its versions, is still open.'' Also Ryabogin--Yaskin \cite[\S1]{RY13}: ``
 attention, but at the moment it is still open''.
 \end{itemize}
 
-\section{Our progress}
-Notation: $\rho$ the radial function of an origin-symmetric star body, $\mathrm{per}_\rho(u)=\int_0^{2\pi}\sqrt{\rho^2+\rho_t^2}\,dt$ along the great
-circle $S^2\cap u^\perp$, $\nabla,\nabla^2$ the gradient and covariant Hessian on $S^2$.
+\section{Our progress}\label{sec:own}
+verified (passed hostile audit and blind reconstruction) --- partial result: the local form of the question is answered.
+
+Notation: $B$ is the closed unit ball, $\rho_K$ the radial function of $K$; $\nabla$, $\nabla^2$, $\Delta$ are the gradient, the covariant Hessian and the Laplacian on $S^2$;
+$\|h\|_{C^2}=\sup|h|+\sup|\nabla h|+\sup|\nabla^2h|$, and $H^{1/2}(S^2)$ is the Sobolev space.
+
+\begin{quote}
+\textbf{Theorem 1 (the local question).} There is an absolute constant $\varepsilon_0>0$ such that every origin-symmetric convex body $K\subset\R^3$ with
+$(1-\varepsilon_0)rB\subset K\subset(1+\varepsilon_0)rB$ for some $r>0$ and with constant $\mathrm{per}_K$ is a ball.\\[3pt]
+\textbf{Theorem 2 (two bodies, stability).} There are absolute constants $\varepsilon_0>0$ and $C$ with the following property. Let $K_1,K_2\subset\R^3$ be origin-symmetric convex bodies with radial
+functions $\rho_1,\rho_2$, where $\rho_1\in C^2(S^2)$, $\|\rho_1-1\|_{C^2}\le\varepsilon_0$ and $(1-\varepsilon_0)B\subset K_2\subset(1+\varepsilon_0)B$. Then
+\[
+C^{-1}\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}(S^2)}\le\|\rho_2-\rho_1\|_{L^2(S^2)}\le C\,\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}(S^2)}.
+\]
+In particular, $\mathrm{per}_{K_1}=\mathrm{per}_{K_2}$ implies $K_1=K_2$.
+\end{quote}
+
+\noindent No smoothness of $K$ and $K_2$ is assumed. The constant $\varepsilon_0$ is not computed, since the proof uses compactness. Theorem~1 answers the local form of Problem~3 of the survey, where closeness to the ball is measured in
+the Hausdorff metric \cite[\S2]{ANRY23}. It is false without convexity, see~(iii) below. Two consequences: (a) a path of origin-symmetric convex bodies with constant section perimeters that is continuous in the Hausdorff metric and contains
+a ball consists of balls; (b) for $n\ge3$, an origin-symmetric convex body $K\subset\R^n$ with $(1-\varepsilon_0)rB\subset K\subset(1+\varepsilon_0)rB$ whose sections by two-dimensional subspaces all have the same perimeter is a ball. In
+Theorem~2 the second inequality fails if $K_1$, too, is only close to $B$ in the Hausdorff metric: let $K_1$ be $B$ without two small opposite caps, and $K_2$ the convex hull of $K_1$ and the two points at height $h$ above the centres of the
+two facets. Then $\|\rho_2-\rho_1\|_{L^2}\ge ch$, but $\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}}\le C'h^2$ as $h\to0$.
+
+\smallskip\noindent\emph{Proof.} Theorem~1 follows from Theorem~2 with $K_1=tB$: let $r=1$ and $\mathrm{per}_K=2\pi t$; then $|t-1|\le\varepsilon_0$, because the perimeter is monotone for planar convex sets. We prove Theorem~2. Let
+$f=\rho_2-\rho_1$ and $E=\mathrm{per}_{K_2}-\mathrm{per}_{K_1}$. For a function $\Psi(x,\tau)$ of $x\in S^2$ and of a unit tangent vector $\tau$ at $x$ let $I[\Psi](u)=\int\Psi(\gamma,\dot\gamma)\,ds$ over the great circle $\gamma=S^2\cap u^\perp$, and
+let $Rh=I[h]$ be the Funk transform of a function $h$ of $x$ alone. Let $\partial_\tau f=\langle\nabla f,\tau\rangle$, let $\theta$ be the angle of $\tau$ in the tangent plane, and let $C$ be absolute constants.
+
+\emph{Step 1 (half a derivative).} If $\Psi$ and $\partial_\theta^2\Psi$ are in $L^2$ and $\Psi(x,-\tau)=\Psi(x,\tau)$, then $I[\Psi]=Rh$ with an even function $h=:S[\Psi]$, and
+$\|h\|_{L^2}+\|I[\Psi]\|_{H^{1/2}}\le C(\|\Psi\|_{L^2}+\|\partial_\theta^2\Psi\|_{L^2})$. This is Fourier analysis on $SO(3)$: on functions of degree $l$ and of frequency $m$ in $\theta$ the operator $I$ has the norm
+$2\pi\bigl(\frac{(l-|m|)!}{(l+|m|)!}\bigr)^{1/2}|P_l^{|m|}(0)|\le C(1+|m|)^{1/4}(1+l)^{-1/2}$; only even $l$ occur, and for these $R$ has the multiplier $2\pi P_l(0)$ with $|P_l(0)|\ge c(1+l)^{-1/2}$.
+
+\emph{Step 2 (convexity).} On a great circle $p=1/\rho_2$ is the restriction of a norm of the plane to the unit circle, so $p''+p\ge0$ in the weak sense. This gives $|\nabla\rho_2|\le C\sqrt{\varepsilon_0}$, and $(f\circ\gamma)''\le2$ for every great circle
+$\gamma$ with unit speed. Let $B(x,r)\subset S^2$ be the cap with centre $x$ and geodesic radius $r$. If $\alpha=|\nabla f(x)|>0$, then $f\le f(x)-\frac{\alpha^2}{32}$ on a fixed proportion of $B(x,\frac\alpha4)$. Therefore
+\[
+|\nabla f(x)|^2\le C\,\mathcal Mf(x),\qquad\mathcal Mh(x)=\sup_{0<r\le\pi}\Bigl(\frac1{|B(x,r)|}\int_{B(x,r)}|h|^{3/2}\Bigr)^{2/3},
+\]
+at every point where $f$ is differentiable. The operator $\mathcal M$ is bounded on $L^2(S^2)$ by the maximal theorem \cite[Chapter~I]{Ste93}.
+
+\emph{Step 3 (expansion of $E$).} We use Taylor's formula for $\sqrt{r^2+q^2}$ at $(\rho_1,\partial_\tau\rho_1)$ and integrate the term with $\partial_\tau f$ by parts along the great circles; this is possible since $\rho_1\in C^2$. The result is, for almost all $u$,
+\[
+E=Rf+I\bigl[\tfrac12(\partial_\tau f)^2\bigr]+I[\Psi_0],\qquad|\partial_\theta^j\Psi_0|\le C\sqrt{\varepsilon_0}\,(|f|+|\nabla f|^2)\quad(j\le2).
+\]
+Let $H=S[\frac12(\partial_\tau f)^2]$ and $G=f+H$. By Step~1, $\|R^{-1}E-G\|_{L^2}\le C\sqrt{\varepsilon_0}\bigl(\|f\|_{L^2}+\||\nabla f|^2\|_{L^2}\bigr)$ and $\|H\|_{L^2}\le C\||\nabla f|^2\|_{L^2}$. Here is the difficulty: $H$ is not small
+compared with $f$, since $K_2$ may have edges and vertices everywhere.
+
+\emph{Step 4 (Monge--Amp\`ere).} In the sense of distributions $(\Delta+2)H=\frac12\bigl[(\Delta+1)|\nabla f|^2-\nabla_i\nabla_j(\nabla^if\,\nabla^jf)\bigr]$; for smooth $f$ the right side is $|\nabla f|^2-\det\nabla^2f$. By
+approximation we may assume that $f$ is smooth. Then $\frac12\nabla f\otimes\nabla f=ag_0+T$, where $a$ is an even function, $g_0$ the metric and $T$ the symmetrized covariant derivative of a 1-form; this is possible because $S^2$ has no holomorphic quadratic differential except~$0$. The integral of
+$T(\dot\gamma,\dot\gamma)$ over a closed geodesic is $0$, so $a=H$. The operator $A\mapsto(\Delta+1)\operatorname{tr}A-\nabla_i\nabla_jA^{ij}$ on symmetric 2-tensors is $0$ on $T$ and maps $ag_0$ to $(\Delta+2)a$.
+
+\emph{Step 5 (small constant).} Claim: for every $\delta>0$ there are $\varepsilon(\delta)>0$ and $k(\delta)<\infty$ such that $|\nabla f|^2\le\delta\,\mathcal Mf+k(\delta)\,\mathcal MG$ almost everywhere if $\varepsilon_0\le\varepsilon(\delta)$.
+Otherwise there are pairs of bodies with constants $\varepsilon_k\to0$ in place of $\varepsilon_0$ and points $x_k$ with $|\nabla f_k(x_k)|^2>\delta\lambda_k^2+k\,\mathcal MG_k(x_k)$, where $\lambda_k^2=\mathcal Mf_k(x_k)$. By Step~2, $\lambda_k\to0$ and
+$\mathcal MG_k(x_k)\le C\lambda_k^2/k$. For $Y\in x_k^\perp\cong\R^2$ let $F_k(Y)$ be $\lambda_k^{-2}$ times the value of $f_k$ in the direction of $x_k+\lambda_kY$, and let $\Phi_k(Y)$ be $\lambda_k^{-2}$ times the difference between the norm of $x_k+\lambda_kY$
+with unit ball $K_2$ and the first order Taylor polynomial at $Y=0$ of the norm of $x_k+\lambda_kY$ with unit ball $K_1$. The functions $\Phi_k$ are convex, and $\Phi_k=\frac12|Y|^2-F_k+o(1)$ on compact sets, together with the gradients. The
+means of $|F_k|^{3/2}$ over the discs $|Y|<r$ are bounded by a constant that does not depend on $r$ ($k\ge k(r)$). So the $\Phi_k$ are locally bounded, and for a subsequence $\Phi_k\to\Phi$ and $F_k\to F=\frac12|Y|^2-\Phi$ locally uniformly, with gradients in
+$L^2_{\rm loc}$; $\Phi$ is convex. The functions $\lambda_k^{-2}G_k$ tend to $0$ in $L^{3/2}_{\rm loc}$ in these coordinates. So Step~4 becomes $\Delta F=\det D^2F$ in the limit, that is, $\det D^2\Phi=1$ in the weak sense on the whole plane. By
+Alexandrov's theorem \cite[Section~6.4]{EG92} $\Phi$ has a second order expansion at almost every point; rescaling there shows that the pointwise Hessian has determinant~$1$, hence trace at least~$2$, and $\Delta\Phi\ge2$ follows. So $F$ is a superharmonic function on
+the plane for which the means of $|F|$ over all discs $|Y|<r$, $r\ge1$, are bounded; such a function is constant. Since the $\Phi_k$ are convex, $\nabla F_k(0)\to0$. But $|\nabla F_k(0)|^2=\lambda_k^{-2}|\nabla f_k(x_k)|^2\ge\delta$, a contradiction.
+
+\emph{Step 6 (conclusion).} By Steps 3 and 5, $\|H\|_{L^2}\le C\||\nabla f|^2\|_{L^2}\le C\delta\|f\|_{L^2}+Ck(\delta)\|G\|_{L^2}$. As $f=G-H$, a suitable fixed $\delta$ gives $\|f\|_{L^2}\le C\|G\|_{L^2}$. By Steps 1--3,
+$\|G\|_{L^2}\le C\|E\|_{H^{1/2}}+C\sqrt{\varepsilon_0}\,\|f\|_{L^2}$. This proves the second inequality for small $\varepsilon_0$; the first one follows from the formula for $E$ and Steps 1 and~2. \qed
+
+\smallskip\noindent\emph{A second proof of Theorem~1} works without the function $H$. Let $\mathrm{per}_K=2\pi$ and $\rho_K=1+f$. As in Step~3 the equation gives $\|f\|_{L^2}\le C\||\nabla f|^2\|_{L^2}$, so it suffices to show that $|\nabla f|^2\le\delta\,\mathcal Mf$ if
+$\|f\|_\infty\le\varepsilon(\delta)$. This is done by the blow-up of Step~5, but with an exact identity in place of Step~4. Let $e(\theta,u)=(\rho_K^2+(\partial_\tau\rho_K)^2)^{1/2}-1$, where $\tau$ is orthogonal to $\theta$ and $u$. With the cosine
+transform $\mathcal Cb(x)=\frac12\int_{S^2}|\langle x,u\rangle|b(u)\,d\sigma(u)$ and the rotation $J$ by $\pi/2$ one has, for every even $w\in C^\infty(S^2)$,
+\[
+\int_{S^2}\bigl[(2f+f^2)(\Delta w+2w)+w|\nabla f|^2+\nabla^2w(J\nabla f,J\nabla f)\bigr]d\sigma=\int_{S^2}\int_{S^2\cap\theta^\perp}e(\theta,u)^2\,(\mathcal C^{-1}w)(u)\,du\,d\sigma(\theta).
+\]
+For a bump function $w$ of width $|\nabla f(x)|$ at $\pm x$ the right side is of smaller order, because $\mathcal C^{-1}$ has the kernel $-\frac3{4\pi^2}|\langle x,u\rangle|^{-4}$ (in the sense of analytic continuation); the left side gives again $\det D^2\Phi=1$ in the limit.
+
+\smallskip\noindent\emph{Credits.} Theorems~1 and~2 are new as far as we can tell. The gain of half a derivative is a standard fact (compare (i) below). Step~2 is of the same kind as an estimate of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S6]{ANRY21}, who used
+convexity to bound the difference of the support function and the radial function of a body near the ball by the maximal function, and answered in this way the local form of the fifth and the eighth problem of Busemann and Petty; there the equation gains smoothness on high frequencies, here it does not, and
+the small constant of Step~5 takes the place of this gain. Blow-up together with a Liouville theorem is a standard method for elliptic equations; instead of the last part of Step~5 one can use the theorem of J\"orgens on entire solutions of $\det D^2\Phi=1$.
+
+\smallskip\noindent\textbf{Earlier results.} Here $\rho$ is the radial function of an origin-symmetric star body and $\mathrm{per}_\rho$ the function $\mathrm{per}_K$ of this body.
 \begin{itemize}
-\item[(i)] \emph{Uniqueness and rigidity in $C^2$ near the ball.} If $\rho_1,\rho_2$ are even, positive and $C^2$, with $\|\nabla\rho_i\|_\infty\le0.1m$ and
-$\|\nabla^2\rho_i\|_\infty\le0.1m$ ($m=\min_i\min\rho_i$), and $\mathrm{per}_{\rho_1}=\mathrm{per}_{\rho_2}$, then $\rho_1=\rho_2$, with a stability estimate
+\item[(i)] \emph{In $C^2$ near the ball, with explicit constants.} If $\rho_1,\rho_2$ are even, positive and $C^2$, with $\|\nabla\rho_i\|_\infty\le0.1m$ and
+$\|\nabla^2\rho_i\|_\infty\le0.1m$ ($m=\min_i\min\rho_i$), and $\mathrm{per}_{\rho_1}=\mathrm{per}_{\rho_2}$, then $\rho_1=\rho_2$, with the estimate
 $\|\rho_1-\rho_2\|_{L^2}\le C\|\mathrm{per}_{\rho_1}-\mathrm{per}_{\rho_2}\|_{H^{1/2}}$. In particular a body with $\|\rho/r-1\|_{C^2}\le0.09$ for some $r>0$
-and constant section perimeters $c$ is the ball $\frac c{2\pi}B$, and $C^2$-continuous families of such bodies through the ball are trivial.
-Mechanism: the difference of the perimeters is $R(\rho_1-\rho_2)+I[V(\rho_1-\rho_2)]$, after an integration by parts along each closed great circle
-that removes every derivative of $\rho_1-\rho_2$ ($R$ the Funk transform, $I$ the X-ray transform on the unit tangent bundle, $V$ a small weight
-controlled by $\nabla\rho_i,\nabla^2\rho_i$); $I$ gains half a derivative (an explicit estimate on $SO(3)$ via Peter--Weyl), and $R$ is inverted on even
-functions.
+and constant section perimeters $c$ is the ball $\frac c{2\pi}B$. The difference of the perimeters is $R(\rho_1-\rho_2)+I[V(\rho_1-\rho_2)]$ with a small weight $V$, after an integration by parts along each great circle
+that removes every derivative of $\rho_1-\rho_2$.
 \item[(ii)] \emph{Bodies of revolution.} Every origin-symmetric convex body of revolution (no smoothness assumed), and every star body of revolution
 with $C^1$ radial function, whose central sections all have the same perimeter is a ball (the $C^1$ case was known, Howard--Nazarov--Ryabogin--Zvavitch).
 \item[(iii)] \emph{Convexity is needed.} For every $\varepsilon>0$ there is a non-convex origin-symmetric Lipschitz star body of revolution, not a ball,
 with $(1-\varepsilon)B\subset K\subset(1+\varepsilon)B$ and all central sections of perimeter $2\pi$.
 \end{itemize}
-\noindent\emph{Still open:} the problem for convex bodies that are only Hausdorff-close to the ball (the missing step is an a priori curvature
-bound for convex near-solutions), and the global question.
+\noindent Statements (i), (iii) and the convex case of (ii) are new as far as we can tell.
 
-\noindent\emph{Credits.} Statement (i), the convex case of (ii) and (iii) are new as far as we can tell; the smoothing method for $I$ is standard.
+\smallskip\noindent\emph{What remains open.} (1) The question itself for bodies that are not close to a ball. (2) An explicit $\varepsilon_0$ in Theorem~1. (3) Whether two origin-symmetric convex bodies with equal section perimeters coincide if both are close to
+$B$ in the Hausdorff metric only; for bodies far from the ball the answer is no (problem N115).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit record: \texttt{targets/central-section-perimeters/AUDIT.md} (shared by problems N114 and N115).\\
-Paper: Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}
+{\raggedright Audit records: \texttt{targets/central-section-perimeters-3/AUDIT.md} (Theorem~1: two independent proofs; Theorem~2: the proof above, checked line by line by a second reader, and another proof of the second inequality if $\mathrm{per}_{K_2}-\mathrm{per}_{K_1}$ is small in $C^4$),
+\texttt{targets/central-section-perimeters/AUDIT.md} (earlier results, shared with problem N115).\par}
+\noindent Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}
 (\texttt{paper/central-section-perimeters/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{ANRY23}
+\bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small
+neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI 10.1016/j.aim.2021.107920; arXiv:2101.08384.
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
 ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[EG92]{EG92} L.~C.~Evans, R.~F.~Gariepy, \emph{Measure Theory and Fine Properties of Functions}, CRC Press, Boca Raton, 1992.
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
 Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
@@ -146,6 +218,8 @@ bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), 2869--2874, DOI 10.1090/S00
 \bibitem[RYZ12]{RYZ12} D.~Ryabogin, V.~Yaskin, A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex
 geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat., Springer, New York,
 2013, 327--337, DOI 10.1007/978-1-4614-4565-4\_26.
+\bibitem[Ste93]{Ste93} E.~M.~Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}, Princeton Univ. Press,
+Princeton, 1993.
 \bibitem[Yas10]{Yas10} V.~Yaskin, \emph{On perimeters of sections of convex polytopes}, J. Math. Anal. Appl. \textbf{371}
 (2010), 447--453, DOI 10.1016/j.jmaa.2010.05.050.
 \end{thebibliography}

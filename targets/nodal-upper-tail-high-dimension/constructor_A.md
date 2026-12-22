@@ -543,3 +543,15 @@ No new entry of the bibliography is needed.
 *Changes elsewhere on the sheet.*
 - *Head ("Our progress") and "Answer".* The upper tail holds at the natural speeds $R^m$, $n^{m/2}$, $L^m$, $T^m$ in every dimension for these classes. Delete "for these fields and ensembles the natural speed of the upper tail remains open when $m\ge3$", and in the head the first item after "*Open:*" ("the upper tail at the natural speed in dimensions $m\ge3$ for analytic fields, for instance the Bargmann–Fock field, and for the ensembles of part (b)").
 - *"Still open".* (i) The passage "*in dimensions $m\ge3$*, the upper tail at the natural speeds: …, where we have the speeds $R^2$ ($R$ in (12)), $n$ and $T^2$" becomes "*in dimensions $m\ge3$*, the upper tail at the natural speed $R^m$ for the fields of (12) that are not covered by (30), where we have the speed $R$ (and $R^2$ for the last class in (25))". (ii) Delete the sentence "In (25)–(28) the natural speed would follow, by the proofs, from joint exponential tails … of great $k$-spheres, $2\le k\le m-1$, for Kostlan's ensemble"; it is settled by (30), also for the components of diameter at least $\delta$. (iii) In "for one cube $Q$, the order of $-\log\mathbb P\{N(F-\ell;Q)\ge k\}$" keep only (29), and add that in (25) (first part) and (26) this order is $k^{1+1/m}$ up to powers of $\log k$, by (30)(c). (iv) What stays open in part (b): the real algebraic ensembles of (15) at the speed $d^{m/2}$, and the ensembles of (19) on other manifolds, for $V\ne0$ and for windows.
+
+---
+
+## Errata after the audit (22 December 2026, 07:09 PT)
+
+Hostile audit A (`audit_hostile_A.md`) and blind reconstruction A (`blind_reconstruction_A.md`) found no gap; no proof is changed. Read the text above with these corrections.
+
+- **F1 (Sections 13 and 15, credit).** McAuley's Corollary 2.5 is for covariances that decay faster than every power, and for $m\ge3$ it has a hypothesis on the decay of arm events that fails at the level $0$ of the Bargmann–Fock field. So for $m\ge3$ and $\ell=0$ no super-polynomial bound for the upper tail was known for this field.
+- **F2 (Theorem 5, credit).** The rarefaction results of Gayet–Welschinger, Diatta–Lerario and Ancona bound the probability of a number of components of the maximal order $n^m$ by $e^{-cn}$. For $m=1$ and spectral measures that are compactly supported or Gaussian, Lakshmi Priya (IMRN 2023, Theorem 1.1 of arXiv:2012.10857) proved that at least $k$ zeros in an interval have the probability $e^{-k^2\log k}$, up to constants in the exponent; Theorem 5 is the analogue for $m\ge2$ up to a power of the logarithm.
+- **F3 (Theorem 6).** For the fields of Theorem 3 the peaks are taken in the bounded nodal domains, one in each (it is enough to take those contained in $[0,R]^m$).
+- **F4 (Theorem 3, Section 15).** For the stationary fields with compact spectrum this file proves only the level $0$ and cubes. Every level and all bounded open convex sets: supplement S3 of the hostile audit (see `AUDIT.md`).
+- **E1 (derivation of (7.1)).** Use $\eta/(2C)$ in the place of $\eta/2$, where $|\mathcal C|\le CV$.

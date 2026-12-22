@@ -182,6 +182,13 @@ Ideas for unrestricted estimators (06:15–06:40 PT):
 Decision (06:40 PT): deliver an OBSTRUCTION (rigorous one-level theorem, hiding lemma, cap in the independent-shift model),
 in constructor_A2.md.
 
+### 4.5 Part 2 filed, note 3 on the main question (07:00–07:15 PT)
+MAIN_READY_A2.txt filed (part 2 = OBSTRUCTION, worth recording; md5 constructor_A2.md 3e47ae20...). Decision message sent.
+NOTE_A3.md: cost per squaring (QLB 2, UB1 8 = 4 copies x 2 mask damping), gamma = log_2(true cost) in [1,3]; missing lemmas;
+restricted-class analogue (degree k: exp(-n^{c/k}) proved vs exp(-n^{C/sqrt k}) heuristic); reversal remark; the observation
+that sum-1 pairs already link adjacent good frequencies, so UB1's quadruples only jump over runs of bad frequencies.
+No theorem for unrestricted estimators.
+
 ### 4.3 First result filed (06:08 PT)
 constructor_A.md complete (Sections 1–9), re-read as a referee (fixes: statement of Theorem 1 needs n >= 64 for
 log_2(4s) <= 2 log n; Remark 2' renamed the query size r to avoid a clash with s). blind_hints_A.md written. MAIN_READY.txt

@@ -2,11 +2,13 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `nodal-variance-general` (N094; N225, Question 2)
 
-This file has one part for each record. Part N225 concerns the supplement `constructor_A3.md`; part N094 concerns `constructor_A_v2.md` and `constructor_A2_v2.md`.
+This file has one part for each record. Part N225 has two sections, for Theorem C of the sheet (`constructor_A3.md`) and for Theorems D and E (`constructor_A4.md`); part N094 concerns `constructor_A_v2.md` and `constructor_A2_v2.md`.
+
+**N225 by the questions of the source (22 December 2026, 07:11 PT; A3 and A4 together): PARTIAL.** *Question 2* (variance of the number of nodal components) is answered in part: the expected volume order is proved, with an asymptotic formula and a central limit theorem, for all fields with a bounded spectral density (Theorem C), and it is false under the assumptions of Theorem 1 of the lecture notes alone, even for isotropic fields (Theorems D, E); the asymptotics are open where the leading terms vanish, above all for the random plane wave. *Question 5* (no infinite nodal line of the random plane wave) is open. *Question 6* is solved in the literature. Question 4 is not a precise question.
 
 ---
 
-# Part N225 — stationary fields on ℝ^m with a bounded spectral density (Question 2 of Sodin's lecture notes)
+# Part N225 (Theorem C) — stationary fields on ℝ^m with a bounded spectral density (Question 2 of Sodin's lecture notes)
 
 **Problem.** N225 (catalog id ATT-nazarov-sodin-nodal-component-questions), Question 2: "Find the asymptotics of the variance of N(R;F) as R → ∞. It is likely that under some assumptions, similar to those of Theorem 1, the variance of the random variable N(R;F) also grows as vol B(R)."
 
@@ -51,6 +53,67 @@ F ≢ 0 is a centred stationary Gaussian field on ℝ^m, m ≥ 2, with C³ paths
 - **N225 stays partial.** Open: the order of the variance of the nodal count of the random plane wave (between cR and CR^(5/2)), the main case of the lecture notes; unbounded spectral densities in general; Question 5. Question 6 was solved in the literature.
 
 Recorded on the sheet N225 as Theorem C.
+
+**Update (22 December 2026, 07:11 PT).** The extensions S2 (without (O)) and E1 (balls) are no longer checked by one person only: a second reading (`second_reading_E1.md`, VALID); Section 1 of `constructor_A4.md` with Corollary 17, a proof for cubes and balls at the same time, checked in `audit_hostile_A4.md`; and an independent proof in `blind_reconstruction_A4.md`, Section 11 (Claim 9), made from the statements only. The remark in brackets on the sheet has been removed.
+
+---
+
+# Part N225 (Theorems D, E) — all spectral measures, all levels, cubes and balls
+
+**Problem.** N225, Question 2 (text in the part above).
+
+## Files (md5 at the time of the record, 22 December 2026, 07:11 PT)
+- `constructor_A4.md` 56c4a5330b428402110735d264b26b59 (with "Errata after the audit"; the audited version was eaba58f513f85c605dfb86549cedea7a, 06:22 PT; nothing else was changed)
+- `audit_hostile_A4.md` d3396911136b08fd45d8ca797ab4e19f (final, 06:59 PT), code and output in `code_audit_A4/`
+- `blind_statements_A4.md` 351eb477f9673d9419a9cbea6e5c60ec, `blind_reconstruction_A4.md` 77bfaa43f2df7c2bd83fdf0ec65ff7e7 (final, 07:02 PT; level 1, statements only), code and output in `code_blind_A4/`
+- `second_reading_E1.md` 9b9d0c8577b8eb60f7c86777352afbc4
+- Quoted: `constructor_A3.md`, Section 4 (only for Corollary 17); Theorem B of the sheet (`targets/nodal-variance-lower/AUDIT.md`, part F, verified; only for lower bounds of volume order); D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. H. Poincaré Probab. Stat. 61 (2025), 713–745, Lemmas 1–3 (= BMM)
+
+## Claims, and where they stand on the sheet
+F is a centred stationary Gaussian field on ℝ^m, m ≥ 2, with C³ paths, K and its derivatives of order ≤ 2 tend to 0, and the jets are non-degenerate (condition (A)). N_R is the number of the components of {F = ℓ}, or of {F ≥ ℓ}, in a cube of side R or a ball of radius R; B(R) is the Bessel constant of F on a cube of side R.
+
+| Sheet | File | Content |
+|---|---|---|
+| D, first lines | Proposition 16 | the mean density ν exists at every level and is Lipschitz; ν′ = −c almost everywhere |
+| D(a) | Theorem 15; last sentence: R1 of the audit | Var N_R ≤ C B(R)R^m; if B(R) → ∞, the first two chaoses give Var N_R up to o(B(R)R^m), with a function φ ∈ L²(μ); central limit theorem if they have this order |
+| D(b) | (0.1), Theorem 20(a) | φ is the derivative of ν with respect to the spectral measure |
+| D(c) | Corollary 18 | regularly varying covariances |
+| D(d) | Corollary 19 | spectral measures with a part on a surface; isotropic monochromatic waves in every dimension |
+| D(e) | Theorem 20(c) | nodal components of the sum of two independent isotropic waves: exact order R^(m+1), formula with ν′(s), central limit theorem, for a set of s of positive measure |
+| (13), addition | Theorem 20(b), Corollary 19 | non-isotropic plane waves: R^(−3) Var N converges |
+| E | Theorem 22 | K ~ C|x|^(−α) with a regular spectral density: two-term expansion for α < 1, order R^(2m−2α) and a limit law that is not Gaussian where ν′(ℓ) = 0 ≠ ν″(ℓ), existence of nodal examples; O(R^(2m−2+ε)) for 1 ≤ α < 2 |
+| Idea of the proof of E | Lemma 8.1, Theorem 21 | second moment of the number of saddles that join two long arms |
+| Theorem C (balls; without (O)) | Corollary 17 | see the update in the part above |
+
+## Verdict (22 December 2026, 07:11 PT): VERIFIED
+| Statement | Hostile audit A4 (final 06:59 PT) | Blind reconstruction A4, level 1 (06:24–07:02 PT) |
+|---|---|---|
+| jump at infinity (Lemma 1.2) | VALID | VALID (Claim 1) |
+| Theorem 15 | VALID | VALID, own proof: each chaos of order q ≥ 3 by ∬K(x−y)^q; central limit theorem from the operator norm of the kernel (Claim 2) |
+| Proposition 16 | VALID | VALID (Claim 3) |
+| Corollaries 18, 19 | VALID | VALID (Claims 4, 5) |
+| Theorem 20(a), (b), (c) | VALID | VALID (Claim 6) |
+| Lemma 8.1, Theorem 21 | VALID | VALID (Claim 7) |
+| Theorem 22(a)–(e) | VALID | VALID, own proof (Claim 8): shifts of the level near two distant points at the same time, no factor (1−t)^(−1); the first and second chaos separately; (d) by the heat equation |
+| Corollary 17 | VALID, given Section 4 of `constructor_A3.md` and Theorem B | VALID, own short proof (Claim 9) |
+| R1 (audit, Section 6) | proved there | not considered; proof read again by the recorder |
+
+- *Disclosure of the blind reader:* one command showed the names of the files of the folder; no file but the statements was opened.
+- *Fixes.* None in a proof. F1–F4 of the audit concern the wording on the sheet; all are applied. Editorial points and the improvements taken from the reconstruction are in the errata of `constructor_A4.md`.
+- *From the reconstruction, after a check by the recorder:* the error term O(R^(2m−3α+ε) + R^(2m−2+ε)) in Theorem E(a), which is the bound of the constructor in a simpler form; the short proof of the existence of examples with ν″(0) ≠ 0 (Section 10.7); the meaning of B(R) for compactly supported μ, R^m sup_θ μ(B(θ, 1/R)) up to constants (upper bound (7.1), lower bound Section 11; also tested numerically for the circle, the disc and the density |ξ|^(−3/2)).
+- *Third reading* by the recorder, who is the hostile auditor and opened the reconstruction only after his report was final: read completely. Followed step by step: Lemmas 1, 2, Section 5, Lemma 6, Proposition 7, Sections 10.5, 10.7 and 11. No error found.
+- *Numerics* (evidence only). Theorem 20(c): two independent programs (ratio of the wave numbers 4 and 2.5) agree with the formula and its constant. Isotropic plane wave at ℓ = 0.5 and 1.8 (`code_blind_A4/`): agrees with Corollary 19. Theorem 22(b), α = 0.3 and 0.5: three programs; the coefficient of the low frequencies tends to ½ν″(ℓ), slowly (at the sizes that were simulated the difference is up to a half of the value, and it decreases). Two low values in Section 10 of `constructor_A4.md` were statistical fluctuations (`audit_hostile_A4.md`, T4).
+
+## Known and new
+- Known: BMM expect the orders R^(2m−α)L(R) and R^(m+1) at most levels and call it unclear whether a central limit theorem holds; for the lattice Gaussian free field McAuley and Muirhead (arXiv:2501.14707) have the dichotomy of Theorem E at non-critical levels, and leave open whether the second derivative at 0 is non-zero.
+- New as far as we can tell: Theorems D and E (except the isotropic plane wave, Theorem A of the sheet). Searches: audit, Section 8; reconstruction, Section 12.
+
+## What stays open; status of N225
+- See the head of this file. In detail, on Question 2: the random plane wave at the nodal level (between cR and CR^(5/2)); unbounded spectral densities at levels with ν′(ℓ) = 0 outside the range of Theorem E (α ≥ 1 in dimension ≥ 3; a singularity at a frequency ≠ 0; ν″(0) = 0); fields whose paths are only C² or whose covariance does not tend to 0.
+- **N225 stays partial.** The volume order that Question 2 expects is settled in both directions; "find the asymptotics" is not, and Question 5 is open.
+- Outdated, not changed: `paper/nodal-count-variance-lower/main.tex`, Section "Open questions", (3) and (4): the order for the waves F_a and for other singular spectral measures (now Theorem D; still open there: whether the order is R³ for every non-constant a).
+
+Recorded on the sheet N225 as Theorems D and E.
 
 ---
 

@@ -8,10 +8,10 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
-- **Solved in this repository:** 93 (75 answered positively or constructively, 18 disproved).
-- **Partially solved in this repository:** 70 (the question itself remains open).
+- **Solved in this repository:** 94 (76 answered positively or constructively, 18 disproved).
+- **Partially solved in this repository:** 69 (the question itself remains open).
 - **Open, with no verified result of this project:** 1 (0 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 161 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 162 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 93 | answered by this project (75 solved, 18 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 70 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 94 | answered by this project (76 solved, 18 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 69 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 1 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -96,7 +96,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N092 | disproved | Perturbed sphere: most individual eigenfunctions violate the random-wave count of nodal components, for generic metrics in open sets that reach the round one and for small potentials in an open cone | disproved for individual eigenfunctions (reading (ii)), for metrics and for small potentials. Metrics: for every δ > 0 there are an even polynomial f, a number ε₀ > 0 and an open set 𝒲 of smooth metrics on S² that contains e^{2εf}g₀ for 0 < ε < ε₀ (g₀ the … | [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf); [Eigenfunctions with few nodal domains for generic metrics close to the round sphere](paper/nodal-count-near-round-metrics/main.pdf) |
 | N093 | partial | Nodal domain of the origin: bounded in the plane cut along a ray (random plane wave) and in the whole plane for some fields with sign-changing covariance; exact tail exponents for additive fields | partial, dimension m = 2. (1) Plane cut along a ray: let F be a planar stationary Gaussian field whose spectral measure ρ has no atoms and a finite sixth moment, with law invariant under the rotation by some angle that is not a multiple of π (for instance the … | [On the boundedness of nodal domains of planar Gaussian fields](paper/nodal-domains-bounded/main.pdf) |
 | N094 | solved | Variance of the number of nodal components on closed manifolds: asymptotic formula and central limit theorem for Gaussian ensembles with bounded spectral density (polynomials, band-limited functions) | solved in the sense of the source, which asks for “an asymptotic formula (or even a decent estimate)”. Let f_L be a Gaussian ensemble on a closed Riemannian manifold X of dimension m ≥ 2, and let B_L be its Bessel constant: the best constant in Σ_p … | [Lower bounds for the variance of the number of nodal components of Gaussian fields](paper/nodal-count-variance-lower/main.pdf) |
-| N095 | partial | Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan's ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold | partial: exponential concentration at the natural speed for the main examples in dimension two; in dimension m >= 3 the lower tail is at the natural speed and the upper tail at speed R^2; for fields with C^2 paths and a power-law spectral density both tails … | [The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed](paper/nodal-concentration-bf/main.pdf); [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf); [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) |
+| N095 | solved | Number of nodal components: exponential concentration at the natural speed, in every dimension, for Kostlan, trigonometric and band-limited ensembles and for Bargmann–Fock and other stationary fields | solved: exponential concentration of the number of nodal components for the ensembles that the question names, random trigonometric polynomials (frequencies in a cube) and Kostlan's ensemble, in every dimension m ≥ 2, in both directions and at the natural … | [The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed](paper/nodal-concentration-bf/main.pdf); [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf); [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) |
 | N096 | partial | Variance of the number of nodal domains of random spherical harmonics: at least c n, at most C n^(5/2); order n², up to a factor log n, for the components of diameter O(1/n) | partial: c n ≤ Var N(f_n) ≤ C n^{5/2} for all large n, with absolute constants c > 0 and C (both bounds new, 22 December 2026). Lower bound: before, only n^σ with a small unquantified σ > 0 was known (Nazarov–Sodin 2020). So goal (b) of the sheet holds for … | [Lower bounds for the variance of the number of nodal components of Gaussian fields](paper/nodal-count-variance-lower/main.pdf); [The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics](paper/nodal-count-variance-upper/main.pdf); [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf); [Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^(3+γ)](paper/nodal-concentration/main.pdf) |
 | N099 | disproved | A nonzero harmonic function that is zero on a C¹ boundary can vanish to infinite order at a boundary point (d ≥ 3): its doubling index is unbounded, strong unique continuation fails | disproved: for every d ≥ 3 the boundary doubling index need not be bounded, neither for arbitrary nor for small Lipschitz constant, and not even in C¹ domains. For every d ≥ 3 and ε > 0 there are a function f ∈ C¹(ℝ^(d−1)) with f(0) = 0, ∇f(0) = 0 and \|∇f\| ≤ … | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf); [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf); [Sign changes of harmonic functions near the boundary: the square Dini condition](paper/boundary-sign-changes/main.pdf) |
 | N100 | partial | Lin's boundary uniqueness conjecture in Lipschitz domains | partial, modest (an observation derived from Tolsa's local theorem): Lin's conjecture holds whenever σ(U ∩ K_τ0) = 0, where K_τ0 is the set of boundary points near which ∂Ω is not a Lipschitz graph of slope at most τ0(d) in any frame; hence for every … | — |
@@ -194,7 +194,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N231 | solved | Almost periodicity at the centre - the natural bounded version holds | solved: the literal question is false (limit-periodic construction), and the natural bounded version holds: if f_k are in the disc algebra (k in Z), sup_k \|f_k\|_inf < inf, and (f_k(zeta))_k is Bohr almost periodic for every zeta on the circle, then (f_k(0))_k … | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) |
 | N233 | partial | Uniform Zygmund-type inequality for random sparse spectra | partial: the question reduces to unions of at most n−1 arcs; arithmetic progressions in A_n force any admissible F to satisfy F(m) ≲ m^{2ℓ−1} (ℓ = ⌈2/(1−p)⌉ − 1 ≥ 4); with probability → 1 a uniform bound holds for every dilate of a union of up to ~n^{1−p−ε} … | [On Nazarov's question about polynomials with random sparse spectrum](paper/random-sparse-zygmund/main.pdf) |
 | N234 | partial | Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets: yes for unions of o(1/\|E\|) intervals and for spread o(n/\|E\|²); open in general | partial: the answer is yes whenever the spread of the frequencies times \|E\| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any fixed number of polynomial-like clusters at arbitrary positions, … | [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) |
-| N235 | solved | Nazarov's forced energy-preserving chain (dyadic model with ratio 1) is bounded in L^∞, uniformly in time, by an absolute constant; the value 100 is not proved | solved: yes, with an absolute constant. For the chain u_0′ = f(t) − u_0u_1, u_j′ = u_{j−1}² − u_ju_{j+1} (j ≥ 1) there is an absolute constant C such that u_j(t) ≤ C for all j ≥ 0 and t ≥ 0, for every measurable f with 0 ≤ f ≤ 1 and all data 0 ≤ u_j(0) ≤ 1. … | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) |
+| N235 | solved | Nazarov's forced energy-preserving chain (dyadic model with ratio 1) is bounded in L^∞, uniformly in time, by an absolute constant; the value 100 is not proved | solved: yes, with an absolute constant. For the chain u_0′ = f(t) − u_0u_1, u_j′ = u_{j−1}² − u_ju_{j+1} (j ≥ 1) there is an absolute constant C such that u_j(t) ≤ C for all j ≥ 0 and t ≥ 0, for every measurable f with 0 ≤ f ≤ 1 and all data 0 ≤ u_j(0) ≤ 1. … | [A uniform bound for Nazarov's forced energy-preserving chain](paper/energy-chain/main.pdf) |
 | N237 | disproved | Weak (1,1) bound for the fancy maximal function | answer NO: let M(x) be the supremum over t > 0 of the sum over k of the averages of f_k ≥ 0 over the intervals (x − λ_k t, x + λ_k t); there is no absolute constant C with \|{M > y}\| ≤ C Σ‖f_k‖₁/y. For every A a partition of [0,1) into sets E_t with f_t = … | [The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov](paper/nazarov-q9/main.pdf) |
 
 ## 3. Confirmed open
@@ -214,6 +214,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/ball-chords-brightness/`
 - `targets/basin-neighbour-tails/`
 - `targets/bernoulli-factory-moments-2/`
+- `targets/bilipschitz-factorization-2/`
 - `targets/boltzmann-shock-profiles-2/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
 - `targets/burkholder-heat-flow/`
@@ -227,7 +228,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/endotactic-planar/`
 - `targets/ginibre-lattice-matching/`
 - `targets/hciz-stable-nonvanishing/` — N125: Exponential sums with n complex frequencies in the unit disc have at most n − 1 + Cr zeros in every disc of radius r
-- `targets/heat-smoothing-p4/`
 - `targets/homogeneous-czo-wolff/` — N056: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 51, and in every dimension if s ≤ 13 or d−s ≤ 13
 - `targets/invariant-colouring-gap/`
 - `targets/jacobi-higher-order-criterion/`
@@ -240,12 +240,11 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/leja-complex-4/`
 - `targets/local-asymmetry-smooth/` — N084: The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp
 - `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
-- `targets/natural-upper-tail-high-dim/` — N095: Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan's ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold
+- `targets/natural-upper-tail-high-dim/` — N095: Number of nodal components: exponential concentration at the natural speed, in every dimension, for Kostlan, trigonometric and band-limited ensembles and for Bargmann–Fock and other stationary fields
 - `targets/neighbour-tail-upper/`
 - `targets/nodal-bilipschitz/` — N082: The NPS quasiconformal factorization map is not uniformly Lipschitz
 - `targets/nodal-concentration-log/` — N087: Exponential concentration of the number of nodal domains of random spherical harmonics: the optimal exponent of ε is 1; N225: Number of components of level sets of Gaussian fields: volume-order variance and central limit theorem for bounded spectral densities; exact variance for the random plane wave off the nodal level
 - `targets/nodal-small-diameter-components/`
-- `targets/nodal-upper-tail-high-dimension/`
 - `targets/nodal-whole-plane/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/operator-carleson-embedding-2/`
@@ -269,7 +268,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-161 final papers (each passed two independent paper audits), 3360 pages in total.
+162 final papers (each passed two independent paper audits), 3369 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -333,7 +332,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) | N137 | 19 | final |
 | [Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order](paper/disc-capacity/main.pdf) | N147 | 14 | final |
 | [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) | N130 | 11 | final |
-| [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) | N235 | 23 | final |
+| [A uniform bound for Nazarov's forced energy-preserving chain](paper/energy-chain/main.pdf) | N235 | 18 | final |
 | [Zeros of exponential sums in discs: partial results on a problem of Nazarov](paper/exp-sum-zeros/main.pdf) | N125 | 15 | final |
 | [The number of zeros of an exponential polynomial in a disc](paper/exponential-polynomial-zeros/main.pdf) | N125 | 9 | final |
 | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) | N186 | 25 | final |
@@ -437,7 +436,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) | N077 | 16 | final |
 | [On the sharp constant in Turán's lemma for exponential sums](paper/turan-constant/main.pdf) | N129 | 16 | final |
 | [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) | N234 | 30 | final |
-| [Turán's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods](paper/turan-small-sets-2/main.pdf) | — | 14 | in preparation |
+| [Turán's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods](paper/turan-small-sets-2/main.pdf) | — | 14 | final |
 | [The two-point Bellman condition is not necessary for gradient estimates on the Hamming cube](paper/two-point-bellman/main.pdf) | N209 | 12 | final |
 | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) | N029 | 43 | final |
 | [A function with support of finite measure and spectrum of uniform density zero](paper/uniform-density-zero-spectrum/main.pdf) | — | 18 | in preparation |

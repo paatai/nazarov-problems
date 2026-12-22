@@ -33,7 +33,10 @@
 \noindent\textbf{Area:} Problems attributed to Nazarov in later papers (random nodal sets, planar Gaussian percolation).\\
 \textbf{Source:} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math.\ \textbf{91}, Amer.\ Math.\ Soc., Providence, RI, 2016, 395--422 (lecture notes of the St.~Petersburg Summer School, June 2012); \S1.5, Question~2, and \S4.1, Questions~4--6 \cite{Sod16}. The abstract states: ``The results presented in these lectures were obtained in joint works with Fedor Nazarov.'' The attribution to Nazarov is therefore indirect (questions in the coauthor's notes on joint work).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (Q2).
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. \textbf{Question~2} (variance of the number of nodal components) is answered in part: the volume order that it expects is proved, with
+an asymptotic formula and a central limit theorem, for all fields with a bounded spectral density (Theorem~C), and it is false under the assumptions of Theorem~1 of \cite{Sod16} alone, even for isotropic fields (Theorems~D, E); the
+asymptotics are open where the leading terms vanish, above all for the random plane wave. \textbf{Question~5} (no infinite nodal line of the random plane wave) is open. \textbf{Question~6} is solved in the literature; Question~4 is not a
+precise question. In detail, on Question~2:
 \emph{(A) Random plane wave} (covariance $J_0(|x-y|)$; $\nu(\ell)$ is the mean number, per unit area, of components of $\{F=\ell\}$, or of $\{F\ge\ell\}$): at every level
 $\ell\ne0$ with $\nu'(\ell)\ne0$ the number of these components in the disc of radius $R$ has the variance $(1+o(1))\,\frac83\,\ell^2\nu'(\ell)^2R^3$ and is
 asymptotically normal; at all other levels the variance is $o(R^3)$. At the nodal level $\ell=0$, the case of the question, it lies between $c\,R$ and $C\,R^{5/2}$ for
@@ -44,9 +47,12 @@ answers their Question~1 in \cite{BMM25}.
 \emph{(C) Fields with a bounded spectral density} $\rho$ (precisely: $\sum_{z\in\Z^d}\sup_{z+[0,1]^d}\rho<\infty$; the covariance need not be integrable): at every level the variance of both
 counts in a cube or ball of size $R$ has exactly the order $R^d$, and the counts are asymptotically normal. For the nodal set, and at every level if $\rho$ is continuous at $0$, the variance is
 $\sigma^2$ times the volume, up to $o(R^d)$, with $\sigma^2>0$. So for these fields Question~2 has the expected answer, and Question~1 of \cite{BMM25}, whether $\sigma^2>0$, is answered with yes.
-\emph{Further results:} for some non-isotropic plane waves the variance at the nodal level is at least $c\,R^3$, and in squares it has exactly this order, so the assumptions of Theorem~1 of \cite{Sod16} do not
-imply the volume order that Question~2 expects; for white-noise fields whose covariance is regularly varying with index $\alpha\in(0,d)$ the variance is at least
-$cR^{2d-\alpha}L(R)$, its exact order under mild extra conditions, at every sufficiently high level; for the number $N(R)$ of
+\emph{(D) Unbounded densities and singular spectral measures} ($C^3$ paths; $K$ and its derivatives of order $\le2$ tend to $0$): at every level the first two Wiener chaoses give the variance up to
+$o(B(R)R^d)$, where $B(R)R^d$ is a general upper bound for its order. For the sum of two independent isotropic monochromatic waves with different wave numbers the nodal count has a variance of exact order $R^{d+1}$, with
+an asymptotic formula and a central limit theorem, for a set of positive measure of the ratio of the intensities.
+\emph{(E) Strongly correlated fields} ($K(x)\sim C_K|x|^{-\alpha}$, regular spectral density): for $\alpha<1$ a two-term expansion of the count at every level; where $\nu'(\ell)=0\ne\nu''(\ell)$, which occurs for the nodal
+set of suitable fields, the variance has the exact order $R^{2d-2\alpha}$ and the limit law is not Gaussian.
+\emph{Further result:} for the number $N(R)$ of
 nodal components of the random plane wave in the disc of radius $R$, whose mean is $\sim\nu_0\pi R^2$, the probability of
 $|N(R)/(\pi R^2)-\nu_0|>\varepsilon$ is at most $2\exp(-c\,\varepsilon R/\log(1/\varepsilon))$ and at least $e^{-C\varepsilon R}$ for small $\varepsilon$ and
 $R\ge R_0(\varepsilon)$; so the best power of $\varepsilon$ is $1$, up to the logarithm (before: $16$ in the literature). See the section \emph{Our progress} below.
@@ -86,14 +92,14 @@ Question~4 is not a precise mathematical question and is not part of this proble
 \begin{itemize}
 \item \emph{Q6 is solved.} Muirhead--Rivera--Vanneuville (appendix by K\"ohler-Schindler) \cite[Corollary~1.10]{MRV23}: let $f$ be isotropic, a.s.\ $C^3$, with $(f(0),f(x),\nabla f(0),\nabla f(x))$ non-degenerate for $x\ne0$, and with covariance $\kappa$ satisfying $|\kappa(x)|\log^{(k)}|x|\to0$ for some $k\ge1$ ($k$-fold iterated logarithm). Then for each $\ell<0$ and $\varepsilon>0$, ``$\P[\{f\ge-\ell\}\cap B_0(R)$ has a component with diameter greater than $\varepsilon R]\to0$''. They state: ``For the RPW, this answers a question of Sodin [Question 6]''; the random plane wave qualifies since $J_0(r)=O(r^{-1/2})$.
 \item \emph{Q5 is open.} \cite[Theorem~1.3]{MRV23}: for $D_4$-symmetric fields as above (including the random plane wave), the level lines at every level $\ell\ne0$ are a.s.\ bounded, and (under isotropy and $|\kappa(x)|(\log\log|x|)^{2+\delta}\to0$) $\{f\ge-\ell\}$ has a unique unbounded component for $\ell>0$. At the nodal level, boundedness is known when $\kappa\ge0$ (Alexander \cite{Ale96}), which excludes the random plane wave. \cite[Conjecture~1.11]{MRV23}: ``Let $f$ be a Gaussian field satisfying Assumption [above] that is $D_4$-symmetric (e.g.\ $f$ is the RPW). Then $\{f=0\}$ has no unbounded connected components.'' Results for other planar fields, also with a covariance that changes sign, are on the sheet of problem N093.
-\item \emph{Q2, short-range fields (answered).} Beliaev--McAuley--Muirhead \cite[Theorems~1.2--1.3]{BMM24}: if $f=q*W$ ($W$ white noise) with $q$ smooth and $\max_{|\alpha|\le2}|\partial^\alpha q(x)|\le c|x|^{-\beta}$ for some $\beta>9d$, then the number of components of $\{f\ge\ell\}$ or $\{f=\ell\}$ in the cube $[-R,R]^d$ satisfies $\operatorname{Var}/\operatorname{Vol}\to\sigma^2$ together with a central limit theorem, and $\sigma>0$ if $\int q>0$. For the Bargmann--Fock field this gives volume-order variance at every level, including the nodal one. For every field with $C^3$ paths and integrable covariance the limit $\sigma^2\ge0$ of $\operatorname{Var}/\operatorname{Vol}$ in cubes exists \cite[Theorem~3]{BMM25}. Whether it is always positive is Question~1 of \cite{BMM25}: ``At present we only know how to verify $\sigma^2>0$ for a restricted class of fields; for the answer (yes) see Theorem~B below.
-\item \emph{Q2, long-range fields (open).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. It is conjectured that $\operatorname{Var}\sim c(\ell)R^3$ outside a finite set of levels, at which the variance is of lower order \cite[Conjecture~2.22]{BMM22}, and asked whether $c(\ell)$ is proportional to $(\ell\nu'(\ell))^2$, where $\nu$ is the mean component density, and whether the fluctuations are Gaussian \cite[Questions~2.24 and~2.25]{BMM22}; for our answers see Theorem~A below. At the nodal level the literature has only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. Priya \cite[Theorem~1.6]{Pri26} proves concentration for the nodal count of the random plane wave, $\P(|N(R;F)/(\pi R^2)-c|>\varepsilon)\le Ae^{-a\varepsilon^{16}R}$, with the rate $R$ sharp (by \cite[Theorem~1.8]{Pri26} a count below $\delta R^2$ has, for every small $\delta>0$, a probability of at least $e^{-C(\delta)R}$); integrating gives $\operatorname{Var}N(R;F)\lesssim R^{4-1/8}$, which \cite{BMM25} superseded. For planar isotropic fields whose spectral density is unbounded at the origin, \cite[Theorem~2.7]{BMM22} with the proof of \cite[Corollary~1.19]{BMM18} gives $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the spectral density over the disc of radius $2r$, at the levels $|\ell|>\sqrt2/\chi$ (for excursion sets $\ell>\sqrt2/\chi$); here $\chi=-\sqrt3\,\partial_1^2K(0)/\sqrt{\partial_1^4K(0)}$, $K$ is the covariance, and levels are in units of the standard deviation. For the Cauchy covariances $(1+|x|^2)^{-a/2}$, $0<a<2$, this is the order $R^{4-a}$, which is exact by \cite[Corollary~2]{BMM25}. So, before our work, the order of $\operatorname{Var}N(R;F)$ for the random plane wave was known to lie between $R^\eta$ and $R^{7/2}$; our results give $c\,R$ from below and $C\,R^{5/2}$ from above at the nodal level (Section~Our progress). For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, McAuley--Muirhead \cite[Theorem~1.4]{MM25} prove $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ for the number $N_R(\ell)$ of clusters of $\{f>\ell\}$ and $\{f<\ell\}$ in a box of side $2R$, with density $\mu(\ell)$, at non-critical levels with $\mu'(\ell)\ne0$, which include all sufficiently large $|\ell|$ \cite[Lemma~4.2]{MM25} (smaller orders occur where $\mu'(\ell)=0$); this is the lattice analogue of the order $R^{2d-\alpha}$ with $\alpha=d-2$.
-\item \emph{What remains:} Q5; Q2 beyond short-range fields, in particular the order of the variance of the nodal component count of the random plane wave.
+\item \emph{Q2, short-range fields (answered).} Beliaev--McAuley--Muirhead \cite[Theorems~1.2--1.3]{BMM24}: if $f=q*W$ ($W$ white noise) with $q$ smooth and $\max_{|\alpha|\le2}|\partial^\alpha q(x)|\le c|x|^{-\beta}$ for some $\beta>9d$, then the number of components of $\{f\ge\ell\}$ or $\{f=\ell\}$ in the cube $[-R,R]^d$ satisfies $\operatorname{Var}/\operatorname{Vol}\to\sigma^2$ together with a central limit theorem, and $\sigma>0$ if $\int q>0$. For the Bargmann--Fock field this gives volume-order variance at every level, including the nodal one. For every field with $C^3$ paths and integrable covariance the limit $\sigma^2\ge0$ of $\operatorname{Var}/\operatorname{Vol}$ in cubes exists \cite[Theorem~3]{BMM25}. Whether it is always positive is Question~1 of \cite{BMM25}: ``At present we only know how to verify $\sigma^2>0$ for a restricted class of fields''; for the answer (yes) see Theorem~B below.
+\item \emph{Q2, long-range fields (before our work; for our results see Theorems~A, D and~E below).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. It is conjectured that $\operatorname{Var}\sim c(\ell)R^3$ outside a finite set of levels, at which the variance is of lower order \cite[Conjecture~2.22]{BMM22}, and asked whether $c(\ell)$ is proportional to $(\ell\nu'(\ell))^2$, where $\nu$ is the mean component density, and whether the fluctuations are Gaussian \cite[Questions~2.24 and~2.25]{BMM22}; for our answers see Theorem~A below. At the nodal level the literature has only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. Priya \cite[Theorem~1.6]{Pri26} proves concentration for the nodal count of the random plane wave, $\P(|N(R;F)/(\pi R^2)-c|>\varepsilon)\le Ae^{-a\varepsilon^{16}R}$, with the rate $R$ sharp (by \cite[Theorem~1.8]{Pri26} a count below $\delta R^2$ has, for every small $\delta>0$, a probability of at least $e^{-C(\delta)R}$); integrating gives $\operatorname{Var}N(R;F)\lesssim R^{4-1/8}$, which \cite{BMM25} superseded. For planar isotropic fields whose spectral density is unbounded at the origin, \cite[Theorem~2.7]{BMM22} with the proof of \cite[Corollary~1.19]{BMM18} gives $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the spectral density over the disc of radius $2r$, at the levels $|\ell|>\sqrt2/\chi$ (for excursion sets $\ell>\sqrt2/\chi$); here $\chi=-\sqrt3\,\partial_1^2K(0)/\sqrt{\partial_1^4K(0)}$, $K$ is the covariance, and levels are in units of the standard deviation. For the Cauchy covariances $(1+|x|^2)^{-a/2}$, $0<a<2$, this is the order $R^{4-a}$, which is exact by \cite[Corollary~2]{BMM25}. So, before our work, the order of $\operatorname{Var}N(R;F)$ for the random plane wave was known to lie between $R^\eta$ and $R^{7/2}$; our results give $c\,R$ from below and $C\,R^{5/2}$ from above at the nodal level (Section~Our progress). For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, McAuley--Muirhead \cite[Theorem~1.4]{MM25} prove $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ for the number $N_R(\ell)$ of clusters of $\{f>\ell\}$ and $\{f<\ell\}$ in a box of side $2R$, with density $\mu(\ell)$, at non-critical levels with $\mu'(\ell)\ne0$, which include all sufficiently large $|\ell|$ \cite[Lemma~4.2]{MM25} (smaller orders occur where $\mu'(\ell)=0$); this is the lattice analogue of the order $R^{2d-\alpha}$ with $\alpha=d-2$.
+\item \emph{What the literature leaves open:} Q5; Q2 beyond short-range fields, in particular the order of the variance of the nodal component count of the random plane wave. For what is open now see the end of the next section.
 \item \emph{Most recent confirmation of openness:} for Q5, \cite[\S1.5]{MRV23}: ``The most fundamental question still to be answered for planar Gaussian percolation is whether the nodal lines (i.e.\ the $\ell=0$ level lines) are bounded \ldots\ This is known in the case that $\kappa\ge0$, but not for several important examples such as the RPW.'' For Q2, \cite[\S1]{BMM25}: ``Outside of the short-range correlated fields covered by the result in [BMM24], the existing second-order results are limited to variance bounds which are mostly sub-optimal and apply only to planar fields.'' No later resolution was found (searches through December 2026).
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial results on Q2.
+verified (passed hostile audit and blind reconstruction) --- partial results on Q2; nothing on Q5.
 
 \begin{quote}
 \textbf{Theorem A (Q2, random plane wave: fluctuations at every level).} Let $F$ be the random plane wave, normalized so that $\E F(x)F(y)=J_0(|x-y|)$, let
@@ -170,7 +176,7 @@ every field in that theorem.
 nodal one, as expected in Question~2; for $d=2$ and squares this proves \cite[Conjecture~2.21]{BMM22} for all fields with integrable covariance. \cite[Theorem~3]{BMM25} does not treat balls; for them see (a) and Theorem~C. If moreover $F$ has $C^4$ paths and
 $\sup_{|y-x|\le1}|K(y)|$ is integrable in $x$, where $K$ is the covariance function, then the count in the cube satisfies a central limit theorem
 \cite[Theorem~2.3]{McA26}, and by (b) the limit law is non-degenerate at every level. If the covariance is not integrable, the variance can be larger
-than the volume, see (9) and (10). Some condition on the spectral measure is necessary: if $d=2$ and it is carried by four points $\pm\xi_1$, $\pm\xi_2$,
+than the volume, see Theorems~D(c) and~E. Some condition on the spectral measure is necessary: if $d=2$ and it is carried by four points $\pm\xi_1$, $\pm\xi_2$,
 then almost surely no component of $\{F=0\}$ is bounded, and the variance is $0$ at the level $\ell=0$. Theorem~B says nothing about singular spectral
 measures, for instance those of plane waves.
 
@@ -237,7 +243,7 @@ answer yes for these fields too.
 
 \noindent\emph{What this says about Question~2.} In the setting of the question (nodal set, balls) $\operatorname{Var}N(R;F)\sim\sigma^2\operatorname{vol}B(R)$ with $\sigma^2>0$, and $N(R;F)$ is asymptotically normal, for all these fields. The covariance need
 not be integrable: for $\rho=\mathbf 1_{\{\alpha\le|\xi|\le1\}}$, $0\le\alpha<1$, it is of the order $|x|^{-(d+1)/2}$. For unbounded densities and for singular spectral measures
-the variance can be larger than the volume, see (9), (10), (13) and Theorem~A; so a condition of this kind is necessary for the volume order that the question expects.
+the variance can be larger than the volume, see Theorems~A, D and~E; so some condition on the spectral measure is necessary for the volume order that the question expects. (For the nodal set in the plane some unbounded densities change the order at most by a factor $R^\varepsilon$, see Theorem~E(b).)
 
 \smallskip\noindent\emph{Main steps of the proof} (for cubes and balls at the same time). Let $\mathcal H$ be the Cameron--Martin space of $F$, $F'$ an independent copy of $F$, $F^t=tF+\sqrt{1-t^2}\,F'$, and $v$ the Lebesgue measure on $D_R$ plus the surface
 measure on $\partial D_R$ (for the cube also plus the Lebesgue measures on the faces of the dimensions $1,\dots,d-2$). At a point $x$ of the sphere or of a face $\nabla_x$ and $\nabla_x^2$ are the gradient and the Hessian along it. $N$ is one of the two counts in $D_R$.
@@ -269,6 +275,93 @@ from $K\in L^2$ for the rest. A second proof shows by means of contractions that
 \noindent\emph{Novelty and credit for Theorem~C.} New as far as we can tell. For integrable covariance the limit of the variance in cubes is \cite[Theorem~3]{BMM25}; if $\sup_{|y-x|\le1}|K(y)|$ is integrable and the paths are $C^4$, the central limit theorem in cubes is
 \cite[Theorem~2.3]{McA26}. There it is said that for slower decay of the covariance ``precise asymptotics have not been established''. The covariance formula behind the first three steps, the bounds for the critical points and the lemma on locality are those of
 \cite{BMM25}. For local functionals such as the nodal volume, square integrable covariances are treated in \cite{Gas25}.
+
+\begin{quote}
+\textbf{Theorem D (Q2, every spectral measure and every level: the two leading terms).} Let $d\ge2$, and let $F$ be a stationary centred Gaussian field on $\R^d$ with $C^3$ paths and covariance $K$ such that
+$\partial^\gamma K(x)\to0$ as $|x|\to\infty$ for $|\gamma|\le2$. Suppose that its spectral measure $\mu$ is not singular, or that the support of $\mu$ contains a non-empty open set or a sphere about $0$. Let $D_R$, $N_\star(R)$ and
+$\nu_\star(\ell)$ be as in Theorem~C, for any $\ell\in\R$. Then $\nu_\star$ is Lipschitz continuous, and:
+\begin{itemize}
+\item[(a)] \emph{Two leading terms.} Let $B(R)$ be the smallest number with $\sum_{p\in\mathcal P}\sup_{|q-p|\le1}|h(q)|^2\le B(R)\|h\|^2$ for all $h$ in the Cameron--Martin space of $F$ and all sets $\mathcal P$ of points with mutual
+distances $\ge1$ in a cube of side $R$ ($q$ in this cube). (If $\mu$ has compact support, $B(R)$ has the order of $R^d\sup_\theta\mu\{\xi:|\xi-\theta|\le1/R\}$.) Then $B(R)=o(R^d)$ and $\operatorname{Var}N_\star(R)\le C\,B(R)R^d$ for $R\ge1$. If
+$B(R)$ is bounded, Theorem~C applies. If $B(R)\to\infty$, there are $c=c_\star(\ell)\in\R$ and an even function $\varphi\in L^2(\mu)$, the same for cubes and balls, with
+\[
+\begin{aligned}
+\operatorname{Var}N_\star(R)={}&c^2\operatorname{Var}\int_{D_R}F\,dx\\
+&+\frac12\iint\Bigl|\int_{D_R}e^{ix\cdot(\xi-\eta)}dx\Bigr|^2\varphi(\xi)^2\,d\mu(\xi)\,d\mu(\eta)+o\bigl(B(R)R^d\bigr),
+\end{aligned}
+\]
+and $N_\star(R)$ is asymptotically normal if the first two terms together are at least of the order $B(R)R^d$. Here $c=-\nu_\star'(\ell)$ for almost every $\ell$, and $c=0$ for the nodal set. If $\mu$ is absolutely continuous, the
+second term is $o(B(R)R^d)$.
+\item[(b)] \emph{Meaning of $\varphi$.} It is the derivative of the mean density with respect to the spectral measure: if $\mu_s=(1-s)\mu_0+s\mu_1$ satisfies the hypotheses for $0<s<1$, and $\varphi_s$, $\nu(s)$ belong to $\mu_s$, then
+$\nu(s_2)-\nu(s_1)=\frac12\int_{s_1}^{s_2}\int\varphi_s\,d(\mu_1-\mu_0)\,ds$ for $0<s_1<s_2<1$. Moreover $\int\varphi\,d\mu=\ell\,c_\star(\ell)$.
+\item[(c)] \emph{Regularly varying covariance.} Let $K(x)=|x|^{-\alpha}L(|x|)\bigl(\Theta(x/|x|)+o(1)\bigr)$ as $|x|\to\infty$, where $0<\alpha<d$, $L>0$ is slowly varying and $\Theta$ is continuous and positive on the unit sphere. Then
+$\E|N_\star(R)-\E N_\star(R)-c\int_{D_R}F\,dx|^2=o(R^{2d-\alpha}L(R))$. So if $c\ne0$, the variance is asymptotic to $c^2\operatorname{Var}\int_{D_R}F\,dx$, which has the order $R^{2d-\alpha}L(R)$, and $N_\star(R)$ is asymptotically normal.
+\item[(d)] \emph{Spectral measures on surfaces.} Let $\mu$ be the sum of a bounded density with compact support (which may be $0$) and of $a\,\sigma_M$, where $\sigma_M$ is the surface measure of a compact $C^1$ submanifold $M=-M$ of
+dimension $k\in\{1,\dots,d-1\}$ that does not contain $0$, and $a\ge0$ is bounded and even. Then $R^{-(2d-k)}\operatorname{Var}N_\star(R)$ converges for every $\ell$. For the isotropic monochromatic wave in $\R^d$, $\E F^2=1$,
+\[
+\operatorname{Var}N_\star(R)=\frac12\,\ell^2c^2\iint_{D_R\times D_R}K(x-y)^2\,dx\,dy+o(R^{d+1}),
+\]
+the double integral has the exact order $R^{d+1}$, and $N_\star(R)$ is asymptotically normal if $\ell c\ne0$, which holds for a set of levels of positive measure. At the nodal level the variance is $o(R^{d+1})$.
+\item[(e)] \emph{Nodal components: isotropic fields with a variance of order $R^{d+1}$.} Let $G_1$, $G_\lambda$ be independent isotropic monochromatic waves in $\R^d$ with the wave numbers $1$ and $\lambda\ne1$, $\E G_1^2=\E G_\lambda^2=1$, and
+covariances $K_1$, $K_\lambda$, let $F_s=\sqrt{1-s}\,G_1+\sqrt s\,G_\lambda$, let $N(R;F_s)$ be the number of nodal components of $F_s$ in $D_R$, and $\nu(s)$ their mean number per unit volume. For almost every $s\in(0,1)$
+\[
+\operatorname{Var}N(R;F_s)=2s^2(1-s)^2\nu'(s)^2\iint_{D_R\times D_R}\bigl(K_1(x-y)^2+K_\lambda(x-y)^2\bigr)dx\,dy+o(R^{d+1}).
+\]
+Since $\nu$ is continuous on $[0,1]$, locally Lipschitz on $(0,1)$, and $\nu(1)=\lambda^d\nu(0)\ne\nu(0)$, we have $\nu'(s)\ne0$ for a set of $s$ of positive measure. (We do not compute $\nu'(s)$ and do not exhibit a particular $s$.) For almost all
+these $s$ the variance has the exact order $R^{d+1}$, and $N(R;F_s)$ is asymptotically normal.
+\end{itemize}
+\end{quote}
+
+\begin{quote}
+\textbf{Theorem E (Q2, strongly correlated fields, every level).} Let $d\ge2$, $0<\alpha<\min(2,d)$, and let $F$ have a spectral density $\rho$ that is smooth on $\R^d\setminus\{0\}$, with
+$|\partial^\beta\rho(\xi)|\le C_\beta|\xi|^{-|\beta|}\rho(\xi)$ for all $\beta$, comparable to $|\xi|^{\alpha-d}$ near $0$ and to $|\xi|^{-2k}$ near infinity, $2k>d+6$, and such that $|\xi|^{d-\alpha}\rho(\xi)$ has a limit as $\xi\to0$; for example
+$\rho(\xi)=|\xi|^{\alpha-d}(1+|\xi|^2)^{(d-\alpha)/2-k}$. So $K(x)\sim C_K|x|^{-\alpha}$, $C_K>0$. Let $D_R$, $N_\star(R)$, $\nu_\star$ be as before. Then $\nu_\star\in C^1(\R)$, and for every $\ell\in\R$ and $\varepsilon>0$:
+\begin{itemize}
+\item[(a)] If $\alpha<1$, then $\nu_\star\in C^2(\R)$, and
+\[
+\begin{aligned}
+\E\Bigl|N_\star(R)-\E N_\star(R)&+\nu_\star'(\ell)\int_{D_R}F\,dx-\frac12\nu_\star''(\ell)\int_{D_R}\bigl(F^2-K(0)\bigr)dx\Bigr|^2\\
+&=O\bigl(R^{2d-3\alpha+\varepsilon}+R^{2d-2+\varepsilon}\bigr).
+\end{aligned}
+\]
+If $\nu_\star'(\ell)=0\ne\nu_\star''(\ell)$, then $R^{2\alpha-2d}\operatorname{Var}N_\star(R)$ converges to a positive number, and $R^{\alpha-d}(N_\star(R)-\E N_\star(R))$ converges in law to a non-zero element of the second Wiener chaos, which is
+\emph{not Gaussian}. For the nodal set $\nu_{\mathrm{LS}}'(0)=0$, and for every $d$ and every $\alpha\in(0,1)$ there are such fields, also isotropic ones, with $\nu_{\mathrm{LS}}''(0)\ne0$; for a given field we cannot decide this.
+\item[(b)] If $1\le\alpha<2$, then $\E|N_\star(R)-\E N_\star(R)+\nu_\star'(\ell)\int_{D_R}F\,dx|^2=O(R^{2d-2+\varepsilon})$. So for $d=2$ the variance lies between $cR^2$ and $C_\varepsilon R^{2+\varepsilon}$ at every level with
+$\nu_\star'(\ell)=0$, in particular for the nodal set.
+\end{itemize}
+\end{quote}
+
+\noindent\emph{What Theorems~D and~E say about Question~2.} The fields $F_s$ in D(e) and the fields in Theorem~E satisfy all assumptions of Theorem~1 in \cite{Sod16}, also those for a positive limit. So these assumptions do not imply the volume order
+for the nodal set, not even together with isotropy, and not even together with isotropy and a spectral density that is smooth and positive off the origin. (For non-isotropic plane waves this is (13).) The class in which the expectation is
+proved is that of Theorem~C. As for the asymptotics, D(a) gives a formula for the nodal set only if the second term is not of lower order than $B(R)R^d$. This never happens for an absolutely continuous $\mu$ with unbounded $B(R)$; there the
+known orders come from Theorem~E. For the random plane wave at the nodal level $\varphi=0$, and D gives only $o(R^3)$; see (11) and (16) for better bounds. For fields with $C^3$ paths D(c) sharpens (9) and (10), which give the order of the variance only.
+
+\smallskip\noindent\emph{Idea of the proof of Theorem~D.} The first steps are those for Theorem~C: the derivative of the smoothed count $N_s$ is $s\int\theta_s(x)K(x-\cdot)\,dv(x)$, and $\theta_s$ can be replaced by a stationary functional $\Theta_s$ of $F$. The
+norm of the operator $\phi\mapsto\int\phi(x)K(x-\cdot)\,dv(x)$ is at most $(C\,B(R))^{1/2}$; this gives the upper bound, and errors $o(B(R)R^d)$. The parts of $\Theta_s$ of order $0$ and $1$ in the chaos expansion are $c$ and
+$s\int\varphi(\xi)e^{ix\cdot\xi}dZ(\xi)$, where $F(x)=\int e^{ix\cdot\xi}dZ(\xi)$; they give the two leading terms. The parts of higher order are controlled by $\int_{|x|\le CR}|K|^3dx$, which is $o(B(R))$ if $B(R)\to\infty$, since $K\to0$ and
+$\int_{|x|\le CR}K^2dx\le C\,B(R)$. If the spectral measure is changed, the Kac--Rice formula gives the change of the mean count; this is (b). For (e): by isotropy $\varphi_s$ is constant on each of the two spheres, $\int\varphi_sd\mu_s=0$ at the
+nodal level, and (b) gives the two constants, $-2s\,\nu'(s)$ and $2(1-s)\,\nu'(s)$. For the central limit theorem one shows that the operator norm of the kernel of the second term is of lower order than $(B(R)R^d)^{1/2}$.
+
+\smallskip\noindent\emph{Idea of the proof of Theorem~E.} Now the effect of a saddle point on the count must be known with a rate.
+\begin{itemize}
+\item \emph{A count.} Let the level decrease, and count the components of the excursion set in a box that meet the boundary of the box. This number grows only at local maxima of the restriction of $F$ to the boundary, by one, and drops at every saddle
+point that joins two such components. So in a box of side $r$ there are at most $Cr^{d-1}$ such saddle points in the mean, at all levels together, and the second moment of their number is at most $Cr^{2d-2}$.
+\item \emph{A fixed level.} In a ball of radius $r$ a shift of the level by $r^{-\alpha/2}$ changes the law of $F$ only by a bounded factor, up to small probabilities. Averaging over such shifts, one sees that at each fixed level the
+saddle points with two arms of length $r$ have a density of at most $C_\varepsilon r^{-1+\alpha/2+\varepsilon}$, with a corresponding bound for pairs. No information on the critical level of percolation is needed.
+\item \emph{Expansion.} $\Theta_s$ is split according to the length of the arms that decide the jump. Distant pairs of points are expanded in powers of their correlation. The first two orders give the terms with $\nu_\star'$ and $\nu_\star''$, because
+the response of the count to a slowly varying function is its response to a change of the level; the third order gives $R^{2d-3\alpha}$.
+\item \emph{Examples with $\nu_{\mathrm{LS}}''(0)\ne0$.} Let $F$ and $G$ be independent fields as in the theorem, $\E G^2=1$. As $\lambda\to0$, $G(\lambda\,\cdot)$ is nearly a random constant, and $\nu_{\mathrm{LS}}''(0)$ for the field
+$F+\sqrt\tau\,G(\lambda\,\cdot)$ tends to $\E\,\nu_{\mathrm{LS},F}''(\sqrt\tau Z)=2v'(\tau)$, where $v(\tau)=\E\,\nu_{\mathrm{LS},F}(\sqrt\tau Z)$ and $Z$ is a standard normal variable (heat equation). As $v(0)>0$ and $v(\tau)\to0$ for
+$\tau\to\infty$, $v'(\tau)\ne0$ for some $\tau$.
+\item \emph{Limit law.} It is that of $\int_{D_R}(F^2-K(0))\,dx$, by the theorem of Dobrushin--Major and Taqqu \cite{DM79,Ta79}.
+\end{itemize}
+There is a second, independent proof of both theorems. It treats the chaoses of each order $q\ge3$ separately, by the double integral of $K(x-y)^q$, and for Theorem~E it shifts the level near two distant points at the same time.
+
+\noindent\emph{Novelty and credit for Theorems~D and~E.} New as far as we can tell, except for the isotropic plane wave in D(d) (Theorem~A). In \cite[Section~1.2.1]{BMM25} the orders $R^{2d-\alpha}L(R)$ and $R^{d+1}$ are expected for most levels, and
+it is called unclear whether a central limit theorem holds. The dichotomy in D(c) and Theorem~E --- order $R^{2d-\alpha}$ if $\nu'\ne0$, order $R^{2d-2\alpha}$ with a non-Gaussian limit if $\nu'=0\ne\nu''$ --- was found by McAuley and Muirhead
+\cite{MM25} for the clusters of the Gaussian free field on $\Z^d$, $d\ge3$ ($\alpha=d-2$), at non-critical levels, with estimates from percolation theory; whether $\mu''(0)\ne0$ there is open. The chaos expansion of a non-local count is theirs. The
+description of the jump at a critical point and the bounds for pairs of critical points are those of \cite{BMM25}. The mean density as a function of the spectral measure was studied by Kurlberg and Wigman \cite{KW18}.
+
 
 \begin{quote}
 \textbf{Partial result (Q2, random plane wave, nodal level): concentration.}
@@ -778,7 +871,8 @@ Theorem~B. For these fields there is a different proof, sketched below.
 \end{itemize}
 The fields $F_a$ satisfy all assumptions of Theorem~1 of \cite{Sod16}. So by (13) these assumptions do not imply a variance of volume order,
 not even at the nodal level; at levels $\ell\ne0$ this was known for the random plane wave \cite{BMM22}. For squares in place of discs,
-\cite[Theorem~4]{BMM25} gives the upper bound $CR^{7/2}$ for every $F_a$; in (19) this is lowered to $CR^3$.
+\cite[Theorem~4]{BMM25} gives the upper bound $CR^{7/2}$ for every $F_a$. By Theorem~D(d) $R^{-3}\operatorname{Var}N(R;F_a)$ converges, in discs and in squares. The limit is $0$ for both or for none; so under the hypothesis of (13) it is positive for both, and
+$N(R;F_a)$ is asymptotically normal.
 \end{quote}
 
 \noindent\emph{Proof in brief of (13)--(15).}
@@ -856,18 +950,15 @@ nodal level we only know that $\operatorname{Var}N(R;F)$ is at least $c\,R$ (11)
 By (14), a non-zero second variation of $\nu(a)$ at $a=1$ would give the lower bound $cR^2$. For the exceptional levels $\ell\ne0$ we have no lower bound. Is the set of exceptional levels finite?
 \item In (17): the removal of the logarithm; a lower bound $e^{-C\varepsilon^pR}$ with a definite $p$ for the upper tail; bounds for all $R\ge1$. (A bound
 $C\exp(-c\,\varepsilon^pR)$ for all $R\ge1$ and $\varepsilon\in(0,1)$ gives $\operatorname{Var}N(R)\le C'R^{4-2/p}$; for $p<\frac43$ this would improve (16).)
-\item For the waves $F_a$ in (13), the leading constant of the variance. The order is $R^3$ in squares by (13) and (19); for discs only the lower bound is written out. For waves in dimension $d\ge3$ we have only the upper bound (19).
+\item For which plane waves $F_a$, $a$ not constant, is the limit of $R^{-3}\operatorname{Var}N(R;F_a)$ positive? For which $s$ is $\nu'(s)\ne0$ in Theorem~D(e)?
 \item For the random plane wave at the levels $\ell\ne0$, the upper tail of $N_\ell(R)$ at speed $R$; by the example after
 (7), the cell-by-cell bounds behind (1) cannot give it.
 \item For fields with integrable covariance that Theorem~C does not cover, the asymptotics of the variance in balls (the theorem of \cite{BMM25} is about boxes).
-\item For the fields of Theorem~B that neither Theorem~C nor \cite[Theorem~3]{BMM25} covers, for example those with an unbounded spectral density, the order of the variance; in general we only have the lower bound $cR^d$. For
-white-noise fields whose covariance is regularly varying with index $\alpha<d$, (10) gives a lower bound of order $R^{2d-\alpha}L(R)$ for the level-set count at every level $|\ell|>\ell_*$ and for the excursion-set count at every level
-$\ell>\ell_*$; for $\alpha<2$, (9) gives it on sets of levels of positive measure in every half-line. Under the additional hypotheses of (9) this
-is the exact order. Open: the remaining levels, including the nodal level of the level-set count and the low levels of the excursion-set
-count; there, for $\alpha\ge2$ (possible for $d\ge3$) and fields on $\R^d$, only Theorem~B, (8) and the upper bounds of \cite{BMM25} are known, although for
-the lattice Gaussian free field ($\alpha=d-2$) the order $R^{d+2}=R^{2d-\alpha}$ is proved in \cite{MM25} at every non-critical level with
-$\mu'(\ell)\ne0$. Also open in $d\ge3$: a good threshold ($\ell_*$ is crude).
-\item Q5.
+\item Unbounded spectral densities, at levels with $\nu_\star'(\ell)=0$, the nodal set included: the exact order for regularly varying covariances with $\alpha\ge1$ in dimension $d\ge3$ (upper bounds $R^{2d-2+\varepsilon}$ for $\alpha<2$,
+Theorem~E(b), and $o(R^{2d-\alpha}L(R))$, Theorem~D(c); for $\alpha<\frac d2$ one expects $R^{2d-2\alpha}$); the asymptotics for $1\le\alpha<2$ in the plane; densities with a singularity at a frequency $\xi_0\ne0$. Is $\nu_{\mathrm{LS}}''(0)\ne0$ for a given
+field, for instance for the Cauchy covariances? At which levels is $\nu_\star'(\ell)\ne0$? In dimension $d\ge3$ we know this only for large $|\ell|$, by (10), with a crude threshold.
+\item Fields that satisfy the assumptions of Theorem~1 in \cite{Sod16} but whose paths are only $C^2$, or whose covariance does not tend to $0$.
+\item Question~5: almost surely the zero set of the random plane wave has no unbounded component. We have no result on it.
 \end{itemize}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
@@ -876,7 +967,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \texttt{targets/whitenoise-variance-lower/AUDIT.md}; items (5)--(7): \texttt{targets/plane-wave-level/AUDIT.md}; item (8):
 \texttt{targets/whitenoise-longrange/AUDIT.md}; item (9): \texttt{targets/longrange-variance-order/AUDIT.md}; item (10):
 \texttt{targets/highlevel-variance-order/AUDIT.md}; items (11)--(15): \texttt{targets/nodal-variance-lower/AUDIT.md}; item (16):
-\texttt{targets/nodal-variance-cubic/AUDIT.md}; items (17)--(18): \texttt{targets/plane-wave-concentration-exponent/AUDIT.md}; item (19): \texttt{targets/nodal-variance-general/AUDIT.md}, part N094; Theorem~C: \texttt{targets/nodal-variance-general/AUDIT.md}, part N225 (hostile audits and blind reconstructions, December 2026; in Theorem~C the case of balls, and the case of a density without a lower bound on an open set, have complete proofs in the audit report \texttt{audit\_hostile\_A3.md}, Section~6, that were checked by one person only).\\
+\texttt{targets/nodal-variance-cubic/AUDIT.md}; items (17)--(18): \texttt{targets/plane-wave-concentration-exponent/AUDIT.md}; item (19): \texttt{targets/nodal-variance-general/AUDIT.md}, part N094; Theorem~C: \texttt{targets/nodal-variance-general/AUDIT.md}, part N225; Theorems~D and~E: the same file, part N225 (Theorems~D, E) (hostile audits and blind reconstructions, December 2026).\\
 Paper on Theorem~B and items (11), (13) and (14): Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number of nodal components of Gaussian fields} (\texttt{paper/nodal-count-variance-lower/main.pdf}, 21~pp.; paper final, passed two independent paper audits). It proves Theorem~B for fields with $C^2$ paths, and (11) also for squares. For $d=1$ it refers to a theorem of E.~V.~Slud (Ann.\ Probab.\ \textbf{22} (1994), 1355--1380, Theorem~3.1), which contains the positivity of $\sigma^2$.\\
 Paper on Theorem~A and item~(16): Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics} (\texttt{paper/nodal-count-variance-upper/main.pdf}, 20~pp.; paper final, passed two independent paper audits). It proves Theorem~A without percolation theory and with an error term: the variance is $\frac{\ell^2\nu'(\ell)^2}{2\pi}R^3\iint_{\Omega\times\Omega}\frac{dx\,dy}{|x-y|}+O(R^{5/2}(\log R)^2)$. It also names two preprints of June 2026 in which the same scaling limit is found for local functionals of the random plane wave at levels $\ell\ne0$: L.~Gass, G.~Peccati, M.~Stecconi, arXiv:2606.07842 (area, length, critical points), and D.~Beliaev, A.~Hegde, arXiv:2606.15630 (area).\par}
 
@@ -906,6 +997,8 @@ arXiv:2406.01725.
 \bibitem{Cha19} S.~Chatterjee, \emph{A general method for lower bounds on fluctuations of random variables}, Ann.\ Probab.\ \textbf{47} (2019), no.~4, 2140--2171. DOI~10.1214/18-AOP1304.
 \bibitem{KW18} P.~Kurlberg, I.~Wigman, \emph{Variation of the Nazarov--Sodin constant for random plane waves and arithmetic random waves}, Adv.\ Math.\ \textbf{330} (2018), 516--552. DOI~10.1016/j.aim.2018.03.026; arXiv:1707.00766.
 \bibitem{BGT87} N.~H.~Bingham, C.~M.~Goldie, J.~L.~Teugels, \emph{Regular Variation}, Encyclopedia Math.\ Appl.\ \textbf{27}, Cambridge University Press, Cambridge, 1987. DOI~10.1017/CBO9780511721434.
+\bibitem{DM79} R.~L.~Dobrushin, P.~Major, \emph{Non-central limit theorems for non-linear functional of Gaussian fields}, Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{50} (1979), no.~1, 27--52. DOI~10.1007/BF00535673.
+\bibitem{Ta79} M.~S.~Taqqu, \emph{Convergence of integrated processes of arbitrary Hermite rank}, Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{50} (1979), no.~1, 53--83. DOI~10.1007/BF00535674.
 \bibitem{AW09} J.-M.~Aza\"is, M.~Wschebor, \emph{Level Sets and Extrema of Random Processes and Fields}, John Wiley \& Sons, Hoboken, NJ, 2009. DOI~10.1002/9780470434642.
 \bibitem{Gay22} D.~Gayet, \emph{Asymptotic topology of excursion and nodal sets of Gaussian random fields}, J.\ Reine Angew.\ Math.\ \textbf{790} (2022), 149--195. DOI~10.1515/crelle-2022-0027; arXiv:2104.05276.
 \bibitem{CS18} D.~Cheng, A.~Schwartzman, \emph{Expected number and height distribution of critical points of smooth isotropic Gaussian random fields}, Bernoulli \textbf{24} (2018), no.~4B, 3422--3446. DOI~10.3150/17-BEJ964; arXiv:1511.06835.

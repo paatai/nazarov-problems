@@ -2,6 +2,15 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/turan-small-sets-2
 
+## Revision 2 (22 December 2026, 07:06 PT): after paper audit 3; the paper is FINAL
+
+`main.tex` 2f79c08f07ef2a0a4c5e8bd7b881a095, 14 pages. Paper audit 3 (`AUDIT_paper_3_additions.md`) derived the three additions of revision 1 again (Section 4.4; Corollary 1.6 with ψ; Remark 5.2): all correct, no statement and no constant changed. Two small changes of the text:
+
+1. Section 1.3, paragraph "As far as we know": "whose proofs use only the theorem of Halász, (1.8) and an elementary covering argument" → "whose proofs use only (1.2), the theorem of Halász, (1.8) and an elementary covering argument". Reason: for m|E| > 1/16 the proof of Proposition 4.4 uses Lemma 2.5(i), that is (1.2).
+2. Remark 5.2: "By part (i) of the proof of Lemma 4.1, the event" → "By part (i) of the proof of Lemma 4.1, which uses neither N ≥ 16n nor (4.1), the event". Reason: in the remark N ≥ 8n only.
+
+`diff_after_audits.diff` was made new; it contains all changes since the version that paper audit 1 read (md5 cd4714d7...), these two included.
+
 ## Revision 1 of draft 1 (22 December 2026, 06:36 PT)
 
 `main.tex` 7a77cd3f180b4d3f11de04971a35b4b3, 14 pages. Based on the version that paper audit 1 read (md5 cd4714d72ecaaaf6c820cd4fc9b49515); paper audit 2 read md5 097497b32b5975c1dbdb662133514ea2, which differs from it only in the words "of equal length" in Section 1.3. `diff_after_audits.diff` contains every change since then.

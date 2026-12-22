@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+runs: (5.4) tested 331294 times, (5.5) 1307364 times; violations of the count 2d or of "U_j > s for j >= j_0+2": 0; largest number of exceptional j / d: 2.00
+largest value of log_R(left/right): (5.4) -8.060, (5.5) 0.000  (must be <= 0)
+sum beyond L blocks: violations 0 of 20000

@@ -3,7 +3,7 @@ Body: exact spherical ends (Section 8.2), psi_w(v)=B(v)(1-w+w v^2), B(v)=exp(1-1
 (1) solutions of the equation on the infinite cylinder, m(A), A_*, the law a(v) ~ -m(a) v^-3;
 (2) D_i alpha of (9.7) from the Volterra equation, c^2 mu(w) of Prop. 9.3 against the limit int psi_w A_*;
 (3) zero of the determinant against the singular value of the block T_omega|M_4, discretized with
-    spherical harmonics from the raw definition (2.4) of omega (no use of Lemma 4.1 and of pole conditions).
+    spherical harmonics from the raw definition (2.3) of omega (no use of Lemma 4.1 and of pole conditions).
 """
 import numpy as np, sys
 from numpy.polynomial.legendre import leggauss

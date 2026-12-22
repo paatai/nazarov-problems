@@ -1,0 +1,4 @@
+N=400: min over sigma of N*max(|g1|,|g2|) = 0.964 at (1, -1);  at the two points of the proof: 0.466 at (1, -1)
+N=1600: min over sigma of N*max(|g1|,|g2|) = 0.967 at (1, -1);  at the two points of the proof: 0.449 at (1, -1)
+N=6400: min over sigma of N*max(|g1|,|g2|) = 0.968 at (1, -1);  at the two points of the proof: 0.440 at (1, -1)
+Lemma O2: no violation for short words; largest overlap / min(bound,1) = 0.923

@@ -71,4 +71,67 @@ For example, for each integer $l\ge6$ attach cusps of length $2^{-l}$, inwards o
 | Superlogarithmic growth for all $W$ by fibres and cosets | [failed], Section 7.1 |
 | (Q*$_2$), conjecture for general $W$ | open, Section 7.2 |
 
-@@PART2@@
+# 2. Tools
+
+Sums over $u$, $y$, $j$ are over $\mathbb Z$. For $f\in\ell^1(\mathbb Z^2)$ let $\lVert f\rVert_W=\int_{\mathbb T^2}\lvert\sum_kf(k)e(k\cdot t)\rvert\,dt$; so $\lVert R\rVert=\lVert1_R\rVert_W$. These facts are known; 2.1–2.3 are from `lattice-lebesgue/constructor_B.md` (Theorem A, Lemmas W, Q; verified).
+
+**2.1 Theorem A (multiscale localization).** *For every $f\in\ell^1(\mathbb Z^2)$ and all centres $v_{a,d}\in\mathbb Z^2$, $a,d\ge1$,*
+$$\lVert f\rVert_W\ \ge\ \frac14\sum_{a,d\ge1}\int_{D_{a,d}}\Bigl\lvert\sum_kf(k)\,w_{a,d}(k-v_{a,d})\,e(k\cdot t)\Bigr\rvert\,dt .$$
+*Proof.* For $L\ge1$ let $\rho_L(s)=\sum_{n\in\mathbb Z}L\beta(L(s+n))$, a probability density on $\mathbb T$ with support $\{\lVert s\rVert\le\frac1{8L}\}$ and Fourier coefficients $\int_{\mathbb T}\rho_L(s)e(-ms)\,ds=\hat\beta(m/L)$. Put $\mu=\rho_{L_1}\otimes\rho_{L_2}$, $F=\sum_kf(k)e(k\cdot t)$. Then $\sum_kf(k)w_{a,d}(k-v)e(k\cdot t)=\int F(t-s)\,e(v\cdot s)\,d\mu(s)$, and its integral over $D_{a,d}$ is at most $\int\lvert F(u)\rvert\,\mu(D_{a,d}-u)\,du\le\int\lvert F\rvert\,1_{D_{a,d}-\operatorname{supp}\mu}$. Here $D_{a,d}-\operatorname{supp}\mu\subset S'_a\times S'_d$, $S'_a=\{\frac382^{-a}\le\lVert s\rVert<\frac982^{-a}\}$. Every $s$ belongs to at most two of the sets $S'_a$, so the sum over $a,d$ is at most $4\lVert F\rVert_1$. ∎
+
+**2.2 Lemma W (window sums).** Let $m(x)=\min\{1,Ax^{-4}\}$, $A=(8/\pi)^4=42.05\ldots$; so $\hat\beta(x)^2\le m(x)$. For real $L\ge8$:
+$$\text{(i) }\sum_jm(j/L)\le7.2L,\qquad\text{(ii) }\sum_jm(j/L)j^2\le47L^3,\qquad\text{(iii) }\sum_{\lvert j\rvert\ge T}m(j/L)\le AL^4T^{-3}\ (T\ge6),$$
+(iv) $\sum_j\hat\beta(j/L)=8L$. *Proof.* (i), (ii): split at $X=\frac8\pi L$, use $\sum_{j>X}j^{-4}\le\frac13(X-1)^{-3}$ and $\sum_{j>X}j^{-2}\le(X-1)^{-1}$; the resulting bounds $7.07L+1$ and $46.5L^3$ are for $L\ge8$. (iii): $\sum_{j\ge T}j^{-4}\le T^{-4}+\frac13T^{-3}\le\frac12T^{-3}$ for $T\ge6$. (iv): Poisson summation, $\sum_j\hat\beta(j/L)=L\sum_n\beta(Ln)=L\beta(0)$. ∎
+
+**2.3 Quadrants (Lemma Q).** Let $S$ be a quadrant at $v$ and $a,d\ge3$. Then $\int_{D_{a,d}}\lvert\sum_{k\in S}w_{a,d}(k-v)e(k\cdot t)\rvert dt\ge0.1321^2>0.017$. *Moreover, the windowed full lattice $\sum_kw_{a,d}(k-v)e(k\cdot t)$ vanishes on $D_{a,d}$.* *Proof.* The sum over the quadrant is $e(v\cdot t)g_{L_1}(\sigma_1t_1)g_{L_2}(\sigma_2t_2)$ with $g_L(s)=\sum_{j\ge0}\hat\beta(j/L)e(js)$. The function $P_L(s)=\sum_j\hat\beta(j/L)e(js)=\rho_L(s)$ vanishes for $\lVert s\rVert>\frac1{8L}$, hence on $S_a$ if $L=2^a$. This gives the last statement, and $\operatorname{Re}g_L=\frac12(1+P_L)=\frac12$ on $S_a$. The estimate $\int_{S_a}\lvert g_L(\pm s)\rvert ds\ge0.1321$ for $L=2^a\ge8$ is Lemma Q of `lattice-lebesgue` (the imaginary part of $g_L$ is a conjugate Poisson integral of $P_L$, and $\lvert\operatorname{Im}g_L(s)\rvert\ge0.1321L$ on $S_a$). ∎
+
+**2.4 Constants of $\hat\beta$.** $\hat\beta(\xi)=\operatorname{sinc}^2(\pi\xi/8)$, $\operatorname{sinc}u=\frac{\sin u}u=\frac12\int_{-1}^1e^{ixu}dx$. By Plancherel's identity $\int_{\mathbb R}\lvert\operatorname{sinc}^{(n)}\rvert^2=\frac\pi{2n+1}$. With the substitution $u=\pi\xi/8$ and the Cauchy–Schwarz inequality:
+$$\int\hat\beta=\beta(0)=8,\qquad\int\lvert\hat\beta'\rvert\le\tfrac{2\pi}{\sqrt3}\le3.63,\qquad\int\lvert\hat\beta''\rvert\le\tfrac\pi4\bigl(\tfrac\pi3+\tfrac\pi{\sqrt5}\bigr)\le1.93,\qquad\sup\lvert\hat\beta'\rvert\le\tfrac\pi8<0.4 .$$
+(For the last one $\operatorname{sinc}'(u)=-\int_0^1x\sin(xu)dx$, so $\lvert\operatorname{sinc}'\rvert\le\frac12$.)
+
+---
+
+# 3. Proof of Lemma E
+
+**3.1 Reductions.** Multiplying by $e(-v\cdot t)$ we may take $v=0$. If $S$ is the complement of a half-plane $H$, then by 2.3 the two windowed sums are opposite on $D_{a,d}$. If $\alpha<0$, apply $k_1\mapsto-k_1$, $t_1\mapsto-t_1$; $w_{a,d}$ and $D_{a,d}$ are invariant. So let $S=H=\{k:k_2\ge y_0+\alpha k_1\}$, $\alpha=\kappa L_2/L_1$, $\frac56\le\kappa\le\frac65$, $\lvert y_0\rvert\le1$. For $t\in D_{a,d}$ we use the representatives with $\frac1{2L_1}\le\lvert t_1\rvert<\frac1{L_1}$ and $\frac1{2L_2}\le\lvert t_2\rvert<\frac1{L_2}$. Let $T(t)=\sum_{k\in H}w_{a,d}(k)e(k\cdot t)$ (absolutely convergent).
+
+**3.2 From columns to integrals.** Let $\phi(y)=\hat\beta(y/L_2)e(yt_2)$, $G(m)=\sum_{k_2\ge m}\phi(k_2)$ for $m\in\mathbb Z$ and $\widetilde G(y)=\int_y^\infty\phi$ for $y\in\mathbb R$. If $m=\lceil y\rceil$, then
+$$\lvert G(m)-\widetilde G(y)\rvert\le28.5 .\tag{3.1}$$
+Indeed $\sum_{k\ge m}\phi(k)=\int_m^\infty\phi+\frac12\phi(m)+\int_m^\infty(\{u\}-\frac12)\phi'(u)\,du$, $\lvert\phi\rvert\le1$, and $\int\lvert\phi'\rvert\le\int\lvert\hat\beta'\rvert+2\pi\lvert t_2\rvert L_2\int\hat\beta\le3.63+16\pi\le53.9$. So the difference is at most $\frac12+\frac{53.9}2+(m-y)\le28.5$. Since column $k_1$ of $H$ consists of the $k_2\ge\lceil y_0+\alpha k_1\rceil$,
+$$T(t)=\sum_{k_1}F(k_1)+E_1(t),\qquad F(u)=\hat\beta(u/L_1)\,e(ut_1)\,\widetilde G(y_0+\alpha u),\qquad\lvert E_1(t)\rvert\le28.5\sum_{k_1}\hat\beta(k_1/L_1)=228L_1 .$$
+
+**3.3 From the sum to the integral in $k_1$.** $F$ is twice differentiable, and $F,F',F''$ are integrable. By Poisson summation $\lvert\sum_{k_1}F(k_1)-\int F\rvert\le\sum_{l\ne0}\frac1{4\pi^2l^2}\int\lvert F''\rvert=\frac1{12}\int\lvert F''\rvert$. Write $F=\mathcal A\mathcal B$, $\mathcal A(u)=\hat\beta(u/L_1)e(ut_1)$, $\mathcal B(u)=\widetilde G(y_0+\alpha u)$. As $\lvert t_1\rvert\le1/L_1$, $\lvert t_2\rvert\le1/L_2$ and $\int\hat\beta(\cdot/L)=8L$,
+$$\lvert\mathcal B\rvert\le8L_2,\quad\lvert\mathcal B'\rvert\le\alpha,\quad\lvert\mathcal B''\rvert\le\frac{\alpha^2}{L_2}(0.4+2\pi),\quad\int\lvert\mathcal A\rvert\le8L_1,\quad\int\lvert\mathcal A'\rvert\le3.63+16\pi,\quad\int\lvert\mathcal A''\rvert\le\frac{1.93+4\pi\cdot3.63+32\pi^2}{L_1}.$$
+Hence $\int\lvert F''\rvert\le\frac{L_2}{L_1}\bigl(8\cdot363.4+2\kappa\cdot53.9+8\kappa^2\cdot6.7\bigr)\le3114\frac{L_2}{L_1}$, and
+$$T(t)=\int_{\mathbb R}F(u)\,du+E_1(t)+E_2(t),\qquad\lvert E_2(t)\rvert\le260\,\frac{L_2}{L_1}.\tag{3.2}$$
+
+**3.4 The integral.** The substitution $u=L_1\sigma$, $y=L_2\rho$ gives $\int F=L_1L_2\,\Theta(L_1t_1,L_2t_2)$, where, with $c'=y_0/L_2$,
+$$\Theta(\xi,\eta)=\iint\hat\beta(\sigma)\hat\beta(\rho)\,1[\rho\ge c'+\kappa\sigma]\,e(\xi\sigma+\eta\rho)\,d\sigma\,d\rho .$$
+*Claim: if $\lvert\eta\rvert\ge\frac12$, then*
+$$\Theta(\xi,\eta)=\frac i{2\pi}\int\beta(\eta-q)\,\beta(\xi+\kappa q)\,e(qc')\,\frac{dq}q .\tag{3.3}$$
+*Proof.* Let $Y=c'+\kappa\sigma$. As $\hat\beta(\rho)=\int\beta(y)e(-\rho y)dy$ and $\eta-y\ne0$ for $\lvert y\rvert\le\frac18$, for $M>Y$
+$$\int_Y^M\hat\beta(\rho)e(\eta\rho)\,d\rho=\int\beta(y)\frac{e((\eta-y)M)-e((\eta-y)Y)}{2\pi i(\eta-y)}\,dy .$$
+As $M\to\infty$ the first part tends to $0$ (Riemann–Lebesgue). So $\int_Y^\infty\hat\beta(\rho)e(\eta\rho)d\rho=\frac i{2\pi}\int\beta(y)\frac{e((\eta-y)Y)}{\eta-y}dy$. Multiply by $\hat\beta(\sigma)e(\xi\sigma)$, integrate over $\sigma$ (Fubini), use $\int\hat\beta(\sigma)e(\sigma x)d\sigma=\beta(x)$ and put $q=\eta-y$. ∎
+
+In (3.3) $q$ has the sign of $\eta$, and $\lvert(q-\eta)c'\rvert\le\frac18\lvert c'\rvert$. Therefore
+$$\lvert\Theta(\xi,\eta)\rvert\ge\cos\bigl(\tfrac{\pi c'}4\bigr)\,\frac1{2\pi}\int\beta(\eta-q)\,\beta(\xi+\kappa q)\,\frac{dq}{\lvert q\rvert}\qquad(\lvert\eta\rvert\ge\tfrac12).\tag{3.4}$$
+
+**3.5 The integral over the box.** Let $\mathcal X=\{(\xi,\eta):\frac12\le\lvert\xi\rvert<1,\frac12\le\lvert\eta\rvert<1\}$, the image of $D_{a,d}$ under $t\mapsto(L_1t_1,L_2t_2)$. Let $\Psi(y)=\int_{y-1}^{y-1/2}\beta$. Then $0\le\Psi\le1$, and $\Psi=1$ on $[\frac58,\frac78]$, because then $[-\frac18,\frac18]\subset[y-1,y-\frac12]$. In (3.4) $\beta(\xi+\kappa q)\ne0$ forces $\xi$ and $q$ to have opposite signs. For $\eta>0$, $q>0$ the integrals over $\eta\in[\frac12,1)$ and $\xi\in(-1,-\frac12]$ are $\Psi(q)$ and $\Psi(\kappa q)$; the case $\eta<0$ is symmetric. So
+$$\int_{\mathcal X}\frac1{2\pi}\int\beta(\eta-q)\beta(\xi+\kappa q)\frac{dq}{\lvert q\rvert}\,d\xi\,d\eta=\frac1\pi\int_0^\infty\Psi(q)\Psi(\kappa q)\frac{dq}q=:I(\kappa),\tag{3.5}$$
+and as $\Psi(q)\Psi(\kappa q)=1$ for $\max\{\frac58,\frac5{8\kappa}\}\le q\le\min\{\frac78,\frac7{8\kappa}\}$,
+$$I(\kappa)\ge\frac1\pi\ln\Bigl(\frac75\min\{\kappa,\tfrac1\kappa\}\Bigr)\ge\frac1\pi\ln\frac76>0.049\qquad(\tfrac56\le\kappa\le\tfrac65).$$
+(Numerically $I(\kappa)$ lies between $0.161$ and $0.194$ on this range.)
+
+**3.6 Conclusion.** $\lvert D_{a,d}\rvert=\frac1{L_1L_2}$, so by (3.2), (3.4), (3.5)
+$$\int_{D_{a,d}}\lvert T\rvert\ \ge\ \cos\Bigl(\frac\pi{4L_2}\Bigr)I(\kappa)-\frac{228}{L_2}-\frac{260}{L_1^2}\ \ge\ 0.035\qquad\text{for }L_1,L_2\ge2^{14}.\qquad\blacksquare$$
+
+*Remark.* The lattice structure of the edge does not matter: for irrational slopes the "sawtooth" $\lceil y_0+\alpha k_1\rceil-(y_0+\alpha k_1)$ changes every column sum by $O(1)$ only, because on $D_{a,d}$ the frequency $\lvert t_2\rvert$ is about $1/L_2$. The effects known for polygons with irrational slopes (the project's results on N135) live on other frequencies.
+
+---
+
+# 4. Proof of Theorem X
+
+Apply Theorem A to $f=1_R$ with the given centres $v_{a,d}$ for $(a,d)\in P$ and arbitrary centres for the other pairs, and omit the latter. Let $(a,d)\in P$, $v=v_{a,d}$, $S=S_{a,d}$, $w=w_{a,d}(\cdot-v)$. As $w\in\ell^1$, $\sum_{k\in R}w(k)e(k\cdot t)=\sum_{k\in S}w(k)e(k\cdot t)+\sum_{k\in R\triangle S}\pm w(k)e(k\cdot t)$. The integral over $D_{a,d}$ of the modulus of the first sum is at least $0.017$, by 2.3 for a quadrant and by Lemma E for a matched edge. By the Cauchy–Schwarz inequality and Parseval's identity the integral over $D_{a,d}$ of the modulus of the second one is at most
+$$\lvert D_{a,d}\rvert^{1/2}\Bigl(\sum_{k\in R\triangle S}w(k)^2\Bigr)^{1/2}=\delta_{a,d}(R\triangle S,v)^{1/2}.\qquad\blacksquare$$
+
+@@PART3@@

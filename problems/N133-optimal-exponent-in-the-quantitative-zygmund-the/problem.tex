@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary spectra and quantitative uniqueness on the circle).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~3, \S3.4, Corollary~3.7 and the remark after it; Chapter~4, \S4.3 (``The Mandelbrojt theorem'').\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a)~the power $2$ holds without loss, $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2/\mu(E)^2\}$ with an absolute constant $C$, and $4/p$ is admissible in place of $4/p+\varepsilon$ when the differences form a $\Lambda(p)$-set; (b)~the power $1$ of $1/\mu(E)$, up to logarithmic factors, holds for unions of $K$ arcs, for every measurable $E$ when $\Lambda$ lies in an interval of length $N$, and uniformly on periodic Swiss-cheese sets, while the exceptional subspace in Nazarov's scheme cannot be made smaller; whether $\beta^*<2$ remains open; paper on~(b) final. Sharper form of the first two bounds in~(b), checked by a second reading and by an independent reconstruction: $\log C(E,\Lambda)\le C\,\frac{R(\Lambda)}{\mu(E)}\log(2K)$ for unions of at most $K$ arcs, and the same with $N$ in place of $K$ for every $E$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a)~the power $2$ holds without loss, $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2/\mu(E)^2\}$ with an absolute constant $C$, and $4/p$ is admissible in place of $4/p+\varepsilon$ when the differences form a $\Lambda(p)$-set; (b)~the power $1$ of $1/\mu(E)$, up to logarithmic factors, holds for unions of $K$ arcs, for every measurable $E$ when $\Lambda$ lies in an interval of length $N$, and uniformly on periodic Swiss-cheese sets, while the exceptional subspace in Nazarov's scheme cannot be made smaller; (c)~a finite union of arcs $G$ in which every gap is longer than $\theta$ times the total length of the two arcs next to it ($0<\theta\le\frac1{16}$) can be enlarged to a set of measure at least $(1+\frac\theta2)\mu(G)$ at the cost of a factor $\exp\{C\,R(\Lambda)/\mu(G)\}$ in the integral of $|f|^2$; whether $\beta^*<2$ remains open; paper on~(b) final. Sharper form of the first two bounds in~(b), checked by a second reading and by an independent reconstruction: $\log C(E,\Lambda)\le C\,\frac{R(\Lambda)}{\mu(E)}\log(2K)$ for unions of at most $K$ arcs, and the same with $N$ in place of $K$ for every $E$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -162,6 +162,36 @@ The set $F^+$ is $\mathbb T$ or a finite union of disjoint closed arcs of length
 
 \emph{The factor $\log(2K)$.} We do not know whether it is needed. For very large $K$ it is not of the right order: by \eqref{eq:two} and \eqref{eq:arcs}, $\log C(E,\Lambda)\le C\frac R{\mu(E)}\min\{\log(2K),\frac R{\mu(E)}\}$. On the other hand, if the bound $C\frac R{\mu(E)}$ holds for all finite unions of arcs, then it holds for all measurable sets: for a trigonometric polynomial $f$ replace $E$ by $\{|f|^2\le c\}$ as in the proof of (b), and use that these $f$ are dense in $L^2_\Lambda$. So if the factor can be dropped for all $K$, then $\beta^*=1$.
 
+\subsection*{Unions of arcs without thin gaps}
+Let $F\ne\mathbb T$ be a finite union of closed arcs of positive length. Its gaps are the components $g$ of $\mathbb T\setminus F$; the neighbours $c,c'$ of $g$ are the components of $F$ next to it ($c=c'$ if $F$ is one arc). For $\theta>0$ the gap $g$ is \emph{$\theta$-thin} if $|g|\le\theta(|c|+|c'|)$.
+\begin{theorem*}
+There is an absolute constant $C$ with the following property. Let $0<\theta\le\frac1{16}$, and let $G\ne\mathbb T$ be a finite union of closed arcs of positive length without $\theta$-thin gaps. Then there is a finite union of closed arcs $G_1\supset G$, depending only on $G$ and $\theta$, such that $|G_1|\ge(1+\frac\theta2)|G|$ and
+\begin{equation}\label{eq:growth}
+\int_{G_1}|f|^2\le\exp\Bigl\{\frac{C\,R(\Lambda)}{|G|}\Bigr\}\int_G|f|^2
+\end{equation}
+for every $\Lambda\subset\Z$ with $1\le R(\Lambda)<\infty$ and every $f\in L^2(\mathbb T)$ with $\operatorname{spec}f\subset\Lambda$.
+\end{theorem*}
+\begin{proof}
+We keep the notation and use Steps 1 and 4 of the proof of \eqref{eq:two}. Let $R=R(\Lambda)$. Let $t$ be the largest length of a component of $G$ for which the components of length at least $t$ have total length at least $\frac12|G|$. Then the components of length at most $t$ also have total length at least $\frac12|G|$. Put $\delta=\frac t8$.
+
+\emph{The set $G_1$.} Lengthen every component $c$ with $|c|\le t$ by $e_c=\frac\theta2|c|$ at both ends, and let $G_1$ be the union of the arcs obtained in this way and of the other components. A gap $g$ with neighbours $c,c'$ loses at most $\frac\theta2(|c|+|c'|)<\frac12|g|$. So the new arcs are disjoint, and $|G_1|\ge|G|+\theta\cdot\frac12|G|$.
+
+\emph{Relations between shifts.} Let $E'$ be the set of all $x$ with $x+[0,4\delta]\subset G$. It contains $[a,b-4\delta]$ for every component $[a,b]$ of length at least $t=8\delta$, so $|E'|\ge\frac14|G|$. By Step~4 there is a subspace $V\subset L^2_\Lambda$ with $\dim V\le\frac{4R}{|E'|}\le\frac{16R}{|G|}$ and $\int_{E'}|h|^2\ge\frac12|E'|\,\|h\|^2$ for all $h\in L^2_\Lambda$, $h\perp V$. Let $n=\lceil16R/|G|\rceil$ and $s_0,\dots,s_n\in[0,4\delta]$, and let $f\in L^2_\Lambda$, $f\ne0$, be defined and finite at every point. There is a unit vector $a\in\C^{n+1}$ for which $h=\sum_ka_kv_{s_k}$ is orthogonal to $V$, and
+\[
+\|h\|^2\le\frac2{|E'|}\int_{E'}|h|^2\le\frac8{|G|}\sum_{k=0}^n\int_{E'}|f(x+s_k)|^2dx\le\kappa^2:=\frac{8(n+1)}{|G|}\int_G|f|^2 .
+\]
+
+\emph{The estimate.} Let $c=[a,b]$ be a component with $|c|\le t$. Then $e_c\le4\theta\delta\le\frac\delta4$, and $m_c=\min\{|c|,\delta-e_c\}\ge e_c$. The arcs $[a-e_c,a+m_c]$ and $[b-m_c,b+e_c]$ have length at most $\delta$, at least half of each of them lies in $G$, they contain the two pieces that were added to $c$, and they lie in the lengthened component. So no point lies in three of these arcs (for all $c$ together), and \eqref{eq:local} with $F=G$ gives $\int_{G_1\setminus G}|f|^2\le C^n\bigl(\int_G|f|^2+\kappa^2\bigr)$. Since $n+1\le\frac{18R}{|G|}$ and $\frac1{|G|}\le\frac R{|G|}$, this proves \eqref{eq:growth}.
+\end{proof}
+
+\emph{Meaning.} If every set could be enlarged by a fixed proportion at a cost of this order, the costs of the successive steps would form a geometric series, and the exponent $1$ would follow. The theorem gives such a step for all finite unions of arcs without thin gaps, whatever the lengths of the arcs. So the step is in question only for sets with thin gaps. We do not know how to fill thin gaps at many scales with an exponent below~$2$.
+
+\emph{Thin gaps, known cases.} Let $\operatorname{cl}_\theta(F)$ be the set obtained from $F$ by adding the closures of all $\theta$-thin gaps and repeating this until no $\theta$-thin gap is left or the circle is reached. Since $\int_{\operatorname{cl}_\theta(F)}|f|^2\le\|f\|_2^2\le C(F,\Lambda)\int_F|f|^2$, the known bounds for $\log C(F,\Lambda)$ also bound the cost of filling: it is at most $CR^2/|F|^2$ by \eqref{eq:two}; at most $C\frac R{|F|}\log(2K)$ for unions of $K$ arcs by \eqref{eq:arcs}; and at most $C\frac R{|F|}\log\frac{2R}{|F|}$ for the following periodic sets, by item (4) of the next subsection. Take an arc that consists of $M\ge8$ cells of length $d_1$ ($1/d_1\in\N$, $Md_1\le1$); for $j=1,\dots,L$ remove from every cell of length $d_j=d_1Q^{1-j}$ its central part of length $\rho d_j$; let $F$ be the closure of the remaining set. The hypotheses are $L\le n$ and $\rho\le\frac1{n+1}$ with $n=[8R/|F|]$, $\rho Q\in4\N$, $(1-\rho)Q$ even, and $d_1<\frac12|F|$.
+
+\emph{Remark.} An inequality $\int_{\operatorname{cl}_\theta(F)}|f|^2\le\exp\{A_R|F|^{-\beta}\}\int_F|f|^2$ for \emph{all} finite unions of arcs $F$ is only another form of $\log C(E,\Lambda)\le A_R\,\mu(E)^{-\beta}$ for all measurable $E$, not a simpler problem. Indeed, one can add to $F$ a finite union of arcs of arbitrarily small measure in such a way that the closure becomes $\mathbb T$: take an arc whose complement is $\theta$-thin, remove its central part of relative length $\frac\theta{1+\theta}$, do the same with the two remaining arcs, and so on. The gaps of the last generation are $\theta$-thin, filling them gives the previous generation, and $\operatorname{cl}_\theta(F)$ increases with~$F$.
+
+\emph{Credit.} The enlargement of the set step by step, by means of relations between shifts, is Nazarov's \cite{N93}. There, in \cite{Kov} and in the proof of \eqref{eq:two}, one step enlarges an arbitrary set $E$ by a proportion of order $\mu(E)/R(\Lambda)$; here the proportion does not depend on $E$ and $\Lambda$, but thin gaps are excluded. The median length $t$ is an analogue of the median scale in the second paper quoted at the end of this section. The proof printed here comes from an independent reconstruction of the theorem. As far as we can tell, the theorem is new.
+
 \subsection*{The power $1$ for classes of sets and spectra, with explicit constants}
 \begin{quote}
 \textbf{Answer (partial).} Let $R\ge1$ be an integer with $R(\Lambda)\le R$, let $E\subset\mathbb T$ be measurable with $0<\mu=\mu(E)<1$, and put
@@ -205,14 +235,14 @@ of bounded span and for the Swiss-cheese sets are new. The lower bound $\beta^*\
 sharpness remark); (5) gives it with $R=1$ and an explicit constant. That the exceptional subspace cannot be made smaller is an instance of a known
 phenomenon for concentration operators.
 
-\noindent\emph{Still open:} whether $\beta^*<2$, that is, whether the power $2$ in \eqref{eq:two} can be lowered for general sets; whether the factor $\log(2K)$ in \eqref{eq:arcs} is needed; the doubling lemma and the gain lemma of (6); sets with structure at many scales and no
+\noindent\emph{Still open:} whether $\beta^*<2$, that is, whether the power $2$ in \eqref{eq:two} can be lowered for general sets; whether the factor $\log(2K)$ in \eqref{eq:arcs} is needed; the doubling lemma and the gain lemma of (6); the filling of thin gaps at many scales (previous subsection), in particular sets with structure at many scales and no
 periodicity (``multi-scale dust''), for which a bound $\log C(E,\Lambda)=o(n^2)$ is necessary for $\beta^*<2$; and whether $\beta^*>1$.
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit records: \texttt{targets/hadamard-log-power/audit\_hostile\_A.md} (Section~7, Proposition~B) and \texttt{targets/hadamard-log-power/second\_check\_proposition\_B.md} for the power~$2$; \texttt{targets/zygmund-special-classes/AUDIT.md} for unions of arcs and bounded spectra; \texttt{targets/zygmund-exponent/AUDIT.md} for the last subsection.\\
+Audit records: \texttt{targets/hadamard-log-power/audit\_hostile\_A.md} (Section~7, Proposition~B) and \texttt{targets/hadamard-log-power/second\_check\_proposition\_B.md} for the power~$2$; \texttt{targets/zygmund-special-classes/AUDIT.md} for unions of arcs and bounded spectra; \texttt{targets/zygmund-exponent-3/AUDIT.md} for unions of arcs without thin gaps; \texttt{targets/zygmund-exponent/AUDIT.md} for the last subsection.\\
 Paper: Curated by Paata Ivanisvili, \emph{On the optimal exponent in Nazarov's quantitative Zygmund theorem} (\texttt{paper/zygmund-exponent/main.pdf}, version~1.4, 18~pp.; paper final, passed two independent paper audits; versions~1.2 to~1.4 add notes on the power~$2$ without loss, on \cite{Kov} and on Hadamard gaps).\\
 Paper used for the second proof: Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps} (\texttt{paper/rademacher-fourier-exponent-two/main.pdf}, version~2.0, 13~pp.; paper final).\par}
 

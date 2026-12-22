@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+Output of check_intervals.py SEED 600 for the seeds 1, 2, 3
+seed 1
+596 sets, 1594 starting intervals, 6376 chains: all inequalities of the proof hold
+largest values: measure of the exceptional set / (1/4): marked points 1.0000, |E n .| 1.0000; measure of the union 0.4142 (<= 1/2)
+largest sum/(mx)^(1/2) = 3.3154 (<= 78); smallest 16m|J_i|/(i+1) = 1.4556 (>= 1); largest |K_i|/|J_i| = 1.6854 (<= 2); largest #A_l 2^l/(16m) = 0.5000, |E in A_l| 2^l/(16x) = 0.5000 (<= 1)
+constants: 16 sqrt2 sum_l 2^(-l/2) = 32(sqrt2+1) = 77.2548 <= 78; exponent constant 6*78 = 468; 4 C_0 = 4 log(632) = 25.80
+seed 2
+597 sets, 1648 starting intervals, 6592 chains: all inequalities of the proof hold
+largest values: measure of the exceptional set / (1/4): marked points 1.0000, |E n .| 0.9997; measure of the union 0.4271 (<= 1/2)
+largest sum/(mx)^(1/2) = 3.0995 (<= 78); smallest 16m|J_i|/(i+1) = 1.9659 (>= 1); largest |K_i|/|J_i| = 1.4692 (<= 2); largest #A_l 2^l/(16m) = 0.5000, |E in A_l| 2^l/(16x) = 0.5000 (<= 1)
+constants: 16 sqrt2 sum_l 2^(-l/2) = 32(sqrt2+1) = 77.2548 <= 78; exponent constant 6*78 = 468; 4 C_0 = 4 log(632) = 25.80
+seed 3
+598 sets, 1617 starting intervals, 6468 chains: all inequalities of the proof hold
+largest values: measure of the exceptional set / (1/4): marked points 1.0000, |E n .| 0.9999; measure of the union 0.4241 (<= 1/2)
+largest sum/(mx)^(1/2) = 2.7995 (<= 78); smallest 16m|J_i|/(i+1) = 1.8720 (>= 1); largest |K_i|/|J_i| = 1.4847 (<= 2); largest #A_l 2^l/(16m) = 0.4000, |E in A_l| 2^l/(16x) = 0.4902 (<= 1)
+constants: 16 sqrt2 sum_l 2^(-l/2) = 32(sqrt2+1) = 77.2548 <= 78; exponent constant 6*78 = 468; 4 C_0 = 4 log(632) = 25.80

@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Constructor A, fourth part. Started Tuesday 22 December 2026, 06:05 PT. Supplement to `constructor_A.md` (= [A]; "[A, 4.5]" means Section 4.5 there; its audited text has md5 5b7bfee3ee863cacacdef634796fd4ee). Notation of [A].
 
-**Status: CONDITIONAL.** Theorem A4.1 (Section 1) is proved: if there is a "running system" (W,Ψ) with the positivity property (RF) for (s,d), then every nice reflectionless measure for the s-Riesz transform in R^d is zero, for 1<s<3/2. (RF) is a statement about explicit quadratic forms, without measures. It is supported by numerical optimization (Section 4) for all pairs tested, with clear margins, but it is NOT proved. So N052(a) for s in [4/3+η_d,3/2) is NOT claimed.
+**Status: CONDITIONAL.** Theorem A4.1 (Section 1) is proved: if there is a "running system" (W,Ψ) with the positivity property (RF) for (s,d), then every nice reflectionless measure for the s-Riesz transform in R^d is zero, for 1<s<3/2. (RF) is a statement about explicit quadratic forms, without measures. It is NOT proved, and we do not know whether it is true. Section 3 shows that the choice of Ψ which gives [A, Theorem 4] for homogeneous W never satisfies (P1) for a running W; the numerical search over other Ψ (Section 4) is inconclusive. So N052(a) for s in [4/3+η_d,3/2) is NOT claimed.
 This replaces the conditional Proposition 10.1 of [A], whose hypothesis (RP) is harder to test.
 
 ---

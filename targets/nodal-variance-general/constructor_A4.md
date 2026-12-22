@@ -567,3 +567,16 @@ As in [I], [II], [III], and
 - [NL6] `targets/nodal-variance-lower/constructor_A6.md` (Theorem B of the sheet N225).
 - [IIIa] `audit_hostile_A3.md` (this folder), Section 6.
 - `targets/level-count-clt/` (Theorem A of the sheet N225).
+
+## Errata after the audit (22 December 2026)
+
+The hostile audit (`audit_hostile_A4.md`) and the blind reconstruction (`blind_reconstruction_A4.md`) found no error in a statement or proof; nothing above was changed.
+
+- **F2** (audit). Theorem 20(c), "with an explicit constant": the constant is explicit in terms of $\nu'(s)$. The derivative $\nu'(s)$ is not computed, and no particular $s$ with $\nu'(s)\ne0$ is exhibited.
+- **R1** (audit, Section 6, with proof). If $\mu$ is absolutely continuous and $B(R)\to\infty$, then $Q_R=o(B(R)R^m)$. So for the nodal set and such $\mu$ Theorem 15 gives only $\operatorname{Var}N_R=o(B(R)R^m)$. This limits Section 11, item 3.
+- **R2.** The function $\varphi$ does not depend on the window. So in Corollary 19 the limit is positive for cubes if and only if it is positive for balls, and the argument in brackets in Section 11, item 4(i), is not needed.
+- **R3.** In Theorem 22(d) the examples can be chosen isotropic. A shorter proof is in the reconstruction, Section 10.7: $\nu_{\mathrm{LS}}''(0)$ for $F+\sqrt\tau\,G(\lambda\,\cdot)$ tends to $2v'(\tau)$ as $\lambda\to0$, $v(\tau)=\mathbb E\,\nu_{\mathrm{LS},F}(\sqrt\tau Z)$.
+- **Error term in Theorem 22(b).** Both proofs give $O(R^{2m-3\alpha+\varepsilon}+R^{2m-2+\varepsilon})$ for every $\varepsilon>0$; the term $R^{2m-2\alpha-1}$ in Section 9.5 is not larger, since $\alpha<1$. This is the form on the sheet.
+- **Meaning of $B(R)$.** For $\mu$ with compact support $B(R)$ has the order of $R^m\sup_\theta\mu(B(\theta,\frac1R))$ (reconstruction, (7.1) and Section 11). The summary of this file uses it; the text proves only Lemma 1.1(e).
+- **Section 10.** The first test for Theorem 22(b) (slope $0.0006(2)$ at $R=384$) was repeated in the audit with ten times more samples: $0.00100(7)$, with $\frac12\nu''(0)=0.00103(6)$ for the same samples. The slow convergence comes from $\varphi(\xi)-\nu''(0)$, which is still about $25$ per cent of $\nu''(0)$ at wave lengths of thirty mean spacings.
+- **Section 14.** The text on the sheet differs from the proposal: $K_1$, $K_\lambda$ are defined, F2 and R1 are included, Theorem D(c) allows an angular factor in the covariance (a direct case of the first statement of Corollary 18), and the error term is as above.

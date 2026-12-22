@@ -6,9 +6,15 @@ Constructor A. Tuesday 22 December 2026. New results after `constructor_A.md` ([
 
 **Status: PROVED** (to be audited): Theorems 8–11. The proofs are short and use no new computation; they use the form of order 13 of [A] (Proposition 4.1 there), Theorem 3 of [A], and for Theorem 11 also Theorem 6 of [A2].
 
-**What is new.**
+**Priority inside the project (added 07:20 PT).** The duality s ↔ d−s, the range d−s ≤ 13 (Theorem 9), and the range of Theorem 10 for Table 2 of [A] were found, proved and verified before this file, by the worker of `targets/square-function-sio-direct` (`constructor_A4.md` there, called [D]; record: `AUDIT.md` there, Part 3, 06:50 PT). I learned this only after this file was finished. So Theorem 9 is **not new here; this file gives an independent second proof.** New compared with [D] are only:
+ (1) Theorem 8(a) holds for *every* kernel with (A1), (A2), not only for sums of monomials, if one goes from the larger to the smaller order (2s−d ≥ 1); hence the symmetry of the settled range for non-integer s that is left open in [D] (erratum 9), and a few more non-integer pairs for d ≥ 52, for example 18 < s < 19 for d = 52, 53;
+ (2) if d−2s is even, the new kernel is again a *rational function*, B′ = □^{(d−2s)/2}B with the wave operator □ = ∂_P∂_Q+∂_Q∂_R+∂_R∂_P, for example for all pairs (13+2k,26+2k) and for (41,56), (39,56), (37,56) (in [D] the kernels are Fourier transforms, erratum 7);
+ (3) the duals of the pairs of [A3]: (16,65), (15,76), (14,115);
+ (4) Theorem 11.
+
+**Contents.**
 1. *Duality.* A kernel of order s that is positive in dimension d can be transformed into a kernel of order d−s that is positive in the same dimension d. The multipliers change only by explicit positive Gamma factors. (Behind it is the Fourier transform in the two variables y, z; the proof below uses only Euler's transformation of ₂F₁.)
-2. *Small codimension.* [A] proves that all pairs with s ≤ 13 are positive, in every dimension. By duality **all pairs with d−s ≤ 13 are positive, for every real s > 1 and in every dimension d.** Before, this was known for all s only for d−s ≤ 3.
+2. *Small codimension.* [A] proves that all pairs with s ≤ 13 are positive, in every dimension. By duality **all pairs with d−s ≤ 13 are positive, for every real s > 1 and in every dimension d.** (In [A] this was known for all s only for d−s ≤ 3; see the remark on priority.)
 3. So the method works whenever min(s,d−s) ≤ 13. It also works for all integer pairs with d ≤ 53, and it cannot work if s ≥ 61 and d−s ≥ 32, or s ≥ 32 and d−s ≥ 60.
 
 ---
@@ -31,7 +37,7 @@ Constructor A. Tuesday 22 December 2026. New results after `constructor_A.md` ([
 > **Theorem 11.** No pair (s,d) with s ≥ 61 and d−s ≥ 32 is positive. (By [A2], also no pair with s ≥ 32 and d−s ≥ 60.)
 
 **Corollary (the problems).** Let n and d be integers with 1 < n < d and min(n,d−n) ≤ 13 or d ≤ 53.
- – (N050) If E ⊂ ℝ^d, 0 < H^n(E) < ∞ and the n-dimensional Riesz transform is bounded on L²(H^n|_E), then E is n-rectifiable. – (N046) If ν is n-AD-regular and R^n_ν is bounded on L²(ν), then ν is uniformly n-rectifiable. – (N037) If ν is non-atomic and R^n_ν is bounded on L²(ν), then the geometric criterion of [A], Theorem 2(iii), holds.
+ – (N050) If E ⊂ ℝ^d, 0 < H^n(E) < ∞ and the n-dimensional Riesz transform is bounded on L²(H^n|_E), then E is n-rectifiable. – (N046) If ν is n-AD-regular and R^n_ν is bounded on L²(ν), then ν is uniformly n-rectifiable. – (N037) For non-atomic ν, R^n_ν is bounded on L²(ν) if and only if ν has growth n and satisfies the Jones energy condition of [I, Theorem 5(c)] (that the condition is sufficient is a known theorem, see [I]). The criterion of Menger curvature type of [I, Theorem 6] also holds, with the kernel of the pair.
 Let s be real, not an integer, 1 < s < d, and min(s,d−s) ≤ 13 or d ≤ 51. Then (N041, N045, N056) the statements (i) and (ii) of [A], Theorem 2, hold: bounded R^s_ν implies the Wolff energy condition, γ_{s,+} is bounded by the Riesz capacity, and there is no non-zero finite non-atomic measure with H^s(supp ν) < ∞ and bounded R^s_ν.
 In particular all these results hold in **every** dimension d if the codimension d−n (or d−s) is at most 13.
 
@@ -147,14 +153,14 @@ For integers n ≥ 14: (n,d) is positive for d ≤ 115 (n = 14), d ≤ 76 (n = 1
 
 Let s ≥ 61 and d−s ≥ 32, and suppose that (s,d) is positive. By [A2, Theorem 6] d−s < 60. So s−(d−s) > 1, and Theorem 8(a) shows that (d−s,d) is positive. Its order is d−s ≥ 32 and its codimension is s ≥ 60. This contradicts [A2, Theorem 6]. ∎
 
-So the set of positive pairs is, up to steps of length at most 1, symmetric in the coordinates (s,d−s). It contains all pairs with min(s,d−s) ≤ 13 and contains no pair with min(s,d−s) ≥ 32, max(s,d−s) ≥ 61. For the integers k = 14,…,31 it is not known whether there are infinitely many positive pairs with min(s,d−s) = k. [numerical] Linear programming suggests: no for k ≥ 15 (see [A3], Section 3, item 4).
+So everything that is known about the set of positive pairs is symmetric in the coordinates (s,d−s): it contains all pairs with min(s,d−s) ≤ 13, and no pair with min(s,d−s) ≥ 32 and max(s,d−s) ≥ 61. (For general kernels Theorem 8(a) goes only from the larger to the smaller order; for the forms VL Theorem 8 works in both directions.) For the integers k = 14,…,31 it is not known whether there are infinitely many positive integer pairs with min(s,d−s) = k. [numerical] Linear programming suggests: no for k ≥ 15 (see [A3], Section 3, item 4).
 
 ---
 
 # 7. Checks and remarks
 
-1. *Exact test of (8.2).* `code_A4/check_duality.py` (standard library) computes □^kL as a Laurent polynomial for the forms of order 5, 7, 9, 11 (k ≤ 7) and 13 (k ≤ 5), and compares the two sides of (8.2) in dimension 2s+2k, computed from the closed formula (2.9) of [A], as polynomials in x and e (values on a grid that is large enough). They are equal in all 38 cases. It also checks the vertex sums. Output: `check_duality.out`.
-2. *Test by quadrature.* `code_A4/check_quadrature.py` computes the multipliers of VL and V□^kL directly by two-dimensional quadrature of the kernels, for (s,k) = (5,1), (5,2), (7,1), (7,3), (9,2), (11,1) and l = 0,1,2,3,6, τ = 0.6, 2, 5. The largest relative difference in (8.2) is 1.6·10⁻⁶. No formula for multipliers is used in this test.
+1. *Exact test of (8.2).* `code_A4/check_duality.py` (standard library) computes □^kL as a Laurent polynomial for the forms of order 5, 7, 9, 11 (k ≤ 7) and 13 (k ≤ 5), and compares the two sides of (8.2) in dimension 2s+2k, computed from the closed formula (2.9) of [A], as polynomials in x and e (values on a grid that is large enough). They are equal in all 33 cases with k ≥ 1 (this is a proof of (8.2) for these cases, independent of Sections 2–4). It also checks the vertex sums. Output: `check_duality.out`.
+2. *Test by quadrature.* `code_A4/check_quadrature.py` computes the multipliers of VL and V□^kL directly by two-dimensional quadrature of the kernels, for (s,k) = (5,1), (5,2), (7,1), (7,3), (9,2), (11,1) and l = 0,1,2,3,6, τ = 0.6, 2, 5. The largest relative difference in (8.2) is 1.6·10⁻⁶. No formula for multipliers is used in this test. `code_A4/check_fibre.py` tests (8.1) in the same way, with I_jB computed as a triple integral, for (s,d) = (7,10), (7,11), (9,13), l = 0,…,3, τ = 1, 3: the quotient of the two sides is 1 within 4 % (mostly within 1 %; the grids are coarse).
 3. *A second proof of (8.2) for even j (sketch, not used).* If B = ΣC^nk_n(P,Q) has the coefficients m_n(τ) of [A], 2.3, then □ = ∂_P∂_Q−∂_C² gives m_n[□^kB] = Σ_i(−1)^i binom(k,i)((n+2i)!/n!)|((s+n)/2+i+iη)_{k−i}|²m_{n+2i}[B]. Insert this in b̂_l^{(D)} = Σ_kA_{l,l+2k}m_{l+2k}. The coefficient of m_{l+2J}[B] becomes a terminating ₃F₂(1).
  For D = 2s+2k it is balanced, and the Pfaff–Saalschütz formula gives the value |((s+l)/2+iη)_k|², independent of J. (The rearrangement is absolutely convergent for large D; continue analytically in D.)
 4. *Meaning.* For x = 0 the kernel B′ is a constant multiple of the Fourier transform of (y,z) ↦ B_0(y,z) on ℝ^d×ℝ^d, evaluated at (ξ,−ζ): the Fourier transform of ℓ^{−s} is a multiple of σ^{d/2−s}(β|ξ|²+α|ζ|²+γ|ξ−ζ|²)^{−(d−s)}, and I_{2s−d}ℓ^{−s} is a multiple of σ^{d/2−s}ℓ^{−(d−s)}. The Riesz kernel of order s has a multiple of the Riesz kernel of order d−s as its Fourier transform, and the Fourier transform preserves positivity of quadratic forms.
@@ -183,7 +189,8 @@ So the set of positive pairs is, up to steps of length at most 1, symmetric in t
 
 # 9. Novelty and credit
 
-The ingredients are classical: the Fourier transform of homogeneous functions, Euler's transformation, and M. Riesz' integrals for the wave operator □ (I_j is π^j times the Riesz potential of order j/2 of □; □ is also Cayley's operator for symmetric 2×2 matrices). For harmonic analysis of this kind on pairs of vectors see the literature on the Capelli identity and on positive definite functions of three points. New, as far as we can tell: that the positivity of the three-point decomposition of ∫|R^sν|²dν is invariant under s ↦ d−s, and Theorem 9. No further literature search was made for this file.
+Inside the project the duality and Theorem 9 belong to [D] (see the remark on priority at the beginning); the proof there uses the Fourier transform directly, with a dyadic decomposition for the bound (A2). The proof here is different: no Fourier transform, no derivative bounds, the two operators I_j and □.
+The ingredients are classical: the Fourier transform of homogeneous functions, Euler's transformation, and M. Riesz' integrals for the wave operator □ (I_j is π^j times his fractional integral □^{−j/2}; if (P,Q,C) is read as the Gram matrix of the vectors y−x, z−x, then □ is Cayley's operator for symmetric 2×2 matrices). No literature search was made for this file; see [D] for the search on the duality.
 
 ---
 
@@ -199,18 +206,13 @@ The ingredients are classical: the Fourier transform of homogeneous functions, E
 
 # 11. Proposed text for the sheets (LaTeX)
 
-These definitions replace the ones in [A], Section 12, and [A3], Section 5.
+The sheets already contain the ranges of [D]. Two sentences could be added.
 
+On N041 (and N037), where the kernels of the new pairs are described:
 ```latex
-\newcommand{\provedrange}{if $\min(s,d-s)\le13$, in every dimension $d$, and if $d\le51$ ($d\le53$ for integer $s$)}
-\newcommand{\openrange}{$s>13$ and $d-s>13$, $d\ge52$ ($d\ge54$ for integer $s$); some of these pairs are also settled}
-
-\smallskip\noindent\emph{Duality.} The Fourier transform of $K(x)=x|x|^{-s-1}$ in $\mathbb R^d$ is a multiple of $\xi|\xi|^{-(d-s)-1}$. In the same way the Fourier transform in the two variables
-$y-x$, $z-x$ maps a positive semi-definite kernel $B_x(y,z)$ for the order $s$ to a positive semi-definite kernel for the order $d-s$, and it respects the identity
-$B_x(y,z)+B_y(x,z)+B_z(x,y)=c\,p(x,y,z)$. In the variables $P=|x-y|^2$, $Q=|x-z|^2$, $R=|y-z|^2$ this transformation is very simple: for $d=2s+2k$ it is the differential operator
-$\Box^k$, $\Box=\partial_P\partial_Q+\partial_Q\partial_R+\partial_R\partial_P$, and the multipliers of $\Box^kB$ in dimension $d$ are those of $B$ times
-$\prod_{i<k}\bigl(((s+l)/2+i)^2+\tau^2/4\bigr)$. Since there is a kernel of order $13$ that is positive in all dimensions, we obtain kernels for all pairs $(d-13,d)$, and by integration over additional
-variables for all pairs with $d-s\le13$. So the theorem holds in every dimension if the order $s$ or the codimension $d-s$ is at most $13$.
+If $d-2s=2k$ is a positive even integer, the kernel for the pair $(d-s,d)$ is again a rational function of $P=|x-y|^2$, $Q=|x-z|^2$, $R=|y-z|^2$: it is $\Box^kB$, where $B$ is the kernel for $(s,d)$ and
+$\Box=\partial_P\partial_Q+\partial_Q\partial_R+\partial_R\partial_P$; its multipliers are those of $B$ times $\prod_{i<k}\bigl(((s+l)/2+i)^2+\tau^2/4\bigr)$.
 ```
+On all sheets, where the limits of the method are described: "$s\ge62$ and $d-s\ge36$, or $s\ge32$ and $d-s\ge60$" can be replaced by "$s\ge61$ and $d-s\ge32$, or $s\ge32$ and $d-s\ge60$" (Theorem 11).
 
 No new entries in the bibliography are needed.
