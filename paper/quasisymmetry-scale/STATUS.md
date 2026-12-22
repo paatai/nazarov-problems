@@ -482,3 +482,5 @@ WITH FIXES. Items 1–10 above were flagged for the auditors.
 
 Two notes were added to the final version (end of Section 1.2 on the scope, and Section "Open questions"), together with one reference: the companion paper `paper/local-asymmetry-sharp` answers Question (a) and the first two open problems. No theorem or proof changed.
 Current files: `main.tex` md5 a9fb7b963573b7f8c5defd9e828ae815, `main.pdf` md5 3cd40d038d58112da77def1dbbcfa260, 28 pages. The paper stays FINAL.
+
+**18:02 PT.** The last sentence of the abstract still called this question open. It now says that it has been answered since and points to the note in the section "Scope" (found by the third reader of `paper/local-asymmetry-sharp`). Nothing else was changed. `main.tex` md5 d5bdb1b51141e565d8f4ade525a01876, `main.pdf` md5 e048aaecab9f45341fbd3cf2bbf0e315, 28 pages.

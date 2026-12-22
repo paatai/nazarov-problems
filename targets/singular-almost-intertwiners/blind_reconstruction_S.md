@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction S (level 1): one-sided averaged wave operators in rank three, for a singular Rajchman measure
 
-Files read: the brief `blind_statements_S.md`, `RULES_SUPP.md`, `targets/ROLES.md`, `problems/N013-*/problem.tex`, `constructor_A.md`; sources arXiv:1504.03820v1 and arXiv:1106.5203v1 (in /tmp). Nothing else in the target folder was opened. First version 17:39 PT, final version 17:50 PT, 21 December 2026.
+Files read: the brief `blind_statements_S.md`, `RULES_SUPP.md`, `targets/ROLES.md`, `problems/N013-*/problem.tex`, `constructor_A.md`; sources arXiv:1504.03820v1 and arXiv:1106.5203v1 (in /tmp). Nothing else in the target folder was opened. First version 17:39 PT, final version 18:00 PT, 21 December 2026.
 
 ## 0. Verdicts
 
@@ -184,6 +184,8 @@ van der Corput's estimate; oscillation of a non-linear phase as a source of Rajc
 * `check_pattern.py`: (P1), (P2) up to 2·10^{−7}; ‖pattern on the circle‖=3.24; row and column sums 0; (Te_R,e_R)=0 for all R ≥ 0 and R ≤ −8, and ≠0 for −7 ≤ R ≤ −1; m_1=0.048504i.
 * `check_onescale_density.py`: densities as in Lemma 2 with δ=0.3, 0.1, 0.03: |Hρ|/ρ ≤ 0.073, 0.044, 0.037 on supp θ; ‖[𝒦_*]_ρ‖=13.92 in all three cases (uniform, Lemma 4; `check_algebra.py`: this is the norm of the pattern on the line, at quasi-momentum ½); ‖[𝒦_*]_ρ1‖, ‖[𝒦_*]_ρ^*1‖ ≤ 0.08.
 * `check_limits.py`: for n=320, 1280, 5120: β(−1.5n)=0.0104−0.0290i, −0.0002−0.0356i, −0.0357i, limit −2m_1∫θ²ρ=−0.0357i; mean over R<2n: −0.0175i for n=5120, limit −0.0178i; max_{0≤R≤3n}|β(R)|=1.6·10^{−4}, 5.7·10^{−6}, 2.4·10^{−7}. sup_l|(P(n'ψ))^(l)−δ_{l0}|=0.71, 0.34, 0.15, 0.07 for n'=8, 64, 512, 4096 (Lemma 3(c)).
+* `check_lemma5_grid.py`: Lemma 5 for φ=1, ρ=(1+½cos x)P(64ψ)/Z, cot(δ/2)=4.9: the L²(ρ) norms of the two remainders are 0.0111, 0.0220 (n=3840), 0.0014, 0.0025 (n=15360), 0.0004, 0.0006 (n=40960; the grid must have about 70 or more points per period of the pattern, with 26 points aliasing spoils the result). The main terms are 0.0019, 0.0122 for cot(δ/2)=4.9 and 0.0006, 0.0040 for cot(δ/2)=15.4: they decrease like 1/L, as (5.3) says.
+* `check_two_stages.py`: the same with a first stage at frequency 3: the products ‖Y_2Y_1^*‖, ‖Y_2^*Y_1‖ for two consecutive stages. For the small parameters that fit on a grid they decrease in the expected way, but they are only moderately small: with cot(δ/2)=4.9, n_2=3840: 0.22, 0.54; cot(δ/2)=4.9, n_2=15360: 0.08, 0.47; cot(δ/2)=15.4, n_2=15360: 0.08, 0.21 (‖Y_1‖, ‖Y_2‖ are of order 10). This is far from the regime L_j ≫ 1/ω_j of the construction, so it illustrates (5.9) but does not test its size.
 * `check_algebra.py`: (6.1), XU−UX=K and rank 3 for random data, errors ≤ 4·10^{−14}.
 
 ## 11. What a referee should check first
