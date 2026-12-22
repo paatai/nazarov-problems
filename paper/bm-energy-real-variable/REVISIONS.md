@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/bm-energy-real-variable
 
-## Version 2, final (22 December 2026, 03:15 PT)
+## Version 2, final (22 December 2026, 03:10 PT)
 Two paper audits of the draft (`main.tex` md5 `3c787c1e06275e42922874860520dbb2`), both ACCEPT WITH FIXES (FATAL 0, MAJOR 0; MINOR 7 and 5): `AUDIT_paper_1_v2.md` (A1),
 `AUDIT_paper_2_v2.md` (A2). All fixes are applied. No statement, proof or constant of the draft has changed. 16 pages (draft: 15).
 

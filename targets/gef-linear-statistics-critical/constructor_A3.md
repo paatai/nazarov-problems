@@ -167,3 +167,7 @@ The shortest complete proof of Theorems 1 and 2 is now: Sections 2–7 for Theor
 4. (5.2): stationarity is used for each fixed y; the event N ≤ K'r² is used only for the pointwise bound.
 5. Section 5.6: that a lower bound for J_+^δ for all small δ gives uniform integrability of Δ(h*φ_δ).
 6. Section 6: the choice of ε_j depends on ϱ_j; the order of limits is ϱ → ∞, then T → ∞.
+
+## Errata and notes (22 December 2026, 03:07 PT; nothing above was changed)
+1. *Positive weights.* For b_1, b_2 ≥ 0 the function exp(∫b_iŪ dA) is plurisubharmonic and invariant under F ↦ e^{iφ}F. By F. Barthe, D. Cordero-Erausquin, *A Gaussian correlation inequality for plurisubharmonic functions*, Ann. Inst. H. Poincaré Probab. Stat. (2025), DOI 10.1214/24-AIHP1492, arXiv:2207.03847, Theorem 1, E exp(∫(b_1+b_2)Ū) ≥ E exp(∫b_1Ū)·E exp(∫b_2Ū). So supermultiplicativity holds for s > 0 as well as for s < 0, and p(s) = sup_LL^{−2}log Z_L(s) for all s > −2/π. This is not used. Lemma 18(b) concerns a plurisubharmonic function and a mixture of Gaussian weights e^{−Σu_i|V_i|²} and is not contained in that theorem.
+2. *Section 10, item 4, and the question whether κ_c is finite.* `constructor_A4.md` proves that p is C^{1,1} locally on (−2/π,0), that J_+ is strictly convex on (0,κ_c) if Δh has no positive level sets of positive area, and that κ_c < ∞ if and only if log(A_+/(A_++Δh)) is integrable over {Δh < −A_+/2}.

@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: *A real-variable proof of the Beurling–Malliavin energy theorem*. Version 2, 16 pages, 20 references. Merged 22 December 2026, 03:15 PT.
+- Title: *A real-variable proof of the Beurling–Malliavin energy theorem*. Version 2, 16 pages, 20 references. Merged 22 December 2026, 03:10 PT.
 - Problem N151, solved. Targets: `beurling-malliavin-real-variable` (Theorems 1.1–1.5) and `bm-energy-real-variable` (Theorem 1.6, from version 1).
 - Paper audits of version 2: `AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md` (code: `code_audit1_v2/`, `code_audit2_v2/`). FATAL 0, MAJOR 0; MINOR 7 and 5, all about credits and
   explanations. Every finding is answered in `REVISIONS.md`.
@@ -33,7 +33,7 @@ underfull boxes; auxiliary files removed. No git command that writes was run.
 
 ## Statements: source and checks
 "Both" = hostile audit and blind reconstruction (level 1) of the target. The column "printed proof" describes the text of the draft; both paper audits have checked every printed proof line by line
-(Theorem 1.7: see the last line of the table).
+(Theorem 1.7: see its line in the table).
 
 | Paper | Source | Statement checked by | Printed proof |
 |---|---|---|---|

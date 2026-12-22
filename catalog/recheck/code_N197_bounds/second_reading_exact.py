@@ -24,6 +24,9 @@ def coef(J):
 COEF = {J: coef(J) for k in LISTS for J in LISTS[k]}
 
 
+def dec(m): return f'0.{m * 10 ** 16 // (d * V):016d}'                          # density, cut after 16 digits
+
+
 def choose(z, x):
     M = delta * z
     if 20 * x[1] > M: return 'star', 1, min(x[1], M)
@@ -72,7 +75,7 @@ while C * z > U:
             if m == 0: base += fj
             elif m <= K: nx[m] += fj
     z, x = e, nx
-T0 = len(hist); print(f'd={d}: rounds {T0}, base {base * 10 ** 12 // (d * V)}e-12, types {dict(sorted(count.items()))}', flush=True)
+T0 = len(hist); print(f'd={d}: rounds {T0}, base {dec(base)}, types {dict(sorted(count.items()))}', flush=True)
 
 Y = [[0] * (K + 1) for _ in range(K + 1)]; bonus = 0; xp = x
 for i in range(1, K + 1): Y[i][0] = x[i]
@@ -111,6 +114,6 @@ for z, x, kind, k, t in reversed(hist):
     assert all(0 <= sum(N[i]) <= x[i] and min(N[i]) >= 0 for i in range(1, K + 1))
     Y, xp = N, x
 tot = base + bonus; sel = sum(Y[i][i] for i in range(1, K + 1))
-print(f'd={d}: bonus {bonus * 10 ** 12 // (d * V)}e-12, total {tot * 10 ** 12 // (d * V)}e-12, final colour mass lower bound for "selected" {sel * 10 ** 12 // (d * V)}e-12')
 claim = {3: 445464, 4: 400880, 5: 365276, 6: 336039}[d]
-if len(sys.argv) > 3: print(f'base {base / (d * V):.9f} bonus {bonus / (d * V):.9f}')
+print(f'd={d}: bonus {dec(bonus)}, total {dec(tot)}, final mass of the colour "selected" (lower bound) {dec(sel)}')
+if len(sys.argv) <= 3: print(f'd={d}: total > 0.{claim} in exact integers: {tot * 10 ** 6 > claim * d * V}')

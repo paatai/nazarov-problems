@@ -6747,18 +6747,18 @@ problems:
   year: 2016
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'No progress by this project yet. Literature: T(n) is not bounded by a polynomial. For every fixed deletion probability q in (0,1), every error probability δ in (0,1) and every c < 1/(4 log 2), T(n) ≥ n^{c log log n} for all large n (manuscript without named human authors, 24 September 2026, Theorem 1.1; not refereed, automated assistance disclosed; complete proof checked independently twice by this project, no gap). On the other side T(n) is at most quasipolynomial: exp((1 − q)^{−7/3} (log₂ n)^C) traces suffice for every q < 1, with an absolute constant C (Burudgunte–Valiant–Wang, preprint of July 2026, Theorem 43; not refereed; complete proof checked independently twice by this project, correct up to routine additions). Open: the order of growth of log T(n), which lies between a multiple of (log n)(log log n) and a power of log n. A better upper bound, exp(O((log n)³ (log log n)⁶)) for fixed q, is stated in another manuscript without named human authors (5 October 2026); its proof has had only one reading by this project and is not counted'
+  our_status: 'No progress by this project yet. Literature: T(n) is not bounded by a polynomial. For every fixed deletion probability q in (0,1), every error probability δ in (0,1) and every c < 1/(4 log 2), T(n) ≥ n^{c log log n} for all large n (manuscript without named human authors, 24 September 2026, Theorem 1.1). In the other direction log T(n) ≤ C_q (log n)³ (log log n)⁶ for fixed q and large n: exp(C (1 − q)^{−1} (log n)³ (1 + log log(2n))⁶) traces suffice for every q < 1, with an absolute constant C (manuscript without named human authors, 5 October 2026, Theorem 1). Both manuscripts are not refereed, automated assistance is disclosed; both complete proofs were checked independently twice by this project, no gap. The first quasipolynomial upper bound, exp((1 − q)^{−7/3} (log₂ n)^C), is due to Burudgunte–Valiant–Wang (preprint of July 2026, Theorem 43; checked twice, correct up to routine additions). Open: the order of growth of log T(n), between a multiple of (log n)(log log n) and (log n)³ (log log n)⁶'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: 'Quantitative lower bounds for trace reconstruction, manuscript without named human authors (24 September 2026; not refereed; automated assistance disclosed; proof checked twice by this project): T(n) ≥ n^{c log log n} for every fixed q in (0,1) and every c < 1/(4 log 2), so T(n) is not polynomial'
     url: https://doi.org/10.83295/x4x9-capg
     locator: Thm 1.1
-  - label: 'A. Burudgunte, P. Valiant, H. Wang, arXiv:2607.04073v1 (preprint of July 2026; not refereed; proof checked twice by this project): quasipolynomial upper bound for every q < 1'
-    url: https://arxiv.org/abs/2607.04073
-    locator: Thm 43
-  - label: 'A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction, manuscript without named human authors (5 October 2026; not refereed; automated assistance disclosed; only one reading by this project, not counted): exp(O((log n)³ (log log n)⁶)) traces for fixed q'
+  - label: 'A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction, manuscript without named human authors (5 October 2026; not refereed; automated assistance disclosed; proof checked twice by this project): log T(n) ≤ C_q (log n)³ (log log n)⁶ for fixed q'
     url: https://doi.org/10.83295/argy-99np
     locator: Thm 1
+  - label: 'A. Burudgunte, P. Valiant, H. Wang, arXiv:2607.04073v1 (preprint of July 2026; not refereed; proof checked twice by this project): first quasipolynomial upper bound, for every q < 1'
+    url: https://arxiv.org/abs/2607.04073
+    locator: Thm 43
   - label: Z. Chase, Ann. Inst. Henri Poincaré Probab. Stat. 57 (2021); best refereed lower bound Ω̃(n^{3/2})
     url: https://doi.org/10.1214/20-aihp1089
     locator: Thm 1

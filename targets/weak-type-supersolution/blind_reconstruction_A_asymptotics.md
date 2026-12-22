@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): leading asymptotics of the weighted weak-type constant (N027, source (b))
 
-**FINAL VERSION, 22 December 2026, 03:07 PT.** Written from `blind_statements_A_asymptotics.md` alone. No other file of the target folder was opened. The proofs were written down (first complete version 02:57 PT) before the literature was searched (03:03–03:08 PT).
+**FINAL VERSION, 22 December 2026, 03:07 PT.** Written from `blind_statements_A_asymptotics.md` alone. No other file of the target folder was opened (some file names of the folder, but no contents, were visible in a status listing of the repository). The proofs were written down (first complete version 02:57 PT) before the literature was searched (03:03–03:07 PT).
 
 ## 0. Verdicts
 
