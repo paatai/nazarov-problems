@@ -36,3 +36,10 @@ Level l: slope v_l = max(1, l/T'), T' = N^{2/5}; depth of the bars of length l: 
 Arrival offsets delta_k = exp(-C T_k) > 0 are arranged by the Poincare-Miranda theorem (one parameter per bar), then f is pinned near this function with precision e^{-CT}.
 Loss per generation: factor alpha/beta = 1+2/beta in log(1/delta); with log_2 N generations this is N^{log_2(1+2/beta)}, harmless for large beta.
 Target: P{N_z >= N} >= exp(-N^{7/5+eps}) for every eps > 0.
+
+## Added after 03:40 PT. Two decisions
+**(1) Construction is elementary.** For a bar F(z) = ∫ e^{h(s)} e^{zs-s^2/2} ds with real h: on the axis U_x = E_x[h'(s)] and U_yy = -1 - Var_x(s) <= -1 (P_x has density ~ e^{h(s)-(s-x)^2/2}). So the axis is always a crest. At a junction the function is C + P - B: C = bar of the child seen from the side (Gaussian in x), P = start of the parent bar, B = coherent state; all real on the axis, so the axis is invariant and U is monotone there. Errors of the other pieces are N^{-K}. Offsets by Poincare-Miranda. Stability by Gronwall. Probability by Cameron-Martin and the Gaussian correlation inequality.
+Result: P{N_z >= N} >= exp(-N^{7/5+eps}).
+
+**(2) Upper bound: coincidences are LOCAL.** The coincidence for s_k is not "the separatrix of s_k has long travel time" but "the separatrix of s_k comes within e^{-cT} of the saddle s_{j(k)} where it joins the tree". This happens at distance l_k (length of the tree edge), and the sum of the l_k is at most C times the number of visited cells, which is at most C * cost. So for half of the leaves l_k <= C * cost/N, the event depends on f in a disc of radius C l_k only, and events of a sparse subset are almost independent. One-point estimate: P(near connection of precision e in a disc of radius l) <= poly * e^c.
+With S = cost = N Y: Y >= T/Y^2 (discs) gives a power 1 + 2/11 or better; with tubes instead of discs 5/4 seems possible. In any case the exponent is strictly larger than 1.

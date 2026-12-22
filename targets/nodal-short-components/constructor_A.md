@@ -22,7 +22,7 @@ the sum over all connected components $\gamma$ of $\{f_n=0\}$. So $N_\eta$ count
 > $$\operatorname{Var}N_\eta(f_n)=576\,b_\eta^2\,n^2\log n+O_\eta(n^2),\qquad b_\eta^2>0 .$$
 > (c) $\big(N_\eta(f_n)-\mathbb EN_\eta(f_n)\big)/\sqrt{\operatorname{Var}N_\eta(f_n)}$ converges in law to the standard normal law as $n\to\infty$; the Wasserstein distance is at most $C_\eta/\sqrt{\log n}$ for $n\ge n_1(\eta)$.
 
-*Remark.* The proof gives the same for every nonincreasing Lipschitz $\chi:[0,\infty)\to[0,1]$ with $\chi=1$ on $[0,2\pi j+\frac\eta2]$ and $\chi=0$ on $[2\pi j+\eta,\infty)$, $\eta\le\eta_0$.
+*Remark.* The proof gives the same for every nonincreasing $\chi:[0,\infty)\to[0,1]$ with $\chi=1$ on $[0,2\pi j+\frac\eta2]$, $\chi=0$ on $[2\pi j+\eta,\infty)$ and Lipschitz constant at most $\eta^{-p}$; then $\eta_0$ depends on $p$.
 
 ## 2. Claim ledger and idea
 
@@ -93,7 +93,9 @@ Then $L_m:=\mathbb E_\varphi\mathsf E[\mathfrak D:\!X_{\varphi,m}^4\!:]$ converg
 *Proof.* Let $|T|\le\frac14$ and $m\ge2$ with $T^2(2m+1)\le\frac12$. By Lemma 4.2, Lemma 4.3 (with $M=m+1$, applied at $x+Tw'_{\le m}$) and the Cameron–Martin formula for the modes $a_0,a_2,\dots,a_m$,
 $$\nu_\eta(T)=\mathbb E_\varphi\mathsf E\big[\mathfrak D\exp(TX_{\varphi,m}-T^2Y_{\varphi,m})\big]+O(C_\eta e^{-cm\log m}).$$
 ($e^{-T^2w_1^2}$ is the factor with $k=1$ in $Y$.) The exponential is $\sum_q\frac{T^q}{q!}:\!X_{\varphi,m}^q\!:$ with the Wick powers with respect to $\mathsf P$, $\|:\!X^q\!:\|_2=\sqrt{q!}\,(2Y)^{q/2}$ and $2Y\le2m+1$. So the terms $q\ge6$ contribute at most $C\|\mathfrak D\|_2(T^2m)^3$. Since $X_{\varphi+\pi,m}=-X_{\varphi,m}$, the odd $q$ vanish after averaging over $\varphi$.
-*$q=2$.* By rotation invariance $\mathsf E[\mathfrak Da_k\overline{a_l}]=0$ for $k\ne l$, $\mathsf E[\mathfrak Da_ka_l]=0$ and $\mathsf E[\mathfrak Da_0a_k]=0$ for $k,l\ge2$. As $\mathbb E_\varphi w_k^2=\frac12$, $\mathbb E_\varphi\mathsf E[\mathfrak D:\!X_{\varphi,m}^2\!:]=\mathsf E\big[\mathfrak D\big(\tfrac12a_0^2+\sum_{2\le k\le m}|a_k|^2-m-\tfrac12\big)\big]$. For $m'>m$ let $\mathfrak D^{(m')}(x)=\mathfrak D(a_0,a_2,\dots,a_{m'},0,0,\dots)$. It is homogeneous of degree 2 in $2m'-1$ real standard Gaussian coordinates $y$ with $|y|^2=a_0^2+2\sum_{2\le k\le m'}|a_k|^2$, so $\mathsf E[\mathfrak D^{(m')}|y|^2]=(2m'+1)\mathsf E\mathfrak D^{(m')}$. Hence the same expression with $\mathfrak D^{(m')}$ in place of $\mathfrak D$ is $-\sum_{m<k\le m'}\mathsf E[\mathfrak D^{(m')}(|a_k|^2-1)]$, which is at most $\sum_{k>m}C_\eta e^{-ck\log k}$, since $|a_k|^2-1$ is orthogonal to the functions of $(a_l)_{l<k}$. Let $m'\to\infty$ (Lemma 4.3): the coefficient of $T^2$ is $O(C_\eta e^{-cm\log m})$.
+*$q=2$.* By rotation invariance $\mathsf E[\mathfrak Da_k\overline{a_l}]=0$ for $k\ne l$, $\mathsf E[\mathfrak Da_ka_l]=0$ and $\mathsf E[\mathfrak Da_0a_k]=0$ for $k,l\ge2$. As $\mathbb E_\varphi w_k^2=\frac12$, $\mathbb E_\varphi\mathsf E[\mathfrak D:\!X_{\varphi,m}^2\!:]=\mathsf E\big[\mathfrak D\big(\tfrac12a_0^2+\sum_{2\le k\le m}|a_k|^2-m-\tfrac12\big)\big]$. For $m'>m$ let $\mathfrak D^{(m')}(x)=\mathfrak D(a_0,a_2,\dots,a_{m'},0,0,\dots)$; by Lemma 4.3 (replacement by $0$) $\|\mathfrak D-\mathfrak D^{(m')}\|_2\le C_\eta e^{-cm'\log m'}$. $\mathfrak D^{(m')}$ is homogeneous of degree 2 in $2m'-1$ real standard Gaussian coordinates $y$ with $|y|^2=a_0^2+2\sum_{2\le k\le m'}|a_k|^2$, so $\mathsf E[\mathfrak D^{(m')}(|y|^2-2m'-1)]=0$. Hence $\mathsf E\big[\mathfrak D\big(\frac12a_0^2+\sum_{2\le k\le m'}|a_k|^2-m'-\frac12\big)\big]\to0$ as $m'\to\infty$, and so
+$$\mathbb E_\varphi\mathsf E[\mathfrak D:\!X_{\varphi,m}^2\!:]=-\sum_{k>m}\mathsf E[\mathfrak D(|a_k|^2-1)]=O(C_\eta e^{-cm\log m}),$$
+because $|a_k|^2-1$ is orthogonal to the functions of $(a_l)_{l<k}$ (Lemma 4.3). So the coefficient of $T^2$ is $O(C_\eta e^{-cm\log m})$.
 *$q=4$.* For $m<m'$ the difference $:\!X_{\varphi,m'}^4\!:-:\!X_{\varphi,m}^4\!:$ is a combination with bounded coefficients of Wick products of four modes with maximal index $M\in(m,m']$, at most $CM^3$ for each $M$; each is orthogonal to the functions of $(a_l)_{l<M}$. So $|L_{m'}-L_m|\le\sum_{M>m}CM^3C_\eta e^{-cM\log M}$, and $L_\infty$ exists.
 Altogether $\nu_\eta(T)=\nu_\eta(0)+\frac{T^4}{24}L_\infty+O_\eta(e^{-cm\log m})+O_\eta((T^2m)^3)$. With $m=\lceil\log\frac1{|T|}\rceil$ the error is $O_\eta(T^6\log^3\frac1{|T|})$. So $b_\eta=\frac83\cdot\frac1{24}L_\infty$. $\square$
 
@@ -151,7 +153,7 @@ $$(a_0^2-R_2)\,e^{-a_0^2/2-\sum R_k}\,\mathbf 1\Big\{\sum_{2\le k\le K_1}\mu_kR_
 *Proof.* (a) Let $I(\lambda)=\int h\,(a_0^2-R_2)e^{-\lambda^2(a_0^2/2+\sum R_k)}\mathbf 1\{\dots\}\,da_0\,dR$. Substituting $a_0\to a_0/\lambda$, $R_k\to R_k/\lambda^2$, under which the indicator is invariant, $I(\lambda)=\lambda^{-(q+2+1+2n')}I(1)$. Differentiate at $\lambda=1$.
 (b) is read off from (6.1); for $k=2$ the additional factor $a_0^2-R_2$ is decreasing in $R_2$. By (a) with $h=a_0^{2p-2}$, $\langle a_0^{2p}\rangle_t\le(2n'+1+2p)\langle a_0^{2p-2}\rangle_t$.
 (c) The map $R\mapsto(1-\varepsilon)R$ (with $a_0$ fixed) maps $\{\sum\mu_kR_k\le ta_0^2\}$ onto $\{\sum\mu_kR_k\le(1-\varepsilon)ta_0^2\}$, with Jacobian $(1-\varepsilon)^{n'}$, and it does not decrease the density in (6.1). So the measure of $\{\mathcal Q\le(1-\varepsilon)t\}$ is at least $(1-\varepsilon)^{n'}\ge1-n'\varepsilon$ times that of $\{\mathcal Q\le t\}$. This gives both claims.
-(d) The $R_k$ are independent exponential under $\mathsf P$. On $\{1\le|a_0|\le2\}\cap\{\mu_kR_k\le2^{-k-3}\eta,\ 2\le k\le K_1\}$ we have $\mathcal Q\le t$ and $a_0^2-R_2\ge\frac12$. So $\mathsf E\mathfrak D_t^0\ge c\prod_{2\le k\le K_1}\big(1-\exp(-2^{-k-3}\eta/\mu_k)\big)$. For $k\ge K+14$, $2^{-k-3}\eta/\mu_k\ge2^{-k-3}K^{12}(K^2/2)^{k-K-14}\ge k$, and these factors have a product $\ge\frac12$. For $k<K+14$ each factor is at least $c2^{-k}\min(1,\eta/\mu_k)\ge\exp(-CK\log K)$, since $\log\frac{\mu_k}\eta\le C\log\frac1\eta\le CK\log K$. $\square$
+(d) The $R_k$ are independent exponential under $\mathsf P$. Let $\beta_k=\frac1{16(K+14)}$ for $k<K+14$ and $\beta_k=2^{-5-(k-K-14)}$ for $k\ge K+14$; then $\sum_{2\le k\le K_1}\beta_k\le\frac18$. On $\{1\le|a_0|\le2\}\cap\{\mu_kR_k\le\beta_k\eta,\ 2\le k\le K_1\}$ we have $\mathcal Q\le\frac\eta8\le t$ and $a_0^2-R_2\ge\frac12$. So $\mathsf E\mathfrak D_t^0\ge c\prod_{2\le k\le K_1}\big(1-\exp(-\beta_k\eta/\mu_k)\big)$. For $k\ge K+14$, by (5.1), $\beta_k\eta/\mu_k\ge2^{-5}K^{12}(K^2/4)^{k-K-14}\ge k$, and these factors have a product $\ge\frac12$. For $k<K+14$ each factor is at least $c\min\big(1,\frac{\eta}{K\mu_k}\big)\ge\exp(-CK\log K)$, since $\log\frac{\mu_k}\eta\le C\log\frac1\eta\le CK\log K$. $\square$
 
 **Proposition 6.2 (comparison).** Let $\Phi=\frac13\mathbb E_\varphi:\!X_{\varphi,K_1}^4\!:$ (Proposition 4.4). For small $\eta$, $\nu_\eta(0)=\mathsf E\mathfrak D>0$, and
 $$\frac{3b_\eta}{\nu_\eta(0)}\le\sup_{\eta/2\le t\le\eta}\langle\Phi\rangle_t+\eta^{1/20} .$$
@@ -192,6 +194,64 @@ $$\langle\Phi\rangle_t=-2N_e(N_e+N_o)+N_e^2+N_o^2+O(K)=-(N_e+N_o)^2+2N_o^2+O(K)\
 
 ## 7. Proof of Theorem 1
 
-By Propositions 6.2 and 6.4, $\frac{3b_\eta}{\nu_\eta(0)}\le-\frac12K(\eta)^2+CK(\eta)+1$ for all small $\eta$. The right side is at most $-\frac14K(\eta)^2<0$ if $\eta\le\eta_0$, with an absolute $\eta_0$, because $K(\eta)\to\infty$ as $\eta\downarrow0$. As $\nu_\eta(0)>0$, $b_\eta<0$, and with $K(\eta)=(\frac12+o(1))\frac{\log(1/\eta)}{\log\log(1/\eta)}$ this is (a). Statements (b) and (c) are Proposition 3.1 for $\chi=\chi_\eta$, since $b_\eta\ne0$. For the remark after Theorem 1 write $\chi$ as a mixture of the indicators $\mathbf 1\{s\le2\pi j+t\}$, $t\in[\frac\eta2,\eta]$, as in the proof of Proposition 6.2; the constant $C_\eta$ in Lemma 4.3 then depends on the Lipschitz constant of $\chi$, and for a Lipschitz constant larger than $\eta^{-C}$ one uses in Proposition 6.2 a truncation of the modes at a level $K_1$ that depends on it. $\square$
+By Propositions 6.2 and 6.4, $\frac{3b_\eta}{\nu_\eta(0)}\le-\frac12K(\eta)^2+CK(\eta)+1$ for all small $\eta$. The right side is at most $-\frac14K(\eta)^2<0$ if $\eta\le\eta_0$, with an absolute $\eta_0$, because $K(\eta)\to\infty$ as $\eta\downarrow0$. As $\nu_\eta(0)>0$, $b_\eta<0$, and with $K(\eta)=(\frac12+o(1))\frac{\log(1/\eta)}{\log\log(1/\eta)}$ this is (a). Statements (b) and (c) are Proposition 3.1 for $\chi=\chi_\eta$, since $b_\eta\ne0$. For the remark after Theorem 1 write $\chi$ as a mixture of the indicators $\mathbf 1\{s\le2\pi j+t\}$, $t\in[\frac\eta2,\eta]$, as in the proof of Proposition 6.2; the constant $C_\eta$ in Lemma 4.3 and Proposition 4.4 is then at most $C\eta^{-C(1+p)}$. $\square$
 
 ---
+
+## 8. Remarks and numerics (not part of the claims)
+
+**8.1. Numerics for the length [numerical].** A Markov chain on the conditional law of the modes $a_0,a_2,\dots,a_{10}$ given a loop around $0$ of length at most $2\pi j+\eta$ (sharp cut-off; the loop is found with Newton's method from the full function, without the quadratic approximation; `code_A/threshold_length_mcmc.py`, output `code_A/mcmc_length.txt`) gives:
+
+| $\eta$ | $3b/\nu(0)$, directly from $:\!X^4\!:$ | same, from the identity of Proposition 6.3 | second-order coefficient (must be $0$) |
+|---|---|---|---|
+| $0.3$ | $-5.96\pm0.45$ | $-5.94\pm0.08$ | $0.008\pm0.051$ |
+| $0.1$ | $-8.49\pm0.41$ | $-7.92\pm0.09$ | $0.020\pm0.048$ |
+| $0.03$ | $-9.28\pm0.41$ | $-9.56\pm0.10$ | $0.038\pm0.042$ |
+| $0.01$ | $-11.25\pm0.35$ | $-11.11\pm0.10$ | $-0.027\pm0.040$ |
+| $0.003$ | $-13.23\pm0.36$ | $-13.67\pm0.11$ | $-0.049\pm0.042$ |
+
+(The identity uses that the phases of the modes are independent, which is exact only for the quadratic form $\mathcal Q$.) So $b<0$ already at $\eta=0.3$, far outside the asymptotic regime. One should expect $b<0$ for all length cut-offs.
+
+**8.2. Diameter instead of length [numerical].** For the components of diameter at most $2j+\eta$ the same chain (`code_A/threshold_sign_mcmc.py`, output `code_A/mcmc_threshold.txt`) gives $3b/\nu(0)=-7.2\pm0.5$, $-10.1\pm0.4$, $-12.4\pm0.5$, $-18.3\pm0.4$, $-20.9\pm0.4$ for $\eta=0.3$, $0.1$, $0.03$, $0.01$, $0.003$. The diameter excess is $2\max_\theta\delta_{\mathrm{even}}(\theta)$ plus a quadratic form in the odd modes: the condition is linear and one-sided in the even modes, the conditional law is not a Gaussian law on an ellipsoid, and the phases are not independent. The proof above then needs a control of the one or two even modes at the threshold which we do not have. So for the diameter, as in [S], $b_\rho\ne0$ remains unproved also for $\rho$ close to $2j$.
+
+**8.3. All components.** Nothing follows for $N(f_n)$, the number of all components: the constants depend on $\eta$, and components of length just above the minimum are a small fraction. The result shows that at least a part of the count has variance of order $n^2\log n$, so the Bogomolny–Schmit form $\operatorname{Var}N(f_n)\sim bn^2$ can hold for the whole count only if this part is compensated by the longer components at the level of the fourth chaos.
+
+## 9. Match with the sheet, literature, novelty
+
+*N088* asks for $\operatorname{Var}N(f_n)\sim bn^2$ and for the asymptotic normality of the number of all nodal components. The verified local version (`targets/nodal-small-components-clt`) treats components of bounded diameter: variance $576b_\rho^2n^2\log n+O(n^2)$, and a central limit theorem if $b_\rho\ne0$, where $b_\rho\neq0$ is open. Theorem 1 here gives the first unconditional statement of this kind: for the components of length at most $2\pi j+\eta$ (with a continuous cut-off), $\eta$ small, the variance has the exact order $n^2\log n$ and the fluctuations are Gaussian. The original question remains open.
+
+*Known.* D. Beliaev, I. Wigman (*Volume distribution of nodal domains of random band-limited functions*, Probab. Theory Related Fields 172 (2018) 453–492): the counts of nodal domains by area, and of nodal components by length, have deterministic limit laws (law of large numbers), and the law of the areas of the random plane wave starts at $\pi j^2$. Variance and central limit theorem for the nodal length and for critical points are known (see the literature section of `targets/nodal-small-components-clt/constructor_A.md`). F. Nazarov, M. Sodin (J. Math. Phys. 61 (2020) 123302): $\operatorname{Var}N(f_n)\ge n^\sigma$ for some $\sigma>0$. We found no result on the variance or on the distribution of the number of nodal components in a size window, and no central limit theorem for any count of nodal components of random spherical harmonics or of the random plane wave (three web searches on 22 December 2026, 03:40 PT, and the searches recorded in `targets/nodal-small-components-clt`). Tools with classical proofs: Faber–Krahn, isoperimetric and Bonnesen-type inequalities (Osserman 1979), Kac–Rice, Poincaré–Hopf. *New as far as we can tell:* Theorem 1; the formula for the fourth-order response of a count of nodal components through critical points (Proposition 4.4); the description of components close to the minimal length by a quadratic form in the Fourier–Bessel modes, with the positivity argument (5.3) for all modes at once; the exact identity of Proposition 6.3.
+
+## 10. Steps an auditor should attack hardest
+
+1. Lemma 4.2: the index formula (which point is counted, orientation of $\nabla G$ on $\gamma$), and the Kac–Rice formula with a mark that depends on the whole field.
+2. Proposition 4.4: the vanishing of the coefficient of $T^2$ through the scaling identity for the truncated functional $\mathfrak D^{(m')}$, and the interchange $m\to\infty$, $T\to0$.
+3. Lemma 5.1, Step 3: the bound $|\sigma_k|J_k(r)\le2J_0(r)$ for all $k$ at once, and Step 4, where typicality excludes a second critical point inside the component.
+4. Lemma 5.2: the second-order expansion of the length, in particular that there is no linear term and that $\mu_1=0$.
+5. Proposition 6.2: the comparison of the true conditional law with the ellipsoid law, with errors measured relative to $\mathsf E\mathfrak D$, which is as small as $e^{-CK^2\log K}$; this is why $K_1=K^3$.
+6. Proposition 6.3 is pure algebra; it can be checked in the case where $|\mathsf C|$ modes are $0$ and the others standard.
+7. Proposition 6.4 (3): the free modes and the bound for $\mathsf P_t\{a_0^2<1\}$.
+
+## 11. Proposed text for the sheet N088
+
+```latex
+\begin{quote}
+\textbf{Partial result (the shortest components): unconditional.} Let $j$ be the first zero of $J_0$. For $\eta>0$ let
+$N_\eta(f_n)$ be the number of nodal components of $f_n$ of length at most $(2\pi j+\eta/2)/\sqrt{n(n+1)}$, with a
+continuous cut-off that is $0$ from length $(2\pi j+\eta)/\sqrt{n(n+1)}$ on. There is $\eta_0>0$ such that for
+$0<\eta\le\eta_0$
+\[
+\operatorname{Var}N_\eta(f_n)=576\,b_\eta^2\,n^2\log n+O_\eta(n^2),\qquad b_\eta<0,
+\]
+and $(N_\eta(f_n)-\mathbb EN_\eta(f_n))/\sqrt{\operatorname{Var}N_\eta(f_n)}$ converges to a standard normal
+variable. ($2\pi j/\sqrt{n(n+1)}$ is asymptotically the minimal length of a nodal component.)
+\end{quote}
+\noindent\emph{Mechanism.} The constant $b_\eta$ is the fourth-order response of the density of short components
+to a small plane wave. Counting components through the critical points inside them (with the index, by
+Poincar\'e--Hopf) expresses it through the Fourier--Bessel modes $a_k$ of the field at a critical point. By the
+Faber--Krahn and Bonnesen inequalities a component of length at most $2\pi j+\eta$ is nearly a circle, and its
+length is $2\pi j+\sum_{k\ge2}\mu_k|a_k/a_0|^2$ up to a small error, with $\mu_k>0$. So given such a component the
+modes $2\le k\le K\sim\log(1/\eta)/(2\log\log(1/\eta))$ are pinned near $0$ and the others are free; an exact
+scaling identity gives $3b_\eta/\nu_\eta(0)=-\tfrac12K^2+O(K)$. \emph{Open:} the sign of $b$ for all size
+cut-offs (simulations: negative), and the number of all components.
+```

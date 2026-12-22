@@ -1,0 +1,44 @@
+A. trace formula, maximal relative error
+   n=2 d=4: 5.3e-10
+   n=2 d=5: 9.9e-10
+   n=3 d=5: 9.8e-10
+   n=3 d=6: 5.8e-10
+   n=4 d=7: 2.9e-10
+   n=5 d=11: 2.4e-10
+B. B_x = e_x(y,z)+e_x(z,y), maximal relative error; constants in (7.1)
+   n=2 d=4: 3.7e-14;  far 1.74, near e 2.60, near B 3.73
+   n=2 d=5: 7.4e-14;  far 1.76, near e 2.53, near B 3.52
+   n=3 d=6: 4.0e-14;  far 5.02, near e 13.11, near B 22.98
+   n=4 d=8: 8.4e-14;  far 16.35, near e 53.74, near B 113.45
+C. identity (7.4) with the gradient term, discrete measures: relative error
+   n=2 d=4: Q=+0.03216, error 2.6e-16
+   n=3 d=5: Q=+0.00936, error 4.9e-16
+   n=3 d=7: Q=+0.00210, error 2.2e-17
+   n=5 d=10: Q=+0.00001, error 1.1e-16
+D. two orthogonal n-planes: h_0(omega) by quadrature against (n-1) b
+   n=2: h_0=6.28318531  (n-1)b=6.28318531
+   n=3: h_0=19.73920881  (n-1)b=19.73920880
+   n=4: h_0=39.47841759  (n-1)b=39.47841760
+   n=6: h_0=82.68340435  (n-1)b=82.68340448
+E. signs of Im k_l(tau), l < 12, on a grid
+   (n,d)=(2,4): criterion good=True; all positive: True
+   (n,d)=(3,6): criterion good=True; all positive: True
+   (n,d)=(4,8): criterion good=True; all positive: True
+   (n,d)=(5,10): criterion good=True; all positive: True
+   (n,d)=(5,11): criterion good=True; all positive: True
+   (n,d)=(4,15): criterion good=True; all positive: True
+   (n,d)=(6,12): criterion good=False; all positive: False
+   (n,d)=(7,14): criterion good=False; all positive: False
+   Monte Carlo: Q_x(nu), nu on a random surface, x at positive distance; mean and standard error of 12 batches
+   d=4 trial 0: dist(x, supp) ~ 2.69  Q = 0.00201 +- 0.00006
+   d=4 trial 1: dist(x, supp) ~ 0.42  Q = 0.02736 +- 0.00109
+   d=4 trial 2: dist(x, supp) ~ 0.80  Q = 0.00906 +- 0.00017
+   d=4 trial 3: dist(x, supp) ~ 1.00  Q = 0.02188 +- 0.00119
+   d=4 trial 4: dist(x, supp) ~ 3.76  Q = 0.00261 +- 0.00001
+   d=4 trial 5: dist(x, supp) ~ 0.62  Q = 0.00960 +- 0.00015
+   d=5 trial 0: dist(x, supp) ~ 3.80  Q = 0.00095 +- 0.00001
+   d=5 trial 1: dist(x, supp) ~ 1.61  Q = 0.00578 +- 0.00013
+   d=5 trial 2: dist(x, supp) ~ 1.56  Q = 0.00533 +- 0.00008
+   d=5 trial 3: dist(x, supp) ~ 0.79  Q = 0.01457 +- 0.00107
+   d=5 trial 4: dist(x, supp) ~ 3.46  Q = 0.00145 +- 0.00001
+   d=5 trial 5: dist(x, supp) ~ 2.35  Q = 0.00211 +- 0.00002

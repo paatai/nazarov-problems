@@ -241,3 +241,44 @@ Input: version 2 (`main.tex` md5 001e140df6081f847c3ef6f132bc2916, 24 pp.); `tar
 - References: [CGS] added (data checked in Crossref and arXiv); the others were compared with Crossref, no change.
 
 **Code.** `p7_check.py`: "Theorem 1.3" → "Theorem 1.4" in the docstring and in one printed line; rerun. New: `h7_plane_check.py` with its output, a numerical illustration of Section 9 (the paper does not refer to it).
+
+## Version 3, final (22 December 2026, 03:40 PT): fixes of the two paper audits
+
+Input: `main.tex` md5 edcae6a4830b5f27ff35aaf742467f41 (31 pp.), `AUDIT_paper_3.md` (first auditor, called A here) and `AUDIT_paper_2_v3.md` (second auditor, called B). Both: ACCEPT WITH FIXES,
+0 fatal, 0 major, 6 minor. Every proof of version 3 is unchanged. 32 pp.
+
+**Findings of A**
+
+| No. | Finding | Answer |
+|---|---|---|
+| 1 | Abstract: *gap* not defined; too long for arXiv | A's wording ("by increasing maps from an extremal measure"); 1918 characters after all changes (limit 1920) |
+| 2 | Reference to Bobkov–Melbourne 2016 | added in Section 1.1. Checked in the source: the paragraph after their Theorem 1.3 says that all proofs reduce the inequality to dimension one by the localization theorem or its modifications |
+| 3 | (9.5): N depends on δ | done |
+| 4 | *cell* used without a definition (Section 9.4) | defined |
+| 5 | "wave length" | "wavelength" |
+| 6 | Problem 11.3 has a short answer | new Section 7.5 with Proposition 7.3 (see below); the problem and the reference to it in Section 7.4 are deleted |
+
+**Findings of B**
+
+| No. | Finding | Answer |
+|---|---|---|
+| F1 | Section 1.3 speaks of Borel sets C, Theorem 1.2 of relatively closed ones | Section 1.4 says after Theorem 1.2 that the hypothesis can be dropped, with a proof at the end of Section 8.2 (B's optional diff, see below); Section 1.3: "for all Borel sets C", "even for compact C" |
+| F2 | Section 1.5 describes Proposition 8.10 inexactly | B's wording |
+| F3 | Problem 11.1: "Two possibilities remain" is too exclusive | "This leaves at least the following two possibilities" |
+| F4 | Section 8.6: segments "lie on lines" | "are parallel" |
+| F5 | "The known proofs use localization" | "All proofs … that we know"; merged with A 2 in one sentence |
+| F6 | A map for which (1.6) holds exists for n ≥ 2 (needles); say so | B's two sentences in Section 1.5 and Remark 8.12 |
+
+**Optional changes that were made**
+1. *Proposition 7.3 (answer to Problem 11.3): on the line the density of A on the whole transport segments never suffices.* Both auditors found an answer independently, with different constructions. The paper has A's version, because it is
+   stronger: it holds for every value s of μ(C) and gives μ(A) < max{s, 1−δ}+ε, where B's version has μ(C) close to 1. B checked A's proof line by line: VALID (`SECOND_CHECK_problem_11_3.md`, 03:20 PT);
+   the text printed is the one prepared there, `code_audit2_v3/problem_11_3_insert.py` (A's text with small corrections of wording).
+   The writer of this version also checked the proof line by line and tested the construction with a program of his own in exact arithmetic. One remark is added to A's proof: at the largest point of C the image T(x) can be infinite.
+   Adapted: abstract, Sections 1.4, 1.8, 7.1, 7.4, 8.4. Theorem 1.4 stays, because it needs one gap only.
+2. *Theorem 1.2 for all Borel sets C* (`code_audit2_v3/optional_borel_C.diff`): one paragraph at the end of Section 8.2 and one sentence after Theorem 1.2. Proof by B; checked line by line by the writer of this version
+   (continuity of T on K; density points; F_C−F has the derivative −p almost everywhere on K∖C; the three cases of the proof of Theorem 1.2 for the gaps of the closure).
+
+**Optional changes that were not made**
+1. `code_audit3/optional_2.diff` (Proposition 8.10: hypothesis (a) reduced to injectivity). A gives it low priority. It would change a proposition that has been checked four times in its present form, and Proposition 9.6 and Problem 11.2, which refer to (a).
+2. A, Section 5(c) (one gap suffices for every κ < 1) and B's remark on products after his proposition: not needed, and checked by one reader only.
+3. A, Section 5(d) (drop Theorem 1.4): not done, see above.

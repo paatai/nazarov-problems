@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N127 (third pass): obstruction report
 
-Constructor, wave 2. Started 02:14 PT, Tuesday 22 December 2026; first version of this note 04:05 PT.
+Constructor, wave 2. Started 02:14 PT, Tuesday 22 December 2026; first version of this note 03:40 PT.
 **Status: OBSTRUCTION.** I do not claim a new theorem on N127. Main problem N127. Its two open directions both reduce to one
 small-ball lemma that I could not prove (Section 3). Some elementary facts are proved along the way (Section 2); they are tools,
 not a step on the question. The backup N132 was tried afterwards, see `SKETCH.md`.

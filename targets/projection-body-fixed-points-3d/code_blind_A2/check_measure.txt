@@ -1,0 +1,5 @@
+multipliers of |x-z|^{-3/4}: largest relative error of the formula 1.4e-08;  gamma_k (1+k)^{5/4} between 4.523 and 11.955 for k <= 2000
+degrees <= 80.   N                 eta   |grad h|   |mu|_{H^-5/4}/|grad h|   |G|_{H^5/4}/|grad h|   |grad G|/|grad h|   part of the 2nd column from degrees >= 40
+random points, M=10            0.2292    1.5280         0.4806                   0.8008               0.3707               0.2167
+random points, M=20            0.1799    1.0487         0.4178                   0.7085               0.3276               0.2001
+random points, M=40            0.1276    0.8060         0.3936                   0.6698               0.3058               0.2020

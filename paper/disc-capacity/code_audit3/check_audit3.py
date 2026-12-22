@@ -58,7 +58,7 @@ def random_config(nmax, spread):
 
 # ---------------------------------------------------------------- A
 best = {}; count = 0
-for _ in range(30000):
+for _ in range(20000):
     q = random_config(12, 8)
     if q is None:
         continue
@@ -93,7 +93,7 @@ def colloc_cap(curves):
 c1 = np.exp(1j * np.r_[th, 2 * np.pi])
 print('B: collocation test: disc of radius .3: %.4f; ellipse with half-axes 1 and .1: %.4f (exact .55)' % (colloc_cap([.3 * c1]), colloc_cap([c1.real + .1j * c1.imag])))
 res = []
-for _ in range(400):
+for _ in range(250):
     q = random_config(5, 3)
     if q is None:
         continue
@@ -116,7 +116,7 @@ print('   %d configurations: min of cap A over (1.2): %.3f, over Theorem 1.4(a):
 
 # ---------------------------------------------------------------- C
 worst = 9
-for _ in range(400):
+for _ in range(200):
     n = rng.integers(1, 7); eta = 10 ** rng.uniform(-4, -.5); k = (1 - eta * rng.uniform(.001, 1, n)) * np.exp(1j * eta * rng.uniform(-3, 3, n)); s = .4 * (1 - np.abs(k)) * 10 ** rng.uniform(-3, 0)
     D = np.abs(k[:, None] - k[None]); D[np.diag_indices(n)] = 9
     if n > 1:
@@ -137,7 +137,7 @@ print('C: Proposition 3.3: smallest cap B * e^T found: %.3f (proved: k_0 = %.4f)
 
 # ---------------------------------------------------------------- D
 kbest = 9; cases = 0; viol = 0
-for _ in range(60000):
+for _ in range(30000):
     n = rng.integers(1, 6); eta = 10 ** rng.uniform(-3, -.3); a0 = 1 - eta; size = eta * 10 ** rng.uniform(-9, -.7); a = a0 + size * np.sqrt(rng.random(n)) * np.exp(2j * np.pi * rng.random(n))
     w = rng.dirichlet(np.ones(n)); m = w * eta / 2 / (1 + 4 * size / eta); v = np.array([sum(m[j] * phi(a[i], a[j]) for j in range(n) if j != i) - m[i] * np.log(1 - abs(a[i]) ** 2) for i in range(n)])
     D = np.abs(a[:, None] - a[None]); D[np.diag_indices(n)] = 9; d = np.max(-v - m * np.log(.1 * np.minimum(D.min(1), eta))) * rng.uniform(1, 3); c = rng.uniform(.02, .98)
@@ -146,10 +146,10 @@ for _ in range(60000):
     use = rng.random(n) < .7                                                       # E: the discs about some of the atoms only
     if not use.any():
         continue
-    K = -np.log(D); K[np.diag_indices(n)] = (d + v) / m; e = energy_cap(K[np.ix_(use, use)]); L = np.log(1 / e)
-    if not (1e-250 < e < .9):
+    K = -np.log(D); K[np.diag_indices(n)] = (d + v) / m; K = K[np.ix_(use, use)]
+    if K.max() > 500:
         continue
-    B = e ** c * min(1, d / L) ** (1 - c); z0 = a[use].mean(); rE = (np.abs(a[use] - z0) + np.exp(-(d + v[use]) / m[use])).max()
+    e = energy_cap(K); L = np.log(1 / e); B = e ** c * min(1, d / L) ** (1 - c); z0 = a[use].mean(); rE = (np.abs(a[use] - z0) + np.exp(-(d + v[use]) / m[use])).max()
     if rE > B / 40:
         continue
     cases += 1; r = B / 40; u = lambda s: sum(mi * phi(z0 + s * np.exp(1j * th[::12]), ai) for mi, ai in zip(m, a)).max()

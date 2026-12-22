@@ -1,0 +1,10 @@
+/agent/repos/nazarov-problems/paper/jlm-constants/code_audit1_v2/checks.py:57: RuntimeWarning: divide by zero encountered in log
+  up = -2*M*s+M+M*np.log(1+2*s)-np.sum(np.log(M)+ll[W])            # Lemma 6.1
+/agent/repos/nazarov-problems/paper/jlm-constants/code_audit1_v2/checks.py:61: RuntimeWarning: divide by zero encountered in log
+  cost = -np.sum(np.log(-np.expm1(-s2)))                             # -log P(E), exact
+/agent/repos/nazarov-problems/paper/jlm-constants/code_audit1_v2/checks.py:62: RuntimeWarning: invalid value encountered in divide
+  var = np.where(side, 1.0, 0.0); var[KK] = 1-s2*np.exp(-s2)/(-np.expm1(-s2))
+/agent/repos/nazarov-problems/paper/jlm-constants/code_audit1_v2/checks.py:66: RuntimeWarning: overflow encountered in exp
+  w = np.exp(ll-ll[m]+2*(k-m)*np.log(u/r)); eps.append(np.sum(w*var)/np.sum(w[H]))
+/agent/repos/nazarov-problems/paper/jlm-constants/code_audit1_v2/checks.py:66: RuntimeWarning: invalid value encountered in multiply
+  w = np.exp(ll-ll[m]+2*(k-m)*np.log(u/r)); eps.append(np.sum(w*var)/np.sum(w[H]))

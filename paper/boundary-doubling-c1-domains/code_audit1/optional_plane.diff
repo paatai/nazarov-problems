@@ -1,0 +1,52 @@
+--- a/main.tex
++++ b/main.tex
+@@ -83,7 +83,7 @@
+ Moreover, $\sup_{\Omega_f\cap B_r}|h|=O(r^K)$ as $r\to0$ for every $K$. If $d=3$, then $f$ can be chosen in $C^\infty(\R^2\setminus\{0\})$ and equal to $0$ for $|y'|\ge\frac12$.
+ \end{theorem}
+ 
+-So the answer to the question above is negative in every dimension $d\ge3$, for Lipschitz domains, for Lipschitz domains with small constant, for the quasiconvex Lipschitz domains of \cite{ZZ} and for $C^1$ domains. Also, strong unique continuation at boundary points fails for $C^1$ domains: a nonzero harmonic function that vanishes on an open piece of the boundary can vanish to infinite order at a point of this piece. Gallegos \cite[Further questions]{Ga} asked whether this is possible in Lipschitz domains. In the plane the doubling index is bounded for every Lipschitz domain, by a conformal map and reflection; compare \cite{Vi}. In Section~\ref{s:plane} we give a proof, and for Lipschitz constants at most $1$ a bound in terms of the doubling index at large scales. By Theorem~\ref{thm:main} there is no such bound for $d\ge3$.
++So the answer to the question above is negative in every dimension $d\ge3$, for Lipschitz domains, for Lipschitz domains with small constant, for the quasiconvex Lipschitz domains of \cite{ZZ} and for $C^1$ domains. Also, strong unique continuation at boundary points fails for $C^1$ domains: a nonzero harmonic function that vanishes on an open piece of the boundary can vanish to infinite order at a point of this piece. Gallegos \cite[Further questions]{Ga} asked whether this is possible in Lipschitz domains. In the plane the doubling index is bounded for every Lipschitz domain, by a conformal map and reflection; compare \cite{Vi}. In Section~\ref{s:plane} we give a proof, and a bound in terms of the doubling index at large scales. By Theorem~\ref{thm:main} there is no such bound for $d\ge3$.
+ 
+ The next results show that the Dini condition, which is known to be sufficient, is not necessary. In this part $\Omega\subset\R^d$, $d\ge2$, is a domain with
+ \begin{equation}\label{eq:omega}
+@@ -819,7 +819,12 @@
+ N_h(p,r)\le C_L\Bigl(1+\log\frac{m(B(p,1/9))}{m(B(p,c_L))}\Bigr).
+ \]
+ In particular, $\sup\{N_h(p,r):p\in\partial\Omega\cap B_{1/4},\,0<r<\frac1{16}\}<\infty$.
+-\item[(b)] Let $L\le1$ and let $M$ be the supremum of $N_h(p,r)$ over $p\in\partial\Omega\cap B_{1/4}$ and $\frac1{64}\le r<\frac1{16}$. Then $N_h(p,r)\le C(1+M)$ for all $p\in\partial\Omega\cap B_{1/4}$ and $0<r<\frac1{16}$, with an absolute constant $C$.
++\item[(b)] There are $C_L'<\infty$ and $c_L'\in(0,\frac1{64}]$ depending only on $L$ such that for every $p\in\partial\Omega\cap B_{1/4}$
++\[
++N_h(p,r)\le C_L'\Bigl(1+\sup_{c_L'\le\rho<1/16}N_h(p,\rho)\Bigr)\qquad(0<r<\tfrac1{16}).
++\]
++If $L\le1$, this is true with $c_L'=\frac1{64}$ and an absolute constant $C_L'$.
++\item[(c)] For $L\ge1200$ the scales $\rho\ge\frac1{64}$ do not suffice in \textup{(b)}. There are a function $f$ with $\Lip f=1200$ and domains $\Omega_\delta$ with harmonic functions $h_\delta$, $\delta>0$, as above for this $f$, such that $\sup\{N_{h_\delta}(p,\rho):p\in\partial\Omega_\delta\cap B_{1/4},\,\frac1{64}\le\rho<\frac1{16}\}$ is bounded independently of $\delta$, while $\sup\{N_{h_\delta}(0,r):0<r<\frac1{16}\}\to\infty$ as $\delta\to0$.
+ \end{enumerate}
+ \end{proposition}
+ \begin{proof}
+@@ -846,13 +851,25 @@
+ \]
+ Moreover $I_p(\frac12)\le C\,m(U_p)^2\le C\,m(B(p,\frac19))^2$ and $I_p(\frac14)\ge c\sup_{|z|<1/8}|g|^2\ge c\,m(B(p,c_L))^2$ for a suitable $c_L\le\frac{c_4}2$. This is the inequality in (a). The function $p\mapsto m(B(p,c_L))$ is continuous and positive on the compact set $\overline{\partial\Omega\cap B_{1/4}}$, and $N_h$ is bounded on the product of this set and $[c_L,\frac1{16}]$. This proves (a).
+ 
+-\emph{Proof of \textup{(b)}.} Now $L\le1$, and we may take $c_L$ and all other constants independent of $L$. We claim that with an absolute $\alpha\in(0,1)$, for all $p\in\partial\Omega\cap B_{1/4}$,
++\emph{Proof of \textup{(b)} for all $L$.} Let $c_L'=2^{-J}$ be the largest power of $2$ that is at most $c_L$, and let $M$ be the supremum of $N_h(p,\rho)$ over $c_L'\le\rho<\frac1{16}$. By continuity $N_h(p,\frac1{16})\le M$. By \eqref{eq:pl1}, $m(B(p,\frac19))^2\le CH_h(p,\frac18)$ and $H_h(p,2^{-J})\le H_h(p,c_L)\le C\,m(B(p,c_L))^2$. Since $\log\frac{H_h(p,1/8)}{H_h(p,2^{-J})}=\sum_{j=4}^JN_h(p,2^{-j})\le JM$, (a) gives $N_h(p,r)\le C(1+M)$ for $r\le c_L$. For $c_L'\le r<\frac1{16}$ we have $N_h(p,r)\le M$.
++
++\emph{Proof of \textup{(b)} for $L\le1$.} Now we may take $c_L$ and all other constants independent of $L$. Let $M$ be the supremum of $N_h(p,\rho)$ over $\frac1{64}\le\rho<\frac1{16}$. We claim that with an absolute $\alpha\in(0,1)$, for all $p\in\partial\Omega\cap B_{1/4}$,
+ \begin{equation}\label{eq:pl3}
+ m(B(p,\tfrac1{64}))\le C\,m(B(p,c_L))^\alpha\,m(B(p,\tfrac19))^{1-\alpha}.
+ \end{equation}
+ Let $m(B(p,\frac19))=1$ and $\epsilon=m(B(p,c_L))$, and let $c_3>0$ be small. The set $B(p,c_L)\cap\Omega$ contains a disc of radius $c$. Every point $y\in\Omega\cap B(p,\frac1{64})$ with $\operatorname{dist}(y,\partial\Omega)\ge c_3$, and also the centre of $\Delta_q$ for $q\in\partial\Omega\cap B(p,\frac1{50})$, can be joined with this disc by a chain of discs whose doubles lie in $\Omega\cap B(p,\frac1{10})$ and whose number and radii are bounded in terms of $c_3$: go up to the height $p_2+\frac1{16}$, then horizontally, then down; the horizontal part is far from $\partial\Omega$, because $f\le p_2+\frac1{50}$ for $|y_1-p_1|\le\frac1{50}$. By the three circles theorem for harmonic functions $|h|\le C\epsilon^{\alpha'}$ at these points and in the discs $\frac12\Delta_q$, with constants depending only on $c_3$. If $y\in\Omega\cap B(p,\frac1{64})$ and $\operatorname{dist}(y,\partial\Omega)<c_3$, let $q=(y_1,f(y_1))$. Then $|y-q|\le2c_3$. The function $g_q$ is bounded by $1$, and by $C\epsilon^{\alpha'}$ on a disc of radius $c$ in $D^+$. By the three circles theorem $|g_q|\le C\epsilon^\alpha$ for $|z|\le\frac12$. If $c_3$ is a small absolute constant, then $|\phi_q(y)|\le\frac12$ by \eqref{eq:pl2}. This proves \eqref{eq:pl3}.
+ 
+ By continuity also $N_h(p,\frac1{16})\le M$. So \eqref{eq:pl1} gives $m(B(p,\frac19))^2\le CH_h(p,\frac18)\le Ce^{3M}H_h(p,\frac1{64})\le Ce^{3M}m(B(p,\frac1{64}))^2$. With \eqref{eq:pl3} we get $\log\frac{m(B(p,1/9))}{m(B(p,c_L))}\le C(1+M)$. By (a) this proves (b) for $r\le c_L$. For $c_L\le r<\frac1{64}$ we use $N_h(p,r)\le\log\frac{H_h(p,1/32)}{H_h(p,c_L)}$ and $H_h(p,c_L)\ge c\,m(B(p,\frac{c_L}2))^2$; the estimate \eqref{eq:pl3} holds with $\frac{c_L}2$ in place of $c_L$ as well.
++
++\emph{Proof of \textup{(c)}.} Let $b=\frac1{300}$ and $f(t)=\max\bigl(0,\,2-\frac4b\bigl||t|-b\bigr|\bigr)$. Then $\Lip f=\frac4b=1200$, $f(\pm b)=2$, and $f(t)=0$ if $|t|\le\frac b2$ or $|t|\ge\frac{3b}2$. Let $G=\{|y_1|<2,\ f(y_1)<y_2<3\}$ and, for $0<\delta<\frac b4$,
++\[
++\Omega_\delta=G\setminus\bigl\{(y_1,\tfrac32):\delta\le|y_1|\le b\bigr\}.
++\]
++This is a domain, $\Omega_\delta\cap B_1=\{y\in B_1:y_2>f(y_1)\}$, and all its boundary points are regular. Let $h_\delta\in C(\overline{\Omega_\delta})$ be harmonic in $\Omega_\delta$ with boundary values $4-y_1^2$ for $y_2=3$ and $0$ elsewhere. Then $0<h_\delta\le4$ in $\Omega_\delta$. The set $G\setminus\{(y_1,\frac32):|y_1|\le b\}$ has two components, the region $V=\{|y_1|<b,\ f(y_1)<y_2<\frac32\}$ between the two spikes of the graph and another one, $W$.
++
++By the maximum principle $h_\delta$ is in $V$ at most equal to its supremum over the hole $\{(y_1,\frac32):|y_1|<\delta\}$. The points of the hole have distance at most $2\delta$ from the end point $e=(\delta,\frac32)$ of a slit that is longer than $\frac b2$. We compare $h_\delta$ in $B(e,\frac b2)$ with four times the harmonic measure of the circle in the disc $B(e,\frac b2)$ slit along a radius, and get $h_\delta\le C(\delta/b)^{1/2}$ in the hole. So $\sup_Vh_\delta\to0$ as $\delta\to0$. On the other hand, $h_\delta\ge h_0$ in $W$, where $h_0>0$ is the harmonic function in $W$ with boundary values $4-y_1^2$ for $y_2=3$ and $0$ elsewhere.
++
++Let $p=(t,f(t))$ be a point of the compact set $\overline{\partial\Omega_\delta\cap B_{1/4}}$, which does not depend on $\delta$. Then $|t|\ne b$. If $|t|>b$, then $p\in\partial W$. If $|t|<b$, there is $t'$ with $b<|t'|\le\frac{3b}2$, $f(t')=f(t)$ and $|t'-t|\le\frac{3b}2<\frac1{64}$, and $(t',f(t'))\in\partial W$. So the continuous function $p\mapsto\int_{B(p,1/64)\cap W}h_0^2$ has a minimum $m_0>0$ on this set, and $m_0$ does not depend on $\delta$. For $\frac1{64}\le\rho<\frac1{16}$ we get $N_{h_\delta}(p,\rho)\le\log\frac{16\pi(2\rho)^2}{m_0}\le\log\frac{\pi}{4m_0}$. Finally, $B(0,\frac b2)\cap\Omega_\delta\subset V$, and $B(0,2b)$ meets $W$. Hence $N_{h_\delta}(0,\frac b2)+N_{h_\delta}(0,b)=\log\frac{H_{h_\delta}(0,2b)}{H_{h_\delta}(0,b/2)}\to\infty$ as $\delta\to0$.
+ \end{proof}
+ 
+ \section{Remarks}

@@ -10,4 +10,4 @@ Started 03:00 PT, sketch written 03:32 PT, Tuesday 22 December 2026. Builds on t
 4. So the modes have (up to small errors) the Gaussian law restricted to an ellipsoid in the ratios a_k/a_0; phases independent. Two exact scaling identities give 3 b_eta/nu_eta(0) = <-a^2 D_e + D_e^2 + D_o^2 + D_o + ...>, D_e, D_o = sums of 1 - |a_k|^2 over even, odd k.
 5. About K = K(eta) ~ log(1/eta)/(2 log log(1/eta)) modes are pinned near 0, the rest free, O(1) in transition: the value is -K^2/2 + O(K) -> -infinity. So b_eta < 0 for small eta.
 
-Numerics (evidence only, targets/nodal-small-components-clt/code_A/mcmc_length.txt): 3b/nu = -5.96 +- 0.45 at eta = 0.3, -8.49 +- 0.41 at eta = 0.1; identity of step 4: -5.94, -7.92.
+Numerics (evidence only, code_A/mcmc_length.txt): 3b/nu = -5.96 +- 0.45 at eta = 0.3, -8.49 +- 0.41 at eta = 0.1; identity of step 4: -5.94, -7.92.

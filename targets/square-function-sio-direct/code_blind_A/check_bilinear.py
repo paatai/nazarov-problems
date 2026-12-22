@@ -3,13 +3,15 @@
 #   B := int int_{delta<=s<=t} (1+log(t/s)) |int (k_s*nu).(k'_t*nu) dnu| ds/s dt/t  <= C (int |R_delta nu|^2 dnu + Lambda^2 |nu|).
 # Printed: the ratio B/(...) and the same ratio without absolute values, for two profiles h, h' in C_c^oo((1/2,2)), and the control in which X/|X|^2 is replaced by
 # the even kernel 1/|X| (no cancellation: this ratio has to grow with the number of scales).
-# usage: python3 check_bilinear.py
+# usage: python3 check_bilinear.py            (all families)
+#        python3 check_bilinear.py corners    (numerator and denominator separately for the four corners set, generations 2-5)
+import sys
 import numpy as np
 rng = np.random.default_rng(4)
 bump = lambda r, c, w: np.where(np.abs(r-c) < w, np.exp(-1/np.maximum(1-((r-c)/w)**2, 1e-12)), 0.0)
 h1 = lambda r: bump(r, 1.0, .45); h2 = lambda r: bump(r, 1.35, .6)-.8*bump(r, .8, .25)
 
-def run(P):
+def run(P, full=False):
     n = len(P); w = 1/n; d = 1/n; D = P[:, None]-P[None, :]; r = np.abs(D); off = ~np.eye(n, dtype=bool); rs = np.where(off, r, 1.0)
     R = w*np.where(off & (r > d), D/rs**2, 0).sum(1); R2 = w*np.sum(np.abs(R)**2)
     L2 = max((np.sum(r <= s, axis=1)*w).max()/s for s in np.exp(np.arange(np.log(d), np.log(2*r.max())+.01, np.log(2)/2)))**2
@@ -18,6 +20,7 @@ def run(P):
         a = np.where(off, h1(rs/t), 0); b = np.where(off, h2(rs/t), 0)
         U.append(w*(a*D/rs**2).sum(1)); V.append(w*(b*D/rs**2).sum(1)); E.append(w*(a/rs).sum(1)); F.append(w*(b/rs).sum(1))
     U, V, E, F = map(np.array, (U, V, E, F)); G = w*np.real(U@np.conj(V).T); H = w*(E@F.T); lag = T[None, :]-T[:, None]; W = np.where(lag >= -1e-9, 1+np.maximum(lag, 0), 0)*dt*dt
+    if full: return np.sum(W*np.abs(G)), R2, L2
     return np.sum(W*np.abs(G))/(R2+L2), np.sum(W*G)/(R2+L2), np.sum(W*np.abs(H))/(R2+L2)
 
 def curve(L, ang):
@@ -35,6 +38,11 @@ def corners(L):
     return P
 def lacunary(L):                                        # density oscillates: segments of length 4^-j at distance 2^-j
     return np.concatenate([2.0**-j+4.0**-j*np.linspace(0, 1, max(2, 2**L//4**j)) for j in range(0, L//2+1)])+0j
+if len(sys.argv) > 1:
+    q = [run(corners(L), True) for L in (4, 6, 8, 10)]
+    print("four corners, generations 2-5: B, int |R|^2, Lambda^2, and the increments of B and int |R|^2 per generation")
+    for i, (b, r2, l2) in enumerate(q): print("  %d : %.4f %.4f %.3f" % (i+2, b, r2, l2), "" if i == 0 else " increments %.4f %.4f, quotient %.4f" % (b-q[i-1][0], r2-q[i-1][1], (b-q[i-1][0])/(r2-q[i-1][1])))
+    sys.exit()
 print("ratio with absolute values | ratio with signs | control (even kernel)")
 for name, F in (("segment", lambda L: np.linspace(0, 1, 2**L)+0j), ("circle", lambda L: np.exp(2j*np.pi*np.arange(2**L)/2**L)/6), ("curve, angle .5 random", lambda L: curve(L, lambda j: .5)),
                 ("curve, angle 1/sqrt j", lambda L: curve(L, lambda j: 1/np.sqrt(j+1))), ("Cantor gaps 1/(j+2)", lambda L: cantor(L, lambda j: 1/(j+2))), ("Cantor gaps .3", lambda L: cantor(L, lambda j: .3)),

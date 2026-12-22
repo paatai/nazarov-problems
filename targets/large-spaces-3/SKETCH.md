@@ -29,3 +29,15 @@ A counterexample needs: solutions exist only with infinitely many "jumps" of siz
 ## Open sub-question (AF)
 Is there phi with: K C-large => for all z, a there is u, |z+u| >= a, |u|_K <= phi(C)|a|_2 (z arbitrarily large)?
 True for ellipsoids, L^p-images, duals of PL-convex spaces (Bang). Example: segment 1/sqrt(k) in R^k has C = sqrt k, affine constant k. So phi(C) >= C^2.
+
+## State after the main result (Theorem 1 = N141/N142 up to a logarithm; see constructor_A.md)
+Remaining gap = finite-dimensional question for flat a = m^{-1/2}(1,...,1): can L(K) (or the affine constant) grow with m for fixed d(K) >= c?  Upper bound now: (ln em)^{gamma/2}.
+Necessary features of an unbounded example (all checked by hand):
+ (a) not "Bang type": no operator from duals of PL-convex spaces (Theorem 5); (b) not "random type": random signs must not solve the targets;
+ (c) entropy: solutions for all sets of density alpha need metric entropy >= alpha m log(1/(C^2 alpha)); by Elton-Pajor / Mendelson-Vershynin K then has, for every T in [m], a subset s of T, |s| >= c'|T|,
+     with P_s K containing the cube c''|T|^{-1/2} B_infty^s; by minimax: a random free set covering each index with probability >= c'.
+     A bounded partition into free sets (Kadison-Singer type statement for convex bodies) would be the natural way to remove the logarithm; the greedy partition needs log m sets.
+ (d) fixed spill-over is linear up to a constant (Kalton-Roberts) for coordinates in which the fibre over the free cube is thin.
+ (e) lower-tail profile of the best functions: mass{|F_j| < t a_j} >= exp(-(Lambda/t)^theta), i.e. doubly exponential levels.
+Dead ends: tensor powers (the outer signs become irrelevant in the composition K1[K2]); topological obstructions (continuity on a graph contradicts the solution of delta targets);
+ trees and chains (cost is at most C |a|_2 because leaf functions of density < C^{-2} are available).

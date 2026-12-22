@@ -48,3 +48,15 @@ n=5, 40000 + 40000 samples: E N=3.641 Var N=2.655, frequencies of sigma=-1,-1/2,
    s0=0.6 s1=0.6: E T=0.010+-0.016 Var T=10.1 | E[NT]=0.743+-0.023   right side=0.701+-0.060   difference/std.err.=0.65
    s0=1.0 s1=1.0: E T=0.015+-0.025 Var T=25.6 | E[NT]=1.204+-0.037   right side=1.129+-0.094   difference/std.err.=0.75
    s0=1.0 s1=3.0: E T=0.016+-0.033 Var T=44.5 | E[NT]=1.345+-0.049   right side=1.273+-0.121   difference/std.err.=0.55
+n=5, 45000 + 45000 samples: E N=3.646 Var N=2.657, frequencies of sigma=-1,-1/2,0,1/2,1: [0.487, 0.013, 0.004, 0.013, 0.483]
+   s0=0.3 s1=0.5: E T=0.015+-0.011 Var T=5.9 | E[NT]=0.486+-0.017   right side=0.508+-0.040   difference/std.err.=-0.49
+   s0=0.3 s1=1.0: E T=0.017+-0.017 Var T=13.7 | E[NT]=0.612+-0.027   right side=0.629+-0.062   difference/std.err.=-0.25
+   s0=0.6 s1=0.6: E T=0.011+-0.015 Var T=10.1 | E[NT]=0.734+-0.022   right side=0.721+-0.056   difference/std.err.=0.21
+   s0=1.0 s1=1.0: E T=0.010+-0.024 Var T=25.5 | E[NT]=1.187+-0.035   right side=1.161+-0.088   difference/std.err.=0.27
+   s0=1.0 s1=3.0: E T=0.008+-0.031 Var T=44.4 | E[NT]=1.324+-0.047   right side=1.313+-0.113   difference/std.err.=0.09
+n=5, 50000 + 50000 samples: E N=3.646 Var N=2.655, frequencies of sigma=-1,-1/2,0,1/2,1: [0.486, 0.013, 0.004, 0.013, 0.484]
+   s0=0.3 s1=0.5: E T=0.017+-0.011 Var T=5.9 | E[NT]=0.484+-0.016   right side=0.508+-0.038   difference/std.err.=-0.56
+   s0=0.3 s1=1.0: E T=0.022+-0.017 Var T=13.7 | E[NT]=0.607+-0.025   right side=0.629+-0.059   difference/std.err.=-0.35
+   s0=0.6 s1=0.6: E T=0.014+-0.014 Var T=10.1 | E[NT]=0.727+-0.021   right side=0.721+-0.053   difference/std.err.=0.11
+   s0=1.0 s1=1.0: E T=0.016+-0.023 Var T=25.5 | E[NT]=1.177+-0.033   right side=1.164+-0.084   difference/std.err.=0.15
+   s0=1.0 s1=3.0: E T=0.015+-0.030 Var T=44.4 | E[NT]=1.312+-0.044   right side=1.313+-0.107   difference/std.err.=-0.01

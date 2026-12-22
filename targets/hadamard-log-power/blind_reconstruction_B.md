@@ -1,19 +1,29 @@
 Curated by Paata Ivanisvili
 
-# Blind reconstruction B (level 1): lacunary series and the power of the logarithm
+# Blind reconstruction B (level 2): lacunary series and the power of the logarithm
 
-Statements file: `targets/hadamard-log-power/blind_statements_A.md` (only file of the folder read; read at 01:02 PT, Tuesday 22 December 2026).
-Started 01:02 PT. **First version** (work in progress).
+Statements file: `targets/hadamard-log-power/blind_statements_A.md` (read at 01:02 PT, Tuesday 22 December 2026). At level 1 no other file of the folder was opened. At 03:02 PT, with the case of arbitrary measurable E still open, the level-2 hints `blind_hints.md` were opened (03:02:08 PT); they state three lemmas and the order of the argument, without proofs. So: **level 2**.
+Started 01:02 PT. Final version.
 
-## Verdict table (first version)
+## Verdict table
 
-| Claim | Verdict so far |
-|---|---|
-| Theorem 1, E an arc, or a finite union of arcs of length ≥ |E|^C | proved here (Section 2) |
-| Theorem 1, E an arbitrary measurable set | NOT YET RECONSTRUCTED; equivalent to a small-ball estimate (Section 3) |
-| Corollary 2 | VALID, given Theorem 1 (Section 4) |
-| Remark 3 | VALID (Section 5) |
-| Proposition 4 | not yet; what is proved so far is in Section 6 |
+| Claim | Verdict | Where |
+|---|---|---|
+| Theorem 1 (every measurable E, power 2) | **VALID** (reconstructed at level 2) | Sections 8 and 9 |
+| Corollary 2 | **VALID** | Section 4 |
+| Remark 3 | **VALID** | Section 5 |
+| Proposition 4, with ½|E| and dim V ≤ D(q) log(2/|E|) | **VALID** (reconstructed at level 2) | Section 9 |
+
+At level 1 alone, Theorem 1 was proved only for unions of arcs of length ≥ |E|^C (Section 2). The hints supplied the statements of Lemmas A–C and of the enlargement step, and the following schemes:
+– for Lemma A: the entropy chain rule in blocks of scales, Pinsker's inequality, ν-martingale differences, and an offset chosen after g;
+– for Lemma B: a fixed set of indices found by pigeonhole;
+– for Lemma C: averaging over sets of frequencies, and interpolation at well-chosen nodes;
+– for the step: the median density scale, and Turán's inequality on short arcs.
+The proofs are mine. The main additions are the following:
+– in Lemma A, the drift operator, which is Hilbert–Schmidt because each entropy h_k is spent only once (Lemma 9.4), and a count of the directions in which a sub-Gaussian map is large on E (Lemma 9.1);
+– in Lemma C(2), divided differences in the frequency variable.
+
+*Structure of the proof of Theorem 1.* Proposition 4 (few bad directions) gives, for f small on E, many relations between n+1 ≈ CL shifts of f (Lemma B). These give one set of 2n+1 frequencies that approximates f on all arcs of the length at which E is dense near half of its points (Lemma C). The Turán–Nazarov inequality on short arcs where E has density > ½ then enlarges E by a fixed factor at the cost e^{CL} (the Step). After ≤ CL steps the set is almost the whole circle (Section 8.4).
 
 Notation: L = log(2/|E|), ‖·‖ = ‖·‖_{L²(T)}, X = {f ∈ L²(T) : spec f ⊂ Λ₀}. C, c depend on q only and may change. If f = Σ_{n∈Λ₀} c_n e_n then ‖f‖² = Σ|c_n|².
 
@@ -21,7 +31,7 @@ Notation: L = log(2/|E|), ‖·‖ = ‖·‖_{L²(T)}, X = {f ∈ L²(T) : spec
 
 (F1) *Turán–Nazarov inequality* (statements file): sup_I|p| ≤ (C|I|/|E|)^{n−1} sup_E|p| for p(t) = Σ_{k=1}^n c_k e^{iλ_kt}, λ_k real, E ⊂ I measurable. L² form: with E' = {t ∈ E : |p(t)|² ≤ 2|E|^{−1}∫_E|p|²}, |E'| ≥ |E|/2, so
  sup_I|p|² ≤ 2(2C|I|/|E|)^{2(n−1)} |E|^{−1}∫_E|p|².  (1.1)
-(F2) *Representations of differences.* There is R = R(q) such that every integer d ≠ 0 has at most R representations d = n − m with n, m ∈ Λ₀. (Proof: if n > m > 0 then d ≥ (1−1/q)n, so n ∈ [d, dq/(q−1)]; if n > 0 > m then max(n,|m|) ∈ [d/2,d]; similarly for negative elements; and at most 2 representations involve 0. Each of these ranges contains at most 1 + log_q(range ratio) elements of Λ₀.) Moreover, if |n| ≤ N < |n'|, n, n' ∈ Λ₀ and n' ≠ −n... then |n − n'| ≥ (1−1/q)|n'|.
+(F2) *Representations of differences.* There is R = R(q) such that every integer d ≠ 0 has at most R representations d = n − m with n, m ∈ Λ₀. (Proof: if n > m > 0 then d ≥ (1−1/q)n, so n ∈ [d, dq/(q−1)]; if n > 0 > m then max(n,|m|) ∈ [d/2,d]; similarly for negative elements; and at most 2 representations involve 0. Each of these ranges contains at most 1 + log_q(range ratio) elements of Λ₀.) Moreover, if n, n' ∈ Λ₀ and |n| < |n'|, then |n − n'| ≥ (1−1/q)|n'|: for equal signs |n| ≤ |n'|/q, for opposite signs |n − n'| = |n|+|n'|, and n = 0 is trivial.
 
 ## 2. Theorem 1 for sets that are unions of not too short arcs
 
@@ -33,7 +43,7 @@ In particular Theorem 1 holds for every E that contains an arc of length ≥ |E|
 *The weight.* Let r ∈ N and let ψ_i be the r-fold convolution of the probability density on [−h_i/(4r),h_i/(4r)] that is constant; ψ_i ≥ 0 is supported in [−h_i/4,h_i/4]. Put w_i = 1_{[θ_i−3h_i/4,θ_i+3h_i/4]}*ψ_i and w = Σ_iw_i. Then 0 ≤ w ≤ 1_E, w = 1 on J_i' := [θ_i−h_i/2,θ_i+h_i/2], ŵ(0) ≥ δ/2, and since |sin x/x| ≤ min(1,1/|x|), for |m| ≥ D := 8r/ℓ (so that 2π(h_i/(4r))|m| ≥ 2π)
  |ŵ(m)| ≤ Σ_i(1/(π|m|))·(2π)^{−r} ≤ (2ℓ)^{−1}2^{−r}|m|^{−1}.  (2.1)
 (M ≤ 1/ℓ.)
-*Splitting.* Let N = ⌈Dq/(q−1)⌉, P = Σ_{n∈Λ₀,|n|≤N}c_ne_n, h = f−P. If n, n' ∈ Λ₀, n ≠ n', and max(|n|,|n'|) > N, then |n−n'| ≥ (1−1/q)N ≥ D: for elements of the same sign |n| ≤ |n'|/q if |n| < |n'|; for opposite signs |n−n'| = |n|+|n'|; and if one of them is 0 this is trivial. So by (F2) and (2.1) the matrices W = (ŵ(n'−n))_{n≠n',|n|,|n'|>N} and W' = (ŵ(n'−n))_{|n|≤N<|n'|} satisfy
+*Splitting.* Let N = ⌈Dq/(q−1)⌉, P = Σ_{n∈Λ₀,|n|≤N}c_ne_n, h = f−P. If n, n' ∈ Λ₀, n ≠ n', and max(|n|,|n'|) > N, then |n−n'| ≥ (1−1/q)N ≥ D by (F2) (if |n| = |n'|, then n' = −n and |n−n'| = 2|n|). So by (F2) and (2.1) the matrices W = (ŵ(n'−n))_{n≠n',|n|,|n'|>N} and W' = (ŵ(n'−n))_{|n|≤N<|n'|} satisfy
  ‖W‖²_{HS}, ‖W'‖²_{HS} ≤ RΣ_{|d|≥D}|ŵ(d)|² ≤ Rℓ^{−2}4^{−r}Σ_{d≥D}d^{−2} ≤ Rℓ^{−1}4^{−r} =: κ².
 Hence ∫w|h|² ≥ ŵ(0)‖h‖²−κ‖h‖² and |∫wPh̄| ≤ κ‖P‖‖h‖.
 *The low part.* P has at most M_P := 2(1+log_qN)+1 terms. By (1.1) with I = [θ_1−1/2,θ_1+1/2] (an interval of length 1) and the set ∪_iJ_i' of measure ≥ δ/2,
@@ -67,18 +77,19 @@ for K ≥ K₀. So if ∫_T|f|² ≤ exp(C log^κ(2/|E|))∫_E|f|² held for all
 
 ## 6. Proposition 4: what is proved so far
 
-Let A be the compression of multiplication by 1_E to X: ⟨Af,f⟩ = ∫_E|f|². In the basis (e_n)_{n∈Λ₀} its matrix is (\hat 1_E(n−m)). A − |E|·Id is Hilbert–Schmidt: by (F2) its HS norm squared is ≤ RΣ_{d≠0}|\hat 1_E(d)|² ≤ R|E|. So below |E| the spectrum of A consists of eigenvalues, and V := the span of the eigenvectors with eigenvalues < |E|/2 is finite-dimensional, with ∫_E|g|² ≥ ½|E|‖g‖² for g ⊥ V, and dim V ≤ 4R/|E|. The claim is dim V ≤ D log(2/|E|). (In progress: a bound by a power of the logarithm follows from the Λ(p) property of the difference set Λ₀ − Λ₀ with a constant that is polynomial in p.)
+Let A be the compression of multiplication by 1_E to X: ⟨Af,f⟩ = ∫_E|f|². In the basis (e_n)_{n∈Λ₀} its matrix is (\hat 1_E(n−m)). A − |E|·Id is Hilbert–Schmidt: by (F2) its HS norm squared is ≤ RΣ_{d≠0}|\hat 1_E(d)|² ≤ R|E|. So below |E| the spectrum of A consists of eigenvalues, and V := the span of the eigenvectors with eigenvalues < |E|/2 is finite-dimensional, with ∫_E|g|² ≥ ½|E|‖g‖² for g ⊥ V, and dim V ≤ 4R/|E|. The claim is dim V ≤ D log(2/|E|); it is proved in Section 9. (This section records what was available at level 1.)
 
 ## 7. Numerical tests (evidence only)
 
 `code_blind_B/product_sets.py` (120 digits): Λ₀ = {2^k : 1 ≤ k ≤ K}, E = {θ : the binary digits ω_p of θ are 0 for p ∈ P}, |E| = 2^{−|P|}. The smallest eigenvalue λ of the Gram matrix (∫_E e_{n−m}) satisfies −log(λ/|E|)/L² ≈ 1.18 for an arc of length 2^{−8}, 1.52 for the union of 16 arcs of length 2^{−12} at the points j/16 (this is an arc in the variable 16θ), 0.52 for two separated runs of 4 constrained digits, and it tends to 0 when the constrained digits are pairwise non-adjacent. So the loss looks like exp(−c Σ(length of a run)²), and consecutive constrained scales (arcs) are the worst case.
 `code_blind_B/search_worst_set.py` (double precision): alternating minimisation over sets E that are unions of 2^{J−m} dyadic intervals of length 2^{−J} (J ≤ 10, m ≤ 4), started from arcs, periodic arrangements and random sets, found no set with −log(λ/|E|)/L² > 1.31; the worst sets found are periodic arrangements of arcs. No indication of a counterexample to Theorem 1.
+`code_blind_B/section9_check.py`: on a dyadic grid with random E, the identities of Section 9 hold up to 10^{−15}, and ‖T_o‖²_{HS} ≤ 8N_BΣh_k (Lemma 9.4). `code_blind_B/remark3_check.py`: the example of Section 5 for K = 4, 6, 8, 10; the ratio is below 2^{−K²/2} from K = 6 on.
 
-## 8. Level 2 (hints opened at 03:02:08 PT)
+## 8. Theorem 1 from Proposition 4 (level 2; hints opened at 03:02:08 PT)
 
-At 03:02 PT (two hours after the start) the case of arbitrary measurable E was still open, and `targets/hadamard-log-power/blind_hints.md` was opened (03:02:08 PT). It states three lemmas (A = Proposition 4, B, C), a step, and the order of the argument, without proofs. Everything below is my own proof of those statements, except where it says otherwise. Result: **Theorem 1 follows from Proposition 4** (Sections 8.1–8.4, complete proofs). I did not prove Proposition 4 with a bound linear in log(2/|E|) (Section 9).
+The hints file states three lemmas (A = Proposition 4, B, C), a step, and the order of the argument, without proofs. The proofs below are mine. Proposition 4 itself, with a bound linear in log(2/|E|), is proved in Section 9.
 
-Constants: C_T is the absolute constant of the Turán–Nazarov inequality (F1). R = R(q) is from (F2). D ≥ 1 is the constant of Proposition 4. Put η₀ := 1/(256D). For |E| > 0 put L = log(2/|E|) and n = n(E) := ⌈2D(L+8)⌉, so n ≥ 17.
+Constants: C_T is the absolute constant of the Turán–Nazarov inequality (F1). D ≥ 1 is the constant of Proposition 4. Put η₀ := 1/(256D). For |E| > 0 put L = log(2/|E|) and n = n(E) := ⌈2D(L+8)⌉, so n ≥ 17.
 
 ### 8.1 Lemma C (approximate spectrum); this does not use lacunarity
 
@@ -162,3 +173,114 @@ Let J ↓ ∫_E|f|². (If ∫_E|f|² = 0, this would give 1 ≤ 0; so f does not
 
 *Remarks.* (1) If Proposition 4 is known only with a bound dim V ≤ D(log(2/|E|))^κ, κ ≥ 1, the same argument works with η₀ and c₁ of order L^{1−κ}. It then gives Theorem 1 with the power 2κ in place of 2. The linear bound is what gives the power 2.
 (2) Lemma B needs Proposition 4 only for the sets F that occur in its proof, and it uses only that A_F has fewer than 7n/8 eigenvalues below c_A|F|.
+
+## 9. Proof of Proposition 4 (Lemma A)
+
+### 9.0 Tools
+
+λ is Lebesgue measure on 𝕋 = [0,1). 𝒟_l is the σ-algebra generated by the dyadic arcs [j2^{−l},(j+1)2^{−l}). E_λ[·|𝒟_l] is the conditional expectation (the average over atoms). For |E| > 0, ν := λ(·∩E)/|E|; ‖u‖_ν := (∫|u|²dν)^{1/2}. H(P|Q) is relative entropy.
+(E1) *Gibbs variational principle.* For measurable φ ≥ 0: ∫φdν ≤ H(ν|λ)+log∫e^φdλ, and H(ν|λ) = log(1/|E|). (Jensen: ∫(φ−log(dν/dλ))dν ≤ log∫_{dν/dλ>0}e^φdλ.)
+(E2) *Chain rule.* For integers 0 = l_0 < l_1 < l_2 < … let 𝒢_k = 𝒟_{l_k} (𝒢_0 trivial). For an atom I of 𝒢_{k−1} with ν(I) > 0 let ν_I, λ_I be the normalized restrictions of ν, λ to I, viewed on 𝒢_k. Let H_k(I) = H(ν_I|λ_I) and h_k = Σ_Iν(I)H_k(I). Then Σ_{k≤K}h_k = H(ν|_{𝒢_K}|λ|_{𝒢_K}) ≤ H(ν|λ), so Σ_kh_k ≤ log(1/|E|).
+(E3) *Pinsker.* If φ is 𝒢_k-measurable and bounded, then |∫φdν_I−∫φdλ_I| ≤ 2‖φ‖_∞TV(ν_I,λ_I) ≤ ‖φ‖_∞(2H_k(I))^{1/2}; for φ ≥ 0 even ≤ ‖φ‖_∞(H_k(I)/2)^{1/2}.
+(E4) *Azuma–Hoeffding.* If (Δ_l) are complex martingale differences with ‖Δ_l‖_∞ ≤ c_l and s² := Σc_l² < ∞, then λ(|ΣΔ_l| > t) ≤ 4e^{−t²/(4s²)}. (Real and imaginary parts, each with threshold t/√2.)
+
+Write Λ₀ = Λ₊ ∪ (−Λ₋) ∪ (possibly {0}) with Λ_± Hadamard sequences of ratio q. Every dyadic range [2^a,2^{a+B}) contains at most N_B := 2(B/log₂q+1) elements of Λ₊ ∪ Λ₋.
+Put a_q := 2π(2/(1−q^{−2}))^{1/2}. For a finite or square-summable set N ⊂ Λ₀ ∖ {0} with max|n| < 2^c and min|n| > 2^a:
+ Σ_{n∈N}|n|² ≤ 2·4^c/(1−q^{−2}),  Σ_{n∈N}|n|^{−2} ≤ 2·4^{−a}/(1−q^{−2})  (geometric sums, two signs).  (9.1)
+
+### 9.1 Few large directions
+
+**Lemma 9.1.** Let H be a Hilbert space, Γ : H → L²(𝕋) bounded and linear, σ > 0, and suppose λ(|Γh| > t) ≤ 4e^{−t²/(4σ²)} for all unit vectors h ∈ H and t ≥ 0. Let |E| > 0 and let Q be the positive operator on H with ⟨Qh,h⟩ = ‖Γh‖_ν². Then the spectral projection of Q for [103σ²,∞) has rank ≤ 0.63(log(1/|E|)+1.39).
+*Proof.* Let h_1,…,h_r be orthonormal in its range. Then Σ_i‖Γh_i‖²_ν ≥ 103σ²r. Put v(x) = (Γh_i(x))_{i≤r} ∈ ℂ^r and K = |v|². For a unit vector u ∈ ℂ^r, ⟨v(x),u⟩ = Γ(Σ_iū_ih_i)(x), and Σ_iū_ih_i is a unit vector. A ½-net 𝒩 of the unit sphere of ℂ^r ≅ ℝ^{2r} with |𝒩| ≤ 25^r gives |v| ≤ 2max_{u∈𝒩}|⟨v,u⟩|. Hence λ(K > 16σ²(r log 25+log 4+t)) ≤ e^{−t}, and for s = 1/(32σ²): ∫e^{sK}dλ ≤ 5^r·2·∫e^{T/2} ≤ 4·5^r, where T = (K/(16σ²)−r log 25−log 4)_+. By (E1),
+ 103σ²r ≤ ∫Kdν ≤ 32σ²(log(1/|E|)+log 4+r log 5),
+so r(103−51.6) ≤ 32(log(1/|E|)+1.39). ∎
+
+### 9.2 Block functions and dyadic martingales
+
+Let b ≥ 1 and 0 = l_0 < l_1 < … be integers, and N_k := {n ∈ Λ₀ : 2^{l_{k−1}+b} < |n| < 2^{l_k−b}} (k ≥ 1). For G = Σ_kg_k ∈ L², g_k ∈ X_{N_k} := span{e_n : n ∈ N_k}, put
+ μ_k := E_λ[g_k|𝒟_{l_k}]−E_λ[g_k|𝒟_{l_{k−1}}],  𝒮G := G−Σ_kμ_k.
+
+**Lemma 9.2.** (a) ‖g_k−μ_k‖_∞ ≤ 2a_q2^{−b}‖g_k‖ and ‖μ_k‖_∞ ≤ 2|N_k|^{1/2}‖g_k‖.
+(b) For every atom I of 𝒟_{l_{k−1}}: ∫|μ_k|²dλ_I ≥ (1−a_q'|N_k|^{1/2}2^{−b})‖g_k‖², with a_q' depending on q only.
+(c) The μ_k are martingale differences for (𝒟_{l_k}) under λ, with ‖Σμ_k‖_{L²(λ)}² = Σ‖μ_k‖²_{L²(λ)} ≤ ‖G‖², and λ(|𝒮G| > t) ≤ 4exp(−t²/(4σ_S²‖G‖²)) with σ_S² := 144a_q²4^{−b}.
+*Proof.* Let g_k = Σc_ne_n.
+(a) The oscillation of g_k on an arc of length 2^{−l} is ≤ 2π2^{−l}Σ|c_n||n| ≤ 2π2^{−l}‖g_k‖(Σ_{N_k}|n|²)^{1/2} ≤ a_q2^{l_k−b−l}‖g_k‖ by (9.1). The average of e_n over an arc of length 2^{−l} is ≤ (π|n|2^{−l})^{−1}, so |E_λ[g_k|𝒟_l]| ≤ 2^l‖g_k‖(Σ_{N_k}|n|^{−2})^{1/2}/π ≤ a_q2^{l−l_{k−1}−b}‖g_k‖. With l = l_k and l = l_{k−1} this gives the first bound. The second follows from |g_k| ≤ |N_k|^{1/2}‖g_k‖.
+(b) ∫|g_k|²dλ_I = ‖g_k‖²+Σ_{n≠n'}c_nc̄_{n'}avg_I(e_{n−n'}). For n ≠ n' in N_k, |n−n'| ≥ (1−1/q)max(|n|,|n'|). So by (9.1) the matrix (avg_I e_{n−n'})_{n≠n'} has Hilbert–Schmidt norm ≤ (2|N_k|)^{1/2}(2^{l_{k−1}}/(π(1−1/q)))(2·4^{−l_{k−1}−b}/(1−q^{−2}))^{1/2} = a_q''|N_k|^{1/2}2^{−b}, because Σ_{n≠n'}max(|n|,|n'|)^{−2} ≤ 2|N_k|Σ_n|n|^{−2}. Now subtract ‖g_k−μ_k‖_∞ from ‖g_k‖_{L²(λ_I)}.
+(c) The martingale property and orthogonality are clear; ‖μ_k‖_{L²} ≤ ‖g_k‖. Let Δ_l = E_λ[𝒮G|𝒟_l]−E_λ[𝒮G|𝒟_{l−1}] (l ≥ 1); E_λ𝒮G = 0 since 0 ∉ N_k.
+– If l_{k−1} < l ≤ l_k, then E_λ[g_k−μ_k|𝒟_l] = E_λ[g_k|𝒟_{l_{k−1}}] for l_{k−1} ≤ l ≤ l_k, so block k contributes nothing to Δ_l.
+– For l > l_k its contribution E_λ[g_k|𝒟_l]−E_λ[g_k|𝒟_{l−1}] is ≤ the oscillation on arcs of length 2^{1−l}, i.e. ≤ 2a_q2^{−b}2^{−(l−l_k−1)}‖g_k‖.
+– For l ≤ l_{k−1} it is ≤ 2a_q2^{−b}2^{−(l_{k−1}−l)}‖g_k‖ by the bound for averages.
+Thus ‖Δ_l‖_∞ ≤ 4a_q2^{−b}Σ_k2^{−d(l,k)}‖g_k‖, where d(l,k) ≥ 0 is the distance from l to {l_{k−1}+1,…,l_k}. Here Σ_k2^{−d(l,k)} ≤ 3 for each l, and Σ_l2^{−d(l,k)} ≤ 3 for each k. By Cauchy–Schwarz, Σ_l‖Δ_l‖²_∞ ≤ 16a_q²4^{−b}·9‖G‖². Since 𝒮G = Σ_lΔ_l (dyadic martingale convergence in L² and a.e.), (E4) gives the claim. ∎
+
+**Lemma 9.3 (lacunary functions are sub-Gaussian).** There is σ_Λ = σ_Λ(q) with λ(|f| > t) ≤ 4exp(−t²/(4σ_Λ²‖f‖²)) for all f ∈ X, t ≥ 0.
+*Proof.* Let r = ⌈8 log 2/log q⌉. Split Λ₊ = {n_1 < n_2 < …} into the r sequences (n_{i+rj})_j, each of ratio ≥ q^r ≥ 2^8, and do the same for Λ₋. Let (m_j) be one of these 2r sequences; an element m_j ≤ 8 (at most one) is treated separately. For the others put l_0 = 0, l_j := ⌊log₂m_j⌋+4 and b = 3; then 2^{l_{j−1}+3} < m_j < 2^{l_j−3}. So F = Σ_jα_je_{m_j} = Σμ_j+𝒮F as in 9.2 with |N_j| = 1. Σμ_j is a martingale with ‖μ_j‖_∞ ≤ 2|α_j|, so (E4) applies to it, and Lemma 9.2(c) applies to 𝒮F. Since λ(|X+Y| > t) ≤ λ(|X| > t/2)+λ(|Y| > t/2), every piece satisfies λ(|·| > t) ≤ C₁exp(−t²/(C₂‖f‖²)). There are at most 6r+1 pieces (for each sequence Σμ_j, 𝒮F and at most one single exponential; and the constant term), each of norm ≤ ‖f‖; for a single exponential αe_m, λ(|αe_m| > t) = 1_{t<|α|} ≤ 4e^{−t²/(4‖f‖²)}. Summing and enlarging the constant in the exponent gives the stated form. ∎
+
+### 9.3 Parameters and the space V
+
+σ_S² = 144a_q²4^{−b} is from Lemma 9.2 and σ_Λ from Lemma 9.3. Choose, depending on q only and in this order:
+1. integers b ≥ 1 and B with
+ (P1) 103σ_S² ≤ 1/400,
+ (P2) B ≥ 100(2b+1) and 103σ_Λ²(2b+1)/B ≤ 1/400,
+ (P3) a_q'N_B^{1/2}2^{−b} ≤ 1/40;
+ this is possible: B = C(q)(2b+1) gives (P2), N_B ≤ C'(q)b, and √b·2^{−b} → 0;
+2. θ ∈ (0,1) with 4N_B(θ/2)^{1/2}+8N_Bθ ≤ 1/40.
+Let |E| > 0, L = log(2/|E|). For o ∈ {1,…,B} put l_0(o) = 0, l_k(o) = o+(k−1)B (k ≥ 1), 𝒢_k = 𝒟_{l_k(o)}, and let h_k(o) be the entropies of (E2). A block k ≥ 2 is *bad* (for o) if h_k(o) ≥ θ, otherwise *good*. By (E2) there are at most L/θ bad blocks. Frequencies:
+ Λ_low = {n ∈ Λ₀ : |n| < 2^{B+b}};
+ M(o) = {n ∈ Λ₀ : |n| ≥ 2^{B+b}, |log₂|n|−l_k(o)| ≤ b for some k ≥ 1} (margins);
+ N_k(o) = {n ∈ Λ₀ : 2^{l_{k−1}(o)+b} < |n| < 2^{l_k(o)−b}}, k ≥ 2 (interiors), |N_k(o)| ≤ N_B.
+For every o, each n ∈ Λ₀ with |n| ≥ 2^{B+b} belongs to exactly one of the sets M(o), N_k(o) (k ≥ 2): take k ≥ 2 with l_{k−1}(o) ≤ log₂|n| < l_k(o), which exists since l_1(o) = o ≤ B. So for every o
+ X = X_low ⊕ X_{M(o)} ⊕ X_bad(o) ⊕ X_good(o),
+where X_bad(o), X_good(o) are the sums of X_{N_k(o)} over bad, resp. good, k. For G ∈ X_good(o) let 𝒮_oG and μ_k be as in 9.2 for the levels l_k(o), and
+ T_oG := Σ_{k good}d_k, d_k := E_ν[μ_k|𝒢_{k−1}].
+
+**Lemma 9.4.** T_o : X_good(o) → L²(ν) is Hilbert–Schmidt with ‖T_o‖²_{HS} ≤ 8N_BL, and G−𝒮_oG = M+T_oG in L²(ν) with M := Σ_{k good}(μ_k−d_k).
+*Proof.* Let n ∈ N_k(o). By Lemma 9.2, μ_k(e_n) has ‖μ_k(e_n)‖_∞ ≤ 2 and ∫μ_k(e_n)dλ_I = 0 on every atom I of 𝒢_{k−1}. So on I with ν(I) > 0, by (E3), |T_oe_n| = |∫μ_k(e_n)d(ν_I−λ_I)| ≤ 2(2H_k(I))^{1/2}, hence ‖T_oe_n‖²_ν ≤ 8Σ_Iν(I)H_k(I) = 8h_k(o). Summing over the ≤ N_B elements of N_k(o) and over k, (E2) gives the bound. So T_o, defined on finite sums, extends continuously. For G = Σg_k: Σ_{k≤K}μ_k → G−𝒮_oG in L²(λ), hence in L²(ν) (dν ≤ |E|^{−1}dλ); Σ_{k≤K}d_k → T_oG in L²(ν); and M converges since its terms are ν-orthogonal martingale differences with Σ‖μ_k−d_k‖²_ν ≤ Σ‖μ_k‖²_ν ≤ 4N_BΣ‖g_k‖². ∎
+
+Put, for each o:
+– V_M(o) := spectral subspace for [103σ_Λ²,∞) of the form G ↦ ‖G‖²_ν on X_{M(o)};
+– V_S(o) := spectral subspace for [103σ_S²,∞) of the form G ↦ ‖𝒮_oG‖²_ν on X_good(o);
+– V_T(o) := span of the right singular vectors of T_o with singular values ≥ 1/20;
+and
+ V := X_low+Σ_{o=1}^B(X_bad(o)+V_M(o)+V_S(o)+V_T(o)).
+*Dimension.* dim X_low ≤ N_{B+b}+1; dim X_bad(o) ≤ N_BL/θ. By Lemma 9.1, with Γ the inclusion X_{M(o)} ⊂ L²(𝕋) (Lemma 9.3) and with Γ = 𝒮_o (Lemma 9.2(c)), dim V_M(o), dim V_S(o) ≤ 0.63(L+1.39). By Lemma 9.4, dim V_T(o) ≤ 400·8N_BL. So dim V ≤ D(q)L, since L ≥ log 2.
+
+### 9.4 Proof of Proposition 4
+
+Let g ∈ X, g ⊥ V, ‖g‖ = 1. Then g has no frequency in Λ_low. A frequency |n| ≥ 2^{B+b} lies in M(o) for at most 2b+1 values of o ∈ {1,…,B}: the integers within distance b of log₂|n| are at most 2b+1, and every integer m ≥ 1 is l_k(o) for exactly one pair (o,k). So Σ_o‖P_{X_{M(o)}}g‖² ≤ 2b+1. Fix o with ‖g_M‖² ≤ (2b+1)/B ≤ 1/100, where g_M := P_{X_{M(o)}}g. Since g ⊥ X_low and g ⊥ X_bad(o), g = g_M+G with G := P_{X_good(o)}g = Σ_{k good}g_k and ‖G‖² ≥ 0.99. V_M(o) ⊂ X_{M(o)} and V_S(o), V_T(o) ⊂ X_good(o), so g_M ⊥ V_M(o) and G ⊥ V_S(o), V_T(o). Hence
+ ‖g_M‖²_ν ≤ 103σ_Λ²(2b+1)/B ≤ 1/400,  ‖𝒮_oG‖²_ν ≤ 103σ_S² ≤ 1/400,  ‖T_oG‖_ν ≤ 1/20.
+*The martingale part.* For good k, Lemma 9.2(b), (E3) for |μ_k|² ≥ 0 (which is 𝒢_k-measurable, ‖μ_k‖²_∞ ≤ 4N_B‖g_k‖²) and Jensen's inequality give
+ ‖μ_k‖²_ν = Σ_Iν(I)∫|μ_k|²dν_I ≥ (1−a_q'N_B^{1/2}2^{−b})‖g_k‖²−4N_B‖g_k‖²Σ_Iν(I)(H_k(I)/2)^{1/2} ≥ (1−1/40−4N_B(θ/2)^{1/2})‖g_k‖²,
+and ‖d_k‖²_ν ≤ Σ_Iν(I)‖μ_k‖²_∞2H_k(I) ≤ 8N_Bθ‖g_k‖². Since the terms μ_k−d_k are ν-orthogonal and d_k = E_ν[μ_k|𝒢_{k−1}],
+ ‖M‖²_ν = Σ_{k good}(‖μ_k‖²_ν−‖d_k‖²_ν) ≥ (1−1/20)‖G‖² ≥ 0.94.
+*Conclusion.* By Lemma 9.4, g = g_M+M+T_oG+𝒮_oG in L²(ν). So
+ ‖g‖_ν ≥ 0.969−3/20 > 2^{−1/2}, that is ∫_E|g|² = |E|‖g‖²_ν ≥ ½|E|‖g‖². ∎
+
+With Section 8 this proves Theorem 1, and with Section 4 Corollary 2.
+
+*Remarks.* (1) The space V contains the exponentials of the bad blocks. It also contains the few directions in which the drift T_o, the error 𝒮_o, or the margins are large on E, and these need not be spanned by few exponentials. For example, for E = {|g_0| < ε}, with g_0 spread over many blocks, all blocks can be good while g_0 is small on E. The drift operator is what captures such directions, and its Hilbert–Schmidt norm is ≤ (8N_BL)^{1/2} because the entropy h_k is spent only once.
+(2) Only the measurability of the block functions with respect to the dyadic σ-algebra up to a small error is used. That is why the errors have to be handled by Lemma 9.1 and not just by an L^∞ bound: they accumulate over the infinitely many blocks.
+
+## 10. Literature (searched after the proofs were written, 03:41–03:42 PT)
+
+Opened: Nazarov–Nishry–Sodin, *Log-integrability of Rademacher Fourier series, with applications to random analytic functions*, Algebra i Analiz 25 (2013), no. 3, 147–184, arXiv:1301.0529 (Sections 1.2, 2, 4); Nishry's thesis arXiv:1310.7542 (Part II, including Section 6 "Some open problems"); a review of Nazarov's memoir *Local estimates for exponential polynomials…*, Algebra i Analiz 5 (1993), no. 4, 3–66; the 2019 thesis *Some Estimates of Fourier Transforms* (doi 10.7907/0p2k-ah86); arXiv:2603.21950 and arXiv:math/0212129 (Logvinenko–Sereda type theorems for lacunary spectra). None of the search results came from a repository. I did not read Nazarov's 1993 memoir or the 1995 preprint themselves.
+
+| Claim | Verdict |
+|---|---|
+| Theorem 1 with the power 2 | NEW AS FAR AS I CAN TELL. Known: the power 10 (Nazarov 1995, unpublished; stated in the thesis arXiv:1310.7542, Part II, as exp(C log^{10}(2/m(E)))). For the larger class of spectra with sup_{r≠0}#{(k,l) : m_k−m_l = r} < ∞, only exp(C/|E|^{2+ε}) is known (Nazarov 1993, as quoted in the two theses). |
+| Corollary 2 | consequence of Theorem 1. For Rademacher Fourier series, (Cp)^{6p} is in arXiv:1301.0529, Corollary 1.2. |
+| Remark 3 | known: Nazarov's remark quoted in the statements file; the same mechanism is in arXiv:1301.0529, Section 4. |
+| Proposition 4 | NEW AS FAR AS I CAN TELL. A bad subspace of finite dimension follows from the Hilbert–Schmidt argument behind Zygmund's theorem, but only with dimension ≤ C/|E| (Section 6). |
+
+*Rademacher Fourier series.* I knew the paper arXiv:1301.0529: there the power is 6, it "cannot be replaced by any number less than 2", and the thesis calls it unclear whether the best power is larger than 2. I did not know a theorem with the power 2 for Rademacher Fourier series. One search summary attributed a bound exp(C log²(1/|E|)) to the 2019 thesis above; its text contains only exp(−C/|E|^{2+ε}), so I do not count this as a source.
+
+*Methods.* The Turán–Nazarov inequality and the technique of small shifts are due to Nazarov (1993), and arXiv:1301.0529 uses both. The schemes of Lemmas A–C came from the hints file.
+
+## 11. Steps to attack hardest
+
+1. Lemma 9.2(c): inside its own range of levels a block contributes nothing to Δ_l; the geometric decay outside; Azuma for infinitely many levels.
+2. Lemma 9.1: the net, the constant s, and the direction of the Gibbs inequality.
+3. Section 9.4: orthogonality of g to V passes to g_M and G for the chosen offset o, and g = g_M+M+T_oG+𝒮_oG in L²(ν).
+4. Lemma 9.4: T_o is a sum over blocks, so each h_k(o) enters once. This is what makes dim V linear in log(2/|E|).
+5. Lemma C(1): the good set G(Z) depends on Z, and the integration over t ∈ 𝒯 happens after summing over Z.
+6. Lemma B(b)–(c): the loss 17^{−16η₀n} in |F| must be compared with dim V_F ≤ D log(2/|F|). A bound for dim V that is not linear in log(2/|F|) would give a worse power.
+7. The Step: the case δ_* ≥ ¼, and the minimal cover of multiplicity ≤ 2 in the case δ_* < ¼.

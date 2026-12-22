@@ -64,3 +64,11 @@ P = mu + S + A, S odd about 1/2, A even with mean 0, |A'| <= S'. D(P1,P2)^2 = |S
 Volume rate = max of the entropy int log P'. For the body of the source the maximizer is Q* (two half-normals), rate 0.89071.
 Question: is Q*+tau in K for some tau, for every S_n-invariant K of constant width 2? Then 0.89071 is the exact rate in this class (this includes simplex-symmetric bodies).
 Helly on the line: need l1+l2 >= sqrt(4-|S1+S2|^2-|A1-A2|^2), l_i^2 = 4-|S_Q+S_i|^2-|A_Q-A_i|^2, for all admissible (S_i,A_i).
+
+## 03:50 PT (approx.). Permutation-invariant bodies: reduction to a one-dimensional problem
+Let X (increasing function on (0,1)) maximize the entropy on the S_n-invariant body. Its normal is w = -theta*score(X), |w| = 1, theta = I(X)^{-1/2}. Its antipode Z satisfies Z^- = 2w - X, and Z is in the body, so D(Z,Z) <= 2.
+Write X = sqrt(m) xi, m = 2 theta, xi with density exp(-x^2/2 - tau(x))/Z, tau convex (Z^- increasing in X). J = 1+E tau''(xi) = Fisher information of xi, N = entropy power of xi (N = 1 for the standard Gaussian).
+Condition D(Z,Z) <= 2  <=>  E (tau'(xi)-tau'(xi~))^2 <= J, xi~ = antimonotone copy of xi.   Volume rate: r^2 = 4N/J.
+CLAIM TO PROVE: 4N/J >= 0.89071^2 under this condition; the extremal tau is one-sided quadratic (the source), tau = 0 gives nothing, tau = x^2/2 is the ball (r=1).
+If true: 0.89071... is the exact exponential rate among all S_n-invariant bodies (and all bodies with the symmetries of a regular simplex).
+Family test a_s = phi(s): phi = t (source) is best among 10 trial functions phi.

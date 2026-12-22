@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 **Title.** The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics. Version 1.0, 19 pages, 22 December 2026.
 **Status: draft 1, before the paper audits.** All three parts of the task are in this one paper; no second paper is needed.
 
-`main.tex` md5 870142cbc6327d6c4cfc2bfa93d4a2f1, `main.pdf` md5 8cd9d75350ee61609262a86e893d34da. Compiles without errors, warnings and overfull lines (three runs of pdflatex).
+`main.tex` md5 6b700d58831568fd246594c4b835825b, `main.pdf` md5 ca841a768d9875243c070630428c47de. Compiles without errors, warnings and overfull lines (three runs of pdflatex).
 
 ## Theorems and their sources
 | In the paper | Statement | Checked before in |

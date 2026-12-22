@@ -12,3 +12,11 @@ gen 0 crest [(0, 1), (1, 1)]: local 0.0e+00 neckU 0.0970 neckL 0.1130 | strip 0.
 gen 0 crest [(0, 1), (1, -1)]: local 0.0e+00 neckU 0.1030 neckL 0.1070 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
 gen 0 crest [(0, -1), (1, 1)]: local 0.0e+00 neckU 0.0970 neckL 0.1130 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
 gen 0 crest [(0, -1), (1, -1)]: local 0.0e+00 neckU 0.1030 neckL 0.1070 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(1, 1), (0, 1)]: local 0.0e+00 neckU 0.0976 neckL 0.1124 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(1, 1), (0, -1)]: local 0.0e+00 neckU 0.1024 neckL 0.1076 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(1, -1), (0, 1)]: local 0.0e+00 neckU 0.0976 neckL 0.1124 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(1, -1), (0, -1)]: local 0.0e+00 neckU 0.1024 neckL 0.1076 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(1, 1), (1, 1)]: local 0.0e+00 neckU 0.0970 neckL 0.1130 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(1, 1), (1, -1)]: local 0.0e+00 neckU 0.1030 neckL 0.1070 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(1, -1), (1, 1)]: local 0.0e+00 neckU 0.0970 neckL 0.1130 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(1, -1), (1, -1)]: local 0.0e+00 neckU 0.1030 neckL 0.1070 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530

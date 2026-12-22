@@ -1830,12 +1830,35 @@ problems:
   year: 2016
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question is answered for 0 < s ≤ 1, in every dimension d ≥ 2. Let μ be a non-atomic locally finite measure on ℝᵈ for which the square function of Jaye, Nazarov and Tolsa is bounded on L²(μ) with norm N. Then μ(B(x, r)) ≤ C N rˢ, and ∫_Q |∫_{y∈Q, |x−y|>δ} K(x−y) dμ(y)|² dμ(x) ≤ C N² μ(Q) for every cube Q, every δ > 0 and every odd kernel K with |∂^α K(x)| ≤ |x|^(−s−|α|) for |α| ≤ M(d). By the T1 theorem for non-doubling measures all singular integrals with smooth odd s-dimensional kernels are bounded on L²(μ): (iii) ⇒ (i), hence (iii) ⇒ (ii). For s = 1 the one-dimensional Riesz transform alone bounds all of them, so (ii) ⇒ (i); for d = 2 this is Tolsa’s theorem of 2004, proved here without a corona decomposition. The proofs use Plancherel’s theorem in log|x−y| and symmetrization over triples of points; no β-numbers, no approximation of the measure by lines or curves, no compactness. For s < 1 the symmetrized kernels are compared with the density of the Wolff energy, so the same argument proves (iii) ⇒ (iv) ⇒ (i) on one page. Known before: the equivalences themselves; that the s-Riesz transform alone implies (i) for s < 1 (Mateu–Prat–Verdera 2005) and for s = 1, d = 2 (Tolsa 2004). New as far as we can tell: the direct proof of (iii) ⇒ (i), and the proof for s = 1. Open: 1 < s < d.'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: B. Jaye, T. Wang, arXiv preprint (June 2026); the usual square function without AD-regularity implies rectifiability for weakly flat supports, by a geometric construction
     url: https://arxiv.org/abs/2606.24461
     locator: Thms A, D
+  - label: X. Tolsa, Publ. Mat. 48 (2004); for s = 1 in the plane the Cauchy transform alone controls all odd kernels, by a corona decomposition
+    url: https://doi.org/10.5565/PUBLMAT_48204_09
+    locator: Thm 1.1
+  - label: J. Mateu, L. Prat, J. Verdera, J. Reine Angew. Math. 578 (2005); for s < 1 the s-Riesz transform alone implies the Wolff energy condition
+    url: https://doi.org/10.1515/crll.2005.2005.578.201
+    locator: Lemma 2.1, Section 4
+  target: square-function-sio-direct
+  progress: partial
+  result: partial
+  short_title: 'If the square function of a measure is bounded on L², then so are all singular integrals with odd kernels: direct proofs, without geometric energies, for dimensions 0 < s ≤ 1'
+  keywords:
+  - square functions
+  - singular integrals with odd kernels
+  - non-doubling measures
+  - Riesz transforms
+  - Cauchy transform
+  - Menger curvature
+  - symmetrization
+  - Wolff energy
+  - Jones energy
+  - T1 theorem
+  - null forms
+  recorded: '2026-12-22 03:44 PT'
 - id: N059
   slug: structure-of-symmetric-measures
   title: Structure of \(\varphi\)-symmetric measures
@@ -3504,7 +3527,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question is answered in dimension one, and for n ≥ 2 the two classical transport maps are shown to carry too little information. (1) n = 1, the case that the source singles out: the sharp dilation inequality of Bobkov and Nazarov, for every κ-concave probability measure μ (κ ≤ 1), follows from one transference plan, the increasing map T from the normalized restriction of μ to C onto μ; about the set A ⊃ C one uses only that it has density at least 1 − δ on every initial piece of every segment from x ∈ C to T(x). (2) n ≥ 2: for the Knothe map and for the Brenier map the same information does not imply the inequality. For every n ≥ 2 and every δ in (0,1) there are compact sets C in the cube (0,1)ⁿ with μ(C) arbitrarily close to 1, and sets A ⊃ C with this density property, such that 1 − μ(A) ≥ (δ + c·min(δ, 1 − δ))(1 − μ(C)) with an absolute constant c > 0, whereas the sharp inequality would give at most δ(1 − μ(C)) up to terms of second order. Here μ is the uniform measure, so this holds for every κ ≤ 1/n; for the Brenier map there are also examples on the disc and on a disc times a cube (two independent proofs; the Brenier map on the cube has been checked by one reader). A proof through these maps would therefore need more information on A. Further results: whole segments instead of initial pieces are not enough even for n = 1 (κ = 0); a Knothe map in the plane works if the density increases along the segments from the boundary of C, and this hypothesis cannot be dropped. New as far as we can tell. Open: whether the sharp inequality can be proved by transport for n ≥ 2, through these maps with the density of A on other segments, or through other maps. The paper (version 2) contains the results for n = 1 but not yet the theorem for n ≥ 2'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: answered for n = 1; for n ≥ 2 the two classical transport maps carry too little information. (1) n = 1, the case singled out by the source: the sharp dilation inequality of Bobkov and Nazarov, for every κ-concave probability measure μ (κ ≤ 1), follows from one transference plan, the increasing map T from the normalized restriction of μ to C onto μ. About the set A ⊃ C one uses only its density, at least 1 − δ, on every initial piece of every segment from x ∈ C to T(x). The density on whole segments, used in earlier transport proofs, never suffices: for μ(C) ≥ 1 − δ it gives only μ(A) ≥ μ(C). (2) n ≥ 2: for the Knothe map and for the Brenier map the density on all initial pieces does not imply the inequality. For every δ in (0,1) there are compact sets C in the cube (0,1)ⁿ with μ(C) arbitrarily close to 1, and sets A ⊃ C with this density and 1 − μ(A) ≥ (δ + c·min(δ, 1 − δ))(1 − μ(C)), c > 0 absolute, whereas the sharp inequality would give at most δ(1 − μ(C)) up to terms of second order. Here μ is uniform, so this holds for κ ≤ 1/n; for the Brenier map also on the disc and disc times cube. A Knothe map in the plane works if the density increases along the segments from the boundary of C, a hypothesis that cannot be dropped. New as far as we can tell. Open: whether the sharp inequality has a transport proof for n ≥ 2, through these maps with more information on A or other maps. All this is in the paper (version 3)'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: S. G. Bobkov, Electron. J. Probab. 12 (2007), 1072–1100; weaker dilation inequalities for κ-concave measures by the Knothe map
@@ -3533,8 +3556,7 @@ problems:
   - needle decomposition
   - log-concave measures
   - counterexamples
-  recorded: '2026-12-22 01:09 PT'
-  recorded_commit: '8c703012'
+  recorded: '2026-12-22 03:44 PT'
 - id: N106
   slug: symmetric-mahler-conjecture
   title: symmetric Mahler conjecture

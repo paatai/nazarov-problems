@@ -1,0 +1,5 @@
+free optimization over symmetric R (finite differences)
+   s=0.25: n=2: 0.5732, n=4: 0.6339, n=8: 0.6862, n=12: 0.7128, n=16: 0.7330
+   s=0.5: n=2: 0.2576, n=4: 0.3044, n=8: 0.3805, n=12: 0.4153, n=16: 0.4519
+   s=0.75: n=2: 0.0649, n=4: 0.0799, n=8: 0.1177, n=12: 0.1475, n=16: 0.1663
+family R^2 = 1-eta+eta prod(1+beta x_i): maximum over eta, beta

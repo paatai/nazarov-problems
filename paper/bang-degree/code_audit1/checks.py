@@ -209,29 +209,77 @@ print("7  Lemma 8.2: max of (left side)/(right side) = %.6f (<= 1)" % worst)
 assert worst <= 1 + 1e-12
 
 # ---------------------------------------------------------------- 8
-R_ = [None, 1, 3]
-J = [None, 2000, None]
-L_ = [0, 8 * R_[1] * J[1]]
-J[2] = 2000 * (L_[1] + 1)
-L_.append(8 * R_[2] * J[2])
-top = L_[2]
-j = np.arange(1, top + 1, dtype=float)
-A = np.empty(top)
-Ap = np.empty(top)
-for i in (1, 2):
-    s = (j > L_[i - 1]) & (j <= L_[i])
-    A[s] = np.where(j[s] <= J[i], j[s] / 8, R_[i] * J[i])
-    Ap[s] = np.where(j[s] <= J[i] / 20, 1.6 * j[s], np.where(j[s] <= J[i], .08 * J[i], 1.6 * R_[i] * J[i]))
-Em = np.cumsum(np.log(Ap) - np.log(1.6 * A))
-assert (np.diff(A) >= 0).all() and (np.diff(Ap) >= -1e-9 * Ap[1:]).all() and Em.min() >= 0
-SA, SAp = np.concatenate(([0.], np.cumsum(1 / A))), np.concatenate(([0.], np.cumsum(1 / Ap)))
-p = np.unique(np.concatenate((np.arange(0, 40000), np.geomspace(1, top / 90, 4000).astype(int), np.linspace(J[2] * .7, J[2] * 1.05, 2000).astype(int))))
-p = p[p < top / 90 + (p > J[2] * .5) * top]
-n = np.searchsorted(SA, SA[p] + E, side='left') - 1
-np_ = np.searchsorted(SAp, SAp[p] + E, side='left') - 1
-good = (np_ < top) & (n < top)
-print("8  explicit map: min E_j = %.3f >= 0; max of (N'+1)/(N+1) over %d values of p = %.1f (finite range J_1=2000, J_2=%d)"
-      % (Em.min(), good.sum(), ((np_[good] + 1) / (n[good] + 1)).max(), J[2]))
+R_, L_ = [None, 1, 3, 7], [0]
+J = [None, 2000]
+for i in (1, 2, 3):
+    if i > 1:
+        J.append(2000 * (L_[-1] + 1))
+    L_.append(8 * R_[i] * J[i])
+harm = lambda n: 0. if n == 0 else float(mp.digamma(n + 1) + mp.euler)       # harmonic numbers
+
+
+def pieces(kind):
+    """list of (a,b,linear?,c): on a < j <= b the weight is c*j (linear) or c (constant)"""
+    out = []
+    for i in (1, 2, 3):
+        if kind == 'A':
+            out += [(L_[i - 1], J[i], True, 1 / 8), (J[i], L_[i], False, R_[i] * J[i])]
+        else:
+            out += [(L_[i - 1], J[i] // 20, True, 1.6), (J[i] // 20, J[i], False, .08 * J[i]), (J[i], L_[i], False, 1.6 * R_[i] * J[i])]
+    return out
+
+
+def degree(pc, p):
+    """largest N with sum_{p<j<=N} 1/weight(j) < e, by closed formulas"""
+    s = 0.
+    for a, b, lin, c in pc:
+        a = max(a, p)
+        if b <= a:
+            continue
+        t = (harm(b) - harm(a)) / c if lin else (b - a) / c
+        if s + t < E:
+            s += t
+            continue
+        if not lin:
+            return a + math.ceil((E - s) * c) - 1
+        lo, hi = a, b                                    # sum up to lo is < e, up to hi is >= e
+        while hi - lo > 1:
+            m_ = (lo + hi) // 2
+            if s + (harm(m_) - harm(a)) / c < E:
+                lo = m_
+            else:
+                hi = m_
+        return lo
+    return None
+
+
+pA, pAp = pieces('A'), pieces('Aprime')
+ps = set(range(0, 60))
+for i in (1, 2, 3):
+    for x in (L_[i - 1], J[i] / 1600, J[i] / 20, .5 * J[i], .78 * J[i], J[i], L_[i]):
+        ps |= {max(0, int(x) + d_) for d_ in (-2, -1, 0, 1, 2)}
+    ps |= {int(x) for x in np.geomspace(L_[i - 1] + 1, L_[i], 150)}
+worst, cnt = 0., 0
+for p in sorted(ps):
+    n, n1 = degree(pA, p), degree(pAp, p)
+    if n is None or n1 is None:
+        continue
+    cnt += 1
+    worst = max(worst, (n1 + 1) / (n + 1))
+Emin, Ej = 9., 0.
+for i in (1, 2, 3):
+    lg = lambda n: math.lgamma(n + 1)
+    Ej += (J[i] // 20 - L_[i - 1]) * math.log(8)
+    Emin = min(Emin, Ej)
+    a = J[i] // 20
+    for j_ in np.unique(np.geomspace(a + 1, J[i], 400).astype(np.int64)):
+        j_ = int(j_)
+        Emin = min(Emin, (Ej + (j_ - a) * math.log(.4 * J[i]) - lg(j_) + lg(a)) / J[i])
+    Ej += (J[i] - a) * math.log(.4 * J[i]) - lg(J[i]) + lg(a)
+    Emin = min(Emin, Ej / J[i])
+print("8  explicit map (J_i = %s, L_i = %s): max of (N'+1)/(N+1) over %d values of p = %.1f; min of E_j/J_i on the critical ranges = %.4f >= 0"
+      % (J[1:], L_[1:], cnt, worst, Emin))
+assert Emin >= 0 and worst < 2000
 c = [Q(0)] * 40
 for m_ in range(40):                              # [t^j] 80/(80-11t-t^2) by its recursion
     c[m_] = (Q(80) if m_ == 0 else Q(0)) / 80 + (Q(11) * c[m_ - 1] / 80 if m_ else 0) + (c[m_ - 2] / 80 if m_ > 1 else 0)

@@ -9,9 +9,9 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
 - **Solved in this repository:** 79 (63 answered positively or constructively, 16 disproved).
-- **Partially solved in this repository:** 80 (the question itself remains open).
-- **Open, with no verified result of this project:** 5 (2 still open in the literature, 2 partially solved by others, 1 of unclear status).
-- **Papers:** 123 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Partially solved in this repository:** 81 (the question itself remains open).
+- **Open, with no verified result of this project:** 4 (2 still open in the literature, 2 partially solved by others, 0 of unclear status).
+- **Papers:** 124 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -21,10 +21,10 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 79 | answered by this project (63 solved, 16 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 80 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| PARTIALLY SOLVED IN THIS REPO | 81 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 2 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 2 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status UNCLEAR | 1 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
 ## 2. What was proved
@@ -66,6 +66,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N054 | partial | Principal-value Cauchy transform - complex measures vanish at zero linear density, and positive solutions are rectifiable | partial: for every finite complex measure ν, the points of zero linear density at which the principal-value Cauchy transform of ν exists and equals a given holomorphic function form a ν-null set, with no curvature or maximal-function hypothesis; so every … | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf) |
 | N055 | partial | Power growth of reflectionless measures of non-integer dimension | partial: the first power lower bound. Every nonzero reflectionless measure for R^s with 1 < s < d−1 satisfies mu(B(0,R)) ≥ c R^b for all large R, for every b < (s−1)/(s+3) when s < 2, every b < 1/5 when s = 2, and an explicit b(s) > 0 when s > 2 (along a … | [Power growth of reflectionless measures for Riesz transforms](paper/reflectionless-growth/main.pdf) |
 | N056 | partial | Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension | partial: the answer is yes in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 11, and for d ≥ 12 if min(s, d − s) ≤ s_d, where s_d > 3 is the root of an explicit equation (s_12 = 5.35…, s_13 = 4.58…, decreasing to 3). For these pairs the boundedness of the d … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) (in preparation) |
+| N058 | partial | If the square function of a measure is bounded on L², then so are all singular integrals with odd kernels: direct proofs, without geometric energies, for dimensions 0 < s ≤ 1 | partial: the question is answered for 0 < s ≤ 1, in every dimension d ≥ 2. Let μ be a non-atomic locally finite measure on ℝᵈ for which the square function of Jaye, Nazarov and Tolsa is bounded on L²(μ) with norm N. Then μ(B(x, r)) ≤ C N rˢ, and ∫_Q \|∫_{y∈Q, … | — |
 | N059 | disproved | Structure of phi-symmetric measures - yes on the line, no in the plane | answer NO in every dimension d ≥ 2 and YES on the line. The expected structure (sums of flat pieces over a discrete set that is symmetric about each of its points) fails for every admissible cut-off: the vertex set of the honeycomb, and the triangular lattice … | [On the structure of φ-symmetric measures: the line, the honeycomb, and growth in the plane](paper/phi-symmetric-measures/main.pdf) |
 | N060 | partial | Reflectionless measures for Riesz transforms of codimension below one - rich product families and concentric spheres | partial: the reflectionless measures are much richer than the known examples (Lebesgue measure, one hyperplane, equally spaced hyperplanes with equal weights). For measures invariant under d−1 translations, reflectionless for R^s is equivalent to a … | [Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres](paper/reflectionless-products/main.pdf) |
 | N061 | solved | Coarse equidistribution of the argument for entire functions of small order | answer YES: let κ*(ρ) be the supremum of all κ such that for every entire function f of order ρ there are arbitrarily large r for which, for every sector S with vertex 0 and opening α, the values of f lie in S on at least the fraction κα/(2π) of the disc \|z\| … | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) |
@@ -100,7 +101,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N099 | disproved | A nonzero harmonic function that is zero on a C¹ boundary can vanish to infinite order at a boundary point (d ≥ 3): its doubling index is unbounded, strong unique continuation fails | disproved: for every d ≥ 3 the boundary doubling index need not be bounded, neither for arbitrary nor for small Lipschitz constant, and not even in C¹ domains. For every d ≥ 3 and ε > 0 there are a function f ∈ C¹(ℝ^(d−1)) with f(0) = 0, ∇f(0) = 0 and \|∇f\| ≤ … | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) |
 | N100 | partial | Lin's boundary uniqueness conjecture in Lipschitz domains | partial, modest (an observation derived from Tolsa's local theorem): Lin's conjecture holds whenever σ(U ∩ K_τ0) = 0, where K_τ0 is the set of boundary points near which ∂Ω is not a Lipschitz graph of slope at most τ0(d) in any frame; hence for every … | — |
 | N104 | partial | Deriving the sharp dilation inequality from the dimension-free one | partial, for precisely defined classes of derivations: cylinder liftings are exact (known in substance), so the sharp inequality in all dimensions is equivalent to its 1/N-concave version for marginals; a Jensen barrier shows that no derivation which averages … | [Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates](paper/dilation-lifting/main.pdf) |
-| N105 | partial | Sharp dilation inequality for κ-concave measures by optimal transport: possible in dimension one; for n ≥ 2 the segments of the Knothe map or the Brenier map alone carry too little information | partial: the question is answered in dimension one, and for n ≥ 2 the two classical transport maps are shown to carry too little information. (1) n = 1, the case that the source singles out: the sharp dilation inequality of Bobkov and Nazarov, for every … | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) (in preparation) |
+| N105 | partial | Sharp dilation inequality for κ-concave measures by optimal transport: possible in dimension one; for n ≥ 2 the segments of the Knothe map or the Brenier map alone carry too little information | partial: answered for n = 1; for n ≥ 2 the two classical transport maps carry too little information. (1) n = 1, the case singled out by the source: the sharp dilation inequality of Bobkov and Nazarov, for every κ-concave probability measure μ (κ ≤ 1), … | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) |
 | N107 | solved | Periodic and twisted fixed points of the intersection body operator are ellipsoids | answer yes: for d at least 3, every star body L with I^m L = TL for some m and some T in GL(d) is a centred ellipsoid (7 December 2026); the Busemann ratio \|IL\|/\|L\|^{d-1} is GL-invariant and does not decrease along I-orbits, with equality only when I^2 L = cL … | [Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies](paper/intersection-twisted/main.pdf) |
 | N108 | partial | Fixed points of the projection body operator: in ℝ³ every solution that is not strictly convex is a prism; solutions of revolution: exactly the ellipsoids and the circular cylinders (d ≥ 3) | partial: in ℝ³ every solution of Π²K = cK that is not strictly convex is a linear image of a prism C × [−1, 1], C = −C a planar convex body; every other solution K is strictly convex and smooth, and so is ΠK, and the surface area measures of both vanish on … | [Fixed points of the projection body operator in ℝ^3: finitely many atoms, bodies of revolution and a scalar equation](paper/projection-body-fixed-points/main.pdf); [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) |
 | N109 | disproved | Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension) | disproved: in every odd dimension d ≥ 3, in particular in ℝ³, a convex body is in general not determined up to isometries by its maximal section function M_K and its projection function P_K, not even near the ball. For every d ≥ 3, d ≠ 4, every C^∞ … | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) |
@@ -195,11 +196,11 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-2 problems are still open in the literature as of December 2026 and have no verified result here; 2 are partially solved by others; 1 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+2 problems are still open in the literature as of December 2026 and have no verified result here; 2 are partially solved by others; 0 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** N164, N183
 - **Partially solved:** N122, N203
-- **Unclear:** N058
+- **Unclear:** 
 
 ## 4. What failed, or remains open after an attack
 
@@ -259,14 +260,14 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/separated-bumps/`
 - `targets/sqg-dissipative-blowup/`
 - `targets/sqg-gradient-growth-3/`
-- `targets/square-function-sio-direct/` — N058: Direct proof of the implications between square-function and SIO boundedness
+- `targets/trace-reconstruction-worst-case/`
 - `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the exponent 1, up to a logarithm, for finite unions of arcs and for bounded spectra; N233: Uniform Zygmund-type inequality for random sparse spectra; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets
 - `targets/u-large-bessel/` — N139: U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Nazarov's duality conjecture for large spaces holds if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general; N142: Largeness is determined by finite subsystems if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general
 - `targets/zygmund-special-classes/`
 
 ## 5. Papers
 
-123 final papers (each passed two independent paper audits), 2614 pages in total.
+124 final papers (each passed two independent paper audits), 2646 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -316,7 +317,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) | N033, N034 | 18 | final |
 | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) | N161 | 22 | final |
 | [Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates](paper/dilation-lifting/main.pdf) | N104 | 21 | final |
-| [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 31 | in preparation |
+| [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 32 | final |
 | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) | N137 | 19 | final |
 | [Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order](paper/disc-capacity/main.pdf) | N147 | 12 | in preparation |
 | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) | N235 | 23 | final |
@@ -361,7 +362,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The optimal exponent in the exponential concentration of the number of nodal domains of random spherical harmonics](paper/nodal-concentration-exponent/main.pdf) | N087 | 15 | in preparation |
 | [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) | N092 | 18 | final |
 | [Lower bounds for the variance of the number of nodal components of Gaussian fields](paper/nodal-count-variance-lower/main.pdf) | — | 20 | in preparation |
-| [The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics](paper/nodal-count-variance-upper/main.pdf) | — | 18 | in preparation |
+| [The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics](paper/nodal-count-variance-upper/main.pdf) | — | 19 | in preparation |
 | [On the boundedness of nodal domains of planar Gaussian fields](paper/nodal-domains-bounded/main.pdf) | — | 24 | in preparation |
 | [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) | N095 | 23 | final |
 | [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf) | N095 | 22 | final |

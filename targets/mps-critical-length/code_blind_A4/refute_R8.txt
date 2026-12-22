@@ -1,0 +1,5 @@
+N, set, smallest quotient found
+integers 1..12: 0.5873
+integers 1..24: 0.5368
+integers 1..48: 0.4999
+integers 1..96: 0.4720

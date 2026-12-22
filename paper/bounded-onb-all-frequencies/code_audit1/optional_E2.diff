@@ -1,0 +1,51 @@
+--- a/main.tex
++++ b/main.tex
+@@ -164,3 +164,3 @@
+ \subsection{Questions}\label{ss:open}
+-The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2 of the arXiv version]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem, and we do not know whether the average over the parameter is necessary. An orthonormal basis that consists of eigenvectors of $\frac12(D+D^*)$ does not always have the property in Theorem~\ref{thm:main}, even if the frequencies are real and separated (Proposition~\ref{prop:single}).
++The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2 of the arXiv version]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem, and we do not know whether the average over the parameter is necessary. An orthonormal basis that consists of eigenvectors of $\frac12(D+D^*)$ does not always have the property in Theorem~\ref{thm:main}, even if the frequencies are real and separated (Proposition~\ref{prop:single}). The same holds for every operator $A_s$, $0\le s\le1$, in \eqref{eq:As} (Proposition~\ref{prop:everys}).
+ 
+@@ -423,2 +423,43 @@
+ \end{proof}
++
++The next proposition is less explicit. It shows that the same happens for every $s\in[0,1]$, and that the eigenfunctions can be as large as \eqref{eq:nikolskii} permits.
++
++\begin{proposition}\label{prop:everys}
++There are an integer $m\ge1$ and a number $c>0$ with the following property. Let $J=(0,L)$ with $L=m+\frac12$, and let $\Xi$ consist of the $N=mn$ numbers $2\pi j+\frac{\pi k}m$, $1\le j\le n$, $1\le k\le m$. If $n$ is sufficiently large, then for every $s\in[0,1]$ every normalized eigenfunction $v$ of $A_s$ that belongs to the largest eigenvalue of $A_s$ satisfies $\sup_Jd\,|v|^2\ge cN$.
++\end{proposition}
++
++The points of $\Xi$ have mutual distances of at least $\pi/m>\pi/L$. After a dilation to an interval of length $1$ the distances are at least $\pi$.
++
++\begin{proof}
++In this proof $c$ and $C$ depend only on $m$; in the end $m$ will be an absolute constant. Let $\delta_k=\pi k/m$, and let $c_0,\dots,c_m$ be the coefficients of the polynomial $P(z)=\prod_{k=1}^m(z-e^{i\delta_k})=\sum_{l=0}^mc_lz^l$. Then $|c_0|=|c_m|=1$. The functions in $H=H(\Xi)$ have the form $f=\sum_{j,k}a_{jk}e^{i(2\pi j+\delta_k)x}$. Hence
++\begin{equation}\label{eq:recursion}
++\sum_{l=0}^mc_l\,f(x+l)=0\qquad(x\in\R).
++\end{equation}
++This holds also for the linear combinations of the functions $e^{i\delta_kx}$, $1\le k\le m$. Let $|f|_*=(\sum_{j,k}|a_{jk}|^2)^{1/2}$. We have
++\begin{equation}\label{eq:coeff}
++c\,|f|_*\le\|f\|\le C\,|f|_*,\qquad|f(x)|\le C\,n^{1/2}|f|_*\quad(x\in\R).
++\end{equation}
++The last inequality is clear. For the first two write $f(x+l)=\sum_ke^{i\delta_kl}g_k(x)$ with $g_k(x)=\sum_ja_{jk}e^{i(2\pi j+\delta_k)x}$. The Vandermonde matrix with the entries $e^{i\delta_kl}$, $0\le l<m$, $1\le k\le m$, is invertible, and $\int_0^1|g_k|^2dx=\sum_j|a_{jk}|^2$. As $(0,m)\subset J\subset(0,m+1)$, the first two inequalities follow by integration over $x\in(0,1)$.
++
++\emph{The largest eigenvalue.} We show that for a suitable $m$ the largest eigenvalue $\lambda$ of $A_s$ is at least $(2\pi+c)n$ for all $s\in[0,1]$, if $n$ is large. For $h\in C_c^\infty(-1,0)$ let $U_h(y)=\int h(\xi)e^{2\pi i\xi y}d\xi$. There is an $h$ such that $U=U_h$ satisfies $\int_0^\infty\im(U'\bar U)\,dy>0$. Indeed, the function $e^{(2\pi i-1)y}$ satisfies this inequality, and the restrictions of the functions $U_h$ to $(0,\infty)$ are dense in the Sobolev space $H^1(0,\infty)$: if $g\in H^1(0,\infty)$ is orthogonal to all of them, then the function $\int_0^\infty(\bar g+2\pi i\xi\bar g')e^{2\pi i\xi y}dy$ of $\xi$ vanishes on $(-1,0)$; divided by $\xi+i$ it belongs to the Hardy space $H^2$ of the upper half-plane, so it vanishes identically; hence $g$ is orthogonal to the restrictions of all $U_h$ with $h\in C_c^\infty(\R)$, and $g=0$. We fix $h$; it does not depend on $m$. Let $T$ be the linear combination of the functions $e^{i\delta_kx}$, $1\le k\le m$, with $T(l)=\bar c_l$ for $1\le l\le m$, and let
++\[
++u(x)=\frac1n\sum_{0<j<n}h(-j/n)\,e^{-2\pi ijx},\qquad f(x)=T(x)\,e^{2\pi inx}u(x),\qquad W(x)=\sum_{l:\,x+l\in J}|T(x+l)|^2\quad(0<x<1).
++\]
++Then $f\in H$. Since $Q_a,Q_b\ge0$ and $s\ge0$,
++\begin{align*}
++\ip{A_sf}f\ge\re\ip{Df}f&=\int_J|T|^2\bigl(2\pi n|u|^2+\im(u'\bar u)\bigr)dx+\int_J\im(T'\bar T)|u|^2dx\\
++&\ge2\pi n\|f\|^2+\int_0^1W\im(u'\bar u)\,dx-C\int_0^1|u|^2dx .
++\end{align*}
++By Poisson's summation formula $u(x)=\sum_{q\in\Z}U(n(x+q))$. As $U$ is a Schwartz function, for $n\to\infty$ the last integral tends to $0$, and $\int_0^1W\im(u'\bar u)\,dx$ tends to
++\begin{equation}\label{eq:limitform}
++W_+\int_0^\infty\im(U'\bar U)\,dy+W_-\int_{-\infty}^0\im(U'\bar U)\,dy ,
++\end{equation}
++and $n\|f\|^2=n\int_0^1W|u|^2dx$ tends to the same expression with $|U|^2$ in place of $\im(U'\bar U)$. Here $W_+=W(0+)=\sum_{l=0}^m|T(l)|^2$ and $W_-=W(1-)=\sum_{l=1}^m|T(l)|^2=\sum_{l=1}^m|c_l|^2$. By \eqref{eq:recursion} for $T$ and $x=0$, $|T(0)|=\sum_{l=1}^m|c_l|^2=W_-$. So $W_+=W_-^2+W_-$. Moreover $|P(-i)|^2\le(m+1)\sum_{l=0}^m|c_l|^2=(m+1)(1+W_-)$, and $|P(-i)|=\prod_k2\sin(\frac\pi4+\frac{\delta_k}2)\ge2^{m/2}$, because $\frac\pi4\le\frac\pi4+\frac{\delta_k}2\le\frac{3\pi}4$. So $W_-\to\infty$ for $m\to\infty$, and if $m$ is large enough, then \eqref{eq:limitform} is positive. We fix such an $m$. Then $\ip{A_sf}f\ge(2\pi+c)n\|f\|^2$ for all large $n$ and all $s\in[0,1]$.
++
++\emph{The eigenfunction.} Let $v=\sum_{j,k}a_{jk}e^{i(2\pi j+\delta_k)x}$ be as in the proposition. By \eqref{eq:As}
++\[
++(\lambda-D)v=\bigl(s+\tfrac i2\bigr)v(L)\,k_b+\bigl(s-\tfrac i2\bigr)v(0)\,k_a\qquad(a=0,\ b=L).
++\]
++The coefficients of $(\lambda-D)v$ are the numbers $(\lambda-2\pi j-\delta_k)a_{jk}$, and $\lambda-2\pi j-\delta_k\ge cn-\pi$. So $\|(\lambda-D)v\|\ge cn$ for large $n$ by \eqref{eq:coeff}. On the other hand, $\|k_a\|^2=K(0,0)$ and $\|k_b\|^2=K(L,L)$ are at most $Cn$ by \eqref{eq:coeff}. It follows that $|v(0)|+|v(L)|\ge cn^{1/2}$. By \eqref{eq:recursion} for $x=0$ and for $x=\frac12$, $v(0)$ is a linear combination of $v(1),\dots,v(m)$, and $v(L)$ is a linear combination of $v(\frac12),v(\frac32),\dots,v(m-\frac12)$, with coefficients that depend only on $m$. So $|v(x)|\ge cn^{1/2}$ at one of these points, and all of them satisfy $d(x)\ge\frac12$.
++\end{proof}
+ 

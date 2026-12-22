@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 51, UNCLEAR: 14, SOLVED: 81 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -188,7 +188,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 | P051-Q1 | deriving the sharp dimensional dilation inequality from the dimension-free one | UNCLEAR | N104: partial |
 | P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR | N092: partial |
 | P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR | N028: partial |
-| P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
+| P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | N058: partial |
 | ATT-cnp-extended-permanence-conjecture | / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems | SOLVED | — |
 | ATT-gmn-gelfand-jet-extremal-bound | / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem | SOLVED | — |
 | ATT-lyons-nazarov-measurable-chromatic-free-group | Measurable chromatic number of the free-group shift graph | SOLVED | — |
@@ -4072,6 +4072,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 - Searches done: OpenAlex citing P110 (9); Mattila survey grep; 2026-12-06.
 - Attack assessment: precision=vague; tractability=low; key difficulty=(ii)\(\Rightarrow\)(i) must produce arbitrary angular dependence from radial-direction kernels; suggested angle=none.
 - 2026-12-22, 03:42 PT: literature status unchanged (UNCLEAR, question of method). **Answered for \(0<s\le1\) by this project** (hostile audit and blind reconstruction VALID; sheet N058, `targets/square-function-sio-direct/AUDIT.md`): direct proofs of (iii)\(\Rightarrow\)(i) and of (ii)\(\Rightarrow\)(i) in every dimension, by Plancherel's theorem in \(\log|x-y|\) and symmetrization over triples. For \(s<1\) the comparison passes through the density of the Wolff energy, so it also proves (iii)\(\Rightarrow\)(iv). Known before without the energies: (ii)\(\Rightarrow\)(i) for \(s=1\), \(d=2\) (Tolsa, Publ. Mat. 48 (2004), corona decomposition). Second search of the literature, also through the works that cite seven related papers: no direct proof. Open: \(1<s<d\).
+- Our progress (verified, from `problems.yaml`): N058 — partial; see [sheet](problems/N058-direct-proof-of-the-implications-between-square/problem.pdf), `targets/square-function-sio-direct/AUDIT.md`.
 
 ### P110-Q4: Structure of \(\varphi\)-symmetric measures
 - Statement: \(\mu\) is \(\varphi\)-symmetric if \(\int(x-y)\varphi(|x-y|/t)\,d\mu(y)=0\) for all \(x\in\operatorname{supp}\mu\) and \(t>0\) (smooth non-increasing \(\varphi\equiv1\) on \([0,1)\), supported in \([0,2)\)). Is every such \(\mu\) with \(0\in\operatorname{supp}\mu\) of the form \(\sum_{x\in E}f(x)\mathcal H^k|_{V+x}\)? Here \(V\) is a \(k\)-subspace and \(E\) a uniformly discrete set symmetric about each of its points.

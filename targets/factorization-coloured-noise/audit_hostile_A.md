@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A — factorization formula for fields that are correlated in time (N215)
 
 Target `factorization-coloured-noise`. Audited files: `constructor_A.md` (md5 8544290422190f2e8ba70050a2686d4d) = [A], and `constructor_A2.md` (md5 344fc597c47ae6d9879806c65708d341) = [A2] (Section 7 of this report).
-Audit on 22 December 2026, started 02:52 PT; first version 03:16 PT, final version 03:30 PT. No `blind_*` file was read before this version was final. My programs: `code_audit_A/`.
+Audit on 22 December 2026, started 02:52 PT; first version 03:16 PT, final version 03:30 PT. No `blind_*` file was read before this version was final (03:24 PT). Section 11 was added afterwards. My programs: `code_audit_A/`.
 
 ## 1. Verdicts
 
@@ -135,3 +135,9 @@ For the sheet (head): "for small beta the factorization holds for stationary fie
 Not accepted: "for all fields with decaying correlations", "in the whole L^2 region" or "in weak disorder" (for fields correlated in time), "with the heat kernel", "for |y-x| <= (t-s)^sigma" without the condition m = 0 or the tilted limits, "almost surely".
 
 Credit to be given: the question and the lattice result (Hurth, Khanin, Navarro Lameda, Nazarov); the assertion without proof in arXiv:2605.23222; Sinai and Vargas for the scheme; Gu–Ryzhik–Zeitouni and Dunlap–Gu–Ryzhik–Zeitouni for Gaussian noise of finite range in time (annealed measure, L^2 limit for theta = 0 with the same rate); Mukherjee, Betz–Spohn for the central limit theorem of the annealed measure; Ioffe–Velenik for the annealed renewal structure with two replicas (stretched polymers). "New as far as we can tell" is accepted for (C), (D) and for (1.4) in this setting.
+
+## 11. Added after the comparison with the blind reconstruction (03:44 PT)
+
+* *Verdicts.* The blind reconstruction (level 1) proves all claims independently and agrees with this audit.
+* *A reference that I had missed* and that the blind report found: C. Boldrighini, R. A. Minlos, A. Pellegrinotti, *Directed polymers in Markov random media*, Markov Process. Related Fields 8 (2002), no. 1, 81–105: polymers on the lattice in discrete time, environment with a Markov dependence in time, d >= 3, small randomness, almost sure central limit theorem; the averaged model by a transfer matrix. I checked the bibliographic data and the abstract, not the text. It has to be cited. It does not change the novelty verdict: the abstract contains no point-to-point statement, and space and time are discrete.
+* *Better exponents.* The final version of the blind report proves (C) with the exponent min{gamma,1}/2 and (D) with min{gamma,1} in place of theta_1 (for gamma = 1: every exponent < 1). I checked these proofs line by line (Lemma 4 with (4.4), (4.5), Proposition 6, Lemma 7 there): **VALID**. The two new points are: <(X-Y)^2> is expanded directly, so that the good families contribute the product of two differences and the error of the local limit theorem enters squared; and in the second moment of the difference of a tilted and an untilted function the term without interaction vanishes, so a tilt of size |theta| costs only |theta| (t+1)^{1/2} at an interaction at time t. The pointwise bound (3.2) for the tilted kernels, which both use, follows from the uniform bound by a further tilt: ok.

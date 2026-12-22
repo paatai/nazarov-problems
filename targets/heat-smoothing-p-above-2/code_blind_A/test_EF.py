@@ -53,7 +53,7 @@ if __name__ == '__main__':
     for n in (3, 4):
         X, lev, W = cube(n); M = 2**n; pat = 1-2*((np.arange(2**(M-1))[:, None] >> np.arange(M)) & 1).astype(np.int8)
         for depth in (0, 1):
-            res = {}
+            res = {}; raw = {}
             for _ in range(400 if n == 3 else 60):
                 u = [np.prod([np.where(X[:, i] == 1, *rng.choice(vals[:4] if rng.random() < .8 else vals, 2)) for i in range(depth, n)], axis=0) for _ in range(2)]
                 a = u[0] if depth == 0 else np.where(X[:, 0] == 1, u[0], u[1]*rng.choice((1., 2., .5)))
@@ -65,5 +65,7 @@ if __name__ == '__main__':
                     for f in (pat[ok]*a)[:200]:
                         nf = W@(lev*(W.T@f))/M
                         for p in (2.5, 4., 9.):
-                            v = (np.abs(f)**(p-2)*f*nf).sum()/(d*(np.abs(f)**p).sum())/(2*(p-1)/(p*p-2*p+2)); res[d] = min(res.get(d, (9., 0)), (v, res.get(d, (0, 0))[1])); res[d] = (res[d][0], res[d][1]+1)
-            for d in sorted(res): print(f'  n={n} depth={depth} d={d}: smallest {res[d][0]:.4f}  (claimed factor {1-1.5*depth/d:.3f}, my factor {1-depth/d:.3f}; {res[d][1]} cases)', flush=True)
+                            v = (np.abs(f)**(p-2)*f*nf).sum()/(d*(np.abs(f)**p).sum())/(2*(p-1)/(p*p-2*p+2)); res[d] = min(res.get(d, (9., 0)), (v, res.get(d, (0, 0))[1])); res[d] = (res[d][0], res[d][1]+1); raw[d, p] = min(raw.get((d, p), 9.), v*(2*(p-1)/(p*p-2*p+2)))
+            for d in sorted(res):
+                print(f'  n={n} depth={depth} d={d}: smallest {res[d][0]:.4f}  (claimed factor {1-1.5*depth/d:.3f}, my factor {1-depth/d:.3f}; {res[d][1]} cases)')
+                print('      smallest E|f|^(p-2) f N f/(d E|f|^p) for p = 2.5, 4, 9: '+', '.join('%.4f' % raw[d, p] for p in (2.5, 4., 9.)), flush=True)

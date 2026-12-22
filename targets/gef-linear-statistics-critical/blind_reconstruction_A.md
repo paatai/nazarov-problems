@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): linear statistics of zeros of the GEF at the critical scale (problem N078), statements A, B, C, D
 
-Started 22 December 2026, 02:02 PT (first attempt lost, restarted 02:47 PT). First version (statements A, B): 03:37 PT. Statements C added: 03:39 PT.
+Started 22 December 2026, 02:02 PT (first attempt lost, restarted 02:47 PT). First version (statements A, B): 03:37 PT. Statements C added: 03:43 PT.
 Files read: `blind_statements_A.md` (md5 e32d750f...), `blind_statements_B.md` (dde23dbc...), `blind_statements_C.md` (94c5cbe4...). No other file of the folder was opened and the folder was not listed. The level-2 hints were not opened.
 
 ## Verdicts
@@ -228,4 +228,6 @@ By Theorem 2 for h_d, liminf r^{-2}log P(n-bar(r,h) > kappa) >= -J_+^{(d)}(2kapp
 (3) alpha = oo, beta = 0. L_k ~ 4r_kt_k/A_+ by the second quoted result. If t_k <= r_k^2, R_k = r_k^2J_+(t_k/r_k) ~ 4r_kt_k/A_+ because J_+(kappa)/kappa -> 4/A_+; if t_k > r_k^2, R_k = r_k^4J_h(t_k/r_k^3) ~ 4r_kt_k/A_+ because J_h(c) ~ 4c/A_+ as c -> 0.
 (4) 0 < beta < oo (beta <= (1-e)||h||_1/pi if M_+ = 0). Then t_k > r_k^2 for large k, and by monotonicity in t and continuity and positivity of J_h, L_k/r_k^4 -> J_h(beta) and R_k/r_k^4 -> J_h(beta) > 0.
 (5) beta = oo (only for M_+ > 0). With c_k = t_k/r_k^3 -> oo, L_k ~ (t_k^2/(2M_+^2r_k^2))log c_k, and R_k = r_k^4J_h(c_k) ~ r_k^4(c_k^2/(2M_+^2))log c_k, the same. QED
+
+**Numerical checks (evidence only, `code_blind_A/`).** `check_inequalities.py`: (I1)-(I3) for 60 random configurations of 3 or 4 linear forms in C^3 (smallest slack 0.030, 0.49, 0.070) and the identity behind (I4). `check_pressure.py`: for N = 4, 8, 16 the quantity (pi N)^{-1}log E exp(s int_{|z|^2<N}(log|F_N^|+gamma/2)) minus its Gamma-function part is convex in s, up to a small linear boundary term that decreases with N. For s = -0.6, N = 16 it is 0.0797, slightly above the asymptotic bound (|s|/2)(log 2pi - 1 - gamma) = 0.0782; this is within the finite-size term O(N^{-1/2}log N) of Section 3 (with the exact S_16 in place of its limit the bound is about 0.09).
 

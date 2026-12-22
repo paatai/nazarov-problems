@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `maxima-tail-exponential` (problem N067, part (b))
 
-Audited: `constructor_A.md`, md5 d357f1d1d1828040059847be03a0f161 (written 02:58 PT; unchanged at the end of the audit), and the statements in `blind_statements_A.md`, md5 a325c5b2716367d99668469131bbd891. Audit: 22 December 2026, 02:54–03:34 PT. No file of the blind reconstruction was opened.
+Audited: `constructor_A.md`, md5 d357f1d1d1828040059847be03a0f161 (written 02:58 PT; unchanged at the end of the audit), and the statements in `blind_statements_A.md`, md5 a325c5b2716367d99668469131bbd891. Audit: 22 December 2026, 02:54–03:42 PT. No file of the blind reconstruction was opened.
 
 ## 1. Verdict
 
@@ -38,9 +38,9 @@ No fix is needed for the claims. Three small corrections of wording or of a cons
 
 **4.1 Section 4.** Lemma 4.1 (a)–(h): proved again with `code_audit_A/lemma41_arb.py` (each inequality reduced to one variable, then interval subdivision). Smallest margins: (e) −0.0245 against −0.02; (d) 0.146 against 0.15. Lemma 4.2: derived again; the condition Re ζ ≤ 0.51X in (b) has no restriction on Im ζ, which is needed in Lemma 5.5(c). Lemma 4.3: derivation correct (Laplace integral J, the hazard rate of the normal law gives (4.1)); numerically for X = 30, …, 10⁶: (2x+λ)/X ∈ [2.000, 2.159] for X ≥ 100, −λ' ≤ 3.01, Im λ/(yλ') → 1.
 
-**4.2 Section 5.** Geometry (Lemma 5.3) correct, including twins: one of two non-adjacent crests that belong to twin subtrees is a proper descendant, at distance ≥ D_j from the line of the ancestor. (5.1): L_1 ≈ KD_1, so C_X contains K^{1/2}; harmless, K is fixed. Local form (5.4), (5.5): the factor −i, the reflection for down children and the choice of sign are correct. I evaluated the exact function F (ball arithmetic, X = 30 and 14.1, J = 2, K = 1) in the necks of all six non-root crests: |F| and A_ce^{−y²}|C+P| agree to all digits of double precision for up and down children and for all four kinds of grandchildren. Lemma 5.5: see fix F1.
+**4.2 Section 5.** Geometry (Lemma 5.3) correct, including twins: one of two non-adjacent crests that belong to twin subtrees is a proper descendant, at distance ≥ D_j from the line of the ancestor. (5.1): L_1 ≈ KD_1, so C_X contains K^{1/2}; harmless, K is fixed. Local form (5.4), (5.5): the factor −i, the reflection for down children and the choice of sign are correct. I evaluated the exact function F (ball arithmetic, J = 2; X = 30 and 14.1 with K = 1, X = 14.1 with K = 2) in the necks of all non-root crests: |F| and A_ce^{−y²}|C+P| agree to all digits of double precision for up and down children and for all four kinds of grandchildren. Lemma 5.5: see fix F1.
 
-**4.3 Section 6.** Neck: (6.4)–(6.8) re-derived, all cases (A)–(C) on both sides; signs and constants correct. On the exact F the inward components are ≥ 0.096/X (upper side) and ≥ 0.106/X (lower side) for X = 14.1 and 30; on the model M = C+P for X = 30, …, 10⁶ they are ≥ 0.0999/X and ≥ 0.1099/X, and |∇U| ≥ 0.13/X in the neck. Strip: (6.10) is second order in s̃ and first order only in P and n, because s̃/(ΨR_i) is imaginary on the crest. *Direct test* (`second_order.py`, up to 8600 bits): one pair of side crests on a crest whose own slopes are switched off gives
+**4.3 Section 6.** Neck: (6.4)–(6.8) re-derived, all cases (A)–(C) on both sides; signs and constants correct. On the exact F the inward components are ≥ 0.096/X (upper side) and ≥ 0.106/X (lower side) for X = 14.1 and 30; on the model M = C+P for X = 30, …, 10⁶ they are ≥ 0.0999/X and ≥ 0.1099/X, and |∇U| ≥ 0.13/X in the neck. On the sides of the strips of the exact F the inward component is ≥ 0.148/X, U_x < 0 on every crest, also at the junctions, and U_x ≤ −0.25/X on the right sides (35 crests in three tests). Strip: (6.10) is second order in s̃ and first order only in P and n, because s̃/(ΨR_i) is imaginary on the crest. *Direct test* (`second_order.py`, up to 8600 bits): one pair of side crests on a crest whose own slopes are switched off gives
 
 | X² | δ+1.1367X² | max log\|H'\|, factor i | same with factor 1 | needed log κ' | log κ_* |
 |---|---|---|---|---|---|
@@ -54,7 +54,7 @@ So the disturbance is of second order exactly as claimed, κ_* is sufficient, an
 
 **4.5 Section 8.** Lemma 8.1, the shift inequality and the Palm formula: correct.
 
-**4.6 Global test** (`flow.py`; X = 14.1, J = 2, exact F plus a random entire perturbation of relative size e^{−0.3X²}): ascending curves of U_f started at the far corner of the strip of 3 of the 7 crests (the others are still running) stay in S and all end at the same point p = 15.7318.
+**4.6 Global test** (`flow.py`; X = 14.1, J = 2, exact F plus a random entire perturbation of relative size e^{−0.3X²}): ascending curves of U_f started at the far corner of the strip of each of the 7 crests (root, 2 children, 4 grandchildren) stay in S and all end at the same point p = 15.7318.
 
 ## 5. Attempts to break the proof
 * *Exact flatness.* A crest that is exactly flat on an arc forces F = c·exp(quadratic) or c(z−b)ⁿe^{b̄z} (the Schwarz function of the arc must be a Möbius map). So no side crest can be attached without disturbing the main crest; the disturbance can only be made small compared with the prescribed slopes. The proof respects this: the slopes near a junction are ≥ 0.02κ_*/X.

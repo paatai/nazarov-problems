@@ -78,7 +78,7 @@ def run(lam, name, phases, eps=0.05, eta=0.3, eps2=0.05, Mg=2 ** 15, rng=None):
         for n, x in co.items():
             Psi[:, a] += x * np.exp(-2j * np.pi * n * t)
     ES = E(lam[S]); ER = E(lam[R])
-    bi = np.abs((ES.T @ Psi) * dt - np.eye(len(S))).max(); orthR = np.abs((ER.T @ Psi) * dt).max()
+    bi = np.abs((ES.T @ Psi) * dt - np.eye(len(S))).max(); orthR = np.abs((ER.T @ Psi) * dt).max(initial=0)
     supPsi = np.abs(Psi).max(); endval = np.abs(Psi[0]).max()
     print(f"{name}: N={N}, |S|={len(S)}, biorth err={bi:.1e}, orth to R={orthR:.1e}, max|Psi|={supPsi:.2f}, |Psi(+-1/2)|={endval:.1e}", flush=True)
     for kind in phases:
@@ -98,7 +98,7 @@ def run(lam, name, phases, eps=0.05, eta=0.3, eps2=0.05, Mg=2 ** 15, rng=None):
         def errs(G):
             P = np.concatenate([(ER.T @ G) * dt, (ES.T @ G) * dt]); T = np.concatenate([tgt[R], tgt[S]])
             rr = np.concatenate([r[R], r[S]]); e = rr * np.abs(P - T)
-            return e[:len(R)].max(), e[len(R):].max()
+            return e[:len(R)].max(initial=0), e[len(R):].max(initial=0)
         e1, e2 = errs(F); g1, g2 = errs(FR + FS2)
         print(f"  {kind:26s} sup|F|={np.abs(F).max():7.2f}  err R={e1:.3f} err S={e2:.3f} | without F_S': err R={g1:.3f} err S={g2:.3f}", flush=True)
 
