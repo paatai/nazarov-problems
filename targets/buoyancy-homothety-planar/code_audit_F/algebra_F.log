@@ -1,0 +1,22 @@
+== Lemma 1: chain rule from the first derivatives of the integrals
+0 0 0 0
+wedge: <tau e + tau tan(eta/2) e', e(theta+eta)> - tau = 0
+== Lemmas 2, 3: integrands
+0 0 0
+== Lemma 6
+0
+0
+== Lemma 7 (s = x^3)
+0 0
+0 0
+coefficients of s^2 and s^(8/3)+A k/4: 0 0 ; next power of x: [(10,), (8,)]
+G(0+) + k A^(-1/3)/4 = 0
+== Equality case D = 0
+0
+0
+0
+0
+f=sqrt(<Qe,e>): f^3 (f+f'') - det Q = 0
+== Affine maps, det of any sign: h_K(e) = h_{TK}(v), v = T^{-t} e
+det(v, v') det T - 1 = 0
+Omega(TK) integrand / (d^(1/3) R_K^(2/3)) - 1 = 0

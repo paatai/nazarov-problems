@@ -1,0 +1,15 @@
+\begin{quote}\textbf{The body of buoyancy in the plane: affine images and affine perimeter} (verified, 21 December 2026; notation of the last paragraph). \emph{(D) If $B_\delta(K)=TK+a$ for one $\delta\in(0,|K|)$, some invertible linear map
+$T$ and some $a\in\R^2$, then $K$ is an ellipse.} No symmetry or smoothness is assumed. \emph{(E) Let $h\in C^2$, $h+h''>0$. Then $\Omega(B_\delta(K))^3/|B_\delta(K)|\ge\Omega(K)^3/|K|$ for every $\delta\in(0,|K|)$, with equality only
+if $K$ is an ellipse;} here $\Omega(K)=\int_0^{2\pi}(h+h'')^{2/3}d\varphi$ is the affine perimeter of $K$.
+
+\emph{Proof in brief.} Let $\Phi(s,\varphi)=s\,h_{B_s(K)}(\varphi)$, and let $t$, $\ell$ be the height and the length of the chord of the cap of area $s$. Then $\Phi_s=t$, $\Phi_{ss}=-1/\ell$, $\Phi+\Phi_{\varphi\varphi}=\ell^3/12$. In (D) this
+gives $h\in C^2$, $h+h''>0$; as $\Omega^3/|\cdot|$ is invariant under all affine maps, (E) implies (D). Since $sB_s(K)$ is a translate of $-(|K|-s)B_{|K|-s}(K)$, let $\delta\le\frac12|K|$. Put $V(f,g)=\frac12\int_0^{2\pi}f(g+g'')d\varphi$,
+$v(s)=V(\Phi,\Phi)=s^2|B_s(K)|$, $J(s)=\int_0^{2\pi}\ell^2d\varphi=(12s)^{2/3}\Omega(B_s(K))$, $\Delta=V(\Phi,t)^2-V(\Phi,\Phi)V(t,t)$. Then $\Delta\ge0$ (Minkowski), $V(t,t)=|K|-\frac18J$ \cite[Proposition~3.27]{Zaw25}, $v''=2|K|-\frac13J$.
+Hence $G:=(\frac12v'^2-2|K|v)v^{-4/3}=2\Delta v^{-4/3}-\frac14Jv^{-1/3}$ satisfies $G'=-\frac83v'\Delta v^{-7/3}$. If $v'(s)=0$, then $V(t,t)\le0$, so $J\ge8|K|$ and $v''(s)<0$; as $v(|K|-s)=v(s)$, it follows that $v'>0$ on $(0,\frac12|K|)$. So
+$-\frac14 12^{2/3}\Omega(B_\delta(K))|B_\delta(K)|^{-1/3}\le G(\delta)\le G(0+)=-\frac14 12^{2/3}\Omega(K)|K|^{-1/3}$. If equality holds, then $\Delta=0$ on $(0,\delta)$, hence $\Phi=b(s)\bigl(H(\varphi)+\langle Z(s),e(\varphi)\rangle\bigr)$. For fixed $s$,
+$12(\Phi+\Phi_{\varphi\varphi})(-\Phi_{ss})^3=1$ now says that $f^3(f+f'')$ is a positive constant for some $f=H+\langle w,e(\varphi)\rangle>0$. So $(f^2)''+4f^2$ is constant, and $f$ is the support function of an ellipse. All $B_s(K)$,
+$0<s<\delta$, are homothetic to it, and so is $K=\lim_{s\to0}B_s(K)$.
+
+\emph{Credit.} For homotheties in (D) see the last paragraph. For $K=-K$, $\delta=\frac12|K|$, (E) and (D) also follow from inequalities for the affine perimeter and for curvature images in E.~Lutwak, J.~Differential Geom.\ \textbf{23}
+(1986), 1--13 (Lemma~AB and p.~7). For $\delta\to0$, (E) corresponds to the monotonicity of $\Omega^3/|\cdot|$ under affine curve shortening (G.~Sapiro, A.~Tannenbaum, J.~Funct.\ Anal.\ \textbf{119} (1994), 79--120). The rest is new
+as far as we can tell.\end{quote}

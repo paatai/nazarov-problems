@@ -1,0 +1,22 @@
+(a) polygon with 5 vertices, area 4.6013: errors of Phi_s=t, t_s=-1/l, t_th=m, Phi+Phi_thth=l^3/12, formula (1)
+   s/|K|=0.03: 2.7e-08 2.9e-07 7.4e-09 4.7e-10 2.0e-15   (l^3/12 = 0.0592)
+   s/|K|= 0.2: 2.1e-09 3.1e-09 3.5e-10 9.5e-09 1.1e-15   (l^3/12 = 0.3200)
+   s/|K|= 0.5: 1.9e-10 3.2e-11 3.2e-09 6.3e-08 1.3e-15   (l^3/12 = 0.5632)
+   s/|K|= 0.8: 1.7e-10 3.6e-11 2.8e-09 4.3e-08 1.1e-15   (l^3/12 = 1.8936)
+(b) Theorem E from the curve of centroids: Omega = int |det(g',g'')|^{1/3}, |B| = 1/2 int det(g,g')
+   seed 1, delta/|K| = 0.05: ratio of Omega^3/|.| = 1.011073, by Lemma 1 (numerics_F) 1.011073
+   seed 1, delta/|K| = 0.3: ratio of Omega^3/|.| = 1.012027, by Lemma 1 (numerics_F) 1.012027
+   seed 1, delta/|K| = 0.5: ratio of Omega^3/|.| = 1.012099, by Lemma 1 (numerics_F) 1.012099
+   seed 1, delta/|K| = 0.8: ratio of Omega^3/|.| = 1.011972, by Lemma 1 (numerics_F) 1.011972
+   seed 3, delta/|K| = 0.05: ratio of Omega^3/|.| = 1.064838, by Lemma 1 (numerics_F) 1.064858
+   seed 3, delta/|K| = 0.3: ratio of Omega^3/|.| = 1.067123, by Lemma 1 (numerics_F) 1.067125
+   seed 3, delta/|K| = 0.5: ratio of Omega^3/|.| = 1.066961, by Lemma 1 (numerics_F) 1.066961
+   seed 3, delta/|K| = 0.8: ratio of Omega^3/|.| = 1.066350, by Lemma 1 (numerics_F) 1.066354
+   seed 5, delta/|K| = 0.05: ratio of Omega^3/|.| = 1.064584, by Lemma 1 (numerics_F) 1.064594
+   seed 5, delta/|K| = 0.3: ratio of Omega^3/|.| = 1.066920, by Lemma 1 (numerics_F) 1.066921
+   seed 5, delta/|K| = 0.5: ratio of Omega^3/|.| = 1.066714, by Lemma 1 (numerics_F) 1.066715
+   seed 5, delta/|K| = 0.8: ratio of Omega^3/|.| = 1.066284, by Lemma 1 (numerics_F) 1.066286
+(c) h_TK(e) = h_K(T^t e), R by Fourier differentiation: Omega(TK)/(|det T|^{1/3} Omega(K)) - 1, |TK|/(|det T||K|) - 1, min R_TK
+   det T = -0.098: 0.0e+00 0.0e+00 0.026
+   det T = -0.722: -1.1e-16 -4.4e-16 0.138
+   det T = -0.677: -3.3e-16 -2.2e-16 0.033

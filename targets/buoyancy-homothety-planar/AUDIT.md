@@ -31,7 +31,15 @@ Theorem. Let K be a convex body in the plane, 0 < delta < |K|, and B_delta(K) = 
 Known before: density 1/2 (centroid bodies; Petty, Balestro–Martini–Shonoda); bodies close to the disc, for positive lambda (announced by Shaw 2026).
 Open: dimension at least three without enough symmetry.
 
-## Affine images and an inequality for the affine perimeter: in checks since 18:23 PT
+## Affine images and an inequality for the affine perimeter: VERIFIED, 21 December 2026, 18:35 PT
 
-The proof in `blind_reconstruction_C.md` gives more than its task asked for: (D) if B_delta(K) is an affine image of K for one delta, then K is an ellipse; (E) Omega^3/area does not decrease from K to B_delta(K), where Omega is the affine perimeter, with equality only for ellipses.
-Hostile audit: `audit_hostile_F.md`; blind reconstruction of level 2: `blind_statements_E.md`, `blind_reconstruction_E.md`. Nothing of this is on the problem sheet until both have passed.
+The proof in `blind_reconstruction_C.md` (md5 `edf31c247f12f2c1295a436b4dcf2204`) gives more than its task asked for.
+
+**Theorem D.** Let K be a planar convex body and 0 < delta < |K|. If B_delta(K) = T K + a for some invertible linear map T and some vector a, then K is an ellipse.
+
+**Theorem E.** Let h_K be of class C^2 with h_K + h_K'' > 0, and let Omega be the affine perimeter. Then Omega(B_delta(K))^3/|B_delta(K)| >= Omega(K)^3/|K| for every delta in (0, |K|), with equality only for ellipses.
+
+- Hostile audit F: `audit_hostile_F.md` (md5 `644622b6f15edd5f7572328389cd1c9b`), code in `code_audit_F/`. Both theorems VALID WITH FIXES; every fix is one line: regularity of K for a general T; Omega(TK) = |det T|^(1/3) Omega(K) for both signs of det T; the equality case and the case delta > |K|/2; credit for the identity |K| - (1/8) int l^2 = (1/2) int (t^2 - t_theta^2) (Proposition 3.27 of Zawalski, arXiv:2507.11850).
+- Blind reconstruction E, level 2 (the statements of the two theorems and of three lemmas were given, no proofs): `blind_statements_E.md` (md5 `38ff4e3fa1bdbec8fa76fc78a475f6cc`), `blind_reconstruction_E.md` (md5 `6a462721ca071fdbfcde80fdd3e0f265`), code in `code_blind_E/`. Theorems D, E and all three lemmas VALID, with complete own proofs, which contain the first three fixes.
+
+Theorem D contains the theorem for homotheties with any centre. On the sheet N123 the text of the auditor is used, with the fixes.
