@@ -1,0 +1,4 @@
+seed 0: 25 events, N 0 -> 0; 8 s
+seed 1: 12 events, N 0 -> 1; 13 s
+seed 2: 23 events, N 1 -> 0; 20 s
+{'ext': 0, 'saddle_loop': 4, 'saddle_free': 22, 'bdry': 12, 'bdry_nonzero': 0, 'grouped': 22, 'wrong': 0, 'paths': 3, 'sumcheck': 0, 'simple': 0}

@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 110, PARTIALLY SOLVED: 50, UNCLEAR: 25, SOLVED: 71 (total 256).
+Counts: STILL OPEN: 110, PARTIALLY SOLVED: 48, UNCLEAR: 25, SOLVED: 73 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
@@ -154,8 +154,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
 | P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | PARTIALLY SOLVED | N019: answered |
 | P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED | N049: partial |
-| P087-Q1 | the one-sided (separated) bump conjecture | PARTIALLY SOLVED | — |
-| P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | PARTIALLY SOLVED | — |
 | P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED | N023: answered |
 | P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | N052: partial |
 | P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED | N026: answered |
@@ -252,6 +250,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P071-Q2 | Unbounded growth of a high Sobolev norm for SQG | SOLVED | — |
 | P082-Q1 | / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case) | SOLVED | — |
 | P083-Q2 | Power-type instead of logarithmic dependence on the number of large-density scales | SOLVED | — |
+| P087-Q1 | the one-sided (separated) bump conjecture | SOLVED | — |
+| P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | SOLVED | — |
 | P090-Q1 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | SOLVED | — |
 | P099-Q1 | / P109-Q1: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)? | SOLVED | — |
 | P102-Q1 | Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$ | SOLVED | — |
@@ -3505,7 +3505,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 
 ### P087-Q1: the one-sided (separated) bump conjecture
 - Statement: If Φ is a Young function with ∫^∞ dt/Φ(t) < ∞, and for all cubes ‖u‖_{L^Φ(Q)}⟨v⟩_Q ≤ C and ⟨u⟩_Q‖v‖_{L^Φ(Q)} ≤ C, is every CZO bounded in the sense ‖T(fu)‖_{L²(v)} ≤ C‖f‖_{L²(u)}?
-- Status: PARTIALLY SOLVED (preprint), since 2026-12-22; a complete solution (M. Pavlov, preprint of 20 December 2026) has passed one check; see the last line of this block. Earlier: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint: Y. Zhou, "The Separated Orlicz Bump Theorem in L²", arXiv:2610.35949, v1 2026-10-24, v2 2026-11-08).
+- Status: SOLVED (preprint), since 2026-12-22 (M. Pavlov, preprint of 20 December 2026, Theorem 1.1; proof checked independently twice by this project); see the last lines of this block. Earlier: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint: Y. Zhou, "The Separated Orlicz Bump Theorem in L²", arXiv:2610.35949, v1 2026-10-24, v2 2026-11-08).
 - Evidence:
   - The claim:
     - Theorem 2.5: for positive operators given by Carleson sequences on a filtered probability space (including all sparse operators), with doubling Young functions Φ_1, Φ_2 satisfying ∫^∞ dt/Φ_i < ∞ and Φ_i(t)/(t log t) eventually increasing, the two separated conditions imply the L² two-weight bound.
@@ -3531,16 +3531,18 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - sources of 2610.35949, 2611.22097 and 1112.0676 read. 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not to be attacked (policy); key difficulty=refereeing the claim, not solving; suggested angle=none.
 - 2026-12-22: UNCLEAR → **PARTIALLY SOLVED in the literature (preprint); the full conjecture is proved in a second preprint (one check so far) and, independently, by this project** (sheet N020, `targets/separated-bumps/AUDIT.md`; hostile audit and blind reconstruction VALID). Y. Zhou, arXiv:2610.35949v2 (8 Nov 2026; unrefereed; automated assistance disclosed by the author), Theorem 2.5 and Remark 7.2: p = 2, doubling Φ with ∫^∞ dt/Φ < ∞ and Φ(t)/(t log t) increasing for large t; complete proof read line by line by two readers, no gap (`catalog/recheck/sweep2_A.md`, block N020; `targets/separated-bumps/audit_hostile_A.md`, Section 5). For all Φ and all 1 < p < ∞ the preprint states and outlines the result (Section 8). **Correction (22 December, 01:00 PT): the first complete proof is not this project's.** M. Pavlov, *Entropy Packing and the Separated Orlicz Bump Conjecture*, Zenodo, version 1.0 (public since 20 December 2026, unrefereed, DOI 10.5281/zenodo.25449018), Theorem 1.1, proves the conjecture for all Young functions and all 1 < p < ∞, also in the general form of Cruz-Uribe–Reznikov–Volberg, Conjecture 1. First check: complete proof read line by line, no gap (`catalog/recheck/deep_check_N020_N021_A.md`); after a second independent check the status becomes SOLVED (preprint). This project has an independent, shorter proof (21 December) and the weak type (p,p) bound from one of the two conditions. Corrections to this block: the separated entropy theorem of Treil and Volberg is Theorem 2.6 of arXiv:1408.0385; a strengthening proposed by K. Li, Collect. Math. 68 (2017), Conjecture 5.1, is false (Y. Wu, arXiv:2612.24322, 15 Dec 2026, unrefereed).
+- 2026-12-22, later: → **SOLVED (preprint).** The second independent reading of M. Pavlov's complete proof found no gap (`catalog/recheck/deep_check_N020_N021_B.md`; it also proves that ∫^∞ dt/Φ < ∞ gives his hypothesis for A(s) = B(s) = Φ(s²), without doubling). The sentences "one check so far" and "after a second independent check" in the line above are superseded.
 
 ### P087-Q2: can the ε-integrability restriction in Theorem 3.1 be removed?
 - Statement: Does the conclusion of P087 Theorem 3.1 hold without the condition ∫^∞ ε(t)/t dt < ∞, i.e. for every Φ with ∫^∞ dt/Φ < ∞ (regular bumps), or is the condition needed?
-- Status: PARTIALLY SOLVED (preprint), since 2026-12-22; a complete solution (M. Pavlov, preprint of 20 December 2026) has passed one check; see the last line of this block. Earlier: UNCLEAR (claimed resolved: the conclusion holds without the restriction, by arXiv:2610.35949 as in P087-Q1; same policy).
+- Status: SOLVED (preprint), since 2026-12-22 (M. Pavlov, preprint of 20 December 2026, Theorem 1.1; proof checked independently twice by this project); see the last lines of this block. Earlier: UNCLEAR (claimed resolved: the conclusion holds without the restriction, by arXiv:2610.35949 as in P087-Q1; same policy).
 - Evidence: see P087-Q1. The claimed proof uses principal sequences and a good-λ argument, not P087's Bellman function. It therefore says nothing about whether P087's own construction can avoid the restriction (that is P087-Q3).
 - Most recent confirmation of openness: as for P087-Q1 (Lerner 2022).
 - Best known results now: as for P087-Q1.
 - Searches done: as for P087-Q1. 2026-12-06.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=not to be attacked (policy); key difficulty=as for P087-Q1; suggested angle=none.
 - 2026-12-22: UNCLEAR → **PARTIALLY SOLVED in the literature (preprint, as for P087-Q1): the restriction can be removed. For the strong type bound the first complete proof is that of M. Pavlov (20 December 2026, see P087-Q1; one check done, second pending); this project has an independent proof and the weak type statement** (sheet N021, `targets/separated-bumps/AUDIT.md`). The conclusions of Theorems 3.1 and 3.2 of P087 hold for every convex increasing Φ with ∫^∞ dt/Φ < ∞; Φ_0, ε and the regularity of Φ are not needed. The condition did exclude cases: for Φ(t) = t log t (log log t)^{1+σ} the hypotheses of Theorem 3.1 can be satisfied only for σ > 1. Nothing in the question remains open.
+- 2026-12-22, later: → **SOLVED (preprint)**, by M. Pavlov's Theorem 1.1 with p = 2; second independent reading without a gap (`catalog/recheck/deep_check_N020_N021_B.md`). "One check done, second pending" in the line above is superseded.
 
 ### P087-Q3: does the Bellman function B with properties (27) exist?
 - Statement: Fix δ, δ1 > 0 small, P > 1 and c > 0. Is there a locally concave B(u,v,L,A) on Ω̂ = {0 ≤ A ≤ 1; u,v,L ≥ 0; uv ≤ δ; L ≤ P√(uv)} with 0 ≤ B ≤ u, B'_A ≥ 0, B'_A ≥ c·uL where uv ≤ L ≤ P√(uv), and uv·B'_L ≥ −δ1·uL?

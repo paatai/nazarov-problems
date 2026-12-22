@@ -26,7 +26,7 @@ for r in (1.0, 2.7, 9.0):
     assert np.abs((V @ V.conj().T / 4096).real - Sigma(r)).max() < 1e-12
 rs = np.r_[np.linspace(1, 12, 1101), np.linspace(12, 400, 4000)]
 d = np.array([np.linalg.det(Sigma(r)) for r in rs]); lam = np.array([np.linalg.eigvalsh(Sigma(r))[0] for r in rs])
-print(f'(A) min det Sigma(r), r>=1: {d.min():.5f} at r={rs[d.argmin()]:.2f}; min eigenvalue {lam.min():.4f} at r={rs[lam.argmin()]:.2f}; limit 1/16={1/16}; det at r=400: {d[-1]:.5f}')
+print(f'(A) min det Sigma(r), r>=1: {d.min():.3e} at r={rs[d.argmin()]:.2f}; min eigenvalue {lam.min():.2e} at r={rs[lam.argmin()]:.2f}; limit 1/16={1/16}; min det for r>=8.5: {d[rs>=8.5].min():.4f}')
 
 # ---------------- (B), (C)
 def lemma(Gam, Kx, dsg, tau):

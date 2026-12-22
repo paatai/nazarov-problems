@@ -153,8 +153,12 @@ Theorem 3 avoids this by a single jump, which gives only the weights 1/λ_j.
 
 **(c) Several special centres.** Two jumps at different points of I harm each other by a relative amount of order 1, so Theorem 4 allows only
 one special centre and direction. Dyadic pieces of a jump, with different directions on different scales, form a bounded function
-(their supports are disjoint), but at a given frequency all coarser pieces contribute oscillating terms of order 1/λ, so a change of
-direction from scale to scale at an end point is not handled; this is the situation of the "worst" phases of constructor_D.md.
+(their supports are disjoint), but at a given frequency all coarser pieces contribute oscillating terms of order 1/λ. More precisely, for an
+end-point centre the dual lives on one side of the jump; one-sidedness turns a step of the direction profile at frequency b into its Hilbert
+transform, i.e. an error (1/π)|ϑ-step| log(b/d)/b at distance d from b [heuristic]. This is the near-field logarithm at a junction of
+constructor_D.md in another form. For interior centres the window is two-sided and smooth and the error decays rapidly in d, which is why
+Theorem 2 allows arbitrary direction changes. So among phases that are centred on ≤ K intervals per dyadic block, the case that stays
+open is an end-point centre whose direction changes at unboundedly many scales (the "worst" phases of constructor_D.md).
 
 **(d) N132 and N133.** There the set E is an arbitrary measurable set, and a window adapted to the centre of the phases only helps when E contains
 an arc around that centre. For nonnegative coefficients and E ⊃ (-a, a), Wiener's inequality (p = 2; Bonami–Révész, Theorem 2) gives
@@ -164,5 +168,5 @@ use of nonnegative coefficients for the questions N132, N133 themselves.
 ## 8. Numerics [numerical]
 `code_A/sector_endpoint_socp.py` minimizes ∫_{-1}^0|Σv_je(λ_js)|ds over v in the sector |arg v| ≤ α with Σ Re v_j/j = 1 (a convex program; so
 the infimum of the ratio lies in [cos α · m(α), m(α)]) for four sets (dilation 1.5, random gaps in [1, 2], dyadic chain, Z ∪ (Z+½) with runs
-of 4): m(α) ∈ [0.546, 0.699] for N = 16 and [0.486, 0.690] for N = 48, α ∈ {0, π/8, π/4, 3π/8}, decreasing slowly in N; for these bounded-gap
+of 4): m(α) ∈ [0.546, 0.699] for N = 16 and [0.485, 0.690] for N = 48, α ∈ {0, π/8, π/4, 3π/8}, decreasing slowly in N; for these bounded-gap
 sets Theorem 3 gives a positive lower bound for every N.

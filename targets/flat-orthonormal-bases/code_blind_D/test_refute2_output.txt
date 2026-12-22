@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Output of test_refute2.py (floating point)
+random, |Re|<100, |Im|<10, T=1                 N= 40  S: min 0.496 mean 0.500 max 0.506   largest single 0.62   chain basis 1.12 
+random, |Re|<100, |Im|<100, T=1                N= 40  S: min 0.677 mean 0.695 max 0.714   largest single 1.14   chain basis 1.61 
+random, |Re|<100, |Im|<1000, T=1               N= 40  S: min 0.813 mean 0.818 max 0.825   largest single 1.22   chain basis 0.87 
+random, |Re|<300, |Im|<300, T=1                N= 60  S: min 0.907 mean 0.910 max 0.912   largest single 1.58   chain basis 2.10 
+random, |Re|<1000, |Im|<1000, T=1              N= 60  S: min 0.908 mean 0.914 max 0.918   largest single 1.58   chain basis 1.84 

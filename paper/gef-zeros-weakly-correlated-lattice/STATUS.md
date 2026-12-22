@@ -2,7 +2,24 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/gef-zeros-weakly-correlated-lattice
 
-Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied); revision 1 of 22 December 2026 changes credits only
+
+## Revision 1 (02:09 PT, 22 December 2026): credit for the tail; the paper stays FINAL
+
+The first construction of invariant matchings with the tail e^(-cR^4), for the zeros and for the Ginibre process, is Theorem 1.1 of Z. He, *Signed flux and invariant matchings at the scale of holes*
+(unrefereed manuscript, version 1.0, 15 December 2026, DOI 10.5281/zenodo.25225186). Two readers checked its proof independently, in a copy that lacks about one page of standard estimates, which they
+supplied (`catalog/recheck/sweep3_A.md`, Section 1.1; `catalog/recheck/deep_check_N063_B.md`). So the paper does not call it a claim any more. Three changes:
+
+1. Section 1.3, "Matchings and transportations": "were also claimed in an unrefereed manuscript of December 2026 [He26], which was removed from its repository" is replaced by "were first constructed by He
+   [He26, Theorem 1.1], in an unrefereed manuscript of 15 December 2026" and two sentences on the removed record and on the check of the proof; "Our proof is independent of it" is replaced by "The
+   construction in the present paper was found later and is different".
+2. Section 1.5 (6), Ginibre process: "as claimed in [He26]. Our proof is in a separate report" is replaced by "first constructed in [He26, Theorem 1.1]. A different proof, found later, is in a separate report".
+3. Reference [He26]: version number and date of the removal added.
+
+Title, theorems and proofs are unchanged. The paper auditors have not read the new sentences. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no
+warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version of 21 December 2026
 
 Final version of 21 December 2026, 18:09 PT. The results have passed the hostile audit and the blind reconstruction of the source report and are recorded on the sheets N073 and N063.
 
@@ -11,8 +28,10 @@ Final version of 21 December 2026, 18:09 PT. The results have passed the hostile
 
 | file | md5 |
 |---|---|
-| `main.tex` (750 lines) | 3b36438fe9f7e3f5161bf69f8857dd01 |
-| `main.pdf` (17 pages) | e34201f219f5c648e32c1df9a3171bca |
+| `main.tex` (750 lines), revision 1 | 79b7248be74196973689e1322882e1d5 |
+| `main.pdf` (17 pages), revision 1 | 0f0a926c61de27fc75bb5dfb75ef814f |
+| `main.tex`, version of 21 December | 3b36438fe9f7e3f5161bf69f8857dd01 |
+| `main.pdf`, version of 21 December | e34201f219f5c648e32c1df9a3171bca |
 
 Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull boxes;
 auxiliary files removed. The PDF contains a time stamp, so its md5 changes with every build. No git write command was run. The paper relies on no computation, so there is no

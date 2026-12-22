@@ -105,7 +105,7 @@ def part1(N, p, delta, tau, J=3):
           f"  - -> +: {o2:.3f} (pred. {np.exp(-2 * np.pi * m2):.3f});  cond = {np.linalg.cond(np.block([[Z + np.eye(2 * J), D], [D.conj(), Z.conj() + np.eye(2 * J)]])):.1f}")
 
 
-def part2(N, p, delta, tau, J=4, M=16, steps=4):
+def part2(N, p, delta, tau, J=3, M=16, steps=4):
     P = Sys(N, p, delta); line = []
     for it in range(steps + 1):
         B, h, mid, b0 = basis(P, tau, J); x = np.arange(M) / M
@@ -134,7 +134,7 @@ def part2(N, p, delta, tau, J=4, M=16, steps=4):
 
     def chord(v):
         F = lambda u: ((1 + 1j * R(u)) * np.exp(1j * (u - v))).real - 1.0
-        w = 0.3 * min(P.be, np.pi / 2 - P.be); u2 = brentq(F, v - 2 * P.be - w, v - 2 * P.be + w, xtol=1e-14)
+        w = 0.55 * min(P.be, np.pi / 2 - P.be); u2 = brentq(F, v - 2 * P.be - w, v - 2 * P.be + w, xtol=1e-14)
         return R(v) - ((1 + 1j * R(u2)) * np.exp(1j * (u2 - v))).imag
     vs = 0.1234 + np.arange(3) * P.per / 3; l0 = np.array([chord(v) for v in vs]); l1 = np.array([chord(v + P.per) for v in vs])
     im = np.abs(P.c.imag).min(); uu = np.linspace(0, P.per, 400)
@@ -144,5 +144,6 @@ def part2(N, p, delta, tau, J=4, M=16, steps=4):
 
 if __name__ == "__main__":
     print(__doc__)
-    for a in ((4, 1, .4, .4), (6, 1, .4, .4), (8, 3, .3, .35), (4, 1, .35, .4), (10, 3, .35, .4), (12, 3, .4, .4)): part2(*a)
-    for a in ((4, 1, .1, .12), (6, 1, .1, .12), (8, 3, .1, .12), (12, 3, .1, .12), (4, 1, .2, .24), (6, 1, .2, .24), (8, 3, .2, .24)): part1(*a)
+    # heights h = tau/delta: the k-th moment has the size e^{-2 pi k h}, which must stay above the rounding errors
+    for a in ((4, 1, .1, .12), (4, 1, .05, .06), (6, 1, .1, .12), (8, 3, .1, .12), (12, 3, .1, .12)): part1(*a)
+    for a in ((4, 1, .3, .25), (4, 1, .25, .2), (6, 1, .3, .25), (8, 1, .3, .25), (8, 3, .2, .16), (10, 3, .25, .2), (12, 3, .3, .25)): part2(*a)
