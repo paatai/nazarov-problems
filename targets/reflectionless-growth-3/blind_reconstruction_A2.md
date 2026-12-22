@@ -13,7 +13,7 @@ Curated by Paata Ivanisvili
 
 No correction of the statements is needed. The proofs use the allowed facts (V), (S), (L), the statements of `blind_statements_A.md`, and lemmas of my own report `blind_reconstruction_A.md` (quoted as A-3.2, A-4.1, …).
 
-**Status and times** (Pacific time, 22 December 2026). Statements file read 11:45 (md5 78df3cf2151a930a4344f395cd4ded2e). Level 1 throughout: `blind_hints_A2.md`, the constructor's reports, the sketch, audits, code of the folder and `reflectionless-growth-2` were not opened. The route was complete before any literature search.
+**Status and times** (Pacific time, 22 December 2026). Statements file read 11:45 (md5 78df3cf2151a930a4344f395cd4ded2e). Level 1 throughout: `blind_hints_A2.md`, the constructor's reports, the sketch, audits, code of the folder and `reflectionless-growth-2` were not opened. The route was complete before any literature search. First version with complete proofs 12:14; final version 12:37.
 
 **Route in a few lines.** (1) Between two consecutive atoms the field differs from its constant value on the atoms only by the fields of the two neighbours. Integrated over the gaps this gives an L¹ estimate that tends to 0 after rescaling a light solution, because light sequences have relatively small gaps. So every rescaled limit has a constant field almost everywhere; this forces full support and no mass at infinity, and (V), (S) identify the limit. (2) If all atoms to the left of −m are removed from a whole-line solution, the gaps grow, and the growth factor is monotone in the index. Letting m → ∞ one gets one whole-line solution D* such that D*_i/d_i is nonincreasing in i for every solution d. By the blow-down both solutions distribute the mass symmetrically at infinity, and a monotone quotient with equal averages at both ends is constant.
 
@@ -92,10 +92,19 @@ v^r > 0 is nondecreasing and v^l > 0 is nonincreasing in i. Let e^{(n)} solve F_
 - Infinite set, bounded above: reflect; this is the same family with −v instead of v.
 - Unbounded in both directions: number the points by ℤ in increasing order. By Corollary 3 with n = 1, k-reflectionless implies p_j = a + jh; the converse is (L). This is {L + jhv}. ∎
 
-## 8. Numerical checks
+## 8. Numerical checks (evidence only, no part of a proof)
 
-To be added.
+`code_blind_A/check_A2.py`, output `check_A2.txt`.
+- Lemma 5.1 with 15 gaps, random weights, random nondecreasing v^r and nonincreasing v^l (log-uniform in [e^{−3}, e^{3}]), β = 0.2 and 0.7: e_i/d_i is strictly decreasing in all 20 cases. Control with the values v_i^l in random order: the monotonicity fails (largest increase by a factor 7 for β = 0.2 and 1.5 for β = 0.7).
+- Lemma 5.2 for w = 1 (one whole-line solution is ℤ, so the gaps of P(1,1,1,…) have to be nonincreasing), β = 0.3, 0.5, 0.8: all quotients of consecutive gaps are < 1 (100 gaps; the atoms beyond are replaced by the density of the blow-down limit).
+- Theorem 1 for w = 1: the local exponents of the mass of [0,R] increase towards 1+β/2: 1.097, 1.120, 1.133 → 1.15; 1.174, 1.205, 1.223 → 1.25; 1.277, 1.323, 1.351 → 1.40.
 
 ## 9. Literature
 
-To be searched later (once for the three reports, after the proofs are written).
+Searched 12:35–12:36, after the proofs of the three reports had been written; four searches and the texts they returned. No text from a copy of this repository appeared in the results.
+
+Verdict: I did not find the statements in the literature (a short search, not a proof of novelty). The closest texts:
+- B. Jaye, F. Nazarov, M. C. Reguera, X. Tolsa, The Riesz transform of codimension smaller than one and the Wolff energy, arXiv:1602.02821: for s ∈ (d−1,d) the measures m_d, ℋ^{d−1}|_L and Σ_{j∈ℤ}ℋ^{d−1}|_{L+jv} are given as examples of reflectionless measures, and a full description of the reflectionless measures is called "an interesting open problem".
+- A. Georgakopoulos, M. N. Kolountzakis, On particles in equilibrium on the real line, Proc. Amer. Math. Soc. 145 (2017): identical particles on the whole line, repelling force a strictly decreasing function of the distance, finite one-sided forces. If a gap of maximal or minimal length exists, the configuration is an arithmetic progression (Theorem 1). This is the maximum principle for the gaps, here (P2) of report A.
+- arXiv:2610.06944 (October 2026): identical particles, force |t|^{−s} with 1 < s ≤ 2: every equilibrium is an arithmetic progression. The proof uses recurrence of a random walk with long-range jumps. The paper says that s ≤ 1 is not covered.
+In our problem 0 < β < 1: already for equally spaced points the one-sided forces are infinite and only their differences converge, and the corresponding random walk on equally spaced points is transient (jump probabilities of order |j|^{−1−β}). So Theorem 2 and Corollary 3 are not contained in these results, already for equal masses.

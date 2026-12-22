@@ -1,3 +1,1 @@
-n= 12: 69 bodies, largest n^2 D(M)/delta = 6.241 for q=6 l_1.0-sum, size ratio 0.2;  near the ball, degree 4: 3.600
-n= 20: 69 bodies, largest n^2 D(M)/delta = 8.022 for q=10 l_1.0-sum, size ratio 0.2;  near the ball, degree 4: 4.348
-n= 50: 69 bodies, largest n^2 D(M)/delta = 11.930 for q=2 l_1.0-sum, size ratio 0.2;  near the ball, degree 4: 5.241
+n= 12: 45 bodies pass the invariance test, 0 do not; largest n^2 D(M)/delta = 6.24 (q=6 l_1.0-sum); l_1-sum, q=1, 2, n/2: 5.47, 5.84, 6.24; near the ball, degree 4: 3.60

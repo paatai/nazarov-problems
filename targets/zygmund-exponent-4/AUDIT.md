@@ -9,7 +9,7 @@ Curated by Paata Ivanisvili
 1. **Lemma 1** (`constructor_A.md`): in an approximate recurrence of order n whose coefficient vector has norm 1, the values at N unknown positions, anywhere, cost a factor (C₀(n+1))^(2N−1).
 2. **Theorem 2, Corollary 3, Proposition 4** (`constructor_A.md`): dust with L scales, with an additional term L; superseded by 3.
 3. **Theorem 6, Corollary 7** (`constructor_A2.md`): log C(E,Λ) ≤ C(R/μ)(1 + AΣρ_j + AΣ1/Q_j) log(2AR/μ) if d₁ ≤ μ/4, ρ_j ≤ 1/64, Q_j ≥ 16A; any number of scales.
-4. **Theorem X** (`theorem_X.md`, found in the audit): log C(E,Λ) ≤ C(R/μ)(1 + AΣρ_j·log(2R/μ)) if ρ_j ≤ c₀/A, for all integer ratios ≥ 2 and any number of scales. (The hypothesis d₁ ≤ μ/4 in the file is not needed, see the note at its end.) With Corollary X2 it answers Problem 8.4 of `paper/zygmund-exponent` in the positive: O(n log n) with probability at least 1 − 13/(n+1)², uniformly in the ratios and in Λ.
+4. **Theorem X** (`theorem_X.md`, found in the audit): log C(E,Λ) ≤ C(R/μ)(1 + AΣρ_j·log(2R/μ)) if ρ_j ≤ c₀/A, for all integer ratios ≥ 2 and any number of scales. (The hypothesis d₁ ≤ μ/4 in the file is not needed, see the note at its end.) It answers Problem 8.4 of `paper/zygmund-exponent` completely (next section).
 5. **Theorem 2 of the blind report** (`blind_reconstruction_A.md`, Section 6, found in the reconstruction): the bound of 3 without the factors A, for Q_j ≥ 8, ρ_j ≤ 1/64 and at least four cells of length d₁.
 6. **Lemma D** (`addendum_density.md`, found while recording): if ρ_j ≤ 1/(n+1), L ≤ n, n ≥ 63 and all ratios are ≥ 2, then μ ≥ |I|/5 for every placement.
 7. **Theorem Y of the second reader** (`check_theorem_X.md`, Section 4): the bound of 4 without the factor A and for ρ_j ≤ c₀, if all ratios are at least 8.
@@ -28,10 +28,22 @@ On the sheet: 1, 3, 4. Items 5, 6 and 7 are not on the sheet (see "Results that 
 | `audit_hostile_A2.md`, final | a4b6280b0e6ca68c5e234e8fb4956583 |
 | `blind_reconstruction_A.md`, final | 3a288c9828deeab7e8e2ff7f3439a991 |
 | `theorem_X.md`, checked version | 9c8cdadfd6406e4dab5c358c9add009a |
-| `theorem_X.md` with the note after the check | cd501947f862c1a522b70cdaa0de9ef6 |
+| `theorem_X.md` with the note after the check | dfec462199900d78ca4b88cfd0b2e637 |
 | `check_theorem_X.md` | 8f33270088e70d61169b3158553e5e42 |
 | `check_blind_theorem_2.md` | 363fe66ec3e592876dc6d4d54231d7c5 |
 | `addendum_density.md` | d5fba3b9e3a570c6865760dda5f3bf1c |
+
+## What this means for Problem 8.4 of `paper/zygmund-exponent`
+
+**Answered completely: yes, in the positive.** The question (`main.tex`, lines 725–727): from an arc I one removes, at each of L ≍ n levels d_j = d₁Q^(1−j), one hole of length d_j/(n+1) in each d_j-cell, at independent uniform positions, n ≍ R/μ. Is log C(E,Λ) = o(n²), with high probability and uniformly in Q and Λ ∈ 𝒵_R?
+
+*Answer.* Let K ≥ 1, n ≥ 63, L ≤ Kn, and let all ratios be integers ≥ 2 (they may differ). With probability at least 1 − 2·9^K/(n+1)² we have μ ≥ ½·3^(−K)|I|, and then log C(E,Λ) ≤ C_K·n·log n for all R with 1 ≤ R ≤ Knμ and all Λ ∈ 𝒵_R. The constant C_K depends only on K; the exceptional event depends neither on R nor on Λ; there is no condition on d₁, M or |I|.
+
+- *All parts of the question are covered:* L ≍ n and n ≍ R/μ with any constants (n = [8R/μ], the choice of the paper, is contained); every integer Q ≥ 2, as in the paper's definition of its sets; uniformity in Λ; probability tending to 1 as n → ∞, uniformly in Q.
+- *More than was asked:* n·log n in place of o(n²). For R = 1 and short arcs this is the right order up to the logarithm: C(E,Λ) ≥ C(I,Λ) because E ⊂ I, and item (5) of the last subsection of the sheet has B₂ spectra with log C(I,Λ) ≥ c/|I|. Whether the logarithm is needed is not known (and was not asked).
+- *For a fixed placement* the bound is C·K²·A·n·log(2Kn) with A = |I|/μ. That A is bounded for every placement is Lemma D (item 6), which has not been checked and is not used.
+- *What it does not mean.* A positive answer was necessary for β* < 2. So a possible obstacle to β* < 2 is removed, but β* < 2 is not proved. The other problems in Section 8 of the paper are not touched.
+- *Where the proof is:* `theorem_X.md` (Theorem X; statement (P) for the probability; items 2 and 3 of the note at its end for the constants K). Checked in `check_theorem_X.md`, which says "Answer to Problem 8.4: YES"; its remark 2 is the case L ≤ Kn.
 
 ## Checks
 
@@ -62,7 +74,7 @@ On the sheet: 1, 3, 4. Items 5, 6 and 7 are not on the sheet (see "Results that 
 
 - The sheet has the complete proof of Lemma 1 (short) and the ideas of the other proofs.
 - Theorem X is on the sheet without the hypothesis d₁ ≤ μ/4, which the second reader found superfluous; the recorder checked the two places where it was used.
-- Problem 8.4 is stated on the sheet for all Λ with R(Λ) ≤ nμ (in the reports 8R(Λ) ≤ nμ), because n = [8R/μ] in the paper. This is the same theorem with R = nμ; only the absolute constant changes.
+- Problem 8.4 is stated on the sheet with a constant K (L ≤ Kn, 1 ≤ R ≤ Knμ); in Corollary X2 the probability is given for L ≤ n and 8R(Λ) ≤ nμ. The step from one to the other is two lines (note at the end of `theorem_X.md`, items 2 and 3; written by the recorder, item 2 also in the second reader's remarks).
 - The theorem on small periodic holes, which was on the sheet before, is contained in Theorem X (there A ≤ e^1.2). It is now a paragraph; its proof is in `targets/zygmund-exponent-3/audit_hostile_A.md`, Section 5.
 - Two relative references ("the previous subsection") in the subsection on dense regions were made explicit.
 
@@ -87,8 +99,8 @@ On the sheet: 1, 3, 4. Items 5, 6 and 7 are not on the sheet (see "Results that 
 ## Statements in papers of the project
 
 None becomes false. In `paper/zygmund-exponent/main.tex` (version 1.4, final; not changed):
-- line 725–727, Problem 8.4 (multi-scale dust): answered in the positive by Theorem X;
+- line 725–727, Problem 8.4 (multi-scale dust): answered completely, in the positive, by Theorem X; a dated note there would be useful;
 - lines 141, 595, 696, 730 and 733 speak of periodic holes with at most n levels: correct, but Theorem X needs no periodicity and no bound on the number of levels (for holes of relative size ≤ c₀/A). In line 730 the sets excluded as examples for β* > 1 could be extended.
 `targets/zygmund-exponent-3/AUDIT.md`, line 57 ("Holes at irregular places …" under "What stays open") is outdated.
 
-Recorded on the sheet N133 on 22 December 2026, 12:33 PT (status unchanged: partial).
+Recorded on the sheet N133 on 22 December 2026, 12:36 PT (status unchanged: partial).

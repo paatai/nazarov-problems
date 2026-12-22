@@ -2,14 +2,17 @@ Curated by Paata Ivanisvili
 
 # STATUS: `paper/jacobi-higher-order-szego-2/` (problem N149, second paper)
 
-**Title.** A Jacobi counterpart of Simon's higher-order Szegő conjecture, II: zeros of multiplicity at most four. 20 pages.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-**Status: draft 1, before the paper audits.** Written 22 December 2026, 10:50–11:45 PT.
+**Title.** A Jacobi counterpart of Simon's higher-order Szegő conjecture, II: zeros of multiplicity at most four. 21 pages, 23 references, `amsart`. Draft 1: 22 December 2026, 10:50–11:45 PT. Version 1: 12:35 PT.
+
+**Paper audits.** `AUDIT_paper_1.md` 04965c7d2720507e1b49185244e29a62 (0 fatal, 0 major, 11 minor); `AUDIT_paper_2.md` 6fe83c0368a0e925205434382845ac4c (0 fatal, 0 major, 6 minor). Both read draft 1 line by line, independently, and found every statement correct and every proof complete. **Changes:** `REVISIONS.md`; no theorem, proof or number changed. All fixes of both audits are applied; where both treat the same sentence, the text of audit 1 was taken. Three short additions of the merge (wording before (1.6), credit to Du's Theorem 5.9, one sentence on Theorem 15 of the sheet) and the items 2-2, 2-5, 2-6 have been read only by the author of audit 2, who did the merge.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 8b283bcc60ddac63974eb207359e5f0b |
-| `main.pdf` | 1a92aefa0198055a2a85bd06beeb8bc4 |
+| `main.tex` | 4f87533b2cee0a04e7f8fdab91e70766 |
+| `main.pdf` (changes with every build) | 36dc9904a52c93023481d59100510d29 |
+| `code_audit1/fixes.diff`, `code_audit2/fixes.diff` | ed4d2329de0985ba4d29f60219b1094e, 30bc9f46fcf2bae40c215b9d4d6955ef |
 
 **Why a second paper.** The first paper (`paper/jacobi-higher-order-szego/`, `main.tex` md5 46313e319d855798f3564dbb7a6d77b7, 24 pages, finished) does not contain these results, and they need about 15 pages of proofs. The second paper is self-contained; from the first one it uses only statements for comparison (Theorems 1–6, Proposition 7.2), never in a proof.
 
@@ -53,14 +56,16 @@ No claim goes beyond the sheet, except Proposition 8.4 and the example.
 - Section 8: as blind A, Sections 2–5. Section 9: truncation on ℤ (Lemma 5.1(b)) instead of on the half-line; the gauge is part of the statement, so the formulas with L, R, V, N of the sources are not needed.
 - Fixes F1 (credits: Golinskii–Zlatoš, Du, Yan, Piao) and the credits to Damanik–Killip–Simon and Missaoui are in Section 1.5. F2 is contained in the wording before Lemma 6.2.
 
-## 4. What a referee should check first
+## 4. Checks
 
-1. Lemma 3.1, Steps 2 and 3: no terms of order t² and t⁴; the expansion of the period matrix near θ_k; the limit of rational angles (the same resonances for θ^{(ν)} and θ, also with the critical points of type 1).
-2. Lemma 5.3: comparison of J(α) and J(0), the vanishing of ∫W_A log(1−zf_0), the factor ½.
-3. Lemma 6.2: division by s at 0 and π; case (K1) for the quadruples (ω_1,ω_2,ω_3,φ_4).
-4. Proposition 4.1: order of the choices (first δ_0, then δ); the definition of "negligible" has δ_0 only in front of E, not in front of ‖v‖².
-5. Theorem 2, (ii) ⇒ (i): uniform ℓ² bound for x^{(n)}−Γ(α^{[n]}).
-6. Section 9: the gauges for J and for its truncations differ by a constant orthogonal matrix.
+| Part of the paper | Checks |
+|---|---|
+| Theorems 1–4, Corollaries 1.1, 1.2, Remark 1.3 | hostile audit and blind reconstruction of the target; both paper audits |
+| Lemmas 3.1, 5.1(a), 5.3 (proofs of the writer), Lemma 6.2 with the factor δ^{1/3}, truncation on ℤ in Section 9 | both paper audits, line by line |
+| Proposition 8.4 | blind reconstruction A (Theorem A′); both paper audits |
+| Example after Corollary 1.1; example after Theorem 1 (audit 2) | first: both paper audits; second: only audit 2, one-line computation |
+
+Numerical checks by both auditors, with separate programs: `code_audit1/`, `code_audit2/`.
 
 ## 5. Checks by the writer
 
@@ -70,9 +75,11 @@ Bibliographic data: new entries (Damanik–Killip–Simon, Gamboa–Nagel–Roua
 
 ## 6. Open (Section 1.7 of the paper)
 
-(1) A zero of A of multiplicity at least 6 in (−2,2). (2) A(2)A(−2) = 0 and some zero of A in [−2,2] of multiplicity at least 4 (zeros at ±2 of multiplicity at least 4; multiplicity 4 in (−2,2) together with a double zero at 2 or −2).
+(1) A zero of A of multiplicity at least 6 in (−2,2). (2) A(2)A(−2) = 0 and some zero of A in [−2,2] of multiplicity at least 4 (zeros at ±2 of multiplicity at least 4; multiplicity 4 in (−2,2) together with a double zero at 2 or −2). In case (1) with A(±2) ≠ 0 the condition is known for dj ∈ ℓ⁶ (Theorem 15 of the sheet, 12:27 PT); the paper mentions this and does not prove it. Theorem 15 is planned as a new section of this paper.
 
 ## 7. Proposed dated note for the first paper (not applied)
+
+Written before Theorem 15 of the sheet was recorded. If the note is used, add that for A(±2) ≠ 0 the case dj ∈ ℓ⁶ is settled for zeros of every multiplicity in (−2,2).
 
 The first paper calls the case of one zero x_0 ≠ 0 of multiplicity 4 open (Section 1.6 "What is open", Section 10, items 1 and 2). This is outdated. Proposed replacements for `paper/jacobi-higher-order-szego/main.tex` (md5 46313e319d855798f3564dbb7a6d77b7); each old text occurs exactly once, and a copy with all four changes compiles without warnings (24 pages).
 

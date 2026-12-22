@@ -1,6 +1,6 @@
 """Curated by Paata Ivanisvili
 The dual function T = sum_j F_j G_j of Section 2 of the report for the sets of Corollary 2, F_j built from the junctions in a window [2^j/w, w 2^j) of FIXED width only, as in the proof.
-Difference to the proof (to have small constants): at junctions outside of [N/2,4N] the exponent -beta or 1-beta is chosen so that the partial sums stay bounded; m=1; few auxiliary points.
+Difference to the proof (to have small constants): at junctions outside of [N/2,4N] the exponent -beta (only if beta<=1/2) or 1-beta is chosen so that the partial sums stay small; m=1; few auxiliary points.
 Printed: C1 = max_j ||F_j||_inf, L2 = max_j sqrt(N)||F_j||_2, the linear leakage max lam|sum_j E_j(lam) - u/lam|, then for some eta: sup|T|, total relative error, and the resulting lower bound
 (1-err)/sup|T| for int|f| / sum_{lam>=2^j0}|a_lam|/lam, for coefficients with these phases and support in {lam >= 2^j0}.
 The last column is a control: the same error if the outer functions G_j have the frequencies -k in place of +k; it grows with the number of blocks."""
@@ -20,7 +20,7 @@ def build(th, pat, w=8, m=1, j0=4, s0=.5, s1=.5, dec=2.):
         for l in near: ex += [l] if be[l] > .25 else []; sig[l] = (1 - be[l]) if be[l] > .25 else -be[l]
         tot = sum(sig.values())
         for l in sorted([l for l in I if l not in near], key=lambda l: abs(np.log(al[l] / N))):
-            up = be[l] > 1e-9 and abs(tot + 1 - be[l]) < abs(tot - be[l]); ex += [l] if up else []; sig[l] = 1 - be[l] if up else -be[l]; tot += sig[l]
+            up = be[l] > .5 + 1e-9 or (be[l] > 1e-9 and abs(tot + 1 - be[l]) < abs(tot - be[l])); ex += [l] if up else []; sig[l] = 1 - be[l] if up else -be[l]; tot += sig[l]
         M = max(4, int(np.ceil(4 * (tot + m + dec)))); nus = [(c0 - (a - 1) / 4 + np.round(-N * (s0 + s1 * (a - 1)) - 2 * a), .25) for a in range(M, 0, -1)]
         f = S([q for q, _ in nus] + [al[l] for l in I], [.25] * M + [be[l] for l in I], [M + i for i, l in enumerate(I) if l in ex], m); q = (lam >= N) & (lam < 2 * N); mu = lam[q]; K = min(128 * N, G // 4)
         x, E = interpolate(f, mu, u[q] / mu, .1234567, K); _, Fj = synth(E, .1234567, K, G); F.append(Fj); n2 = max(n2, np.sqrt(N * (abs(E) ** 2).sum()))

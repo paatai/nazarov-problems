@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A3: constant projections, and constant maximal sections outside a set of small measure, in every dimension (N110)
 
-**Object:** `constructor_A3.md`, md5 afbfba82b80d17f11e43f0edf3699b66 (105 lines); statements `blind_statements_A3.md`, md5 fadb015d61549e5ea2d67001f5ef7c96 (the same statements). Used as verified: `constructor_A2.md` (md5 4e6fb612d4a3fa2815ff8188c901de4b, unchanged) and `supplement_A2.md`; their audit is `audit_hostile_A2.md`. Tuesday 22 December 2026, PT: start 12:07, first version 12:24, final version below. Of the `blind_*` files I opened only the statements. My programs and outputs: `code_audit_A3/`.
+**Object:** `constructor_A3.md`, md5 afbfba82b80d17f11e43f0edf3699b66 (105 lines); statements `blind_statements_A3.md`, md5 fadb015d61549e5ea2d67001f5ef7c96 (the same statements). Used as verified: `constructor_A2.md` (md5 4e6fb612d4a3fa2815ff8188c901de4b, unchanged) and `supplement_A2.md`; their audit is `audit_hostile_A2.md`. Tuesday 22 December 2026, PT: start 12:07, first version 12:24, FINAL 12:37. Of the `blind_*` files I opened only the statements. My programs and outputs: `code_audit_A3/`.
 
 Notation as in the reports: M_K(u) largest section, P_K(u) projection, κ = κ_{d−1}, γ = ½|S^{d−2}|, S = √(1−⟨u,e⟩²), q = 1/(1−S²), θ = S d/dS, ρ_d(t) = c_d(1−t²)^{(d−4)/2}, 𝒜_d the average with this density, W = g − 𝒜_dg.
 
@@ -18,7 +18,7 @@ Notation as in the reports: M_K(u) largest section, P_K(u) projection, κ = κ_{
 
 I found no gap. No fix concerns a statement or a step of a proof, except one missing half-sentence (R3). **N110 stays PARTIAL; the bodies are bodies of revolution, so this is not a step towards a counterexample.**
 
-**A stronger statement with a shorter proof (Section 6; mine, one reader so far).** For every d ≥ 4 the quadratic term in the second-order equation has a *positive kernel*. So the solution with W > 0 on all of (0,1) exists in every dimension. Hence Theorem 1 of the second report holds for all d ≥ 3, with the good directions {a₀ ≤ |⟨u,e⟩| ≤ a₁}, and its Theorem 3 for all 2 ≤ k < n. This contains Theorems 4 and 5 and makes Section 3 of the report unnecessary. I recommend a second reader for Section 6 before the record is made.
+**A stronger statement with a shorter proof (Section 6; mine, one reader so far).** For every d ≥ 7 (in fact for every d ≥ 4) the quadratic term in the second-order equation has a *positive kernel*. So the solution with W > 0 on all of (0,1) exists in every dimension. Hence Theorem 1 of the second report holds for all d ≥ 3, with the good directions {a₀ ≤ |⟨u,e⟩| ≤ a₁}, and its Theorem 3 for all 2 ≤ k < n. This contains Theorems 4 and 5 and makes Section 3 of the report unnecessary. I recommend a second reader for Section 6 before the record is made.
 
 ## 2. Required fixes (all minor)
 
@@ -55,13 +55,13 @@ I found no gap. No fix concerns a statement or a step of a proof, except one mis
 * `step1_d7.py`: Step 1 of Lemma 11 for d = 7, exactly as in the text (S₀ = 0.4, S₁′ = 0.9, σ = 0.2, h = σ/N). For N = 4, 8, 16, 32: sup|𝒜₃g⁰| = 4.2, 3.1, 2.3, 1.6 (the predicted rate h^{1/2}); sup|Γ| = 1.3, 0.22, 0.036, 0.006; sup|Q⁰−a²| = 1.7, 0.43, 0.11, 0.025; min W² = 0.34, 1.30, 1.28, 1.27. The claim 𝒱₇(g⁰) = q on [0.4,0.9] holds up to 3·10^{−5} (discretization).
 * `example_d7.py` (output `example_d7.txt`): d = 7, g constant on [0,0.1], W > 0 on [0.32,0.45], W < 0 on [0.53,0.62], W > 0 on [0.70,0.78]; the variance equation holds there up to 3·10^{−7}. For the bodies K_{ε,w₀} let r = (κ₆−M_K)/(γε²) − 1:
 
-| ε | max abs r on the three intervals, before the correction | after two Newton steps, at 15 other S | max abs(w−w₀) | 12th/24th singular value of the derivative |
+| ε | max abs r on the three intervals, before the correction | after two Newton steps, at 15 other S | max abs(w−w₀) | 12th singular value of the derivative |
 |---|---|---|---|---|
-| 0.002 | 6.7·10^{−5} | 1.6·10^{−7} | 3.0·10^{−2} | 9.6·10^{−5} (24th) |
-| 0.001 | 1.7·10^{−5} | 5.6·10^{−8} | 7.0·10^{−3} | 1.03·10^{−4} |
-| 0.0005 | 4.2·10^{−6} | 4.3·10^{−8} | 1.7·10^{−3} | 1.05·10^{−4} |
+| 0.002 | 6.7·10^{−5} | 1.6·10^{−7} | 3.0·10^{−2} | 2.43·10^{−3} |
+| 0.001 | 1.7·10^{−5} | 5.6·10^{−8} | 7.0·10^{−3} | 2.45·10^{−3} |
+| 0.0005 | 4.2·10^{−6} | 4.3·10^{−8} | 1.7·10^{−3} | 2.46·10^{−3} |
 
-  So r and the correction are O(ε²), and the right inverse does not deteriorate as ε → 0. P_K, computed from the area measure, is constant up to 6·10^{−15}; min q_H = 0.50, 0.75, 0.87; no other translate gives a larger section (scan of |τ−τ_K| ≤ 0.03; the sixth root of the volume is concave).
+  So r and the correction are O(ε²), and the right inverse does not deteriorate as ε → 0. P_K, computed from the area measure, is constant up to 6·10^{−15}; min q_H = 0.50, 0.75, 0.87; no other translate gives a larger section (scan of |τ−τ_K| ≤ 0.03; there the sixth root of the volume is concave, as the Brunn–Minkowski theorem says).
 * The same program with the argument `one` (output `example_d7_one.txt`): **one** interval [0.30,0.80] with W > 0 (W²/ℬ₇q ≥ 1.14), as Section 6 predicts; r goes from 5·10^{−6} to 3·10^{−8} for ε = 0.001, and the 12th singular value is 4.8, 5.0, 5.1·10^{−3} for ε = 0.004, 0.002, 0.001.
 
 ## 6. A stronger version: W > 0 in every dimension (mine; needs a second reader)
@@ -106,7 +106,7 @@ with bounded kernels: R(S) = S^{−2}∫₀^S∫₀^SG(y)G(z)r(y/S,z/S)dydz, W(S
 
 > **Lemma 7′.** Let d ≥ 7. The function g_* of Lemma 6 of the second report extends to a smooth function on (0,1) with Var g_*(St) = q, θg_* > 0 and W_* > 0.
 
-*Proof.* The formula (ii) holds for g_* on (0,s₀): apply it to the functions g_ϱ of Lemma 8 there and let ϱ → 0. So G_* = θg_* > 0 solves (6.3) with 𝒬 = q₂ = ℬ_dq = ΣS^{2n}/μ_{2n}, θq₂ > 0. By the remarks above it extends to (0,1) as a positive smooth solution, with W_* > 0. Then θ(ℬ_dVar g_*−q₂) = 0 on (0,1) and Var g_* = q near 0; so ℬ_d(Var g_*−q) = 0, and Var g_* = q by injectivity. ∎
+*Proof.* The formula (ii) holds for g_* on (0,s₀): apply it to the functions g_ϱ of Lemma 8 there and let ϱ → 0 (the estimates are in the next proof). So G_* = θg_* > 0 solves (6.3) with 𝒬 = q₂ = ℬ_dq = ΣS^{2n}/μ_{2n}, θq₂ > 0. By the remarks above it extends to (0,1) as a positive smooth solution, with W_* > 0. Then θ(ℬ_dVar g_*−q₂) = 0 on (0,1) and Var g_* = q near 0; so ℬ_d(Var g_*−q) = 0, and Var g_* = q by injectivity. ∎
 
 > **Lemma 8′.** Let d ≥ 7, 0 < S₀ < S₁ < 1. There is g₀ ∈ C^∞[0,1], constant near 0, with Var g₀(St) = q(S) and W₀ > 0 on [S₀,S₁].
 

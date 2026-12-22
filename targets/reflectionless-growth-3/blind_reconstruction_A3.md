@@ -14,7 +14,7 @@ Curated by Paata Ivanisvili
 
 No correction of the statements is needed. The proofs use the allowed facts (V), (P), (R), (W), the statements of `blind_statements_A.md`, and lemmas of my reports `blind_reconstruction_A.md` and `blind_reconstruction_A2.md` (quoted as A-3.2, A2-3.1, …).
 
-**Status and times** (Pacific time, 22 December 2026). Statements file read 11:58 (md5 3fea3d49681bc2e55d0a2a3ffc222679). Level 1 throughout: `blind_hints_A3.md`, the constructor's reports, the sketch, audits, code of the folder and `reflectionless-growth-2` were not opened. The route was complete before any literature search.
+**Status and times** (Pacific time, 22 December 2026). Statements file read 11:58 (md5 3fea3d49681bc2e55d0a2a3ffc222679). Level 1 throughout: `blind_hints_A3.md`, the constructor's reports, the sketch, audits, code of the folder and `reflectionless-growth-2` were not opened. The route was complete before any literature search. First version with complete proofs 12:31, revised 12:34; final version 12:37.
 
 **Route in a few lines.** Cut the mass axis (0,∞) into small cells, keeping the intervals of S as cells, and solve the discrete half-line problem for the cell masses. A compactness proposition (Section 4) shows that the solutions converge: no mass escapes, because a gap estimate in L¹ excludes a confining linear field; and cells do not clump, because of the repulsion across a cut. The limit is k-reflectionless by (V) and has exactly the mass structure S. Uniqueness: by (W) a given solution is approximated in a window by discrete systems with a convex external field; the monotone-quotient lemma A-4.1 bounds them by the confined finite systems, whose limit is again a solution. So there is one solution whose quantile function dominates that of every other one, and the equation at the two atoms forces equality.
 
@@ -112,10 +112,18 @@ If m_l ≤ 4^{−l}s_0 for l ≤ k, the bracket is ≤ C′s_0 (because β < 1),
 
 **8.7. The equivalent formulation.** Let μ be a positive measure on [0,∞), finite on bounded sets, of infinite mass, S its mass structure, ν the measure just constructed, G(x) = μ([0,x]), T = X_ν∘G (with X_ν(0) := X_ν(0+)). T is nondecreasing. We have {s : X_ν(s) ≤ y} = (0,N_ν(y)], and μ{x : T(x) ≤ y} = μ{x : G(x) ≤ N_ν(y)}; if N_ν(y) is not in the interior of an S-interval, this is N_ν(y), and it never is in the interior, since X_ν is constant on S-intervals. So T_#μ = ν. T is constant on no set of positive non-atomic mass and maps different atoms to different points, because the maximal constancy intervals of X_ν are exactly the S-intervals. So the atoms of T_#μ are the images of the atoms of μ, with the same masses and in the same order. Conversely, for a given S let X_0(r) = u′ if r ∈ (u,u′] ∈ S and X_0(r) = r if r > 0 lies in no S-interval; μ = (X_0)_#dr is finite on bounded sets, of infinite mass, and has the mass structure S. If T is as in the statement, then T_#μ is k-reflectionless, of infinite mass and supported in [T(0),∞). For an atom x of μ the set {x′ < x : T(x′) = T(x)} contains no atom and has no mass, so the mass interval of the atom T(x) of T_#μ is that of x; there are no other atoms. So T_#μ has the mass structure S. ∎
 
-## 9. Numerical checks
+## 9. Numerical checks (evidence only, no part of a proof)
 
-To be added.
+`code_blind_A/check_A3.py`, output `check_A3.txt`: a_0 = a_1 = 1, S = ∅ or S = {(1,2.5]}, β = 0.3 and 0.7, total mass m = 4 or 8 behind the two atoms, cells of length h = 1/2, 1/4, 1/8, 1/16, finite confined systems (the functions Z_n^{(k)} of Section 6), relative residuals ≤ 10^{−14}.
+- For fixed m the positions at the masses s = 0.5, 2, 3 converge as h → 0; the differences are halved at each step (for example β = 0.3, S = ∅, m = 8, s = 2: 3.0717, 3.1896, 3.2476, 3.2762).
+- All positions decrease when m grows, as the monotonicity in the number of atoms requires.
 
 ## 10. Literature
 
-To be searched later (once for the three reports, after the proofs are written).
+Searched 12:35–12:36, after the proofs of the three reports had been written; four searches and the texts they returned. No text from a copy of this repository appeared in the results.
+
+Verdict: I did not find the statements in the literature (a short search, not a proof of novelty). The closest texts:
+- B. Jaye, F. Nazarov, M. C. Reguera, X. Tolsa, The Riesz transform of codimension smaller than one and the Wolff energy, arXiv:1602.02821: for s ∈ (d−1,d) the measures m_d, ℋ^{d−1}|_L and Σ_{j∈ℤ}ℋ^{d−1}|_{L+jv} are given as examples of reflectionless measures, and a full description of the reflectionless measures is called "an interesting open problem".
+- A. Georgakopoulos, M. N. Kolountzakis, On particles in equilibrium on the real line, Proc. Amer. Math. Soc. 145 (2017): identical particles on the whole line, repelling force a strictly decreasing function of the distance, finite one-sided forces. If a gap of maximal or minimal length exists, the configuration is an arithmetic progression (Theorem 1). This is the maximum principle for the gaps, here (P2) of report A.
+- arXiv:2610.06944 (October 2026): identical particles, force |t|^{−s} with 1 < s ≤ 2: every equilibrium is an arithmetic progression. The proof uses recurrence of a random walk with long-range jumps. The paper says that s ≤ 1 is not covered.
+In our problem 0 < β < 1: already for equally spaced points the one-sided forces are infinite and only their differences converge, and the corresponding random walk on equally spaced points is transient (jump probabilities of order |j|^{−1−β}). I found nothing on prescribed mass structures (Theorems 1 and 3).

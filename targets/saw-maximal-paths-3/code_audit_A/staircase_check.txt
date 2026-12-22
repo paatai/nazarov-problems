@@ -1,0 +1,56 @@
+Curated by Paata Ivanisvili
+loads of the flow of 3.3 (difference vectors u, no coordinate near 0); bounds of the text: h=1: 1-1/(2n), h=2: 1, h=3: 1-1/(4n^2), h=4: 1, h=5: 1
+  d=2 (n=1, entries <= 60): max load  h=1: 0.000000 (<= 0.500000)  h=2: 1.000000 (<= 1.000000)  h=3: 0.000000 (<= 0.750000)  h=4: 1.000000 (<= 1.000000)  h=5: 0.000000 (<= 1.000000)
+  d=3 (n=2, entries <= 60): max load  h=1: 0.500000 (<= 0.750000)  h=2: 1.000000 (<= 1.000000)  h=3: 0.751938 (<= 0.937500)  h=4: 0.761702 (<= 1.000000)  h=5: 0.751938 (<= 1.000000)
+  d=4 (n=3, entries <= 60): max load  h=1: 0.668203 (<= 0.833333)  h=2: 1.000000 (<= 1.000000)  h=3: 0.779315 (<= 0.972222)  h=4: 0.781547 (<= 1.000000)  h=5: 0.669232 (<= 1.000000)
+  d=5 (n=4, entries <= 24): max load  h=1: 0.751462 (<= 0.875000)  h=2: 1.000000 (<= 1.000000)  h=3: 0.813413 (<= 0.984375)  h=4: 0.807267 (<= 1.000000)  h=5: 0.657896 (<= 1.000000)
+  d=6 (n=5, entries <= 14): max load  h=1: 0.801199 (<= 0.900000)  h=2: 1.000000 (<= 1.000000)  h=3: 0.840559 (<= 0.990000)  h=4: 0.838555 (<= 1.000000)  h=5: 0.673040 (<= 1.000000)
+  violations: 0
+  d=2 m=3 |L_m|=12 |D_m|=4: only 0 disjoint chains
+  d=2 m=3 |L_m|=12 |D_m|=4: only 0 disjoint chains
+  d=2 m=3 |L_m|=12 |D_m|=4: only 0 disjoint chains
+  d=2 m=4 |L_m|=16 |D_m|=4: only 2 disjoint chains
+  d=2 m=4 |L_m|=16 |D_m|=4: only 2 disjoint chains
+  d=2 m=4 |L_m|=16 |D_m|=4: only 2 disjoint chains
+  d=2 m=5 |L_m|=20 |D_m|=4: only 2 disjoint chains
+  d=2 m=5 |L_m|=20 |D_m|=4: only 2 disjoint chains
+  d=2 m=5 |L_m|=20 |D_m|=4: only 2 disjoint chains
+  d=2 m=80 |L_m|=320 |D_m|=4: 4 staircases, q from 2 to 2, Lemma 3 holds
+  d=2 m=80 |L_m|=320 |D_m|=4: 4 staircases, q from 2 to 2, Lemma 3 holds
+  d=2 m=80 |L_m|=320 |D_m|=4: 4 staircases, q from 2 to 2, Lemma 3 holds
+d=2, 3 <= m <= 80, 3 random families each: largest m without a full family: 5 (-1: none)
+  d=3 m=4 |L_m|=66 |D_m|=28: only 2 disjoint chains
+  d=3 m=4 |L_m|=66 |D_m|=28: only 2 disjoint chains
+  d=3 m=5 |L_m|=102 |D_m|=36: only 6 disjoint chains
+  d=3 m=5 |L_m|=102 |D_m|=36: only 6 disjoint chains
+  d=3 m=6 |L_m|=146 |D_m|=44: only 16 disjoint chains
+  d=3 m=6 |L_m|=146 |D_m|=44: only 16 disjoint chains
+  d=3 m=7 |L_m|=198 |D_m|=52: only 32 disjoint chains
+  d=3 m=7 |L_m|=198 |D_m|=52: only 32 disjoint chains
+  d=3 m=8 |L_m|=258 |D_m|=60: only 48 disjoint chains
+  d=3 m=8 |L_m|=258 |D_m|=60: only 48 disjoint chains
+  d=3 m=9 |L_m|=326 |D_m|=68: only 60 disjoint chains
+  d=3 m=9 |L_m|=326 |D_m|=68: only 60 disjoint chains
+  d=3 m=10 |L_m|=402 |D_m|=76: only 72 disjoint chains
+  d=3 m=10 |L_m|=402 |D_m|=76: only 72 disjoint chains
+  d=3 m=45 |L_m|=8102 |D_m|=356: 356 staircases, q from 2 to 3, Lemma 3 holds
+  d=3 m=45 |L_m|=8102 |D_m|=356: 356 staircases, q from 2 to 3, Lemma 3 holds
+d=3, 4 <= m <= 45, 2 random families each: largest m without a full family: 10 (-1: none)
+  d=4 m=12 |L_m|=4672 |D_m|=1064: only 800 disjoint chains
+  d=4 m=12 |L_m|=4672 |D_m|=1064: only 800 disjoint chains
+  d=4 m=13 |L_m|=5928 |D_m|=1256: only 1040 disjoint chains
+  d=4 m=13 |L_m|=5928 |D_m|=1256: only 1040 disjoint chains
+  d=4 m=14 |L_m|=7392 |D_m|=1464: only 1312 disjoint chains
+  d=4 m=14 |L_m|=7392 |D_m|=1464: only 1312 disjoint chains
+  d=4 m=15 |L_m|=9080 |D_m|=1688: only 1616 disjoint chains
+  d=4 m=15 |L_m|=9080 |D_m|=1688: only 1616 disjoint chains
+  d=4 m=16 |L_m|=11008 |D_m|=1928: only 1916 disjoint chains
+  d=4 m=16 |L_m|=11008 |D_m|=1928: only 1916 disjoint chains
+  d=4 m=34 |L_m|=104992 |D_m|=8984: 8984 staircases, q from 2 to 4, Lemma 3 holds
+  d=4 m=34 |L_m|=104992 |D_m|=8984: 8984 staircases, q from 2 to 4, Lemma 3 holds
+d=4, 12 <= m <= 34, 2 random families each: largest m without a full family: 16 (-1: none)
+  d=5 m=20 |L_m|=216002 |D_m|=39832: only 36472 disjoint chains
+  d=5 m=21 |L_m|=262250 |D_m|=46248: only 44040 disjoint chains
+  d=5 m=22 |L_m|=315570 |D_m|=53320: only 52504 disjoint chains
+  d=5 m=26 |L_m|=613810 |D_m|=88808: 88808 staircases, q from 2 to 4, Lemma 3 holds
+d=5, 20 <= m <= 26, 1 random families each: largest m without a full family: 22 (-1: none)

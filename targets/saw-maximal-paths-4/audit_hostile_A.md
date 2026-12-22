@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `targets/saw-maximal-paths-4/constructor_A.md` (N210, dimension d >= 3, small closed density)
 
-Audited version: `constructor_A.md` md5 13310f77456a0cc307097e8f251b0d02 (frozen 12:10 PT, 22 December 2026). FIRST VERSION; Sections 5 and 6 (additions of the auditor) are being completed.
+Audited version: `constructor_A.md` md5 13310f77456a0cc307097e8f251b0d02 (frozen 12:10 PT, 22 December 2026; unchanged at the end of the audit). Audit: 22 December 2026, 12:12–12:37 PT. Final version.
 
 ## 1. Verdicts
 
@@ -12,10 +12,11 @@ Audited version: `constructor_A.md` md5 13310f77456a0cc307097e8f251b0d02 (frozen
 | Lemma 3.2 (paths without shortcuts have at least n/2 bumps) | **VALID** for d >= 3 (the lemma is false for d = 2, and it is claimed only for d >= 3) |
 | Theorem 1(a) | **VALID** |
 | Theorem 1(b) | **VALID** |
-| Corollary 2 | **VALID**; S8 and S14' are applied within their hypotheses. A stronger form follows by the same method (Section 5) |
+| Corollary 2 | **VALID**; S8 and S14' are applied within their hypotheses. Both the number of paths and the probability can be improved with two short lemmas (Section 5) |
 | Lemma 3 | **VALID** |
 | Example 4 | **VALID** (checked with an own program, also for further sizes) |
 | Section 5.3 (remark on the method) | consistent with part 2; it is a remark, not a claim |
+| "weak form of the conjecture" | acceptable if both weakenings are stated (number of paths and probability). The conjecture itself stays open for d >= 3 for every law that is not constant |
 | Section 9 (text for the sheet) | needs the wording fixes W1–W3 |
 
 No fatal error and no gap. No fix is needed in the proofs.
@@ -55,17 +56,27 @@ No fatal error and no gap. No fix is needed in the proofs.
 2. Dependence of e_i on the configuration: there is none.
 3. Paths that turn at s_i and at s_{i+1} (both excluded directions different): two directions remain for d = 3.
 4. Clusters with holes, and sites of G with many neighbours in C: covered by the filled set C'.
-5. n-dependence of the threshold "large n" on q: there is none.
+5. Dependence of the threshold "large n" on q: there is none.
 6. Shift between steps and sites in S14': correct; confirmed by complete enumeration for n = 4, d = 2.
 7. Values of the weights between 0 and 1, several values, c_T small: only constants and n_0 change.
 
-## 5. Stronger form of Corollary 2 (auditor's addition)
+## 5. Stronger form of Corollary 2 (auditor's addition, full proof)
 
-To be completed in the final version: at least 2^{cn} maximal paths, except with probability e^{-c n^{(d-1)/d}}, for the same laws.
+**Statement.** Let d >= 3 and P(w_0 = max) >= 1-q_0(d), law not constant. Then P( N^max_n < 2^{n/(65d^2)} ) <= exp(-n^{(d-1)/d}/2) for all n >= n_0, where n_0 depends only on d and c_T. So the number of paths is as in the conjecture; only the probability is weaker.
 
-## 6. Extension to all p > p_c (auditor's addition)
+Two losses in Section 4 of the constructor are avoidable.
+1. *The factor 2^t in the count of preimages.* Let pi be the first maximal path in a fixed order. After raising the weights on S the maximal paths are the old ones that contain S. So pi is still the first one, and it is known from the image. Only S has to be chosen. So P(M_n > n-t, N^max_n < u) <= (en/k)^k p_1^{-k} P(1 <= N_n < u) for every u, also for u = 2^{cn}.
+2. *The bound (1-theta)^{m-1} for a low maximum.* The m-1 disjoint closed sets around 0 are nested and grow: the j-th one surrounds {|x|_1 <= j-1}, so it has at least j^{d-1}/d! sites. The Peierls sum gives P(M_n <= n-m) <= exp(-(m-1)^d/(d·d!)) instead of an exponential in m. So t of the order n^{(d-1)/d^2} suffices, and the loss in 1. is only exp(O(n^{(d-1)/d^2} ln n)).
 
-To be completed in the final version.
+The complete proof is in `code_audit_A/extension_all_p.md`, Lemmas 5.1, 5.2 and Section 5.4 (one page; it uses Theorem 1 of the constructor and nothing else). Tested by complete enumeration. **It has to be read by one more person before it is recorded.**
+
+## 6. Extension to all p > p_c (auditor's addition, full proof in a separate note)
+
+**Statement.** Let d >= 3 and p_c^{site}(Z^d) < P(w_0 = max) < 1. Then there are c > 0 and n_0 with P( N^max_n < 2^{cn} ) <= exp(-c n^{(d-1)/d}) for n >= n_0. For open paths: P( some x in C(0) has D(x) >= n-1, and N_n < 2^{cn} ) <= e^{-cn}, and P( 1 <= N_n < 2^{cn} ) <= exp(-c n^{(d-1)/d}).
+
+*Idea.* Divide Z^d into blocks. In a good block there is an open cube with two disjoint connections to the boundary, and local uniqueness holds even after any one site is closed. So no single site separates the cube from a path that crosses the block, and by Menger's theorem a shortest path from 0 can be led through the cube and back. In the cube there is a place for a detour of two sites. A union bound over connected sets of blocks shows that every long path meets linearly many good blocks. The imported facts are in Grimmett–Marstrand (1990), Section 5, and Kesten–Zhang (1990); both papers treat site percolation, and I compared the statements with the texts.
+
+Proof: `code_audit_A/extension_all_p.md`, Sections 2–5. This is a new claim, not part of the verdict above. **It needs its own hostile audit and blind reconstruction.** If it is confirmed, it contains Theorem 1(b) and Corollary 2 and replaces them on the sheet: for d >= 3 the result then covers every law whose largest value percolates, not only laws with P(max) >= 1-q_0(d), where q_0(3) is about 10^{-37}.
 
 ## 7. Computations (`code_audit_A/`)
 
@@ -75,13 +86,28 @@ To be completed in the final version.
 | `check_corollary2.py`, `.txt` | raising map by complete enumeration of all paths (d = 2, n = 7; d = 3, n = 5); probabilities without the factor 2^t; low maximum | all passed |
 | `exact_n4.c`, `.txt` | all 2^25 configurations for d = 2, n = 4: raising map, S14' with n sites | all passed |
 | `check_lemma3_example4.py`, `.txt` | Lemma 3 (all local patterns), the path of W3, Example 4 | all passed |
+| `check_extension.py`, `.txt` | the rerouting in Section 6 on percolation clusters in Z^3 (p = 0.40, 0.50, 0.65): two disjoint connections, insertion at several places together, bumps, 2^r different paths | all passed |
 
 The program `code_A/tunnel_example.py` was run again; its output is equal to the recorded one.
 
 ## 8. Literature and novelty
 
-arXiv, OpenAlex (works that cite the source), Crossref and web searches on 22 December 2026 found no work on the number of open self-avoiding paths of fixed length with a bound for the lower tail, and none on maximal undirected paths. Closest: Jacquet (arXiv:2310.04091, Theorem 1.4): geodesics on supercritical bond percolation clusters cross every pattern linearly often, except with exponentially small probability. It concerns bonds and "useful" laws; for the chemical distance this means p below the critical probability of oriented percolation. So it does not contain Theorem 1(a). The bound for finite clusters in (b) is standard. **Novelty: Theorem 1, Corollary 2, Lemma 3 and Example 4 are new as far as I can tell, but modest.**
+Searches on 22 December 2026: arXiv (13 queries), web (3), OpenAlex (the 6 works that cite the source; 4 of 10 text queries were answered, the others failed because of a rate limit), and the titles of the 734 works with the DOI prefix 10.83295. I found no work on the number of open self-avoiding paths of fixed length with a bound for the lower tail, and none on maximal undirected paths. The search is not exhaustive. Closest: Jacquet (arXiv:2310.04091, Theorem 1.4): geodesics on supercritical bond percolation clusters cross every pattern linearly often, except with exponentially small probability. It concerns bonds and "useful" laws; for the chemical distance this means p below the critical probability of oriented percolation. So it does not contain Theorem 1(a). The bound for finite clusters in (b) is standard. **Novelty: Theorem 1, Corollary 2, Lemma 3 and Example 4 are new as far as I can tell, but modest.** The statement of Section 6 is also new as far as I can tell.
 
-## 9. Independence
+## 9. Accepted wording for the sheet
+
+**Version A (the claims of `constructor_A.md`, with W1–W3).**
+\begin{quote}
+\textbf{Dimension $d\ge3$, largest value with probability close to $1$ (weaker form of the conjecture).} For every $d\ge3$ there is $q_0(d)>0$ with the following property. If $1-q_0(d)\le\P(\omega_0=\max\Theta)<1$, then there is $c>0$, which depends on $d$ and on the law, with \[\P\bigl(|\Pi^{(n)}_{\max}|\le2^{c\,n^{(d-1)/d}/\ln n}\bigr)\le e^{-c\,n^{(d-1)/d}/\ln n}\quad\text{for all large }n.\] Moreover, there is $c_d>0$ such that for all large $n$ the probability that $0$ is joined to distance $n$ by sites of the largest value and that there are fewer than $2^{c_dn}$ maximal paths is at most $e^{-n}$. So for these laws only one case of the conjecture is left: $0$ lies in a finite cluster with at least $n$ sites of the largest value. Our older proof in the plane for $p$ close to $1$ starts from the fact that an open site next to a path without free turns and without places for a detour of two sites is on the path or has all four neighbours on it. In $\Z^3$ such a site can have only three neighbours on the path, and on periodic quotients of $\Z^3$ closed paths of this kind can miss whole lines, in all a ninth of the sites.
+\end{quote}
+
+**Version B (only if Section 6 is confirmed).** Replace the first three sentences by:
+\begin{quote}
+\textbf{Dimension $d\ge3$, the largest value percolates.} Let $d\ge3$ and $p_c^{\mathrm{site}}(\Z^d)<\P(\omega_0=\max\Theta)<1$. Then there is $\delta>0$ with \[\P\bigl(|\Pi^{(n)}_{\max}|\le2^{\delta n}\bigr)\le\exp\bigl(-\delta n^{(d-1)/d}\bigr)\quad\text{for all large }n.\] The number of paths is as in the conjecture; the bound for the probability is weaker.
+\end{quote}
+
+**Must stay on the sheet:** for d >= 3 the conjecture is open for every law that is not constant.
+
+## 10. Independence
 
 I did not open `blind_hints_A.md`. `blind_statements_A.md` was named in my task; I opened it only after the verdicts above were fixed, and the statements agree with those of `constructor_A.md`.

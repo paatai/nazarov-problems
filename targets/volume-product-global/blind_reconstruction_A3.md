@@ -192,7 +192,12 @@ Use (9.1) in place of Lemma B in Sections 5 and 6. In Section 5 one gets nβ ≤
 
 ## 10. Tests (evidence only; programs in `code_blind_A3/`)
 
-@@TESTS@@
+All bodies are invariant under O(p)×O(q), n = p+q; G, h_M, ρ_M, V₁(K,M) are one-dimensional integrals or minima. V₁(K,K) = |K| holds to 14 digits, and for ellipsoids δ and D(M) vanish up to 10^{−11}.
+1. *Second order* (`check_second_order.py`): log ρ_K = ε·(zonal harmonic of degree k), n = 8, 12, 20, k = 4, 6, 8, ε → 0. The formulas of Section 9 for δ(K,M) and D(M) hold with quotients 1.000 ± 0.004, and the deviations for ε and −ε cancel.
+2. *Named bodies* (`check_ratio.py`), n = 12, 20, 50, 200, q = 1, 2, n/2: small perturbations of the ball, ℓ_{1.5}- and ℓ₄-sums, products of two balls. n²D(M)/δ(K,M) is between 0.05 and 7.9; for small perturbations of degree 4 it is 5.80 for n = 200 (6n²/((n+3)(n+4)) = 5.795).
+3. *ℓ_r-sums, 1 ≤ r ≤ 8, and random meridians* (`check_more.py`): @@MORE@@
+ So D(M) ≤ n^{−1−1/40}δ(K,M) holds in all these cases, already for n = 12.
+4. *An apparent contradiction, explained.* In a first run of test 3 a double cone with n = 200 gave n²D/δ ≈ 3·10⁴. D(M) and δ(K,M) are invariant under diag(I_p,τI_q), but the program gave different values for the same body in different positions: the quadrature fails for very flat bodies. Now every body is first put into the position with (r_K)₂ = 0 and is computed in two positions; the double cone has n²D/δ = 7.50. The bodies of test 2 pass the same test within 0.3 %.
 
 ## 11. Literature (searched 12:30–12:32 PT, after the proofs of Sections 2–8 were on file at 12:30 PT; two web searches, five arXiv queries; no result came from a copy of this repository)
 

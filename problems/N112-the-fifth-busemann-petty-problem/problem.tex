@@ -41,7 +41,8 @@ Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- \emph{the answer is yes in all sufficiently high dimensions}: there is an
 absolute constant $n_0$, which is not computed, such that for $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ satisfying (1) is an ellipsoid; no smoothness and no
-closeness to an ellipsoid is assumed. The problem stays open for $3\le n<n_0$. In every dimension $n\ge3$ every body of revolution
+closeness to an ellipsoid is assumed. The problem stays open for $3\le n<n_0$. For $n\ge n_0$ an inequality for \emph{all} origin-symmetric convex bodies, between the deficits in the
+inequalities of Blaschke--Santal\'o and Minkowski, contains this result, a stability statement, and the positive answer to Problem~8 (problem N113). In every dimension $n\ge3$ every body of revolution
 solving (1), and every solution that is invariant under $O(p)\times O(q)$, $p+q=n$, is an ellipsoid; faces of arbitrary solutions are points or strictly convex facets.
 An explicit polytope $K\subset\R^3$ with $h_K(u)\,\mathrm{vol}_2(K\cap u^\perp)>\frac34\mathrm{vol}_3(K)$ for all unit vectors $u$ answers, for dimension $3$, a question of
 Mustafaev (2006) and of Martini and Mustafaev (2010), who guessed that no such body exists; it closes a natural way to settle the problem in $\R^3$. The inequality
@@ -194,6 +195,89 @@ and bodies invariant under $O(p)\times O(q)$ in dimensions up to $200$.
 is not explicit in $n$. Alfonseca and Kim \cite[Theorem~4.1]{AK15} proved for bodies of revolution that $I(IK)$ is close to an ellipsoid in the Banach--Mazur distance if $n$ is large; for $IK$ itself this is false
 \cite[Remark~4.2]{AK15}, so in (b) the volume product cannot be replaced by this distance. That $IK$ is within an absolute constant of an ellipsoid is a theorem of Hensley \cite{Hen80}.
 
+\subsection*{One inequality that contains Problems 5 and 8}
+For origin-symmetric convex bodies $K,L\subset\R^n$ let
+\[
+\mathcal D(L)=\log\frac{\kappa_n^2}{|L|\,|L^\circ|}\ge0,\qquad\delta(K,L)=\log\frac{V_1(K,L)^n}{|K|^{n-1}\,|L|}\ge0,\qquad V_1(K,L)=\frac1n\int_{S^{n-1}}h_L\,dS_K,
+\]
+where $S_K$ is the surface area measure of $K$. These are the deficits in the Blaschke--Santal\'o inequality and in Minkowski's inequality for mixed volumes: $\mathcal D(L)=0$ only if $L$ is an
+ellipsoid, and $\delta(K,L)=0$ only if $L$ is a multiple of $K$.
+
+\smallskip\noindent\textbf{Theorem.} \emph{There are absolute constants $n_0$ and $C_1$ such that for $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ satisfies}
+\begin{equation}\tag{2}
+\mathcal D\bigl((IK)^\circ\bigr)\le C_1\,\frac{(\log n)^5}n\;\delta\bigl(K,(IK)^\circ\bigr),
+\end{equation}
+\emph{with equality only if $K$ is an ellipsoid.}
+
+\smallskip
+Here $K$ is arbitrary. For large $n$ the theorem contains the positive answers to Problems~5 and~8. Let $M=(IK)^\circ$ and $A(u)=|K\cap u^\perp|$; so $h_M=1/A$ and $M^\circ=IK$. Let $n$ be so
+large that the factor in (2) is less than $1$.
+
+\emph{Problem 5.} If $h_KA$ is constant, then $K$ is a multiple of $M$ and $\delta(K,M)=0$. By (2) $\mathcal D(M)=0$. So $M$ is an ellipsoid, and so is $K$.
+
+\emph{Stability for Problem 5.} Let $c_1\le h_K(u)\,|K\cap u^\perp|\le c_2$ for all unit vectors $u$. Then $c_1h_M\le h_K\le c_2h_M$, so $V_1(K,M)\le|K|/c_1$ and $|K|\le c_2^n|M|$. Hence
+$\delta(K,M)\le n\log\frac{c_2}{c_1}$, and by (2)
+\[
+\mathcal D\bigl((IK)^\circ\bigr)\le C_1(\log n)^5\,\log\frac{c_2}{c_1} .
+\]
+
+\emph{Problem 8.} Let $S_K$ have the density $c\,A^{n+1}$ with respect to the Lebesgue measure $d\theta$ on $S^{n-1}$. Then $V_1(K,M)=c\,|IK|$, and H\"older's inequality with the exponents
+$\frac{n+1}n$ and $n+1$ gives
+\[
+|IK|=\frac1n\int_{S^{n-1}}(h_KA^{n+1})^{\frac n{n+1}}\,h_K^{-\frac n{n+1}}\,d\theta\le\Bigl(\frac{|K|}c\Bigr)^{\frac n{n+1}}|K^\circ|^{\frac1{n+1}} .
+\]
+This says $\delta(K,M)\le\mathcal D(M)-\mathcal D(K)\le\mathcal D(M)$. So by (2) $\delta(K,M)=\mathcal D(M)=0$, and $M$ and its multiple $K$ are ellipsoids.
+
+\smallskip\noindent\emph{Stronger forms, and the order of magnitude.} The proof that is outlined below gives more. For $n\ge n_0$ the factor in (2) can be replaced by $n^{-1-1/40}$. If
+$\delta=\delta(K,(IK)^\circ)\le1$, then $\mathcal D((IK)^\circ)\le(\log n)^C\bigl(\frac\delta{n^2}+\frac{\delta^2}n\bigr)$ with an absolute constant $C$. If $K$ is a perturbation of the ball by a
+spherical harmonic of degree $4$ and the perturbation tends to $0$, then the quotient of the two deficits tends to $\frac6{(n+3)(n+4)}$; so for small $\delta$ the estimate has the right order up to
+the logarithm. For bodies of revolution in dimensions up to $160$ the quotient was at most $17/n^2$ in numerical tests. We do not know whether $\mathcal D((IK)^\circ)\le\frac C{n^2}\,\delta(K,(IK)^\circ)$
+for all $K$. In low dimensions (2) has no analogue with a factor less than $1$: in $\R^3$ the quotient tends to $\frac52$ for perturbations of degree $6$, and in the plane
+$\delta(K,(IK)^\circ)=0<\mathcal D((IK)^\circ)$ for the bodies bounded by Radon curves that are not ellipses.
+
+\smallskip\noindent\emph{Outline of the proof.} We keep the notation of the preceding outline. Both sides of (2) are invariant under linear maps of $K$ and under dilations of $M=(IK)^\circ$. So let
+$K$ be in the position of Step~1 there, and let $|M|=|K|$. Put $\delta=\delta(K,M)$ and $r_M=\varrho_M^{n-1}/\int\varrho_M^{n-1}d\sigma$. The number $b$ does not change under dilations of $M$, and
+$\mathcal D(M)\le nb$ by Step~3.
+
+\emph{Step A: transport.} Let $X$ be uniformly distributed in $K$, and let $T$ be the Brenier map: $T$ is the gradient of a convex function, and $T(X)$ is uniformly distributed in $M$. By
+approximation we may assume that $K$ and $M$ are smooth with positive curvature. Then $T$ is smooth up to the boundary \cite{Caf96}, and $DT$ is symmetric and positive definite with determinant~$1$.
+By the divergence theorem the mean of $\operatorname{tr}DT(X)$ is at most $\frac1{|K|}\int h_M\,dS_K=n\,e^{\delta/n}$. (This is the transport proof of Minkowski's inequality.) So the eigenvalues $\mu_i$
+of $DT(X)$ satisfy $\E\sum_i(\mu_i-1-\log\mu_i)\le2\delta$ if $\delta\le n$. The components of $Z=T(X)-X$ are odd functions of $X$, so $0$ is a median of them, and Klartag's isoperimetric inequality
+\cite[Theorem~1.2]{Kla23} gives
+\[
+\E\min(|Z|,s)^2\le C\bigl((\log n)\,(\delta+\delta^2)+(\log n)^{1/2}\,s\,\delta\bigr)\qquad\text{for all }s>0 .
+\]
+
+\emph{Step B: low degrees.} Let $Y$ be a spherical harmonic of even degree $k$ with $4\le k\le140$ and $\|Y\|=1$, and let $g(x)=|x|^{-1}Y(x/|x|)$. The means of $g(X)$ and $g(T(X))$ are
+$\int rY\,d\sigma$ and $\int r_MY\,d\sigma$, multiplied by $\E|X|^{-1}$ and $\E|T(X)|^{-1}$, and these numbers are of the order $n^{-1/2}$. The difference $g(X)-g(T(X))$ is estimated by Step~A and by
+moments of harmonic polynomials on $K$; they are bounded with the help of the position, the Poincar\'e inequality and the inequality of Carbery and Wright. For $\delta\le n^{1/30}$ the result is
+\[
+k(k+n-2)\lambda_k^2\,\|r_k\|^2\le n^{-2-1/25}\,\delta+C\,n^{1-k}\,\|(r_M)_k\|^2 .
+\]
+
+\emph{Step C: the case $\delta\ge n^{-60}$.} If $\delta\ge n^{1/30}$, then (2), also with the better factor, follows from part~(b) of the preceding theorem. Let $\delta\le n^{1/30}$. By the
+Blaschke--Santal\'o inequality $\int|r_M-1|\,d\sigma\le C(nb)^{1/2}$, and therefore $\|(r_M)_k\|\le C_p(nb)^{(1-1/p)/2}$ for every fixed $p$, as in Step~4 of the preceding outline. With Step~B, the
+bounds for high degrees and $b\le C_B(\mathcal S+n^{-B})$ this gives $nb\le Cn^{-1-1/25}\delta+n^{-68}$, which is enough if $\delta\ge n^{-60}$.
+
+\emph{Step D: the case $\delta<n^{-60}$.} Now the additive error has to be removed. The boundary terms in the divergence theorem give a second estimate, which loses powers of $n$ but is linear in $\delta$:
+\[
+\int\min(\xi^2,1)\,(\varrho_K^n+\varrho_M^n)\,d\sigma\le C\,n^5\,\delta\int\varrho_M^n\,d\sigma,\qquad\xi=n\log\frac{\varrho_K}{\varrho_M} .
+\]
+It follows that all central sections of $K$ are almost equal, that $M$ is uniformly close to a ball, and, by the positivity of the Taylor coefficients of $F$, that in the degrees $k>140$ the
+difference of $r$ and a multiple of $r_M$ contributes at most $n^{-20}\delta$ to $\mathcal S$. The problem for $M$ is now linear, as in Step~5 of the preceding outline:
+$\|r_M-1\|^2\le C(n\,\mathcal S+n^{-11}b)$, while Step~B gives $\mathcal S\le C(n^{-2-1/25}\delta+n^{-3}\|r_M-1\|^2)$. So $\mathcal S$ and $b$ are at most $Cn^{-2-1/25}\delta$, and
+$\mathcal D(M)\le nb\le n^{-1-1/30}\delta$. $\square$
+
+\smallskip\noindent\emph{How it was checked.} There are two complete proofs of the theorem and of its consequences. The first one was audited line by line; no gap was found, apart from one sentence
+that had to be added. It gives the factor in (2); in place of Step~B it uses Taylor's formula and a Neumann problem on $K$. The second one is the proof outlined here. It was written independently,
+from the statement alone, and a second reader checked every step. The stronger forms above are contained only in this second proof.
+
+\smallskip\noindent\emph{Credits, and the logarithms.} The theorem is new as far as we can tell. The transport proof of Minkowski's inequality goes back to Gromov and McCann. It was used for stability by Figalli,
+Maggi and Pratelli \cite{FMP10}, and by Eldan and Klartag \cite{EK14} for estimates that do not get worse when the dimension grows; for the stability of Minkowski's inequality see also \cite{LXY26}. The
+powers of $\log n$ in part~(b) of the preceding theorem and in the estimate for $\delta\le1$ come from Klartag's bound for Poincar\'e constants. According to three preprints of October 2026
+\cite{SZ26,BKL26,BK26} (unrefereed; automated assistance disclosed by the authors; not checked by us) these constants are bounded by an absolute constant; if this is correct, both logarithmic factors
+can be replaced by constants.
+
 \subsection*{Results that do not need $n\ge n_0$}
 \begin{itemize}
 \item[(i)] \emph{Faces of solutions.} If $K$ satisfies (1), then every face of $K$ is either a point or an $(n-1)$-dimensional strictly convex body (a translate of an explicit zonoid with absolutely continuous generating measure, obtained from the one-sided derivatives of the section function $\theta\mapsto\mathrm{vol}_{n-1}(K\cap\theta^\perp)$). In particular no solution has faces of dimension $1,\dots,n-2$ or a facet that is not strictly convex, and a solution with $C^1$ boundary is strictly convex. (That no polytope, double cone or cylinder solves (1) was known: Campi 1999 and Zhang 1999; Martini--Mustafaev 2012; Brunn's theorem.)
@@ -308,7 +392,7 @@ theorem for solutions is in \cite{ANRY21}, and so is, implicitly (Lemma~3 there)
 the unrefereed deposit \cite{dM26}. The inequality for $\mathcal D$ and its consequences (a) for $C_1<C_2$, (b) and (c) are new as far as we can tell.
 \end{itemize}
 \noindent\emph{Still open:} the problem itself in the dimensions $3\le n<n_0$, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$; no value of $n_0$ is
-known. In $\R^3$ the problem is equivalent to $C\le\frac34|K|$ for all solutions of (1). Also open: the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
+known. In $\R^3$ the problem is equivalent to $C\le\frac34|K|$ for all solutions of (1). Also open: the best factor in (2); the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
 inequality are left. Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$.
 
 \noindent\emph{Credits.} (i) (the face theorem) and the $\R^4$ results in (ii) are new as far as we can tell; strict convexity of bodies of revolution for $n\ge4$ combines (i) with Alfonseca--Kim (for $n\ge5$ also their Theorem~5.4); in (iv) the Radon results, $r_er_p=RZ$ and the jet count are new as far as we can tell, while the equatorial curvature formula for $n\ge5$ is in Alfonseca--Kim (Lemma~5.2) and the even-dimensional inversion formula is classical; (v)--(viii) are new as far as we can tell (the crossing lemmas are elementary and may be folklore; the planar facts about normals used in (vii) are classical); the exclusions of polytopes, double cones and cylinders are known (cited above).
@@ -318,7 +402,7 @@ $1.3$ in (c) are new as far as we can tell, with short proofs; (d) rests on Fei'
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/volume-product-global/AUDIT.md} (the theorem for $n\ge n_0$; not contained in the papers);\\
+Audit records: \texttt{targets/volume-product-global/AUDIT.md} (the two theorems for $n\ge n_0$; not contained in the papers);\\
 \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii));\\
 \texttt{targets/busemann-petty-5-reductions/AUDIT.md} (items (ix) and (x); not contained in the papers);\\
@@ -337,15 +421,22 @@ ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Co
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 \bibitem[Bad26]{Bad26} E.~Badalov, \emph{Busemann self-area below the Euclidean value in dimension three}, figshare preprint (2~December 2026),
 DOI 10.6084/m9.figshare.35184340.
+\bibitem[BK26]{BK26} K.~Balasubramanian, S.~Kasiviswanathan, \emph{A dimension-free bound on the Poincar\'e constant of isotropic log-concave measures}, arXiv:2610.07728v3 (2026).
+\bibitem[BKL26]{BKL26} P.~Bizeul, B.~Klartag, J.~Lehec, \emph{Presenting a proof of the Kannan--Lov\'asz--Simonovits conjecture}, arXiv:2610.05474v2 (2026).
 \bibitem[BP56]{BP56} H.~Busemann, C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
+\bibitem[Caf96]{Caf96} L.~A.~Caffarelli, \emph{Boundary regularity of maps with convex potentials.~II}, Ann. of Math. (2) \textbf{144} (1996), no.~3, 453--496, DOI 10.2307/2118564.
 \bibitem[CW01]{CW01} A.~Carbery, J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math. Res. Lett. \textbf{8} (2001), no.~3,
 233--248, DOI 10.4310/MRL.2001.v8.n3.a1.
 \bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc.
 \textbf{62} (1947), 320--337.
 \bibitem[dM26]{dM26} F.~D.~S.~de~Melo, \emph{Signatures of centroid sections of convex bodies: polar duality, local rigidity and spectral stability}, Zenodo preprint
 (4~December 2026), DOI 10.5281/zenodo.24842078.
+\bibitem[EK14]{EK14} R.~Eldan, B.~Klartag, \emph{Dimensionality and the stability of the Brunn--Minkowski inequality}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{13} (2014), 975--1007, DOI
+10.2422/2036-2145.201111\_005; arXiv:1110.6584.
 \bibitem[Fei26]{Fei26} F.~D.~Fei, \emph{The sixth Busemann--Petty problem in dimension three}, Zenodo preprint (15~December 2026), DOI
 10.5281/zenodo.25217521.
+\bibitem[FMP10]{FMP10} A.~Figalli, F.~Maggi, A.~Pratelli, \emph{A mass transportation approach to quantitative isoperimetric inequalities}, Invent. Math. \textbf{182} (2010), no.~1, 167--211, DOI
+10.1007/s00222-010-0261-z.
 \bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math.
 \textbf{226} (2011), no.~3, 2629--2642, DOI 10.1016/j.aim.2010.07.018; arXiv:1003.4056.
 \bibitem[Hen80]{Hen80} D.~Hensley, \emph{Slicing convex bodies---bounds for slice area in terms of the body's covariance}, Proc. Amer. Math. Soc.
@@ -355,6 +446,8 @@ DOI 10.6084/m9.figshare.35184340.
 \bibitem[Kla23]{Kla23} B.~Klartag, \emph{Logarithmic bounds for isoperimetry and slices of convex sets}, Ars Inveniendi Analytica (2023), Paper No.~4; arXiv:2303.14938.
 \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer.
 Math. Soc., Providence, RI, 2005.
+\bibitem[LXY26]{LXY26} Y.-D.~Liu, G.~Xiong, K.-W.~Yang, \emph{Sharp quantitative stability for the Minkowski first inequality via a quadratic estimate for the cone-volume measure}, Adv. Math.
+\textbf{492} (2026), 110886, DOI 10.1016/j.aim.2026.110886.
 \bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry,
 North-Holland, Amsterdam, 1993, 151--176.
 \bibitem[Mar89]{Mar89} H.~Martini, \emph{On inner quermasses of convex bodies}, Arch. Math. (Basel) \textbf{52} (1989), 402--406, DOI
@@ -373,6 +466,7 @@ operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s0022
 \texttt{bp5-complex-polarity-rigidity} (16--18~December 2026).
 \bibitem[Spe26]{Spe26} S.~Spektor, \emph{Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two-dimensional degeneracy},
 arXiv:2607.09412 (2026).
+\bibitem[SZ26]{SZ26} Z.~Song, X.~Zhang, \emph{An $O(1)$ bound for the KLS constant}, arXiv:2610.01447v3 (2026).
 \bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
 on a plane}, arXiv:2507.11850 (2025).
 \bibitem[Zha26]{Zha26} Y.~Zhang, \emph{A solution to Petty's polar projection problem}, arXiv:2611.17926 (2026).

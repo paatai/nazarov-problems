@@ -123,3 +123,7 @@ As in [A], Section 8. For equal particles on the whole line and summable forces,
 ## 9. Proposed sheet text (LaTeX)
 
 \item[(31)] \emph{Two-sided sequences and unweighted hyperplanes} (twentieth pass). Call a sequence of weights light if no weight is comparable to the mass between it and the origin. For light two-sided sequences the $k$-reflectionless measure $\sum_jw_j\delta_{p_j}$ is unique up to an increasing affine map, its blow-down is Lebesgue measure, and periodic weights force periodic positions; for light half-line sequences the blow-down is $t_+^{\beta/2}\dd t$, so $\nu([0,R])$ is regularly varying with the critical index $1+\beta/2$. Consequently, a locally finite family of parallel hyperplanes, all with the same weight, is reflectionless if and only if it is, up to similarity, a single hyperplane, the equally spaced family of the source, or one half-infinite family. The proof compares an arbitrary solution with the limit of half-line solutions: dilating the exterior on one side changes the gaps of a block monotonically, so the ratio of the gaps is monotone, and the blow-down shows that it takes the same value at both ends. New as far as we can tell.
+
+## Errata after the audit (22 December 2026; nothing above was changed)
+- G1. The macro \dd in Section 9 is not defined on the sheet: read t_+^{\beta/2}\,dt.
+- G2. "Light" means w_n/(w_0+...+w_n) -> 0 (on both sides for two-sided sequences), as in the definition of Section 1.

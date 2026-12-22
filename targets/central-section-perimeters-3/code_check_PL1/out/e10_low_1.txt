@@ -1,0 +1,1 @@
+part 1/2: cells 45185 (P not used in 2505), empty 58583, not accepted 0, smallest slack among the first accepted lambda 0.000010

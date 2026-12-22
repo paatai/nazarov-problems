@@ -1,0 +1,8 @@
+/agent/repos/nazarov-problems/targets/mps-alternating-cosets/code_blind_A/kadec_dual.py:23: RuntimeWarning: invalid value encountered in multiply
+  E0 = tot * np.exp(s.lS - m0) * np.sin(np.pi * s.x); E = D * E0; return R, E, E0, synth(E, .5, s.Kx, G)[1]
+/agent/repos/nazarov-problems/targets/mps-alternating-cosets/code_blind_A/lib.py:44: RuntimeWarning: invalid value encountered in multiply
+  a = np.zeros(G, complex); k = np.arange(-K, K); a[k % G] = E * (-1.) ** (k % 2); t = -.5 + np.arange(G) / G
+Part 1. entries: sqrt(N)||F0||_2, ||F0||_inf | sqrt(N)||F||_2, ||F||_inf, error of (b)
+ell=0.10 random  N=  64:  0.55    0.66 |    inf    nan (nan)   N= 256:  0.55    0.62 |    inf    nan (nan)   N=1024:  0.55    0.64 |    inf    nan (nan)
+ell=0.10 step+   N=  64:  0.53    0.53 |    inf    nan (nan)   N= 256:  0.53    0.53 |    inf    nan (nan)   N=1024:  0.53    0.53 |    inf    nan (nan)
+ell=0.10 step-   N=  64:  0.64    1.03 |    inf    nan (nan)   N= 256:  0.64    1.02 |    inf    nan (nan)   N=1024:  0.64    1.02 |    inf    nan (nan)

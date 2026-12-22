@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A2 of `constructor_A2.md` (N134; an inequality for the minimum of |v| on the support; one-element sets K)
 
 Audited file: `targets/semi-one-sided-maximizers/constructor_A2.md`, md5 `1f855cd8f7175a50efd41a9535328387` (frozen 12:31 PT, `READY_A2.txt`).
-Rules: `/tmp/work/RULES_AUDIT2.md`. Started 12:16 PT on drafts of the file, first version 12:30 PT, FINALTIME, 22 December 2026. No `blind_*` file of part A2 was opened. Own code and outputs: `code_audit_A2/`. Notation as in the file; "[S5]" is `targets/semi-one-sided-5`.
+Rules: `/tmp/work/RULES_AUDIT2.md`. Started 12:16 PT on drafts of the file, first version 12:30 PT, final version 12:35 PT, 22 December 2026. No `blind_*` file of part A2 was opened. Own code and outputs: `code_audit_A2/`. Notation as in the file; "[S5]" is `targets/semi-one-sided-5`.
 
 ## 1. Verdicts
 
@@ -45,7 +45,7 @@ The first example is not mine: it is in `targets/semi-one-sided-5/blind_reconstr
 
 ## 4. Attempts to refute (m_k)
 
-No violation: two atoms of equal mass, 3 ≤ k ≤ 12, M ≤ 7943, fine grid with local refinement in quadruple precision (this method finds the violations of Section 2); 12 233 max–min climbs with up to 6 atoms, k ≤ 14, masses up to 600 (`mk_climb.cpp`); the measures with about k atoms that refute (Z′) (k = 300, 600: the smallest quotient over the atoms is 0.52 to 0.69), and 6924 other measures of that family with k ≤ 300. The supremum 1 is approached for small mass, for measures with μ̂(1) = … = μ̂(k−1) = 0, and for periodic measures of large mass.
+No violation: two atoms of equal mass, 3 ≤ k ≤ 12, M ≤ 7943, fine grid with local refinement in quadruple precision (this method finds the violations of Section 2); 12 233 max–min climbs with up to 6 atoms, k ≤ 14, masses up to 600 (`mk_climb.cpp`); the measures with about k atoms that refute (Z′) (k = 300, 600: the smallest quotient over the atoms is 0.52 to 0.69), and 11792 other measures of that family with k ≤ 300 (`mk_many_atoms.py`). The supremum 1 is approached for small mass, for measures with μ̂(1) = … = μ̂(k−1) = 0, and for periodic measures of large mass.
 *Remark.* Remark 10(b) says that at least one atom ζ satisfies |D|(|p_k|²)(ζ) ≤ 0. This is (m_k) with the weight 1/(2sin²(s/2)) in the mean over the points ζe^{is} instead of the weight 1.
 
 ## 5. Required fixes

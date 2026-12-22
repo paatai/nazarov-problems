@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""Rigorous part of the proof of Theorem A for n = 5 (Problem 8 of Busemann and Petty).  Notation of constructor_A2.md.
+"""Rigorous part of the proof of Theorem A (Problem 8 of Busemann and Petty), dimension n = first argument.  Notation of constructor_A2.md.
 
 The law P of x = rho(w) is known to satisfy, for lam in [la, lb], N = E rho^n in [Na, Nb] (and T = E T_x in [Ta, Tb]):
    x in [r(la), R(lb)],  E(x^{n-1} - 1) = 0,  E H(x) <= 0 for the functions H of Section 5.
@@ -15,7 +15,7 @@ from flint import arb, arb_series, ctx
 from scipy.optimize import linprog, minimize
 
 ctx.prec = 70
-n = 5
+n = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 5
 m = n - 1
 PC = (1, 3, 4, 6, 8, 12, 20, 40)                                                     # cone moments
 PJ = (1, 3, 4, 6, 8, 12)                                                               # joint moments
@@ -198,9 +198,23 @@ class Cell:
         q.H = H; q.Hf = np.array([h.f(q.x) for h in H])
 
     def om(q, x):
-        r = q.r; z = (x + r).sqrt(); return r.sqrt() * (z ** 3 * 2 / 3 - 2 * r * z) - q.w1
+        """om' = (r x^{n-3}/(r+x))^{1/2}, om(1) = 0"""
+        r = q.r
+        if n % 2:
+            z = (x + r).sqrt(); z2 = z * z; s = z * 0
+            for i in range((n - 3) // 2 + 1): s = s + math.comb((n - 3) // 2, i) * (-r) ** ((n - 3) // 2 - i) * z * (z2 ** i if i else 1) * (arb(2) / (2 * i + 1))
+        else:
+            a, b = x.sqrt(), (x + r).sqrt(); s = 2 * ((a + b) / r.sqrt()).log(); ab = a * b
+            for j in range((n - 4) // 2 + 1): s = ((x ** j if j else 1) * ab - r * (arb(2 * j + 1) / 2) * s) / (j + 1)
+        return r.sqrt() * s - q.w1
     def omf(q, x):
-        r = float(q.r); z = np.sqrt(x + r); return math.sqrt(r) * (2 / 3 * z ** 3 - 2 * r * z) - F_(q.w1)
+        r = float(q.r)
+        if n % 2:
+            z = np.sqrt(x + r); s = sum(math.comb((n - 3) // 2, i) * (-r) ** ((n - 3) // 2 - i) * z ** (2 * i + 1) * 2 / (2 * i + 1) for i in range((n - 3) // 2 + 1))
+        else:
+            a, b = np.sqrt(x), np.sqrt(x + r); s = 2 * np.log((a + b) / math.sqrt(r))
+            for j in range((n - 4) // 2 + 1): s = (x ** j * a * b - r * (j + .5) * s) / (j + 1)
+        return math.sqrt(r) * s - F_(q.w1)
 
     def lp(q, f, extra=None):
         A = q.Hf if extra is None else np.vstack([q.Hf, extra]); sc = max(1e-9, abs(f).max())
@@ -285,7 +299,7 @@ class Cell:
             if -o[0] > best[0]: best = (-o[0], list(p))
             W.append(o[3]); P = np.array(W); M = lambda g: P @ g; c0 = M(clog * L4 * (w * w + B * w) - C * n4 * y * y + gf + const); A = [M(g) for g in (w * w, w, w * Qf, Qf, Qf * Qf, y * y, y, y * Qf)]
             vals = lambda z: c0 - a1 * (A[0] + z[0] ** 2 * A[4] + z[1] ** 2 - 2 * z[0] * A[2] - 2 * z[1] * A[1] + 2 * z[0] * z[1] * A[3]) - a2 * (A[5] + z[2] ** 2 * A[4] + z[3] ** 2 - 2 * z[2] * A[7] - 2 * z[3] * A[6] + 2 * z[2] * z[3] * A[3])
-            s = minimize(lambda z: -1e3 * z[4], np.r_[p, vals(p).min()], constraints=[{"type": "ineq", "fun": lambda z: 1e3 * (vals(z) - z[4])}], method="SLSQP", options=dict(maxiter=150, ftol=1e-10)); p = list(s.x[:4])
+            sc = np.array([.01, .03, .1, .1]); u = 1 / max(1e-5, abs(vals(p)).max()); s = minimize(lambda z: -z[4], np.r_[np.array(p) / sc, vals(p).min() * u], constraints=[{"type": "ineq", "fun": lambda z: vals(z[:4] * sc) * u - z[4]}], method="SLSQP", options=dict(maxiter=200, ftol=1e-9)); p = list(s.x[:4] * sc); s.x[4] /= u
             if s.x[4] - best[0] < 1e-6 + 3e-3 * abs(s.x[4]): break
         return best
 
@@ -322,19 +336,29 @@ class Cell:
         return ("ok" if small is not None else "nolaw"), small, p
 
 
+JZ = {5: '3.8317', 6: '4.4934', 7: '5.1356', 8: '5.7634', 9: '6.3801', 10: '6.9879'}                       # lower bounds of the zeros j_{(n-3)/2,1}
+
+
+def SI(k, b):
+    """int_0^b sin^k"""
+    if k == 0: return arb(b)
+    if k == 1: return 1 - arb(b).cos()
+    return (-arb(b).cos() * arb(b).sin() ** (k - 1) + (k - 1) * SI(k - 2, b)) / k
+
+
 def region_one(l1, x0, s, sj, c, cq, kappa):
     """1 <= lam <= l1: F(x) >= kappa (x-1)^2, with the energy split at the level x0 (Section 6)"""
     q = Cell(1.0, l1); assert q.setup(); x0 = arb(x0); s, sj, c, cq = arb(s), arb(sj), arb(c), arb(cq); Q0, Y0, W0 = Q(x0), Y(x0), q.om(x0); xf = float(x0)
     BQ, BY, BS = q.farsup(Q, Q0, x0), q.farsup(Y, Y0, x0), q.farsup(None, None, x0)
     U = q.U(cq, arb(0)); v = q.sup(poly=U, f=U.f(q.x)); top = up(arb(m) / n * arb(q.N1).log() + q.C * v); clog = lo(top / (top.exp() - 1))
-    # Faber-Krahn: cap of S^{n-1} with measure >= BS;  sigma(cap b) = (int_0^b sin^3)/(4/3)
-    cap = lambda b: (2 - 3 * b.cos() + b.cos() ** 3) / 4; b = 0.05
-    while not cap(arb(b)) > BS: b += 0.005
-    LF = lo((arb("3.8317") / b) ** 2 - arb(m * (m - 1)) / 6)
-    # kernel of R^2: c_n (1-t^2)^{-1/2}; sup R^2 yf <= K0 BY + Ymax int (K-K0)_+
-    cn = arb(8) / (3 * PI); Ym = Y(q.R) - Y0; kF = None
-    for i in range(4, 60):
-        b0 = arb(i) / 50; I2 = b0 / 2 - (2 * b0).sin() / 4; I3 = (2 - 3 * b0.cos() + b0.cos() ** 3) / 3; t = cn * (BY / b0.sin() + Ym * arb(3) / 2 * (I2 - I3 / b0.sin())); kF = t if kF is None or float(up(t)) < float(up(kF)) else kF
+    # Faber-Krahn: cap of S^{n-1} with measure >= BS
+    b = 0.05
+    while not SI(n - 2, arb(b)) / SI(n - 2, PI) > BS: b += 0.005
+    LF = lo(sq(arb(JZ[n]) / b) - arb(m * (m - 1)) / 6)
+    # kernel of R^2: c_n (1-t^2)^{-1/2}; sup R^2 yf <= c_n (BY/sin b0 + 2 Ymax int_0^{b0} (1/sin - 1/sin b0) dsigma)
+    W1 = SI(n - 2, PI); cn = W1 / SI(n - 3, PI); Ym = Y(q.R) - Y0; kF = None
+    for i in range(4, 78):
+        b0 = arb(i) / 50; t = cn * (BY / b0.sin() + Ym * 2 / W1 * (SI(n - 3, b0) - SI(n - 2, b0) / b0.sin())); kF = t if kF is None or float(up(t)) < float(up(kF)) else kF
     d1 = (q.r / (q.r + 1)).sqrt(); Bw = q.Bw; k1 = (1 + 1 / s) * D2 * BQ; C = arb(q.C); g1, g2 = arb(q.g1), arb(q.g2)
 
     def near(x):
@@ -399,7 +423,7 @@ def main():
             wd /= 2
             if wd < 2e-4: print("FAILED at lam = %.5f, N = %.5f: %s" % (lam, N, st)); return
             continue
-        tot += cells; small = min(small, mn); print("  lam in [%.5f, %.5f]: E rho^5 in [1, %.5f], %d cells, E F >= %.5f   [%.0f s]" % (lam, lb, N1, cells, mn, time.time() - t0), flush=True); lam = lb; wd = min(wd * 1.5, .05)
+        tot += cells; small = min(small, mn); print("  lam in [%.5f, %.5f]: E rho^n in [1, %.5f], %d cells, E F >= %.5f   [%.0f s]" % (lam, lb, N1, cells, mn, time.time() - t0), flush=True); lam = lb; wd = min(wd * 1.5, .05)
     print("ALL VERIFIED for n = %d: 1 <= lam <= %.4f; %d cells, smallest lower bound %.6f; %d intervals, %d Jensen tables, %.0f s" % (n, lmax, tot, small, CNT[0], len(CACHE), time.time() - t0))
 
 

@@ -61,7 +61,7 @@ static A L56(double x) { size_t i = 0; while (i+2 < T0.size() && T0[i+1] <= x) i
 
 int main(int argc, char **argv) {
   if (argc < 7) return 1; double E = atof(argv[1]), dphi = atof(argv[2]), drho = atof(argv[3]), dbeta = atof(argv[4]); int part = atoi(argv[5]), nparts = atoi(argv[6]);
-  bool verbose = argc > 7 && atoi(argv[7]) > 0; double rlo = argc > 8 ? atof(argv[8]) : 0, rhi = argc > 9 ? atof(argv[9]) : 9;
+  bool verbose = argc > 7 && atoi(argv[7]) > 0; double rlo = argc > 8 ? atof(argv[8]) : 0, rhi = argc > 9 ? atof(argv[9]) : 9; FILE *dump = argc > 10 ? fopen(argv[10], "w") : nullptr;   // dump: all lambda are tried, the best bound of every cell is written (for test_end_to_end.py)
   PI = Pi(); HPI = PI/A(2); MSTAR = Sqrt(PI*PI/A(4)-A(1));
   { FILE *g = fopen("../code_Q2/lower_target_56.txt", "r"); char ln[600]; while (fgets(ln, 600, g)) if (ln[0] != '#') { double a, b; if (sscanf(ln, "%lf %lf", &a, &b) == 2) { T0.push_back(a); T1.push_back(b); } } fclose(g); }
   { vector<double> q{B1}; const double hp = 1.5707963; while (true) { double x = q.back(), st = min(dphi, 0.15*x); st = min(st, max(0.25*dphi, 0.12*(hp-x))); if (x+1.4*st > hp) break; q.push_back(x+st); }
@@ -144,8 +144,8 @@ int main(int argc, char **argv) {
         if (useP && a < 0) { a0B = true;                                                     // arcs A0, P, V_q: convex at P only if the chord from A0 to V_q is below P
           for (int q = N; q >= h.qLo; q--) { A t = phr(q), dd = h.w[1]-h.w[0], infl = A(1)/(A(1)-dd*dd/A(8)); if (!provedLess(h.w[1], t)) break; A i0 = invX(A(0), R0[0], t, RA[0], h.w[0])*infl, i1 = invX(A(0), R0[0], t, RA[0], h.w[1])*infl; if (provedLess(i0, A(1)/BE) && provedLess(i1, A(1)/BE)) break; q0B = q; }
           if (q0B <= N && !provedLess(h.w[1], phl(q0B))) { printf("a0B: neighbour of P in the interval of w\n"); exit(1); } for (int e = 0; e < 2; e++) for (int i = 0; i < 2; i++) { V2 A0{A(0), R0[i]}; lA0P[e][i] = up(dist(A0, h.P[e])); iA0P[e][i] = lo(R0[i]*Log(h.P[e].z/(A(2)*R0[i]))); } }
-        fesetround(FE_UPWARD); double best = -INFINITY; int bl = -1; bool useP0 = useP; for (int att = 0; att < (useP0 ? 2 : 1) && best < 0; att++) { useP = useP0 && att == 0;
-        for (int st = 0; st < 2*nl && best < 0; st++) { int l = lg+((st&1) ? -(st+1)/2 : st/2); if (l < 0 || l >= nl) continue; double la = LAM[l], sl = INFINITY;
+        fesetround(FE_UPWARD); double best = -INFINITY; int bl = -1; bool useP0 = useP; for (int att = 0; att < (useP0 ? 2 : 1) && (dump || best < 0); att++) { useP = useP0 && att == 0;
+        for (int st = 0; st < 2*nl && (dump || best < 0); st++) { int l = lg+((st&1) ? -(st+1)/2 : st/2); if (l < 0 || l >= nl) continue; double la = LAM[l], sl = INFINITY;
           for (int i = 0; i < 2 && sl > best; i++) for (int k = 0; k < 2 && sl > best; k++) { const vector<double> &S = St[4*l+2*i+k], &W = En[4*l+2*i+k]; double R = Rw[k], F = -INFINITY; const double *BB = B[l].data(), *ff = f[l].data();
             for (int v = max(a, 0); v <= a+1; v++) { if (a >= 0 && !(S[v] > -INFINITY)) continue; double Gm = -INFINITY;
               if (!useP) { if (a >= 0) Gm = W[v]; else { for (int p = 0; p <= N; p++) Gm = max(Gm, LAM[l]*lF[i][k][p]+(-gF[i][k][p])+cF[p]+W[p]); } }
@@ -161,6 +161,6 @@ int main(int argc, char **argv) {
               F = max(F, a < 0 ? Gm : S[v]+Gm); if (a < 0) break; }
             double tot = F+la*cLen+la*cAx+tar[i]+(-la)*piLo; sl = min(sl, -tot); }                  // tot <= 0 is needed
           if (sl > best) { best = sl; bl = l; } } }
-        fesetround(FE_TONEAREST); if (bl >= 0) lg = bl; worst = min(worst, best); if (!useP) voids++;
+        fesetround(FE_TONEAREST); if (dump) fprintf(dump, "%.17g %.17g %.17g %.17g %.17g %.17g %.6f %.4f\n", r0w[0], r0w[1], Rw[0], Rw[1], a < 0 ? 0.0 : lo(ph[a]), up(ph[a+1]), best, bl < 0 ? 0 : LAM[bl]); if (bl >= 0) lg = bl; worst = min(worst, best); if (!useP) voids++;
         if (!(best >= 0)) { bad++; if (verbose || bad < 40 || !(best > -1e9)) printf("FAIL rho [%.5f,%.5f] R [%.5f,%.5f] be %.4f a %d r* %.4f slack %.5f lam %.3f useP %d\n", r0w[0], r0w[1], Rw[0], Rw[1], be, a, a < 0 ? 0 : arf_get_d(arb_midref(ph[a].v), ARF_RND_NEAR), best, bl < 0 ? 0 : LAM[bl], (int)useP); } } } }
   printf("part %d/%d: cells %ld (P not used in %ld), empty %ld, not accepted %ld, smallest slack among the first accepted lambda %.6f\n", part, nparts, cells, voids, empty, bad, worst); return bad ? 2 : 0; }

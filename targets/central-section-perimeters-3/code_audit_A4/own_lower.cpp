@@ -35,7 +35,7 @@ static void prep(Box &q) { D r0 = q.r[0], r1 = q.r[1], R1 = q.R[1], tm = sqrt(ma
   for (int k = 0; k < n; k++) for (int u = k - 1; u <= k; u++) if (u >= 0 && u + 1 < n) { q.pA[k] = max(q.pA[k], pole(ph[u], ph[u + 1], tm, R1, r0)); q.pE[k] = max(q.pE[k], pole(PI - ph[u + 1], PI - ph[u], 1, R1, r0)); }
   for (int c = 0; c < 4; c++) { D r = q.r[c / 2], R = q.R[c % 2]; vector<D> G(n * NL), H(n * NL); for (int k = 0; k < n; k++) { D z = R * S[k], y = R * C[k], la = hypot(z, y - r), le = hypot(z, y + r), lg = r * log(z / (2 * r)), e = dl[k] * dl[k] / 8; for (int l = 0; l < NL; l++) { G[k * NL + l] = lam[l] * (la + e * (la + wd + R1 * dl[k]) / 4) - lg + e * q.pA[k]; H[k * NL + l] = lam[l] * (le + e * (le + wd + R1 * dl[k]) / 4) - lg + e * q.pE[k]; } }
     q.toA[c].assign(n * NL, -(D)1e30L); q.fr[c] = q.toA[c]; for (int i = 0; i < n; i++) { D *o = &q.toA[c][i * NL]; for (int k = 0; k <= i; k++) { const D *b = BT(k, i), *g = &G[k * NL]; for (int l = 0; l < NL; l++) o[l] = max(o[l], g[l] + R * b[l]); } o = &q.fr[c][i * NL]; for (int k = i; k < n; k++) { const D *b = BT(i, k), *g = &H[k * NL]; for (int l = 0; l < NL; l++) o[l] = max(o[l], g[l] + R * b[l]); } } } }
-static long evals = 0;
+static long evals = 0; extern int ONE;                 // ONE >= 0: only this lambda (for dirmax.cpp)
 // X = radius at the angle wc of a chord between points at the angles rU <= wc <= rV
 static inline D q1(D ru, D rv, D wc) { D t = sin(rv - ru); return t > (D)1e-15L ? sin(rv - wc) / t : (D)(rv > wc ? (D)1e18L : (D)1); }
 static inline D q2(D ru, D rv, D wc) { D t = sin(rv - ru); return t > (D)1e-15L ? sin(wc - ru) / t : (D)(ru < wc ? (D)1e18L : (D)1); }
@@ -83,7 +83,10 @@ static D cell(const Box &q, int k, const D L[2], int *bl) { evals++; D r0 = q.r[
         if (bE[id]) { for (int l = 0; l < NL; l++) o[l] = max(o[l], lam[l] * (le + e1 + lE) - I - IE + e0); D Z = ze[id]; if (Z > 0) { D vs = -r - Z, lV = hypot(pz - Z, ps - vs) + sqrt((D)2) * Z, IV = II(pz, ps, Z, vs) + r * log(Z / (2 * r)); for (int l = 0; l < NL; l++) o[l] = max(o[l], lam[l] * (le + e1 + lV) - I - IV + e0); } } }   // P0 -> -A_0 and type (C)
       if (k < 0) { for (int l = 0; l < NL; l++) F[c * NL + l] = T[n * NL + l]; for (int i = 0; i <= kw; i++) for (int l = 0; l < NL; l++) F[c * NL + l] = max(F[c * NL + l], toA[i * NL + l] + T[i * NL + l]); }
       else for (int v = v0; v <= v1; v++) for (int i = v; i <= kw; i++) { const D *b = BT(v, i), *t = &T[i * NL], *g = &toA[v * NL]; for (int l = 0; l < NL; l++) F[c * NL + l] = max(F[c * NL + l], g[l] + R * b[l] + t[l]); } } }
-  D best = -(D)1e30L; for (int l = 0; l < NL; l++) { D w = (D)1e30L; for (int s = 0; s < 2; s++) w = min(w, lam[l] * (PI - 16 * b1) - max(F[2 * s * NL + l], F[(2 * s + 1) * NL + l]) - L[s] - (D)1e-9L); if (w > best) { best = w; *bl = l; } } return best; }
+  D best = -(D)1e30L; for (int l = 0; l < NL; l++) { if (ONE >= 0 && l != ONE) continue; D w = (D)1e30L; for (int s = 0; s < 2; s++) w = min(w, lam[l] * (PI - 16 * b1) - max(F[2 * s * NL + l], F[(2 * s + 1) * NL + l]) - L[s] - (D)1e-9L); if (w > best) { best = w; *bl = l; } } return best; }
+#ifndef main
+int ONE = -1;
+#endif
 int main(int argc, char **v) { MU = atof(v[2]); int a0 = atoi(v[3]), a1 = atoi(v[4]); D goal = atof(v[5]), step = (argc > 6 ? atof(v[6]) : 1.2) * PI / 180; for (int l = 0; l < NL; l++) lam[l] = (D)0.45L + (D)0.15L * l; MS = sqrt(PI * PI / 4 - 1); D ratio = argc > 7 ? atof(v[7]) : 0.28; setup(step, ratio); crossings();
   vector<D> X, Y; FILE *f = fopen(v[1], "r"); char buf[400]; double x, y; while (fgets(buf, 400, f)) if (buf[0] != '#' && sscanf(buf, "%lf %lf", &x, &y) == 2) { X.push_back(x); Y.push_back(y); } fclose(f);
   printf("# own program: nodes %d, step %.2Lf deg, ratio %.2Lf, %d values of lambda in [%.2Lf,%.2Lf], bytes per number %d, mu_* = %.2Lf\n", n, (long double)(step * 180 / PI), (long double)ratio, NL, (long double)lam[0], (long double)lam[NL - 1], (int)sizeof(D), (long double)MU); fflush(stdout); D tot = 1e9;

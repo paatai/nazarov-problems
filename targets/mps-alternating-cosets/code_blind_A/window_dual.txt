@@ -14,3 +14,19 @@ blocks= 8 N=  502 theta random             rand  C1=   7.75 L2=   6.13 linear le
 blocks= 8 N=  502 theta random             one   C1=   4.61 L2=   2.74 linear leakage=0.004 | best: eta C1=0.01 sup|T|=   4.74 err=0.004 bound 0.21020 | control 0.010
 blocks= 8 N=  502 theta random             alt   C1=  51.84 L2=  40.54 linear leakage=0.038 | best: eta C1=0.01 sup|T|=  68.47 err=0.037 bound 0.01406 | control 0.209
 blocks= 8 N=  502 theta random             altj  C1=  56.14 L2=  35.41 linear leakage=0.042 | best: eta C1=0.03 sup|T|=  72.55 err=0.041 bound 0.01322 | control 0.499
+blocks=10 N= 2036 theta alternating 0,1/2  rand  C1=  22.79 L2=  13.59 linear leakage=0.087 | best: eta C1=0.30 sup|T|=  23.27 err=0.081 bound 0.03950 | control 0.989
+blocks=10 N= 2036 theta alternating 0,1/2  one   C1=  11.47 L2=   7.01 linear leakage=0.053 | best: eta C1=0.10 sup|T|=  12.75 err=0.059 bound 0.07381 | control 0.248
+blocks=10 N= 2036 theta alternating 0,1/2  alt   C1= 134.41 L2=  87.31 linear leakage=0.200 | best: eta C1=0.03 sup|T|= 157.98 err=0.202 bound 0.00505 | control 0.612
+blocks=10 N= 2036 theta alternating 0,1/2  altj  C1= 141.06 L2=  91.62 linear leakage=0.212 | best: eta C1=0.03 sup|T|= 169.32 err=0.207 bound 0.00468 | control 0.824
+blocks=10 N= 2036 theta random             rand  C1=  29.27 L2=  18.79 linear leakage=0.027 | best: eta C1=0.10 sup|T|=  32.86 err=0.051 bound 0.02889 | control 0.226
+blocks=10 N= 2036 theta random             one   C1=  12.09 L2=   7.84 linear leakage=0.013 | best: eta C1=0.30 sup|T|=  13.79 err=0.070 bound 0.06749 | control 0.445
+blocks=10 N= 2036 theta random             alt   C1= 106.69 L2=  72.92 linear leakage=0.090 | best: eta C1=0.01 sup|T|= 151.31 err=0.103 bound 0.00593 | control 0.232
+blocks=10 N= 2036 theta random             altj  C1=  99.41 L2=  63.68 linear leakage=0.088 | best: eta C1=0.01 sup|T|= 150.77 err=0.092 bound 0.00602 | control 0.187
+blocks=12 N= 8178 theta alternating 0,1/2  rand  C1=  19.22 L2=  11.53 linear leakage=0.076 | best: eta C1=0.30 sup|T|=  20.65 err=0.090 bound 0.04409 | control 0.598
+blocks=12 N= 8178 theta alternating 0,1/2  one   C1=  11.47 L2=   7.01 linear leakage=0.053 | best: eta C1=0.10 sup|T|=  12.87 err=0.062 bound 0.07289 | control 0.191
+blocks=12 N= 8178 theta alternating 0,1/2  alt   C1= 141.47 L2=  92.86 linear leakage=0.200 | best: eta C1=0.01 sup|T|= 164.50 err=0.205 bound 0.00484 | control 0.361
+blocks=12 N= 8178 theta alternating 0,1/2  altj  C1= 144.74 L2=  95.00 linear leakage=0.200 | best: eta C1=0.01 sup|T|= 175.30 err=0.204 bound 0.00454 | control 0.362
+blocks=12 N= 8178 theta random             rand  C1=   7.44 L2=  14.93 linear leakage=0.048 | best: eta C1=0.10 sup|T|=   7.90 err=0.061 bound 0.11889 | control 0.375
+blocks=12 N= 8178 theta random             one   C1=   2.04 L2=   6.47 linear leakage=0.019 | best: eta C1=0.30 sup|T|=   4.31 err=0.275 bound 0.16824 | control 0.648
+blocks=12 N= 8178 theta random             alt   C1=  90.53 L2= 260.17 linear leakage=0.709 | best: eta C1=0.01 sup|T|= 113.86 err=0.719 bound 0.00246 | control 0.732
+blocks=12 N= 8178 theta random             altj  C1=  78.96 L2= 269.39 linear leakage=0.825 | best: eta C1=0.01 sup|T|= 100.45 err=0.825 bound 0.00174 | control 0.815

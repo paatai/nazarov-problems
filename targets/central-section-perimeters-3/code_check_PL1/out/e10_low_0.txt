@@ -1,0 +1,2 @@
+# E 0.100 nodes 237 (largest gap 0.02600) lambda 49 R-cells 35 rho-cells 66, last rho 1.2113637 >= M_* : 1
+part 0/2: cells 47400 (P not used in 2625), empty 62080, not accepted 0, smallest slack among the first accepted lambda 0.000003

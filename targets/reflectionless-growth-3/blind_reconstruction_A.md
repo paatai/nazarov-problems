@@ -16,7 +16,7 @@ Curated by Paata Ivanisvili
 
 No correction of the statements is needed. All proofs below are complete and use only the facts that the statements file allows.
 
-**Status and times** (Pacific time, 22 December 2026). Start 11:36. Read: only `blind_statements_A.md` (md5 771ed7856f2b994140d0403f9009df96) and the rules. The hints file, the constructor's report, the sketch, audits, code of the folder and `reflectionless-growth-2` were not opened. Level 1 throughout.
+**Status and times** (Pacific time, 22 December 2026). Start 11:36. Read: only `blind_statements_A.md` (md5 771ed7856f2b994140d0403f9009df96) and the rules. The hints file, the constructor's report, the sketch, audits, code of the folder and `reflectionless-growth-2` were not opened. Level 1 throughout. First version with complete proofs 11:44; numerical section 12:05; literature section 12:36; final version 12:37.
 
 **Route in a few lines.** Write everything in the gaps d_i = p_{i+1} − p_i. The equations become F_i(d) = 0 with F_i homogeneous of degree −β, decreasing in d_i and increasing in all other gaps. This gives a maximum principle for ratios of gaps. The key lemma (Section 4) says more: if one passes from a linear external field to a convex one, the quotient of the gaps is monotone in the index. It is proved by a homotopy and a "stochastic monotonicity" property of the linearized system. Existence comes from finite systems with a linear confining field: neighbouring gaps are comparable with constants that depend only on the weights (Section 5), and a linear field cannot confine an infinite mass (Section 6).
 
@@ -135,9 +135,15 @@ Choose an isometry of ℝ^d that maps L + tv to ℝ^{d−1}×{t}. It maps Σw_j�
 
 `code_blind_A/check_A.py`, output `check_A.txt`. The finite systems are solved to relative residuals below 2·10^{−13}.
 - β ∈ {0.1, 0.5, 0.9}, 26 weights, log-uniform in [e^{−3}, e^{3}], six samples each, n = 3, 6, 12, 25: δ_i^{(n)} is nonincreasing in n in every case, and the quotients δ_i^{(n)}/δ_i^{(n′)} (n < n′) are strictly increasing in i in every case.
-- Lemma 4.1 with 15 gaps and random nondecreasing v (log-uniform in [e^{−3}, e^{3}]): e_i/d_i is increasing in all 20 cases. Control: with the same values v_i in random order the quotient is not monotone (it decreases by large factors). So the monotonicity of v is really used.
+- Lemma 4.1 with 15 gaps and random nondecreasing v (log-uniform in [e^{−3}, e^{3}]): e_i/d_i is increasing in all 20 cases. Control: with the same values v_i in random order the monotonicity fails (largest decrease by a factor 13 for β = 0.2 and 2.3 for β = 0.7). So the monotonicity of v is really used.
 - w = (1,1,1,…), β = 1/2, n = 25, …, 400: δ_i^{(n)} decreases to a limit (i = 1: 0.88729, 0.88297, 0.88061, 0.87930, 0.87856), and the coefficient λ_n of the linear field decreases slowly (0.98, 0.85, 0.74, 0.64, 0.56), in agreement with λ_n → 0.
 
 ## 11. Literature
 
-To be searched after this version has been saved.
+Searched 12:35–12:36, after the proofs of the three reports had been written; four searches and the texts they returned. No text from a copy of this repository appeared in the results.
+
+Verdict: I did not find the statements in the literature (a short search, not a proof of novelty). The closest texts:
+- B. Jaye, F. Nazarov, M. C. Reguera, X. Tolsa, The Riesz transform of codimension smaller than one and the Wolff energy, arXiv:1602.02821: for s ∈ (d−1,d) the measures m_d, ℋ^{d−1}|_L and Σ_{j∈ℤ}ℋ^{d−1}|_{L+jv} are given as examples of reflectionless measures, and a full description of the reflectionless measures is called "an interesting open problem".
+- A. Georgakopoulos, M. N. Kolountzakis, On particles in equilibrium on the real line, Proc. Amer. Math. Soc. 145 (2017): identical particles on the whole line, repelling force a strictly decreasing function of the distance, finite one-sided forces. If a gap of maximal or minimal length exists, the configuration is an arithmetic progression (Theorem 1). This is the maximum principle for the gaps, here (P2) of report A.
+- arXiv:2610.06944 (October 2026): identical particles, force |t|^{−s} with 1 < s ≤ 2: every equilibrium is an arithmetic progression. The proof uses recurrence of a random walk with long-range jumps. The paper says that s ≤ 1 is not covered.
+In our problem 0 < β < 1: already for equally spaced points the one-sided forces are infinite and only their differences converge, and the corresponding random walk on equally spaced points is transient (jump probabilities of order |j|^{−1−β}). I found nothing on prescribed unequal masses on a half-line (Theorem 1) or on the whole line (Theorem 2).
