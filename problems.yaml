@@ -1926,7 +1926,7 @@ problems:
   - three-point kernels
   - area of a triangle
   recorded: '2026-12-22 09:03 PT'
-  recorded_commit: '05f84263'
+  recorded_commit: 'ca56f2ac'
 - id: N057
   slug: integer-dimensional-analogue-is-the-girela-sarri
   title: 'Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary?'
