@@ -68,7 +68,7 @@ C, c_1, ... denote constants that depend only on C_0; further dependence is indi
 
 (3.2) If z, z' in Omega, |z-z'| <= r and d(z), d(z') >= eta r, then |C(z)-C(z')| <= C(eta), because the difference is at most int |z-z'| |z-w|^{-1}|z'-w|^{-1} dnu(w).
 
-By (3.0) every disc B(x,sigma), x in E, contains a point z_{x,sigma} with d(z_{x,sigma}) >= c_1 sigma. Put **V(x,sigma) = C(z_{x,sigma})**. By (3.2) another choice changes V(x,sigma) by at most C, and |V(x,sigma)-V(x',sigma')| <= C if |x-x'| <= 200 sigma and sigma <= sigma' <= 200 sigma. Joining z to a point z_{x,sigma} by the points z_{y,2^k d(z)}, y in E nearest to z, we get
+By (3.0) every disc B(x,sigma), x in E, contains a point z_{x,sigma} with d(z_{x,sigma}) >= c_1 sigma. Put **V(x,sigma) = C(z_{x,sigma})**. By (3.2) another choice changes V(x,sigma) by at most C, and |V(x,sigma)-V(x',sigma')| <= C(M) if |x-x'| <= M sigma and sigma <= sigma' <= M sigma. Joining z to a point z_{x,sigma} by the points z_{y,2^k d(z)}, y in E nearest to z, we get
 
 (3.3) |C(z)-V(x,sigma)| <= C(1+log^+(sigma/d(z))) for z in Omega ∩ B(x,2 sigma), x in E. In the same way |V(x,sigma)| <= C_U(1+log^+(1/sigma)) for x in E ∩ U, sigma <= 1, U bounded.
 
@@ -103,4 +103,50 @@ The mean of the first term is 0 because c_eta is odd. The second is at most C be
 Call a cube Q ⊂ Q_0 of generation k > k_0 *bad* if |V(z_Q,s_k)-V(z_{Q_0},s_{k_0})| >= K_1 + kappa_1(k-k_0) + C_5. If C_5 is large, then by (3.6) every point of a bad cube of generation k lies in the exceptional set above, for every eta <= c_1 s_k. Letting eta -> 0 we see that the union of all bad cubes in Q_0 has measure at most eps(K_1)nu(Q_0). Let Q* run through the maximal bad cubes, s(Q*) = s_k for Q* in D_k; they are disjoint, so sum s(Q*) <= C eps(K_1) sigma.
 
 *Choice of r.* The set of r for which bd B(x,r) meets B(z_{Q*},(A+2)s(Q*)) for some Q* has measure at most C sum s(Q*) <= C eps(K_1)sigma <= 0.05 sigma if K_1 = K_1(n,C_0) is large. By (3.0) the integral of (sigma/d)^{1/2} over B(x,1.4 sigma) is at most C sigma^2; so (T2) fails only on a set of r of measure at most 0.05 sigma if K is large. Let r be outside these two sets, and let y, rho be as in (T1). Then |x-y| <= 3.4 sigma. Let s_{k+1} < rho <= s_k; k >= k_0. If k = k_0, then |V(y,rho)-V(x,sigma)| <= C. Let k > k_0 and Q = Q_k(y) ⊂ Q_0. If Q were contained in a maximal bad cube Q*, then dist(z_{Q*}, bd B(x,r)) <= A s(Q*)+2 rho <= (A+2)s(Q*), which is excluded. So Q is not bad, and |V(y,rho)-V(x,sigma)| <= K_1+kappa_1(k-k_0)+C. Since k-k_0 <= C+log(sigma/rho), (T1) follows. QED
+
+## 3.2. Admissible curves; gamma is meromorphic
+
+Fix n and a countable set T_0 of numbers t with 0 < |t| < t_1 which has an accumulation point t_* with |t_*| < t_1. A circle bd B(x,r), x in E, is *admissible of scale sigma* if r in [sigma,1.4 sigma] satisfies (T1), (T2), if H^1(E∩bd B(x,r)) = 0, and if for every t in T_0 the function Phi_t is absolutely continuous on bd B(x,r) with derivative given by lambda_t. For given x, sigma almost every r with (T1), (T2) has these properties (E has sigma-finite length; Sobolev functions are absolutely continuous on almost every circle about x, with the right derivative). So the admissible r have measure at least 0.3 sigma.
+An *admissible closed curve* is a closed curve made of finitely many arcs of admissible circles and finitely many segments contained in Omega. An *admissible region* is a bounded open set whose boundary consists of finitely many such arcs and segments. Admissible circles may cross E.
+By (3.5), e^{sC} is integrable on admissible curves for |s| <= 2n, and integrals of e^{sC} times bounded functions are analytic in s, |s| < 2n.
+
+**Lemma 3.3.** (a) gamma extends to a meromorphic function in the plane. (b) If b is an admissible closed curve (for the number n), then int_b lambda_t = 0 for all t with |t| < 2n that are not poles of gamma.
+
+*Proof.* (b) for t in T_0: lambda_t = dPhi_t along the arcs and along the segments (in Omega, Phi_t is smooth). (a) Let G be an admissible circle bd B(x,r), P(t) = int_G e^{tC}dz, Q(t) = int_G( t u e^{tC}dz - e^{tC}d(conj z) ). Both are analytic for |t| < 2n, and t gamma(t)P(t) = Q(t) for t in T_0 by (b), hence for |t| < t_1. Moreover P(0) = 0 and P'(0) = int_G C dz = 2 pi i nu(B(x,r)), which is not 0: use int_G dz/(z-w) = 2 pi i or 0 according to w in B(x,r) or not; Fubini's theorem is justified by int_{B(x,2 sigma)}dnu(w)/|z-w| <= C(1+log^+(sigma/d(z))) and (T2). So P is not identically 0, and gamma = Q/(tP) is meromorphic for |t| < 2n. Here n is arbitrary. (b) for all t: the integral is a meromorphic function of t in |t| < 2n which vanishes on T_0. QED
+
+In the rest of Section 3, gamma denotes the meromorphic extension, and lambda_t is defined by the same formula for all t that are not poles. On Omega one has for all these t
+
+(3.7) d lambda_t = 0,     dz ^ lambda_t = e^{tC} dz ^ d(conj z),
+because d(e^{tC}) ^ d(conj z) = tC'e^{tC}dz ^ d(conj z) and d( t(u-gamma)e^{tC} ) ^ dz = t (dbar u) e^{tC} d(conj z) ^ dz = tC'e^{tC}dz ^ d(conj z).
+
+## 3.3. Small cells
+
+Let U be an admissible region. Let sigma > 0 be small (depending on U). Choose a maximal sigma-separated set {x_1,...,x_M} in E ∩ closure(U), and one after the other admissible circles bd B_i, B_i = B(x_i,r_i), of scale sigma, sigma < r_i <= 1.4 sigma, such that all these circles and bd U have only finitely many points in common. Then M <= C_U/sigma, the B_i cover E∩closure(U), and they do not meet the segments in bd U (these have positive distance from E). Put
+    R_i = (U∩B_i) \ (closure B_1 u ... u closure B_{i-1}),     W = U \ (closure B_1 u ... u closure B_M).
+The closure of W does not meet E. U is, up to finitely many arcs, the disjoint union of W and of the R_i. Every arc in the boundaries of these sets that is not in bd U separates two of them. So if a 1-form w = a dz + b d(conj z) has integrable coefficients on all these arcs and is smooth and closed on U ∩ Omega (up to the boundary near closure(W)), then
+
+(3.8) int_{bd U} w = sum_i int_{bd R_i} w.
+
+The boundary of R_i is a sum of closed admissible curves b, whose arcs lie on circles bd B_l with |x_l-x_i| <= 2.8 sigma and on bd U, and whose total number of arcs is finite and total length at most C_U sigma. Let V_i = V(x_i,sigma). We claim
+
+(3.9) int_b |e^{sC}||dz| <= C'_U sigma^{3/4} e^{Re(sV_i)} for |s| <= 2n and all these b, with C'_U independent of sigma, i and s.
+For arcs on bd B_l this follows from (3.5) and |V(x_l,sigma)-V_i| <= C. Let S be one of the finitely many admissible circles which contain arcs of bd U, x_S its centre, sigma_S its scale, V_S = V(x_S,sigma_S), and let S meet closure(B_i). Then dist(x_i,S) <= 2 sigma, and (T1) for S with y = x_i, rho = sigma gives |V_i-V_S| <= K+kappa log(sigma_S/sigma). Together with (3.4) for S, and d(z) <= 1.4 sigma on closure(B_i), we get |C(z)-V_i| <= C + 2 kappa log(2 sigma_S/d(z)) for z in S∩closure(B_i). So |e^{s(C-V_i)}| <= C(2 sigma_S/d)^{4n kappa} = C(2 sigma_S/d)^{1/8} there. The length of b∩S is at most C_U sigma, so by Hölder's inequality and (T2) for S its contribution is at most C_U sigma^{3/4}( int_S (2 sigma_S/d)^{1/2}|dz| )^{1/4} e^{Re(sV_i)}. This proves (3.9).
+
+## 3.4. All holomorphic moments vanish at a pole
+
+Let N be a pole of gamma of order m. N is not 0. Let rho = lim (t-N)^m gamma(t), t -> N; rho is not 0. Put F = e^{NC} and fix an integer n >= |N|+2.
+
+**Proposition 3.4.** int_b z^k F dz = 0 for every admissible closed curve b and k = 0,1,2,...
+
+*Proof.* k = 0: multiply int_b lambda_t = 0 by (t-N)^m and let t -> N. The limit is N rho int_b F dz = 0.
+Let k >= 1 and suppose that the claim is true for k-1. Let U be an admissible region, and let the B_i be as in 3.3. Because of the claim for k-1 there is a function G on (U∩Omega) u bd U u bd B_1 u ... u bd B_M with G(q)-G(p) = int_p^q z^{k-1}F dz along the arcs of the circles, along the segments of bd U and along curves in U∩Omega. (G is determined up to a constant on each path component.) For s in the disc |s| < |N|+1, s and s+N not poles of gamma, let
+    w_s = G lambda_s - (z^k/k) lambda_{s+N}.
+By (3.7), d w_s = z^{k-1}e^{NC}dz ^ lambda_s - z^{k-1}dz ^ lambda_{s+N} = 0 on U∩Omega. So (3.8) holds for w_s. Let b be one of the closed curves of bd R_i and p a point of b. By Lemma 3.3(b)
+    int_b w_s = int_b (G-G(p))lambda_s - (1/k) int_b (z^k-p^k)lambda_{s+N}.
+By (3.9), |G-G(p)| <= C int_b |F||dz| <= C sigma^{3/4}e^{Re(NV_i)} on b; also |z^k-p^k| <= C sigma. As u is bounded, |lambda_s| <= C_s|e^{sC}||dz|. So by (3.9) again, with constants depending on U, s, k, N,
+    |int_b w_s| <= C_s sigma^{3/2} e^{Re((s+N)V_i)} <= C_s sigma^{3/2} e^{|s+N||V_i|}.
+By (3.3), |V_i| <= C_U(1+log(1/sigma)). If |s+N| C_U <= 1/4, the sum over the at most C_U/sigma cells is at most C_s sigma^{3/2-1/4-1}, which tends to 0 with sigma. Hence
+    D(s) := int_{bd U} G lambda_s - (1/k) int_{bd U} z^k lambda_{s+N} = 0
+for these s. (G on bd U does not depend on sigma, up to a constant on every component of bd U, which does not matter by Lemma 3.3(b).) D is meromorphic for |s| < |N|+1, and it vanishes in a punctured neighbourhood of -N; so D = 0 identically.
+Now let s -> 0 and multiply by s^m. gamma is regular at 0, so lambda_s -> d(conj z), while s^m lambda_{s+N} -> N rho F dz in L^1(bd U). So (N rho/k) int_{bd U} z^kF dz = 0. This is the claim for boundaries of admissible regions. A general admissible closed curve b is a finite union of arcs and segments; it decomposes the plane into finitely many regions, the bounded ones are admissible, and int_b is the sum of the integrals over their boundaries multiplied by the winding numbers of b. QED
 

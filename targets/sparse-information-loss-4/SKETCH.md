@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N028, fourth pass: the m-linear case (Lerner-Nazarov, Section 14, speaks about A_{S,m}, m >= 1) — sketch
 
-Started 06:32 PT, Tuesday 22 December 2026. First version of this file 06:57 PT, second version 07:30 PT, third version (Idea 3) 08:20 PT.
+Started 06:32 PT, Tuesday 22 December 2026. First version of this file 06:57 PT, second version 07:30 PT, third version (Idea 3) 08:15 PT.
 
 Notation: m >= 2, N = max of the norms of the operators of the family, K = characteristic of the weights, R_j^{(i)} = m-linear Riesz transforms with the kernel (x_j - y_{i,j}) / |(x-y_1,...,x-y_m)|^{mn+1}.
 
@@ -27,4 +27,4 @@ First attempt, replaced: sigma = |t|^{-1+eps}, t = x_2 (blind direction), gives 
 Operators with T(1,v_2,...,v_m) bounded (for example all R_j^{(1)}): infinite loss, directly from Theorem 3 of `sparse-information-loss`, because T(.,v_2,...,v_m) is a linear Calderon-Zygmund operator with bounded T1. The same for T^{*1}(1,...) bounded, for example the sums over i of R_j^{(i)}. For m = 2 also R_1^{(1)}, R_1^{(2)} together: glue the weights of Idea 2.
 
 ## Not settled
-Exact power in the class A_P (gap between 1/((m+1)p-1) and 1/(mp-1)); for m = 2 the full family of all bilinear Riesz transforms (perhaps nothing is lost; equivalent to an L^1 inequality for the bilinear maximal function M(f,g), f,g >= 0).
+Exact power in the class A_P (gap between 1/((m+1)p-1) and 1/(mp-1)); for m = 2 the full family of all bilinear Riesz transforms (perhaps nothing is lost; this would follow from an L^1 inequality for the bilinear maximal function M(f,g), f,g >= 0).
