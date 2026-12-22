@@ -16,6 +16,8 @@ Snapshot 2026-12-21 22:03 PT:
   since 21:57 PT also `fiid-three-colouring` (N193), `bumps-for-measures` (N019), `two-weight-t1-corollaries` (N017), `gef-linear-statistics-2` (N078), `gradient-curve-tail-2` (N064), `sqg-gradient-growth-2` (N165), `polymer-factorization-poisson` (N215).
 - Targets with statements only so far (constructor_A.md in work): `endotactic-planar` (N199-N201), `cantor-sums-2` (N190), `poincare-cube-lp-2` (N207).
 - New constructors since 21:50 PT: `fiid-matching-exponential` (N196, rest of the question), `weak-type-supersolution` and `weak-type-multipliers` (N027, N026), `cantor-convolution-*` (N189), `basin-counts-chains` and `gradient-curve-tail-3` (N064, N066, N067).
+- Constructors started about 22:10 PT on leads of the second sweep (folders appear when statements are written): N068/N069 (complete list of skeleton configurations; the sphere), N076/N078 (the critical scales), N233 (smallest singular values), N108/N230/N121, N084/N099/N082, N134/N129/N234/N161/N125/N131, N139/N213 (p > 2)/N156, N162/N149/N223, N010/N013/N105.
+- First deep checks of large unrefereed claims (`catalog/recheck/deep_check_*_A.md`): N106, N046, N086, N203 and N197, N169, N199-N202; a second reader follows only where the first one finds no gap.
 - Status policy: `catalog/INSTRUCTIONS_openness.md`, clarification of 2026-12-21 (unrefereed manuscripts whose complete proof was read twice here without a gap count as solved).
 
 ## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - finished
