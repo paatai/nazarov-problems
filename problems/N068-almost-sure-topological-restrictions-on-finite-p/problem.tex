@@ -18,6 +18,7 @@
 \newtheorem*{thmA}{Theorem~A}
 \newtheorem*{thmB}{Theorem~B}
 \newtheorem*{thmC}{Theorem~C}
+\newtheorem*{thmD}{Theorem~D}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -46,8 +47,9 @@ finite part of the skeleton is a finite set of basins together with the graph fo
 vertex of the skeleton has degree at least two, so an admissible configuration with a vertex of degree one almost surely never occurs. The
 reason is a theorem on the Neumann problem: on a simply connected plane domain of finite area the solution of $\Delta V=-2$ with zero normal
 derivative and one point sink on the boundary has no critical point. On the other hand, with positive probability the skeleton has isthmuses
-and vertices of degree exactly two. Open: a complete description of the finite parts that occur. The weaker version of the question for finite subgraphs, without the
-information which faces are basins, is not settled by this result --- see the section \emph{Our progress} below.
+and vertices of degree exactly two. The answer is different if one asks only for finite subgraphs of the skeleton, without the information which faces are basins: then there
+is \emph{no} restriction, every finite plane multigraph occurs with positive probability, and almost surely infinitely often (Theorem~D). Open: a complete description of the
+finite sets of basins that occur --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -85,8 +87,9 @@ simply connected. Almost surely every patch is admissible; these are the trivial
 Is some admissible configuration almost surely not a patch of $\mathcal{S}$? Describe the admissible configurations that occur as patches of
 $\mathcal{S}$ with positive probability.
 \end{problem*}
-\noindent A weaker version of the question forgets the faces: which finite plane multigraphs are, up to homeomorphism, finite subgraphs of
-$\mathcal S$ with positive probability? In that version one does not see whether a vertex has further edges in $\mathcal S$.
+\noindent A weaker version of the question forgets the faces. A \emph{finite subgraph} of $\mathcal S$ is a finite set of local maxima together with some of the edges
+of $\mathcal S$ between them. Which finite plane multigraphs are, up to homeomorphism, finite subgraphs of $\mathcal S$ with positive probability? In that version one does
+not see which faces are basins, nor whether a vertex has further edges in $\mathcal S$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -105,6 +108,12 @@ $\mathcal S$ with positive probability? In that version one does not see whether
   critical points and of the finite gradient lines of $-\log|s|$ is called the \emph{Weinstein skeleton} of the complement of the
   zeros of $s$ (Tyurin \cite{Tyu23,Tyu25}). The skeleton in problem N069 is of this kind, and $\mathcal S$ is the analogous object in
   the plane, with $|f(z)|e^{-|z|^2/2}$ in place of $|s|$. These papers do not treat $\mathcal S$.
+\item \emph{The flow without the quadratic term.} Let $h$ be a generic rational function with $h(\infty)=0$. For the flow of $-\nabla\log|h|$ the boundaries of the
+  basins form a connected plane graph; its vertices are the poles of $h$, and its bounded faces are the basins of the finite zeros. Jongen, Jonker and Twilt
+  \cite[Theorems~A and~B]{JJT91} determined the graphs that occur: a connected plane multigraph with more than two vertices occurs if and only if every cycle $C$ satisfies
+  $n(C)<r(C)<n(C)+l(C)$, where $n(C)$ and $r(C)$ are the numbers of vertices and faces inside $C$, and $l(C)$ is the number of vertices on $C$. In particular, loops never occur.
+\item \emph{Skeletons near a given curve.} For high powers of a positive line bundle over a compact K\"ahler manifold, Auroux, Gayet and Mohsen \cite[Proposition~2]{AGM01}
+  constructed holomorphic sections whose skeleton comes arbitrarily close to every point of a given compact isotropic submanifold. Graphs and random sections are not considered there.
 \item \emph{The Neumann problem with a point sink.} The solution of $\Delta V=-2$ with zero normal derivative and a point sink on the boundary is a
   multiple of the Neumann Green's function with pole on the boundary. It is the leading non-constant term of the mean first passage time to a small absorbing
   window (narrow escape problem) \cite{SSH06,PWPK10}, and for simply connected planar domains there is an exact formula in terms of the conformal
@@ -113,11 +122,13 @@ $\mathcal S$ with positive probability? In that version one does not see whether
   planar domains and then on simply connected H\"older domains, by a much heavier method (\cite{Li26} and the references there; preprints; automated assistance disclosed by the authors).
 \item \emph{Most recent confirmation of openness:} the ICM survey (2010) quoted above: ``We do not know whether there are any
   non-trivial topological restrictions on finite parts of the skeleton that hold almost surely.'' No later statement or result
-  was found (arXiv, zbMATH and web searches of 2026-12-06; arXiv and web searches and the titles of all $71$ works that cite \cite{NSV07} in OpenAlex, 2026-12-21).
+  was found (arXiv, zbMATH and web searches of 2026-12-06; arXiv and web searches and the titles of all $71$ works that cite \cite{NSV07} in OpenAlex, 2026-12-21; arXiv, Zenodo and web
+  searches, 2026-12-22).
 \end{itemize}
 
 \section{Our progress}\label{sec:own}
-verified (passed hostile audit and blind reconstruction) --- solved: the answer to Question~12.5 is \emph{yes}, for finite parts as in Section~1.
+verified (passed hostile audit and blind reconstruction) --- solved: the answer to Question~12.5 is \emph{yes}, for finite parts as in Section~1 (Theorem~B). For the weaker
+version at the end of Section~1 there is no restriction (Theorem~D).
 
 \subsection*{Notation}
 We call the integral curves of $\frac{dZ}{dt}=-\nabla U(Z)$ trajectories; $U$ decreases along them. Almost surely the following holds
@@ -128,7 +139,7 @@ are the curves $e_s=\sigma_1\cup\{s\}\cup\sigma_2$. The \emph{degree} of a verte
 counts twice). An \emph{isthmus} is an edge $e_s$ such that $\mathcal S\setminus e_s$ is not connected. A saddle $s$ is a \emph{loop saddle} if
 $\delta_1$ and $\delta_2$ end at the same zero $a$; the interior of the Jordan curve $J_s=\delta_1\cup\delta_2\cup\{s,a\}$ is then called the \emph{bulb} of $s$.
 
-\subsection*{Results}
+\subsection*{Results on finite sets of basins}
 \begin{thmA}[one sink]
 Let $D\subset\C$ be a simply connected domain of finite area \textup{(}nothing is assumed about $\partial D$\textup{)}, let $\Phi:\mathbb D\to D$ be
 conformal and $s_0\in\partial\mathbb D$. There is a function $V\in C^\infty(D)$, unique up to a constant, such that $v=V\circ\Phi$ belongs to $W^{1,1}(\mathbb D)$ and
@@ -155,8 +166,30 @@ $\mathcal S$ has infinitely many isthmuses and infinitely many vertices of degre
 So exactly the degrees $d\ge2$ occur (for $d\ge3$ see (iii) below), and patches with cut edges occur.
 The restriction in Theorem~B is not trivial: admissible configurations with a vertex of degree one exist, and neither topology nor a count of areas and
 fluxes excludes them, for Theorem~A fails for two sinks, for general positive densities in place of the constant~$2$, and for large domains on the sphere.
-It is a restriction on finite parts whose faces are known. A vertex of degree one of a finite subgraph of $\mathcal S$ may have further edges in $\mathcal S$; so Theorem~B
-excludes nothing in the weaker version of the question at the end of Section~1.
+
+\subsection*{Finite subgraphs without marked faces}
+Theorem~B is a restriction on finite parts whose faces are known. A vertex of degree one of a finite subgraph of $\mathcal S$ may have further edges in $\mathcal S$; so
+Theorem~B excludes nothing in the weaker version of the question at the end of Section~1. There the answer is the opposite one.
+
+\begin{thmD}[no restriction on finite subgraphs]
+Let $\Gamma$ be a finite plane multigraph; loops, multiple edges, isolated vertices and several components are allowed. With positive probability
+$\mathcal S$ has a finite subgraph that is the image of $\Gamma$ under an orientation-preserving homeomorphism of $\C$, and for every given $M$ one can
+require that each bounded face of this subgraph contains at least $M$ zeros of $f$. Almost surely, for every $\Gamma$ and every $M$ there are infinitely
+many pairwise disjoint subgraphs of this kind.
+\end{thmD}
+
+For example, a loop with a pendant edge inside almost surely never occurs as a patch whose inner face is marked, but it occurs as a finite subgraph. The end point of the
+pendant edge then has further edges in $\mathcal S$. The answer depends on what a finite part records:
+\begin{center}
+\begin{tabular}{@{}p{0.44\textwidth}p{0.52\textwidth}@{}}
+\hline
+\emph{What is recorded} & \emph{What is known}\\ \hline
+a finite set of basins, marked, with the graph of their boundaries (the reading of Section~1) & There is a restriction: no vertex has degree one (Theorem~B). Which configurations occur is open.\\[2pt]
+some vertices and some of the edges between them (finite subgraph) & There is no restriction (Theorem~D).\\[2pt]
+some vertices and all edges between them (induced subgraph) & Open. Theorem~D does not apply, since $\mathcal S$ may have further edges between the vertices of the subgraph.\\[2pt]
+some vertices and edges, and for certain vertices that all their edges are shown & There is a restriction: these vertices have degree at least two (Theorem~B). The rest is open.\\ \hline
+\end{tabular}
+\end{center}
 
 \subsection*{Proofs}
 \emph{Theorem~A.} Up to a constant, $v(\zeta)=2\int_{\mathbb D}G(\zeta,w)|\Phi'(w)|^2dA(w)$ with
@@ -216,6 +249,50 @@ $\frac{d\log y}{dx}=-\frac k{x\ell}\le\frac94x$ wherever $y\ge y_\delta$, hence 
 trajectories end at $\sqrt2$. By symmetry the four descending separatrices of $\pm iy_\delta$ end at $\pm\sqrt2$, and they bound a domain in which $0$ is the only critical
 point. An ascending separatrix that comes from $0$ stays in this domain; so there are exactly two, from $0$ to $\pm iy_\delta$.
 
+\emph{Theorem~D.} \emph{1. Reductions.} Add a loop at every vertex of degree at most one. Then $\Gamma$ is a subgraph of the new multigraph, and each bounded face of $\Gamma$
+contains a bounded face of it. So we may assume that all degrees are at least two. Finite plane graphs are tame; so, after a homeomorphism, the edges are smooth, they are
+straight near their ends and near one inner point $s_e$ of each edge $e$, and they leave each vertex in different directions. We look for an entire function $g$ and a large
+integer $N$ such that $U_g(w)=\log|g(w)|-\frac N2|w|^2$ has the required structure in a stable way; $w=z/\sqrt N$ is the new variable. Where $g\ne0$, the eigenvalues of the
+Hessian of $U_g$ are $-N\pm|(\log g)''|$. Below, $C$ and $c$ are positive constants that do not depend on $N$.
+
+\emph{2. The profile.} Let $t$ be the arc length on an edge $e$, $t=0$ at $s_e$, and $n$ the normal coordinate. Choose smooth functions $p_e(t)$ with values in $[1,2]$ that
+increase strictly from $s_e$ to both ends of $e$ and are equal to $1+kt^2$ near $s_e$, with the same $k>0$ for all edges. For small $r$ and large $K$ let $u_0$ be a smoothed
+maximum of $0$, of the functions $p_e(t)-Kn^2$ near the edges, and of $3-5|w-v|^2/r^2$ near the vertices $v$. Near a vertex all of these functions, except the constant, decrease in the
+radial direction. So in $\{u_0\ge\frac12\}$ the only critical points of $u_0$ are the vertices, which are maxima, and the points $s_e$, which are saddles of height~$1$.
+The set $Q=\{u_0\ge\frac34\}$ is a neighbourhood of $\Gamma$, and thin strips across the edges at the points $s_e$ cut it into disjoint closed discs $P_v$, one for each
+vertex. For small $\varepsilon>0$ let $\hat u=\varepsilon u_0$, changed near the vertices and near the points $s_e$ as follows. In discs of a small radius $\rho$,
+\[
+\hat u=\hat u(v)-\tfrac12|w-v|^2\ \text{ around }v,\qquad \hat u=h+\tfrac14x^2-\tfrac54y^2\ \text{ around }s_e\quad(x\text{ along the edge, }y\text{ across}),
+\]
+with the same $h$ for all edges; there are no new critical points in $Q$, and $\Delta\hat u\ge-\frac32$ outside these discs. This is possible, because the coefficients of the quadratic forms
+may change slowly as functions of $\log|w-v|$ and $\log|w-s_e|$.
+
+\emph{3. The zeros.} Let $T$ be a large integer. The measure $\frac N{2\pi}(2+\Delta\hat u)\,dA$ on $\{|w|<T\}$ is positive, has the mass $NT^2$, and vanishes in the discs of radius
+$\rho$. Cut it into pieces of mass~$1$ and diameter at most $CN^{-1/2}$, and choose near each piece a point $\zeta_j$ outside the discs, such that $|\zeta_i-\zeta_j|\ge cN^{-1/2}$ for $i\ne j$.
+Let $g(w)=\prod_j(w-\zeta_j)$. Comparing logarithmic potentials one finds $U_g=N\hat u+\mathrm{const}+E$ on $\{|w|\le T\}$ with
+\[
+E\le C\sqrt N,\qquad |\nabla E(w)|\le C\sqrt N\log N+\frac C{\min_j|w-\zeta_j|},
+\]
+and $|E|,|\nabla E|,|D^2E|\le C\sqrt N$ at distance at least $\rho/8$ from the zeros.
+
+\emph{4. One maximum in each $P_v$.} In $\{|w-v|<\rho/2\}$ the function $U_g$ is strictly concave and has exactly one critical point $m_v$, a maximum. In the rest of $P_v$ we have
+$|\nabla\hat u|\ge c$. So if $w$ is a critical point of $U_g$ there, then the nearest zero is at distance at most $C/N$, all other zeros are at distance at least $cN^{-1/2}$, and
+$|(\log g)''(w)|\ge cN^2-CN\log N>N$; hence $w$ is a nondegenerate saddle. Thus $m_v$ is the only local maximum of $U_g$ in $P_v$, although $P_v$ contains many zeros and saddles.
+
+\emph{5. The separatrices.} In the square $\{|x|,|y|\le\rho/2\}$ around $s_e$ there is exactly one critical point $s_e'$, a nondegenerate saddle. Its two ascending separatrices,
+followed upwards from $s_e'$, leave the square through the sides $x=\pm\rho/2$ and enter discs $P_v$. They never leave these discs again: at the sides of the squares $\nabla U_g$ points into $P_v$,
+at all other points of $\partial P_v$ we have $U_g<\min_eU_g(s_e')$, and $U_g$ increases along the way. So if such a separatrix comes from a local maximum, then it comes from $m_v$.
+
+\emph{6. Conclusion.} The properties in 4 and 5 persist for all entire functions that are sufficiently close to $g$ on $\{|w|\le T\}$; near a zero of $g$ this holds because
+$|(\log g)''|>N$ there. With positive probability $w\mapsto f(\sqrt N\,w)$ is such a function, and almost surely every ascending separatrix comes from a local maximum. So the points $m_v$
+and the edges through the saddles $s_e'$ form a finite subgraph of the skeleton. It is the image of $\Gamma$ under a homeomorphism that is the identity outside $Q$: in $P_v$ both graphs
+consist of arcs from an inner point to the boundary, in the same cyclic order, and one applies the Schoenflies theorem to the sectors between them. Every bounded face of $\Gamma$ contains a disc
+outside $Q$, in which $g$ has at least $cN$ zeros. This proves the first statement. The second one follows as in Theorem~C, since up to homeomorphism there are only countably many finite
+plane multigraphs.
+
+\emph{Remark} (another proof of Theorem~D). One can also keep all zeros away from a thin neighbourhood of $\Gamma$, by gluing two explicit potentials with a maximum. In that construction
+the separatrices follow the edges of the given drawing of $\Gamma$ closely.
+
 \emph{Remark} (bulbs with few zeros). The bulbs in (a) contain many zeros. A variant of the construction, with a conformal image of the disc in place of the disc, gives
 explicit bulbs with exactly two and with exactly four zeros; the inequalities were verified in exact arithmetic and, independently, in interval arithmetic.
 
@@ -252,7 +329,8 @@ has no isthmus. The second half is false by Theorem~C; the first half is open.
 
 \subsection*{Credit and novelty}
 The partition into basins is \cite[Theorem~1.2]{NSV07}. That no trajectory joins two saddles is \cite[Theorem~3.1]{Iva1}; it is stated without proof in
-\cite[Section~12.3]{NSV07}. Theorems~A and~B and the isthmuses in Theorem~C are new as far as we can tell (searches of December 2026). The idea to use the conformal
+\cite[Section~12.3]{NSV07}. Theorems~A, B and~D and the isthmuses in Theorem~C are new as far as we can tell (searches of December 2026); for Theorem~D compare
+\cite{JJT91} and \cite{AGM01} in Section~\ref{sec:prev}. The idea to use the conformal
 coordinate comes from the recent proofs for Neumann eigenfunctions quoted in Section~\ref{sec:prev}; for a point sink it leads to the elementary identity \eqref{eq:sos}.
 Formally the absence of critical points in Theorem~A is a limit case of the theorem on eigenfunctions (join $D$ at the sink to a very large room by a very thin channel; on $D$ the
 first eigenfunction is then close to a constant multiple of $1+\frac\mu2V$, where $\mu$ is its small eigenvalue); we have not found it stated.
@@ -262,22 +340,27 @@ that vertices of large degree should occur was suggested in \cite[Section~12.3]{
 
 \subsection*{What remains open}
 A complete description of the admissible configurations that occur; in particular, whether every admissible configuration without a vertex of degree one occurs with
-positive probability. The weaker version of the question at the end of Section~1, for finite subgraphs without marked faces, is not settled by the results above.
-The corresponding question for the finite model on the sphere is problem N069; Theorem~A fails there for large domains.
+positive probability. The weaker version at the end of Section~1 is settled by Theorem~D; for induced subgraphs, where all edges of $\mathcal S$ between the chosen vertices are shown,
+we know neither a restriction nor a proof that there is none. The corresponding question for the finite model on the sphere is problem N069; Theorem~A fails there for large domains.
 
 \medskip
 {\raggedright\noindent
 The proofs in this section were generated using Grok Bot using Grok Build.\\
-Audit records: \texttt{targets/skeleton-topology-2/AUDIT.md} (Theorems~A--C), \texttt{targets/skeleton-topology/AUDIT.md} (earlier results).\\
-Paper on the earlier results: \cite{Iva3} (version~2, 33~pp.; written before Theorems~A--C).\par}
+Audit records: \texttt{targets/skeleton-topology-2/AUDIT.md} (Theorems~A--C), \texttt{targets/skeleton-configurations/AUDIT.md} (Theorem~D),
+\texttt{targets/skeleton-topology/AUDIT.md} (earlier results).\\
+Paper on the earlier results: \cite{Iva3} (version~2, 33~pp.; written before Theorems~A--D).\par}
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
 Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
+\bibitem{AGM01} D.~Auroux, D.~Gayet and J.-P.~Mohsen, \emph{Symplectic hypersurfaces in the complement of an isotropic submanifold}, Math.\ Ann.\
+\textbf{321} (2001), no.~4, 739--754; DOI 10.1007/s002080100248.
 \bibitem{Gre16} D.~S.~Grebenkov, \emph{Universal formula for the mean first passage time in planar domains}, Phys.\ Rev.\ Lett.\
 \textbf{117} (2016), 260201; DOI 10.1103/PhysRevLett.117.260201; arXiv:1612.05889.
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
+\bibitem{JJT91} H.~Th.~Jongen, P.~Jonker and F.~Twilt, \emph{On the classification of plane graphs representing structurally stable rational Newton flows},
+J.\ Combin.\ Theory Ser.~B \textbf{51} (1991), no.~2, 256--270; DOI 10.1016/0095-8956(91)90041-H.
 \bibitem{Li26} Y.~Li, \emph{Strict hot spots and absence of interior critical points on simply connected planar H\"older domains}, preprint
 (2026); arXiv:2611.29324.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International

@@ -16,3 +16,4 @@ mutations (violations expected):
   mu = -0.1175
   theta = 0.72 < 4/(8-e)                                   violations beyond rounding: 66 of 2000000 splittings (1431819 with B_1(V) < w); worst gain/|x| 1.17e-01 at Q|x| = 4.24e+91, y = 0.0151, sigma = 1.000, X/x = -1.000, Y/|X| = 1.00, sigma_+ = 1.643, m_+ = 1.810
   C_2 = 3, too small                                       violations beyond rounding: 0 of 2000000 splittings (1447757 with B_1(V) < w)
+  b = 0                                                    violations beyond rounding: 0 of 2000000 splittings (547687 with B_1(V) < w)
