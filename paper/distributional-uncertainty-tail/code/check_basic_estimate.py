@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 # numerical test of Lemma 2.2(i): |h(z)| <= y^{-1/2} exp(2 pi b y - M omega_z(G)), G = (-infinity,-a)
 import numpy as np
 L=200.0;N=2**20

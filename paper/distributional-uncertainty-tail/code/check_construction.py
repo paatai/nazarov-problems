@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 # numerical test of the construction in Proposition 4.1 (multiplier with two values of the modulus, frequency cut at -beta)
 import numpy as np
 def run(case,a,b,beta,F=lambda x: np.where(np.abs(x)<1,np.exp(-1/np.maximum(1-x**2,1e-300)),0.0)*(1+0.5*x),L=400.0,N=2**21):

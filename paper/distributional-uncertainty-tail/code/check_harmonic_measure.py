@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 # numerical test of Lemma 3.1 with random unions of intervals
 import numpy as np
 rng=np.random.default_rng(5)

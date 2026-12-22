@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 # test of Lemma 5.2: largest value at x0 of a real band-limited function (type pi*a, a=1) with |phi|<=1 on R and |phi|<=exp(-M) on R_- minus Sigma
 import numpy as np
 from scipy.optimize import linprog

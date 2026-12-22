@@ -6530,7 +6530,7 @@ problems:
   - computable numbers
   - Pisot numbers
   recorded: '2026-12-22 01:11 PT'
-  recorded_commit: '9f475c25'
+  recorded_commit: 'f2e03bb9'
 - id: N190
   slug: lebesgue-measure-of-c-a-c-b-peres-shmerkin-quest
   title: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
@@ -6587,7 +6587,7 @@ problems:
   - Palis conjecture
   - zero–one law
   recorded: '2026-12-22 01:11 PT'
-  recorded_commit: '9f475c25'
+  recorded_commit: 'f2e03bb9'
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
   title: Packing measure of C_a + C_b in the subcritical case

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Status — paper/distributional-uncertainty-tail
 
-Status: draft 1, before the paper audits (22 December 2026, 05:20 PT)
+Status: draft 1, before the paper audits (22 December 2026, 05:25 PT)
 
 - Title: *Sharp constants in one-sided uncertainty principles*; 10 pages, 9 references.
 - Problem N130 (question (a) of the sheet with one condition in distribution). The results for exceptional sets on the whole line and for intervals concern N134.
@@ -55,9 +55,9 @@ If the auditors reject Theorem 3, Section 5 can be removed without changes elsew
 
 ## 5. Checks made by the writer
 - All proofs were read again line by line after the last change.
-- `code/` (evidence only, not mentioned in the paper): `check_basic_estimate.py` (Lemma 2.2(i)), `check_harmonic_measure.py` (Lemma 3.1, 60000 random sets), `check_construction.py` (Proposition 4.1), `check_random_walk.py` ((5.3) for two sets with gaps, and the limit c → 0), each with its output. No contradiction.
+- `code/` (evidence only, not mentioned in the paper): `check_basic_estimate.py` (Lemma 2.2(i)), `check_harmonic_measure.py` (Lemma 3.1, 60000 random sets), `check_construction.py` (Proposition 4.1), `check_random_walk.py` ((5.3) for two sets with gaps, and the limit c → 0), `check_band_limited.py` (Lemma 5.2 for the extremal band-limited functions, by linear programming; about two minutes), each with its output. No contradiction.
 - Literature: searches of the audit (seven web searches) and of the reconstruction, repeated on 22 December 2026 with two web searches and four arXiv listings for the refined statements. Nothing found. The citation index was not available (daily quota); citations of the 1993 paper were checked on 6 December 2026.
-- Not checked in the sources: Garnett, Chapter II, and Rudin, Theorem 19.2, are cited from memory for standard facts.
+- Sources: Rudin, Theorem 19.2, was compared with the text of the book. Of Garnett, Chapter II, only the table of contents was accessible (Section 4 is on the integrability of log|f|); (2.1) and the product rule are standard. Bibliographic data: Crossref and arXiv; the data of Morgan's paper are those of the older paper.
 - Build: three runs of pdflatex, no errors, no warnings, no overfull or underfull boxes; auxiliary files removed.
 
 ## 6. Changes elsewhere, only after the paper audits

@@ -38,7 +38,7 @@
 \keywords{Littlewood problem, McGehee--Pigno--Smith inequality, non-harmonic trigonometric polynomials, Ingham's inequality, biorthogonal functions, Riesz sequences of exponentials}
 
 \begin{abstract}
-Let $\lambda_1<\dots<\lambda_N$ be real numbers and $f(t)=\sum_ja_je^{2\pi i\lambda_jt}$ with complex coefficients. McGehee, Pigno and Smith proved that $\int_{-1/2}^{1/2}|f|\ge c\sum_j|a_j|/j$ if the $\lambda_j$ are integers. Nazarov proved the same inequality on every interval of length $\Delta>1$ for real frequencies with $\lambda_{j+1}-\lambda_j\ge1$, and he asked whether $\Delta=1$ is allowed. We show first that a lower $L^2$ bound of Ingham's type for the exponentials on one interval implies the $L^1$ inequality on every longer interval with the same centre, with an explicit constant. This gives a short proof of Nazarov's theorem, and it allows us to replace the condition on the gaps by a condition on the density of the frequencies. At the critical length $\Delta=1$ we prove the inequality for all complex coefficients, with a uniform constant, if for some real $\theta$ the frequencies outside $\theta+\mathbb Z$ form blocks that are short or locally sparser than the integers. The frequencies in $\theta+\mathbb Z$ are arbitrary, and boundedly many long runs in other cosets of $\mathbb Z$ may be added. We also prove the inequality for arbitrary real frequencies and intervals of every length if the coefficients lie in a half-plane; in particular $\int_{-1/2}^{1/2}|\sum_{j\le N}e^{2\pi i\lambda_jt}|\,dt\ge c\log N$. For general frequencies and coefficients Nazarov's question remains open. We describe what a counterexample would have to contain and the simplest case that we cannot decide.
+Let $\lambda_1<\dots<\lambda_N$ be real numbers and $f(t)=\sum_ja_je^{2\pi i\lambda_jt}$ with complex coefficients. McGehee, Pigno and Smith proved that $\int_{-1/2}^{1/2}|f|\ge c\sum_j|a_j|/j$ if the $\lambda_j$ are integers. Nazarov proved the same inequality on every interval of length $\Delta>1$ for real frequencies with $\lambda_{j+1}-\lambda_j\ge1$, and he asked whether $\Delta=1$ is allowed. We show first that a lower $L^2$ bound of Ingham's type for the exponentials on one interval implies the $L^1$ inequality on every longer interval with the same centre, with a constant that is explicit up to an absolute factor. This gives a short proof of Nazarov's theorem, and it allows us to replace the condition on the gaps by a condition on the density of the frequencies. At the critical length $\Delta=1$ we prove the inequality for all complex coefficients, with a uniform constant, if for some real $\theta$ the frequencies outside $\theta+\mathbb Z$ form blocks that are short or locally sparser than the integers. The frequencies in $\theta+\mathbb Z$ are arbitrary, and boundedly many long runs in other cosets of $\mathbb Z$ may be added. We also prove the inequality for arbitrary real frequencies and intervals of every length if the coefficients lie in a half-plane; in particular $\int_{-1/2}^{1/2}|\sum_{j\le N}e^{2\pi i\lambda_jt}|\,dt\ge c\log N$. For general frequencies and coefficients Nazarov's question remains open. We describe what a counterexample would have to contain and the simplest case that we cannot decide.
 \end{abstract}
 
 \maketitle
@@ -393,7 +393,7 @@ Let $|u_\lambda|=1$ for $\lambda\in\Lambda_0$. There is a continuous function $F
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[Proof of Proposition~\ref{prop:dual}]
+\begin{proof}
 Let $F_R$ be the function of Lemma~\ref{lem:mps} for $R$ and $\eps=\frac1{64}$, and let $t_\lambda=\hat F_R(\lambda)$ for $\lambda\in S$. By Lemma~\ref{lem:mps}(ii) there is an absolute constant $C_1\ge1$ with
 \begin{equation}\label{eq:leak}
 \Bigl(\sum_{\lambda\in S,\ 2^q\le r(\lambda)<2^{q+1}}|t_\lambda|^2\Bigr)^{1/2}\le C_12^{-q/2}\qquad(q\ge0).
@@ -414,7 +414,7 @@ We choose $\eps'$, depending only on $C_0$, such that both right-hand sides are 
 \[
 |\hat F(y)|\le|\hat F_R(y)|+C\sum_{\lambda\in S}\frac{|t_\lambda|}{1+(y-\lambda)^2}+C\sum_{\lambda\in S}\frac1{r(\lambda)(1+(y-\lambda)^2)}+\frac1{4r(y)} .
 \]
-The last sum is at most $C/r(y)$: the $\lambda$ with $r(\lambda)\ge\frac12r(y)$ contribute at most $\frac C{r(y)}$, and for the others, fewer than $\frac12r(y)$ elements, we have $|y-\lambda|\ge\frac12r(y)$ by \eqref{eq:rank}. With Lemma~\ref{lem:mps}(iii) we get $|\hat F(y)|\le C/r(y)+e_y$ with
+The second of these sums is at most $C/r(y)$: the $\lambda$ with $r(\lambda)\ge\frac12r(y)$ contribute at most $\frac C{r(y)}$, and for the others, fewer than $\frac12r(y)$ elements, we have $|y-\lambda|\ge\frac12r(y)$ by \eqref{eq:rank}. With Lemma~\ref{lem:mps}(iii) we get $|\hat F(y)|\le C/r(y)+e_y$ with
 \[
 e_y=\frac C{r(y)}\log^+\frac{r(y)}{\dist(y,R)}+C\sum_{\lambda\in S}\frac{|t_\lambda|}{1+(y-\lambda)^2}.
 \]
@@ -446,9 +446,9 @@ In this proof $C$ denotes constants that depend only on $K$ and $\eta$. Let $m=K
 \begin{equation}\label{eq:free}
 \floor\mu\notin R\quad\text{and}\quad\floor\mu+1\notin R\qquad(\mu\in S),
 \end{equation}
-since both numbers have distance less than $1$ from $\mu$. We divide the set of the integers $\floor\mu$, $\mu\in S$, into maximal sets of consecutive integers. Let $\{n,n+1,\dots,n+T\}$ be one of these sets, and let $B=\{\mu_0<\dots<\mu_T\}$ be the set of the corresponding elements of $S$. We call $B$ a \emph{cluster}. An element of $\Lambda_0$ between $\mu_i$ and $\mu_{i+1}$ would lie in $[\mu_i+1,\mu_{i+1}-1]$. This interval is empty, because $\mu_i+1>n+i+1>\mu_{i+1}-1$. So $\mu_0,\dots,\mu_T$ are consecutive elements of $\Lambda_0$. If $T\ge m$, we could apply \eqref{eq:span} to $\ceil{1/\eta}$ successive groups of $K$ gaps, and we would get $\mu_m-\mu_0\ge\ceil{1/\eta}(K+\eta)\ge m+1$, while $\floor{\mu_m}-\floor{\mu_0}=m$. Hence $T<m$, and every cluster has at most $m$ elements.
+since both numbers have distance less than $1$ from $\mu$. We divide the set of the integers $\floor\mu$, $\mu\in S$, into maximal sets of consecutive integers. Let $\{n,n+1,\dots,n+T\}$ be one of these sets, and let $B=\{\mu_0<\dots<\mu_T\}$ be the set of the corresponding elements of $S$. We call $B$ a \emph{cluster}. An element of $\Lambda_0$ between $\mu_k$ and $\mu_{k+1}$ would lie in $[\mu_k+1,\mu_{k+1}-1]$. This interval is empty, because $\mu_k+1>n+k+1>\mu_{k+1}-1$. So $\mu_0,\dots,\mu_T$ are consecutive elements of $\Lambda_0$. If $T\ge m$, we could apply \eqref{eq:span} to $\ceil{1/\eta}$ successive groups of $K$ gaps, and we would get $\mu_m-\mu_0\ge\ceil{1/\eta}(K+\eta)\ge m+1$, while $\floor{\mu_m}-\floor{\mu_0}=m$. Hence $T<m$, and every cluster has at most $m$ elements.
 
-For the cluster $B$ let $\varphi_B=n+T+1$ and $J_B=\{n,n+1,\dots,n+T+1\}$. As the set $\{n,\dots,n+T\}$ was maximal, $\varphi_B$ is none of the integers $\floor\mu$, $\mu\in S$. So the sets $J_B$ of different clusters are disjoint. By \eqref{eq:free} they do not meet $R$. Put $z_B=\varphi_B-\sum_{\mu\in B}(\mu-\floor\mu)+i$ and
+For the cluster $B$ let $\varphi_B=n+T+1$ and $J_B=\{n,n+1,\dots,n+T+1\}$. As the set $\{n,\dots,n+T\}$ was maximal, $\varphi_B$ is none of the integers $\floor\mu$, $\mu\in S$. So the sets $J_B$ of different clusters are disjoint. By \eqref{eq:free} they do not meet $R$. Let $i$ be the imaginary unit, $z_B=\varphi_B-\sum_{\mu\in B}(\mu-\floor\mu)+i$ and
 \begin{equation}\label{eq:Q}
 Q(\xi)=\sin(\pi\xi)\prod_B\rho_B(\xi),\qquad\rho_B(\xi)=(\xi-z_B)\prod_{\mu\in B}(\xi-\mu)\prod_{n\in J_B}(\xi-n)^{-1}\qquad(\xi\in\C),
 \end{equation}
@@ -503,7 +503,7 @@ In this proof $C$ denotes absolute constants. After a translation $\Gamma\subset
 \[
 v(z)=\frac{1+z}{1+z+\delta},\qquad F=vF_\Gamma .
 \]
-For $|z|\le1$ we have $\re(1+z)\ge0$, so $|v|\le1$ and $|v(z)|\le|1+z|/\delta$. Moreover $v-1=-\frac\delta{1+\delta}\sum_{k\ge0}(\frac{-z}{1+\delta})^k$, so $\norm{v-1}^2=\frac\delta{2+\delta}\le\delta$. In particular $|F|\le\frac2\eps$.
+Then $v\in\cA$. For $|z|\le1$ we have $\re(1+z)\ge0$, so $|v|\le1$ and $|v(z)|\le|1+z|/\delta$. Moreover $v-1=-\frac\delta{1+\delta}\sum_{k\ge0}(\frac{-z}{1+\delta})^k$, so $\norm{v-1}^2=\frac\delta{2+\delta}\le\delta$. In particular $|F|\le\frac2\eps$.
 
 \emph{The elements of $\Gamma$.} Let $n\in\Gamma$. As in the proof of Lemma~\ref{lem:mps}(i), $\hat F(n)-u_n/r(n)$ is the sum of the integrals $\int_If_q(vG_q-1)e(nt)\dd$ over those $q$ for which $f_q$ contains a frequency $-n'$ with $n'\in\Gamma$, $n'\ge n$. For these $q$ we have $r(n)<2^{q+1}$ and $2^q\le M$, so $\norm{vG_q-1}\le\norm{G_q-1}+\norm{v-1}\le5\eps2^{-q/2}$. Hence $|\hat F(n)-u_n/r(n)|\le20\eps/r(n)\le1/(2r(n))$.
 

@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 # numerical test of (5.3) and of the limit in Step 3 of Lemma 5.2: random walk with step density k_c = S_c * P_c, exit from D = D_- u (0,rho); comparison with the interval (-b,rho) and with the limit c->0
 import numpy as np
 from numpy.linalg import solve
