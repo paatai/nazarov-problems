@@ -1,6 +1,7 @@
 # Curated by Paata Ivanisvili
 """Nodal domains of the eigenfunctions of -Delta + t V (one cluster) with shift in a window J above the saddle value of the average.
 
+D counts the domains on which |f| > 1e-10 max|f| somewhere.
 usage: main_counts.py n L t eps [lo hi] [ppw list] [max number of functions]
 V = x2^2 + 2 x3^2 + eps x1^4   (d = (0,1,2)).  L = 0: compression Pi_n V Pi_n (first order, t -> 0).
 """
@@ -40,7 +41,7 @@ if __name__ == "__main__":
     for j in sel:
         k, c = vec[j]
         row = [count(B, c, p) for p in ppw]
-        res.append([r[0] for r in row])
-        print(f"  mu-saddle={mu[j]-saddle:.4f} class={k} D={[r[0] for r in row]} D/n^2={[round(r[0]/n**2,4) for r in row]} D/n={row[-1][0]/n:.2f} crossings={row[-1][1]['crossings']}", flush=True)
+        res.append([r[1]['resolved'] for r in row])
+        print(f"  mu-saddle={mu[j]-saddle:.4f} class={k} D={[r[1]['resolved'] for r in row]} D/n^2={[round(r[1]['resolved']/n**2,4) for r in row]} D/n={row[-1][1]['resolved']/n:.2f} crossings={row[-1][1]['crossings']} (all labels {row[-1][0]}, area fraction with |f|<1e-10 max: {row[-1][1]['unresolved_area']:.3f})", flush=True)
     res = np.array(res)
     print(f"mean D/n^2 {np.round(res.mean(0)/n**2,5)}, max D/n^2 {np.round(res.max(0)/n**2,5)}, mean D/n {np.round(res.mean(0)/n,3)}  [{time.time()-t0:.1f}s]")

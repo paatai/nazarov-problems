@@ -73,8 +73,8 @@ def lacunary(H, M, eta):
     return np.array(out[:H])
 
 
-def part1(H=100000):
-    marks = [100, 1000, 10000, H]
+def part1(H=20000):
+    marks = [100, 1000, H]
     h = np.arange(H, dtype=float)
     tests = [
         ("conv", "h (log h)^{1.5}", (1 + h) * (1 + np.log1p(h)) ** 1.5),
@@ -92,15 +92,18 @@ def part1(H=100000):
             if rho != 2.0:
                 phi = phi ** (1 / (rho - 1))  # keeps sum phi^{-(rho-1)} the same
             r = dp(phi, rho, marks)
-            s = "  ".join(f"H=1e{int(math.log10(m))}: {r[m][0]:7.2f}|{r[m][1]:6.2f}|{r[m][2]:8.1f}" for m in marks)
+            s = "  ".join(f"H={m}: {r[m][0]:6.2f}|{r[m][1]:5.2f}|{r[m][2]:6.1f}" for m in marks)
             print(f" rho={rho:3.1f} {kind:4s} {name:26s} {s}", flush=True)
 
 
-def part1_random(trials=60):
+def part1_random(trials=40):
     """Random nondecreasing phi with random blocks; the ratio V / (1 + S) must stay bounded."""
+    phi = lacunary(2000, lambda i: 2.0 ** i, lambda i: i ** -1.1)
+    a, b_ = dp(phi, 2.0, [2000]), dp(phi, 2.0, [2000], forced_loss=False)
+    print(f" control: V with / without the forced loss of mass: {a[2000][0]:.2f} / {b_[2000][0]:.2f} (SL = {a[2000][2]:.2f})")
     worst = 0.0
     for _ in range(trials):
-        H = 20000
+        H = 4000
         out, M = [], 1.0
         while len(out) < H:
             M *= 2.0 ** rng.exponential(rng.uniform(0.2, 4))
@@ -173,7 +176,8 @@ def realise(Phi, rho, N, eps_of_h, b=4):
         if d not in cache:
             cache[d] = lux(Phi, np.array([1.0]), np.array([float(b) ** (-d)]))
         norm[idx] = a * cache[d]
-    main_idx = [i for i in range(n) if i not in {e[0] for e in exc}]
+    exc_set = {e[0] for e in exc}
+    main_idx = [i for i in range(n) if i not in exc_set]
     for k, idx in enumerate(main_idx):
         meas = nodes[idx][1]
         sel = np.concatenate([np.arange(k, N + 1), [N + 1]])

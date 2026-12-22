@@ -40,12 +40,12 @@ If (s,d) is good, then for ν-a.e. x the inner integral is >=0, and it is the li
 *Proof.* ∭|B_x|dν^3<∞ by Proposition A.1 and monotone convergence. By 5.2 the difference of the two sides, truncated at δ, is ∭_{E_δ}B_x-2(s-1)∭_{E_δ}K(x-y).K(x-z), E_δ={p>δ,q>δ,r<=δ}. The first integral tends to 0, since 1_{E_δ}->0 a.e. with respect to ν^3 (r>0 a.e.).
 The second one is at most C∫δ^sθ(y,δ)∫_{p>δ}p^{-2s}dν(x)dν(y) <= C∫θ(y,δ)∫_δ^∞(δ/w)^sθ(y,w)dw/w dν(y) <= CΛ∫θ(y,δ)dν(y). As W^ν<∞ ν-a.e., θ(y,δ)->0 ν-a.e.; θ<=Λ; so it tends to 0 by dominated convergence. The statement on x follows by Fubini and dominated convergence. QED
 
-So for non-integer s and good pairs, for every measure for which the question makes sense, ∫|R^sν|^2dν *is* a sum of squares, without error term.
+So let (s,d) be good and s not an integer, and let ν be a finite measure with growth such that liminf_{δ->0}∫|R^s_δν|^2dν<∞. Then ∫W^νdν<∞ by Theorem 4(a), and lim_{δ->0}∫|R^s_δν|^2dν is equal to (1/(2(s-1)))∫lim_{δ->0}Q_{x,δ}(ν)dν(x), an integral of limits of sums of squares, without error term. For integer s this is false: for surface measure on a sphere the error in Theorem 2' does not tend to 0.
 
 ## A.3. Comparison with weighted positivity (remark)
 
 With V=U-U(x), U=|.|^{1-s}*μ, one has μ=c(-Δ)^{(d+1-s)/2}U and ∬B_xdμdμ=2∫|X-x|^{-s-1}[V-(X-x).∇V]dμ(X). So the positivity of the form is an inequality of the type "∫(-Δ)^λV.(V-(X-x).∇V)w dX>=0" with a power weight w.
-Inequalities ∫(-Δ)^λu.u.w dX>=0, w the fundamental solution, are Maz'ya's *weighted positivity*; Eilertsen proved that for real λ it holds for 0<λ<=1 and n/2-1<=λ<n/2 and fails for λ in an interval [Λ_n,n/2-Λ_n], Λ_n->1, non-empty for n>8.
+Inequalities ∫(-Δ)^λu.u.w dX>=0, w the fundamental solution, are Maz'ya's *weighted positivity*; Eilertsen proved that for real λ it holds for 0<λ<=1 and n/2-1<=λ<n/2 and fails for λ in an interval [Λ_n,n/2-Λ_n], Λ_n->1, non-empty for n>=8.
 Our condition has the same shape: it holds for min(s,d-s)<=3 and fails in the middle for large d (d>=12). In our case the exact set of exponents is known, namely (G).
 
 ## A.4. Theorem 5(b) with complete references: the lower density is positive [proved]
@@ -53,19 +53,21 @@ Our condition has the same shape: it holds for min(s,d-s)<=3 and fails in the mi
 In 8.3 the last step uses [AT15, Theorem 7.1] with p=1, whose proof is only sketched in that paper. The following lemma reduces it to the case p=0, [AT15, Theorem 1.1], which has a full proof there. (If the lower density is positive, the case p=0 is also a theorem of Pajot for μ=H^n|_E and of Badger–Schul, see the introduction of [AT15].)
 
 **Theorem [ENV25, Theorem 2.11, U)]** (N. Edelen, A. Naber, D. Valtorta, *Quantitative Reifenberg theorem for measures*, Math. Z. 310 (2025), no. 3, Paper 45; arXiv:1612.08052v3; quoted with the ordinary β-numbers, which is allowed by Remark 2.2 there).
-*Let ν be a non-negative Borel regular measure in the unit ball B_1 of R^d, C a closed set that contains supp ν, and r_z in (0,1] for z in C (an arbitrary function). Suppose ν({z in B_1: ∫_{r_z}^2β_{ν,2}(z,r)^2dr/r>M})<=Γ and liminf_{r->r_z}ν(B(z,r/50))(r/50)^{-n}<=b for ν-a.e. z in C. Then ν(B_1)<=c(d)(b+M)+Γ.*
+*Let ν be a non-negative Borel regular measure in the unit ball B_1 of R^d, C a closed set that contains supp ν, and r_z in (0,1] for z in C (an arbitrary function). Suppose ν({z in B_1: ∫_{r_z}^2β_{ν,2}(z,r)^2dr/r>M})<=Γ and ν(closed B(z,r_z/50))<=b(r_z/50)^n for ν-a.e. z in C. Then ν(B_1)<=c(d)(b+M)+Γ.*
+(In the source the second condition is written with the lower density of ν with respect to the covering pair (C,r_z); for r_z>0 and finite ν this is the quotient ν(closed B(z,r_z/50))(r_z/50)^{-n}, see the line after (2.11) there.)
 
 **Lemma A.4.** Let p>=0, let μ be a finite Borel measure on R^d, θ(x,r)=μ(B(x,r))r^{-n}. Suppose that for μ-a.e. x: limsup_{r->0}θ(x,r)>0 and ∫_0^1β_{μ,2}(x,r)^2θ(x,r)^pdr/r<∞. Then liminf_{r->0}θ(x,r)>0 for μ-a.e. x. Consequently ∫_0^1β_{μ,2}(x,r)^2dr/r<∞ for μ-a.e. x.
 
 *Proof.* Suppose that the set where liminf_{r->0}θ(x,r)=0 has positive measure. Then there are a_0>0 and a compact set F_0 with μ(F_0)>0 such that on F_0: liminf θ(x,r)=0, limsup θ(x,r)>a_0, and ∫_0^ϱβ_{μ,2}(x,r)^2θ(x,r)^pdr/r->0 uniformly as ϱ->0 (Egorov).
-Let c(d) be the constant of the theorem and choose κ in (0,1) with κ<200^{-n}a_0 and κ<100^{-n}a_0/(6c(d)). Choose r_*>0 such that ∫_0^{r_*}β_{μ,2}(x,r)^2θ(x,r)^pdr/r<=κ^{p+1} for x in F_0. Let x_0 be a point of density of F_0 with respect to μ.
+Let c(d) be the constant of the theorem and choose κ in (0,1) with κ<200^{-n}a_0 and 2^{n+1}c(d)κ<100^{-n}a_0/3. Choose r_*>0 such that ∫_0^{r_*}β_{μ,2}(x,r)^2θ(x,r)^pdr/r<=κ^{p+1} for x in F_0. Let x_0 be a point of density of F_0 with respect to μ.
 There is r_0 with 200r_0<=r_*, θ(x_0,r_0)>a_0 and μ(F_0∩B(x_0,r_0))>=μ(B(x_0,r_0))/2. Take a compact F_1 ⊂ F_0∩B(x_0,r_0) with μ(F_1)>=a_0r_0^n/3, and put R=100r_0.
 Let x in F_1. For 2r_0<=r<=2R, B(x_0,r_0) ⊂ B(x,r), so θ(x,r)>=a_0(r_0/r)^n>=200^{-n}a_0>κ. Let ϱ(x)=sup{r in (0,2R]: θ(x,r)<=κ}. As liminf_{r->0}θ(x,r)=0, ϱ(x)>0; and ϱ(x)<=2r_0=R/50. By left continuity of r->μ(B(x,r)), θ(x,ϱ(x))<=κ. For ϱ(x)<r<=2R, θ(x,r)>κ, hence
 
     ∫_{ϱ(x)}^{2R}β_{μ,2}(x,r)^2dr/r <= κ^{-p}∫_0^{r_*}β_{μ,2}(x,r)^2θ(x,r)^pdr/r <= κ.
 
-Apply the theorem to ν(F)=R^{-n}μ(F_1∩(x_0+RF)), C=(F_1-x_0)/R (a compact subset of B_1 that contains supp ν), and r_z=50ϱ(x)/R<=1 for z=(x-x_0)/R in C. Since β_{ν,2}(z,r)<=β_{μ,2}(x,Rr) (restriction of a measure does not increase β), ∫_{r_z}^2β_{ν,2}(z,r)^2dr/r<=κ for all z in C. So M=κ, Γ=0. Also ν(B(z,r_z/50))(r_z/50)^{-n}<=θ(x,ϱ(x))<=κ, so b=κ (let r increase to r_z).
-Hence 100^{-n}a_0/3<=R^{-n}μ(F_1)=ν(B_1)<=2c(d)κ, a contradiction to the choice of κ. The last statement of the lemma follows, because θ(x,r)>=c(x)>0 for 0<r<=1 (θ(x,.) is bounded below on [ϱ,1] for each ϱ>0 when x in supp μ). QED
+Apply the theorem to ν(F)=R^{-n}μ(F_1∩(x_0+RF)), C=(F_1-x_0)/R (a compact subset of B_1 that contains supp ν), and r_z=25ϱ(x)/R<=1/2 for z=(x-x_0)/R in C. Since β_{ν,2}(z,r)<=β_{μ,2}(x,Rr) (restriction of a measure does not increase β), ∫_{r_z}^2β_{ν,2}(z,r)^2dr/r<=∫_{25ϱ(x)}^{2R}β_{μ,2}(x,r)^2dr/r<=κ for all z in C. So M=κ, Γ=0.
+Also r_z/50=ϱ(x)/(2R), and ν(closed B(z,r_z/50))<=R^{-n}μ(closed B(x,ϱ(x)/2))<=R^{-n}μ(B(x,ϱ(x)))<=κ(ϱ(x)/R)^n=2^nκ(r_z/50)^n, so b=2^nκ.
+Hence 100^{-n}a_0/3<=R^{-n}μ(F_1)=ν(B_1)<=c(d)(2^nκ+κ)<=2^{n+1}c(d)κ, a contradiction to the choice of κ. The last statement of the lemma follows, because θ(x,r)>=c(x)>0 for 0<r<=1 (θ(x,.) is bounded below on [ϱ,1] for each ϱ>0 when x in supp μ). QED
 
 *Theorem 5(b) again.* μ=H^n|_E satisfies the hypotheses of Lemma A.4 with p=1 (8.3). So its lower density is positive μ-a.e., ∫_0^1β_{μ,2}(x,r)^2dr/r<∞ μ-a.e., and E is n-rectifiable by [AT15, Theorem 1.1] (or [ENV25, Theorem 2.19]). So all external theorems used for N050 are now theorems with complete published proofs: [JNT18, Theorem 3.2], [ENV25, Theorem 2.11], [AT15, Theorem 1.1].
 (The lemma also gives a short proof of [AT15, Theorem 7.1] from the case p=0.)
@@ -118,14 +120,15 @@ Domination from above and from below (6.4): Jaye–Nazarov–Volberg, Jaye–Naz
 
 # C. LaTeX for the six sheets
 
-Each block replaces, or stands in front of, the present section "Our progress" of the sheet. All six were test-compiled inside the present sheets (no errors, no undefined citations, no overfull lines). The status word "claimed, audit pending" has to be set by the coordinator until the audits are finished.
-Suggested changes of "Literature status": N041, N045, N050, N056: "STILL OPEN in the literature; solved in this project for all pairs with d<=11 and for the pairs listed below"; N037: "PARTIALLY SOLVED in the literature; solved in this project for ..."; N046: "UNCLEAR (claimed in an unrefereed preprint); independent proof in this project for ...".
+Each block replaces the present section "Our progress" of the sheet. (In N041 and N045 the older partial result on balanced Cantor-type measures is contained in the new theorem except for the pairs d>=12, s_d<s<d-s_d; it can be kept as a second part, but then its sentences "the conjecture/problem remains open" have to be changed.) The line "Our progress" at the top of each sheet has to be changed too.
+All six blocks were test-compiled inside the present sheets (no errors, no undefined citations, no overfull lines). The status word ("claimed, audit pending" until the audits are finished) is set by the coordinator.
+Suggested "Literature status": N041, N045, N050, N056: "STILL OPEN in the literature; solved in this project for all pairs with d<=11 and for the pairs listed below"; N037: "PARTIALLY SOLVED in the literature; solved in this project for ..."; N046: "UNCLEAR (claimed in an unrefereed preprint); independent proof in this project for ...".
 
 ## C.N041
 
 ```latex
 \section{Our progress}
-\textbf{The conjecture holds for every non-integer $s\in(1,d)$ if $d\le11$, and for $\min(s,d-s)\le s_d$ if $d\ge12$, where $s_d>3$ is an explicit number.}
+\textbf{The conjecture holds for every non-integer $s\in(1,d)$ if $d\le11$, and for $\min(s,d-s)\le s_d$ if $d\ge12$, where $s_d>3$ is the root of an explicit equation.}
 (For $0<s<1$ and for $d-1<s<d$ it was known, see Section~\ref{sec:prev}.) For the remaining pairs, $d\ge12$ and $s_d<s<d-s_d$, it is open.
 
 \smallskip\noindent\emph{Good pairs.} Let $1<s<d$ and $\Psi=\Gamma'/\Gamma$. We call $(s,d)$ \emph{good} if
@@ -133,35 +136,35 @@ Suggested changes of "Literature status": N041, N045, N050, N056: "STILL OPEN in
 Every pair with $\min(s,d-s)\le3$ is good. If $d\le11$, all $s\in(1,d)$ are good; by concavity and monotonicity this is the single inequality $4\log2-\pi+\frac{199}{420}>0$ for $d=11$,
 $s=\frac{11}2$. If $d\ge12$, then $(s,d)$ is good if and only if $\min(s,d-s)\le s_d$, where $s_d\in(3,\frac d2)$ is the point of equality in (G); $s_{12}=5.354\dots$, $s_{13}=4.584\dots$, and $s_d$ decreases to $3$.
 
+\smallskip\noindent For $\varepsilon>0$ let $R^s_\varepsilon\mu(x)=\int_{|x-y|>\varepsilon}\frac{x-y}{|x-y|^{s+1}}\,d\mu(y)$, and let $\|R^s_\mu\|$ be the supremum of the norms on $L^2(\mu)$ of the truncations $f\mapsto R^s_\varepsilon(f\mu)$.
 \begin{quote}
 \textbf{Theorem.} Let $(s,d)$ be good and $s\notin\Z$. The constants $C$ depend only on $d$ and $s$.\\
 (a) If $\mu$ is a finite measure with $\mu(B(x,r))\le\Lambda r^s$ for all balls, then
 $\int W^\mu\,d\mu\le C\bigl(\liminf_{\varepsilon\to0}\int|R^s_\varepsilon\mu|^2d\mu+\Lambda^2\mu(\R^d)\bigr)$.\\
 (b) If $\mu$ is non-atomic and $R^s_\mu$ is bounded on $L^2(\mu)$, then $\mathcal W(\mu,Q)\le C\|R^s_\mu\|^2\mu(Q)$ for every cube $Q$.\\
-(c) $\gamma_{s,+}(E)\le C\,C_{\frac23(d-s),\frac32}(E)$ for every compact $E\subset\R^d$. Moreover, $\|R^s\mu\|_{L^\infty(\R^d)}\le1$ implies $\int W^\mu d\mu\le C\mu(\R^d)$.
+(c) $\gamma_{s,+}(E)\le C\,C_{\frac23(d-s),\frac32}(E)$ for every compact $E\subset\R^d$. Moreover, for finite $\mu$, $\|R^s\mu\|_{L^\infty(\R^d)}\le1$ implies $\int W^\mu d\mu\le C\mu(\R^d)$.
 \end{quote}
-So for good pairs all seven formulations (1)--(7) are answered positively. Together with the known converse estimates, $R^s_\mu$ is bounded on $L^2(\mu)$ if and only if the Wolff energy condition holds, and $\gamma_{s,+}\asymp C_{\frac23(d-s),\frac32}$.
+So for good pairs all seven formulations (1)--(7) are answered positively. Together with the known converse estimates, for non-atomic $\mu$ the operator $R^s_\mu$ is bounded on $L^2(\mu)$ if and only if the Wolff energy condition holds, and $\gamma_{s,+}\asymp C_{\frac23(d-s),\frac32}$.
 
 \smallskip\noindent\emph{The identity.} For three points put $p=|x-y|$, $q=|x-z|$, $r=|y-z|$, $K(u)=u|u|^{-s-1}$, and
 \[B_x(y,z)=p^{-s-1}(r^{1-s}-q^{1-s})+q^{-s-1}(r^{1-s}-p^{1-s})+(s-1)\bigl[K(y-x)\cdot K(y-z)+K(z-x)\cdot K(z-y)\bigr].\]
-The first two terms change their signs if $x,y$, respectively $x,z$, are exchanged. Hence, for bounded integrable densities $\mu$ and every $1<s<d$,
+The first two terms change their signs if $x,y$, respectively $x,z$, are exchanged. Hence, if $\mu$ has a bounded density with compact support, then for every $1<s<d$
 \[\int|R^s\mu|^2d\mu=\frac1{2(s-1)}\int\Bigl(\iint B_x(y,z)\,d\mu(y)\,d\mu(z)\Bigr)d\mu(x).\]
-For fixed $x$ the inner form is diagonalized by the Mellin transform in $|y-x|$ and spherical harmonics $Y_{lm}$:
+For fixed $x$ the inner form is diagonalized by the Mellin transform in $|y-x|$ and an orthonormal basis of spherical harmonics $Y_{lm}$ of degree $l$ on $S^{d-1}$:
 \begin{gather*}
 \iint B_x\,d\mu\,d\mu=\sum_{l,m}\int_{\R}b_l(\tau)\Bigl|\int|y-x|^{-s-i\tau}Y_{lm}\bigl(\tfrac{y-x}{|y-x|}\bigr)d\mu(y)\Bigr|^2d\tau,\\
 b_l(\tau)=\frac{\pi^{\frac d2-1}\Gamma(\frac{d+1-s}2)}{\Gamma(\frac{s-1}2)}\;\tau\,\operatorname{Im}\frac{\Gamma(\frac{l+s+i\tau}2)\,\Gamma(\frac{l-1-i\tau}2)}{\Gamma(\frac{l+d-s-i\tau}2)\,\Gamma(\frac{l+d+1+i\tau}2)} .
 \end{gather*}
-All $b_l$ are non-negative if and only if (G) holds. So for good pairs $\int|R^s\mu|^2d\mu$ is a sum of non-negative square functions. This does not contradict Farag's theorem \cite{Far99} that the pointwise symmetrization of
-the Riesz kernels changes sign: only the quadratic form in $(y,z)$ is non-negative.
+All $b_l$ are non-negative if and only if (G) holds. So for good pairs $\int|R^s\mu|^2d\mu$ is a sum of non-negative square functions. This is no contradiction to the fact that for $s>1$ the pointwise symmetrization of the kernel changes sign (\cite{MPV05}; Farag \cite{Far99} for integer $s$, also for other powers): only the quadratic form in $(y,z)$ is non-negative.
 
 \smallskip\noindent\emph{Proof in brief.}
 \begin{itemize}[nosep,leftmargin=1.5em]
-\item \emph{Sign.} Let $A(a)=\arg\Gamma(a+\frac{i\tau}2)$, so that $A'(a)=\sum_{n\ge0}\frac{\tau/2}{(a+n)^2+\tau^2/4}$. The functional equation of $\Gamma$ reduces the positivity of all $b_l$ to
+\item \emph{Sign.} Let $A(a)=\arg\Gamma(a+\frac{i\tau}2)$, so that $A'(a)=\sum_{n\ge0}\frac{\tau/2}{(a+n)^2+\tau^2/4}$. The argument of the last fraction is positive, and by the functional equation of $\Gamma$ it is less than $\pi$ for all $l$ and all $\tau>0$ if
 $A(\frac{s+l}2)+A(\frac{d-s+l}2)<A(\frac{3+l}2)+A(\frac{d+1+l}2)$. Since $A'(\cdot+\frac l2)/\Psi'$ is increasing, this follows from (G), which is its limit for $l=0$, $\tau\to0$.
 \item \emph{Measures.} For finite $\mu$ with growth $\Lambda$ the truncated forms $Q_{x,\delta}(\mu)=\iint_{p,q>\delta}B_x\,d\mu\,d\mu$ satisfy
 $\bigl|\int Q_{x,\delta}(\mu)\,d\mu(x)-2(s-1)\int|R^s_\delta\mu|^2d\mu\bigr|\le C\Lambda^2\mu(\R^d)$. Since $b_l$ decays only polynomially, it follows that
 \[\int\!\!\int_0^\infty\Bigl|r^{-s}\!\int\psi\bigl(\tfrac{y-x}r\bigr)d\mu(y)\Bigr|^2\frac{dr}r\,d\mu(x)\le C(\psi)\Bigl(\liminf_{\varepsilon\to0}\int|R^s_\varepsilon\mu|^2d\mu+\Lambda^2\mu(\R^d)\Bigr)\]
-for $\psi(u)=\varphi(|u|)Y(u/|u|)$, $\varphi\in C_c^\infty(0,\infty)$, $Y$ a spherical harmonic of degree $l$, with $\int\varphi(t)t^{s-1}dt=0$ if $l\ne1$.
+for $\psi(u)=\varphi(|u|)Y(u/|u|)$, $\varphi\in C_c^\infty(0,\infty)$, $Y$ a spherical harmonic of degree $l$, with $\int\varphi(t)t^{s-1}dt=0$ if $l\ne1$ (and also $\int\varphi(t)t^{s-1}\log t\,dt=0$ if $l=0$ and equality holds in (G)).
 \item \emph{Rigidity.} A measure for which all these square functions vanish is homogeneous of degree $s$ about every point of its support. The composition of the dilation by $\lambda$ about $y$ and of the dilation by $\lambda^{-1}$ about $y'$ is the translation by
 $(1-\lambda^{-1})(y'-y)$. So the measure is a point mass or a multiple of $\mathcal H^k$ on a $k$-plane with $k=s$; the latter is impossible for $s\notin\Z$.
 \item \emph{Compactness.} Hence the square functions are bounded below near every ball whose density is almost maximal among the balls above and below it. The other balls are absorbed as in \cite{JN19,JNRT20}. This gives (a). A second proof uses \cite[Theorem~3.1]{JNT18}.
@@ -190,7 +193,7 @@ New bibliography entries:
 
 ```latex
 \section{Our progress}
-\textbf{The answer is yes for every non-integer $s\in(1,d-1)$ if $d\le11$, and for $\min(s,d-s)\le s_d$ if $d\ge12$, where $s_d>3$ is an explicit number.} The problem stays open for $d\ge12$ and $s_d<s<d-s_d$.
+\textbf{The answer is yes for every non-integer $s\in(1,d-1)$ if $d\le11$, and for $\min(s,d-s)\le s_d$ if $d\ge12$, where $s_d>3$ is the root of an explicit equation.} The problem stays open for $d\ge12$ and $s_d<s<d-s_d$.
 
 \smallskip\noindent\emph{Good pairs.} Let $1<s<d$ and $\Psi=\Gamma'/\Gamma$. The pair $(s,d)$ is \emph{good} if $\Psi(\frac s2)+\Psi(\frac{d-s}2)\le\Psi(\frac32)+\Psi(\frac{d+1}2)$. All pairs with $d\le11$ and all pairs with $\min(s,d-s)\le3$ are good; for
 $d\ge12$ the pair is good if and only if $\min(s,d-s)\le s_d$, where $s_{12}=5.354\dots$, $s_{13}=4.584\dots$, and $s_d$ decreases to $3$.
@@ -201,12 +204,12 @@ $d\ge12$ the pair is good if and only if $\min(s,d-s)\le s_d$, where $s_{12}=5.3
 (b) If $\|R^s\mu\|_{L^\infty(m_d)}<\infty$, then $\mu=0$.
 \end{quote}
 
-\smallskip\noindent\emph{Proof in brief.} For good pairs there is an exact identity that represents $\int|R^s\mu|^2d\mu$ as a sum of non-negative square functions (problem N041, section \emph{Our progress}). It implies, for every finite $\mu$ with
+\smallskip\noindent\emph{Proof in brief.} For good pairs there is an exact identity that represents $\int|R^s\mu|^2d\mu$ as a sum of non-negative square functions (problem N041, section \emph{Our progress}). Let $R^s_\varepsilon\mu$ be the truncation of $R^s\mu$ to $|x-y|>\varepsilon$. The identity implies, for every finite $\mu$ with
 $\mu(B(x,r))\le\Lambda r^s$,
 \[\int\!\!\int_0^\infty\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigr)^2\frac{dr}r\,d\mu(x)\le C(d,s)\Bigl(\liminf_{\varepsilon\to0}\int|R^s_\varepsilon\mu|^2d\mu+\Lambda^2\mu(\R^d)\Bigr).\]
 So $\mu(B(x,r))=o(r^s)$ as $r\to0$ for $\mu$-a.e.\ $x$, and a density theorem \cite[Theorem~6.9]{Mat95} gives $\mu(\R^d)\le\kappa\,2^s\mathcal H^s(\operatorname{supp}\mu)$ for every $\kappa>0$. In (b), $\|R^s\mu\|_\infty<\infty$ implies the growth condition and
 $\sup_{\varepsilon>0}\|R^s_\varepsilon\mu\|_{L^\infty(\mu)}<\infty$. No maximum principle and no lower bound for the density is needed.
-Full proofs: \texttt{targets/riesz-square-function/constructor\_A.md} (Theorem~4).
+Full proofs: \texttt{targets/riesz-square-function/constructor\_A.md} (Theorem~4(c); for (b) see Sections~7.1, 7.2 and 10).
 
 \smallskip\noindent\emph{Novelty and credit.} The quantitative statement (the Wolff energy bound) was conjectured by Mateu, Prat and Verdera \cite{MPV05}; it was known for $s<1$ \cite{MPV05} and $d-1<s<d$ \cite{JNRT20}. For $1<s<d-1$ the theorem is new as far as we can tell. The authors of \cite{ENV14} suggested to look for
 more direct ways to get the lower $L^2$ bound; the identity is such a way. The credits for the method are given in the sheet of problem N041.
@@ -233,16 +236,17 @@ New bibliography entries:
 
 \smallskip\noindent\emph{Proof in brief.}
 \begin{itemize}
-\item \emph{Identity.} For $1<s<d$ the integral $\int|R^s\mu|^2d\mu$ is equal to $\frac1{2(s-1)}\int(\iint B_x(y,z)\,d\mu(y)d\mu(z))\,d\mu(x)$ with an explicit kernel $B_x$ (problem N041, section \emph{Our progress}). For fixed $x$ the inner form is diagonal in the Mellin transform in $|y-x|$ and spherical harmonics. All its
+\item \emph{Identity.} Let $1<s<d$. If $\mu$ has a bounded density with compact support, then $\int|R^s\mu|^2d\mu=\frac1{2(s-1)}\int(\iint B_x(y,z)\,d\mu(y)d\mu(z))\,d\mu(x)$ with an explicit kernel $B_x$ (problem N041, section \emph{Our progress}). For finite measures with
+$\mu(B(x,r))\le\Lambda r^s$ the same holds for truncations, up to an error $C\Lambda^2\mu(\R^d)$. For fixed $x$ the inner form is diagonal in the Mellin transform in $|y-x|$ and spherical harmonics. All its
 multipliers are non-negative if and only if $\Psi(\frac s2)+\Psi(\frac{d-s}2)\le\Psi(\frac32)+\Psi(\frac{d+1}2)$, $\Psi=\Gamma'/\Gamma$. For integers $s=n$ this gives the list above.
 \item \emph{Square functions.} Let $\psi(u)=\varphi(|u|)Y(u/|u|)$ with $\varphi\in C_c^\infty(0,\infty)$ and a spherical harmonic $Y$ of degree $l$, and $\int\varphi(t)t^{n-1}dt=0$ if $l\ne1$. By positivity, for every ball $B$ centred on $\operatorname{supp}\mu$,
-\[\int_B\int_0^{r(B)}\Bigl|r^{-n}\int\psi\bigl(\tfrac{y-x}r\bigr)d\mu(y)\Bigr|^2\frac{dr}r\,d\mu(x)\le C(\psi)(C_R^2+C_{AD}^2)\,\mu(B).\]
+\[\int_B\int_0^{r(B)}\Bigl|r^{-n}\int\psi\bigl(\tfrac{y-x}r\bigr)d\mu(y)\Bigr|^2\frac{dr}r\,d\mu(x)\le C(\psi,C_R,C_{AD})\,\mu(B).\]
 \item \emph{Rigidity.} If all these square functions vanish for a measure without atoms, then it is homogeneous of degree $n$ about every point of its support. Composing dilations about two points one gets translations, so the measure is $c\mathcal H^n$ on an $n$-plane.
 \item \emph{Compactness.} So the square functions are bounded below at every ball in which $\operatorname{supp}\mu$ is not bilaterally $\varepsilon$-close to an $n$-plane. These balls satisfy a Carleson packing condition: this is the bilateral weak geometric lemma, which implies uniform rectifiability \cite{DS93}.
 \end{itemize}
 \noindent Full proofs: \texttt{targets/riesz-square-function/constructor\_A.md} (Theorem~5(a)).
 
-\smallskip\noindent\emph{Novelty and credit.} In the refereed literature the case $2\le n\le d-2$ was open. For $n=d-1$ the theorem is due to Nazarov, Tolsa and Volberg \cite{NToV14}; our argument gives a second proof, and there the identity is an integrated form of Weiss' monotonicity formula. The scheme
+\smallskip\noindent\emph{Novelty and credit.} In the refereed literature the case $2\le n\le d-2$ was open. For $n=d-1$ the theorem is due to Nazarov, Tolsa and Volberg \cite{NToV14}; our argument gives another proof, and there the identity is an integrated form of Weiss' monotonicity formula. The scheme
 ``square functions, compactness, Carleson packing'' is that of David and Semmes \cite{DS91,DS93}.
 
 \smallskip\noindent\emph{What remains.} The other pairs; the first one is $n=6$, $d=12$. For them the quadratic form in the identity is not non-negative. They are covered only by the claim in \cite{UR26}.
@@ -267,9 +271,11 @@ New bibliography entries:
 \textbf{Theorem.} Let $(n,d)$ be one of these pairs, let $E\subset\R^d$ be $\mathcal H^n$-measurable with $0<\mathcal H^n(E)<\infty$, and let $R_{\mathcal H^n|E}$ be bounded on $L^2(\mathcal H^n|E)$. Then $E$ is $n$-rectifiable.
 \end{quote}
 
-\smallskip\noindent\emph{Proof in brief.} For these pairs an exact identity represents $\int|R^n\mu|^2d\mu$ as a sum of non-negative square functions (problem N041, section \emph{Our progress}). For finite $\mu$ with $\mu(B(x,r))\le\Lambda r^n$ it gives
+\smallskip\noindent\emph{Proof in brief.} For these pairs an identity represents $\int|R^n\mu|^2d\mu$ as a sum of non-negative square functions, exactly for bounded densities with compact support and up to an error $C\Lambda^2\mu(\R^d)$ for the truncations $R^n_\varepsilon\mu$ (integration over $|x-y|>\varepsilon$) of a finite measure with $\mu(B(x,r))\le\Lambda r^n$
+(problem N041, section \emph{Our progress}). For such $\mu$ it gives
 \[\int\!\!\int_0^\infty\Bigl|\int\frac{x-y}{t^{n+1}}\,\varphi\bigl(\tfrac{|x-y|}t\bigr)d\mu(y)\Bigr|^2\frac{dt}t\,d\mu(x)\le C\Bigl(\liminf_{\varepsilon\to0}\int|R^n_\varepsilon\mu|^2d\mu+\Lambda^2\mu(\R^d)\Bigr),\]
-$\varphi$ a smooth bump. By a theorem of Jaye, Nazarov and Tolsa \cite[Theorem~3.2]{JNT18} the left side controls the Jones energy $\iint_0^\infty\beta_{\mu,2}(x,r)^2\frac{\mu(B(x,r))}{r^n}\frac{dr}r\,d\mu(x)$. Take $\mu=\mathcal H^n|_E$; the growth condition follows from boundedness. So
+$\varphi\in C^\infty([0,\infty))$ non-increasing, $\varphi=1$ on $[0,1)$, $\varphi=0$ on $[2,\infty)$. Let $\beta_{\mu,2}(x,r)^2=\inf_Lr^{-n}\int_{B(x,r)}(\operatorname{dist}(y,L)/r)^2d\mu(y)$, $L$ ranging over affine $n$-planes. By a theorem of Jaye, Nazarov and Tolsa \cite[Theorem~3.2]{JNT18} the left side controls the energy
+$\iint_0^\infty\beta_{\mu,2}(x,r)^2\frac{\mu(B(x,r))}{r^n}\frac{dr}r\,d\mu(x)$. Take $\mu=\mathcal H^n|_E$; the growth condition follows from boundedness. So
 $\int_0^1\beta_{\mu,2}(x,r)^2\frac{\mu(B(x,r))}{r^n}\frac{dr}r<\infty$ for $\mu$-a.e.\ $x$. A stopping argument and the quantitative Reifenberg theorem of Edelen, Naber and Valtorta \cite[Theorem~2.11]{ENV25} show that then the lower density of $\mu$ is positive $\mu$-a.e.; so
 $\int_0^1\beta_{\mu,2}(x,r)^2\frac{dr}r<\infty$ for $\mu$-a.e.\ $x$, and $E$ is $n$-rectifiable by Azzam and Tolsa \cite[Theorem~1.1]{AT15}. (The last two steps are contained in \cite[Theorem~7.1]{AT15}.) AD-regularity is not needed, and ingredient (b) above is a consequence.
 Full proofs: \texttt{targets/riesz-square-function/constructor\_A.md} (Theorem~5(b)) and \texttt{constructor\_A2.md} (Lemma~A.4).
@@ -302,22 +308,22 @@ New bibliography entries:
 and for a finite measure $\nu$ and $\delta>0$ let $Q_{x,\delta}(\nu)=\iint_{|x-y|>\delta,\,|x-z|>\delta}B_x(y,z)\,d\nu(y)\,d\nu(z)$.
 
 \begin{quote}
-\textbf{Theorem.} Let $(m,n)$ be one of the pairs above, and let $\mu$ be a non-atomic measure on $\R^n$.\\
-(a) $Q_{x,\delta}(\nu)\ge0$ for every finite $\nu$ with $\nu(B(x,r))\le\Lambda r^m$, every $x\in\R^n$ and $\delta>0$, and
+\textbf{Theorem.} Let $1<m<n$, let $(m,n)$ be one of the pairs above, and let $\mu$ be a non-atomic measure on $\R^n$.\\
+(a) Let $R^m_\delta\nu(x)=\int_{|x-y|>\delta}K(x-y)\,d\nu(y)$. Then $Q_{x,\delta}(\nu)\ge0$ for every finite $\nu$ with $\nu(B(x,r))\le\Lambda r^m$, every $x\in\R^n$ and $\delta>0$, and
 \[\Bigl|\int Q_{x,\delta}(\nu)\,d\nu(x)-2(m-1)\int|R^m_\delta\nu|^2d\nu\Bigr|\le C\Lambda^2\nu(\R^n).\]
 (b) $R^m_\mu$ is bounded on $L^2(\mu)$ if and only if $\mu(B(x,r))\le Cr^m$ for all balls and
 \[\sup_{\delta>0}\int_QQ_{x,\delta}(\mu|_Q)\,d\mu(x)\le C\mu(Q)\quad\text{for all cubes }Q.\]
 (c) $R^m_\mu$ is bounded on $L^2(\mu)$ if and only if $\mu(B(x,r))\le Cr^m$ for all balls and $\mathcal J_m(\mu,Q)\le C\mu(Q)$ for all cubes $Q$.
 \end{quote}
-For $m=1$, $n=2$ the analogue of (a) is the formula of Melnikov and Verdera, $\int|\mathcal C_\delta\nu|^2d\nu=\frac16c^2_\delta(\nu)+O(\nu(\C))$, and (b) is Theorem~1.2 above. So $\int Q_{x,\delta}(\nu)\,d\nu(x)$ takes the place of the total Menger curvature. For fixed $x$ it is an explicit sum of squares,
+For $m=1$, $n=2$ the analogue of (a) is the formula of Melnikov and Verdera, $\int|\mathcal C_\delta\nu|^2d\nu=\frac16c^2_\delta(\nu)+O(\Lambda^2\nu(\C))$, where $\mathcal C_\delta\nu$ is the truncated Cauchy integral and $c^2_\delta(\nu)$ the integral of the squared Menger curvature over the triples with mutual distances larger than $\delta$; and (b) is Theorem~1.2 above. So $\int Q_{x,\delta}(\nu)\,d\nu(x)$ takes the place of the total Menger curvature. For fixed $x$ it is an explicit sum of squares,
 \[Q_{x,\delta}(\nu)=\sum_{l,k}\int_{\R}b_l(\tau)\Bigl|\int_{|y-x|>\delta}|y-x|^{-m-i\tau}\,Y_{lk}\bigl(\tfrac{y-x}{|y-x|}\bigr)\,d\nu(y)\Bigr|^2d\tau,\qquad b_l\ge0,\]
-$Y_{lk}$ spherical harmonics; the multipliers $b_l$ are given in the sheet of problem N041. It is not the integral of a non-negative function of three points; by Farag \cite{Far99} such a function does not exist for $m\ge2$.
+$Y_{lk}$ an orthonormal basis of spherical harmonics of degree $l$ on $S^{n-1}$; the multipliers $b_l$ are given in the sheet of problem N041 (there with $s=m$, $d=n$). It is not the integral of a non-negative function of three points; by Farag \cite{Far99} such a function does not exist for $m\ge2$.
 
 \smallskip\noindent\emph{Proof in brief.} (a): the identity of problem N041 and its truncated form. (b): (a) and the $T1$ theorem of Nazarov, Treil and Volberg. (c): sufficiency is \cite{GS19}. For the necessity, by (a) the square function of \cite{JNT18} applied to $1_Q$ is bounded in $L^2(\mu|_Q)$ by $C\mu(Q)^{1/2}$; then
 \cite[Theorem~3.2]{JNT18} gives the Jones energy condition.
 Full proofs: \texttt{targets/riesz-square-function/constructor\_A.md} (Theorems~2$'$, 5(c), 6).
 
-\smallskip\noindent\emph{Novelty and credit.} (b) is new for all $2\le m\le n-1$ as far as we can tell. (c) is known for $m=n-1$ \cite{DT26}; for $1<m<n-1$ the necessity is new as far as we can tell, also for AD-regular measures in the refereed literature.
+\smallskip\noindent\emph{Novelty and credit.} (b) is new for all pairs in the theorem as far as we can tell. (c) is known for $m=n-1$ \cite{DT26}; for $1<m<n-1$ the necessity is new as far as we can tell, also for AD-regular measures in the refereed literature.
 
 \smallskip\noindent\emph{What remains.} The other pairs; the first one is $m=6$, $n=12$.
 
@@ -335,7 +341,7 @@ New bibliography entries:
 
 ```latex
 \section{Our progress}
-\textbf{The answer is yes for every non-integer $s\in(1,d-1)$ if $d\le11$, and for $\min(s,d-s)\le s_d$ if $d\ge12$, where $s_d>3$ is an explicit number; the $s$-Riesz transform alone suffices.} The problem stays open for $d\ge12$ and $s_d<s<d-s_d$.
+\textbf{The answer is yes for every non-integer $s\in(1,d-1)$ if $d\le11$, and for $\min(s,d-s)\le s_d$ if $d\ge12$, where $s_d>3$ is the root of an explicit equation; the $s$-Riesz transform alone suffices.} The problem stays open for $d\ge12$ and $s_d<s<d-s_d$.
 
 \smallskip\noindent\emph{Good pairs.} Let $1<s<d$ and $\Psi=\Gamma'/\Gamma$. The pair $(s,d)$ is \emph{good} if $\Psi(\frac s2)+\Psi(\frac{d-s}2)\le\Psi(\frac32)+\Psi(\frac{d+1}2)$. All pairs with $d\le11$ and all pairs with $\min(s,d-s)\le3$ are good; for
 $d\ge12$ the pair is good if and only if $\min(s,d-s)\le s_d$, where $s_{12}=5.354\dots$, $s_{13}=4.584\dots$, and $s_d$ decreases to $3$.

@@ -14,7 +14,8 @@ Nothing is imported from code_A.  Differences from certificate.py and verify_bal
     evaluated as sums of exponentials with interval arithmetic on a partition of [0, 9/5].
 Also checked, exactly: in every row except the row of the activated type the off-diagonal entries of M are >= 0, and all column
 sums of E are <= 0.  With z_T > 0 this gives z(s) >= 0 and sum z(s) <= 1, i.e. the path stays in [0,1]^T, which Proposition
-7(b),(c) uses tacitly."""
+7(b),(c) uses tacitly.  The identity S(M z) = -2 S(z) (every exposed edge removes two uncoloured half-edges) is checked exactly; it
+gives S(z(s)) = d exp(-2s), so S > 0 is automatic."""
 from fractions import Fraction as Fr
 from itertools import combinations
 from math import isqrt
@@ -123,6 +124,8 @@ def certify(d, k, w=Fr(1, 200), J=24):
         low = {f: None for f in fun}
         assert all(M[i][j] >= 0 for i in range(n) for j in range(n) if i != j and i != i0)     # quasi-positivity
         assert all(sum(E[i][j] for i in range(n)) <= 0 for j in range(n))                      # the mass does not increase
+        # conservation law (check of signs and weights): every exposed edge removes two half-edges, so S' = -2 S, S = d e^(-2s)
+        assert all(sum(S[i] * M[i][j] for i in range(n)) == -2 * S[j] for j in range(n))
         for _ in range(int(steps)):
             size = Fr(sum(v.mag() for v in z), ONE)
             tail = tail_c * size

@@ -15,3 +15,5 @@ The conjecture of Landis for potentials that split off one variable (a special c
 - `constructor_A.md` (md5 4cdfb05edb171552b61a152ccf36f425) is unchanged; its credits are to be read with F1–F3 of the audit.
 - Checked once only, therefore not on the sheets: supplements S1, S2 of the audit and the extension of Section 9 of the reconstruction.
 The remark is on the sheets N097 and N098; the entries in `problems.yaml` keep "No progress yet."
+
+**Addition (21 December 2026, 22:35 PT).** N097 and N098 are now recorded as solved in the literature, both with a negative answer (Kukavica–Xu, arXiv:2611.33801v1, Theorem 4; Frank–Ivanisvili, arXiv:2608.00802v1, Theorem 1; `catalog/recheck/second_check_N097.md`, `second_check_N098.md`). So the sentence above on `problems.yaml` is outdated. The remark is not affected and stays on both sheets: it gives a class of potentials for which the conjecture is true.

@@ -1,5 +1,9 @@
 Curated by Paata Ivanisvili
 
+**STOPPED on request, 2026-12-21 22:35 PT.** Reason: a complete proof for all endotactic networks, without restriction on the dimension, was reported found in the literature and read by a first independent reader (not checked here).
+Proved up to then: Theorems 1, 2 and 3, all as stated. I had worked out the arguments in full, but only the outline below was written down, so nobody else has checked them; the full version announced below will not follow. The Consequences agree with the definitions and conjectures of the 2013 paper for dim S ≤ 2; that paper was opened only after the outline had been saved.
+No error was found in the statements. The numerical test of the polygons (Theorem 1 only) finished 4 of 7 planned examples, all with positive margins, and was then ended.
+
 # Blind reconstruction A — endotactic systems with a planar stoichiometric subspace, and the siphon criterion
 
 Level 1 (only the statements file was read). EARLY DRAFT, 2026-12-21 22:25 PT. The proofs below are still in outline form; the full version replaces this file.

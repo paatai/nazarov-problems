@@ -1,21 +1,11 @@
 constants C_1 = 0.09817, C_0 = 0.70942
+validation: flat unit disc, x = centre; exact values 17.727, 35.136, 45.656
+   delta=0.5000  mean Q=  17.2777  2(s-1)mean|R|^2=   0.0000  difference= 17.2777  max S_1^2/(C_1 Q)=0.000  max S_0^2/(C_0 Q)=0.288  min Q=17.278
+   delta=0.2500  mean Q=  34.8004  2(s-1)mean|R|^2=   0.0000  difference= 34.8004  max S_1^2/(C_1 Q)=0.000  max S_0^2/(C_0 Q)=0.318  min Q=34.800
+   delta=0.1250  mean Q=  42.8238  2(s-1)mean|R|^2=   0.0000  difference= 42.8238  max S_1^2/(C_1 Q)=0.000  max S_0^2/(C_0 Q)=0.305  min Q=42.824
+   (1 s)
 flat square [-1,1]^2
-   delta=0.5000  mean Q=  15.7617  2(s-1)mean|R|^2=   8.4107  difference=  7.3510  max S_1^2/(C_1 Q)=0.430  max S_0^2/(C_0 Q)=0.265  min Q=11.288
-   delta=0.2500  mean Q=  29.7560  2(s-1)mean|R|^2=  15.7717  difference= 13.9842  max S_1^2/(C_1 Q)=0.494  max S_0^2/(C_0 Q)=0.277  min Q=19.027
-   delta=0.1250  mean Q=  43.3082  2(s-1)mean|R|^2=  21.6293  difference= 21.6789  max S_1^2/(C_1 Q)=0.475  max S_0^2/(C_0 Q)=0.247  min Q=31.487
-   (183 s)
-two transversal squares
-   delta=0.5000  mean Q=  63.0771  2(s-1)mean|R|^2=  40.1300  difference= 22.9472  max S_1^2/(C_1 Q)=0.389  max S_0^2/(C_0 Q)=0.482  min Q=33.845
-   delta=0.2500  mean Q=  83.6524  2(s-1)mean|R|^2=  58.5479  difference= 25.1045  max S_1^2/(C_1 Q)=0.430  max S_0^2/(C_0 Q)=0.455  min Q=38.279
-   delta=0.1250  mean Q=  99.7677  2(s-1)mean|R|^2=  72.3603  difference= 27.4074  max S_1^2/(C_1 Q)=0.465  max S_0^2/(C_0 Q)=0.330  min Q=45.641
-   (435 s)
-torus S^1 x S^1 (radius 1/2)
-   delta=0.5000  mean Q= 136.9017  2(s-1)mean|R|^2=  88.6304  difference= 48.2713  max S_1^2/(C_1 Q)=0.350  max S_0^2/(C_0 Q)=0.174  min Q=136.902
-   delta=0.2500  mean Q= 170.6168  2(s-1)mean|R|^2= 123.8385  difference= 46.7783  max S_1^2/(C_1 Q)=0.334  max S_0^2/(C_0 Q)=0.154  min Q=170.617
-   delta=0.1250  mean Q= 190.2102  2(s-1)mean|R|^2= 143.6997  difference= 46.5105  max S_1^2/(C_1 Q)=0.311  max S_0^2/(C_0 Q)=0.131  min Q=190.210
-   (453 s)
-graph of z^2 over the unit disc (density dx dy)
-   delta=0.5000  mean Q=   7.7190  2(s-1)mean|R|^2=   4.5296  difference=  3.1894  max S_1^2/(C_1 Q)=0.356  max S_0^2/(C_0 Q)=0.297  min Q=4.717
-   delta=0.2500  mean Q=  11.5553  2(s-1)mean|R|^2=   7.0699  difference=  4.4854  max S_1^2/(C_1 Q)=0.380  max S_0^2/(C_0 Q)=0.254  min Q=5.618
-   delta=0.1250  mean Q=  15.0393  2(s-1)mean|R|^2=   8.5802  difference=  6.4591  max S_1^2/(C_1 Q)=0.367  max S_0^2/(C_0 Q)=0.214  min Q=6.689
-   (543 s)
+   delta=0.5000  mean Q=  14.6766  2(s-1)mean|R|^2=   8.5174  difference=  6.1593  max S_1^2/(C_1 Q)=0.447  max S_0^2/(C_0 Q)=0.284  min Q=11.178
+   delta=0.2500  mean Q=  26.3202  2(s-1)mean|R|^2=  17.4069  difference=  8.9133  max S_1^2/(C_1 Q)=0.494  max S_0^2/(C_0 Q)=0.307  min Q=19.320
+   delta=0.1250  mean Q=  36.4113  2(s-1)mean|R|^2=  28.3294  difference=  8.0820  max S_1^2/(C_1 Q)=0.547  max S_0^2/(C_0 Q)=0.294  min Q=28.166
+   (43 s)

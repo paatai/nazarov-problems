@@ -10,13 +10,20 @@
 // Statement proved by a successful run: every cell of L is a union of finitely many closed boxes, each of which is mapped
 // into L by a nonempty word of at most MAXLEN moves.
 //   g++ -O2 -o verify_independent verify_independent.cpp ;  xz -dc certificate.txt.xz | ./verify_independent
+// (negative control, must fail:  g++ -O2 -DAN=1 -DAD=4 -DBN=1 -DBD=3 ...  replaces the pair by (1/4,1/3))
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
 using namespace std;
+#ifndef AN
+#define AN 1413                  // a = AN/AD,  b = BN/BD
+#define AD 5000
+#define BN 751
+#define BD 2000
+#endif
 typedef __int128 I;
 static const int F = 52; static const I ONE = (I)1 << F;
-static const int MAXLEN = 24, MAXSPLIT = 12;
+static const int MAXLEN = 30, MAXSPLIT = 12;
 static int NU, NX, BL; static vector<long> S; static vector<int> P; static vector<I> Sup, Sdn, Xup, Xdn;   // grid points rounded up / down
 static I fl(I n, I d) { return n / d; }                       // n >= 0, d > 0
 static I ce(I n, I d) { return (n + d - 1) / d; }
@@ -27,21 +34,21 @@ static int last_le(const vector<I>& G, I v) { int lo = -1, hi = (int)G.size(); w
 static int first_ge(const vector<I>& G, I v) { int lo = -1, hi = (int)G.size(); while (hi - lo > 1) { int m = (lo + hi) / 2; if (G[m] >= v) hi = m; else lo = m; } return hi; }
 static bool inside(const Box& z) {                             // is z contained in a rectangular block of cells of L ?
   int i1 = last_le(Sup, z.s1), i2 = first_ge(Sdn, z.s2), j1 = last_le(Xup, z.x1), j2 = first_ge(Xdn, z.x2);
-  if (i1 < 0 || j1 < 0 || i2 > NU || j2 > NX) return false;
+  if (i1 < 0 || j1 < 0 || i2 > NU || j2 > NX || i1 >= i2 || j1 >= j2) return false;
   for (int i = i1; i < i2; i++) if (cnt(i, j1, j2) != j2 - j1) return false;
   return true; }
 static bool search(const Box& z, int len, int target) {
   if (len == target) return inside(z);
   if (z.x1 < 0 || z.x2 > ONE || (z.x2 - z.x1) > Xup[NX] - Xdn[0]) return false;     // no descendant can be contained in L
-  // to C_b first (order different from the search program)
-  if (z.s1 * 40 > Sdn[0]) {
-    I Bl = fl(ONE * 2000 * (ONE + z.s1), 2000 * ONE + 751 * z.s1), Bh = ce(ONE * 2000 * (ONE + z.s2), 2000 * ONE + 751 * z.s2);
-    Box y; y.s1 = fl(z.s1 * 751, 2000); y.s2 = ce(z.s2 * 751, 2000);
+  // A move on C_a and a move on C_b commute; so it is enough to try words for which s stays in the range [S_0,S_NU].
+  if (z.s1 * BN > Sup[0] * BD) {
+    I Bl = fl(ONE * BD * (ONE + z.s1), BD * ONE + BN * z.s1), Bh = ce(ONE * BD * (ONE + z.s2), BD * ONE + BN * z.s2);
+    Box y; y.s1 = fl(z.s1 * BN, BD); y.s2 = ce(z.s2 * BN, BD);
     y.x1 = fl(z.x1 * Bl, ONE); y.x2 = ce(z.x2 * Bh, ONE); if (search(y, len + 1, target)) return true;
     y.x1 = ONE - ce((ONE - z.x1) * Bh, ONE); y.x2 = ONE - fl((ONE - z.x2) * Bl, ONE); if (search(y, len + 1, target)) return true; }
-  if (z.s2 < Sup[NU] * 15) {
-    I Al = fl(ONE * 5000 * (ONE + z.s2), 1413 * ONE + 5000 * z.s2), Ah = ce(ONE * 5000 * (ONE + z.s1), 1413 * ONE + 5000 * z.s1);
-    Box y; y.s1 = fl(z.s1 * 5000, 1413); y.s2 = ce(z.s2 * 5000, 1413);
+  if (z.s2 * AD < Sdn[NU] * AN) {
+    I Al = fl(ONE * AD * (ONE + z.s2), AN * ONE + AD * z.s2), Ah = ce(ONE * AD * (ONE + z.s1), AN * ONE + AD * z.s1);
+    Box y; y.s1 = fl(z.s1 * AD, AN); y.s2 = ce(z.s2 * AD, AN);
     y.x1 = ONE - ce((ONE - z.x1) * Ah, ONE); y.x2 = ONE - fl((ONE - z.x2) * Al, ONE); if (search(y, len + 1, target)) return true;
     y.x1 = fl(z.x1 * Al, ONE); y.x2 = ce(z.x2 * Ah, ONE); if (search(y, len + 1, target)) return true; }
   return false; }
@@ -73,5 +80,5 @@ int main() {
   printf("grid %d x %d, cells of L: %ld, covered: %ld; boxes: %ld, longest word: %ld, subdivision inside a cell: at most %ld times\n", NU, NX, live, covered, nboxes, maxl, maxd);
   int full1 = 1; for (int i = 0; i < NU; i++) if (S[i] <= 1000000 && 1000000 <= S[i + 1] && cnt(i, 0, NX) != NX) full1 = 0;
   printf("smallest number of cells of L in a row: %d; row(s) containing s = 1 complete: %s\n", minrow, full1 ? "yes" : "no");
-  bool ok = covered == live && minrow > 0 && full1 && S[NU] * 1413 > S[0] * 5000 && S[NU] * 751 > S[0] * 2000;
+  bool ok = covered == live && minrow > 0 && full1 && S[NU] * AN > S[0] * AD && S[NU] * BN > S[0] * BD;
   printf(ok ? "ALL CHECKS PASSED\n" : "FAILED\n"); return ok ? 0 : 1; }

@@ -8,6 +8,7 @@ The rule only proposes the type; what is verified, in outward rounded interval a
 h > 0, z_T > 0 on every closed step, and B < 0 at the end.  Consequence with Proposition 7: chi_IID(T_d) <= k, and by
 monotonicity in d (attach pendant branches with fresh labels) chi_IID(T_e) <= k for all 3 <= e <= d.
 Usage: extension.py d k [d k ...]"""
+import json
 import sys
 from fractions import Fraction as Fr
 from certificate_audit import I, ONE, ZERO, compare_with_text, model
@@ -69,5 +70,7 @@ def certify_greedy(d, k, w=Fr(1, 200), J=20, thr=Fr(3, 10000), smax=8):
 
 
 if __name__ == "__main__":
-    a = list(map(int, sys.argv[1:])) or [9, 5, 13, 6]
-    for d, k in zip(a[::2], a[1::2]): certify_greedy(d, k)
+    a = list(map(int, sys.argv[1:])) or [9, 5, 13, 6]; out = {}
+    for d, k in zip(a[::2], a[1::2]):
+        out[f"{d},{k}"] = [[list(t), [l.numerator, l.denominator]] for t, l in certify_greedy(d, k)]
+    json.dump(out, open("extension_phases.json", "w"))       # [[type], [numerator, denominator of the length]], for a second check

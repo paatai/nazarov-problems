@@ -75,11 +75,23 @@ if __name__=="__main__":
             assert ptrim(pder(g))==ptrim(rhs)
     print("(1),(3) two computations of g and the derivative formula agree for 3<=d<=12, 3<=k<=7")
 
+    assert pscal(Fr(9),g_rec(4,3))==[1,6,12,-10] and pscal(Fr(3),crit(g_rec(3,3)))==[1,0,2]
+    def pw(b,n):
+        r=ONE
+        for _ in range(n): r=pmul(r,b)
+        return r
+    for d in range(3,13):
+        n=d-1
+        h=padd(padd(pscal(Fr(6),pw([Fr(1,2),Fr(1,2)],n)),pscal(Fr(-8),pw([Fr(1,4),Fr(3,4)],n))),pscal(Fr(3),pw(X,n)))
+        assert ptrim(h)==g_rec(d,4)
+        h=padd(pscal(Fr(3),pw([Fr(1,3),Fr(2,3)],n)),pscal(Fr(-2),pw(X,n)))
+        assert ptrim(h)==g_rec(d,3)
+    print("(2) closed formulas for g_{d,3} and g_{d,4} (3<=d<=12), 9 g_{4,3} = 1+6x+12x^2-10x^3, 3(g-xg') = 1+2x^2 for (3,3)   OK")
     c43=crit(g_rec(4,3)); assert pscal(Fr(9),c43)==[1,0,-12,20]
     # 1-12x^2+20x^3 = 9/25 + 20 (x-2/5)^2 (x+1/5)
     a=[Fr(-2,5),Fr(1)]; rhs=padd([Fr(9,25)],pscal(Fr(20),pmul(pmul(a,a),[Fr(1,5),Fr(1)])))
     assert ptrim(rhs)==[1,0,-12,20]
-    print("(2) d=4,k=3: 9(g-xg') = 1-12x^2+20x^3 = 9/25+20(x-2/5)^2(x+1/5)   OK")
+    print("    d=4,k=3: 9(g-xg') = 1-12x^2+20x^3 = 9/25+20(x-2/5)^2(x+1/5)   OK")
 
     c54=crit(g_rec(5,4)); assert pscal(Fr(32),c54)==[11,0,-18,120,-81]
     print("    d=5,k=4: 32(g-xg') = 11-18x^2+120x^3-81x^4   OK")

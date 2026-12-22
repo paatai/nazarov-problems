@@ -88,6 +88,9 @@ if __name__ == '__main__':
         for K in (0.5, 2.0):
             for N in (8, 16, 32, 64):
                 rng = np.random.default_rng(N); run('random symmetric set', [(float(e), 1) for e in np.sort(rng.random(N//2))*K*N/2], 110)
+    if mode == 'large':                     # beyond Theorem 3 with a fixed K: two clusters at distance >> n
+        for K in (10.0, 30.0):
+            for n in (3, 6, 12, 24): run('two clusters n+n, large D', [(K*n, n)], 60+2*n)
     if mode == 'one':
         for n in (4, 8, 16, 32, 64): run('one cluster (polynomials)', [(0.0, n)], 60)
     print('time %.0f s' % (time.time()-t0))

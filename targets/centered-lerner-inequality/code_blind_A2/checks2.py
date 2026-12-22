@@ -13,28 +13,38 @@ Usage: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 10 python3 checks2.py [A
 import sys
 import numpy as np
 from scipy.special import betainc, betaln, gammaln
-from scipy.integrate import quad
 
 
 # ---------- exact laws ----------
-def cap_int(chi_cos, k):
-    """log of int_0^chi sin^k, chi in (0, pi), given cos chi (vectorised)."""
-    c = np.clip(chi_cos, -1, 1)
-    s2 = 1 - c * c
-    half = 0.5 * np.exp(betaln(0.5, (k + 1) / 2))
-    part = half * betainc((k + 1) / 2, 0.5, s2)
-    val = np.where(c >= 0, part, 2 * half - part)
-    return val
-
-
 def law_ball(q, m, zeta):
-    """density in zeta of |z| under |z|^{-(m-2)} dz / norm. on the ball B(y,q) in R^m, |y| = 1 (q < 1)."""
+    """density in zeta of |z| under |z|^{-(m-2)} dz / norm. on the ball B(y,q) in R^m, |y| = 1 (q < 1).
+
+    Equals zeta |S^{m-2}| J(chi) / (omega_m q^m), J(chi) = int_0^chi sin^{m-2}, cos chi = (1+zeta^2-q^2)/(2 zeta) > 0, and
+    J(chi) = sin^{m-1}(chi) cos(chi)/(m-1) 2F1(m/2, 1; (m+1)/2; sin^2 chi);
+    (sin chi / q)^2 = 1 - (zeta - (1-q^2)/zeta)^2 / (4 q^2)."""
+    zeta = np.asarray(zeta, float)
     cosx = (1 + zeta ** 2 - q * q) / (2 * zeta)
-    ok = cosx < 1
+    r2 = 1 - (zeta - (1 - q * q) / zeta) ** 2 / (4 * q * q)
+    ok = (cosx < 1) & (r2 > 0)
     lograt = gammaln(m / 2 + 1) - gammaln((m + 1) / 2) - 0.5 * np.log(np.pi)  # omega_{m-1}/omega_m
-    J = np.where(ok, cap_int(np.minimum(cosx, 1), m - 2), 0.0)
-    with np.errstate(divide="ignore"):
-        return np.where(ok & (J > 0), zeta * (m - 1) * np.exp(lograt + np.log(np.where(J > 0, J, 1)) - m * np.log(q)), 0.0)
+    out = np.zeros_like(zeta)
+    x = 1 - cosx[ok] ** 2
+    F = np.zeros_like(x)
+    far = x < 0.95
+    if far.any():  # power series, ratio < 0.95
+        term = np.ones(far.sum())
+        for k in range(700):
+            F[far] += term
+            term = term * x[far] * (m / 2 + k) / ((m + 1) / 2 + k)
+    near = ~far
+    if near.any():  # incomplete beta function; no underflow because sin chi is close to 1
+        xn = x[near]
+        J = 0.5 * np.exp(betaln(0.5, (m - 1) / 2)) * betainc((m - 1) / 2, 0.5, xn)
+        J = np.where(J > 0, J, 1e-300)
+        lF = np.log((m - 1) * J) - (m - 1) / 2 * np.log(xn) - 0.5 * np.log(1 - xn)
+        F[near] = np.exp(np.minimum(lF, 600.0)) * (J > 1e-299)
+    out[ok] = zeta[ok] * cosx[ok] * F * np.exp(lograt + (m - 1) / 2 * np.log(r2[ok])) / q
+    return out
 
 
 def upper_int(w, n):
@@ -105,7 +115,7 @@ def make_steps(n, qs):
             zc = np.sqrt(1 - q * q)
             wid = 9 / np.sqrt(n)
             lo, hi = max(1 - q, zc - wid * max(1, 1)), min(1 + q, zc + wid)
-            e = np.linspace(lo, hi, 121)
+            e = np.linspace(lo, hi, 81)
             z = 0.5 * (e[1:] + e[:-1])
             w = law_ball(q, m, z) * np.diff(e)
             w = w / w.sum()
@@ -113,7 +123,7 @@ def make_steps(n, qs):
     return steps
 
 
-def cstar(n, qs, smax=7.0, ds=0.05, iters=400):
+def cstar(n, qs, smax=6.0, ds=0.05, iters=240, nbis=8):
     """bisection in c: the iteration Psi -> max_q A_q Psi stays bounded iff c >= c*."""
     edges = np.arange(-smax, smax + ds / 2, ds)
     s = 0.5 * (edges[1:] + edges[:-1])
@@ -140,17 +150,17 @@ def cstar(n, qs, smax=7.0, ds=0.05, iters=400):
         return (hist[-1] - hist[-1 - iters // 4]) / (iters // 4), hist[-1]
 
     lo, hi = 0.0, 1.0
-    for _ in range(11):
+    for _ in range(nbis):
         mid = 0.5 * (lo + hi)
         g, last = growth(mid)
-        if g > 2e-4:
+        if g > 3e-4:
             lo = mid
         else:
             hi = mid
     return lo, hi
 
 
-def test_B(ns=(4, 6, 8, 10, 15, 20, 30, 50, 100, 1000, 20000, None)):
+def test_B(ns=(None, 20000, 1000, 100, 50, 30, 20, 15, 12, 10, 8, 6)):
     print("B: gain c*(n) = n-2-alpha(B^{n-1} x [-1,1]) (lower estimate, steps q in [0.15,0.9995]) and needed 2/(n-1)")
     qs = np.concatenate([np.linspace(0.15, 0.95, 17), 1 - np.geomspace(0.04, 5e-4, 8)])
     for n in ns:

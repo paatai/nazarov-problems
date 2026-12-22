@@ -3,17 +3,174 @@ Curated by Paata Ivanisvili
 # Hostile audit A of `constructor_A.md` (target separated-bumps, problems N020 and N021)
 
 Audited file: `constructor_A.md`, md5 921c8fd713edf7754d0ffd481501bc64 (checked against `MAIN_READY.txt`). Started 21:46 PT, 21 December 2026.
-**SECOND VERSION (saved 22:30 PT). Proofs and sources read; numerics still running. The verdict on the preprint (Section 5) was written before the first check in `catalog/recheck/sweep2_A.md` was opened.**
+**THIRD VERSION (numerics of Section 7 still being completed).** Not read: `blind_reconstruction_*`, `code_blind_*`. The verdict on the preprint
+(Section 5) was written down before the first check in `catalog/recheck/sweep2_A.md` was opened.
 
-| Claim | Verdict | Remarks |
+## 0. Verdicts
+
+| Claim | Verdict | Novelty / credit |
 |---|---|---|
-| Theorem 1 (p = 2, all Phi with int^inf dt/Phi < inf, every CZO) | VALID | |
-| Theorem 2 (1 < p < inf) | VALID | |
-| Theorem 3 (weak type (p,p) from one condition) | VALID | |
-| Lemmas 3.1-3.3, 4.1-4.3, Sections 5, 6, Lemma 7.1, Prop. 7.2 | VALID | every inequality re-derived |
-| Black box (8.1), Lerner 2016, Theorem 3.1 | quoted correctly | compared with arXiv v1 and with the journal version |
-| Zhou, arXiv:2610.35949v2, Theorems 2.5, 2.6, Remark 7.2 | VALID, complete proof | uses Lemmas 3.3, 4.3 of Treil-Volberg (refereed; compared) |
-| Zhou, Section 8, p = 2, all Phi | outline, correct; all choices are made, details missing | details filled in by me: no gap |
-| Zhou, Section 8, 1 < p < inf | outline, correct; more details missing | same |
-| Status of N020 | solved; theorem due to Zhou (preprint, proved there for a subclass of Phi); the complete proof for all Phi is the one in this target | |
-| Status of N021 | the same | |
+| Theorem 1 (p = 2, every Young function with ∫^∞dt/Φ < ∞, every CZO with Dini kernel) | **VALID** | theorem of Y. Zhou: proved in his preprint for a subclass of Φ, stated and outlined there for all Φ; first complete proof for all Φ: this project |
+| Theorem 2 (1 < p < ∞) | **VALID** | the same (stated and outlined in Zhou's Section 8, less detail) |
+| Theorem 3 (weak type (p,p) from one condition) | **VALID** | not in Zhou's paper; new for general Φ as far as I can tell; short corollary of the one-sided testing estimate and of a known theorem (Lacey–Sawyer–Uriarte-Tuero, Theorem 1.8) |
+| Prop. 5.5 / 6.5 (one-sided testing), Lemmas 3.1–3.3, 4.1–4.3, 5.1–5.3, 6.1–6.3, Prop. 5.4 / 6.4 | **VALID** | every inequality re-derived; also checked by independent code |
+| Lemma 7.1, Prop. 7.2, Section 8 | **VALID** | Lemma 7.1 is known; proof correct |
+| Section 9 (edge cases), Section 12.3 (relation to Conjectures 1, 2 of Cruz-Uribe–Reznikov–Volberg) | **VALID** | |
+| Sections 12.1, 12.2, 12.4 (literature, credit), 14 (sheet text) | **VALID WITH FIXES** | four textual fixes, Section 1 |
+
+No mathematical gap was found, and no known counterexample is contradicted. All required fixes are textual.
+
+**Status of the sheets (question 4 of the task).**
+- *N020:* solved, positively. "Solved in the literature (preprint)" alone is **not** exact for the verbatim statement ("Φ satisfies integrability condition (4)", nothing
+  else): Zhou's proof is complete only for doubling Φ with Φ(t)/(t log t) increasing for large t, and this class does not reduce the general case to itself (Section 5.4).
+  For all Φ he states the result and gives a correct outline with all the choices, but no proof in detail. The justified label is: **solved; theorem and method of Y. Zhou
+  (unrefereed preprint, 2026); complete proof for all Φ in this project, following his outline.**
+- *N021:* the same label. The preprint does not mention Theorem 3.1 of the source or its ε-condition; the answer ("the restriction can be removed") follows from the theorem for
+  all Φ. The class of regular bumps is not covered by Zhou's completely proved Theorem 2.5 (Section 5.4), so here too the general case is needed.
+
+## 1. Required fixes (all textual; none touches a proof)
+
+1. *Header ("What is added here") and 12.2.* "Weights with zeros and Young functions vanishing near 0" are not an addition: Zhou sets ρ_n = 1 where u_n = 0 (his Section 3), and his
+   Section 8 treats every finite Young function normalized by Φ(1) = 1, which includes those vanishing near 0. Replace by: "What is added here: a complete proof, in the dyadic setting,
+   of what is only outlined there (all Φ for p = 2; 1 < p < ∞); cubes on which ‖u‖_{Φ,Q} = ∞; the testing theorem for all p with proof; Theorem 3."
+2. *12.1.* Cruz-Uribe–Reznikov–Volberg: log bumps are Theorems 1.2 (strong) and 1.3 (weak type); loglog bumps with sufficiently large exponent are Theorems 1.4 and 1.5
+   (numbering of arXiv:1112.0676). Quote all four.
+3. *12.1 / 12.4.* Add four papers that a referee will ask about: K. Li, *Two weight inequalities for bilinear forms*, Collect. Math. 68 (2017), 129–144 (arXiv:1511.07250; Conjecture 5.1, a
+   strengthening of the separated bump conjecture); Y. Wu, *Sharp logarithmic thresholds in two-weight quotient estimates*, arXiv:2612.24322 (15 December 2026; disproves Li's conjecture; quotes
+   Zhou); X. Cen, arXiv:2611.22097 (17 November 2026; quotes and uses Zhou's Theorem 2.6); S. Kakaroumpas, *Two-weight estimates for sparse square functions and the separated bump
+   conjecture*, Trans. Amer. Math. Soc. (2022), DOI 10.1090/tran/8524. Wu's result is the sharpest test of the new theorem: see Section 3.
+4. *Section 14.* Use the wording of Section 8 below ("unrefereed", "following his outline", the remark on the more general functions A of Cruz-Uribe–Reznikov–Volberg, the link to N022).
+
+Optional: in Section 9 the case 0 < Φ(0) < 1 is the case Φ(0) < 1 (negative values are possible for a "convex increasing function"; the same formula works).
+
+## 2. Line-by-line check of `constructor_A.md`
+
+| Item | Verdict | What was checked |
+|---|---|---|
+| (O1)–(O5) | VALID | Φ continuous, Φ(t)/t nondecreasing; Amemiya norm between ‖·‖ and 2‖·‖; A_Q ≥ u_Q from Jensen and 1+Φ(s) ≥ s, which uses only Φ(1) ≥ 1 |
+| (O6) | VALID | dilation Φ(κ·): norms are multiplied by κ, J_q by κ^{−(q−1)}; Φ > 0 on [κ,∞) and [t_0,∞), so the integral over the gap is finite. Functions vanishing on [0,t_1] are covered |
+| Lemma 3.1 | VALID | no doubling: only A(t)/t nondecreasing and → ∞. Ψ(s) ≤ s t(s); t(s) > τ ⇒ s ≥ A(τ)/τ; Tonelli; substitution w = τ^{p′}: exponent (p−1)/p′+1/p′−1 = p−2. This is the only place where the integrability of Φ enters, and it enters exactly as ∫_1^∞(w/Φ(w))^{p−1}dw/w |
+| Lemma 3.2 | VALID | maximal cubes exist because all cubes lie in R; |Q_j| ≤ 2∫_{Q_j∩{h>cλ}}Ψ(h/λ) needs only Ψ(c) ≤ 1/2; the integral over [c,1] is finite. Ψ need not be doubling |
+| Lemma 3.3 | VALID | the shifted grid is a dyadic lattice (endpoint identity recomputed); distance of endpoints ≥ 2^{−k}/3 ≥ h; multiplicity ≤ 6^n/η; (m+1)|G_m| ≤ Λ|P_0| ≤ (m/2)|P_0|; constants independent of the finite subfamily |
+| Lemma 4.1 | VALID | (a) the same λ on all subcubes, then the infimum on the large cube. This superadditivity of |Q|A_Q(u) is the decisive property (Section 3). A_{Q′} < ∞ inside R because v(R) > 0. (c) from A ≤ 2‖·‖ |
+| Lemma 4.2 | VALID | 𝒯_N is closed under ancestors in Q, so ∂_N is a finite partition; telescoping with finite terms; the bracket is ≤ 0 by 4.1(a) for the partition ∂_N, and G′ ≥ 0; the terms of 𝒬 beyond generation k_0+N+1 are added by N → ∞ |
+| Lemma 4.3 | VALID | (i)–(iii) checked; (iv): Q̂, the smallest cube of S_R containing Q, has s(Q̂) = s(Q), and s(Z) ≤ 4λ because Z ∈ S^P, so Q̂ ⊊ Z and Q̂ is under a cube of 𝒞(Z)∪𝒩(Z). Hence the trees 𝒯(Z) live in {λ < s ≤ 4λ} and are disjoint for all Z and P |
+| Lemmas 5.1, 6.1 | VALID | Hölder (O2) with u = u^{1/p}u^{1/p′}, ‖u^{1/p′}‖_{A,Q} = ‖u‖_{Φ,Q}^{1/p′}; p/p′ = p−1; |E_Q| ≥ |Q|/2 |
+| Lemmas 5.2, 6.2 | VALID | d_r(s) = s^{−a}[1−(1+a)θ^a+aθ^{a+1}], decreasing in θ, value 1−2^{−a}(1+a/2) at θ = 1/2, positive because log 2 > 1/2 |
+| Lemmas 5.3, 6.3 | VALID | v(Q) ≤ q|Q|u_Q^{−(p−1)}, |Q| = u(Q)/u_Q; exponents 2m+3−k and (m+1)p+1−k; sums 12h and 4(p+1)h. No A_∞-type quantity enters |
+| Prop. 5.4, 6.4 | VALID | E_λ∩P ⊂ ∪_Z{T_Z > t_Z} from λ/2+λ < 5λ/2; bp−(p−1) = −a with b = 1/(2p′), a = (p−1)/2; the term Z = P is paid by u(P)ρ_P^{−(p−1)} (Carleson), the others by the potential |
+| Prop. 5.5, 6.5 | VALID | ∫1{P∈𝒫_λ}dλ/λ ≤ u_P/(2u_P); ∫1{λ<s≤4λ}dλ/λ = log 4; L-part: ΣL-terms = Σu(Q)u_Q^{p−1}v_Q. All sums have nonnegative terms, S is finite: no absorption, no a priori bound is used |
+| Lemma 7.1(a) | VALID | principal cubes for both functions; π_𝓕(G) = F in the case G ⊂ F; constant 4·2^{1/p}p′·2^{1/p′}p = 8pp′ |
+| Lemma 7.1(b) | VALID | v(G_i) small or v(R_i) ≤ (ελ)^{−p}B_2^{p−1}∫_{R_i}f^pu; absorption 2^pε = 1/2 is legitimate because m(Λ) ≤ Λ^pv(∪S) < ∞ for finite S |
+| Prop. 7.2 | VALID | exchange (p,Φ_1,u,v) → (p′,Φ_2,v,u): (4.1) becomes ‖v‖_{Φ_2,Q}^{p′−1}⟨u⟩_Q ≤ K; homogeneity in u and v and in K_1, K_2 checked for the three theorems |
+| (8.1) | VALID | word by word equal to Theorem 3.1 of A. K. Lerner, New York J. Math. 22 (2016), 341–349 (journal version opened): class of kernels, half-open cubes, definition of sparse, constant 1/(2·3^n) |
+| Section 8 | VALID | fu ∈ L¹ with compact support; S countable; bounds uniform in N; monotone convergence; dv ≪ dx |
+| Section 9 | VALID | the cases Φ(0) ≠ 0 recomputed |
+| 12.3 | VALID | Φ(t) = ∫_0^tA(τ^{1/p})dτ/τ, A((t/2)^{1/p}) ≤ Φ(t) ≤ A(t^{1/p}); the equivalence of B_{p′} and (I_{p′}) in both directions |
+
+Points of the task that were attacked specially: *zeros of the weights* (ρ_Q = 1 if u_Q = 0; such cubes have weight 0 in all sums; ‖u‖_{Φ,Q} = ∞ is excluded inside R by v(R) > 0); *p ≠ 2* (the
+potential G(r) = 1−r^{−(p−1)/2} has the exponent that makes both the gain and the thresholds summable, for every p > 1); *a priori finiteness* (not needed in Sections 4–6); *order of the choices* (Φ enters C_2 only).
+
+## 3. Why the earlier arguments lost a factor, and why the new one does not
+
+**3.1 The exact place.** Let ρ_Q be the ratio (bump average)/(average). All older proofs use two facts only: (i) the size of u_Q^{p−1}v_Q in terms of ρ_Q (or of an extra penalty), (ii) the Carleson packing Σ_{Q∈S,Q⊂R}u(Q)ρ_Q^{−(p−1)} ≤ Cu(R). For the cubes with ρ_Q ≈ 2^k they get the
+sharp bound ‖Σu_Q1_Q‖^p_{L^p(v)} ≤ C sup(u_Q^{p−1}v_Q)Σu(Q), and then they must combine infinitely many values of k. There they lose:
+- Treil–Volberg 2016, Section 7.2: T = ΣT_{k,n} and the triangle inequality in L²(v); Σ_kα(2^k)^{−1} < ∞ needs α² in the hypothesis.
+- Lerner 2022, Proposition 3.1 (it contains the Orlicz bounds of Lacey and of K. Li): triangle inequality in L^p(v) over 2^k ≤ λ_Q < 2^{k+1}, then Hölder in k: factor φ^{1/p′}, ∫dt/(tφ(t)) < ∞.
+- Lacey 2016, Lemma 4.17: the hard cubes lie in chains along which ρ falls geometrically; Hölder's inequality is used pointwise on the chain, (4.21): Σε_p(ρ(Q))^{−p′}1_Q ≤ C. This is the condition ∫ε_p^{−p′}dt/t < ∞.
+- Cruz-Uribe–Reznikov–Volberg 2014, Section 3: the levels are those of ⟨u⟩^{1/p}⟨σ⟩^{1/p′} ≈ 2^a, a → −∞; "This would complete the proof except that we must now sum over a"; the decay in a comes from the self-improvement of log bumps, (22)–(23).
+- Nazarov–Reznikov–Volberg (the source), Section 7: ε is needed for the convergence of the integral that defines B_2.
+The packing gives an ℓ^p-sum over k of the norms of the pieces, the triangle inequality needs an ℓ¹-sum. In L² the pieces would have to be almost orthogonal; in general they are not.
+
+**3.2 With the packing alone the loss is real.** The following example is mine; it explains why no refinement of the older arguments could work.
+
+> **Proposition A.** For every N ≥ 1 there are weights u, v in the plane, a finite ½-sparse family S of dyadic squares with top square R, and numbers ρ_Q ≥ 1 (Q ∈ S), max ρ_Q = 4^N, such that u_Qv_Q ≤ 1/ρ_Q for Q ∈ S and
+> Σ_{Q∈S,Q⊂Q′}u(Q)/ρ_Q ≤ 2u(Q′) for all Q′ ∈ S, but ∫_R(Σ_{Q∈S}u_Q1_Q)²v ≥ c(N+1)u(R), c > 0 absolute.
+
+*Proof.* A *block* with top Q_0 and average λ: Q_0 ⊋ Q_1 ⊋ … ⊋ Q_N, Q_{j+1} a child of Q_j, all in S, u_{Q_j} = λ, ρ_{Q_j} = 4^{N−j}. A second child of each Q_j is the top of a block of the next level, with average 3λ; it
+is in S. For j < N these two children carry all the mass of Q_j (λ/4+3λ/4 = λ); in Q_N the remaining quarter of the mass is put on a third child. Put v-mass (8/9)4^{−N}|Q_0|/λ on the fourth child of Q_N. Start with R (λ = 1) and
+make K = ⌊4^N/(N+1)⌋ levels. S is ½-sparse. *Weights:* suppose v(top) ≤ 4^{−N}|top|/(average) at the deeper levels. The tops inside Q_j contribute at most Σ_{i≥j}4^{−N}(|Q_i|/4)/(3λ) ≤ (1/9)4^{−N}|Q_j|/λ, so
+v(Q_j) ≤ 4^{−N}|Q_0|/λ = |Q_j|/(u_{Q_j}ρ_{Q_j}); induction from the last level. *Packing:* one block contributes Σ_ju(Q_j)4^{−(N−j)} = (N+1)4^{−N}u(Q_0), and the tops of one level have total mass at most the mass of any cube containing them; so the sum is
+≤ K(N+1)4^{−N} ≤ 1 for tops, and for Q_j one adds (N−j+1)4^{−(N−j)} ≤ 1. *Lower bound:* on the v-mass of a block the sum is ≥ (N+1)λ, so the block gives ≥ (8/9)(N+1)²4^{−N}u(Q_0). The tops of level k have total mass (1−4^{−N−1})^ku(R) ≥ (7/8)u(R)
+for k ≤ K. Total ≥ (7/9)K(N+1)²4^{−N}u(R) ≥ (7/18)(N+1)u(R). ∎
+
+(Exact values by recursion, `value_function.py carleson`: N = 5, 8, 11: packing constant 1.73, 1.74, 1.74; testing constant 6.42, 9.11, 11.77.) So a factor log(max ρ) is lost: this is the factor φ in the p-th power of Lerner's
+bound for p = 2. For true weights the same phenomenon is known since last week: Wu (arXiv:2612.24322, Theorem 1.5) shows, with Reguera–Thiele weights, that for Li's ratio λ_Q(u) = ⟨u⟩_Q/‖u^{1/p}‖_{A,Q}^p, which satisfies the packing
+condition for every A ∈ B_p, the logarithmic factor with exponent 1/p′ cannot be lowered.
+
+**3.3 What the new proof uses in addition.** Lemma 4.1(a): |Q|A_Q(u) is superadditive, i.e. ρ is a supermartingale for the measure u dx. In Proposition A this fails: the children of Q_j satisfy Σu(Q′)ρ_{Q′} ≥ (3/4)4^ju(Q_j)ρ_{Q_j}. For Li's ratio on the
+Reguera–Thiele weights it fails by a factor of order 3^k (computed in `examples_p2.py rt`). For A_Q(u) it is true for every Φ. The mechanism: a chain along which ρ falls from 2^N to 1 with constant averages really gives N times more than its packing sum (this is
+why the pieces are not orthogonal), but each fall must be paid for by the decrease of ∫(1−ρ^{−(p−1)/2})u, and because of the supermartingale property the mass cannot return to the high values of ρ for free. Between the levels λ and 4λ of the partial sums every
+fall is counted once, and ∫dλ/λ over a window of fixed length is finite. This is really the point where the factor is gained: for large N, Prop. 5.4 is
+*false* for the family of Proposition A. Indeed Σe_Q ≤ u(R) holds there too (it only telescopes), and ∫_RL²v ≤ Σu(Q)/ρ_Q ≤ 2u(R), so the integrated right side of 5.4 is ≤ Cu(R), while the integrated left side is ≥ cNu(R). The step that breaks is Lemma 4.2(b), because e_Q < 0 on the chains.
+
+**3.4 Consistency with the other side.** For X. Cen's weights (arXiv:2611.22097, Section 2) and p = 2 the first-power theorem gives ‖H‖² ≲ m²log m, and this order is attained; a theorem with a weaker loss would be false. For the point-mass type example (u on a Cantor set,
+v maximal) the testing constant is Σ_j1/ρ_j up to a constant, so it is bounded exactly under the integrability condition. Treil and Volberg wrote (arXiv:1408.0385, end of Section 1) that they were "inclined to think that this [the square] is essential"; it is not.
+
+## 4. Theorem 3 and the known counterexamples of Muckenhoupt–Wheeden type
+
+- *What is false:* that M: L^{p′}(v) → L^{p′}(u) (in the present notation) implies T(·u): L^p(u) → L^{p,∞}(v) (Cruz-Uribe–Reznikov–Volberg, Theorem 6.2, from Reguera–Scurry and Reguera–Thiele). The hypothesis of Theorem 3 is strictly stronger than the boundedness of M (Pérez).
+- *Test on these weights (p = 2).* Reguera–Thiele weights in the form of Wu, Section 3: w = Σr^{j+1}1_{P_K}, δ = 3^{−k}, |Hw| ≥ (k/3)w on a third of each platform P_K; u = w, v = 1/w on the platforms. (i) sup_Iu_I‖v‖_{L^∞(I)} ≤ 9 for every k: let j be the smallest generation of a
+  platform P_K meeting I, so ‖v‖_{L^∞(I)} = r^{−(j+1)}. If |I| < δ^{j+1}/4 = |P_K|/4, no other part of the support meets I (Wu, (3.9)), and u_I ≤ r^{j+1}. If |I| ≥ δ^{j+1}/4 ≥ δ^{j+2}, let m be the least integer with δ^m ≤ |I|, m ≤ j+2; I is covered by at most 3|I|/δ^m triadic intervals of length δ^m, each of mass ≤ r^mδ^m (Wu, (3.8)), so u_I ≤ 3r^{j+2}.
+  So K_2 ≤ C(Φ_2) for every Φ_2, and Theorem 3 predicts a weak type bound for H(·u) that is uniform in k.
+  This is compatible with ∫|H(u)|²v ≥ ck²u(R): the strong norm comes from ~3^k generations, each with a share 3^{−k} of the mass, and λ²v{|H(u)| > λ} feels essentially one of them. (ii) K_1 ≥ c3^k (take I = P_K ∪ (adjacent canonical interval); table in Section 7), much larger than k²: no conflict with Theorem 1.
+  (iii) The weak type inequality that fails uniformly for these weights is the one for H(·v): L²(v) → L^{2,∞}(u); for it Theorem 3 needs K_1 < ∞.
+- *One condition does not give the strong type:* u = 1_{[0,1)}, v(x) = x on [1,2^M): K_2 ≤ 1 even with ‖v‖_{L^∞(Q)}, weak constant 2, strong constant ≈ 1.5M (Section 7). So Theorem 3 cannot be improved to strong type, as it should be.
+- *One-weight corollary, against known results:* u = (M_Φv)^{1−p′} has K_2 ≤ 1, so ‖Tg‖^p_{L^{p,∞}(v)} ≤ C∫|g|^pM_Φv for Φ ∈ (I_{p′}); this is contained in the strong type theorem of Pérez (J. London Math. Soc. 49 (1994), 296–308) under the same integrability condition. As p → 1 the condition (I_{p′})
+  excludes Φ(t) = t loglog t, so there is no conflict with the failure of ‖Tf‖_{L^{1,∞}(v)} ≤ C∫|f|M_Φv for Φ(t) = o(t loglog t).
+
+## 5. Second check of the preprint (Y. Zhou)
+
+**5.1 Citation and versions.** Yuekai Zhou, arXiv:2610.35949 [math.CA]. v1, 24 October 2026, *A Separated Bump Theorem in L²*: Theorems 2.5, 2.6 and Remark 7.2, no general Φ, no p ≠ 2. v2, 8 November 2026, *The Separated Orlicz Bump Theorem in L²*, 32 pp.: introduction,
+Section 8 (all Φ; general p) and a disclosure of automated assistance added, minor corrections. No v3 on 21 December 2026. Unrefereed; no withdrawal or objection found; quoted by Cen (17 November) and Wu (15 December 2026).
+
+**5.2 Table of the proof (v2; TeX read completely).**
+
+| Item | Verdict | What was checked |
+|---|---|---|
+| Lemma 3.2 (Orlicz ⇒ entropy bump) | VALID (cited) | = Lemma 3.3 of Treil–Volberg, Adv. Math. 301 (2016), same hypotheses; proof read (convex minorant of Ψ(e^{−t}), Jensen) |
+| u_n^M ≤ ‖u‖_{L log L}^{𝓕_n}; min{α_1,α_2} | VALID | ∫_0^1min(1,x/s)ds = x log(e/x); 1/(tα) ≤ 1/(tα_1)+1/(tα_2) |
+| ψ, C_ψ = 2α(1)C_α, t²ψ(t) increasing | VALID | recomputed; also numerically (`check_zhou.py`), including a staircase α |
+| Lemma 3.5, d(s,r) ≥ sψ(s)/48 | VALID | r > √2 s > 4s/3, then ∫_s^{4s/3}(9/16−1/2)ψ(s); r = ∞ by the limit rψ(r) → 0 |
+| Supermartingale, defects e_n, Corollary 3.7 | VALID WITH FIX | on {τ = ∞} the term G(ρ_τ) is not defined; replace τ by τ∧N, use the concavity of G and E_μ(ρ_{τ∧N}|𝓕_σ) ≤ ρ_σ, let N → ∞ |
+| Theorem 4.1, Lemma 4.2 (embedding) | VALID | Bellman function x²m(y) of Treil–Volberg, Lemma 4.3, re-derived: x²r/(r+y) is convex, −∂_y ≥ 1/(4r) for y ≤ r, constant 4C_φ |
+| Lemma 5.1 (testing on a general filtration, p = 2) | VALID | principal sets; 128S_u², 8√2S_u, 64S_u recomputed |
+| Lemma 6.2, Corollary 6.3, Lemma 6.4 | VALID | Corollary 6.3 is stated without proof: E_τ(v1_{σ_k<∞}) = E_τ(v_{σ_k}1_{σ_k<∞}) ≤ d2^{−(k−1)}P_τ(σ_1<∞) ≤ 2^{−(k−1)}(d/a)u_τ |
+| Lemma 6.5 (good λ), Prop. 7.1 | VALID | {γ_m < ∞} ⊂ {γ_m < τ}; ρ_{γ_{m+1}} < 2^{−1/2}ρ_{γ_m}; Σt_m ≤ λ; blocks inside {λ < s_n ≤ 4λ} |
+| Theorem 5.2 from Prop. 7.1 | VALID | stopping u_k > 4u_{τ_j} or Σa_i > 4K; ½-sparse by Doob and Carleson |
+| Theorems 2.5, 2.6 | VALID, proof complete | |
+| Remark 7.2 (all CZOs) | VALID | Lerner, J. Anal. Math. 121 (2013), Theorem 1.1 (Hölder kernels, X = L²(v), v > 0). Missing sentence: a finite sparse family in R^d splits into families in finitely many maximal cubes, each a probability space |
+| Prop. 8.1, 8.2 | VALID | Φ(t²) is an N-function because Φ(1) = 1; ∫_1^∞Φ^{−1}(s)s^{−2}ds = 1+∫_1^∞dt/Φ |
+| Section 8, all Φ, p = 2 | outline, **correct, not a complete proof** | see 5.3 |
+| Section 8, 1 < p < ∞ | outline, **correct, not a complete proof** | see 5.3 |
+
+**5.3 What is missing in Section 8, and is supplied by `constructor_A.md`.** Zhou gives the potential, the stopping rule, the thresholds and Props. 8.1, 8.2 (p = 2), and says that "the remaining changes … require no new proof ideas". This is true; I filled in the steps in his setting and met no obstacle. Not written there:
+(1) the gain d_r(s) ≥ c_*s^{−(p−1)/2} for s < r/2 (Lemma 3.5 is for ψ; constructor: Lemmas 5.2, 6.2); (2) the proof that ρ_n^Φ is a supermartingale (one line; Lemma 4.1); (3) for p ≠ 2 the maximal and packing estimates (Lemmas 3.1, 3.2, 6.1), not even stated there; (4) the weak and good-λ estimates with p-th powers
+(Lemma 6.3, Prop. 6.4); (5) "the L^p Sawyer-type testing lemma" (Lemma 7.1; in his setting the proof of Lemma 5.1 works with A_n = {u_n(E_n^uf)^p ≥ v_n(E_n^vg)^{p′}}). So the general statement is *claimed* in v2, in the running text and in the abstract, not as a numbered theorem, and its complete proof is in `constructor_A.md`.
+A weak type statement does not occur in the paper.
+
+**5.4 The general case is not a formality.** If Φ_0 ≤ Φ is a doubling Young function with ∫^∞dt/Φ_0 < ∞ and Φ_0(t)/(t log t) increasing, Theorem 2.5 for Φ_0 gives the theorem for Φ. Such a Φ_0 need not exist. Let x_j = e^{j²} and Φ(t) = ∫_0^tφ(log⁺s)ds with φ nondecreasing, φ = j²x_j on
+[x_{j−1}+j⁴,x_j], and log φ linear between these intervals (j ≥ 3). Φ is convex and doubling, Φ(t) ≤ tφ(log t), and Φ(t) ≥ ctφ(log t) if log t ∈ [x_{j−1}+j⁴+1,x_j]. So ∫^∞dt/Φ ≤ CΣ_j[(x_j−x_{j−1})/(j²x_j)+(j⁴+1)/((j−1)²x_{j−1})] < ∞. But if Φ_0 ≤ Φ and θ_0(x) = Φ_0(e^x)/(xe^x) is nondecreasing for
+x ≥ x_*, then θ_0(x) ≤ θ_0(x_j) ≤ φ(x_j)/x_j = j² for x ≤ x_j, and ∫^∞dt/Φ_0 = ∫^∞dx/(xθ_0(x)) ≥ Σ_jj^{−2}log(x_j/x_{j−1}) = Σ_j(2j−1)/j² = ∞. Moreover ρ(t) = Φ(t)/t satisfies tρ′(t)log ρ(t)/ρ(t) = O(1/j) → 0, the sufficient condition for a "regular bump" quoted in the source (Remark 1). So neither
+N020 nor N021 follows from the completely proved part of the preprint; the direct Orlicz argument is needed.
+
+## 6. Match with the sheets (question 5)
+
+**N020**, verbatim: "suppose (5) holds for all intervals (cubes), and suppose Φ satisfies integrability condition (4), then any Calderón–Zygmund operator is bounded from L²(u) into L²(v) in the sense (1)". (Source opened: u, v positive a.e.; (1) is ‖T(fu)‖_{L²(v)} ≤ C‖f‖_{L²(u)}, f ∈ C_0^∞; (4) is "Φ is convex increasing function such that ∫_1^∞dt/Φ(t) < ∞".)
+Theorem 1 with Φ_1 = Φ_2 = Φ is exactly this: all Φ, all standard (Hölder, even Dini) kernels, all dimensions, C independent of f. **Completely answered: yes.** The source works with p = 2 only; Theorem 2 is the extension mentioned in the sheet.
+**N021**, verbatim: "This is the restriction one would wish to get rid of. Or to prove that it is actually needed." The conclusion of Theorem 3.1 (and of Theorem 3.2, by Theorem 3 with p = 2) of the source holds for every Φ with (4). **Completely answered: the restriction can be removed**, together with Φ_0, ε and the regularity. About the *method*: the Bellman function that would do
+this inside the scheme of the source does not exist (N022, this project); no contradiction, because the present proof uses the maximum of the averages along a branch and the numbers ρ_Q, which are not functions of (u,v,L,A).
+**Not covered (must be said on the sheet):** Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg bump u^{1/p′} by an arbitrary Young function A with complementary function in B_p. If A(t^{1/p′}) is equivalent to a convex function near infinity (all log and loglog bumps), this is Theorem 2. For other A (possible, since only A(t)/t is
+monotone) superadditivity fails and the question is open as far as I know. The first check says that the L^p version *is* that conjecture; this is slightly too strong.
+
+## 7. Numerical tests (my own code, `code_audit_A/`)
+
+TO BE COMPLETED
+
+## 8. Wording I would accept
+
+TO BE COMPLETED
+
+## 9. Literature search and comparison with the first check
+
+TO BE COMPLETED

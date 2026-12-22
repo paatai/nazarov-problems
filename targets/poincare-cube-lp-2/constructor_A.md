@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # L^p Poincaré inequalities on the discrete cube for 1 ≤ p ≤ 4/3: the bound (2/π)^{(4−3p)/2} (problem N207)
 
-Constructor A. Monday 21 December 2026; written from 22:24 PT on, last revision 22:40 PT.
+Constructor A. Monday 21 December 2026; written from 22:24 PT on, last revision 22:32 PT.
 
 **Status: PROVED** (complete proof of the inequality and of both inputs; to be audited). For 1 ≤ p ≤ 4/3, all n and all real f on {−1,1}^n: E|f|^p − |E f|^p ≤ (π/2)^{(4−3p)/2}E|∇f|^p. So (2/π)^{(4−3p)/2} ≤ c_p ≤ T_p ≤ 1, with the correct values √(2/π) at p = 1 and 1 at p = 4/3. The exact values of c_p and T_p for 1 < p < 4/3 remain open. One step is a polynomial identity in seven variables, checked in exact rational arithmetic (0.2 seconds).
 
@@ -232,8 +232,8 @@ Finally γp = (q−4)p/q = (q−4)(p−1) = p−4(p−1) = 4−3p, since q(p−1
 
 - **Theorem 1** is due to B.-X. Han and Y.-H. Wang (arXiv:2611.09620, 6 November 2026, Theorems 4.5 and 5.2 with Proposition 3.2) and, independently, to T. S. Tomar (preprint, DOI 10.5281/zenodo.23524863, October 2026); both are unrefereed. The proof above follows them (representation of the gradient by biased signs, positivity of Fourier coefficients in q, formula (2.7)); all steps are written out here, and Step 3 uses the mean value property instead of Hurwitz' identity.
 - **Theorem 2** is a result of this project (`targets/cube-poincare-duality/constructor_A.md`, audited there; the ten matrices are taken from that file). The verification program of this folder was written anew: it expands the identity symbolically and does not use evaluation at points.
-- **Theorem 3 for 1 < p < 4/3** with the constant (π/2)^{4−3p} is item (5) of the sheet; the better constant comes from Theorem 1. The truncation argument of Section 4 is Marcinkiewicz' classical one. No other bound for 1 < p < 4/3 was found.
-- *Searches (December 2026):* the arXiv listings and full-text phrases "Poincaré inequality" with "Hamming cube", "discrete cube", "sharp constant", "Beckmann", "pseudo-Poincaré", "Riesz transform on the cube", "p-Laplacian ground state", "Beckner-type inequality"; Crossref, zbMATH, web search with 6 phrasings; citing works of the source and of Ben-Efraim–Lust-Piquard. Relevant: S. G. Bobkov, B. Volzone, Electron. J. Probab. 29 (2024), DOI 10.1214/24-EJP1104 (the Gaussian constants are unknown except for p = 1, 2).
+- **Theorem 3 for 1 < p < 4/3** with the constant (π/2)^{4−3p} is item (5) of the sheet; the better constant comes from Theorem 1. The truncation argument of Section 4 is Marcinkiewicz' classical one.
+- *Searches (21 December 2026; numbers of hits in brackets):* arXiv: L¹/L^p Poincaré inequality and Pisier's inequality [10], Gaussian Poincaré, Bernstein and Riesz inequalities since 10 December [6], sharp or dimension-free constants since 12 December [12]; all arXiv submissions of 8–19 December in 24 categories, screened by title and abstract; web search with 11 phrasings (among them Riesz transforms on the cube, p-Laplacian ground states, Beckner-type inequalities). No bound for 1 < p < 4/3 other than the one on the sheet was found. Relevant: S. G. Bobkov, B. Volzone, Electron. J. Probab. 29 (2024), DOI 10.1214/24-EJP1104 (the Gaussian constants are unknown except for p = 1, 2).
 
 ## 9. What an auditor should attack hardest
 

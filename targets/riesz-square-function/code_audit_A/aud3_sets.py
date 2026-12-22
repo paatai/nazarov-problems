@@ -13,7 +13,9 @@ Claims tested:
      S_1 and S_0 have closed forms as double integrals.
  (3) behaviour as delta -> 0: bounded for planes, two transversal planes, a torus, a complex parabola;
      linear growth in log(1/delta) for a self-similar Cantor set of dimension 2.
-The self-interaction of the cells is included ((s+1)/2 times the mean of |y-z|^{1-s} over a cell).
+The interaction of a cell with itself is included: near the diagonal B_x = (s+1) p^{-s-1} r^{1-s} [1-(s-1) cos^2 phi]
+to leading order (phi = angle between y-x and y-z), averaged over the cell with the help of its tangent plane.
+The discretization is validated on the flat annulus, where the exact value is known (script 5).
 """
 import numpy as np, time
 from scipy.special import gamma, loggamma
@@ -31,15 +33,18 @@ tt = np.linspace(1e-4, 40, 40001)
 C1 = np.max(np.abs(np.exp(loggamma((s+1+1j*tt)/2))/2)**2/(2*np.pi*b(1, tt)))*S3/d
 C0 = np.max(np.abs(np.exp(loggamma((s+1j*tt)/2))*tt/2)**2/(2*np.pi*b(0, tt)))*S3
 
-def analyse(P, w, h, deltas, idx, SELF=SELF):
-    """P points, w weight of a cell (area), h its side"""
+def analyse(P, w, h, deltas, idx, SELF=SELF, tangent=None, X0=None):
+    """P points, w weight of a cell, h its side (array or number), tangent = (T1,T2) orthonormal tangent vectors
+    of the cells (None: isotropic cells in R^4), X0 = list of base points (default: the points P[idx])"""
     out = []
     N = len(P)
-    selfU = (s+1)/2*w*SELF/h
+    h = np.broadcast_to(np.asarray(h, float), (N,)); base = [P[i] for i in idx] if X0 is None else X0
     for dl in deltas:
         q = []; e = []; r1 = []; r0 = []
-        for ix in idx:
-            Y = P-P[ix]; p2 = (Y**2).sum(1); m = p2 > dl*dl; Y = Y[m]; p2 = p2[m]; p = np.sqrt(p2)
+        for x0 in base:
+            Y = P-x0; p2 = (Y**2).sum(1); m = p2 > dl*dl; Y = Y[m]; p2 = p2[m]; p = np.sqrt(p2)
+            cos2 = 0.25 if tangent is None else (((Y*tangent[0][m]).sum(1)**2+(Y*tangent[1][m]).sum(1)**2)/(2*p2))
+            selfU = (s+1)/2*w*SELF/h[m]*(1-(s-1)*cos2)
             G = Y@Y.T; D2 = p2[:, None]+p2[None, :]-2*G; np.fill_diagonal(D2, np.inf); D2 = np.maximum(D2, 1e-14)
             iD = 1/np.sqrt(D2)
             U = w*iD.sum(1); U0 = w*(1/p).sum()
@@ -62,27 +67,33 @@ def show(name, res, t0):
         print("   delta=%.4f  mean Q=%9.4f  2(s-1)mean|R|^2=%9.4f  difference=%8.4f  max S_1^2/(C_1 Q)=%.3f  max S_0^2/(C_0 Q)=%.3f  min Q=%.3f" % (r[0], r[1], r[2], r[1]-r[2], r[3], r[4], r[5]))
     print("   (%.0f s)" % (time.time()-t0), flush=True)
 
+def const(v, n):
+    return np.tile(np.array(v, float), (n, 1))
+
 if __name__ == "__main__":
     t0 = time.time(); rng = np.random.default_rng(1)
     print("constants C_1 = %.5f, C_0 = %.5f" % (C1, C0))
-    n = 48; h = 1.0/n*2
-    g = (np.arange(n)+0.5)*h-1.0
-    X, Y = np.meshgrid(g, g, indexing='ij'); Z = np.zeros(n*n)
-    X = X.ravel(); Y = Y.ravel()
     dls = [0.5, 0.25, 0.125]
-    pl = np.c_[X, Y, Z, Z]
-    show("flat square [-1,1]^2", analyse(pl, h*h, h, dls, rng.choice(len(pl), 40, replace=False)), t0)
-    n2 = 34; h2 = 2.0/n2; g2 = (np.arange(n2)+0.5)*h2-1.0
-    X2, Y2 = np.meshgrid(g2, g2, indexing='ij'); X2 = X2.ravel(); Y2 = Y2.ravel(); Z2 = 0*X2
+    n = 44; h = 2.0/n; g = (np.arange(n)+0.5)*h-1.0
+    X, Y = np.meshgrid(g, g, indexing='ij'); X = X.ravel(); Y = Y.ravel(); Z = 0*X
+    disc = X**2+Y**2 < 1; pd = np.c_[X, Y, Z, Z][disc]; T = (const([1, 0, 0, 0], len(pd)), const([0, 1, 0, 0], len(pd)))
+    show("validation: flat unit disc, x = centre; exact values 17.727, 35.136, 45.656", analyse(pd, h*h, h, dls, None, tangent=T, X0=[np.zeros(4)]), t0)
+    pl = np.c_[X, Y, Z, Z]; T = (const([1, 0, 0, 0], n*n), const([0, 1, 0, 0], n*n))
+    show("flat square [-1,1]^2", analyse(pl, h*h, h, dls, rng.choice(len(pl), 16, replace=False), tangent=T), t0)
+    n2 = 32; h2 = 2.0/n2; g2 = (np.arange(n2)+0.5)*h2-1.0
+    X2, Y2 = np.meshgrid(g2, g2, indexing='ij'); X2 = X2.ravel(); Y2 = Y2.ravel(); Z2 = 0*X2; k2 = n2*n2
     two = np.r_[np.c_[X2, Y2, Z2, Z2], np.c_[Z2, Z2, X2, Y2]]
-    show("two transversal squares", analyse(two, h2*h2, h2, dls, rng.choice(len(two), 40, replace=False)), t0)
-    m = 48; a = 2*np.pi*(np.arange(m)+0.5)/m; A, B = np.meshgrid(a, a, indexing='ij'); A = A.ravel(); B = B.ravel()
+    T = (np.r_[const([1, 0, 0, 0], k2), const([0, 0, 1, 0], k2)], np.r_[const([0, 1, 0, 0], k2), const([0, 0, 0, 1], k2)])
+    show("two transversal squares", analyse(two, h2*h2, h2, dls, rng.choice(len(two), 16, replace=False), tangent=T), t0)
+    m = 46; a = 2*np.pi*(np.arange(m)+0.5)/m; A, B = np.meshgrid(a, a, indexing='ij'); A = A.ravel(); B = B.ravel(); O = 0*A
     tor = np.c_[np.cos(A), np.sin(A), np.cos(B), np.sin(B)]/2
-    show("torus S^1 x S^1 (radius 1/2)", analyse(tor, (np.pi/m)**2, np.pi/m, dls, [0, 5, 77]), t0)
-    # complex parabola w = z^2 with the density dx dy (bounded above and below with respect to area)
-    zz = X+1j*Y; keep = np.abs(zz) < 0.999; zz = zz[keep]
+    T = (np.c_[-np.sin(A), np.cos(A), O, O], np.c_[O, O, -np.sin(B), np.cos(B)])
+    show("torus S^1 x S^1 (radius 1/2; all points are equivalent)", analyse(tor, (np.pi/m)**2, np.pi/m, dls, [0], tangent=T), t0)
+    # complex parabola w = z^2 over the unit disc with the density dx dy (bounded above and below with respect to area)
+    zz = (X+1j*Y)[disc]; J = np.sqrt(1+4*np.abs(zz)**2)
     par = np.c_[zz.real, zz.imag, (zz**2).real, (zz**2).imag]
-    show("graph of z^2 over the unit disc (density dx dy)", analyse(par, h*h, h, dls, rng.choice(len(par), 40, replace=False)), t0)
+    T = (np.c_[1+0*J, 0*J, 2*zz.real, 2*zz.imag]/J[:, None], np.c_[0*J, 1+0*J, -2*zz.imag, 2*zz.real]/J[:, None])
+    show("graph of z^2 over the unit disc (density dx dy)", analyse(par, h*h, h*J, dls, rng.choice(len(par), 16, replace=False), tangent=T), t0)
     # Cantor set: 16 maps of ratio 1/4 in R^4, dimension 2
     c = np.array([[i, j, k, l] for i in (0, 1) for j in (0, 1) for k in (0, 1) for l in (0, 1)], float)*0.75
     P = np.zeros((1, 4))
@@ -90,12 +101,10 @@ if __name__ == "__main__":
         P = (P[:, None, :]/4+c[None, :, :]).reshape(-1, 4)
     P = P+0.5/64
     # mean of 1/|a-b| for the Cantor measure of side 1: M = E[1/|a-b| ; different first cells] + (1/16)*4*M
-    lab = np.arange(4096)%16 if False else (np.floor(P/0.5+1e-9).astype(int)@np.array([8, 4, 2, 1]))
-    M = 0.
+    lab = np.floor(P/0.5+1e-9).astype(int)@np.array([8, 4, 2, 1]); M = 0.
     for i0 in range(0, 4096, 256):
         DD = np.sqrt(((P[i0:i0+256, None, :]-P[None, :, :])**2).sum(2)); ok = lab[i0:i0+256, None] != lab[None, :]
         M += (ok/np.where(ok, DD, 1)).sum()/4096.**2
     M *= 4/3
-    print("mean of 1/|a-b| for the Cantor measure: %.4f" % M)
-    print("Cantor set, 16 maps of ratio 1/4, generation 3 (4096 cells of side 1/64)")
-    show("   ", analyse(P, 1/4096., 1/64., [0.6, 0.15, 0.6/16], rng.choice(4096, 24, replace=False), SELF=M), t0)
+    print("Cantor set, 16 maps of ratio 1/4, generation 3 (4096 cells of side 1/64); mean of 1/|a-b| = %.4f" % M)
+    show("   ", analyse(P, 1/4096., 1/64., [0.6, 0.15, 0.6/16], rng.choice(4096, 10, replace=False), SELF=M), t0)

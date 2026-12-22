@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2 (level 1): doubled resonances, planar projections, a sufficient condition
 
-Mon 21 Dec 2026 (Pacific time); draft 22:17, full version 22:45. **Level 1**: I read only `blind_statements_A2.md`, `blind_statements_A.md`, my own `blind_reconstruction_A.md`, the rules file, and published papers. No other file of the target folder was opened or listed; no git history, no keyword search of the repository.
+Mon 21 Dec 2026 (Pacific time); first draft 22:17, final version 22:38. **Level 1**: I read only `blind_statements_A2.md`, `blind_statements_A.md`, my own `blind_reconstruction_A.md`, the rules file, and published papers. No other file of the target folder was opened or listed; no git history, no keyword search of the repository.
 
 ## 0. Verdicts
 
@@ -17,7 +17,7 @@ Mon 21 Dec 2026 (Pacific time); draft 22:17, full version 22:45. **Level 1**: I 
 | Theorem E′ | **VALID** | §6 |
 | Proposition F | **VALID** | §7 |
 
-All proofs are complete and self-contained. No statement needs a further hypothesis. Remarks on the formulation:
+All proofs are complete and self-contained. No statement needs a correction or a further hypothesis. Remarks on the formulation:
 
 - **(S) Theorem E can be sharpened at no cost.** The system has a mirror symmetry (f_2 = σf_1σ for a reflection σ whose axis is parallel to e_0). It identifies *all* first-return words in pairs, not only 12 and 21. So z_q may be replaced by the smaller number 2^{1−q}(2^q−1)^{1/2}, and the bound becomes the closed form D_q^+(Π_{e_0}μ) ≤ log(2^q−1)/(2(q−1)log(1/λ)); for q = 2 this is log 3/(2 log(1/λ)), against s = log 4/(2 log(1/λ)). For q = 2 this value is exact for λ ≤ 1/40 and a.e. γ (§8.1, §8.2).
 - **Hypotheses that are not used:** "there is an exact relation" in Proposition C (without relations both sides are true); log θ/log c ∉ ℚ in Corollary D′; γ/π ∉ ℚ in E, E′ except for the density of the directions; the words "no exact relations" in the title of Proposition F.
@@ -142,7 +142,7 @@ G is continuous and strictly increasing on [0,1], G(0) = 0, G(1) > 1; so z_q ∈
 
 Let M = e^β, D = D(μ)+D(μ′), d = min(D,1). By Lemma 1, 𝒞_μ(r) ≤ Cr^{D(μ)} and 𝒞_{μ′}(r) ≤ Cr^{D(μ′)} for all r > 0.
 
-*Step 1: ∫_1^M𝒞_{ν_t}(r)dt/t ≤ C r^d(1+log(1/r)) for 0 < r ≤ ½.* By Fubini the integral is ∫Θ(x−x′,y−y′), integrated over μ×μ×μ′×μ′, where Θ(a,b) is the dt/t-measure of {t ∈ [1,M] : |a+tb| ≤ r}. Θ ≤ β; Θ ≤ 2r/|b| (dt/t ≤ dt, and the set lies in an interval of length 2r/|b|); and Θ(a,b) = 0 unless |a| ≤ r+M|b|. The part |b| ≤ r contributes at most β𝒞_μ((1+M)r)𝒞_{μ′}(r) ≤ Cr^D. The part 2^jr < |b| ≤ 2^{j+1}r (j ≥ 0, 2^jr ≤ diam E′) contributes at most 2^{1−j}𝒞_μ((1+M)2^{j+1}r)𝒞_{μ′}(2^{j+1}r) ≤ C2^{−j}(2^jr)^D. The sum over j is ≤ Cr^D, Cr(1+log(1/r)), Cr for D < 1, D = 1, D > 1.
+*Step 1: ∫_1^M𝒞_{ν_t}(r)dt/t ≤ C r^d(1+log(1/r)) for 0 < r ≤ ½.* By Fubini the integral is ∫Θ(x−x′,y−y′), integrated over μ×μ×μ′×μ′, where Θ(a,b) is the dt/t-measure of {t ∈ [1,M] : |a+tb| ≤ r}. Θ ≤ β; Θ ≤ 2r/|b| for b ≠ 0 (dt/t ≤ dt, and the set lies in an interval of length 2r/|b|); and Θ(a,b) = 0 unless |a| ≤ r+M|b|. The part |b| ≤ r contributes at most β𝒞_μ((1+M)r)𝒞_{μ′}(r) ≤ Cr^D. The part 2^jr < |b| ≤ 2^{j+1}r (j ≥ 0, 2^jr ≤ diam E′) contributes at most 2^{1−j}𝒞_μ((1+M)2^{j+1}r)𝒞_{μ′}(2^{j+1}r) ≤ C2^{−j}(2^jr)^D. The sum over j is ≤ Cr^D, Cr(1+log(1/r)), Cr for D < 1, D = 1, D > 1.
 
 *Step 2.* By the hypothesis, for t ∈ [1,M] and L ≥ L_0(ε), 𝒞_{ν_t}(e^{−L}) ≤ Ce^{εL}(1+L)e^{−dL}. So D_−(ν_t) ≥ d−ε for every ε, i.e. D_−(ν_t) ≥ d for all t ∈ [1,M].
 
@@ -154,7 +154,7 @@ Let M = e^β, D = D(μ)+D(μ′), d = min(D,1). By Lemma 1, 𝒞_μ(r) ≤ Cr^{D
 
 *Step 6: upper bound for every λ ≠ 0.* 𝒞_{ν_λ}(r) ≥ 𝒞_μ(r/2)𝒞_{μ′}(r/(2|λ|)), so D_+(ν_λ) ≤ D. If supp ν_λ lies in an interval of length ℓ, cover it by at most ℓ/r+1 intervals of length r; Fact A and Cauchy–Schwarz give 𝒞_{ν_λ}(r) ≥ r/(ℓ+r), so D_+(ν_λ) ≤ 1. Hence D(ν_λ) exists and equals d. ∎
 
-*What F says.* For t ∈ [1,M] we have 𝒞_{ν_t}(r) ≥ cr^d (0 < r ≤ 1) by the argument of Step 6 and Lemma 1. So the hypothesis is equivalent to the lower bound 𝒞_{ν_t}(e^{−L}) ≤ e^{−(d−ε)L}, L ≥ L_1(ε), *uniformly* in 1 ≤ t ≤ e^β: F reduces the identity for all λ ≠ 0 to a uniform statement on two compact intervals. By Theorem B the hypothesis must fail if (D) holds, ψ(2) = 1 and D(μ)+D(μ′) ≤ 1.
+*What F says.* For t ∈ [1,M] we have 𝒞_{ν_t}(r) ≥ cr^d (0 < r ≤ 1) by the argument of Step 6 and Lemma 1. So the hypothesis (for all ε > 0) is equivalent to 𝒞_{ν_t}(e^{−L}) ≤ e^{−(d−ε)L} for L ≥ L_1(ε), *uniformly* in 1 ≤ t ≤ e^β (for all ε > 0): F reduces the identity for all λ ≠ 0 to a uniform statement on two compact intervals. By Theorem B the hypothesis must fail if (D) holds, ψ(2) = 1 and D(μ)+D(μ′) ≤ 1.
 
 ## 8. Extras and special cases (not part of the claims)
 
@@ -166,7 +166,7 @@ which is 1 for z = z̃_q := 2^{1−q}(2^q−1)^{1/2}, i.e. λ^{−2T} = 2^q−1.
 
     D_q^+(Π_{e_0}μ) ≤ log(2^q−1)/(2(q−1)log(1/λ)) for all q > 1.
 
-z̃_q < z_q because 1−(1−z²)^{1/2} > ½z² for z ∈ (0,1]. Example λ = 1/4, q = 2: s = 0.5; bound of the statement 0.4321; new bound log 3/(2 log 4) = 0.3962; measured local exponents 0.393.
+z̃_q < z_q because 1−(1−z²)^{1/2} > ½z² for z ∈ (0,1]. Example λ = 1/4, q = 2: s = 0.5; bound of the statement 0.4321; new bound log 3/(2 log 4) = 0.3962; measured local exponents up to 0.393 (§9).
 
 **8.2 For q = 2 this is the exact value: D(Π_{e_0}μ) = D_* := log 3/(2 log(1/λ)) for 0 < λ ≤ 1/40 and Lebesgue-a.e. γ.** Only D_− ≥ D_* is needed. Let t = 1 ∈ ℂ (no loss), κ(ω) = Σ_{j : ω_j=2}λ^{j−1}e^{iγS_{j−1}(ω)}, S_j = #1−#2 among the first j letters. By 8.1, exchanging 1 and 2 between two consecutive zeros of S, or after the last zero, does not change Π_{e_0}κ(ω); so this number depends only on the path |S|. Let ω, ω′ be independent, N the largest n with |S_j(ω)| = |S_j(ω′)| for all j ≤ n, and ρ_n = P(N ≥ n).
 *ρ_n ≤ C3^{−n/2}.* |S| goes from 0 to 1 with probability 1 and from k ≥ 1 to k±1 with probability ½. So ρ_n is the sum over paths h of length n of the products of the factors 1 (step from 0) and ¼ (other steps). The function 3^{−k/2} is an eigenfunction of this transfer operator with eigenvalue 3^{−1/2} (at 0: 3^{−1/2}; at k ≥ 1: ¼(3^{1/2}+3^{−1/2}) = 3^{−1/2}). So paths with h_m = 0 have total weight ≤ 3^{−m/2}. The part of h after its last zero m has total weight ≤ 2·2^{−(n−m)}, and Σ_m3^{−m/2}2^{−(n−m)} ≤ C3^{−n/2}.
@@ -177,23 +177,24 @@ z̃_q < z_q because 1−(1−z²)^{1/2} > ½z² for z ∈ (0,1]. Example λ = 1/
 
 **8.4 One residual set for all q.** The bounds β(q) in A(i), E and 8.1 are continuous in q, and D_q^−(ν) is non-increasing in q. Intersect the G_δ sets for rational q > 1 and let rational q_k ↑ q. As in A(iii), Theorems B and E′ also give the drop of D_q^− on a dense G_δ set of λ ∈ λ_*·(0,∞) (if some log λ_i/log λ′_j ∉ ℚ), resp. of directions.
 
-**8.5 Special cases.** (a) Φ = Ψ = {ρx, ρx+1−ρ}, ρ < 1/3, λ_* = 1: ν = μ∗μ has the digits 0, 1, 2 with weights ¼, ½, ¼, is separated, and D_q(ν) *equals* the bound in A(i). So A(i) is sharp in general. (b) γ ∈ πℤ in Theorem E: E lies on ℝt and e_0 ⊥ t, so Π_{e_0}μ is a point mass; the bound holds trivially. (c) k_i > 0 for all i: K never returns to 0, there is no resonance, in agreement with the positive theorem for homogeneous systems. (d) No exact relation: R = ∅, ψ = 0, (D) fails.
+**8.5 Special cases.** (a) Φ = Ψ = {ρx, ρx+1−ρ}, ρ ≤ 1/4 (so that s+s′ ≤ 1), λ_* = 1: ν = μ∗μ is, up to scaling, the measure with digits 0, 1, 2, ratio ρ and weights ¼, ½, ¼; it is separated, and by Lemma 1 D_q(ν) *equals* the bound in A(i). So the bound in A(i) is attained. (b) γ ∈ πℤ in Theorem E: E lies on ℝt and e_0 ⊥ t, so Π_{e_0}μ is a point mass; the bound holds trivially. (c) k_i > 0 for all i: K never returns to 0, there is no resonance, in agreement with the positive theorem for homogeneous systems. (d) No exact relation: R = ∅, ψ = 0, (D) fails.
 
-**8.6 No conflict with known positive theorems.** In E and E′ the semigroup generated by the rotations is dense in SO(2), so dim_H Π_eμ = min(dim μ,1) for *every* e (Hochman–Shmerkin 2012, Theorem 1.6: strong separation and minimality). For 1 < q ≤ 2, D_q^−(Π_eμ) = min(D_q(μ),1) for a.e. e (Hunt–Kaloshin 1997). So the exceptional directions form a null set, although it is dense, and residual for D_q^−.
+**8.6 No conflict with known positive theorems.** In E and E′ the semigroup generated by the rotations is dense in SO(2), so dim_H Π_eμ = min(dim μ,1) for *every* e (Hochman–Shmerkin 2012, Theorem 1.6: strong separation and minimality). For 1 < q ≤ 2, D_q^−(Π_eμ) = min(D_q(μ),1) for a.e. e (Hunt–Kaloshin 1997, quoted from the survey in §10, Theorem 3.1). So for 1 < q ≤ 2 the exceptional directions form a null set, although it is dense, and residual for D_q^−.
 
 ## 9. Numerical checks (evidence only; `code_blind_A2/`, one process)
 
 - `planar_exact.py` (60 digits): for all words with K = 0 and n ≤ 12, two parameter sets, the classes of equal ⟨b_u,e_0⟩ number 1, 2, 5, 14, 42, 132 (Catalan numbers) and Σ mult^q (q = 2, 3, 4) equals the mirror prediction of 8.1 exactly. It is ≥ the smaller number used in the statement of E. z_2 = (2√2−2)^{1/2} = 0.910180, z̃_2 = 0.866025.
-- `planar_direct.py`: λ = 1/4, γ = 1, 2^20 words. Local exponents at e_0 tend to 0.393 (q = 2) and 0.351 (q = 3); predicted by 8.1: 0.3962 and 0.3509. Same for R_γe_0. In a generic direction: 0.50.
+- `planar_direct.py`: λ = 1/4, γ = 1, 2^20 words. Local exponents at e_0 increase to 0.393 (q = 2) and 0.351 (q = 3) at the smallest scale used; 8.1 gives the bounds 0.3962 and 0.3509. The same at R_γe_0. In a generic direction: 0.50.
 - `planar_general_and_F.py`: E′ with ratios 1/5, 1/7, rotation numbers 1, −2, q = 2, tilted weights 2/3, 1/3: D(μ) = 0.38033, merging 112 and 211 gives D_+(Π_{e_0}μ) ≤ 0.36770. Lemma 5 on 200 random systems. The average in Step 1 of F divided by r^d stays between 1.0 and 1.3 in two examples.
 - `line_checks.py`: Proposition C against brute force on 3000 random systems with ratios 2^{−a}3^{−b} (no contradiction); ψ = 1 by linear algebra in four commensurable examples; Corollary D for ratios 1/4, 1/16 and 1/8, 1/8 (λ_* = 45/56, equal weights, q = 2: sum of the dimensions 0.65482, bound ≤ 0.62001); Theorem A for ratios 1/5, 1/20 and 1/10, 1/10, where ψ = 0.79 < 1 (drop proved for q ≥ 4; all computed I_q above the proved lower bounds).
+- `corD_direct.py`: the same example of Corollary D measured directly (8.6 million points, q = 2): exponents over the last three periods 0.6176, 0.6198, 0.6195 at λ_* = 45/56 and 0.6191, 0.6196, 0.6195 at λ_*/4; 0.65 at two generic scalings (sum of the dimensions 0.6548).
 - `sharp_value.py`: ρ_n3^{n/2} → 2; averages over γ in 8.2; the transversality estimate; equality in 8.5(a).
 
 ## 10. Literature (planar part and Shmerkin–Usuki; the line is treated in my first report, §8)
 
-- P. Shmerkin, *Projections of self-similar and related fractals: a survey of recent developments* (2015), arXiv:1501.00875, §4.1: Theorem 4.1 is D_q(Π_αμ) = min(D_q(μ),1) for all α, 1 < q ≤ 2, for *homogeneous* planar systems with irrational rotation. For arbitrary self-similar measures of irrational type, "the problem of whether Theorem 4.1 remains valid in this setting, for any values of q, remains open". D. Galicer, S. Saglietti, P. Shmerkin, A. Yavicoli (2016), arXiv:1504.04893, after Theorem 2.1, ask whether homogeneity can be dropped. Theorem E answers both negatively, for every q > 1, even with equal ratios and equal weights.
-- P. Shmerkin, S. Usuki, arXiv:2611.00962v1 (31 Oct 2026), Theorem 1.5: the identity holds for all q > 1 and all directions if ‖Σn_iθ_i‖_{ℝ/ℤ} ≥ c_0N^{−K} for infinitely many N and all 0 ≤ n_i ≤ N, not all 0 (rotation angles 2πθ_i). In E and E′ some Σn_iθ_i = 0 with n ≠ 0, so the hypothesis fails. The paper gives no counterexample and does not discuss whether the formula can fail.
-- Searches (preprint server and web, 21 Dec 2026) for failures of the L^q projection formula for planar self-similar measures: nothing found. Rapaport's examples (arXiv:1703.09977) are homogeneous; there projections are singular, but no L^q dimension drops. **New as far as I can tell.**
+- P. Shmerkin, *Projections of self-similar and related fractals: a survey of recent developments* (2015), arXiv:1501.00875, §4.1: Theorem 4.1 is D_q(Π_αμ) = min(D_q(μ),1) for all α, 1 < q ≤ 2, for *homogeneous* planar systems with irrational rotation. For arbitrary self-similar measures of irrational type, "the problem of whether Theorem 4.1 remains valid in this setting, for any values of q, remains open". D. Galicer, S. Saglietti, P. Shmerkin, A. Yavicoli (2016), arXiv:1504.04893, after Theorem 2.1, write that it would be interesting to know whether homogeneity can be dropped. Theorem E shows that the answer is no in general, for every q > 1, even with equal ratios and equal weights; under the condition of the next item it is yes.
+- P. Shmerkin, S. Usuki, arXiv:2611.00962v1 (31 Oct 2026), Theorem 1.5: under the open set condition the identity holds for all q > 1 and all directions if ‖Σn_iθ_i‖_{ℝ/ℤ} ≥ c_0N^{−K} for infinitely many N and all 0 ≤ n_i ≤ N, not all 0 (rotation angles 2πθ_i). In E and E′ some Σn_iθ_i = 0 with n ≠ 0, so the hypothesis fails. The paper gives no counterexample and does not discuss whether the formula can fail.
+- Searches (preprint server and web, 21 Dec 2026) for failures of the L^q projection formula for planar self-similar measures: nothing found. Rapaport's example (arXiv:1703.09977) has singular projections in a residual set of directions, but it is homogeneous with dense rotations and strong separation, so its L^q dimensions do not drop (Shmerkin, Ann. of Math. 189 (2019), Theorem 8.2). **New as far as I can tell.**
 
 ## 11. Points where I am least sure
 

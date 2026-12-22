@@ -1,10 +1,10 @@
 # Curated by Paata Ivanisvili
 # Independent sanity checks for the hostile audit of constructor_A.md (target bumps-for-measures).  Evidence only, not part of any proof.
-# usage: python3 audit_checks.py [A B C D E F G H I]      (one process, about three minutes; output in audit_checks_output.txt)
+# usage: python3 audit_checks.py [A B C D E F G H I J]      (one process, about three minutes; output in audit_checks_output.txt)
 import sys
 import numpy as np
 rng = np.random.default_rng(2026)
-todo = set(sys.argv[1:]) or set("ABCDEFGHI")
+todo = set(sys.argv[1:]) or set("ABCDEFGHIJ")
 
 # ---------------------------------------------------------------- A: one-third trick (L)
 if "A" in todo:
@@ -198,3 +198,21 @@ if "I" in todo:
         P = lambda l: (1+np.abs(l))**1.25; nu2 = lambda l: np.where(l < 0, P(l)*(1+np.log(P(l)))**2, P(l)); pr = np.exp(la+lb1)
         joint = pr*P(la)*P(lb1)
         print("I     sup over k <= 5000: separated conditions %.2f and %.2f, joint condition with the same psi %.2f (at k = 10, 100, 1000: %s)" % ((pr*nu2(la)).max(), (pr*nu2(lb1)).max(), joint.max(), np.round(joint[[9, 99, 999]], 2)))
+
+# ---------------------------------------------------------------- J: (A2)(d),(e) of the audit.  mu = natural measure of the Cantor set with first intervals [0,1/4), [3/4,1);
+#    nu = atoms of mass 8^-k eta_k in the gap of every construction interval of generation k (all intervals dyadic, <mu><nu> ~ eta_k).
+#    Sparse form over all construction intervals, and the Hilbert transform with the atoms next to the left end of the gap (there H mu is large).
+if "J" in todo:
+    for q in (0.0, 1.0, 1.3, 2.6):
+        row = []
+        for J in (4, 6, 8, 10):
+            left = np.array([0.0]); xs = left; Y = []; W = []; gen = []; par = []
+            for k in range(J):
+                eta = (k+1.0)**-q; Y.append(xs+.3*4.0**-k); W.append(np.full(len(xs), 8.0**-k*eta)); gen.append(np.full(len(xs), k)); par.append(xs.copy()); xs = np.concatenate([xs, xs+.75*4.0**-k])
+            xs = np.sort(xs); mu = np.full(len(xs), 2.0**-J); Y = np.concatenate(Y); W = np.concatenate(W); gen = np.concatenate(gen)
+            A = np.zeros((len(Y), len(xs)))
+            for k in range(J):
+                iy = np.floor(Y*4.0**k+1e-12); ix = np.floor(xs*4.0**k+1e-12); A += np.where((gen[:, None] >= k) & (iy[:, None] == ix[None, :]), 4.0**k, 0)
+            w = np.sqrt(W)[:, None]*np.sqrt(mu)[None, :]; e = np.arange(1, J+1.0)**-q
+            row.append((J, round(np.linalg.norm(A*w, 2)**2, 2), round(np.linalg.norm(w/(Y[:, None]-xs[None, :]), 2)**2, 2), round(e.sum(), 2), round(np.sqrt(e).sum()**2, 2)))
+        print("J  eta_k = k^-%.1f: (generations, norm^2 of the sparse form, norm^2 of H, sum eta, (sum eta^(1/2))^2) =" % q, row)
