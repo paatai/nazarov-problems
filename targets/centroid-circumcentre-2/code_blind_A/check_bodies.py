@@ -3,7 +3,8 @@
 Floating point, evidence only.  For a polytope with projection [0,1] to the first axis:
   c1 = <c(bd K), e_1>, v1 = <c(K), e_1>, s1 = <s(K), e_1> (d = 2: exact, exterior angles; d >= 3: random directions, error about 0.002),
   M = mean over the shadow K|e_1^perp of the midpoint of the chord parallel to e_1 (exact, from the facets),
-  T = largest point of maximum (smallest maximizer) of the width functions t -> w_{K_t}(omega), over a sample of omega."""
+  T = sup over a sample of omega of the smallest maximizer of t -> w_{K_t}(omega), Tp = the same with the largest maximizer
+      (so that some width function is nondecreasing on [0, Tp])."""
 import numpy as np
 from scipy.spatial import ConvexHull
 from math import factorial
@@ -31,13 +32,13 @@ def data(P, nw=400, ns=60000):
     if d == 2:                                   # exact: exterior angles
         e = np.roll(V, -1, axis=0) - V; an = np.arctan2(e[:, 1], e[:, 0]); s1 = (((an - np.roll(an, 1)) % (2 * np.pi)) @ V[:, 0]) / (2 * np.pi)
     om = np.array([[1.0]]) if d == 2 else directions(d - 1, nw)
-    ts = np.unique(V[:, 0]); T = 0.0
+    ts = np.unique(V[:, 0]); T = Tp = 0.0
     A = V[:, 0]
     for w in om:
         z = V[:, 1:] @ w; f = []
         hu = hull_eval(A, z, ts); hl = -hull_eval(A, -z, ts); f = hu - hl
-        T = max(T, ts[np.where(f >= f.max() - 1e-10)[0][0]])
-    return dict(d=d, c1=c1, v1=v1, s1=s1, M=M, T=T)
+        i = np.where(f >= f.max() - 1e-10)[0]; T = max(T, ts[i[0]]); Tp = max(Tp, ts[i[-1]])
+    return dict(d=d, c1=c1, v1=v1, s1=s1, M=M, T=T, Tp=Tp)
 
 
 def hull_eval(x, y, t):          # upper concave envelope of the points (x, y), evaluated at t
@@ -60,7 +61,7 @@ if __name__ == '__main__':
         Dd = D(d)[0]; r = [data(random_body(d), nw=300 if d > 2 else 1, ns=20000) for _ in range(N)]
         g = lambda k: np.array([x[k] for x in r])
         n = d - 1
-        print(f"d={d}: min(c1 - T/(2(d-1))) = {(g('c1') - g('T') / (2 * n)).min():.4f}, min(M - T/(2(d-1))) = {(g('M') - g('T') / (2 * n)).min():.4f}, "
+        print(f"d={d}: min(c1 - Tp/(2(d-1))) = {(g('c1') - g('Tp') / (2 * n)).min():.4f}, min(M - Tp/(2(d-1))) = {(g('M') - g('Tp') / (2 * n)).min():.4f}, "
               f"min((1+T)/2 - s1) = {((1 + g('T')) / 2 - g('s1')).min():.4f},\n     max|s1-c1| = {np.abs(g('s1') - g('c1')).max():.4f} (bound {(2 * d - 3) / (2 * d - 2):.4f}), "
               f"max|c1-v1| = {np.abs(g('c1') - g('v1')).max():.4f}, max|M-v1| = {np.abs(g('M') - g('v1')).max():.4f} (bound D_d = {Dd:.4f})", flush=True)
     print('extremal family for Theorem 1: K = {|y| <= (1-t) r, |z| <= (R/2)(1 + eps t)}, eps = R^(-1/2)')
@@ -69,6 +70,12 @@ if __name__ == '__main__':
             eps = R ** -.5; Y = np.array([[-1.0], [1.0]]) if d == 3 else np.array([[np.cos(a), np.sin(a)] for a in np.arange(40) * np.pi / 20])
             P = [np.r_[0, y * r0, z * R / 2] for y in Y for z in (-1, 1)] + [np.r_[1, np.zeros(d - 2), z * R / 2 * (1 + eps)] for z in (-1, 1)]
             x = data(P, nw=300, ns=400000); print(f"  d={d} r={r0} R={R:.0e}: s1 - c1 = {x['s1'] - x['c1']:.4f} (bound {(2 * d - 3) / (2 * d - 2):.4f}), c1 = {x['c1']:.4f} (1/(2(d-1)) = {1 / (2 * d - 2):.4f})", flush=True)
+    print("last sentence of Theorem 1': cones {|y| <= (1-t) r} times a segment |z| <= R/2 (constant width in the direction z)")
+    for d in [3, 4]:
+        for r0, R in [(3, 1e3), (30, 1e8)]:
+            Y = np.array([[-1.0], [1.0]]) if d == 3 else np.array([[np.cos(a), np.sin(a)] for a in np.arange(40) * np.pi / 20])
+            P = [np.r_[0, y * r0, z * R / 2] for y in Y for z in (-1, 1)] + [np.r_[1, np.zeros(d - 2), z * R / 2] for z in (-1, 1)]
+            x = data(P, nw=10, ns=1000); print(f"  d={d} r={r0} R={R:.0e}: c1 = {x['c1']:.4f} (1/(2(d-1)) = {1 / (2 * d - 2):.4f})", flush=True)
     print('extremal family for Theorem 3: K = {y in e l(t) A, 0 <= z <= e dl t}')
     for d in [2, 3, 4]:
         Dd, k = D(d); e, dl = 1e-3, 1e-2

@@ -21,6 +21,7 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
+\newcommand{\vol}{\mathrm{vol}_n}
 
 \title{N118. The Koldobsky--Paouris--Zymonopoulou conjecture\\(Busemann's inequality for $k$-intersection bodies)}
 \author{Curated by Paata Ivanisvili}
@@ -39,9 +40,11 @@ A.~Koldobsky, G.~Paouris, M.~Zymonopoulou, J. Funct. Anal. \textbf{261} (2011), 
 \cite{KPZ11}.\\
 \textbf{Literature status:} STILL OPEN for $1<k<n/2$ (see Section~\ref{sec:prev}); for every $n/2<k<n$ the question as printed in \cite{KPZ11} has a
 negative answer, by \cite[Theorem~5]{Yas24} and duality.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the conjecture holds for all star
-bodies when $k$ divides $n$, with equality only for centred ellipsoids; for every $k<n/2$ it holds up to a factor $1+O((\log n/n)^{2/3})$ in the
-volume radius (see Section~\ref{sec:our}).
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the conjecture holds for all star
+bodies when $k$ divides $n$, with equality only for centred ellipsoids. For every $k<n/2$ it holds for all star bodies that differ from an ellipsoid by a set of
+small relative volume, in particular if the isotropic constant is close to that of the ball, and it holds for all star bodies up to a factor $1+O((\log n/n)^{2/3})$ in the
+volume radius. For $n=2k+1$, for example $(n,k)=(5,2)$, a sharp inequality with the polar centroid body is proved for all star bodies; it is weaker than the conjecture
+(see Section~\ref{sec:our}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -105,6 +108,9 @@ multiplication by complex numbers of modulus~$1$. Then the case $k=2$, $n=2m$ is
 Wannerer \cite[Theorem~1.3 and Remark~1.2]{SW25} (stated before by Grinberg \cite{Gri91}; see \cite{SW25} about his proof), because $\pi\rho_{I_2K}(\theta)^2$ is the volume of the section of $K$ by the complex hyperplane
 orthogonal to $\theta$. In the same way their quaternionic inequality gives the case $k=4$, $n=4m$ for star bodies in $\mathbb H^m=\R^{4m}$ that are
 invariant under multiplication by unit quaternions.
+\item \textbf{Negative parameters: polar centroid bodies.} Let $p\ge1$. Lutwak and Zhang \cite[Theorem~B]{LZ97} proved for star bodies that the volume of
+$\{y:\int_K|x\cdot y|^p\,dx\le1\}$, for given $\vol(K)$, is largest for centred ellipsoids, and only for them. Yaskin \cite{Yas24} points out that the conjecture is the analogue
+for the exponent $-k$ in place of $p$.
 \item \textbf{Exponents below $1$.} For $0<q<1$ the bodies $\rho(\theta)^q=\int_K|x\cdot\theta|^{-q}\,dx$ are the analogue of $I_kK$ with $q$ in place
 of $k$. Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorem~2.3]{APPS24} proved for integer $n/q$: among all $K$ of given volume, balls give the
 largest volume.
@@ -118,8 +124,8 @@ and they do not know whether it can hold for any $p>1$.
 \end{itemize}
 
 \section{Our progress}\label{sec:our}
-verified (passed hostile audit and blind reconstruction); partial result --- the conjecture holds for all star bodies when $k$ divides $n$. The sharp
-inequality for the other $k<n/2$ remains open.
+verified (passed hostile audit and blind reconstruction) --- partial: the conjecture holds for all star bodies when $k$ divides $n$. The sharp
+inequality for the other $k<n/2$ remains open; for these $k$ we prove it near the ellipsoids, and three weaker inequalities for all star bodies.
 
 \smallskip\noindent
 Below, $K\subset\R^n$ is an origin-symmetric star body for which $I_kK$ exists, $1\le k<n/2$, and $B_K$ is the centred ball with
@@ -146,6 +152,27 @@ The previous bounds were $c\min\{\log n,k\log k\}$ for convex $I_kK$ \cite{KPZ11
 act transitively on $S^{N-1}$. If $K\subset\R^N\times\R^N$ is $G$-invariant, the conjecture holds for $K$, with equality only for centred
 ellipsoids. Examples: $\|(y,z)\|_K$ depends only on $|y|$, $|z|$, $y\cdot z$; or $K\subset\mathbb H^2=\R^8$ is invariant under right multiplication by
 unit quaternions, which includes $(n,k)=(8,3)$.
+\item[(5)] \textbf{Near the ellipsoids, all $1\le k<n/2$.} Let $d(K)=\inf_E\vol(K\,\triangle\,E)/\vol(K)$, where $E$ runs over all centred ellipsoids. There are
+$\delta,c>0$, depending only on $n$ and $k$, such that
+\[
+\vol(I_kK)\le e^{-c\,d(K)^2}\,\vol(I_kB_K)\qquad\text{if }d(K)\le\delta .
+\]
+The exponent $2$ is optimal. Here $K$ may have long thin spikes; Yaskin's local theorem needs closeness in the Banach--Mazur distance. Consequence: there is $\eta>0$, depending only
+on $n$ and $k$, such that the conjecture holds, with equality only for centred ellipsoids, for all $K$ whose isotropic constant satisfies $L_K\le(1+\eta)L_{B_2^n}$.
+\item[(6)] \textbf{A sharp inequality for all $K$ if $n=2k+1$,} in particular for the first open case $(n,k)=(5,2)$. For a star body $M$ let
+$\Gamma^\circ M=\{y:\int_M|x\cdot y|\,dx\le1\}$, a dilate of the polar centroid body of $M$. Then
+\[
+\Bigl(\frac{\vol(I_kK)}{\vol(I_kB_K)}\Bigr)^{n-1}\le\frac{\vol(\Gamma^\circ B_K)}{\vol(\Gamma^\circ K)},
+\]
+with equality only for centred ellipsoids. By \cite[Theorem~B]{LZ97} the right side is at least $1$. So (6) is weaker than the conjecture and would follow from it.
+\item[(7)] \textbf{A bound by moments, all $1\le k<n/2$.} With equality only for centred ellipsoids,
+\[
+\Bigl(\frac{\vol(I_kK)}{\vol(I_kB_K)}\Bigr)^{2k/n}\le\min_{A\in SL(n)}\int_K|Ax|^{n-2k}\,dx\Big/\int_{B_K}|x|^{n-2k}\,dx .
+\]
+For even $n$ and $k=\frac n2-1$ the right side is $(L_K/L_{B_2^n})^2$. In this case, together with \cite[Theorem~1.3]{KPZ11},
+$L_{B_2^n}/L_K\le(\vol(I_kK)/\vol(I_kB_K))^{1/n}\le(L_K/L_{B_2^n})^{1/k}$.
+\item[(8)] \textbf{One more step, all $1\le k<n/2$.} The body $I_{n-2k}(I_kK)$ exists, and $\vol(I_{n-2k}(I_kK))\le\vol(I_{n-2k}(I_kB_K))$, with equality only for centred
+ellipsoids. For $n=2k+1$ this means $\vol(I(I_kK))\le\vol(I(I_kB_K))$ for the usual intersection body~$I$.
 \end{enumerate}
 
 \noindent\textbf{Proof of (1).} Let $F=\|\cdot\|_K^{-n+k}$, $l=n/k\ge3$, and $\widehat F(\xi)=\int F(x)e^{-2\pi ix\cdot\xi}\,dx$ in the sense of
@@ -173,7 +200,35 @@ $F,\Gamma$ homogeneous of degree $-(2N-k)$,
 \]
 then apply the Cauchy--Schwarz inequality and Lieb's sharp Hardy--Littlewood--Sobolev inequality \cite{Lie83} on $\R^N$ with the kernel $|w|^{-k}$.
 
-\smallskip\noindent\textbf{What remains.} The sharp inequality for $k<n/2$, $k\nmid n$ (equivalently, the reversed inequality for $k>n/2$, $n-k\nmid n$); the first open case is $n=5$, $k=2$. For even $n=2N$ and $k<N$ it follows from the
+\smallskip\noindent\textbf{Proof of (6).} Let $L=I_kK$ and $F=\|\cdot\|_K^{-n+k}$. By the proof of (1), $u:=\widehat F=\frac{n-k}k\|\cdot\|_L^{-k}$, and $F^2=\|\cdot\|_K^{-n-1}$ because $2k=n-1$.
+Plancherel's formula and polar coordinates give for every $y\in\R^n$
+\[
+\int_{\R^n}|u(x+y)-u(x)|^2dx=\int_{\R^n}\|\eta\|_K^{-n-1}\,4\sin^2(\pi y\cdot\eta)\,d\eta=c_n\int_K|x\cdot y|\,dx=c_n\|y\|_\Gamma ,\qquad\Gamma=\Gamma^\circ K,
+\]
+with $c_n=2\pi^2(n+1)$. Integrate over $y\in\Gamma$. On the right we get $c_n\int_\Gamma\|y\|_\Gamma\,dy=\frac{nc_n}{n+1}\vol(\Gamma)$. On the left, by the layer cake formula, we get a superposition with positive
+weights of the numbers $\vol(\Gamma)\vol(A_s)-\int_\Gamma\vol(A_t\cap(A_s-y))\,dy$ with $A_s=\{u>s\}$, $s\ne t$. By Riesz's inequality these do not increase if $\Gamma$ and the
+sets $A_s$, which are dilates of $L$, are replaced by centred balls of the same volumes. Let $r=(\vol(L)/\vol(I_kB_K))^{1/n}$ and $\tau=(\vol(\Gamma)/\vol(\Gamma^\circ B_K))^{1/n}$. Then $u$ is replaced
+by $r^k$ times the function $u$ of the ball $B_K$, and $\Gamma$ by $\tau\,\Gamma^\circ B_K$. Hence
+\[
+\tfrac{nc_n}{n+1}\vol(\Gamma)\ \ge\ r^{2k}c_n\int_{\tau\Gamma^\circ B_K}\|y\|_{\Gamma^\circ B_K}\,dy\ =\ r^{2k}\,\tau\,\tfrac{nc_n}{n+1}\vol(\Gamma),
+\]
+that is, $r^{2k}\le\tau^{-1}$. This is (6). If equality holds, then by Burchard's theorem $L$ is a centred ellipsoid, and so is $K$. $\square$
+
+\smallskip\noindent\textbf{Proofs of (7) and (8).} (7): Let $T_kf$ be the restriction to $S^{n-1}$ of the Fourier transform of $|x|^{-n+k}f(x/|x|)$, and $q=n/k$. On spherical harmonics of
+degree $2j$ the operator $T_k/T_k1$ is multiplication by $m_j=(-1)^j\prod_{i<j}\frac{2i+k}{2i+n-k}$. The sharp Hardy--Littlewood--Sobolev inequality on $S^{n-1}$ \cite{Lie83}, in the form of Beckner
+\cite{Bec93}, says that $\|g\|_q^2\le\sum_l\gamma_l\|g_l\|_2^2$ for $g=\sum_lg_l$, with $\gamma_l=\prod_{i<l}\frac{i+(n-1)(1-1/q)}{i+(n-1)/q}$, norms with respect to $\sigma_{n-1}$ and $g_l$ of degree $l$. If one
+multiplies the factors of $\gamma_{2j}$ in pairs, one sees that $\gamma_{2j}m_j^2<1$ for $j\ge1$. So $\|T_kf\|_q\le T_k1\cdot\|f\|_2$ for all even $f$ and $0<k<n/2$. Take $f=\rho_{AK}^{n-k}$ with
+$A\in SL(n)$: the left side does not depend on $A$, and $\|f\|_2^2$ is a multiple of $\int_K|Ax|^{n-2k}dx$. (8): Let $L=I_kK$ and $m=n-2k$. Then $\|\cdot\|_L^{-2k}$ is a multiple of $\widehat F^{\,2}$, the Fourier
+transform of $F*F>0$. By Parseval's formula on subspaces $N=I_mL$ exists, and $\rho_N^m$ is a multiple of $F*F$ on $S^{n-1}$. So $\int\rho_N^n$ is a multiple of $\int_{S^{n-1}}\rho_N^{2k}(F*F)$, and by the
+argument in the proof of (1), with the three bodies $N,K,K$, this is at most $C\,\vol(N)^{2k/n}\vol(K)^{2(n-k)/n}$ with equality for balls. $\square$
+
+\smallskip\noindent\textbf{Method for (5).} Let $p=n/(n-k)<2<q=n/k$ and $f=\rho_K^{n-k}$. The quotient $\|T_kf\|_q/\|f\|_p$ is invariant under $GL(n)$, and $d(K)$ is small if and only if $f$ is close in $L^p$ to
+the corresponding function of an ellipsoid. After a linear map and a dilation, $f=1+h$ with $\|h\|_p$ small and $h$ orthogonal to all harmonics of degree $0$ and $2$. The invariance shows up in the identity
+$(q-1)m_1^2=p-1$, and $|m_j|\le|m_2|<|m_1|$ for $j\ge2$. For $p<2$ the norm $\|1+h\|_p$ has no second order expansion in $L^p$. Instead we use $|1+t|^p\ge1+pt+(1-\varepsilon)\frac{p(p-1)}2t^2$ for $|t|\le\kappa$ and
+$|1+t|^p\ge1+pt+c|t|^p$ for $|t|>\kappa$; the part of $h$ with $|h|>\kappa$ gains $c\int|h|^p$ and costs only $C(\int|h|^p)^{2/p}$ on the side of $T_k$. For the consequence, let $K$ be isotropic with
+$\vol(K)=\vol(B_2^n)$; then $\vol(K\,\triangle\,B_2^n)^2\le C_n(L_K^2/L_{B_2^n}^2-1)$, because among the subsets of $B_2^n$, or of its complement, with given volume the second moment is extremal for shells.
+
+\smallskip\noindent\textbf{What remains.} The sharp inequality for $k<n/2$, $k\nmid n$ (equivalently, the reversed inequality for $k>n/2$, $n-k\nmid n$); the first open case is $n=5$, $k=2$. By (5), a counterexample $K$ satisfies $d(K)>\delta(n,k)$. For even $n=2N$ and $k<N$ it follows from the
 affine invariant inequality
 \[
 \Bigl\|\int_0^\infty r^{k-1}|\widehat\chi(r\,\cdot)|^2dr\Bigr\|_{L^{N/k}(S^{N-1})}\le D_{N,k}\,\|\chi\|^2_{L^{2N/(2N-k)}(\R^N)}
@@ -186,11 +241,13 @@ formula for $\mathrm{vol}_n(IK)$, from which Busemann's inequality follows by St
 \cite[Theorem~1.9]{MSY25}; for $k=1$ the formula behind (1) is another form of it. Haddad and Ludwig \cite{HL25}
 used the rearrangement step (superlevel sets are dilates, then Riesz and Burchard) for radial mean bodies. For $k\ge2$ we found no earlier proof of (1) and
 (2) for general star bodies, nor of (3) and (4) (searches in December 2026: arXiv, citation indices, works that cite \cite{KPZ11}, \cite{Yas24} or
-\cite{APPS24}).
+\cite{APPS24}). The proof of (6) is the argument of Haddad and Ludwig \cite[Theorems~12 and~14]{HL24} for the affine fractional $L^2$ energy, carried out for the Fourier transform of $\|\cdot\|_K^{-n+k}$, which is homogeneous and
+not in $L^2$; the affine energy becomes the centroid functional of $K$. The inequality for $T_k$ behind (7) follows in a few lines from \cite{Lie83,Bec93}. The scheme of (5) is that of Bianchi and Egnell \cite{BE91} and of
+Christ \cite{Chr14}, whose theorem on the Hausdorff--Young inequality has the same form of the remainder. Up to these credits (5)--(8) are new as far as we can tell for $k\ge2$; for $k=1$, $n=3$, (8) is Busemann's inequality applied twice.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/busemann-k-intersection/AUDIT.md}.
+\noindent Audit records: \texttt{targets/busemann-k-intersection/AUDIT.md} for (1)--(4), \texttt{targets/busemann-k-intersection-2/AUDIT.md} for (5)--(8).
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
@@ -199,20 +256,27 @@ Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 \bibitem[APPS24]{APPS24} R.~Adamczak, G.~Paouris, P.~Pivovarov, P.~Simanjuntak, \emph{From intersection bodies to dual centroid bodies: a
 stochastic approach to isoperimetry}, J. Eur. Math. Soc. (2024), published online first, DOI 10.4171/jems/1570; arXiv:2211.16263 (theorem number of
 the arXiv version).
+\bibitem[BE91]{BE91} G.~Bianchi, H.~Egnell, \emph{A note on the Sobolev inequality}, J. Funct. Anal. \textbf{100} (1991), no.~1, 18--24, DOI
+10.1016/0022-1236(91)90099-Q.
 \bibitem[Bec75]{Bec75} W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182, DOI
 10.2307/1970980.
+\bibitem[Bec93]{Bec93} W.~Beckner, \emph{Sharp Sobolev inequalities on the sphere and the Moser--Trudinger inequality}, Ann. of Math. (2) \textbf{138} (1993),
+no.~1, 213--242, DOI 10.2307/2946638.
 \bibitem[BLL74]{BLL74} H.~J.~Brascamp, E.~H.~Lieb, J.~M.~Luttinger, \emph{A general rearrangement inequality for multiple integrals}, J. Funct.
 Anal. \textbf{17} (1974), no.~2, 227--237, DOI 10.1016/0022-1236(74)90013-5.
 \bibitem[Bur96]{Bur96} A.~Burchard, \emph{Cases of equality in the Riesz rearrangement inequality}, Ann. of Math. (2) \textbf{143} (1996), no.~3,
 499--527, DOI 10.2307/2118534.
 \bibitem[Bus53]{Bus53} H.~Busemann, \emph{Volume in terms of concurrent cross-sections}, Pacific J. Math. \textbf{3}
 (1953), 1--12, DOI 10.2140/pjm.1953.3.1.
+\bibitem[Chr14]{Chr14} M.~Christ, \emph{A sharpened Hausdorff--Young inequality}, arXiv:1406.1210 (2014).
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
 Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[GKS99]{GKS99} R.~J.~Gardner, A.~Koldobsky, T.~Schlumprecht, \emph{An analytic solution to the Busemann--Petty problem on sections of convex
 bodies}, Ann. of Math. (2) \textbf{149} (1999), no.~2, 691--703, DOI 10.2307/120978; arXiv:math/9903200.
 \bibitem[Gri91]{Gri91} E.~L.~Grinberg, \emph{Isoperimetric inequalities and identities for $k$-dimensional cross-sections of convex bodies}, Math.
 Ann. \textbf{291} (1991), no.~1, 75--86, DOI 10.1007/BF01445191.
+\bibitem[HL24]{HL24} J.~Haddad, M.~Ludwig, \emph{Affine fractional $L^p$ Sobolev inequalities}, Math. Ann. \textbf{388} (2024), no.~1, 1091--1115, DOI
+10.1007/s00208-022-02540-3; arXiv:2209.10540 (theorem numbers of the arXiv version).
 \bibitem[HL25]{HL25} J.~Haddad, M.~Ludwig, \emph{Affine Hardy--Littlewood--Sobolev inequalities}, J. Eur. Math. Soc. (2025), published online
 first, DOI 10.4171/jems/1648; arXiv:2212.12194.
 \bibitem[KPZ11]{KPZ11} A.~Koldobsky, G.~Paouris, M.~Zymonopoulou, \emph{Isomorphic properties of intersection bodies},
@@ -221,6 +285,8 @@ numbers refer to the arXiv version).
 \bibitem[Lie83]{Lie83} E.~H.~Lieb, \emph{Sharp constants in the Hardy--Littlewood--Sobolev and related inequalities}, Ann. of Math. (2)
 \textbf{118} (1983), no.~2, 349--374, DOI 10.2307/2007032.
 \bibitem[LMZ26]{LMZ26} D.~Langharst, A.~Manui, A.~Zvavitch, \emph{On the Fourier mean bodies of a convex body}, arXiv:2601.20117 (2026; version~3).
+\bibitem[LZ97]{LZ97} E.~Lutwak, G.~Zhang, \emph{Blaschke--Santal\'o inequalities}, J. Differential Geom. \textbf{47} (1997), no.~1, 1--16, DOI
+10.4310/jdg/1214460036.
 \bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman, A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math.
 \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171 (theorem number of the arXiv version).
 \bibitem[Rog57]{Rog57} C.~A.~Rogers, \emph{A single integral inequality}, J. London Math. Soc. \textbf{32} (1957), no.~1, 102--108, DOI

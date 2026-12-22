@@ -1,2 +1,4 @@
 Mach 2.0: max rho/rho_+ = 1.018; sup_x int_(|xi|<ra)f/(r rho_+), r=.05,.1,.2,.4: [1.44 1.35 1.28 1.2 ]; sup_x int_(|v|>B)|v|^2f/P, B=2a,3a,4a: [0.0327 0.     0.    ]; inf_x int|v|f/j = 1.121
    weighted L^1 distance of xi-marginals over rho_+, max over x, for h=.2,.4,.8,1.6: [0.091 0.173 0.319 0.58 ] ; to M_- at x=1: 0.029 ; to M_+ at x=23: 0.042 ; |M_- - M_+|: 1.191
+Mach 8.0: max rho/rho_+ = 1.028; sup_x int_(|xi|<ra)f/(r rho_+), r=.05,.1,.2,.4: [1.67 1.66 1.59 1.46]; sup_x int_(|v|>B)|v|^2f/P, B=2a,3a,4a: [0.008 0.    0.   ]; inf_x int|v|f/j = 1.005
+   weighted L^1 distance of xi-marginals over rho_+, max over x, for h=.2,.4,.8,1.6: [0.21  0.398 0.74  1.279] ; to M_- at x=1: 0.006 ; to M_+ at x=23: 0.029 ; |M_- - M_+|: 1.734

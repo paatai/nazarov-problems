@@ -1913,7 +1913,7 @@ problems:
   - T1 theorem
   - null forms
   recorded: '2026-12-22 03:44 PT'
-  recorded_commit: '4f0751b7'
+  recorded_commit: '70386e40'
 - id: N059
   slug: structure-of-symmetric-measures
   title: Structure of \(\varphi\)-symmetric measures

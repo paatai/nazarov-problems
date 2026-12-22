@@ -1,5 +1,6 @@
 """Paper audit 1, optional addition (rate (m|E|)^{1/2} for unions of m intervals): test of the combinatorial part of the proof.
-E = union of m intervals with m|E| <= 1/16 (random, equally spaced, clustered at an end, Cantor-type, geometric).
+E = union of m intervals with m|E| <= 1/16 (random, equally spaced, clustered at an end, Cantor-type, geometric, 'trap' = half of the components
+clustered next to the longest gap).
 Choose t0 outside E with N(K) <= 8m|K| and |E cap K| <= 8|E||K| for all intervals K containing t0 (N = number of marked components),
 start with the closure of the component of the complement that contains t0, and absorb the components of E one after another
 (side chosen at random, always left first, or the more expensive one).  Checked at every step:
@@ -12,6 +13,9 @@ def make(kind, m):
     y = rnd.choice((1/16, 1/40, 1/400)); x = y/m
     if kind == 'random': c = sorted(rnd.random() for _ in range(m)); w = [rnd.random()**3 for _ in range(m)]
     elif kind == 'equal': c = [(i+.5)/m for i in range(m)]; w = [1.0]*m
+    elif kind == 'trap':
+        h = m//2; c = [2/m*0+2.2/(m+2.2)+1e-6*(i+1)/m for i in range(h)]; r = m-h; a0 = c[-1] if c else 0.
+        c += [a0+(1-a0)*(i+1)/(r+1) for i in range(r)]; w = [1.0]*m
     elif kind == 'end': d = rnd.choice((.3, .05, y**(2/3), y)); c = sorted(d*rnd.random() for _ in range(m)); w = [rnd.random() for _ in range(m)]
     elif kind == 'geometric': q = rnd.uniform(.5, .95); c = sorted(q**i for i in range(m)); w = [a for a in c]
     elif kind == 'geometric2': q = rnd.uniform(.5, .95); c = sorted(.5+.5*q**i for i in range(m)); w = [1/(i+1) for i in range(m)]
@@ -54,7 +58,7 @@ def chain(E, g, mode, m=None):        # g = index of the starting gap (gap g lie
 
 best = {}
 for trial in range(1500):
-    kind = rnd.choice(('random', 'equal', 'end', 'geometric', 'geometric2', 'cantor')); m = rnd.choice((1, 2, 3, 5, 8, 16, 32, 64))
+    kind = rnd.choice(('random', 'equal', 'end', 'geometric', 'geometric2', 'cantor', 'trap')); m = rnd.choice((1, 2, 3, 5, 8, 16, 32, 64))
     E = make(kind, m); m = max(m, len(E)); x = sum(b-a for a, b in E)
     if not E or m*x > 1/16+1e-12: continue
     gaps = [(E[i-1][1] if i else 0., E[i][0] if i < len(E) else 1.) for i in range(len(E)+1)]
