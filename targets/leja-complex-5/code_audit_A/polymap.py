@@ -2,6 +2,8 @@
 """Exterior conformal maps of polygons (also with slits) from prevertices t_l and exponents a_l = alpha_l - 1 (alpha_l*pi = angle of the exterior domain):
 phi'(w) = prod (1 - w_l/w)^{a_l}, sum a_l = 2, sum a_l w_l = 0, so phi(w) = w + O(1) and the capacity is 1.  On |w| = 1 every side is straight, |phi'| = prod |2 sin((th-t_l)/2)|^{a_l}
 and the polygon turns by a_l*pi at the vertex l.  The equilibrium measure is d theta/(2 pi)."""
+import os
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1'); os.environ.setdefault('OMP_NUM_THREADS', '1')
 import numpy as np
 from numpy.polynomial.legendre import leggauss
 def gj(a, m=12):                                   # nodes and weights for int_0^1 u^a f(u) du, by u = v^{1/(1+a)}
@@ -42,18 +44,21 @@ class Poly:
             if abs(w.imag) >= r: continue
             q = np.sqrt(r*r-w.imag**2); lo, hi = max(0.0, w.real-q), min(Lg, w.real+q)
             if hi <= lo: continue
-            e = min(lo, Lg-hi)
-            if hi-lo < 1e-3*e:                      # short interval away from the ends: length times density
-                t = self.t[l]+self.th(l, (lo+hi)/2); m += (hi-lo)/np.prod(np.abs(2*np.sin((t-self.t)/2))**self.a)
-            else: m += self.th(l, hi)-self.th(l, lo)
+            m += self.part(l, lo, hi)
         return m/(2*np.pi)
-    def th(self, l, x):
-        s, sr, u, ur = self.S[l]; Lg = s[-1]
+    def part(self, l, lo, hi):                      # theta-length of the piece [lo,hi] (arc length from V[l]) of side l; every end is measured from its own vertex
+        s, sr, u, ur = self.S[l]; Lg = s[-1]; e = min(lo, Lg-hi)
+        if hi-lo < 1e-3*e:                          # short interval away from the ends: length times density
+            t = self.t[l]+(self.end(s, u, self.a[l], (lo+hi)/2) if lo+hi < Lg else L_(u)-self.end(sr[::-1], ur[::-1], self.a[(l+1) % len(self.V)], Lg-(lo+hi)/2)); return (hi-lo)/np.prod(np.abs(2*np.sin((t-self.t)/2))**self.a)
+        A = lambda x: self.end(s, u, self.a[l], x); B = lambda y: self.end(sr[::-1], ur[::-1], self.a[(l+1) % len(self.V)], y)
+        if hi <= Lg/2: return A(hi)-A(lo)
+        if lo >= Lg/2: return B(Lg-lo)-B(Lg-hi)
+        return (A(Lg/2)-A(lo))+(B(Lg/2)-B(Lg-hi))
+    def end(self, s, u, a, x):                      # angle belonging to the arc length x from a vertex with exponent a (log-log interpolation)
         if x <= 0: return 0.0
-        if x >= Lg: return u[-1]
-        if x < Lg/2: i = min(max(np.searchsorted(s, x)-1, 0), len(s)-2); b = 1/(1+self.a[l]); return u[1]*(x/s[1])**b if i == 0 else np.exp(np.interp(np.log(x), np.log(s[i:i+2]), np.log(u[i:i+2])))
-        y = Lg-x; R = sr[::-1]; U = ur[::-1]; i = min(max(np.searchsorted(R, y)-1, 0), len(R)-2); b = 1/(1+self.a[(l+1) % len(self.V)])
-        return u[-1]-(U[1]*(y/R[1])**b if i == 0 else np.exp(np.interp(np.log(y), np.log(R[i:i+2]), np.log(U[i:i+2]))))
+        i = min(max(np.searchsorted(s, x)-1, 0), len(s)-2)
+        return u[1]*(x/s[1])**(1/(1+a)) if i == 0 else float(np.exp(np.interp(np.log(x), np.log(s[i:i+2]), np.log(u[i:i+2]))))
+def L_(u): return u[-1]
 def square(G=20000, **k): return Poly(np.pi/4+np.arange(4)*np.pi/2, [.5]*4, G, **k)
 def star(p, a, G=20000, **k): return Poly(np.arange(2*p)*np.pi/p, [a, 2/p-a]*p, G, **k)       # p tips with exterior angle (1+a)pi, p vertices with exterior angle (1+2/p-a)pi
 def tee(t, G=20000, **k):                                                                    # letter T: a slit attached to the middle of a segment

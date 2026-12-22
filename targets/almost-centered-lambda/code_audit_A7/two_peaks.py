@@ -29,12 +29,12 @@ def profile(x, a, g1, g2, ls, lR, w):
     e = np.where(x < 0, g1*x, g2*x); e = np.where(x < ls, g1*min(ls, 0) + g2*max(ls, 0) + (N0 - 2)*(x - ls), e)
     return a*np.exp(e)*np.exp(-np.maximum(x - lR, 0)/w)*(x < lR + 12*w)
 
-def gain(tb, lam, phis, lmin, lmax, nl=70, nt=16, both=True, nr=30, npsi=8):
+def gain(tb, lam, phis, lmin, lmax, nl=60, nt=10, both=True, nr=26, npsi=6):
     """returns (int F^p - f^p, int f^p), the integrals over lmin < log(distance to the nearer peak) < lmax"""
     n = tb.n; p = n/(n - 2); Ts = [tb.table(f) for f in phis]; pos = (1.0, -1.0)
     gt, gw = np.polynomial.legendre.leggauss(nt); th = (gt + 1)*np.pi/2; wt = gw*np.pi/2*np.sin(th)**(n - 2)
     l = lmin + (np.arange(nl) + .5)*(lmax - lmin)/nl; dl = (lmax - lmin)/nl; tot = np.zeros(2)
-    rr = np.exp(np.concatenate([np.linspace(-3.0, -.3, 8), np.linspace(-.2, .5, nr - 14), np.linspace(.7, 2.6, 6)]))
+    rr = np.exp(np.concatenate([np.linspace(-2.6, -.3, 6), np.linspace(-.2, .5, nr - 11), np.linspace(.7, 2.6, 5)]))
     psi = np.linspace(0, 2*np.pi, npsi, endpoint=False); V = [(0, 0)] + [(c*lam*np.cos(t), c*lam*np.sin(t)) for c in (.5, 1) for t in psi]
     for k in ((0, 1) if both else (0,)):
         R = np.exp(l)[:, None]; X = pos[k] + R*np.cos(th); Y = R*np.sin(th); near = (X > 0) if k == 0 else (X < 0)

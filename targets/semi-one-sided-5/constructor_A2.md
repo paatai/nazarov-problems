@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Constructor report A2 — N134: a flow for the cost, a corrected sufficient inequality, and the case of one atom (semi-one-sided-5)
 
 Tuesday 22 December 2026, PT. Addendum to constructor_A.md (frozen, md5 66daa992f71c400f6029ebe323692742) and ERRATA_A.md; the notation of
-constructor_A.md is used. Written 10:15–10:45.
+constructor_A.md is used. Finished 10:27 PT, 22 December 2026 and frozen (READY_A2.txt).
 
 **Status: PARTIAL.** Proved: a linear flow for the numbers that make up the cost along a ray μ = Mμ̄ (Proposition 5); Conjecture X follows from
 an inequality (Z′) that is much weaker than the refuted inequality (S) (Proposition 6); for one atom, Conjecture X follows from a pointwise
@@ -74,8 +74,8 @@ d|α_i|/dM = (G_ii−1)|α_i| + 2Re(conj(α_i)Σ_{m<i}G_{im}α_m)/|α_i| ≤ 2Σ
 Section 6). Induction on i: if |α_m| ≤ E_m on [0,M] for m < i, let M_0 be the last zero of α_i in [0,M] (or M_0 = 0, where α_i(0) = 0 for i ≥ 1); then
 |α_i(M)| ≤ |α_i(M_0)| + ∫_{M_0}^M2Σ_{m<i}E_m = E_i(M) − E_i(M_0) ≤ E_i(M). With (a), cost² ≤ Σ_{i≤j}E_i² = D(M,j)². ∎
 
-*Corollary 5.1.* For μ̄ = δ_ζ, G_ii = |e_i(ζ)|², and (c) applies. Rotation: replacing μ by its image under z ↦ ζ̄z replaces δ̂(q) by ζ̄^qδ̂(q), C_k(z) by
-ζ̄^kC_k(ζz), and e_i by a unimodular multiple of e_i(ζ·), so the values |e_i(ζ)| become |e_i(1)| for the atom at 1. Laguerre form: for the atom at 1
+*Corollary 5.1.* For μ̄ = δ_ζ, G_ii = |e_i(ζ)|², and (c) applies. Rotation: replacing μ by its image under z ↦ ζ̄z (which moves an atom at ζ to 1) replaces
+δ̂(q) by ζ^qδ̂(q), C_k(z) by ζ̄^kC_k(ζz), and e_i by a unimodular multiple of e_i(ζ·), so the values |e_i(ζ)| become |e_i(1)| for the atom at 1. Laguerre form: for the atom at 1
 and mass M′, δ̂(j) = L_j^{(−1)}(a), a = 2M′ (generating function exp(−az/(1−z)) = Σ_jL_j^{(−1)}(a)z^j). The map U : z^m ↦ ℓ_m(u) = L_m(u)e^{−u/2} is unitary from H²
 onto L²(0,∞), and by the addition formula L_k(a+u) = Σ_{m≤k}L_{k−m}^{(−1)}(a)L_m(u) we get UC_k(u) = L_k(a+u)e^{−u/2}. For polynomials f of degree ≤ N,
 f(1) = Σ_m f̂(m) = (Uf)(0), because ℓ_m(0) = 1. Hence Ue_i(u) = q_i(a+u)e^{−u/2} with q_i as in the statement, and e_i(1) = q_i(a). ∎
@@ -103,6 +103,9 @@ and det B[K−1] ≥ 1, so c_s is C¹, and by Proposition 3(c) its derivative is
 - *(Z′)* and *Conjecture X* at large masses: `z_climb.py Zp`: 4116 hill climbs over measure (up to 7 atoms), mass 0.5–40 and head (n ≤ 7,
   positions ≤ 60); the largest value of ∫|v|²dμ̄/Λ² is 1.000000, for one atom and K = {1,…,n}. `large_mass_climb.py X`: 10 743 hill climbs,
   mass 5–40: no violation of Conjecture X; equality only for one atom and {1,…,n}. The best cases were recomputed with 600 bits.
+  `z_climb.py Zp` for n ≤ 2, positions ≤ 100 and masses up to 100 (the region where (S) fails): 2166 climbs, no violation. For fixed heads
+  (`z_fixed_heads.py`: 733 random heads with 2 to 5 terms, not of the form q·{1,…,n}, where q-periodic measures give equality; measure and mass
+  in [0.5,60] optimized) the largest ratio is 0.39, attained at the smallest mass. (For M → 0 both sides of (Z′) tend to 1 for every head.)
 - *Lemma P* (one atom at 1): `one_atom.py`: 9467 hill climbs (n ≤ 7, positions ≤ 80, M ≤ 20), restricted to indices i for which
   {k_1,…,k_i} ≠ {1,…,i}: |e_i(1)| < 1 in all cases, with values near 1 only for M → 0 (where all |e_i(1)| = 1). If {k_1,…,k_i} = {1,…,i}, then
   |e_i(1)| = 1. (An earlier test included i = 0, where the value is trivially 1; it said nothing.)

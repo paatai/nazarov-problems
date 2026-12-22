@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+1. pointwise inequality: min of (left-right)/scale over 20000 samples: 2.60e-13 (>= 0 up to rounding)
+2. J against numerical integration: max error 3.5e-12
+   min of (J-1)/sin^2 = 0.18841 at cos = -0.437 (used: 0.17)
+3.  [0.00,0.2900]: -1.3600+1.3983 = 0.0383; [0.29,0.3800]: -1.0490+1.1030 = 0.0540; [0.38,0.4400]: -0.9030+0.9349 = 0.0319; [0.44,0.4800]: -0.7920+0.8311 = 0.0391; [0.48,0.5200]: -0.7119+0.7320 = 0.0201; [0.52,0.5500]: -0.6268+0.6601 = 0.0332; [0.55,0.5800]: -0.5598+0.5895 = 0.0298; [0.58,0.6100]: -0.4898+0.5199 = 0.0301; [0.61,0.6400]: -0.4170+0.4509 = 0.0338; [0.64,0.6700]: -0.3413+0.3818 = 0.0405; [0.67,0.7072]: -0.2627+0.2954 = 0.0326
+4. 400 random configurations, dimensions 2 to 8: min of the sample mean of W - sum lambda_j f: -1.7e-16 (>= 0 up to rounding); max deviation of the sample mean of sum lambda_j f from sum lambda_j J: 3.5 standard errors; min of sum lambda_j J - 1 - 0.17 sum lambda_j(1-<p_j,z>^2): 0.00088 (>= 0)
+5. Lemma 3, 20000 samples: min of left - right = 4.59e-08
+6. d = 2: |g-o| = 0.427517 > (pi/12) * mean width = 0.425128
+   Monte Carlo centroid 0.4276
+   (c) d = 2: |g-o|(d+1)/(d-1) for eta = 0.1, 0.01, 0.001: 0.99499 0.99995 1.00000; mean width -> 2 gamma_d
+   (c) d = 3: |g-o|(d+1)/(d-1) for eta = 0.1, 0.01, 0.001: 0.99499 0.99995 1.00000; mean width -> 2 gamma_d
+   (c) d = 4: |g-o|(d+1)/(d-1) for eta = 0.1, 0.01, 0.001: 0.99499 0.99995 1.00000; mean width -> 2 gamma_d
+   (c) d = 7: |g-o|(d+1)/(d-1) for eta = 0.1, 0.01, 0.001: 0.99499 0.99995 1.00000; mean width -> 2 gamma_d

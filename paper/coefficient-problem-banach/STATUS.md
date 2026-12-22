@@ -2,16 +2,24 @@ Curated by Paata Ivanisvili
 
 # STATUS: "The coefficient problem in general Banach spaces", version 2
 
-**Status: draft 1 of version 2, before the paper audits** (22 December 2026, 09:40 PT; only this file was changed at 10:07 PT: table of origins).
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
+
+(Version 2, 22 December 2026, 10:26 PT.)
 
 - 17 pages (16 and part of the references), 18 references. Problems N141 (duality conjecture) and N142 (finite subfamilies); both stay open, and the paper says so.
-- **The last checked version is version 1:** `main_v1.tex`, `main_v1.pdf` (11 pages, both paper audits passed), record in `STATUS_v1.md`. Until the audits of version 2 are done, links to the checked paper should point to `main_v1.pdf`.
-- `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code_audit1/`, `code_audit2/` and `SECOND_CHECK_optional.md` belong to version 1. Reports on version 2: please use `AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`, `code_audit1_v2/`, `code_audit2_v2/`.
+- **Paper audits of version 2:** `AUDIT_paper_1_v2.md` (md5 a709427ba42838c1b1ec81fdeda62b58) and `AUDIT_paper_2_v2.md` (md5 97fbcf9e5d9bb96b204a57c0dae18598), both ACCEPT WITH FIXES: FATAL 0, MAJOR 0, MINOR 3 and 3; patches in `code_audit1_v2/fixes.diff` and `code_audit2_v2/fixes.diff`. Audited: draft 1, `main.tex` md5 b9d562d57d2db19f1e43739943978545. Both checked every proof line by line, independently of each other, Theorem 8 included.
+- **Applied:** all six fixes (abstract shortened to 1914 characters; "the signs of the x_j(f)"; the use of Theorem 5.3 of [LS]; one word before Proposition 10; w > 0 in Lemma 6.1). List: `REVISIONS.md`. No statement, proof, constant or number changed.
+- Version 1 (11 pages, both paper audits passed): `main_v1.tex`, `main_v1.pdf`, `STATUS_v1.md`; its audits are `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code_audit1/`, `code_audit2/`, `SECOND_CHECK_optional.md`.
+
+**Deviations from the audits.**
+1. Audit 1 proposes a shortened abstract with 1907 characters, audit 2 one more explanation in it. Both are done; "under the dual condition there is a solution" is now "the dual condition gives a solution", so that the abstract stays below 1920 characters.
+2. Audit 1 remarks (outside its patch) that the last sentence of Section 1.6 (1) repeats a sentence of Section 1.3 and that one of them can go. Both stay: a reader looks for this open question in Section 1.6, too.
+3. The optional patch of audit 1 (`code_audit1_v2/optional.diff`) is not applied: optional changes were not part of the task. It contains (i) the case of all dual constants below 1 with ‖F‖ ≤ C for every C > 1 also for complex scalars, and (ii) Theorem 2 with γ = C√ε. Its author says that (ii) needs a second check.
 
 | File | md5 |
 |---|---|
-| `main.tex` (730 lines) | b9d562d57d2db19f1e43739943978545 |
-| `main.pdf` (17 pages; the md5 changes with every build) | 42db68d67ae4e6e19e24c8257dfe9b86 |
+| `main.tex` (730 lines) | 8750af20b75f3cced373c3b6dfddd379 |
+| `main.pdf` (17 pages; the md5 changes with every build) | 963d0193256f67cbfd31f0ccdd70f656 |
 | `main_v1.tex` | 01efe5eb87d35e8f2331a753f54b27b1 |
 | `main_v1.pdf` | 630cc006bdbe70d1c60ee0fc58553f03 |
 
@@ -37,7 +45,7 @@ The order first named `targets/large-spaces-3/` together with the md5 d276c163�
 | Section 3.1(b) | `large-spaces-3` | `ADDENDUM_A.md`, Corollary 2′ |
 | Theorem 6 (operators) | `large-spaces-3` | constructor, Theorem 5 (complex scalars; real scalars: version 1) |
 | Proposition 7 (Bessel inequality) | `large-spaces-3` | constructor, Proposition 6 |
-| **Theorem 8** (dual constant 1−ε; marked) | `large-spaces-4` | hostile audit, Section 3, (S1) and (S2); the lemmas: constructor, Lemmas 3.1–3.3 |
+| **Theorem 8** (dual constant 1−ε) | `large-spaces-4` | hostile audit, Section 3, (S1) and (S2); the lemmas: constructor, Lemmas 3.1–3.3 |
 | Corollary 9 (d(V) ≥ 1−ε) | `large-spaces-4` | constructor, Theorem 1 (a), (b); sheet N141, (x) |
 | Proposition 10 (signs) | `large-spaces-4` | constructor, Theorem 2; sheet N141, (xi) |
 | Proposition 11 (martingale) | `large-spaces-4` | constructor, Proposition 3; sheet N141, (xii) |
@@ -57,8 +65,8 @@ Everything from `large-spaces-3` is in version 1 (both paper audits passed) and 
 | `targets/large-spaces-4/audit_hostile_A.md` (H) | b0070dcd9b18bb193871c7898c609f29 |
 | `targets/large-spaces-4/blind_reconstruction_A.md` (B) | 6efc0a75df82b581cb6dd718f90f968e |
 | `targets/large-spaces-4/AUDIT.md` | ebee030353a7735928a05d6697e96ef3 |
-| `problems/N141-…/problem.tex` | 20ce363a902ee3363ef467c455cb9270 |
-| `problems/N142-…/problem.tex` | f8a86a489a8f5d501d300c26901f1473 |
+| `problems/N141-…/problem.tex` (before the change of the paper line) | 20ce363a902ee3363ef467c455cb9270 |
+| `problems/N142-…/problem.tex` (before the change of the paper line) | f8a86a489a8f5d501d300c26901f1473 |
 
 ## Statements and what covers them
 
@@ -66,12 +74,12 @@ Everything from `large-spaces-3` is in version 1 (both paper audits passed) and 
 |---|---|---|
 | Theorem 1, Theorem 2, Corollaries 3–5, Theorem 6, Proposition 7, Sections 2–5 | N141 Theorem, (a)–(c), "Related question"; N142 Theorem, (viii), (ix) | version 1; text unchanged; both paper audits of version 1 |
 | Section 3.1(b) (Σa_j²(ln(ej))^γ < ∞) | `ADDENDUM_A.md` | proved completely in version 1; read by H of `large-spaces-3` and by both paper audits |
-| **Theorem 8** | **not in the record** | **MARKED: H, Section 3, (S1) and (S2), one author; derived again completely by the writer, who is its first other reader; nobody else** |
-| Corollary 9 | N141 (x), exact statement | the statement: H and B (level 2) VALID; **the derivation from Theorem 8(b) is the writer's**; the text also covers complex scalars |
+| **Theorem 8** | not on the sheets as a result (named in the paper line of both sheets) | H, Section 3, (S1) and (S2) (author); derived again completely by the writer; **checked line by line by both paper audits of version 2** |
+| Corollary 9 | N141 (x), exact statement | the statement: H and B (level 2) VALID; the derivation from Theorem 8(b) is the writer's and was checked by both paper audits; the text also covers complex scalars |
 | Proposition 10 | N141 (xi), exact statement | H and B (level 1) VALID; proof of C |
 | Proposition 11 | N141 (xii), exact statement | H and B (level 1) VALID; proof common to C and B |
 
-**About Theorem 8.** It is a small step from what both checks cover: Lemmas 6.1 and 6.2 are Lemmas 3.2 and 3.3 of C and Lemmas 2 and 3 of B, written for a Banach space, for shifts and for complex scalars, with T−t = 6ηT. New is only that the level is multiplied by 1−6η in every stage, instead of equal decrements followed by halving. This contains (x) and applies to infinite families. If the audits object: delete Theorem 8, let Corollary 9 become the theorem, and prove it with Lemma 6.2 and the levels of the sheet N141, (x) (Lemma 6.2 also holds for every t′ ≤ (1−6η)t); delete the corresponding sentence of the abstract, the two sentences on the exponent in Sections 1.5 and 1.6, and the text after Theorem 8.
+**About Theorem 8.** It is a small step from what both checks cover: Lemmas 6.1 and 6.2 are Lemmas 3.2 and 3.3 of C and Lemmas 2 and 3 of B, written for a Banach space, for shifts and for complex scalars, with T−t = 6ηT. New is only that the level is multiplied by 1−6η in every stage, instead of equal decrements followed by halving. This contains (x) and applies to infinite families.
 
 ## Changes against version 1
 
@@ -84,18 +92,7 @@ Exact old and new text: `REVISIONS.md`. Changed lines: abstract; the sentence on
 3. The approximation property (6.1) is derived with η = 2√ε for all spaces, not with √(2ε) for bodies.
 4. The hypergraph theorem is quoted with the place (Theorem 13.3, Corollary 13.4) and with the reason why it excludes cycles of length 2.
 
-*Not in the paper:* the better exponents in the second statement of Corollary 9 (B, Section 3.7; one reader, and the exponents do not matter); the constant 4M²/c² (H, Section 2, point 5); a form of Theorem 2 with γ = C√ε (it would follow in the same way, but nobody has claimed or checked it); the items listed in `STATUS_v1.md`.
-
-## What a referee should check first
-
-1. Lemma 6.1: both signs at the indices in B; the function g for complex scalars; where t−t′ = 6ηt is used.
-2. Lemma 6.2: the number of steps and the use of the Cauchy–Schwarz inequality.
-3. Section 6.3, (a), Step 1: the least n, (6.3), and the constants 54, 108, 29.
-4. Section 6.3, (b): the start (t₀ = 1−η^{1/2}, ρ₀ = η) and the bound for n.
-5. Section 6.4: the two ranges of ln(em).
-6. Section 7.1: the forest, and the order in which the signs are chosen.
-7. Section 7.2: Λ ≥ 2/c is used for ‖D_k‖ ≤ 3 and for the lower bound c²t(k).
-8. The remark after Theorem 8 on Theorem 5.3 of `paper/large-spaces`.
+*Not in the paper:* the better exponents in the second statement of Corollary 9 (B, Section 3.7; one reader, and the exponents do not matter); the constant 4M²/c² (H, Section 2, point 5); a form of Theorem 2 with γ = C√ε (proved in `code_audit1_v2/optional.diff`; no second check); the items listed in `STATUS_v1.md`.
 
 ## Computations (evidence only; the paper relies on none)
 
@@ -105,8 +102,7 @@ The writer's own tests (not kept): Lemma 6.1 on 20 000 random configurations, re
 
 All 18 entries are cited. New: Erdős–Hajnal 1966 (text opened: Definition 13.2, Theorem 13.3, Corollary 13.4) and Pisier 1975 (not opened; quoted without a number, as on the sheet N141). Both compared with Crossref. The numbers cited from `paper/large-spaces` (Theorem 5.3) and `paper/coefficient-problem-u` (Theorem 5) were compared with the present PDFs. For the other entries see `STATUS_v1.md`.
 
-## After the audits
+## After the merge
 
-- Version line on page 1 if the date changes.
-- Sheets N141 and N142: the links to this paper (now 17 pages; items (x)–(xii) have a paper); Theorem 8 can replace (x). `README.md` and `problems.yaml` name the paper only.
+- Sheets N141 and N142: the lines on this paper are changed (version 2, 17 pages; (x)–(xii); Theorem 8 is named with its content). Theorem 8 is not entered as a result of its own.
 - `paper/large-spaces` (version 1.1), Section 7: nothing is wrong. The passage on d(K) ≥ 1−δ ("this gives no lower bound for |v_j| …") could get a dated note.

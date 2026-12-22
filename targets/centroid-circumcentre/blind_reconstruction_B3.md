@@ -71,7 +71,7 @@ The three formulas agree on the common boundaries (φ = φ_c, where θ = 1, s = 
  *Lemma 6: Λ ≥ 0 on [0,φ_c].* Let λ = Λ sin φ. Then λ(0) = 0 and λ' = (cos φ−h)sin²φ/(4cos φ) + sin²φ/4 + 2tan φ Ψ₁ ≥ 0, since Ψ₁ ≥ 0. ∎
 - t ≤ 0: tight only at (1,0). There 𝒩_uu − η₁ is a form of degree 2, and 𝒩_uv, η₂ are forms of degree 1, in δ = 1−y and μ = −t with polynomial coefficients. Charts δ = λμ, μ = λδ.
 
-*Verification.* `verify_A.py` covers the eight charts by 337,188 boxes. In every box an affine τ and a constant β' are chosen in floating point (any choice is allowed), and the strict inequalities are proved with interval arithmetic: outward rounding after every operation, mean value form in both variables, h enclosed by a sign change in arb with 100 bits (width 4·10⁻¹⁵), Ψ₁, Ψ₂ and their derivatives enclosed in arb. Boxes outside the ball are discarded only if this is certified. Result: ALL VERIFIED. The lens between chord and arc lies in its chart because λ ≤ hm(1+m²) = 0.49198 < 1/2.
+*Verification.* `verify_A.py` covers the eight charts by boxes; a box that fails is divided into four (337,188 boxes tested in all, depth at most 9). In every box an affine τ and a constant β' are chosen in floating point (any choice is allowed), and the strict inequalities are proved with interval arithmetic: outward rounding after every operation, mean value form in both variables, h enclosed by a sign change in arb with 100 bits (width 4·10⁻¹⁵), Ψ₁, Ψ₂ and their derivatives enclosed in arb. Boxes outside the ball are discarded only if this is certified. Result: ALL VERIFIED. The lens between chord and arc lies in its chart because λ ≤ hm(1+m²) = 0.49198 < 1/2.
 
 *Check of the algebra.* `check_formulas.py` codes ψ from the definition above in 40-digit arithmetic, differentiates it numerically in (y,t) and compares with the divided quantities in all charts: differences below 5·10⁻¹⁵; continuity at the interfaces below 10⁻⁴¹; the identities on Γ below 10⁻²⁴.
 
@@ -80,7 +80,7 @@ The three formulas agree on the common boundaries (φ = φ_c, where θ = 1, s = 
 Here there is room. η₁ and η₂ are polynomials of degree 5 (21 coefficients, `certB.json`); ψ is obtained by dividing the homogeneous part of degree n by n+2.
 
 **Proposition 7.** With γ = c_3 and α₁ = 3/25 this field satisfies (B) in D, strictly, for a suitable β ≥ 0.
-*Verification.* `verify_B.py`, same interval code, 10,524 boxes: ALL VERIFIED.
+*Verification.* `verify_B.py`, same interval code, 10,524 boxes tested: ALL VERIFIED.
 
 ## 6. Proof of Theorem 10 for d = 3
 
@@ -113,3 +113,5 @@ Searched 10:21–10:23 PT, after the proof was written down: four web searches, 
 ## 10. Files
 
 `code_blind_B3/`: `certA.json` (md5 bbf95d51f646ec462a1e76a736f13d20), `certB.json` (671b67d9e117732314fb90078f9262c2), `iv.py`, `verify_A.py/.out`, `verify_B.py/.out` (the proof; about one minute, numpy and python-flint), `check_formulas.py/.out`, `side_checks.py/.out` (evidence). The fields were found by convex optimization; the search is not part of the proof.
+
+Final version: 22 December 2026, 10:23 PT.

@@ -1,6 +1,9 @@
-# Evidence only.  Exact (floating point) laws of one and two letters of the trace for the words of Section 2.4.
-# One nested scale hides the sign from single letters but not from pairs; two scales hide it from pairs (and triples, not computed) as well.
+# Evidence only.  Laws of one and of two letters of the trace for the words of Section 2.4, p = 1/2, sign patterns with r vanishing moments.
+# Expected decay in the length n:  one letter, one scale: n^{-(r+1)/2};  two letters, one scale: n^{-1/2} (the sign is visible for pairs);
+# two letters, two scales: Delta_S^r nu_m with S = S_1 ~ n^{1/3}, m ~ n, so S^r n^{-(r+1)/2} = n^{-(r+3)/6}, that is n^{-5/6} for r = 2 and n^{-7/6} for r = 4.
 import numpy as np
+from scipy.signal import lfilter
+from scipy.stats import nbinom
 
 def words(b, K, sigma):
     P, M = [0], [1]
@@ -8,32 +11,30 @@ def words(b, K, sigma):
         s = len(P)
         mk = lambda t: P * (K * s) + sum(((P if (c == 0 or c * t > 0) else M) for c in sigma), []) + P * (K * s)
         P, M = mk(1), mk(-1)
-    return np.array(P), np.array(M)
-
-def nus(mmax, n, p):                                         # nu_m(d) for m = 1..mmax, d = 0..n, by convolution with one step
-    out = np.zeros((mmax + 1, n + 1)); out[0, 0] = 1
-    for m in range(1, mmax + 1):                             # nu_m(d) = q nu_m(d-1) + p nu_{m-1}(d-1)
-        a, prev = out[m], out[m - 1]; v = 0.
-        for d in range(1, n + 1): v = (1 - p) * v + p * prev[d - 1]; a[d] = v
-    return out
+    return np.array(P, float), np.array(M, float)
 
 def sup_dist(x, y, p, gaps):
-    n = len(x); mm = int(p * n + 5 * np.sqrt(n)) ; nu = nus(min(mm, n), n, p)
-    A = nu[1:, 1:n + 1]                                      # P(rho_s = a), a = 0..n-1
-    one = np.abs(A @ (x - y)).max()
-    two = 0.
-    for g in gaps:
-        hx = np.correlate(np.r_[x, np.zeros(n)], nu[g][1:n + 1], 'full')      # sum_b nu_g(b-a) x_b
-        hx = np.array([np.dot(nu[g][1:n - a], x[a + 1:n]) for a in range(n)]); hy = np.array([np.dot(nu[g][1:n - a], y[a + 1:n]) for a in range(n)])
-        two = max(two, np.abs(A @ (x * hx - y * hy)).max())
-    return one, two
+    n = len(x); fs = [x - y]
+    for g in gaps:                                           # pair (s, s+g): h_g(a) = x_a sum_d nu_g(d) x_{a+d} - the same for y
+        d = np.arange(0, min(n, int(g / p + 12 * np.sqrt(g) / p) + 40)); w = nbinom.pmf(d - g, g, p); w[d < g] = 0
+        tail = lambda z: np.convolve(np.r_[z, np.zeros(len(w))][::-1], w)[:n + len(w)][::-1][:n]   # sum_d w(d) z(a+d)
+        fs.append(x * tail(x) - y * tail(y))
+    F = np.array(fs); out = np.zeros(len(fs))
+    nu = np.zeros(n + 1); nu[0] = 1                          # nu_0; nu_m = lfilter(p z, 1 - q z) applied to nu_{m-1}
+    for m in range(1, int(p * n + 5 * np.sqrt(n)) + 1):
+        nu = lfilter([0, p], [1, -(1 - p)], nu); out = np.maximum(out, np.abs(F @ nu[1:]))
+    return out[0], out[1:].max()
 
-p = .5
-tm = (1, -1, -1, 1)
-print('p = 1/2, signs (1,-1,-1,1) (vanishing moments of order 0 and 1)')
-for name, b, K in (('one scale', 1, 598), ('two scales', 2, 4)):
-    x, y = words(b, K, tm); o, t = sup_dist(x, y, p, [1, 2, 3, 5, 8, 12, 20, 40, 80, 160, 300])
-    print('%-10s length %d: largest |P(Y_s=1)| difference %.2e; largest |P(Y_s=Y_t=1)| difference over the tested gaps %.2e' % (name, len(x), o, t))
-for K in (3, 5, 7):
-    x, y = words(2, K, tm); o, t = sup_dist(x, y, p, [1, 2, 3, 5, 8, 12, 20, 40, 80])
-    print('two scales K = %d, length %d: one letter %.2e, two letters %.2e' % (K, len(x), o, t))
+p = .5; gaps = [1, 2, 3, 4, 5, 6, 8, 10, 13, 17, 22, 30, 45, 70, 110]
+# Both patterns are symmetric.  (For a skew-symmetric pattern, for instance the Thue-Morse signs with r = 3, the two sets of ones are reflections of each other
+# and have the same number of pairs with each distance; then pairs see the sign of a one-scale word only in the next order, n^{-1}.)
+pats = {2: (1, -1, -1, 1), 4: (1, -1, -1, 0, 1, 0, 0, 1, 0, -1, -1, 1)}
+assert all(sum(v * c ** i for c, v in enumerate(s)) == 0 for r, s in pats.items() for i in range(r))
+for r in (2, 4):
+    rows = []
+    for K2 in (3, 5, 8, 11):
+        x, y = words(2, K2, pats[r]); n = len(x); o2, t2 = sup_dist(x, y, p, gaps)
+        x, y = words(1, (n - len(pats[r])) // 2, pats[r]); o1, t1 = sup_dist(x, y, p, gaps)
+        rows.append((n, o1, t1, o2, t2)); print('r = %d, n = %5d | one scale: one letter %.1e, two letters %.1e | two scales: one letter %.1e, two letters %.1e' % (r, n, o1, t1, o2, t2), flush=True)
+    a, b = rows[1], rows[-1]; e = [-np.log(b[i] / a[i]) / np.log(b[0] / a[0]) for i in range(1, 5)]
+    print('   exponents between the last three lengths: one scale %.2f (expected %.2f), %.2f (0.50); two scales, two letters %.2f (%.2f)' % (e[0], (r + 1) / 2, e[1], e[3], (r + 3) / 6))

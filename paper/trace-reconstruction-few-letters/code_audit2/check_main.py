@@ -1,14 +1,14 @@
 """Curated by Paata Ivanisvili
 Paper audit 2 of paper/trace-reconstruction-few-letters. Independent tests; evidence only, the audit is by hand.
 
-A. Section 2.1: the law of (Y_{s_1},...,Y_{s_k}) from formula (2.2) against direct enumeration of all deletion patterns (small n).
+A. Section 2.1: the law of (Y_{s_1},...,Y_{s_k}) from formulas (2.1), (2.2) against direct enumeration of all deletion patterns (small n).
 B. Lemma 2.1 and Lemma 2.2: quotients (sum |D_J^r mu|)^(1/r) / (S sqrt(r/m_0)) for one-sided and two-sided groups stay bounded.
 C. Lemma 2.3 (b): the division by (1-X)^r, |beta_l| <= binom(L,r), for random sigma with vanishing moments.
 D. Section 6: p E(1_{length = m} g) = sum over vectors with a_{h+1} = n, by enumeration (exact rational arithmetic).
 E. The words with b = 2 and two letters: the total variation distance for (x, y) divided by the one for two texts that differ in one word W_1.
    By Section 3.2 the cancellation over c gives a factor of the order K^(-r/2) for fixed r.
 F. The proof of Lemma 3.2 on small words (b = 2, exhaustive sums over all vectors, random g):
-   the telescoping identity with sigma_c E_c, and the claims (3.8) for all vectors that satisfy the hypotheses."""
+   the telescoping identity with sigma_c E_c, and the claims (3.9) for random vectors that satisfy the hypotheses."""
 import itertools, math, random
 from fractions import Fraction as Fr
 import numpy as np
@@ -179,4 +179,4 @@ for rep in range(60000):
     b = [a[i]+(c2-c)*S1*(lo <= i <= hi) for i in range(k)]; tests += 1
     iu = lambda v: [U0 <= t < U0+S[2] for t in v]
     ok &= iu(a) == iu(b) and I == [i for i in range(k) if B[c2][0] <= b[i] < B[c2][1]] and [star[t] for t in a] == [star[t] for t in b] and [zc[c][t] for t in a] == [zc[c2][t] for t in b]
-print('F: motion (3.8), random vectors:', tests, 'configurations, all claims hold:', bool(ok))
+print('F: motion (3.9), random vectors:', tests, 'configurations, all claims hold:', bool(ok))

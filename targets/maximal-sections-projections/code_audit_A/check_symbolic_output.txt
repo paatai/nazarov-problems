@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+ok    Lemma 1: Y' = R cos
+ok    Lemma 1: h' = -X sin + Y cos
+ok    Lemma 1: h + h'' = R
+ok    Lemma 1: h + h' cot = (1+w)^(1/3)
+ok    Lemma 1: density R (1+w)^(2/3) = s
+ok    Lemma 2: int (s x+h) = 0 and int (s x+h)^2 = y^2 l/3 for s(beta-alpha)=2y
+ok    Lemma 4: delta = -e b + 2 e^2 (1-b^2) tan
+ok    Lemma 4: field X
+ok    Lemma 4: first integral
+ok    Step 3: gamma
+ok    Step 3: first integrand (with dy = cos)
+ok    Step 3: second integrand is exact
+ok    Step 3: right sides
+ok    Step 3: F_2^0 = -C
+ok    Step 3: F_1^0 = 0 for beta = b_0 on the whole interval

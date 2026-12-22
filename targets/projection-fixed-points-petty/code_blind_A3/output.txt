@@ -1,0 +1,16 @@
+generic nu, m=2 N=3: min ratio E2 1.00175, E3 (y=H(p)) 1.00218, E3 (random y) 1.00218
+generic nu, m=2 N=5: min ratio E2 1.11789, E3 (y=H(p)) 1.10072, E3 (random y) 1.10072
+generic nu, m=3 N=4: min ratio E2 1.00057, E3 (y=H(p)) 1.00006, E3 (random y) 1.00006
+generic nu, m=3 N=5: min ratio E2 1.07191, E3 (y=H(p)) 1.01077, E3 (random y) 1.01153
+generic nu, m=4 N=5: min ratio E2 1.02170, E3 (y=H(p)) 1.00996, E3 (random y) 1.01230
+hexagon+segment: E2, omega general 1.101043; omega on the line e_3 1.000000; E3 at p=e_3 1.000000, at p=e_1 1.333333, at (1,1,1) 1.170856
+e_1,e_2,e_3,e_1+e_2+e_3: E2 1.208076, E3 at p=e_1: 1.422650, at e_1+e_2: 1.479274
+hexagon + segment: Phi^2(nu_L)=Lambda nu_L: 0.9999999998 (formula/enumeration); one bad point: D(Phi^2)/(Lambda D) = 1.3333 1.3333 2.0000 1.3333 1.3333 2.0000
+octagon (random) + segment: Phi^2(nu_L)=Lambda nu_L: 0.9999999997 (formula/enumeration); one bad point: D(Phi^2)/(Lambda D) = 1.4460 1.6149 1.5154 1.4339 1.3220 2.0000
+square + segment (excluded case): Phi^2(nu_L)=Lambda nu_L: 1.0000000000 (formula/enumeration); one bad point: D(Phi^2)/(Lambda D) = 1.0000 1.0000 2.0000 1.0000 2.0000 2.0000
+hexagon + segment: symmetric small deviations 0.0001: D(Phi^2 nu)/(lambda D(nu)) = 1.2064
+hexagon + segment: symmetric small deviations 0.0001: D(Phi^2 nu)/(lambda D(nu)) = 1.1458
+hexagon + segment: symmetric small deviations 0.0001: D(Phi^2 nu)/(lambda D(nu)) = 1.1184
+octagon (random) + segment: symmetric small deviations 0.0001: D(Phi^2 nu)/(lambda D(nu)) = 1.1766
+hexagon + square (R^4): Phi^2(nu_L)=Lambda nu_L: 0.9999999998 (formula/enumeration); one bad point: D(Phi^2)/(Lambda D) = 1.3333 1.3333 2.6667 1.7638
+hexagon + hexagon (R^4): Phi^2(nu_L)=Lambda nu_L: 0.9999999996 (formula/enumeration); one bad point: D(Phi^2)/(Lambda D) = 1.7778 1.7778 1.7907 2.1817

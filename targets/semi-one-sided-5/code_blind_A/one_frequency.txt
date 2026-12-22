@@ -1,0 +1,2 @@
+(A) max relative error of the identities: 1.0e-14; n A' >= 0 in all cases
+(B) cost^2/D^2 for K = k{1..n}, equal masses at rotated k-th roots of unity: min 1.000000000000, max 1.000000000000

@@ -1,0 +1,36 @@
+square    m=800 tau 1.0 max  h=1 q= 16 | K: max escape probability  2: 0.992  4: 0.974  8: 0.929  16: 0.859
+square    m=800 tau 1.0 max  h=1 q= 64 | K: max escape probability  2: 0.988  4: 0.957  8: 0.907  16: 0.826  32: 0.732  64: 0.615
+square    m=800 tau 1.0 max  h=1 q=256 | K: max escape probability  2: 0.998  4: 0.959  8: 0.907  16: 0.836  32: 0.739  64: 0.619
+square    m=800 tau 1.0 max  h=4 q= 16 | K: max escape probability  2: 0.868
+square    m=800 tau 1.0 max  h=4 q= 64 | K: max escape probability  2: 0.870  4: 0.766  8: 0.637  16: 0.493
+square    m=800 tau 1.0 max  h=4 q=256 | K: max escape probability  2: 0.876  4: 0.752  8: 0.626  16: 0.488  32: 0.357  64: 0.244
+square    m=400 tau 0.1 left h=1 q= 16 | K: max escape probability  2: 0.985  4: 0.957  8: 0.908  16: 0.823
+square    m=400 tau 0.1 left h=1 q= 64 | K: max escape probability  2: 1.000  4: 0.972  8: 0.917  16: 0.849  32: 0.756  64: 0.632
+square    m=400 tau 0.1 left h=1 q=256 | K: max escape probability  2: 1.000  4: 0.948  8: 0.902  16: 0.843  32: 0.731  64: 0.591
+square    m=400 tau 0.1 left h=4 q= 16 | K: max escape probability  2: 0.866
+square    m=400 tau 0.1 left h=4 q= 64 | K: max escape probability  2: 0.865  4: 0.751  8: 0.623  16: 0.467
+square    m=400 tau 0.1 left h=4 q=256 | K: max escape probability  2: 0.854  4: 0.727  8: 0.587  16: 0.457  32: 0.330  64: 0.220
+rhombus   m=800 tau 1.0 max  h=1 q= 16 | K: max escape probability  2: 1.000  4: 0.984  8: 0.955  16: 0.909  32: 0.859  64: 0.792
+rhombus   m=800 tau 1.0 max  h=1 q= 64 | K: max escape probability  2: 0.990  4: 0.971  8: 0.943  16: 0.895  32: 0.843  64: 0.773
+rhombus   m=800 tau 1.0 max  h=1 q=256 | K: max escape probability  2: 0.980  4: 0.939  8: 0.901  16: 0.851  32: 0.784  64: 0.710
+rhombus   m=800 tau 1.0 max  h=4 q= 16 | K: max escape probability  2: 0.880  4: 0.800  8: 0.710
+rhombus   m=800 tau 1.0 max  h=4 q= 64 | K: max escape probability  2: 0.891  4: 0.776  8: 0.694  16: 0.602  32: 0.510  64: 0.414
+rhombus   m=800 tau 1.0 max  h=4 q=256 | K: max escape probability  2: 0.866  4: 0.760  8: 0.672  16: 0.573  32: 0.474  64: 0.378
+rhombus   m=400 tau 0.1 left h=1 q= 16 | K: max escape probability  2: 0.996  4: 0.976  8: 0.943  16: 0.892  32: 0.829  64: 0.757
+rhombus   m=400 tau 0.1 left h=1 q= 64 | K: max escape probability  2: 0.996  4: 0.966  8: 0.915  16: 0.860  32: 0.794  64: 0.715
+rhombus   m=400 tau 0.1 left h=1 q=256 | K: max escape probability  2: 0.999  4: 0.952  8: 0.892  16: 0.834  32: 0.767  64: 0.692
+rhombus   m=400 tau 0.1 left h=4 q= 16 | K: max escape probability  2: 0.877  4: 0.743  8: 0.651
+rhombus   m=400 tau 0.1 left h=4 q= 64 | K: max escape probability  2: 0.881  4: 0.760  8: 0.666  16: 0.573  32: 0.474  64: 0.379
+rhombus   m=400 tau 0.1 left h=4 q=256 | K: max escape probability  2: 0.902  4: 0.787  8: 0.674  16: 0.561  32: 0.455  64: 0.361
+letter T  m=800 tau 1.0 max  h=1 q= 16 | K: max escape probability  2: 0.987  4: 0.952  8: 0.919  16: 0.879  32: 0.836  64: 0.782
+letter T  m=800 tau 1.0 max  h=1 q= 64 | K: max escape probability  2: 0.991  4: 0.960  8: 0.934  16: 0.895  32: 0.834  64: 0.764
+letter T  m=800 tau 1.0 max  h=1 q=256 | K: max escape probability  2: 0.989  4: 0.968  8: 0.944  16: 0.907  32: 0.863  64: 0.801
+letter T  m=800 tau 1.0 max  h=4 q= 16 | K: max escape probability  2: 0.884  4: 0.808  8: 0.694
+letter T  m=800 tau 1.0 max  h=4 q= 64 | K: max escape probability  2: 0.863  4: 0.745  8: 0.662  16: 0.576  32: 0.478  64: 0.391
+letter T  m=800 tau 1.0 max  h=4 q=256 | K: max escape probability  2: 0.864  4: 0.744  8: 0.659  16: 0.561  32: 0.461  64: 0.368
+letter T  m=400 tau 0.1 left h=1 q= 16 | K: max escape probability  2: 1.000  4: 0.980  8: 0.960  16: 0.923  32: 0.868  64: 0.791
+letter T  m=400 tau 0.1 left h=1 q= 64 | K: max escape probability  2: 0.995  4: 0.969  8: 0.921  16: 0.869  32: 0.808  64: 0.734
+letter T  m=400 tau 0.1 left h=1 q=256 | K: max escape probability  2: 1.000  4: 0.964  8: 0.919  16: 0.879  32: 0.808  64: 0.711
+letter T  m=400 tau 0.1 left h=4 q= 16 | K: max escape probability  2: 0.859  4: 0.775  8: 0.667
+letter T  m=400 tau 0.1 left h=4 q= 64 | K: max escape probability  2: 0.871  4: 0.785  8: 0.698  16: 0.600  32: 0.494  64: 0.398
+letter T  m=400 tau 0.1 left h=4 q=256 | K: max escape probability  2: 0.864  4: 0.783  8: 0.682  16: 0.577  32: 0.471  64: 0.372

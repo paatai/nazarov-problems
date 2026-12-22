@@ -1,0 +1,13 @@
+  sup found of <s-i,v>/(w/2)         : 0.99999  (claimed: <= 1)
+  sup found of |s-i|/(D/2)           : 1.00000  (claimed: <= 1)
+  sup found of |s-i|/R               : 1.00000  (claimed: <= 1)
+  sup found of <s-o,v>/(w/2)         : 0.86449  (claimed: <= 1)
+  sup found of |s-o|/(D/(2 pi))      : 0.96379  (claimed: <= 1)
+  sup found of |s-o|/(R/pi)          : 0.95328  (claimed: <= 1)
+  sup found of max|s-x|/(pi wbar/4)  : 1.00000  (claimed: <= 1)
+  half-disc, 20-gon: |s-o| pi/R = 0.99772, 2 pi|s-o|/D = 0.99772
+  half-disc, 38-gon: |s-o| pi/R = 0.99940, 2 pi|s-o|/D = 0.99940
+  cap of height 0.50: <s-o,e2>/w = 0.41859
+  cap of height 0.10: <s-o,e2>/w = 0.48407
+  cap of height 0.01: <s-o,e2>/w = 0.49841
+  (5.2): min of V-2+max(sqrt 3, 2 cos delta)/2 = 0.00e+00 at delta = 0.000

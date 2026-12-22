@@ -1,0 +1,6 @@
+<c(dK),u>/w  largest value found 0.499999718050, claimed supremum 0.500000000   (polygon with 5 vertices)
+<g,u>/w      largest value found 0.499999937610, claimed supremum 0.500000000   (polygon with 7 vertices)
+<s,u>/w      largest value found 0.499750757929, claimed supremum 0.500000000   (polygon with 7 vertices)
+<i,u>/w      largest value found 0.499999999998, claimed supremum 0.500000000   (polygon with 6 vertices)
+|s|/R        largest value found 0.317264583557, claimed supremum 0.318309886   (polygon with 16 vertices)
+|s|/diam     largest value found 0.158678312394, claimed supremum 0.159154943   (polygon with 17 vertices)

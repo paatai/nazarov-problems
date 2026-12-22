@@ -2,7 +2,6 @@
 """Doubling of the equilibrium measure mu for polygons, polygonal arcs and the letter T (a slit attached to a side).
 For centres a on Gamma (graded towards the vertices, down to distance 1e-8) and r = 1e-7 ... diam: max of mu(D(a,2r))/mu(D(a,r)), and the same for r in decades.
 Also: local exponent of dmu/ds at the vertices against 1/alpha_l - 1 (max of the two angles for arcs)."""
-import numpy as np
 from polymap import *
 R0 = 10.0**np.arange(-7, 1.01, .25)
 def run(name, P):

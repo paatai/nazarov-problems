@@ -81,16 +81,41 @@ q = p−1 = 2/(n−2), so (n−2)q = 2 and (n−2)p = n. These two identities ar
 
 ## 5. Literature and novelty
 
-@LITERATURE@
+Searches of 22 December 2026: five queries to arXiv (maximal operator with critical exponent and fixed points; lower bounds for the centred operator; almost centred; quantitative Liouville theorems for superharmonic functions; maximal function and superharmonic) and three web searches. Relevant hits:
+- Korry, Collect. Math. 52 (2001): M₀ has a non-constant fixed point in L^p(ℝⁿ) if and only if n ≥ 3 and p > n/(n−2). At p = n/(n−2) this is only qualitative.
+- The source (arXiv:1602.05895): dependence on λ "essentially qualitative". It is still the only paper on arXiv with "almost centered" in the abstract.
+- Zbarsky (arXiv:1908.08487), Ivanisvili–Zbarsky, other lower bounds (arXiv:1908.08425, 2601.19272): nothing at p = n/(n−2), no order in λ.
+- arXiv:2610.10247 (October 2026): norms from above.
+- L^q-Liouville property for superharmonic functions, sharp exponent n/(n−2) (for example arXiv:2412.15420): qualitative.
+
+Verdict: the Theorem, Proposition 7 and Lemma 2 in this form are new as far as I can tell. The tools are standard: stopped random walks and the potentials of their occupation measures, Vitali's lemma, a stopping time selection of Calderón–Zygmund type.
 
 ## 6. Optional remarks (no change of the proof)
 
-@REMARKS@
+- O1, §3, the window: a ball of radius ½τ₁R meets at most two of the annuli, not three. The number 3N_θ+2 is more than enough.
+- O2, §4: 𝒳 is measurable: it is the projection of {(x,r): f(x) > 0, S_r(x) ≥ ½f(x), (x,r) not quiet}, a countable union of compact sets.
+- O3, §1: "λ₀ is so small that β ≤ 1" means that λ₀ of A5 is decreased if necessary.
+- O4, §3, (3.1): κ ≤ 1 and κ ≤ θ^q, which are used for κ₂ ≤ τ² and in Lemma 6, follow from 9ε^{−2}κθ^{−q} ≤ θ/(2C_G).
+- O5, §5, type (F): if s_k ≥ ½τ, then 𝓘_k is empty and (5.2) is a contradiction; so this does not happen. Nothing has to be changed.
+- O6, §7: Proposition 7 for λ = 0 is a statement on M₀ alone. It would be worth a sentence in a later version of the paper.
 
 ## 7. Accepted wording for the sheet
 
-@WORDING@
+*Item (xvii), now for all n ≥ 3:* "Let n ≥ 3, p₀ = n/(n−2), and let M_λ be the operator for Euclidean balls in ℝⁿ. There is a constant c > 0, depending only on n, such that ‖M_λf‖_{p₀}^{p₀} ≥ (1+cλ)‖f‖_{p₀}^{p₀} for all 0 ≤ f ∈ L^{p₀}(ℝⁿ) and 0 ≤ λ ≤ 1. So with the upper bound in (xii) c′λ ≤ ε*(n,p₀,λ) ≤ (1+λ)ⁿ − 1 with c′ = c′(n) > 0, and by linear invariance the same holds for ellipsoids: the gain has exactly the order λ. New as far as we can tell."
+
+*Summary of question (b):* "For Euclidean balls (and ellipsoids) the order of ε*(n,p,λ) as λ → 0 is known for all n and p: it is 1 if n ≤ 2 or p < n/(n−2), λ if n ≥ 3 and p = n/(n−2), and λ² if n ≥ 3 and p > n/(n−2)."
+
+*Idea of the proof:* two inequalities from stopped random walks (the fluxes r^{n−2}·(mean of f over B(x,r)) of separated places add up; the peaks inequality, Lemma 2), chains of places and scales with flux ≥ θφ, at most C/λ scales by Step 1 of (xv), a selection of chains, and the cancellation ε^{−(n−2)q}ε² = 1.
+
+*What stays open in (b):* bodies K that are not ellipsoids, as in (xvi): the order at p = p₀(K); p > p₀(K) if K is neither of class C³ nor a polytope; the logarithm for polytopes; and the joint dependence on n and λ. Constants c_n are not computed, and their dependence on n is not studied.
+
+*Not to be written:* a value or a rate of c_n; other bodies at p = p₀(K); "question (b) is solved" without the restriction to balls and ellipsoids.
 
 ## 8. Sentences that become outdated
 
-@OUTDATED@
+- Sheet N029: head line ("known only in part": now complete for balls and ellipsoids); "Question (b) in short"; (xii), sentence on p ≠ n/(n−2) (true, add a reference to (xvii)); (xv), title "(partial)" and last sentences; (xvi), the sentence on p = p₀(K) (true, add: for ellipsoids it is λ); (xvii), statement and last paragraph; "Still open"; the note on the second paper.
+- `problems.yaml`, N029: `our_status` (two places on n ≥ 4) and `short_title`.
+- `catalog/openness/A2_weights.md`: one dated line for part (b).
+- `AUDIT.md`, Parts 3, 5 and 6 (open points); `constructor_A5.md`, E4; `constructor_A6.md`, §7; `NOTE_endpoint.md` ("Open: n ≥ 4").
+- `paper/almost-centered-lower-bounds/main.tex`, l. 838, open problem (2): answered for balls; its last sentence (other bodies) stays true.
+- `paper/uncentered-maximal-dimension/main.tex`, l. 1315, note of version 5.3: "for p = n/(n−2) its order lies between λ² and λ": it is λ.

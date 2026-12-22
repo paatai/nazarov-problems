@@ -46,3 +46,13 @@ Strategies = periodic pairs (b, g): phi' = e^b (sup 2y|b'| < 1/2), F = F_0 e^g. 
 * So for every eps there are boundary structures that force the flux ratio of U o h and u to be 1 + O(eps). Two such boundary pieces at places with
   different values of phi^2 contradict the conservation of flux: flux(phi^2 grad u) is conserved, flux(grad U) is conserved.
 * G = S - S(0), S = exp(-Herglotz(Riesz product)).
+
+## Corrections to the scheme (saved during the work)
+* The Cauchy-Schwarz ("ball") trick gives only N(i) = 0 (normal outflow). For the final contradiction use the TOTAL flux: int over the whole
+  boundary of n dx = - int Lap u > 0 (choose the sign of u), while n <= eps everywhere. This needs N(F_0) = 0 for ALL directions F_0.
+* For all directions one needs the true first order: phat = 1 + kappa Re(c_2 G) + o(kappa), c_2 = -i conj(l)/conj(F_0 + iN) != 0. This follows
+  from (H): G o bh^{-1} is almost holomorphic in the second half plane. Proof of (H): scales N_1 << N_2 << ... of the Riesz product, entropy chain
+  rule  sum_k (conditional entropy of p at scale k) <= Ent(p) <= C kappa^{1+d}, Pinsker at each scale, bilinear form of the conjugation,
+  off-diagonal terms summed with Gamma_{k-1} bounded.
+* Errors e(x) (n below its upper bound) are O(kappa^2) in L^1(dx), and O(kappa^{1+d}) in L^1(p dx) by A_{2-d}(Helson-Szego: |arg FF| <= pi/2 - c).
+* Large scales: near-extremal responses converge after rescaling to affine maps, FF = const.

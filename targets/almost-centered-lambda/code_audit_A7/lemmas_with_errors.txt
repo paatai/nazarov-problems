@@ -16,3 +16,6 @@ n=5 control: M_0 f - f for min(1,|x|^(2-n)): 1.6e-04
 n=5 Lemma 2, eps=0.5: largest ratio, random 2.43, after local search 9.49
 n=5 Lemma 2, eps=0.2: largest ratio, random 2.95, after local search 6.79
 n=5 Lemma 2, eps=0.07: largest ratio, random 1.88, after local search 7.65
+n=5 Lemma 3, Lambda=1: smallest ratio, random 0.183, after local search 0.183
+n=5 Lemma 3, Lambda=3: smallest ratio, random 0.125, after local search 0.125
+n=5 Lemma 3, Lambda=10: smallest ratio, random 0.123, after local search 0.123

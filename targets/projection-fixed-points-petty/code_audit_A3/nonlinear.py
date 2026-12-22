@@ -76,7 +76,7 @@ if __name__ == '__main__':
         # w = (e, tau) in units with H_a(w_a) = 1, H_b(w_b) = tau; Phi = min(1, tau)
         e = np.array([1/H1, 0, 0]); tau = max(ta, 1e-9)
         I = s*np.minimum(np.abs(X@e)*H1, tau*np.abs(np.einsum('ij,ij->i', X, Y))).mean(); W.append((tau, 3*I/(Za*s)/min(1, tau)))
-    print('  Z_a %.5f (pi/16*... check), G/(c_L Phi) from Lemma 4:' % Za, ' '.join('tau=%.2g: %.4f' % q for q in W))
+    print('  Z_a %.5f (exact pi/8 = 0.39270), G/(c_L Phi) from Lemma 4:' % Za, ' '.join('tau=%.2g: %.4f' % q for q in W))
     # from the definition: 9 places; vectors from N0 = nu_a + nu_b by stratification over all assignments of blocks to the 8 other vectors
     def draw(b, k): return np.c_[sph(k), np.zeros(k)] if b == 0 else np.tile([0., 0, 0, 1], (k, 1))
     L0 = lambda V: np.minimum(H1*np.linalg.norm(V[:, :3], axis=1), np.abs(V[:, 3]))

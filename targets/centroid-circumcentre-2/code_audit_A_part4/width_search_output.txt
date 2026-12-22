@@ -1,0 +1,6 @@
+d=3 <c(dK),u>/w  largest value found 0.74167, claimed supremum 0.75000  (9 s)
+d=3 <g,u>/w      largest value found 0.66411, claimed supremum 0.66667  (19 s)
+d=4 <c(dK),u>/w  largest value found 0.78480, claimed supremum 0.83333  (28 s)
+d=4 <g,u>/w      largest value found 0.71929, claimed supremum 0.75000  (39 s)
+d=5 <c(dK),u>/w  largest value found 0.75043, claimed supremum 0.87500  (48 s)
+d=5 <g,u>/w      largest value found 0.73387, claimed supremum 0.80000  (52 s)

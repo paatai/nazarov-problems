@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+
+READY - second report of target semi-one-sided-5 (N134), 10:27 PT, 22 December 2026. Status: PARTIAL; supplements constructor_A.md (frozen, see MAIN_READY.txt)
+and ERRATA_A.md.
+
+Frozen files (md5):
+  constructor_A2.md        a0df0bdf77ca7076fa0b05fe0dec267e
+  blind_statements_A2.md   a911f786c215630374527d3123f9757f
+  blind_hints_A2.md        eb78979d41e55888645b733890495b7e
+
+Claims (proved in constructor_A2.md):
+  Proposition 5. cost^2 is the sum of |alpha_i|^2, alpha_i = <1/delta, e_i> (Gram-Schmidt vectors of the C_k); the alpha_i satisfy a linear
+             flow in the mass along a ray; if int |e_i|^2 dmubar <= 1 along the ray, then |alpha_i| <= E_i(M).
+  Corollary 5.1. One atom: Conjecture X follows from |q_i(a)| <= 1 for Laguerre polynomials with gaps on a shifted half-line.
+  Proposition 6. Inequality (Z'), int |v|^2 dmubar <= L_n(-2M)^2 for the minimizers, implies Conjecture X.
+Counterexamples: (S), the sup-norm version of (Z'), and int |e_i|^2 dmubar <= 1 for general measures.
+Not claimed: (Z'), the one-atom bound, Conjecture X, N134.

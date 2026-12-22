@@ -2,6 +2,20 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/coefficient-problem-banach
 
+## Version 2, final version (22 December 2026, 10:26 PT)
+
+Two paper audits of draft 1 (`main.tex` md5 `b9d562d57d2db19f1e43739943978545`), both ACCEPT WITH FIXES (FATAL 0, MAJOR 0; MINOR 3 and 3): `AUDIT_paper_1_v2.md` (A1), `AUDIT_paper_2_v2.md` (A2). All fixes are applied. No statement, no proof, no constant and no number has changed. 17 pages, 18 references.
+
+| Finding | Answer | Place |
+|---|---|---|
+| A1-1: the abstract has more characters than arXiv accepts (1920) | Done, text of A1 with two changes: see A2-1, and "the dual condition gives a solution" for "under the dual condition there is a solution". 1914 characters, counted without private macros | abstract |
+| A2-1: "the signs in the dual condition" is not understandable | Done: "the signs of the x_j(f) in the dual condition" | abstract |
+| A1-2, A2-2: how Theorem 5.3 of [LS] is used | Done, both together: the space of sequences is regarded as a subspace of L²[0,1] by means of an orthonormal sequence (A2; that theorem is stated for a probability space), and for real scalars some family (±b_j) is a limit of families (x_j(f)) with ‖f‖ ≤ 1 (A1) | Section 1.3, after Theorem 8 |
+| A1-3: "it cannot even be taken …, not even if" | Done | Section 1.3, before Proposition 10 |
+| A2-3: a_j > 0 for j ∈ B, so w > 0 | Done | proof of Lemma 6.1 |
+| A1, remark: a sentence of Section 1.3 is repeated in Section 1.6 (1) | Not changed, see STATUS.md | – |
+| A1, `optional.diff` | Not applied (not part of the task), see STATUS.md | – |
+
 ## Version 2, draft 1 (22 December 2026, 09:40 PT)
 
 Reason: order of the coordinator (paper on the part of N141/N142 recorded on 22 December 2026, `targets/large-spaces-3/` and `targets/large-spaces-4/`). Version 1 is kept as `main_v1.tex`, `main_v1.pdf`, `STATUS_v1.md`. No theorem, proof or constant of version 1 changed, and no number of a theorem, equation or section, except that Sections 1.3, 1.4, 1.5 are now 1.4, 1.5, 1.6; the references from [10] on are shifted.

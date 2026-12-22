@@ -1,0 +1,66 @@
+--- a/main.tex	2026-12-22 18:24:39.336705936 +0000
++++ b/main.tex	2026-12-22 18:24:39.348705919 +0000
+@@ -70,7 +70,7 @@
+ \begin{quote}
+ Unfortunately, condition (3.1) plays the same crucial role in our proof as it did in original Zygmund's proof. It remains unclear, for example, whether the estimate of the constant $C(E,\Lambda)$ depending only on the measure of $E$ is possible if $\Lambda$ is a union of two spectra, each of them satisfying (3.1).
+ \end{quote}
+-Here (3.1) is the condition $R(\Lambda)<\infty$. A union of two sets with this property need not have it; an example is $\Lambda_1\cup(\Lambda_1+1)$ with an infinite set $\Lambda_1$. For each fixed set $E$ the constant $C(E,\Lambda_1\cup\Lambda_2)$ is finite, because $\Lambda_1\cup\Lambda_2$ is a $\Lambda(4)$-set and Mikheev's theorem \cite{Mik} applies, see \cite[Section~3.4]{N93}. So the question is whether there is a bound that depends on $E$ only through $\mu(E)$. It does not matter whether one asks this for each pair $\Lambda_1,\Lambda_2$ separately or asks for a bound that depends only on $\mu(E)$ and on a number $R$ with $R(\Lambda_1),R(\Lambda_2)\le R$: the two forms are equivalent \cite[Theorem~1.1]{Iv1}.
++Here (3.1) is the condition $R(\Lambda)<\infty$. A union of two sets with this property need not have it; an example is $\Lambda_1\cup(\Lambda_1+1)$ with an infinite set $\Lambda_1$. For each fixed set $E$ the constant $C(E,\Lambda_1\cup\Lambda_2)$ is finite, because $\Lambda_1\cup\Lambda_2$ is a $\Lambda(4)$-set (the norms of $L^4(\T)$ and $L^2(\T)$ are equivalent for functions with spectrum in this set) and Mikheev's theorem \cite{Mik} applies, see \cite[Section~3.4]{N93}. So the question is whether there is a bound that depends on $E$ only through $\mu(E)$. It does not matter whether one asks this for each pair $\Lambda_1,\Lambda_2$ separately or asks for a bound that depends only on $\mu(E)$ and on a number $R$ with $R(\Lambda_1),R(\Lambda_2)\le R$: the two forms are equivalent \cite[Theorem~1.1]{Iv1}.
+ 
+ The question remains open. We answer it in the affirmative for all sets $E$ with $\mu(E)>\frac12$. For smaller sets we show that the method behind the known positive results does not reach all unions, and we prove the estimate for a class of spectra that contains the examples which we use for this purpose.
+ 
+@@ -138,7 +138,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-In part~(a) the ratio $Q$ depends on $m$. If the numbers $N_j$ divide each other, this is not necessary.
++In part~(a) the ratio $Q$ depends on $m$. If each $N_j$ divides $N_{j+1}$, this is not necessary.
+ 
+ \begin{theorem}\label{thm:chain}
+ For all $d,D\in\N$ there is a function $F_{d,D}:(0,1]\to[1,\infty)$ such that $C(E,\Lambda)\le F_{d,D}(\mu(E))$ for all $E$ with $\mu(E)>0$ whenever $N_j\mid N_{j+1}$ and $N_{j+1}\ge(2D+2)N_j$ for all $j$, and $\Lambda\subset s+\Sigma_{d,D}(N)$ for some $s\in\Z$.
+@@ -146,7 +146,7 @@
+ 
+ For example, one can take $N_j=10^j$ and $D=4$. The proof of Theorem~\ref{thm:chain} is by compactness and gives no explicit function $F_{d,D}$.
+ 
+-If the numbers $r_v$ in Theorem~\ref{thm:clusters} are different powers of $10$, then $\Lambda_1\cup\Lambda_2\subset\Sigma_{2,1}(N)$ with $N_j=10^j$, and Theorem~\ref{thm:chain} bounds $C(E,\Lambda_1\cup\Lambda_2)$ by $F_{2,1}(\mu(E))$ for every graph $\cG$. With a sequence that grows faster we get an explicit bound.
++If the numbers $r_v$ in Theorem~\ref{thm:clusters} are different terms of the sequence $N_j=10^j$, then $\Lambda_1\cup\Lambda_2\subset\Sigma_{2,1}(N)$, and Theorem~\ref{thm:chain} bounds $C(E,\Lambda_1\cup\Lambda_2)$ by $F_{2,1}(\mu(E))$ for every graph $\cG$. With a sequence that grows faster we get an explicit bound.
+ 
+ \begin{corollary}\label{cor:pair}
+ There are $\Lambda_1,\Lambda_2\subset\N$ with $R(\Lambda_1)=R(\Lambda_2)=1$, where $\Lambda_2$ is a sequence with ratios at least $10$, such that:
+@@ -172,7 +172,7 @@
+ The point is that $C$ and $c$ do not depend on $n$. The exponent has to depend on $D$: for the normalized polynomial $f(z)=a\,z^{-D}(1+z)^{2D}$, $n=1$, the probability is of the order $\eps^{1/(2D)}$.
+ 
+ \subsection{What was known}\label{ss:known}
+-\emph{One spectrum.} Better bounds than \eqref{eq:naz} are known under additional hypotheses on $\Lambda$; see \cite[Theorem~4.3]{Sar} and the references there. All of them assume that $R(\Lambda)<\infty$. On the real line there are analogues for thickened spectra: Kovrizhkin \cite[Theorem~2]{Kov} proved an estimate for functions with spectrum in $\bigcup_{\lambda\in\Lambda}[\lambda-\frac12,\lambda+\frac12]$ and periodic sets $E$, with a constant that depends only on $R(\Lambda)$ and on the density of $E$, and Saucedo and Tikhonov \cite{ST} treat relatively dense sets under a condition on the differences that is stronger than Zygmund's. We found no result on general unions of spectra besides \cite{Iv1}.
++\emph{One spectrum.} In \eqref{eq:naz} the number $\eps$ can be replaced by a logarithm: Kovrizhkin \cite[Lemma~1]{Kov2} gives, with a sketch of the proof, the bound $C(E,\Lambda)\le(CR/\mu(E))^{(CR/\mu(E))^2}$ for $R(\Lambda)\le R$, $R\ge1$, with an absolute constant $C$. Better bounds are known under additional hypotheses on $\Lambda$; see \cite[Theorem~4.3]{Sar} and the references there. All of them assume that $R(\Lambda)<\infty$. On the real line there are analogues for thickened spectra: Kovrizhkin \cite[Theorem~2]{Kov} proved an estimate for functions with spectrum in $\bigcup_{\lambda\in\Lambda}[\lambda-\frac12,\lambda+\frac12]$ and periodic sets $E$, with a constant that depends only on $R(\Lambda)$ and on the density of $E$, and Saucedo and Tikhonov \cite{ST} treat relatively dense sets and positive frequencies, under a condition on the differences that is stronger than Zygmund's. We found no result on general unions of spectra besides \cite{Iv1}.
+ 
+ \emph{Theorem~\ref{thm:large}.} The scheme of the proof (few exceptional directions, linear relations between translates of $f$, growth of the set $E$ in small steps) and the count of exceptional directions for one spectrum are those of Nazarov's proof of \eqref{eq:naz}. The passage from the sets $\Gamma_j$ to their union is standard as well. It is a case of the inequality $\|T\|\le\sum_j\|T_{jj}\|$ for positive semidefinite block operators $T=(T_{ij})$, see \cite[p.~217, Problem~22]{HJ} and \cite[inequality~(5)]{Aud}. A criterion of the same kind for the union of two $\Lambda(2)$-sets is in \cite[Section~1, Remark~5]{Fou}.
+ 
+@@ -391,7 +391,7 @@
+ \[
+ \Pb(|F|\le u\tau)^{2^s}\le\Pb(|\Delta|\le2^su\tau)\le\chi_s(2^su/c_s).
+ \]
+-This is (i) with $\Psi(u)=\chi_s(2^su/c_s)^{2^{-s}}$, and (ii) follows from the definitions of $\chi$, $\chi_1$ and $\chi_s$.
++This is (i) with $\Psi(u)=\chi_s(2^su/c_s)^{2^{-s}}$, and (ii) follows from the definitions of $\chi$, $\chi_1$ and $\chi_s$; for $u\ge1$ the bound $C'u^{c'}$ is trivial if $C'\ge1$.
+ \end{proof}
+ 
+ \subsection{Proof of Theorem~\ref{thm:ball}}
+@@ -418,7 +418,7 @@
+ 
+ \section{Sums with few digits}\label{s:digits}
+ 
+-In this section $d,D\in\N$ are fixed, and $C,c>0$ depend only on $d$ and $D$, unless we say otherwise. We choose $C\ge1$ and $c\le1$ such that Theorem~\ref{thm:ball} holds with these numbers. Then for every $f$ as in this theorem, but without the normalization, and for all $\eps>0$
++In this section $d,D\in\N$ are fixed, and $C,c>0$ depend only on $d$ and $D$, unless we say otherwise. We choose $C\ge1$ and $c\le1$ such that Theorem~\ref{thm:ball} holds with these numbers. Then for every $f\ne0$ as in this theorem, but without the normalization, and for all $\eps>0$
+ \begin{equation}\label{eq:ball}
+ \Pb(|f|\le\eps\|f\|_2)\le C\eps^c .
+ \end{equation}
+@@ -739,6 +739,9 @@
+ \bibitem{Kov}
+ O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra}, Harmonic Analysis at Mount Holyoke, Contemp. Math., vol.~320, Amer. Math. Soc., Providence, RI, 2003, pp.~249--257; arXiv:math/0212129.
+ 
++\bibitem{Kov2}
++O.~Kovrizhkin, \emph{A version of the uncertainty principle for functions with lacunary Fourier transforms}, J. Math. Anal. Appl. \textbf{288} (2003), no.~2, 606--633.
++
+ \bibitem{Mik}
+ I.~M.~Mikheev, \emph{On lacunary series}, Mat. Sb. (N.S.) \textbf{98(140)} (1975), no.~4, 538--563 (Russian); English transl., Math. USSR-Sb. \textbf{27} (1975), no.~4, 481--502.
+ 

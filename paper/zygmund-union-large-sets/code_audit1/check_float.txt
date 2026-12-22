@@ -1,0 +1,8 @@
+F  (4.2): largest left/right = 0.048;  (5.4): largest integral = 1.488 (bound 15), n=2..8
+G  P(A^2<=u)/(e u): largest value on 60 random laws = 0.379
+H  Delta = sum over transversal S: max error 1.5e-13;  E|Delta|^2/(2^s*mass) = 0.984 (sample of 4000)
+I  Lemma 7.2: largest ||f||_4/(K_d||f||) = 0.373;  coefficient identity: max error 3.9e-15
+K  Prop. 5.2, N=(1, 1000, 1000000), J=0, rho=1000: eps=0.5: 0.2336 <= 0.6118; eps=0.3: 0.0973 <= 0.3079; eps=0.1: 0.0126 <= 0.0515
+K  Prop. 5.2, N=(1, 200, 40000, 8000000), J=0, rho=200: eps=0.5: 0.1892 <= 0.6129; eps=0.3: 0.0682 <= 0.2791; eps=0.1: 0.0076 <= 0.1301
+K  Prop. 5.2, N=(3, 4, 7, 7000, 7000000), J=3, rho=1000: eps=0.5: 0.2075 <= 0.6153; eps=0.3: 0.0808 <= 0.2844; eps=0.1: 0.0091 <= 0.0413
+L  N_j=10^j, largest mu{|f|<=0.1}, mu{|f|<=0.01} in 4 random samples: (d,D)=(1,1): 0.0106, 0.00010; (d,D)=(2,1): 0.0094, 0.00009; (d,D)=(2,2): 0.0098, 0.00011; (d,D)=(1,4): 0.0096, 0.00009

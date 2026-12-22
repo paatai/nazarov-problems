@@ -81,3 +81,15 @@ L = Re(e^{i phi}C), t = r e^{i phi}, s = -t + O(1), D_l = U cut {L < l}, l below
  G = gamma - b. (i) Never |gamma(t_j)| and |gamma(-t_j)| -> infinity. (ii) if gamma(t_j) -> infinity, then gamma(-t_j + .) -> b, one constant b. (iii) On the special axis limits along good r_j: G_+(zeta) = C_1 e^{beta zeta}, conj G_-(conj omega) = C_2 e^{beta omega}, C_1 C_2 < 0 (positivity: sum |a_p|^2 |u_p-b|^2 e^{z x_p} = -C_1 C_2 e^{beta z} sum |a_p|^2 e^{z x_p}).
  (iv) zeros of G at t_j -> infinity in the right half plane force u_p = b; so G is zero free there and beta = type of gamma.
  (v) F(t) = G(t) conj(G(conj t)) e^{-2 beta t}: F >= 0 on the positive axis, F(+-ir) -> -q < 0, bounded in the right half plane: contradiction (Lindeloef).
+
+## 9. What the analytic route gives, and its remaining gap (multiplicities)
+- gamma = 0 is excluded EXACTLY and simply for every AD-regular nu: with Phi_s(z;zeta) = X_s(z) + zeta e^{sC(z)}, X_s' = s e^{sC}(g'+gamma(s)), all periods of Phi_{s1}...Phi_{sk} dPhi_t vanish (derivative in zeta reduces to lower degree; small cells give sigma^{k+1} e^{NV}; continuation in N). Then Wermer / Harvey-Lawson: |Phi_s| <= max over Gamma inside Gamma, so C is bounded there: contradiction.
+- If all zeros of C' are simple for all blow-up limits: class P = all critical points; plan 8 closes (u_p = b at all p => S_b entire).
+- With multiple zeros: scenario (S): u_p = b at all zeros of highest multiplicity, gamma - b ~ r^kappa (kappa < 0) on the special axis; a refined identity is needed, uniform near coalescing zeros. OPEN in this route.
+
+## 10. Improved algebra for the "pole at infinity" route (one direction, one loop, finitely many critical points)
+ D_2(s,t;zeta) := int_Gamma Phi_s dPhi_t = kappa(s,t) R(N;zeta), N = s+t, exact.
+ D_3(s1,s2;t) = kappa(s1,t) rho(s2) + kappa(s2,t) rho(s1) + kappa_3 R_2(N), t = N-s1-s2, exact, ONE unknown function rho(s) = rho_N(s;zeta) and one number R_2.
+   kappa_3 = t(gamma(t)-gamma(N)) - t s2/(s1+t) (gamma(s2)-gamma(N)) - t s1/(s2+t) (gamma(s1)-gamma(N)).
+   rho(s) is determined by the diagonal s1 = s2 = s up to R_2.  dev(s1,s2) = kappa_3 - [diagonal corrections] = O(1/N), not 0.
+ Leading order: with phi_s = Phi_s/(1-e^{bs}):  l(1) = 0, l(phi_s) = const, l(phi_{s1} phi_{s2}) = theta(s1)+theta(s2) + C_oo u_1(s1,s2), l(f) = sum alpha_i f(q_i).

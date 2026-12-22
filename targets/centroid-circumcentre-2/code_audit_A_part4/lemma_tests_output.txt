@@ -1,0 +1,1 @@
+largest error of the ridge formula 8.2e-13, of the identity of Lemma 5 8.9e-15; smallest A/|dK| -6.39e-18 (>=0), smallest Gamma-(1+alpha)(d-3+N_uu) 2.1e-04 (>=0), smallest W/(|dK| w) 0.564 (>0), smallest kappa -2.8e-16 (>=0)

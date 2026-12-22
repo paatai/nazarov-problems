@@ -1,0 +1,15 @@
+n=  40 node l=   0: h_n(z0)= 15.620 <= sum p_j=  18.232 <= sum G_j= 109.437; sum G_j^2= 1142.28 <= 3 Lam1 (gamma drop)=   5362.6; drop=40.42
+n=  40 node l=  13: h_n(z0)= 18.542 <= sum p_j=  21.839 <= sum G_j= 102.288; sum G_j^2= 1183.35 <= 3 Lam1 (gamma drop)=   5443.8; drop=41.04
+n=  40 node l=  38: h_n(z0)= 19.923 <= sum p_j=  20.438 <= sum G_j=  55.692; sum G_j^2= 1428.39 <= 3 Lam1 (gamma drop)=   5411.9; drop=40.80
+n= 100 node l=   0: h_n(z0)= 17.429 <= sum p_j=  21.258 <= sum G_j= 124.885; sum G_j^2= 1136.37 <= 3 Lam1 (gamma drop)=   5339.7; drop=40.25
+n= 100 node l=  33: h_n(z0)= 17.726 <= sum p_j=  21.764 <= sum G_j= 111.819; sum G_j^2= 1012.14 <= 3 Lam1 (gamma drop)=   4884.4; drop=36.82
+n= 100 node l=  98: h_n(z0)= 19.305 <= sum p_j=  20.646 <= sum G_j=  56.722; sum G_j^2= 1418.78 <= 3 Lam1 (gamma drop)=   5398.3; drop=40.69
+n= 200 node l=   0: h_n(z0)= 17.834 <= sum p_j=  21.549 <= sum G_j= 129.599; sum G_j^2= 1124.32 <= 3 Lam1 (gamma drop)=   5409.7; drop=40.78
+n= 200 node l=  66: h_n(z0)= 16.736 <= sum p_j=  21.162 <= sum G_j= 120.716; sum G_j^2=  940.90 <= 3 Lam1 (gamma drop)=   4664.4; drop=35.16
+n= 200 node l= 198: h_n(z0)= 19.897 <= sum p_j=  20.422 <= sum G_j=  56.146; sum G_j^2= 1355.52 <= 3 Lam1 (gamma drop)=   5243.1; drop=39.52
+n= 200 node l=   0: h_n(z0)= 19.037 <= sum p_j=  23.578 <= sum G_j= 129.793; sum G_j^2= 1196.47 <= 3 Lam1 (gamma drop)=   5405.1; drop=40.74
+n= 200 node l=  66: h_n(z0)= 16.845 <= sum p_j=  21.682 <= sum G_j= 119.689; sum G_j^2=  943.05 <= 3 Lam1 (gamma drop)=   4665.4; drop=35.17
+n= 200 node l= 198: h_n(z0)= 18.674 <= sum p_j=  19.806 <= sum G_j=  54.709; sum G_j^2= 1287.53 <= 3 Lam1 (gamma drop)=   5051.6; drop=38.08
+identity in Lemma 3, k=2: 42.567672752 42.567672752
+identity in Lemma 3, k=4: 43.271615626 43.271615626
+identity in Lemma 3, k=6: 35.451861122 35.451861122

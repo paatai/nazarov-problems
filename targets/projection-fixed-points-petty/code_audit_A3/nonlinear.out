@@ -26,3 +26,8 @@
   two parallelograms           tilts         1.2559 1.4274 1.7211
   two parallelograms           extra vector  1.0712 1.8862 1.9998
   two parallelograms           both          1.2797 1.3734 1.5609
+(C) L = B^3+[-s,s], nu_a uniform on S^2 (mass 1), nu_b of mass s
+  Z_a 0.39266 (exact pi/8 = 0.39270), G/(c_L Phi) from Lemma 4: tau=1e-09: 3.0000 tau=0.02: 2.9801 tau=0.3: 2.7001 tau=1: 1.9998 tau=3: 2.6665 tau=50: 2.9798 tau=1e+09: 2.9996
+  tau=0.3: G/(c_L Phi) from the definition 2.7041
+  tau=1.0: G/(c_L Phi) from the definition 2.0035
+  tau=3.0: G/(c_L Phi) from the definition 2.6672

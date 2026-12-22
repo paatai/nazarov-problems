@@ -125,3 +125,14 @@ Route 2, sparse laws (P(w != min) small), every d >= 3: keep the sites of positi
     p + nu(p) < 1, nu(p) <= p^3 = max flow constant, so for p < 0.682. CANDIDATE THEOREM: (Sat) for all p <= 0.68 (includes p_c).
 (3) Crowded systems (p larger): closed sites allowed at price A (concentration), interpolation of two strand systems with the same links by tree-valued height functions (Lipschitz for the metric "number of open sites
     crossed", Robertson-Seymour cut condition), rigid systems have strictly subcritical slope because tight cuts pass through corridors with symmetric rooms (van den Berg-Kesten patterns).
+
+## Part 3 (10:28 PT): BETTER ROUTE, all p > p_c in the plane (to be written in constructor_A_part3.md)
+Same scheme as part 2, but the re-linking lemma is replaced by a topological one that needs only "all closed *-clusters in Q have diameter < w" (true for every p > p_c, w = (log K)^2):
+- Circuit Gamma (closed *-path) in Q that minimises T(Gamma) + kappa |Q \ Int Gamma|, T = number of open sites on Gamma, kappa = c/w^2. Then the area outside is <= C K w^2 << K^2, and Gamma is locally minimal: a *-path
+  gamma inside with at most 5 open sites that cuts off an arc of Gamma has T(gamma) >= T(arc) >= number of ports on the arc.
+- Ports = places where s enters Int(Gamma). Outermost open paths between neighbouring ports are automatically disjoint: a common site v would give a cut with T = 1 and at least 2 ports. The same for the outer links of the
+  mergers (cost 1 + i_1 + i_2 against at least 2 + i_1 + i_2 ports). Access by Menger. No corners, no computer check.
+- "The end pays": a free region needs only a second trace with AT LEAST as many sites; so no filling lemma, no adjusters, no parity.
+- lambda^h < lambda: gadget in the deep interior of a K_0-box, the layer near Gamma stays as it is (no condition on corners). lambda > 0 by a contour of a tree of good M-blocks.
+- Conclusion as in part 2, Section 7.
+p = p_c: not covered (closed *-clusters are critical).

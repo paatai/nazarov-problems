@@ -59,7 +59,7 @@ gt=np.exp(.4*y)*(1+X)**-.5; gy=.4*gt; Gb=gt+X*(-.5*np.exp(.4*y)*(1+X)**-1.5)
 print('B    :',avg(Gb*det),'=',avg(.5*gt*Q11+Q22*(.5*gt+.5*(2*gt+gy)*X+(Gb-gt)*(1+X))))
 
 # end-to-end test of the reduced formulas (cert2.red) with the certificate and with random coefficients
-b=cert2.Bas(); 
+b=cert2.Bas(dh=3,gj=4,pj=3,ej=3); 
 for lab,cf in (('certificate',np.loadtxt('certificate.txt')),('random',np.random.default_rng(0).normal(size=b.nv))):
     xx=np.append(cf,1.); tot=0.
     for i in range(len(U)):

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1) of `blind_statements_B.md` — problem N223, third part
 
-Tuesday 22 December 2026, times in Pacific time. Start 10:10. Statements: `blind_statements_B.md`, md5 62883e23852b6e668631248ab83a59eb.
+Tuesday 22 December 2026, times in Pacific time. Start 10:10, all proofs written down 10:21, final version 10:30. Statements: `blind_statements_B.md`, md5 62883e23852b6e668631248ab83a59eb.
 
 **What I read.** The statements file; `paper/lattice-lebesgue/main.tex` (version 4, md5 32b089b1e34c60664fe60f42e669b830), called [I] below; the sheet N223 (md5 62ab0aaca5ec3b6d86835e80dccf510f). The hints file was not opened: everything below is level 1. No other file of the target folder was opened. *Disclosure:* I listed the names and sizes of the files in the target folder once, together with opening the rules, before I had read the rule against it.
 
@@ -56,7 +56,7 @@ and then ‖R‖ ≥ ‖ℤⁿ∩(λTW+b′)‖ by (F2).
 
 By (F4) and (F6) the set of the b′ ∈ [0,1)ⁿ for which the condition in (1.2) fails has measure at most λⁿ|(∂TW)_η| ≤ Cλⁿ(λ/N)^γ, which tends to 0 as N → ∞. This bound does not depend on b. By hypothesis the set of the b′ ∈ [0,1)ⁿ with ‖ℤⁿ∩(λTW+b′)‖ < f(λ) has measure o(1) as N → ∞, and it does not depend on b either. So there is N₀, independent of b, such that for N ≥ N₀ some b′ lies in neither of the two sets. For this b′ we get ‖R‖ ≥ f(λ) = f(N^κ). ∎
 
-**Remarks.** (1) f need not be monotone. (2) The proof needs only that for all large N the set of the b′ ∈ [0,1)ⁿ with ‖ℤⁿ∩(N·TW+b′)‖ ≥ f(N) has measure at least some fixed p > 0. (3) Consequence: for sets with a regular boundary, (N) is invariant under GL_n(ℝ), and it is equivalent to the bound c lnⁿN for a positive proportion of the translates, for all large N.
+**Remarks.** (1) f need not be monotone. (2) The proof needs only that for all large N the set of the b′ ∈ [0,1)ⁿ with ‖ℤⁿ∩(N·TW+b′)‖ ≥ f(N) has measure at least some fixed p > 0. If this is known only for integers N, take λ = ⌊N^κ⌋; the proof gives ‖ℤⁿ∩(NW+b)‖ ≥ f(⌊N^κ⌋) for all large real N. (3) Consequence: for sets with a regular boundary, (N) is invariant under GL_n(ℝ), and it is equivalent to the bound c lnⁿN for a positive proportion of the translates, for all large N.
 
 ## 2. A lemma on typical translates
 
@@ -98,11 +98,11 @@ Let L = ln N, δ = N^(−1/2), c₁ = ½c′2^(−a) and M = max(1, N exp(−c�
 
 ## 4. Theorem B4
 
-I was not allowed to read Theorem Y′. What the deduction needs from it is only this:
+The hypothesis of Theorem B4 is stated only in `blind_statements_A2.md`. My task forbids this file, and I did not open it; Theorem Y′ is not on the sheet and not in [I]. So I have not compared the wording of Y′ with what follows; somebody who may read it should do so. What the deduction needs from Y′ is only this:
 
- (Y) *if TW satisfies the hypothesis, then for some c₁ > 0 typical translates of TW satisfy the bound c₁ ln²N* (N → ∞ through the reals).
+ (Y) *if TW satisfies the hypothesis, then for some c₁ > 0 typical translates of TW satisfy the bound c₁ ln²N*, where it is enough that N → ∞ through the integers.
 
-This is contained in the statement that TW satisfies (N) with the constant c₁. Given (Y), Theorem B1 with n = 2, this T and f(N) = c₁ ln²N yields ‖ℤ²∩(NW+b)‖ ≥ c₁κ² ln²N for all large N and all b, that is, (N) for W. The regular boundary is needed only for this step. By Remark (2) after Theorem B1 it is enough that (Y) holds for a proportion p > 0 of the translates.
+This is contained in the statement that TW satisfies (N) with the constant c₁. Given (Y), Theorem B1 with n = 2, this T and f(N) = c₁ ln²N yields ‖ℤ²∩(NW+b)‖ ≥ c₁κ² ln²N for all large N and all b, that is, (N) for W. The regular boundary is needed only for this step. By Remark (2) after Theorem B1 it is enough that (Y) holds for integers N and for a proportion p > 0 of the translates.
 
 For the two hypotheses in item (x) of the sheet N223 (an arc or a corner, with wrong points of small density), whose conclusion is (N), this gives: *if W has a regular boundary and TW satisfies the hypothesis of (x)(a) or (x)(b) for some T ∈ GL₂(ℝ), then W satisfies (N)*. So the directions of the tangent and of the sides need not be rational.
 
@@ -152,7 +152,7 @@ By (F5): *if ((m−b′)/λ, σ′) ∉ (∂𝒰)_η for all m ∈ ℤⁿ, then 
 
 The norm is a measurable function of (b′,σ), because only finitely many m ∈ ℤⁿ matter. By dominated convergence the set G_λ of all (b′,σ′) ∈ [0,1)ⁿ×Σ with ‖ℤⁿ∩(λ𝒰^{σ′}+b′)‖ ≥ K ln λ has measure at least ½p for all λ ≥ λ_K. The proposition with ½p in place of p and with G = G_λ, λ = N^κ, gives ‖R(N,b,σ₀)‖ ≥ K ln λ = κK ln N for all large N, all b and all σ₀. K is arbitrary. ∎
 
-**Remarks.** (1) In (a) it is enough that for the σ in a set of positive outer measure the bound c(σ)lnⁿN holds for a proportion p(σ) > 0 of the translates of N𝒰^σ, for all large N. (2) For 𝒰 = W×𝕋^d the proposition is Theorem B1 with T = I and a smaller κ. For "s+d+1 = 1" the range of κ would be the one of Theorem B1.
+**Remarks.** (1) In (a) it is enough that for the σ in a set of positive outer measure the bound c(σ)lnⁿN holds for a proportion p(σ) > 0 of the translates of N𝒰^σ, for all large N. (Let Σ_j be the set of the σ for which, for all λ ≥ j, the bound (1/j)lnⁿλ holds for a set of b′ of measure at least 1/j. Some Σ_j has outer measure p > 0. The set of the good (b′,σ′) with σ′ ∈ Σ_j then has outer measure at least p/j for every λ ≥ j, by Fubini's theorem for a measurable set that contains it.) (2) For 𝒰 = W×𝕋^d the proposition is Theorem B1 with T = I and a smaller κ. For "s+d+1 = 1" the range of κ would be the one of Theorem B1.
 
 ## 6. Corollary B6
 
@@ -174,7 +174,7 @@ Let pr : ℝⁿ×ℝ^d → ℝⁿ×𝕋^d be the projection; it does not increas
 
 **7.3. Null sets and thin sets.** If |W| = 0 and W has a regular boundary, then ℤⁿ∩(N·TW+b) = ∅ for almost all b. So typical translates satisfy only bounds with f(N) = 0 for large N, and B1 says nothing. In B2, B3 and B5(b) the positive measure is needed for the same reason.
 
-**7.4. Theorem B3 on a known example.** For W = {0 < x₁ < 1, |x₂| < e^{−1/x₁}} and lines parallel to the x₂-axis τ_ω(δ) = 1/ln(2/δ) for small δ, and the hypothesis fails for every a > 0; by [I], Remark 3.2, the tree sum in this direction is indeed only O(ln N ln ln N). For lines parallel to the x₁-axis τ_ω(δ) ≤ Cδ, and B3 with a = 1 gives (N).
+**7.4. Theorem B3 on a known example.** For W = {0 < x₁ < 1, |x₂| < e^{−1/x₁}}, whose boundary has finite length, and for lines parallel to the x₂-axis τ_ω(δ) = 1/ln(2/δ) for small δ, and the hypothesis fails for every a > 0; by [I], Remark 3.2, the tree sum in this direction is indeed only O(ln N ln ln N). For lines parallel to the x₁-axis τ_ω(δ) ≤ Cδ, and B3 with a = 1 gives (N).
 
 **7.5.** For n = 1 the bound in B5(a) follows directly from the inequality of McGehee, Pigno and Smith as soon as R(N,b,σ₀) has at least N^c points. B2 and B5(b) are false for n = 1 (intervals).
 
@@ -186,4 +186,27 @@ Let pr : ℝⁿ×ℝ^d → ℝⁿ×𝕋^d be the projection; it does not increas
 
 **8.2.** Theorem B1 and Proposition 5.2 also hold for sets that depend on N, if the constants in the condition on the boundary, the size of the sets and ‖T‖, ‖T⁻¹‖ are bounded, and if the lower bounds hold for a proportion p > 0 of the translates at the scale λ = N^κ.
 
-<!-- NEXT -->
+**8.3. Theorem B3 in all dimensions n ≥ 2.** Let ν be a unit vector, H_u = {ν·x = u}, and let τ(δ) be the measure of the set of all u for which W∩H_u has positive (n−1)-dimensional measure, but |B∖W| > 0 for every (n−1)-dimensional ball B ⊂ H_u of radius δ. *If W ⊂ ℝⁿ has a regular boundary, |W| > 0 and τ(δ) ≤ C′exp(−c′(ln(1/δ))^a) for 0 < δ ≤ 1 with some a ∈ (0,1], then ‖ℤⁿ∩(NW+b)‖ ≥ c(ln N)^{1+a} for all large N and all b.* The proof in 3.3 applies without changes, since Lemma A holds for all n ≥ 2.
+
+## 9. Numerical tests (evidence only; no proof uses them)
+
+`code_blind_B/check_transfer.py`, output `code_blind_B/check_transfer.txt` (one process, 30 seconds).
+1. *Theorem B1:* a disc with an outward and an inward cusp in ℝ², T = [[0.8, −0.7],[0.5, 1.1]], κ = 0.2, N = 10³, …, 10⁷, 3000 random b′ for each N. The two sets in (1.2) differ for a proportion 0.13, 0.067, 0.010, 0.007, 0.003 of the b′; λ³/N is 0.063, 0.025, 0.010, 0.004, 0.0016. So the order λⁿ(λ/N)^γ is the right one.
+2. *Proposition 5.2:* n = 1, θ = √2, N up to 10⁸, and n = 2, θ = (√2,√3), N up to 10⁶, with windows bounded by graphs. The sets differ for 5 to 12 per cent of the (b′,σ′). This decreases slowly with N, as it must for these small exponents.
+3. *(F2):* N = 150: ‖R‖ = 27.7, and 40 sections with λ = 15 have norms between 8.30 and 8.54.
+4. *Example 7.1:* for p = 31, 61, 127, 251 the norm of ℤ²∩pW is 10.3, 12.1, 13.9, 16.1, for random translates of the disc it is about 11.3, 16.1, 23.4, 33.5.
+
+## 10. Literature (searched after the proofs were written down, 10:22–10:24)
+
+arXiv (sixteen queries: Lebesgue constants of multiple Fourier series, L¹ norms of exponential sums over lattice points, model sets, cut-and-project sets, Littlewood's problem, Wiener norm) and three web searches. No text from an older copy of this repository appeared.
+- I found no statement of Theorems B1–B5 and no result that contradicts them. I also found no solution of the problem in Section 4.2 of Liflyand's survey (2006), the conjecture itself.
+- *Related:* fibre inequality: Hanson, IMRN 2021, Theorem 1.2; before that Petridis (2013). The condition |(∂W)_η| ≤ Cη (γ = 1, finite upper Minkowski measure of the boundary) is the condition in Yudin's upper bound; see Liflyand's survey, Section 1.2. For windows it is a quantitative form of "regular model set" (boundary of measure zero); Baake and Haynes, arXiv:2308.07105, treat averages of exponential sums over such sets, not L¹ norms. Temur and Sahillioğulları, arXiv:2411.06517, randomize the frequencies and study L^{2n} norms; there is no overlap. Burgin and Mao, arXiv:2609.26619, study sets with very small norm; no overlap with the statements here.
+- Restriction to cosets of a sublattice is standard. That one passes with it from typical translates of a linear image to all translates (Theorem B1), and to the sections of a window (Proposition 5.2), I have not found; *new as far as I can tell*.
+
+## 11. Summary
+
+**Corrections to the statements: none is necessary.** Possible simplifications: in B1 "nondecreasing" can be omitted; in B7 "connected" can be omitted; in B5 every κ < γ/((n+γ)(s+d+1)) is admissible, and the constant in (a) is κⁿ times a constant that occurs in (N) for a set of positive outer measure of sections.
+
+**Route in a few lines.** (1) *Averaging over translations:* for uniform b′ the expected number of lattice points of λV+b′ near λ∂V+b′ is λⁿ|(∂V)_η|. If λ is a small power of N, this tends to 0 for η = Cλ/N. (2) *Restriction to a coset* x₀+Aℤⁿ with A ≈ (N/λ)T⁻¹ turns ℤⁿ∩(NW+b) into exactly ℤⁿ∩(λTW+b′) for all b′ outside a set of small measure; so good typical translates of TW at the scale N^κ give a bound for every translate of NW. (3) *Typical translates* are good by the inequality of McGehee, Pigno and Smith in two variables, because the mean number of thin fibres is N times the measure of the thin sections (Lemma A). This gives B2, B3, B7. (4) For B5 the columns of A are almost periods of Θ, and x₀ is chosen such that Θx₀+σ₀ is close to the section σ′ that one wants.
+
+**What each proof uses.** B1 and Proposition 5.2: only (F2), (F4), (F5) (and Fourier series on 𝕋^d for Lemma E). B2, B3, B7, B5(b): in addition the inequality of McGehee, Pigno and Smith. B4: Theorem Y′. B6: the theorem on tame sets and the lemma on grids of [I]. The stability theorem is not used.
