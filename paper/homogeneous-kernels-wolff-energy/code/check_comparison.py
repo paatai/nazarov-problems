@@ -15,7 +15,7 @@ def triangles(N, qmax):
     return q, r, al, np.pi - al - ga, ga
 
 def B0(p, q, r, ca, cb, cg, s0):
-    """kernel (1.6) of order s0 at the vertex with the sides p, q; r is the opposite side"""
+    """kernel (1.4) of order s0 at the vertex with the sides p, q; r is the opposite side"""
     return ((r**(1-s0) - q**(1-s0)) / p**(s0+1) + (r**(1-s0) - p**(1-s0)) / q**(s0+1)
             + (s0-1) * ((p*r)**(-s0) * cb + (q*r)**(-s0) * cg))
 

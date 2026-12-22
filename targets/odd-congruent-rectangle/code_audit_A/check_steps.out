@@ -1,0 +1,17 @@
+45702 tuples
+335 Step 8 (geometry) needed
+35785 no corner type
+54 Step 9
+39 Step 9: r not low
+403 Step 7
+482 Step 7: no pure triple vertex
+276 Step 5
+7312 no triple vertex with two mixed corners
+1329 Step 6: no vertex (12)
+10 Step 10
+4 Step 10: a neighbour of y is not low: ('4/7', '5/7', '4/7', '1/2', '9/14')
+3 Step 10: a neighbour of y is not low: ('4/9', '7/9', '2/3', '1/2', '11/18')
+198 Step 10: only one pure type
+3 Step 10: a neighbour of y is not low: ('2/3', '7/9', '4/9', '1/2', '11/18')
+24 Step 7: counting argument used
+15 Step 9: no pure triple vertex

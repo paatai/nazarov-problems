@@ -180,7 +180,7 @@ The rest of the proof provides what is needed to carry out this argument in a bo
 \emph{Theorem~\ref{thm:compare}.} On the plane a cut-off $\chi(x/R)\theta_0(x)$ of the periodic datum is a natural choice, but $\chi(x/R)$ times the periodic solution is not an approximate solution, because the equation is nonlinear in the amplitude. Instead we use, near the point $x$, the periodic solution whose datum is $\chi(x/R)\theta_0$, with the number $\chi(x/R)$ frozen. With a logarithmic cut-off the error tends to zero in $L^2(\R^2)$.
 
 \subsection{What remains open}
-The true order of growth of $G$ is open. Is $G(M)$ bounded by a power of $M$? We do not suggest that $\frac47$ is a natural exponent. It comes from the second front of our datum, at $y=\pi$, whose influence on the values of $\Theta$ near $O$ we estimate only by its size. Even with better estimates our argument is restricted to exponents below $\frac23$: the fluid from the second front comes closer to $O$ than the distance $b$ when $e^{\lambda t}\ge b^{-2}$, and then $\Theta(0,\cdot)$ is no longer monotone at the scale $b$. Since the compression of the first front to the width $\kappa$ needs $e^{\lambda t}\approx b/\kappa$, this leads to the condition $b\ge\kappa^{1/3}$. The exponent $\frac12$ in Theorem~\ref{thm:fixed} is what linear winding gives: at the time $T$ the filaments have width about $1/T$, and they are dissipated at the rate $\kappa T$, so $\kappa T^2$ cannot be large. The value of $\inf\{M:G_\T(M)>1\}$, which is positive and at most $\frac{32}3$ by Theorem~\ref{thm:small}, is not known either.
+The true order of growth of $G$ is open. Is $G(M)$ bounded by a power of $M$? We do not suggest that $\frac47$ is a natural exponent. It comes from the second front of our datum, at $y=\pi$, whose influence on the values of $\Theta$ near $O$ we estimate only by its size. Even with better estimates the argument with this datum is restricted to exponents below $\frac23$: the fluid from the second front comes closer to $O$ than the distance $b$ when $e^{\lambda t}\ge b^{-2}$, and then $\Theta(0,\cdot)$ is no longer monotone at the scale $b$. Since the compression of the first front to the width $\kappa$ needs $e^{\lambda t}\approx b/\kappa$, this leads to the condition $b\ge\kappa^{1/3}$. The exponent $\frac12$ in Theorem~\ref{thm:fixed} is what linear winding gives: at the time $T$ the filaments have width about $1/T$, and they are dissipated at the rate $\kappa T$, so $\kappa T^2$ cannot be large. The value of $\inf\{M:G_\T(M)>1\}$, which is positive and at most $\frac{32}3$ by Theorem~\ref{thm:small}, is not known either.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -403,7 +403,7 @@ Here $b$ is both the amplitude and the initial width of the front, $\{|x|\le\rho
 \begin{equation}\label{eq:order}
 \kappa\le b^2,\qquad b\le Y_0\ll Y\ll\rho\ll l\ll1,\qquad b\ll l^2,\qquad\rho Y\ll b .
 \end{equation}
-All comparisons below are inequalities between exponents that are linear functions of $\eps$, and they can be checked at the two ends of the interval $[0,\frac1{140}]$. We give the exponents where they matter.
+All comparisons of this kind below hold for the same reason: the difference of the two exponents is a linear function of $\eps$ that is non-negative at $\eps=0$ and positive at $\eps=\frac1{140}$. We give the exponents where they matter.
 
 \subsection{The symmetry class and the datum}\label{ss:data}
 Let $\cK$ be the set of all $f\in C^\infty(\T^2)$ with
@@ -608,7 +608,7 @@ Indeed, for $|z'-z_0|<\kappa^4$ replace $f(z')$ by $f(z_0)$ and $\chi(z_0)-\chi(
 \emph{The cut-offs.} Let $\chi^0,\chi^1\in C^\infty(\R)$ take values in $[0,1]$. Let $\chi^0$ be even and non-increasing on $[0,\infty)$, $\chi^0=1$ on $[-1,1]$, $\chi^0=0$ outside $[-2,2]$. Let $\chi^1$ be non-decreasing, $\chi^1=0$ on $(-\infty,0]$, $\chi^1=1$ on $[1,\infty)$. Recall the functions $V$ and $\tau$ of Section~\ref{sec:steady}. We extend $\tau$ to $0<|y|<\pi$ as an even function, and $\tau(0)=+\infty$, $\chi^1(+\infty)=1$.
 
 \begin{lemma}\label{lem:cut}
-There is an absolute constant $C_1\ge1$ such that for small $\kappa$, $0\le t\le\cL$, $|x|\le r_1$ and $|y|<\pi$ the following functions satisfy $D_t\chi\le0$.
+If $r_1$ is small enough, there is an absolute constant $C_1\ge1$ such that for small $\kappa$, $0\le t\le\cL$, $|x|\le r_1$ and $|y|<\pi$ the following functions satisfy $D_t\chi\le0$.
 \begin{enumerate}
 \item[(a)] $\chi_a=\chi^0(\psi_s(z)/a(t))$ with $a(t)=(2-t/\cL)a$ and $b\cL^3\le a\le\frac s{16}$.
 \item[(b)] $\chi_X(x)$ at points with $|\psi_s(z)|\le4a$ and $|y|\le\frac\pi2$, if $\chi_X$ is an even function that is non-increasing in $|x|$ and constant for $|x|\le X$, where $a\ge b\cL^3$ and $X\ge C_1a$.
@@ -622,14 +622,14 @@ We have $|u-u_s|\le Cb\cL$ on $\mathcal N_{s/4}$ by Lemma~\ref{lem:sharp}(ii), a
 
 (a) Let $r=\psi_s/a(t)$. Since $u_s\cdot\nabla\psi_s=0$, $D_tr=(u-u_s)\cdot\nabla\psi_s/a(t)+ra/(\cL a(t))$. So for $|r|\ge1$ the number $D_tr$ has the sign of $r$, because $a/\cL\ge b\cL^2$. As $(\chi^0)'(r)r\le0$, the claim follows.
 
-(b) Where $\chi_X'\ne0$ we have $|x|\ge X$, so $|y|\le Ca/X\le C/C_1$ by \eqref{eq:near1}, and by \eqref{eq:near2} $xu_1\ge\frac12\lambda_0x^2-Cb\cL|x|>0$ if $C_1$ is large and $r_1$ is small. Hence $D_t\chi_X=u_1\chi_X'\le0$.
+(b) Where $\chi_X'\ne0$ we have $|x|\ge X$, so $|y|\le Ca/X\le C/C_1$ by \eqref{eq:near1}, and by \eqref{eq:near2} $xu_1\ge\frac12\lambda_0x^2-Cb\cL|x|>0$ if $C_1$ is large. Hence $D_t\chi_X=u_1\chi_X'\le0$.
 
 (c) Let $y>0$. By \eqref{eq:near1} $D_t\tau(y)=-u_2/|V(y)|\le1+C(x^2+b\cL/d(y))\le1+\eps$. For $y<0$ the same holds because $u_2$ is odd in $y$.
 
-(d) Where $\chi_b$ is not constant in $y$ we have $\frac12y_b\le y\le y_b$, and $u_2\le-\frac45\lambda_0y$ by \eqref{eq:V}, \eqref{eq:near1} and $b\cL\le y/\cL^{1/2}$, if $r_1$ is small. So $D_t(y/y_b)=(u_2-yy_b'/y_b)/y_b<0$.
+(d) Where $\chi_b$ is not constant in $y$ we have $\frac12y_b\le y\le y_b$, and $u_2\le-\frac45\lambda_0y$ by \eqref{eq:V}, \eqref{eq:near1} and $b\cL\le y/\cL^{1/2}$. So $D_t(y/y_b)=(u_2-yy_b'/y_b)/y_b<0$.
 \end{proof}
 
-We now fix $r_1$, depending on $\eps$, so small that Lemma~\ref{lem:cut} holds and $C_1r_1^2\le\frac12\eps$. Then the condition in (c) is satisfied if $|x|\le r_1$ and $b\cL/d(y)\le\kappa^c$.
+The constant $C_1$ does not change if $r_1$ is decreased. We now fix $r_1$, depending on $\eps$, such that Lemma~\ref{lem:cut} holds and $C_1r_1^2\le\frac12\eps$. Then the condition in (c) is satisfied if $|x|\le r_1$ and $b\cL/d(y)\le\kappa^c$.
 
 \emph{Products.} Let $a$, $X$ and $A$ be given with $b\cL^3\le a$ and $X\ge C_1a$, and let $\chi_X$ be supported in $\{|x|\le X'\}$, $X<X'\le r_1$. We write $\chi_a\chi_X\chi_A$ for the function that is equal to this product for $|y|\le\frac\pi2$ and to $\chi_a\chi_A$ for $\frac\pi2\le|y|<\pi$, both for $|x|\le r_1$. Let
 \begin{equation}\label{eq:dA}
@@ -852,7 +852,7 @@ For $0\le t\le T$ and $|x|\le\rho_{-1}$
 \end{lemma}
 
 \begin{proof}
-Let $0\le y\le Y_0$. Then $p\le\int_{|q|\le b+\kappa\omega}|B^{-1}(q,t)|\dd q+y|w|\le2\int_0^{Z_*}y'B_y(y',t)\dd y'+CbY_0\le CbY_0$, by Lemma~\ref{lem:B}(a). Let $Y_0\le y\le2Y$. By Corollary~\ref{cor:plateau}(a) $\Theta\ge b-C\kappa\cL$, so $Z>0$. If $Z\ge y$, then $p=\int_y^Z(\Theta-B(y'))\dd y'\le\int_y^{Z_*}(b_+-B)\le C\kappa b\cL$. If $Z<y$, then $p=\int_Z^y(B(y')-\Theta)\dd y'\le y(b_+-\Theta)\le C\kappa\cL y$. Hence $\int_0^{2Y}p\dd y\le C(bY_0^2+\kappa\cL Y^2)\le CbY_0^2$. For the second bound use Lemma~\ref{lem:pineq}(b) and the Cauchy--Schwarz inequality; with $h=h(t)\le b$ we get
+Let $0\le y\le Y_0$. By Lemma~\ref{lem:B}(b) $B(y,t)\le B(Y_0,t)\le b$, so $p\le\int_{|q|\le b+\kappa\omega}|B^{-1}(q,t)|\dd q+y|w|\le2\int_0^{Z_*}y'B_y(y',t)\dd y'+CbY_0\le CbY_0$, by Lemma~\ref{lem:B}(a). Let $Y_0\le y\le2Y$. By Corollary~\ref{cor:plateau}(a) $\Theta\ge b-C\kappa\cL$, so $Z>0$. If $Z\ge y$, then $p=\int_y^Z(\Theta-B(y'))\dd y'\le\int_y^{Z_*}(b_+-B)\le C\kappa b\cL$. If $Z<y$, then $p=\int_Z^y(B(y')-\Theta)\dd y'\le y(b_+-\Theta)\le C\kappa\cL y$. Hence $\int_0^{2Y}p\dd y\le C(bY_0^2+\kappa\cL Y^2)\le CbY_0^2$. For the second bound use Lemma~\ref{lem:pineq}(b) and the Cauchy--Schwarz inequality; with $h=h(t)\le b$ we get
 \[
 \Bigl(\int_0^{Y/8}y|w|\dd y\Bigr)^2\le C(\kappa bY+bh^2)\int_0^{Y/8}p\dd y+C\Bigl(\int_0^{Y/8}p\dd y\Bigr)^2\le CbY_0^2\int_0^{Y/8}p\dd y ,
 \]

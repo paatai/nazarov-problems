@@ -18,7 +18,7 @@ def grid(J, I, de, rho=.25):
         t = [0, de/2, de]
         while t[-1]*1.7 < rho: t.append(t[-1]*1.7)
         t.append(rho); b |= {2.**-i*(1+s*q) for q in t for s in (-1, 1)}
-    b = np.array(sorted(b)); b = b[np.concatenate([[True], np.diff(b) > 1e-13])]; return np.concatenate([-b[:0:-1], b])
+    b = np.array(sorted(b)); b = b[np.concatenate([[True], np.diff(b) > 1e-12*np.abs(b[1:])])]; return np.concatenate([-b[:0:-1], b])
 G = np.array([-1, 0, 1])*np.sqrt(.6); WG = np.array([5, 8, 5])/18.
 def run(J):
     w, s0, I, de = weight(J); b = grid(J, I, de); lo, hi = b[:-1], b[1:]; m = len(lo); hh = hi-lo; xx = ((lo+hi)/2)[:, None]+hh[:, None]/2*G; ww = (w(xx)*WG).sum(1)*hh; mid = (lo+hi)/2
@@ -42,4 +42,5 @@ def run(J):
         L, H = -2.**(3-i)/3, 2.*2.**(3-i)/3; ins = (mid > max(L, -1)) & (mid < min(H, 1)); A += (np.sum(sg[ins])/2.**(3-i))**2*((mid > L) & (mid < H))
     fn = np.sum(sg[np.abs(mid) < 1])**.25; nA = np.sqrt(np.sum(A*A*ww))/fn**2; Q = np.abs(mid) < 1; K = np.sum(ww[Q])/2*(np.sum(sg[Q])/2)**3
     print(f'J={J:2d} cells={m}: ||D||>={best:9.2f}  /J^2={best/J**2:6.3f}   ||A_S||>={nA:9.2f}  /J^3={nA/J**3:6.4f}   [w]>= {K:9.3g}  /J^5={K/J**5:7.4f}   ratio ||A||/||D||={nA/best:6.3f}  ratio/J={nA/best/J:7.4f}', flush=True)
-for J in (6, 8, 10, 12, 14): run(J)
+if __name__ == "__main__":
+    for J in (6, 8, 10, 12): run(J)

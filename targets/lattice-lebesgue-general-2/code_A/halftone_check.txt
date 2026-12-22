@@ -1,0 +1,13 @@
+||theta0||_A = 1.628, ||theta1||_A = 5.383, |S1| = 0.2859
+B_2 = 20.577 (m up to 399)
+M2 =   128: ||theta2||_A = 10.558, low part of theta2-theta1 = 0.24119, |S2|/|S1| = 0.138
+M2 =   512: ||theta2||_A = 14.427, low part of theta2-theta1 = 0.28844, |S2|/|S1| = 0.157
+M2 =  2048: ||theta2||_A = 18.736, low part of theta2-theta1 = 0.00252, |S2|/|S1| = 0.158
+M2 =  8192: ||theta2||_A = 20.424, low part of theta2-theta1 = 0.00001, |S2|/|S1| = 0.155
+N =    8: interval 2.466, (4/pi^2) ln N = 0.843, set from 2 steps (M1=16, M2=8192) 1.629
+N =   32: interval 3.021, (4/pi^2) ln N = 1.405, set from 2 steps (M1=16, M2=8192) 3.054
+N =  128: interval 3.575, (4/pi^2) ln N = 1.966, set from 2 steps (M1=16, M2=8192) 4.961
+N =  512: interval 4.130, (4/pi^2) ln N = 2.528, set from 2 steps (M1=16, M2=8192) 5.402
+N = 2048: interval 4.685, (4/pi^2) ln N = 3.090, set from 2 steps (M1=16, M2=8192) 5.508
+N = 4000: interval 4.953, (4/pi^2) ln N = 3.361, set from 2 steps (M1=16, M2=8192) 5.562
+N = 16000: interval 5.509, (4/pi^2) ln N = 3.923, set from 2 steps (M1=16, M2=8192) 9.937

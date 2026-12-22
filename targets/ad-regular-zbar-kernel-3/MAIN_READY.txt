@@ -1,7 +1,9 @@
 Curated by Paata Ivanisvili
 
-N053, third attack (constructor A), version 1. Time: 08:21 PT, 22 December 2026.
-md5 of constructor_A.md: 469950c6aaecaefce1c8505143570d5f
+N053, third attack (constructor A), version 1, FROZEN at 08:36 PT, 22 December 2026. Everything further goes to constructor_A2.md.
+md5 of constructor_A.md (final): 891148217080ec4af2d64287bbd6bf64
+md5 of blind_statements_A.md (frozen): 9103d23fd9cf380b72733e53286a5165
+md5 of blind_hints_A.md (frozen): 1e3444b43ba79b9f6805871e3b30bb85
 
 Claims (all with complete proofs; not yet audited):
 Theorem 1. mu AD-regular, T_K bounded (K = conj z/z^2), mu not UR => some blow-up limit nu is not in a line and has constant densities of ALL orders: dbar(tue^{tC}) + d e^{tC} = t gamma(t) dbar e^{tC}, C = (1/z)*nu, u = K*nu.

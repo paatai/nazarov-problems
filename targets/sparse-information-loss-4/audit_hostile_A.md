@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `sparse-information-loss-4/constructor_A.md` (N028, m-linear sparse operators)
 
-Audited file: md5 6e230f7b76f81062ff989a6e68b9ca73 (08:14 PT). Tuesday 22 December 2026. No `blind_*` file was opened. Own programs: `code_audit_A/`. Notation as in the audited file; [SL1], [SL2], [SL3] are the first three parts, [LN] is the source of the question.
+Audited file: md5 6e230f7b76f81062ff989a6e68b9ca73 (08:14 PT). Tuesday 22 December 2026; final version. No `blind_*` file was opened. Own programs: `code_audit_A/`. Notation as in the audited file; [SL1], [SL2], [SL3] are the first three parts, [LN] is the source of the question.
 
 ## 0. Verdicts
 
@@ -68,15 +68,15 @@ Degenerate cases that I tried: Theorem 1 with p < 1, with p_1 = 1 or ∞, with �
 
 *Text of [LN], Section 14, first paragraph:* "… when building the theory of weighted norm inequalities for Calderón–Zygmund operators, we can (at least, as a first approximation) forget about the Calderón–Zygmund theory altogether and just consider sparse operators A_{𝒮,m} instead. How much information will be lost on this way? This question is still awaiting its answer because the fit is pretty tight but not perfectly tight." The operators are m-linear, and the following sections of [LN] treat bounds from L^{p_1}(v_1)×…×L^{p_m}(v_m) to L^p(v) with a weight for every function.
 
-*What Theorem 1 answers.* For m ≥ 3 and for norm inequalities in which two of the functions are measured without weight, the question is answered completely: nothing is lost, for all choices of the other weights, and not only against the class of all operators but against one operator. The bound for that operator, for all m-linear Riesz transforms, for all Calderón–Zygmund operators and for all sparse operators are equivalent, with constants that do not depend on the weights. By A1 the same holds for weak type inequalities and for every reasonable target space.
-*What it does not answer.* Inequalities with weights on all functions, or on all but one; there a loss occurs (Theorems 2, 3, 4). So the sentence for the sheet should name the class of inequalities, and the status of N028 stays partial.
+*What Theorem 1 answers.* For m ≥ 3 and for norm inequalities in which two of the functions are measured in L^{p_2}, L^{p_3} without weight, 1 < p_2, p_3 ≤ ∞, the question is answered completely: nothing is lost, for all choices of the other weights, and not only against the class of all operators but against one operator. The bound for that operator, for all m-linear Riesz transforms, for all Calderón–Zygmund operators and for all sparse operators are equivalent, with constants that do not depend on the weights. By A1 the same holds for weak type inequalities and for every reasonable target space.
+*What it does not answer.* Inequalities with weights on all functions, or on all but one; there a loss occurs (Theorems 2, 3, 4). The exponents p_2 = 1 or p_3 = 1 are not covered either (M is not bounded on L¹). So the sentence for the sheet should name the class of inequalities, and the status of N028 stays partial.
 
-*Accepted sentence:* "For m ≥ 3 and inequalities in which two of the functions carry no weight, the question of Lerner and Nazarov has a complete answer: nothing is lost, already for one operator."
+*Accepted sentence:* "For m ≥ 3 and inequalities in which two of the functions carry no weight and have exponents greater than 1, the question of Lerner and Nazarov has a complete answer: nothing is lost, already for one operator."
 
 ## 4. Quoted results
 
 [SL1]: Theorem 1, Theorem 3(a), (b), Theorem 5(b), Theorem 6, Lemma 5, Section 8.3 (test function σ1_{Q_0}, ∫(A(σ1_{Q_0}))²w ≥ cN²4^N, σ(Q_0) ≤ C) compared with the file: quoted correctly. (Theorem 6 was added after the first blind reconstruction; it has a hostile audit and the second check of 22 December.) [SL2]: Lemma 1, Theorem 2(a), Corollary 3(b): right. [SL3], Section 3: the example for m = 1: right.
-[LN]: Definition 13.1, Theorem 13.2, Lemma 6.3, Section 14 read. [LOPTT], Theorem 3.11 read (F1). [GT], [LMS], [LOPTT]: bibliographic data agree with Crossref. [Buc], [Tre], [St]: standard, [Tre] read in part 2.
+[LN]: Definition 13.1, Theorem 13.2, Lemma 6.3, Section 14 read. [LOPTT], Theorem 3.11 read (F1). [GT]: the operators R_j^{(i)} are "the Riesz transforms in the i-th variable" there (seen in the authors' preprint and in their survey, Publ. Mat. 2002); [GT], [LMS], [LOPTT]: bibliographic data agree with Crossref. [Buc], [Tre], [St]: standard, [Tre] read in part 2.
 
 ## 5. Fixes (credit and wording; no proof changes)
 
@@ -89,7 +89,7 @@ Degenerate cases that I tried: Theorem 1 with p < 1, with p_1 = 1 or ∞, with �
 
 **A1 (Theorem 1, pointwise form and general spaces).** The proof gives more: *for a finite Λ-Carleson family 𝒮 and bounded f_i ≥ 0 with bounded support, almost everywhere*
  A_{𝒮,m}(f_1,…,f_m) ≤ C 𝔼_εD^{(2,3)}(f_1,v_ε,u_ε,f_4,…,f_m), |v_ε| ≤ Mf_2, |u_ε| ≤ 5ⁿMf_3 *for all signs.*
-Hence: *let X be a quasi-Banach function lattice that is q-convex for some q ∈ (0,1]* (all Banach function lattices, L^p(w) and L^{p,∞}(w) for 0 < p < ∞, w arbitrary), *Y_2, Y_3 lattices on which M is bounded, Y_1, Y_4,…,Y_m arbitrary. Then* ‖A_{𝒮,m}‖_{Y_1×…×Y_m→X} ≤ C‖M‖_{Y_2}‖M‖_{Y_3}‖D^{(2,3)}‖_{Y_1×…×Y_m→X}.
+Hence: *let X be a quasi-Banach function lattice that is q-convex for some q ∈ (0,1]* (all Banach function lattices, L^p(w) and L^{p,∞}(w) for 0 < p < ∞, w arbitrary), *Y_2, Y_3 lattices on which M is bounded, Y_1, Y_4,…,Y_m arbitrary normed function lattices (norms over bounded functions with bounded support). Then* ‖A_{𝒮,m}‖_{Y_1×…×Y_m→X} ≤ C‖M‖_{Y_2}‖M‖_{Y_3}‖D^{(2,3)}‖_{Y_1×…×Y_m→X}.
 *Proof.* By 1.4 the mean value is ≤ C_q(𝔼|X_ε|^q)^{1/q}, and ‖(𝔼|X_ε|^q)^{1/q}‖_X ≤ C(𝔼‖X_ε‖_X^q)^{1/q} by q-convexity (finite mean values). ∎ By symmetry the two free functions can stand at any two places i ≠ k, with D^{(i,k)}.
 
 **A2 (one free function, any number of weighted functions).** *Let m ≥ 2, m′ = m−1, 1 < p < ∞, r = m′p, w ∈ A_r, and let N be the larger of the norms of R_1^{(1)}, R_1^{(2)} from L^r(w)×L^∞×L^r(w)×…×L^r(w) to L^p(w). Then for all Λ-Carleson 𝒮*
@@ -97,11 +97,22 @@ Hence: *let X be a quasi-Banach function lattice that is q-convex for some q ∈
 For m = 2 this is Theorem 2(a) with p_2 = ∞. (With f_2 = 1 the operator A_{𝒮,m} becomes A_{𝒮,m′}.) *Proof.* Section 5 with v_ε = Σε_R1_{G_R} in the second place, |v_ε| ≤ 1: (B1′), (B2′) hold for the products over j ≠ 2 without the factor 𝔪, and Lemma D and 5.3 hold with m′ in place of m and 1 in place of 𝔪. The exponents used there are 1−m′/r = 1/p′, κ = (m′−1)/(r−1) ∈ [0,1); for r < 2 use σ(R) ≤ CK^{1/(r−1)}σ(E_R). One cube gives K ≤ CN^p. ∎
 So in the diagonal case the number k of the functions without weight decides: k ≥ 2: nothing is lost; k = 1: at most the root of a logarithm; k = 0: a power of the characteristic.
 
+*Two remarks on the open points (not proved, not for the sheet).* (i) Exponent in Theorem 3. For p = 2 and weights that depend on x_2 only, the analogue of the example of [SL2, 3.3] gives by my computation only the exponent 1/(2(2m−1)), which is smaller than 1/(2m+1) for m ≥ 2 (for m = 1 it is ½, larger than ⅓). So for m ≥ 2 the example of Section 6 is the better one of the two. I do not know whether a combination of both gives more.
+(ii) (O1). By homogenization, a non-constant pair of periodic functions F, G ≥ 0 with mean value 1, mean value of FG less than 1 and (R_j^{(i)})^{\*2}(F,G) = 0 for all i, j would give a counterexample to the inequality in (O1) (products over many scales on a long interval). Near F = G = 1 there is no such pair, because the linearization is injective; a short numerical search for n = 1 found none (the L¹ norm of the two functions stayed above 0.12). This is no evidence for a proof.
+
 ## 7. Numerical tests (own programs, not used in the proofs)
 
-*Test 1, `theorem1_pointwise.py`* (n = 1, m = 3; three families, among them two nested chains; random f_1, f_2, f_3): in progress, final numbers in the next version. First run: the quotient of the diagonal sum (2.3) and A_{𝒮,3} is ≥ 0.0025 at all sampled points of [0,1), all terms are ≥ 0 at all sampled points of [−2,3).
+*Test 1, `theorem1_pointwise.py`* (n = 1, m = 3; a nested chain, a random family of 25 intervals, two nested chains with three more intervals; random f_1, f_2, f_3 ≥ 0). The diagonal sum (2.3) divided by A_{𝒮,3}(f_1,f_2,f_3) is ≥ 0.0025 at all sampled points of [0,1); every term is ≥ 0 at all sampled points of [−2,3); |v_ε| ≤ 0.87·Mf_2, |u_ε| ≤ 0.59·5Mf_3.
 
-*Test 2, `example_3b.py`* (n = 1, m = 2, p = 2, D^{(1,2)}, the weight of Section 6 with ρ = ¼, L_0 = 2; lower estimates of ‖D‖ by a power method): J = 6, 8: ‖D‖/J² ≥ 2.09, 2.31; ‖A_𝒮‖/J³ ≥ 0.55, 0.79; ‖A_𝒮‖/‖D‖ ≈ 1.59, 2.74. The rest is running.
+*Test 2, `example_3b.py`* (Theorem 3(b), n = 1, m = 2, p = 2, the operator D^{(1,2)}, the weight of Section 6 with ρ = ¼, L_0 = 2; lower estimates of the norm by a nonlinear power method with five starts, so ‖D‖ is not proved to be bounded by CJ² here).
+
+| J | 6 | 8 | 10 | 12 |
+|---|---|---|---|---|
+| ‖D‖/J² ≥ | 2.09 | 2.31 | 2.41 | 2.52 |
+| ‖A_{𝒮,2}‖/J³ ≥ | 0.55 | 0.79 | 0.92 | 1.01 |
+| ‖A_{𝒮,2}‖/(J‖D‖) | 0.26 | 0.34 | 0.38 | 0.40 |
+
+*Test 3, `characteristic_3b.py`* (the same weight, all intervals with endpoints on a graded grid): [w]_{A_4}/J^5 = 11.5, 19.5, 25.6, 29.6, 32.0 and ‖A_{𝒮,2}‖/J³ ≥ 0.92, 1.18, 1.32, 1.40, 1.45 for J = 10, 20, 40, 80, 160. So [w]_{A_4} ≈ J^5 = J^{(m+1)p−1}, as (6.1) says.
 
 ## 8. Literature
 

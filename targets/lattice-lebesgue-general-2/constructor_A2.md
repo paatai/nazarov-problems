@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N223, second part. Sets of positive measure, typical translates, and where the junk hurts
 
-Constructor A, 22 December 2026, started 07:25 PT, this version 08:22 PT. Continuation of `constructor_A.md` (md5 8b3ed4a9abb4dc1fe786b1c478387e7a, not changed here); notation of its Section 1.1. "The sheet" is `problems/N223-*/problem.tex`; its items are (i)–(ix).
+Constructor A, 22 December 2026, started 07:25 PT, this version 08:38 PT. Continuation of `constructor_A.md` (md5 8b3ed4a9abb4dc1fe786b1c478387e7a, not changed here); notation of its Section 1.1. "The sheet" is `problems/N223-*/problem.tex`; its items are (i)–(ix).
 
 **Status: PARTIAL.** Two questions were asked.
 
@@ -189,7 +189,7 @@ Now let $(s,y)\in\operatorname{int}E_i^1$. For all $s'$ near $s$ the section of 
 
 **Proof of (3.1).** Let $N\ge1$, $z\in\mathbb R^2$ and $R=\mathbb Z^2\cap(NW+z)$. A nonempty column $k_1$ of $R$ is $\{k_2:\frac{k_2-z_2}N\in W_s\}$ with $s=\frac{k_1-z_1}N$ and $W_s=(-a,a)$, $a\ge1$: at least $2N-1$ consecutive integers. There are at least $2N-1$ nonempty columns, because $W\supset(-1,1)^2$. By the one-sided form of the fibre inequality, $\lVert R\rVert\ge C_0\sum_{j=1}^M\frac1j\lVert R_{(j)}\rVert\ge C_0\ln(M+1)\cdot C_0\ln(2N)\ge C_0^2\ln^2N$. ∎
 
-*Remarks.* 1. For $n\ge3$ the set of the theorem has the same property for the sections by $\{x_1=s\}$, and iterated fibres give $C_0^n\ln^nN$; we do not need this. 2. Infinitely many scales are needed, in the following sense. If $W\subset\mathbb R$ is a finite union of $L$ disjoint closed intervals, then $\widehat{1_W}(\xi)=\frac{p(\xi)}{2\pi i\xi}$ with $p=\sum_l(e(-a_l\xi)-e(-b_l\xi))$, a trigonometric polynomial with $2L$ distinct frequencies. The mean value of $\lvert p\rvert$ is at least the mean value of $\lvert p\rvert^2$, which is $2L$, divided by $\max\lvert p\rvert\le2L$. As $\lvert p\rvert$ is almost periodic with mean value at least $1$, $\int_{-N}^N\lvert\widehat{1_W}\rvert\ge(\frac1\pi-o(1))\ln N$.
+*Remarks.* 1. For $n\ge3$ the set of the theorem has the same property for the sections by $\{x_1=s\}$, and iterated fibres give $C_0^n\ln^nN$; we do not need this. 2. Infinitely many scales are needed, in the following sense. If $W\subset\mathbb R$ is a finite union of $L$ disjoint closed intervals, then $\widehat{1_W}(\xi)=\frac{p(\xi)}{2\pi i\xi}$ with $p=\sum_l(e(-a_l\xi)-e(-b_l\xi))$, a trigonometric polynomial with $2L$ distinct frequencies. The mean value of $\lvert p\rvert$ is at least the mean value of $\lvert p\rvert^2$, which is $2L$, divided by $\max\lvert p\rvert\le2L$. As $\lvert p\rvert$ is almost periodic with mean value at least $1$, $\int_{-N}^N\lvert\widehat{1_W}\rvert\ge(\frac1\pi-o(1))\ln N$. 3. Numerical illustration for $n=1$, $r=\frac1{20}$, two steps with $M_1=16$ (`code_A/halftone_check.py`, output in `halftone_check.txt`): $\lVert\theta_1\rVert_A=5.38$; $B_2=20.58$, and $\lVert\theta_2\rVert_A=10.6,\,14.4,\,18.7,\,20.4$ for $M_2=128,\,512,\,2048,\,8192$, always below $B_2$; the part of $\widehat{\theta_2-\theta_1}$ in $\lvert\xi\rvert\le\frac12M_2$ has mass $0.24,\,0.29,\,0.0025,\,10^{-5}$; $\lvert S_2\rvert/\lvert S_1\rvert\approx0.155\le4r$. For the set $\{\theta_2\ge\frac12\}$ with $M_2=8192$, $\int_{-N}^N\lvert\widehat{1}\rvert$ is $5.40,\,5.51,\,5.56$ for $N=512,\,2048,\,4000$, a plateau at the height of $\lVert\theta_1\rVert_A$ up to $N\approx\frac12M_2$, while for an interval it grows like $\frac4{\pi^2}\ln N$.
 
 ---
 

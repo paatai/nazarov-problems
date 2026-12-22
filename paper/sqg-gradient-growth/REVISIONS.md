@@ -94,3 +94,17 @@ Before: `main.tex` md5 c0fbe144fc208141b42b19e5fcb8d285. After: `main.tex` 077bc
 | Audit 4, optional: G_𝕋(M) = G_ℝ(M) for every M | not used: it needs a second check | – |
 
 The same correction of credit (audit 4, 1) was made on the sheet N165.
+
+## Version 3, draft 1 (08:42 PT, 22 December 2026): new main theorem; not yet checked
+
+Version 2 is kept as `main_v2.tex`, `main_v2.pdf`, `STATUS_v2.md`.
+New: `main.tex` 7f0adb183d6f9bdbacfddf8572be4575, `main.pdf` d5bc875677efc51fbcb305c5739a23b6, 26 pages.
+
+| Version 2 | Version 3 |
+|---|---|
+| Theorem 1 (c(M/log M)^{1/2}) | replaced by Theorem 1 (every power a < 4/7), which follows from the new Theorem 2 (Sections 3–7) |
+| Proposition 3.1 (data MΘ₀) | Theorem 3; proof unchanged, now Section 8. Lemma 2.2 (change along trajectories) moved there as Lemma 8.1 |
+| Theorem 2 (torus and plane) | Theorem 4; proof unchanged, Section 9; the proof of Theorem 1 at its end is new |
+| Theorem 3 (small and moderate M) | Theorem 5; unchanged, Section 10 |
+| Section 1 | results, credit (new paragraph on the wave activity), idea of the proofs and open questions rewritten; the question and the paragraphs on known upper bounds, lower bounds and the inviscid equation are unchanged |
+| Section 2 | the symmetry argument is now Section 2.2; new: inequality (2.3) for convex functions, L^p bound (2.4) |

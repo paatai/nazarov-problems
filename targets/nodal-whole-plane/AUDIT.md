@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 **Question.** F. Nazarov, M. Sodin, *Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions* (2016), Section 1.1.3, part (a): is the volume of the nodal domain G_0 of the origin finite almost surely? Main case here: the random plane wave in the whole plane.
 
 ## Verdict (22 December 2026, 08:05 PT): VERIFIED — conditions for part (a); part (a) itself is not answered
-**Part (a) for the random plane wave stays open.** This target proves conditions that would suffice, and describes what must happen if the answer is negative. The hypotheses of these conditions are not known for the random plane wave.
+**Part (a) for the random plane wave stays open.** This target proves conditions that would suffice, and describes what must happen if the answer is negative. The hypotheses of these conditions are not known for the random plane wave. *One exception to "verified":* Theorem E for k ≥ 5 was checked by the hostile audit only.
 
 Let F be a planar stationary Gaussian field with a finite sixth moment of the spectral measure, without atoms, not carried by a line. a₄(r,R) is the probability that at least two components of {F>0} (so at least four nodal arcs) cross {r ≤ |x| ≤ R}; p(r,R) is the probability of a circuit of {F>0} in this annulus.
 - **Theorem A.** (a) holds if and only if p(r_j,R_j) ≥ c > 0 along some sequence r_j → ∞, R_j > r_j.
@@ -37,8 +37,8 @@ Let F be a planar stationary Gaussian field with a finite sixth moment of the sp
 | Theorem B | VALID | VALID, same route, slightly other annuli | (6), with proof |
 | Theorem C | VALID | VALID, same scheme (Tassion), other geometry | (9), idea |
 | Theorem D | VALID | VALID | (7), with proof; not the densities |
-| Theorem E for k ≤ 4, and its last statement | VALID | VALID, other proof | (8), in the form of the last statement; idea of the blind proof |
-| Theorem E for k ≥ 5 | VALID | not reconstructed | no |
+| Theorem E for k ≤ 4, and its last statement | VALID | VALID, other proof | (8); ideas of both proofs |
+| Theorem E for k ≥ 5 | VALID | not reconstructed | (8), with the words "for k ≥ 5 checked by the audit only" |
 | Corollaries 5.2, 7.3, 7.4 | VALID | not in the statements file | no |
 | Proposition F | VALID | VALID | no ((i) is known, (ii) is on the sheet in other words) |
 | Theorem G | VALID WITH FIXES (applied) | VALID, other proof | no (known in substance) |
@@ -48,7 +48,7 @@ Let F be a planar stationary Gaussian field with a finite sixth moment of the sp
 ## Fixes
 - F1–F8 (credit and wording; box lemma of Gandolfi, Keane and Russo; Tassion's remark; Eremenko, Jakobson and Nadirashvili; "ergodic" in place of "mixing"): applied by the constructor at 04:06 PT and checked.
 - F9–F14 (Theorem G known in substance; the degenerate case and the constant in Lemma 9.2; two details of the construction of the circuit; one sentence on the simulation; credit to Bollobás and Riordan): applied by the constructor at 07:37 PT and checked. The credit to Bollobás and Riordan is also on the sheet, at item (3).
-- Section 8 of the hostile audit contains a text for the sheet with the numbers (4)–(7). It is replaced by the text in the drafts named below: the numbers are now (6)–(9), because (4) and (5) belong to `nodal-domain-tail`, and item (8) is restricted to what both checks confirm.
+- Section 8 of the hostile audit contains a text for the sheet with the numbers (4)–(7). It is replaced by the text that is now on the sheet: the numbers are (6)–(9), because (4) and (5) belong to `nodal-domain-tail`, and item (8) names the part that was checked by the audit only.
 
 ## Known and new
 - New as far as we can tell: Theorem B, the second half of Theorem D, Theorem E and Corollary 7.4 (searches of 22 December 2026).
@@ -58,7 +58,10 @@ Let F be a planar stationary Gaussian field with a finite sixth moment of the sp
 ## Open
 - Part (a) for the random plane wave. By Theorem B a bound a₄(r,τr) ≤ 1/(30τ) for one τ > 1 and a sequence r → ∞ would be enough. For critical site percolation on the triangular lattice the exponent of the corresponding probability is 5/4 > 1. For the random plane wave not even lim sup a₄(R,κR) < 1 is known.
 - Whether the first alternative in Theorem E always holds.
-- A second check of Theorem E for five or more arcs and of Corollary 7.4 (not needed for the sheet).
+- A second check of Theorem E for five or more arcs (the sheet names this gap in the checks) and of Corollary 7.4 (not on the sheet).
+
+## Relation to N091
+`targets/large-components-lower` (recorded 22 December 2026, 08:20 PT; sheet N091, items (4)–(6)): its Theorem 2 is Theorem B on the sphere, at one scale. With its Theorem 1 the condition a₄ ≤ (1−δ)/m at one scale gives a lower bound of the conjectured order for the number of nodal components of this size. So the last statement of Corollary 7.4 has a second proof there, at every single large scale at which the condition holds. Both sheets use the same condition with the same constant, and both say that it is not known; the two texts were compared at the recording and agree. Theorem E uses the truncation and decorrelation lemmas of `targets/nodal-large-components` (sheet N091, "Averages decorrelate").
 
 ## Recorded
-Drafts for the sheet N093 (new Section 3.4, items (6)–(9)), the index entry, the log, the progress list and `catalog/openness/C2_nodal.md`: `/tmp/coord/drafts_N093a/`, 22 December 2026, 08:05 PT; the sheet is edited by the recorder of the other results on N093.
+22 December 2026, 08:42 PT: sheet N093 (head, first line of Section 3, new Section 3.4 with items (6)–(9), open questions, audit records, five references; 17 pages; `problem.tex` md5 84c1742975fcb03c44058fbb11901232), index entry `/tmp/coord/yaml/N093.yaml`, `/tmp/coord/log/N093.md`, `/tmp/coord/progress/N093.md`, one line in `catalog/openness/C2_nodal.md` (block P100-Q1). No statement in `paper/nodal-domains-bounded` is outdated by this record.

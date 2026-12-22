@@ -167,7 +167,7 @@ static bool check_range() {                              // claim 1: c < 1.84;  
     I p(PI_LO, PI_HI); return ok && (I(0.5)+sqrtI(I(0.25)+I(4.0)/sq(p))).hi() < 1.3096;
 }
 int main(int argc, char**argv) {
-    std::fesetround(FE_UPWARD); printf("range of c (section 4.7): %s\n", check_range() ? "OK" : "FAILED"); FILE*f = fopen(argv[1], "r"); Cert C; double last[3] = {0, 0, 0}; bool all = check_range(); double first[3] = {0, 0, 0};
+    std::fesetround(FE_UPWARD); printf("range of c (section 4.7): %s\n", check_range() ? "OK" : "FAILED"); printf("claim 2: M < 0.0212 for c-1 <= 1.17e-5 (section 7.1): %s\n", check_M2(0.0212, 1+1.17e-5) ? "OK" : "FAILED"); FILE*f = fopen(argv[1], "r"); Cert C; double last[3] = {0, 0, 0}; bool all = check_range() && check_M2(0.0212, 1+1.17e-5); double first[3] = {0, 0, 0};
     while (fscanf(f, "%d %lf %lf %lf %lf %lf %d %d", &C.kind, &C.c1, &C.c2, &C.M, &C.s, &C.L, &C.nl, &C.N) == 8) {
         auto rd = [&](std::vector<double>&v, int n) { v.resize(n); for (double&z : v) if (fscanf(f, "%lf", &z) != 1) exit(1); }; rd(C.lam, C.nl); rd(C.X, C.nl); rd(C.sg, C.N+1); rd(C.kp, C.N+1);
         bool ok = C.sg[0] == 0 && C.kp[0] == 0 && C.s > 0 && C.L > 0 && C.M > 0 && C.M < 1 && C.c1 > 1 && C.c1 < C.c2; for (double z : C.sg) ok = ok && z >= 0; for (double z : C.lam) ok = ok && z > 0;

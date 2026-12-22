@@ -51,4 +51,4 @@ if __name__ == '__main__':
             res = {n: feasible(a, n, G) for n in range(2, nmax + 1)}
             good = [n for n in res if res[n]]
             unk = [n for n in res if res[n] is None]
-            print(k, a, 'types', len(G), 'feasible n:', good[:25], '...' if len(good) > 25 else '', 'undecided', unk, flush=True)
+            print(k, a, 'types', len(G), 'infeasible n in 2..%d:' % nmax, [n for n in res if res[n] is False], 'undecided', unk, flush=True)

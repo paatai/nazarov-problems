@@ -8,7 +8,10 @@ All times are Pacific time, 22 December 2026.
 
 - Start 07:07 with `blind_statements_A3.md` only (level 1).
 - Partial version saved 08:15: Sections 1–4 are complete, Section 5 (the key direction) is open.
-- Not opened so far: `blind_hints_A3.md`, every other file of the folder, the sheet, the paper on almost intertwiners, git history. No literature search.
+- Level 1 ended 08:37 (90 minutes). State at that moment: Sections 1–4, the gluing Lemma 5.1, the exact Identity 5.2, the model case and the plan in Section 5 (all saved before 08:36, md5 01641028aaf9680600ace30c460b5795). The key claim (K) was not proved.
+- `blind_hints_A3.md` (level 2, md5 5ad404d4b8decd9dac2304199828ee8d) opened at 08:37.
+- First version (this one) 08:45.
+- Not opened: every other file of the folder (in particular `blind_hints_A.md`, which hint 1 mentions, and any other reconstruction), the sheet N013, the paper on almost intertwiners, git history. No literature search so far.
 
 ## 1. Verdict table (partial version)
 
@@ -16,8 +19,8 @@ All times are Pacific time, 22 December 2026.
 |---|---|
 | (c) ⇒ (a) | VALID, proof in Section 3 |
 | (a) ⇒ (b₃) | trivial |
-| (b₃) ⇒ (c) | reduced to the key claim (K) in Section 4; (K) NOT YET RECONSTRUCTED |
-| A₃′ | reduced to the same key claim (K) in Section 4 |
+| (b₃) ⇒ (c) | NOT RECONSTRUCTED in this version: reduced to the key claim (K) (Section 4), and (K) to a one-scale statement (Lemma 5.1); the one-scale statement is open |
+| A₃′ | conditional on (K) (Section 4.3), hence NOT RECONSTRUCTED in this version |
 
 Key claim (K): if μ is singular, has no atoms and (c) fails, then there is a bounded X on L²(μ) with rank(XU−UX) ≤ 3 such that D_N(X) does not tend to 0 weakly.
 
@@ -77,5 +80,7 @@ D_N(X) = −Φ_N∘C, C := [X,U]U^{−1} = X − UXU^{−1}, Φ_N(t) = (1/N)Σ_{
 Φ_N is a Fejér-type kernel: e^{it/2}Φ_N is real and even, Φ_N(t) ≥ c N for |t| ≤ 1/N, |Φ_N(t)| ≤ C/(N t²), and ∫Φ_N dt/2π = 1. So D_N(X) only sees the rank ≤ 3 operator C, smoothed at scale 1/N. For C with kernel v(x) − v(y): D_N(X) has the kernel −Φ_N(x−y)(v(x) − v(y)).
 
 **Model case (computed).** Pairs of tight clusters C_j, C_j′ at distance r, each of mass 1/(2L), pairs spaced 2π/L ≫ r; v = A on C_j′, 0 on C_j, smooth, A = 2rLa. The operator X with kernel (v(x)−v(y))/(1 − e^{i(x−y)}) has norm ≈ a (pair part) + O(A) (rest), and for N = π/r, ⟨D_N(X)1_{∪C_j}, 1_{∪C_j′}⟩ ≈ −(2/π)a ≠ 0.
+
+**Direction of attack for one scale (level 1, not finished).** Let θ be the inner function with (1+θ(z))/(1−θ(z)) = ∫(ξ+z)/(ξ−z)dμ(ξ) (μ singular probability measure). By Clark theory S ≅ the compressed shift on K_θ, S^M1 has on supp μ the values e^{iMx}·conj(1 − θ_M(x)) (θ_M = Taylor polynomial of degree M), and (1 − ζ̄S)^{−1}1 = (1 − conj θ(ζ))/(1 − ζ̄e^{ix}) on supp μ. So φ(S)1 automatically has the local amplitude |1 − θ(ζ)| = 2/|1+H(ζ)|, H(ζ) = ∫(ξ+ζ)/(ξ−ζ)dμ, which is about δ/μ(B(α,δ)) for ζ = (1−δ)e^{iα} — exactly the amplitude at which (v(x)−v(y))/(1−e^{i(x−y)}) is bounded — while ‖φ(S)‖ ≤ ‖φ‖_∞. Plan: φ = Σ_kε_k((1−|ζ_k|)/(1−ζ̄_kz))⁴ with points α_k at distance ~Kδ near the exceptional set of (c) at scale δ = r_m, N ~ 1/δ, and g = conj sgn of D_N(φ(S))1. Then −D_N(φ(S))1(x) = ∫Φ_N(x−y)(v(x)−v(y))dμ(y) should be ≳ ε on a fixed fraction of the exceptional set, and the gluing lemma gives (K). Open points: control of the conjugate part Im H (the amplitude can be smaller than δ/μ(B(x,δ)) if |Im H| ≫ Re H), and a lower bound for the integral without cancellation.
 
 **What is missing at this point:** a construction of (p_m, g_m, N_m) when (c) fails. In the model case "equal pairs of clusters at distance r, the pairs equally spaced at distance 1/L ≫ r" the operator X = g(E_L − E_d), g = ±1 on the two halves of each pair, E_L = averages over the pairs, E_d = projection onto fixed low frequencies, has all the properties, and N ~ 1/r.

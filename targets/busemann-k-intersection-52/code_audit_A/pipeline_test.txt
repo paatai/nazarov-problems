@@ -1,12 +1,18 @@
-n=2 k=0.7: error of (2) 1.3e-03 | Q^(n/2) int|g|^Q, Q=2,2.5,3,4,6: 0.99997 0.86376 0.79083 0.70060 0.57983 | (1+s)^(n/2) int g conj g(sqrt s .), s=.8,.4,.1: 0.99996+2e-07i 0.99993+5e-07i 0.99978+2e-06i
-      min over the rays of J[a]/(J[G](|A[a]|/A[G])^q) = 1.07309 (>= 1); int_S J[a_theta] / (omega J[G]) = 0.97055 (<= 1); int_S|F^|^q / its bound = 0.80413
-n=2 k=0.7: error of (2) 5.0e-05 | Q^(n/2) int|g|^Q, Q=2,2.5,3,4,6: 1.00000 0.96890 0.95410 0.94013 0.92935 | (1+s)^(n/2) int g conj g(sqrt s .), s=.8,.4,.1: 1.00000+7e-20i 1.00000+4e-19i 1.00000+3e-18i
-      min over the rays of J[a]/(J[G](|A[a]|/A[G])^q) = 1.00003 (>= 1); int_S J[a_theta] / (omega J[G]) = 0.99593 (<= 1); int_S|F^|^q / its bound = 0.98956
-n=2 k=0.3: error of (2) 1.3e-04 | Q^(n/2) int|g|^Q, Q=2,2.5,3,4,6: 0.99996 0.86494 0.79224 0.70118 0.57720 | (1+s)^(n/2) int g conj g(sqrt s .), s=.8,.4,.1: 0.99995+6e-08i 0.99993+1e-07i 0.99978+4e-07i
-      min over the rays of J[a]/(J[G](|A[a]|/A[G])^q) = 1.76203 (>= 1); int_S J[a_theta] / (omega J[G]) = 0.91234 (<= 1); int_S|F^|^q / its bound = 0.40846
-n=2 k=0.3: error of (2) 1.0e-04 | Q^(n/2) int|g|^Q, Q=2,2.5,3,4,6: 1.00000 0.96890 0.95410 0.94013 0.92935 | (1+s)^(n/2) int g conj g(sqrt s .), s=.8,.4,.1: 1.00000-1e-19i 1.00000-3e-19i 1.00000+3e-18i
-      min over the rays of J[a]/(J[G](|A[a]|/A[G])^q) = 0.99939 (>= 1); int_S J[a_theta] / (omega J[G]) = 0.98775 (<= 1); int_S|F^|^q / its bound = 0.97614
-n=3 k=1: error of (2) 2.1e-01 | Q^(n/2) int|g|^Q, Q=2,2.5,3,4,6: 6.33273 1.27160 0.96084 0.91751 0.87733 | (1+s)^(n/2) int g conj g(sqrt s .), s=.8,.4,.1: 5.36924+3e-02i 3.06376+6e-02i 1.00511-2e-02i
-      min over the rays of J[a]/(J[G](|A[a]|/A[G])^q) = 1.39895 (>= 1); int_S J[a_theta] / (omega J[G]) = 2.66060 (<= 1); int_S|F^|^q / its bound = 0.80817
-n=3 k=1: error of (2) 4.0e-01 | Q^(n/2) int|g|^Q, Q=2,2.5,3,4,6: 11.87715 1.84536 1.02300 0.94239 0.93595 | (1+s)^(n/2) int g conj g(sqrt s .), s=.8,.4,.1: 9.45940+5e-16i 4.30195+1e-15i 0.91773+3e-15i
-      min over the rays of J[a]/(J[G](|A[a]|/A[G])^q) = 1.26494 (>= 1); int_S J[a_theta] / (omega J[G]) = 4.07922 (<= 1); int_S|F^|^q / its bound = 0.83222
+n=2 k=0.7 complex, no symmetry
+  calibration 1.000000 | error of (2) 5.5e-03 | Q^(n/2) int|g|^Q: 0.99957 0.86377 0.79084 0.70060 0.57983 | (1+s)^(n/2) int g conj g(sqrt s .): 0.99951+4e-08i 0.99924+7e-08i 0.99767+1e-07i | min quotient in (3) 1.07481 | int_S J/(omega J[G]) 0.96534 | int_S|F^|^q / bound 0.80165
+  calibration 1.000000 | error of (2) 2.2e-03 | Q^(n/2) int|g|^Q: 0.99989 0.86378 0.79084 0.70060 0.57983 | (1+s)^(n/2) int g conj g(sqrt s .): 0.99988+4e-08i 0.99981+2e-08i 0.99941+2e-07i | min quotient in (3) 1.07480 | int_S J/(omega J[G]) 0.96910 | int_S|F^|^q / bound 0.80338
+n=2 k=0.7 even, not convex
+  calibration 1.000000 | error of (2) 2.5e-05 | Q^(n/2) int|g|^Q: 1.00036 0.96941 0.95451 0.94036 0.92943 | (1+s)^(n/2) int g conj g(sqrt s .): 1.00034+5e-18i 1.00007+2e-17i 0.99967+9e-17i | min quotient in (3) 1.00042 | int_S J/(omega J[G]) 0.99593 | int_S|F^|^q / bound 0.98954
+  calibration 1.000000 | error of (2) 2.6e-06 | Q^(n/2) int|g|^Q: 1.00036 0.96941 0.95451 0.94036 0.92943 | (1+s)^(n/2) int g conj g(sqrt s .): 1.00034+5e-18i 1.00007+2e-17i 0.99967+8e-17i | min quotient in (3) 1.00042 | int_S J/(omega J[G]) 0.99594 | int_S|F^|^q / bound 0.98954
+n=2 k=0.7 ellipse
+  calibration 1.000000 | error of (2) 3.2e-08 | Q^(n/2) int|g|^Q: 1.00000 1.00000 1.00000 1.00000 1.00000 | (1+s)^(n/2) int g conj g(sqrt s .): 1.00000+7e-19i 1.00000+4e-18i 1.00000+1e-17i | min quotient in (3) 1.00000 | int_S J/(omega J[G]) 1.00000 | int_S|F^|^q / bound 1.00000
+  calibration 1.000000 | error of (2) 9.0e-09 | Q^(n/2) int|g|^Q: 1.00000 1.00000 1.00000 1.00000 1.00000 | (1+s)^(n/2) int g conj g(sqrt s .): 1.00000+9e-19i 1.00000+4e-18i 1.00000+2e-17i | min quotient in (3) 1.00000 | int_S J/(omega J[G]) 1.00000 | int_S|F^|^q / bound 1.00000
+n=2 k=0.3 complex, no symmetry
+  calibration 1.000000 | error of (2) 5.1e-04 | Q^(n/2) int|g|^Q: 0.99956 0.86495 0.79225 0.70118 0.57720 | (1+s)^(n/2) int g conj g(sqrt s .): 0.99951+2e-08i 0.99924-2e-08i 0.99764-4e-07i | min quotient in (3) 1.76224 | int_S J/(omega J[G]) 0.91001 | int_S|F^|^q / bound 0.40789
+  calibration 1.000000 | error of (2) 1.5e-04 | Q^(n/2) int|g|^Q: 0.99989 0.86496 0.79225 0.70118 0.57720 | (1+s)^(n/2) int g conj g(sqrt s .): 0.99988+2e-08i 0.99981-1e-08i 0.99941-4e-09i | min quotient in (3) 1.76224 | int_S J/(omega J[G]) 0.91183 | int_S|F^|^q / bound 0.40812
+n=2 k=0.3 even, not convex
+  calibration 1.000000 | error of (2) 2.5e-06 | Q^(n/2) int|g|^Q: 1.00036 0.96941 0.95451 0.94036 0.92943 | (1+s)^(n/2) int g conj g(sqrt s .): 1.00034+5e-18i 1.00007+2e-17i 0.99967+9e-17i | min quotient in (3) 1.00099 | int_S J/(omega J[G]) 0.98781 | int_S|F^|^q / bound 0.97548
+  calibration 1.000000 | error of (2) 1.5e-07 | Q^(n/2) int|g|^Q: 1.00036 0.96941 0.95451 0.94036 0.92943 | (1+s)^(n/2) int g conj g(sqrt s .): 1.00034+5e-18i 1.00007+2e-17i 0.99967+8e-17i | min quotient in (3) 1.00099 | int_S J/(omega J[G]) 0.98782 | int_S|F^|^q / bound 0.97548
+n=2 k=0.3 ellipse
+  calibration 1.000000 | error of (2) 1.8e-07 | Q^(n/2) int|g|^Q: 1.00000 1.00000 1.00000 1.00000 1.00000 | (1+s)^(n/2) int g conj g(sqrt s .): 1.00000+1e-18i 1.00000+5e-18i 1.00000+2e-17i | min quotient in (3) 1.00000 | int_S J/(omega J[G]) 1.00000 | int_S|F^|^q / bound 1.00000
+  calibration 1.000000 | error of (2) 5.5e-08 | Q^(n/2) int|g|^Q: 1.00000 1.00000 1.00000 1.00000 1.00000 | (1+s)^(n/2) int g conj g(sqrt s .): 1.00000+7e-19i 1.00000+4e-18i 1.00000+1e-17i | min quotient in (3) 1.00000 | int_S J/(omega J[G]) 1.00000 | int_S|F^|^q / bound 1.00000

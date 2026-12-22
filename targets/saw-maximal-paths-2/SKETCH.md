@@ -102,3 +102,10 @@ path pays), free turn, flexible K_0-box, free region (re-linking with the same n
   path elsewhere. In part 2 this is solved by filling + re-linking, which needs q small.
 - d >= 3, sparse laws: replacing the segments between consecutive sites of positive weight by axis-parallel geodesics gives independent choices when the positive sites are in general
   position. The difficulty is the segments that cross the boundary of the box where one re-routes. Not finished.
+
+## (R_d), d >= 3: new idea (08:50 PT) that avoids mergers
+"Valid pair" trick: a piece has only two ends, so among three consecutive ports a, b, c on a line either (a,b) or (b,c) can be linked without closing a cycle. Greedy linking along lines on the boundary leaves at
+most about one third of the ports, and next to a remaining port the sites of the line are free. No cycle is ever closed, so no mergers are needed; the remaining strands go one layer deeper and the step is repeated.
+Edges of the cube: first follow the ORIGINAL strands inside the zone N_1 (boundary sites at distance <= 1 from the strata of codimension >= 2). Then the plates (rest of the faces) have private inward neighbours, and the
+inner cube has ports that are dense only on its strata of codimension >= 2 and sparse on its faces. A port on a stratum has at least two inward neighbours and at most one forbidden partner.
+To do: assignment of the remaining strata ports for all d.

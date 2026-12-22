@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Target jacobi-higher-order-general (problem N149), constructor A. Time: 22 December 2026, 08:40 PT.
+Main result: constructor_A.md (md5 c2fbd3816f7d83d7347292151ed3d2e4).
+
+Claims (complete proofs; black boxes: Nazarov-Peherstorfer-Volberg-Yuditskii 2005, Denisov 2004):
+1. Theorem A. For small finite perturbations of the free block Jacobi matrix (m x m blocks) the sum rule functional of the weight x^4 is comparable to M + Sum tr S_i^3, with explicit local X_i, Y_i, Z_i (M = sum of their squares) and S_i = (A_{i-1}-A_i)^2 + B_i^2.
+2. Theorem B. Exact condition for Lambda_A(J) < infinity for ALL J in the class of the sheet, if the zeros of A in [-2,2] are the zeros of T_m (multiplicity 4) and of U_m (multiplicity 2), any m >= 1: p_n -> 1, q_n -> 0, X, Y, Z in l^2 and S in l^3, formed from the blocks of T_m(J). m = 1 is Theorem 8 of the sheet; m = 2: +-sqrt2 with multiplicity 4 and 0 with multiplicity 2, e.g. A = x^2 (x^2-2)^4.
+3. One-sided versions for A <= C A_m and A >= c A_m.
+Not covered: other positions of the zeros, zeros at +-2, multiplicity > 4.
+
+Other files: SKETCH.md, blind_statements_A.md, blind_hints_A.md, code_A/ (evidence only).

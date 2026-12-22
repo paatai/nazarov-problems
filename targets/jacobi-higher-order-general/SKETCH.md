@@ -16,8 +16,8 @@ Started 22 December 2026, 07:08 PT; this file 07:58 PT. Main (and only) problem:
 Theorem A (matrix-valued). For finitely supported small perturbations of the free block Jacobi matrix with symmetric positive off-diagonal blocks, the x⁴ sum rule functional is comparable to M + Σ tr 𝒮_i³, with an explicit positive quadratic form M and 𝒮_i = (A_{i−1}−A_i)² + B_i².
 Theorem B. Exact condition for Λ_A(J) < ∞, all J ∈ 𝒥, when the zeros of A in [−2,2] are the zeros of T_m with multiplicity 4 and those of U_m with multiplicity 2 (m ≥ 1; m = 1 is Theorem 8 of the sheet; m = 2: ±√2 with multiplicity 4 and 0 with multiplicity 2).
 
-*Obstruction met on the way.* In the scalar case (m = 1) the cubic terms have a sign because l_n is negative on average. For matrices there is one more term, −6 tr(d[μ_a, μ_s]), without a sign and of the same order as the good terms. It turns out to be (3/2) tr([z,y][δy,δz]) up to small errors, where z, y are the two critical amplitudes; it is exactly balanced by the good terms (3/2) tr((z²+y²)((δz)²+(δy)²)).
-*Two-sided numerical test* (m = 1, 2; 40–90 sites; optimization of the ratio; natural coordinates): the ratio stays in [0.83, 1.28] for m = 1 and in [0.70, 1.84] for m = 2 (|dj| ≤ 0.2 and 0.1).
+*Obstruction met on the way.* In the scalar case (m = 1) the cubic terms have a sign because l_n is negative on average. For matrices there is one more term, −6 tr b[w,s], without a sign and of the same order as the good terms. It is exactly balanced by the good terms (proved: Lemma 2(7) of `constructor_A.md`; a pointwise identity of the type of a sum of squares).
+*Two-sided numerical test* (evidence only, `code_A/`): for symmetric blocks with entries ≤ 0.1 the ratio 2F/(M+Σ) stays in [0.144, 1.99] for m = 2 (80 blocks) and in [0.171, 1.75] for m = 3 (24 blocks); the constant ⅛ of the proof is the limit for long plateaus.
 
 ## What the result does not cover
 

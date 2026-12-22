@@ -1,11 +1,11 @@
 Curated by Paata Ivanisvili
 
-# N052(a) for 4/3 <= s < 3/2: reduction to a positivity statement for a kernel with a scale-dependent exponent
+# N052(a) for 4/3 <= s < 3/2: reduction to a statement about homogeneous kernels, with numerical evidence
 
 Constructor A, fourth part. Started Tuesday 22 December 2026, 05:55 PT; this version 08:45 PT. Supplement to `constructor_A.md` (= [A]; "[A, 4.5]" means Section 4.5 there; its audited text has md5 5b7bfee3ee863cacacdef634796fd4ee). Notation of [A].
 
-**Status: CONDITIONAL.** Theorem A4.1 (Section 1) is proved: if there is a "running system" (W,Ψ) with the positivity property (RF) for (s,d), then every nice reflectionless measure for the s-Riesz transform in R^d is zero, for 1<s<3/2. (RF) is a statement about explicit quadratic forms, without measures. It is NOT proved, and we do not know whether it is true. Section 3 shows that the choice of Ψ which gives [A, Theorem 4] for homogeneous W never satisfies (P1) for a running W; for homogeneous kernels in R^d, 3<=d<=6, the numerics suggest that other corrections with the needed properties exist (4.3); for a running kernel the numerical search was inconclusive (4.4). So N052(a) for s in [4/3+η_d,3/2) is NOT claimed.
-This replaces the conditional Proposition 10.1 of [A], whose hypothesis (RP) is harder to test.
+**Status: CONDITIONAL.** Proved: (1) Theorem A4.1: if there is a "running system" (W,Ψ) with the positivity property (RF) for (s,d), then every nice reflectionless measure for the s-Riesz transform in R^d is zero, for 1<s<3/2. (2) Proposition A4.2: the choice of Ψ which gives [A, Theorem 4] for homogeneous kernels never works for a running kernel. (3) Proposition A4.3: (RF) follows from a hypothesis (HF) which concerns only homogeneous kernels: a family of corrections, analytic in the exponent κ, for which 2-planes are null and the Mellin multipliers are positive, with bounds that are uniform in the degree. NOT proved: (HF) or (RF) for any pair (s,d) with s>=4/3; so N052(a) for s in [4/3+η_d,3/2) is NOT claimed. Numerical evidence (Section 4): for 3<=d<=6, s=1.4 and also other s for d=3, such homogeneous corrections exist for the first degrees (l<=16, in some cases l<=40); the uniform bounds and the analyticity were not checked.
+This replaces the conditional Proposition 10.1 of [A]; its hypothesis (RP) is about measures.
 
 ---
 
@@ -18,12 +18,12 @@ Let d>=3, 1<s<3/2, κ_c=2(2-s), so 1<κ_c<2 and s<3-s.
     |(r d/dr)^j W'(r)| <= C_j r^{-s-κ_1} for 0<r<=1,      |(r d/dr)^j W'(r)| <= C_j r^{-s-κ_2} for r>=1.
 
 For example W'(r)=r^{-s}exp(-∫_0^{log r}κ(t)dt) with a smooth κ that increases from κ_1 to κ_2, all derivatives of κ bounded and κ(t)-κ_1, κ(t)-κ_2 integrable at -∞, +∞ respectively. Put K_W(z)=W'(|z|)z/|z|=∇(W(|.|))(z). (At small scales K_W is comparable to K_{s+κ_1}, at large scales to K_{s+κ_2}: the exponent "runs" from s+κ_1 to s+κ_2.)
-Let Ψ:(0,∞)^2->R be Borel with |Ψ(p,q)|<=C(1+p^{-s-1})(1+q^{1-s-κ_1}). For y,z in R^d\{0}, y != z, put
+Let Ψ:(0,∞)^2->R be Borel, and suppose that there is a<d such that for every T>0, |Ψ(p,q)|<=C_T p^{-a}q^{-a} for 0<p,q<=T. For y,z in R^d\{0}, y != z, put
 
     𝒦(y,z) = ½[ |y|^{-s-1}y.K_W(y-z) + |z|^{-s-1}z.K_W(z-y) ]
              + ½[ Ψ(|y|,|y-z|) - Ψ(|y|,|z|) + Ψ(|z|,|y-z|) - Ψ(|z|,|y|) ],
 
-and for ρ bounded with compact support 𝒬_x(ρ)=∬𝒦(y-x,z-x)ρ(y)ρ(z)dydz. The integral converges absolutely, also after a further integration of ρ(x)𝒬_x(ρ) in x: 𝒦 is bounded by a sum of products of two factors among |y|^{-s-1}, |z|^{-s-1}, |y-z|^{-s-κ_1}, |y|^{1-s-κ_1}, |z|^{1-s-κ_1} and 1, in which no factor occurs twice for the same difference, and s+1<d, s+κ_1<3<=d.
+and for ρ bounded with compact support 𝒬_x(ρ)=∬𝒦(y-x,z-x)ρ(y)ρ(z)dydz. The integral converges absolutely, also after a further integration of ρ(x)𝒬_x(ρ) in x: on bounded sets 𝒦(y-x,z-x) is bounded by a sum of products of a power |·|^{-a'} of one of the differences y-x, z-x, y-z and a power |·|^{-a'} of another one, with a'<d (for the first bracket a'=max(s,s+κ_1)<3<=d).
 
 **(RF) for (s,d).** There are κ_1, κ_2, W, Ψ as above and 0<a_0<b_0 with
 
@@ -39,7 +39,7 @@ By translation 𝒬_x satisfies the same with y-x in place of y.
 *Remarks.* 1. For s<4/3 this is [A, Theorem 1]. New range: 4/3<=s<3/2 (for s<4/3+η_d the conclusion is known by [A, Theorem 5]).
 2. The moment condition in (P2) cannot be dropped for even degrees: 2-planes through 0 must be null for 𝒬_0, because for a 2-plane L the field K_W*H^2|_L vanishes on L (symmetry), and the null part of 𝒦 integrates to 0 against (H^2|_L)^3; for even l the function φ(|y|)Y has the integral ∫φ t dt∫_{L∩S}Y over L. For odd l planes do not require it, but the weaker (P2) stated here is enough for the theorem (see 2.4). It allows that all measures |y|^{2-d}g(y/|y|)dy are null; the solutions of 4.3 with zeros for all l have this property.
 3. It is enough to have (P1), (P2) for ρ>=0.
-4. If (RF) holds for (s,d'), it holds for (s,d), 3<=d<d', with the same W and Ψ: for ρ in C_c^∞(R^d) apply it to the functions ρ(y')ζ_h(y'') on R^{d'}, ζ_h an approximate identity in the additional variables, and let h->0 (𝒦 is locally integrable with respect to the 3-dimensional products because s+κ_1<3 and s+1<3). So one system in a large dimension serves all smaller dimensions.
+4. If (RF) holds for (s,d') with a constant a<3 in the bound for Ψ, it holds for (s,d), 3<=d<d', with the same W and Ψ: for ρ in C_c^∞(R^d) apply it to the functions ρ(y')ζ_h(y'') on R^{d'}, ζ_h an approximate identity in the additional variables, and let h->0 (𝒦 is locally integrable with respect to products of d-dimensional measures because a, s+κ_1<3<=d). So one system in a large dimension serves all smaller dimensions.
 
 ---
 
@@ -112,6 +112,7 @@ Substitute λ=α-β, ξ=(α+β)/2 (Jacobian 1), and take ρ'=ρ̄; since ρ̄^(w
 (c) *Positivity.* For ρ=ρ_1+iρ_2 with real ρ_j=g_jY, 𝒬_0(ρ,ρ̄)=𝒬_0(ρ_1)+𝒬_0(ρ_2)>=0, as 𝒬_0 is symmetric and real. With G(t)=g(e^t)e^{(d-γ_0)t} we have f=Ĝ, and g runs through C_c^∞(0,∞) if G runs through C_c^∞(R). So the right side of (3.2) is >=0 for all f in a dense subspace of the Schwartz space, hence for all Schwartz functions f (𝓗 has polynomial growth). Letting f tend to Σζ_jδ_{α_j} we see that the matrices (𝓗(α_j,α_k)) are positive semidefinite, for all finite sets of real α_j.
 (d) *Contradiction.* 𝓗(0,0)=c(κ_0)β_l(0;κ_0)=0. So |𝓗(0,α)|^2<=𝓗(0,0)𝓗(α,α)=0, that is c(κ_0-iα)β_l(α/2;κ_0-iα)=0 for all real α. As c is continuous and c(κ_0)>0, β_l(α/2;κ_0-iα)=0 for small |α|. Near ξ=0, k_l(ξ;κ) is analytic in (ξ,κ) for κ near κ_0 (the argument (l-1+κ/2)/2 of the second Γ-factor is not a non-positive integer), and β_l is even in ξ and vanishes at ξ=0; so β_l(ξ;κ)=b_l(κ)ξ^2+O(ξ^4) uniformly for κ near κ_0. Hence β_l(α/2;κ_0-iα)=b_l(κ_0)α^2/4+O(|α|^3), and b_l(κ_0)=0. But κ_0<3-s<2, s+κ_0<3<=d and s<3, so [A, (3.6)] (with κ_1 replaced by κ_0) gives β_l(ξ;κ_0)>=c_lξ^2 for |ξ|<=1 with c_l>0; so b_l(κ_0)>=c_l>0, a contradiction. QED
 
+*Numerical check* (`code_A4/check_prop_A42.py`, d=3, s=1.4, exponent from 0.9 to 1.5): (3.2) agrees with a direct evaluation of 𝒬_0 for l=1, 2, 3 (relative difference about 10^{-4}, the quadrature error), and on wide Gauss–Hermite functions G (ρ=|y|^{-1}G(log|y|)Y) the form has exactly one negative eigenvalue for l=0, 1, 2, 5.
 *Remark.* The proof uses only that 𝒬_0 depends linearly on W and that for a pure power it is the form of [A], which vanishes at ξ=0 on the line Re w=s+κ/2 but not identically. So a correction Ψ that satisfies (RF) cannot be obtained by superposition from the corrections of [A] for pure powers. In (P2) the null exponent has to be 2 at all scales, whereas for the pure power r^{-s-κ} it is s+κ/2.
 
 ---
@@ -145,17 +146,69 @@ We solved the corresponding semidefinite program for s=1.4 with an exponent runn
 *Zeros for all l, d=3:* there were solutions with c>0 for all the pairs tried with κ between κ_c-0.3 and 3-s, if the range of |y-z|/|y| in the program is wide enough (e^{±14} for κ close to 3-s or well below κ_c): s=1.35, κ=1, 1.45; s=1.4, κ=0.9, 1.3, 1.5, 1.55; s=1.45, κ=0.8, 1.48, 1.52; s=1.48, κ=1.49; s=1.49, κ=1.5 (L=16 or 24; s=1.4, κ=1.5 also with L=40). For s=1.4, |y-z|/|y| in [1/e,1], these h differ from the correction of [A] by at most about 1% for κ=1.3 and 5% for κ=1.5. For s=1.4 there were solutions of this kind also for d=4 (κ=1.3, 1.5), but none was found for d=5, 6 with κ=1.5.
 *Zeros for even l, L=16, s=1.4, κ=1.1, 1.2=κ_c, 1.5:* solutions with c>0 for d=3, 4, 5, 6. For d=8 only for κ=κ_c (with these bounds for h).
 So for 3<=d<=6 the numerics suggest that homogeneous corrections with null planes and positive multipliers exist for κ on both sides of κ_c, up to some κ>s. This is in contrast to the remark in [A, 10.4] that linear programs gave no positive form with null planes (see `errata_A.md`).
-*What it would give.* Suppose that such corrections h_κ exist for all κ in a vertical strip that contains [κ_1,κ_2] in its interior, analytic in κ and real for real κ, with M_l(ξ;κ)=(ξ^2+(κ-κ_c)^2/4)N_l(ξ;κ) for even l; put N_l=M_l for odd l. For a running W take Ψ=(1/2π)∫c(κ_0+iλ)Ψ_{κ_0+iλ}dλ, as in Section 3 (b), with κ_0=κ_c. Since ((α+β)/2)^2+(i(α-β)/2)^2=αβ, the kernel (3.2) is αβ·c(κ_c+i(α-β))N_l((α+β)/2;κ_c+i(α-β)) for even l. So for ρ=|y|^{2-d}G(log|y|)Y the form is exactly
-
-    𝒬_0(ρ,ρ̄) = (1/2π)∬ c(κ_c+i(α-β)) N_l((α+β)/2; κ_c+i(α-β)) ĝ(α) conj ĝ(β) dαdβ,     g=G' for even l,  g=G for odd l,
-
-that is, the form of the operator with the Weyl symbol 2π[N_l(ξ;κ_c-∂_t)w](t), w(t)=W'(e^t)e^{(s+κ_c)t}. In particular planes through 0 are null for every running W. If the exponent κ(t) of W varies slowly (on the scale 1/ε), this symbol is, up to a factor that varies slowly with t and relative errors O(ε), N_l(ξ;κ(t-log(1+l^2+ξ^2)^{1/2}))>0; so one expects the operator to be positive, uniformly in l, if N_l satisfies symbol estimates that are uniform in l, and (P1), (P2) would follow. [route, not proved]
+*What it gives.* Section 5 shows that a family of such corrections, analytic in κ and with bounds that are uniform in l, would imply (RF), and so N052(a) for these s and d.
 
 **4.4. The full problem [numerical, inconclusive].** We also looked for Ψ directly for a running W, by semidefinite programming in the variables log|y|, log|y-z| for degrees l<=L on a window [e^{-T},e^{T}]; for even l the mode |y|^{2-d}Y was projected out. With L=16, T=10 the program was feasible with clear margins for (d,s)=(3,1.35), (3,1.4), (3,1.45), (4,1.4), (4,1.5), (4,1.8), (6,1.45), but not for d=12. The solutions did not survive a finer test: for (d,s)=(3,1.4), checked on T=14 with a finer grid, the form was positive for l<=16 but strongly negative for l>=20. Runs with other parametrizations gave forms that were positive for 2<=l<=64 but negative for l=0,1 (d=3, s=1.4), or no feasible point (d=4, s=1.45). A part of these failures comes from the discretization (near the diagonal y=z the coefficient of -|y|^{-s-1}W(|y-z|) in Ψ has to be 1-κ_loc/2, κ_loc the local exponent of W at the scale |y-z|). So we cannot say whether (RF) holds for some (s,d).
 
 ---
 
-# 5. What is missing
+# 5. From homogeneous corrections to a running kernel (proved under a hypothesis on homogeneous kernels)
 
-(RF) for a single pair (s,d) with 4/3<=s<3/2. It would give N052(a) and N047 for this s in dimension d (and in all dimensions 3<=d'<=d by Remark 4 in Section 1) and, since the set of admissible s is open [A, B.5], also for s in a neighbourhood.
-A concrete route: (i) prove that corrections h_κ as in 4.3 exist for all κ in a strip around [κ_1,κ_2], κ_1<κ_c<s<κ_2, with multipliers that are positive (after the division by ξ^2+(κ-κ_c)^2/4 for even l) and satisfy symbol estimates that are uniform in l and κ; for 3<=d<=6 the numerics in 4.3 support this; (ii) prove the positivity of the operator in 4.3 for a slowly varying exponent. By Proposition A4.2 the correction of [A] cannot be used if κ != κ_c. Both steps concern explicit kernels only, not measures.
+**Hypothesis (HF) for (s,d)** (d>=3, 1<s<3/2). There are 0<κ_-<κ_c and s<κ_+<3-s, numbers b in [0,κ_-/2), N_0 and δ in (0,1/2] with δ>(κ_+-κ_-)/4, and functions h_κ on (0,∞) for κ in the strip S={κ_-<Re κ<κ_+}, such that:
+(a) κ->h_κ(x) is analytic in S, h_κ is locally Lipschitz in x and real for real κ, and |h_κ(x)|+x|h_κ'(x)|<=C(1+|Im κ|)^{N_0}x^{1-s-Re κ}(1+x)^b (so for real κ the homogeneous form below is given by an integrable convolution kernel in log|y| in each degree).
+(b) For real κ in S let M_l(ξ;κ) be the multipliers (4.3) of the homogeneous form with W_κ(r)=-r^{1-s-κ}/(s+κ-1) and Ψ_κ(p,u)=p^{-2s-κ}h_κ(u/p). They extend analytically to |Im ξ|<δ, κ in S, and M_l(i(κ-κ_c)/2;κ)=0 for all even l if |κ-κ_c|/2<δ.
+(c) Put N_l(ξ;κ)=M_l(ξ;κ)/(ξ^2+(κ-κ_c)^2/4) for even l and N_l=M_l for odd l, ⟨ξ⟩=(1+l^2+ξ^2)^{1/2}, and μ_l(ξ)=⟨ξ⟩^{s-d-3} for even l, μ_l(ξ)=(1+ξ^2)⟨ξ⟩^{s-d-3} for odd l. Then N_l(ξ;κ)=⟨ξ⟩^κν_l(ξ;κ) with
+
+    |∂_ξ^jν_l(ξ;κ)| <= C_j(1+|Im κ|)^{N_j} μ_l(Re ξ)(1+|ξ|)^{-j}   (|Im ξ|<δ, κ in S, j>=0),      ν_l(ξ;κ) >= c_0 μ_l(ξ)   (ξ in R, κ in S real),
+
+and the constants C_j, N_j, c_0>0 do not depend on l.
+
+**Proposition A4.3.** If (HF) holds for (s,d), then (RF) holds for (s,d). Hence every nice reflectionless measure for the s-Riesz transform in R^d is zero.
+
+So N052(a) for one s in [4/3,3/2) follows from a statement about homogeneous kernels only, that is, about the solutions h_κ of one linear equation for functions of one variable (for d=3 and zeros for all l this is (4.2)) and the positivity of their multipliers. For s>=4/3 one has κ_c<=s<κ_+, so κ on both sides of κ_c are needed.
+
+*Proof.* C denotes constants that do not depend on l and ε.
+**Step 1: the running system.** Fix κ_1 in (κ_-,κ_c) and κ_2 in (s,κ_+); then (κ_2-κ_1)/4<δ. For 0<ε<=1 let κ_ε(t)=κ_1+½(κ_2-κ_1)(1+tanh(εt)), w(t)=exp(-∫_0^t(κ_ε-κ_c)), W'(r)=r^{-s-κ_c}w(log r), W(∞)=0. As t->∓∞, w(t) is comparable to e^{-(κ_1-κ_c)t}, e^{-(κ_2-κ_c)t}, and all derivatives of log w are bounded; so W satisfies the bounds of Section 1. Let c(κ)=∫w(t)e^{(κ-κ_c)t}dt, κ_1<Re κ<κ_2, as in Section 3 (b). As w is analytic for |Im t|<π/(2ε), |c(κ_c+iλ)|<=C_εe^{-c_ε|λ|}. Put
+
+    Ψ(p,u) = (1/2π)∫_R c(κ_c+iλ) p^{-2s-κ_c-iλ} h_{κ_c+iλ}(u/p) dλ.
+
+By (a), for p,u<=T, |Ψ(p,u)|<=C_{ε,T}p^{-s-1-b}u^{1-s-κ_c}, and s+1+b<s+1+κ_c/2=3<=d, s+κ_c-1=3-s<3. So Ψ is allowed in Section 1.
+**Step 2: the form.** Let Y be a real spherical harmonic of degree l with norm 1 and ρ=|y|^{2-d}G(log|y|)Y, G in C_c^∞(R). As in Section 3, 𝒬_0(ρ,ρ̄)=(1/2π)∫c(κ_c+iλ)B^{κ_c+iλ}(ρ,ρ̄)dλ, where B^κ is the bilinear form for (W_κ,Ψ_κ). By (a) B^κ is analytic in κ in S, and by (b) and polarization B^κ(ρ,ρ')=∫M_l(ξ;κ)ρ^(s+κ/2+iξ)ρ'^(s+κ/2-iξ)dξ for real κ in S, hence for all κ in S. Here ρ^(2+iα)=Ĝ(α)=∫G(t)e^{-iαt}dt. The substitution of Section 3 (b) with κ_0=κ_c gives the kernel c(κ_c+i(α-β))M_l((α+β)/2;κ_c+i(α-β)). For even l, ((α+β)/2)^2+(i(α-β))^2/4=αβ, and αβĜ(α)conj Ĝ(β)=Ĝ'(α)conj Ĝ'(β). So in all cases
+
+    𝒬_0(ρ,ρ̄) = (1/2π)∬ c(κ_c+i(α-β)) N_l((α+β)/2;κ_c+i(α-β)) ĝ(α) conj ĝ(β) dαdβ = ⟨A_l g,g⟩,     g=G' (l even),  g=G (l odd),
+
+where A_l=Op^W(a_l) is the Weyl quantization, ⟨Op^W(a)g,g⟩=(1/2π)∭a((t+t')/2,ξ)e^{iξ(t-t')}g(t')ḡ(t)dtdt'dξ, of a_l(t,ξ)=∫c(κ_c+iλ)N_l(ξ;κ_c+iλ)e^{-iλt}dλ. With L(ξ)=log⟨ξ⟩ and N_l=⟨ξ⟩^κν_l this is
+
+    (5.1)   a_l(t,ξ) = 2π⟨ξ⟩^{κ_c} (P_ξw)(t-L(ξ)),      (P_ξw)(t)=(1/2π)∫c(κ_c+iλ)ν_l(ξ;κ_c+iλ)e^{-iλt}dλ.
+
+**Step 3: the symbol.** *For |Im t|<=1 and |Im ξ|<δ, P_ξw(t)=w(t)[ν_l(ξ;κ_ε(t))+εr_l(t,ξ)] with |∂_t^i∂_ξ^jr_l|<=C_{ij}ε^iμ_l(Re ξ)(1+|ξ|)^{-j}.*
+Let e_κ(t)=e^{-(κ-κ_c)t}, let M be large, κ_-<κ_-'<κ_1, κ_2<κ_+'<κ_+, and
+
+    K(v)=(1/2πi)∫_{Re κ=κ'} ν_l(ξ;κ)(9-(κ-κ_c)^2)^{-M}e^{-(κ-κ_c)v}dκ,     κ_-'<=κ'<=κ_+'.
+
+Since |κ_c|, |3-s-κ_c|<=2, |9-(κ-κ_c)^2|>=c(1+|κ|^2) in S, so K does not depend on κ' and |∂_ξ^jK(v)|<=C_jμ_l(Re ξ)(1+|ξ|)^{-j}min(e^{-(κ_+'-κ_c)v},e^{-(κ_-'-κ_c)v}). The operator Pf=K*(9-∂^2)^Mf is defined for functions f whose derivatives are O(e^{-(κ_1-κ_c)t}+e^{-(κ_2-κ_c)t}); it satisfies Pe_κ=ν_l(ξ;κ)e_κ for κ_-'<Re κ<κ_+', and by Fubini Pw=P_ξw.
+Fix t, and let w_t(t_1)=w(t)e^{-(κ_ε(t)-κ_c)(t_1-t)}. Then (Pw_t)(t)=w(t)ν_l(ξ;κ_ε(t)). Moreover w(t_1)/w_t(t_1)=exp(-∫_t^{t_1}(κ_ε-κ_ε(t))), |κ_ε^{(j)}|<=C_jε^j for j>=1, and w(t_1)/w(t), w_t(t_1)/w(t) lie between e^{-(κ_1-κ_c)(t_1-t)} and e^{-(κ_2-κ_c)(t_1-t)}. So |(9-∂^2)^M(w-w_t)(t_1)|<=Cε(1+|t_1-t|)^{C}w(t)max(e^{-(κ_1-κ_c)(t_1-t)},e^{-(κ_2-κ_c)(t_1-t)}), and with the bound for K the case i=j=0 follows. As a function of t, w(t)^{-1}(9-∂^2)^M(w-w_t)(t-v) depends only on the values of κ_ε on t+[-|v|,|v|]; so each ∂_t gives a factor ε (and powers of 1+|v|), and ∂_ξ falls on ν_l. The same estimates hold for |Im t|<=1, because Re κ_ε(t) stays in (κ_1,κ_2) there for ε<=1/2 and |Im κ_ε(t)|<=Cε.
+**Step 4: normalization.** Let l_*=(1+l^2)^{1/2}, b_l(t)=(2πl_*^{κ_c}w(t-log l_*))^{1/2} and φ=b_lg. Then ⟨A_lg,g⟩=⟨Ã_lφ,φ⟩ with Ã_l=b_l^{-1}A_lb_l^{-1}. The conjugation multiplies the kernel of A_l at (t,t') by b_l(t)^{-1}b_l(t')^{-1}=b_l(T)^{-2}(1+εQ(T,u)), T=(t+t')/2, u=t-t', where |∂_T^i∂_u^jQ|<=C_{ij}ε^i(1+|u|)^2e^{(κ_2-κ_1)|u|/4}, because (log b_l)''=-½κ_ε'(·-log l_*).
+By (5.1), Step 3 and δ<=1/2, a_l(T,ξ) is analytic for |Im ξ|<δ, with the same bounds as for real ξ (for |Im ξ|<=1/2 the real part of L(ξ) differs from log⟨Re ξ⟩ by O(1), and |w(t+iy)|<=Cw(t) for |y|<=1). As (κ_2-κ_1)/4<δ, one can multiply the kernel by εQ (split smoothly into a part supported in u>-1 and one in u<1) and shift the ξ-contour by ±iδ', (κ_2-κ_1)/4<δ'<δ; this changes the symbol by ε times a symbol with the same bounds as b_l(T)^{-2}a_l. So Ã_l=Op^W(ã_l) with
+
+    ã_l(t,ξ)=E(t,ξ)[ν_l(ξ;κ_ε(t-L(ξ)))+O(ε)μ_l(ξ)],      E(t,ξ)=(⟨ξ⟩/l_*)^{κ_c}w(t-L(ξ))/w(t-log l_*)=exp(∫_{t-L(ξ)}^{t-log l_*}κ_ε(r)dr).
+
+With m_l=Eμ_l and θ(ξ)=min(1,ε(1+log(⟨ξ⟩/l_*))) we get for ε<=ε_1
+
+    (5.2)   ã_l >= (c_0/2)m_l,     |∂_t^i∂_ξ^jã_l| <= C_{ij}θ(ξ)^i(1+|ξ|)^{-j}m_l,
+
+because ∂_tE=(κ_ε(t-log l_*)-κ_ε(t-L(ξ)))E and ∂_ξE=κ_ε(t-L(ξ))L'(ξ)E.
+**Step 5: positivity.** Let g=θ(ξ)^2dt^2+(1+|ξ|)^{-2}dξ^2. These metrics are slowly varying and temperate, and m_l is an admissible weight for them, with constants that do not depend on l and ε: |ξ-ξ'|<=g^σ_X(X-X')^{1/2} (as θ<=1), (1+|ξ|)/(1+|ξ'|) and θ(ξ)/θ(ξ') are bounded by C(1+|ξ-ξ'|), and E(t,ξ)/E(t',ξ) is at most C if |t-t'|<=1 and at most (⟨ξ⟩/l_*)^{κ_2-κ_1}<=C(1+(1+|ξ|)|t-t'|)^{2} otherwise. The uncertainty parameter h=θ(ξ)/(1+|ξ|) is at most Cε (for |ξ|<=l_* one has θ<=2ε, for |ξ|>=l_* θ/|ξ|<=Cε(1+log(|ξ|/l_*))/|ξ|). By (5.2) β_l=ã_l^{1/2} is in S(m_l^{1/2};g), uniformly in l and ε<=ε_1. By the calculus of Weyl operators [Hö85, Theorems 18.5.4, 18.6.3] Ã_l=Op^W(β_l)^*Op^W(β_l)+Op^W(ρ_l) with ρ_l in S(εm_l;g). For small ε, Op^W(β_l)Op^W(β_l^{-1}) and Op^W(β_l^{-1})Op^W(β_l) differ from the identity by operators in Op^W(S(ε;g)) of small norm, so by the Wiener property of Op^W(S(1;g)) [BC94] Op^W(β_l) has an inverse in Op^W(S(m_l^{-1/2};g)), with uniform seminorms, and |⟨Op^W(ρ_l)φ,φ⟩|<=Cε||Op^W(β_l)φ||^2. All constants are uniform in l. Hence there is ε_0>0 such that for ε=ε_0 and all l
+
+    (5.3)   𝒬_0(ρ,ρ̄) = ⟨Ã_lφ,φ⟩ >= ½||Op^W(β_l)φ||^2,     φ=b_lg,   ρ=|y|^{2-d}G(log|y|)Y.
+
+**Step 6: (P1) and (P2).** Let ρ in C_c^∞(R^d\{0}) be real, ρ=Σρ_{lm}Y_{lm} with an orthonormal basis of real spherical harmonics. 𝒦 is rotation invariant, so for the partial sums ρ_N of this series 𝒬_0(ρ_N)=Σ_{l<=N}𝒬_0(ρ_{lm}Y_{lm})>=0; since ρ_N->ρ uniformly with supports in a fixed compact set of R^d\{0}, 𝒬_0(ρ)>=0 by dominated convergence. For ρ in C_c^∞(R^d) use ρ(1-χ(·/η)), η->0, and dominated convergence. This is (P1).
+Let φ_1 in C_c^∞(0,∞), ∫φ_1(t)t dt=0, and Y as above; we may assume that Y belongs to the basis, and by the previous argument it is enough to treat ρ in C_c^∞(R^d\{0}). Only the component ρ_YY of ρ contributes to ∫φ_1(|y|/r)Yρdy, and 𝒬_0(ρ)>=𝒬_0(ρ_YY). Write ρ_YY=|y|^{2-d}G(log|y|)Y. Then ∫φ_1(|y|/r)Yρdy=r^2∫Φ_0(t-log r)G(t)dt with Φ_0(v)=φ_1(e^v)e^{2v} in C_c^∞(R), ∫Φ_0dv=∫φ_1t dt=0. So Φ_0=-Φ_1' with Φ_1 in C_c^∞(R), and for even l the integral is r^2∫Φ_1(t-log r)g(t)dt; for odd l it is r^2∫Φ_0(t-log r)g(t)dt. For ζ in C_c^∞(R) and 1<=r<=2, |∫ζ(t-log r)g(t)dt|=|⟨φ,b_l^{-1}ζ(·-log r)⟩|<=C(l,ζ)||Op^W(β_l)φ||, since Op^W(β_l) has an inverse in Op^W(S(m_l^{-1/2};g)) and b_l^{-1}ζ(·-log r) is in the Schwartz space, with bounded seminorms. By (5.3) this gives (P2), for any interval (a_0,b_0). QED
+
+---
+
+# 6. What is missing
+
+(HF) for a single pair (s,d) with 4/3<=s<3/2. It would give N052(a) and N047 for this s in dimension d and, since the set of admissible s is open [A, B.5], also for s in a neighbourhood. (HF) concerns only homogeneous kernels. For 3<=d<=6 the numerics in 4.3 support its algebraic part (existence of h_κ for real κ, zeros and positivity of the multipliers for the first degrees); the uniform bounds in l, the analyticity in κ and the growth condition in (a) were not checked. By Proposition A4.2 the correction of [A] cannot be used if κ != κ_c. Whether (HF) can hold for large d is not clear (for d=8 the program found solutions only for κ=κ_c).
+
+*References.* [Hö85] L. Hörmander, *The analysis of linear partial differential operators III*, Springer, 1985. [BC94] J.-M. Bony, J.-Y. Chemin, *Espaces fonctionnels associés au calcul de Weyl–Hörmander*, Bull. Soc. Math. France 122 (1994), 77–118.

@@ -1,7 +1,7 @@
 # Hostile audit A of sparse-information-loss-4, test 1 (Theorem 1, n=1, m=3). Usage: python3 theorem1_pointwise.py
 # D = R^(3)-R^(2) has the kernel (y2-y3)/((x-y1)^2+(x-y2)^2+(x-y3)^2)^2. For a random finite Carleson family S of dyadic intervals, sets E_R in R, G_R in R-2|R|
 # (disjoint, chosen greedily) and random f1,f2,f3>=0 we compute the diagonal sum (2.3), Sum_R <f2>_R <f3>_R D(f1,1_{E_R},1_{G_R})(x), and compare it with A_{S,3}(f1,f2,f3)(x).
-# Claims: every term is >=0 for every x, and the sum is >= c A_{S,3} on the line. Also: |v|<=Mf2, |u|<=5 Mf3 for all signs, and E X_eps = (2.3) (Monte Carlo).
+# Claims: every term is >=0 for every x, and the sum is >= c A_{S,3} on the line. Also: |v|<=Mf2, |u|<=5 Mf3 for all signs (M uncentred).
 import numpy as np
 rng = np.random.default_rng(3); LEV = 7; n0 = 2**LEV; h = 1./n0; OFF = 2*n0; NC = 5*n0; xc = (np.arange(NC)+.5)*h-2.   # cells of [-2,3); [0,1) are the cells OFF..OFF+n0-1
 def family(kind):
@@ -36,7 +36,9 @@ for kind in ('chain', 'random', 'mixed'):
         for R in S:
             d = D(f[0], E[R], Gm[R], X)*av(f[1], R)*av(f[2], R); mint = min(mint, d.min()/max(d.max(), 1e-300)); B += d; k, j = R; A += av(f[0], R)*av(f[1], R)*av(f[2], R)*((X >= j*2.**-k) & (X < (j+1)*2.**-k))
         ok = A > 0; worst = min(worst, (B[ok]/A[ok]).min())
-    M = lambda q: np.max([np.array([q[max(0, i-r):i+r+1].sum()/(2*r+1) for i in range(NC)]) for r in list(range(0, 8))+[2**s+e for s in range(3, 9) for e in (-1, 0, 1)]+[320, 384, 448, 512, 640]], axis=0)
+    def M(q):   # uncentred maximal function over all intervals of cells
+        P = np.concatenate([[0], np.cumsum(q)]); a = np.arange(NC)[:, None]; b = np.arange(NC)[None]; av2 = np.where(b >= a, (P[1:][None]-P[:-1][:, None])/np.maximum(b-a+1, 1), 0.)
+        sm = np.maximum.accumulate(av2[:, ::-1], axis=1)[:, ::-1]; sm = np.where(b >= a, sm, 0); return np.maximum.accumulate(sm, axis=0)[np.arange(NC), np.arange(NC)]
     v = np.zeros(NC); u = np.zeros(NC)
     for R in S: v[E[R]] = av(f[1], R); u[Gm[R]] = av(f[2], R)
-    print(f'{kind:7s} #S={len(S):3d}: min over x of (2.3)/A_S = {worst:.4f};  min term / max term = {mint:.2e} (>=0);  max |v|/(3 Mf2) = {np.max(v/(3*M(f[1])+1e-12)):.2f}, max |u|/(5 Mf3) = {np.max(u/(5*M(f[2])+1e-12)):.2f}', flush=True)
+    print(f'{kind:7s} #S={len(S):3d}: min over x of (2.3)/A_S = {worst:.4f};  min term / max term = {mint:.2e} (>=0);  max |v|/Mf2 = {np.max(v/(M(f[1])+1e-12)):.2f}, max |u|/(5 Mf3) = {np.max(u/(5*M(f[2])+1e-12)):.2f}', flush=True)

@@ -4,14 +4,17 @@ Curated by Paata Ivanisvili
 
 Statements: `targets/trace-reconstruction-order/blind_statements_A.md`, md5 ba3a149f19596c614660fb56e1914933 (read at 06:11 PT, unchanged at 08:21 PT).
 Hints: `blind_hints_A.md`, md5 d60cbe2ebd60ed9df4f2da9883557a7c. Times: Pacific time, 22 December 2026; first session 06:10 to 07:50, second session
-from 08:08 (first complete version saved at 08:27).
+08:08 to 08:36 (first complete version saved at 08:27; then all sections were read again and Section 3 was corrected).
 **Levels.** Proposition 3, the case k = 1 of Theorem 1 and the deductions in Sections 4 and 5: level 1. Theorem 1 for k >= 2: level 2. The hints
 were opened at 07:44 PT for Theorem 1 only. The proof in Section 3 follows the hints; all steps are proved here, and one sentence of hint 3 is
 corrected (Section 3.3).
 Apart from the statements and the hints no file of the target folder was opened. At 07:47 PT a check of my own files listed the names of the
 files whose names start with "blind"; I saw that `blind_statements_A2.md` and a folder `code_blind_A2` exist and did not open them. Published papers
-opened: Nazarov and Peres (arXiv:1612.03599) and De, O'Donnell and Servedio (arXiv:1612.03148). No search of the literature was made, and no
-computation was used.
+opened: Nazarov and Peres (arXiv:1612.03599) and De, O'Donnell and Servedio (arXiv:1612.03148). No search of the literature was made.
+The proofs use no computation. As a check of single steps, `code_blind_A/check_steps.py` (output `check_steps.txt`, run at 08:33 PT) tests: (3.2) and
+Lemma 3.1 for b = 2 and |T| <= 3 against the concatenated words (all T for a word of length 40, random triples for two longer words); the Claim
+of 3.4 in exact integers on 65025 random lines with b <= 3 and k <= 5, of which 21319 have other active children of v in the cluster; and Lemma 3.2 for
+some p, m <= 256, i <= 4. No assertion failed. The final inequality of Theorem 1 was not tested numerically.
 
 ## Verdicts
 

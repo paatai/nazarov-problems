@@ -245,7 +245,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-bilipschitz/` — N082: The NPS quasiconformal factorization map is not uniformly Lipschitz
 - `targets/nodal-concentration-log/` — N087: Exponential concentration of the number of nodal domains of random spherical harmonics: the optimal exponent of ε is 1; N225: Variance of the number of components of level sets of Gaussian fields: volume order for bounded spectral densities, larger orders in general, also for nodal sets of isotropic fields
 - `targets/nodal-small-diameter-components/`
-- `targets/nodal-whole-plane/`
 - `targets/odd-congruent-rectangle/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/p-harmonic-relaxation-2/`
@@ -369,6 +368,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Invariant random colourings of Cayley graphs can need arbitrarily many colours](paper/invariant-colouring-gap/main.pdf) | N194 | 17 | final |
 | [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture](paper/jacobi-higher-order-szego/main.pdf) | N149 | 24 | final |
 | [The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) | N076 | 25 | final |
+| [Lower bounds for large nodal components of random spherical harmonics](paper/large-nodal-components-lower/main.pdf) | — | 14 | in preparation |
 | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf) | N141, N142 | 13 | final |
 | [Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov](paper/lattice-lebesgue/main.pdf) | N223 | 15 | final |
 | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) | N162 | 21 | final |

@@ -43,7 +43,8 @@ positive multiples of the spectral measure of a nonnegative covariance, under mi
 $b>2$. If the field has the symmetries of the square and its covariance is $O(|x|^{-\beta})$ with $\beta>4$, then $\P\{\operatorname{vol}(G_0)>t\}\le C't^{-c'}$ with some $c'>0$.
 For additive fields $g_1(x_1)+g_2(x_2)$ with equal variances and some decay of correlations,
 $\P\{\operatorname{vol}(G_0)>t\}=t^{-\eta/(2-\eta)+o(1)}$ with $\eta=\frac12\bigl(5-\sqrt{13+4\sqrt5}\bigr)$. In the
-whole plane the random plane wave remains open (see Section~\ref{sec:ours}).
+whole plane the random plane wave remains open (see Section~\ref{sec:ours}); it would be enough that four nodal arcs cross $\{r\le|x|\le\tau r\}$ with probability at most $1/(30\tau)$ for one $\tau>1$
+and a sequence $r\to\infty$ (Section~\ref{sec:cond}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -130,7 +131,7 @@ monochromatic case $h_1$), it is not known whether there is percolation at criti
 \end{itemize}
 
 \section{Our progress}\label{sec:ours}
-verified (passed hostile audit and blind reconstruction) --- partial results for $m=2$.
+verified (passed hostile audit and blind reconstruction) --- partial results for $m=2$. One exception: item (8) in Section~\ref{sec:cond} was for $k\ge5$ checked by the audit only.
 
 \subsection{In the plane cut along a ray all nodal domains are bounded}\label{sec:slit}
 A \emph{path to infinity} is a continuous $\gamma:[0,\infty)\to\R^2$ with $|\gamma(t)|\to\infty$ as $t\to\infty$. Its \emph{argument} about $x\in\R^2$ is a continuous branch of
@@ -436,10 +437,86 @@ order-statistics method, extended to the full plane, gives $\eta$ again. For cor
 \cite{Pet08} found the exponent $(5-\sqrt{17})/4$; for arbitrary label probabilities the same exponents were obtained by Jandhyala \cite{Jan26} (unrefereed). The
 duality argument in (5) is standard.
 
+\subsection{In the whole plane: conditions that would suffice for the random plane wave}\label{sec:cond}
+\begin{quote}
+\textbf{Conditional results} (December 2026). They do not answer (a) for the random plane wave.
+
+Let $F$ be a centred stationary Gaussian field on $\R^2$ whose spectral measure $\rho$ has no atoms, is not carried by a line through $0$ and satisfies $\int|\lambda|^6d\rho<\infty$; for
+instance the random plane wave. For $0<r<R$ let $a_4(r,R)$ be the probability that at least two different components of $\{F>0\}\cap\{r\le|x|\le R\}$ meet both boundary circles; up to a null set
+this means that at least four nodal arcs cross the annulus.
+\begin{itemize}
+\item[(6)] \emph{A criterion.} If for some $K>3$ there are $\epsilon>0$ and arbitrarily large $R$ with $a_4(2R,(K-1)R)\le(1-\epsilon)/\lceil2\pi(K+1)\rceil$, then almost surely all nodal domains and all level
+lines of $F$ are bounded. For this it is enough that for some $\tau>1$ there are arbitrarily large $r$ with $a_4(r,\tau r)\le1/(30\tau)$.
+\item[(7)] \emph{If the answer to (a) is negative for $F$,} then for every $K>1$ the annulus $\{R\le|x|\le KR\}$ is crossed by $\{F>0\}$ and by $\{F<0\}$ with probability tending to $1$ as $R\to\infty$, and
+$\liminf_{R\to\infty}a_4(2R,(K-1)R)\ge1/\lceil2\pi(K+1)\rceil$ for every $K>3$.
+\item[(8)] \emph{Sectors, uniformly in the scale.} Let $F$ be isotropic with spectral measure in $\{a\le|\lambda|\le b\}$, $0<a\le b<\infty$, and let $S$ be a closed sector with vertex $0$ and angle less than $2\pi$.
+For all $k\in\N$, $\kappa\ge2$ and $\epsilon>0$ there is $K$ such that for every $t\ge1$ at least one of the following holds:
+\begin{itemize}
+\item[(i)] with probability at most $\epsilon$ a component of $\{x\in S:t\le|x|\le Kt,\ F(x)\ne0\}$ meets both circles $|x|=t$ and $|x|=Kt$;
+\item[(ii)] there are $t_1$, $t_2$ with $t\le t_1$ and $\kappa t_1\le t_2\le Kt$ such that with probability at least $1-\epsilon$ at least $k$ nodal arcs cross $\{t_1\le|x|\le t_2\}$.
+\end{itemize}
+(For $k\ge5$ checked by the audit only.) So if $\limsup_{R\to\infty}a_4(R,\kappa R)<1$ for some $\kappa>1$, then the probability in (i) tends to $0$ as $K\to\infty$, uniformly in $t\ge1$; this needs only the case $k=4$. For fixed $t$ it is true
+without any condition on $a_4$, by Theorem~A.
+\item[(9)] \emph{Weak association.} Let the law of $F$ be invariant under the symmetries of the square. Consider for $s>0$ the events that $\{F>0\}$ joins two given segments of the boundary of a rectangle inside this
+rectangle, where the rectangle lies in $[-4s,4s]^2$ and has sides parallel to the axes, of lengths between $\frac s2$ and $4s$. If for all $j$ and $q>0$ there are $\eta,s_0>0$ such that for $s\ge s_0$ any $j$ of these events that have
+probability at least $q$ occur together with probability at least $\eta$, then the answer to (a) is yes for $F$. By (3) this applies to the fields with $(*)$: if they have the symmetries of the square, then in (1) the eighth
+moment can be replaced by the sixth, and the condition on the density near $0$ can be dropped.
+\end{itemize}
+\end{quote}
+
+\noindent The statements (6), (7), (9) and the case $k\le4$ of (8) have two independent proofs. The case $k\ge5$ of (8) has one proof; it was checked by the audit only.
+
+\smallskip
+\noindent For the random plane wave the conditions on $a_4$ in (6) and (8) and the condition in (9) are not known. In particular we know no bound for $a_4(R,\kappa R)$ below $1$ that is uniform in $R$, and we cannot exclude the alternative (ii). In critical site percolation on the triangular lattice the
+probability that corresponds to $a_4(r,\tau r)$ is $\tau^{-5/4+o(1)}$ (Smirnov and Werner \cite{SW01}), much smaller than required in (6).
+
+\medskip
+\noindent\emph{Proof of (6) and (7).} \emph{Step 1.} A \emph{circuit} in an annulus is a closed curve in it that winds once around the inner disc. Let $p(r,R)$ be the probability that $\{F>0\}\cap\{r\le|x|\le R\}$ contains a circuit. By planar duality this happens,
+up to a null set, if and only if $\{F<0\}$ does not cross the annulus. As $-F$ has the law of $F$, $p(r,R)$ is also the probability that $\{F>0\}$ does not cross it.
+
+\emph{Step 2.} Suppose that $p(r_j,R_j)\ge c>0$ for some $r_j\to\infty$ and $R_j>r_j$. Then with probability at least $c$ infinitely many of these circuits exist. Every component of $\{F<0\}$ meets $\{|x|<r_j\}$ for all large $j$. So with
+probability at least $c$ all components of $\{F<0\}$ are bounded. As $F$ is ergodic, this holds almost surely, and by symmetry also for $\{F>0\}$. (This is the box lemma of Gandolfi, Keane and Russo \cite{GKR88}.) So if the answer to (a) is
+negative, then $\sup_{R>r}p(r,R)\to0$ as $r\to\infty$. With Step~1 this is the first part of (7).
+
+\emph{Step 3.} Let $z_1,\dots,z_m$, $m=\lceil2\pi(K+1)\rceil$, be the vertices of a regular polygon inscribed in $|x|=(K+1)R$. Neighbouring vertices have distance at most $R$. Suppose that for every $i$ there is a path $\gamma_i$ in $\{F>0\}$ that crosses
+$\{R\le|x-z_i|\le KR\}$, and that at most one component of $\{F>0\}\cap\{2R\le|x-z_i|\le(K-1)R\}$ crosses this second annulus. Both $\gamma_i$ and $\gamma_{i+1}$ cross the second annulus about $z_i$. So they are joined by a path in $\{F>0\}$ inside it. This gives
+a closed curve in $\{F>0\}$ that runs through the discs $\{|x-z_i|\le KR\}$ one after the other. These discs are convex, do not contain $0$ and lie in $\{R\le|x|\le(2K+1)R\}$. So the curve can be deformed without meeting $\{|x|<R\}$ into the polygon
+$z_1\dots z_m$, and it is a circuit. Hence, by Step~1, $1-p(R,(2K+1)R)\le m\,p(R,KR)+m\,a_4(2R,(K-1)R)$, and since $p(R,KR)\le p(R,(2K+1)R)$,
+\[
+p\bigl(R,(2K+1)R\bigr)\ge\frac{1-m\,a_4\bigl(2R,(K-1)R\bigr)}{1+m}\qquad(R>0).
+\]
+With Step~2 this gives (6) and the second part of (7). For the last sentence of (6) take $\tau=\frac{K-1}2$; then $m\le4\pi(\tau+1)+1<27\tau$. $\square$
+
+\medskip
+\noindent\emph{Idea of the proof of (8), all $k$.} By Ramsey's theorem there are, between $t$ and $Kt$, scales $T_1<\dots<T_8$ with large ratios $T_{i+1}/T_i$ such that for each $j\le k+1$ the probability of $j$ disjoint crossings of $\{x\in S:T_i\le|x|\le T_l\}$ on
+which the signs of $F$ alternate, beginning with a given sign, is almost the same for all pairs $i<l$, and also for a slightly larger sector. Then the events for the pairs $(1,2)$, $(4,7)$ and $(5,6)$ almost coincide. The event for $(4,7)$ changes little when the vertex of $S$ moves by
+a small multiple of $T_4$, so the same is true for $(1,2)$. But this event depends only on $F$ in a disc of radius $T_2\ll T_4$, and averages of such an observable over translations of size $\beta$ have variance $O(T_2/\beta)$, up to a small error; this decorrelation lemma is proved
+under problem N091 of this collection. So the probability is close to $0$ or to $1$. If (i) fails, it is close to $1$ for $j=1$. If it is close to $1$ for some $j\le k$, then with probability close to $1$ there are $j$ alternating crossings that begin with $\{F>0\}$ and also $j$ that begin
+with $\{F<0\}$. This gives $j+1$ alternating crossings. So the probability for $j+1$ is not close to $0$, hence it is close to $1$. Between the $k+1$ crossings that one gets in this way there are $k$ nodal arcs.
+
+\smallskip
+\noindent\emph{Another proof of (8) for $k\le4$, idea.} If (i) fails, there are $L_1$, $L_2$ with $t\le L_1\ll L_2\le Kt$ such that $\{F>0\}$ crosses $\{x\in S:t\le|x|\le L\}$ with almost the same probability for $L=L_1$ and for $L=L_2$. By the same decorrelation lemma, with probability close to $1$
+every disc $D$ of a given finite family contains, for each sign $\pm$ and each direction $\theta$ in a given finite set, a point from which a path in $\{\pm F>0\}$ runs to distance about $L_2$ and avoids the sector with this vertex and axis $\theta$ that is congruent to $\R^2\setminus S$. If
+fewer than four nodal arcs cross the annulus between the family and the circle of radius $\frac12L_2$, then one nodal arc separates all these positive paths from all the negative ones, and it visits every disc $D$. The avoided sectors restrict the order of the visits: the discs that are seen
+from $D$ in directions close to $\theta$ come all after $D$, or all before $D$. This is impossible for three discs near the centre of a dense ring of discs.
+
+\smallskip
+\noindent\emph{Idea of the proof of (9).} Tassion's argument \cite[Section~2]{Tas16} gives without any independence arbitrarily large scales at which a circuit is implied by boundedly many events of the kind described in (9) with probabilities bounded below; see also
+\cite[Proposition~2.16]{MRV23}. So circuits have probability bounded below along a sequence of scales, and Step~2 applies.
+
+\medskip
+\noindent\emph{Credit and novelty.} (6)--(8) are new as far as we can tell (searches of Dec.~22, 2026). Joining neighbouring crossings by the uniqueness of the crossing component is a standard device of static renormalization (Pisztora \cite{Pis96}, Antal and
+Pisztora \cite{AP96}); the point of (6) is that at level $0$, where positive association is not available, it leads to a condition on four arms only. On the sphere the same condition on four arcs, at one scale, gives a lower bound of the conjectured order for the number of large nodal components of random spherical harmonics; there too the condition is not known (problem N091 of this collection). Muirhead, Rivera and Vanneuville \cite[Section~1.5]{MRV23} explain that the boundedness of the nodal lines is
+difficult because there is no finite-size criterion for percolation. (6) needs infinitely many scales, so it is not a criterion on one scale. (9) is a reformulation of known arguments: Bollob\'as and Riordan \cite{BR10}
+have already used a weaker inequality in place of the FKG inequality in a Russo--Seymour--Welsh argument (see the credit for (3)). If $F$ is positively associated and has the symmetries of the square, much more is known: K\"ohler-Schindler and
+Tassion \cite{KST23} have crossing estimates on all scales without independence. For planar models with a finite range of dependence such estimates are known without positive association (\cite{BR10} for a product structure; Shyta \cite{Shy26}), but the random plane wave
+has no independence of this kind: its values on any open set determine it everywhere.
+
 \subsection{What remains open}
 \begin{itemize}
 \item Part (a) in the whole plane for planar covariances that change sign and are covered neither by (1) nor by \cite{Mui22}, in particular for the random plane wave. By Theorem~A the question for
-the random plane wave is whether there are unbounded nodal domains in which every path to infinity winds around every point infinitely often in both directions.
+the random plane wave is whether there are unbounded nodal domains in which every path to infinity winds around every point infinitely often in both directions. By (6) it would be enough to show
+$a_4(r,\tau r)\le1/(30\tau)$ for one $\tau>1$ and a sequence $r\to\infty$.
 \item A bound $CR^{-c}$ in the second part of Theorem~B, and any rate in the plane cut along a ray.
 \item (a) for the monochromatic wave in moderate dimensions $m\ge3$.
 \item In (b): upper bounds for planar fields outside the classes of (2) and (4) and the known cases with nonnegative covariance, in particular any upper bound for the random
@@ -455,7 +532,8 @@ plane wave; the exact exponents for planar fields whose covariance tends to $0$;
 \item \texttt{targets/nodal-slit-plane/AUDIT.md} (Theorem~A);
 \item \texttt{targets/nodal-half-plane/AUDIT.md} (Theorem~B; with two complete proofs);
 \item \texttt{targets/nodal-domain-bounded/AUDIT.md} (Section~\ref{sec:bounded}; with two complete proofs of (1) and (2));
-\item \texttt{targets/nodal-domain-tail/AUDIT.md} (Section~\ref{sec:tail}; with two complete proofs of (4) and (5)).
+\item \texttt{targets/nodal-domain-tail/AUDIT.md} (Section~\ref{sec:tail}; with two complete proofs of (4) and (5));
+\item \texttt{targets/nodal-whole-plane/AUDIT.md} (Section~\ref{sec:cond}; with two complete proofs of (6), (7), (9) and of (8) for $k\le4$; (8) for $k\ge5$: checked by the audit only).
 \end{itemize}
 
 \smallskip
@@ -520,5 +598,11 @@ DOI 10.1007/978-3-642-14444-8\_3; arXiv:1001.4674.
 DOI 10.1214/07-AOP373.
 \bibitem{Jan26} V.~Jandhyala, \emph{Universal exponents for corner percolation with biased line labels}, Hexagon preprint 2612.02840v1
 (16~December 2026), 10~pp.; unrefereed, automated generation disclosed by the author.
+\bibitem{GKR88} A.~Gandolfi, M.~Keane, L.~Russo, \emph{On the uniqueness of the infinite occupied cluster in dependent two-dimensional site percolation}, Ann.\ Probab.\ \textbf{16} (1988), no.~3, 1147--1157;
+DOI 10.1214/aop/1176991681.
+\bibitem{SW01} S.~Smirnov, W.~Werner, \emph{Critical exponents for two-dimensional percolation}, Math.\ Res.\ Lett.\ \textbf{8} (2001), no.~6, 729--744; DOI 10.4310/MRL.2001.v8.n6.a4.
+\bibitem{Pis96} \'A.~Pisztora, \emph{Surface order large deviations for Ising, Potts and percolation models}, Probab.\ Theory Related Fields \textbf{104} (1996), no.~4, 427--466; DOI 10.1007/BF01198161.
+\bibitem{AP96} P.~Antal, \'A.~Pisztora, \emph{On the chemical distance for supercritical Bernoulli percolation}, Ann.\ Probab.\ \textbf{24} (1996), no.~2, 1036--1048; DOI 10.1214/aop/1039639377.
+\bibitem{Shy26} E.~Shyta, \emph{Phase transitions in $k$-dependent models}, doctoral thesis, Northeastern University, Boston, 2026; DOI 10.17760/D20868115 (we have seen only the abstract).
 \end{thebibliography}
 \end{document}

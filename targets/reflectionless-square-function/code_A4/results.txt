@@ -53,3 +53,12 @@ d=4 s=1.40 k=1.30 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.0
 d=4 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 3e-06, c = 2.900  (6s)
 d=5 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-20} step 0.40 |D2 psi|<=100 psi_can: closed-form check 4e-06, c = -4.523  (6s)
 d=6 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-20} step 0.40 |D2 psi|<=100 psi_can: closed-form check 5e-06, c = none (The HiGHS status code was not )  (10s)
+
+== check_prop_A42.py ==
+l=0 T=6 lowest eigenvalues [-0.0235  0.0099  0.0486]  largest 2.08e+00
+l=1 T=6 lowest eigenvalues [-0.0057  0.0028  0.0145]  largest 7.47e-01
+l=2 T=8 lowest eigenvalues [-5.0867e-04  5.4021e-05  2.3223e-04]  largest 5.16e-02
+l=5 T=8 lowest eigenvalues [-2.7362e-05  2.8982e-06  1.3123e-05]  largest 2.94e-03
+l=1 formula (3.2) 2.783765  direct 2.784169
+l=2 formula (3.2) 0.727729  direct 0.727824
+l=3 formula (3.2) 0.269401  direct 0.269435

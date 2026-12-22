@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 Target `targets/jacobi-higher-order-general/`, constructor A, 22 December 2026 (PT). Status: draft of the main result, not yet audited.
 
 **Result.** Let m ≥ 1, T_m(2cos φ) = 2cos mφ and U_m(2cos φ) = sin mφ/sin φ. If the zeros of A in [−2,2] are the m zeros of T_m, each of multiplicity 4, and the m−1 zeros of U_m, each of multiplicity 2, then Λ_A(J) < ∞ for J ∈ 𝒥 is equivalent to explicit local conditions on the coefficients of T_m(J): certain second-difference expressions in ℓ² and the "gap matrices" S_i in ℓ³ (Theorem B). m = 1 is Theorem 8 of the sheet. m = 2: ±√2 with multiplicity 4 and 0 with multiplicity 2, for example A = x²(x²−2)⁴. m = 3: 0, ±√3 with multiplicity 4 and ±1 with multiplicity 2.
-The core is a theorem on block Jacobi matrices with m×m blocks (Theorem A): the functional of the weight x⁴ is comparable to M + Σ tr S_i³ for all small finite perturbations of the free matrix. The new difficulty compared with m = 1 is non-commutativity: there is a cubic term without a sign; it is dominated by a pointwise identity (Lemma 5(7)).
+The core is a theorem on block Jacobi matrices with m×m blocks (Theorem A): the functional of the weight x⁴ is comparable to M + Σ tr S_i³ for all small finite perturbations of the free matrix. The new difficulty compared with m = 1 is non-commutativity: there is a cubic term without a sign; it is dominated by a pointwise identity (Lemma 2(7)).
 
 Not covered: other positions of the zeros, zeros at ±2, multiplicities larger than 4 (Section 10).
 
@@ -43,8 +43,15 @@ Not covered: other positions of the zeros, zeros at ±2, multiplicities larger t
 
 The sum does not depend on i_0 up to finitely many terms: starting the recursion at i_0' changes all O_i, i ≥ i_0', by a constant orthogonal factor on the right, which conjugates the later terms and does not change their size. Such weights exist for every m: A_m := m T_m⁴U_m² has these zeros (T_m and U_m have no common zeros, and they do not vanish at ±2).
 
+*The conditions are local.* The rotations O_i depend on all earlier blocks, but the sizes in the sum do not. With the original blocks A_i, B_i of G = T_m(J), L_i = (A_iA_i^T)^{1/2}, R_i = (A_i^TA_i)^{1/2}, V_i = L_i^{−1}A_i, N_i = ½(R_iL_{i+1}+L_{i+1}R_i)−I and μ_i = (−1)^{i+1}(B_iA_i+A_iB_{i+1}) put
+
+(1.2) X_i^{loc} = 2I−R_{i−1}²−L_i²−B_i²−V_iN_iV_i^T−V_{i−1}^TN_{i−2}V_{i−1}, Y_i^{loc} = V_iN_iV_i^T−V_{i−1}^TN_{i−2}V_{i−1},
+ Z_i^{loc} = V_iV_{i+1}μ_{i+1}^T−μ_i, S_i^{loc} = (R_{i−1}−L_i)²+B_i².
+
+Then X̃_i = O_i^TX_i^{loc}O_i, Ỹ_i = O_i^TY_i^{loc}O_i, S̃_i = O_i^TS_i^{loc}O_i, Z̃_i = O_i^TZ_i^{loc}V_i^TO_i, so the condition of Theorem B is Σ_i(|X_i^{loc}|²+|Y_i^{loc}|²+|Z_i^{loc}|²+tr(S_i^{loc})³) < ∞. (Indeed Ã_i = O_i^TL_iO_i = O_{i+1}^TR_iO_{i+1}, because O_i = V_iO_{i+1} and L_iV_i = V_iR_i; so h̃_i = O_{i+1}^TN_iO_{i+1} = O_i^TV_iN_iV_i^TO_i, h̃_{i−2} = O_{i−1}^TN_{i−2}O_{i−1} = O_i^TV_{i−1}^TN_{i−2}V_{i−1}O_i, k̃_i = O_i^T(2I−R_{i−1}²−L_i²−B_i²)O_i, and μ̃_i = O_i^Tμ_iO_{i+1} = O_i^Tμ_iV_i^TO_i, μ̃_{i+1}^T = O_{i+2}^Tμ_{i+1}^TO_{i+1} = O_i^TV_iV_{i+1}μ_{i+1}^TV_i^TO_i.) Each term is a real-analytic function of the coefficients p_n, q_n with |n−im| ≤ 4m, the same function for all i.
+
 **Corollaries.**
-1. (m = 1) For A = x⁴ (and all A as in Theorem 8 of the sheet) the condition is X, Y, Z ∈ ℓ² and (p_n−p_{n+1})²+q_n² ∈ ℓ³. This is condition (a) in the proof of Theorem 8, which is equivalent to (i)–(iii) there.
+1. (m = 1) For A = x⁴ (and all A as in Theorem 8 of the sheet) the condition is X, Y, Z ∈ ℓ² and (p_n−p_{n+1})²+q_n² ∈ ℓ³. This is condition (c) in the sheet's outline of the proof of Theorem 8 (δ_n = ¼[(p_n−p_{n+1})²+q_n²]); it is equivalent to the explicit condition stated in that theorem.
 2. (m = 2) Theorem B holds for every A ≥ 0 that has in [−2,2] exactly the zeros ±√2 with multiplicity 4 and 0 with multiplicity 2, for example A = x²(x²−2)⁴. Here G = J²−2 has the entries G_{nn} = p_n²+p_{n+1}²+q_n²−2, G_{n,n+1} = p_{n+1}(q_n+q_{n+1}), G_{n,n+2} = p_{n+1}p_{n+2}.
 3. (one-sided) If A ≥ 0 satisfies A ≤ C A_m on a neighbourhood of [−2,2] (A vanishes at least as much at the zeros of A_m), the conditions of Theorem B are sufficient for Λ_A(J) < ∞. If A ≥ c A_m near [−2,2], they are necessary (with p_n → 1, q_n → 0).
 
@@ -54,7 +61,7 @@ The sum does not depend on i_0 up to finitely many terms: starting the recursion
 
 | Claim | Tag |
 |---|---|
-| Lemma 1 (trace formula), Lemma 2 (exact relations), Lemma 3 (interpolation), Lemma 4 (ℓ³ bounds), Lemma 5 (cubic normal form and the pointwise identity) | [proved]; identities also checked numerically (Section 9) |
+| Lemma 1 (trace formula), Lemma 2 (exact relations and the pointwise identity), Lemma 3 (interpolation), Lemma 4 (ℓ³ bounds), Lemma 5 (cubic normal form) | [proved]; identities also checked numerically (Section 9) |
 | Theorem A | [proved] |
 | Lemma 6 (Φ_{A_m} = Φ_{x⁴}∘T_m + const, a_0(A_m) = 4m) | [proved]; checked numerically |
 | Theorem B, Corollaries 1–3 | [proved] from Theorem A, Lemma 6 and the black boxes |
@@ -77,7 +84,7 @@ The sum does not depend on i_0 up to finitely many terms: starting the recursion
 Σtr(K)_{ii} = Σtr k_i;
 Σtr(K²)_{ii} = Σ[tr k_i²+2tr μ_iμ_i^T+2tr(I+Λ_i)(I+Λ_i)^T];
 Σtr(K³)_{ii} = Σ[tr k_i³+3tr k_i(μ_iμ_i^T+μ_{i−1}^Tμ_{i−1}+(I+Λ_i)(I+Λ_i)^T+(I+Λ_{i−2})^T(I+Λ_{i−2}))+6tr μ_iμ_{i+1}(I+Λ_i)^T]
-(three equal sites; two equal and one different site, 3 cyclic orders; the sites i, i+1, i+2, 6 orders, the two orientations giving traces of transposes). For K_0: tr Ψ(K_0)_{ii} = 2m. Now (I+Λ_i)(I+Λ_i)^T+(I+Λ_{i−2})^T(I+Λ_{i−2}) = 2I+2h_i+2h_{i−2}+Λ_iΛ_i^T+Λ_{i−2}^TΛ_{i−2}, tr(I+Λ)(I+Λ)^T = m+2tr h+tr ΛΛ^T, and −4log det(I+Λ) = −4tr Λ+2tr Λ²−(4/3)tr Λ³−4tr[log(I+Λ)−Λ+½Λ²−⅓Λ³] (as |Λ| ≤ ½, det(I+tΛ) ≠ 0 for 0 ≤ t ≤ 1, so log det(I+Λ) = tr log(I+Λ)). Collect by degree. Constants cancel; the linear terms −2tr k_i+2tr k_i and 4tr h_i−4tr Λ_i cancel. The quadratic terms are tr k_i²−2tr k_i(h_i+h_{i−2})+2tr μ_iμ_i^T−2tr μ_iμ_{i+1}+2tr Λ_iΛ_i^T+2tr Λ_i². As tr(ΛΛ^T+Λ²) = tr Λ(Λ+Λ^T) = 2tr h² (the antisymmetric part of Λ has trace 0 against h), the last two terms are 4tr h_i², and Σ4tr h_i² = Σ[tr(h_i+h_{i−2})²+tr(h_i−h_{i−2})²]. So the quadratic terms are Σ(|X_i|²+|Y_i|²)+Σ[2tr μ_iμ_i^T−2tr μ_iμ_{i+1}], and Σ|Z_i|² = Σ[tr μ_{i+1}^Tμ_{i+1}+tr μ_iμ_i^T−2tr μ_iμ_{i+1}] is the last sum. The cubic terms are C_i, the rest is R. For |Λ| ≤ ½: |log(I+Λ)−Λ+½Λ²−⅓Λ³| ≤ Σ_{j≥4}|Λ|^j/j ≤ |Λ|⁴. ∎
+(three equal sites; two equal and one different site, 3 cyclic orders; the sites i, i+1, i+2, 6 orders, the two orientations giving traces of transposes). For K_0: tr Ψ(K_0)_{ii} = 2m. Now (I+Λ_i)(I+Λ_i)^T+(I+Λ_{i−2})^T(I+Λ_{i−2}) = 2I+2h_i+2h_{i−2}+Λ_iΛ_i^T+Λ_{i−2}^TΛ_{i−2}, tr(I+Λ)(I+Λ)^T = m+2tr h+tr ΛΛ^T, and −4log det(I+Λ) = −4tr Λ+2tr Λ²−(4/3)tr Λ³−4tr[log(I+Λ)−Λ+½Λ²−⅓Λ³] (as |Λ| ≤ ½, det(I+tΛ) ≠ 0 for 0 ≤ t ≤ 1, so log det(I+Λ) = tr log(I+Λ)). Collect by degree. Constants cancel; the linear terms −2tr k_i+2tr k_i and 4tr h_i−4tr Λ_i cancel. The quadratic terms are tr k_i²−2tr k_i(h_i+h_{i−2})+2tr μ_iμ_i^T−2tr μ_iμ_{i+1}+2tr Λ_iΛ_i^T+2tr Λ_i². As tr(ΛΛ^T+Λ²) = tr Λ(Λ+Λ^T) = 2tr h² (the antisymmetric part of Λ has trace 0 against h), the last two terms are 4tr h_i², and Σ4tr h_i² = Σ[tr(h_i+h_{i−2})²+tr(h_i−h_{i−2})²]. So the quadratic terms are Σ(|X_i|²+|Y_i|²)+Σ[2tr μ_iμ_i^T−2tr μ_iμ_{i+1}], and Σ|Z_i|² = Σ[tr μ_{i+1}^Tμ_{i+1}+tr μ_iμ_i^T−2tr μ_iμ_{i+1}] is the last sum. The cubic terms are C_i, the rest is R. Since |tr Λ^j| ≤ |Λ^{j−1}||Λ| ≤ |Λ|^j for j ≥ 2, |tr[log(I+Λ)−Λ+½Λ²−⅓Λ³]| ≤ Σ_{j≥4}|Λ|^j/j ≤ ¼|Λ|⁴/(1−|Λ|) ≤ |Λ|⁴ for |Λ| ≤ ½. ∎
 
 ---
 

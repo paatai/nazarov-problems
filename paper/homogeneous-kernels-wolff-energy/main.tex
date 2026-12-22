@@ -90,7 +90,7 @@ Let $1<s<d$ and $s\notin\Z$. There are an odd integer $D\ge1$ and a constant $C$
 
 Theorem~\ref{thm:main} follows from Theorem~\ref{thm:finite}: there is $\lambda=\lambda(d,s)$ such that the kernels $\lambda^{-1}K_{lm}$ with odd $l\le D$ satisfy \eqref{eq:CZ}, so the hypothesis of Theorem~\ref{thm:finite} holds with $\lambda A$ in place of $A$. Together with the theorem of Jaye and Nazarov we get the following equivalence for $s\in(1,d)\setminus\Z$ and measures $\mu$ without atoms. (i) All operators $T_K$ with kernels \eqref{eq:CZ} are bounded on $L^2(\mu)$, with one constant. (ii) $T_K$ is bounded on $L^2(\mu)$ for every homogeneous odd kernel $K$, with a norm that may depend on $K$. (iii) $T_{K_{lm}}$ is bounded on $L^2(\mu)$ for all odd $l\le D(d,s)$ and all $m$. (iv) The condition \eqref{eq:wolff} holds with some constant $C$.
 
-The kernels $K_{1m}$ are multiples of the components of $u|u|^{-s-1}$, up to the choice of the basis. So the conjecture that the $s$-Riesz transform alone suffices is the statement that one can take $D=1$ in Theorem~\ref{thm:finite}; see Section~\ref{ss:known}.
+The kernels $K_{1m}$ are multiples of the components of $u|u|^{-s-1}$, up to the choice of the basis. So the conjecture that the $s$-Riesz transform alone suffices is the statement that one can take $D=1$ in Theorem~\ref{thm:finite}; see Section~\ref{ss:known}. For $s\le3$ our proof gives $D=1$. The main step is an inequality for the Wolff energy of every measure with bounded support and growth of order $s$; see Proposition~\ref{prop:ineq}.
 
 \subsection{The kernel}\label{ss:kernel}
 Let $1<s<d$; here $s$ may be an integer. We put
@@ -156,7 +156,7 @@ Let $1<s<d$, where $s$ may be an integer, and let $\Phi$ be a finite real linear
 \subsection{What was known, and what stays open}\label{ss:known}
 For $0<s<1$ \cite{MPV05} and for $d-1<s<d$ \cite{JNRT20} the boundedness of the $s$-Riesz transform implies \eqref{eq:wolff}. So the question about homogeneous kernels was asked for $1<s<d-1$. The conjecture that the $s$-Riesz transform suffices for all $s\in(0,d)\setminus\Z$ is called the Mateu--Prat--Verdera conjecture \cite[Section~1.1]{JNT18}. Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that for \eqref{eq:wolff} it suffices that the operators with the kernels $\ph(|u|)\,u|u|^{-s-1}$ are bounded, where $\ph\in C^\infty(0,\infty)$ and $|\ph^{(k)}(t)|\le C_kt^{-k}$. The only homogeneous kernels in this class are multiples of $u|u|^{-s-1}$. For $0<s<1$ and $d=2$ Chousionis and Prat \cite[Theorem~1.1]{CP16} studied the homogeneous kernels $u_i^{2j-1}|u|^{1-2j-s}$, $i=1,2$, for fixed $j\ge1$; the capacity that belongs to them is comparable with a Riesz capacity, and the proof goes through the Wolff energy. For the same kernels with $s=1$ see \cite{CMPT12}. The conjecture was proved in \cite{RSF} if $d\le11$ or $\min\{s,d-s\}\le3$ (and for some more pairs), and in \cite{SFR}, with the help of exact computations, if $d\le51$ or $\min\{s,d-s\}\le13$. In these cases one can take $D=1$ in Theorem~\ref{thm:finite}, and Theorem~\ref{thm:main} is not new. The proof below is uniform in $s$ and $d$ and uses no computation. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:finite} are new for the other pairs, and so are Propositions~\ref{prop:kernel} for $s>3$ and~\ref{prop:dual}.
 
-The following is open. (1) The Mateu--Prat--Verdera conjecture if $d\ge52$ and $13<s<d-13$, except for some of these pairs. For $s>3$ our proof gives a number $D>1$, and we do not know how it depends on $d$ and $s$, because Section~\ref{s:sf} contains a compactness argument. (2) Let $s$ be an integer. The boundedness of all operators with smooth odd kernels is then characterized by the growth of $\mu$ and a condition with Jones' $\beta$-numbers in place of \eqref{eq:wolff} \cite{GS19,JNT18}. We do not know whether, for all integers $1<s<d$, the boundedness of all homogeneous odd operators implies this condition. Sections~\ref{s:kernel}, \ref{s:compare} and~\ref{s:energy} hold for integers $s$ as well, but the error in Section~\ref{s:energy} is a small multiple of the Wolff energy, which for integer $s$ is not controlled by square functions.
+The following is open. (1) The Mateu--Prat--Verdera conjecture if $d\ge52$ and $13<s<d-13$, except for some of these pairs. For $s>3$ we do not know how the number $D$ in our proof depends on $d$ and $s$, because Section~\ref{s:sf} contains a compactness argument. (2) Let $s$ be an integer. The boundedness of all operators with smooth odd kernels is then characterized by the growth of $\mu$ and a condition with Jones' $\beta$-numbers in place of \eqref{eq:wolff} \cite{GS19,JNT18}. We do not know whether, for all integers $1<s<d$, the boundedness of all homogeneous odd operators implies this condition. Sections~\ref{s:kernel}, \ref{s:compare} and~\ref{s:energy} hold for integers $s$ as well, but the error in Section~\ref{s:energy} is a small multiple of the Wolff energy, which for integer $s$ is not controlled by square functions.
 
 \subsection{Idea of the proof}\label{ss:idea}
 Let $\nu$ be a finite measure. For the $s$-Riesz transform $R^s\nu$, the integral $\int|R^s\nu|^2\,d\nu$ is a triple integral of a function whose sum over the three points is $\Sigma_F$ with $F(c)=c$. One may replace this function by another one with the same sum over the three points. In \cite{RSF} the kernel \eqref{eq:B0}, for the order $s$, was found in this way. For fixed $x$ its quadratic form in $\nu$ is diagonalized by the Mellin transform in $|y-x|$ and spherical harmonics. If the order is at most $3$, then all multipliers are non-negative, in every dimension. For every order larger than $3$ this is false in high dimensions.
@@ -167,7 +167,7 @@ If all homogeneous odd kernels are available, then the sum over the three points
 \end{equation}
 where $\cQ_x(\nu)$ is the form with the kernel $B_x$. So the operators with homogeneous kernels control the square functions on the right side of \eqref{eq:squares}, and for non-integer $s$ these control the Wolff energy.
 
-The sum over $l$ in \eqref{eq:formal} is infinite if $s>3$, and our hypothesis does not bound it. This corresponds to the singularities of $G$ at $c=\pm1$. We replace $G$ by the partial sum $G_n$ of its power series. The difference $\Sigma_G-\Sigma_{G_n}$ is large only near degenerate triangles. If $p$ is the shortest side, it is at most $Cn^{-1/2}(pq)^{-s}\frac pq(\sin\alpha)^{-(s-2)}$ (Lemma~\ref{lem:compare}). A measure with growth of order $s$ gives to the set of all $z$ with $|x-z|\le q$ and $\sin\alpha\le\vartheta$ at most the mass $C\vartheta^{s-1}q^s$, and $s-2<s-1$. A Cauchy--Schwarz inequality over the directions improves this trivial bound, and we find that the triple integral of $|\Sigma_G-\Sigma_{G_n}|$ is at most $Cn^{-1/2}$ times the Wolff energy, up to a harmless term. For large $n$ it can be absorbed.
+The sum over $l$ in \eqref{eq:formal} is infinite if $s>3$, and our hypothesis does not bound it. This corresponds to the singularities of $G$ at $c=\pm1$. We replace $G$ by the partial sum $G_n$ of its power series. The difference $\Sigma_G-\Sigma_{G_n}$ is large only near degenerate triangles. If $p$ is the shortest side, it is at most $Cn^{-1/2}(pq)^{-s}\frac pq(\sin\alpha)^{-(s-2)}$ (Lemma~\ref{lem:compare}). A measure with growth of order $s$ gives to the set of all $z$ with $|x-z|\le q$ and $\sin\alpha\le\vartheta$ at most the mass $C\vartheta^{s-1}q^s$, and $s-2<s-1$. A Cauchy--Schwarz inequality over the directions improves this trivial bound, and we find that the triple integral of $|\Sigma_G-\Sigma_{G_n}|$ is at most $Cn^{-1/2}$ times the Wolff energy, up to a harmless term. For large $n$ it can be absorbed; this is Proposition~\ref{prop:ineq}.
 
 Section~\ref{s:order3} contains the facts on $B^0$ that we need. Section~\ref{s:kernel} contains the proof of Proposition~\ref{prop:kernel} and the passage from $\cQ_{x,\delta}$ to vertex sums. In Section~\ref{s:sf} we compare square functions with the Wolff energy for non-integer $s$; this section is taken from \cite[Section~6]{RSF} with small changes. Sections~\ref{s:compare} and~\ref{s:energy} contain the estimate of $\Sigma_G-\Sigma_{G_n}$. Theorem~\ref{thm:finite} is proved in Section~\ref{s:proof} and Proposition~\ref{prop:dual} in Section~\ref{s:dual}.
 
@@ -566,18 +566,6 @@ By Lemma~\ref{lem:sumE} the inner sum is at most $C\,W_\delta(\nu)+C(1+k)\Lambda
 
 \section{Proof of Theorem \texorpdfstring{\ref{thm:finite}}{1.2}}\label{s:proof}
 
-\begin{lemma}\label{lem:growth}
-Let $1<s<d$, and let $\mu$ be a measure without atoms such that for all $m$ the operator $T_{K_{1m}}$ is bounded on $L^2(\mu)$ with norm at most $A$. Then $\mu$ has growth $CA$.
-\end{lemma}
-
-\begin{proof}
-This is well known; see \cite[Chapter~3, Proposition~1.4]{Dav91}. The components of $K(u)=u|u|^{-s-1}$ are linear combinations of the kernels $K_{1m}$, so $\|T_{K,\eps}(f\mu)\|_{L^2(\mu)}\le CA\|f\|_{L^2(\mu)}$. Let $B=B(x_0,\varrho)$. As $K$ is odd,
-\[
-\int_BT_{K,\eps}(\one_B\mu)(x)\cdot(x-x_0)\,d\mu(x)=\frac12\iint_{(x,y)\in B\times B,\ |x-y|>\eps}|x-y|^{1-s}\,d\mu(x)\,d\mu(y).
-\]
-The left side is at most $\varrho\,\mu(B)^{1/2}\,CA\,\mu(B)^{1/2}$. As $\eps\to0$, the right side tends to at least $\frac12(2\varrho)^{1-s}\mu(B)^2$, because $\mu$ has no atoms. So $\mu(B)\le CA\varrho^s$.
-\end{proof}
-
 \begin{lemma}\label{lem:finite}
 Let $1<s<d$ and $n\ge1$. There is a constant $C(n)$ that depends only on $d$, $s$ and $n$ such that for every finite measure $\nu$ with growth $\Lambda$ and every $\delta>0$
 \[
@@ -597,23 +585,45 @@ The polynomial $G_n$ is a linear combination of the polynomials $P_l$ with odd $
 and the integral of this function over $\{p>\delta,\,q>\delta\}$ is $\sum_lg_{n,l}\sum_m\int|T_{K_{lm},\delta}\nu|^2\,d\nu$, because the functions $K_{lm}$ with odd $l$ are odd.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\textup{\ref{thm:finite}}]
-Let $n\ge1$, $D=2n-1$, and let $\mu$ satisfy the hypothesis of the theorem with this $D$. We show that the conclusion holds if $n$ is large enough, depending only on $d$ and $s$. By Lemma~\ref{lem:growth} $\mu$ has growth $\Lambda\le CA$. Let $Q$ be a cube with $\mu(Q)>0$, and $\nu=\mu|_Q$. This is a finite measure with bounded support and growth $\Lambda$, and $\nu(\R^d)=\mu(Q)$. For every $\delta>0$ and every odd $l\le D$
-\begin{equation}\label{eq:hyp}
-\int|T_{K_{lm},\delta}\nu|^2\,d\nu\le\|T_{K_{lm},\delta}(\one_Q\mu)\|_{L^2(\mu)}^2\le A^2\mu(Q).
-\end{equation}
-Fix $\delta>0$ and let $\delta_1=\varrho_0\delta$ with the number $\varrho_0$ in Corollary~\ref{cor:lower}. By Corollary~\ref{cor:lower} and Lemma~\ref{lem:trunc}
+\begin{proposition}\label{prop:ineq}
+Let $s\in(1,d)\setminus\Z$, and let $\varrho_0$ be the number in Corollary~\textup{\ref{cor:lower}}. There are an odd integer $D\ge1$ and a constant $C$, which depend only on $d$ and $s$, such that for every measure $\nu$ with bounded support and growth $\Lambda<\infty$ and every $\delta>0$
 \[
-W_\delta(\nu)\le C_0\int\cQ_{x,\delta_1}(\nu)\,d\nu(x)+C_0\Lambda^2\mu(Q)\le\frac{C_0}3\iiint_{U_{\delta_1}}\Sigma_G\,d\nu^3+C\Lambda^2\mu(Q).
+W_\delta(\nu)\le C\Bigl(\sum_{\substack{l\le D\\l\text{ odd}}}\sum_m\int|T_{K_{lm},\varrho_0\delta}\nu|^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).
 \]
-We write $\Sigma_G=\Sigma_{G_n}+(\Sigma_G-\Sigma_{G_n})$. The integral of $\Sigma_{G_n}$ is estimated by Lemma~\ref{lem:finite} and \eqref{eq:hyp}. The integral of the difference is estimated by Proposition~\ref{prop:energy} if $s>3$, and it is $0$ if $s\le3$. We get
+If $s\le3$, one can take $D=1$.
+\end{proposition}
+
+\begin{proof}
+Let $n\ge1$, $D=2n-1$ and $\delta_1=\varrho_0\delta$, and let $X_n$ be the double sum on the right side. By Corollary~\ref{cor:lower} and Lemma~\ref{lem:trunc}
 \[
-W_\delta(\nu)\le C(n)\,(A^2+\Lambda^2)\,\mu(Q)+C_1n^{-1/2}\bigl(W_{\delta_1}(\nu)+\Lambda^2\mu(Q)\bigr)+C\Lambda^2\mu(Q),
+W_\delta(\nu)\le C_0\int\cQ_{x,\delta_1}(\nu)\,d\nu(x)+C_0\Lambda^2\nu(\R^d)\le\frac{C_0}3\iiint_{U_{\delta_1}}\Sigma_G\,d\nu^3+C\Lambda^2\nu(\R^d).
 \]
-where $C_1$ depends only on $d$ and $s$. As $\theta_\nu\le\Lambda$, $W_{\delta_1}(\nu)\le W_\delta(\nu)+\Lambda^2\mu(Q)\log\frac1{\varrho_0}$. We choose $n$, depending only on $d$ and $s$, such that $C_1n^{-1/2}\le\frac12$. Since $W_\delta(\nu)<\infty$ and $\Lambda\le CA$, it follows that $W_\delta(\nu)\le CA^2\mu(Q)$ with a constant $C$ that depends only on $d$ and $s$. Now let $\delta\to0$.
+We write $\Sigma_G=\Sigma_{G_n}+(\Sigma_G-\Sigma_{G_n})$. The integral of $\Sigma_{G_n}$ is estimated by Lemma~\ref{lem:finite}. The integral of the difference is estimated by Proposition~\ref{prop:energy} if $s>3$, and it is $0$ if $s\le3$. We get
+\[
+W_\delta(\nu)\le C(n)\bigl(X_n+\Lambda^2\nu(\R^d)\bigr)+C_1n^{-1/2}\bigl(W_{\delta_1}(\nu)+\Lambda^2\nu(\R^d)\bigr)+C\Lambda^2\nu(\R^d),
+\]
+where $C_1$ depends only on $d$ and $s$, and the second term is absent if $s\le3$. As $\theta_\nu\le\Lambda$, we have $W_{\delta_1}(\nu)\le W_\delta(\nu)+\Lambda^2\nu(\R^d)\log\frac1{\varrho_0}$. If $s>3$, we choose $n$, depending only on $d$ and $s$, such that $C_1n^{-1/2}\le\frac12$; if $s\le3$, we choose $n=1$. Since $W_\delta(\nu)<\infty$, the assertion follows.
 \end{proof}
 
-For $s\le3$ we may take $n=1$ in this proof, that is, $D=1$.
+\begin{lemma}\label{lem:growth}
+Let $1<s<d$, and let $\mu$ be a measure without atoms such that for all $m$ the operator $T_{K_{1m}}$ is bounded on $L^2(\mu)$ with norm at most $A$. Then $\mu$ has growth $CA$.
+\end{lemma}
+
+\begin{proof}
+This is well known; see \cite[Chapter~3, Proposition~1.4]{Dav91}. The components of $K(u)=u|u|^{-s-1}$ are linear combinations of the kernels $K_{1m}$, so $\|T_{K,\eps}(f\mu)\|_{L^2(\mu)}\le CA\|f\|_{L^2(\mu)}$. Let $B=B(x_0,\varrho)$. As $K$ is odd,
+\[
+\int_BT_{K,\eps}(\one_B\mu)(x)\cdot(x-x_0)\,d\mu(x)=\frac12\iint_{(x,y)\in B\times B,\ |x-y|>\eps}|x-y|^{1-s}\,d\mu(x)\,d\mu(y).
+\]
+The left side is at most $\varrho\,\mu(B)^{1/2}\,CA\,\mu(B)^{1/2}$. As $\eps\to0$, the right side tends to at least $\frac12(2\varrho)^{1-s}\mu(B)^2$, because $\mu$ has no atoms. So $\mu(B)\le CA\varrho^s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:finite}}]
+Let $D$ be the number in Proposition~\ref{prop:ineq}, and let $\mu$ satisfy the hypothesis of the theorem with this $D$. By Lemma~\ref{lem:growth} $\mu$ has growth $\Lambda\le CA$. Let $Q$ be a cube with $\mu(Q)>0$, and $\nu=\mu|_Q$. This measure has bounded support and growth $\Lambda$, and $\nu(\R^d)=\mu(Q)$. For all $\eps>0$, all odd $l\le D$ and all $m$
+\[
+\int|T_{K_{lm},\eps}\nu|^2\,d\nu\le\|T_{K_{lm},\eps}(\one_Q\mu)\|_{L^2(\mu)}^2\le A^2\mu(Q).
+\]
+So $W_\delta(\nu)\le CA^2\mu(Q)$ for every $\delta>0$ by Proposition~\ref{prop:ineq}. Let $\delta\to0$.
+\end{proof}
 
 \section{Dual certificates}\label{s:dual}
 

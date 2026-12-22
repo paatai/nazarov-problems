@@ -114,7 +114,7 @@ Choose $R$ (depending on $\theta$), then $R'$ (depending on $\theta$), then $\el
 ## 6. The choice of the sets and of the scale
 
 Let $\nu$ be a solution without atoms, $\nu\ne0$, and $d>0$. The parameters are chosen in the following order; each one may depend on the previous ones and on $\nu,d$:
-$$\theta,\ \kappa,\ \varepsilon;\quad E',M;\quad R_1,\ D_0=4R_1,\ \lambda_0,\ \varepsilon_1,\ D_1;\quad\varepsilon';\quad\Gamma_0,E'';\quad\omega;\quad\ell;\quad s.$$
+$$\theta,\ \kappa,\ \varepsilon;\quad E',M;\quad R_1,\ D_0=4R_1,\ \lambda_0,\ \varepsilon_1,\ D_1;\quad\varepsilon';\quad\Gamma_0,E'';\quad\omega,\ R_\infty;\quad\ell;\quad s.$$
 
 **(6.1)** As in Part I, Step 1 of Section 5, together with Lusin's theorem: there are a finite union $\Gamma_*$ of disjoint $C^1$ arcs, a compact $E'\subset E\cap\Gamma_*$ and $M\ge1$ with $|\nu|(\mathbb C\setminus E')<\varepsilon$, $\nu|_{E'}=g_1dw$, $g_1$ continuous on $E'$, $M^{-1}\le|g_1|\le M$, $|\nu|(B(x,\rho))\le M\rho$ for $x\in E'$, $\rho>0$, and $C(\nu)(x)=0$ for all $x\in E'$.
 
@@ -131,3 +131,73 @@ Take the squares $Q$ of a grid with the side $\ell$ that cover a large disc $\{|
 $$\sum_{i\in\mathcal I,D_i<D_1}|\nu|(I_i)\le\varepsilon,\qquad\sum_{Q}|\nu|(I_Q)\le|\nu|(\mathbb C\setminus E')+|\nu|\Big(E'\cap\bigcup_{bad}b_i\Big)\le2\varepsilon.\tag{6.4}$$
 For $i\in\mathcal I$ (6.3) at a point of $b_i\cap E''$ gives $\mathcal H^1(b_i\setminus E')=o(\ell)$; $g_1$ is uniformly continuous. So $G_i:=\frac{p_i}{\ell_k}e^{-i\alpha_i}$ satisfies, uniformly in $i\in\mathcal I$, as $\ell\to0$,
 $$\sup_{x\in I_i}|g_1(x)-G_i|\to0,\qquad\tfrac1{2M}\le|G_i|\le2M .\tag{6.5}$$
+
+---
+
+## 7. The model measure and its field on the arcs
+
+For $i\in\mathcal I$ let $\zeta=\zeta_i(z)=(z-x_i)e^{-i\alpha_i}/\ell_k$, $h_i(z)=p_iH_{\lambda_i}(\zeta)$ (see (3.3)), $q_i=q_{s_i}$, and let $\nu_i^{mod}=\frac i\pi\frac{h_i}{q_{i,+}}dw$ on $s_i$. If the cut is the chord $\sigma_i$, then $\frac{h_i}{q_i}=G_iu_{\lambda_i}(\zeta)$ and the measure is $p_i$ times the image of $\mu_{\lambda_i}$; so in all cases
+$$\nu_i^{mod}(s_i)=p_i,\quad\|\nu_i^{mod}\|\le C|p_i|,\quad C\nu_i^{mod}(z)=G_i\,C\mu_{\lambda_i}(\zeta)\ (z\notin N_i^*),\quad C\nu_i^{mod}=\frac{h_i}{q_i}-G_i\sum_{n\ne0}C\mu_{\lambda_i}(\zeta-n)\ \text{on }N_i^+\setminus s_i.\tag{7.1}$$
+Here $\sum_{n\ne0}$ is the limit of the symmetric sums, and the last formula is (3.2). For $Q\in\mathcal Q$ let $\nu_Q^{mod}=p_Q\delta_{w_Q}$. Let $\nu^{mod}=\sum_{a\in\mathcal I\cup\mathcal Q}\nu_a^{mod}$ and, on $N_i^+$, $i\in\mathcal I$,
+$$e_i(z)=C(\nu^{mod}-\nu_i^{mod})(z)-G_i\sum_{n\ne0}C\mu_{\lambda_i}(\zeta-n).\tag{7.2}$$
+$e_i$ is bounded and analytic in $N_i^+$; $C\nu^{mod}=\frac{h_i}{q_i}+e_i$ on $N_i^+\setminus s_i$, and $C(\nu^{mod})=e_i$ on $s_i$.
+
+**Lemma 4.** With a suitable choice of the parameters, $\lambda_i\|e_i\|_{N_i^+}\le\frac\kappa M$ for all $i\in\mathcal I$.
+
+*Proof.* Let $i=(k,n)\in\mathcal I$, $z\in N_i^+$, $y\in b_i\cap E''$; $|z-y|\le6\ell$. Choose $r\in(R_1\ell,2R_1\ell)$ with $|\nu|\{w:\big||w-y|-r\big|<20\ell\}\le CM\ell$; this is possible since $|\nu|(B(y,3R_1\ell))\le3MR_1\ell$ and there are $cR_1$ disjoint annuli of this kind. Every point of $\operatorname{supp}\nu_a^{mod}$ has the distance $\le10\ell$ from every point of $I_a$. Call $a$ *near* if $I_a\subset B(y,r)$. We claim
+$$\Big|C(\nu^{mod}-\nu_i^{mod})(z)-\sum_{a\text{ near},a\ne i}C(\nu_a^{mod})(z)\Big|\le\frac{CM}{R_1}+\omega .\tag{7.3}$$
+Indeed, compare the omitted terms with the parts of $C_r\nu(y)=\int_{|w-y|>r}\frac{d\nu(w)}{y-w}$, and $|C_r\nu(y)|\le\frac\omega2$ for small $\ell$ by (6.3). If $I_a\cap B(y,r)=\emptyset$, then $|C(\nu_a^{mod})(z)-C(\nu|_{I_a})(y)|\le C\ell\int_{I_a}\frac{d|\nu|(w)}{|w-y|^2}$, and $\ell\int_{|w-y|\ge R_1\ell}\frac{d|\nu|(w)}{|w-y|^2}\le\frac{CM}{R_1}$. The sets $I_a$ that meet $B(y,r)$ and its complement lie in the annulus and contribute $\le\frac C{R_1\ell}CM\ell$. The part of $\nu$ outside all $I_a$ lies in $\{|w|>R_\infty\}$ and contributes at most $\frac\omega2$, if $R_\infty$ is large.
+
+*Crude bound.* By (7.3), $\sum_{a\,near}|\nu|(I_a)\le CMR_1\ell$ and since all supports have the distance $\ge c_\theta\ell$ from $N_i^+$, $\|e_i\|_{N_i^+}\le C_\theta MR_1$ for all $i\in\mathcal I$. We choose $\lambda_0=\frac\kappa{C_\theta M^2R_1}$; so the lemma holds if $D_i\le D_0$.
+
+*The case $D_i>D_0=4R_1$.* Then all $b_j$ with $|i-j|\le4R_1$ exist and are good. So for small $\ell$ the near indices in $\mathcal I$ are $j=i+n$, $-n_-\le n\le n_+$, with $|n_\pm-\frac r{\ell_k}|\le C$, and at most $C$ further $n$ with $|n|\ge cR_1$, which contribute $\le\frac{CM}{R_1}$ (the other $\beta$'s have a positive distance from $\beta_k$). No bad cell meets $B(y,r)$, so the near squares satisfy $I_Q\cap E'=\emptyset$ and together carry at most $|\nu|(B(y,r)\setminus E')\le\omega R_1\ell$ by (6.3), for small $\ell$; the points $w_Q$ have the distance $\ge\frac\ell8$ from $N_i^+$; so they contribute $\le C\omega R_1$. For $1\le|n|\le4R_1$, $j=i+n$: by (7.1) $C(\nu_j^{mod})(z)=G_jC\mu_{\lambda_j}(\zeta_j(z))$; $|\zeta_j(z)-(\zeta-n)|+|G_j-G_i|\to0$ uniformly as $\ell\to0$ by (5.1), (6.5); and by (3.4) $|C\mu_{\lambda_j}(\zeta-n)-C\mu_{\lambda_i}(\zeta-n)|\le C_\theta\frac{|\lambda_i-\lambda_j|}{n^2}\le C_\theta\varepsilon_1\frac{\log(1+|n|)}{n^2}$. Hence, for small $\ell$,
+$$\Big|\sum_{-n_-\le n\le n_+,n\ne0}\big(C(\nu_{i+n}^{mod})(z)-G_iC\mu_{\lambda_i}(\zeta-n)\big)\Big|\le\omega+C_\theta M\varepsilon_1 .$$
+The remaining part of the symmetric sum in (7.2) is at most $\frac{CM}{R_1}$. Altogether $\|e_i\|_{N_i^+}\le\frac{CM}{R_1}+C_\theta M\varepsilon_1+C\omega R_1$. This is $\le\frac\kappa M$, if first $R_1=C\frac{M^2}\kappa$, $\varepsilon_1=\frac{\kappa}{C_\theta M^2}$, and then $\omega$ and $\ell$ are chosen. $\square$
+
+---
+
+## 8. The exact solution
+
+For $Q\in\mathcal Q$ let $J_Q$ be the segment with the centre $w_Q$, a fixed direction and the half length $s$, and $\kappa_Q^s$ the probability measure on it with $C\kappa_Q^s=1/q_{J_Q}$. Let $N_Q$ be discs about $w_Q$, disjoint from each other and from all $N_i^+$; they do not depend on $s$. $\nu^{mod,s}=\sum_{\mathcal I}\nu_i^{mod}+\sum_{\mathcal Q}p_Q\kappa_Q^s$. Let $e_i^s$ be defined by (7.2) with $\nu^{mod,s}$, and $e_Q^s=C(\nu^{mod,s}-p_Q\kappa_Q^s)$ on $N_Q$. As $s\to0$, $e_i^s\to e_i$ uniformly on $N_i^+$ and $e_Q^s$ converges in $H^\infty(N_Q)$. We look for $f_a$, $a\in\mathcal I\cup\mathcal Q$, with
+$$f_a=e_a^s+\sum_{b\ne a}T_b,\qquad T_i=C(K_{s_i}f_i),\ T_Q=C(K_{J_Q}f_Q).\tag{8.1}$$
+Outside $N_Q$ $|T_Q|\le C(\mathcal Q)s^2\|f_Q\|$. So for $s\to0$ the system tends, in the operator norm on $\bigoplus_aH^\infty(N_a)$, to the triangular system in which the $T_Q$ are omitted, and this one is uniquely solvable by Lemma 3. Hence for small $s$ (8.1) has a unique solution, the $\|f_Q\|_{N_Q}$ remain bounded as $s\to0$, and by Lemma 4
+$$\lambda_i\|f_i\|_{N_i}\le2K_\theta'\frac\kappa M\qquad(i\in\mathcal I).\tag{8.2}$$
+Let $\nu''=\nu^{mod,s}+\sum_iK_{s_i}f_i+\sum_QK_{J_Q}f_Q$. On $s_i$ $C(\nu'')=e_i^s-f_i+\sum_{b\ne i}T_b=0$, and in the same way on $J_Q$. The densities are $O(\operatorname{dist}^{-1/2})$ at the end points. By Lemma 5 of Part I **$\nu''$ is the elementary solution without atoms for the arcs $s_i$ $(i\in\mathcal I)$, $J_Q$ $(Q\in\mathcal Q)$ with the masses $p_i,p_Q$.**
+
+**Uniform control.** On $N_i\setminus s_i$ $C\nu''=\frac{h_i}{q_i}+e_i^s+\sum_bT_b=\frac{h_i}{q_i}+f_i+T_i$. $q_i(f_i+T_i)$ is analytic in $N_i$ (the boundary values from both sides agree, since $f_i+T_{i,+}=-(f_i+T_{i,-})$; the singularities at the end points are removable). At the points with $\operatorname{dist}(z,\sigma_i)=c_0\lambda_i\ell_k$ $|q_iT_i|\le C_\theta\lambda_i\ell\|f_i\|_{N_i}$ by (3.6) and $|q_i|\le C\lambda_i\ell$; by the maximum principle $|q_i(f_i+T_i)|\le C_\theta\lambda_i\ell\|f_i\|_{N_i}$ on $N_i^*$. By (3.3) $|h_i|\ge c_\theta|p_i|\ge c_\theta\frac\ell{2M}$ on $N_i^+$. So by (8.2)
+$$C\nu''=\frac{h_i}{q_i}(1+\xi_i)\ \text{ on }N_i^*\setminus s_i,\qquad\xi_i\ \text{analytic in }N_i^*,\quad|\xi_i|\le C_\theta\kappa,\qquad\nu''|_{s_i}=(1+\xi_i)\,\nu_i^{mod}.\tag{8.3}$$
+In the same way, if $p_Q\ne0$: $C\nu''=\frac{p_Q}{q_{J_Q}}(1+\xi_Q)$ in $\{|z-w_Q|<2s\}$ with $|\xi_Q|\le C\frac{s\|f_Q\|_{N_Q}}{|p_Q|}\to0$ as $s\to0$; and $\|\nu''|_{J_Q}\|\le|p_Q|+Cs\|f_Q\|_{N_Q}$ in all cases.
+
+---
+
+## 9. Theorem 6
+
+Take the sets $I_a$ and the arcs $s_i,J_Q$, $a\in\mathcal I\cup\mathcal Q$. They have all required properties if $\ell$ is small: $|\nu|(\mathbb C\setminus\bigcup I_a)\le|\nu|\{|w|>R_\infty\}<d$, $\operatorname{diam}I_a\le2\ell$, and the distances of the arcs from the $I_a$ are $\le10\ell$. By Lemma 1 there is exactly one elementary solution without atoms for these arcs with the masses $\nu(I_a)$; it is $\nu''$. It remains to estimate $\|\nu''-\nu\|$. By (6.4), (8.3) all cells with $D_i<D_1$, all $Q$ and the outer part contribute at most $C\varepsilon+o(1)$ as $s\to0$. If $D_i\ge D_1$, then $\lambda_i=1-\theta$. By (8.3) $\|\nu''|_{s_i}-\nu_i^{mod}\|\le C_\theta\kappa|p_i|$. By (5.1) $\nu_i^{mod}$ differs from its image on the chord (the points with the same parameter are identified) by at most $o(1)|p_i|$, uniformly in $i$, as $\ell\to0$; by (3.5) and (6.5) $\|\nu_i^{mod}-\nu|_{I_i}\|\le(C\eta(\theta)+o(1))|p_i|$. So
+$$\|\nu''-\nu\|\le C\varepsilon+(C\eta(\theta)+C_\theta\kappa)\|\nu\|+o(1).$$
+Choose first $\theta$, then $\kappa$ and $\varepsilon$. $\square$
+
+*Remark.* This is also a second proof of the "only if" part of Theorem 1(a).
+
+---
+
+## 10. Theorem 5, "only if"
+
+Let $\nu\ne0$ be a real solution without atoms ($\nu=0$: take $\nu'=0$). Use the construction above, but omit all $Q$ with $p_Q=0$. This changes nothing in Sections 7, 8, and all masses $p_i$, $p_Q$ are real and different from $0$ ($|p_i|\ge\frac\ell{2M}$). If $\nu\ge0$, they are positive.
+
+**Change of the arcs.** Let $i\in\mathcal I$ and $z_i(F)=x_i+\ell_ke^{i\alpha_i}\zeta_{\lambda_i}(F)$ with $\zeta_\lambda(F)=-\frac1\pi\arcsin(S\cos\pi F)$ from (3.1). $z_i$ is analytic near $\mathbb R$, even with respect to $F=0$ and $F=1$, and maps $[0,1]$ onto the chord $\sigma_i$. For $|\operatorname{Im}F|<c_\theta'$ we have $|\zeta_\lambda'(F)|=\big|\frac{S\sin\pi F}{(1-S^2\cos^2\pi F)^{1/2}}\big|\le C_\theta\lambda$, so $z_i(F)\in N_i^*$ (for a small $c'_\theta$). On $\sigma_i$ $\frac i\pi\frac{h_i}{q_{\sigma_i,+}}dz=p_i\,dF$. Let
+$$\mathcal G_i(F)=\int_0^F\big(1+\xi_i(z_i(F'))\big)dF'\qquad(|\operatorname{Im}F|<c_\theta').$$
+$\mathcal G_i$ is odd; $\mathcal G_i(1)=1$, because $\nu''(s_i)=p_i$ and moving the cut from $s_i$ to $\sigma_i$ does not change the mass; so $\mathcal G_i(1+F)-1$ is odd, too. $|\mathcal G_i'-1|\le C_\theta\kappa$. Hence $\mathcal G_i$ has an analytic inverse $F_i(t)$ in a neighbourhood of $\mathbb R$, $F_i(0)=0$, $F_i(1)=1$, with the same symmetries and
+$$|F_i'(t)-1|\le C_\theta\kappa,\qquad|F_i(t)-t|\le C_\theta\kappa\min(t,1-t)\qquad(0\le t\le1).\tag{10.1}$$
+Let $s_i'=\{z_i(F_i(t)):0\le t\le1\}\subset N_i^*$. This arc has the same end points as $s_i$. Let
+$$\epsilon_i\big(z_i(F_i(t))\big)=z_i(t)-z_i(F_i(t)).$$
+$z_i'(F)=\ell_ke^{i\alpha_i}\sin(\pi F)\,k_i(F)$ with $k_i=S(1-S^2\cos^2\pi F)^{-1/2}$, $|k_i'/k_i|\le C_\theta$. By (10.1) $\frac{z_i'(t)}{z_i'(F_i(t))F_i'(t)}=1+O(C_\theta\kappa)$ uniformly in $t\in(0,1)$. So the direction of the tangent of $s_i'$ differs from $e^{i\alpha_i}$ by at most $C_\theta\kappa$, and along $s_i'$ the derivative of $\epsilon_i$ is at most $C_\theta\kappa$. Near $t=0$ $z_i(F_i(t))-a_i$ is an even analytic function of $t$ with a non-vanishing second derivative, so an analytic function of $t^2$ with a non-vanishing derivative; the same at $t=1$. Hence $s_i'$ is a $C^1$ (even analytic) arc, and
+$$|\epsilon_i|\le C_\theta\kappa\ell,\qquad|\epsilon_i(z)-\epsilon_i(w)|\le C_\theta\kappa|z-w|\quad(z,w\in s_i').\tag{10.2}$$
+For $Q$ the same construction with $z_Q(F)=w_Q-se^{i\alpha}\cos\pi F$ and $\xi_Q$ gives arcs $J_Q'$ in $\{|z-w_Q|<2s\}$, if $s$ is small.
+
+**The positive solution.** Let $\nu'$ be the elementary solution for the arcs $s_i',J_Q'$ whose Cauchy transform is obtained from $C\nu''$ by moving the cuts inside the sets $N_i^*$, $\{|z-w_Q|<2s\}$. (If $C\nu''=P/\rho$, then $C\nu'=P/\rho'$ with the same $P$, where $\rho'$ belongs to the new arcs.) By (8.3), in the parameter $t$ of $s_i'$,
+$$d\nu'=\frac i\pi\frac{h_i}{q_{s_i',+}}(1+\xi_i)dz=p_i(1+\xi_i(z_i(F)))\,dF=p_i\,d\mathcal G_i(F)=p_i\,dt .$$
+So $\nu'|_{s_i'}$ is $p_i$ times a probability measure, and the same holds on $J_Q'$. Hence $\nu'$ is real with a constant sign on each arc, and positive if $\nu\ge0$. Moreover $\mathrm{id}+\epsilon_i$ maps $\nu'|_{s_i'}$ to the image of $p_idF$ under $z_i$, which is the model measure on the chord $\sigma_i$.
+
+**The motion.** Let $\varrho_i:\sigma_i\to s_i$ be the map that is affine in the arc length of $s_i$. By (5.1) $|\varrho_i-\mathrm{id}|\le o(1)\ell$ and $\operatorname{Lip}(\varrho_i-\mathrm{id})\le o(1)$, uniformly in $i$, as $\ell\to0$. Define $\epsilon=\varrho_i\circ(\mathrm{id}+\epsilon_i)-\mathrm{id}$ on $s_i'$ and $\epsilon=0$ on all $J_Q'$. On each $s_i'$ $\operatorname{Lip}(\epsilon)\le C_\theta\kappa+o(1)$ and $|\epsilon|\le(C_\theta\kappa+o(1))\ell$. Different arcs $s_i',s_j'$ have a distance $\ge c_\theta\ell$, and $\operatorname{dist}(s_i',J_Q')\ge\frac\ell{10}$. So $\epsilon$ has a Lipschitz constant $\le C_\theta\kappa+o_\theta(1)$ on the union of all arcs. Extend its real and imaginary parts to $\mathbb C$ with the same Lipschitz constants and the same bounds (McShane). For small $\kappa$ and then small $\ell$ $\Psi=\mathrm{id}+\epsilon$ satisfies $|\Psi(z)-z|\le d$ and $|\epsilon(z)-\epsilon(w)|\le d|z-w|$ with $d<\frac14$; so $\Psi$ is a homeomorphism of $\mathbb C$, a motion of size $d$.
+
+**The distance.** $\Psi_*\nu'$ is, on $s_i$, the image of the model measure on $\sigma_i$ under $\varrho_i$. So, exactly as in Section 9, $\|\Psi_*\nu'-\nu\|\le C\varepsilon+C\eta(\theta)\|\nu\|+o(1)$. $\square$

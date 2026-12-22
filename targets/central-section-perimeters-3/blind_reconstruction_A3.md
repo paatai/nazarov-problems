@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction, level 1, of `blind_statements_A3.md` (N114): Theorem 7 and Corollary 8
 
-Statements file: md5 7375c587adbbbc304a613f5d60f74069. Tuesday 22 December 2026, started 08:01 PT, first version 08:13 PT.
-Opened: the statements file (and, for the previous task, `blind_statements_A2.md`), the rules, my own files. Nothing else in the target folder. The proofs were written before any search in the literature for this part.
+Statements file: md5 7375c587adbbbc304a613f5d60f74069. Tuesday 22 December 2026, started 08:01 PT, first version 08:13 PT, final version 08:35 PT.
+Opened: the statements file (and, for the previous task, `blind_statements_A2.md`), the rules, my own files. Nothing else in the target folder. The proofs were written before any search in the literature for this part (Section 9).
 
 ## 1. Verdicts
 
@@ -62,7 +62,7 @@ Write (1+t)^{1/2} = 1+t/2+r(t). By (3.1),
 **(3.2)** 0 = ∫e^{(n−2)z}[Δζ+(n−1)ζ] + ½∫e^{(n−2)z}[|∇z|²Δζ−∇²ζ(∇z,∇z)+(n−2)ζ|∇z|²] + Q,
 Q := ∫_S e^{(n−2)z(x)}∫_{S_x}g(u)·r(|∇z(x)|²−⟨∇z(x),u⟩²)du dx.
 
-(Checked numerically for n = 3 to ten digits: `code_blind_A3/identity_check.py`.)
+(Checked numerically from the definitions, for n = 3 to ten digits and for n = 4 to the accuracy of the quadrature: `code_blind_A3/`.)
 
 ## 4. The test function
 
@@ -117,14 +117,19 @@ Let ε_{n,i} = ε_{i+1} with ε_m from Theorem 7 in dimension m = i+1 ≥ 3. Let
 ## 8. Remarks
 
 1. *Where the hypotheses enter.* Convexity: (2.1), (2.2) and through it (4.2), Lemma 1 and the estimate of Q. The upper bound (4.2) is the decisive point. Symmetry: with the eigenvalue n−1 of general functions in place of 2n the bracket in Section 6 would be −1+1+½ > 0; translates of the ball show that something has to go wrong.
-2. *The limit problem.* On the scale √ε the equation becomes σ₂(D²ψ) = const for ψ(y) = |y|²/2−f(y) on ℝ^{n−1}, where εf is the perturbation; for n = 3 this is the Monge–Ampère equation det D²ψ = 1. For periodic f the proof above is the computation (n−2)∫|∇f|² = ½∫(Δf·|∇f|²−D²f(∇f,∇f)) ≤ ½(n−2)∫|∇f|², where D²f ≤ id is convexity. This explains why convexity is needed and why non-convex star bodies can be counterexamples: weak solutions of det D²ψ = 1 without convexity are very flexible.
+2. *The limit problem (heuristic).* On the scale √ε the equation becomes σ₂(D²ψ) = const for ψ(y) = |y|²/2−f(y) on ℝ^{n−1}, where εf is the perturbation; for n = 3 this is the Monge–Ampère equation det D²ψ = 1. For periodic f the proof above is the computation (n−2)∫|∇f|² = ½∫(Δf·|∇f|²−D²f(∇f,∇f)) ≤ ½(n−2)∫|∇f|², where D²f ≤ id is convexity. This explains why convexity is needed and why non-convex star bodies can be counterexamples: weak solutions of det D²ψ = 1 without convexity are very flexible (M. Lewicka, M. R. Pakzad, Anal. PDE 10 (2017), no. 3).
 3. *n = 3.* This is also a proof of the local theorem (Theorem 1 of the first part) that was permitted for Theorem 5 in `blind_statements_A2.md`. So Theorems 4 and 5 there do not depend on it as an assumption.
 4. *Size of the margin.* The bracket is −1/(2n) before the choice of the mollification. It does not depend on ε; only the error terms do.
 
-## 9. Literature
+## 9. Literature (searched after the proofs were written down, about 08:35 PT)
 
-(To be added after the proofs; see the next version.)
+- A. Rusu (thesis, *Determining starlike bodies by their curvature integrals*): her Conjecture 2 is the global form of Theorem 7 and Corollary 8 for convex bodies. She proves it for one-parameter analytic deformations of the ball in C¹, for star bodies, all n and all dimensions of the sections.
+- The survey of M. A. Alfonseca, F. Nazarov, D. Ryabogin and V. Yaskin, *Analysis and geometry near the unit ball*, lists the case n = 3 (Problem 3) and says that the answer is not known even in a small neighbourhood of the unit ball. R. J. Gardner's update of 14 September 2026 lists Problem 7.6 as open in all its versions.
+- V. Yaskin (2010): two origin-symmetric polytopes, all n. R. Howard, F. Nazarov, D. Ryabogin, A. Zvavitch: C¹ star bodies of revolution. D. Ryabogin, V. Yaskin (arXiv:1201.0544): no uniqueness without symmetry.
+- Local results of a similar kind for other functionals of sections: M. A. Alfonseca, F. Nazarov, D. Ryabogin and V. Yaskin, arXiv:2101.08384 (fifth and eighth Busemann–Petty problems near the ball).
+
+I found no local theorem for surface areas of central sections. So Theorem 7 and Corollary 8 are new as far as this short search can tell. No result from a copy of this repository appeared or was opened.
 
 ## 10. Files
 
-`code_blind_A3/identity_check.py`, `identity_check.txt`: floating-point check of (3.2) for n = 3 and three sizes of z; evidence only.
+`code_blind_A3/identity_check.py`, `identity_check.txt`: floating-point check of (3.2) for n = 3 and three sizes of z. `identity_check_n4.py`, `identity_check_n4.txt`: (3.1) and (3.2) for n = 4. Evidence only; the proofs use no computation.

@@ -38,6 +38,7 @@ For d = 2 the analogous sharp bound (with equality cases) is the theorem of Dutk
 | T4 | Theorem 4 | [proved] from Proposition A; optimality [proved], also known from the target `centroid-circumcentre` |
 | N1 | independent floating-point computation of the weights by Runge–Kutta (`code_A/check_rays_ode.py`) | [numerical], not used |
 | N2 | random polytopes in R³ for Proposition A (`code_A/check_one_contact.py`) | [numerical], not used |
+| N3 | end-to-end test of Lemmas 2, 3 and Section 7 for random (d,σ,a) and random convex polygons (`code_A/check_chain.py`) | [numerical], not used |
 
 **Idea of the proof.** Fix a direction v. In polar coordinates with the centre o the inequality ⟨g−o,v⟩ ≤ c_dR is the inequality ∫_S h_θ(ρ_K(θ))dθ ≤ 0 for an explicit h. The contact points p_j satisfy Σλ_jp_j = 0. We write h as Σλ_jF_{p_j} with functions F_e that are *affine in e*, and we show ∫_S F_e(θ,ρ_K(θ))dθ ≤ 0 for each single contact point e. For one contact point the integral splits into integrals over the half-planes bounded by the line Re. In each half-plane we apply the divergence theorem to the field w(u)(h_σ−⟨x,v⟩)^+(x−e), where w is a function of the polar angle u only; K is starshaped with respect to e, so the flux is nonnegative. The weight w is chosen such that the inequality holds ray by ray. This leaves inequalities for explicit functions of (σ, a, u), where σ = ⟨e,v⟩ and a is the length of the projection of v to the plane.
 
@@ -293,7 +294,8 @@ This completes the proof of Theorem 4.
 
 1. `check_rays_ode.py` computes the smallest admissible weight by the Runge–Kutta method directly from Φ_u(1) = f(Y−η), without the closed forms of Section 7. On a grid of (σ,a) the difference (allowed value at u_2)−w(u_2) is 0 at (0,1) and positive elsewhere. The largest value of (w−W)|h_u(ρ)|/(cos u·w'𝒜_u(ρ)) (it must be < 1) is .272, .416, .551, .679, .801, .919, .946 for d = 3, …, 9.
 2. `check_one_contact.py`: random and locally optimized convex polytopes in R³ with 0, e ∈ K. Neither integral of Proposition A was positive; for bodies near the extremal ones the first integral is close to 0.
-3. The table of Section 1 agrees with the sheet (c_3 = 0.59708…, c_4 = 0.68964…, c_5 = 0.74812…).
+3. `check_chain.py` (output `check_chain_output.txt`): for 1500 random (d,σ,a), 3 ≤ d ≤ 9, the weight w is built from the closed formulas of Section 7, and F ≤ Φ is tested on a grid of all rays and all ρ ∈ [0,1]: min(Φ−F) = 0 up to 10^{-15}. For 9000 random convex polygons K_ω the flux inequality (5.3) with the jump term holds up to quadrature errors (the largest positive value decreases by the factor 16 if the grid is refined by the factor 4), and ∫F cos^m < 0.
+4. The table of Section 1 agrees with the sheet (c_3 = 0.59708…, c_4 = 0.68964…, c_5 = 0.74812…).
 
 ## 13. What stays open, and simple consequences
 

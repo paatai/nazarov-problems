@@ -1,7 +1,7 @@
 Curated by Paata Ivanisvili
 
 N223, slug lattice-lebesgue-general-2, second part (positive measure, typical translates, where the junk hurts). Constructor A.
-22 December 2026, 08:22 PT. constructor_A2.md: md5 0825780870c3ce6d660f432bcc9ac4bc
+22 December 2026, 08:38 PT. constructor_A2.md: md5 d648fedc2dd32a26a190ba394c92bec4
 (The first part, constructor_A.md, is unchanged: md5 8b3ed4a9abb4dc1fe786b1c478387e7a, see MAIN_READY.txt.)
 
 Claims (all [proved] in constructor_A2.md; Y' and J(b) and Lemma S use Section 5 / Theorem X of constructor_A.md, still under audit):

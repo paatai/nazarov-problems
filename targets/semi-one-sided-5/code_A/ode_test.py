@@ -18,17 +18,18 @@ def opt(d, K):
     q, _ = np.linalg.qr(C / np.linalg.norm(C, axis=0)); e0 = np.zeros(N + 1, complex); e0[0] = 1
     r = e0 - q @ (q.conj().T @ e0); r -= q @ (q.conj().T @ r); s = np.linalg.norm(r) ** 2
     return r / s, 1 / s                                    # optimal certificate and cost^2
-T, seed = float(sys.argv[1]), int(sys.argv[2]); rng = np.random.default_rng(seed); t0 = time.time(); worst = []; dif = 0.0; cnt = 0
-while time.time() - t0 < T:
-    cnt += 1; n = int(rng.integers(1, 7)); t = float(np.exp(rng.uniform(math.log(0.1), math.log(5)))); J = int(rng.integers(1, 5))
-    w = rng.dirichlet(np.ones(J)); x = rng.uniform(0, 1, J) if rng.random() < 0.6 else rng.integers(0, 6, J) / 6.0
-    g = int(rng.integers(1, 5)); K = sorted(rng.choice(np.arange(1, 40), n, replace=False).tolist()) if rng.random() < 0.7 else [g * k for k in range(1, n + 1)]
-    mh = mu_hat(w, x, K[-1]); v, c2 = opt(delta_np(t * mh, K[-1]), K)
-    V = np.array([np.polyval(v[::-1], np.exp(2j * np.pi * xx)) for xx in x]); I = float((w * np.abs(V) ** 2).sum())
-    if cnt % 50 == 0:                                      # check the derivative formula
-        h = 1e-5 * t; _, cp = opt(delta_np((t + h) * mh, K[-1]), K); _, cm = opt(delta_np((t - h) * mh, K[-1]), K)
-        dif = max(dif, abs((cp - cm) / (2 * h) - 2 * (I - c2)) / max(1.0, abs(2 * (I - c2))))
-    worst.append((I / Psi(n, c2), t, n, K, [(round(float(a), 3), round(float(b), 4)) for a, b in zip(w, x)])); worst.sort(key=lambda r: -r[0]); worst = worst[:6]
-print("%d cases (seed %d). Relative error of the derivative formula (finite differences): %.2e" % (cnt, seed, dif))
-print("largest int|v*|^2 dmubar / Psi_n(|v*|^2):")
-for r in worst: print("   %.5f  t = %.3f n = %d K = %s mubar %s" % r)
+if __name__ == "__main__":
+    T, seed = float(sys.argv[1]), int(sys.argv[2]); rng = np.random.default_rng(seed); t0 = time.time(); worst = []; dif = 0.0; cnt = 0
+    while time.time() - t0 < T:
+        cnt += 1; n = int(rng.integers(1, 7)); t = float(np.exp(rng.uniform(math.log(0.1), math.log(5)))); J = int(rng.integers(1, 5))
+        w = rng.dirichlet(np.ones(J)); x = rng.uniform(0, 1, J) if rng.random() < 0.6 else rng.integers(0, 6, J) / 6.0
+        g = int(rng.integers(1, 5)); K = sorted(rng.choice(np.arange(1, 40), n, replace=False).tolist()) if rng.random() < 0.7 else [g * k for k in range(1, n + 1)]
+        mh = mu_hat(w, x, K[-1]); v, c2 = opt(delta_np(t * mh, K[-1]), K)
+        V = np.array([np.polyval(v[::-1], np.exp(2j * np.pi * xx)) for xx in x]); I = float((w * np.abs(V) ** 2).sum())
+        if cnt % 50 == 0:                                      # check the derivative formula
+            h = 1e-5 * t; _, cp = opt(delta_np((t + h) * mh, K[-1]), K); _, cm = opt(delta_np((t - h) * mh, K[-1]), K)
+            dif = max(dif, abs((cp - cm) / (2 * h) - 2 * (I - c2)) / max(1.0, abs(2 * (I - c2))))
+        worst.append((I / Psi(n, c2), t, n, K, [(round(float(a), 3), round(float(b), 4)) for a, b in zip(w, x)])); worst.sort(key=lambda r: -r[0]); worst = worst[:6]
+    print("%d cases (seed %d). Relative error of the derivative formula (finite differences): %.2e" % (cnt, seed, dif))
+    print("largest int|v*|^2 dmubar / Psi_n(|v*|^2):")
+    for r in worst: print("   %.5f  t = %.3f n = %d K = %s mubar %s" % r)
