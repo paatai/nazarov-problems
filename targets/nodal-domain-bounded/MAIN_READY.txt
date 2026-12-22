@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Target nodal-domain-bounded (N093, parts (a) and (b), m=2). Main proof complete and re-read once as a hostile referee: 00:28 PT, 22 December 2026.
+Claims:
+T1. If the spectral measure rho dominates a measure rho_1 >= theta*rho, theta > 8/9, whose Fourier transform is >= 0 (and rho has 8 moments, no atoms, positive density near 0), then almost surely all nodal domains and all level lines of F are bounded. No symmetry, no decay rate.
+C2. Explicit isotropic analytic example with kappa < 0 on |x| = 4 and kappa = O(exp(-|x|^2/4)).
+T3. For theta >= theta_0 (absolute), D_4 symmetry and kappa = O(|x|^(-beta)), beta > 4: P{diam(G_0)>R} <= C' R^(-c'), P{vol(G_0)>t} <= C' t^(-c'/2).
+L4. Approximate FKG, uniform in the scale: P(A and B) >= P(A)P(B) - (1-theta) [Var 1_A Var 1_B]^(1/2) for increasing events.
+md5 of constructor_A.md: 4ba72086088d5d34027b46ee55b264c0

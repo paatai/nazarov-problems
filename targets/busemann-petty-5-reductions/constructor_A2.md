@@ -90,3 +90,17 @@ matrix $M$ one has $\int\Phi(\|x\|_K)\,\psi\,d\Delta_M(\|x\|_K^{1-n})=0$; hence 
 subharmonic outside $0$ for some Euclidean structure, for instance if
 $\theta^{-1}G_0\le D^2(\frac12\|x\|_K^2)\le\theta G_0$ with a fixed quadratic form $G_0$ and $\theta^2<\frac{n+1}n$.
 ```
+
+---
+
+## Errata after the audit (22 December 2026, 00:30 PT; the text above is unchanged, md5 of the audited text dabb4612d7c3d35a241fcabe4fb2ce44)
+
+No proof changes. S1, m1–m4 refer to `audit_hostile_A2.md`.
+
+1. *(S1.)* The first half of Theorem E is Hensley's theorem (Proc. Amer. Math. Soc. 79 (1980), 619–625, Theorem 1' with J = 1, constants 1/√12 and 1/√2), applied to K° = C^{−1}IK.
+2. *(m1.)* For n ≤ 6 John's theorem gives the better constant √n for every origin-symmetric convex body.
+3. *(D3) holds under the weaker condition θ² < n/(n−1)* (`blind_reconstruction_A2.md`, Section 4). With H̃ = M^{1/2}D²qM^{1/2} and α = |∇p|²_M there is a unit vector e with α = ⟨H̃e,e⟩ ≥ 1/θ; hence tr H̃ ≤ α + (n−1)θ and n|∇p|²_M − pΔ_Mp = (n+1)α − tr H̃ ≥ n/θ − (n−1)θ.
+4. *(Theorem E, n = 3.)* The bound C < 0.886|K| is not needed: 1.69·D(τ) − N(τ) > 0 on all of [0,1] (exact arithmetic, two independent programs).
+5. *(m2, m3.)* (D1) is (A2) contracted with M; it also holds for the cube. "Strictly subharmonic" means the hypothesis of (D2).
+6. *(m4.)* The time in the header should be 00:11 PT.
+7. Section 5 is replaced by the text on the sheet N112, item (x).

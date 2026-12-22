@@ -1,7 +1,9 @@
 # Persistence and (extended) permanence conjectures for mass-action systems (Craciun–Nazarov–Pantea)
 
-**Status:**
-- **Extended Permanence Conjecture** (endotactic networks, time-varying rates): **OPEN**. Partial cases are known: two species, strongly endotactic networks, and first-order networks.
+**Status (22 December 2026): SOLVED, all these conjectures are true (preprints).** The Extended Permanence Conjecture, and with it the Extended Persistence Conjecture: M. Mislan (17 October 2026, doi:10.5281/zenodo.23442568), Theorem 2.2, and, with a second proof, T. Correia (13 December 2026, doi:10.5281/zenodo.25154257), Theorem 1 and Proposition 6.1. Weakly reversible networks with constant rates: two manuscripts without named human authors of 25 September 2026 (doi:10.83295/uqxj-jw3d) and 5 October 2026 (doi:10.83295/22ah-eh9h). None of them is refereed; automated assistance is disclosed by the authors. The complete proofs were checked twice, independently, by this project. See the sheets N199–N202. The rest of this entry describes the state before these checks.
+
+**Status before:**
+- **Extended Permanence Conjecture** (endotactic networks, time-varying rates): **open**. Partial cases are known: two species, strongly endotactic networks, and first-order networks.
 - **Persistence/permanence for weakly reversible networks:** proofs proposed in 2026 (a machine-generated preprint, and Craciun's revised Global Attractor Conjecture paper). These "still await validation by the mathematical community" (Feliu, October 2026).
 
 ## Origin

@@ -1,6 +1,8 @@
 # Average doubling index of Laplace eigenfunctions on surfaces (Nazarov–Polterovich–Sodin conjecture)
 
-**Status: OPEN, both the strong and the weak form, for \(C^\infty\) metrics.** The weak form holds for real-analytic metrics (Donnelly–Fefferman). Its consequence, quasi-symmetry on smooth surfaces, is announced by Logunov–Nazarov (to appear; cited in Muirhead–Wigman 2026).
+**Status (22 December 2026): SOLVED for every closed smooth surface, both the strong and the weak form, with a constant that depends on the metric** (manuscript of 23 September 2026 without named human authors, unrefereed; proof checked twice by this project). A constant that does not depend on the metric is impossible. See the sheet N086. The rest of this entry describes the state before.
+
+**Status before: open, both the strong and the weak form, for \(C^\infty\) metrics.** The weak form holds for real-analytic metrics (Donnelly–Fefferman). Its consequence, quasi-symmetry on smooth surfaces, is announced by Logunov–Nazarov (to appear; cited in Muirhead–Wigman 2026).
 
 ## Origin
 Associated with F. Nazarov, L. Polterovich, M. Sodin, *Sign and area in nodal geometry of Laplace eigenfunctions*, Amer. J. Math. 127 (2005). Logunov–Malinnikova state it as a conjecture of these three authors; I did not locate the statement in the 2005 paper itself.

@@ -347,3 +347,18 @@ $H_A$ is invariant under reflection. Theorem~8 follows from \cite[Theorem~9.1]{B
 ```
 
 *What remains* (new version): (i) the condition for interior zeros of multiplicity at least 4 for general J (for coefficients of bounded variation modulo a period: Theorem 6); (ii) zeros of multiplicity at least 4 at ±2 without the assumption on the differences; (iii) the case when A vanishes at all 2cos(πl/N) with the same multiplicity ≥ 4: is "(r2) and dj ∈ ℓ^{μ+2}" then the right condition for all J?
+
+---
+
+## Errata after the audit (22 December 2026, 00:29 PT)
+
+The text above is the audited version (md5 2669600b730d0cdb0784d2b82c5e7e5b); only this section was added. No statement and no proof of Theorems 1–5 changes. The fixes are those of `audit_hostile_A.md`, Section 5. F1–F5 concern the proposed sheet text of Section 13 and remarks; they are applied on the sheet N149.
+
+- **F1** (Section 13, "Idea"). The sentence "For slowly varying coefficients H_A is the sum of the local densities up to O(Σ|Dp|²+|Dq|²)" is wrong if the local densities are F_1(p_n,q_n) (see the remark after Lemma 4). Correct: the densities have to be taken at ((p_n+p_{n+1})/2, q_n), or symmetrized as in Lemma 4, ½[F_1(p_n,q_n)+F_1(p_{n+1},q_n)].
+- **F2** (Section 13, Theorem 6). The description of the spectrum of J_k holds for all large k; the sum is over these k.
+- **F3** (Section 13, "What remains", (iii)). The exceptional configuration A(2) = A(−2) = A(x_0²−2) = A(2−x_0²) = 0 of the sheet's Theorem 3 is settled (no exponent) by Theorem 5(a) for x_0 = 0 (N = 2) and for x_0 = ±1 (N = 3), unless the multiplicities at 0, ±2, respectively at ±1, ±2, are all equal. Not settled: equal multiplicities, and the other values of x_0.
+- **F4** (credits). Corollary 1 for k = 1, both directions: S. Kupin, Proc. Amer. Math. Soc. 132 (2004), 1377–1383, Theorem 0.1. Corollary 1, sufficiency for all k: Kupin, C. R. Math. Acad. Sci. Paris 336 (2003), 611–614, and J. Funct. Anal. 227 (2005), Theorem 3 with Corollary 4; the additional condition there holds automatically when Dp ∈ ℓ². Theorem 1: counterpart of Lukic, Constr. Approx. 44 (2016), Theorem 1.1. Theorems 2 and 5(a): counterpart of Lukic, Constr. Approx. 38 (2013).
+- **F5** (Section 13, Theorem 7, and Section 10). Read "for some N ≥ 1"; an example with N = 1 is A = (2−x)⁴(2+x)². The phrase "the exponent is the expected one" in Section 10 is right only for μ_+ = μ_-; in general there is one exponent for each edge.
+- **F6** (Section 11, second item). For q = 0, σ(J) = [−2,2] and A = (4−x²)^{2k} Theorem 1 follows from Lukic (2016) only if (S−1)α ∈ ℓ², and this does not follow from Dp ∈ ℓ² (example: end of Section 4 of the audit).
+
+*Remark.* In Theorem 3 the hypothesis on the spectrum can be deleted and the converse holds as well (`blind_reconstruction_A.md`, Theorem 3′). This has one check so far; see `AUDIT.md`, "Not recorded".

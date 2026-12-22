@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Deep check B (second independent reader): N153, the Erdős–Herzog–Piranian lemniscate conjecture
 
 **Verdict: SOLVED (preprint).** I read the complete proof of Theorem 1.3 (all degrees, equality cases) line by line, together with the cubic manuscript on which the degree 3 rests, re-derived every step, and found no gap and nothing to repair. The finite computation was redone for **all** degrees 4–255 with my own programs, written from the text only (ball arithmetic, or double precision with explicit error terms); every scalar inequality and every cover that the proof needs was confirmed. The author's programs and the formal proof were not used.
-Work: Monday 21 December 2026, 22:56 PT, to Tuesday 22 December 2026, 00:16 PT. This verdict was on file before the first report was opened (Section 9).
+Work: Monday 21 December 2026, 22:56 PT, to Tuesday 22 December 2026, 00:29 PT. This verdict was on file before the first report was opened (Section 9).
 
 ## 1. Citation
 T. Zhang, *A proof of the Erdős–Herzog–Piranian lemniscate conjecture*, arXiv:2611.12830v1, 9 November 2026, 63 pages, unrefereed, only version (md5: PDF `58921877938c203dc51fc9693a6d1fa5`, source `f92ee1fb359f871952ccdc922f5530b0`).
@@ -80,7 +80,7 @@ The cubic manuscript reduces to $p_\varphi(z)=z^3-3c^2z-\cos\varphi$, $2c^3=i\si
 Error control: ball arithmetic with 100–160 bits for all scalar tests; for the covers double precision, cell test $\min D>\frac18\sum U_jw_j^2+10^{-9}$ (rounding error below $10^{-11}$).
 
 ## 7. Attempts to refute
-* *Line estimates.* About 380 polynomials of degree 4–12 with prescribed collinear critical values (diameter 2), many solution branches, and $z^{n-1}(z-a)$ with the line through its two critical values. Smallest deficits found: $1.78,\ 2.00,\ 2.11,\ 2.16,\ 2.20,\ 2.24,\ 2.28$ for $n=4,\dots,10$ and $2.38$ for $n=12$ (for $n=5,6,8,9,10,12$ attained by $z^{n-1}(z-a)$). The proof needs only $1.45,\ 1.0625,\ 0.73,\ 0.734,\ 0.78,\ 0.82,\ 0.875$. So the certified bounds are far from the truth and no rounding problem could matter.
+* *Line estimates.* For $F=z^{n-1}(z-a)$, $a^n=2n\big(\frac n{n-1}\big)^{n-1}$ (critical values $0$ and $-2$, line $\mathbb R$) the polar equation $\rho=a\sin((n-1)\theta)/\sin(n\theta)$ of $\operatorname{Im}F=0$ gives the deficit exactly: $\Delta=\frac{2(n-1)a}n-\int_0^\pi\big(\sqrt{\rho^2+\rho'^2}-\rho'\big)\,d\theta=1.78,\ 2.00,\ 2.10,\ 2.16,\ 2.19,\ 2.20,\ 2.21,\ 2.21,\ 2.21$ for $n=4,\dots,12$. Nothing smaller was found among all polynomials with two critical points, all with critical values $-1$ ($n-2$ times) and $1$, and 386 with random collinear critical values (diameter 2; length by quadrature, which agrees with the exact formula to $3\cdot10^{-5}$). The proof needs only $1.45,\ 1.0625,\ 0.73,\ 0.734,\ 0.78,\ 0.82$ for $n=4,\dots,9$ and $0.875$ for $n=10,11,12$. So in all these examples the estimates hold with a factor $1.2$ ($n=4$), $1.9$ ($n=5$), $2.5$ to $2.9$ ($6\le n\le12$) to spare.
 * *Mass inequality,* $n=3$: for five values of $\varphi$, $\ell(p)+\langle\Delta\rangle+2\pi(I_0-1)\lvert h_3\rvert^2$ lies between $9.293$ and $9.434$, below $U_3=9.8398$.
 * *Lemma 3.14:* eight examples with $n=4,5,6$; $\ell(p_0)-\ell(p)$ equals $(2\tau)^{1/n}\Delta(F,\mathbb R)$ up to $0.5\%$.
 * *Main theorem:* 90 random polynomials, $n=3,\dots,8$: no violation.
@@ -90,20 +90,21 @@ Error control: ball arithmetic with 100–160 bits for all scalar tests; for the
 ## 8. The weakest points, and why they hold
 1. *$r\to1$ in Prop. 3.5.* Fatou needs a lower bound for $D_r$; it comes from local maximality of $z^n-1$ (refereed) and compactness. The constant is not explicit, but none is needed.
 2. *Lemma 3.14.* The error is bounded from one side only; the discarded terms have the right sign. Confirmed numerically.
-3. *Tight tests* ($Z=0.0196$ at $n=30$; area $0.7302$ against $0.73$ at $n=6$). They are tight because the parameters were chosen just good enough; the true deficits are two to three times larger.
+3. *Tight tests* ($Z=0.0196$ at $n=30$; area $0.7302$ against $0.73$ at $n=6$). They are tight because the parameters were chosen just good enough: for $6\le n\le12$ the smallest deficits found are $2.5$ to $2.9$ times the value needed (Section 7).
 4. *Lemma 4.2*, the only place with oscillatory integrals: exact analytic powers and a contour shift, no stationary phase.
 5. *Degree 3 rests on another unrefereed manuscript.* Its proof is five pages of elementary analysis and was checked completely.
 No repairs.
 
 ## 9. Provenance, reception, comparison
 Automated assistance disclosed by the author (language editing, figures, exploratory discussion); he states that the arguments are his own. A public supplement contains his programs (not run here; all numbers in the text agree with mine or are weaker). He also published a formal proof; not used. No second version, erratum, withdrawal or objection found on 22 December 2026 (arXiv, web searches). The problem page 114 of the Erdős problems site (edited 21 December 2026) still credits Tao for large $n$ and carries no exposition; other trackers list the paper as a claim without review. No published human check found.
-*Comparison with the first report* (`second_check_N153.md`, opened on 22 December 2026, 00:11 PT, after the verdict above was saved; md5 of that version `f90ce68e2b728f9553dae0d88d62a9fb`).
-* Same verdict, statement by statement: all lemmas, propositions and theorems VALID, no repair; same match; degree 3 checked by both.
-* Same numbers where the computation has no free choices: $c_{\min}=0.0385$, $Z_{\min}=0.0196$, $Y_0\le0.7065$; $0.93985$ and $0.83729$ for $n=15$; short-arc errors $1.3562,\ 0.8581,\ 0.6802,\ 0.5230,\ 0.6840,\ 0.7505$ for $n=4,\dots,9$.
-* Different meshes, contours and lower bounds for $c_*$ lead to different, all sufficient, values elsewhere (for example $n=6$: $0.7343$ there, $0.7302$ here, needed $0.73$; $n=7$: $0.7395$ and $0.7358$, needed $0.734$; $n=10$: $0.931$ and $0.919$, needed $<1$). The $y$-intervals that need the signed or paired test are the same.
-* One numerical remark of the first report is not optimal: its smallest deficits for $n=6,\dots,10$ ($2.5,\ 3.3,\ 4.1,\ 5.9,\ 6.9$) are not the minima; $z^{n-1}(z-a)$ gives $2.11$ to $2.28$. This has no influence on the proof (needed: at most $0.875$).
-* The first reader also ran the author's programs and read the formal statement; I did neither.
-* From his report and the sweeps, not opened by me: $n=2$ was first solved by Wang Chunjie, Acta Math. Sci. (Chin. Ed.) 18 (1998), 297–301; a Zenodo note of 6 December 2026 claims a second proof for $n=3$; an expert's problem list calls the problem solved.
+An expert's public list of open problems (read on 22 December 2026) now says that the problem is solved completely by Zhang; the expert is thanked in the paper, and this is not a review. A Zenodo note of 6 December 2026 (doi:10.5281/zenodo.24894614), which I could not open and know only from the first sweep, announces a second, computer-assisted proof for $n=3$.
+
+*Comparison with the first report* (`second_check_N153.md`, opened on 22 December 2026, 00:10:50 PT, after the verdict above was saved; md5 of my version at that moment `f90ce68e2b728f9553dae0d88d62a9fb`).
+* Same match, and the same verdict for every statement that the proof uses: VALID, no repair. Both readers checked the cubic manuscript completely. The first reader also checked Theorem 5.2, ran the author's programs and read the statement of the formal proof; I did none of these three.
+* Same numbers where the computation has no free choices: $c_{\min}=0.0385$, $Z_{\min}=0.0196$, $Y_0\le0.7065$; $0.93985$ and $0.83729$ for $n=15$; short-arc errors $1.3562,\ 0.8581,\ 0.6802,\ 0.5230,\ 0.6840,\ 0.7505$ for $n=4,\dots,9$. The same $y$-intervals need the signed or the paired test.
+* Elsewhere the certified values differ, because meshes and contours differ, and all of them suffice. Examples (first report / here / needed): $n=6$: $0.7343$ / $0.7302$ / $>0.73$; $n=7$: $0.7395$ / $0.7358$ / $>0.734$; $n=10$: $0.931$ / $0.919$ / $<1$.
+* One numerical remark of the first report needs a correction, without influence on the proof (its Section 6, item 4, and Section 8, place 5): its smallest deficits for $n=6,\dots,10$, namely $2.5,\ 3.3,\ 4.1,\ 5.9,\ 6.9$, are not minimal. The exact values for $z^{n-1}(z-a)$ are $2.10,\ 2.16,\ 2.19,\ 2.20,\ 2.21$. So "more than three times larger" than needed ($n=6,7$) should read "2.9 times".
+* Changed in this report after the first one was opened: this section; the deficits in Section 7 and item 3 of Section 8 (my earlier values were root counts on a grid, inaccurate near multiple roots); the credit to Wang for $n=2$. Verdict and table are unchanged.
 
 ## 10. Proposed text for the sheet
 Literature status: `SOLVED (preprint, 2026; proof checked independently twice by this project)`.
@@ -112,8 +113,13 @@ Literature status: `SOLVED (preprint, 2026; proof checked independently twice by
 automated assistance disclosed by the author) proves $|L_p|\le|L_{p_0}|$ for all $n\ge1$ and all monic $p$, with equality
 iff $p=(z-z_0)^n-e^{i\theta}$. The critical values of a maximizer are moved by M\"obius maps until the unit circle becomes a
 line; the length lost is a Crofton integral of missing real zeros. The estimates are uniform for $n\ge256$ and
-computer-assisted for $4\le n\le255$; $n=2$ is due to Wang (1998) and Eremenko--Hayman \cite{EH}, $n=3$ to Dahlke \cite{Dah}
+computer-assisted for $4\le n\le255$; $n=2$ is due to Wang \cite{Wa} and Eremenko--Hayman \cite{EH}, $n=3$ to Dahlke \cite{Dah}
 (preprint). This project checked both preprints line by line twice, and recomputed all finite estimates for
-$4\le n\le255$ with its own programs. Refereed or accepted: $n=2$ \cite{EH} and all large $n$ \cite{Tao}.
+$4\le n\le255$ with its own programs. Refereed or accepted: $n=2$ \cite{Wa,EH} and all large $n$ \cite{Tao}.
 ```
-The bibliography entries `Zh`, `Dah`, `EH`, `Tao` of the sheet are correct and suffice.
+The bibliography entries `Zh`, `Dah`, `EH`, `Tao` of the sheet are correct. New entry (abstract read on the page of the journal: "we solve the case n=2 of a conjecture proposed by Erdos, Herzog and Piranian"):
+```latex
+\bibitem{Wa} C.~Wang, \emph{The arc length of the lemniscate $|w^2+c|=1$}, Acta Math.\ Sci.\ Ser.~A (Chin.\ Ed.)
+\textbf{18} (1998), no.~3, 297--301 (in Chinese).
+```
+The items "Small degrees", "Claimed full solution" and "Most recent confirmation of openness" of the sheet have to be adapted.

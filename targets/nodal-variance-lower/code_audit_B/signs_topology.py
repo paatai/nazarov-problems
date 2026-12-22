@@ -231,4 +231,4 @@ def At_val(At, w, X):
 
 if __name__ == "__main__":
     n = int(sys.argv[1]); eps = float(sys.argv[2]); n1 = int(sys.argv[3]); n2 = int(sys.argv[4]); seed = int(sys.argv[5])
-    main(n, eps, n1, n2, seed)
+    main(n, eps, n1, n2, seed, fac=float(sys.argv[6]) if len(sys.argv) > 6 else 3.5)

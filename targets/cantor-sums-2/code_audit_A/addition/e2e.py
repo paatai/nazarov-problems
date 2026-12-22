@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""End-to-end test of the addition: digits of x in C_a, y in C_b with x + lambda*y = z are produced by following returns to L; the result is checked with
+"""End-to-end test of the addition (needs Q2.txt and Q3.txt from certificates.tar.xz: python3 e2e.py Q2.txt Q3.txt): digits of x in C_a, y in C_b with x + lambda*y = z are produced by following returns to L; the result is checked with
 rational approximations of (a,b) to 60 digits (so the check of x+lambda*y-z is exact up to 1e-50)."""
 import random, sys
 from bisect import bisect_right
@@ -40,7 +40,7 @@ def run(name, fn, A, B, N=200, depth=40):
         while len(w) < depth or len(e) < depth:
             q = step(s, t)
             if q is None: return None
-            w += q[0]; e += q[1]; s, t = q[2], q[3]; s = F(round(s * 10 ** 90), 10 ** 90) if False else s
+            w += q[0]; e += q[1]; s, t = q[2], q[3]
         x = (1 - A) * sum(A ** i for i, d in enumerate(w) if d); y = (1 - B) * sum(B ** i for i, d in enumerate(e) if d); err = abs(x - s0 * y - t0); assert err <= A ** len(w) + s0 * B ** len(e); return float(err)
     ok = 0; worst = 0
     for _ in range(N):

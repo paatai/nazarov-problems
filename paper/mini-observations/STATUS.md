@@ -74,3 +74,5 @@
   and blind reconstruction VALID). The sentence now says so and cites the sheet as [N023] (one new bibliography entry). No theorem, proof or
   number changed; the endpoint result, Proposition 3.1, is unchanged. Exact old and new text: `REVISIONS.md`, section "Version 2.1".
   `main.tex` md5 19b5867b52c91009a069ed8b1fcae276, `main.pdf` 9 pages, md5 fa734ae1f14c1aee89209243c0fee2e0; clean log. The paper stays FINAL.
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 21ab4cc26732d44e9188c428023762fd, `main.pdf` 9 pages, md5 c3bc723abec9f0606d902069fc2898a8; four runs, clean log. The paper stays FINAL.

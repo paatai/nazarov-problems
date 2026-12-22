@@ -1,6 +1,6 @@
 """Paper audit 2, version 2: tests of Proposition 5.5 (every algorithm for the cusp has E N^alpha = oo at 1/2).
 
-Part 1 (exact): inequality (5.3) for polynomials with nonnegative coefficients at rational e^v.
+Part 1 (exact): inequality (5.1) for polynomials with nonnegative coefficients at rational e^v.
 Part 2 (exact): the two inequalities of the proof for random randomized stopping rules with horizon m.
 Part 3 (LP, floating point): the least possible value of E_{1/2} min(N, n)^alpha over all algorithms that
 are compatible with f_0 on a grid of [1/8, 7/8]; it must grow like log n (Proposition 5.5), whereas for
@@ -19,7 +19,7 @@ for _ in range(300):
     y = Q(random.randint(10, 30), 10)                     # y = e^v
     x = y / (1 + y)
     q = lambda p: sum(c[k] * p ** k * (1 - p) ** (m - k) for k in range(m + 1))
-    # cosh(v/2)^{-2} = 4y/(1+y)^2; the first inequality in (5.3) squared
+    # cosh(v/2)^{-2} = 4y/(1+y)^2; the first inequality in (5.1) squared
     lhs, h = q(x) + q(1 - x), q(Q(1, 2))
     assert lhs ** 2 >= 4 * (4 * y / (1 + y) ** 2) ** m * h ** 2
 print('Part 1: q(x_v)+q(x_-v) >= 2 cosh(v/2)^(-m) q(1/2), exact, 300 random polynomials')

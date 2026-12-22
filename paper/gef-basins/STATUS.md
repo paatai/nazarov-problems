@@ -11,5 +11,5 @@
 
 ## Version 1.1 (2026-12-22 00:20 PT; three questions of the last section have been answered)
 
-**Version 1.1 (four notes, three references).** The questions on loop saddles and on deg(m) − M(m) have been answered (sheet N068; `paper/skeleton-topology`, Corollary 1.12), and bounds for the tail of N_z are proved in `paper/basin-tails`. The introduction and the section on open problems now say so. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 1.1".
-`main.tex` md5 `58c30b3a173c6dbf20f0e4b3c3475d4a`, `main.pdf` md5 `b988c505a8b82fd61ce6d032764ca9e9`, 23 pages; clean log. The paper stays FINAL.
+**Version 1.1 (five notes, five references).** The questions on loop saddles and on deg(m) − M(m) have been answered (sheet N068; `paper/skeleton-topology`, Corollary 1.12), and bounds for the tails of N_z and M are proved in `paper/basin-tails` and on the sheets N066 and N067. The introduction and the section on open problems now say so. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+`main.tex` md5 `7690eac9d0654f6b1f5bc9f6790182ca`, `main.pdf` md5 `8afa5cfddd284916940b37579f52f8e8`, 23 pages; clean log. The paper stays FINAL.

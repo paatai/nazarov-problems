@@ -300,3 +300,5 @@ Twenty-six items; [De], [Ra], [RS1], [RS2] and [Ru] are new. DOIs are not printe
   The sentences of the paper that called them open (l. 45, 81, 176, 567, 601, 622, 977, 979) now say so, with a dated note in Section 8; "Not claimed" and "Answer" above describe the paper itself and stay correct, except that the question is no longer open.
   Still open as stated in the paper: the quasi-analytic classes and the large solutions of the bilinear model. No statement, proof, number or reference changed. main.tex md5 3c066f1e366bc5576f590c1e267fcac8, main.pdf 26 pages, md5 e0938c7a43c33aebd9bbc01a5b77fbb8;
   four runs, clean log, no auxiliary files. The paper stays FINAL.
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 436c3532386b464cd6ab14a7b56e3e6c, `main.pdf` 26 pages, md5 386a76860566bb50737bbcf55e02ab10; four runs, clean log. The paper stays FINAL.

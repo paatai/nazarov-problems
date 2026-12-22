@@ -8,7 +8,7 @@ Calculus of the Bang degree, and its behaviour under real-analytic changes of va
 - `constructor_A.md` (md5 8ff32f05178d4c7f34315c42a5600132 when audited, the version of `MAIN_READY.txt`; the version 14fcf61551502bb235ccda064d22062f named in the task differs only in one time of day). After the errata (Section 14): md5 064554c254443dbc1f6c4e9d0fbf19cc.
 - `blind_statements_A.md` (md5 d534f8cff7ddb033e17d16250bc00a37): Theorems 1–11, statements only.
 - `audit_hostile_A.md` (md5 8693ef2dfe87da5a6c1bd3b709118b57), `code_audit_A/` (4 scripts, `results.txt`).
-- `blind_reconstruction_A.md` (md5 1d13cbfbf776e6cb8809ef429e0b54f2)..
+- `blind_reconstruction_A.md` (md5 1d13cbfbf776e6cb8809ef429e0b54f2).
 
 ## Hostile audit A (22 December 2026, 00:02 PT)
 - VALID: Lemmas 1–7, 9, Theorems 1–10, Proposition 8. VALID WITH FIXES: Theorem 11 (the "converse" inequality is not a converse; the main inequality is correct). No proof has to be changed.
@@ -17,7 +17,7 @@ Calculus of the Bang degree, and its behaviour under real-analytic changes of va
 - Additions of the auditor that need a second reader and are NOT on the sheets: F1 (a true converse in terms of the Wronskian), F3 (quotients with cancelling zeros), F6 (Theorem 10 (b) for a regular weight). Addition F7 (for every quasianalytic class the class with K·max(A(j),j) is admissible and quasianalytic, so the Bang degree of f∘φ is always bounded in terms of that of f) is item (9) on the sheet N145: the admissibility is proved independently in the blind reconstruction, Section 8.1, and the rest is Cauchy's condensation test.
 
 ## Blind reconstruction A (level 1)
-- `blind_reconstruction_A.md`, level 1 (statements and [NSV] only), finished 22 December 2026, 00:17 PT: Theorems 1–11 all VALID, with complete own proofs; no correction of the statements.
+- `blind_reconstruction_A.md`, level 1 (statements and [NSV] only), finished 22 December 2026, 00:18 PT: Theorems 1–11 all VALID, with complete own proofs; no correction of the statements.
 - Different proofs: Theorem 8, first part, by Riesz's theory of compact operators instead of iteration; Theorem 8 (+) by Chebyshev's theorem, with the better constant 2(κ/2)^j; Theorem 9 (a) by the duality between polynomials and measures instead of Jensen's formula; Theorem 10 with simpler explicit weights and a general admissible weight A′(j) = Bj·m_j/m_{j−1}, m_j = max_{k≤j} M_k/k! (its Section 8.1).
 - Used on the sheets from there: the constant 2(κ/2)^j in (8), the condition κ > 2+2/(ec) in (6), and the explicit weight in (7) of N145; all three were checked line by line by the auditor.
 

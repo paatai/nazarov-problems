@@ -1,0 +1,10 @@
+Lemma 4.1: 80000 membership tests against the definition, disagreements 0
+W=2e+06 tail 1.20: 345863 points, multiplicity up to 3e+04, eps=1/16, A'/A=  30: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [0.875, 1.067]
+W=2e+06 tail 1.20: 345863 points, multiplicity up to 3e+04, eps=1/16, A'/A= 300: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [0.856, 1.063]
+W=2e+06 tail 1.20: 345863 points, multiplicity up to 3e+04, eps=1/32, A'/A= 300: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [1.625, 1.890]
+W=2e+06 tail 1.05: 203734 points, multiplicity up to 1e+05, eps=1/16, A'/A=  30: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [2.997, 3.478]
+W=2e+06 tail 1.05: 203734 points, multiplicity up to 1e+05, eps=1/16, A'/A= 300: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [3.050, 3.564]
+W=2e+06 tail 1.05: 203734 points, multiplicity up to 1e+05, eps=1/32, A'/A= 300: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [6.106, 7.138]
+W=8e+06 tail 0.90: 341373 points, multiplicity up to 1e+05, eps=1/16, A'/A=  30: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [0.828, 1.063]
+W=8e+06 tail 0.90: 341373 points, multiplicity up to 1e+05, eps=1/16, A'/A= 300: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [0.831, 1.021]
+W=8e+06 tail 0.90: 341373 points, multiplicity up to 1e+05, eps=1/32, A'/A= 300: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [1.527, 1.760]

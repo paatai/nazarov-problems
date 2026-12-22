@@ -25,8 +25,10 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{On generalized sum rules for Jacobi matrices}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2005}, no.~3, 155--186; arXiv:math/0311469, DOI 10.1155/IMRN.2005.155 \cite{NPVY}. Location: Appendix ``Laptev--Naboko--Safronov Example'', final subsection ``Simon's conjecture'' (the Lemma with the expansion of $H_A$ and the paragraph after it), p.~17 of arXiv v3.\\
 \textbf{Literature status:} PARTIALLY SOLVED ($A=U_l^2$: \cite[Theorem~6.4]{NPVY}; $A=(4-x^2)^2$: Kupin \cite{Ku04}; see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the counterpart is ``(r2) and $dj\in\ell^4$'' whenever all zeros of $A$ in $[-2,2]$ are double; for interior zeros of
-multiplicity at least $4$ (apart from one exceptional configuration) no condition ``(r2) and $dj\in\ell^r$'' is a characterization (Section~\ref{sec:our}).
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the counterpart is ``(r2) and $dj\in\ell^4$'' whenever all zeros of $A$ in $[-2,2]$ are double; for interior zeros of
+multiplicity at least $4$ (apart from one exceptional configuration) no condition ``(r2) and $dj\in\ell^r$'' is a characterization. For zeros of every multiplicity: if the first differences of $p_n$ and $q_n$ are in
+$\ell^2$, the exact condition is $2(p_n-1)\pm q_n\in\ell^{\mu_\pm+2}$, where $\mu_\pm$ is the multiplicity of $\pm2$ as a zero of $A$; if the coefficients are of bounded variation modulo a period, there is an exact condition
+through the gaps of the local periodic matrices (Section~\ref{sec:our}). Open: general $J$ when $A$ has a zero of multiplicity at least $4$ in $[-2,2]$.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -85,8 +87,8 @@ conjecture is false in general (Lukic, below), finding the correct formulation i
 \item \emph{In the paper.} Theorem~1.4 (the general sum rule $H_A=\Lambda_A$), the Lemma above, and, for the Laptev--Naboko--Safronov case $A=U_l^2$ ($U_l(2\cos\varphi)=\sin l\varphi/\sin\varphi$, the Chebyshev polynomial of the second kind of degree $l-1$), the Appendix proposition: $\Lambda_A(J)<\infty$ iff $T_l(J)-T_l(J_0)$ is Hilbert--Schmidt ($T_l$ the Chebyshev polynomial of the first kind) \cite{NPVY}. For $A\equiv1$ this is the Killip--Simon case \cite{KS}. Theorem~6.4 of \cite{NPVY} restates it in the coefficients: for $A=U_l^2$, $\Lambda_A(J)<\infty$ if and only if
 $\{\sum_{k=1}^lu_{j+k}\}_j$, $\{\sum_{k=1}^lq_{j+k}\}_j$, $\{u_j^2\}_j$ and $\{q_j^2\}_j$ are in $l^2$, where $u_j=p_j^2-1$. Equivalently, (r2) holds and $dj\in\ell^4$. So for
 $A=U_l^2$, whose zeros are double and interior, the counterpart of Simon's conjecture is already in the paper; the question concerns the other polynomials~$A$.
-\item \emph{The OPUC model is false.} M.~Lukic \cite{Lu13} disproved Simon's conjecture: for $\alpha_n=\frac{1+(-1)^n}{3(n+1)^{1/4}}$ one has $(S-1)^2(S+1)\alpha\in\ell^2$ and $\alpha\in\ell^6$, but $\int(1-\cos\theta)^2(1+\cos\theta)\log w\,\frac{d\theta}{2\pi}=-\infty$ (critical points $0,\pi$ with multiplicities $2,1$). He proposed a modified conjecture: the integral condition holds iff $\alpha=\sum_k\beta^{(k)}$ with $(S-e^{-i\theta_k})^{m_k}\beta^{(k)}\in\ell^2$ and $\beta^{(k)}\in\ell^{2m_k+2}$. The cases $\sum m_k=1,2$ of Simon's conjecture were known before (see the history in \cite{Lu13}). Lukic also writes: ``Necessary and sufficient conditions \dots\ have been proved by Denisov--Kupin, following work of Nazarov--Peherstorfer--Volberg--Yuditskii for Jacobi matrices. However, these conditions are in a more complicated form which hasn't been successfully related to conditions such as those discussed here.''
-\item \emph{Progress on Lukic's conjecture (OPUC only).} One critical point: if $(S-1)\alpha\in\ell^2$, then $\int(1-\cos\theta)^m\log w>-\infty$ iff $\alpha\in\ell^{2m+2}$ (Lukic \cite{Lu16}); one direction for a single critical point of any order (Yan \cite{Yan}); half of the $(2,1)$ case under a priori assumptions, via large-deviation sum rules (Breuer--Simon--Zeitouni \cite{BSZ}, who believe their sum rules coincide with the Denisov--Kupin ones \cite{DK} obtained by the NPVY method); further work by Du \cite{Du}; the necessity direction for one critical point and all $m$ is claimed in the unrefereed preprints of Piao \cite{Pi1,Pi2} (2026). If $\alpha\in\ell^4$, the integral condition is equivalent to $\prod_k(S-e^{-i\theta_k})^{m_k}\alpha\in\ell^2$ for all multiplicities (Golinskii--Zlato\v{s}
+\item \emph{The OPUC model is false.} M.~Lukic \cite{Lu13} disproved Simon's conjecture: for $\alpha_n=\frac{1+(-1)^n}{3(n+1)^{1/4}}$ one has $(S-1)^2(S+1)\alpha\in\ell^2$ and $\alpha\in\ell^6$, but $\int(1-\cos\theta)^2(1+\cos\theta)\log w\,\frac{d\theta}{2\pi}=-\infty$ (critical points $0,\pi$ with multiplicities $2,1$); more precisely, if $(S^2-1)\alpha\in\ell^2$ and $\alpha\in\ell^6$, this integral is finite iff $(S-1)^2\alpha\in\ell^4$ \cite[Theorem~1.3]{Lu13}. He proposed a modified conjecture: the integral condition holds iff $\alpha=\sum_k\beta^{(k)}$ with $(S-e^{-i\theta_k})^{m_k}\beta^{(k)}\in\ell^2$ and $\beta^{(k)}\in\ell^{2m_k+2}$. The cases $\sum m_k=1,2$ of Simon's conjecture were known before (see the history in \cite{Lu13}). Lukic also writes: ``Necessary and sufficient conditions \dots\ have been proved by Denisov--Kupin, following work of Nazarov--Peherstorfer--Volberg--Yuditskii for Jacobi matrices. However, these conditions are in a more complicated form which hasn't been successfully related to conditions such as those discussed here.''
+\item \emph{Progress on Lukic's conjecture (OPUC only).} One critical point: if $(S-1)\alpha\in\ell^2$, then $\int(1-\cos\theta)^m\log w>-\infty$ iff $\alpha\in\ell^{2m+2}$ (Lukic \cite{Lu16}); one direction for a single critical point of any order (Yan \cite{Yan}); one half of the $(2,1)$ case, for the critical points $0,\pi$ and real $\alpha$: Lukic's conditions imply that the integral is finite (Breuer--Simon--Zeitouni \cite[Theorem~9.1]{BSZ}, via large-deviation sum rules, which they believe to coincide with the Denisov--Kupin ones \cite{DK} obtained by the NPVY method); further work by Du \cite{Du}, for example the equivalence in this case if $\alpha\in\ell^6$ and $(S^2-1)\alpha\in\ell^3$ \cite[Theorem~4.19]{Du}; the necessity direction for one critical point and all $m$ is claimed in the unrefereed preprints of Piao \cite{Pi1,Pi2} (2026). If $\alpha\in\ell^4$, the integral condition is equivalent to $\prod_k(S-e^{-i\theta_k})^{m_k}\alpha\in\ell^2$ for all multiplicities (Golinskii--Zlato\v{s}
 \cite[Theorem~1.4]{GZ}); without this assumption Simon's conjecture was proved for $\sum m_k=1$ (Simon) and $\sum m_k=2$ (Simon--Zlato\v{s} \cite{SZ}). Lukic's modified
 conjecture is false in general as well: Yan \cite{Yan26} (unrefereed, 2026) gives a counterexample with multiplicities $(3,3)$.
 \item \emph{Jacobi side.} Characterizations of $\Lambda_A(J)<\infty$ are known for $A\equiv1$ ($dj\in\ell^2$, Killip--Simon \cite{KS}); $A=x^2=U_2^2$
@@ -94,17 +96,23 @@ conjecture is false in general as well: Yan \cite{Yan26} (unrefereed, 2026) give
 \cite[Theorem~12.3]{DKS}); and $A=(4-x^2)^2$, $J-J_0$ compact: $dj\in\ell^4$ and the second differences of $p$ and of $q$ are in $\ell^2$ (Kupin
 \cite[Theorem~0.1]{Ku04}), which is again ``(r2) and $dj\in\ell^4$''. If $J-J_0\in\mathfrak S_3$ (that is, $dj\in\ell^3$) and $A(\pm2)\ne0$, then $\Lambda_A(J)<\infty$ is
 equivalent to (r2) (Safronov \cite[Theorem~0.1]{Saf}; for $A=U_l^2$ already \cite[Theorem~1.1]{LNS}, where $dj\in\ell^4$ suffices if $p_n=1$ for all large $n$). Safronov asked
-whether $\mathfrak S_3$ can be replaced by a weaker assumption and suggested $\mathfrak S_4$ \cite[Remark~2]{Saf}. For the weights $(4-x^2)^{m-1/2}$, which are not of the form
-$A\sqrt{4-x^2}$ with $A\ge0$ on $\R$ if $m$ is even, see Kupin \cite{Ku03,Ku05} (sufficient conditions) and Zlato\v{s} \cite{Zl}. Gamboa--Nagel--Rouault \cite{GNR}
-re-derive sum rules by large deviations.
+whether $\mathfrak S_3$ can be replaced by a weaker assumption and suggested $\mathfrak S_4$ \cite[Remark~2]{Saf}. Gamboa--Nagel--Rouault \cite{GNR} re-derive sum rules by large deviations.
+\item \emph{Zeros of high multiplicity at $\pm2$.} For the weights $(4-x^2)^{m-1/2}$, that is, $A=(4-x^2)^{m-1}$ (for even $m$ this polynomial is not $\ge0$ on $\R$), Kupin \cite{Ku03}, \cite[Theorem~3, Corollary~4]{Ku05} gave
+sufficient conditions. For $m=2k+1$ they imply: if $dj\in\ell^{2k+2}$ and the first differences of $p_n$ and $q_n$ are in $\ell^2$, then $\Lambda_A(J)<\infty$ for $A=(4-x^2)^{2k}$. He wrote that necessary and sufficient
+conditions were not known \cite[Section~6.2]{Ku05}. See also Zlato\v{s} \cite{Zl}.
+\item \emph{Slowly varying coefficients.} If $p_n\to1$, $q_n\to0$ and the differences $p_{n+N}-p_n$, $q_{n+N}-q_n$ are in $\ell^2$, then $\log\sigma'_{\rm ac}$ is integrable on every closed interval in $(-2,2)$ that contains none of the points
+$2\cos\frac{\pi l}N$ (Last--Lukic \cite[Theorem~1.2]{LL}; Kaluzhny--Shamis \cite{KSh} for the absolutely continuous spectrum). So for such $J$ only the behaviour at these points and at $\pm2$ matters. For several classes of monotone coefficients
+the size of $\log\sigma'_{\rm ac}$ near $\pm2$ is known (Kreimer--Last--Simon \cite{KLS}). None of these papers gives a condition for $\Lambda_A(J)<\infty$ when $A$ vanishes at these points.
 \item \emph{What was open.} In all cases in which a characterization without a priori assumptions was known, $A$ has no zeros in $[-2,2]$, or all of them are double and
 at special points (the points $2\cos(\pi k/l)$, or $\pm2$). For other weights we found only results under a priori assumptions; Yuditskii \cite[Introduction]{Yu} wrote in 2015 that only for the family related to Chebyshev polynomials the general
 criterion of \cite{NPVY} could be converted into explicit relations on the coefficients.
-\item \emph{Most recent confirmation of openness.} Piao, arXiv:2605.06722 (2026) \cite{Pi2}, works only in the OPUC setting and refers to the Jacobi works (NPVY, Kupin, Laptev--Naboko--Safronov) as ``an important parallel perspective''; apart from \cite[Theorem~6.4]{NPVY} for $A=U_l^2$ and \cite{Ku04} for $A=(4-x^2)^2$, no paper relates the NPVY/Denisov--Kupin conditions to a quadratic form (openness check of 2026-12-06; corrected 2026-12-21).
+\item \emph{Most recent confirmation of openness.} Piao, arXiv:2605.06722 (2026) \cite{Pi2}, works only in the OPUC setting and refers to the Jacobi works (NPVY, Kupin, Laptev--Naboko--Safronov) as ``an important parallel perspective''; apart from \cite[Theorem~6.4]{NPVY} for $A=U_l^2$ and \cite{Ku04} for $A=(4-x^2)^2$, no paper relates the NPVY/Denisov--Kupin conditions to a quadratic form (openness check of 2026-12-06; corrected 2026-12-21; a new search on 2026-12-22 of arXiv and of the works that cite \cite{NPVY,Ku05,Lu16,BSZ}
+found nothing on the Jacobi side).
 \end{itemize}
 
 \section{Our progress}\label{sec:our}
-Partial result: complete answer when all zeros of $A$ in $[-2,2]$ are double; for interior zeros of higher multiplicity the expected form of the answer is wrong.
+Partial result: complete answer when all zeros of $A$ in $[-2,2]$ are double (Theorem~2); for interior zeros of higher multiplicity the expected form of the answer is wrong (Theorem~3); for zeros of every
+multiplicity exact conditions in two classes of slowly varying coefficients (Theorems~5 and~6), and more weights for which no exponent works (Theorem~7).
 
 \subsection*{Statements}
 Notation: $x=dj$, that is, $x_{2n}=2(p_n-1)$ for $n\ge1$, $x_{2n+1}=q_n$ for $n\ge0$, $x_j=0$ for $j\le0$; $S$, $b$ and (r2) are as in the Problem; $a(\varphi)=A(2\cos\varphi)$.
@@ -142,6 +150,36 @@ A zero $2\cos\theta$ of $A$ of multiplicity $2m$ corresponds to a critical point
 the assumption of Theorem~3 it fails in both directions, even for a single critical point: by (a) no exponent $r>4$ is sufficient (while $r=4$ is, by Theorem~1), and by (b)
 condition (r2) is not necessary. A double zero of $A$ at $\pm2$ is a zero of $a$ of order $4$, but the exponent is still $4$.
 
+The remaining theorems admit zeros of every multiplicity. The first two are for slowly varying coefficients.
+
+\medskip\noindent\textbf{Theorem 5} (differences in $\ell^2$). \emph{Let $\mu_\pm$ be the multiplicities of $\pm2$ as zeros of $A$
+\textup{(}$0$ if $A(\pm2)\ne0$\textup{)}, and let $J\in\mathcal J$ satisfy $\sum_n(|p_{n+1}-p_n|^2+|q_{n+1}-q_n|^2)<\infty$. Then
+\[
+\Lambda_A(J)<\infty\iff\sum_n|2(p_n-1)+q_n|^{\mu_++2}<\infty\ \text{ and }\ \sum_n|2(p_n-1)-q_n|^{\mu_-+2}<\infty .
+\]
+In particular, for $A=(4-x^2)^{2k}$, $k\ge1$, the condition is $dj\in\ell^{2k+2}$.}
+
+\medskip\noindent\textbf{Theorem 6} (bounded variation modulo a period). \emph{Let $N\ge1$, $p_n\to1$, $q_n\to0$ and
+$\sum_n(|p_{n+N}-p_n|+|q_{n+N}-q_n|)<\infty$. Let $J_k$ be the two-sided $N$-periodic matrix with the coefficients $p_j,q_j$, $kN<j\le(k+1)N$. For all
+large $k$ its spectrum is an interval $[E_-(k),E_+(k)]$ without $N-1$ \textup{(}possibly empty\textup{)} gaps $(a_l(k),b_l(k))$ near
+$x_l=2\cos\frac{\pi l}N$, $1\le l\le N-1$. Put $g_l=b_l-a_l$, $d_l=\operatorname{dist}(x_l,[a_l,b_l])$, and let $\mu(x)$ be the multiplicity of $x$ as a zero of
+$A$ \textup{(}$0$ if $A(x)\ne0$\textup{)}. Then $\Lambda_A(J)<\infty$ if and only if the sum over all large $k$ of
+\[
+|E_+(k)-2|^{\mu(2)+2}+|E_-(k)+2|^{\mu(-2)+2}+\sum_{l=1}^{N-1}g_l(k)^2\bigl(g_l(k)+d_l(k)\bigr)^{\mu(x_l)}
+\]
+is finite.}
+
+\medskip\noindent\textbf{Theorem 7} (no exponent). \emph{Let $A$ vanish at all points $2\cos\frac{\pi l}N$, $0\le l\le N$, for some $N\ge1$. If the
+multiplicities of these zeros are not all equal, then for no $r$ is ``\textup{(r2)} and $dj\in\ell^r$'' equivalent to $\Lambda_A(J)<\infty$ for all
+$J\in\mathcal J$; examples are $A=(2-x)^4(2+x)^2$ and $A=x^4(4-x^2)^2$. If they are all equal to $\mu$, then for all $J$ as in Theorem~6 \textup{(}with this
+$N$\textup{)} \textup{(r2)} holds, and $\Lambda_A(J)<\infty$ if and only if $dj\in\ell^{\mu+2}$.}
+
+\medskip\noindent\textbf{Theorem 8.} \emph{Let $A=x^4$, $q_n=0$ for all $n$ and $\sigma(J)=[-2,2]$. If \textup{(r2)} holds and $dj\in\ell^6$, then
+$\Lambda_A(J)<\infty$.}
+
+\medskip So there is one exponent for each of the two edges. In Theorem~6 a zero of $A$ at $x_l$ helps only if the gap of the local periodic matrix at $x_l$ is short and close to $x_l$. For the wave
+$dj_j=h\cos\frac{\pi lj}N$, $1\le l\le N-1$, the gap at $x_l$ has length $2h+O(h^2)$, and the edges $\pm2$ and the other gaps move or open by $O(h^2)$; there $A$ need not vanish. This is the mechanism of Theorem~3.
+
 \subsection*{Outline of the proofs}
 \emph{Expansion.} For finitely supported $x$ the sum rule reads $H_A(x)=\frac1\pi\int_0^\pi4\sin^2\!\varphi\,a(\varphi)\log|\alpha(\varphi)|\,d\varphi+\sum_jG_A(E_j)$. Here $|\alpha|\ge1$ is
 the factor by which the solution $e^{-i\varphi n}$ of the free equation is amplified by the perturbation, $E_j$ are the eigenvalues outside $[-2,2]$, and $G_A\ge0$. For
@@ -172,25 +210,74 @@ this gives $H_A=c\log n+O(1)$, $c>0$, for the truncation at $n$. The quadratic c
 
 \emph{Theorem 4} is proved in the same way from the step-by-step sum rule; there are no cubic terms, because the functional is invariant under $\alpha\mapsto e^{i\gamma}\alpha$.
 
+\emph{Theorems 5--7.} Let $h_n=\langle(\Phi(J)-\Phi(J_0))e_n,e_n\rangle-\frac{a_0}2\log(p_np_{n+1})$, where $\Phi$ is the polynomial of the sum rule \cite[(9), (10)]{NPVY} and $a_0=\frac1\pi\int_{-2}^2A(x)\sqrt{4-x^2}\,dx$. For large
+$n$ this is one fixed analytic function of the coefficients with indices near $n$. It vanishes for $J_0$, and it does not change under the reflection $q_{n+j}\leftrightarrow q_{n-j}$, $p_{n+j}\leftrightarrow p_{n+1-j}$.
+If $\Lambda_A(J)<\infty$, then $p_n\to1$ and $q_n\to0$ \cite{De}; and if $p_n\to1$, $q_n\to0$, then $\Lambda_A(J)<\infty$ if and only if $\sum h_n$ converges \cite[Theorem~1.4]{NPVY}.
+
+(a) \emph{Energy of a periodic matrix.} Let $J$ be a two-sided $N$-periodic matrix, $\omega$ its density of states and $\gamma\ge0$ its Lyapunov exponent. The mean of $h_n$ over a period is
+\[
+E_A(J)=\int F_A\,d\omega+\frac1\pi\int_{-2}^2\gamma(x)A(x)\sqrt{4-x^2}\,dx\ \ge\ 0,
+\]
+where $F_A(x)=\bigl|\int_{\pm2}^xA(t)\sqrt{t^2-4}\,dt\bigr|$ for $\pm x>2$ and $F_A=0$ on $[-2,2]$. Indeed, by the definition of $\Phi$ the function $\Phi(x)-F_A(x)-\frac1\pi\int_{-2}^2\log|x-s|\,A(s)\sqrt{4-s^2}\,ds$ is constant on $\R$. Integrate it against $\omega$ and against the density of states of $J_0$, and
+use the Thouless formula $\int\log|x-s|\,d\omega(x)=\gamma(s)+\frac1N\sum_{n=1}^N\log p_n$. So only the gaps inside $[-2,2]$ and the part of the spectrum outside $[-2,2]$ contribute.
+
+(b) \emph{Its size near $J_0$.} On the gap $(a_l,b_l)$ the function $\gamma$ is comparable to $((x-a_l)(b_l-x))^{1/2}$ and $A(x)$ to $|x-x_l|^{\mu(x_l)}$, so this gap contributes a quantity comparable to $g_l^2(g_l+d_l)^{\mu(x_l)}$.
+If $E_+<2$, the interval $(E_+,2)$ contributes a quantity comparable to $\int_{E_+}^2(x-E_+)^{1/2}(2-x)^{\mu(2)+1/2}dx$. If $E_+>2$, then on $(2,E_+)$ the density of states is comparable to $(E_+-x)^{-1/2}$ and $F_A(x)$ to
+$(x-2)^{\mu(2)+3/2}$. In both cases the contribution is comparable to $|E_+-2|^{\mu(2)+2}$, and the same holds at $-2$. So $E_A(J_k)$ is comparable to the $k$-th term of the sum in Theorem~6.
+
+(c) \emph{Theorem 6.} If one replaces $J$ by $J_k$ in the terms $h_n$, $kN<n\le(k+1)N$, the error is at most a constant times the sum of $|p_{j+N}-p_j|+|q_{j+N}-q_j|$ over the $j$ at bounded distance from $kN$. This is summable over $k$.
+Since $h_n\to0$ and $E_A\ge0$, $\sum h_n$ converges if and only if $\sum_kE_A(J_k)<\infty$.
+
+(d) \emph{Theorem 5.} Let $E(p,q)$ be the energy of the matrix with constant coefficients $p,q$. Its spectrum is $[q-2p,q+2p]$, so by (b) $E(p,q)$ is comparable to $|2(p-1)+q|^{\mu_++2}+|2(p-1)-q|^{\mu_-+2}$ near $(1,0)$. Expand $h_n$ at the
+constant coefficients $y_n=(\bar p_n,q_n)$, $\bar p_n=\frac12(p_n+p_{n+1})$. The quadratic remainder is bounded by squares of first differences, hence summable. By the reflection symmetry the linear terms are
+$\alpha_j(y_n)(p_{n+j}+p_{n+1-j}-p_n-p_{n+1})+\beta_j(y_n)(q_{n+j}+q_{n-j}-2q_n)$ with smooth $\alpha_j,\beta_j$. The brackets have the form $r_{n+1}-r_{n+1-j}$ and $s_n-s_{n-j}$ with $r,s\in\ell^2$, and $\alpha_j(y_n)$, $\beta_j(y_n)$ have
+differences in $\ell^2$; so, by summation by parts, the sums of these terms converge. Hence $\sum h_n$ converges if and only if $\sum E(\bar p_n,q_n)<\infty$. Here $\bar p_n$ may be replaced by $p_n$, because
+$2(\bar p_n-1)=2(p_n-1)+(p_{n+1}-p_n)$. (The symmetry is needed: general linear terms measure the area enclosed by the path of the points $(p_n,q_n)$, which can be infinite although the differences are in $\ell^2$.)
+
+(e) \emph{Theorem 7.} The polynomial $b$ vanishes at all $2N$-th roots of unity, so it is divisible by $z^{2N}-1$, and (r2) holds for all $J$ as in Theorem~6. The $N$-periodic matrices near $J_0$ have the analytic coordinates
+$E_+-2$, $E_-+2$, $G_1,\dots,G_{N-1}$ with complex $G_l$, $|G_l|=g_l/2$. So for every $0\le l\le N$ and $s>0$ there is a $J$ as in Theorem~6 for which only the edge or gap at $x_l$ is displaced, by an amount of order $k^{-s}$.
+Then $\Lambda_A(J)<\infty$ iff $s(\mu(x_l)+2)>1$, while $dj\in\ell^r$ iff $sr>1$; if the equivalence held with the exponent $r$, this would give $r=\mu(x_l)+2$ for every $l$. If all multiplicities are equal to $\mu$, the $k$-th term in
+Theorem~6 is comparable to the power $\mu+2$ of the distance of the coefficients of $J_k$ from those of $J_0$. For $A=x^4(4-x^2)^2$ it is enough to compare the matrices with $q_n=0$ and $p_n=1-\frac12n^{-s}$ (which give $r=4$) or
+$p_n=1+\frac12(-1)^nn^{-s}$ (which give $r=6$).
+
+\emph{Theorem 8.} By the Szeg\H{o} map and a sieve there are real $\alpha_n\in(-1,1)$, $\alpha_{-1}=-1$, with $p_{n+1}^2=(1-\alpha_{n-1})(1+\alpha_n)$, and $\Lambda_A(J)<\infty$ if and only if
+$\int(1+\cos\theta)^2(1-\cos\theta)\log w\,d\theta>-\infty$, where $w$ belongs to the measure with the Verblunsky coefficients $\alpha$. From $p_n\to1$ one gets $\alpha_n\to0$: otherwise there would be limits
+$\alpha^{(k)}=\lim_i\alpha_{n_i+k}$ with $\alpha^{(0)}\ne0$ and $1/\alpha^{(k)}=1/\alpha^{(0)}-k$ for all $k\in\Z$, which contradicts $|\alpha^{(k)}|\le1$. Let $g_n=\frac12(\alpha_n+\alpha_{n-1})$. Then (r2) says
+$g_{n+2}-g_n=f_n+\frac12(g_n^2+2g_{n+1}^2+g_{n+2}^2)(1+o(1))$ with $f\in\ell^2$. Multiply by $g_{n+2}^2+g_{n+2}g_n+g_n^2$ and sum: $g\in\ell^4$, and then $(S+1)^2(S-1)\alpha\in\ell^2$, $(S+1)^2\alpha\in\ell^4$, $\alpha\in\ell^6$. After a
+rotation by $\pi$ these are the hypotheses of \cite[Theorem~9.1]{BSZ}.
+
 \subsection*{What was known, and credits}
 Theorem~2 for $A=U_l^2$ is \cite[Theorem~6.4]{NPVY} (for $A=x^2$, \cite[Theorem~1.2]{LNS}), and for $A=(4-x^2)^2$ it is Kupin's theorem \cite{Ku04}. If all zeros of $A$ are interior, double and of the form
 $2\cos\pi r$ with rational $r$, then the implication $\Lambda_A(J)<\infty\Rightarrow dj\in\ell^4$ also follows from \cite[Theorem~6.4]{NPVY}, because $U_l^2\le CA$ near $[-2,2]$ for a suitable $l$. Theorem~1
 extends Safronov's theorem \cite{Saf} from $\mathfrak S_3$ to $\mathfrak S_4$ and to zeros at $\pm2$; the upper bound for $H_A$ comes from the use of $J_0+Q$ and $J_0-Q$ together, which he suggested. Its analogue on the circle is
 the theorem of Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ}, which also contains the implication ``$\Leftarrow$'' of Theorem~4. The implication ``$\Rightarrow$'' of Theorem~4 is due to
 Simon for $N=1$ and to Simon and Zlato\v{s} \cite{SZ} for $N=2$. For $N\ge3$ we found only conditional results: \cite{GZ} assumes $\alpha\in\ell^4$, and so do Breuer, Simon and Zeitouni for
-the roots of unity \cite[Theorem~7.1]{BSZ}; for the cube roots of unity see also Du \cite[Theorems~4.12, 4.14]{Du}. (The preprint arXiv:2601.12332, which claimed
-the modified conjecture of Lukic for all multiplicities, was withdrawn by its author.) That products of slowly decaying oscillations produce new
-critical frequencies is the mechanism of Lukic's counterexample \cite{Lu13}; the idea to determine coefficients in a sum rule by test sequences was used by Lukic \cite{Lu16} for one critical point.
-All sum rules used here go back to Case, Killip--Simon \cite{KS}, \cite{NPVY} and, on the circle, Simon \cite{Simon}.
+the roots of unity \cite[Theorem~7.1]{BSZ}; see also Du \cite[Theorems~4.12, 4.14]{Du} for the cube roots of unity, and \cite[Theorem~5.12]{Du} for all roots of unity if $\alpha\in\ell^6$ and $(S-1)\alpha\in\ell^3$.
+(The preprint arXiv:2601.12332, which claimed the modified conjecture of Lukic for all multiplicities, was withdrawn by its author.) That products of slowly decaying oscillations produce new
+critical frequencies is the mechanism of Lukic's counterexample \cite{Lu13}; for Jacobi matrices the critical energies $\pm(x_0^2-2)$ of Theorem~3 appear in Janas--Simonov \cite{JS} and Lukic \cite[Theorem~1.2]{Lu11}.
+The idea to determine coefficients in a sum rule by test sequences was used by Lukic \cite{Lu16} for one critical point. A local result in the spirit of Theorem~1, for Schr\"odinger operators with point interactions of strengths in $\ell^4$, is
+\cite[Theorem~1.1]{Saf26}. All sum rules used here go back to Case, Killip--Simon \cite{KS}, \cite{NPVY} and, on the circle, Simon \cite{Simon}.
+
+\emph{Theorems 5--8.} For $A=(4-x^2)^{2k}$ the sufficiency in Theorem~5 is contained in Kupin \cite{Ku03}, \cite[Theorem~3, Corollary~4]{Ku05}, who left the converse open; $k=1$ is \cite{Ku04}. On the circle, for one critical point, the
+analogue of Theorem~5 is due to Lukic \cite[Theorem~1.1]{Lu16}. That the edges are governed by $2(p_n-1)\pm q_n$ is known for the Szeg\H{o} condition and coefficients of order $1/n$ (Simon--Zlato\v{s} \cite[Section~6]{SZ03}). That zeros of
+different multiplicities need different exponents was found by Lukic \cite{Lu13} on the circle; Theorem~7 is the counterpart on the line. Theorem~8 is a corollary of \cite[Theorem~9.1]{BSZ}. We have not found Theorems~5--7 in print; they are
+new as far as we can tell.
 
 \subsection*{What remains}
-(i) The correct condition for interior zeros of multiplicity at least $4$. It cannot consist of (r2) and an $\ell^r$ condition; the computation behind Theorem~3 suggests that in (r2) $dj$ has to be
-replaced by $dj$ plus a quadratic (and possibly higher) correction. (ii) Zeros of multiplicity at least $4$ at $\pm2$, when no interior zero has multiplicity at least $4$: here only
-Theorem~1 is available. (iii) The exceptional case $A(2)=A(-2)=A(x_0^2-2)=A(2-x_0^2)=0$ in Theorem~3.
+The remaining question: \emph{characterize $\Lambda_A(J)<\infty$ for all $J\in\mathcal J$ when $A$ has a zero of multiplicity at least $4$ in $[-2,2]$.} In detail:
+
+(i) Interior zeros of multiplicity at least $4$. Apart from the case in (iii), the condition cannot consist of (r2) and an $\ell^r$ condition; the computation behind Theorem~3 suggests that in (r2) $dj$ has to be replaced by $dj$
+plus a quadratic (and possibly higher) correction. For coefficients of bounded variation modulo a period the condition is given by Theorem~6.
+
+(ii) Zeros of multiplicity at least $4$ at $\pm2$, with at most double zeros in $(-2,2)$, for those $J$ to which none of the Theorems~1, 5 and~6 applies.
+
+(iii) The exceptional case $A(2)=A(-2)=A(x_0^2-2)=A(2-x_0^2)=0$ in Theorem~3. For $x_0=0$ and for $x_0=\pm1$ Theorem~7 (with $N=2$ and $N=3$) shows that there is no exponent unless the multiplicities at $0,\pm2$, respectively at
+$\pm1,\pm2$, are all equal. Not settled are the case of equal multiplicities (is ``(r2) and $dj\in\ell^{\mu+2}$'' then the right condition for all $J$?) and the other values of $x_0$.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/jacobi-simon-counterpart/AUDIT.md}.
+\noindent Audit records: \texttt{targets/jacobi-simon-counterpart/AUDIT.md} (Theorems 1--4),\\
+\texttt{targets/jacobi-simon-counterpart-2/AUDIT.md} (Theorems 5--8).
 
 
 \small
@@ -198,9 +285,9 @@ Theorem~1 is available. (iii) The exceptional case $A(2)=A(-2)=A(x_0^2-2)=A(2-x_
 \bibitem{NPVY} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{On generalized sum rules for Jacobi matrices}, Int.\ Math.\ Res.\ Not.\ IMRN 2005, no.~3, 155--186; arXiv:math/0311469.
 \bibitem{Simon} B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle, Part 1: Classical Theory}, AMS Colloquium Publications 54, Providence, RI, 2005.
 \bibitem{KS} R.~Killip, B.~Simon, \emph{Sum rules for Jacobi matrices and their applications to spectral theory}, Ann.\ of Math.\ \textbf{158} (2003), 253--321.
-\bibitem{Lu13} M.~Lukic, \emph{On a conjecture for higher-order Szeg\H{o} theorems}, Constr.\ Approx.\ \textbf{38} (2013); arXiv:1210.6953.
-\bibitem{Lu16} M.~Lukic, \emph{On higher-order Szeg\H{o} theorems with a single critical point of arbitrary order}, Constr.\ Approx.\ \textbf{44} (2016); arXiv:1310.6712.
-\bibitem{Yan} J.~Yan, \emph{An algebra model for the higher order sum rules}, Constr.\ Approx.\ (2018); arXiv:1706.07925.
+\bibitem{Lu13} M.~Lukic, \emph{On a conjecture for higher-order Szeg\H{o} theorems}, Constr.\ Approx.\ \textbf{38} (2013), 161--169; arXiv:1210.6953.
+\bibitem{Lu16} M.~Lukic, \emph{On higher-order Szeg\H{o} theorems with a single critical point of arbitrary order}, Constr.\ Approx.\ \textbf{44} (2016), 283--296; arXiv:1310.6712.
+\bibitem{Yan} J.~Yan, \emph{An algebra model for the higher order sum rules}, Constr.\ Approx.\ \textbf{48} (2018), 453--471; arXiv:1706.07925.
 \bibitem{BSZ} J.~Breuer, B.~Simon, O.~Zeitouni, \emph{Large deviations and the Lukic conjecture}, Duke Math.\ J.\ \textbf{167} (2018), 2857--2902; arXiv:1703.00653.
 \bibitem{DK} S.~A.~Denisov, S.~Kupin, \emph{Asymptotics of the orthogonal polynomials for the Szeg\H{o} class with a polynomial weight}, J.\ Approx.\ Theory \textbf{139} (2006), 8--28.
 \bibitem{Du} Z.~Du, \emph{Sum rules and Simon spectral gem problem on higher order Szeg\H{o} theorems}, preprint, arXiv:2312.01323 (2023).
@@ -209,7 +296,7 @@ Theorem~1 is available. (iii) The exceptional case $A(2)=A(-2)=A(x_0^2-2)=A(2-x_
 \bibitem{LNS} A.~Laptev, S.~Naboko, O.~Safronov, \emph{On new relations between spectral properties of Jacobi matrices and their coefficients}, Comm.\ Math.\ Phys.\ \textbf{241} (2003), 91--110.
 \bibitem{Ku03} S.~Kupin, \emph{On sum rules of special form for Jacobi matrices}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{336} (2003), 611--614.
 \bibitem{Ku05} S.~Kupin, \emph{Spectral properties of Jacobi matrices and sum rules of special form}, J.\ Funct.\ Anal.\ \textbf{227} (2005), 1--29.
-\bibitem{GNR} F.~Gamboa, J.~Nagel, A.~Rouault, \emph{Sum rules via large deviations: extension to polynomial potentials and the multi-cut regime}, J.\ Funct.\ Anal.\ (2021); arXiv:2004.13566.
+\bibitem{GNR} F.~Gamboa, J.~Nagel, A.~Rouault, \emph{Sum rules via large deviations: extension to polynomial potentials and the multi-cut regime}, J.\ Funct.\ Anal.\ \textbf{282} (2022), 109307; arXiv:2004.13566.
 \bibitem{Ku04} S.~Kupin, \emph{On a spectral property of Jacobi matrices}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{132} (2004), 1377--1383.
 \bibitem{Saf} O.~Safronov, \emph{The spectral measure of a Jacobi matrix in terms of the Fourier transform of the perturbation}, Ark.\ Mat.\ \textbf{42} (2004), 363--377.
 \bibitem{De} S.~A.~Denisov, \emph{On Rakhmanov's theorem for Jacobi matrices}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{132} (2004), 847--852.
@@ -217,7 +304,14 @@ Theorem~1 is available. (iii) The exceptional case $A(2)=A(-2)=A(x_0^2-2)=A(2-x_
 \bibitem{GZ} L.~Golinskii, A.~Zlato\v{s}, \emph{Coefficients of orthogonal polynomials on the unit circle and higher-order Szeg\H{o} theorems}, Constr.\ Approx.\ \textbf{26} (2007), 361--382; arXiv:math/0509192.
 \bibitem{SZ} B.~Simon, A.~Zlato\v{s}, \emph{Higher-order Szeg\H{o} theorems with two singular points}, J.\ Approx.\ Theory \textbf{134} (2005), 114--129; arXiv:math-ph/0409065.
 \bibitem{Zl} A.~Zlato\v{s}, \emph{Sum rules for Jacobi matrices and divergent Lieb--Thirring sums}, J.\ Funct.\ Anal.\ \textbf{225} (2005), 371--382; arXiv:math-ph/0406007.
-\bibitem{Yu} P.~Yuditskii, \emph{Killip--Simon problem and Jacobi flow on GMP matrices}, arXiv:1505.00972 (2015).
+\bibitem{Yu} P.~Yuditskii, \emph{Killip--Simon problem and Jacobi flow on GMP matrices}, Adv.\ Math.\ \textbf{323} (2018), 811--865; arXiv:1505.00972 (2015).
 \bibitem{Yan26} J.~Yan, \emph{A mixed-resonance counterexample to the Lukic conjecture}, arXiv:2607.26419 (2026).
+\bibitem{LL} Y.~Last, M.~Lukic, \emph{$\ell^2$ bounded variation and absolutely continuous spectrum of Jacobi matrices}, Comm.\ Math.\ Phys.\ \textbf{359} (2018), 101--119; arXiv:1702.05245.
+\bibitem{KSh} U.~Kaluzhny, M.~Shamis, \emph{Preservation of absolutely continuous spectrum of periodic Jacobi operators under perturbations of square-summable variation}, Constr.\ Approx.\ \textbf{35} (2012), 89--105; arXiv:0912.1142.
+\bibitem{KLS} Y.~Kreimer, Y.~Last, B.~Simon, \emph{Monotone Jacobi parameters and non-Szeg\H{o} weights}, J.\ Approx.\ Theory \textbf{157} (2009), 144--171.
+\bibitem{SZ03} B.~Simon, A.~Zlato\v{s}, \emph{Sum rules and the Szeg\H{o} condition for orthogonal polynomials on the real line}, Comm.\ Math.\ Phys.\ \textbf{242} (2003), 393--423; arXiv:math-ph/0206023.
+\bibitem{JS} J.~Janas, S.~Simonov, \emph{A Weyl--Titchmarsh type formula for a discrete Schr\"odinger operator with Wigner--von Neumann potential}, Studia Math.\ \textbf{201} (2010), 167--189; arXiv:1003.3319.
+\bibitem{Lu11} M.~Lukic, \emph{Orthogonal polynomials with recursion coefficients of generalized bounded variation}, Comm.\ Math.\ Phys.\ \textbf{306} (2011), 485--509; arXiv:1008.3844.
+\bibitem{Saf26} O.~Safronov, \emph{Spectral theory of Schr\"odinger operators with potentials that are measures supported on $\N$}, J.\ Math.\ Phys.\ \textbf{67} (2026), 112101; arXiv:2509.20320.
 \end{thebibliography}
 \end{document}

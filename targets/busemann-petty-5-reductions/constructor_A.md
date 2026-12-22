@@ -356,3 +356,16 @@ $\frac{2191455}{2921182}|K|$. This refutes, for $d=3$, a conjecture in \cite[\S1
 
 Novelty and credit for the sheet: (a) is short and uses James's theorem; the last step is that of Zhang \cite{Zha26}; (b) rests on Fei's Proposition 3; (c) is new as far as we can tell.
 Bibliography entries to add: [MM11] H. Martini, Z. Mustafaev, *Estimates on inner and outer radii of unit balls in normed spaces*, Colloq. Math. 123 (2011), 211–217, DOI 10.4064/cm123-2-5. [Jam47] R. C. James, *Inner products in normed linear spaces*, Bull. Amer. Math. Soc. 53 (1947), 559–566, DOI 10.1090/S0002-9904-1947-08831-5. [Bus53] H. Busemann, *Volume in terms of concurrent cross-sections*, Pacific J. Math. 3 (1953), 1–12. [IS20] H. Iriyeh, M. Shibata, *Symmetric Mahler's conjecture for the volume product in the 3-dimensional case*, Duke Math. J. 169 (2020), 1077–1134, DOI 10.1215/00127094-2019-0072. [Lut93a] E. Lutwak, *A minimax inequality for inscribed cones*, J. Math. Anal. Appl. 176 (1993), 148–155, DOI 10.1006/jmaa.1993.1205.
+
+---
+
+## Errata after the audit (22 December 2026, 00:30 PT; the text above is unchanged, md5 of the audited text 3443450b81a223a15113c9b6a61c394a)
+
+No proof changes. Numbers S1–S3, m1–m4 refer to `audit_hostile_A.md`.
+
+1. *(S1; Sections 0, 5, 6, 9.)* That ψ ≥ 0, with ψ = 0 only for ellipsoids, is **known**: for every origin-symmetric convex body IK ⊂ ΠK (Petty, thesis 1952; Martini), and for n ≥ 3 equality holds only for ellipsoids (H. Martini, *On inner quermasses of convex bodies*, Arch. Math. 52 (1989), 402–406; quoted in Z. Mustafaev, J. Inequal. Pure Appl. Math. 7 (2006), Art. 19, (4.3)). So (i) ⇔ (ii) is not a contribution of this file, and item (a) of the sheet did not need Zhang's preprint.
+2. *(S2; Sections 0, 4, 5.)* Theorem C answers, for d = 3, a printed question: Z. Mustafaev, loc. cit., Problem 5.2 a), and H. Martini, Z. Mustafaev, J. Inequal. Appl. 2010, Art. 697954, Problem 5 ("Our guess is that such a body does not exist."). It also answers Problem 5.1 of the paper of 2006 with no. The false Theorem 4 of the paper of 2011 is used in Proposition 7 of Colloq. Math. 127 (2012), 133–142.
+3. *(S3; Sections 5, 6.)* Related: E. Badalov, figshare, 2 December 2026, DOI 10.6084/m9.figshare.35184340 (unrefereed): bodies in ℝ³ whose unit sphere has a Busemann area below 4π. Theorem C implies such a statement (for K₀ the area is (466640/116723)π), but not conversely.
+4. *(m1; Section 1.)* ψ ≥ 0, (A2) and the equivalences (A3) use (1) only for S_K-almost all directions. They hold, for example, for the cube [−1,1]³ with C = 4, where ψ ≠ 0. So these facts alone cannot give ψ = 0.
+5. *(m2, m3.)* Theorem 4 of the paper of 2011 together with Fei's theorem would settle Problem 5 in ℝ³; Theorem C shows that this argument fails. That the rhombic dodecahedron is an equality case goes back to A. C. Thompson, Geom. Dedicata 46 (1993), 215–231.
+6. *(m4.)* Section 9 is replaced by the text on the sheet N112, items (ix) and (x).

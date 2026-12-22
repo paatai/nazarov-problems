@@ -13,6 +13,8 @@ Own programs: `code_extension_B/` (nothing imported from the other code folders)
 | A4: condition (H) of Proposition 7 for (d,k) = (9,5) with 89 phases and (13,6) with 114 phases | **CONFIRMED** by an independent program with a different method (Section 2) |
 | Consequence χ_IID(T_d) ∈ {4,5} for 7 ≤ d ≤ 9 and χ_IID(T_d) ∈ {5,6} for 10 ≤ d ≤ 13 | **VALID**. For d ≤ 12 the upper bounds have a second, independent proof (Theorem A, one phase, (H) for (9,5) and (12,6)); only d = 13 needs the certificate for (13,6) and Proposition 7 |
 | Which theorem turns the certificate into colourings | **Proposition 7 of `constructor_A.md`** (with fix F3), not Theorem A; details in Section 3 |
+| New: two more certificates, (16,7) and (20,8) (Section 2) | **PROVED** (same program): χ_IID(T_d) ≤ 7 for d ≤ 16 and ≤ 8 for d ≤ 20 |
+| New: limits of the method (Section 7) | **Theorem C**: condition (H) of Proposition 7 fails for (5,3), (7,4), (10,5), (14,6) and more pairs, for every list of phases and every type-dependent activation. So Proposition 7 gives k-colourings exactly for d ≤ 4, 6, 9, 13 (k = 3, 4, 5, 6) |
 | New: a closed bound for all d (Section 4) | **Theorem B:** χ_IID(T_d) ≤ k for every k ≥ 3 and every d ≤ k ln k + 1. So χ_IID(T_d) ≤ (1+o(1)) d/ln d |
 
 **Distance from the first moment bound:** the first moment bound of Theorem 2 forbids k colours only for d ≥ 2k ln k − ln k (to first order). So the closed bound loses a factor tending to 2 in k. This factor cannot be removed on the side of the construction: by Rahman–Virág, χ_IID(T_d) ≥ (1−o(1)) d/ln d, so Theorem B is asymptotically optimal and it is the first moment bound that is off by the factor 2 (Section 5).
@@ -55,6 +57,8 @@ This is Lemma 3 of `blind_reconstruction_A.md`: attach one rooted copy of the tr
 | (13,6) | 114 | 496 | 47 | 2.48 | 0.02523 | 0.000310 | 0.09117 | −0.000609 | 5·10^{−30} |
 
 All values agree with `code_audit_A/extension.out`. Both certificates are **confirmed**.
+
+**Two further certificates (mine).** A phase search with the same priority rule (smallest list first, then most uncoloured neighbours; `phases_B.json`), checked with the same program, gives (H) for (16,7) (204 phases, length 2.565, h ≥ 0.0777, z_T ≥ 9·10^{−6}, B(end) ≤ −0.00058) and for (20,8) (182 phases, length 2.745, h ≥ 0.0277, z_T ≥ 9·10^{−6}, B(end) ≤ −0.00032). By Proposition 7 and Lemma 1.1, χ_IID(T_d) ≤ 7 for d ≤ 16 and χ_IID(T_d) ≤ 8 for d ≤ 20. With Theorem 2: χ_IID(T_d) ∈ {6,7} for d = 15, 16 and χ_IID(T_20) ∈ {7,8}.
 
 **The consequence.** Lower bounds: Theorem 2 gives ≥ 4 for d ≥ 6 and ≥ 5 for d ≥ 10. Upper bounds: Proposition 7 for (9,5) and (13,6) and Lemma 1.1. So χ_IID(T_d) ∈ {4,5} for 7 ≤ d ≤ 9 and χ_IID(T_d) ∈ {5,6} for 10 ≤ d ≤ 13. **Correct.**
 
@@ -131,7 +135,7 @@ For 3/2 ≤ λ ≤ 16 this is checked in exact rational arithmetic on cells of l
 | k_FM (lower bound) | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 5 | 5 | 6 | 6 | 7 | 7 | 8 | 10 |
 | k_A | 3 | 3 | 4 | 4 | 5 | 5 | 5 | 6 | 6 | 6 | 7 | 7 | 7 | 8 | 9 | 10 | 12 | 14 |
 | k_B | 3 | 3 | 4 | 4 | 5 | 5 | 5 | 6 | 6 | 7 | 7 | 7 | 8 | 8 | 9 | 11 | 12 | 15 |
-| best upper bound here | 3 | 3 | 4 | 4 | 5 | 5 | 5 | 6 | 6 | 6 | 6 | 7 | 7 | 8 | 9 | 10 | 12 | 14 |
+| best upper bound here | 3 | 3 | 4 | 4 | 5 | 5 | 5 | 6 | 6 | 6 | 6 | 7 | 7 | 7 | 8 | 10 | 12 | 14 |
 
 | d | 10² | 10³ | 10⁴ | 10⁵ | 10⁶ | 10⁹ |
 |---|---|---|---|---|---|---|
@@ -143,7 +147,7 @@ For 3/2 ≤ λ ≤ 16 this is checked in exact rational arithmetic on cells of l
 
 *Which side is sharp?* By Rahman–Virág (quoted in the audit, F1) an FIID independent set in T_d has density at most (1+o(1)) ln d/d, so χ_IID(T_d) ≥ (1−o(1)) d/ln d. So **χ_IID(T_d) = (1+o(1)) d/ln d**, and Theorem B is asymptotically optimal; the first moment bound is a factor 2 too small for FIID colourings (it has the right order for random regular graphs, whose chromatic number is about d/(2 ln d)). The upper bound (1+o(1)) d/ln d itself is known (Bernshteyn, as quoted in the audit). Theorem B gives it with an explicit bound for every d and a proof that uses only Theorem A.
 
-*Small d.* Theorem B gives exactly the values of k_A for d ≤ 11; for larger d it is sometimes one larger. The one-phase rule is not the best possible of its kind: (13,6) has a certificate with type-dependent phases (Section 2), while k_A(13) = 7.
+*Small d.* Theorem B gives exactly the values of k_A for d ≤ 11; for larger d it is sometimes one larger. The one-phase rule is not the best possible of its kind: (13,6), (16,7) and (20,8) have certificates with type-dependent phases (Section 2), while k_A(13) = 7, k_A(16) = 8 and k_A(20) = 9.
 
 ## 6. Files and limits
 

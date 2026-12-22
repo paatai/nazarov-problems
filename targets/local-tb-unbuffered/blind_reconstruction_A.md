@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): local Tb theorem without buffering
 
-Version 4 (22 December 2026, 00:40 Pacific time).
+Final version (22 December 2026, 00:35 Pacific time). Sections 1-3: the claim and its improvement. Sections 4-6: the improvement is sharp.
 
 ## 0. Verdict table
 
@@ -307,7 +307,7 @@ For Q in QQ start on S in D_{n_k}, S in Q (k=k(Q)), the pairs (1,A_0(S)), (1,B_0
 
 Everything in 4.4 up to (Li) is unchanged, except that eps is chosen so small that EE'rho_0^d=rho_0^{-c_0} with c_0=c_0(d,p,q)>0. Only the exit links have to be changed, because the coefficients of b_Q^1 and b_Q^2 at P are now g=g_Q(P), A=A_Q(P), h=h_Q(P), B=B_Q(P), and the flux N_Q(P)|P| need not vanish.
 
-*Horizontal necklaces.* For Q in QQ let P^1,...,P^M be the cubes of PP in Q, z^l the point where Gamma_{P^l} leaves Q, and F_l:=sum_{i<=l}|P^i|N_Q(P^i); so F_0=F_M=0 by (5.3), |F_l|<=2G^2. For 1<=l<M join z^l to z^{l+1} by a smooth curve Gamma^Q_l in the interior of Q (except for the end points). Since d>=3, all these curves (for all Q in QQ) and all curves Gamma_P can be chosen disjoint, except that Gamma^Q_{l-1}, Gamma^Q_l, Gamma_{P^l} meet at z^l, where they form a fixed configuration of three different directions; they avoid the balls B_i^P (i>=0) and the points x_P as in 4.4, and they do not depend on J. Put disjoint balls of radius rho along Gamma^Q_l as in 4.4 (from distance C rho of z^l to distance C rho of z^{l+1}); call them the balls of H^Q_l; add them to NN. On these balls define
+*Horizontal necklaces.* For Q in QQ let P^1,...,P^M be the cubes of PP in Q, z^l the point where Gamma_{P^l} leaves Q, and F_l:=sum_{i<=l}|P^i|N_Q(P^i); so F_0=F_M=0 by (5.3), |F_l|<=C G^2. For 1<=l<M join z^l to z^{l+1} by a smooth curve Gamma^Q_l in the interior of Q (except for the end points). Since d>=3, all these curves (for all Q in QQ) and all curves Gamma_P can be chosen disjoint, except that Gamma^Q_{l-1}, Gamma^Q_l, Gamma_{P^l} meet at z^l, where they form a fixed configuration of three different directions; they avoid the balls B_i^P (i>=0) and the points x_P as in 4.4, and they do not depend on J. Put disjoint balls of radius rho along Gamma^Q_l as in 4.4 (from distance C rho of z^l to distance C rho of z^{l+1}); call them the balls of H^Q_l; add them to NN. On these balls define
 
  b_Q^1:=E, b_Q^2:=E', and b_R^1=b_R^2:=0 for R in QQ, R≠Q (before the normalisation of the mean).
 
@@ -413,7 +413,7 @@ f_Q^2 likewise with e_1',e_2', and b_Q^i:=f_Q^i/avg_Q f_Q^i.
 
 1. *Why 1+1/(d-1).* A cut-off phi_Q costs one derivative along the set where b is concentrated. If b is concentrated near points, phi_Q can be made constant there at no cost; the worst case is concentration along curves, which cannot be avoided by a function that has to pass from 0 to 1. Transversally to a curve one has the dimension d-1, hence the Sobolev exponent 1/q'=1/p-1/(d-1). The necklaces of Section 4 realise this worst case.
 
-2. *Degenerate cases and sanity checks.* For 1/p+1/q<=1 the theorem reduces to the known case (buffering is automatic by Hardy's inequality). For d=1 the cut-off lemma is trivial since [T,phi] has a bounded kernel. The counterexample is not in conflict with the buffered theorem: T b_Q is as large as E|V| on the balls B_{i_Q+1}^P just outside Q, and E^{q'}rho_0^{d}·(number of P) is unbounded as J->infty. It is not in conflict with Theorem 2.13 of Hytonen-Nazarov either: T_# b_Q>=cL on most of Q for suitable Q.
+2. *Degenerate cases and sanity checks.* For 1/p+1/q<=1 the theorem reduces to the known case (buffering is automatic by Hardy's inequality). For d=1 the cut-off lemma is trivial since [T,phi] has a bounded kernel. The counterexamples are not in conflict with the buffered theorem: on a fixed proportion of the ball B_{i+1}^P just outside Q (i=i_Q(P)) one has |T b_Q^1| >= c|g_Q(P)|/(E'rho_0^d) (Section 4), and the contribution of this ball to the q'-th power of the L^{q'}-norm is at least c|g_Q(P)|^{q'}|P| rho_0^{d-q'(d-(d-1)/q+eps)} = c|g_Q(P)|^{q'}|P| rho_0^{-q'(1/q+eps)}, which tends to infinity as J->infty. It is not in conflict with Theorem 2.13 of Hytonen-Nazarov either: T_# b_Q>=cL on most of Q for suitable Q.
 
 3. *Range of validity of the negative results.* They are proved for the formulation of the source paper: one operator with a (qualitatively) bounded kernel, constants that do not depend on the qualitative bound. Theorem 4 (all p,q) is for test functions indexed by the standard dyadic cubes; for p,q<2 Theorem 5 allows all cubes. It is **not** claimed (a) for systems indexed by all cubes if max(p,q)>=2, nor (b) under the stronger hypothesis that the same b_Q satisfy the testing conditions for all truncations T_eps uniformly in eps (in the examples T_#b_Q is large). The positive Theorem 2 of course applies when test functions are given for all cubes.
 
@@ -421,9 +421,10 @@ f_Q^2 likewise with e_1',e_2', and b_Q^i:=f_Q^i/avg_Q f_Q^i.
 
 ## 8. Computer checks (folder code_blind_A)
 
-* check_walk.py: exact dynamic programming for the scheme of 4.1. The supremum over all birth states of E(|g_end|^s+|A_end|^s) is constant in N for N=20..120 for s=1.1,1.2,1.5,1.7,1.8 (with pi=2^{-5}..2^{-30}); for s=2 and s=2.2 it grows exponentially in N, as it must.
+* check_walk.py: exact dynamic programming for the scheme of 4.1. The supremum over all birth states of E(|g_end|^s+|A_end|^s) does not depend on N for N=40,80,120 (L=2^N) for s=1.1,1.2,1.5,1.7,1.8 (with pi=2^{-5}..2^{-30}; the constants are large, up to 10^{25} for s=1.8); for s=2 and s=2.2 it grows exponentially in N, as it must.
 * check_operator.py: the operator T_0 on the explicit probability tree (dyadic version): T_0b_Q=A_Q up to rounding errors for all birth positions; ||T_0|| ~ 0.54 L.
 * check_necklace.py: Lemma C, links (L0),(Li),(X) of 4.4 in a finite model: all identities hold up to rounding, also for several nested exit links; sizes |K_i|rho_i^d on the necklace.
+* check_endtoend.py: one finite model with the tree operator and a chain for every leaf P with an exit link for every cube Q containing P. T b_Q=0 on Q up to rounding errors for all Q simultaneously (up to 169 nested cubes), ||T|| ~ 0.54 L, normalised kernel size on the chains bounded, T b_Q very large outside Q. (T_0 is localised to Q, because in the tree the ancestors of Q are not separated in scale, cf. (B3). Here pi=1/4, which is too large for (4.3), so the L^p-norms of the b_Q still grow with N in this model; the uniform bound for small pi is what check_walk.py tests.)
 * check_mixed.py: growth factors of the super-cycle of 5.1; the powers of pi agree with the exponents in (5.1).
 * check_allcubes.py: the zone kernels (6.2) and the connecting kernels of 6.4 for three zones with random directions: T e_a, T\*e'_b and the statement of Lemma D for all admissible cuts, up to rounding errors.
 * check_horizontal.py: links (H),(X') of 5.3 for two nested cubes, five cubes P and random data with (5.3): T b_Q^1=-A_Qchi_P and T\*b_Q^2=-B_Qchi_P on Q up to rounding errors.

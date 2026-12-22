@@ -8,7 +8,7 @@ Problem: N093 (Nazarov–Sodin 2016, Section 1.1.3). Target `nodal-domain-tail`.
 bounded (Muirhead 2022), the exact tail exponents are determined:
 $$\mathbb P\{\operatorname{diam}(G_0)>R\}=R^{-\eta+o(1)},\quad\mathbb P\{\operatorname{vol}(G_0)>t\}=t^{-\eta/(2-\eta)+o(1)},\quad\eta=\frac{5-\sqrt{13+4\sqrt5}}2=0.15776\ldots,\ \ \frac\eta{2-\eta}=0.08563\ldots$$
 In addition, elementary polynomial lower bounds for every planar field, with no correlation inequality (random plane wave included).
-**Not claimed:** anything on part (a) for the random plane wave; upper bounds for fields whose covariance tends to $0$ and changes sign; the case $\operatorname{Var}g_1\ne\operatorname{Var}g_2$; bounds without the factor $R^{o(1)}$ for Gaussian fields.
+**Not claimed:** anything on part (a) for the random plane wave; the case $\operatorname{Var}g_1\ne\operatorname{Var}g_2$; bounds without the factor $R^{o(1)}$ for Gaussian fields.
 
 ---
 
@@ -236,11 +236,12 @@ large $R$ there is a component of diameter $\ge R$ and area $\ge\frac15R^{1-\var
 
 ## 11. What this gives for the question, and what stays open
 
-*Part (b).* Theorem A gives the exact tail exponents for a class of planar fields that contains sign-changing covariances. These are the first tail estimates for $\operatorname{vol}(G_0)$ without positive correlations, and the first class of smooth planar fields for which the exponents are known. The tail is extremely heavy: $\mathbb E\operatorname{vol}(G_0)^p<\infty$ for $p<0.0856\ldots$ and $=\infty$ for larger $p$. The exponents do not depend on $g_1,g_2$. They differ from the values conjectured for the Bernoulli
+*Part (b).* Theorem A gives the exact tail exponents for a class of planar fields that contains sign-changing covariances. These are the first exact tail exponents for $\operatorname{vol}(G_0)$, and the first class of smooth planar fields for which the exponents are known. The tail is extremely heavy: $\mathbb E\operatorname{vol}(G_0)^p<\infty$ for $p<0.0856\ldots$ and $=\infty$ for larger $p$. The exponents do not depend on $g_1,g_2$. They differ from the values conjectured for the Bernoulli
 class ($\frac5{48}$ for the diameter), as Muirhead (2022, Section 1.3) conjectured for these fields.
 *Part (a).* For fields as in Theorem A, $\mathbb P\{\operatorname{vol}(G_0)<\infty\}=1$ was known (Muirhead 2022).
 *For every planar field, the random plane wave included:* Proposition B. Together with N091 (`nodal-large-components`, Corollary 3) this is all that is known at level $0$ for the plane wave: large nodal domains near a point have probability at least about $1/R$, and unbounded nodal lines, if they exist, are superlinear.
-*Open:* (a) for planar fields with $\kappa\to0$ and sign changes, above all the plane wave; any upper bound for $\mathbb P\{R<\operatorname{diam}(G_0)<\infty\}$ for such fields; additive fields with $\operatorname{Var}g_1\ne\operatorname{Var}g_2$ (then $G_0$ has sides $\ell$ and $\ell^{K_1(0)/K_2(0)}$; the same scheme reduces the exponent to a chain with kernels $\bigl(\frac{x^p+s^p}{x^p+V^p}\bigr)^2$, $p\neq1$, for which no explicit harmonic function was found);
+*Fields with $\kappa\to0$ and sign changes:* a positive answer to (a), with polynomial upper bounds for the tail, for fields that are spectrally close to a nonnegative covariance is in the separate target `nodal-domain-bounded`.
+*Open:* (a) and any upper bound for $\mathbb P\{R<\operatorname{diam}(G_0)<\infty\}$ for the plane wave and for general fields with $\kappa\to0$ and sign changes; additive fields with $\operatorname{Var}g_1\ne\operatorname{Var}g_2$ (then $G_0$ has sides $\ell$ and $\ell^{K_1(0)/K_2(0)}$; the same scheme reduces the exponent to a chain with kernels $\bigl(\frac{x^p+s^p}{x^p+V^p}\bigr)^2$, $p\neq1$, for which no explicit harmonic function was found);
 $f=\sum_{i\le k}g_i(\langle x,v_i\rangle)$ with $k\ge3$.
 
 ## 12. Literature

@@ -248,7 +248,7 @@ Let μ be a probability measure on the unit circle with infinite support and rea
 **Corollary 8.4.** ∫_0^{2π}(1−cos θ)(1+cos θ)² log w(θ) dθ > −∞ if and only if
  (a) a_n ∈ ℓ⁶, (b) a_n+a_{n−1} ∈ ℓ⁴, (c) a_{n+1}+a_n−a_{n−1}−a_{n−2} ∈ ℓ².
 
-After the rotation a_n → (−1)^{n+1}a_n these are the conditions (1.16)–(1.18) of Breuer, Simon and Zeitouni for the weight (1−cos θ)²(1+cos θ), that is, Lukic's conditions in the case (2,1). "If" is their Theorem 9.1. "Only if" is the other half of Lukic's conjecture in this case, for real coefficients; I did not find it in the literature (Section 10).
+After the rotation a_n → (−1)^{n+1}a_n these are Lukic's conditions in the case (2,1), that is, (1.16)–(1.18) of Breuer, Simon and Zeitouni for the weight (1−cos θ)²(1+cos θ); in their (1.17) S−1 is replaced by (S−1)², which is equivalent in the presence of the other two (their Theorem 2.6). "If" is their Theorem 9.1. "Only if" is the other half of Lukic's conjecture in this case, for real coefficients; I found it in the literature only under additional a priori assumptions (Section 10).
 
 *Transfer.* The measure with the Verblunsky coefficients α_{2n} = 0, α_{2n+1} = a_n has the density w(2φ); it is symmetric, and its image under φ ↦ 2cos φ is the spectral measure of a Jacobi matrix J with q = 0 and spectrum in [−2,2]. The Geronimus relations give p_{n+1}² = (1−a_{n−1})(1+a_n), n ≥ 0, a_{−1} = −1 (Lukic 2016, Section 4; Simon's book, Section 13.1). As 2πσ′_ac(2cos φ) = w(2φ)/|sin φ|,
 Λ_{x⁴}(J) = (1/2π)∫_0^π log(2sin²φ/w(2φ))·64cos⁴φ sin²φ dφ, 64cos⁴φ sin²φ = 8(1+cos 2φ)²(1−cos 2φ).
@@ -265,7 +265,7 @@ Put σ_n = f_n+f_{n−1}, h_n = (f_n−f_{n−1})/2, e_n = σ_{n+1}−σ_n = 2(h
   λ_n+2λ_{n+1}+λ_{n+2} = κ_n−γ_n, γ_n := g_{n+1}+3g_n+3g_{n−1}+g_{n−2} = σ_n²+4h_n²+½[(σ_{n+1}+σ_{n−1})e_n−σ_{n−1}κ_n]−h_nκ_n+O(h_n⁴+σ_{n−1}⁴+σ_n⁴+σ_{n+1}⁴),
   λ_{n+1} = 2h_n−(g_n+g_{n−1}), 0 ≤ g_n+g_{n−1} ≤ σ_n²/4+h_n², so λ_{n+1}² = 4h_n²+O(|h_n|σ_n²+|h_n|³+σ_n⁴).  (8.3)
 
-*Only if.* The left-hand condition gives w > 0 a.e., so a_n → 0 by Rakhmanov's theorem, and (8.2). By 7.4, W_n = (y_n+y_{n+1})/2 ∈ ℓ³; so y_n²−y_{n+1}² = 2W_n(y_n−y_{n+1}) ∈ ℓ² and y_n³+y_{n+1}³ ∈ ℓ². With λ = 2y−y²+(2/3)y³+O(y⁴): λ ∈ ℓ⁶, λ_n+λ_{n+1} ∈ ℓ³, and λ_n+2λ_{n+1}+λ_{n+2}+λ_{n+1}² ∈ ℓ². Insert (8.3):
+*Only if.* The left-hand condition gives (8.2), in particular (1−a_{n−1})(1+a_n) = p_{n+1}² → 1. This and |a_n| < 1 imply a_n → 0 (Rakhmanov's theorem also gives this). Indeed, let 0 < δ < 1, ε ≤ δ²/2 and |p_{n+1}²−1| ≤ ε for all large n. If a_{n−1} ≥ δ, then a_n ≥ (a_{n−1}−ε)/(1−a_{n−1}) ≥ a_{n−1}+δ²/2; repeated, this contradicts a_n < 1. If a_{n−1} = −b ≤ −δ, then −a_n ≤ (b+ε)/(1+b) ≤ b−δ²/4, so after finitely many steps −a_n < δ; and −a_{n−1} < δ implies −a_n < δ+ε. By 7.4, W_n = (y_n+y_{n+1})/2 ∈ ℓ³; so y_n²−y_{n+1}² = 2W_n(y_n−y_{n+1}) ∈ ℓ² and y_n³+y_{n+1}³ ∈ ℓ². With λ = 2y−y²+(2/3)y³+O(y⁴): λ ∈ ℓ⁶, λ_n+λ_{n+1} ∈ ℓ³, and λ_n+2λ_{n+1}+λ_{n+2}+λ_{n+1}² ∈ ℓ². Insert (8.3):
 
   κ_n(1+h_n+½σ_{n−1}) = σ_n²+½(σ_{n+1}+σ_{n−1})e_n+(ℓ²-sequence)+O(|h_n|σ_n²+|h_n|³+h_n⁴+σ_{n−1}⁴+σ_n⁴+σ_{n+1}⁴).
 
@@ -280,7 +280,7 @@ Let 𝒜 = Σ_{n=n_1}^Kσ_n⁴. By Hölder's inequality the sums (over n_1 ≤ n
 
 and by (8.4) the right-hand side is at most Cε𝒜+C_ε(𝒜^{3/4}+1). With a small fixed ε, 𝒜 stays bounded as K → ∞. So σ ∈ ℓ⁴. Then h ∈ ℓ⁶ (|h_n| ≤ |λ_{n+1}|+σ_n²), f = σ/2+h ∈ ℓ⁶, and κ ∈ ℓ² by (8.4), because σω ∈ ℓ^{12/7} ⊂ ℓ².
 
-*If.* (A second proof of the theorem of Breuer, Simon and Zeitouni.) Let f ∈ ℓ⁶, σ ∈ ℓ⁴, κ ∈ ℓ². The sequence (−1)^nh_n ∈ ℓ⁶ has the first differences (−1)^ne_{n−1}/2 and the second differences (−1)^{n+1}κ_n/2, so e ∈ ℓ³ as in 7.4. Hence λ ∈ ℓ⁶, λ_n+λ_{n+1} = e_{n−1}−(g_n+2g_{n−1}+g_{n−2}) ∈ ℓ³, and by (8.3) λ_n+2λ_{n+1}+λ_{n+2}+λ_{n+1}² ∈ ℓ². Since y = λ/2+λ²/8+O(|λ|³) and λ_n²−λ_{n+1}² = (λ_n−λ_{n+1})(λ_n+λ_{n+1}) ∈ ℓ², 4V_n = ½(λ_n+2λ_{n+1}+λ_{n+2}+λ_{n+1}²)+(ℓ²-sequence) is in ℓ², and (8.2) holds. ∎
+*If.* (A second proof of the theorem of Breuer, Simon and Zeitouni. In both directions only (8.2) and |a_n| < 1 were used to pass between (8.2) and (a)–(c).) Let f ∈ ℓ⁶, σ ∈ ℓ⁴, κ ∈ ℓ². The sequence (−1)^nh_n ∈ ℓ⁶ has the first differences (−1)^ne_{n−1}/2 and the second differences (−1)^{n+1}κ_n/2, so e ∈ ℓ³ as in 7.4. Hence λ ∈ ℓ⁶, λ_n+λ_{n+1} = e_{n−1}−(g_n+2g_{n−1}+g_{n−2}) ∈ ℓ³, and by (8.3) λ_n+2λ_{n+1}+λ_{n+2}+λ_{n+1}² ∈ ℓ². Since y = λ/2+λ²/8+O(|λ|³) and λ_n²−λ_{n+1}² = (λ_n−λ_{n+1})(λ_n+λ_{n+1}) ∈ ℓ², 4V_n = ½(λ_n+2λ_{n+1}+λ_{n+2}+λ_{n+1}²)+(ℓ²-sequence) is in ℓ², and (8.2) holds. ∎
 
 ## 9. Numerical tests (evidence only; `code_blind_A/`)
 
@@ -288,7 +288,7 @@ and by (8.4) the right-hand side is at most Cε𝒜+C_ε(𝒜^{3/4}+1). With a s
 - `periodic_energy.py`: Lemma 2 to ten digits for N = 1,…,4 and four weights; the ratio in Lemma 3 stays between positive constants.
 - `families.py`: p_n−1, q_n of order n^{−γ}: the local density decays like n^{−γ(μ+2)} with μ of the active edge. For p−1 = 0.15n^{−0.3}cos(n^{0.7}), q = 0.3n^{−0.3}sin(n^{0.7}) (Σ|Dx_n|² < ∞, sum of loop areas = ∞) the difference of the partial sums of e_n and of E(p̄_n,q_n) converges for four weights.
 - `families2.py`: block sums against N·E_A(J_k) for N = 2, 3 (ratio → 1); the one-parameter families of Theorem 5(a) for N = 3, computed by Newton's method (one band edge moved or one gap open, everything else fixed).
-- `thm3_tests.py`: identity (7.1) for finite perturbations; (d_n − telescoping part)/Q_n between 4 and 63 for 10⁶ random windows; for p_n = 1+0.3(−1)^n n^{−g}cos(n^b) the partial sums grow exactly like 32ΣV_n²+4Σy_n⁶, in the convergent and in both divergent regimes.
+- `thm3_tests.py`: identity (7.1) for finite perturbations; (d_n − telescoping part)/Q_n between 4 and 63 for 3·10⁶ random windows of each size sup|p_n−1| = 0.1, 0.03, 0.01, 0.003; for p_n = 1+0.3(−1)^n n^{−g}cos(n^b) the partial sums grow exactly like 32ΣV_n²+4Σy_n⁶, in the convergent and in both divergent regimes.
 - `x4_alternating.py`: for A = x⁴ the local density decays like n^{−6γ} for alternating p, like n^{−4γ} for alternating q, and like n^{−6γ} for alternating q with p = 1−q²/8 (Section 8.1 and condition (iii)).
 - `x4_general.py`, `x4_positivity.py`: how (8.1) was found (linear algebra over the rationals, then a semidefinite program). `x4_identity.py`, `x4_identity_check.py`: exact verification of (8.1), twice, with different code. `x4_tests.py`: the remainder scales like t⁷; partial sums against ΣP_n for slowly rotating coefficients, convergent and divergent cases.
 - `x4_sums.py`: for 2400 finite sequences with sup|ζ_n| = 0.1, 0.05, 0.02, among them sequences that pass linearly through 0, Σ(P_n+R_n)/ΣM_n lies between 0.22 and 89, although single terms can be as low as −250M_n. So the averaging in Lemma 8.3 is necessary.
@@ -296,18 +296,18 @@ and by (8.4) the right-hand side is at most Cε𝒜+C_ε(𝒜^{3/4}+1). With a s
 
 ## 10. Literature (searched from 00:08 PT on, after the proofs of Sections 1–8.2 had been written down; the proof of 8.3 was written during the search)
 
-Searched: arXiv API, the works citing [NPVY] (39, Semantic Scholar), five web searches. No result came from a copy of this repository. Texts opened: Kupin 2004 and 2005, Laptev–Naboko–Safronov 2003, Lukic 2013 and 2016, Breuer–Simon–Zeitouni 2018 (Sections 1, 9), and the four papers of 2026 listed below.
+Searched: arXiv API, the works citing [NPVY] (39, Semantic Scholar), seven web searches; the lists of works citing Lukic 2013 and Breuer–Simon–Zeitouni could not be retrieved. No result came from a copy of this repository. Texts opened: Kupin 2004 and 2005, Laptev–Naboko–Safronov 2003, Lukic 2013 and 2016, Breuer–Simon–Zeitouni 2018 (Sections 1, 9), and the papers of 2023 and 2026 listed below (abstracts, main statements).
 
 | Claim | Found |
 |---|---|
 | Theorem 1 | Not found for Jacobi matrices. It is the counterpart of Lukic, Constr. Approx. 44 (2016), Theorem 1.1 (unit circle, one critical point), who expects such results for Jacobi matrices. Contained in the literature for A = 1 (Killip–Simon) and A = (4−x²)² (next line) |
 | Corollary 1 | **For k = 1 both directions are contained in S. Kupin, Proc. Amer. Math. Soc. 132 (2004), 1377–1383, Theorem 0.1**: for A = (4−x²)², Λ_A(J) < ∞ ⟺ p−1, q ∈ ℓ⁴ and the second differences of p, q are in ℓ². This credit is missing in the statements file. For k ≥ 2: sufficiency under an additional condition in Kupin 2005 (Theorem 3, Corollary 4); he says there that necessary and sufficient conditions are not known. Necessity not found |
 | Theorems 2, 4, 5, Proposition 8.1 | Not found. On the unit circle the failure of the literal conjecture is due to Lukic, Constr. Approx. 38 (2013) |
-| Theorem 3 | Contained in substance in Breuer–Simon–Zeitouni, Theorem 9.1 (transfer in 8.3) |
+| Theorem 3 | Follows from Breuer–Simon–Zeitouni, Theorem 9.1, by the transfer and the equivalence (8.2) ⟺ (a)–(c) in 8.3 |
 | Theorem 3′, Theorem 8.2 | Not found. For x² instead of x⁴: Laptev–Naboko–Safronov, Comm. Math. Phys. 241 (2003), Theorem 1.2, and [NPVY, Theorem 6.4]; there the literal form holds with r = 4 |
-| Corollary 8.4, "only if" | Not found. arXiv:2601.12332 claims Lukic's conjecture in general, but it was withdrawn by its author (comment on arXiv: "The proofs of Theorem 3.9 and Lemma 4.1 are incorrect"). arXiv:2604.23032 and arXiv:2605.06722 treat necessity for one critical point only. arXiv:2607.26419 gives a counterexample to sufficiency for two points of multiplicity 3 and mentions only the sufficiency for (2,1) |
+| Corollary 8.4, "only if" | Found only under a priori assumptions, for (S−1)²(S+1): Lukic 2013, Theorem 1.3 (if α ∈ ℓ⁶ and (S²−1)α ∈ ℓ²), and Z. Du, arXiv:2312.01323 (2023, preprint), Theorem 4.19 (if α ∈ ℓ⁶ and (S²−1)α ∈ ℓ³; complex coefficients allowed). arXiv:2601.12332 claimed Lukic's conjecture in general; it was withdrawn by its author (comment on arXiv: "The proofs of Theorem 3.9 and Lemma 4.1 are incorrect"). arXiv:2604.23032 and arXiv:2605.06722 treat necessity for one critical point only. arXiv:2607.26419 (July 2026) gives a counterexample to sufficiency for two points of multiplicity 3 and mentions for (2,1) only the sufficiency |
 
-"Not found" means: not found in about half an hour. Before a claim of novelty for 8.2 and 8.4 a longer search is needed.
+"Not found" means: not found in a search of about 20 minutes. Before a claim of novelty for 8.2 and 8.4 a longer search is needed.
 
 ## 11. Remarks for the statements
 

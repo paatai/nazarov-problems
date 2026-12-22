@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction B (level 1): large spaces and the coefficient problem (`large-spaces-2`; N139, N141, N142)
 
-Start: Tuesday 22 December 2026, 00:14 PT. First complete version of all proofs: see the end of Section 0.
+Tuesday 22 December 2026. Start 00:14 PT; all proofs (Sections 1-8) complete and saved at 00:21 PT; numerics until 00:23 PT; literature search from 00:24 PT, only after that.
 
 **What was read.** `/tmp/work/RULES_BLIND2.md` and `blind_statements_A.md` (md5 f03d43a140ecb6733f73fb3438299c02), nothing else of this folder, none of the sheets N139, N141, N142, nor `paper/large-spaces`, `targets/large-spaces`, `catalog/recheck/sweep2_E2.md`. No repository search, no git history.
 
@@ -22,6 +22,10 @@ $\ell^2$-weights can be absorbed by an $L^1$ function with slowly decaying Fouri
 | Theorem 5 | **VALID** | $C'$-large for every $C'>C$; real version too | 7 |
 | Theorem 6 | **VALID** | $C'$-large for every $C'>C(c/2)$ | 7 |
 | Theorem 7 | **VALID** | also for complex systems, and for other spaces | 8 |
+
+**Route in short.** (1) Bang's argument with the norm of $Y$ itself as the functional: choose unimodular $\varepsilon_j$ that maximize $\|\sum a_j\varepsilon_jx_j\|$; convexity of power type 2 and a norming functional give the lower bound. (2) One application of (D) catches a part $\ge c^2/4$ of the weight $\sum a_j^2$; a sign $\pm$
+saves half of it, the hereditary condition protects what was reached, and the rest decays geometrically. (3) Separation theorem, then a random sum with $N\sim c^{-2}s^{-1}\log\frac2s$ terms and random coefficients. (4)-(6) Convolution with $g=\sum p_iK_{M_i}$ makes bounded sequences of $X$ relatively compact. For characters $g*z^n$ is a multiple of $z^n$; for a general system
+the scales $M_i$ are adapted to the system so that $\hat g$ is almost constant on the essential spectrum of each $\psi_j$; then $g*\psi_j$ is, up to a factor $\mu_j$ that absorbs an $\ell^2$ weight, a small perturbation of $\psi_j$. (7) Modulation by $\sqrt2\,\mathrm{Re}\,z^{L}$ puts bad finite systems into disjoint frequency bands, and $U(\mathbb T)$ is invariant under multiplication by characters.
 
 No correction of a statement is necessary. No black box is used except the Hahn-Banach theorem, the separation theorem in $\mathbb R^n$, the maximum principle for continuous subharmonic functions, the Banach-Alaoglu theorem and elementary facts on Fejér kernels. The theorem of Nazarov on uniform constants is not needed.
 
@@ -201,3 +205,46 @@ $$|(G,\psi_{k,j})|\ge a_j'-\|G\|_2\eta_k\ge\tfrac12a_{k,j}+\tfrac1{2\sqrt{n_k}}-
 So $|(2G,\psi_{k,j})|\ge a_{k,j}$ for all $j\le n_k$ and $\|2G\|_U\le2\sqrt2C_*\le k$. This contradicts (8.1). $\square$
 
 The last sentence of the claim (equivalence for N139) follows from Theorem 5 in the real version (finite $\Rightarrow$ countable) and Theorem 7 (countable $\Rightarrow$ finite).
+
+## 9. Special and degenerate cases
+
+1. *Ranges of the constants.* $k\le1$ (take $z=0$), $s\le1$ (take $y=-x$), $c\le1$, $\beta\le M$. If all $a_j=0$, everything is trivial ($y^*=0$, $F=0$).
+2. *Theorem 1 is sharp in form.* For $Y=\ell^2$, $x_j=e_j$ we have $k=\beta=M=1$ and $y^*=\sum a_je_j$; no constant larger than $1$ is possible, and $k\beta^2/M=1$. The same example shows that $s\beta^2/M$ in Theorem 1' cannot be improved in general.
+3. *$Y=L^1(m)$, complex.* Here $k=\frac12$. For $r\ge0$ let $I(r)=\frac1{2\pi}\int|1+re^{it}|dt$. For $r\le1$, $I(r)=\sum_n\binom{1/2}n^2r^{2n}\ge1+\frac{r^2}4$, so $I(r)^2\ge1+\frac{r^2}2$; for $r>1$, $I(r)=rI(1/r)$ gives $I(r)^2\ge r^2+\frac12\ge1+\frac{r^2}2$. Hence
+$(\frac1{2\pi}\int\|z+e^{it}h\|_1^2dt)^{1/2}\ge\int\frac1{2\pi}\int|z+e^{it}h|\,dt\,dm\ge\int(|z|^2+\frac12|h|^2)^{1/2}dm\ge(\|z\|_1^2+\frac12\|h\|_1^2)^{1/2}$ (Minkowski). With $x_j=\psi_j$, $M=1$, $\beta=\inf\int|\psi_j|$ Theorem 1 says: $L^\infty(m)$ is $2\beta^{-2}$-large for every Bessel system with $\int|\psi_j|\ge\beta$. This agrees with the known theorem
+of Nazarov (bound $\le5\beta^{-2}$ for real systems) and with his example, which shows that the order $\beta^{-2}$ is right.
+4. *$X=C(\mathbb T)$.* For finite systems, $F\in L^\infty$ from item 3 can be replaced by $K_M*F$ with large $M$. So $C(\mathbb T)$ is $C$-large for all finite Bessel systems with $\int|\psi_j|\ge\frac\beta2$, for every $C>8\beta^{-2}$. So the hypothesis of Theorem 5 is not empty, and its conclusion for $C(\mathbb T)$ is a known theorem of Nazarov. Since (D) with constant $c$ implies $\int|\psi_j|\ge c$
+(one-point $b$), the hypothesis of Theorem 6 holds for $C(\mathbb T)$, too.
+5. *Theorem 2 is not empty and its hypothesis is not necessary.* Let $X$ be homogeneous and $L$ a Sidon set. For $J\subset L$ there is a measure $\nu_J$ with $\hat\nu_J=1$ on $J$, $\hat\nu_J=0$ on $L\setminus J$, $\|\nu_J\|\le\sigma(L)$. Then $\nu_J*f\in X_J$, so (D) with constant $c$ for $(z^{-n})_{n\in L}$ implies the hereditary condition with $c/\sigma(L)$. On the other hand, for $X=C(\mathbb T)$ and
+$L=\mathbb Z$ the hereditary condition fails (take $J$ an infinite Sidon set: $\sum_J|\hat f(n)|\le\sigma\|f\|_\infty$ for $f\in X_J$, so $\sum b_n|\hat f(n)|\le\sigma\max b_n$), although $C(\mathbb T)$ is large for all characters (de Leeuw, Kahane, Katznelson).
+6. *The lower bound on $\int|\psi_j|$ is necessary for $L^\infty$, $C(\mathbb T)$, $U(\mathbb T)$:* for $\psi_j=|I_j|^{-1/2}1_{I_j}$ with disjoint intervals, $|(F,\psi_j)|\le\|F\|_\infty|I_j|^{1/2}\to0$.
+7. *Theorem 4.* If $z^n\notin X$ for some $n\in L$, then $\hat f(n)=0$ for all $f\in X$ and $X$ is not finitely large; so there is no conflict with Lemma 5.1.
+
+## 10. What is really used; small sharpenings
+
+- Theorem 1 holds with $k\beta^2/M$. Corollary 1 needs (D) only for one-point $b$: for such spaces "large" is equivalent to $\inf_j\sup_{\|f\|_X\le1}|(f,\psi_j)|>0$.
+- Theorems 5 and 6 for one given system. Let $X$ be homogeneous and $(\psi_j)$ a countable Bessel system. *If there are $\eta>0$ and $C$ such that $X$ is $C$-large for every finite Bessel system $(\chi_j)_{j\le R}$ with $\|\sum_{j\le R}c_j(\chi_j-\psi_j)\|_2\le\eta\|c\|$, then $X$ is $C'$-large for $(\psi_j)$ for every $C'>C$.* (Lemma 7.2 with $8\delta\le\eta$.)
+So for homogeneous spaces the question N142 is a question on the stability of finite $C$-largeness under small perturbations in the Bessel norm. For characters this stability is trivial for the perturbations that occur, and this is Theorem 4. In Theorem 5 the number $\beta/2$ can be replaced by any $\beta'<\beta$, in Theorem 6 $C(c/2)$ by $C(c')$, $c'<c$.
+- Theorem 7 and its proof hold for every homogeneous Banach space $X$ on $\mathbb T$ with $\sup_{L\in\mathbb Z}\|z^Lf\|_X\le K\|f\|_X$, and also for complex-valued systems (the same $\varphi_{k,j}$).
+- In Theorem 2 the hypothesis is used only for $b=a1_J/\|a1_J\|$, where $a$ is the given sequence.
+
+## 11. Numerical sanity checks (evidence only; no proof depends on them)
+
+Scratch programs outside the repository. (a) Theorem 1 in $\ell^1_5(\mathbb C)$ ($k=\frac12$, 150 random families of 6 vectors) and $\ell^2_5(\mathbb C)$ ($k=1$): at a coordinatewise maximum of $\|S(\varepsilon)\|$ the quotient $\|S\|\mathrm{Re}\,y^*(h_j)/(k\|h_j\|^2)$ is always $\ge1$ (minimum 1.83 and 1.0000). (b) Theorem 1' in $\ell^p_6(\mathbb R)$, $s=p-1$, $p=1.1,\dots,2$, 3000 families each: minimum of the
+quotient 1.17, 1.26, 1.09, 1.04, 1.0000. (c) Lemma 7.1 with $\delta=0.25,0.1,0.05$: (7.4) without exception, norm of the perturbation about $0.15\cdot4\delta$. (d) Theorem 7: the union of three modulated copies of a Bessel system has norm $1.000000000000$; the quotient of the $L^1$ norms is $0.9002$ (limit $0.9003$). (e) Theorem 3, 40 Walsh functions, $X=\ell^\infty$: exceptional weight at most $s$ in all
+60 runs.
+
+## 12. Literature (searched after the proofs were written; no result showed text from a copy of this repository)
+
+- **F. Nazarov**, *The Bang solution of the coefficient problem*, Algebra i Analiz 9 (1997), no. 2, 272-287 (St. Petersburg Math. J. 9 (1998), 407-419). Read: the preprint text, complete. It contains the definitions, the remark on the uniform constant, the conjecture that (D) implies "large", the theorem for $L^p$, $2\le p\le\infty$, with $\|F\|_p\le5\beta^{-2}$, the example for the order $\beta^{-2}$, the result for
+$C(\mathbb T)$, the question whether uniform largeness for finite subsystems suffices (said to be open even for orthonormal systems), and a result for $U(\mathbb T)$ with a logarithmic loss. Theorems 1-7 are not there. Its proofs use the functionals $\int\Phi(f)$ or the distance to a convex set, not the norm of a predual.
+- **F. Lust-Piquard**, *On the coefficient problem: a version of the Kahane-Katznelson-de Leeuw theorem for spaces of matrices*, J. Funct. Anal. 149 (1997), 352-376. Read: Introduction, Theorem 5 with its proof, the section on envelopes. Theorem 5 is the version for tracial von Neumann algebras (bound of order $\beta^{-3}$). Theorem 1 here with $Y=L^1(M,\tau)$ contains it with the order $\beta^{-2}$, because preduals of von Neumann algebras
+are 2-uniformly PL-convex (Haagerup, in the paper of Davis, Garling and Tomczak-Jaegermann, J. Funct. Anal. 55 (1984), 110-150; known to me only from the review and from later papers). Condition (D) is discussed there as an embedding of $\ell^2$ into an envelope of $X$. An abstract statement like Theorem 1 is not there.
+- **S. Kislyakov**, Ann. Inst. Fourier 38 (1988), no. 2, 147-183. Read: Introduction. "Massive" sets $E$: for every $a\in\ell^2(E)$ there is $f\in X$ with $|\hat f|\ge|a|$ on $E$ *and $\hat f=0$ off $E$*. This is a relative of the hereditary condition in Theorem 2; the theorem itself is not there.
+- **Plank problems:** K. Ball, Invent. Math. 104 (1991), 535-543 (weights in $\ell^1$, every Banach space); G. Ambrus, *A generalization of Bang's lemma*, Proc. Amer. Math. Soc., DOI 10.1090/proc/16228, arXiv:2201.08823; the survey arXiv:2203.05540. Read: statements. No version with $\ell^2$ weights and uniform convexity was found.
+- **2-uniform convexity:** K. Ball, E. Carlen, E. Lieb, Invent. Math. 115 (1994), 463-482: $L^p$, $1<p\le2$, satisfies the hypothesis of Theorem 1' with $s=p-1$. So Theorem 1' gives $\|F\|_{p'}\le(p'-1)\beta^{-2}$ for $X=L^{p'}$, $2\le p'<\infty$, which is weaker than Nazarov's bound for large $p'$.
+- Recent work on the theorem of de Leeuw, Kahane and Katznelson: M. Saucedo, S. Tikhonov, arXiv:2503.14133; A. Limani, arXiv:2505.08980 (abstracts). Other directions.
+
+**Verdict.** I found none of Theorems 1-7 in the literature. Theorem 1 is a short variant of the known argument (Bang, Nazarov), and Theorem 4 uses a standard device (absorbing $\ell^2$ weights by an $L^1$ convolver). Theorems 2 and 3 are elementary once (D) is combined with the Paley-Zygmund argument. The point of Theorems 5-7 is Lemma 7.1, the choice of the convolver adapted to the system. The search was short (nine queries),
+so this is not a statement on priority.
+

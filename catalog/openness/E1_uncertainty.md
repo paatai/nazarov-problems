@@ -424,6 +424,7 @@
 - Searches done (all 2026-12-06): as for P022-Q1.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=cancellation makes sums and derivatives uncontrollable without lower bounds on norms;
   suggested angle=formulate the calculus for normalized quantities (e.g. relative to ‖f‖_{[0,1]}), where the Remez-type inequality of P022 (Theorem B) controls cancellation.
+- 2026-12-22 (project; hostile audit and blind reconstruction VALID): answered in the natural reading. Rules for products (regular classes), quotients (classes closed under division, denominators bounded away from 0), derivatives (both directions) and linear combinations (through the Wronskian); sheet N144, `targets/bang-degree-2/AUDIT.md`. Literature added: Novikov–Yakovenko, J. London Math. Soc. 56 (1997), Theorems 4, 4′, Lemmas 3, 4 (the rules for the Bernstein degree); Rainer, arXiv:2606.08183, Corollary 1.15 (inequality of Markov type). Literature status unchanged (UNCLEAR).
 
 ### P022-Q3: Invariance of the Bang degree under real-analytic diffeomorphisms
 - Statement: For a real-analytic diffeomorphism φ of [0, 1], is 𝔫_{f∘φ} ≤ C(φ)𝔫_f + C′(φ), with f∘φ taken in a suitably modified Denjoy–Carleman class?
@@ -434,6 +435,7 @@
 - Searches done (all 2026-12-06): as for P022-Q1.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=medium once made precise (Faà di Bruno estimates); key difficulty=choosing the modified class so that both sides are comparable;
   suggested angle=use the Cauchy-class normalization of P022-Q1 (ii), where 𝔫 is comparable to 𝔅, and the Bernstein degree is quasi-invariant under analytic changes of variable (G ↦ φ(G)).
+- 2026-12-22 (project; hostile audit and blind reconstruction VALID): answered in the natural reading. The Bang degree of f∘φ is always bounded in terms of that of f (class with K·max(A(j), j)); for all weights with M_(i+j)/(i+j)! ≥ (M_i/i!)(M_j/j!), and whenever A(j)/j is bounded or tends to ∞, a linear bound holds in some admissible class iff sup A(j)/j < ∞; for the other weights both cases occur, for every φ. Open: a criterion for them. Sheet N145, `targets/bang-degree-2/AUDIT.md`. Literature status unchanged (UNCLEAR).
 
 ### P026-Q1: Level sets of logarithmic potentials and the "ideal" bound |E|^c
 - Statement: Let u = ∫ log|z − ζ| dμ(ζ) + const with μ ≥ 0 compactly supported and μ(ℂ) ≤ 1, u ≤ 0 on [0, 1], and u ≤ −δ on E ⊂ [0, 1]. Is |{x ∈ [0, 1] : u(x) ≤ −cδ}| ≥ |E|^c for 0 < c < 1? In corrected form: is it ≥ κ(c)|E|^c with κ(c) > 0?

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of run_slab.py (first proof of the addition: slab method, exact integer arithmetic)
+Q1 = [0.280800,0.281800]x[0.376900,0.377900]: 400 squares of side 5e-05, failed 0, slab parameters used {4000: 392, 8000: 8}; C_a+C_b contains [1-h,1+h] with h = 0.999688 for all (a,b) in Q1
+Q2 = [0.280770,0.280790]x[0.376080,0.376100]: 1 squares of side 2e-05, failed 0, slab parameters used {4000: 1}; C_a+C_b contains [1-h,1+h] with h = 0.999819 for all (a,b) in Q2
+Q3 = [0.282565,0.282605]x[0.375490,0.375520]: 12 squares of side 1e-05, failed 0, slab parameters used {8000: 12}; C_a+C_b contains [1-h,1+h] with h = 0.999886 for all (a,b) in Q3
+ALL SQUARES VERIFIED

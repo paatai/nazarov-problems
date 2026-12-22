@@ -1,0 +1,7 @@
+c^2=0.50 area/pi=1.333  spread of (quadrature - closed form)=1.8e-06  zeros of the gradient in the disc: []  predicted: None
+c^2=1.00 area/pi=2.000  spread of (quadrature - closed form)=3.3e-06  zeros of the gradient in the disc: []  predicted: None
+c^2=2.00 area/pi=2.667  spread of (quadrature - closed form)=5.5e-06  zeros of the gradient in the disc: []  predicted: None
+c^2=2.90 area/pi=2.974  spread of (quadrature - closed form)=6.8e-06  zeros of the gradient in the disc: []  predicted: None
+c^2=3.10 area/pi=3.024  spread of (quadrature - closed form)=7.2e-06  zeros of the gradient in the disc: [((-0.952-0.002j), -1)]  predicted: -0.9524
+c^2=4.00 area/pi=3.200  spread of (quadrature - closed form)=8.8e-06  zeros of the gradient in the disc: [((-0.667-0.002j), -1)]  predicted: -0.6667
+c^2=9.00 area/pi=3.600  spread of (quadrature - closed form)=1.5e-05  zeros of the gradient in the disc: [((-0.252-0.002j), -1)]  predicted: -0.25

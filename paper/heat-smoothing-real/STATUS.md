@@ -592,3 +592,5 @@ bcb5b13e8830ca83f85c70880745690b  test_basis.py                    [C]
 3e2e3d2d48495d43af32acb40269835f  verify_cells.jsonl               [C]
 d61bd221ede6220b40715b491dd692d9  verify_sym.py                    [C]
 ```
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 5d251394f09f44ad75ebda222edcda44, `main.pdf` 19 pages, md5 b91a1f586b12d56029d3260c563629c7; four runs, clean log. The paper stays FINAL.

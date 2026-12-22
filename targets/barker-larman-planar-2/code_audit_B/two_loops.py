@@ -3,11 +3,11 @@
 # checked with the map F_f in the original coordinates (u,S) and with chords of the body computed geometrically.
 #   side c=+1: u<0 (y=-u,q=S-1): lower loop L arrives, upper loop U departs
 #   side c=-1: u>0 (y=u,q=1-S):  upper loop U arrives, lower loop L departs
-# usage: two_loops.py delta zeta0 nstages gap M
+# usage: two_loops.py delta zeta0 nstages gap M [bits]   (M may be a list M0,M1,...: number of nodes in the window of stage j)
 import sys, time, random
 from flint import arb, acb, arb_poly, acb_poly, ctx
 from local import Local, m
-delta = sys.argv[1]; zeta0 = float(sys.argv[2]); NST = int(sys.argv[3]); GAP = int(sys.argv[4]); M = int(sys.argv[5])
+delta = sys.argv[1]; zeta0 = float(sys.argv[2]); NST = int(sys.argv[3]); GAP = int(sys.argv[4]); MS = [int(t) for t in sys.argv[5].split(',')]; M = MS[0]
 BITS = int(sys.argv[6]) if len(sys.argv) > 6 else 300
 L = Local(delta, N=70, bits=BITS)
 kap = m(L.kap); pi = m(L.pi); d2 = m(L.d2); half = arb('0.5'); one = arb(1); zero = arb(0)
@@ -115,9 +115,10 @@ def analyse(rho):
 
 X0 = {c: float(int(-fl(arb(zeta0).log())/fl(kap)*4))/4 for c in (1, -1)}
 SDEEP = X0[1] + NST*GAP + 25
-print('delta=%s kappa=%.4f  zeta0=%.3g X0=%.2f stages=%d gap=%d nodes=%d bits=%d' % (delta, fl(kap), zeta0, X0[1], NST, GAP, M, BITS), flush=True)
+print('delta=%s kappa=%.4f  zeta0=%.3g X0=%.2f stages=%d gap=%d nodes=%s bits=%d' % (delta, fl(kap), zeta0, X0[1], NST, GAP, MS, BITS), flush=True)
 t0 = time.time()
 for j in range(NST + 1):
+    M = MS[min(j, len(MS) - 1)]
     for c in (1, -1):
         X = X0[c] + j*GAP
         rho, err = window(c, X, M); C = analyse(rho)

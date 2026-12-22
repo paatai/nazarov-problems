@@ -1,0 +1,3 @@
+ellipsoid       |Delta(p^-2) - geometric form| <= 8.3e-05;  min density -1.600;  Hessian ratio theta^2 = 2.622 (threshold 4/3);  min(n|grad p|^2 - p Delta p)/G0-scale = -0.830 >= -2.387: True
+l_4-type        |Delta(p^-2) - geometric form| <= 6.5e-05;  min density -1.258;  Hessian ratio theta^2 = 12.275 (threshold 4/3);  min(n|grad p|^2 - p Delta p)/G0-scale = -1.130 >= -9.369: True
+perturbed ball  |Delta(p^-2) - geometric form| <= 5.5e-05;  min density 1.721;  Hessian ratio theta^2 = 1.229 (threshold 4/3);  min(n|grad p|^2 - p Delta p)/G0-scale = 0.828 >= 0.283: True

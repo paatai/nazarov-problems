@@ -5,7 +5,7 @@ Independent numerical test of Section 4 (sanity check, not a proof).
  A. Lemma 4.4: W is evaluated from its contour integral for d nu = u^{theta-1} du on [2, oo), 1/2 < theta < 1
     (such a nu satisfies (i) and (ii) of Lemma 4.3).
       A0  two different contours give the same W, and W_tau = -W_yy (differences of W);
-      A1  the two-sided estimate (4.12): | log|W(tau,y)/W(tau,y')| + sqrt(r0) Im(y-y') | <= 5 eta sqrt(r0) |y-y'|
+      A1  the two-sided estimate (4.9): | log|W(tau,y)/W(tau,y')| + sqrt(r0) Im(y-y') | <= 5 eta sqrt(r0) |y-y'|
           for complex tau in the disc |tau-tau0| <= eta V(r0)/r0 and |y|, |y'| <= 7;
       A2  (W2) for y = Y(x), y' = Y(x^flat), with eta = kappa/80 and c = kappa/6.
  B. Lemmas 4.2(b) and 4.3(iii) for several sequences M, also close to the quasi-analytic border:
@@ -155,7 +155,7 @@ def part_B():
     print("\nB   sequence   kappa   min of V(r)L(sqrt r)/r^{3/2} (>= 1)   max over l, r of log(quotient in B2)   and of its l-th part, r >= 100 (<= 0)")
     for name, lam in sequences(n):
         assert np.all(np.diff(lam / l) >= -1e-12)
-        lam = np.minimum(lam, lam[0] * l ** 1.5)                     # normalization (4.8)
+        lam = np.minimum(lam, lam[0] * l ** 1.5)                     # normalization (4.5)
         lam = np.maximum.accumulate(lam)
         logM = np.cumsum(np.log(lam))
         clam = np.log(lam)

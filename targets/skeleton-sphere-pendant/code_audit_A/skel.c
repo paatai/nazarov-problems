@@ -52,19 +52,23 @@ static int follow(V x,int sgn,int store){V k1,k2,k3,k4;for(long it=0;it<2000000;
 static int side(int ref,int own){V n=A[ref],e1,e2;frame(n,&e1,&e2);int cnt=0;for(int i=0;i<N;i++)if(i!=ref&&i!=own){double w=0;double d=1-dot(A[i],n),ux=dot(A[i],e1)/d,uy=dot(A[i],e2)/d;double pa=0;for(int k=0;k<=np;k++){V p=path[k%np];double q=1-dot(p,n);double X=dot(p,e1)/q-ux,Y=dot(p,e2)/q-uy;double an=atan2(Y,X);if(k){double t=an-pa;while(t>M_PI)t-=2*M_PI;while(t<-M_PI)t+=2*M_PI;w+=t;}pa=an;} if(fabs(w)>3)cnt++;} return cnt;}
 int main(int c,char**v){N=atoi(v[1]);long ns=atol(v[2]);S0=atoll(v[3])*0x9E3779B97F4A7C15ULL+1;S1=0xD1B54A32D192ED03ULL^S0;int mode=atoi(v[4]);for(int i=0;i<20;i++)U01();
   long ok=0,bad=0,fail=0,degh[12]={0},mind=99,loops=0,badloop=0,types[8]={0},tmax=0,tsad=0,mindarea=99;
+  int rep=(mode==-1);
   for(long s=0;s<ns;s++){
+    if(mode==-1){for(int i=0;i<N;i++){double x,y;if(scanf("%lf %lf",&x,&y)!=2)return 0;if(!isfinite(x))A[i]=mk(0,0,1);else{double q=1+x*x+y*y;A[i]=mk(2*x/q,2*y/q,(q-2)/q);}}}
     if(mode==0)for(int i=0;i<N;i++)A[i]=rnd();
     if(mode==1){int K=1+(int)(U01()*N);V ce[NM];double sc[NM];for(int k=0;k<K;k++){ce[k]=rnd();sc[k]=pow(10,-2.2*U01());}for(int i=0;i<N;i++){int k=(int)(U01()*K);A[i]=nrm(ax(ce[k],sc[k],mk(G01(),G01(),G01())));}}
     if(mode==2){double e=pow(10,-3*U01());for(int i=0;i<N;i++){double t=6.283185307179586*U01();A[i]=nrm(mk(cos(t),sin(t),e*G01()));}}
     if(mode==3){for(int i=0;i<N;i++){if(i%2==0)A[i]=rnd();else A[i]=nrm(ax(A[i-1],pow(10,-2.5*U01()),rnd()));}}
     int good=findall(1);if(!good)good=findall(6);if(!good)good=findall(40);if(!good){bad++;continue;}
     for(int k=0;k<nc;k++){double o=9;for(int i=0;i<N;i++){double q=dist(cp[k].x,A[i]);if(q<o)o=q;}for(int l=0;l<nc;l++)if(l!=k){double q=dist(cp[k].x,cp[l].x);if(q<o)o=q;}cp[k].sc=o;}
-    int deg[CM]={0},f=0,M=0,self=0;for(int k=0;k<nc;k++)M+=cp[k].type;
-    for(int k=0;k<nc&&!f;k++)if(!cp[k].type){V d=cp[k].d1,e=cr(cp[k].x,d);double h=1e-3*cp[k].sc;int a=follow(nrm(ax(cp[k].x,h,d)),1,0),b=follow(nrm(ax(cp[k].x,-h,d)),1,0);if(a<0||b<0){f=1;break;}deg[a]++;deg[b]++;if(a==b)self++;
+    int deg[CM]={0},f=0,M=0,self=0;static int ends[CM][4];for(int k=0;k<nc;k++)M+=cp[k].type;
+    for(int k=0;k<nc&&!f;k++)if(!cp[k].type){V d=cp[k].d1,e=cr(cp[k].x,d);double h=1e-3*cp[k].sc;int a=follow(nrm(ax(cp[k].x,h,d)),1,0),b=follow(nrm(ax(cp[k].x,-h,d)),1,0);if(a<0||b<0){f=1;break;}deg[a]++;deg[b]++;if(a==b)self++;ends[k][2]=a;ends[k][3]=b;
        int p=follow(nrm(ax(cp[k].x,h,e)),-1,0),q=follow(nrm(ax(cp[k].x,-h,e)),-1,0);if(p<0||q<0){f=1;break;}
+       ends[k][0]=p;ends[k][1]=q;
        if(p==q){loops++;np=0;push(cp[k].x);follow(nrm(ax(cp[k].x,h,e)),-1,1);int n1=np;follow(nrm(ax(cp[k].x,-h,e)),-1,1);for(int i=n1,j=np-1;i<j;i++,j--){V t=path[i];path[i]=path[j];path[j]=t;}
           int ref=p==0?1:0;if(N<3||side(ref,p)==0)badloop++;}}
     if(f){fail++;continue;}
+    if(rep){for(int k=0;k<nc;k++){V x=cp[k].x;printf("  %s at z = %.6f %+.6fi  U=%.8f",cp[k].type?"max   ":"saddle",x.x/(1-x.z),x.y/(1-x.z),({double u=0;for(int i=0;i<N;i++)u+=log(dist(x,A[i]));u;}));if(cp[k].type)printf("  degree %d",deg[k]);else printf("  ends: a%d a%d  from max: %d %d",ends[k][0],ends[k][1],ends[k][2],ends[k][3]);printf("\n");}}
     ok++;int mn=99;for(int k=0;k<nc;k++)if(cp[k].type){tmax++;degh[deg[k]<11?deg[k]:11]++;if(deg[k]<mn)mn=deg[k];}else tsad++; if(mn<mind)mind=mn;
     if(N==3){int t;if(M==1)t=1;else{if(mn==3)t=self?4:2;else if(mn==2)t=3;else t=5;}types[t]++;
       if(t==3||t==4||t==5){printf("TYPE %d seed %s sample %ld\n",t,v[3],s);for(int i=0;i<3;i++)printf("  %.15g %.15g %.15g\n",A[i].x,A[i].y,A[i].z);}}

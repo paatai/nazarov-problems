@@ -1,0 +1,4 @@
+N=4 cubes=9 leaves=5 points=136 | symmetric K: True | max |T b_Q| on Q / (E max(|g|+|A|)) = 1.7e-16 | outside Q 3.6e+03 | sup ||b_Q||_p^p/|Q| = 29.1 | ||T||=8.6 (L=16) | |K|*vol on chains 1.45
+N=6 cubes=23 leaves=12 points=400 | symmetric K: True | max |T b_Q| on Q / (E max(|g|+|A|)) = 2.1e-16 | outside Q 2.66e+05 | sup ||b_Q||_p^p/|Q| = 212.1 | ||T||=34.8 (L=64) | |K|*vol on chains 1.45
+N=8 cubes=63 leaves=32 points=1292 | symmetric K: True | max |T b_Q| on Q / (E max(|g|+|A|)) = 2.1e-16 | outside Q 2.45e+06 | sup ||b_Q||_p^p/|Q| = 315.0 | ||T||=139.3 (L=256) | |K|*vol on chains 1.45
+N=10 cubes=169 leaves=85 points=4072 | symmetric K: True | max |T b_Q| on Q / (E max(|g|+|A|)) = 3.3e-16 | outside Q 2.46e+07 | sup ||b_Q||_p^p/|Q| = 472.5 | ||T||=557.3 (L=1024) | |K|*vol on chains 1.45

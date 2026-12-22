@@ -2,9 +2,9 @@
 
 Independent numerical test of the uniform statements in the proof of Lemma 4.4 (sanity check, not a proof):
 for ARBITRARY probability measures m on (0,1] (random and extreme discrete ones) and |xi|+|z| <= 2^-8
-  D1  the critical point w_* satisfies |w_*| <= 2 varpi, and |d Sigma/dz - i| <= 2 varpi                 ((4.13));
-  D2  Re D(sigma) <= -c min(sigma^2, |sigma|) on the bent contour; the best c is printed (it must be > 0) ((4.14));
-  D3  1 <= |J(xi,z)| <= 4 for large V_0                                                                    ((4.16)).
+  D1  the critical point w_* satisfies |w_*| <= 2 varpi, and |d Sigma/dz - i| <= 2 varpi                 ((4.10));
+  D2  Re D(sigma) <= -c min(sigma^2, |sigma|) on the bent contour; the best c is printed (it must be > 0) ((4.11));
+  D3  1 <= |J(xi,z)| <= 4 for large V_0                                                                    ((4.13)).
 """
 import numpy as np
 

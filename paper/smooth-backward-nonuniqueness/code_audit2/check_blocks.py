@@ -4,9 +4,9 @@ Independent numerical test of Sections 2.3, 6 and 7 (sanity check, not a proof).
 
  A. Section 7 with toy parameters (c = 1/2; the algebra does not need c <= 1/32): A is a self-adjoint matrix with
     clusters of eigenvalues in J_k, phi_{k,j} are random unit vectors in the clusters (so r_{k,j} != 0).
-    e, psi, R, f, P are built from (7.5)-(7.11), and we test
+    e, psi, R, f, P are built from (7.6)-(7.9), and we test
       A1  <e,psi> = 1;   A2  (Ae)' = -(I-P)e, with (Ae)' computed by differences of e;
-      A3  the bounds (7.7) for D_k', and chi_k = 1 on supp p_k, eta_k = 1 on supp chi_k.
+      A3  the bounds (7.5) for D_k', and chi_k = 1 on supp p_k, eta_k = 1 on supp chi_k.
  B. Lemma 7.1(b): |Q_{k,i}(z)| <= e sqrt(i) (5/8)^i for |z-tau_k| <= 9 T_k/16, with the true c = 1/32 and large k.
  C. Lemma 6.2: min over x in [1,2] of sup_y ||(I-P_*-(x+iy)A)^{-1}|| for random and for structured P_*, ||P_*|| = 1/4.
  D. Section 2.3: the weak identity (A_0 e_0)' = -(I-P_0(t)) e_0 in H^1(T), tested against e^{inx}, by quadrature.
@@ -124,7 +124,7 @@ class Blocks:
             for i in range(self.dim):
                 if self.phi[kj][i] != 0:
                     lhs[i] += v * self.a[i] * self.phi[kj][i]
-        # P e = [I - B(I - cS - R)] e + (f x psi) e, with f from (7.10); chi_k' by differences
+        # P e = [I - B(I - cS - R)] e + (f x psi) e, with f from (7.8); chi_k' by differences
         in_phi, f_r = {}, [mp.mpf(0)] * self.dim
         for (k, j), v in b.items():
             B = self.alpha[k, j] * self.mu[k]

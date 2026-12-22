@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): reductions for Busemann–Petty Problem 5
 
-Started 2026-12-21, 23:40 PT. First version saved 2026-12-22, about 00:09 PT; proof of (F) added 00:16 PT.
+Started 2026-12-21, 23:40 PT. First version saved 2026-12-22, about 00:09 PT; proof of (F) added 00:16 PT. Completed 00:33 PT: clearer wording in §2 Step 4, invariance in §6.7, second numerical test in §6.8, sources and literature in §§7–8; no verdict and no proof step was changed.
 Input: `blind_statements_A.md` (md5 dbcdeac84346d286d93166d97962df0b) and nothing else of the target folder.
 
 ## Verdict table
@@ -49,7 +49,7 @@ Equality ψ(x) = 0 holds iff PK = K∩u^⊥ (two convex bodies in u^⊥, one con
 It remains to show ∫_{∂K}ν⊗∇ψ dS = 0.
 
 **Step 4 (identity for every K = −K).** ∫_{∂K}ν⊗∇h_{ΠK}dS = ∫_{S^{n−1}}A_K(v) v⊗v dS_K(v).
-Proof. For θ outside the null set where S_K(θ^⊥) > 0 [countably many great subspheres can have positive S_K measure up to the usual argument: {θ∈∂K : S_K(θ^⊥)>0} is null because ∫_{∂K}S_K(θ^⊥)dS(θ) = ∫S({θ∈∂K:⟨θ,v⟩=0})dS_K(v) = 0], dominated convergence gives ∇h_{ΠK}(θ) = ½∫sgn⟨θ,v⟩ v dS_K(v). By Fubini the left side is ½∫[∫_{∂K}sgn⟨θ,v⟩ν(θ)dS(θ)]⊗v dS_K(v). Apply the divergence theorem (constant vector fields) to K∩{⟨·,v⟩≥0}: its outer normal on the flat part K∩v^⊥ is −v, so ∫_{∂K∩{⟨θ,v⟩>0}}ν dS = A_K(v)v. By symmetry the inner integral is 2A_K(v)v. ∎
+Proof. For every v the set {θ∈∂K : ⟨θ,v⟩ = 0} is (n−2)-dimensional and has surface measure 0. So by Fubini ∫_{∂K}S_K(θ^⊥)dS(θ) = 0, i.e. S_K(θ^⊥) = 0 for a.e. θ∈∂K. For these θ dominated convergence gives ∇h_{ΠK}(θ) = ½∫sgn⟨θ,v⟩ v dS_K(v). By Fubini the left side is ½∫[∫_{∂K}sgn⟨θ,v⟩ν(θ)dS(θ)]⊗v dS_K(v). Apply the divergence theorem (constant vector fields) to K∩{⟨·,v⟩≥0}: its outer normal on the flat part K∩v^⊥ is −v, so ∫_{∂K∩{⟨θ,v⟩>0}}ν dS = A_K(v)v. By symmetry the inner integral is 2A_K(v)v. ∎
 
 **Step 5.** ∫_{∂K}ν⊗∇‖·‖_K dS = ∫_{∂K}ν⊗ν/⟨θ,ν⟩ dS = ∫v⊗v h_K(v)^{−1}dS_K(v), since ⟨θ,ν(θ)⟩ = h_K(ν(θ)).
 
@@ -194,12 +194,38 @@ This proves (F) for K with ρ_K∈C^∞.
 
 (6.6) holds for every K = −K convex, with p, g', P defined a.e.: for K_i → K as above ρ_{K_i} are uniformly Lipschitz and ∇ρ_{K_i} → ∇ρ_K a.e. (convergence of gradients of convex functions, applied to the gauges), so P^{(i)} → P boundedly a.e. on the flag manifold, G_i → G, q_i → q for a.e. u, and Σ|P_j|²/(j²−1) is continuous in L²(C_u).
 
-If ∫_K h_{ΠT} = 1, then for a.e. u we have P = 0 a.e. on C_u. The (−2)-homogeneous extension of g is ‖x‖_K^{−2}, so ⟨∇‖·‖_K(x),a(u)⟩ = 0 for a.e. x∈∂K∩u^⊥: the support plane of K at x is parallel to a(u). The support lines of K∩u^⊥ at a dense set of boundary points cut out K∩u^⊥, so K ⊂ (K∩u^⊥) + ℝa(u), i.e. the projection onto u^⊥ along a(u) = u + q̂(u) maps K into K. |q̂| is bounded, so by compactness every plane u^⊥ is the range of a linear projection of norm 1. By the theorem of Blaschke and Kakutani a three-dimensional normed space in which every two-dimensional subspace is the range of a projection of norm 1 is Euclidean. So K is an ellipsoid. For ellipsoids P = 0: by GL(3)-invariance of the left side of (6.6) it is enough to look at the ball. ∎
+If ∫_K h_{ΠT} = 1, then for a.e. u we have P = 0 a.e. on C_u. The (−2)-homogeneous extension of g is ‖x‖_K^{−2}, so ⟨∇‖·‖_K(x),a(u)⟩ = 0 for a.e. x∈∂K∩u^⊥: the support plane of K at x is parallel to a(u). The support lines of K∩u^⊥ at a dense set of boundary points cut out K∩u^⊥, so K ⊂ (K∩u^⊥) + ℝa(u), i.e. the projection onto u^⊥ along a(u) = u + q̂(u) maps K into K. |q̂| is bounded, so by compactness every plane u^⊥ is the range of a linear projection of norm 1. By the theorem of Blaschke and Kakutani a three-dimensional normed space in which every two-dimensional subspace is the range of a projection of norm 1 is Euclidean. So K is an ellipsoid. Conversely, for L∈GL(3) we have I(LK) = |det L|L^{−T}IK, so (I(LK))° = |det L|^{−1}LT, Π(LT) = |det L|L^{−T}ΠT and ∫_{LK}h_{Π((I(LK))°)} = ∫_K h_{ΠT}. For the unit ball B, T = B/π, h_{ΠT}(y) = |y|/π and ∫_B|y|dy/π = 1. So every ellipsoid gives equality. ∎
 
 ### 6.8 Numerical control
 
 `code_blind_A/identity_check.py` evaluates both sides of (6.6), the pointwise identity Q = 1 − div M − G^{−2}avg(χ'²−χ²) and ∫div M = 0 for 8 random even positive polynomials g of degree up to 10 (star bodies, not all convex) and one ellipsoid. All agree to 1e−14 (`identity_check.out`). The right side of (6.1) takes values between 0.892 and 0.986 there; for the ellipsoid it is 1 and the deficit is 3e−33.
 
+`code_blind_A/direct_check.py` computes ∫_K h_{ΠT} for non-smooth bodies directly from the definition (areas of polygons with support numbers 1/A_K, no derivatives) and compares it with 1 minus the deficit in (6.6):
+
+| K | from the definition | 1 − deficit (6.6) |
+|---|---|---|
+| ball | 1.0001 | 1.0000 |
+| cube | 0.9574 | 0.9562 |
+| octahedron | 0.9548 | 0.9565 |
+| cylinder | 0.9773 | 0.9767 |
+| double cone | 0.9785 | 0.9784 |
+| K₀ of Theorem C | 0.9901 | 0.9894 |
+
+The differences (at most 2e−3) are of the size of the quadrature error on these grids.
+
 ### 6.9 Consequences
 
 (B1) and (B3) hold without any hypothesis: every solution of (1) in ℝ³ satisfies C ≥ ¾|K| with equality iff K is an ellipsoid, and Problem 5 has a positive answer in ℝ³ iff every solution satisfies C ≤ ¾|K|. With (B2): ¾|K| ≤ C < (9π²/128)^{1/3}|K|.
+
+## 7. Imported theorems, checked in the sources
+
+* R. C. James, *Inner products in normed linear spaces*, Bull. Amer. Math. Soc. 53 (1947), 559–566, Theorem 5 (read): "An inner product can be defined in a normed linear space T of three or more dimensions if and only if for any x∈T there is a hyperplane H through the origin with H ⊥ x", where x₀ ⊥ y means ‖x₀+ky‖ ≥ ‖x₀‖ for all k. This is the form used in §3.
+* S. Kakutani, *Some characterizations of Euclidean space*, Jap. J. Math. 16 (1939), 93–97, Theorem 4 (read): a three-dimensional Minkowski space such that for each two-dimensional subspace G there is a projection onto G of norm 1 is Euclidean. Used only in §6.7.
+* H. Iriyeh, M. Shibata, Duke Math. J. 169 (2020), 1077–1134, Theorem 1.1 (read): |K||K°| ≥ 32/3 for centrally symmetric convex bodies in ℝ³. Used in (B2).
+* H. Busemann 1949 (IK is convex for convex K = −K) and 1953 (|IK| ≤ |IB_K|, |B_K| = |K|; for n ≥ 3 equality iff K is an ellipsoid centred at 0). I did not open the originals; the statements were checked in the introduction of E. Milman, S. Shabelman, A. Yehudayoff, Invent. Math. 241 (2025), 509–558, which refers to Theorem 8.1.10 and Corollary 9.4.5 of Gardner's book. For n = 3, |IB_K| = (4π/3)(πr²)³ with |K| = 4πr³/3, i.e. (3π²/4)|K|².
+
+## 8. Literature and the deposit (searched after the proofs were saved, 00:27–00:30 PT)
+
+* *(F).* At 00:28 PT a web search displayed the abstract and the first page of the deposit (DOI 10.5281/zenodo.25217521, posted 2026-12-15). Its Proposition 3 is exactly (F). My proof was in this report since 00:16 PT. According to its abstract the deposit averages a differential form along the section curves, gets a nonnegative remainder, and integrates along the other circles of the space of incident points and planes; this is the same type of argument as §6. **I could not read its proof:** the download was refused by the site (HTTP 403) and the page did not load in three further attempts. So the deposit's proof is not checked here; (F) rests on §6.
+* *Theorem C.* Z. Mustafaev, *On minmax and maxmin inequalities for centered convex bodies* (Math. Inequal. Appl. 25 (2022), 903 ff.), calls the exact upper bound of (ω_n/(2ω_{n−1}))·min_u 2h_KA_K/|K| an open problem. Theorem C shows that for n = 3 this bound is larger than the value 1 of the ellipsoids.
+* *(A1)–(A3), (B1)–(B3).* Not found in the papers that I saw (these, arXiv:2101.08384, and H. Martini, Z. Mustafaev, Math. Inequal. Appl. 18 (2015), paper 56). The search was short, so this is not a proof of novelty. No search result came from a copy of this repository.

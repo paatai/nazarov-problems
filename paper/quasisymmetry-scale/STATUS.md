@@ -484,3 +484,5 @@ Two notes were added to the final version (end of Section 1.2 on the scope, and 
 Current files: `main.tex` md5 a9fb7b963573b7f8c5defd9e828ae815, `main.pdf` md5 3cd40d038d58112da77def1dbbcfa260, 28 pages. The paper stays FINAL.
 
 **18:02 PT.** The last sentence of the abstract still called this question open. It now says that it has been answered since and points to the note in the section "Scope" (found by the third reader of `paper/local-asymmetry-sharp`). Nothing else was changed. `main.tex` md5 d5bdb1b51141e565d8f4ade525a01876, `main.pdf` md5 e048aaecab9f45341fbd3cf2bbf0e315, 28 pages.
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 1c7e74e15e1a04de7d245d38cd6a8b14, `main.pdf` 28 pages, md5 3ec073d470800b949d4a1bc3f1b25ad2; four runs, clean log. The paper stays FINAL.

@@ -41,6 +41,8 @@ Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- in every dimension $n\ge3$ every body of revolution
 solving (1), and every solution that is invariant under $O(p)\times O(q)$, $p+q=n$, is an ellipsoid; faces of arbitrary solutions are points or strictly convex facets.
+An explicit polytope $K\subset\R^3$ with $h_K(u)\,\mathrm{vol}_2(K\cap u^\perp)>\frac34\mathrm{vol}_3(K)$ for all unit vectors $u$ answers, for dimension $3$, a question of
+Mustafaev (2006) and of Martini and Mustafaev (2010), who guessed that no such body exists; it closes a natural way to settle the problem in $\R^3$.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -94,17 +96,18 @@ $I^2K=cK$, state that their method does not extend to Problem~5 (quotation below
 works citing \cite{ANRY21} contain no global result. A related planar reformulation: by Zawalski \cite{Zaw25}, for
 origin-symmetric planar bodies at density $1/2$, the homothety question for bodies of flotation is equivalent to the
 planar Problem~5.
-\item \textbf{Two reductions from neighbouring problems} (unrefereed preprints; automated assistance disclosed by the authors).
+\item \textbf{Two reductions.} (The preprints \cite{Zha26}, \cite{Fei26}, \cite{Bad26} quoted here and in the section \emph{Our progress} are
+unrefereed; automated assistance is disclosed by their authors.)
 \begin{itemize}
-\item[(a)] \emph{All $n\ge3$.} Zhang \cite[Theorem~1.1]{Zha26} (November 2026) solves Petty's polar projection problem: if
-$\Pi K=\lambda K^\circ$ for some $\lambda>0$, where $\Pi K$ is the projection body, then $K$ is an ellipsoid. A solution of (1) satisfies
-$C\,K^\circ=IK\subset\Pi K$, because $\mathrm{vol}_{n-1}(K\cap u^\perp)\,|\langle u,v\rangle|\le\mathrm{vol}_{n-1}(K|v^\perp)$ for all
-unit vectors $u,v$. So a solution of (1) is an ellipsoid if and only if this inclusion is an equality.
-\item[(b)] \emph{$n=3$.} Fei \cite[Theorem~2]{Fei26} (December 2026) proves $\mathrm{vol}_3(K)^2\,\mathrm{vol}_3((IK)^\circ)\le\frac{64}{27}$
+\item[(a)] \emph{All $n\ge3$.} A solution of (1) satisfies $C\,K^\circ=IK\subset\Pi K$, where $\Pi K$ is the projection body. The inclusion
+$IK\subset\Pi K$ holds for every origin-symmetric convex body (Petty 1952; Martini 1989), and for $n\ge3$ it is an equality only for ellipsoids:
+Martini \cite{Mar89}, as quoted in \cite[(4.3)]{Mus06}. So a solution of (1) is an ellipsoid if and only if $\Pi K=C\,K^\circ$. (Zhang
+\cite[Theorem~1.1]{Zha26} proves more: $\Pi K=\lambda K^\circ$ for some $\lambda>0$ forces an ellipsoid.)
+\item[(b)] \emph{$n=3$.} Fei \cite[Theorem~2]{Fei26} proves $\mathrm{vol}_3(K)^2\,\mathrm{vol}_3((IK)^\circ)\le\frac{64}{27}$
 for every origin-symmetric convex body $K\subset\R^3$, with equality only for ellipsoids, and deduces a solution of the sixth
 Busemann--Petty problem in $\R^3$. For a solution of (1) one has $(IK)^\circ=C^{-1}K$, hence $C\ge\frac34\mathrm{vol}_3(K)$, with equality
-only for ellipsoids. So, if this theorem is correct, the fifth problem in $\R^3$ is equivalent to the inequality
-$C\le\frac34\mathrm{vol}_3(K)$ for all solutions of (1).
+only for ellipsoids. So the fifth problem in $\R^3$ is equivalent to the inequality $C\le\frac34\mathrm{vol}_3(K)$ for all solutions of (1).
+(We checked the proof of the inequality that is needed here, and there is a second proof; see item (x)\,(d) of \emph{Our progress}.)
 \end{itemize}
 \item \textbf{Best known now:} ellipsoids are the only solutions in a Banach--Mazur neighbourhood of the ball
 \cite{ANRY21}; for solutions with symmetries see the section \emph{Our progress}.
@@ -142,16 +145,82 @@ in $\phi$, hence $g'\ge0$, and the integral tends to $0$ along a sequence $\phi_
 increment of $g$ on every compact subinterval of $(0,1)$; so $g$ is constant and $K$ is a ball. If $q=1$ and $\phi_j\to\phi_0<\frac\pi2$, one finds first, by using the
 equation once, another such sequence that tends to $\frac\pi2$. In the plane there is no average, and indeed Radon curves are solutions. (For the same results on
 Problem~8 see problem N113.)
+\item[(ix)] \emph{A body in $\R^3$ that answers a printed question.} Write $|\cdot|$ for the volume in the respective dimension. By item (b) of \emph{Two
+reductions} the inequality $\min_uh_K(u)\,|K\cap u^\perp|\le\frac34|K|$ for all origin-symmetric convex bodies $K\subset\R^3$ would give a positive answer in
+$\R^3$. This inequality is false. Mustafaev asked \cite[Problem~5.2\,a), p.~9]{Mus06}:
+\begin{quote}
+Does there exist a centered convex body $K$ in $\mathbf R^d$ such that
+\[
+\frac{\lambda_{d-1}(K\cap u^\perp)\lambda_1(K|l_u)}{\lambda(K)}>\frac{2\epsilon_{d-1}}{\epsilon_d}
+\]
+for each $u\in S^{d-1}$?
+\end{quote}
+Here $\lambda_i$ is the $i$-dimensional volume, $\lambda_1(K|l_u)=2h_K(u)$ is the width of $K$ in the direction $u$, and $\epsilon_d$ is the volume of the
+unit ball of $\R^d$. For ellipsoids both sides are equal for every $u$; for $d=3$ the inequality says $h_K(u)\,|K\cap u^\perp|>\frac34|K|$. Martini and
+Mustafaev repeated the question \cite[Problem~5]{MM10} and added: ``Our guess is that such a body does not exist.''
+
+\emph{For $d=3$ such a body exists.} Let $K_0$ be the convex hull of the points $(\pm40,\pm40,\pm40)$ and of all permutations of $(\pm70,0,0)$ and
+$(\pm53,\pm27,\pm27)$; it has $38$ vertices and $36$ facets. Then
+\[
+\min_{u\in S^2}\frac{h_{K_0}(u)\,|K_0\cap u^\perp|}{|K_0|}=\frac{2191455}{2921182}=0.75019\ldots>\frac34 .
+\]
+\emph{Proof.} $K_0$ is the set of all $x$ with $|x_i|+|x_j|\le80$ and $27|x_i|+17|x_j|\le1890$ for $i\ne j$, and $|K_0|=965680$. By Busemann's theorem
+$N(w)=|w|/|K_0\cap w^\perp|$, $N(0)=0$, is a norm, and $h_{K_0}$ is linear on the normal cone of each vertex. So on such a cone the quotient
+$N/h_{K_0}$, which is homogeneous of degree $0$, is largest on an extreme ray, that is, at a facet normal. The value of
+$h_{K_0}(u)|K_0\cap u^\perp|/|K_0|$ is $\frac{9060}{12071}$ at the $12$ facet normals of the type $(1,1,0)$ and $\frac{2191455}{2921182}$ at the $24$ facet
+normals of the type $(27,17,0)$; this was computed by hand and, independently, in exact rational arithmetic. $\square$
+
+By continuity every origin-symmetric convex body close to $K_0$ has the same property. The example contradicts, for $d=3$, Theorem~4 and Corollary~5 of
+\cite{MM11}, which claim that no such body exists for $d\ge3$ (the proof there uses two normalizations of the isoperimetrix that agree only for ellipsoids), and the
+expectation in \cite[\S1]{MMZ25} that ellipsoids maximize $\min_uh_K(u)|K\cap u^\perp|/|K|$. Theorem~4 of \cite{MM11} and Fei's theorem together would
+settle Problem~5 in $\R^3$; this route is closed. In the norm with the unit ball $K_0$ the unit sphere has the Busemann area
+$\frac{466640}{116723}\pi<4\pi$; that $4\pi$, the value for ellipsoids, is not the minimum was shown before, with other bodies, by Badalov \cite{Bad26}.
+\item[(x)] \emph{Facts about all solutions.} Let $n\ge3$, let $K\subset\R^n$ satisfy (1), and put $\psi=h_{\Pi K}-C\|\cdot\|_K$. By item (a) of \emph{Two
+reductions}, $\psi\ge0$, and $\psi=0$ if and only if $K$ is an ellipsoid. (For $n=2$, $\psi=0$ for every solution, and Radon curves show that $n\ge3$ is
+needed in the criteria below.)
+
+(a) \emph{An identity.} $\int F(\|x\|_K)\,dD^2\psi(x)=0$ (a matrix equation) for every smooth $F$ with compact support that is constant near $0$; so
+$D^2\psi(rK)=0$ for all $r>0$. Indeed, let $S_K$ be the surface area measure and $c_F=-\int_0^\infty F'(r)r^{n-1}dr$. For every origin-symmetric convex body $K$
+\begin{align*}
+\int F(\|x\|_K)\,dD^2h_{\Pi K}&=c_F\int_{S^{n-1}}v\otimes v\,|K\cap v^\perp|\,dS_K(v),\\
+\int F(\|x\|_K)\,dD^2\|x\|_K&=c_F\int_{S^{n-1}}v\otimes v\,h_K(v)^{-1}\,dS_K(v),
+\end{align*}
+by Cauchy's formula for $h_{\Pi K}$ and by integration by parts; now use (1). Hence $K$ is an ellipsoid if (and only if) for some positive definite
+matrix $(m_{ij})$ the measure $\sum m_{ij}\partial_i\partial_j\psi$ has a constant sign: it is then $0$, so $\psi$ is harmonic for some Euclidean structure, even and
+homogeneous of degree $1$, and therefore $0$. The identity alone cannot settle the problem: it uses (1) only for $S_K$-almost all directions, and it also
+holds for the cube $[-1,1]^3$, with $C=4$ and $\psi\ne0$.
+
+(b) \emph{A uniqueness region.} Let $M=(m_{ij})$ be positive definite and $\Delta_M=\sum m_{ij}\partial_i\partial_j$. By (a) and homogeneity,
+$\int\Phi(\|x\|_K)\,\psi\,d\Delta_M(\|x\|_K^{1-n})=0$ for every continuous $\Phi$ with compact support in $(0,\infty)$. As $\psi\ge0$, $K$ is an ellipsoid if
+$\Delta_M(\|x\|_K^{1-n})\ge c\,|x|^{-n-1}$ outside $0$ for some $M$ and some $c>0$. This holds if $\frac12\|x\|_K^2$ is $C^{1,1}$ outside $0$ and
+$\theta^{-1}G_0\le D^2(\frac12\|x\|_K^2)\le\theta G_0$ almost everywhere, with a positive definite quadratic form $G_0$ and $\theta^2<\frac n{n-1}$.
+
+(c) \emph{Every solution is close to an ellipsoid.} There is an ellipsoid $\mathcal E$ with $\mathcal E\subset K\subset\sqrt6\,\mathcal E$. This is Hensley's
+theorem on central sections \cite{Hen80}, applied to $K^\circ=C^{-1}IK$; for $n\le6$ John's theorem, which holds for all origin-symmetric convex bodies, gives the
+constant $\sqrt n\le\sqrt6$. In $\R^3$ there is an ellipsoid with $\mathcal E\subset K\subset1.3\,\mathcal E$. Indeed, by (1) the density of
+$\langle x,u\rangle/h_K(u)$, $x$ uniformly distributed in $K$, has at $0$ the same value $C/|K|$ for all $u$, and its square root is concave on $[-1,1]$. Comparison
+with the two extremal profiles shows that the quotient of $h_K(u)^2$ and the quadratic form $\int_K\langle x,u\rangle^2dx$ varies with $u$ at most by the
+factor $1.69$.
+
+(d) \emph{Bounds for $C$ in $\R^3$.} If $n=3$, then $C(C-\frac34|K|)\ge\int_K\psi\ge0$; in particular $C\ge\frac34|K|$, with equality only for ellipsoids. This uses $\int_Kh_{\Pi(IK)^\circ}\le1$ \cite[Proposition~3]{Fei26}. We
+checked Fei's proof, and we also have a second proof, by an explicit vector field on $S^2$ and Wirtinger's inequality in every central plane. In the other
+direction $C<0.886\,|K|$, by Busemann's intersection inequality and the theorem of Iriyeh and Shibata on the volume product \cite{IS20}.
 \end{itemize}
-\noindent\emph{Still open:} the problem itself, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$.
+\noindent\emph{Still open:} the problem itself, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$. In $\R^3$ it is equivalent to
+$C\le\frac34|K|$ for all solutions of (1). Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$.
 
 \noindent\emph{Credits.} (i) (the face theorem) and the $\R^4$ results in (ii) are new as far as we can tell; strict convexity of bodies of revolution for $n\ge4$ combines (i) with Alfonseca--Kim (for $n\ge5$ also their Theorem~5.4); in (iv) the Radon results, $r_er_p=RZ$ and the jet count are new as far as we can tell, while the equatorial curvature formula for $n\ge5$ is in Alfonseca--Kim (Lemma~5.2) and the even-dimensional inversion formula is classical; (v)--(viii) are new as far as we can tell (the crossing lemmas are elementary and may be folklore; the planar facts about normals used in (vii) are classical); the exclusions of polytopes, double cones and cylinders are known (cited above).
+In (ix) the example is new as far as we can tell; the rhombic dodecahedron, of which $K_0$ is a slightly flattened version, satisfies the inequality with $\ge$ in
+place of $>$ (Thompson 1993; Martini and Mustafaev \cite{MM10}). In (x), that $\psi=0$ characterizes ellipsoids is Martini's theorem; (a), (b) and the constant
+$1.3$ in (c) are new as far as we can tell, with short proofs; (d) rests on Fei's inequality.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit record: \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
-\texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii); not contained in version~5 of the paper).\\
-Paper: Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions} (\texttt{paper/busemann-petty-5/main.pdf}, version~5, 45~pp.; paper final, passed two independent paper audits for each of versions~1--5; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, item (vi), and version~5 the fifth pass, item (vii)).
+Audit records: \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
+\texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii));\\
+\texttt{targets/busemann-petty-5-reductions/AUDIT.md} (items (ix) and (x); not contained in the papers).\\
+Papers: Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions} (\texttt{paper/busemann-petty-5/main.pdf}, version~5, 45~pp.; paper final, passed two independent paper audits for each of versions~1--5; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, item (vi), and version~5 the fifth pass, item (vii)); Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of
+revolution} (\texttt{paper/busemann-petty-revolution/main.pdf}, 14~pp.; contains item (viii)).
 
 \begin{thebibliography}{ANRY21}
 \bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth
@@ -160,19 +229,33 @@ Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Ma
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
 ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[Bad26]{Bad26} E.~Badalov, \emph{Busemann self-area below the Euclidean value in dimension three}, figshare preprint (2~December 2026),
+DOI 10.6084/m9.figshare.35184340.
 \bibitem[BP56]{BP56} H.~Busemann, C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
 \bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc.
 \textbf{62} (1947), 320--337.
 \bibitem[Fei26]{Fei26} F.~D.~Fei, \emph{The sixth Busemann--Petty problem in dimension three}, Zenodo preprint (15~December 2026), DOI
 10.5281/zenodo.25217521.
+\bibitem[Hen80]{Hen80} D.~Hensley, \emph{Slicing convex bodies---bounds for slice area in terms of the body's covariance}, Proc. Amer. Math. Soc.
+\textbf{79} (1980), 619--625, DOI 10.1090/S0002-9939-1980-0572315-5.
+\bibitem[IS20]{IS20} H.~Iriyeh, M.~Shibata, \emph{Symmetric Mahler's conjecture for the volume product in the $3$-dimensional case}, Duke Math. J.
+\textbf{169} (2020), 1077--1134, DOI 10.1215/00127094-2019-0072.
 \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer.
 Math. Soc., Providence, RI, 2005.
 \bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry,
 North-Holland, Amsterdam, 1993, 151--176.
+\bibitem[Mar89]{Mar89} H.~Martini, \emph{On inner quermasses of convex bodies}, Arch. Math. (Basel) \textbf{52} (1989), 402--406, DOI
+10.1007/BF01194418.
+\bibitem[MM10]{MM10} H.~Martini, Z.~Mustafaev, \emph{On isoperimetric inequalities in Minkowski spaces}, J. Inequal. Appl. \textbf{2010}, Art. ID
+697954, DOI 10.1155/2010/697954.
+\bibitem[MM11]{MM11} H.~Martini, Z.~Mustafaev, \emph{Estimates on inner and outer radii of unit balls in normed spaces}, Colloq. Math.
+\textbf{123} (2011), 211--217, DOI 10.4064/cm123-2-5.
 \bibitem[MMZ25]{MMZ25} H.~Martini, Z.~Mustafaev, S.~M.~Zarbaliev, \emph{Some new minimax inequalities for centered convex bodies},
 Aequationes Math. \textbf{99} (2025), 1143--1152, DOI 10.1007/s00010-024-01109-6.
 \bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman, A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body
 operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
+\bibitem[Mus06]{Mus06} Z.~Mustafaev, \emph{On Busemann surface area of the unit ball in Minkowski spaces}, J. Inequal. Pure Appl. Math.
+\textbf{7} (2006), no.~1, Art.~19.
 \bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
 on a plane}, arXiv:2507.11850 (2025).
 \bibitem[Zha26]{Zha26} Y.~Zhang, \emph{A solution to Petty's polar projection problem}, arXiv:2611.17926 (2026).

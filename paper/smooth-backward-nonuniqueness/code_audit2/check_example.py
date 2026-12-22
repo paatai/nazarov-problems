@@ -1,12 +1,12 @@
 """Curated by Paata Ivanisvili
 
-Independent check of the explicit example of Section 2 (Proposition 2.1, formulas (1.7), (2.5)-(2.10)).
+Independent check of the explicit example of Section 2 (Proposition 2.1, formulas (1.6), (2.4)-(2.9)).
 It is a sanity check, not a proof.
 
- A. Symbolic: W_tau = -W_yy, Y' = 1/b, (2.7), and the formula (2.9) for q on S.
- B. High precision: u is evaluated from (1.7) only.  u_t and (b d_x)^2 u are computed by numerical
+ A. Symbolic: W_tau = -W_yy, Y' = 1/b, (2.6), and the formula (2.8) for q on S.
+ B. High precision: u is evaluated from (1.6) only.  u_t and (b d_x)^2 u are computed by numerical
     differentiation of u itself (complex contour / central differences), so that the formula for q is not used.
-    Then q := (u_t - (b d_x)^2 u)/u is compared with (2.9), its reflection, and 0.
+    Then q := (u_t - (b d_x)^2 u)/u is compared with (2.8), its reflection, and 0.
  C. u has no zeros: min over x of |u| / max(|first term|, |second term|).
  D. Size of q and of its derivatives as t_* -> 0 and as t -> t_*.
 """
@@ -25,12 +25,12 @@ def symbolic():
     Y = x + sp.I * kap * (1 - sp.cos(x))
     b = 1 / (1 + sp.I * kap * sp.sin(x))
     print("A2  Y' b - 1                =", sp.simplify(sp.diff(Y, x) * b - 1))
-    # (2.7): |x| = pi/2 + s, x^flat = pi - x (x > 0)
+    # (2.6): |x| = pi/2 + s, x^flat = pi - x (x > 0)
     g = (Y + sp.I * a) ** 2 - (Y.subs(x, sp.pi - x) + sp.I * a) ** 2
     reg = sp.re(sp.expand(g.subs(x, sp.pi / 2 + s)))
     print("A3  Re g - (2 pi s - 4 kappa (a+kappa) sin s) =",
           sp.simplify(sp.expand_trig(reg - (2 * sp.pi * s - 4 * kap * (a + kap) * sp.sin(s)))))
-    # (2.8)-(2.9): F = U_t - (b d)^2 U for U = zeta(x) W(tau, Y(x)), d/dt = -d/dtau
+    # (2.7)-(2.8): F = U_t - (b d)^2 U for U = zeta(x) W(tau, Y(x)), d/dt = -d/dtau
     z = sp.Function("zeta")(x)
     w = W.subs(y, Y)
     U = z * w
@@ -40,7 +40,7 @@ def symbolic():
     print("A4  F/W + beta0 + beta1/tau =", sp.simplify(sp.expand(sp.simplify(F / w) + beta0 + beta1 / tau)))
 
 
-# ---------------------------------------------------------------- B. numerical, from (1.7) only
+# ---------------------------------------------------------------- B. numerical, from (1.6) only
 PI = mp.pi
 
 
@@ -83,7 +83,7 @@ class Example:
         return self.U(tau, x) + self.U(tau, PI - x)
 
     def q_direct(self, tau, x):
-        """(u_t - (b d_x)^2 u)/u with 7-point differences of u; no use of (2.9)."""
+        """(u_t - (b d_x)^2 u)/u with 7-point differences of u; no use of (2.8)."""
         c1 = {-3: -mp.mpf(1) / 60, -2: mp.mpf(3) / 20, -1: -mp.mpf(3) / 4, 1: mp.mpf(3) / 4, 2: -mp.mpf(3) / 20,
               3: mp.mpf(1) / 60}
         c2 = {-3: mp.mpf(1) / 90, -2: -mp.mpf(3) / 20, -1: mp.mpf(3) / 2, 0: -mp.mpf(49) / 18, 1: mp.mpf(3) / 2,
@@ -101,7 +101,7 @@ class Example:
         return (ut - (b ** 2 * uxx + b * bp * ux)) / u0
 
     def q_formula(self, tau, x):
-        """(2.9) on S, reflected for pi/6 <= |x| <= pi/3, and 0 elsewhere."""
+        """(2.8) on S, reflected for pi/6 <= |x| <= pi/3, and 0 elsewhere."""
         x = wrap(x)
         if PI / 6 <= abs(x) <= PI / 3:
             x = wrap(PI - x)

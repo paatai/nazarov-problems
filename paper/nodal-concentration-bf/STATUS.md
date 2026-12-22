@@ -155,3 +155,5 @@ every statement and proof below and found no mathematical error or gap; revision
 - 2026-12-08 11:10 PT: re-review of revision 1 by paper audit 1 (appendix of `AUDIT_paper_1.md`, file md5 now 0ec21f51…): **PASS**. All
   fixes of both audits correct; the applied optional texts accurate; nothing else changed; the build reproduces the committed PDF; md5
   values match; no remaining required fix. **FINAL.**
+
+**Acknowledgments (22 December 2026, 00:26 PT).** The earlier acknowledgment sentence is replaced by the standard one, "The proofs in this paper were generated using Grok Bot using Grok Build." Nothing else changed. `main.tex` md5 87725a17d170ddbcd372f846861b5e12, `main.pdf` 15 pages, md5 0cc476fdccb2345778677839826a2078; four runs, clean log. The paper stays FINAL.

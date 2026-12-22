@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 1.1 (00:27 PT, 22 December 2026): one passage on the state of two related questions; the paper stays FINAL
+
+Section 1.1 quotes the David–Semmes question for integers 1 < n < d−1, and the unboundedness of the s-Riesz transform for non-integer 1 < s < d−1, as questions that wait for a maximum principle. Three sentences are added: the first question is answered (unrefereed preprint of 24 September 2026; proof checked twice by this project, problem sheet N046), the second in part (problem sheet N045), both without a maximum principle; the maximum principle itself is not settled by this. References [N045], [UR26] added.
+
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+16 pages. `main.tex` md5 `d45f5bf1b5b4b7c8e22a0d8bcdee7516`, `main.pdf` md5 `2b86d6793a4ac13b2aa06b28746adb2b`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the audited text: `main.tex` md5 `807c0c3001c0b8861150e3a6298f39e8`, `main.pdf` md5 `50c9254de1c53559aa8ea8d6282094e8`; its record follows.
+
 # Status — paper/riesz-max-principle
 
 - Target: riesz-max-principle (problem N047).

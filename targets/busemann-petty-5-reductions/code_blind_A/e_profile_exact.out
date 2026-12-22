@@ -1,0 +1,6 @@
+n=3: 1.69*m_min - m_max > 0 on [0,1]: certified on 5 dyadic intervals; smallest Bernstein coefficient 3.959244622124566e-05
+n=3: largest ratio on a grid: 1.688997, square root 1.299614, at beta=0.5500, kappa=0.5508, C/|K|=0.9077
+n=3: C=0.886|K|: kappa=0.56433, square root of the ratio 1.29890
+n=3: C=0.75|K|: kappa=0.66667, square root of the ratio 1.25831
+n=2, kappa=3/4: m_max/m_min = 4/3  (regular hexagon: (circumradius/inradius)^2 = 4/3)
+random profiles, smallest slack of the four inequalities: ['4.87e-06', '1.24e-04', '4.89e-06', '4.36e-02']

@@ -2,15 +2,15 @@ Curated by Paata Ivanisvili
 
 # Deep check A (first independent check): N101, Reinhardt's conjecture
 
-**Verdict: SOLVED (preprint), as far as one reader can decide it.** The text T. C. Hales, *Streamlining Three Recent Proofs of the Reinhardt Conjecture* (2611.01057v1), together with the results it quotes from Hales–Vajjha, is a complete human-readable proof of the conjecture with the equality case. I read all of it line by line, re-derived every computation, opened every quoted result, and repeated every finite computation with my own programs. I found no gap in the text itself. Four quoted inputs are only sketched, or only qualitative, in their sources; complete proofs of them are in Section 6.
+**Verdict: SOLVED (preprint), as far as one reader can decide it.** The text T. C. Hales, *Streamlining Three Recent Proofs of the Reinhardt Conjecture* (2611.01057v1), together with the results it quotes from Hales–Vajjha, is a complete human-readable proof of the conjecture with the equality case. I read all of it line by line, re-derived every computation, opened every quoted result, and repeated every finite computation with my own programs. I found no gap in the text itself. Three quoted inputs (geometric reduction, margin bound $2/15$, critical determinant of the reconstructed disc) are only sketched, or only stated, in the quoted sources; complete proofs of them are in Section 6.
 The status policy asks for two independent readers; this is the first reading. **Until the second one is done the sheet stays UNCLEAR.**
-Working time: 21 December 2026, 22:19 PT, to 22 December 2026, 00:20 PT. Sources and scripts only in `/tmp/n101`.
+Working time: 21 December 2026, 22:19 PT, to 22 December 2026, 00:27 PT. Sources and scripts only in `/tmp/n101`.
 
 ## 1. Choice of the text and citations
 - **(d), chosen.** T. C. Hales, *Streamlining Three Recent Proofs of the Reinhardt Conjecture*, identifier 2611.01057v1, hexagonmath.org, 25 November 2026, 39 pages, Theorem 1. TeX source and PDF compared: same text. Unrefereed. It is short enough to be read completely, uses no formalization, and its finite computations are small.
-- Quoted by (d): T. C. Hales, K. Vajjha, *Packings of Smoothed Polygons*, arXiv:2405.04331v1 (2024), called PSP below: Chapters 2–5 (geometric reduction, compact core), Sections 6.2–6.7 (maximum principle), Section 7.5 (octagon data), Theorem 8.1.4 (edge problem). Also K. Vajjha, arXiv:2208.04443 (thesis), Theorem 2.3.15; T. C. Hales, arXiv:1703.01352, Sections 2.2–2.3; L. Fejes Tóth 1950. Refereed background for the geometric reduction: T. C. Hales, Vietnam J. Math. 39 (2011), 287–307, arXiv:1103.4518.
+- Quoted by (d): T. C. Hales, K. Vajjha, *Packings of Smoothed Polygons*, arXiv:2405.04331v1 (2024), called PSP below: Chapters 2–5 (geometric reduction, compact core), Sections 6.2–6.7 (maximum principle), Section 7.5 (octagon data), Theorem 8.1.4 (edge problem). Also K. Vajjha, arXiv:2208.04443 (thesis), Theorem 2.3.15; T. C. Hales, arXiv:1703.01352, Sections 2.2–2.3; L. Fejes Tóth, Acta Sci. Math. (Szeged) 12 A (1950), 62–67 (p. 63, consequence of Theorem 1: a packing by congruent centrally symmetric domains "cannot exceed the density of the closest lattice"). Refereed background for the geometric reduction: T. C. Hales, Vietnam J. Math. 39 (2011), 287–307, arXiv:1103.4518.
 - (a) Machine-checked formal proof (T.-A. Vu-Le, 9 November 2026): not used, not sufficient under the policy.
-- (b) F. Xue, arXiv:2611.21470v2 (22 November 2026, 430 pages) and (c) L. Schmutz, DOI 10.5281/zenodo.24268922 (v1.0, 16 November 2026; 33 pages plus about 6 GB of certificates): **not checked line by line.** From (c) only Section 2 was read (its corrections of PSP). None of these three is needed for the verdict.
+- (b) F. Xue, arXiv:2611.21470v2 (22 November 2026, 430 pages) and (c) L. Schmutz, DOI 10.5281/zenodo.24268922 (v1.0, 16 November 2026; 33 pages plus about 6 GB of certificates): **not checked line by line.** From (c) only Sections 1–3 were read (Section 2 has its corrections of PSP). None of these three is needed for the verdict.
 
 ## 2. Match with the sheet
 Theorem 1, verbatim: "Every centrally symmetric planar convex disk $K$ satisfies $\delta(K)\ge\delta_{\rm oct}:=\frac{8-4\sqrt2-\log2}{2\sqrt2-1}$, with equality exactly for the invertible affine images of $K_{\rm oct}$." Here $\delta(K)$ is the supremum of the densities of packings by congruent copies.
@@ -47,7 +47,7 @@ Numbers as in the PDF. V = VALID, VF = VALID WITH FIXES (fix in Section 6). "CAS
 | Lemma 6.1 (reverse window) | V | (6.1), $\Omega\le0$, reduction to $(q-1)\eta_{\log}((qp'-p)^2+2qp^2)>0$: by hand and CAS; $7\cdot10^5$ random samples |
 | Lemma 6.2 (three arcs) | V | factorization CAS; equality case by strict quasiconvexity |
 | Lemma 6.3, Proposition 3.1 (reverse runs have length two) | V | runs of length $1$, $\ge3$ and the all-reverse walk, also across the period cut |
-| Lemmas 6.4, 6.5, 6.6 ($\sigma_k\ge\frac3{32}$, $S>0$, data at a reverse centre) | V | $\lvert16\sigma_{k-1,k}\rvert\ge\frac32$ against $>-1$, $<1$ |
+| Lemmas 6.4, 6.5, 6.6 ($\sigma_k\ge\frac3{32}$, $S>0$, data at a reverse centre) | V | if $\det S\le0$ then $\lvert16\sigma_{k-1,k}\rvert\ge\frac32$, against $>-1$ (forward) and $<1$ (reverse); so all signs are those of Lemma 5.8 |
 | Lemma 7 ($\det S<\frac{9193}{50000}$) | V | interval arithmetic: cap $=0.1838088\ldots$ |
 | Lemma 7.1 (winding identity (7.3)) | V | time shifts $\Delta t_k-\epsilon_kt_f$; tested with random positive forms on regular and mixed closed walks, error $10^{-49}$ |
 | Lemma 7.2 (forward switch comparison (7.4)) | V | CAS: (7.4) equals the two stationarity equations up to the factor $(1+m)^2/(z+m)$ |
@@ -73,6 +73,7 @@ Numbers as in the PDF. V = VALID, VF = VALID WITH FIXES (fix in Section 6). "CAS
 | V9 (forward minimum) | own coordinates, exact | all coefficients positive |
 | V11 (adjacent angles) | weights retyped from the table, exact, 576 coefficients | maximum $-\frac{12977579752000390297}{84375000000000000000}$, as stated |
 | V1, V2, V4, V10, V12 | CAS, see Section 3 | hold |
+| V3, V5 | not needed for the proof (a second derivation of Lemma 6.1; examples) | V5 numbers confirmed, V3 not repeated |
 
 Negative controls: my V8 program fails, as it must, when the scale bound $\frac3{20}$ is weakened to $0.17$, when the lower midpoint bound is dropped, or when the loss $\eta$ is dropped.
 
@@ -105,8 +106,12 @@ Negative controls: my V8 program fails, as it must, when the scale bound $\frac3
 Classical results used without a new proof: Minkowski's and Mahler's facts on critical lattices, Blaschke selection, Pontryagin's maximum principle, Hopf's turning number theorem.
 
 ## 7. Attempts to refute
-- *Closed walks.* Area minimized over closed walks for every sign pattern with at most 7 visits: never below $A_{\rm oct}$; every minimizer except the regular reverse pentagon walk ($A_{\rm oct}+0.0248$) degenerates to the octagon.
-- *True extremals.* About $3\cdot10^6$ visits of the normal Pontryagin system, integrated numerically, against the window lemmas of Sections 6–8: no violation.
+- *Closed walks.* Area minimized over closed walks for every sign pattern with at most 7 visits: never below $A_{\rm oct}$. The minimizers found degenerate to the octagon; the only exception is the walk of five equal reverse visits ($A_{\rm oct}+0.0248$). For seven patterns no closed walk was found.
+- *True extremals.* About $6\cdot10^6$ visits of the normal Pontryagin system, integrated numerically, against the window lemmas of Sections 6–8: no violation. The relations across two reverse centres hold on an integrated extremal with error $2\cdot10^{-11}$.
+- *Section 8 with exact relations instead of the estimates of the text.* Windows $x,e,a,b,c,\dots$ are parametrized by five margins.
+  - Lemma 8.1: in $2\cdot10^6$ windows $x/a-1\ge2.5\,r_*$ and the loss is $\ge1.9\,\eta$.
+  - Proposition 8.2: $3.3\cdot10^6$ windows, none in which $c$ has two forward switches. Without the arc bound (5.18) at $c$, which the text uses in (8.6), such windows would exist.
+  - Two reverse centres $a$, $d$: if the visit $x$ is ignored, windows with $\det S=0.18392$ were found (cap $0.18381$), so Lemma 8.1 is really needed. With the exact relations at $x$ no window is left in $2\cdot10^7$ samples.
 - *Smoothed $(6k+2)$-gons.* They are normal extremals ($14$-gon: $A-A_{\rm oct}=0.0126$). The text excludes them only by area, as it must; for the $\det S$ of the $14$-gon the adjacent-angle bound fails.
 - *Circle, singular arcs, chattering.* Excluded by $A\ge\pi$ (Lemma 4.1), also when the exceptional point is met only once. Walls (two maximizing vertices on an interval) are covered by the edge minimality, not by the maximum principle.
 - *Degenerate hexagons, boundary of the state space.* Impossible for a minimizer (G2) and quantitatively excluded (F2).
@@ -114,8 +119,8 @@ Classical results used without a new proof: Minkowski's and Mahler's facts on cr
 - *Direct test without control theory.* $\delta_L$ minimized over centrally symmetric polygons with up to 96 sides (176 runs): smallest value $0.90264>0.902414$.
 
 ## 8. Provenance and reception
-- Provenance statement of (d): text primarily generated by automated tools, prompted by the named author; "Some parts of this contribution, but not all, have been checked and understood by a human." In neutral words: automated assistance disclosed by the author. T. C. Hales is the main expert on this problem. (b) and (c) disclose automated assistance too.
-- Searches on 21 December 2026, 23:36–23:50 PT (server of (d), arXiv, Zenodo, the public code repositories of (a) and (c), web): no objection, withdrawal, correction or later version of (d); (b) is still at v2, (c) at v1.0. No refereed version of any of them. An unrefereed note (DOI 10.5281/zenodo.24644597, November 2026) repeats V6 and V11 with the same extreme values.
+- Provenance statement of (d): text primarily generated by automated tools, prompted by the named author; "Some parts of this contribution, but not all, have been checked and understood by a human." In neutral words: automated assistance disclosed by the author. T. C. Hales is an established author on this problem. (b) and (c) disclose automated assistance too.
+- Searches on 21 December 2026, 23:36–23:42 PT (server of (d), arXiv, Zenodo, the public code repositories of (a) and (c), web): no objection, withdrawal, correction or later version of (d); (b) is still at v2, (c) at v1.0. No refereed version of any of them. An unrefereed note (DOI 10.5281/zenodo.24644597, November 2026) repeats V6 and V11 with the same extreme values.
 - The earlier entries of this project (E.md, sweep2_D.md) list the same four texts and did not check proofs. No disagreement.
 
 ## 9. Proposed text for the sheet

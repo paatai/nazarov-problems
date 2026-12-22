@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+
+# SKETCH — N190, second wave (Constructor A), started 00:20 PT Tuesday 22 December 2026
+
+**Main problem chosen: option (2), N190(b) for Pisot pairs covered by neither criterion of the sheet.** Option (1) is killed by kill test K1 below (structural, not computational).
+
+Notation as on the sheet: C_a = {(1−a)Σω_ja^j}, θ = 1/a Pisot, Λ(θ), criterion (i): Λ(1/a) + Λ(1/b) < 1 ⟹ null for a dense G_δ of λ; criterion (ii): (1/a − 2)(1/b − 2) ≤ 1 ⟹ intervals for all λ.
+
+## Ideas and kill tests
+
+**K1 (option (1): recurrent-set certificate for integer pairs at λ = 1).** For multiplicatively independent integers p, q ≥ 3, 1/(p−1) + 1/(q−1) < 1 always holds, so {λ : Leb(C_{1/p} + λC_{1/q}) = 0} is a dense G_δ (Branch / sheet). A recurrent compact set L of positive area in the (s, x)-plane proves "C_a ∩ (sC_b + t) ≠ ∅ for all (s, x) ∈ L", hence intervals in C_a + sC_b for every s in the s-projection of L (an interval). That interval contains null scalings. **Killed:** no certificate of this type exists for any independent integer pair, at any λ; in particular not for (1/3, 1/4). A proof at λ = 1 must be non-robust (it must use the arithmetic of λ = 1). Same conclusion as Proposition 3 of `targets/cantor-convolution-integers`.
+
+**Idea A (refined H-set criterion).** The sheet's proof only needs that the compact set G_a + G_b + [−η, η] (mod 1) is not the whole circle, where G_a = {Σ_{n∈ℤ} ω_n g_n} is the set of subsums of the "Pisot remainders" g_n = cθ^n (n < 0), g_n = −c'θ'^n (n ≥ 0) — not that the convex hulls have total length < 1. When G_a is a Cantor set with gaps, this can hold although Λ(1/a) + Λ(1/b) ≥ 1.
+ *Kill test K2 (the sheet's example (1+√2, q), q = 5, 6, 7):* is G_{1+√2}(c) an interval for every admissible multiplier c? G = G_− + G_+, both pieces have ratio 0.414 and thickness 1+√2 = 2.414, so by the gap lemma G is an interval of length ≥ (2+√2)/4, and G + H covers the circle for q ≤ 7. Expected: **killed** for these pairs (to be written as a precise statement).
+ *Test K3 (candidate new pair ((3+√13)/2, 3)):* θ = 3.3028, conjugate −0.3028, Λ(θ) = 0.518, Λ(3) = 1/2, sum 1.018 > 1; (θ−2)(3−2) = 1.30 > 1; d_a + d_b = 1.21 > 1. Here both pieces of G have thickness 0.768 and G has a first-level gap (0.148, 0.185). The hulls overlap mod 1 by only 0.018, so the deeper structure may leave an uncovered interval. Decide by a short interval-arithmetic computation of G + H at level ≈ 10–14. If it misses an interval: new pair for (b). If not: try other multipliers and other uncovered pairs; else record the limit.
+
+**Idea B (opposite direction: intervals for all λ, so the answer to (b) is "no" for the pair).** Recurrent-set certificate as in `cantor-sums-2`, Theorem 1. *Kill test K4:* the thickness product of (1+√2, 5) is 0.805; earlier runs failed for Pisot pairs with products 0.973–0.998. Run at most one short search; abandon if cells keep being deleted.
+
+**Idea C (null λ for (1+√2, q) by a multi-scale mechanism).** At aligned scales the picture mod 1 is G + H = T, so a proof would have to use the window-by-window content (integer parts), which is the original problem at a smaller scale. No concrete handle; recorded as the obstruction.
+
+## Plan and times
+1. 00:30–01:15: K3 computation (one process, a few minutes); K2 statement and proof.
+2. 01:15–03:30: if K3 succeeds, Theorem (refined criterion) + certificate + exact statement for the new pair(s); search a few further uncovered pairs with the same program.
+3. 03:30–05:00: blind statements, report, re-read as a hostile referee, MAIN_READY. If K3 fails: NOTE.md with K1, K2 and the exact limits of the H-set method.
