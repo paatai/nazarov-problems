@@ -203,7 +203,7 @@ Bibliography:
 - [PTZ26] Y. Peng, H. Tang, Z. Zheng, *The exact asymptotic for the Favard length of the four-corner Cantor set*, preprint 2612.01998v2 (14 December 2026), https://hexagonmath.org/2612.01998v2; not refereed; automated assistance disclosed by the authors.
 - [BV10] M. Bateman, A. Volberg, *An estimate from below for the Buffon needle probability of the four-corner Cantor set*, Math. Res. Lett. 17 (2010), no. 5, 959-967.
 
-(The status SOLVED needs two readers. My reading supports it. Two things are still needed: the verdict of reader A, and a second pair of eyes on Section 4 above, because the argument there is mine and nobody else has checked it.)
+(The status SOLVED needs two readers. Both conditions are met since 02:31 PT: reader A finds the whole theorem valid with the same fix, and he checked the proof in Section 4 line by line; see Section 10.)
 
 ## 10. Comparison with reader A
 
@@ -212,8 +212,12 @@ At 01:11 PT, after Sections 1 to 9 were on file, I opened `deep_check_N038_A.md`
 - *Agreement.* Sections 2 to 7, 8.1 to 8.3 and 9 of the preprint: VALID in both reports, every formula re-derived, no repair needed. Both reports find that the proposition on compact slope intervals (Proposition 4.2) is not proved by the text, and that it is the only such place.
 - *Difference in wording only.* Reader A calls this a gap of the text, to be closed by an own argument; I closed it (Section 4) and therefore write "valid with fixes".
 - *Independent confirmation of a part of Section 4.4.* Reader A has a certificate of his own, in exact integer arithmetic, for the inverse square test with rate 2309/2000: it holds for u in [1.0104, 1.2855] and in [1.2859, 1.4990] (777 parameter cells), and for u <= 1.0104 the growth test is trivial. This contains my two ranges of ordinary slopes (above 1.0104), and it shows that the two windows could be made smaller.
-- *Still to come:* his check of Lemma W and of the two windows. So far these have been checked by nobody but me.
+- *Final version of reader A (02:31 PT).* He checked Section 4 of this report line by line: VALID. A program of his own, in exact integer arithmetic and written from the text of Lemma W before he opened my code, confirms the four ranges (580 cells; M <= 0.9278 near t = 3/4 and M <= 0.9977 near t = 1 with his coarser meshes; the true values at the two slopes are 0.811 and 0.943). Both readers: the whole theorem is VALID WITH FIXES, and the only fix is this proposition.
+- *Clarifications from his report (his Section 4.2; no statement changes).* (1) In (4.2), for a band inside the block and for the z-derivative, compare with a kernel that is >= 1 on the band and has a nonnegative Fourier transform, then use the product weights. (2) In case B the weight of the suffix also depends on the entry i_{M'} (three values). (3) In case B only the extreme pair keeps the path inside once |y| > 1 - U/4, not 3/4; since U >= 3/5 it is enough to take the constant c of the bins small. (4) In Step 3 the layers with l > Mw are covered by |{T_{k_0} >= e^{Mw}}| <= poly e^{-QMw} rho^{k_0} <= poly e^{-w}. All four are correct.
+- *Difference of opinion.* I called c and B "not effective"; he sees no non-constructive step and calls them only "not computed". I agree with him: every step has explicit constants in principle. This does not affect the answer.
 
 ## 11. Changes after the verdict was on file (01:12 PT)
 
 01:29 PT: credit to Section 8.4 of the preprint in 4.3; meaning of the function 1 in (c); details of the induction for (4.4); list of files in 4.4; in Section 6 the value for n = 10 is from a quadrature and was wrongly labelled "exact"; Section 10 updated. No statement, constant or verdict was changed.
+
+03:18 PT: Section 10 completed with the final report of reader A; the closing remark of Section 9 updated. The record of N038 and N040 was applied at 02:38 PT.

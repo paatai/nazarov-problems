@@ -8,3 +8,7 @@ X=1e+06 w0=0.6923 Psi(X)=0.500 | lam/X<=1.1583 decreasing=True | (2x+lam)/X in [
 Proposition 6.1 (M = C + P); values multiplied by X; rho/R = ratio of the parent's R at the junction to R_i
 X=3e+01 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1325 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1325 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1325 |1+Delta|/max 0.980
 X=1e+02 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1381 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1381 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1381 |1+Delta|/max 0.980
+X=1e+03 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1410 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1410 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1410 |1+Delta|/max 0.980
+X=1e+04 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980
+X=1e+05 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1413 |1+Delta|/max 0.980
+X=1e+06 rho=0.8: up 0.1000 low 0.1100 |grad| 0.1414 |1+Delta|/max 0.980 | rho=1.5: up 0.1000 low 0.1100 |grad| 0.1414 |1+Delta|/max 0.980 | rho=4.0: up 0.1000 low 0.1100 |grad| 0.1414 |1+Delta|/max 0.980

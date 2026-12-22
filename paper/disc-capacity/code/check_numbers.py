@@ -72,7 +72,7 @@ report("Lemma 4.1(i), potential of mu_a", err_u < 1e-9, "error %.1e" % err_u)
 report("Lemma 4.1(ii), radius of the disc", err_disc < 1e-12, "error %.1e" % err_disc)
 
 
-# ---------------------------------------------------------------- Theorem 1.3 on the family of Section 4 (in logarithms)
+# ---------------------------------------------------------------- Theorem 1.4 on the family of Section 4 (in logarithms)
 def family(lm, ld, c):
     """returns L = log(1/cap E), log N, log cap A_{c delta} for m = exp(lm), delta = exp(ld)"""
     m = np.exp(lm)
@@ -96,12 +96,12 @@ lr = log_rho(ldm, Lf)
 report("delta <= log(1/eps) for all m, delta in the family", keep.all(), "%d parameters" % n)
 report("Step 1, N <= 6 rho", np.all(lN - lr <= np.log(6)), "largest N/rho = %.3f" % np.exp((lN - lr).max()))
 quot = lA + c * Lf - (1 - c) * lr
-report("Theorem 1.3(b), quotient <= 6/c", np.all(quot + np.log(c) <= np.log(6)), "largest c*quotient = %.3f" % np.exp((quot + np.log(c)).max()))
+report("Theorem 1.4(b), quotient <= 6/c", np.all(quot + np.log(c) <= np.log(6)), "largest c*quotient = %.3f" % np.exp((quot + np.log(c)).max()))
 big = np.log(c) + ldm >= lr
-report("Theorem 1.3(b), quotient <= 24 if c delta >= rho", np.all(quot[big] <= np.log(24)), "largest quotient = %.3f" % np.exp(quot[big].max()))
-report("Theorem 1.3(a), quotient >= k0 exp(-3/2)", np.all(quot >= np.log(2 / 175) - 1.5), "smallest quotient = %.3f" % np.exp(quot.min()))
+report("Theorem 1.4(b), quotient <= 24 if c delta >= rho", np.all(quot[big] <= np.log(24)), "largest quotient = %.3f" % np.exp(quot[big].max()))
+report("Theorem 1.4(a), quotient >= k0 exp(-3/2)", np.all(quot >= np.log(2 / 175) - 1.5), "smallest quotient = %.3f" % np.exp(quot.min()))
 mainq = lA + c * Lf - (1 - c) * np.minimum(0, ldm - np.log(Lf))
-report("Theorem 1.1, quotient >= k0 exp(-3/2)/2", np.all(mainq >= np.log(1 / 175) - 1.5), "smallest quotient = %.3f" % np.exp(mainq.min()))
+report("Theorem 1.2, quotient >= k0 exp(-3/2)/2", np.all(mainq >= np.log(1 / 175) - 1.5), "smallest quotient = %.3f" % np.exp(mainq.min()))
 
 # every pair (delta, eps) with delta <= log(1/eps) occurs
 bad = 0
@@ -127,14 +127,14 @@ Lx, _, lAx = family(np.log(ms), np.log(ms), cs)
 qx = lAx + cs * Lx - (1 - cs) * log_rho(np.log(ms), Lx) + np.log(cs)
 report("factor 1/c is present for delta = m <= c", np.exp(qx.min()) > 0.05, "c*quotient between %.3f and %.3f" % (np.exp(qx.min()), np.exp(qx.max())))
 
-# ---------------------------------------------------------------- Corollary 5.4(b) on the family
+# ---------------------------------------------------------------- Corollary 5.3(b) on the family
 eta = 10 ** rng.uniform(-6, 0, 50000)
 lm5 = np.log(eta / (2 - eta))
 c5 = rng.uniform(0.01, 0.99, eta.size)
 ld5 = lm5 + np.log(np.log(5) + 10 ** rng.uniform(-3, 2, eta.size))            # r <= 1/5, so E lies in the disc of radius eta/2
 L5, _, lA5 = family(lm5, ld5, c5)
 low = np.log(c5 / 2) - c5 * np.log(3) + (1 - c5) * np.log(eta) - c5 * L5
-report("Corollary 5.4(b) on the family", np.all(lA5 >= low), "smallest quotient %.3f" % np.exp((lA5 - low).min()))
+report("Corollary 5.3(b) on the family", np.all(lA5 >= low), "smallest quotient %.3f" % np.exp((lA5 - low).min()))
 
 # ---------------------------------------------------------------- Proposition 6.1
 for R, dl, cc in ((0.5, 1.0, 0.5), (0.2, 0.3, 0.3)):

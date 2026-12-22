@@ -7,7 +7,7 @@ B(P,Q,R) = sum_f c_f <al,be;ga>,  <al,be;ga> = (P^al Q^be + P^be Q^al) R^ga / 2.
 The program checks, in exact rational arithmetic only:
  (1) the cyclic sum of B is p_s;  (2) the cancellation conditions that give (A2);
  (3) for every integer l >= 0 the multiplier b_l is a positive factor times P_l(T), T = tau^2/4, and P_l has the required signs
-     (see check_positivity).  Then, for d > 2K, K = -lo, the pair (s,d) is positive.
+     (see check_piece).  Then, for d > 2K, K = -lo, the pair (s,d) is positive.
 The comparison with the Gamma-function formula (floating point, last lines) is only a sanity check of the bookkeeping."""
 import sys, os, json, glob, math, random
 from fractions import Fraction as F
@@ -44,9 +44,6 @@ def nonneg(p):
         v = p(fmpq(x))
         if v != 0: return v > 0
     raise ValueError
-def positive(p):
-    """p > 0 on [0,inf)"""
-    return p != 0 and p[0] > 0 and nonneg(p) and sturm_count(p.factor_squarefree()[1][0][0] if False else squarefree(p)) == 0
 def squarefree(p):
     c, fac = p.factor_squarefree(); r = fmpq_poly([1])
     for (f, e) in fac: r = r * f

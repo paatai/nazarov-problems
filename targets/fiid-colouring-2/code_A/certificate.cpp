@@ -92,7 +92,7 @@ int main(int argc,char**argv){ d=atoi(argv[1]); q=atoi(argv[2]); FILE*f=fopen(ar
     while(!ok){ tries++; t1=t+dt; last=(t1>=1); if(last){ t1=1; for(int i=0;i<N;i++){lo[i]=0;hi[i]=1;} } else { x1=x; solve(x1,t1); v1=v; perron(x1,t1,v1); for(int i=0;i<N;i++){ lo[i]=max(0.0,x1[i]-eps*v1[i]); hi[i]=min(1.0,x1[i]+eps*v1[i]); } }
       // (i) M(x,s)v <= kappa v for all x in [lo,Xup], s in [t,t1]
       vector<DI> X(N),a,b; bool good=true; for(int i=0;i<N;i++){ if(lo[i]>Xup[i]) good=false; X[i]=DI(Iv(lo[i],max(lo[i],Xup[i])),Iv(v[i])); }
-      Iv s(last?0.0:dn(1-t1),up(1-t)); kap=0; if(good){ GG<Iv,DI>(Q,X,s,a,b); for(int i=0;i<N;i++) if(!dead[i]){ double u=up(up(a[i].b.hi-b[i].b.lo)/v[i]); kap=max(kap,u); } if(!(kap<1)) good=false; }
+      Iv s(last?0.0:dn(1-t1),up(1-t)); kap=0; if(good){ GG<Iv,DI>(Q,X,s,a,b); for(int i=0;i<N;i++) if(!dead[i]){ double u=up(up(a[i].b.hi-b[i].b.lo)/v[i]); kap=max(kap,u); } if(!(kap<0.995)) good=false; }
       // (ii) lo is a subsolution and hi is a supersolution at time t1
       if(good&&!last){ vector<Iv> Y(N),a2,b2; Iv s1(dn(1-t1),up(1-t1)); for(int i=0;i<N;i++) Y[i]=Iv(lo[i]); GG<Iv,Iv>(Q,Y,s1,a2,b2); for(int i=0;i<N;i++) if(!dead[i]&&!(dn(a2[i].lo-b2[i].hi)>=lo[i])) good=false; for(int i=0;i<N;i++) Y[i]=Iv(hi[i]); GG<Iv,Iv>(Q,Y,s1,a2,b2); for(int i=0;i<N;i++) if(!dead[i]&&!(up(a2[i].hi-b2[i].lo)<=hi[i])) good=false; for(int i=0;i<N;i++) if(hi[i]>Xup[i]) hi[i]=Xup[i]; }
       if(good) ok=true; else { dt*=0.6; if(dt<1e-9){ printf("FAILED at t=%.8f (kappa %.6f)\n",t,kap); return 1; } } }

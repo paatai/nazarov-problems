@@ -843,7 +843,7 @@ problems:
   year: 2015
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question of the first source and the weak form of the problem are solved, an explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem of dyadic martingale transforms with |ε_J| ≤ 1. With S = 2Q, K = 84(Q+1)log(1+Q) + 4Q put G = KF + (1−λ)²(3w − (1+S|f|)w²/(S²m) − m) − 42m(1+S|f|)log(1+S|f|), B₁ = min(w, G) for |f| ≤ 1/2, B₁ = w for |f| > 1/2, and B(F,f,λ,w,m) = inf over t > 0 of B₁(tF,tf,tλ,w,m). On the domain F ≥ |f|m, m ≤ w ≤ Qm the function B satisfies 0 ≤ B ≤ w, B = w for λ ≤ 0, the one-step inequality B(V) ≥ (B(V₊) + B(V₋))/2 for all splittings with means in F, f, λ, w, minimum in m and |λ₊ − λ₋| ≤ |f₊ − f₋|, and B ≤ KF/λ ≤ 174 Q log(1+Q) F/λ. So one Bellman function gives C(Q) ≤ 174 Q log(1+Q), without extrapolation; the order cannot be improved. The bound itself is due to Lerner, Ombrosi and Pérez, with a second proof by Osękowski (explicit functions for the dual L^p estimate and extrapolation); the function is new as far as we can tell. Open: the exact Bellman function B_Q, the Monge–Ampère boundary value problem, and the exact constant C(Q).'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial. The source asks for the exact Bellman function B_Q of the weighted weak-type (1,1) problem of dyadic martingale transforms (multipliers |ε_J| ≤ 1, dyadic A₁ weights with [w]_{A₁} ≤ Q) and for the best constant C(Q); an earlier preprint of the same authors asks for a supersolution of the sharp size Q log Q. Found here: (1) such a supersolution in explicit form for every Q ≥ 1; it gives C(Q) ≤ 174 Q log(1+Q) with one function and without extrapolation. (2) The leading term of the constant: C(Q)/(Q log Q) → 4/(8−e) = 0.7573… as Q → ∞. The limit is the same for multipliers ε_J = ±1 and for one- and two-sided level sets. For every θ > 4/(8−e) and all large Q there is a supersolution with B ≤ (θQ log Q + C_θQ)F/λ, and an explicit formula for it (the formula was checked by one independent reader); for smaller θ there is none. Known before: C(Q) is comparable to Q log Q (upper bound: Lerner, Ombrosi and Pérez; Osękowski; lower bound: Ivanisvili and Volberg; Osękowski, with liminf ≥ 1/432). The supersolutions and the limit are new as far as we can tell. Open: the exact function B_Q, that is, the Monge–Ampère boundary value problem of the source, and the exact value of C(Q) for a given Q.'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: A. Osękowski, Mathematika 63 (2017); the bound Q log Q proved by explicit Bellman functions (via L^p bounds and extrapolation, not by one function for the weak-type problem)
@@ -855,18 +855,17 @@ problems:
   target: weak-type-supersolution
   progress: partial
   result: partial
-  short_title: An explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem of martingale transforms with A₁ weights; the exact Bellman function is open
+  short_title: The weighted weak-type (1,1) constant of dyadic martingale transforms with [w]_{A₁} ≤ Q is (4/(8−e)+o(1)) Q log Q; explicit supersolutions; the exact Bellman function is open
   keywords:
   - Bellman functions
   - supersolutions
   - weighted weak-type inequalities
   - martingale transforms
   - A₁ weights
+  - sharp asymptotics
   - Muckenhoupt–Wheeden conjecture
   - Monge–Ampère equation
-  - entropy
-  recorded: '2026-12-22 00:52 PT'
-  recorded_commit: '671643b4'
+  recorded: '2026-12-22 03:20 PT'
 - id: N028
   slug: what-information-is-lost-when-calder-n-zygmund-o
   title: what information is lost when Calderón–Zygmund operators are replaced by sparse operators?

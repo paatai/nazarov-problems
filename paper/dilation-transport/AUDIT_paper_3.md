@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile paper audit 3 (first auditor of version 3) — paper/dilation-transport, version 3 (N105)
 
-22 December 2026, 02:14–@@END@@ PT. Audited: `main.tex` md5 edcae6a4830b5f27ff35aaf742467f41, `main.pdf` md5 dc6b203202b8147611c52cd13ed24d66 (31 pp.); unchanged during the audit.
+22 December 2026, 02:14–03:13 PT. Audited: `main.tex` md5 edcae6a4830b5f27ff35aaf742467f41, `main.pdf` md5 dc6b203202b8147611c52cd13ed24d66 (31 pp.); unchanged during the audit.
 Files of this audit: `code_audit3/` (`fixes.diff`, `optional_1.diff`, `optional_2.diff`, `check_section9.py/.log`, `whole_segments.py/.log`). The reports of the second auditor were not opened.
 
 ## 1. Verdict: ACCEPT WITH FIXES — 0 FATAL, 0 MAJOR, 6 MINOR
@@ -95,4 +95,4 @@ If F(T(x)) = mt, then F(x) = m(1+(1−m)t), so y = x₀−T(x) = m^κ(1−t^κ)/
 
 ## 8. md5
 
-`fixes.diff` @@F@@, `optional_1.diff` @@O1@@, `optional_2.diff` @@O2@@.
+`fixes.diff` 88a1270a89cea8b4fb8266898396e84d, `optional_1.diff` c4e1286f029af3b972af7732b9ffe2a0, `optional_2.diff` 81bfd308d830c614d878dbc28fac8699.

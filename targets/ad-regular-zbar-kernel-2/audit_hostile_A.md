@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `targets/ad-regular-zbar-kernel-2/constructor_A.md` (N053, fourth pass)
 
-Tuesday 22 December 2026, Pacific time. Started 02:46, first version 03:20.
+Tuesday 22 December 2026, Pacific time. Started 02:46, first version 03:11, final version 03:45.
 
 **File audited.** md5 `2c344b9200e69bedc8f4c5529153802a` (header: "revised 02:48 PT").
 The task named md5 `29e21d12b73678a072a67aa19a655b36`. The file was revised while the audit began; I compared both versions line by line. No claim changed. The changes are:
@@ -19,10 +19,10 @@ I did not read the blind files of the target.
 |---|---|---|
 | A (rings, constant (3-sqrt5)/2, general criterion) | VALID | new as far as we can tell |
 | B (a), (b), (c) (conservation law) | VALID | new as far as we can tell |
-| C (blow-up limit with constant h) | VALID, for **every** AD-regular mu with T_K bounded on L^2(mu); two choices of constants to be written out (F1, F2) | new as far as we can tell; the scheme "bounded => reflectionless limits" is Jaye–Nazarov's (F5) |
+| C (blow-up limit with constant h) | VALID WITH FIXES (two choices of constants, F1 and F2), for **every** AD-regular mu with T_K bounded on L^2(mu) | new as far as we can tell; the scheme "bounded => reflectionless limits" is Jaye–Nazarov's (F5) |
 | D (constant h and locally a C^1 arc off a closed discrete set => line) | VALID WITH FIXES (one word, one sentence: F3) | new as far as we can tell |
 | E, conditional statement and Huovinen's set | VALID | new as far as we can tell |
-| E, "General form", and the same phrase in the status lines (D), (E) and in the proposed sheet text | too broad as written; VALID after the restriction in F4 | - |
+| E, "General form", and the same phrase in the status lines (D), (E) and in the proposed sheet text | VALID WITH FIXES: too broad as written; the restricted form in F4 is proved here | - |
 
 The question of the sheet stays open. The right status is **partial**.
 
@@ -33,7 +33,7 @@ For all of them. The hypotheses are: mu AD-regular (bounded or unbounded support
 The statement (H) in Section 5.4 is only the negation of the conclusion: the proof shows "(H) and T_K bounded => UR".
 Two remarks on the meaning of the conclusion:
 (1) The limits are taken along *moving* centres x_i in supp mu with scales s_i, s_i/diam -> 0. They are not tangent measures at a fixed point. If supp mu is unbounded, W(mu) contains mu itself and blow-downs.
-(2) The conclusion gives one such limit. It does not say that all non-flat limits have constant h. The rings of Theorem A show that this would be false.
+(2) The conclusion gives one such limit. It does not say that every non-flat limit has constant h. Boundedness of T_K does not imply this: for the measure of Theorem A the blow-up limits at 0 are reflectionless, not flat, and h is not constant.
 
 **Is there an ergodic theorem in C?** No. The averaging is an energy argument for a martingale: h_Q is bounded, and it is a martingale up to the drift -E_{j-1}(dU dV), whose sum is at most sigma V^{1/2}.
 So the sum of E|dh|^2 over all scales is at most C(1+V^{1/2}), while a non-flat scale costs a fixed amount of the variation of h and U (compactness, Lemma 5.7). Hence V <= C(1+V^{1/2}), V bounded.
@@ -75,7 +75,7 @@ K is not AD-rigid (60-degree stars, and now rings). Theorem C replaces "every re
 * *(a).* g is bounded on B(x,r) by testing (1) with one bump. Then |<Lam,phi>| <= Cr for |grad phi| <= 1/r. The partition of unity gives |<Lam,phi>| <= C int |phi| dnu. So Lam = -(2 pi^3/3) h nu, |h| <= C(C_0). T_K need not be bounded. Correct.
 * *(b).* Blow-up at a common Lebesgue point of theta and h; convergence of potentials in L^p. On a line of direction 0 and density D: C = u = -+ i pi D, so uC^2 = C^3 = +- i pi^3 D^3, and dbar(uC^2)+(1/3)d(C^3) = (i/2)(2i pi^3 D^3)(1-1/3) = -(2/3)pi^3 D^3. So h_0 = D^2, and D^2 e^{-4i alpha} after rotation. Correct.
   Independent check by jump calculus on an arbitrary arc with density theta and principal values U, V: expression (1) is pi U nu, expression (2) is [2 pi U V - (2 pi^3/3) theta^2 e^{-4i alpha}] nu. With U = 0 this is (b).
-* *(c).* The sums over periods, lambda' = 0, and the jump between y = +infinity and y = -infinity are right: u, C -> -+ i pi D, and the flux of uC^2 - C^3/3 is (2/3) i pi^3 D^3 on each side. So int_period h dnu = D^3.
+* *(c).* The sums over periods, lambda' = 0, and the jump between y = +infinity and y = -infinity are right: u, C -> -+ i pi D, and uC^2 - C^3/3 tends to +-(2/3) i pi^3 D^3 for y -> +-infinity. So int_period h dnu = D^3.
 
 ## 4.2 Theorem A
 
@@ -141,25 +141,27 @@ If s_i/|J_i| stays bounded below, pass to the parent of J_i; its period is compa
 In the first case the limit is a row or half-row of translates of a pattern of G with uniform measure on each segment; in the second case it is uniform measure on a line or half-line. Both are locally segments off a closed discrete set. Corollary E applies. QED
 This contains the example "each segment is replaced by a row of N_k segments perpendicular to it".
 
-# 6. Numerical checks (folder `code_audit_A/`, all times under 3 minutes)
+# 6. Numerical checks (folder `code_audit_A/`, one core, each under 5 minutes)
 
 * `aud1_identities.py`: exact constant of Theorem A; principal values on rings 0-5 below 2e-12; triangle identity, permutation formula, extremal values of cos cos cos (1/8 and -1/2); jump formulas for (1) and (2), exact;
   (1) and (2) on the rings with a non-radial test function, relative errors 2e-15 and 1e-12; B(c) for two arbitrary periodic rows (a graph, a row of closed curves), in the form int_P [2 pi U V-(2 pi^3/3)theta^2 e^{-4i alpha}] dnu = -(2 pi^3/3) D^3, agreement 1e-13.
 * `aud2_martingale.py`: random four-corner type sets, depth 3-6: max |h_Q| <= 0.37 while V grows from 1.53 to 3.02 and max |v| from 2.1 to 4.2; martingale identities and the drift formula to rounding error; sum E|dh|^2 <= 0.03 (1+sigma V^{1/2}). Rings plus a segment with touching cells: h_Q bounded at all intermediate levels. Lemma 5.4 on 260 points.
 * `aud3_limit.py`: the constant h_* = -(pi^2/3) h_0 of Lemma 5.7 on a segment with random cells, on the rings and on the 60-degree star, errors 0.002-0.007 at the finest level, independent of the choice of atoms. Rings and star have non-constant h, as they must.
 * `aud4_rings_perturbed.py`: Remark (ii): three random sequences of radii, principal values below 3e-12.
+* `aud5_huovinen.py`: Huovinen's set after 1, 2, 3 double steps, exact integration over the segments. For K the mean square of the imaginary part of T1 grows linearly in the number of steps; the increase per doubling is 0.7, 1.6, 2.5 for m = 8, 32, 128 (limit (pi/2)^2 = 2.47).
+  For the kernel x y^2/|z|^4, for which the set was made, E|T1|^2 stays below 0.03. So the description of the set in the new version is the right one, and the Remark after Corollary E is confirmed.
 
 # 7. Literature and novelty
 
 *Read:* Jaye–Nazarov, arXiv:1307.3678 ("Three revolutions in the kernel are worse than one"), 1307.1156, 1409.8556, 1507.08329; Chunaev–Mateu–Tolsa, 1607.07663 and 1803.02854 (statements); Jaye–Merchán, 2103.01155 (introduction); Hytönen–Kairema, 1012.1985; David–Semmes, Astérisque 193, Section 1.
 Huovinen 2001: text of the construction through a search index, the publisher's page being closed; Huovinen's thesis only as quoted by Jaye and Nazarov.
 
-* **Jaye–Nazarov 1307.3678.** Theorem 1.1: a purely unrectifiable measure with linear growth and T_K bounded; it is not AD-regular. They write that an AD-regular example "would be of interest" and that they could not construct one. Theorem A–E do not decide this. Corollary E removes one natural class.
-* **Huovinen.** (i) Thesis, for K: AD-regular and principal values a.e. => rectifiable. Consistent with A. (ii) 2001: a purely unrectifiable AD-regular set for the kernel Re z/|z|^2 - (Re z)^3/|z|^4. Corollary E shows that K is unbounded on this set. I found no earlier statement of this.
+* **Jaye–Nazarov 1307.3678.** Theorem 1.1: a purely unrectifiable measure with linear growth and T_K bounded; it is not AD-regular. They write that an AD-regular example "would be of interest" and that they could not construct one. Theorems A–E do not decide this. Corollary E removes one natural class.
+* **Huovinen.** (i) Thesis, for K: AD-regular and principal values a.e. => rectifiable. Consistent with A. (ii) 2001: a purely unrectifiable AD-regular set for the kernel Re z/|z|^2 - (Re z)^3/|z|^4. Corollary E (or the shorter Remark after it) shows that T_K is unbounded on this set. I found no earlier statement of this.
 * **Chunaev–Mateu–Tolsa.** Bounded <=> UR for (Re z)^3/|z|^4 + t Re z/|z|^2 with t in (-2,-sqrt2) (2016), and control of the Cauchy transform for t in (-t_0,0), t_0 < 3/4 (2018). Re K = 4 (Re z)^3/|z|^4 - 3 Re z/|z|^2 is the case t = -3/4, outside both ranges. No conflict, no overlap.
 * **Jaye–Merchán** (Adv. Math. 2022), kernel z^k/|z|^{k+1}: principal values only.
-* **December 2026.** I scanned the complete arXiv listings of November and December 2026 in math.CA, MG, AP, CV and FA by title (about 5300 entries), and abstract searches for reflectionless measures, Huovinen, Menger curvature, odd kernels, David–Semmes. Nothing on K, on AD-regular examples or on an identity like (2).
-  Nearest: M. Cao, arXiv:2612.21895 (David–Semmes problem in the Heisenberg group, Riesz kernels), Bate–Hyde–Schul, 2612.24157 (metric planes), Chen–Liu–Liu, 2609.32179 (rigidity of reflectionless Riesz measures under finite energy), Tolsa's survey 2607.16457 (Question 4.10: reflectionless measures of the Riesz transform; K is not mentioned). None is relevant for the claims.
+* **December 2026.** I scanned the arXiv listings of November and December 2026 (up to 21 December) in math.CA, MG, AP, CV and FA by title (about 5300 entries with cross-lists), and made abstract searches for reflectionless measures, Huovinen, Menger curvature, odd kernels, David–Semmes. Nothing on K, on AD-regular examples or on an identity like (2).
+  Nearest (abstracts read): M. Cao, arXiv:2612.21895 (David–Semmes problem in the Heisenberg group, Riesz kernels), Bate–Hyde–Schul, 2612.24157 (metric planes), Chen–Liu–Liu, 2609.32179 (rigidity of reflectionless Riesz measures under finite energy), Tolsa's survey 2607.16457 (Question 4.10: reflectionless measures of the Riesz transform; K is not mentioned). None is relevant for the claims.
 
 **Novelty verdict:** A, B, C, D, E: NEW AS FAR AS WE CAN TELL, with the credits in F5.
 

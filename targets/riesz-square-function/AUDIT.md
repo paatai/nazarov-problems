@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 ## Files
 | File | md5 | Content |
 |---|---|---|
-| `constructor_A.md` | 267d8152812c8b2f0ca3ec6e19e51d28 at the audit; now da2cb93c132a3c7750c1d43b8967b98e (new last section "Errata after the audit") | Theorems 1–6, Corollary 7, with proofs |
+| `constructor_A.md` | 267d8152812c8b2f0ca3ec6e19e51d28 at the audit; now 6593ef59e9e1102d79dca4d929e73e71 (new last section "Errata after the audit") | Theorems 1–6, Corollary 7, with proofs |
 | `constructor_A2.md` | 304690596c789f0bf0359966102f2e5d | Propositions A.1, A.2, Lemma A.4; literature record; LaTeX |
 | `audit_hostile_A.md` | 1aa40edf1d254ce954de44605d535f6c | hostile audit of both files (final 23:26 PT, 21 December) |
 | `blind_statements_A.md` | bc8f700b8d25d68be2625594ed30a92e | statements given to the second reader |

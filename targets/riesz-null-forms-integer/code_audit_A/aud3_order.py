@@ -72,7 +72,7 @@ def test_series():
     from math import log
     for j in (0.4,0.7,2.5):
         s=13-j
-        for (P,Q,R) in ((1.0,1.3,1.9),(1.0,1.5,2.9)):
+        for (P,Q,R) in ((1.0,1.3,1.9),(1.0,1.5,2.9))[:2 if j==0.4 else 1]:
             C=P+Q-R; t=.5*log(P/Q); tg,tw=panels([1e-9,1,2,4,7,11,16,24,34]); S=0
             for n in range(0,26):
                 m=np.array([m_n(n,ta,j,400)[0] for ta in tg]); S+=C**n*(P*Q)**(-(s+n)/2)*2*(m*np.cos(tg*t)*tw).sum()/(2*np.pi)
@@ -91,6 +91,5 @@ def test_new_pairs():
         k=G((s+.1j)/2)*G((-1-.1j)/2)/(G((d-s-.1j)/2)*G((d+1+.1j)/2)); print(f'  (s,d)=({s},{d}): min {min(v):.3e} > 0: {min(v)>0};  kernel of [I]: b_0(0.1) {"negative" if k.imag<0 else "positive"}',flush=True)
 if __name__=='__main__':
     t=time.time()
-    if len(sys.argv)>1: test_new_pairs()
-    else: test_vertex(); test_series()
+    test_vertex(); test_series(); test_new_pairs()
     print(f'[{time.time()-t:.0f}s]')

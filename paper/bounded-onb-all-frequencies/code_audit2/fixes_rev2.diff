@@ -1,5 +1,5 @@
---- a/main.tex	2026-12-22 10:54:00.062533707 +0000
-+++ b/main.tex	2026-12-22 10:57:31.221947009 +0000
+--- a/main.tex
++++ b/main.tex
 @@ -88,7 +88,7 @@
  There is an absolute constant $C$ such that for every multiset $\Xi$ of $N\ge1$ real numbers $H(\Xi)$ has a basis $u_1,\dots,u_N$ that is orthonormal in $L^2(3I)$ and satisfies $\sup_{x\in I}|u_j(x)|\le C$ for $1\le j\le N$.
  \end{maincor}
@@ -29,7 +29,7 @@
  
  \subsection{Questions}\label{ss:open}
 -The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem, and we do not know whether the average over the parameter and the Haar matrices are necessary. \emph{Is there an absolute constant $C$ such that $|v(x)|\le Cd(x)^{-1/2}$ on $J$ for all $Z$ and $J$ and for all normalized eigenvectors $v$ of the operator $\frac12(D+D^*)$ on $H(Z)\subset L^2(J)$?}
-+The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2 of the arXiv version]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem, and we do not know whether the average over the parameter and the Haar matrices are necessary. \emph{Is there an absolute constant $C$ such that $|v(x)|\le Cd(x)^{-1/2}$ on $J$ for all $Z$ and $J$ and for all normalized eigenvectors $v$ of the operator $\frac12(D+D^*)$ on $H(Z)\subset L^2(J)$?}
++The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2 of the arXiv version]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem, and we do not know whether the average over the parameter and the Haar matrices are necessary.
  
  \section{Proof of Theorem~\ref{thm:main}}\label{s:main}
  

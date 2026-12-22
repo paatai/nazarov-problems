@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of the addendum `constructor_A2.md` (Theorem S, Corollaries S1 and S2)
 
-Audited file: `constructor_A2.md`, md5 `c7aa0fd1e00d33cff2331ecab8c07106` (unchanged during the audit). Audit: 22 December 2026, 01:40–03:20 PT. No `blind_*` file of this target was opened. Notation: \(n\ge3\), \(p_0=\frac n{n-2}\), \(\Gamma\) the fundamental solution, \(N=\Gamma*\mathbf 1_\Omega\).
+Audited file: `constructor_A2.md`, md5 `c7aa0fd1e00d33cff2331ecab8c07106`. Audit: 22 December 2026, 01:40–03:20 PT; the verdicts are those of the version of 02:49 PT, later changes concern only the optional §5a and wording. At 03:10 PT the recorder appended errata to the addendum (md5 now `d4b5c6be292c902ff8e4a7618628f2b0`, text above them unchanged); they agree with this report. No `blind_*` file of this target was opened before the verdicts were on file. Notation: \(n\ge3\), \(p_0=\frac n{n-2}\), \(\Gamma\) the fundamental solution, \(N=\Gamma*\mathbf 1_\Omega\).
 
 ## 1. Verdicts
 
@@ -77,7 +77,7 @@ For radial decreasing \(g\), (E2) is Hardy's inequality \(\int|x|^2|\nabla\varph
 
 ## 6. Accepted wording
 
-The result does not answer a question of N029. It fits better into the sheet of N023 (fixed points), as a remark:
+The result does not answer a question of N029. (03:15 PT: recorded in the meantime as item (xiii) of the sheet N029; I have read this item: correct.) If it is also wanted on the sheet of N023 (fixed points), I accept this remark:
 
 ```latex
 \emph{Superlevel sets of fixed points.} Let $n\ge3$ and $p_0=\frac n{n-2}$. If $f\ge0$ is superharmonic on $\R^n$, then $t\mapsto t^{p_0}\,|\{f>t\}|$ is non-increasing on $(0,\infty)$; equivalently, $r^{n-2}f^*(r)$ is non-decreasing, where $f^*$ is the symmetric decreasing rearrangement of $f$. For $f=|x|^{2-n}$ the function is constant. The same holds for every $0\le f\in L^1_{\rm loc}(\R^n)$ with $M_0f=f$ a.e., where $M_0$ is the centered maximal operator of any centrally symmetric convex body $K$, because a linear image of $f$ is then superharmonic. This is a quantitative form of the known fact that $M_0$ has no non-zero fixed point in $L^p(\R^n)$ for $p\le p_0$. Idea: let $\Omega=\{f>t\}$ and let $N$ be the Newtonian potential of $\mathbf 1_\Omega$. Tkachev's sharp inequality $|\nabla N|^2\le\frac{n-2}nN$, Green's identity $\int_{\partial\Omega}N|\nabla f|\,dS\le t|\Omega|$ and the Cauchy--Schwarz inequality give $\int_{\partial\Omega}|\nabla f|^{-1}dS\ge\frac n{n-2}\,\frac{|\Omega|}t$; integrate over $t$. For the equilibrium potential $u$ of a bounded open set $\Omega$ with smooth boundary this reads $\int_{\partial\Omega}|\partial_\nu u|^{-1}dS\ge\frac n{n-2}|\Omega|$, with equality for balls only. The planar analogue for Green functions is due to B\l ocki and Zwonek (2015), where the isoperimetric inequality is enough. New for $n\ge3$ as far as we can tell.

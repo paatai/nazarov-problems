@@ -1,0 +1,56 @@
+--- a/main.tex
++++ b/main.tex
+@@ -163,5 +163,5 @@
+ 
+ \subsection{Questions}\label{ss:open}
+-The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2 of the arXiv version]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem, and we do not know whether the average over the parameter and the Haar matrices are necessary.
++The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2 of the arXiv version]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem, and we do not know whether the average over the parameter is necessary. An orthonormal basis that consists of eigenvectors of $\frac12(D+D^*)$ does not always have the property in Theorem~\ref{thm:main}, even if the frequencies are real and separated (Proposition~\ref{prop:single}).
+ 
+ \section{Proof of Theorem~\ref{thm:main}}\label{s:main}
+@@ -381,4 +381,46 @@
+ \end{proof}
+ 
++\subsection{Single eigenfunctions}\label{ss:single}
++In \eqref{eq:goods} the eigenfunctions are estimated in the mean. A single eigenfunction can be large, even if the frequencies are real and separated.
++
++\begin{proposition}\label{prop:single}
++Let $J=(-\frac12,\frac12)$. For every $K$ there are a finite set $Z\subset\R$ whose points have mutual distances of at least $\pi$, and a normalized eigenvector $v$ of the operator $\frac12(D+D^*)$ on $H(Z)\subset L^2(J)$ with $\sup_Jd\,|v|^2\ge K$.
++\end{proposition}
++
++\begin{proof}
++Let $n\ge1$, $\delta=\frac1{10}$, $r_j=(-1)^j\delta/|j|$ for $1\le|j|\le n$, and let $r_0$ be the number with $\sum_{|j|\le n}r_j=1$. Then $1\le r_0\le1+2\delta$.
++
++\emph{The frequencies.} The function $R(\zeta)=\sum_{|j|\le n}r_j(\zeta-2\pi j)^{-1}$ is odd, because $r_{-j}=r_j$. Let $y=k\pm\frac14$ with $1\le k\le n$. Since $y/(y-j)=1+j/(y-j)$,
++\[
++2\pi y\,R(2\pi y)=\sum_{|j|\le n}\frac{r_jy}{y-j}=1+\delta\sum_{j=1}^n(-1)^j\Bigl(\frac1{y-j}-\frac1{y+j}\Bigr).
++\]
++The sum of $(-1)^j/(y-j)$ over $j<y$, the same sum over $j>y$, and the sum of $(-1)^j/(y+j)$ are alternating sums of monotone sequences. So their moduli are at most $4$, $4$ and $1$, and $R(2\pi y)>0$. For $1\le k\le n$ the function $R$ has exactly one pole in the interval $(2\pi k-\frac\pi2,2\pi k+\frac\pi2)$, the simple pole $2\pi k$. It tends to $-\infty$ on one side of this pole, and it is positive at the end points of the interval. So it has a zero $\xi_k\ne2\pi k$ in this interval. The product of $R$ and $\zeta\prod_{k=1}^n(\zeta^2-4\pi^2k^2)$ is a polynomial of degree $2n$. So its zeros are $\pm\xi_1,\dots,\pm\xi_n$, and they are simple. Note that $\sin(\xi_k/2)\ne0$.
++
++\emph{The eigenvector.} For $M>n$ let $Z_M$ consist of $0$, of $\pm\xi_1,\dots,\pm\xi_n$, and of the numbers $2\pi j$ with $n<|j|\le M$. These points have mutual distances of at least $\pi$. Let $A=\frac12(D+D^*)$ on $H(Z_M)\subset L^2(J)$. Since $Z_M=-Z_M$, the reflection $x\mapsto-x$ acts on $H(Z_M)$. It anticommutes with $D$, and hence with $D^*$ and $A$. So $A$ maps the space of the even functions in $H(Z_M)$, which has dimension $M+1$, to the space of the odd ones, which has dimension $M$. Therefore there is an even function $v_M\in H(Z_M)$ with $Av_M=0$ and $\|v_M\|=1$. We write $\hat f(\zeta)=\int_Jf(x)e^{-i\zeta x}dx$. For $\xi\in Z_M$ and $f(x)=e^{i\xi x}$ an integration by parts gives
++\[
++0=2\ip{Av_M}f=\ip{Dv_M}f+\ip{v_M}{Df}=2\ip{v_M}{Df}-iv_M(\tfrac12)\bigl(e^{-i\xi/2}-e^{i\xi/2}\bigr),
++\]
++that is,
++\begin{equation}\label{eq:kernelv}
++\xi\,\hat v_M(\xi)=v_M(\tfrac12)\,\sin\tfrac\xi2\qquad(\xi\in Z_M).
++\end{equation}
++
++\emph{The limit $M\to\infty$.} Let $U$ be the space of the even functions in the span of $1,e^{\pm i\xi_1x},\dots,e^{\pm i\xi_nx}$. By \eqref{eq:kernelv}, $\hat v_M(2\pi j)=0$ for $n<|j|\le M$. So $v_M=T_Mu_M$ with $u_M\in U$, where $T_Mu(x)=u(x)-\sum_{n<|j|\le M}\hat u(2\pi j)e^{2\pi ijx}$. The Fourier series of an even smooth function on $[-\frac12,\frac12]$ converges uniformly to this function. So $T_Mu$ converges uniformly to $Tu(x)=\sum_{|j|\le n}\hat u(2\pi j)e^{2\pi ijx}$ for $u\in U$. The map $T$ is injective on $U$. Indeed, let $u(x)=\sum_\xi a_\xi e^{i\xi x}$ and $Tu=0$. Then for $0<|j|\le n$
++\[
++0=(-1)^j\hat u(2\pi j)=\sum_{\xi\ne0}\frac{2a_\xi\sin(\xi/2)}{\xi-2\pi j} .
++\]
++A sum $\sum_{\xi\ne0}b_\xi(\xi-\zeta)^{-1}$ over the $2n$ numbers $\pm\xi_k$ with $2n$ different zeros vanishes identically. So $a_\xi=0$ for $\xi\ne0$, and $a_0=\hat u(0)=0$. Since $U$ has finite dimension, it follows that the sequence $(u_M)$ is bounded, and a subsequence of $(v_M)$ converges uniformly on $J$ to a function $v(x)=\sum_{|j|\le n}c_je^{2\pi ijx}$. It is even, $\|v\|=1$, and $\xi_k\hat v(\xi_k)=v(\frac12)\sin(\xi_k/2)$ for $1\le k\le n$ by \eqref{eq:kernelv}.
++
++\emph{The function $v$.} Let $\omega=v(\frac12)=\sum_{|j|\le n}(-1)^jc_j$. Since $\hat v(\zeta)=2\sin\frac\zeta2\sum_{|j|\le n}(-1)^jc_j(\zeta-2\pi j)^{-1}$, the odd function
++\[
++\sum_{|j|\le n}\frac{(-1)^jc_j}{\zeta-2\pi j}-\frac\omega{2\zeta}
++\]
++vanishes at $\pm\xi_1,\dots,\pm\xi_n$. So it is equal to $\kappa R(\zeta)$ with a constant $\kappa$. A comparison of the residues gives $(-1)^jc_j=\kappa r_j$ for $j\ne0$ and $c_0-\frac\omega2=\kappa r_0$. The sum of these equations is $\frac\omega2=\kappa$. Hence $c_0=\kappa(1+r_0)$, and
++\[
++v(x)=\kappa\Bigl(1+r_0+2\delta\sum_{j=1}^n\frac{\cos2\pi jx}j\Bigr) .
++\]
++From $1=\|v\|^2=|\kappa|^2\bigl((1+r_0)^2+2\delta^2\sum_{j\le n}j^{-2}\bigr)\le5|\kappa|^2$ we get $|v(0)|\ge2\delta5^{-1/2}\sum_{j\le n}\frac1j\ge\frac1{12}\log n$. Since $d(0)=\frac12$ and $v_M(0)\to v(0)$ along the subsequence, the proposition follows.
++\end{proof}
++
+ \section{Where a frequency set can be cut}\label{s:obstacle}
+ 

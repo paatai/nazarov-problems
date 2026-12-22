@@ -1,0 +1,10 @@
+1  oblique prisms (40 random):
+   3|K| = int h_K dM                    max error 1.6e-12
+   c h_K = 1/2 int|u.n|dN, c = 8|K|     max error 2.4e-12
+   c^2 M = Phi(N)                       max error 8.9e-13
+   D = 6|Pi K| = 6c|K|                  max error 2.1e-13
+   law of X = m                         max error 1.0e-12
+   law of A = m'                        max error 3.4e-10
+2  Lemma 3.2: 1262 cases, min T = 0, min T with d(x)=1 and y,z not on l(x): 1
+3  Theorem 3, 600 configurations: |gap - I| <= 1.3e-15; near-pencils |gap| <= 2.2e-16; others gap >= 4.2e-04; Remark 5.2 error 5.7e-15
+4  Proposition 4, 300 matrices: max error 1.1e-08

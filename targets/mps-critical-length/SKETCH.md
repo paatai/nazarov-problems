@@ -116,3 +116,12 @@ on I (Gram matrices, code_A/gram_dyadic.py), but the biorthogonal functions need
 later run in another coset by about |p_l(1/2)e(θ_m) - p_l(-1/2)| |G_l(1/2)|/λ_k, and the telescoping of the MPS damping bounds the sum over l
 only by O(1/ε)/λ_k. Vanishing at the end points to the needed order conflicts with the local A_2 condition at junctions. **Fails; the end
 points are again the obstacle**, in agreement with constructor_A2.md, §7.
+
+**Idea 11 (positive, all coefficients; 03:05-03:15 PT).** One lattice coset with short defects. Let R = Λ ∩ (θ+Z) and S = Λ \ R, and let
+the blocks of consecutive elements of S have at most K_0 elements. (1) The MPS dual F_R of the lattice part (integer frequencies, no
+window) leaks onto S; the leakage t_k = F_R^(λ_k) has block ℓ² norms <= C 2^{-q/2}/ε (Bessel for the blocks q' >= q-1, a radial estimate at
+t = 1/2 with the telescoping bound for q' <= q-2). (2) For S there are dual functions Ψ_j with frequencies in Z \ R, exactly orthogonal to R,
+exactly biorthogonal to S, vanishing at t = ±1/2 (decay d^{-2}): Ψ_j^(y) = c sin(πy) Φ(y)/((y-λ_j)(y-m*)), Φ = Π(y-λ_i)/(y-m_i), with missing
+integers m_i next to λ_i and bounded partial sums of m_i - λ_i; each defect block has one spare missing integer. (3) Subtract from F_R a
+damped MPS sum of Ψ_j with targets t_k: this removes the leakage with errors O(1/r) without logarithm. Expected: c(K_0) for ALL complex
+coefficients. To be written with full proof (constructor_A4.md).

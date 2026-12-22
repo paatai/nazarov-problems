@@ -1,0 +1,34 @@
+Curated by Paata Ivanisvili
+d=3 q=3      order  4  True  leading coefficient -0.10502
+d=3 q=3 p=5  order  6  True  leading coefficient -0.425048
+d=3 q=3 p=7  order  8  True  leading coefficient -0.640418
+d=3 q=5      order  8  True  leading coefficient -0.408463
+d=3 q=5 p=7  order 10  True  leading coefficient -1.34782
+d=4 q=3      order  4  True  leading coefficient -0.112022
+d=4 q=3 p=5  order  6  True  leading coefficient -0.388615
+d=4 q=3 p=7  order  8  True  leading coefficient -0.520467
+d=4 q=5      order  8  True  leading coefficient -0.328052
+d=4 q=5 p=7  order 10  True  leading coefficient -0.977686
+d=5 q=3      order  4  True  leading coefficient -0.118148
+d=5 q=3 p=5  order  6  True  leading coefficient -0.358634
+d=5 q=3 p=7  order  8  True  leading coefficient -0.432282
+d=5 q=5      order  8  True  leading coefficient -0.270306
+d=5 q=5 p=7  order 10  True  leading coefficient -0.735174
+d=6 q=3      order  4  True  leading coefficient -0.129625
+d=6 q=3 p=5  order  6  True  leading coefficient -0.349754
+d=6 q=3 p=7  order  8  True  leading coefficient -0.383253
+d=6 q=5      order  8  True  leading coefficient -0.238279
+d=6 q=5 p=7  order 10  True  leading coefficient -0.596281
+d=7 q=3      order  4  True  leading coefficient -0.147685
+d=7 q=3 p=5  order  6  True  leading coefficient -0.358634
+d=7 q=3 p=7  order  8  True  leading coefficient -0.360235
+d=7 q=5      order  8  True  leading coefficient -0.223003
+d=7 q=5 p=7  order 10  True  leading coefficient -0.516919
+all exact
+direct sections: (m2-m1)/(claimed leading term)
+d=3 q=3 p=5  s=0.200: 0.97319  s=0.100: 0.99259  s=0.050: 0.99810
+d=3 q=3 p=7  s=0.200: 0.92656  s=0.100: 0.98020  s=0.050: 0.99490
+d=4 q=3 p=5  s=0.200: 0.96255  s=0.100: 0.98972  s=0.050: 0.99737
+d=4 q=3 p=7  s=0.200: 0.92222  s=0.100: 0.97904  s=0.050: 0.99440
+d=5 q=3 p=5  s=0.200: 0.95270  s=0.100: 0.98718  s=0.050: 0.99673
+d=5 q=3 p=7  s=0.200: 0.91620  s=0.100: 0.97748  s=0.050: 0.99409

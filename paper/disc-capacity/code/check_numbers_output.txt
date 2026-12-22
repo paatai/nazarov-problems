@@ -7,15 +7,15 @@ PASS Lemma 4.1(i), potential of mu_a: error 4.4e-16
 PASS Lemma 4.1(ii), radius of the disc: error 3.4e-15
 PASS delta <= log(1/eps) for all m, delta in the family: 400000 parameters
 PASS Step 1, N <= 6 rho: largest N/rho = 4.368
-PASS Theorem 1.3(b), quotient <= 6/c: largest c*quotient = 1.090
-PASS Theorem 1.3(b), quotient <= 24 if c delta >= rho: largest quotient = 4.818
-PASS Theorem 1.3(a), quotient >= k0 exp(-3/2): smallest quotient = 1.000
-PASS Theorem 1.1, quotient >= k0 exp(-3/2)/2: smallest quotient = 1.000
+PASS Theorem 1.4(b), quotient <= 6/c: largest c*quotient = 1.090
+PASS Theorem 1.4(b), quotient <= 24 if c delta >= rho: largest quotient = 4.818
+PASS Theorem 1.4(a), quotient >= k0 exp(-3/2): smallest quotient = 1.000
+PASS Theorem 1.2, quotient >= k0 exp(-3/2)/2: smallest quotient = 1.000
 PASS every pair with delta <= log(1/eps) occurs (bisection)
 PASS limit 4^(1-c), c = 0.3, delta = 1.0: 2.639016, 2.639016
 PASS limit 4^(1-c), c = 0.7, delta = 0.2: 1.515717, 1.515717
 PASS factor 1/c is present for delta = m <= c: c*quotient between 0.308 and 1.007
-PASS Corollary 5.4(b) on the family: smallest quotient 5.975
+PASS Corollary 5.3(b) on the family: smallest quotient 5.975
 PASS Proposition 6.1, R = 0.5, delta = 1.0, c = 0.5: degree 15
 PASS Proposition 6.1, R = 0.2, delta = 0.3, c = 0.3: degree 41
 ALL PASS

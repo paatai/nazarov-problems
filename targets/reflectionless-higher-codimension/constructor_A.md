@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # AD-regular reflectionless measures for the n-Riesz transform in codimension at least two (N051, N052(b)): partial results
 
-Constructor A. Started Tuesday 22 December 2026, 00:07 PT. This version: 03:12 PT, 22 December 2026.
+Constructor A. Started Tuesday 22 December 2026, 00:07 PT. This version: 03:19 PT, 22 December 2026.
 
 **Status: PARTIAL.** The question (is every n-AD-regular reflectionless measure in R^d, 2<=n<=d-2, a multiple of H^n on an n-plane?) is **not** settled here. Proved for all 2<=n<=d-1: a convexity property of the potential with a sharp case of equality, a quasi-minimality property of the support modulo 2, a flatness criterion of Alt–Caffarelli–Friedman type, and for d=n+2 a half-space theorem.
 Proved for *good pairs* (n,d) (min(n,d-n)<=3, or d<=11, see 1.2): **μ is flat as soon as the boundary modulo 2 of its support has locally finite mass** — for instance if the support is a Lipschitz graph, a bi-Lipschitz image of R^n or a properly embedded Lipschitz submanifold, or if the set S of its singular points is empty or satisfies H^{n-1}(S∩B)<∞ for all balls B. So a non-flat example must have a non-empty singular set with H^{n-1}(S∩B)=∞ for every ball B centred on S.
 Also for good pairs: flatness if the potential has an affine minorant on the support that touches it (in particular if the potential is constant on the support, for all cones, and for measures with nearly equal regularity constants c_0, C_0), and connectedness properties of the support.
 What is missing for the full answer is stated as one precise lemma in Section 10. *Not claimed:* flatness in general; existence of non-flat examples; anything about measures that are not AD-regular.
 
-The results for good pairs use the positivity of a quadratic form proved in `targets/riesz-square-function/constructor_A.md` (audited in this project, not refereed). The codimension one case n=d-1 (Theorem 1 of `targets/constant-potential-flat`, also audited here and not refereed) is used in the equality case of Theorem 1 and in Theorems 3 and 4. Uniform rectifiability (N046) is not used.
+The results for good pairs use the positivity of a quadratic form proved in `targets/riesz-square-function/constructor_A.md` (hostile audit and blind reconstruction in this project: valid; not refereed). The codimension one case n=d-1 (Theorem 1 of `targets/constant-potential-flat`, same status) is used in the equality case of Theorem 1 and in Theorems 3 and 4. Uniform rectifiability (N046) is not used.
 
 ---
 
@@ -45,7 +45,7 @@ If the left side is 0 for one X and one E, then μ is flat.
 
 **Theorem 6 (good pairs; boundary modulo 2).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0). Then μ(S)=0 and S is porous in Σ; let ∂[Σ] be the boundary of the n-chain modulo 2 defined by Σ, a flat (n-1)-chain supported in S.
 (a) If x in S and r>0, then ∂[Σ] has infinite mass in B(x,r), and H^{n-1}(S∩B(x,r))=∞.
-(b) If ∂[Σ] has finite mass in every ball, then μ is flat. In particular μ is flat if S=∅; if H^{n-1}(S∩B)<∞ for every ball B; if Σ=f(R^n) with a bi-Lipschitz map f: R^n->R^d (for example a Lipschitz graph, with any constant); or if Σ is a properly embedded n-dimensional Lipschitz submanifold of R^d.
+(b) If ∂[Σ] has finite mass in every ball, then μ is flat. In particular μ is flat if S=∅; if H^{n-1}(S∩B)<∞ for every ball B; if Σ=f(R^n) with a bi-Lipschitz map f: R^n->R^d (for example a Lipschitz graph, with any constant); or if Σ is a properly embedded n-dimensional Lipschitz submanifold without boundary (every point of the closed set Σ has a relatively open neighbourhood in Σ that is bi-Lipschitz homeomorphic to an open subset of R^n).
 (c) Consequently, if μ is not flat, then S != ∅ and H^{n-1}(S∩B(x,r))=∞ for all x in S, r>0.
 
 **Theorem 7 (good pairs; connectedness and descent).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0).
@@ -169,8 +169,10 @@ With Step 1, ε->0 and then η->0: H^n(A\Y*)<=C M(Y). Since H^n(A∩Y*)<=M(Y), t
 
 # 6. Theorem 3 (criterion of Alt–Caffarelli–Friedman type) and Theorem 4 (codimension two)
 
-**6.1. The monotonicity formula.** Let N>=3 and let w_1,w_2>=0 be continuous and subharmonic on R^N, w_1w_2=0, w_1(p)=w_2(p)=0. Then
-J(p,r)=r^{-4}Π_{i=1,2}∫_{B(p,r)}|∇w_i|^2|y-p|^{2-N}dy is finite and non-decreasing in r>0 ([ACF84, Lemma 5.1]; [PSU12, Theorem 2.4]). If J(p,.) is constant and positive on (0,∞), there are a unit vector e and a_1,a_2>0 with w_1=a_1((y-p).e)^+, w_2=a_2((y-p).e)^- ([PSU12, Theorem 2.9]; [CS05, Chapter 12]).
+**6.1. The monotonicity formula.** Let N>=3 and let w_1,w_2>=0 be Lipschitz and subharmonic on R^N, w_1w_2=0, w_1(p)=w_2(p)=0. Then
+J(p,r)=r^{-4}Π_{i=1,2}∫_{B(p,r)}|∇w_i|^2|y-p|^{2-N}dy is finite and non-decreasing in r>0 (Alt–Caffarelli–Friedman [ACF84]; I use the formulation of [Pet11, Theorem 2.1]).
+*Case of equality.* If J(p,.) is constant and positive on (0,∞), there are a unit vector e and a_1,a_2>0 with w_1=a_1((y-p).e)^+, w_2=a_2((y-p).e)^-. *Proof.* By [CKS00], in the form [Pet11, Theorem 2.3], for every r the sets {w_i>0}∩∂B(p,r) are complementary half-spheres up to null sets. Let p=0, I_i(r)=∫_{B_r}|∇w_i|^2|y|^{2-N}dy, a^2=∫_{∂B_r}(∂_νw_i)^2, b^2=r^{-2}∫_{∂B_r}w_i^2.
+The first Dirichlet eigenvalue of a half-sphere of S^{N-1} is N-1, so rI_i'(r)>=r^{3-N}(a^2+(N-1)b^2). Integrating |∇w_i|^2<=Δ(w_i^2)/2 against |y|^{2-N} gives 2I_i(r)<=r^{3-N}(2ab+(N-2)b^2)<=r^{3-N}(a^2+(N-1)b^2). So rI_i'>=2I_i for i=1,2, and (log J)'=0 forces equality for a.e. r: ∂_νw_i=w_i/r on ∂B_r, and w_i restricted to ∂B_r is a first eigenfunction of its half-sphere. So w_i is homogeneous of degree 1, its half-sphere does not depend on r, and w_i=a_i(y.e_i)^+ with e_2=-e_1. ∎
 
 **6.2. Proof of Theorem 3.** Let F be the (n+1)-plane of the theorem, F≅R^N, N=n+1>=3, v=u+q with an affine function q, O a component of {X in F: v(X)>0}, and h as in the theorem. Put w_1=v 1_O. It is continuous on F (v=0 on the boundary of O in F), non-negative and Lipschitz. It is subharmonic, because v is subharmonic on O by Theorem 1 and w_1>=0 vanishes off O. Let w_2=h. The sets O and {h>0} are open, non-empty and disjoint, and F is connected.
 So there is p in F outside of both, w_1(p)=w_2(p)=0. J(p,r) is non-decreasing, positive for large r (w_1 and w_2 are not constant), and bounded because w_1,w_2 are Lipschitz. Let J_∞=lim_{r->∞}J(p,r) in (0,∞).
@@ -295,7 +297,7 @@ Two consequences (take ℓ=0 and small r):
 **9.3. The boundary modulo 2.** By 7.6 H^n(S)=0; so for every ball B the set Σ∩B is, up to a null set, a bounded subset of Reg and defines a rectifiable n-chain modulo 2. Its boundary ∂[Σ] is a well defined flat (n-1)-chain on every ball, supported in S. For a ball B let ||∂[Σ]||(B) in [0,∞] be its mass in B.
 
 *Lemma.* (a) If H^{n-1}(S∩B(x,r))<∞, then ||∂[Σ]||(B(x,r'))<∞ for r'<r. (b) Suppose ||∂[Σ]||(B)<∞, B a ball. For a.e. c in R the set Σ^{<c}={y in Σ: u(y)<c} satisfies ∂[Σ^{<c}]=(∂[Σ])⌞{u<c} in B. (c) If μ_j->μ in 𝓡, then [Σ_j]->[Σ] and ∂[Σ_j]->∂[Σ] in the flat topology on compact sets.
-*Proof.* (a) Let θ>0. Cover S∩B̄(x,r') by finitely many balls B(y_i,r_i), y_i in S, r_i<=θ, B(y_i,2r_i) ⊂ B(x,r), Σr_i^{n-1}<=C(H^{n-1}(S∩B(x,r))+1). By (F3) and H^n(Σ∩B(y_i,2r_i))<=Cr_i^n choose r_i' in (r_i,2r_i) such that the slice of Σ by ∂B(y_i,r_i') has mass <=Cr_i^{n-1}. Let W=∪B(y_i,r_i'). In B(x,r') the chain [Σ\W] has boundary only on ∂W, of mass <=CΣr_i^{n-1}, because Σ\W stays away from S. As θ->0, M([Σ∩W])<=CΣr_i^n->0, so ∂[Σ\W]->∂[Σ] as flat chains in B(x,r'). The mass is lower semicontinuous.
+*Proof.* (a) All restrictions and slices are taken in the open set B(x,r)\S, in which [Σ] has locally finite mass and no boundary. Let θ>0. Cover S∩B̄(x,r') by finitely many balls B(y_i,r_i), y_i in S, r_i<=θ, B(y_i,2r_i) ⊂ B(x,r), Σr_i^{n-1}<=C(H^{n-1}(S∩B(x,r))+1). By (F3) and H^n(Σ∩B(y_i,2r_i))<=Cr_i^n choose r_i' in (r_i,2r_i) such that the slice of Σ by ∂B(y_i,r_i') has mass <=Cr_i^{n-1}. Let W=∪B(y_i,r_i'). In B(x,r') the chain [Σ\W] has boundary only on ∂W, of mass <=CΣr_i^{n-1}, because Σ\W stays away from S. As θ->0, M([Σ∩W])<=CΣr_i^n->0, so ∂[Σ\W]->∂[Σ] as flat chains in B(x,r'). The mass is lower semicontinuous.
 (b) For a.e. c, ∂([Σ]⌞{u<c})=(∂[Σ])⌞{u<c}+⟨[Σ],u,c⟩, and the slices satisfy ∫M(⟨[Σ],u,c⟩)dc<=∫|∇^Σu|dH^n=0, because u is locally constant on Reg.
 (c) Near a point z of Reg(μ), (2.2) of [BR] and Lemma 3.4 show that for large j Σ_j is, in a fixed ball B(z,s), a C^1 graph over a part of T_z with small Lipschitz constant, and these graphs converge uniformly to the graph Σ; so [Σ_j]->[Σ] near z. The masses of [Σ_j] and [Σ] in the θ-neighbourhood of S(μ) in a fixed ball are arbitrarily small for small θ and large j, because μ(S(μ))=0 and μ_j->μ weakly. ∂ is continuous in the flat topology. ∎
 
@@ -310,7 +312,7 @@ By 9.3(b) for μ_∞, for a.e. c, ∂([V]⌞{u_∞<c})=∂∂[Σ_∞^{<c}]=0, an
 **9.6. Proof of Theorem 6.** (a) Let x in S, r>0. By 9.5 ||∂[Σ]||(B(x,r))=∞, and then H^{n-1}(S∩B(x,r))=∞ by 9.3(a) (with r/2 in place of r'). (b) If ||∂[Σ]||(B)<∞ for all balls, then S=∅ by 9.5. *If S=∅, then μ is flat:* now ∂[Σ]=0. Let μ_∞ be a blow-down of μ. By 9.3(c) ∂[Σ_∞]=0, and by 9.4 S(μ_∞)=∅. By 3.5(b) μ is flat. (c) If μ is not flat, then S != ∅ by (b), and (a) applies.
 *The examples in (b).* If Σ=f(R^n) with f bi-Lipschitz (or f locally Lipschitz, injective and proper), then [Σ]=f_#[R^n], so ∂[Σ]=f_#∂[R^n]=0. The same holds locally if Σ is a closed set that is locally the image of an open subset of R^n under a bi-Lipschitz map (a properly embedded Lipschitz submanifold). ∎
 
-*Remark 9.7 (other coefficients).* Let G be a finite abelian group with the norm |g|=1 for g != 0. The proofs of Theorem 2 and of 9.3–9.6 work with chains with coefficients in G (Fleming; White) if one replaces [Σ] by g[Σ] with a locally constant function g: Reg->G\{0}; for limits one uses that G is finite. So μ is flat if Σ carries such a G-cycle. For example, a set in which exactly three sheets meet along each edge of locally finite measure is covered with G=Z/3 whenever the sheets can be oriented consistently. (I use this remark nowhere.)
+*Remark 9.7 (other coefficients).* Let G be a finite abelian group with the norm |g|=1 for g != 0. The proofs of Theorem 2 and of 9.3–9.6 work with chains with coefficients in G (Fleming; White) if one replaces [Σ] by g[Σ] with a function g: Reg->G\{0} that is locally constant with respect to local orientations of Reg; for limits one uses that G is finite. So μ is flat if Σ carries such a G-cycle. For example, a set in which exactly three sheets meet along each edge of locally finite measure is covered with G=Z/3 whenever the sheets can be oriented consistently. (I use this remark nowhere.)
 
 **9.8. Proof of Theorem 7(a) (components of Σ).** It is enough to prove: *for c in R∪{+∞} the closed set Σ_c={x in Σ: u(x)<=c} has no non-empty compact relatively open subset.* [If a component of Σ_c were contained in an open ball B, then in the compact space Σ_c∩B̄ the component of one of its points x would be the intersection of the relatively clopen sets that contain x; so one of these sets would not meet ∂B, and it would be a compact relatively open subset of Σ_c.]
 Let K be such a subset, m=min_Ku, K_0={x in K: u(x)=m}. If m<c, a neighbourhood of K_0 in Σ is contained in K, so every x in K_0 is a local minimum of u|_Σ. If m=c, then K_0=K, and every y in Σ near a point x of K satisfies u(y)>c or y in K; again x is a local minimum of u|_Σ. By (9.1) K_0 ⊂ Reg. Near a point of K_0, u=m on Σ, and these points of Σ belong to K_0. Hence K_0 is compact, relatively open in Σ and contained in Reg. This contradicts Corollary 5.3(a). ∎
@@ -328,13 +330,13 @@ Let K be such a subset, m=min_Ku, K_0={x in K: u(x)=m}. If m<c, a neighbourhood 
 
 **Missing lemma.** *There is no μ in 𝓡(d,n,c_0,C_0), 2<=n<=d-2, with 0 in S(μ) and H^{n-1}(S(μ)∩B(x,r))=∞ for all x in S(μ), r>0.*
 
-For good pairs the missing lemma is equivalent to a positive answer (Theorem 6(c),(d)). Any of the following would be enough (good pairs):
+For good pairs the missing lemma is equivalent to a positive answer (Theorem 6(c); translate a point of S to 0). Any of the following would be enough (good pairs):
 - (L1) a bound μ({x in B(0,1): dist(x,S)<δ})<=Cδ for all δ>0 and all μ in 𝓡 (this gives H^{n-1}(S∩B)<∞). The porosity (7.6) gives only the power δ^{c} with a small c>0;
 - (L2) the boundary modulo 2 of Σ is always zero, or always of locally finite mass;
 - (L3) at every point x of S some affine function supports u|_Σ from below at x along one sequence of scales tending to 0 or ∞ (Theorem 5 applied to a limit).
 
-**10.2. Picture of a hypothetical counterexample.** By Theorem 6 its blow-downs are "foams": regular sheets of all sizes, on each of which u is constant, which are attached along (n-1)-dimensional edges to a closed set S of dimension in [n-1,n); every edge is an accumulation set of sheets with other values of u; the total mass of the edges is infinite near every point of S; and from every point of S one can descend inside S at a linear rate, at all scales. Seen from a point of S the measure is not close to a cone at any scale (Lemma 7.5 and Theorem 5).
-In dimension n=1 such a set does not exist, because then H^1(S)=0 while 9.5(d) gives H^1(S∩B)>0.
+**10.2. Picture of a hypothetical counterexample.** By Theorems 6 and 7 it and its blow-downs are "foams": regular sheets of all sizes, on each of which u is constant, which are attached along (n-1)-dimensional edges to a closed set S of dimension in [n-1,n); every edge is an accumulation set of sheets with other values of u; the total mass of the edges is infinite near every point of S; and from every point of S one can descend inside S at a linear rate, at all scales. Seen from a point of S the measure is not close to a cone at any scale (Lemma 7.5 and Theorem 5).
+In dimension n=1 such a set does not exist, because then H^1(S)=0 (S is null for μ), while the argument of 9.10 gives H^1(S∩B)>0.
 
 **10.3. What was tried and why it fails.**
 1. *A maximum principle for |∇u|^2.* For n=d-1 this function is subharmonic across Reg and gives the theorem. For m=d-n>=2, (1/2)Δ|∇u|^2=|D^2u|^2+(m-1)∇u.∇∫|X-y|^{-n-1}dμ has no sign; the corresponding quadratic form in μ, with centre X off Σ, is not positive on positive measures.
@@ -344,3 +346,58 @@ The same happens for the maximum of (u(x,r)-u(x))/r. A proof by a quadratic cert
 4. *Exit times.* By Theorem 1 u(x)<=E u(X_τ) for (n+1)-dimensional controlled diffusions. This contradicts 9.1 if from every x in S the set {u<=u(x)-cr} is hit before leaving B(x,r) with probability >=1-o(1); the known geometry of S gives only a positive probability.
 5. *Energy identity with two exponents* (`targets/reflectionless-square-function`): at density dimension n the main term diverges and the finite part has no sign.
 6. *Counterexamples.* Products with R^{n-1} reduce to n=1 and are flat. Cones are flat (good pairs). For n=2, d=4 unions of orbits {|z_1|=a_i,|z_2|=b_i} of the torus, periodic under a dilation: the two scalar force components on each orbit were computed with elliptic integrals (`code_A/torus_forces.py`, `code_A/torus_search.py`); with 1 to 4 orbits per period and densities bounded below no equilibrium was found, the forces always point outward. [numerical, not a proof]
+
+# 11. Literature
+
+Searched 03:12–03:13 PT on 22 December 2026 (six queries), after Sections 3–9 were written. No result from a public copy of this repository appeared.
+
+- *The question.* Jaye–Nazarov, arXiv:1309.6661, Question 1.2(2); Tolsa, arXiv:2607.16457 (ICM 2026 survey), Question 4.10: for 2<=n<=d-1 the answer is not known even for AD-regular measures (read in the text). n=1: Jaye–Nazarov, Lecture Notes in Math. 2116 (2014) 199–229. Their definition requires in addition that the Riesz transform is bounded on L^2(μ); here this is not assumed, so the class is not smaller.
+- *Nearest results.* Chen–Liu–Liu, arXiv:2609.32179 (September 2026; read: abstract, introduction, statements of Theorems 1.1–1.4). Theorem 1.1: a reflectionless measure with finite orthogonal energy relative to an n-plane P lies in a translate of P. Theorem 1.2: flatness for Lipschitz graphs of φ with finite homogeneous H^{1/2} seminorm and density in a_∞+L^2. Theorem 1.3: flatness if the measure is flat outside a ball.
+  Theorem 6(b) contains the graph case for AD-regular measures and good pairs without any assumption on φ or on the density at infinity (Theorem 1.2 there has no restriction to good pairs). For n=d-1 the graph case is contained in `targets/constant-potential-flat`.
+- *N046.* The preprint DOI 10.83295/x64v-efgw (October 2026) proves uniform rectifiability for all 2<=n<=d-2. Together with the L^2 boundedness it would give Lemma 7.6 for all pairs; it is not used here.
+- *Plurisubharmonicity.* The notion (n+1)-plurisubharmonic (sum of the n+1 smallest eigenvalues of the Hessian >=0), its characterization by restriction to planes and minimal submanifolds, and the fact that the kernels -|x|^{2-p} are p-plurisubharmonic are due to Harvey and Lawson, arXiv:1111.3895 (Indiana Univ. Math. J. 62 (2013) 149–169), Proposition 2.3 and Theorem 2.12. So the first part of Theorem 1 is a direct observation; its use for reflectionless measures was not found.
+- *Monotonicity formula.* Alt–Caffarelli–Friedman, Trans. Amer. Math. Soc. 282 (1984) 431–461; case of equality: Caffarelli–Karp–Shahgholian, Ann. of Math. 151 (2000) 269–292, quoted from Petrosyan's lecture notes [Pet11], Theorems 2.1 and 2.3 (read; the originals were not read). The linear form in the case of equality is derived in 6.1.
+- *Chains.* Fleming, Trans. Amer. Math. Soc. 121 (1966) 160–186, Theorem 10.1 (read): over a finite group every flat chain of finite mass is rectifiable. White, Ann. of Math. 150 (1999) 165–184.
+- *Quasi-minimal sets*: David–Semmes, Mem. Amer. Math. Soc. 687 (2000). Theorem 2 is a homological version relative to the boundary; I did not find it for supports of reflectionless measures.
+
+*Reference keys.* [BR] `targets/constant-potential-flat/blind_reconstruction_A.md`, md5 71f21cd24cbeeb1fb0df4247ee0e3d44. [CF] `targets/constant-potential-flat/constructor_A.md`, md5 1a49dee919d4feaf073ec4914068af4d (Theorem 1; second proof in [BR], Section 5). [RSF] `targets/riesz-square-function/constructor_A.md`, md5 6593ef59e9e1102d79dca4d929e73e71.
+[ACF84] H. W. Alt, L. A. Caffarelli, A. Friedman, Trans. Amer. Math. Soc. 282 (1984) 431–461. [CKS00] L. A. Caffarelli, L. Karp, H. Shahgholian, Ann. of Math. (2) 151 (2000) 269–292. [Pet11] A. Petrosyan, Monotonicity formulas and obstacle type problems, lecture notes, Berkeley, January 2011. [Fle66] W. H. Fleming, Trans. Amer. Math. Soc. 121 (1966) 160–186. [Federer] H. Federer, Geometric Measure Theory, Springer 1969, 4.2.26 (chains modulo ν).
+
+**Verdict.** Theorems 2–7: NEW AS FAR AS WE CAN TELL (short search). Theorem 1: the inequality is immediate from Harvey–Lawson; the equality statement is new only through the codimension one theorem.
+
+# 12. Steps an auditor should attack first
+
+1. Lemma 7.2 (exact identity (7.4)): the principal value argument and the cancellation of the tail terms with (3.2).
+2. Lemma 8.2(a): the computation ∫h_0dσ=0 for cones with vanishing potential, including the integration by parts and the use of ∫ω dσ=0. This is what makes the constant potential case work.
+3. Theorem 2, Steps 1–3: the first variation bound (F2) for minimizers modulo 2, ∇u_ε->0 on Reg, and the lower density bound of M at points of A\Y*.
+4. Lemma 9.5: the blow-up at a rectifiability point of ∂[Σ], the identity S(μ_∞)=V, and 9.3(c).
+5. The import (7.2) from [RSF]: Q_x(ν)>=0 for finite measures supported away from x, and the comparison with square functions.
+6. Theorem 3: strong convergence of gradients and the case of equality.
+
+# 13. Proposed sheet text (LaTeX), for N051 and N052(b)
+
+```latex
+\paragraph{Our progress, codimension at least two (22 December 2026; internal, not refereed).}
+Let $2\le n\le d-2$ and let $\mu$ be an $n$-AD-regular reflectionless measure for the $n$-Riesz transform in $\mathbb R^d$, $\Sigma=\operatorname{supp}\mu$, and let $S\subset\Sigma$ be the closed set of points at which $\Sigma$ is not close to an $n$-plane at any small scale.
+Call $(n,d)$ \emph{good} if $\min(n,d-n)\le 3$ or $d\le 11$.
+
+\begin{theorem} Let $(n,d)$ be good.
+(a) If the boundary modulo $2$ of $\Sigma$ has finite mass in every ball, then $\mu=c\mathcal H^n|_L$ for an affine $n$-plane $L$ and $c>0$. In particular this holds if $\Sigma$ is a Lipschitz graph, a bi-Lipschitz image of $\mathbb R^n$ or a properly embedded Lipschitz submanifold, if $S=\emptyset$, or if $\mathcal H^{n-1}(S\cap B)<\infty$ for every ball $B$.
+(b) If $\mu$ is not flat, then $S\ne\emptyset$ and $\mathcal H^{n-1}(S\cap B(x,r))=\infty$ for all $x\in S$, $r>0$.
+(c) $\mu$ is flat if its potential is constant on $\Sigma$, if $\mu$ is a cone, or if $\mu(B(x,r))$ is comparable to $r^n$ with constants whose ratio is close to $1$.
+\end{theorem}
+
+\begin{theorem} For all $2\le n\le d-1$: the normalized potential $u=-\frac1{n-1}\int|x-y|^{1-n}d\mu(y)$ is subharmonic on every affine $(n+1)$-plane; if $A\subset\Sigma\setminus S$ is bounded and $Y$ is an $n$-chain modulo $2$ with $\partial Y=\partial[A]$, then $\mathcal H^n(A)\le C\,\mathbf M(Y)$; and $\mu$ is flat if, for some affine function $q$ and some affine $(n+1)$-plane $F$, the set $\{u+q>0\}\cap F$ is not connected. If $d=n+2$ and $\Sigma$ lies in a half-space, then $\mu$ is flat.
+\end{theorem}
+
+\emph{Idea.} The potential $u$ is locally constant on the regular part of $\Sigma$ and increases at a linear rate away from it. Filling a piece of $\Sigma$ by an area minimizing $(n+1)$-chain and using that $u$ is subharmonic on it shows that $\Sigma$ is quasi-minimal relative to its own boundary modulo $2$; so sheets without boundary have large mass and $u$ takes only finitely many values on them.
+On the other hand a quadratic form that is positive for good pairs shows that $u|_\Sigma$ has no local minimum at a singular point. Both facts together exclude singular points at which the boundary has finite mass.
+
+\emph{Still open:} measures whose singular set has infinite $(n-1)$-dimensional measure in every ball centred on it; and pairs that are not good.
+
+% bibliography entries
+\bibitem{Fle66} W.~H.~Fleming, Flat chains over a finite coefficient group, Trans. Amer. Math. Soc. 121 (1966), 160--186.
+\bibitem{HL13} F.~R.~Harvey and H.~B.~Lawson, Jr., $p$-convexity, $p$-plurisubharmonicity and the Levi problem, Indiana Univ. Math. J. 62 (2013), 149--169; arXiv:1111.3895.
+\bibitem{ACF84} H.~W.~Alt, L.~A.~Caffarelli and A.~Friedman, Variational problems with two phases and their free boundaries, Trans. Amer. Math. Soc. 282 (1984), 431--461.
+\bibitem{CLL26} L.~Chen, H.~Liu and H.~Liu, Rigidity of reflectionless Riesz measures and Sobolev estimates for Riesz transforms on Lipschitz graphs, arXiv:2609.32179.
+```

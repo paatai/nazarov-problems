@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A3 (level 1): R5, R6, R7
 
-First version 22 December 2026, 03:08 PT; this version 03:13 PT. Input: only `blind_statements_A3.md` (md5 in Section 8). No other file of the target, no paper and no sheet of the project was opened.
+First version 22 December 2026, 03:08 PT; final version 03:15 PT. Input: only `blind_statements_A3.md` (md5 in Section 8). No other file of the target, no paper and no sheet of the project was opened.
 
 ## Verdicts
 
@@ -129,25 +129,25 @@ Let m = ⌊θR₀⌋ ≥ 1. Let Λ ∈ 𝒞, λ_1 < λ_2 < …, and Λ_i = {λ_j
 
 ## 6. Special and degenerate cases
 
-`code_blind_A3/`, floating point, evidence only. `dual_function.py` builds F for given frequencies; `ratio.py` searches for small values of q(a) = ‖f‖_1/Σ|a_j|/j (upper bounds for the best constant).
+`code_blind_A3/`, floating point, evidence only. `dual_function.py` builds F for given frequencies; `ratio.py` searches for small values of q(a) = ‖f‖_1/(Σ|a_j|/j), i.e. for upper bounds of the best constant; `gram.py` computes the L² constant A of a set on a given length.
 
 - *N = 1.* All three claims say T|a_1| ≥ c|a_1|; here F = f_0 and there is no error term.
 - *Clusters.* They are excluded by the hypothesis of R5 (Separation in Section 2) and by 1-separation in R6, R7. The hypothesis is needed: for two points at distance d and T = 1 the search gives q = 0.83, 0.50, 0.10, 0.021 for d = 1, 0.5, 0.1, 0.02; for three points 0, d, 2d it gives 0.76, 0.25, 0.011 for d = 1, 0.5, 0.1.
-- *N large with gaps close to 1.* For R5 with T = 1 and λ_j = γj the hypothesis on length 1−2ρ holds uniformly in N if γ(1−2ρ) > 1 and fails for large N if γ(1−2ρ) < 1. So for gaps 1+1/N there is no uniform A; the constants of R5 and R6 tend to 0 in the proof as θ → 1, and nothing is claimed there. The ratios themselves stay bounded below in the search: for N = 8, 16, 32, 64 I found 0.57, 0.54, 0.51, 0.48 for gap 1+1/N and 0.63, 0.56, 0.52, 0.49 for the integers.
-- *Sets of R6.* 2 points of 3, 7 points of 8, random gaps in [1,2]: q ≥ 0.47 up to N = 64.
-- *R7.* S with K = 0, 1, 2, 4 runs of length 6 and incommensurable shifts: q = 0.51, 0.44, 0.42, 0.40.
-- *Not trivial.* For |a_j| = 1 the bound ‖f‖_1 ≥ ‖f‖_2²/‖f‖_∞ that follows from the L² hypothesis gives only a constant, while R5 gives log N.
-- *The dual function* (7 sets, N ≤ 64, ε = 0.2 and 0.05). |F| ≤ B; F = 0 off I_T up to 10^{−15}; the error 4^l|F̂(λ_n)−4^{−l}ε_n| on S is at most 0.48 for ε = 0.2 and 0.09 for ε = 0.05, so it is proportional to ε; it does not change when all frequencies are shifted by 10⁴/7. For S with two runs, n|F̂(λ_n)| ≤ 0.54 off S, as (4.2) predicts. With the spectrum of h_k on the wrong half-line the error is up to three times larger.
+- *N large with gaps close to 1.* For R5 with T = 1 and λ_j = γj the hypothesis on length 1−2ρ holds uniformly in N if γ(1−2ρ) ≥ 1 and not if γ(1−2ρ) < 1. So for gaps 1+1/N there is no uniform A: on length 0.9 I find A = 0.36, 8·10^{−3}, 6·10^{−7} for N = 16, 32, 64. For large N such sets lie in no class of R6 with fixed R₀, θ, the constants of the proof tend to 0 as θ → 1, and nothing is claimed there. The ratios themselves stay bounded below in the search: for N = 8, 16, 32, 64 I found 0.57, 0.54, 0.51, 0.48 for gap 1+1/N and 0.63, 0.56, 0.52, 0.49 for the integers.
+- *Sets of R6.* The uniform A of Proposition 4: for 40 random sets of the class for each of (R₀,θ) = (3,2/3), (5,4/5), (8,3/4), (8,7/8), (5/2,4/5) and L = (1+θ)/2, the smallest A is ≥ 0.10 for N = 25, 100, 400. The ratio: for 2 points of 3, 7 points of 8 and random gaps in [1,2] the search gives q ≥ 0.47 up to N = 64.
+- *R7.* S with gaps 1.5 and K = 0, 1, 2, 4 runs of length 6 with incommensurable shifts: q = 0.51, 0.44, 0.42, 0.40.
+- *Not trivial.* For a_j = 1 for all j we have ‖f‖_∞ = N, so ‖f‖_1 ≥ ‖f‖_2²/‖f‖_∞ and the L² hypothesis give only a constant, while R5 gives c·log N.
+- *The dual function* (7 sets, N ≤ 64, ε = 0.2 and 0.05). Random unimodular ε_n. |F| ≤ B; F = 0 off I_T up to 2·10^{−15}; the error 4^l|F̂(λ_n)−4^{−l}ε_n| on S is at most 0.48 for ε = 0.2 and 0.092 for ε = 0.05, in agreement with (2.6). A shift of all frequencies by x multiplies f_k and F by e(xt) and does not change |f_k|, h_k, E_k and the errors; in a test with x = 10⁴/7 and new ε_n the errors had the same size (0.26 and 0.35 for ε = 0.2; 0.087 and 0.091 for ε = 0.05). For S with two runs, n|F̂(λ_n)| ≤ 0.54 off S, as (4.2) predicts. With the spectrum of h_k on the wrong half-line the error is up to three times larger.
 
 ## 7. Literature (searched after the proofs had been written down)
 
 - *Kahane's theorem*, checked in the source: J.-P. Kahane, *Sur les fonctions moyenne-périodiques bornées*, Ann. Inst. Fourier 7 (1957), 293–314, Théorème 4 (pp. 305–306) with Théorème 3(c). For a sequence Λ with inf|λ−λ′| > 0, the infimum of the lengths |I| for which ‖Σa(λ)e^{iλx}‖_{L²(I)} and (Σ|a(λ)|²)^{1/2} are equivalent is 2πΔ, where Δ = lim_{t→∞} sup_r (n(r+t)−n(r))/t. With e^{2πiλt} this is the statement used in Section 3. The second proof of Proposition 4 does not need it.
 - *Known L¹ inequalities.* Integers and T = 1: McGehee, Pigno and Smith. Real frequencies with gaps ≥ 1 and T > 1: Nazarov; explicit constants by Jaming, Kellay and Saba (arXiv:2303.10919), who say that the case T = 1 is open. Gaps tending to infinity and every T > 0, with a constant that depends on the sequence: Jaming, Kellay, Saba and Wang (arXiv:2409.07093). R5 contains the last result: such a sequence has D⁺ = 0, so by Kahane's theorem it satisfies the hypothesis of R5 on every interval. More generally, R5 with Kahane's theorem gives the L¹ inequality for every separated sequence with D⁺ < T.
-- I found neither R5 nor R6 or R7 in two searches. This was not a complete search.
-- *Disclosure.* No search result showed text of this project.
+- I did not find R5, R6 or R7 in two searches for such statements. This was not a complete search.
+- *Disclosure.* The search began at 03:10 PT, after the proofs were on file. No search result showed text of this project.
 
 ## 8. Files
 
 - Input: `blind_statements_A3.md`, md5 `6eeade7d7c46205303bd535780eaa82f`.
-- `code_blind_A3/dual_function.py`, `ratio.py`, with their outputs in `.txt` files.
+- `code_blind_A3/dual_function.py`, `ratio.py`, `gram.py`, with their outputs in `.txt` files.
 - The inequality for one lattice run (constant 260.1) is used in Section 4 as given; I did not prove it. It is consistent with the search (there Σ|a_j|/j ≤ 2.6‖f‖_1).

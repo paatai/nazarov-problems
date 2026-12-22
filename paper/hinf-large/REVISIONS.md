@@ -171,3 +171,24 @@ Revision 1 applies the required fixes only, and no statement or constant may cha
 | 2-O5 | It concerns how the code is distributed (for example as an ancillary file), which is decided outside the paper. |
 | 2-O6 | It would reorder Remark 6.2; not required. |
 | 2-O7 | The auditor calls the overlaps harmless in context; no change. |
+
+## Version 2.1 (03:18 PT, 22 December 2026): the question on U(𝕋) has been answered
+
+Reason: Nazarov's question whether U(𝕋) is large (N139) has a positive answer (`targets/coefficient-problem-u`, hostile audit and blind reconstruction: VALID; `AUDIT.md` there). It is Theorem 1 of the companion paper `paper/coefficient-problem-u` (draft 1, before its paper audits). The two sentences of this paper that called the question "not addressed here" are adapted. No theorem, lemma, proof, constant, number or script changed. Places of `main.tex` that differ from version 2, revision 1:
+
+1. *version line (after the author line).*
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}} \date{Version 2.1, 22 December 2026}`
+2. *Section 1.4, "Scope", last sentence.*
+   - Old: `Nazarov's question about $U(\T)$ in the same passage is not addressed here.`
+   - New: `Nazarov's question about $U(\T)$ in the same passage is answered affirmatively in the companion paper \cite{CP2}, by a different method.`
+3. *Remark "The space U(T)", first sentence.*
+   - Old: `Nazarov's main question in the quoted passage, whether $U(\T)$ is large under the a priori assumption and $\int_\T|\psi_j|\,d\mu\ge\beta$, is not addressed here. Our argument uses that`
+   - New: `Nazarov's main question in the quoted passage, whether $U(\T)$ is large under the a priori assumption and $\int_\T|\psi_j|\,d\mu\ge\beta$, has a positive answer: by \cite[Theorem~1]{CP2} there is always a solution $F\in U(\T)$ with $\|F\|_{U(\T)}\le C\beta^{-3}\log\frac2\beta$, where $C$ is an absolute constant. The proof in \cite{CP2} combines Bang's method with Kislyakov's correction theorem and does not use the argument of the present paper. Our argument uses that`
+4. *Acknowledgments.* The old sentence is replaced by the sentence prescribed for new versions.
+5. *bibliography, new entry after [CP].*
+   - Old: `\emph{On two questions of Nazarov about large spaces in the coefficient problem}, preprint, 2026.`
+   - New: `\emph{On two questions of Nazarov about large spaces in the coefficient problem}, preprint, 2026. \bibitem[CP2]{CP2} Curated by Paata Ivanisvili, \emph{Large spaces and the coefficient problem for uniformly convergent Fourier series}, preprint, 2026.`
+
+Build: four runs of `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 22 pages; only `main.tex` and `main.pdf` were copied here.
+md5: `main.tex` e237bcb6ebe2514387ea45c25ed4222f, `main.pdf` a640a50b7034aa2d5c5d9638cfd364aa. Version 2, revision 1, the audited text: `main.tex` e86566b1d24d79d03f6ebcb61f5829cc, `main.pdf` 0f1474f1a8e23fddfb81a784bb72ea80.

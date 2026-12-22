@@ -1,0 +1,4 @@
+X^2=100 factor i: max log|H'| = -518.2 at (x-x_l)/X = -0.15;  delta+1.1367X^2 = 261.2, twice = 522.4; sign changes of H': 9
+        smallest sufficient log kappa' = -517.6 = -5.176 X^2;  text: log kappa_* = -420.0, log(1/K) = -410.0, -4 delta = -590.1
+X^2=100 factor 1: max log|H'| = -260.7 at (x-x_l)/X = -0.31;  delta+1.1367X^2 = 261.2, twice = 522.4; sign changes of H': 25
+        smallest sufficient log kappa' = -257.6 = -2.576 X^2;  text: log kappa_* = -420.0, log(1/K) = -410.0, -4 delta = -590.1

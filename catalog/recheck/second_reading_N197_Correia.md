@@ -23,7 +23,7 @@ The result rests on a finite computation. I repeated it with my own program, wri
 | 5 | 9493 | 0.364687984388 | 0.000588627173 | 0.365276611561 | > 0.365276 |
 | 6 | 12641 | 0.335554497393 | 0.000484988607 | 0.336039486000 | > 0.336039 |
 
-(Decimals cut off after 12 digits. The comparison with the claimed numbers is exact.)
+(Decimals cut off after 12 digits. The comparison with the claimed numbers is exact. Program and output: `code_N197_bounds/second_reading_exact.py`, `second_reading_output.txt`.)
 
 ## 2. What I checked, line by line
 
@@ -61,11 +61,38 @@ At the end all edges are open and the selected nodes form an independent set. It
 
 ## 3. Tests
 
-- *Exact program* (`exact.py`, about 100 lines, integers only; written from Section 3 of the text). Besides Table 2 it gives a second value for the density: the lower bound for the mass of selected original vertices at the end of the reversal. It agrees with base + bonus to 12 digits for every d. This is an independent check of the reward accounting. In every round the program also verifies 0 < e < z, 0 < a ≤ x_k, T ≤ S, the divisibility by k, and that the colour masses do not exceed the populations.
-- *Simulation* (own program, random pairing with 3–6 million vertices, coarse parameters (D,C) so that there are 186 to 1350 rounds). The sets produced have no conflicting edge, and base and bonus agree with the exact recursion for the same parameters within the statistical error: for example d = 3, (400,20): 0.43997 and 0.00031 against 0.439952 and 0.000322; d = 5, (100,10): 0.34994 and 0.00120 against 0.349943 and 0.001224.
+- *Exact program* (`code_N197_bounds/second_reading_exact.py`, about 110 lines, integers only; written from Section 3 of the text). Besides Table 2 it gives a second value for the density: the lower bound for the mass of selected original vertices at the end of the reversal. It agrees with base + bonus in all 16 printed digits for every d. This is an independent check of the reward accounting. In every round the program also verifies 0 < e < z, 0 < a ≤ x_k, T ≤ S, the divisibility by k, and that the colour masses do not exceed the populations.
+- *Simulation* (`code_N197_bounds/second_reading_simulation.cpp`, random pairing with 3–6 million vertices, coarse parameters (D,C) so that there are 186 to 1350 rounds). The sets produced have no conflicting edge, and base and bonus agree with the exact recursion for the same parameters within the statistical error: for example d = 3, (400,20): 0.43997 and 0.00031 against 0.439952 and 0.000322; d = 5, (400,20): 0.360896 and 0.000701 against 0.360943 and 0.000700.
 - *Remark.* For d = 4, 5 and about 1000 rounds the finite system with activation probabilities fixed in advance is unstable: fluctuations of relative size 10^{−3} are amplified, and the simulation leaves the predicted path. With probabilities computed from the actual populations, or with few rounds, it follows the prediction. This does not affect the proof, which concerns the limit n → ∞ for a fixed number of rounds and the exact expectation on the tree.
 - *Upper bounds.* The values are below the known upper bounds 0.45079, 0.41110, 0.37918, 0.35290 for d = 3, 4, 5, 6 quoted in the text.
 
-## 4. Comparison with the first reading
+## 4. Comparison with the first reading (written after the verdict)
 
-To be written.
+- *Verdict.* The same: no gap in Section 3 of the text.
+- *Numbers.* The first reader's program `recursion.py` and mine were written separately, both from the text. They give the same numbers of rounds and the same base, bonus and total, in all 16 digits that both print. So a common misreading of the text is the only way in which both could be wrong; the two simulations, which run the algorithm itself on random graphs, speak against it.
+- *Only in this report:* the case of an open edge between the leaves of two stars that are unfolded in the same round (Section 2, external edges); the remark on the divisibility of z in the first round; the second accounting through the mass of selected vertices; the instability of the finite system when the activation probabilities are fixed in advance.
+- *Only in the first report:* the comparison of one simulated path with the one-step predictions of the recursion (`along_trajectory.py`).
+- *Checked by neither reader:* Theorem 2 of the text (Max-Cut) and its Section 5.
+
+## 5. Earlier lower bounds: two corrections
+
+The sheet N197, the index entry and earlier records of this project, and also Section 1.1 of `sweep3_D.md`, name 0.4361 (Csóka, Gerencsér, Harangi, Virág) as the best proved lower bound for d = 3 before this preprint, and the first version of my change of the sheet repeated it. This is wrong.
+
+1. *d = 3.* C. Hoppen and N. Wormald (Combinatorica 38 (2018), 619–664, arXiv:1308.0266, Theorem 9.2) prove the bound α₀ = 0.43757463… for cubic graphs of large girth, hence α*₃ ≥ 0.43757. Csóka (arXiv:1602.02747, footnote 2) says that this number has no proved error bound. But it is an explicit integral of a rational function,
+α₀ = ∫₀¹ 3(1−p)(2p⁵+9p⁴+18p³+22p²+8p+1) / (2(1+p)(p⁴+4p³+8p²+14p+3)) dp.
+I derived this formula again from the vectors (9.2)–(9.5) of their proof, after comparing each vector with its defining sum (power series, first 24 coefficients). Lower and upper sums in exact integers give 0.437572 ≤ α₀ ≤ 0.437577 (`code_N197_bounds/hoppen_wormald_d3.py`). The arXiv text has two misprints: in the case (9.4) the expected output is 8p²(p²+1)/((1+p)⁵(1−p)), printed with 8p; and the denominator of dy₄/dp contains 1+p, printed 1−p² (the printed formula would give 1.0422). The stated constant is right. I did not check the general theorem on prioritized algorithms that the proof uses (Theorem 8.1 there, refereed).
+2. *d = 5, 6.* The values 0.35930 and 0.33296 are due to W. Duckworth and M. Zito (Theoret. Comput. Sci. 410 (2009), 5236–5243) for random regular graphs. Hoppen and Wormald carry them over to large girth (Table 8.1 and the text before it).
+
+The new bounds are not affected. For d = 3 the gain over the best earlier proved bound is 0.0079, over the uncertified value of Csóka 0.00014.
+
+## 6. Files changed
+
+- `problems/N197-limiting-independence-ratio-of-random-regular-gr/problem.tex`, `problem.pdf`: the item "Lower bounds" (new bounds, checked twice; earlier bounds with the credits of Section 5), further question (i), and the references Hoppen–Wormald and Duckworth–Zito. The status line is unchanged.
+- `catalog/openness/G_prob_comb.md`: one dated line in P061-Q5 and one in P061-Q6.
+- `catalog/recheck/second_reading_N197_Correia.md` (this report).
+- `catalog/recheck/code_N197_bounds/`: `second_reading_exact.py`, `second_reading_simulation.cpp`, `second_reading_output.txt`, `hoppen_wormald_d3.py` (new; the files of the first reader are unchanged).
+- For the index, the log and the progress file: `N197.yaml` (`our_status`, then `status_refs`), `N197.md`, handed to the coordinator.
+
+Not changed: the sheets N193 and N196 (they do not quote these numbers) and `sweep3_D.md` (record of the first reader; see Section 5).
+
+Finished: 22 December 2026, 03:16 PT.

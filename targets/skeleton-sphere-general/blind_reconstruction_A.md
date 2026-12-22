@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A of `targets/skeleton-sphere-general` (problem N069), level 1
 
-Statements file: `blind_statements_A.md`, md5 `42db7c7ec6da0e1d3b58cf04301b6bfb`. Tuesday 22 December 2026, start 02:31 PT. Of this folder I opened only that file; I did not open the other files that the task forbids, did not use the git history and did not search the repository. The proofs below are my own; the literature was searched only after they were on file (Section 10). Programs: `code_blind_A/`.
+Statements file: `blind_statements_A.md`, md5 `42db7c7ec6da0e1d3b58cf04301b6bfb`. Tuesday 22 December 2026, start 02:31 PT. Of this folder I opened only that file; I did not open the other files that the task forbids, did not use the git history and did not search the repository. The proofs below are my own; the literature was searched only after they were on file (Section 10). Disclosure: at 03:17 PT, after all proofs were written, a listing of this folder by mistake showed me the *names* of the other files in it; I did not open any of them. Programs: `code_blind_A/`.
 
 ## 0. Verdicts
 
@@ -15,9 +15,9 @@ Statements file: `blind_statements_A.md`, md5 `42db7c7ec6da0e1d3b58cf04301b6bfb`
 | Theorem 5(a) (odd $N\ge13$) | **VALID**, complete proof (6.1, 6.2) | $N\ge13$ is exactly the range of the symmetric construction |
 | Theorem 5(b) | **VALID** with $N_0=13$, complete proof **without (P1)** (6.3) | stronger than the claim |
 | Theorem 6 (no restriction on subgraphs) | **VALID**, complete proof from (P2) (Section 7) | (P2) itself is used as permitted and was not checked |
-| Conclusion on necessary and sufficient conditions | **VALID** (Section 8) | |
+| Conclusion on necessary and sufficient conditions | **VALID** (Section 8) | see also Theorem 13 |
 
-*Not part of the claims:* Section 12 contains a stronger version of Theorem 1 with a complete proof (points can be replaced by cacti with empty cycles; every cycle gives a new maximum). It needs a second check before it is used.
+*Not part of the claims, with complete proofs, second check needed:* Section 12: points can be replaced by cacti with empty cycles, every cycle gives a new maximum. Section 13: for all large $N$, Theorems 5 and 6 hold for **Morse–Smale** configurations; so there are maps in $T_N$ with an isthmus, and every finite plane graph is a subgraph of some map in $T_N$.
 
 ---
 
@@ -210,7 +210,7 @@ with $R_N$ so large that the product tends to $1$ uniformly on $|z|\le\varrho_1+
 ---
 
 ## 8. The conclusion on necessary and sufficient conditions
-The map with vertices $u,v$, two edges $uv$ and a loop at $u$ has $2-3+F=2$, so $F=3=N$ faces; $M=2\le2N-4$; $\deg u=4$, $\deg v=2$; no isthmus. It is neither the figure-eight nor the theta graph, so it is not in $T_3$. So the listed conditions are not sufficient, as claimed. The remark on the areas is right: every map can be drawn with faces of equal area. The comment on "no isthmus" is a correct description of Theorem 5: a proof that $K_A$ never has an isthmus cannot use only that the saddles involved are nondegenerate. It leaves open whether an MS configuration with a loop in $G_A$ exists; the statements file says so.
+The map with vertices $u,v$, two edges $uv$ and a loop at $u$ has $2-3+F=2$, so $F=3=N$ faces; $M=2\le2N-4$; $\deg u=4$, $\deg v=2$; no isthmus. It is neither the figure-eight nor the theta graph, so it is not in $T_3$. So the listed conditions are not sufficient, as claimed. The remark on the areas is right: every map can be drawn with faces of equal area. The comment on "no isthmus" is a correct description of Theorem 5: a proof that $K_A$ never has an isthmus cannot use only that the saddles involved are nondegenerate. It does not say whether an MS configuration with a loop in $G_A$ exists. Theorem 13 below answers this for large $N$: such configurations exist, so "no isthmus" is **not** a necessary condition.
 
 ---
 
@@ -218,10 +218,11 @@ The map with vertices $u,v$, two edges $uv$ and a loop at $u$ has $2-3+F=2$, so 
 `skel.hpp` finds all critical points (Newton, checked by $S=k+M-2$) and follows all separatrices.
 * **$N=4$, double edge** (`output_n4.txt`). $p_1=t^2\delta-it$, $p_2=t^2\delta+2it$, $\infty$, $\psi=0.35$, $t=0.03$, $p_1$ split into $p_1\pm0.3\,t\,e^{i\pi/4}$: four points, $M=2$, four saddles, degrees of $K_A$: $(6,2)$, degrees of $G_A$: $(4,2,1,1)$, one double edge. The weighted base has degrees $(4,2)$, $(3,2,1)$ as predicted.
 * **$N=4$, survey**: 20000 independent uniform configurations (881 discarded because a check failed). Six types were found, all with simple $G_A$: the two trees ($13214+4134$), the 4-cycle ($1445$), the triangle with a pendant edge ($307$), $M=3$ ($12$), the tetrahedron ($7$). The double edge did not occur: it is rare, but it has positive probability by Theorem 4.
+* **$N=4$, targeted survey** (`output_n4_targeted.txt`): 150000 configurations consisting of two small clusters at nearly antipodal places ($2+2$ or $3+1$ points). The same six maps occur and, in addition, two maps with a double edge that bounds an empty digon: both further points attached to the same vertex (8 times; degrees $(4,2,1,1)$ and $(6,2)$), and one attached to each vertex, on the same side (twice; degrees $(3,3,1,1)$ and $(6,2)$).
 * **Theorem 4 for $N=4,\dots,7$** (`output_double_edge.txt`): in each case exactly one double edge and a maximum of degree two. With $\psi=0.589>\frac\pi6$ and $N=4$ one leg goes to $p_2$, so the condition $\psi<\frac\pi6$ is needed.
 * **Theorem 1 with labels** (`output_replace.txt`): random $k\in\{2,3,4\}$, weights $1,\dots,4$, random $q_j,\varphi_j$. The labelled zero graph predicted by the rule in 2.3 was found in 259, 267, 268, 268 of 268 cases for $t=10^{-2},10^{-3},10^{-4},10^{-5}$.
 * **Theorem 3** (`output_two_max.txt`): (4.1) holds to $10^{-5}$ for $k=3,4,7$; for $k=3,4,5$ and $(L,R)=(2,0),(1,1),(0,2)$ the program finds two maxima of degrees $k+2kL$ and $k+2kR$.
-* **Theorem 5(a), $N=13$** (`output_loops.txt`): $S'(1)/S(1)-2N=1.26>0$; the eigenvalues at $0$ are $0.32,-6.82$; $U(iy)$ decreases on the tested grid; six points on each side. The imaginary axis is an extremely sharp ridge of $U$, so a program that does not use the symmetry leaves it by rounding errors. The set in Theorem 5 is open and not empty, but very thin near these examples.
+* **Theorem 5** (`output_loops.txt`). $N=13$: $S'(1)/S(1)-2N=0.96>0$; the eigenvalues at $0$ are $0.24,-6.74$; six points on each side. The imaginary axis is a sharp ridge of $U$; for very small $\epsilon'$ (6.2) a program leaves it by rounding errors. With $\epsilon'$ equal to half of the largest admissible value the ridge is less sharp, and the program follows both separatrices to $\infty$ for $N=13,15,17$, and for $N=14,16,18$ with simple points to $w=+10^{-3}$ (6.3). `symmetry_breaking.py` computes the first variation in 6.3: $\eta(\infty)=-e^{25.8}$, $-e^{24.4}$, $-e^{31.2}$ for $N=14,16,22$: negative and finite, as proved. The set in Theorem 5 is open and not empty, but thin near these examples.
 
 ---
 
@@ -234,7 +235,7 @@ Searched on 22 December 2026, 02:58–03:05 PT, after the proofs were on file (i
 * *Jongen, Jonker, Twilt*, J. Combin. Theory Ser. B 51 (1991), 256–270: for rational functions (the sources are poles) the plane graphs that occur are characterized by inequalities $n(C)<r(C)<n(C)+l(C)$ for all cycles $C$, which come from the condition that all angles at every zero and in every face add up to $2\pi$. On the sphere with the uniform background there is no such condition for the faces: by Lemma 2 the sum of the angles in a face of $G_A$ is $\frac N2$ times its area, which is not prescribed.
 * I found none of the Theorems 1, 3, 4, 5, 6 in print, and no description of the skeletons for the sphere.
 
-**What is answered.** *Question 12.6* (all skeletons that occur with positive probability): partially. Since MS configurations form an open set, every map in $T_N$ occurs with positive probability. The one-vertex skeletons are described completely (duals of plane trees); there are many skeletons with more vertices (Theorems 1, 3, 4; Section 12); necessary conditions are listed. A full description for $N\ge4$ is not given. *Question 10.3 of the companion paper:* both parts are answered completely. For $N\ge3$, $G_A$ is simple for every MS configuration iff $N=3$, and $T_N$ is the set of duals of connected simple maps with $N$ vertices iff $N=3$.
+**What is answered.** *Question 12.6* (all skeletons that occur with positive probability): partially. Since MS configurations form an open set, every map in $T_N$ occurs with positive probability. The one-vertex skeletons are described completely (duals of plane trees); there are many skeletons with more vertices (Theorems 1, 3, 4; Section 12), skeletons with an isthmus and skeletons that contain a given finite plane graph (Section 13, for large $N$); necessary conditions are listed. A full description for $N\ge4$ is not given. *Question 10.3 of the companion paper:* both parts are answered completely. For $N\ge3$, $G_A$ is simple for every MS configuration iff $N=3$, and $T_N$ is the set of duals of connected simple maps with $N$ vertices iff $N=3$.
 
 ---
 
@@ -244,6 +245,7 @@ Searched on 22 December 2026, 02:58–03:05 PT, after the proofs were on file (i
 3. *Theorem 2*: cite the polynomial result of 1988 (Section 10).
 4. *Theorem 4*: the proof gives more: for every $N\ge4$ there is an open set of MS configurations with $M=2$ and a double edge that bounds an empty digon.
 5. *Theorem 3*: if all trees are outside the cycle ($k\ge3$), the assumption of equal numbers is not needed (Corollary 8 below).
+6. *Theorems 5 and 6 and the conclusion*: for large $N$ the property MS can be added (Theorems 13 and 14 below). If this is confirmed, the last sentence of the conclusion can be replaced by "no isthmus is not a necessary condition for large $N$".
 
 ---
 
@@ -276,3 +278,51 @@ So for $S$ large and $u_0$ small the trajectory stays in this sector until $|u|=
 So all descending separatrices end at sinks, and $A_t$ is MS. The saddle on the hill between the valleys of $v_i$ and $v_{i+1}$ gives an edge $v_iv_{i+1}$ close to the star of $c_h$. The two edges that arrive at $v_i$ from $c_h$ come along the two sides of the edge $c_hv_i$ of $\widehat T(q_j)$, with nothing between them. So the star of $c_h$ is replaced by the cycle $v_1\dots v_k$, whose interior contains one maximum and no other critical point or sink. $\square$
 
 *Numerical test* (`cactus.py`, `output_cactus.txt`): the correction of $q$ solves a linear system if $k=1$. The program finds the bow-tie ($N=5$, $M=3$, degrees of the maxima $6,3,3$), a 4-cycle and a triangle with a common vertex ($N=6$: $7,4,3$), two triangles with two more edges ($N=7$: $10,3,3$) and three triangles with a common vertex ($N=7$, $M=4$: $9,3,3,3$), as predicted.
+
+---
+
+## 13. Loops and arbitrary subgraphs for Morse–Smale configurations (not part of the claims; needs a second check)
+
+Theorems 5 and 6 are formulated without the property MS. For large $N$ they are true with it.
+
+**Theorem 13.** There is $N_1$ such that for every $N\ge N_1$ there is an **MS** configuration $A$ of $N$ points for which $G_A$ has a loop. So $K_A\in T_N$ has an isthmus: "no isthmus" is not a necessary condition.
+
+**Theorem 14** (from (P2)). For every $\Gamma$ and $m$ as in Theorem 6 there is $N_1$ such that for every $N\ge N_1$ there is an **MS** configuration $A$ of $N$ points such that a subgraph of $K_A$ is the image of $\Gamma$ under a homeomorphism of the plane onto $S^2$ minus a point, each face of this subgraph containing at least $m$ points of $A$.
+
+*Idea.* Add sinks of small rational weight at generic places. This makes all critical points nondegenerate and breaks all saddle connections. Multiply the weights by an integer and split the points by Theorem 1. The number of points grows, but the picture away from the sinks stays.
+
+Weights are now positive real numbers, $W$ their sum; Lemmas 1–3 hold with $W$ in place of $N$. $V_b(x)=\log|x-b|$.
+
+### 13.1 Generic small sinks
+**Lemma 9.** Let $U$ be a weighted potential and $\epsilon>0$. For almost every $b\in S^2$ all critical points of $U+\epsilon V_b$ are nondegenerate.
+
+*Proof.* In a chart let $\Phi(z,b)=\partial_z(U+\epsilon V_b)(z)$, defined for $z\ne b$, $z$ not a sink. Then $\partial_b\Phi=\frac\epsilon2(z-b)^{-2}\ne0$. So $0$ is a regular value of $\Phi$. By Sard's theorem, for almost every $b$ the point $b$ is a regular value of the projection of $\Phi^{-1}(0)$ to the $b$-coordinate, which means that $\Phi(\cdot,b)$ has an invertible differential at its zeros. For every pair $(z,b)$ one of three fixed charts contains both points; so finitely many charts suffice. $\square$
+
+**Lemma 10 (first variation).** Let $\gamma$ be a descending separatrix of a nondegenerate saddle $s$ of $U$, in a chart in which $\bar\gamma$ is a compact subset of $\mathbb C$, $X=-\nabla U$ (flat metric), $\nu=i\nabla U/|\nabla U|$ on $\gamma$, $b\notin\bar\gamma$.
+(a) If $\gamma$ ends at a nondegenerate saddle $s'$, let $d(\varepsilon)$ be the signed distance, on a short segment transversal to $\gamma$, between the descending separatrix of the perturbed saddle $s$ and the ascending separatrix of the perturbed saddle $s'$ for $U+\varepsilon V_b$. Then $d'(0)=c_\gamma\int_\gamma\kappa\,\partial_\nu V_b\,|dz|=:c_\gamma M_\gamma(b)$ with $c_\gamma\ne0$ and a positive continuous integrable function $\kappa$ on $\gamma$. $M_\gamma(b)\ne0$ for almost every $b$.
+(b) If $\gamma$ ends at a sink $a\ne b$ of weight $w$, the direction of arrival $\theta^*$ satisfies $\frac{d\theta^*}{d\varepsilon}(0)=-\frac1w\int_\gamma\tilde\kappa\,\partial_\nu V_b\,|dz|$, where $\tilde\kappa(\gamma(\tau))=\exp\int_\tau^{\tau_a}\operatorname{div}X$, $\tau_a$ the time of arrival.
+
+*Proof.* Let $\xi$ be the derivative of the perturbed trajectory with respect to $\varepsilon$. From $\dot\xi=DX\,\xi-\nabla V_b$ we get for $\Delta=X\wedge\xi$ the equation $\dot\Delta=(\operatorname{div}X)\Delta+\nabla U\wedge\nabla V_b$, and $\nabla U\wedge\nabla V_b=|\nabla U|\,\partial_\nu V_b$. Let $\lambda_+>0>-\lambda_-$ be the eigenvalues of the Hessian at $s$; $\operatorname{div}X(s)=\lambda_--\lambda_+>0$, and $|X|\sim e^{\lambda_-\tau}$ for $\tau\to-\infty$. So for the separatrix of $s$, $\Delta(\tau)=\int_{-\infty}^\tau\exp\big(\int_r^\tau\operatorname{div}X\big)|\nabla U|\partial_\nu V_b\,dr$, and the integral converges like $e^{\lambda_+\tau}$. (a) The same computation from $+\infty$ for the ascending separatrix of $s'$ gives, at $\tau=0$, the difference $\int_{-\infty}^\infty\kappa|\nabla U|\partial_\nu V_b\,d\tau$ with $\kappa=\exp(-\int_0^\tau\operatorname{div}X)$; it converges at $+\infty$ since $\operatorname{div}X(s')>0$. As $|\nabla U|d\tau=|dz|$, this is the formula. Now $\partial_\nu V_b=\operatorname{Re}\frac\nu{z-b}-\frac12\partial_\nu\log(1+|z|^2)$, so $M_\gamma(b)=\operatorname{Re}F(b)+m_0$, $F(b)=\int_\gamma\frac{\kappa\nu}{z-b}|dz|$, $m_0$ constant. $F$ is analytic in the connected set $\mathbb C\setminus\bar\gamma$ and $F(\infty)=0$. If $\operatorname{Re}F+m_0$ vanished identically, $F$ would vanish identically; a finite measure on an arc whose Cauchy transform vanishes off the arc is $0$, but $\kappa>0$. So $M_\gamma$ is a harmonic function that is not identically $0$; its zeros have measure $0$. (b) Near $a$, $|X|=\frac wr(1+O(r))$ and $\operatorname{div}X$ is bounded. The normal displacement in the direction $\nu$, which is counterclockwise around $a$, is $-\Delta/|X|$; divided by $r$ it tends to $-\Delta(\tau_a)/w$. $\square$
+
+### 13.2 A Morse–Smale potential with small additional sinks
+**Proposition 11.** Let $U_0$ be a weighted potential with rational weights, and let $\mathcal K$ be a finite set of nondegenerate maxima, nondegenerate saddles, descending separatrices of these saddles that end at sinks, and ascending separatrices of these saddles that come from these maxima. Then there are finitely many points $b_i$ and arbitrarily small rational $\epsilon_i>0$ such that $U_*=U_0+\sum_i\epsilon_iV_{b_i}$ is MS and has a corresponding set $\mathcal K_*$ close to $\mathcal K$, with the same end points at the sinks.
+
+*Proof.* All $b_i$ are chosen off $\mathcal K$ and all $\epsilon_i$ so small that $\mathcal K$ persists (Lemma 3). By Lemma 9 we may assume, after one such step, that all critical points are nondegenerate; there are finitely many. Call a saddle *good* if both its descending separatrices end at sinks. This is stable under small perturbations. If all saddles are good, $U$ is MS. Otherwise let $s$ be a saddle that is not good, with the smallest value $U(s)$ among these. Each of its descending separatrices ends at a sink or at a saddle $s'$ with $U(s')<U(s)$; so $s'$ is good. Choose $b$ off the closures of all separatrices considered so far, with
+(i) $M_\gamma(b)\ne0$ for the one or two connections $\gamma$ that start at $s$; (ii) $\nabla U(b)\ne0$, and the trajectory of $-\nabla U$ through $b$ ends at a sink.
+Almost every $b$ has these properties. Consider $U'=U+\epsilon V_b$ for small rational $\epsilon>0$.
+*New critical points.* Off a small disc about $b$ the critical points are close to the old ones. With $x=b+\epsilon w$ and $g=\nabla U(b)$, $U'/\epsilon=\mathrm{const}+g\cdot w+\log|w|+O(\epsilon)$ in $C^2$ on compact sets off $w=0$. So near $b$ there is exactly one critical point, a nondegenerate saddle near $w=-g/|g|^2$. Its descending separatrices are close to the line $\mathbb R g$: one ends at $b$, the other one leaves in the direction $-g$, then follows the trajectory of $-\nabla U$ through $b$ and ends at a sink by (ii). So the new saddle is good.
+*Old saddles.* Good saddles remain good. The separatrix of $s$ that ended at $s'$ now passes $s'$ on one side, at a distance comparable to $\epsilon$, by (i). It leaves the neighbourhood of $s'$ close to one of the descending separatrices of $s'$ and follows it to its end, a sink, because $s'$ is good. So $s$ becomes good.
+So the number of saddles that are not good decreases. After finitely many steps all saddles are good. $\square$
+
+### 13.3 Back to simple points
+Let $U_*$ be an MS potential with rational weights $w_j$ at $a_j$, $W=\sum w_j$, $D$ a common denominator. Let $N=KDW+r$, $0\le r<DW$, $n_1=KDw_1+r$, $n_j=KDw_j$ for $j\ge2$. The potential $\sum n_j\log|x-a_j|=KD\,(U_*+\frac r{KD}V_{a_1})$ is MS if $K$ is large, because MS is stable. By Theorem 1 we can split all points of weight $\ge2$ and get an MS configuration of $N$ simple points. Nothing changes away from small discs about the $a_j$.
+
+**Proof of Theorem 14.** Apply Proposition 11 to the potential of one configuration from Theorem 6, $\mathcal K$ the graph there, and then 13.3. The graph persists, every sink in a face is replaced by at least one point in the same face, and the edges and vertices of the graph are edges and vertices of $K_A$. $\square$
+
+**Proof of Theorem 13.** Start with the configuration of 6.2 for $N=13$ and $\mathcal K$ = the saddle $s$ and its two descending separatrices, which end at $a$. Proposition 11 gives an MS potential $U_*$ in which both descending separatrices $\gamma_1,\gamma_2$ of a saddle end at the same sink $a$ of weight $w$. Let $\omega\in(0,2\pi)$ be the angle between their directions of arrival. We want to split $a$ such that both go to the same new point.
+
+*A parameter that changes $\omega$.* By Lemma 10(b) the derivative of $\omega$ under $U_*+\varepsilon V_b$ is, up to the sign, $\operatorname{Re}\widetilde F(b)+\mathrm{const}$, where $\widetilde F$ is the Cauchy transform of the measure $\frac1w\tilde\kappa\nu|dz|$ on $\gamma_2$ minus the one on $\gamma_1$. On the closed curve $J=\bar\gamma_1\cup\bar\gamma_2$, oriented along $\gamma_2$ from $s$ to $a$ and back along $\gamma_1$, this measure is $-\frac iw\tilde\kappa\,dz$. If $\widetilde F$ were constant on both components of $\mathbb C\setminus J$, the measure would be a constant times $dz$, so $\tilde\kappa$ would be constant. But $\operatorname{div}X=-\Delta U_*>0$, so $\tilde\kappa$ decreases strictly along each $\gamma_i$. So in one component $\widetilde F$ is not constant, and we can choose $b_+$ there with $\widetilde F'(b_+)\ne0$ and with the property (ii) above. For a small rational $\epsilon_+>0$, $U_*+\epsilon_+V_b$ is MS for all $b$ near $b_+$ (as in the proof of Proposition 11 the new saddle is good), and $\omega$, as a function of $b$, has a gradient $\ne0$ at $b_+$, because $\omega=\omega_*+\epsilon_+(\pm\operatorname{Re}\widetilde F(b)+\mathrm{const})+O(\epsilon_+^2)$ in $C^1$ with respect to $b$.
+
+*Splitting.* We use 13.3 for this potential. For $N$ large, $n_a$ the integer weight of $a$ and $\omega_N(b)$ the angle for the weights $n_j$, the gradient of $\omega_N$ at $b_+$ is still $\ne0$. So we can choose $b$ close to $b_+$ with $\frac{n_a\omega_N(b)}{2\pi}\notin\mathbb Z$. Write $n_a\omega_N=\beta+2\pi L'$ with $0<\beta<2\pi$ and an integer $L'$, $0\le L'\le n_a-1$. By Lemma 5 there is a polynomial $q$ of degree $n_a$ with (H) such that $T(q)$ has a vertex $v$ with $L'$ vertices in branches attached to $v$ by edges with arguments in $(0,\beta)$ and $n_a-1-L'$ vertices in branches attached by edges with arguments in $(\beta,2\pi)$. By (1.1) the directions $\eta(v,0)$ and $\eta(v,\beta)$ differ by $\omega_N$. So for a suitable $\varphi_a$, and for all values near it, both separatrices are attached to the vertex $b_v$ by the rule in 2.3. We choose $\varphi_a$ off the exceptional values and split the other points arbitrarily. Theorem 1 gives an MS configuration of $N$ points in which both descending separatrices of a saddle end at the same point. $\square$
+
+*Numerical evidence.* For $N=13,15,17$ the symmetric configurations of 6.2 and for $N=14,16,18$ those of 6.3 (translation $10^{-12}$, $w=\pm10^{-3}$) are MS according to my program: $M=2$, $S=N$, all separatrices end at sinks or maxima, and $G_A$ has exactly one loop (`output_loops.txt`). So $N_1=13$ may be possible; I do not claim it.

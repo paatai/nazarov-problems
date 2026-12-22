@@ -1,3 +1,13 @@
 Curated by Paata Ivanisvili
 
 d=3 i=1 j=1  e_1-e_2 starts at y^6 (claimed y^6)  quotients -0.028545706 -0.028384568 -0.028344167  extrapolated -0.028330690138  predicted -0.02833069046  rel.err 1.1e-08
+d=3 i=1 j=2  e_1-e_2 starts at y^8 (claimed y^8)  quotients -0.034045452 -0.033746767 -0.033672214  extrapolated -0.033647373355  predicted -0.033647373698  rel.err 1.0e-08
+d=3 i=2 j=2  e_1-e_2 starts at y^10 (claimed y^10)  quotients -0.043051721 -0.042607119 -0.042496326  extrapolated -0.042459426081  predicted -0.042459426404  rel.err 7.6e-09
+d=4 i=1 j=1  e_1-e_2 starts at y^6 (claimed y^6)  quotients -0.052721716 -0.052465888 -0.05240171  extrapolated -0.052380298283  predicted -0.052380298805  rel.err 1.0e-08
+d=4 i=2 j=1  e_1-e_2 starts at y^8 (claimed y^8)  quotients -0.053820215 -0.053447399 -0.053354159  extrapolated -0.053323075446  predicted -0.053323076031  rel.err 1.1e-08
+d=5 i=1 j=1  e_1-e_2 starts at y^6 (claimed y^6)  quotients -0.075623418 -0.075312174 -0.075234027  extrapolated -0.075207947571  predicted -0.075207948221  rel.err 8.6e-09
+d=5 i=2 j=3  e_1-e_2 starts at y^12 (claimed y^12)  quotients -0.053741207 -0.053122256 -0.052968251  extrapolated -0.052916981879  predicted -0.052916982185  rel.err 5.8e-09
+d=6 i=1 j=2  e_1-e_2 starts at y^8 (claimed y^8)  quotients -0.07613208 -0.075654527 -0.07553518  extrapolated -0.075495401826  predicted -0.075495402356  rel.err 7.0e-09
+d=7 i=1 j=1  e_1-e_2 starts at y^6 (claimed y^6)  quotients -0.11135857 -0.11102791 -0.1109447  extrapolated -0.11091692331  predicted -0.11091692405  rel.err 6.6e-09
+d=3 i=1 j=1  e_1-e_2 starts at y^6 (claimed y^6)  quotients 0.27395997 0.27736778 0.27822274  extrapolated 0.2785079928  predicted 0.2785080065  rel.err 4.9e-08
+d=5 i=1 j=3  e_1-e_2 starts at y^10 (claimed y^10)  quotients 1.0814109 1.1408017 1.1562309  extrapolated 1.1614256428  predicted 1.1614266691  rel.err 8.8e-07

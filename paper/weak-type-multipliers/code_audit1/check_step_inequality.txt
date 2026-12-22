@@ -1,0 +1,10 @@
+n=12 w=(1.0, 2.0) T=(1, 1) pairs=34848 largest violation of the key inequality=0.00e+00
+n=12 w=(1.0, 5.0) T=(1, 0) pairs=34848 largest violation of the key inequality=2.22e-16
+n=12 w=(3.0, 1.0) T=(1, 0) pairs=34848 largest violation of the key inequality=0.00e+00
+n=12 w=(1.0, 1.0) T=(1, 1) pairs=34848 largest violation of the key inequality=0.00e+00
+n=12 w=(2.0, 7.0) T=(1, 1) pairs=34848 largest violation of the key inequality=0.00e+00
+n=24 w=(1.0, 2.0) T=(1, 1) pairs=460800 largest violation of the key inequality=0.00e+00
+n=24 w=(1.0, 5.0) T=(1, 0) pairs=460800 largest violation of the key inequality=0.00e+00
+n=24 w=(3.0, 1.0) T=(1, 0) pairs=460800 largest violation of the key inequality=0.00e+00
+n=24 w=(1.0, 1.0) T=(1, 1) pairs=460800 largest violation of the key inequality=0.00e+00
+n=24 w=(2.0, 7.0) T=(1, 1) pairs=460800 largest violation of the key inequality=0.00e+00

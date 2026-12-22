@@ -1,5 +1,40 @@
 # Revisions — paper/disc-capacity
 
+## Version 2 (22 December 2026): the question is answered
+
+Reason: the inequality that version 1 stated as Problem 2 is proved (sheet N147; `targets/disc-capacity-2/AUDIT.md`). The paper was rewritten around it. The text of version 1.2 (`main.tex` md5 454531e23b04aaa07b1c672614cb32b5) is not repeated here. This is the list of the changes.
+
+**New**
+1. Title "Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order" (before: "... an exact Green-capacity bound and Möbius obstructions"); new abstract and introduction.
+2. Theorem 1.2 (main inequality), Corollary 1.3, Theorem 1.4 (exact order), Corollary 1.5, Propositions 1.6 and 1.7, Corollary 1.8, with complete proofs in Sections 2 to 4.
+3. Section 7: open questions about constants, area, other sets.
+4. References: Andrievskii (two papers), Cuyt–Driver–Lubinsky, Erdélyi–Li–Saff, Garnett–Marshall, Guedj–Zeriahi, Lubinsky, Malinnikova, Zeriahi.
+
+**Kept, shortened or restated**
+| Version 1.2 | Version 2 |
+|---|---|
+| §1.1, quotation in the wording of the arXiv version, p. 15 | §1.1, wording of the journal version, pp. 57–58 |
+| Definition 3.1 (admissible triple) | Definition 1.1 |
+| Theorem A, Lemmas 2.1, 2.2, 2.3(iii), 4.1, 4.2 | Theorem 1.9, (G1), (G2), Lemma 5.1 |
+| Remark 4.3 | Remark 5.2 |
+| Lemma 5.1, Theorem B, Corollary B1 | Corollary 5.3; the constant σ_E of Theorem B is replaced by 2 |
+| Lemma C0, Lemma 2.3(i), formula (6.2) | Section 4: μ_a, Lemma 4.1, (4.1), for total mass 1 and real a |
+| Proposition C and its consequences (i), (ii) | Theorem 1.4(b), Corollary 1.5 (stronger: all pairs of δ and cap E) |
+| Remarks 6.3 and 6.4 | paragraph after Corollary 5.3 |
+| Proposition 3.4 | Proposition 6.1 |
+| §3(b) | §6.2 |
+| Lemma S(ii) | §6.3, for admissible u, with a new short proof |
+| Problems 1 and 2 | Corollary 1.3 and Theorem 1.2 |
+
+**Removed**
+- The statements (Q_ideal), (Q_κ), (Q_unif), (Q_δ₀), (Q_log), (Q_𝔻) and Lemma 3.3 (relations between them): decided by the theorems.
+- Lemma 6.1 (least mass for m log|φ_a|), Proposition C(a)–(c) and (iii), Lemma S(i), Lemma 7.1, Remark 7.2 with the linear program: correct, but no longer needed.
+- Problems 3 and 4, Example 8.1 and the notes of versions 1.1 and 1.2.
+- The paragraph on numerical checks; `code/lemma_S_lp.py` and its output. `code/check_numbers.py` was rewritten for the new statements.
+- References Armitage–Gardiner, Landkof, the companion note on four remarks, sheet N147.
+
+No statement of version 1.2 that is kept was found to be wrong.
+
 ## Round 1 (2026-12-07 15:16 PT), after paper audits 1 and 2 (both PASS WITH MINOR REVISIONS)
 Source before the round saved as /tmp/dc_before_rev.tex (md5 be9c19e6c1839627949bbcb626470a06); after: `main.tex` md5
 96191c6350debf3cba7814361d8c1290, `main.pdf` md5 ac44d2f3dc635eb4cbe85c6f58227730 (11 pp.).

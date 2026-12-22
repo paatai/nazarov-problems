@@ -71,7 +71,7 @@ class Body:
 pa = np.array([0, .7, 0, -1.1, 0, .6]); pb = np.array([0, -.3, 0, .8, 0, .5]); pE = np.array([.2, 0, -.5, 0, .4, 0])
 one = np.array([1., 0, 0, 0, 0, 0])
 A_, B_, E_ = (np.poly1d(p[::-1]) for p in (pa, pb, pE))
-print("(2) largest relative errors of the formulas (finite differences)")
+print("(2) largest absolute errors of the formulas (central differences, step 2e-3)")
 for d in (3, 4, 5, 6):
     err = np.zeros(4)
     for x in (0.0, 0.2, 0.5, 0.8, 0.95):

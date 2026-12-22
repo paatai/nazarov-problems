@@ -54,3 +54,18 @@ def run(lam, T, w0, d=0.5):
 for T in (5, 10, 20, 40):
     out, length = run(lam=40.0, T=T, w0=0.02)
     print("T=%3d  copies m=0,1,5,40: %s   support length %.3f" % (T, "  ".join("%.1e" % v for v in out), length), flush=True)
+
+print("uniformity in the copy number m (lam=40, w0=0.02):")
+for T in (20, 40, 80):
+    L = 40 * T
+    lam, w0, d = 40.0, 0.02, 0.5
+    n = np.arange(-int(L * lam / (2 * np.pi)), int(L * lam / (2 * np.pi)) + 1)
+    t = 2 * np.pi * n / lam
+    w = w0 / (1 + (t / T) ** 2)
+    c = 2 * np.pi / lam * g(t)
+    res = []
+    for m in (1, 10, 100, 1000, 10000):
+        xi = np.concatenate([np.linspace(-lam / 2, -0.5 - d, 120), np.linspace(0.5 + d, lam / 2, 120)])
+        val = [abs(np.sum(c * psihat_fast(w * (lam * m + z)) * np.exp(-1j * t * (lam * m + z)))) for z in xi]
+        res.append(max(val) / c.sum())
+    print("T=%3d  m=1,10,100,1000,10000: %s" % (T, "  ".join("%.1e" % v for v in res)), flush=True)

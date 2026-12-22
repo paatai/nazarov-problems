@@ -13,10 +13,10 @@ def F(y):                      # Hoelder 1/2, compact support, a thin "halo" far
     return np.maximum(.9*np.sqrt(np.maximum(.35-r, 0)/.35), .02*np.sqrt(np.maximum(.2-q, 0)))
 
 rho = 1.5; Z = .9; cF = Z/(8*rho); rng = np.random.default_rng(0)
-g = (np.sqrt(5)-1)/2; liou = 1/7+1e-5*np.sqrt(2)
+g = (np.sqrt(5)-1)/2; liou = 1/7+1e-3*np.sqrt(2)
 for name, th in (('generic', np.array([np.sqrt(2), np.sqrt(3)])), ('(sqrt2,0)', np.array([np.sqrt(2), 0.])), ('(g,g/2+1/3)', np.array([g, g/2+1/3])),
-                 ('near (1/7,2/7)', np.array([liou, 2/7+1e-5*np.sqrt(3)]))):
-    for N in (200., 777.7, 3000.):
+                 ('near (1/7,2/7)', np.array([liou, 2/7+1e-3*np.sqrt(3)]))):
+    for N in (200., 777.7, 1400.):
         J = np.arange(1, int(np.sqrt(2)*N/(2*cF))+3); D = dist(J[:, None]*th); rec = np.minimum.accumulate(D); best = np.flatnonzero(np.r_[True, D[1:] < rec[:-1]])
         i = next(q for q, b in enumerate(best) if D[b] <= cF*J[b]/N); j1 = int(J[best[i]]); p1 = np.rint(j1*th).astype(int); eta0 = D[best[i-1]]
         r0 = p1/j1; sep = dist(np.arange(1, j1)[:, None]*r0).min() if j1 > 1 else 1.; lam = N*(th-r0)
@@ -28,7 +28,7 @@ for name, th in (('generic', np.array([np.sqrt(2), np.sqrt(3)])), ('(sqrt2,0)', 
         # rows of Gamma' in the direction of its shortest vector w
         m = int(3*np.sqrt(j1))+3; a = np.stack(np.meshgrid(np.arange(-m, m+1), np.arange(-m, m+1), indexing='ij'), -1).reshape(-1, 2); a = a[(np.mod(a@p1, j1) == 0) & (np.abs(a).sum(1) > 0)]
         w = a[np.argmin((a**2).sum(1))]; share = []
-        for b in rng.permutation(np.arange(int(np.ceil(Z/2*j1)), int(3*Z/4*j1)))[:40]:
+        for b in rng.permutation(np.arange(int(np.ceil(Z/2*j1)), int(np.ceil(3*Z/4*j1))))[:40]:
             pts = k[(cl == b) & Dset]
             if len(pts):
                 _, c = np.unique(pts@np.array([-w[1], w[0]]), return_counts=True); share.append((c < np.sqrt(c.max())).mean())

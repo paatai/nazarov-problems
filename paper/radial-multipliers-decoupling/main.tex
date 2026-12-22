@@ -1,0 +1,1097 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{hypothesis}{Hypothesis $\mathrm{Sph}(p,d)$}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\gG}{\mathfrak{G}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\sC}{\mathsf{C}}
+\newcommand{\sB}{\mathsf{B}}
+\newcommand{\sq}{\mathsf{q}}
+\newcommand{\sfc}{\mathsf{c}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ps}{p_\sharp}
+\newcommand{\qs}{q_\sharp}
+\newcommand{\pst}{p_*}
+\newcommand{\qst}{q_*}
+\newcommand{\pc}{p_{\mathrm c}}
+\newcommand{\qc}{q_{\mathrm c}}
+\newcommand{\ang}[1]{\langle#1\rangle}
+\newcommand{\nm}[1]{\|#1\|}
+\newcommand{\bnm}[1]{\bigl\|#1\bigr\|}
+\newcommand{\Bnm}[1]{\Bigl\|#1\Bigr\|}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[Radial multipliers and endpoint local smoothing]{Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B15; Secondary 42B20, 42B37, 35L05}
+\keywords{radial Fourier multipliers, spherical measures, cone multipliers, local smoothing, wave equation, decoupling}
+
+\begin{abstract}
+Heo, Nazarov and Seeger reduced three problems to one $L^p$ inequality for sums of translated spherical measures in $\R^d$: the characterization of the radial Fourier multipliers of $L^p(\R^d)$, the weak type endpoint for cone multipliers, and the endpoint of local smoothing for the wave equation. They proved the inequality for $d\ge4$ and $p<\frac{2(d-1)}{d+1}$. We prove it, with arbitrary coefficients, for all $d\ge3$ and $1\le p<\frac{2(d+1)}{d+3}$. The only deep tool is the $\ell^2$ decoupling theorem for the cone. The same proof gives the range $1\le p<\frac{2d}{d+1}$ if one uses the critical local smoothing estimate and the reverse square function estimate for the cone, which are proved in two recent unrefereed preprints. For $p\ge\frac{2d}{d+1}$ the inequality fails. In the corresponding ranges we obtain the characterization of all bounded radial multipliers, the weak type bound for cone multipliers of critical order, and the local smoothing estimate without loss of derivatives.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The questions}
+We write $\widehat f(\xi)=\int f(x)e^{-2\pi i\ang{x,\xi}}dx$ and $T_mf=\F^{-1}[m\widehat f\,]$ for a bounded function $m$ on $\R^d$. Let $\sigma_r$ be the surface measure on the sphere $\{x\in\R^d:|x|=r\}$; its mass is $|S^{d-1}|\,r^{d-1}$. Heo, Nazarov and Seeger \cite[Theorem~1.1]{HNS1} proved for $d\ge4$, $1<p<\frac{2d-2}{d+1}$ and every Schwartz function $\eta\not\equiv0$ that
+\begin{equation}\label{eq:char}
+\nm{T_m}_{L^p\to L^p}\asymp\sup_{t>0}\,t^{d/p}\,\nm{T_m[\eta(t\,\cdot)]}_{L^p}
+\end{equation}
+for all bounded radial functions $m$, with constants that depend only on $d$, $p$ and $\eta$. After the theorem they wrote (\cite[\S1]{HNS1}, p.~2 of the arXiv version):
+\begin{quote}
+We have no reason to believe that the range for $p$ in Theorem~1.1 is even close to the optimal one. It is conceivable that the characterization holds in low dimensions or even in the optimal range $p<\frac{2d}{d+1}$, but proving that will certainly require new ideas.
+\end{quote}
+The main estimate behind \eqref{eq:char} is stated in \cite[Introduction, p.~2 of the arXiv version]{HNS2} as follows. Let $\psi=\psi_\circ*\psi_\circ$, where $\psi_\circ\in C_c^\infty(\R^d)$ is radial and supported in a small ball about $0$, $\widehat{\psi_\circ}$ vanishes at $0$ to order $100d$, and $\widehat{\psi_\circ}(\xi)\ne0$ for $\frac18\le|\xi|\le8$.
+
+\begin{hypothesis}
+There is a constant $C$ so that for every $h\in L^p(\R^d\times\R^+;dy\,r^{d-1}dr)$ the inequality
+\begin{equation}\label{eq:sph}
+\Bnm{\int_{\R^d}\int_1^\infty h(y,r)\,\sigma_r*\psi(\cdot-y)\,dr\,dy}_{L^p(\R^d)}\le C\Bigl(\iint_{\R^d\times\R^+}|h(y,r)|^p\,dy\,r^{d-1}dr\Bigr)^{1/p}
+\end{equation}
+holds.
+\end{hypothesis}
+
+\noindent It holds for $d\ge4$ and $1\le p<\frac{2(d-1)}{d+1}$ \cite{HNS1}, \cite[Theorem~0.1]{HNS2}. If $\mathrm{Sph}(p_1,d)$ holds for some $p_1<\frac{2d}{d+1}$, then \eqref{eq:char} holds for $1<p<p_1$ \cite[Corollary~1.4]{HNS2}. The question for which $p$ and $d$ the hypothesis holds is Problem~10 of Seeger in \cite{GOPSS}; the conjectured range is $1\le p<\frac{2d}{d+1}$, $d\ge2$.
+
+The inequality has two more consequences. For $\lambda>0$ let $\rho_\lambda(\xi,\tau)=(1-|\xi|^2/\tau^2)_+^\lambda$ on $\R^d\times\R$, and put $\lambda(p)=d(\frac1p-\frac12)-\frac12$. We quote from \cite[\S1, p.~3 of the arXiv version]{HNS2}:
+\begin{quote}
+It is conjectured that $\rho_\lambda$ is a multiplier of $\F L^p(\R^{d+1})$ if $\lambda>d(1/p-1/2)-1/2$ and $1<p<\frac{2d}{d+1}$ [\dots]. For the endpoint $\lambda=d(1/p-1/2)-1/2$ one conjectures a weak type $(p,p)$ inequality for $p<\frac{2d}{d+1}$.
+\end{quote}
+$\mathrm{Sph}(p_1,d)$ implies the second statement for $1<p<p_1$ \cite[Corollary~1.3]{HNS2}. Finally, let $W_tf=\F^{-1}[e^{2\pi it|\xi|}\widehat f\,]=e^{it\sqrt{-\Delta}}f$ and $\alpha(q)=d(\frac12-\frac1q)-\frac12$. Heo, Nazarov and Seeger \cite[Theorem~1.2]{HNS1} proved for $d\ge4$ and $q>2+\frac4{d-3}$ the local smoothing estimate
+\begin{equation}\label{eq:ls}
+\Bigl(\int_1^2\nm{W_tf}_{L^q(\R^d)}^q\,dt\Bigr)^{1/q}\le C\,\bnm{(I-\Delta)^{\alpha(q)/2}f}_{L^q(\R^d)} .
+\end{equation}
+Sogge \cite{So} had conjectured this estimate for $q>\frac{2d}{d-1}$ with $\alpha(q)+\eps$ in place of $\alpha(q)$, for every $\eps>0$. The endpoint \eqref{eq:ls} is conjectured in the same range; this refinement is attributed to Heo, Nazarov and Seeger in \cite{RS} and in \cite[\S1]{GWZ}.
+
+So one asks whether \eqref{eq:char}, $\mathrm{Sph}(p,d)$ and the two statements on $\rho_\lambda$ hold for all $d\ge2$ and $1<p<\frac{2d}{d+1}$, and \eqref{eq:ls} for all $d\ge2$ and $q>\frac{2d}{d-1}$. For $d=2$ the answer is known (Section~\ref{ss:known}). We consider $d\ge3$.
+
+\subsection{Results}
+Let $d\ge3$ and
+\[
+\pst=\frac{2(d+1)}{d+3},\qquad\pc=\frac{2d}{d+1},\qquad\qst=\pst'=\frac{2(d+1)}{d-1},\qquad\qc=\pc'=\frac{2d}{d-1},
+\]
+so that $1<\pst<\pc<2$. For $p<\pst$ our only deep tool is the $\ell^2$ decoupling theorem for the cone of Bourgain and Demeter \cite{BD}. For larger $p$ we use the following two estimates.
+
+\smallskip\noindent $(\mathrm{LS})_d$: \emph{for every $\chi_0\in C_c^\infty(\R^d\setminus\{0\})$ and $\eps>0$ there is a constant $C$ such that}
+\[
+\nm{W_tT_{\chi_0}g}_{L^{\qc}(\R^d\times[R,2R])}\le CR^{\frac1{\qc}+\eps}\nm g_{L^{\qc}(\R^d)}\qquad(R\ge1,\ g\in\cS(\R^d)).
+\]
+$(\mathrm{RS})_d$: \emph{for all $0<c<C_1$ and $\eps>0$ there is a constant $C$ such that for $D\ge1$, every $D^{-1}$-separated set $\Theta\subset S^{d-1}$ and all Schwartz functions $f_\theta$, $\theta\in\Theta$, on $\R^{d+1}$ whose Fourier transforms are supported in}
+\begin{equation}\label{eq:sector}
+\Sigma_\theta(D)=\Bigl\{(\xi,\tau)\in\R^d\times\R:\ c\le\tau\le C_1,\ \Bigl|\frac\xi{|\xi|}-\theta\Bigr|\le\frac{C_1}D,\ \bigl||\xi|-\tau\bigr|\le\frac{C_1}{D^2}\Bigr\}
+\end{equation}
+\emph{we have} $\nm{\sum_\theta f_\theta}_{L^{\qc}}\le CD^\eps\nm{(\sum_\theta|f_\theta|^2)^{1/2}}_{L^{\qc}}$.
+
+\smallskip\noindent\emph{Convention.} In all statements $\ps$ stands for $\pst$. If $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ hold, then $\ps$ may also stand for $\pc$. We put $\qs=\ps'$.
+
+\smallskip\noindent Section~\ref{ss:rest} says what is known about the two estimates.
+
+\begin{theorem}[spherical measures]\label{thm:sph}
+Let $d\ge3$, $1\le p<\ps$, and let $\psi$ be a radial Schwartz function on $\R^d$ with $\partial^\gamma\widehat\psi(0)=0$ for $|\gamma|<d$. Then \eqref{eq:sph} holds for all measurable $h$ for which the right-hand side is finite; the integral on the left converges absolutely at every point. In particular $\mathrm{Sph}(p,d)$ holds. If $\psi\not\equiv0$, then \eqref{eq:sph} fails for every $p\in[\pc,\infty)$.
+\end{theorem}
+
+\begin{theorem}[radial multipliers]\label{thm:rad}
+Let $d\ge3$, $1<p<\ps$, and let $\eta\not\equiv0$ be a Schwartz function on $\R^d$. Then \eqref{eq:char} holds for all bounded measurable radial $m$, with constants that depend only on $d$, $p$ and $\eta$. If $0<a<b<\infty$, then
+\begin{equation}\label{eq:ann}
+\nm{K*f}_{L^p}\le C\,\nm K_{L^p}\nm f_{L^p}\qquad(f\in\cS(\R^d))
+\end{equation}
+for all radial $K\in L^p(\R^d)$ with $\widehat K$ supported in $\{a\le|\xi|\le b\}$. So a bounded radial function $m$ which is supported in this annulus is a Fourier multiplier of $L^p(\R^d)$ if and only if $\F^{-1}m\in L^p(\R^d)$. The inequality \eqref{eq:ann} fails for $\pc\le p\le2$.
+\end{theorem}
+
+\begin{theorem}[cone multipliers]\label{thm:cone}
+Let $d\ge3$ and $1<p<\ps$. The operator $T_{\rho_\lambda}$ on $\R^{d+1}$ is bounded from $L^p$ to $L^{p,\infty}$ if $\lambda=\lambda(p)$, and it is bounded on $L^p$ if $\lambda>\lambda(p)$.
+\end{theorem}
+
+\begin{theorem}[local smoothing]\label{thm:ls}
+Let $d\ge3$ and $\qs<q<\infty$. Then \eqref{eq:ls} holds for all $f\in\cS(\R^d)$. Consequently, for all $L>0$,
+\begin{equation}\label{eq:lsL}
+\frac1{2L}\int_{-L}^L\nm{W_tf}_{L^q(\R^d)}^q\,dt\le C\,\bnm{(I-L^2\Delta)^{\alpha(q)/2}f}_{L^q(\R^d)}^q .
+\end{equation}
+\end{theorem}
+
+All this follows from a discrete inequality. For $P=(y,r)\in\R^d\times[1,\infty)$ and $\chi\in C_c^\infty((0,\infty))$ let $F_P$ be the function on $\R^d$ with
+\begin{equation}\label{eq:FP}
+\widehat{F_P}(\xi)=\Bigl(\frac r{|\xi|}\Bigr)^{\frac{d-1}2}\chi(|\xi|)\,e^{-2\pi i(\ang{y,\xi}+r|\xi|)} .
+\end{equation}
+It is bounded and concentrated near the sphere with centre $y$ and radius $r$, so $\nm{F_P}_p^p$ is comparable to $r^{d-1}$. Smoothed spherical measures are sums of two such half-waves.
+
+\begin{theorem}[discrete inequality]\label{thm:disc}
+Let $d\ge3$, $1<p<\ps$ and $\chi\in C_c^\infty((0,\infty))$. There is a constant $C$ such that
+\begin{equation}\label{eq:disc}
+\Bnm{\sum_{P\in\cP}c_PF_P}_{L^p(\R^d)}^p\le C\sum_{P=(y,r)\in\cP}|c_P|^p\,r^{d-1}
+\end{equation}
+for every finite set $\cP\subset\R^d\times[1,\infty)$ whose points have mutual distances $\ge1$ and all $c_P\in\C$.
+\end{theorem}
+
+\subsection{What the results rest on}\label{ss:rest}
+For $\ps=\pst$ we use refereed theorems only: \cite[Theorem~1.2]{BD}, and, for the first statements of Theorems~\ref{thm:rad} and~\ref{thm:cone}, \cite[Corollaries~1.3 and~1.4]{HNS2}. This is the range $p<\frac43$ for $d=3$ and $p<\frac{10}7$ for $d=4$; in Theorem~\ref{thm:ls} it is $q>4$ and $q>\frac{10}3$.
+
+$(\mathrm{LS})_d$ is contained in Theorem~1.2 of the unrefereed preprint \cite{LS}, which proves Sogge's conjecture (with the loss $\eps$) in all dimensions; see also \cite{Wa}. $(\mathrm{RS})_d$ is contained in Theorem~1 of the unrefereed preprint of Temur \cite{Te}, which uses results of \cite{LS}. In both texts the loss is a power of a logarithm. So for $\pst\le p<\pc$, and in Theorem~\ref{thm:ls} for $\qc<q\le\qst$, \emph{our results rest on these two preprints}. For $d=3$ both estimates are also in two earlier unrefereed preprints: \cite[Proposition~10.1]{CLS} and \cite[Theorem~1]{Te3}; the second one is deduced from the first.
+
+\subsection{Earlier results}\label{ss:known}
+The equivalence \eqref{eq:char}, $\mathrm{Sph}(p,d)$ and the weak type bound of Theorem~\ref{thm:cone} were known for $d\ge4$ and $p<\frac{2(d-1)}{d+1}$, and \eqref{eq:ls} for $d\ge4$ and $q>\frac{2(d-1)}{d-3}$ \cite{HNS1,HNS2}. Roos and Seeger \cite{RS} write in 2026 that no endpoint bound \eqref{eq:ls} is available in dimensions two and three. For radial functions the counterpart of \eqref{eq:char} is due to Garrig\'os and Seeger \cite{GS}, in the full range $p<\pc$; the endpoint \eqref{eq:ls} for radial $f$ is in \cite{BGS}. For variable coefficients in the range of \cite{HNS1} see Lee and Seeger \cite{LeS}. Cladek \cite{Cl} proved \eqref{eq:ann} for $d=4$, $p<\frac{36}{29}$, and a restricted strong type version for $d=3$, $p<\frac{13}{12}$; she uses the product structure of the coefficients. Lee, Rogers and Seeger \cite[Theorem~1.4]{LRS} gave sufficient conditions of Besov type for $p<\pst$. If the weight $r^{d-1}$ in \eqref{eq:sph} is replaced by $r^{d-1+\eps}$, $\eps>0$, then the inequality follows for $p\le\pst$ from decoupling \cite[Problem~10]{GOPSS}, and for $p\le\pc$ from $(\mathrm{LS})_d$. The first statement on $\rho_\lambda$ was known for $p<\pst$, by \cite{BD} and standard reductions. For $d=2$ it follows from the square function estimate of Guth, Wang and Zhang \cite{GWZ} and \cite{Mo}.
+
+Further results are in unrefereed preprints of 2026. Lai \cite{La1} proved for $d=2$ the discrete inequality for all $p<\frac43$, with arbitrary coefficients, and from it \eqref{eq:char} and $\mathrm{Sph}(p,2)$. By the results of \cite{HNS1,HNS2} quoted above, this gives also the weak type bound and the endpoint of local smoothing for $d=2$. In \cite{La2} he proved \eqref{eq:ann} for $d\ge3$ and $1<p<\pc$, using $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$. Goel \cite{Go} deduced from \cite{LS} the $L^p$ boundedness of $T_{\rho_\lambda}$ for $\lambda>\lambda(p)$, $1<p<\pc$, $d\ge2$.
+
+New, as far as we know, are $\mathrm{Sph}(p,3)$ for every $p>1$, $\mathrm{Sph}(p,d)$ for $d\ge4$ and $p\ge\frac{2(d-1)}{d+1}$, the corresponding cases of \eqref{eq:char}, of the weak type bound and of \eqref{eq:ls}, and the fact that for $p<\pst$ decoupling suffices.
+
+\subsection{The method, and credits}\label{ss:idea}
+As in \cite{HNS1} we sort the parameters $P$ by the size of $c_P$ and by their density, the largest ratio of the number of parameters in a ball of $\R^{d+1}$ to its radius. It then suffices to bound, for $|c_P|\le1$ and density at most $U$, the measure of the set where $|\sum c_PF_P|>\mu$ by $C_\delta\mu^{\delta-\ps}\sum r^{d-1}$. For $\mu<U^{1/\ps}$ the measure of the support is small enough. For $\mu\ge U^{1/\ps}$ we may lose a factor $\mu^\delta$, but nothing in the radii. So estimates with a loss $R^\eps$ can be used only for parameters in cubes whose side is a power of $\mu$. In such a cube $F_P$ becomes, in polar coordinates, a translate $t\mapsto\phi(t-\pi_\omega(P))$ of one function, $\pi_\omega(P)=r+\ang{y,\omega}$. Smooth cutoffs to finer and finer caps split the sum into a part which is small in $L^1$ and parts which are small in $L^2$, on cubes whose side $X$ is a power of $\mu$. This local part of the proof, Sections~\ref{s:local}--\ref{s:level}, is the scheme of Lai \cite{La1,La2}; the inputs there are the theorem of \cite{GWZ} for $d=2$, and $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$ for $d\ge3$. We add that decoupling can take their place if $p<\pst$.
+
+It remains to add the $L^2$ bounds for the cubes without a loss. For $d\ge4$ this is simple. Two functions $F_P$, $F_{P'}$ at parameter distance $R$ have a scalar product of size $(rr')^sR^{-s}$, $s=\frac{d-1}2$, there are at most $UR$ parameters at distance $R$, and $\sum R^{1-s}$ converges. For $d=3$ it does not, and the $L^2$ bound is false (Remark~\ref{rem:false}). Lai met this difficulty in the plane. He removes from each packet, at a small cost in $L^1$, the directions in which it touches packets of other cubes, step by step along a chain of scales, and he keeps the $L^2$ norm under control with the constant $1$ in each step. We follow Sections~9 and~10 of \cite{La1} closely. What is needed is that few directions are lost. For $d=3$ this is new, and elementary: if many parameters in a cube of side $H$ lost a large part of their about $H$ directions, then many parameters would have four contacts in general position with the same four parameters; but four such contacts determine the parameter up to two small balls. This is Lemma~\ref{lem:cube}, which takes the place of \cite[Proposition~7.1]{La1}. Lemma~\ref{lem:planes} on contacts with much larger spheres takes the place of \cite[Proposition~8.2]{La1}.
+
+The deduction of the consequences in Section~\ref{s:appl} follows \cite[\S\S6, 10]{HNS1} and \cite[Section~13]{La1}.
+
+\subsection{What remains open}
+For $\pst\le p<\pc$ we do not know a proof which uses refereed results only. For $p\ge\pc$ the inequalities \eqref{eq:sph} and \eqref{eq:ann} fail. The case $d=2$ is not treated here; the counting argument of Section~\ref{ss:count} does not work in the plane.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\section{Wave packets and decoupling}\label{s:packets}
+
+\subsection{Notation}
+Throughout $d\ge3$, $s=\frac{d-1}2$, $S=S^{d-1}$ with surface measure $d\omega$, and $e(t)=e^{2\pi it}$. A \emph{parameter} is a point $P=(y,r)\in\R^d\times\R$. We write $P=(y,r)$ and $P'=(y',r')$ without further comment. For $\omega\in S$ let
+\[
+\pi_\omega(P)=r+\ang{y,\omega},\qquad\text{so that}\quad|\pi_\omega(P)|\le2|P|.
+\]
+A set of parameters is \emph{separated} if its points have mutual distances $\ge1$. For $\theta\in S$ let $y^\theta=y-\ang{y,\theta}\theta$. For $A\ge1$ we fix a maximal $A^{-1}$-separated set $\Theta_A\subset S$; so $\#\Theta_A\le CA^{d-1}$. The letters $H$, $L$, $T$, $V$, $X$, $Z$ denote powers of two with exponents $\ge0$. For $x_*\in\R^{d+1}$ let $\gG(H)=\gG_{x_*}(H)$ be the grid of the cubes $x_*+Hn+[0,H)^{d+1}$, $n\in\Z^{d+1}$. For fixed $x_*$ these grids are nested. The side of a cube $Q$ is $\ell(Q)$, and $cQ$ is the concentric cube of side $c\,\ell(Q)$. The letters $C$, $c$ denote positive constants which may change from line to line and depend only on $d$, on the exponents, on fixed cutoff functions, and on parameters that are named; they do not depend on the sets of parameters, on the coefficients or on the scales.
+
+\subsection{Packets}
+Fix $0<c_0<C_0$ and let $I=[c_0,C_0]$, $I^+=[\frac{c_0}2,2C_0]$. An \emph{amplitude} is a smooth function $h(\rho,\omega)$ on $(0,\infty)\times S$ that vanishes for $\rho\notin I^+$. With the angular derivatives $\partial_\omega^\gamma$ formed by the fields $\omega_i\partial_j-\omega_j\partial_i$ let
+\[
+B_n(A,h)=\max_{j+|\gamma|\le n}A^{-|\gamma|}\nm{\partial_\rho^j\partial_\omega^\gamma h}_\infty\qquad(A\ge1).
+\]
+This is nonincreasing in $A$. For $g\in L^2((0,\infty)\times S;d\rho\,d\omega)$ let $\cR g$ be the function on $\R^d$ with
+\begin{equation}\label{eq:iso}
+\widehat{\cR g}(\rho\omega)=\rho^{-s}g(\rho,\omega) .
+\end{equation}
+Since $\rho^{-2s}\rho^{d-1}=1$, $\cR$ is an isometry onto $L^2(\R^d)$. For $P=(y,r)$, $r\ge1$, and an amplitude $h$ let
+\[
+g_P[h](\rho,\omega)=r^s\,e(-\rho\,\pi_\omega(P))\,h(\rho,\omega),\qquad F_P[h]=\cR g_P[h].
+\]
+For $\chi\in C_c^\infty((c_0,C_0))$ the function $F_P=F_P[\chi]$ is that of \eqref{eq:FP}. Norms $\nm\cdot$ without index and scalar products of functions of $(\rho,\omega)$ refer to $L^2(d\rho\,d\omega)$.
+
+We use the method of stationary phase in the following form. If $a$ is a smooth function on $I^+\times S$, $\nu\in S$, $t\ge1$ and $\rho\in I^+$, then
+\begin{equation}\label{eq:stat}
+\int_Se(t\rho\ang{\nu,\omega})\,a(\rho,\omega)\,d\omega=(t\rho)^{-s}\sum_\pm e(\pm t\rho)\bigl(c_\pm a(\rho,\pm\nu)+E_\pm(\rho)\bigr),\qquad|\partial_\rho^jE_\pm|\le C_jt^{-1}\nm a_{C^{n(j)}},
+\end{equation}
+with constants $c_\pm$ of modulus $1$.
+
+\begin{lemma}\label{lem:packet}
+Let $P=(y,r)$, $r\ge1$, and let $h$ be an amplitude.
+\begin{enumerate}
+\item[(a)] $\nm{F_P[h]}_1\le Cr^{d-1}B_{d+1}(\sqrt r,h)$. If $1\le A\le\sqrt r$ and $h(\rho,\omega)=0$ for $|\omega-\theta|>\frac2A$, for some $\theta\in S$, then $\nm{F_P[h]}_1\le Cr^{d-1}A^{-(d-1)}B_{d+1}(A,h)$.
+\item[(b)] $|F_P(x)|\le C_N(1+||x-y|-r|)^{-N}$ for every $N$.
+\item[(c)] Let $\phi(t)=\int\chi(\rho)e(\rho t)\,d\rho$, let $r\in[L,2L)$, $|y-y_0|\le Z\le\frac L{10}$, $Z\ge1$, $D\ge1$, and let $b\in C^\infty(S)$ with $|\partial_\omega^\gamma b|\le C_\gamma D^{|\gamma|}$. There is $n_0=n_0(d)$ such that for $x=y_0+\sigma\nu$, $\nu\in S$,
+\[
+\Bigl|F_P[\chi b](x)-c_+\Bigl(\frac r\sigma\Bigr)^sb(\nu)\,\phi\bigl(\sigma+\ang{y_0,\nu}-\pi_\nu(P)\bigr)\Bigr|\le CL^{-1}(D+Z)^{n_0}(1+|\sigma-r|)^{-2d}
+\]
+if $\frac L2\le\sigma\le4L$, and $|F_P[\chi b](x)|\le C(D+Z)^{n_0}(L+\sigma)^{-2d}$ for the other $\sigma\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For bounded $r$ this is clear. Take a smooth partition of unity on $S$ into functions supported in caps of radius $r^{-1/2}$. On the cap about $\nu$ put $v_1=\ang{\xi,\nu}$ and $v'=\sqrt r\,\xi^\nu$. Then $r|\xi|=rv_1+|v'|^2/(|\xi|+v_1)$. The linear phases only translate the function. In the variables $(v_1,v')$ the rest of the symbol has a fixed compact support and derivatives of order $\le d+1$ bounded by $Cr^sB_{d+1}(\sqrt r,h)$, and a linear change of the frequency variables does not change the $L^1$ norm of the inverse transform. So each cap contributes at most $Cr^sB_{d+1}(\sqrt r,h)$. There are at most $Cr^s$ caps, in the second case at most $C(\sqrt r/A)^{d-1}$, and $B_{d+1}(\sqrt r,h)\le B_{d+1}(A,h)$.
+
+(b), (c) We have
+\[
+F_P[\chi b](x)=r^s\int\chi(\rho)\rho^s\,e(-\rho r)\int_Sb(\omega)\,e(\rho\ang{x-y,\omega})\,d\omega\,d\rho .
+\]
+Let $\frac L2\le\sigma\le4L$ in (c). Apply \eqref{eq:stat} with $t=\sigma$ and $a(\rho,\omega)=b(\omega)e(\rho\ang{y_0-y,\omega})$, whose derivatives of order $n$ are $\le C_n(D+Z)^n$. The term with $c_+$ is the main term in (c). In the terms with $E_+$ and with the sign $-$ integrate by parts in $\rho$; the phases are $\rho(\sigma-r)$ and $-\rho(\sigma+r)$. For the other $\sigma$ the $\xi$-gradient of $\ang{x-y,\xi}-r|\xi|$ is at least $c(L+\sigma)$, and we integrate by parts in $\xi$. Part (b) is the same argument with $b=1$ and $y_0=y$: use \eqref{eq:stat} if $|x-y|\ge\frac r2$ (the case $|x-y|<1$ is trivial then), and integrate by parts in $\xi$ if $|x-y|<\frac r2$.
+\end{proof}
+
+\begin{lemma}[scalar products]\label{lem:scalar}
+Let $N\ge1$ and $n=2N+2d$. Let $r,r'\ge1$, $u=|y-y'|$, $R=u+|r-r'|$, $\varsigma=|r-r'|-u$. Let $A\ge1$, $A^2\le4R$, and let $h,h'$ be amplitudes with $B_n(A,h)\le1$, $B_n(A,h')\le1$.
+\begin{enumerate}
+\item[(a)] $|\ang{g_P[h],g_{P'}[h']}|\le C_N(rr')^sR^{-s}(1+|\varsigma|)^{-N}$.
+\item[(b)] Suppose in addition that $r\le r'$, $T\ge4$, $|\varsigma|\le T$, $u\ge4T^2$, and $|h(\rho,\omega)|\le T^{-N}$ for all $\rho$ and all $\omega$ with $|\omega-\frac{y-y'}u|\le2Tu^{-1/2}$. Then $|\ang{g_P[h],g_{P'}[h']}|\le C_N(rr')^su^{-s}T^{d-1-N}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By symmetry let $r\le r'$, and put $b=r'-r$. In the coordinates $\xi=\rho\omega$ the scalar product is $(rr')^s\int a(\xi)e(\Phi(\xi))\,d\xi$ with $\Phi(\xi)=b|\xi|-\ang{y-y',\xi}$ and $a=|\xi|^{1-d}h\overline{h'}$, so $|\partial^\gamma a|\le CA^{|\gamma|}$ for $|\gamma|\le n$. If $\omega_*=\frac{y-y'}u$, then
+\begin{equation}\label{eq:grad}
+|\nabla\Phi(\xi)|^2=(b-u)^2+bu\,|\omega-\omega_*|^2,
+\end{equation}
+and the higher derivatives of $\Phi$ are $O(b)$. Where $|\nabla\Phi|\ge cR$, every integration by parts gains a factor $CR^{-1/2}$. So the part of the integral over such a region, cut out by a fixed smooth function of $\omega$, is $O(R^{-n/2})=O(R^{-N-d})$, which is admissible in (a) because $|\varsigma|\le R$. If $|\varsigma|\ge\frac R{10}$, this is the whole integral. Let $|\varsigma|<\frac R{10}$; this is always so in (b). Then $b,u\ge\frac{2R}5$, and it remains to consider the region $|\omega-\omega_*|\le1$, with a smooth cutoff. There we use
+\[
+\omega=\bigl(1-\tfrac{|v|^2}2\bigr)\omega_*+\bigl(1-\tfrac{|v|^2}4\bigr)^{1/2}v,\qquad v\in\omega_*^\perp,\quad|v|=|\omega-\omega_*|,\quad v=u^{-1/2}\alpha .
+\]
+The phase is exactly $\rho(b-u\ang{\omega,\omega_*})=\rho(\varsigma+\frac{|\alpha|^2}2)$, and $d\omega=u^{-s}(\cdots)d\alpha$ with a smooth density. So this part is
+\begin{equation}\label{eq:model}
+(rr')^su^{-s}\iint e\bigl(\rho(\varsigma+\tfrac{|\alpha|^2}2)\bigr)\,\tilde a(\rho,\alpha)\,d\rho\,d\alpha ,
+\end{equation}
+where the derivatives of $\tilde a$ of order $\le n$ are bounded, since $A\le C\sqrt u$.
+
+(a) Let $\Lambda=1+|\varsigma|$. Where $|\varsigma+\frac{|\alpha|^2}2|\ge c(\Lambda+|\alpha|^2)$, $n$ integrations by parts in $\rho$ give $C\int(\Lambda+|\alpha|^2)^{-n}d\alpha\le C\Lambda^{s-n}$. The remaining region, cut out by a smooth function of $\alpha/\sqrt\Lambda$, is $|\alpha|^2\sim\Lambda$. There the $\alpha$-gradient of the phase has size $\sqrt\Lambda$, and $n$ integrations by parts in $\alpha$ give $C\Lambda^{s-n/2}\le C\Lambda^{-N}$.
+
+(b) In \eqref{eq:model} split smoothly into $|\alpha|\le2T$ and $|\alpha|\ge T$. In the first part $|\omega-\omega_*|\le2Tu^{-1/2}$, so $|\tilde a|\le CT^{-N}$, and the integral is $\le CT^{d-1-N}$. In the second part $\varsigma+\frac{|\alpha|^2}2\ge\frac{|\alpha|^2}4$, and $N$ integrations by parts in $\rho$ give $C\int_{|\alpha|\ge T}|\alpha|^{-2N}d\alpha\le CT^{d-1-2N}$ if $N\ge d$; for $N<d$ use $n$ integrations. The region considered before is $O(R^{-N})$, and $R\ge4T^2$.
+\end{proof}
+
+\begin{lemma}[decoupling]\label{lem:dec}
+Let $0<c<C_1$ and $\eps>0$. There is a constant $C$ such that for $D\ge1$, every $D^{-1}$-separated set $\Theta\subset S$ and all Schwartz functions $f_\theta$ on $\R^{d+1}$ with $\supp\widehat{f_\theta}\subset\Sigma_\theta(D)$, $\theta\in\Theta$,
+\[
+\Bnm{\sum_{\theta\in\Theta}f_\theta}_{L^{\qst}}\le CD^\eps\Bigl(\sum_{\theta\in\Theta}\nm{f_\theta}_{L^{\qst}}^2\Bigr)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+This is \cite[Theorem~1.2]{BD} for the cone in $\R^n$, $n=d+1$, at its critical exponent $\frac{2n}{n-2}=\qst$, where the power of $\delta=D^{-2}$ is $\delta^{-\eps}$. There the function has its Fourier support in the $\delta$-neighbourhood of $\{(\xi,|\xi|):1\le|\xi|\le2\}$, and the pieces are the Fourier restrictions to the sectors over a partition of $S$ into caps of size $\delta^{1/2}$. To pass to our form, note first that for bounded $D$ the triangle inequality suffices. A finite smooth partition in the variable $\tau$ (these are bounded multipliers in one variable) and a dilation allow us to assume that all supports lie over $\{1.1\le|\xi|\le1.9\}$. There are boundedly many partitions of $S$ into caps of diameter comparable to $C_1/D$, for example shifted grids in charts, such that each cap $\{|\omega-\theta|\le C_1/D\}$ is contained in a cell of at least one of them. Assign to every $\theta$ such a partition and such a cell. For the $\theta$ assigned to one partition the Fourier restriction of $\sum f_\theta$ to the sector over a cell is exactly the sum of the $f_\theta$ assigned to this cell, and these are boundedly many. Apply the theorem to each partition, with $\delta$ a constant multiple of $D^{-2}$, and add.
+\end{proof}
+
+\section{Local estimates with angular cutoffs}\label{s:local}
+
+\subsection{Coordinates and masks}
+For $D\ge10$ let $\{\zeta_{D,\theta}\}_{\theta\in\Theta_D}$ be a smooth partition of unity on $S$ with $0\le\zeta_{D,\theta}\le1$, $\supp\zeta_{D,\theta}\subset\{|\omega-\theta|\le\frac2D\}$ and derivatives of order $j$ bounded by $C_jD^j$. For $\theta\in S$ let
+\[
+\cL_{D,\theta}P=\bigl(\pi_\theta(P),\ D^{-1}y^\theta,\ D^{-2}\ang{y,\theta}\bigr)\in\R\times\theta^\perp\times\R\cong\R^{d+1}.
+\]
+Then $|\cL_{D,\theta}P|\le2|P|$ and $|P|\le4D^2|\cL_{D,\theta}P|$. For $v\in\theta^\perp$, $|v|\le3$, let $\omega_\theta(v)=(1-|v|^2/D^2)^{1/2}\theta+v/D$; the cap $|\omega-\theta|\le\frac2D$ is contained in the image of $\{|v|\le2\}$. If $\cL_{D,\theta}P=(b,z,a)$, then
+\begin{equation}\label{eq:coord}
+\pi_{\omega_\theta(v)}(P)=b+\ang{z,v}-a\,\gamma_D(v),\qquad\gamma_D(v)=\frac{|v|^2}{1+(1-|v|^2/D^2)^{1/2}},
+\end{equation}
+and the derivatives of $\gamma_D$ on $\{|v|\le3\}$ are bounded uniformly in $D\ge10$.
+
+A \emph{mask} of order $k\ge0$ with scales $10\le D_1\le\dots\le D_k$ and constant $c_1>0$ is a function
+\begin{equation}\label{eq:mask}
+b(P,\omega)=\prod_{i=1}^km_i(P,\omega),\qquad m_i(P,\omega)=\sum_{\theta\in\Theta_{D_i}}\zeta_{D_i,\theta}(\omega)\,b_{i,\theta}(\cL_{D_i,\theta}P),
+\end{equation}
+where the $b_{i,\theta}$ are smooth functions on $\R^{d+1}$ with $|b_{i,\theta}|\le1$ whose Fourier transforms are supported in $\{|\cdot|\le c_1\}$. The mask of order $0$ is $1$. Clearly $|\partial_\omega^\gamma b|\le C_{\gamma,k}D_k^{|\gamma|}$.
+
+For a finite set $\cP$ of parameters ($r\in\R$ is allowed here), $a_P\in\C$, a cube $Q\subset\R^{d+1}$, a function $\phi\in\cS(\R)$ with $\widehat\phi\in C_c^\infty(\R\setminus\{0\})$ and a function $b(P,\omega)$ let
+\[
+\cH_Q(\phi,b)(\omega,t)=\sum_{P\in\cP\cap Q}a_P\,b(P,\omega)\,\phi(t-\pi_\omega(P)),\qquad(\omega,t)\in S\times\R ,
+\]
+with the norms of $L^p(S\times\R;d\omega\,dt)$.
+
+\begin{proposition}\label{prop:local}
+Let $\ps$ be as in the convention, and $\eps>0$.
+\begin{enumerate}
+\item[(a)] Let $k\ge0$ and $\phi$ be as above. There are $c_1>0$, depending on $d$, $k$ and $\supp\widehat\phi$, and $C$, such that for every mask $b$ of order $k$ with constant $c_1$, every cube $Q$ of side $Z\ge\max(100,D_k^2)$, every finite separated set $\cP$ and all $a_P$
+\[
+\nm{\cH_Q(\phi,b)}_{L^{\ps}(S\times\R)}\le CZ^\eps\Bigl(\sum_{P\in\cP\cap Q}|a_P|^{\ps}\Bigr)^{1/\ps}.
+\]
+\item[(b)] For every finite separated set $\cP\subset\R^d\times[L,2L)$ and all $a_P$
+\[
+\Bnm{\sum_{P\in\cP}a_PF_P}_{L^{\ps}(\R^d)}\le CL^{\frac{d-1}{\ps}+\eps}\Bigl(\sum_{P\in\cP}|a_P|^{\ps}\Bigr)^{1/\ps}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of \textup{(a)}]
+Write $q=\qs$. Splitting $\widehat\phi$ and conjugating, we may assume $\supp\widehat\phi\subset(0,\infty)$. Let $\phi^*(t)=\overline{\phi(-t)}$ and
+\[
+\cE g(P)=\int_S(\phi^**_tg)(\omega,\pi_\omega(P))\,d\omega,\qquad\mathsf Vg(P)=\int_S\overline{b(P,\omega)}\,(\phi^**_tg)(\omega,\pi_\omega(P))\,d\omega .
+\]
+By duality we have to show $(\sum_{P\in\cP\cap Q}|\mathsf Vg(P)|^q)^{1/q}\le CZ^\eps\nm g_q$ for functions $g$ in a dense class. Let $w$ be a Schwartz function on $\R^{d+1}$ with $\supp\widehat w\subset\{|\cdot|\le c_1\}$ and $|w|\ge1$ on $[-1,1]^{d+1}$, and $w_Z(P)=w((P-P_Q)/Z)$, where $P_Q$ is the centre of $Q$.
+
+\emph{Expansion.} Put $D_{k+1}=Z^{1/2}$ and $b_{k+1,\theta}=1$. For $\vec\theta=(\theta_1,\dots,\theta_{k+1})$, $\theta_i\in\Theta_{D_i}$, let $\zeta_{\vec\theta}=\prod_i\zeta_{D_i,\theta_i}$. If $\zeta_{\vec\theta}\not\equiv0$, then $|\theta_l-\theta_i|\le\frac4{D_i}$ for $l\ge i$. For $0\le i\le k+1$ and fixed $\theta_1,\dots,\theta_i$ let
+\[
+\Phi_{\theta_1\dots\theta_i}=w_Z\sum_{\theta_{i+1},\dots,\theta_{k+1}}\ \prod_{l=i+1}^{k+1}\overline{b_{l,\theta_l}(\cL_{D_l,\theta_l}P)}\ \cE(\zeta_{\vec\theta}\,g)(P).
+\]
+So $\Phi_\emptyset=w_Z\mathsf Vg$, $\Phi_{\theta_1\dots\theta_{k+1}}=w_Z\cE(\zeta_{\vec\theta}g)$ and $\Phi_{\theta_1\dots\theta_{i-1}}=\sum_{\theta_i}\overline{b_{i,\theta_i}(\cL_{D_i,\theta_i}P)}\,\Phi_{\theta_1\dots\theta_i}$.
+
+\emph{Fourier supports.} We claim that, as a function of $P$, $\overline{b_{i,\theta_i}(\cL_{D_i,\theta_i}P)}\,\Phi_{\theta_1\dots\theta_i}$ has its Fourier transform supported in $\Sigma_{\theta_i}(D_i)$, with constants that depend only on $d$, $k$ and $\supp\widehat\phi$. The function $\cE(\zeta_{\vec\theta}g)$ has the frequencies $(\rho\omega,\rho)$ with $\rho\in\supp\widehat\phi$ and $\omega\in\supp\zeta_{\vec\theta}$. The factor with the index $l\ge i$ adds a frequency
+\[
+\bigl(\beta_l\theta_l+D_l^{-1}z_l+D_l^{-2}a_l\theta_l,\ \beta_l\bigr),\qquad z_l\perp\theta_l,\quad|\beta_l|,|z_l|,|a_l|\le c_1,
+\]
+and $w_Z$ adds a vector of length $\le c_1Z^{-1}\le c_1D_i^{-2}$. Let $(\xi,\tau)$ be the sum. As $D_l\ge D_i$, the component of $\xi$ orthogonal to $\theta_i$ is $O(D_i^{-1})$. Moreover $\ang{\xi,\theta_i}-\tau$ is the sum of $\rho(\ang{\omega,\theta_i}-1)$, of $\beta_l(\ang{\theta_l,\theta_i}-1)$, of $D_l^{-1}\ang{z_l,\theta_i-\theta_l}$ and of terms $O(D_i^{-2})$; all these are $O(D_i^{-2})$. Hence $|\xi|=\tau+O(D_i^{-2})$. If $c_1$ is small, then $\tau$ stays in a fixed compact subset of $(0,\infty)$. This proves the claim. Only factors with $l\ge i$ occur here; therefore the masks are removed from the coarse to the fine scales.
+
+\emph{The case $\ps=\pst$.} By Lemma~\ref{lem:dec} at the scale $D_i$ and $|b_{i,\theta}|\le1$,
+\[
+\nm{\Phi_{\theta_1\dots\theta_{i-1}}}_q\le CD_i^\eps\Bigl(\sum_{\theta_i}\nm{\Phi_{\theta_1\dots\theta_i}}_q^2\Bigr)^{1/2}\qquad(1\le i\le k+1).
+\]
+At most $CZ^s$ of the functions $\zeta_{\vec\theta}$ are not identically zero. By Hölder's inequality
+\begin{equation}\label{eq:decall}
+\nm{w_Z\mathsf Vg}_q\le CZ^{(k+1)\eps}Z^{s(\frac12-\frac1q)}\Bigl(\sum_{\vec\theta}\nm{w_Z\cE(\zeta_{\vec\theta}g)}_q^q\Bigr)^{1/q}.
+\end{equation}
+For one $\vec\theta$ we have, for $2\le q\le\infty$,
+\begin{equation}\label{eq:onecap}
+\nm{w_Z\cE(\zeta_{\vec\theta}g)}_q\le CZ^{-s+\frac dq}\nm{\one_{\supp\zeta_{\vec\theta}}g}_q .
+\end{equation}
+For $q=\infty$ this holds since $\supp\zeta_{\vec\theta}$ has measure $\le CZ^{-s}$. For $q=2$ we use that
+\[
+\cE(\zeta_{\vec\theta}g)(y,r)=\int_S\int\widehat{\phi^*}(\rho)\,\zeta_{\vec\theta}(\omega)\,\widehat g(\omega,\rho)\,e(\rho r)\,e(\ang{y,\rho\omega})\,d\rho\,d\omega ,
+\]
+where $\widehat g$ is the transform in $t$; by Plancherel's theorem in $y$ its $L^2(dy)$ norm is $\le C\nm{\zeta_{\vec\theta}g}_2$ for each $r$, and the integration of $\sup_y|w_Z(y,r)|^2$ in $r$ gives a factor $CZ$. Interpolation gives \eqref{eq:onecap}. We insert it in \eqref{eq:decall}. The supports have bounded overlap, and the power of $Z$ is
+\[
+s\Bigl(\frac12-\frac1q\Bigr)-s+\frac dq=-\frac{d-1}4+\frac{d+1}{2q}=0 .
+\]
+So $\nm{w_Z\mathsf Vg}_q\le CZ^{(k+1)\eps}\nm g_q$. Since $w_Z\mathsf Vg$ has its Fourier transform supported in a fixed ball, the $\ell^q$ norm of its restriction to a separated set is at most $C\nm{w_Z\mathsf Vg}_q$; and $|w_Z|\ge1$ on $Q$. This proves (a) for $\ps=\pst$.
+
+\emph{The case $\ps=\pc$.} Here $q=\qc=d/s$. The estimate $(\mathrm{RS})_d$ extends to families: $\nm{(\sum_\nu|\sum_\theta f_{\theta,\nu}|^2)^{1/2}}_q\le CD^\eps\nm{(\sum_{\theta,\nu}|f_{\theta,\nu}|^2)^{1/2}}_q$; to see this apply it to $\sum_\nu\pm f_{\theta,\nu}$ with random signs and use Khinchin's inequality, scalar on the left and for $\ell^2$-valued sums on the right. We apply it successively at the scales $D_1,\dots,D_{k+1}$ and drop the factors $|b_{i,\theta}|\le1$. This gives
+\[
+\nm{w_Z\mathsf Vg}_q\le CZ^{(k+1)\eps}\Bnm{\Bigl(\sum_{\vec\theta}|w_Z\cE(\zeta_{\vec\theta}g)|^2\Bigr)^{1/2}}_q .
+\]
+We show below that
+\begin{equation}\label{eq:flat}
+\nm{w_Z\cE g}_q\le CZ^\eps\nm g_q .
+\end{equation}
+By Khinchin's inequality this holds also for $\ell^2$-valued functions. As $\sum_{\vec\theta}\zeta_{\vec\theta}^2\le1$, we get $\nm{w_Z\mathsf Vg}_q\le CZ^{(k+2)\eps}\nm g_q$, and we finish as in the first case.
+
+\emph{Proof of \eqref{eq:flat}.} Replacing $g(\omega,t)$ by $g(\omega,t+\pi_\omega(P_Q))$, we may take $P_Q=0$. As $w$ decays rapidly, it suffices to bound the norm of $\cE g$ on $\{|P|\le Z\}$ for all $Z\ge1$. We may assume that $g(\omega,t)=0$ for $|t|>5Z$; the rest contributes $O(Z^{-N})\nm g_q$. Let $R=(100Z)^{4d+10}$, $f(x)=g(\frac x{|x|},|x|-R)$ and $\kappa(\rho)=\widehat{\phi^*}(\rho)/(c_-\rho^s)$. By \eqref{eq:stat} with $a=1$ the kernel of $W_\tau T_{\kappa(|\cdot|)}$ is
+\[
+\int\kappa(\rho)\,\rho^{d-1}e(\tau\rho)\int_Se(\rho\ang{x,\omega})\,d\omega\,d\rho=|x|^{-s}\bigl(\phi^*(\tau-|x|)+O(R^{-1})\bigr)\qquad(\tau,|x|\in[\tfrac R2,2R]).
+\]
+If $|(y,r)|\le Z$ and $|t|\le5Z$, then $|y-(R+t)\omega|=R+t-\ang{y,\omega}+O(Z^2/R)$. Hence, by polar coordinates,
+\[
+R^{-s}\,W_{R+r}T_{\kappa(|\cdot|)}f(y)=\cE g(y,r)+O(Z^2/R)\nm g_1,\qquad\nm g_1\le CZ\nm g_q .
+\]
+The $L^q(\{|P|\le Z\})$ norm of the error is $\le C\nm g_q$. By $(\mathrm{LS})_d$ on $[\frac R2,R]$ and $[R,2R]$, the $L^q$ norm of the left side is at most $CR^{-s+\frac1q+\eps}\nm f_q\le CR^{-s+\frac1q+\frac{d-1}q+\eps}\nm g_q=CR^\eps\nm g_q$. Since $R$ is a fixed power of $100Z$, \eqref{eq:flat} follows.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(b)}]
+Let again $q=\qs$. For $G\in\cS(\R^d)$ we have $\ang{G,F_P}=r^s\,\mathsf u(P)$ with
+\[
+\mathsf u(y,r)=\int\widehat G(\xi)\,\chi_1(|\xi|)\,e(\ang{y,\xi}+r|\xi|)\,d\xi=W_rT_{\chi_1(|\cdot|)}G(y),\qquad\chi_1(\rho)=\rho^{-s}\overline{\chi(\rho)} .
+\]
+Let $\varpi\in\cS(\R)$, $\supp\widehat\varpi$ compact, $|\varpi|\ge1$ on $[-2,2]$. By duality and by the sampling argument above it suffices to show
+\[
+\nm{\varpi(r/L)\mathsf u}_{L^q(\R^{d+1})}\le CL^{\frac{d-1}{\ps}-s+\eps}\nm G_q .
+\]
+If $\ps=\pc$, then $\frac{d-1}{\ps}-s=\frac1q$. In this case we use $(\mathrm{LS})_d$ on the sets $2^j\le|r|\le2^{j+1}$, $j\ge0$ (for $r<0$ after complex conjugation), the trivial bound for $|r|\le1$, and the decay of $\varpi$.
+
+If $\ps=\pst$, then $\frac{d-1}{\ps}-s=\frac2q$. Let $D=\max(10,L^{1/2})$ and $\mathsf u=\sum_\theta\mathsf u_\theta$, where $\widehat G$ is multiplied by $\zeta_{D,\theta}(\xi/|\xi|)$. The functions $\varpi(r/L)\mathsf u_\theta$ have their Fourier transforms in $\Sigma_\theta(D)$. By Lemma~\ref{lem:dec} and Hölder's inequality
+\[
+\nm{\varpi(r/L)\mathsf u}_q\le CL^{\eps+s(\frac12-\frac1q)}\Bigl(\sum_\theta\nm{\varpi(r/L)\mathsf u_\theta}_q^q\Bigr)^{1/q},\qquad s\Bigl(\frac12-\frac1q\Bigr)=\frac1q .
+\]
+For fixed $r$ the map $G\mapsto(\mathsf u_\theta(\cdot,r))_\theta$ is bounded from $L^2$ to $\ell^2(L^2)$, and from $L^\infty$ to $\ell^\infty(L^\infty)$ with norm $\le C(1+|r|/L)^n$: as in the proof of Lemma~\ref{lem:packet}(a), after the removal of a linear phase the multiplier has derivatives $\le C(1+|r|/L)^n$ in the variables $\ang{\xi,\theta}$, $L^{1/2}\xi^\theta$. Interpolate, and integrate the $q$-th power against $|\varpi(r/L)|^q$; this gives another factor $L^{1/q}$.
+\end{proof}
+
+\section{The iterated density decomposition}\label{s:iter}
+
+\begin{proposition}\label{prop:iter}
+Let $V\ge2$ be a power of two, $1\le\mu\le V$, $E=\mu^{2-\ps}$, let $k\ge1$ and $B\ge10$ be integers, and put
+\begin{gather}
+Z_0=1,\qquad D_i=(VZ_{i-1})^B,\quad X_i=D_i^2,\quad Z_i=V^2D_i^2\qquad(1\le i\le k),\label{eq:scales}\\
+\nu_0=1,\qquad\nu_i=(\nu_{i-1}^2/E)^{1/\qs}\qquad(1\le i\le k).\label{eq:nu}
+\end{gather}
+Let $\phi\in\cS(\R)$, $\widehat\phi\in C_c^\infty(\R\setminus\{0\})$, let $\cP$ be a finite separated set of $N$ parameters, $|a_P|\le1$, $x_*\in\R^{d+1}$ and $0<\eps<1$. There are functions $m_1,\dots,m_k$ as in \eqref{eq:mask}, with the scales $D_1,\dots,D_k$ and $0\le m_i\le1$, such that $b_0=1$, $b_i=m_1\cdots m_i$ satisfy
+\begin{align}
+\sum_{Q\in\gG(Z_k)}\nm{\cH_Q(\phi,b_k)}_1&\le CV^\eps\nu_kN,\label{eq:L1}\\
+\sum_{Q\in\gG(X_i)}\nm{\cH_Q(\phi,b_{i-1}-b_i)}_2^2&\le CV^\eps EN\qquad(1\le i\le k).\label{eq:L2}
+\end{align}
+Here $C$ depends on $d,\ps,\eps,k,B,\phi$. Moreover $|\partial_\omega^\gamma b_i|\le C_{\gamma,k}D_i^{|\gamma|}$.
+\end{proposition}
+
+Since $\frac1{\qs-2}=\frac{\ps-1}{2-\ps}$, the recursion \eqref{eq:nu} has the fixed point $E^{-1/(\qs-2)}=\mu^{1-\ps}$, and $\nu_i=(\mu^{1-\ps})^{1-(2/\qs)^i}$. As $\ps<2$, this gives
+\begin{equation}\label{eq:nuk}
+V^{-1}\le\mu^{1-\ps}\le\nu_i\le1,\qquad\nu_k\le V^{(2/\qs)^k}\mu^{1-\ps}.
+\end{equation}
+
+\begin{proof}
+A translation of the parameters by $-x_*$ changes $\cH_Q$ by the isometry $t\mapsto t+\pi_\omega(x_*)$ and maps masks to masks. So let $x_*=0$. We write $p=\ps$, $q=\qs$ and $\eps_1=\frac\eps4$. Let $c_1>0$ be small, and let $\phi^\sharp\in\cS(\R)$ be such that $\widehat{\phi^\sharp}\in C_c^\infty(\R\setminus\{0\})$ is $1$ on the $2c_1$-neighbourhood of $\supp\widehat\phi$. We can choose $c_1$ so that Proposition~\ref{prop:local}(a) holds with this $c_1$ for $\phi$, for $\phi^\sharp$ and for all orders $\le k$. The $Z_i$ are fixed powers of $V$. So Proposition~\ref{prop:local}(a), with a small exponent, gives for $\vartheta\in\{\phi,\phi^\sharp\}$ and whatever the masks will be
+\begin{equation}\label{eq:Lp}
+\sum_{Q\in\gG(Z_i)}\nm{\cH_Q(\vartheta,b_i)}_p^p\le CV^{\eps_1}N\qquad(1\le i\le k).
+\end{equation}
+We construct the $m_i$ one after the other, and prove by induction
+\begin{equation}\label{eq:ind}
+\sum_{Q\in\gG(Z_i)}\nm{\cH_Q(\vartheta,b_i)}_1\le CV^{\eps_1}\nu_iN\qquad(0\le i\le k,\ \vartheta\in\{\phi,\phi^\sharp\}).
+\end{equation}
+For $i=0$ this is the triangle inequality; for $i=k$ it contains \eqref{eq:L1}. In the step from $i-1$ to $i$ we write $Z=Z_{i-1}$, $D=D_i$, $X=X_i=D^2$, $\nu=\nu_{i-1}$ and
+\[
+A=E/\nu\ (\ge1),\qquad W=100d\,V^{\eps_1},\qquad\text{and we note}\quad Z/D\le V^{-1}\le\nu .
+\]
+
+\emph{Step 1 (a measure for each direction).} For each cube $\sC\in\gG(Z)$ that meets $\cP$ choose $P_\sC\in\cP\cap\sC$. Fix $\theta\in\Theta_D$, and write $\cL=\cL_{D,\theta}$, $\omega=\omega_\theta(v)$,
+\[
+w_P(v)=\pi_\omega(P-P_\sC),\qquad h_\sC(v,x)=\sum_{P\in\cP\cap\sC}a_P\,b_{i-1}(P,\omega)\,\phi^\sharp(x-w_P(v)) .
+\]
+So $h_\sC(v,x)=\cH_\sC(\phi^\sharp,b_{i-1})(\omega,x+\pi_\omega(P_\sC))$. For $n\in\Z$ let $P_{\sC,n}=P_\sC+(0,n)$ and, with $n_1=d+10$,
+\begin{gather*}
+\alpha_{\sC,n}=\int_{|v|\le3}\int_\R\frac{|h_\sC(v,x)|}{(1+|x-n|)^{n_1}}\,dx\,dv+\frac ZD\sum_{P\in\cP\cap\sC}\frac1{(1+|n-\pi_\theta(P-P_\sC)|)^{n_1}},\\
+\fm_\theta=\sum_{\sC,n}\alpha_{\sC,n}\,\delta_{\cL P_{\sC,n}} .
+\end{gather*}
+Since $d\omega$ is comparable to $D^{1-d}dv$, the sets $\omega_\theta(\{|v|\le3\})$, $\theta\in\Theta_D$, have bounded overlap and $\#\Theta_D\le CD^{d-1}$, \eqref{eq:ind} for $i-1$ gives
+\begin{equation}\label{eq:mass}
+D^{1-d}\sum_{\theta\in\Theta_D}\nm{\fm_\theta}\le C\Bigl(V^{\eps_1}\nu+\frac ZD\Bigr)N\le CV^{\eps_1}\nu N .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:point}
+|\partial_v^\gamma\partial_x^jh_\sC(v,x)|\le C_{\gamma,j}\,\alpha_{\sC,n}\qquad(|v|\le\tfrac52,\ |x-n|\le2).
+\end{equation}
+Indeed, by \eqref{eq:coord} $w_P(v)-w_P(0)$ and all its $v$-derivatives are $O(Z/D)$ on $\{|v|\le3\}$, and each $v$-derivative of $b_{i-1}$ costs $CD_{i-1}/D\le CZ/D$. So for $\gamma\ne0$ the left side is bounded by the second term of $\alpha_{\sC,n}$, even for $|v|\le3$. Let $\gamma=0$. As $\partial_x^jh_\sC$ is the convolution of $h_\sC$ in $x$ with a fixed Schwartz function, its average over $\{|v|\le3\}$ is bounded by the first term, and the difference from the average is bounded by the $v$-gradient.
+
+\emph{Step 2 (the mask).} Tile $\R^{d+1}$, the range of $\cL$, by cubes $B'$ of side $W$. We call $B'$ \emph{heavy} if $\fm_\theta(B')>AW$. So
+\begin{equation}\label{eq:heavy}
+W\,\#\{\text{heavy }B'\}\le A^{-1}\nm{\fm_\theta}.
+\end{equation}
+Let $\varpi\ge0$ be a Schwartz function on $\R^{d+1}$ with $\int\varpi=1$ and $\supp\widehat\varpi\subset\{|\cdot|\le c_1\}$, and let $b_{i,\theta}=\varpi*\one_{\bigcup5B'}$, where the union is over the heavy cubes. Then $0\le b_{i,\theta}\le1$. Since $W\ge100V^{\eps_1}$, in the $4$-neighbourhood of a heavy cube the function $1-b_{i,\theta}$ is $O(V^{-n})$ for every $n$, and so is $b_{i,\theta}$ outside $\bigcup7B'$. This defines $m_i$ and $b_i=b_{i-1}m_i$.
+
+\emph{Step 3 (the $L^1$ bound).} For $Q\in\gG(Z_i)$ let $\Omega_Q\subset S\times\R$ be the union of the strips
+\[
+\bigl\{|\omega-\theta|\le\tfrac2D,\ |t-\pi_\omega(P_{B'})|\le C_2W\bigr\},\qquad P_{B'}=\cL_{D,\theta}^{-1}(\text{centre of }B'),
+\]
+over all $\theta\in\Theta_D$ and all heavy $B'$ (for $\theta$) such that $Q$ meets $\cL_{D,\theta}^{-1}(7B')$. By \eqref{eq:coord} we can choose $C_2$ so that $|\pi_\omega(P-P_{B'})|\le\frac12C_2W$ if $|\omega-\theta|\le\frac2D$ and $\cL P\in7B'$. The set $\cL^{-1}(7B')$ has diameter $\le CD^2W\le CZ_i$, so it meets boundedly many $Q$. By \eqref{eq:heavy} and \eqref{eq:mass}
+\[
+\sum_Q|\Omega_Q|\le CD^{1-d}\sum_\theta W\#\{\text{heavy }B'\}\le CV^{\eps_1}\frac\nu AN .
+\]
+Outside $\Omega_Q$, in the term of $P\in Q$ and $\theta$ either $\cL P\notin\bigcup7B'$ and $b_{i,\theta}(\cL P)=O(V^{-n})$, or $\cL P\in7B'$ for a heavy $B'$ and $|t-\pi_\omega(P)|\ge\frac12C_2W$, so that only the tail of $\vartheta$ is left. So these parts have together an $L^1$ norm $\le C_nV^{-n}N$. On $\Omega_Q$ we use Hölder's inequality, also for the sum over $Q$, and \eqref{eq:Lp}:
+\[
+\sum_Q\int_{\Omega_Q}|\cH_Q(\vartheta,b_i)|\le\Bigl(CV^{\eps_1}\frac\nu AN\Bigr)^{1/q}\bigl(CV^{\eps_1}N\bigr)^{1/p}=CV^{\eps_1}\Bigl(\frac{\nu^2}E\Bigr)^{1/q}N=CV^{\eps_1}\nu_iN .
+\]
+This is \eqref{eq:ind} for $i$.
+
+\emph{Step 4 (the $L^2$ bound \eqref{eq:L2}).} Fix $Q\in\gG(X)$ and $\theta$. The cube $Q$ is a union of cubes $\sC\in\gG(Z)$. As $\sum_\theta\zeta_{D,\theta}=1$,
+\[
+b_{i-1}-b_i=\sum_\theta\zeta_{D,\theta}(\omega)\,b_{i-1}(P,\omega)\,\mathsf b_\theta(\cL_{D,\theta}P),\qquad\mathsf b_\theta=1-b_{i,\theta}.
+\]
+Let $e_1=(1,0,0)=\cL(0,1)$ and $\Delta_P(v)=\cL(P-P_\sC)-w_P(v)e_1$ for $P\in\sC$; by \eqref{eq:coord} $\Delta_P$ and its $v$-derivatives are $O(Z/D)$. In the variable $x=t-\pi_\omega(P_\sC)$ we have
+\begin{equation}\label{eq:repro}
+\begin{gathered}
+\sum_{P\in\cP\cap\sC}a_P\,b_{i-1}(P,\omega)\,\mathsf b_\theta(\cL P)\,\phi(x-w_P(v))=\phi*_xH_\sC(v,x),\\
+H_\sC(v,x)=\sum_{P\in\cP\cap\sC}a_P\,b_{i-1}(P,\omega)\,\mathsf b_\theta\bigl(\cL P_\sC+xe_1+\Delta_P(v)\bigr)\,\phi^\sharp(x-w_P(v)).
+\end{gathered}
+\end{equation}
+To see this, note that at $x=w_P(v)$ the argument of $\mathsf b_\theta$ is $\cL P$. So the identity holds if $\phi^\sharp(\cdot-w_P(v))$ is replaced by the unit mass at $w_P(v)$. The Fourier transform of the difference of these two vanishes on the $2c_1$-neighbourhood of $\supp\widehat\phi$. As a function of $x$ the factor $\mathsf b_\theta(\cdots)$ has frequencies in $[-c_1,c_1]$. So the product of the two has no frequencies in $\supp\widehat\phi$, and it is annihilated by the convolution with $\phi$.
+
+By the mean value theorem $\mathsf b_\theta(\cL P_\sC+xe_1+\Delta_P)-\mathsf b_\theta(\cL P_\sC+xe_1)=O(Z/D)$, with all derivatives. So \eqref{eq:point} holds for $H_\sC$ in place of $h_\sC$: the main part is $\mathsf b_\theta(\cL P_\sC+xe_1)h_\sC$, and the rest is bounded by the second term of $\alpha_{\sC,n}$. Insert a smooth partition of unity $\sum_{n\in\Z}\varrho(x-n)=1$ with $\supp\varrho\subset[-2,2]$ into $H_\sC$. If $\cL P_{\sC,n}$ lies in a heavy cube, then on $\supp\varrho(\cdot-n)$ the argument of $\mathsf b_\theta$ has distance $\le4$ from this cube, and $\mathsf b_\theta=O(V^{-n'})$ for every $n'$. The contribution of all these $n$ to $\sum_Q\nm\cdot_2^2$ is at most $C_{n'}V^{-2n'}\sum_Q\#(\cP\cap Q)^2\le C_{n'}V^{-2n'}X^{d+1}N\le CN$, because $X$ is a fixed power of $V$. There remain the pairs $\iota=(\sC,n)$ with $\sC\subset Q$ for which $\cL P_{\sC,n}$ lies in a cube $B'$ which is not heavy. Write $P_\iota=P_{\sC,n}$, $\alpha_\iota=\alpha_{\sC,n}$. The contribution of $\iota$ to $\cH_Q(\phi,b_{i-1}-b_i)$ in the direction $\theta$ is $\mathsf u_\iota(v,t-\pi_\omega(P_\iota))$, where $\mathsf u_\iota$ is supported in $\{|v|\le2\}$, has its frequencies in $t$ in $\supp\widehat\phi$, and satisfies
+\[
+|\partial_v^\gamma\partial_t^j\mathsf u_\iota(v,t)|\le C\alpha_\iota(1+|t|)^{-n'}\qquad\text{for all }\gamma,j,n'.
+\]
+For two such indices $\iota,\iota'$ let $(b',z',a')=\cL(P_\iota-P_{\iota'})$. The spatial components of $P_\iota$ and $P_{\iota'}$ are those of points of $Q$, so $|a'|\le D^{-2}\sqrt d\,X=\sqrt d$. By Plancherel's theorem in $t$ and \eqref{eq:coord} the scalar product of the two contributions is $D^{1-d}$ times an integral over $(\rho,v)$ with the phase $-\rho(b'+\ang{z',v}-a'\gamma_D(v))$ and an amplitude whose derivatives are $\le C\alpha_\iota\alpha_{\iota'}$. If $|b'|+|z'|$ is large, integrate by parts in $v$ if $|z'|\ge\frac1{10}(|b'|+|z'|)$, and in $\rho$ otherwise. So the scalar product is at most
+\[
+CD^{1-d}\alpha_\iota\alpha_{\iota'}\bigl(1+|\cL(P_\iota-P_{\iota'})|\bigr)^{-(d+3)}.
+\]
+A cube $B'$ which is not heavy has $\fm_\theta(B')\le AW$, and $\sum_{B'}(1+\dist(x,B'))^{-(d+3)}\le C$ for all $x$. We sum first over $\iota'$, then over $\iota$, $Q$ and $\theta$, where we use the bounded overlap of the supports of the $\zeta_{D,\theta}$, and get with \eqref{eq:mass}
+\[
+\sum_{Q\in\gG(X)}\nm{\cH_Q(\phi,b_{i-1}-b_i)}_2^2\le CAW\,D^{1-d}\sum_\theta\nm{\fm_\theta}+CN\le CV^{2\eps_1}A\nu N+CN\le CV^\eps EN .\qedhere
+\]
+\end{proof}
+
+\section{Level sets and the discrete inequality}\label{s:level}
+
+\subsection{From cubes to the whole space}
+The following proposition is the only place where the cases $d\ge4$ and $d=3$ differ. For a set $\cP$ of parameters let $\cP_L=\{P\in\cP:L\le r<2L\}$.
+
+\begin{proposition}\label{prop:global}
+Let $d\ge3$. There is $J=J(d)$, and for every $k\ge1$ there are $B_*$ and $C$, depending only on $d$, $k$, $c_0$, $C_0$, such that the following holds. Let $V\ge2$, $X_1\le\dots\le X_k$ and $L_0$ be powers of two with $X_1\ge V^{B_*}$, $L_0\ge X_k^{B_*}$. Let $1\le U\le V$, let $\cP\subset\R^d\times[L_0,\infty)$ be finite and separated, and suppose that
+\begin{equation}\label{eq:dens}
+\#(\cP_L\cap\sB)\le Uh\quad\text{for all }L\text{ and every ball }\sB\subset\R^{d+1}\text{ of radius }h\in[1,L].
+\end{equation}
+Put $M=\sum_{P\in\cP}r^{d-1}$. Then there are $x_*\in\R^{d+1}$ and $\cP'\subset\cP$ with $\sum_{P\in\cP\setminus\cP'}r^{d-1}\le V^{-2}M$ such that for every $i\le k$ and all amplitudes $h_P$, $P\in\cP'$, that vanish for $\rho\notin I$ and satisfy $B_J(X_i^{1/2},h_P)\le1$, there are functions $\tilde g_P\in L^2(d\rho\,d\omega)$ with
+\begin{gather}
+\sum_{P\in\cP'}\bnm{F_P[h_P]-\cR\tilde g_P}_{L^1(\R^d)}\le V^{-2}M,\label{eq:glob1}\\
+\Bnm{\sum_{P\in\cP'}\tilde g_P}^2\le C\Bigl(M+\sum_L\sum_{Q\in\gG_{x_*}(X_i)}\Bnm{\sum_{P\in Q\cap\cP'_L}g_P[h_P]}^2\Bigr).\label{eq:glob2}
+\end{gather}
+For $d\ge4$ one can take $\cP'=\cP$, $\tilde g_P=g_P[h_P]$ and any $x_*$.
+\end{proposition}
+
+It is important that $x_*$ and $\cP'$ do not depend on the amplitudes: they are chosen first, and then the masks of Section~\ref{s:iter}, which produce the amplitudes, are constructed for the set $\cP'$ and the grids $\gG_{x_*}$.
+
+\begin{proof}[Proof for $d\ge4$]
+Let $B_*=2$, $X=X_i$, and let $J$ be the number $n$ of Lemma~\ref{lem:scalar} for $N=2d+4$. Divide the pairs $(Q,L)$, $Q\in\gG(X)$, into $2\cdot4^{d+1}$ classes, by the position of $Q$ in the grid modulo $4$ and the parity of $\log_2L$. By the Cauchy--Schwarz inequality it is enough to consider the pairs of one class. If $(Q,L)\ne(Q',L')$ are in one class, $P\in Q\cap\cP_L$ and $P'\in Q'\cap\cP_{L'}$, then $|P-P'|\ge2X$: for $Q\ne Q'$ this is clear, and for $Q=Q'$ we have, say, $L'\ge4L$ and $r'-r\ge2L\ge2L_0\ge2X$. So Lemma~\ref{lem:scalar}(a) applies with $A=X^{1/2}$. Hence it suffices to show for fixed $P'\in\cP_{L'}$
+\begin{equation}\label{eq:rows}
+\sum_{L\le L'}\ \sum_{P\in\cP_L,\ |P-P'|\ge2X}(rr')^s|P-P'|^{-s}(1+|\varsigma|)^{-N}\le CU X^{\frac{3-d}2}r'^{\,d-1},\qquad\varsigma=|r-r'|-|y-y'| ,
+\end{equation}
+because $UX^{(3-d)/2}\le VX^{-1/2}\le1$.
+
+\emph{$L\ge L'/8$.} If $R\le100L'$, then by \eqref{eq:dens} and a covering by boundedly many balls there are at most $CUR$ points $P\in\cP_L$ with $R\le|P-P'|<2R$. The sum over these points is $\le CL'^{d-1}UR^{1-s}$, and the sum over the powers of two $R\ge X$ is $\le CL'^{d-1}UX^{1-s}$, because $1-s=\frac{3-d}2<0$. If $R\ge100L'$, then $|\varsigma|\ge\frac R2$, and the number of points is $\le C(R/L)^dUL$; their contribution is $\le CUL'^{d-1}R^{-1}$.
+
+\emph{$L<L'/8$.} Then $|P-P'|\ge\frac{L'}2$ and the terms are $\le CL^s(1+|\varsigma|)^{-N}$. If $|\varsigma|\le L$, then $\bigl||y-y'|-r'\bigr|\le3L$. This annulus in $\R^d$ is covered by $C(L'/L)^{d-1}$ balls of radius $L$, and by \eqref{eq:dens} over each of them there are at most $CUL$ points of $\cP_L$. So these terms contribute at most $CUL(L'/L)^{d-1}L^s=CUL^{\frac{3-d}2}L'^{d-1}$. The terms with $2^jL<|\varsigma|\le2^{j+1}L$, $j\ge0$, are smaller by the factor $C(2^jL)^{-N}2^{jd}$. The sum over $L\ge L_0\ge X$ is $\le CUX^{\frac{3-d}2}L'^{d-1}$.
+\end{proof}
+
+The proof for $d=3$ is given in Section~\ref{s:three}.
+
+\begin{proposition}[level sets]\label{prop:level}
+For every $\delta\in(0,1)$ there is a constant $C_\delta$ such that the following holds. Let $\cP\subset\R^d\times[1,\infty)$ be finite and separated, let $U\ge2$ satisfy \eqref{eq:dens}, $|a_P|\le1$ and $M=\sum_{P\in\cP}r^{d-1}$. Then
+\[
+\Bigl|\Bigl\{\Bigl|\sum_{P\in\cP}a_PF_P\Bigr|>\mu\Bigr\}\Bigr|\le C_\delta\,\mu^{\delta-\ps}M\qquad\text{for }\mu\ge U^{1/\ps}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $V$ be the least power of two with $V\ge\mu^{\ps}$. Then $V\ge U$, $V\ge\mu>1$ and $V\le2\mu^2$. So a factor $V^{\delta/2}$ is allowed. Choose $k$ with $(2/\qs)^k\le\frac\delta8$, then an integer $B\ge\max(10,B_*(k))$, and then $L_0=V^{B_0}$ with $B_0$ so large in terms of $d,k,B$ that, with the numbers of \eqref{eq:scales} and $n_0$ of Lemma~\ref{lem:packet}(c),
+\[
+L_0\ge X_k^{B_*},\qquad L_0\ge10\sqrt d\,Z_k,\qquad L_0\ge V^2(D_k+\sqrt d\,Z_k)^{n_0} .
+\]
+
+\emph{Small radii.} By Proposition~\ref{prop:local}(b) and Hölder's inequality for the $O(\log V)$ powers of two $L<L_0$, the function $\sum_{r<L_0}a_PF_P$ has $L^{\ps}$ norm at most $CV^{\delta/4}M^{1/\ps}$, if the exponent $\eps$ there is small. Chebyshev's inequality gives the claim for this part.
+
+\emph{Large radii.} Apply Proposition~\ref{prop:global} to $\{P\in\cP:r\ge L_0\}$. It gives $x_*$ and $\cP'$. By Lemma~\ref{lem:packet}(b) the points which are not in $\cP'$ contribute at most $CV^{-2}M$ to the $L^1$ norm. For each $L\ge L_0$ apply Proposition~\ref{prop:iter} with $\eps=\frac\delta8$ to the set $\cP'_L$, the grids $\gG_{x_*}$, the function $\phi(t)=\int\chi(\rho)e(\rho t)\,d\rho$ and the coefficients $\alpha_P=(\frac r{2L})^sa_P$. The masks depend on $L$. For $P\in\cP'_L$ split
+\[
+F_P=F_P[\chi\,b_k(P,\cdot)]+\sum_{i=1}^kF_P\bigl[\chi\,(b_{i-1}-b_i)(P,\cdot)\bigr].
+\]
+
+\emph{The part with $b_k$.} Let $Q\in\gG(Z_k)$, and let $y_0$ be the spatial part of its centre. By Lemma~\ref{lem:packet}(c), with $\sqrt d\,Z_k$ and $D_k$ in place of $Z$ and $D$, the main term of $\sum_{P\in Q\cap\cP'_L}a_PF_P[\chi b_k(P,\cdot)]$ at $x=y_0+\sigma\nu$, $\frac L2\le\sigma\le4L$, is $c_+(\frac{2L}\sigma)^s\cH_Q(\phi,b_k)(\nu,\sigma+\ang{y_0,\nu})$. Its $L^1$ norm is $\le CL^{d-1}\nm{\cH_Q(\phi,b_k)}_1$, since $dx=\sigma^{d-1}d\sigma\,d\nu$. The error terms have an $L^1$ norm $\le C(D_k+\sqrt d\,Z_k)^{n_0}L^{d-2}\le CV^{-2}L^{d-1}$ for each $P$. By \eqref{eq:L1} and \eqref{eq:nuk} the total $L^1$ norm is at most
+\[
+C\sum_LL^{d-1}\,\#\cP'_L\,\bigl(V^{\delta/8}V^{\delta/8}\mu^{1-\ps}+V^{-2}\bigr)\le CV^{\delta/4}\mu^{1-\ps}M .
+\]
+
+\emph{The parts with $b_{i-1}-b_i$.} Let $h_P=a_P\,\chi(\rho)\,(b_{i-1}-b_i)(P,\omega)$. As $D_i=X_i^{1/2}$, $B_J(X_i^{1/2},h_P)\le C$. The Fourier transform of $t\mapsto\phi(t-\pi_\omega(P))$ is $\chi(\rho)e(-\rho\pi_\omega(P))$, and $r^sa_P=(2L)^s\alpha_P$. So by Plancherel's theorem and \eqref{eq:L2}
+\[
+\sum_{Q\in\gG(X_i)}\Bnm{\sum_{P\in Q\cap\cP'_L}g_P[h_P]}^2=(2L)^{d-1}\sum_{Q\in\gG(X_i)}\nm{\cH_Q(\phi,b_{i-1}-b_i)}_2^2\le CV^{\delta/8}\mu^{2-\ps}L^{d-1}\#\cP'_L .
+\]
+By Proposition~\ref{prop:global}, applied to $h_P/C$, the function $\sum_{P\in\cP'}F_P[h_P]$ is the sum of a function whose $L^1$ norm is $\le CV^{-2}M$ and a function whose squared $L^2$ norm is $\le CV^{\delta/8}\mu^{2-\ps}M$.
+
+\emph{End.} We have split $\sum a_PF_P$ into boundedly many parts. By Chebyshev's inequality the $L^1$ parts contribute at most $C\mu^{-1}V^{\delta/4}\mu^{1-\ps}M$ and $C\mu^{-1}V^{-2}M\le C\mu^{-\ps}M$, and the $L^2$ parts at most $C\mu^{-2}V^{\delta/8}\mu^{2-\ps}M$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:disc}}
+Choose $c_0,C_0$ with $\supp\chi\subset(c_0,C_0)$, and let $1<p<\ps$. For $j\in\Z$ let
+\[
+\cP^j=\{P\in\cP:2^{j-1}<|c_P|\le2^j\},\qquad M_j=\sum_{P\in\cP^j}r^{d-1},\qquad\text{so that}\quad\sum_j2^{jp}M_j\le2^p\sum_{P\in\cP}|c_P|^pr^{d-1}.
+\]
+For $P\in\cP^j_L$ let $\mathsf d(P)\ge1$ be the supremum of $h^{-1}\#(\cP^j_L\cap\sB)$ over all balls $\sB\ni P$ of radius $h\in[1,L]$. For $U=2,4,8,\dots$ let $\cP^{j,U}=\{P\in\cP^j:\frac U2\le\mathsf d(P)<U\}$. A ball of radius $h\in[1,L]$ that contains a point of $\cP^{j,U}_L$ contains at most $Uh$ points of $\cP^j_L$. So $\cP^{j,U}$ satisfies \eqref{eq:dens} with this $U$. Let
+\[
+G_{j,U}=\sum_{P\in\cP^{j,U}}2^{-j}c_PF_P,\qquad0<\delta<\min\Bigl(\ps-p,\ 1-\frac p{\ps}\Bigr).
+\]
+
+\emph{Support estimate.} For $P\in\cP^{j,U}_L$ there is a ball $\sB\ni P$ of radius $h\in[1,L]$ with $\#(\cP^j_L\cap\sB)\ge\frac{Uh}4$. By Vitali's lemma there are disjoint balls $\sB_\nu$ of this kind, with centres $(y_\nu,r_\nu)$ and radii $h_\nu$, such that the balls $5\sB_\nu$ cover $\cP^{j,U}_L$; so $\sum_\nu h_\nu\le4U^{-1}\#\cP^j_L$. Let $w=U^{\delta/d}$. For $(y,r)\in5\sB_\nu$ the $w$-neighbourhood of the sphere $\{|x-y|=r\}$ lies in $\{||x-y_\nu|-r_\nu|\le10h_\nu+w\}$, a set of measure $\le Ch_\nu L^{d-1}w^d$. Let $\mathcal O$ be the union of these sets over $\nu$ and $L$. Then $|\mathcal O|\le CU^{-1+\delta}M_j$, and by Lemma~\ref{lem:packet}(b) $\int_{\R^d\setminus\mathcal O}|G_{j,U}|\le C_\delta U^{-2}M_j$.
+
+Let $\mu_n=2^nU^{1/\ps}$, $n\in\Z$. For $n<0$ the support estimate and Chebyshev's inequality on $\R^d\setminus\mathcal O$, and for $n\ge0$ Proposition~\ref{prop:level}, give
+\begin{equation}\label{eq:levels}
+|\{|G_{j,U}|>\mu_n\}|\le C_\delta\,U^{-1+\delta}\beta_nM_j,\qquad\beta_n=\begin{cases}2^{-n}&(n<0),\\2^{-n(\ps-\delta)}&(n\ge0).\end{cases}
+\end{equation}
+
+\emph{Summation.} Let $G_{j,U,n}$ be the product of $G_{j,U}$ with the indicator function of $\{\mu_n<|G_{j,U}|\le2\mu_n\}$. For fixed $U$ and $n$ the numbers $2^j|G_{j,U,n}(x)|$, $j\in\Z$, are $0$ or in $(2^j\mu_n,2^{j+1}\mu_n]$. So their sum is at most four times the largest one, and by \eqref{eq:levels}
+\[
+\Bnm{\sum_j2^jG_{j,U,n}}_p^p\le C\sum_j(2^j\mu_n)^p\,|\{|G_{j,U}|>\mu_n\}|\le C_\delta\,\mu_n^pU^{-1+\delta}\beta_n\sum_j2^{jp}M_j .
+\]
+The $p$-th root of $\mu_n^pU^{-1+\delta}\beta_n$ is $2^n\beta_n^{1/p}U^{\frac1{\ps}-\frac{1-\delta}p}$. Its sum over $n$ converges, for $n<0$ because $p>1$, and for $n\ge0$ because $p<\ps-\delta$. Its sum over $U=2,4,\dots$ converges because $p<(1-\delta)\ps$. As $\sum_Pc_PF_P=\sum_{U,n}\sum_j2^jG_{j,U,n}$, this proves \eqref{eq:disc}. For $d\ge4$ the proof is complete; for $d=3$ it remains to prove Proposition~\ref{prop:global}.\qed
+
+\section{Dimension three: deletion of contacts}\label{s:three}
+
+In this section $d=3$, $S=S^2$ and $s=1$. We prove Proposition~\ref{prop:global}. First we explain why the simple choice $\tilde g_P=g_P[h_P]$ is not possible.
+
+\begin{remark}\label{rem:false}
+Let $\chi\not\equiv0$ be real, let $N\ge2$, $r_0\ge N^2$, and let $W_n$ be a random walk in $e_1^\perp\cong\R^2$ with independent standard Gaussian steps. Put $P_n=(ne_1+W_n,r_0+n)$, $1\le n\le N$. These points are separated, and a ball of radius $h\ge1$ contains at most $3h$ of them. So for fixed $X$ the right side of \eqref{eq:glob2} with $h_P=\chi$ is $\le C_Xr_0^2N$. But the expectation of $\nm{\sum_ng_{P_n}[\chi]}^2$ is at least $cr_0^2N\log N$ for large $N$. Indeed, let $z=y_n-y_m$ and $l=n-m>0$. As $\int_Se(\rho\ang{z,\omega})\,d\omega=\frac{2\sin(2\pi\rho|z|)}{\rho|z|}$,
+\[
+2\re\ang{g_{P_n}[\chi],g_{P_m}[\chi]}=\frac{2r_nr_m}{|z|}\int\frac{\chi(\rho)^2}\rho\bigl[\sin2\pi\rho(|z|-l)+\sin2\pi\rho(|z|+l)\bigr]d\rho .
+\]
+Here $|z|^2=l^2+2l\,\mathsf E$, where $\mathsf E=\frac{|W_n-W_m|^2}{2l}$ has the exponential distribution with mean $1$. So $|z|-l=\mathsf E+O(\mathsf E^2/l)$, the second sine contributes $O(l^{-2})$ to the integral, and the expectation of $\sin(2\pi\rho\mathsf E)$ is $\frac{2\pi\rho}{1+4\pi^2\rho^2}>0$. Hence the expectation of the left side is $\ge r_0^2(\frac cl-\frac C{l^2})$, and it remains to sum over $n>m$. These spheres almost touch each other in the direction $-e_1$.
+\end{remark}
+
+\subsection{Parameters}
+Fix $\kappa=10^{-4}$, $N_*=1000$, an integer $J\ge100(N_*+4)/\kappa$ and $\tau=\frac\kappa{100J}$, and put
+\[
+A_H=H^{(1-\tau)/2},\qquad K_H=H^\kappa .
+\]
+We always assume that $H$ exceeds a constant which depends only on $c_0$, $C_0$ and these numbers, so that the finitely many inequalities of the type $C\log H\le H^c$ that we use are true. For an amplitude $h$ let
+\[
+S_J(A,h)=\Bigl(\sum_{j+|\gamma|\le J}A^{-2|\gamma|}\nm{\partial_\rho^j\partial_\omega^\gamma h}^2\Bigr)^{1/2};
+\]
+this is nonincreasing in $A$, and $S_J(A,h)\le CB_J(A,h)$. Lemma~\ref{lem:scalar} will be used with $N=400$; then $n\le N_*$.
+
+\subsection{Counting contacts}\label{ss:count}
+For a finite set $\cX\subset\R^4$ we use the density condition
+\begin{equation}\label{eq:Hdens}
+\#(\cX\cap\sB)\le H^\kappa h\qquad\text{for every ball }\sB\text{ of radius }h\in[1,20H].
+\end{equation}
+A quadruple $(\omega_1,\dots,\omega_4)\in S^4$ is called \emph{$\sigma$-spread} if $|\omega_i-\omega_j|\ge\sigma$ for $1\le i<j\le3$ and $\omega_4$ has distance $\ge\sigma$ from the circle on $S$ through $\omega_1,\omega_2,\omega_3$.
+
+\begin{lemma}\label{lem:spread}
+\begin{enumerate}
+\item[(a)] If $A^{-1}\le\sigma\le1$, then a cap of radius $2\sigma$ and the $2\sigma$-neighbourhood of a circle on $S$ contain at most $C\sigma A^2$ points of $\Theta_A$.
+\item[(b)] If $(\omega_1,\dots,\omega_4)$ is $\sigma$-spread, $0<\sigma\le1$, then $|z|\le C\sigma^{-5}\max_{i\le4}|\pi_{\omega_i}(z)|$ for all $z\in\R^4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The caps of radius $\frac1{2A}$ about these points are disjoint and lie in a set of area $\le C\sigma$.
+
+(b) The matrix with the rows $(\omega_i,1)$ maps $z$ to $(\pi_{\omega_i}(z))_i$, and its cofactors are bounded. The modulus of its determinant is six times the volume of the simplex with the vertices $\omega_i$. The triangle $\omega_1\omega_2\omega_3$ has a circumradius $\le1$, so its area is at least $\frac{\sigma^3}4$. A point of $S$ at distance $t\le1$ from a plane that meets $S$ in a circle has distance at most $2\sqrt t$ from this circle: if the point is $(a+t)\nu+(1-(a+t)^2)^{1/2}\nu'$ with orthogonal unit vectors $\nu$ (normal to the plane) and $\nu'$, compare it with $a\nu+(1-a^2)^{1/2}\nu'$ and use $(\sqrt x-\sqrt y)^2\le|x-y|$. So the distance of $\omega_4$ from the plane of the triangle is at least $\frac{\sigma^2}4$. Hence the determinant is at least $6\cdot\frac13\cdot\frac{\sigma^3}4\cdot\frac{\sigma^2}4=\frac{\sigma^5}8$.
+\end{proof}
+
+\begin{lemma}[contacts in a cube]\label{lem:cube}
+Let $A=A_H$, let $\cX$ be contained in a cube of side $H$ and satisfy \eqref{eq:Hdens}, and let $\mathcal C$ be the set of all pairs $(P,\theta)\in\cX\times\Theta_A$ for which there is $P'\in\cX$ with
+\begin{equation}\label{eq:contact}
+|P-P'|\ge H^{1-4\kappa},\qquad|\pi_\theta(P-P')|\le H^{3\kappa},\qquad|(y-y')^\theta|\le AH^{3\kappa}.
+\end{equation}
+Then $\#\mathcal C\le H^{-1/100}A^2\,\#\cX$.
+\end{lemma}
+
+\begin{proof}
+Let $N=\#\cX$ and suppose that $\#\mathcal C>H^{-1/100}A^2N$. For each $(P,\theta)\in\mathcal C$ choose one $P'=P'(P,\theta)$ as in \eqref{eq:contact}. Let $\cJ_P=\{\theta:(P,\theta)\in\mathcal C\}$, $\cQ(P)=\{P'(P,\theta):\theta\in\cJ_P\}$ and $\cX_1=\{P:\#\cJ_P\ge\frac12H^{-1/100}A^2\}$. As $\#\cJ_P\le CA^2$, we have $\#\cX_1\ge cH^{-1/100}N$.
+
+\emph{Step 1 (one contact).} Let \eqref{eq:contact} hold, and let $v=y-y'$, $t=r-r'$. Then $|t+\ang{v,\theta}|\le H^{3\kappa}$, so $|v|\ge\frac13H^{1-4\kappa}$ and
+\begin{equation}\label{eq:light}
+0\le|v|-|\ang{v,\theta}|\le\frac{|v^\theta|^2}{|v|}\le3H^{10\kappa},\qquad\text{hence}\quad\bigl||v|-|t|\bigr|\le H^{0.002},\quad|t|\ge\tfrac14H^{1-4\kappa}.
+\end{equation}
+Let $\omega(P,P')=-\sgn(t)\,v/|v|$. Since $-\sgn(t)\ang{v,\theta}=|t|+O(H^{3\kappa})>0$,
+\[
+|\omega(P,P')-\theta|^2=2\,\frac{|v|-|\ang{v,\theta}|}{|v|}\le H^{-1+0.002}.
+\]
+So a pair $P,P'$ can satisfy \eqref{eq:contact} for at most $CH^{0.002}$ directions $\theta\in\Theta_A$. Therefore
+\[
+\#\cQ(P)\ge n_0:=cH^{-0.012}A^2\ge H^{0.987}\qquad(P\in\cX_1).
+\]
+
+\emph{Step 2 (spread quadruples).} Let $\sigma=H^{-0.02}$. For $P\in\cX_1$ let $\cQ_*(P)$ be the set of those $(P_1',\dots,P_4')\in\cQ(P)^4$ for which $(\omega(P,P_i'))_{i\le4}$ is $\sigma$-spread. For $P'\in\cQ(P)$ choose $\theta(P')\in\cJ_P$ with $P'(P,\theta(P'))=P'$. This map is injective, and $|\theta(P')-\omega(P,P')|\le\sigma$. By Lemma~\ref{lem:spread}(a) at most $C\sigma A^2\le\frac{n_0}{100}$ points $P'\in\cQ(P)$ have $\omega(P,P')$ in a given cap of radius $\sigma$ or in the $\sigma$-neighbourhood of a given circle. So $\#\cQ_*(P)\ge\frac12(\#\cQ(P))^4\ge\frac12n_0^4$.
+
+\emph{Step 3 (four contacts determine $P$ up to two small balls).} We claim that a given quadruple $(P_1',\dots,P_4')$ belongs to $\cQ_*(P)$ for at most $H^{0.32}$ points $P\in\cX_1$. Let it belong to $\cQ_*(P_0)$ and to $\cQ_*(P)$, and let $z=P-P_0$. Let $\sq$ be the symmetric bilinear form on $\R^3\times\R$ with $\sq(z)=\sq(z,z)=|v|^2-t^2$ for $z=(v,t)$. By \eqref{eq:light} $\sq(P_0-P_i')$ and $\sq(P-P_i')$ are $O(H^{1.002})$. We subtract and get
+\[
+2\sq(z,P_0-P_i')+\sq(z)=O(H^{1.002}).
+\]
+Write $P_0-P_i'=(v_i,t_i)$ and $\omega_i=\omega(P_0,P_i')$. By \eqref{eq:light} $v_i=-t_i\omega_i+O(H^{0.002})$, so $\sq(z,P_0-P_i')=-t_i\pi_{\omega_i}(z)+O(H^{1.002})$. Dividing by $2t_i$, where $|t_i|\ge\frac14H^{1-4\kappa}$, we get
+\[
+\pi_{\omega_i}(z)=\mu_i\,\xi+O(H^{0.0024}),\qquad\xi=\frac{\sq(z)}H,\quad\mu_i=\frac H{2t_i},\quad|\mu_i|\le2H^{4\kappa}\qquad(i\le4).
+\]
+By Lemma~\ref{lem:spread}(b), with $\sigma^{-5}=H^{0.1}$, there is a vector $z_1$ with $\pi_{\omega_i}(z_1)=\mu_i$, $i\le4$, and
+\[
+z=\xi z_1+z_2,\qquad|z_1|\le H^{0.101},\quad|z_2|\le H^{0.103},
+\]
+and $z_1$ depends only on $P_0$ and the $P_i'$. Insert this into $H\xi=\sq(z)$:
+\[
+H\xi=\xi^2\sq(z_1)+2\xi\,\sq(z_1,z_2)+\sq(z_2).
+\]
+If $|\xi|\le1$, then $|z|\le2H^{0.103}$. If $|\xi|>1$, divide by $\xi$; this gives $|\xi\,\sq(z_1)-H|\le3H^{0.206}$. As $|z|\le2H$, we have $|\xi|\le4H$, so $|\sq(z_1)|\ge\frac18$ and $\xi=\frac H{\sq(z_1)}+O(H^{0.206})$. Hence $z$ has distance $\le H^{0.31}$ from the point $\frac H{\sq(z_1)}z_1$. So all these $P$ lie in two balls of radius $H^{0.31}$, which are determined by $P_0$ and the $P_i'$, and \eqref{eq:Hdens} gives the claim.
+
+\emph{Step 4.} We count the pairs consisting of $P\in\cX_1$ and an element of $\cQ_*(P)$ in two ways: $cH^{-1/100}N\cdot\frac12n_0^4\le N^4H^{0.32}$. By \eqref{eq:Hdens} $N\le H^{1+\kappa}$. So $n_0^4\le H^{3.34}$, which contradicts $n_0^4\ge H^{3.94}$.
+\end{proof}
+
+\begin{lemma}[contacts with a list of planes]\label{lem:planes}
+Let $A=A_H$, let $\cX$ be contained in a cube of side $H$ and satisfy \eqref{eq:Hdens}, and let $(\omega_l,s_l)\in S\times\R$, $1\le l\le\mathsf m$, be arbitrary. The number of pairs $(P,\theta)\in\cX\times\Theta_A$ such that for at least one $l$
+\begin{equation}\label{eq:plane}
+|\omega_l-\theta|\le\tfrac{10}A,\qquad|\pi_{\omega_l}(P)-s_l|\le H^{1/10}
+\end{equation}
+is at most $H^{-1/2000}A^2(\#\cX+\mathsf m)$.
+\end{lemma}
+
+\begin{proof}
+Let $N=\#\cX$ and $\cX_l=\{P\in\cX:|\pi_{\omega_l}(P)-s_l|\le H^{1/10}\}$. One $l$ accounts for at most $C\,\#\cX_l$ pairs. This settles the case $N\le H^{0.999}$, because then the number is $\le C\mathsf mH^{0.999}=C\mathsf mA^2H^{\tau-0.001}$. Let $N>H^{0.999}$. The indices $l$ with $\#\cX_l\le H^{0.998}$ account for at most $C\mathsf mH^{0.998}$ pairs. Call the other indices rich, and let $\cJ$ be the set of the $\theta\in\Theta_A$ for which there is a rich $l=l(\theta)$ with $|\omega_l-\theta|\le\frac{10}A$. The rich indices account for at most $N\,\#\cJ$ pairs. So it suffices to show that $n:=\#\cJ\le H^{-0.001}A^2$. Suppose the contrary. By \eqref{eq:Hdens} $N\le H^{1+\kappa}$, so $\#\cX_{l(\theta)}\ge\epsilon N$ with $\epsilon=H^{-0.0021}$. By Hölder's inequality
+\[
+\sum_{(\theta_1,\dots,\theta_4)\in\cJ^4}\#\bigl(\cX_{l(\theta_1)}\cap\dots\cap\cX_{l(\theta_4)}\bigr)=\sum_{P\in\cX}\bigl(\#\{\theta\in\cJ:P\in\cX_{l(\theta)}\}\bigr)^4\ge N(\epsilon n)^4 .
+\]
+Let $\sigma=H^{-1/50}$. By Lemma~\ref{lem:spread}(a) there are at most $Cn^3\sigma A^2\le Cn^4H^{-0.019}$ quadruples for which $(\omega_{l(\theta_i)})_{i\le4}$ is not $\sigma$-spread; each of them contributes at most $N$. For the other quadruples Lemma~\ref{lem:spread}(b) shows that the intersection has diameter $\le C\sigma^{-5}H^{1/10}=CH^{1/5}$, and so it has at most $CH^{1/5+\kappa}$ points. Therefore $N\epsilon^4\le CNH^{-0.019}+CH^{1/5+\kappa}$. As $\epsilon^4=H^{-0.0084}$, this gives $N\le H^{0.21}$, a contradiction.
+\end{proof}
+
+\subsection{Deletion in phase space}
+Let $A=A_H$, $K=K_H$, so that $H/A^2=H^\tau$, and let $Q\subset\R^4$ be a cube of side $H$ with centre $P_*=(y_*,r_*)$. Choose real smooth functions $\zeta_\theta$ on $S$, $\theta\in\Theta_A$, with
+\[
+\sum_\theta\zeta_\theta^2=1,\qquad\supp\zeta_\theta\subset\{|\omega-\theta|\le\tfrac2A\},\qquad|\partial_\omega^\gamma\zeta_\theta|\le C_\gamma A^{|\gamma|}.
+\]
+On $\supp\zeta_\theta$ we use the coordinates $(\rho,w)$, $w=A\rho\,\omega^\theta\in\theta^\perp\cong\R^2$. Then
+\begin{equation}\label{eq:rhow}
+\omega=\ang{\omega,\theta}\theta+\frac w{A\rho},\quad\ang{\omega,\theta}=\Bigl(1-\frac{|w|^2}{A^2\rho^2}\Bigr)^{1/2},\quad|w|\le2\rho,\quad d\omega=A^{-2}\mathsf J\,dw,\quad\mathsf J=\rho^{-2}\ang{\omega,\theta}^{-1}.
+\end{equation}
+On this set the derivatives $\partial_\rho$, $A^{-1}\partial_\omega$ in the coordinates $(\rho,\omega)$ are combinations of $\partial_\rho$, $\partial_w$ in the coordinates $(\rho,w)$, with coefficients that are bounded with all their derivatives, uniformly in $A$; and conversely. For $g\in L^2((0,\infty)\times S)$ let
+\[
+(\cV g)_\theta(x)=\F^{-1}_{(\rho,w)\to x}\bigl[A^{-1}\mathsf J^{1/2}\,\zeta_\theta(\omega)\,e(\rho\,\pi_\omega(P_*))\,g(\rho,\omega)\bigr],\qquad x\in\R\times\theta^\perp\cong\R^3 .
+\]
+By Plancherel's theorem and $\sum\zeta_\theta^2=1$ the map $\cV$ is an isometry into $\bigoplus_\theta L^2(\R^3)$. So $\cV^*\cV=1$ and $\nm{\cV^*}\le1$, and
+\begin{equation}\label{eq:Vstar}
+\cV^*(G_\theta)_\theta=\sum_\theta A\,\mathsf J^{-1/2}\,\zeta_\theta(\omega)\,e(-\rho\,\pi_\omega(P_*))\,\widehat{G_\theta}(\rho,w).
+\end{equation}
+For $P=(y,r)\in Q$ let
+\[
+\beta_{P,\theta}=\bigl(\pi_\theta(P-P_*),\ A^{-1}(y-y_*)^\theta\bigr)\in\R^3 .
+\]
+By \eqref{eq:rhow} we have exactly
+\begin{equation}\label{eq:phase}
+\rho\,\pi_\omega(P-P_*)=\ang{(\rho,w),\beta_{P,\theta}}+q_{P,\theta}(\rho,w),\qquad q_{P,\theta}=\rho\,\ang{y-y_*,\theta}(\ang{\omega,\theta}-1).
+\end{equation}
+Since $|y-y_*|\le2H$ and $\ang{\omega,\theta}-1$ is $O(A^{-2})$ with all its derivatives, all derivatives of $q_{P,\theta}$ are $O(H^\tau)$. Hence for an amplitude $h$
+\begin{equation}\label{eq:Vg}
+(\cV g_P[h])_\theta(x)=\frac rA\,\check v_\theta(x-\beta_{P,\theta}),\qquad v_\theta=\mathsf J^{1/2}\,\zeta_\theta\,e(-q_{P,\theta})\,h ,
+\end{equation}
+where $v_\theta$ is a function of $(\rho,w)$ with support in a fixed ball, and $\check v_\theta$ is its inverse Fourier transform.
+
+Let $\varpi\ge0$ be a Schwartz function on $\R^3$ with $\int\varpi=1$, $\supp\widehat\varpi\subset\{|\cdot|\le1\}$, and $\varpi_K=K^{-3}\varpi(\cdot/K)$. For bounded measurable sets $\Omega_\theta\subset\R^3$, $\theta\in\Theta_A$, let
+\[
+\sfc_\theta=1-\varpi_K*\one_{\Omega_\theta},\qquad\cD g=\cV^*\bigl(\sfc_\theta\,(\cV g)_\theta\bigr)_\theta .
+\]
+Then $0\le\sfc_\theta\le1$, $|\nabla\sfc_\theta|\le CK^{-1}$, $\widehat{\sfc_\theta}$ is supported in $\{|\cdot|\le K^{-1}\}$, and for every $n$
+\begin{equation}\label{eq:cut}
+\sfc_\theta(x)\le C_nK^{-n}\ \text{ if }\sB(x,K^2)\subset\Omega_\theta,\qquad1-\sfc_\theta(x)\le C_nK^{-n}\ \text{ if }\dist(x,\Omega_\theta)\ge K^2 ,
+\end{equation}
+where $\sB(x,h)$ is the ball with centre $x$ and radius $h$.
+
+\begin{lemma}\label{lem:delete}
+Let $P=(y,r)\in Q$, $r\ge\max(1,A^2)$, and let $h$ be an amplitude with $S_J(A,h)\le H^{1/10}$ such that the $K^{-1}$-neighbourhood of its $\rho$-support lies in $I^+$. Then $\cD g_P[h]=g_P[\tilde h]$, where $\tilde h$ is an amplitude with $\rho$-support in this neighbourhood, and
+\begin{enumerate}
+\item[(i)] $\tilde h=m_Ph+e_P$ with $m_P(\omega)=\sum_\theta\zeta_\theta(\omega)^2\,\sfc_\theta(\beta_{P,\theta})\in[0,1]$, $|\partial_\omega^\gamma m_P|\le C_\gamma A^{|\gamma|}$ and $B_{N_*}(A,e_P)\le H^{-\kappa/2}(1+\nm h_\infty)$;
+\item[(ii)] $S_J(A,\tilde h)\le CH^{2\tau J}S_J(A,h)$;
+\item[(iii)] if $\omega\in S$ is such that $\sB(\beta_{P,\theta},2K^2)\subset\Omega_\theta$ for all $\theta$ with $\zeta_\theta(\omega)\ne0$, then $|\tilde h(\rho,\omega)|\le H^{-50}(1+\nm h_\infty)$ for all $\rho$;
+\item[(iv)] $\nm{F_P[h]-F_P[\tilde h]}_1\le C(1+B_4(A,h))\,r^2\bigl(H^{-\kappa/2}+A^{-2}l_P\bigr)$, where $l_P=\#\{\theta\in\Theta_A:\dist(\beta_{P,\theta},\Omega_\theta)\le K^2\}$;
+\item[(v)] $\bnm{\one_{\{|x-\beta_{P,\theta}|\ge K^2\}}(\cV g_P[h])_\theta}_{L^2(dx)}\le rH^{-60}$ for all $\theta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a function $v$ of $(\rho,w)$ let $\nm v_{(n)}=\nm{(1+|x|)^n\check v(x)}_{L^2(dx)}$; this is equivalent to the Sobolev norm of order $n$. By \eqref{eq:Vstar}, \eqref{eq:phase} and \eqref{eq:Vg}, $\cD g_P[h]=g_P[\tilde h]$ with
+\begin{equation}\label{eq:htilde}
+\tilde h=\sum_\theta\mathsf J^{-1/2}\,\zeta_\theta\,e(q_{P,\theta})\,\mathsf M_\theta v_\theta,\qquad\mathsf M_\theta v=\F\bigl[\sfc_\theta(\beta_{P,\theta}+\cdot)\,\check v\,\bigr].
+\end{equation}
+The operator $\mathsf M_\theta$ enlarges supports by at most $K^{-1}$. It is a contraction for all norms $\nm\cdot_{(n)}$, because it multiplies $\check v$ by a function with values in $[0,1]$.
+
+\emph{Norms of $v_\theta$.} We have $\nm{v_\theta}_{(0)}\le C\nm h_\infty$. A derivative of $e(-q_{P,\theta})$ costs $O(H^\tau)$, the derivatives of $\zeta_\theta$ and $\mathsf J$ in $(\rho,w)$ are bounded, and $dw$ is comparable to $A^2d\omega$. By the bounded overlap of the supports
+\begin{equation}\label{eq:vJ}
+\sum_\theta\nm{v_\theta}_{(J)}^2\le CH^{2\tau J}A^2S_J(A,h)^2 .
+\end{equation}
+In particular $\nm{v_\theta}_{(J)}\le CH^{\tau J}H^{1/2}H^{1/10}\le H^{0.7}$. Let $\lambda=\frac{N_*+4}J\le\frac\kappa{100}$. By Hölder's inequality
+\begin{equation}\label{eq:vN}
+\nm{v_\theta}_{(N_*+4)}\le\nm{v_\theta}_{(0)}^{1-\lambda}\nm{v_\theta}_{(J)}^\lambda\le C(1+\nm h_\infty)H^{\kappa/100}.
+\end{equation}
+
+(i) Replace $\mathsf M_\theta v_\theta$ in \eqref{eq:htilde} by $\sfc_\theta(\beta_{P,\theta})v_\theta$. Then the factors $\mathsf J^{\pm1/2}$ and $e(\pm q_{P,\theta})$ cancel, and we get $m_Ph$. As $|\sfc_\theta(\beta_{P,\theta}+x)-\sfc_\theta(\beta_{P,\theta})|\le CK^{-1}|x|$, every derivative of order $\le N_*$ of $\mathsf M_\theta v_\theta-\sfc_\theta(\beta_{P,\theta})v_\theta$ is at most
+\[
+CK^{-1}\int(1+|x|)^{N_*+1}|\check v_\theta(x)|\,dx\le CK^{-1}\nm{v_\theta}_{(N_*+4)} .
+\]
+The factors $e(q_{P,\theta})$ cost $CH^{\tau N_*}\le CH^{\kappa/100}$. So $B_{N_*}(A,e_P)\le CH^{-\kappa+\kappa/50}(1+\nm h_\infty)$. The other assertions are clear.
+
+(ii) By \eqref{eq:htilde} and bounded overlap $S_J(A,\tilde h)^2\le CH^{2\tau J}A^{-2}\sum_\theta\nm{\mathsf M_\theta v_\theta}_{(J)}^2$. Use the contraction property and \eqref{eq:vJ}.
+
+(iii) At $(\rho,\omega)$ only boundedly many $\theta$ contribute to \eqref{eq:htilde}, and $|\mathsf M_\theta v_\theta|\le\int\sfc_\theta(\beta_{P,\theta}+x)|\check v_\theta(x)|\,dx$. For $|x|\le K^2$ use the first case of \eqref{eq:cut} and $\int_{|x|\le K^2}|\check v_\theta|\,dx\le CK^3\nm{v_\theta}_{(0)}$. For $|x|>K^2$ use $\int_{|x|>K^2}|\check v_\theta|\,dx\le CK^{3-2J}\nm{v_\theta}_{(J)}\le H^{-60}$; note that $2\kappa J\ge2\cdot10^5$.
+
+(iv) We have $h-\tilde h=\sum_\theta(1-\sfc_\theta(\beta_{P,\theta}))\zeta_\theta^2h-e_P$. As $A\le\sqrt r$, Lemma~\ref{lem:packet}(a) gives $\nm{F_P[\zeta_\theta^2h]}_1\le Cr^2A^{-2}B_4(A,h)$. For the $l_P$ exceptional directions the coefficient is $\le1$, and for the others, at most $CA^2$, it is $\le C_nK^{-n}$ by \eqref{eq:cut}. For $e_P$ use the first part of Lemma~\ref{lem:packet}(a) and (i).
+
+(v) By \eqref{eq:Vg} the left side is $\frac rA\nm{\one_{\{|x|\ge K^2\}}\check v_\theta}_2\le rK^{-2J}\nm{v_\theta}_{(J)}$.
+\end{proof}
+
+\subsection{Merging blocks}
+Let $\cX\subset Q$ be a finite set with $\#\cX\le H^2$ and $r\ge\max(1,A^2)$ for all $P\in\cX$, and let $\cX$ be divided into disjoint subsets, called \emph{blocks}. Tile $\R^3$ by half-open cubes $\fq$ of side $K^2$. We say that the tile $\fq$ is \emph{contested in the direction $\theta$} if $100\fq$ contains points $\beta_{P,\theta}$, $\beta_{P',\theta}$ with $P$, $P'$ in different blocks. Let $\Omega_\theta^0$ be the union of the cubes $10\fq$ over all tiles that are contested in the direction $\theta$.
+
+\begin{lemma}\label{lem:merge}
+Let $h_P$, $P\in\cX$, be amplitudes as in Lemma~\ref{lem:delete} with $\nm{h_P}_\infty\le3$, and let $\Omega_\theta\supset\Omega_\theta^0$ for all $\theta$. Then
+\[
+\Bnm{\sum_{P\in\cX}\cD g_P[h_P]}^2\le\Bigl(1+\frac1H\Bigr)\sum_{\beta\ \mathrm{block}}\Bnm{\sum_{P\in\beta}g_P[h_P]}^2+\frac1H\sum_{P\in\cX}r^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $G_\beta=\sum_{P\in\beta}g_P[h_P]$. As $\nm{\cV^*}\le1$, the left side is at most $\sum_\theta\sum_\fq\int_\fq\sfc_\theta^2\,|\sum_\beta(\cV G_\beta)_\theta|^2dx$. If $\fq$ is not contested in the direction $\theta$, then there is at most one block with a point $P$ such that $\beta_{P,\theta}\in100\fq$. On $\fq$ we keep the term of this block (of any block, if there is none) and discard the others. If $\fq$ is contested, we discard all terms on $\fq$.
+
+The kept part has a squared norm of at most $\sum_\theta\sum_\fq\int_\fq\sum_\beta|(\cV G_\beta)_\theta|^2dx=\sum_\beta\nm{\cV G_\beta}^2=\sum_\beta\nm{G_\beta}^2$.
+
+The discarded part is a sum $\sum_{P\in\cX}z_P$, where $(z_P)_\theta$ is the restriction of $\sfc_\theta(\cV g_P[h_P])_\theta$ to the tiles on which $P$ is discarded. On such a tile either $\fq$ is contested; then $\sB(x,K^2)\subset10\fq\subset\Omega_\theta$ for $x\in\fq$, and $\sfc_\theta\le C_nK^{-n}$. Or $\beta_{P,\theta}\notin100\fq$; then $|x-\beta_{P,\theta}|\ge K^2$ on $\fq$, and Lemma~\ref{lem:delete}(v) applies to the union of these tiles. So $\nm{(z_P)_\theta}_2\le2rH^{-60}$ and $\nm{z_P}\le CArH^{-60}$, and by the Cauchy--Schwarz inequality $\sum_P\nm{z_P}\le CAH^{-60}(\#\cX)^{1/2}(\sum_{\cX}r^2)^{1/2}\le H^{-50}(\sum_{\cX}r^2)^{1/2}$.
+
+The lemma follows from $\nm{a+b}^2\le(1+\frac1H)\nm a^2+(1+H)\nm b^2$.
+\end{proof}
+
+It is essential that the factor is $1+\frac1H$ and not a constant, because we shall apply the lemma an unbounded number of times.
+
+\begin{lemma}[lost directions]\label{lem:lost}
+Suppose in addition that $\cX$ satisfies \eqref{eq:Hdens} and that points of different blocks have distance $\ge H^{1-4\kappa}$. Then
+\[
+\sum_{P\in\cX}\#\{\theta\in\Theta_A:\dist(\beta_{P,\theta},\Omega_\theta^0)\le K^2\}\le H^{-1/100}A^2\,\#\cX .
+\]
+\end{lemma}
+
+\begin{proof}
+If $\dist(\beta_{P,\theta},10\fq)\le K^2$ for a tile $\fq$ that is contested in the direction $\theta$, then $\beta_{P,\theta}\in100\fq$, and $100\fq$ contains $\beta_{P',\theta}$ for some $P'$ in another block than $P$. So $|\beta_{P,\theta}-\beta_{P',\theta}|\le200K^2\le H^{3\kappa}$. This means that $|\pi_\theta(P-P')|\le H^{3\kappa}$ and $|(y-y')^\theta|\le AH^{3\kappa}$. As $|P-P'|\ge H^{1-4\kappa}$, $(P,\theta)$ is one of the pairs counted in Lemma~\ref{lem:cube}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:global} for \texorpdfstring{$d=3$}{d=3}}
+If $B_*$ is large, then $X_1\ge2^{B_*}$ exceeds any given constant, also one that depends on $k$, and $X_1$ exceeds any given fixed power of $V$.
+
+\emph{Step 1 (groups and classes).} Let $L_0=2^{n_0}$ and $n_{l+1}=\lceil(1+\frac\tau2)n_l\rceil$. The $l$-th \emph{group} $\cG$ is the set of all $P\in\cP$ with $2^{n_l}\le r<2^{n_{l+1}}=:T$. As $n_0$ is large,
+\begin{equation}\label{eq:group}
+T^{1-\tau}\le r<T\qquad(P\in\cG).
+\end{equation}
+Let $\mathsf k$ be an integer with $(1+\frac\tau2)^{\mathsf k-1}\ge8$, and divide the groups into $\mathsf k$ \emph{classes}, according to $l$ modulo $\mathsf k$. If $\cG$ has the upper end $T$, then $r'\ge T^8$ for all $P'$ in later groups of its class. The numbers $T$ of different groups are different powers of two $>L_0$.
+
+\emph{Step 2 (chains of scales).} Let $X\ge2$ be large and $T\ge X^{20}$. There are powers of two $X=H_0<H_1<\dots<H_m=T$ with
+\begin{equation}\label{eq:chain}
+H_j^{1-2\kappa}\le H_{j-1}\le H_j^{1-\kappa/2}\qquad(1\le j\le m).
+\end{equation}
+To see this let $\Lambda=\log\frac{\log T}{\log X}$, $m=\lceil\Lambda/\kappa\rceil$ and $H_j=2^{\lceil e^{j\Lambda/m}\log_2X\rceil}$ for $0<j<m$; then $\frac{\log H_j}{\log H_{j-1}}\in[1+0.9\kappa,1+1.2\kappa]$. We fix such a chain for every pair $(X,T)$. By \eqref{eq:chain} $\log H_j\ge(1+\frac\kappa2)^j\log X$. So for every constant $C'$ and every $c>0$, if $X$ is large in terms of $C'$ and $c$,
+\begin{equation}\label{eq:chainsum}
+C'^{\,j}\le H_j^{0.01},\qquad\sum_{l\le j}\log H_l\le\frac2\kappa\log H_j,\qquad\sum_{j\ge0}H_j^{-c}\le2X^{-c}.
+\end{equation}
+
+\emph{Step 3 (choice of $x_*$).} Let $T_{\max}$ be the largest number $T$ of a nonempty group, and let $x_*$ be uniformly distributed in $[0,T_{\max})^4$. Call $P\in\cG$ \emph{bad} if for some $i\le k$ and some $j<m$, where $H_0<\dots<H_m$ is the chain from $X_i$ to $T$, the distance of $P$ from the boundary of the cube of $\gG_{x_*}(H_j)$ that contains $P$ is at most $H_j^{1-\kappa}$. By \eqref{eq:chainsum} the probability of this is at most $\sum_{i,j}8H_j^{-\kappa}\le16kX_1^{-\kappa}\le V^{-2}$. So we can fix $x_*$ such that the set $\cP'$ of the points that are not bad satisfies $\sum_{P\in\cP\setminus\cP'}r^2\le V^{-2}M$. We write $\gG(H)$ for $\gG_{x_*}(H)$. Two points of $\cP'\cap\cG$ which are in one cube of $\gG(H_j)$ but in different cubes of $\gG(H_{j-1})$ have distance at least $H_{j-1}^{1-\kappa}\ge H_j^{1-4\kappa}$.
+
+From now on $i$ is fixed, $X=X_i$, and $h_P$ are given amplitudes as in the proposition. Fix a group $\cG$ with upper end $T$ and its chain from $X$. Write $A_j=A_{H_j}$, $K_j=K_{H_j}$ for $1\le j\le m$, and $A_0=X^{1/2}$. For $Q\in\gG(H_j)$ let $\cX_Q=\cP'\cap\cG\cap Q$. By \eqref{eq:group} $A_j^2\le A_m^2=T^{1-\tau}\le r$ on $\cG$, and by \eqref{eq:chain} $A_{j-1}\le\frac12A_j$; for $j=1$ this holds since $H_1^{1-\tau}\ge X^{(1+\kappa/2)(1-\tau)}$.
+
+\emph{Step 4 (density).} For $1\le j\le m$ and $Q\in\gG(H_j)$ the set $\cX_Q$ satisfies \eqref{eq:Hdens} with $H=H_j$. Let first $j<m$. Then $20H_j\le20T^{1-\kappa/2}\le\frac12T^{1-\tau}\le\frac r2$ on $\cG$. So $\cX_Q$ meets at most two of the sets $\cP_L$, for these $L\ge20H_j$, and by \eqref{eq:dens} a ball of radius $h\le20H_j$ contains at most $2Uh\le H_j^\kappa h$ points of $\cX_Q$. Moreover the radii in $\cX_Q$ differ at most by a factor $2$. Let $j=m$ and $1\le h\le20T$. If $h>L$, then the part $\{L\le r<2L\}$ of a ball of radius $h$ is covered by $C(h/L)^3$ balls of radius $L$, which contain at most $C(h/L)^3UL\le CUhT^{2\tau}$ points of $\cP_L$. There are at most $2+\tau\log_2T$ numbers $L$ in question. So the ball contains at most $CUT^{2\tau}(\log T)h\le T^\kappa h$ points of $\cX_Q$. In particular $\#\cX_Q\le H_j^{1+\kappa}$.
+
+\emph{Step 5 (marked directions).} This concerns only $j=m$. Let $Q\in\gG(T)$, $\cX_Q\ne\emptyset$, and let $P_*=(y_*,r_*)$ be the centre of $Q$. The \emph{list} of $Q$ consists of all $P'\in\cP'$ in later groups of the class of $\cG$ with $\bigl||y_*-y'|-r'\bigr|\le20T$; let $\mathsf m_Q$ be its length. For $P'$ in the list let
+\[
+\omega_{P'}=\frac{y_*-y'}{|y_*-y'|},\qquad s_{P'}=r'-|y_*-y'|+\ang{y_*,\omega_{P'}} .
+\]
+So near $Q$ the set of the parameters $P$ whose spheres touch the sphere of $P'$ from inside is close to the plane $\pi_{\omega_{P'}}(P)=s_{P'}$. We say that $(P,\theta)\in\cX_Q\times\Theta_{A_m}$ is \emph{marked} if for some $P'$ in the list $|\theta-\omega_{P'}|\le\frac{10}{A_m}$ and $|\pi_{\omega_{P'}}(P)-s_{P'}|\le T^{1/16}$. Let $\Omega_\theta^1(Q)$ be the union of the cubes $10\fq$ over all tiles $\fq$ (of side $K_m^2$) that contain $\beta_{P,\theta}$ for some marked $(P,\theta)$.
+
+Let $P\in\cX_Q$ and $\dist(\beta_{P,\theta},\Omega_\theta^1(Q))\le K_m^2$. Then there is a marked $(P_1,\theta)$ with $|\beta_{P,\theta}-\beta_{P_1,\theta}|\le CK_m^2$. Let $P'$ be an element of the list that marks it, $\omega'=\omega_{P'}$ and $P-P_1=(z,t)$. Then $|\pi_\theta(P-P_1)|\le CK_m^2$ and $|z^\theta|\le CA_mK_m^2$, so
+\[
+\pi_{\omega'}(P-P_1)=\pi_\theta(P-P_1)-(1-\ang{\omega',\theta})\ang{z,\theta}+\ang{z^\theta,\omega'}=O\bigl(K_m^2+A_m^{-2}T+K_m^2\bigr)=O(T^{2\kappa}+T^\tau).
+\]
+Hence $|\pi_{\omega'}(P)-s_{P'}|\le T^{1/10}$, and \eqref{eq:plane} holds for $(P,\theta)$, $H=T$ and $(\omega_{P'},s_{P'})$. By Lemma~\ref{lem:planes}
+\begin{equation}\label{eq:marked}
+\sum_{P\in\cX_Q}\#\{\theta:\dist(\beta_{P,\theta},\Omega_\theta^1(Q))\le K_m^2\}\le T^{-1/2000}A_m^2\,(\#\cX_Q+\mathsf m_Q).
+\end{equation}
+
+\emph{Step 6 (the amplitudes along the chain).} For $1\le j\le m$ and $Q\in\gG(H_j)$ with $\cX_Q\ne\emptyset$ let $\cD_Q$ be the operator $\cD$ for $Q$, $H=H_j$ and the following sets. The blocks of $\cX_Q$ are the nonempty sets $\cX_{Q'}$, $Q'\in\gG(H_{j-1})$, $Q'\subset Q$; $\Omega_\theta=\Omega_\theta^0$ if $j<m$, and $\Omega_\theta=\Omega_\theta^0\cup\Omega_\theta^1(Q)$ if $j=m$. Put $h_P^{(0)}=h_P$ and define $h_P^{(j)}$, $P\in\cX_Q$, by $g_P[h_P^{(j)}]=\cD_Qg_P[h_P^{(j-1)}]$. We claim that for $0\le j\le m$
+\begin{equation}\label{eq:uniform}
+\nm{h_P^{(j)}}_\infty\le3,\qquad B_{N_*}(A_j,h_P^{(j)})\le C,\qquad S_J(A_j,h_P^{(j)})\le H_j^{1/10},
+\end{equation}
+with $C$ independent of $j$, and that the $\rho$-support of $h_P^{(j)}$ lies in the $2X^{-\kappa}$-neighbourhood of $I$.
+
+For $j=0$ this follows from the hypothesis $B_J(X^{1/2},h_P)\le1$. Let it hold up to $j-1$. Since $A_{j-1}\le A_j$, $S_J(A_j,h_P^{(j-1)})\le S_J(A_{j-1},h_P^{(j-1)})\le H_j^{1/10}$, and Lemma~\ref{lem:delete} applies in $Q$. The supports grow by at most $\sum_{j\ge1}H_j^{-\kappa}\le2X^{-\kappa}$. We iterate Lemma~\ref{lem:delete}(ii) and use \eqref{eq:chainsum} and $4\tau J/\kappa=0.04$:
+\[
+S_J(A_j,h_P^{(j)})\le C'^{\,j}\Bigl(\prod_{l\le j}H_l\Bigr)^{2\tau J}S_J(A_0,h_P)\le CH_j^{0.01+0.04}\le H_j^{1/10}.
+\]
+By Lemma~\ref{lem:delete}(i) $h_P^{(j)}=m_jh_P^{(j-1)}+e_j$ (we omit the index $P$) with $0\le m_j\le1$. So $1+\nm{h_P^{(j)}}_\infty\le(1+H_j^{-\kappa/2})(1+\nm{h_P^{(j-1)}}_\infty)$, and $1+\nm{h_P^{(j)}}_\infty\le2\prod_l(1+H_l^{-\kappa/2})\le3$. Finally
+\[
+h_P^{(j)}=h_P\prod_{l\le j}m_l+\sum_{l\le j}e_l\prod_{l<l'\le j}m_{l'} .
+\]
+In a derivative $\partial_\omega^\gamma$ of a product of the functions $m_l$ at most $|\gamma|$ factors are differentiated, and the others lie in $[0,1]$. So it is at most $C_\gamma(\sum_{l\le j}A_l)^{|\gamma|}\le C_\gamma(2A_j)^{|\gamma|}$. Hence $B_{N_*}(A_j,h_P^{(j)})\le C+C\sum_{l\le j}B_{N_*}(A_l,e_l)\le C+C\sum_lH_l^{-\kappa/2}\le C$. This proves \eqref{eq:uniform}.
+
+Let $\tilde h_P=h_P^{(m)}$ and $\tilde g_P=g_P[\tilde h_P]$. Since $A_m\le\sqrt r$, we have
+\begin{equation}\label{eq:final}
+B_{N_*}(\sqrt r,\tilde h_P)\le C .
+\end{equation}
+
+\emph{Step 7 (proof of \eqref{eq:glob1}).} Let $1\le j<m$ and $Q\in\gG(H_j)$. By Lemma~\ref{lem:delete}(iv), \eqref{eq:uniform}, Lemma~\ref{lem:lost} (its hypotheses hold by Steps 3 and 4) and since the radii in $\cX_Q$ are comparable,
+\[
+\sum_{P\in\cX_Q}\bnm{F_P[h_P^{(j-1)}]-F_P[h_P^{(j)}]}_1\le C\max_{\cX_Q}r^2\,\bigl(H_j^{-\kappa/2}+H_j^{-1/100}\bigr)\#\cX_Q\le CH_j^{-\kappa/2}\sum_{P\in\cX_Q}r^2 .
+\]
+For $j=m$ we have $r^2\le T^2\le T^{2\tau}\min_\cG r^2$, and we use \eqref{eq:marked} in addition. So the sum is at most
+\[
+CT^{-\kappa/2+2\tau}\sum_{P\in\cX_Q}r^2+CT^{-1/2000}\,T^2\,(\#\cX_Q+\mathsf m_Q).
+\]
+A given $P'$ is in the list of at most $C(r'/T)^2$ cubes $Q\in\gG(T)$ with $\cX_Q\ne\emptyset$: at most two layers of cubes in the direction of $r$ meet $\{0<r<T\}$, and $y_*$ lies in an annulus of volume $\le Cr'^2T$. So $T^2\sum_Q\mathsf m_Q\le C\sum_{P'\in\cP'}r'^2\le CM$. We sum over $Q$ and $j$ and use \eqref{eq:chainsum}. The total cost of the group is at most $CX^{-\kappa/4}\sum_{P\in\cG}r^2+CT^{-1/4000}M$. The sum over the groups is $\le C(X^{-\kappa/4}+L_0^{-1/4000})M\le V^{-2}M$, if $B_*$ is large.
+
+\emph{Step 8 (one cube of side $T$).} Let $a_j=\sum_{Q\in\gG(H_j)}\nm{\sum_{P\in\cX_Q}g_P[h_P^{(j)}]}^2$. By Lemma~\ref{lem:merge} in every $Q\in\gG(H_j)$ we have $a_j\le(1+H_j^{-1})a_{j-1}+H_j^{-1}\sum_{P\in\cG}r^2$. As $\prod_j(1+H_j^{-1})\le2$ and $\sum_jH_j^{-1}\le\frac12$,
+\begin{equation}\label{eq:top}
+\sum_{Q\in\gG(T)}\Bnm{\sum_{P\in\cX_Q}\tilde g_P}^2=a_m\le2a_0+\sum_{P\in\cG}r^2,\qquad a_0\le2\sum_L\sum_{Q\in\gG(X)}\Bnm{\sum_{P\in Q\cap\cP'_L}g_P[h_P]}^2,
+\end{equation}
+where the last sum is over the $L$ with $\cP_L\subset\cG$; a cube of side $X$ meets at most two sets $\cP_L$.
+
+\emph{Step 9 (one group).} Divide the cubes $Q\in\gG(T)$ with $\cX_Q\ne\emptyset$ into $2\cdot64^3$ colours, by the layer in $r$ and the position in the directions of $y$ modulo $64$. Let $P,P'\in\cP'\cap\cG$ be in different cubes of one colour. Then $u=|y-y'|\ge50T$ and $|r-r'|\le T$. By \eqref{eq:final} and Lemma~\ref{lem:scalar}(a) with $A=\sqrt T$, $|\ang{\tilde g_P,\tilde g_{P'}}|\le CT^2u^{-400}$. By Step 4 there are at most $C(u_0/T)^3T^{1+\kappa}$ points $P'$ with $u\le u_0$, $u_0\ge T$. So $\sum_{P'}|\ang{\tilde g_P,\tilde g_{P'}}|\le1$, and by the Cauchy--Schwarz inequality for the colours
+\begin{equation}\label{eq:onegroup}
+\Bnm{\sum_{P\in\cP'\cap\cG}\tilde g_P}^2\le C\sum_{Q\in\gG(T)}\Bnm{\sum_{P\in\cX_Q}\tilde g_P}^2+C\sum_{P\in\cG}r^2 .
+\end{equation}
+
+\emph{Step 10 (different groups of one class).} Let $\cG$ have the upper end $T$, and let $P'\in\cP'$ belong to a later group of the same class, so that $r'\ge T^8$. We show that
+\begin{equation}\label{eq:groups}
+\sum_{P\in\cP'\cap\cG}|\ang{\tilde g_P,\tilde g_{P'}}|\le CT^{-1}r'^2 .
+\end{equation}
+Let $P\in\cX_Q$, $Q\in\gG(T)$ with centre $(y_*,r_*)$, $u=|y-y'|$ and $\varsigma=r'-r-u$. By \eqref{eq:final} Lemma~\ref{lem:scalar} can be applied with $A=\sqrt{r'}$.
+
+(1) \emph{Let $\frac{r'}2\le u\le2r'$. Then $|\ang{\tilde g_P,\tilde g_{P'}}|\le Cr\min\{(1+|\varsigma|)^{-400},T^{-20}\}$.} The first bound is Lemma~\ref{lem:scalar}(a). It implies the second one if $|\varsigma|\ge T^{1/20}$. Let $|\varsigma|<T^{1/20}$. Then $\bigl||y_*-y'|-r'\bigr|\le|y-y_*|+|u-r'|\le20T$, so $P'$ is in the list of $Q$. Let $\omega'=\omega_{P'}$. As $u=|y_*-y'|+\ang{\omega',y-y_*}+O(T^2/r')$,
+\[
+\pi_{\omega'}(P)-s_{P'}=r+\ang{y-y_*,\omega'}+|y_*-y'|-r'=-\varsigma+O(T^{-6}),\qquad\text{so}\quad|\pi_{\omega'}(P)-s_{P'}|\le T^{1/16}.
+\]
+Let $\omega_*=\frac{y-y'}u$; then $|\omega_*-\omega'|\le CT/r'\le CT^{-7}$. If $|\omega-\omega_*|\le2Tu^{-1/2}\le3T^{-3}$ and $\zeta_\theta(\omega)\ne0$ for some $\theta\in\Theta_{A_m}$, then $|\theta-\omega'|\le\frac2{A_m}+4T^{-3}\le\frac{10}{A_m}$. So $(P,\theta)$ is marked, and $\sB(\beta_{P,\theta},2K_m^2)\subset\Omega_\theta^1(Q)$. By Lemma~\ref{lem:delete}(iii) $|\tilde h_P(\rho,\omega)|\le4T^{-50}$ for all these $\omega$. Now Lemma~\ref{lem:scalar}(b) with $N=30$, applied to a constant multiple of $\tilde h_P$ and $\tilde h_{P'}$, gives the second bound, since $rr'/u\le2r$.
+
+(2) \emph{Let $u<\frac{r'}2$ or $u>2r'$.} Then $|\varsigma|\ge c(r'+u)$ and Lemma~\ref{lem:scalar}(a) gives $|\ang{\tilde g_P,\tilde g_{P'}}|\le Crr'(r'+u)^{-400}$.
+
+\emph{Summation.} By Step 4 $\#\cX_Q\le T^{1+\kappa}$. The points in (1) with $|u-r'|\le4T$ lie in at most $C(r'/T)^2$ cubes, and they contribute $\le C(r'/T)^2T^{1+\kappa}T^{1-20}$. Those with $2^nT<|u-r'|\le2^{n+1}T$, $n\ge2$, lie in at most $C2^n(r'/T)^2$ cubes, and $|\varsigma|\ge2^{n-1}T$; they contribute $\le C2^n(r'/T)^2T^{2+\kappa}(2^{n-1}T)^{-400}$. The points in (2) with $2^nr'\le r'+u<2^{n+1}r'$, $n\ge0$, lie in at most $C(2^nr'/T)^3$ cubes, and they contribute $\le C(2^nr')^3\,Tr'(2^nr')^{-400}$. The sum is $\le CT^{-1}r'^2$.
+
+\emph{Step 11 (end).} For one class, \eqref{eq:groups}, summed over the groups before that of $P'$ and then over $P'$, bounds the sum of all scalar products between different groups by $C\sum_{P'\in\cP'}r'^2\le CM$. With \eqref{eq:onegroup}, \eqref{eq:top} and the Cauchy--Schwarz inequality for the $\mathsf k$ classes we obtain \eqref{eq:glob2}. This proves Proposition~\ref{prop:global} for $d=3$, and Theorem~\ref{thm:disc} is proved.\qed
+
+\section{Applications}\label{s:appl}
+
+\subsection{Continuous parameters}
+For a cube $W\subset\R^d$ and a function $f$ on $W$ let $\mathsf a_W(f)=(|W|^{-1}\int_W|f|^2)^{1/2}$. Let $\mathcal W_j$, $j\in\Z$, be the set of the dyadic cubes of side $2^j$ in $\R^d$.
+
+\begin{proposition}\label{prop:cont}
+Let $1<p<\ps$ and $\chi\in C_c^\infty((0,\infty))$.
+\begin{enumerate}
+\item[(a)] For all measurable $h$ on $\R^d\times[1,\infty)$ for which the right side is finite
+\begin{equation}\label{eq:cont}
+\Bnm{\int_1^\infty\!\!\int_{\R^d}h(y,r)\,F_{(y,r)}\,dy\,dr}_{L^p(\R^d)}\le C\Bigl(\int_1^\infty\!\!\int_{\R^d}|h(y,r)|^p\,dy\,r^{d-1}dr\Bigr)^{1/p}.
+\end{equation}
+\item[(b)] There is $\eps=\eps(d,p)>0$ such that for integers $\ell\ge0$ and all measurable $h$ that vanish for $r<2^\ell$ and for which the right side is finite
+\begin{equation}\label{eq:gain}
+\Bnm{\int_{2^\ell}^\infty\!\!\int_{\R^d}h(y,r)\,F_{(y,r)}\,dy\,dr}_{L^p(\R^d)}\le C2^{-\eps\ell}\Bigl(\int_{2^\ell}^\infty\sum_{W\in\mathcal W_\ell}|W|\,\mathsf a_W(h(\cdot,r))^p\,r^{d-1}dr\Bigr)^{1/p}.
+\end{equation}
+\end{enumerate}
+The integrals on the left converge absolutely at every point.
+\end{proposition}
+
+\begin{proof}
+\emph{Convergence.} By Lemma~\ref{lem:packet}(b) and Hölder's inequality it is enough that
+\[
+\int_1^\infty\!\!\int(1+||x-y|-r|)^{-Np'}dy\;r^{-(d-1)p'/p}dr\le C\int_1^\infty r^{(d-1)(2-p')}dr<\infty .
+\]
+This holds, because $p'>\qc=2+\frac2{d-1}$. (The right side of \eqref{eq:gain} is not smaller than that of \eqref{eq:cont}, since $p\le2$.) Therefore it suffices to prove the inequalities for bounded $h$ with compact support; the general case follows by truncation, dominated convergence and Fatou's lemma.
+
+(a) Write $y=m+u$, $r=n+v$ with $m\in\Z^d$, $n\ge1$, $u\in[0,1)^d$, $v\in[0,1)$. For fixed $(u,v)$ the points $(m+u,n+v)$ are separated. Apply Theorem~\ref{thm:disc} for fixed $(u,v)$ and then Minkowski's and Hölder's inequality in $(u,v)\in[0,1)^{d+1}$.
+
+(b) Let $p_1\in(p,\ps)$. We regard $h$ as a function of $(W,r)\in\mathcal W_\ell\times[2^\ell,\infty)$, with the measure $|W|\,r^{d-1}dr$, whose values are in $L^2(W,dy/|W|)$; its norm is $\mathsf a_W(h(\cdot,r))$. Since $p_1<2$, (a) gives \eqref{eq:gain} for $p_1$ in place of $p$ and without the factor $2^{-\eps\ell}$. For the exponent $1$ we show that
+\begin{equation}\label{eq:one}
+\Bnm{\int_Wf(y)F_{(y,r)}\,dy}_{L^1(\R^d)}\le C2^{-\frac{d-1}2\ell}\,r^{d-1}|W|\,\mathsf a_W(f)\qquad(W\in\mathcal W_\ell,\ r\ge2^\ell).
+\end{equation}
+Let $G$ be the function on the left. By \eqref{eq:FP} $\nm G_2\le Cr^s\nm{f\one_W}_2$. Let $y_W$ be the centre of $W$. The set $\{||x-y_W|-r|\le2d\,2^\ell\}$ has measure $\le Cr^{d-1}2^\ell$, so the integral of $|G|$ over this set is at most $C(r^{d-1}2^\ell)^{1/2}r^s\nm{f\one_W}_2=Cr^{d-1}2^{\frac\ell2-\frac{d\ell}2}|W|\,\mathsf a_W(f)$. Outside this set $||x-y|-r|\ge2^\ell$ for $y\in W$, and Lemma~\ref{lem:packet}(b) gives the bound $C_N2^{-N\ell}r^{d-1}\nm{f\one_W}_1$. This proves \eqref{eq:one}. By the Riesz--Thorin theorem for these spaces of $L^2$-valued functions \eqref{eq:gain} follows, with $\eps=(1-\vartheta)\frac{d-1}2$, $\frac1p=1-\vartheta+\frac\vartheta{p_1}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:sph}}
+Since $|\psi*\sigma_r(x)|\le C_N(1+||x|-r|)^{-N}$, the absolute convergence for $p>1$ follows as in the last proof, and for $p=1$ it is clear. For $p=1$ use $\nm{\psi*\sigma_r}_1\le Cr^{d-1}$. Let $1<p<\ps$. By truncation, as in the last proof, we may assume that $h$ is bounded and has compact support.
+
+\emph{Step 1.} Let $\chi\in C_c^\infty((0,\infty))$ and $\chi^\vee=\F^{-1}[\chi(|\cdot|)]$ on $\R^d$. We show that
+\begin{equation}\label{eq:sph0}
+\Bnm{\int_0^\infty\!\!\int_{\R^d}h(y,r)\,(\chi^\vee*\sigma_r)(\cdot-y)\,dy\,dr}_{L^p}\le C\Bigl(\int_0^\infty\!\!\int_{\R^d}|h(y,r)|^p\,dy\,r^{d-1}dr\Bigr)^{1/p}.
+\end{equation}
+For the part $r<1$ use $\nm{\chi^\vee*\sigma_r}_1\le Cr^{d-1}$ and Hölder's inequality for $r^{d-1}dr$ on $(0,1)$. Let $r\ge1$. By \eqref{eq:stat} with $a=1$ and $t=r$,
+\[
+\widehat{\sigma_r}(\rho\omega)=r^{d-1}\int_Se(-r\rho\ang{\omega,\omega'})\,d\omega'=\Bigl(\frac r\rho\Bigr)^s\sum_\pm e(\pm r\rho)\,a_\pm(r,\rho),\qquad\sup_{r\ge1}|\partial_\rho^ja_\pm(r,\rho)|\le C_j ,
+\]
+for $\rho$ in a compact interval of $(0,\infty)$ that contains $\supp\chi$ in its interior; let $\ell_0$ be its length, and let $\chi_0$ be a real smooth function which is supported in it and is $1$ on $\supp\chi$. Expand $\chi(\rho)a_\pm(r,\rho)=\chi_0(\rho)\sum_{n\in\Z}d_n^\pm(r)e(n\rho/\ell_0)$, where $|d_n^\pm(r)|\le C_N(1+|n|)^{-N}$. The function on $\R^d$ whose Fourier transform is $e(-\ang{y,\xi})(r/|\xi|)^s\chi_0(|\xi|)e(\mp r|\xi|)$ is $F_{(y,r)}[\chi_0]$ for the upper sign, and its complex conjugate for the lower sign. So the part of the sign $-$ is $\sum_n\mathfrak M_n\int_1^\infty\int h(y,r)d_n^-(r)F_{(y,r)}[\chi_0]\,dy\,dr$, where $\mathfrak M_n$ is the multiplier operator with the symbol $e(n|\xi|/\ell_0)\chi_1(|\xi|)$, $\chi_1\in C_c^\infty((0,\infty))$, $\chi_1=1$ on $\supp\chi_0$. Its kernel has $L^1$ norm $\le C(1+|n|)^{d+1}$. Apply \eqref{eq:cont} and sum over $n$. For the sign $+$ take complex conjugates.
+
+\emph{Step 2.} For $j\in\Z$ let $\chi_j^\vee=\F^{-1}[\chi(2^{-j}|\cdot|)]$. Then $\chi_j^\vee*\sigma_r(x)=2^j(\chi^\vee*\sigma_{2^jr})(2^jx)$. The change of variables $y\to2^{-j}y$, $r\to2^{-j}r$ shows that \eqref{eq:sph0} holds with $\chi_j^\vee$ in place of $\chi^\vee$ and with the constant $C2^{j(1-(d+1)-\frac dp+\frac{2d}p)}=C2^{-jd/p'}$. Choose $\eta_0\in C_c^\infty((0,\infty))$ with $\sum_j\eta_0(2^{-j}\rho)=1$ for $\rho>0$, and $\chi$ with $\chi=1$ on $\supp\eta_0$. The kernel with the Fourier transform $\eta_0(2^{-j}|\xi|)\widehat\psi(\xi)$ has $L^1$ norm $\le C\min(2^{jd},2^{-jd})$: after a dilation by $2^j$ its derivatives of order $\le d+1$ are $O(2^{jd})$ for $j\le0$, because $\widehat\psi$ vanishes to order $d$ at $0$, and they decay rapidly for $j\ge0$. As
+\[
+\int_1^\infty\!\!\int h\,(\psi*\sigma_r)(\cdot-y)\,dy\,dr=\sum_{j\in\Z}\F^{-1}\bigl[\eta_0(2^{-j}|\cdot|)\widehat\psi\,\bigr]*\int_1^\infty\!\!\int h\,(\chi_j^\vee*\sigma_r)(\cdot-y)\,dy\,dr ,
+\]
+the norm of the left side is at most $C\sum_j2^{-jd/p'}\min(2^{jd},2^{-jd})$ times the right side of \eqref{eq:sph}, and the sum converges.
+
+\emph{Step 3 (necessity).} Let $\psi\not\equiv0$ and choose $\rho_0>0$ with $\widehat\psi\ne0$ on $\{|\xi|=\rho_0\}$. For $N\ge2$ let
+\begin{equation}\label{eq:HN}
+\kappa_N(r)=r^{-\frac{d+1}2}e(\rho_0r)\one_{[1,N]}(r),\qquad H_N(x)=\kappa_N(|x|) .
+\end{equation}
+Then $\nm{H_N}_p^p=|S|\int_1^Nr^{-\frac{(d+1)p}2+d-1}dr$ is $\le C\log N$ if $p=\pc$, and bounded if $p>\pc$. For $|\xi|=\rho_0$ we have by \eqref{eq:stat}
+\[
+\widehat{H_N}(\xi)=\int_1^N\kappa_N(r)\,\widehat{\sigma_r}(\xi)\,dr=\rho_0^{-s}\int_1^N\bigl[c_-+c_+e(2\rho_0r)+O(r^{-1})\bigr]\frac{dr}r,\qquad\text{so}\quad|\widehat{H_N}(\xi)|\ge c\log N
+\]
+for large $N$. For $h(y,r)=f(y)\kappa_N(r)$ the left side of \eqref{eq:sph} is $\nm{\psi*H_N*f}_p$, and the right side is a constant multiple of $\nm f_p\nm{H_N}_p$. If \eqref{eq:sph} were true for some $p\in[\pc,\infty)$, then $|\widehat\psi\,\widehat{H_N}|\le C\nm{H_N}_p\le C(\log N)^{1/p}$, a contradiction for large $N$.\qed
+
+\subsection{Proof of Theorem~\ref{thm:rad}}
+Let $1<p<\ps$ and choose $p_1\in(p,\ps)$. Then $1<p<p_1<\frac{2d}{d+1}$, and $\mathrm{Sph}(p_1,d)$ holds by Theorem~\ref{thm:sph}. So \eqref{eq:char} is \cite[Corollary~1.4]{HNS2} with $\nu=p$ there.
+
+For the second statement let $\chi\in C_c^\infty((0,\infty))$ be $1$ on $[a,b]$, and $K(x)=k(|x|)$. Then $K=\chi^\vee*K$ and
+\[
+K*f=\int_0^\infty\!\!\int_{\R^d}k(r)f(y)\,(\chi^\vee*\sigma_r)(\cdot-y)\,dy\,dr .
+\]
+So \eqref{eq:ann} is a special case of \eqref{eq:sph0}. If $m$ is supported in the annulus and $K=\F^{-1}m\in L^p$, then $T_mf=K*f$ for $f\in\cS$, and $T_m$ is bounded by \eqref{eq:ann}. Conversely, if $T_m$ is bounded on $L^p$, take $f_0\in\cS$ with $\widehat{f_0}=1$ on the annulus; then $\F^{-1}m=T_mf_0\in L^p$.
+
+For the last statement let $a<\rho_0<b$, $\chi\in C_c^\infty((a,b))$, $\chi(\rho_0)=1$ and $K_N=\chi^\vee*H_N$ with $H_N$ from \eqref{eq:HN}. This is a radial function, $\widehat{K_N}$ is supported in the annulus, $\nm{K_N}_p\le C\nm{H_N}_p\le C(\log N)^{1/p}$ for $\pc\le p\le2$, and $|\widehat{K_N}|\ge c\log N$ on $\{|\xi|=\rho_0\}$. So \eqref{eq:ann} is false.\qed
+
+\begin{remark}
+By \cite[Corollary~1.4]{HNS2} the analogue of \eqref{eq:char} for the norms $L^p\to L^{p,\nu}$, $p\le\nu\le\infty$, holds in the same range.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:cone}}
+Let $1<p<\ps$ and choose $p_1\in(p,\ps)$. By Theorem~\ref{thm:sph} $\mathrm{Sph}(p_1,d)$ holds, and \cite[Corollary~1.3]{HNS2}, which is stated for $d\ge2$, gives the first statement.
+
+Let $\lambda>\lambda(p)$. The function $\lambda(\cdot)$ is continuous and decreasing, and it is positive on $(1,\pc)$. So there is $p_0\in(1,p)$ with $\lambda(p)<\lambda_0:=\lambda(p_0)<\lambda$. By the first statement $T_{\rho_{\lambda_0}}$ is of weak type $(p_0,p_0)$, and it is bounded on $L^2$. By Marcinkiewicz' theorem it is bounded on $L^p(\R^{d+1})$. For $0\le x\le1$
+\[
+(1-x)^\lambda=c_{\lambda,\lambda_0}\int_0^1(t-x)_+^{\lambda_0}(1-t)^{\lambda-\lambda_0-1}dt,\qquad\text{so}\quad\rho_\lambda(\xi,\tau)=c_{\lambda,\lambda_0}\int_0^1t^{\lambda_0}(1-t)^{\lambda-\lambda_0-1}\rho_{\lambda_0}(\xi,\sqrt t\,\tau)\,dt .
+\]
+The multipliers $\rho_{\lambda_0}(\xi,\sqrt t\,\tau)$, $t>0$, have the same norm on $L^p(\R^{d+1})$ as $\rho_{\lambda_0}$. By Minkowski's inequality $T_{\rho_\lambda}$ is bounded on $L^p$.\qed
+
+\subsection{Proof of Theorem~\ref{thm:ls}}
+Let $1<p<\ps$, $q=p'$ and $\alpha=\alpha(q)=\frac dp-\frac{d+1}2$.
+
+\begin{lemma}\label{lem:wave}
+Let $\beta\in C_c^\infty((0,\infty))$. There is $\eps>0$ such that for all integers $0\le\ell\le k$ and all measurable $g$ on $\R^d\times[1,2]$ for which the right side is finite
+\[
+\Bnm{\int_1^2W_tT_{\beta(2^{-k}|\cdot|)}g(\cdot,t)\,dt}_{L^p(\R^d)}\le C2^{k\alpha-\eps\ell}\Bigl(\int_1^2\sum_{W\in\mathcal W_{\ell-k}}|W|\,\mathsf a_W(g(\cdot,t))^p\,dt\Bigr)^{1/p}.
+\]
+\end{lemma}
+
+\begin{proof}
+By complex conjugation we may replace $W_t$ by $W_{-t}$. Let $R=2^k$, and $G(y,r)=g(R^{-1}y,R^{-1}r)$ for $R\le r\le2R$. The function on the left, with $W_{-t}$, is $x\mapsto R^{-1}\bigl(\int_R^{2R}W_{-r}T_{\beta(|\cdot|)}G(\cdot,r)\,dr\bigr)(Rx)$. By \eqref{eq:FP} with $\chi(\rho)=\rho^s\beta(\rho)$ we have $W_{-r}T_{\beta(|\cdot|)}G(\cdot,r)=r^{-s}\int G(y,r)F_{(y,r)}\,dy$. By \eqref{eq:gain} the $L^p$ norm of the integral over $[R,2R]$ is at most
+\[
+C2^{-\eps\ell}R^{-s+\frac{d-1}p}\Bigl(\int_R^{2R}\sum_{W\in\mathcal W_\ell}|W|\,\mathsf a_W(G(\cdot,r))^p\,dr\Bigr)^{1/p}.
+\]
+We return to $g$. The total power of $R$ is $-1-\frac dp-s+\frac{d-1}p+\frac{d+1}p=\frac dp-\frac{d+1}2=\alpha$.
+\end{proof}
+
+Let $\beta\in C_c^\infty((\frac12,2))$ be such that $\sum_{k\in\Z}\beta(2^{-k}\rho)=1$ for $\rho>0$, and let $\beta^+\in C_c^\infty((\frac14,4))$ be $1$ on $\supp\beta$. Write $\Pi_k=T_{\beta(2^{-k}|\cdot|)}$, $\Pi_k^+=T_{\beta^+(2^{-k}|\cdot|)}$. The operators $W_t(I-\sum_{k\ge1}\Pi_k)$, $1\le t\le2$, are bounded on $L^q$ uniformly in $t$, since their kernels are $O((1+|x|)^{-d-1})$. For the rest we prove more than \eqref{eq:ls}, namely
+\begin{equation}\label{eq:lsk}
+\Bnm{\sum_{k\ge1}|W_t\Pi_kf|}_{L^q(\R^d\times[1,2])}\le C\Bigl(\sum_{k\ge1}2^{k\alpha q}\nm{\Pi_k^+f}_{L^q(\R^d)}^q\Bigr)^{1/q}.
+\end{equation}
+As $q\ge2$, the right side is at most $C\nm{(\sum_k|2^{k\alpha}\Pi_k^+f|^2)^{1/2}}_q\le C\nm{(I-\Delta)^{\alpha/2}f}_q$, and \eqref{eq:ls} follows. The dual of $L^q(\ell^1)$ is $L^p(\ell^\infty)$, and $\Pi_k\Pi_k^+=\Pi_k$. So by duality and Hölder's inequality \eqref{eq:lsk} follows if for all bounded functions $g_k$ on $\R^d\times[1,2]$ with bounded supports, finitely many of them $\ne0$,
+\begin{equation}\label{eq:dual}
+\Bigl(\sum_{k\ge1}2^{-k\alpha p}\Bnm{\int_1^2W_t\Pi_kg_k(\cdot,t)\,dt}_{L^p(\R^d)}^p\Bigr)^{1/p}\le C\,\Bnm{\sup_k|g_k|}_{L^p(\R^d\times[1,2])}.
+\end{equation}
+
+\emph{Proof of \eqref{eq:dual}.} We may replace $g_k$ by $\Pi_k^+g_k$; we write $g_k$ for the new functions, and we put
+\[
+\mathcal G(x,t)=\sup_{k\ge1}\ \sup_{|z|\le d2^{-k}}|g_k(x+z,t)| .
+\]
+This is bounded by a constant times the Hardy--Littlewood maximal function, in $x$, of the supremum of the original functions. So $\nm{\mathcal G}_{L^p}$ is at most $C$ times the right side of \eqref{eq:dual}. Fix $t$ with $\mathcal G(\cdot,t)\in L^p$, and for $j\in\Z$ let $\Omega_j=\{x:\mathcal G(x,t)>2^j\}$, a set of finite measure. Let $Q$ be a dyadic cube of side $2^{-k}$ on which $g_k(\cdot,t)$ does not vanish identically. Then $\mathcal G(\cdot,t)\ge\sup_Q|g_k(\cdot,t)|>0$ on $Q$. So there is a largest $j=j(Q)$ with $Q\subset\Omega_j$, and $\sup_Q|g_k(\cdot,t)|\le2^{j+1}$. Let $\mathcal M_j$ be the set of the maximal cubes among the dyadic cubes of side $\le1$ that are contained in $\Omega_j$; they are disjoint. Let $W(Q)$ be the cube of $\mathcal M_{j(Q)}$ that contains $Q$. Its side is $2^{\ell-k}$ for some $0\le\ell\le k$. For $0\le\ell\le k$ let $g_{k,\ell}(\cdot,t)$ be equal to $g_k(\cdot,t)$ on the cubes $Q$ of side $2^{-k}$ for which $W(Q)$ has the side $2^{\ell-k}$, and $0$ elsewhere. So $g_k=\sum_{\ell=0}^kg_{k,\ell}$.
+
+Let $W\in\mathcal W_{\ell-k}$. If $g_{k,\ell}(\cdot,t)$ does not vanish on a cube $Q\subset W$ of side $2^{-k}$, then $W(Q)=W$ and $W\in\mathcal M_{j(Q)}$. Hence $\sup_W|g_{k,\ell}(\cdot,t)|^p\le\sum_{j:W\in\mathcal M_j}2^{(j+1)p}$. For fixed $\ell$ the side of $W$ determines $k$. By Lemma~\ref{lem:wave}, for each $\ell\ge0$,
+\begin{align*}
+\sum_{k\ge\max(\ell,1)}2^{-k\alpha p}\Bnm{\int_1^2W_t\Pi_kg_{k,\ell}(\cdot,t)\,dt}_p^p
+&\le C2^{-\eps\ell p}\int_1^2\sum_j2^{(j+1)p}\sum_{W\in\mathcal M_j}|W|\,dt\\
+&\le C2^{-\eps\ell p}\int_1^2\sum_j2^{jp}|\Omega_j|\,dt\le C2^{-\eps\ell p}\nm{\mathcal G}_{L^p}^p .
+\end{align*}
+Minkowski's inequality for the sum over $\ell$ gives \eqref{eq:dual}.
+
+\emph{Proof of \eqref{eq:lsL}.} By scaling let $L=1$, and by complex conjugation it suffices to consider $t\in[0,1]$. For $i\ge1$ let $f_i(x)=f(2^{-i}x)$. Then $W_tf(x)=(W_{2^it}f_i)(2^ix)$, and by \eqref{eq:ls}
+\[
+\int_{2^{-i}}^{2^{1-i}}\nm{W_tf}_q^q\,dt=2^{-i-id}\int_1^2\nm{W_tf_i}_q^q\,dt\le C2^{-i}\,\bnm{(I-2^{-2i}\Delta)^{\alpha/2}f}_q^q\le C2^{-i}\,\bnm{(I-\Delta)^{\alpha/2}f}_q^q .
+\]
+The last step holds because the multipliers $(1+4\pi^2 2^{-2i}|\xi|^2)^{\alpha/2}(1+4\pi^2|\xi|^2)^{-\alpha/2}$ satisfy the hypotheses of the Mikhlin--H\"ormander theorem uniformly in $i\ge0$. Sum over $i$.\qed
+
+\begin{thebibliography}{99}
+
+\bibitem{BGS} D.~Beltran, G.~Garrig\'os, A.~Seeger, \emph{Endpoint space-time regularity for radial solutions to the wave equation}, note, version of December 20, 2026, \url{https://people.math.wisc.edu/~aseeger/papers/Endpoint_LS_for_radial_functions.pdf}.
+
+\bibitem{BD} J.~Bourgain, C.~Demeter, \emph{The proof of the $\ell^2$ decoupling conjecture}, Ann.\ of Math.\ (2) \textbf{182} (2015), no.~1, 351--389; arXiv:1403.5335.
+
+\bibitem{Cl} L.~Cladek, \emph{Radial Fourier multipliers in $\R^3$ and $\R^4$}, Anal.\ PDE \textbf{11} (2018), no.~2, 467--498; arXiv:1610.03201.
+
+\bibitem{CLS} \emph{Critical local smoothing for the three-dimensional wave equation}, manuscript without named authors, 165~pp., dated September 24, 2026; unrefereed preprint, DOI 10.83295/ty8r-9mmj.
+
+\bibitem{GS} G.~Garrig\'os, A.~Seeger, \emph{Characterizations of Hankel multipliers}, Math.\ Ann.\ \textbf{342} (2008), no.~1, 31--68.
+
+\bibitem{Go} D.~Goel, \emph{Stein's (1979) cone multiplier conjecture is true in every dimension}, unrefereed preprint, Hexagon 2612.02023v1, December 14, 2026, \url{https://hexagonmath.org/2612.02023v1}.
+
+\bibitem{GOPSS} L.~Grafakos, D.~Oliveira e Silva, M.~Pramanik, A.~Seeger, B.~Stovall, \emph{Some problems in harmonic analysis}, arXiv:1701.06637 (2017).
+
+\bibitem{GWZ} L.~Guth, H.~Wang, R.~Zhang, \emph{A sharp square function estimate for the cone in $\R^3$}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~2, 551--581; arXiv:1909.10693.
+
+\bibitem{HNS1} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), no.~1, 55--92; arXiv:0902.0943v2.
+
+\bibitem{HNS2} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{On radial and conical Fourier multipliers}, J.\ Geom.\ Anal.\ \textbf{21} (2011), no.~1, 96--117; arXiv:1001.2789.
+
+\bibitem{La1} X.~Lai, \emph{Radial Fourier multipliers in the plane}, unrefereed preprint, Hexagon 2612.04146v2, December 19, 2026, \url{https://hexagonmath.org/2612.04146v2}.
+
+\bibitem{La2} X.~Lai, \emph{Radial Fourier multipliers on a fixed annulus}, unrefereed preprint, Hexagon 2612.04130v2, December 19, 2026, \url{https://hexagonmath.org/2612.04130v2}.
+
+\bibitem{LRS} S.~Lee, K.~M.~Rogers, A.~Seeger, \emph{Square functions and maximal operators associated with radial Fourier multipliers}, in: Advances in Analysis: The Legacy of Elias M.~Stein, Princeton Math.\ Ser.\ \textbf{50}, Princeton Univ.\ Press, 2014, 273--302; arXiv:1207.6582.
+
+\bibitem{LeS} S.~Lee, A.~Seeger, \emph{Lebesgue space estimates for a class of Fourier integral operators associated with wave propagation}, Math.\ Nachr.\ \textbf{286} (2013), no.~7, 743--755.
+
+\bibitem{LS} \emph{Local smoothing for the Euclidean wave equation}, manuscript without named authors, 59~pp., dated October 25, 2026; unrefereed preprint, a link is in the bibliography of \cite{Wa}.
+
+\bibitem{Mo} G.~Mockenhaupt, \emph{A note on the cone multiplier}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{117} (1993), no.~1, 145--152.
+
+\bibitem{RS} J.~Roos, A.~Seeger, \emph{Problems on spherical maximal functions}, arXiv:2511.11283v2 (2026).
+
+\bibitem{So} C.~D.~Sogge, \emph{Propagation of singularities and maximal functions in the plane}, Invent.\ Math.\ \textbf{104} (1991), no.~2, 349--376.
+
+\bibitem{Te3} F.~Temur, \emph{The square function estimate for the cone in four dimensions}, unrefereed preprint, arXiv:2610.12681 (2026).
+
+\bibitem{Te} F.~Temur, \emph{The square function estimates for cones in arbitrary dimensions and elliptic quadrics}, unrefereed preprint, arXiv:2611.07085 (2026).
+
+\bibitem{Wa} X.~Wang, unrefereed preprint, arXiv:2611.30274 (2026).
+
+\end{thebibliography}
+
+\end{document}

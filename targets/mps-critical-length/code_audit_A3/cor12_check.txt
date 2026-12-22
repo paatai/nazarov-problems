@@ -6,3 +6,7 @@ R S R S, m=32: N=288 (S: 192) T=1 rho=0.04 A=0.45 A0=6.12 C1=1.3e+04 eps=0.1
     (2.1)  1/min gap*gamma 0.52; exactness 6.8e-11; support 7.1e-09; (2.3) 0.7; sup psi/A0 0.23; (2.4) 1; Re h=x 2e-09; (2.5) 0.33; neg. spectrum of G 3.4e-12; norm p_m 0.57; (2.6) 0.012; (2.8) 1.2e-05; max error / eps 0.16; r|P| on R 0.7; r|P| on R / C2 0.00018
 S R S R, m=32: N=320 (S: 64) T=1 rho=0.08 A=0.333 A0=5.03 C1=5.69e+03 eps=0.1
     (2.1)  1/min gap*gamma 0.45; exactness 7.8e-15; support 1.1e-08; (2.3) 0.59; sup psi/A0 0.35; (2.4) 1; Re h=x 9.9e-11; (2.5) 0.36; neg. spectrum of G 4.8e-13; norm p_m 0.64; (2.6) 0.047; (2.8) 9e-05; max error / eps 0.51; r|P| on R 0.63; r|P| on R / C2 0.00051
+R S R S, m=64: N=576 (S: 384) T=1 rho=0.04 A=0.45 A0=6.12 C1=1.3e+04 eps=0.1
+    (2.1)  1/min gap*gamma 0.52; exactness 1.8e-09; support 6e-09; (2.3) 0.7; sup psi/A0 0.23; (2.4) 1; Re h=x 6.7e-09; (2.5) 0.34; neg. spectrum of G 8.7e-12; norm p_m 0.58; (2.6) 0.012; (2.8) 1.2e-05; max error / eps 0.16; r|P| on R 0.71; r|P| on R / C2 0.00018
+S R S R, m=64: N=640 (S: 128) T=1 rho=0.08 A=0.333 A0=5.03 C1=5.69e+03 eps=0.1
+    (2.1)  1/min gap*gamma 0.45; exactness 1.6e-14; support 1.3e-08; (2.3) 0.59; sup psi/A0 0.35; (2.4) 1; Re h=x 8e-11; (2.5) 0.4; neg. spectrum of G 3.6e-13; norm p_m 0.64; (2.6) 0.055; (2.8) 0.0001; max error / eps 0.59; r|P| on R 0.63; r|P| on R / C2 0.00052

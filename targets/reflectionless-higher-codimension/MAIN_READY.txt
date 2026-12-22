@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target reflectionless-higher-codimension (N051, N052(b), 2 <= n <= d-1): constructor_A.md is frozen. Status: PARTIAL.
+Proved for all 2 <= n <= d-1: the potential is (n+1)-plurisubharmonic, with rigidity (Thm 1); the support is quasi-minimal modulo 2 relative to its boundary (Thm 2); flatness if {u+q>0} is disconnected on an (n+1)-plane (Thm 3); half-space theorem for d = n+2 (Thm 4).
+Proved for good pairs (min(n,d-n) <= 3 or d <= 11): flat if the potential has a touching affine minorant on the support (constant potential, cones, C_0/c_0 near 1; Thm 5); flat if the boundary mod 2 of the support has locally finite mass (Lipschitz graphs, bi-Lipschitz images of R^n, empty singular set, H^{n-1}(S∩B) < infty; Thm 6); connectedness and descent (Thm 7).
+Not proved: flatness if H^{n-1}(S∩B(x,r)) = infty for all x in S, r > 0 (this case is open); Theorems 5-7 for other pairs. Black boxes: codimension one and "one flat blow-down is enough" (constant-potential-flat), positivity for good pairs (riesz-square-function).
+Time: Tue Dec 22 03:20:32 AM PST 2026
+md5 of constructor_A.md: 155356b7b1629b2feb2654d17df8f5ab
+md5 of blind_statements_A.md: 8ec464d61303c1550ce2b56650b7b4de
+md5 of blind_hints_A.md: 04a9b42e005cdf6f9c5a280575a327c6

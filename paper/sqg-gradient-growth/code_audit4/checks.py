@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 """Checks for AUDIT_paper_4.md (paper/sqg-gradient-growth, version 2).  Evidence only, nothing here is used in a proof.
 
-Run:  OMP_NUM_THREADS=1 nice -n 10 python3 checks.py          (about 4 minutes of CPU time; needs numpy, sympy, mpmath)
+Run:  OMP_NUM_THREADS=1 nice -n 10 python3 checks.py          (about 3 minutes of CPU time; needs numpy, sympy, mpmath)
 
 A  constants and explicit formulas (symbolic or with 30 digits)
 B  winding identity, Lemma 3.3, for random stream functions of the symmetry class (3.1)

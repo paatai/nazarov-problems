@@ -1,0 +1,8 @@
+violations of concavity on lattice 1/24: 0  f<H: 0
+max A -2/3  max B -0.6691156914893617  -2/3= -0.6666666666666666  A at 5/12,1/2,7/12: -2/3 -2/3 -2/3
+B formula check -241/360 -241/360
+290>289: True  3/4-17/12= -2/3
+midpoint 7/24 7/24  ratio 2/3
+(Fraction(1, 1), Fraction(1, 12)) (Fraction(1, 6), Fraction(-1, 12))
+sum bound -29/44 -29/44 -29/44
+upper bound f at these points: -29/44

@@ -36,6 +36,7 @@
 
 \title[Largeness of $H^\infty$ in $H^2$]{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2.1, 22 December 2026}
 
 \subjclass[2020]{Primary 30H10, 30H05; Secondary 42A16, 42C05, 46B20}
 \keywords{Coefficient problem, large spaces, Bessel systems, Hardy spaces, bounded analytic functions, disc algebra, outer functions, plank problem}
@@ -192,7 +193,7 @@ Thus $C_*^{\Re}(\beta)$ is of exact order $\beta^{-2}$, and
 \]
 For the modulus form the order of growth is open; it lies between $\beta^{-1}$ and $\beta^{-2}$. All our proofs give the real-part form, so by Proposition~\ref{prop:relower} an order better than $\beta^{-2}$ for $C_*(\beta)$ would require a different argument. We keep Theorem~\ref{thm:main} and its proof, which is simpler and uses only $I(f+k)\le\frac12$ as information about the minimizers.
 
-\emph{Scope.} Theorem~\ref{thm:main} answers Nazarov's question about $H^\infty$ affirmatively, with a uniform constant, and Theorem~\ref{thm:exp2} gives a uniform constant of order $\beta^{-2}$, the order of Nazarov's theorem for real $L^\infty$. The order of growth of $C_*(\beta)$ as $\beta\to0$ is open; we only know that it lies between $\beta^{-1}$ and $\beta^{-2}$ (Section~\ref{sec:open}). Nazarov's question about $U(\T)$ in the same passage is not addressed here.
+\emph{Scope.} Theorem~\ref{thm:main} answers Nazarov's question about $H^\infty$ affirmatively, with a uniform constant, and Theorem~\ref{thm:exp2} gives a uniform constant of order $\beta^{-2}$, the order of Nazarov's theorem for real $L^\infty$. The order of growth of $C_*(\beta)$ as $\beta\to0$ is open; we only know that it lies between $\beta^{-1}$ and $\beta^{-2}$ (Section~\ref{sec:open}). Nazarov's question about $U(\T)$ in the same passage is answered affirmatively in the companion paper \cite{CP2}, by a different method.
 
 \subsection{The method}
 Nazarov's proof for $L^\infty$ maximizes $\int_T\Phi(f)\,d\mu$ over the sums $f_\eps=\sum_j\eps_ja_j\psi_j$, $\eps_j=\pm1$, where $\Phi$ is even and $\Phi''(x)=(1+x^2)^{-1}$; for the maximizing $f$, comparison with the sum in which one sign is flipped shows that $F=A\,\Phi'(f)$ is a solution for a suitable constant $A$, and $|\Phi'|<\pi/2$. For $H^\infty$ the gradient is bounded but not analytic, and its Riesz projection is not bounded in general. We use the radial function $\Phi(z)=\varphi(|z|)$ on $\C$, $\varphi'=\arctan$, and replace the functional $I(f)=\int_\T\Phi(f)\,dm$ by its partial minimization over the anti-analytic part,
@@ -899,7 +900,7 @@ Suppose that there is a constant $S$ such that the functions $g$ and $g_j'$ of L
 \end{remark}
 
 \begin{remark}[The space $U(\T)$]
-Nazarov's main question in the quoted passage, whether $U(\T)$ is large under the a priori assumption and $\int_\T|\psi_j|\,d\mu\ge\beta$, is not addressed here. Our argument uses that the unit ball of $H^\infty$ is the intersection of the pointwise constraint $|G|\le1$, which the gradient of a radial convex function satisfies automatically, with the linear constraint $P_-G=0$, which partial minimization over $\Kb$ enforces in the limit. We do not know a description of this kind for the unit ball of $U(\T)$.
+Nazarov's main question in the quoted passage, whether $U(\T)$ is large under the a priori assumption and $\int_\T|\psi_j|\,d\mu\ge\beta$, has a positive answer: by \cite[Theorem~1]{CP2} there is always a solution $F\in U(\T)$ with $\|F\|_{U(\T)}\le C\beta^{-3}\log\frac2\beta$, where $C$ is an absolute constant. The proof in \cite{CP2} combines Bang's method with Kislyakov's correction theorem and does not use the argument of the present paper. Our argument uses that the unit ball of $H^\infty$ is the intersection of the pointwise constraint $|G|\le1$, which the gradient of a radial convex function satisfies automatically, with the linear constraint $P_-G=0$, which partial minimization over $\Kb$ enforces in the limit. We do not know a description of this kind for the unit ball of $U(\T)$.
 \end{remark}
 
 \begin{remark}[A question of K.~Ball]\label{rem:ball}
@@ -929,7 +930,7 @@ The computations below are evidence only; no statement of the paper depends on t
 \emph{The variant of Remark~\ref{rem:constant}.} An implementation of the variant, which is not proved in this paper, gave solutions with $\max|F|\le1.44$ and $\min_k\bar\eps_k\Re\ip F{\psi_k}/(a_kb_k^4)=92$ on systems of reproducing kernels.
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{HV}
 
@@ -947,6 +948,9 @@ J.~Bourgain, \emph{New Banach space properties of the disc algebra and $H^\infty
 
 \bibitem[CP]{CP}
 Curated by Paata Ivanisvili, \emph{On two questions of Nazarov about large spaces in the coefficient problem}, preprint, 2026.
+
+\bibitem[CP2]{CP2}
+Curated by Paata Ivanisvili, \emph{Large spaces and the coefficient problem for uniformly convergent Fourier series}, preprint, 2026.
 
 \bibitem[dLKK]{dLKK}
 K.~de~Leeuw, Y.~Katznelson and J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{285} (1977), no.~16, A1001--A1003; Zbl 0372.42004.

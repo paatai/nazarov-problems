@@ -1,0 +1,896 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A negative answer to Bonnesen's question on maximal sections and projections},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{quoted}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bS}{S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\PP}{\mathfrak{P}}
+\newcommand{\LL}{\mathbf{L}}
+\newcommand{\al}{\alpha}
+\newcommand{\bal}{\bar\alpha}
+\newcommand{\kp}{\varkappa}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nr}[2]{\|#1\|_{#2}}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Ext}{Ext}
+
+\begin{document}
+
+\title[Bonnesen's question on maximal sections and projections]{A negative answer to Bonnesen's question\\ on maximal sections and projections}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20; Secondary 52A38, 39B22, 58C15}
+\keywords{Convex body, maximal section, inner section function, projection function, brightness function, geometric tomography, body of revolution, linear functional equation, Nash--Moser theorem}
+
+\begin{abstract}
+For a convex body $K\subset\R^d$ and a unit vector $u$ let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$, and let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$. Bonnesen asked whether a convex body in $\R^3$ is determined by these two functions. We show that it is not. If $d\ge3$ and $d\ne4$, then every $C^\infty$-neighbourhood of the unit ball contains two convex bodies of revolution with smooth boundaries of positive curvature that have the same functions $M_K$ and $P_K$, but are not images of each other under an isometry. As far as we know this is new for all odd $d$; for even $d\ge4$ Nazarov, Ryabogin and Zvavitch constructed such pairs, with equal central sections in addition. The equation for the projections is solved explicitly. There remains one nonlinear equation for one function of one variable. Its linearization is a functional equation that connects the values of the unknown function at the two ends of the maximal section. We choose the first body in such a way that this equation has smooth solutions which vanish on an interval, and then we apply the Nash--Moser theorem. We also show that in $\R^3$ uniqueness fails at second order near the ball: the bilinear form that describes the problem there has zero divisors among smooth functions, although it has none among polynomials.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+A \emph{convex body} is a compact convex set $K\subset\R^d$ with nonempty interior. For a unit vector $u\in\bS^{d-1}$ let
+\[
+M_K(u)=\max_{t\in\R}\vol_{d-1}\big(K\cap(u^\perp+tu)\big),\qquad P_K(u)=\vol_{d-1}(K|u^\perp),
+\]
+where $K|u^\perp$ is the orthogonal projection of $K$ to $u^\perp$. We call $M_K$ the \emph{maximal section function} and $P_K$ the \emph{projection function} of $K$; they are also known as the inner section function and the brightness function. Two convex bodies are \emph{congruent} if one of them is the image of the other under an isometry $\xi\mapsto R\xi+b$, $R\in O(d)$, $b\in\R^d$. Translations of $K$ and the reflection $K\mapsto-K$ do not change $M_K$ and $P_K$. Do the two functions determine $K$ up to congruence?
+
+This question goes back to Bonnesen. We quote from the paper of Nazarov, Ryabogin and Zvavitch \cite[p.~2]{NRZ13}:
+\begin{quote}
+In 1929 T.~Bonnesen asked whether \emph{every} convex body $K\subset\R^3$ is uniquely defined by $P_K$ and $M_K$, (see [BF], page 51).
+\end{quote}
+Here [BF] is the book \cite{BF34} of Bonnesen and Fenchel. In the survey of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7]{ANRY23} the question is Problem~2:
+\begin{quote}
+Do there exist two convex bodies $K_1,K_2\subset\R^3$ such that $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$ but $K_1$ cannot be obtained from $K_2$ by a rigid motion?
+\end{quote}
+The authors say that they do not know the answer ``even in a small neighborhood of the unit ball''. In every even dimension $d\ge4$ there are such bodies \cite[Theorem~2]{NRZ13}, but the ``case of odd dimensions still remains open as far as we know'' \cite[\S6]{ANRY23}. The question is also part (i) of Problem~8.9 in Gardner's book \cite{Gar06}; see \cite[p.~37]{Gar26}.
+
+\subsection{Results}
+We write $h_K(v)=\max_{\xi\in K}\ip\xi v$ for the support function of $K$, and we identify $K$ with the restriction of $h_K$ to the sphere $\bS^{d-1}$. The unit ball has the support function $1$. A \emph{body of revolution} about the line $\R e$, $|e|=1$, is a convex body that is invariant under all rotations which fix $e$; then $h_K(v)$ depends only on $\ip ve$.
+
+\begin{theorem}\label{t:main}
+Let $d\ge3$, $d\ne4$, and let $\cW$ be a neighbourhood of the constant function $1$ in $C^\infty(\bS^{d-1})$. There are two convex bodies of revolution $K_1,K_2\subset\R^d$ about the same axis, with boundaries of class $C^\infty$ and of positive curvature and with support functions in $\cW$, such that
+\[
+M_{K_1}=M_{K_2}\quad\text{and}\quad P_{K_1}=P_{K_2}\qquad\text{on }\bS^{d-1},
+\]
+but $K_1$ and $K_2$ are not congruent. One can take $h_{K_1}(v)=1+a(\ip ve)$ with an odd polynomial $a$ of degree $9$. For this body $K_1$ there are $c_0>0$ and bodies $K_2(c)$, $0<|c|<c_0$, with all the properties of $K_2$, such that no two of the bodies $K_1$ and $K_2(c)$, $0<|c|<c_0$, are congruent and $h_{K_2(c)}\to h_{K_1}$ in $C^\infty(\bS^{d-1})$ as $c\to0$.
+\end{theorem}
+
+As far as we know, the theorem is new for all odd $d$. For even $d\ge4$, $d=4$ included, Theorem~2 of \cite{NRZ13} gives more: there the central section functions $A_K(u)=\vol_{d-1}(K\cap u^\perp)$ are equal as well. The boundary of the body $K_1$ in the second part of Theorem~\ref{t:main} is real-analytic. Those of the bodies $K_2(c)$ are not, because $h_{K_2(c)}$ is equal to $h_{K_1}$ near the equator $\{\ip ve=0\}$ of the sphere, but not everywhere.
+
+\begin{corollary}\label{c:all}
+In no dimension $d\ge2$ is every convex body $K\subset\R^d$ determined up to congruence by the functions $M_K$ and $P_K$. In particular, Bonnesen's question has a negative answer.
+\end{corollary}
+
+\begin{proof}
+For $d\ne2,4$ this is Theorem~\ref{t:main}, and for $d=4$ it is \cite[Theorem~2]{NRZ13}. If $K\subset\R^2$ has constant width $1$, then $P_K\equiv1$, and $M_K\equiv1$ since $K$ contains a chord of length $1$ in every direction, but no longer chord. So a disc and a Reuleaux triangle of the same width have the same functions.
+\end{proof}
+
+Our second result concerns the behaviour near the ball in $\R^3$. For $u\in\bS^2$ let $C_u=\bS^2\cap u^\perp$, and for $a\in C^1(\bS^2)$ and $\theta\in C_u$ let $\partial_ua(\theta)$ be the derivative of $a$ at $\theta$ in the direction $u$, which is normal to the circle $C_u$. For $a,b\in C^1(\bS^2)$ put
+\begin{equation}\label{e:B}
+B(a,b)(u)=\int_{C_u}\partial_ua\,\partial_ub-\frac1{2\pi}\int_{C_u}\partial_ua\int_{C_u}\partial_ub,\qquad V_a=B(a,a),
+\end{equation}
+where the integrals are with respect to arc length. If $h_K=1+f$ and $f$ is small in $C^2(\bS^2)$, then $P_K-M_K=\frac12V_f+O(\nr f{C^2}^3)$ \cite[Theorem~B]{CS}, while at first order $P_K$ and $M_K$ determine only the even part of $f$. So the odd part $\varphi$ of $f$ is first seen through $V_\varphi$. Uniqueness at second order is the question whether $V_\varphi$ determines an odd function $\varphi$ up to the sign and up to linear functions; the sign belongs to the reflection $K\mapsto-K$ and the linear functions to the translations of $K$. Since $V_\varphi-V_\psi=B(\varphi-\psi,\varphi+\psi)$, the question is whether there are odd functions $a$ and $b$, both not linear, with $B(a,b)\equiv0$. There are no such polynomials \cite[Theorem~A]{Iv}.
+
+\begin{theorem}\label{t:zero}
+Let $e\in\bS^2$. There are an odd polynomial $a_0$ of degree $9$ and an odd function $b_0\in C^\infty[-1,1]$ that vanishes in a neighbourhood of $0$, but not identically, such that the functions $a(\theta)=a_0(\ip\theta e)$ and $b(\theta)=b_0(\ip\theta e)$ on $\bS^2$ satisfy $B(a,b)\equiv0$. Neither $a$ nor $b$ is the restriction of a linear function.
+\end{theorem}
+
+Hence $\varphi=\frac12(b+a)$ and $\psi=\frac12(b-a)$ satisfy $V_\varphi\equiv V_\psi$, but neither $\varphi-\psi$ nor $\varphi+\psi$ is linear: uniqueness at second order fails. Theorem~\ref{t:zero} is not used in the proof of Theorem~\ref{t:main}, but the mechanism is the same.
+
+\subsection{What was known}\label{ss:known}
+\emph{Symmetric bodies.} For origin-symmetric bodies each of the two functions is sufficient. In this case $M_K=A_K$ by Brunn's theorem, and $A_K$ determines $K$ by Funk's section theorem \cite[Corollary~7.2.7]{Gar06}; $P_K$ determines $K$ by Aleksandrov's projection theorem \cite[Theorem~3.3.6]{Gar06}.
+
+\emph{Maximal sections.} Bonnesen \cite{Bon26} used the numbers $M_K(u)$ and $P_K(u)$, under the names inner and outer \emph{Querma\ss}, in a sharpening of the isoperimetric inequality in $\R^3$. Klee \cite{Kle69,Kle71} asked whether $M_K$ alone determines $K$ up to translation and reflection in the origin, and whether $K$ is a ball if $M_K$ is constant. The first question was answered by Gardner, Ryabogin, Yaskin and Zvavitch \cite[Theorem~3.1]{GRYZ12}: for every $d\ge3$ there are two smooth convex bodies of revolution with the same function $M_K$, arbitrarily close to the unit ball, one of them origin-symmetric and the other one without a centre of symmetry. The answer to the second question is negative as well: Nazarov, Ryabogin and Zvavitch found bodies of revolution with constant $M_K$ that are not balls, first for $d=4$ \cite[Theorem~1]{NRZ13} and then for all $d\ge3$ \cite[Theorem~1]{NRZ14}.
+
+\emph{Projections.} By Cauchy's formula, $P_K$ carries the same information as the even part of the surface area measure of $K$. So $P_K$ alone does not determine $K$. Ryabogin and Yaskin \cite[Corollary~2.3 and Theorem~2.4]{RY13} proved that in every dimension there are non-congruent convex bodies with the same functions $P_K$ and $A_K$, which can be chosen as smooth bodies of revolution. The difficulty in Bonnesen's question comes from the maximal sections.
+
+\emph{Even dimensions.} The bodies in \cite[Theorem~2]{NRZ13} are bodies of revolution close to the ball. Their profiles differ only on two short intervals that are symmetric to each other, and there the reflection in the centre exchanges them. Then the projections and the central sections agree automatically, and the maximal sections agree in most directions. In the remaining directions one has to satisfy equations between integrals of the power $\frac{d-2}2$ of a quadratic expression in the profile. If $d$ is even, then this power is an integer, and finitely many moment equations are sufficient; they are solved with the help of the Borsuk--Ulam theorem (for $d=4$ a simpler argument is given). If $d$ is odd, then the power is not an integer, and there are infinitely many equations. Our construction is different: the bodies differ near the poles of the axis, and the equality of the maximal sections comes from a balance between the two ends of each section.
+
+\emph{Constant functions.} Bonnesen also asked whether $K\subset\R^d$, $d\ge3$, must be a ball if $M_K$ and $P_K$ are constant; see \cite[\S4]{GRYZ12}, where \cite{Bon26b} is quoted, and \cite[\S7, Problem~1]{ANRY23}. This is open. If the two constants are equal, then $K$ is a ball; for $\R^3$ this is in \cite[p.~271]{Bon26}, see also \cite[Question~10]{RYZ12}. A body that is symmetric with respect to a hyperplane, in particular a body of revolution, is a ball if $M_K$ and $P_K$ are constant \cite[Theorem~A]{CS}. For other pairs of functions there are positive results: $K$ is a ball with centre $0$ if $A_K$ and $M_K$ are constant \cite[Theorem~3]{MM96}, and $K=-K$ if $A_K=M_K$ \cite[Corollary~3.2]{MMO00}; here $0$ is an interior point of $K$.
+
+\subsection{Relation to the companion paper}\label{ss:relation}
+The companion paper \cite{Iv} was written when the question was open in all odd dimensions. It contains uniqueness theorems for special classes of bodies. They remain true, and together with the results above they show where the border between uniqueness and non-uniqueness lies.
+\begin{enumerate}
+\item[(a)] If $\varphi$ and $\psi$ are odd spherical \emph{polynomials} with $V_\varphi\equiv V_\psi$, then $\psi-\varphi$ or $\psi+\varphi$ is linear \cite[Theorem~A]{Iv}. By Theorem~\ref{t:zero} this is false for smooth functions, even if $\varphi-\psi$ is a polynomial. So the statement that is called Lemma~U in \cite{Iv} is false. If we approximate the function $b$ of Theorem~\ref{t:zero} in $C^1(\bS^2)$ by odd polynomials, then we also see that there is no lower bound for $\max_u|B(a,b)(u)|$, with $a$ and $b$ normalized modulo linear functions, that holds uniformly for all odd polynomials; numerical experiments in \cite{Iv} pointed to this.
+\item[(b)] For every $L$ there is $\eps_L>0$ such that two convex bodies in $\R^3$ with the same functions $M$ and $P$ satisfy $K_2=\pm K_1+b$ if their support functions are spherical polynomials of degree at most $L$ whose distance from $1$ in $L^2(\bS^2)$ is less than $\eps_L$ \cite[Theorem~B]{Iv}. In Theorem~\ref{t:main} the function $h_{K_1}$ is a polynomial, but $h_{K_2(c)}$ is not.
+\item[(c)] Let $K_1\subset\R^d$, $d\ge3$, be a body of revolution, and let $K_2$ be a convex body with $M_{K_2}=M_{K_1}$ and $P_{K_2}=P_{K_1}$. If $d\ge4$, or if $d=3$ and $K_2$ is strictly convex, then a translate of $K_2$ is a body of revolution about the same axis \cite[Theorem~D]{Iv}. So it is natural to look for pairs of bodies of revolution with a common axis, as in Theorem~\ref{t:main}.
+\end{enumerate}
+
+%%% ===================================================================================================
+%%% PLACE RESERVED FOR THE COMPLEMENTS (targets/bonnesen-complements).
+%%% To be filled only when BOTH checks of that target (hostile audit and blind reconstruction) are VALID.
+%%% Until then nothing from that target is used or announced in this paper.
+%%% What belongs here, if it is confirmed:
+%%%   - sections and projections of every dimension k, 1 <= k <= d-1, instead of k = d-1 (Theorem 1 there);
+%%%   - the size of the set of counterexamples near the ball: families of pairwise non-congruent bodies
+%%%     with the same functions M and P (Theorem 2 there);
+%%%   - bodies of revolution with real-analytic support functions (Theorem 3 there): then item (2) of
+%%%     Section 1.6 has to be changed;
+%%%   - equal central sections in addition, odd d (Theorem 4 there): then item (1) of Section 1.6 has to
+%%%     be supplemented.
+%%% ===================================================================================================
+
+\subsection{The idea of the proof}\label{ss:idea}
+Let $K$ be a body of revolution about $\R e$, $h_K(v)=H(\ip ve)$. We call $y=\ip ve\in[-1,1]$ the \emph{latitude} of the normal vector $v$. Put $p=H-yH'$; this is the radius of curvature of $\partial K$ in the directions of the parallels.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.75,>=stealth]
+\draw[dashed] (-1.45,0)--(1.75,0) node[right] {$\R e$};
+\draw[thick,domain=0:360,samples=180,smooth,variable=\t] plot ({cos(\t)+0.16*(-2*cos(\t)^4+3*cos(\t)^2-0.6)},{sin(\t)*(1-0.32*cos(\t)^3)});
+\draw (-0.7615,0.6378)--(0.8067,-0.5900);
+\fill (0.0531,0) circle (0.6pt) node[above right=-1pt] {$\tau$};
+\fill (-0.7615,0.6378) circle (0.6pt); \fill (0.8067,-0.5900) circle (0.6pt);
+\draw[->] (0.8067,-0.5900)--(1.2486,-0.9959) node[right] {$\ip ve=y_+$};
+\draw[->] (-0.7615,0.6378)--(-1.2686,0.9585) node[left] {$\ip ve=-y_-$};
+\draw[->] (0.0531,0)--(0.4230,0.4724) node[right] {$u$};
+\end{tikzpicture}
+\caption{The meridian section of a body of revolution, a maximal section orthogonal to $u$, and the normals of the body at the two ends of the section. In this example $y_-\approx0.85$ and $y_+\approx0.74$.}\label{f:ends}
+\end{figure}
+
+\emph{Projections.} The surface area measure has a density whose even part depends only on the even part of $p^{d-1}$. So $P_{K_1}=P_{K_2}$ if $p_1^{d-1}-p_2^{d-1}$ is odd. For a given body $K_1$ this condition is solved by one free odd function $\zeta$. There remains one equation, $M_{K_2}=M_{K_1}$.
+
+\emph{Maximal sections.} The latitudes of the normals of $K_1$ along the boundary of the maximal section orthogonal to $u$ fill an interval $[-y_-,y_+]$ (Figure~\ref{f:ends}), where $y_\pm$ depend on $\ip ue$. We take $z=y_-$ as the variable and write $y_+=T(z)$. If $K_1$ is changed by $\zeta$, then the first variation of the maximal section is the difference of two integrals of $\zeta$, one up to $z$ and one up to $T(z)$. After a fractional integration of order $\frac d2$ the linearized equation is
+\begin{equation}\label{e:fe0}
+E(T(z))=\nu(z)E(z)+(\text{Volterra terms})+f(z)
+\end{equation}
+with a positive function $\nu$. For the ball we have $T(z)=z$, $\nu=1$, and the Volterra terms cancel.
+
+\emph{A fixed point.} Suppose that $T(y_0)=y_0$ for some latitude $y_0$, and that $T(z)>z$ for $y_0<z<1$. If $\nu(y_0)>1$, then the homogeneous equation can have solutions that vanish for $z\le y_0$ and grow from there. If $T'(y_0)>1$, then such solutions behave like a power of $z-y_0$, and their smoothness is finite. But if $T(z)-z$ has a \emph{double} zero at $y_0$, then they behave like $\exp(-\mathrm{const}/(z-y_0))$, and they are smooth. This is the situation that we want.
+
+\emph{The other end.} The value $z=1$ belongs to the directions $u\perp e$. For these directions the maximal section is equal to the projection, because the body is symmetric with respect to $u^\perp$. Since the projections are already equal, the linearized equation is trivial at $z=1$. This gives $\nu(1)=1$ and a cancellation of the Volterra terms at $z=1$, and it is the reason why the value $E(1)$ can be prescribed. This value is the parameter $c$ in Theorem~\ref{t:main}.
+
+\emph{The choice of $K_1$.} We take $H_1=1+\eps a$ with an odd polynomial $a$. To first order in $\eps$ the functions $T$ and $\nu$ are given by simple formulas (Lemma~\ref{l:first}). The existence of a suitable polynomial comes down to the sign of one rational number $\sigma_d$. For $d=3$ it is $\frac{184}{25575}$ for our choice, and for $d\ge5$ it is positive as well. If $d=4$, then $\nu(y_0)=1$ at every double zero of $T(z)-z$, and the method fails (Remark~\ref{r:four}).
+
+\emph{The nonlinear equation.} We solve \eqref{e:fe0} not only for $K_1$, but also for all bodies near $K_1$ that agree with $K_1$ for the latitudes in $[-y_0,y_0]$, with estimates that lose a fixed number of derivatives. The Nash--Moser theorem then gives exact solutions.
+
+\subsection{Open questions}\label{ss:open}
+\begin{enumerate}
+\item[(1)] Let $d\ge3$ be odd. Are there two convex bodies with $0$ in their interiors that are not congruent and have the same functions $A_K$, $M_K$ and $P_K$? For even $d\ge4$ there are \cite{NRZ13}.
+\item[(2)] Are there two non-congruent convex bodies in $\R^d$, $d\ge3$ odd, with real-analytic boundaries and the same functions $M_K$ and $P_K$?
+\item[(3)] Is a convex body in $\R^d$, $d\ge3$, a ball if $M_K$ and $P_K$ are constant? By \cite[Theorem~A]{CS} our construction cannot give a counterexample.
+\end{enumerate}
+
+\subsection{Organization}
+Section~\ref{s:rev} contains formulas for bodies of revolution. In Section~\ref{s:pert} we describe the perturbations that keep the projections, and in Section~\ref{s:lin} we derive the functional equation. It is solved in Section~\ref{s:fe}. The body $K_1$ is constructed in Section~\ref{s:body}. Section~\ref{s:nm} contains the proof of Theorem~\ref{t:main}, and Section~\ref{s:zero} the proof of Theorem~\ref{t:zero}.
+
+\section{Bodies of revolution}\label{s:rev}
+
+\subsection{Notation}
+In Sections \ref{s:rev}--\ref{s:nm} we fix $d\ge3$ and $e\in\bS^{d-1}$, and we put $m=\frac{d-2}2>0$. Let $\kappa$ be the volume of the unit ball of $\R^{d-2}$. A \emph{box} is a product of finitely many compact intervals of positive length. For a box $Q$ let $C^\infty(Q)$ be the space of real functions on $Q$ that are smooth up to the boundary, and let $\nr\cdot k$ be the norm of $C^k(Q)$. A smooth function is \emph{flat} at a point if it vanishes there together with all its derivatives. For $H\in C^\infty[-1,1]$ let
+\[
+p_H=H-yH',\qquad q_H=p_H+(1-y^2)H'',\qquad X_H=yH+(1-y^2)H'.
+\]
+Direct differentiation gives
+\begin{equation}\label{e:pqX}
+X_H'=q_H,\qquad p_H'=-yH'',\qquad\big((1-y^2)p_H^2\big)'=-2y\,p_Hq_H .
+\end{equation}
+
+\begin{lemma}\label{l:support}
+Let $p_H>0$ and $q_H>0$ on $[-1,1]$. Then $h(v)=H(\ip ve)$, $v\in\bS^{d-1}$, is the support function of a convex body of revolution $K_H$ about $\R e$ with a boundary of class $C^\infty$ and of positive curvature. The point of $\partial K_H$ with the outer unit normal $v=ye+\sqrt{1-y^2}\,\omega$, $\omega\in\bS^{d-1}\cap e^\perp$, is $X_H(y)e+\sqrt{1-y^2}\,p_H(y)\omega$, and the principal radii of curvature at this point are $p_H(y)$, $d-2$ times, and $q_H(y)$.
+\end{lemma}
+
+\begin{proof}
+The gradient at $v$ of the positively $1$-homogeneous extension of $h$ is $H(y)v+H'(y)(e-yv)$, which is the stated point. Its differential at $v$ multiplies the vectors orthogonal to $e$ and $\omega$ by $p_H(y)$. In the direction of the meridian we have $\frac{dv}{dy}=e-\frac y{\sqrt{1-y^2}}\omega$, and by \eqref{e:pqX} the derivative of the stated point with respect to $y$ is $q_H(y)\frac{dv}{dy}$. So the second differential of the extension at $v$ is positive definite on $v^\perp$. Hence the extension is convex, and it is the support function of a convex body with a smooth boundary of positive curvature and with these radii of curvature \cite[Section~2.5]{Sch14}.
+\end{proof}
+
+\begin{lemma}\label{l:proj}
+\textup{(i)} Let $p_{H_i},q_{H_i}>0$ for $i=1,2$. If the function $p_{H_1}^{d-1}-p_{H_2}^{d-1}$ is odd, then $P_{K_{H_1}}=P_{K_{H_2}}$.
+
+\textup{(ii)} If $p_H,q_H>0$ and $u\perp e$, then $M_{K_H}(u)=P_{K_H}(u)=\vol_{d-1}(K_H\cap u^\perp)$.
+\end{lemma}
+
+\begin{proof}
+(i) By Lemma~\ref{l:support} the surface area measure of $K_H$ has the density $s_H(\ip ve)$ with $s_H=p_H^{d-2}q_H$. Put $\Theta_H=p_H^{d-1}$. By \eqref{e:pqX}, $\Theta_H'=-(d-1)y\,p_H^{d-2}H''$, so
+\[
+s_H=\Theta_H-\frac{(1-y^2)\,\Theta_H'}{(d-1)\,y}\qquad(y\ne0).
+\]
+The linear operator on the right side maps odd functions to odd functions. So $s_{H_1}-s_{H_2}$ is odd, and the claim follows from Cauchy's formula $P_K(u)=\frac12\int_{\bS^{d-1}}|\ip uv|\,s_H(\ip ve)\dd v$, $K=K_H$.
+
+(ii) The reflection in $u^\perp$ maps $K_H$ to itself. So for $\xi\in K_H$ the midpoint of $\xi$ and its mirror image, which is the projection of $\xi$ to $u^\perp$, belongs to $K_H$. Hence $K_H|u^\perp=K_H\cap u^\perp$, and every section of $K_H$ by a hyperplane parallel to $u^\perp$ projects into this set.
+\end{proof}
+
+\begin{lemma}\label{l:sect}
+For $x\in(0,1]$, $\tau\in\R$ and $y\in[-1,1]$ let
+\[
+N_H(x,\tau,y)=x(1-y^2)p_H(y)^2-(1-x)(\tau-X_H(y))^2,\qquad S_H(x,\tau)=\kappa\,x^{\frac{1-d}2}\int_{-1}^1N_H(x,\tau,y)_+^m\,q_H(y)\dd y .
+\]
+Let $p_H,q_H>0$, $u\in\bS^{d-1}$, $s=\ip ue\in[0,1)$ and $x=1-s^2$. Then $\vol_{d-1}\big(K_H\cap(u^\perp+s\tau u)\big)=S_H(x,\tau)$ for all $\tau\in\R$.
+\end{lemma}
+
+\begin{proof}
+Let $u=se+\sqrt x\,\omega$ with $\omega\in\bS^{d-1}\cap e^\perp$. By Lemma~\ref{l:support} the points $\xi\in K_H$ with $\ip\xi e=X_H(y)$ form a $(d-1)$-dimensional ball with centre $X_H(y)e$ and radius $r=\sqrt{1-y^2}\,p_H(y)$. The hyperplane $\{\ip\xi u=t\}$ intersects it in a $(d-2)$-dimensional ball with the squared radius $r^2-(t-sX_H(y))^2/x$ (the intersection is empty if this number is negative). In the hyperplane the volume element is $x^{-1/2}\dd X$ times the $(d-2)$-dimensional volume. If we insert $t=s\tau$, then the squared radius is $N_H(x,\tau,y)/x$. Since $\dd X=q_H\dd y$ and $m+\frac12=\frac{d-1}2$, the formula follows.
+\end{proof}
+
+For $x=1$ the function $S_H(1,\tau)$ does not depend on $\tau$; it is the volume of $K_H\cap u^\perp$ for $u\perp e$.
+
+\subsection{Maximal sections near the ball}
+For the unit ball, $H\equiv1$, we have $p=q=1$, $X=y$ and
+\begin{equation}\label{e:N1}
+N_1(x,\tau,y)=x-\big(y-(1-x)\tau\big)^2-x(1-x)\tau^2 .
+\end{equation}
+
+\begin{proposition}\label{p:max}
+There are $\tau_*\in(0,\frac14)$, an integer $r_0$ and a neighbourhood $\cN$ of the constant $1$ in $C^{r_0}[-1,1]$, all depending only on $d$, such that the following holds for every $H\in\cN\cap C^\infty[-1,1]$. Let $R=[\frac18,1]\times[-\tau_*,\tau_*]$.
+\begin{enumerate}
+\item[(i)] $\frac12<p_H<2$ and $\frac12<q_H<2$ on $[-1,1]$.
+\item[(ii)] For $(x,\tau)\in R$ the set $\{y\in[-1,1]:N_H(x,\tau,y)>0\}$ is an interval $(-y_-,y_+)$ with $y_\pm=y_\pm^H(x,\tau)\in[\frac14,1]$. We have $y_\pm^H\in C^\infty(R)$, $y_\pm^H(1,\tau)=1$, and $\pm\partial_yN_H(x,\tau,y)<-\frac14$ if $\pm y\in[\frac14,1]$.
+\item[(iii)] The function $D_H(x,\tau)=\int_{-y_-}^{y_+}N_H(x,\tau,y)^{m-1}(\tau-X_H(y))\,q_H(y)\dd y$ belongs to $C^\infty(R)$, $\partial_\tau D_H>0$, and for every $x\in[\frac18,1]$ it has exactly one zero $\tau=\tau_H(x)$ in $(-\tau_*,\tau_*)$. The function $\tau_H$ belongs to $C^\infty[\frac18,1]$.
+\item[(iv)] If $u\in\bS^{d-1}$, $\ip ue\ge0$ and $x=1-\ip ue^2\ge\frac18$, then $M_{K_H}(u)=S_H(x,\tau_H(x))$.
+\item[(v)] Write $y_\pm^H(x)=y_\pm^H(x,\tau_H(x))$ for $x\in[\frac18,1]$. Then $(y_\pm^H)'\ge\frac14$, $y_\pm^H(1)=1$, $y_\pm^H(\frac18)<\frac25$ and $|y_+^H-y_-^H|<\frac1{40}$. For $H\equiv1$ we have $\tau_H=0$ and $y_\pm^H(x)=\sqrt x$.
+\item[(vi)] Let $1-\ip ue^2\le\frac18$, and let $\Pi$ be a hyperplane orthogonal to $u$ with $\vol_{d-1}(K_H\cap\Pi)=M_{K_H}(u)$. Then $|\ip ve|<\frac12$ for every outer unit normal $v$ of $K_H$ at a point of $\partial K_H\cap\Pi$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+There is a linear extension operator $\Ext:C^\infty[-1,1]\to C^\infty[-\frac32,\frac32]$ with $\nr{\Ext f}k\le C_k\nr fk$ for all $k$ \cite{See64}. We extend every $H$ to $[-\frac32,\frac32]$ by $1+\Ext(H-1)$. The values for $|y|>1$ do not enter the definitions of $S_H$ and $D_H$; we use them only in order to have $y_\pm$ in the interior of an interval. ``Small'' means small depending only on $d$. (i) is clear.
+
+(ii) By \eqref{e:N1}, $N_1(x,0,y)=x-y^2$ is at least $\frac1{16}$ if $|y|\le\frac14$ and $x\ge\frac18$, and $\pm\partial_yN_1(x,0,y)\le-\frac12$ if $\pm y\in[\frac14,\frac32]$. So if $\tau_*$ and $\cN$ are small, then for all $(x,\tau)\in R$ we have $N_H>\frac1{32}$ if $|y|\le\frac14$, and $\pm\partial_yN_H<-\frac14$ if $\pm y\in[\frac14,\frac32]$. Moreover, $N_H(x,\tau,\pm1)=-(1-x)(\tau-X_H(\pm1))^2\le0$, with equality only for $x=1$, since $X_H(\pm1)=\pm H(\pm1)$ is close to $\pm1$. This proves (ii); $y_\pm^H$ is smooth by the implicit function theorem.
+
+(iii) For $0\le y\le y_+$ we have $N_H(x,\tau,y)=(y_+-y)Q_+(x,\tau,y)$ with $Q_+=-\int_0^1\partial_yN_H(x,\tau,y+\theta(y_+-y))\dd\theta$. The function $Q_+$ is smooth. It is positive, for $y\ge\frac14$ by the bound on $\partial_yN_H$ and for $y\le\frac14$ because $N_H>0$. So for $j>-1$ and a smooth function $G$ of $(x,\tau,y)$
+\begin{equation}\label{e:fold}
+\int_0^{y_+}N_H^{\,j}\,G\dd y=y_+^{\,j+1}\int_0^1(1-\theta)^{j}\,\big[Q_+^{\,j}G\big](x,\tau,\theta y_+)\dd\theta ,
+\end{equation}
+which is a smooth function of $(x,\tau)\in R$. The integral over $[-y_-,0]$ is treated in the same way. This shows that $D_H$ and $S_H$ belong to $C^\infty(R)$. For $H\equiv1$ we substitute $y=(1-x)\tau+Y$ in \eqref{e:N1} and obtain, with the beta function,
+\begin{equation}\label{e:D1}
+D_1(x,\tau)=x\tau\int(x-x(1-x)\tau^2-Y^2)_+^{m-1}\dd Y=x\tau\,\big(x-x(1-x)\tau^2\big)^{m-\frac12}\,\mathrm B(\tfrac12,m).
+\end{equation}
+If $\tau_*$ is small, then $\partial_\tau D_1$ and $\pm D_1(x,\pm\tau_*)$ are bounded from below by a positive constant for $(x,\tau)\in R$. As $D_H\to D_1$ in $C^1(R)$ if $H\to1$ in $C^{r_0}$ with a suitable $r_0$, the statements of (iii) hold if $\cN$ is small.
+
+(iv) We claim that
+\begin{equation}\label{e:dS}
+\partial_\tau S_H(x,\tau)=-2m\kappa\,(1-x)\,x^{\frac{1-d}2}D_H(x,\tau)\qquad((x,\tau)\in R).
+\end{equation}
+For $m\ge1$ we can differentiate under the integral. Let $m<1$. For fixed $x$ and $y$ the function $\tau\mapsto N_H(x,\tau,y)_+^m$ is absolutely continuous on compact intervals, because $N_H$ is a quadratic polynomial in $\tau$. By \eqref{e:fold} its derivative $mN_H^{m-1}\partial_\tau N_H$ (on $\{N_H>0\}$) is integrable in $(\tau,y)$. So by Fubini's theorem $S_H(x,\tau_2)-S_H(x,\tau_1)$ is the integral over $[\tau_1,\tau_2]$ of the right side of \eqref{e:dS}, which is continuous.
+
+Let $s=\ip ue>0$ and $V(t)=\vol_{d-1}(K_H\cap(u^\perp+tu))$. By Brunn's theorem $V^{1/(d-1)}$ is concave on the interval $\{V>0\}$. By Lemma~\ref{l:sect}, \eqref{e:dS} and (iii), $V$ is positive at $t=s\tau_H(x)$ and has the derivative $0$ there. So $V$ has its maximum at this point. If $s=0$, then $V$ is even, because $K_H$ is symmetric with respect to $u^\perp$, and the maximum is $V(0)=S_H(1,\tau_H(1))$.
+
+(v) For $H\equiv1$ we have $\tau_H=0$ by \eqref{e:D1} and $y_\pm=\sqrt x$ by \eqref{e:N1}; note that $\frac1{2\sqrt x}\ge\frac12$ and $\frac1{\sqrt8}<\frac25$. If $H\to1$ in $C^{r_0}$, then $y_\pm^H(x)\to\sqrt x$ in $C^1[\frac18,1]$. So (v) holds if $\cN$ is small.
+
+(vi) Let $\eps_1>0$ be small, and let $B$ be the unit ball. If $\cN$ is small, then $(1-\eps_1)B\subset K_H\subset(1+\eps_1)B$, and by Lemma~\ref{l:support} $|\xi-v|\le\eps_1$ if $v$ is the outer unit normal of $K_H$ at $\xi$. Let $\Pi=u^\perp+tu$. Since $\vol_{d-1}(K_H\cap\Pi)\ge\vol_{d-1}(K_H\cap u^\perp)$, we have $(1-\eps_1)^2\le(1+\eps_1)^2-t^2$, hence $|t|\le2\sqrt{\eps_1}$. For $\xi\in\partial K_H\cap\Pi$ with the normal $v$ this gives $|\ip vu|\le|t|+\eps_1\le2\sqrt{\eps_1}+\eps_1$. The distance of $e$ from the line $\R u$ is $(1-\ip ue^2)^{1/2}\le\frac1{\sqrt8}$. So $|\ip ve|\le|\ip vu|+\frac1{\sqrt8}<\frac12$ if $\eps_1$ is small.
+\end{proof}
+
+\begin{lemma}\label{l:var}
+Let $H\in\cN\cap C^\infty[-1,1]$, $G\in C^\infty[-1,1]$ and $(x,\tau)\in R$. Then
+\[
+\frac{\partial}{\partial r}\Big|_{r=0}S_{H+rG}(x,\tau)=2m\kappa\,x^{\frac{3-d}2}\int_{-y_-}^{y_+}N_H(x,\tau,y)^{m-1}\,p_H(y)\,q_H(y)\,G(y)\dd y,\qquad y_\pm=y_\pm^H(x,\tau).
+\]
+\end{lemma}
+
+\begin{proof}
+As $N_{H+rG}$ is a quadratic polynomial in $r$, we may differentiate under the integral, as in the proof of \eqref{e:dS}. Let $\delta p=G-yG'$, $\delta X=yG+(1-y^2)G'$ and $\delta q=(\delta X)'$ be the derivatives of $p$, $X$ and $q$. The derivative of $N$ is $\delta N=2x(1-y^2)p\,\delta p+2(1-x)(\tau-X)\,\delta X$. Since $N^m\delta X$ vanishes at $-y_-$ and $y_+$, an integration by parts gives
+\[
+\int\big(mN^{m-1}\delta N\,q+N^m\delta q\big)\dd y=m\int N^{m-1}\big(q\,\delta N-\partial_yN\,\delta X\big)\dd y .
+\]
+By \eqref{e:pqX}
+\begin{equation}\label{e:dyN}
+\partial_yN=-2x\,y\,pq+2(1-x)(\tau-X)q ,
+\end{equation}
+so the bracket on the right is $2x\,pq\,\big((1-y^2)\delta p+y\,\delta X\big)=2x\,pq\,G$.
+\end{proof}
+
+\begin{remark}\label{r:param}
+Let $\Lambda$ be a box, and let $(\lambda,y)\mapsto H_\lambda(y)$ be a function in $C^\infty(\Lambda\times[-1,1])$ with $H_\lambda\in\cN$ for all $\lambda$. Then $y_\pm^{H_\lambda}(x,\tau)$, $D_{H_\lambda}(x,\tau)$, $S_{H_\lambda}(x,\tau)$ and $\tau_{H_\lambda}(x)$ are smooth functions of $(\lambda,x,\tau)\in\Lambda\times R$ and of $(\lambda,x)$, respectively. This follows from the proof. The same holds for all functions that we derive from them below.
+\end{remark}
+
+\section{Perturbations that keep the projections}\label{s:pert}
+
+Let $y_0\in(\frac12,1)$ and $I=[y_0,1]$, and let
+\[
+\cE=\{\zeta\in C^\infty(I):\zeta\text{ is flat at }y_0\}
+\]
+with the topology given by the norms $\nr\cdot k$. For $\zeta\in\cE$ let $O\zeta$ be the odd function on $[-1,1]$ that is equal to $\zeta$ on $I$ and to $0$ on $[0,y_0]$. It is smooth, and $\nr{O\zeta}k=\nr\zeta k$. Let $H_1\in\cN\cap C^\infty[-1,1]$ and $p_1=p_{H_1}$. For $\zeta\in\cE$ with small $\nr\zeta0$ put
+\begin{equation}\label{e:Hz}
+p_\zeta=\big(p_1^{d-1}+O\zeta\big)^{\frac1{d-1}},\qquad H_\zeta(y)=H_1(y)-y\int_0^y\frac{p_\zeta(t)-p_1(t)}{t^2}\dd t .
+\end{equation}
+The integrand vanishes for $|t|\le y_0$. We have $H_0=H_1$.
+
+\begin{lemma}\label{l:Hz}
+There is a neighbourhood $\cU_0$ of $0$ in $\cE$ such that for all $\zeta\in\cU_0$: $H_\zeta\in\cN\cap C^\infty[-1,1]$, $H_\zeta=H_1$ on $[-y_0,y_0]$, $p_{H_\zeta}=p_\zeta$, and the body $K_\zeta:=K_{H_\zeta}$ satisfies $P_{K_\zeta}=P_{K_0}$. For $\eta\in\cE$ the derivative $G_\eta=\frac{\partial}{\partial r}|_{r=0}H_{\zeta+r\eta}$ is given by
+\begin{equation}\label{e:G}
+G_\eta(\pm y)=\mp\,y\int_{y_0}^y\frac{\eta(t)}{(d-1)\,p_\zeta(\pm t)^{d-2}\,t^2}\dd t\quad(y\in I),\qquad G_\eta=0\ \text{ on }[-y_0,y_0].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $y\ne0$ we have $p_H=-y^2(H/y)'$, and \eqref{e:Hz} gives $p_{H_\zeta}=p_1+(p_\zeta-p_1)=p_\zeta$. Near $y=0$ the functions $H_\zeta$ and $H_1$ coincide. As $p_\zeta^{d-1}-p_1^{d-1}=O\zeta$ is odd, the projection functions agree by Lemma~\ref{l:proj}(i). The derivative of $p_\zeta$ in the direction $\eta$ is $O\eta/((d-1)p_\zeta^{d-2})$, and \eqref{e:G} follows.
+\end{proof}
+
+From now on we assume the following condition. It will be satisfied by the choice of $H_1$.
+
+\medskip\noindent\textbf{Condition (C).} There is $x_0\in(\frac18,1)$ with $y_+^{H_1}(x_0)=y_-^{H_1}(x_0)=y_0$.
+
+\begin{lemma}\label{l:far}
+Let $\zeta\in\cU_0$. Then $\tau_{H_\zeta}=\tau_{H_1}$ and $y_\pm^{H_\zeta}=y_\pm^{H_1}$ on $[\frac18,x_0]$, and $M_{K_\zeta}(u)=M_{K_0}(u)$ for all $u\in\bS^{d-1}$ with $1-\ip ue^2\le x_0$.
+\end{lemma}
+
+\begin{proof}
+We may assume $\ip ue\ge0$, since $M_K(-u)=M_K(u)$. Let $x=1-\ip ue^2$.
+
+\emph{The case $\frac18\le x\le x_0$.} Let $\tau=\tau_{H_1}(x)$ and $y_\pm=y_\pm^{H_1}(x)$. By (C) and Proposition~\ref{p:max}(v), $[-y_-,y_+]\subset[-y_0,y_0]$, and there $H_\zeta=H_1$. So $N_{H_\zeta}(x,\tau,\cdot)$ is positive on $(-y_-,y_+)$ and vanishes at the ends. By Proposition~\ref{p:max}(ii) for $H_\zeta$ this interval is the whole set $\{N_{H_\zeta}(x,\tau,\cdot)>0\}$. Therefore $D_{H_\zeta}(x,\tau)=D_{H_1}(x,\tau)=0$, that is, $\tau_{H_\zeta}(x)=\tau$, and $S_{H_\zeta}(x,\tau)=S_{H_1}(x,\tau)$. Now use Proposition~\ref{p:max}(iv).
+
+\emph{The case $x<\frac18$.} Let $W=\{\xi\in\R^d:X_{H_1}(-y_0)\le\ip\xi e\le X_{H_1}(y_0)\}$. By Lemma~\ref{l:support} and since $X_{H_1}$ and $X_{H_\zeta}$ are increasing and coincide on $[-y_0,y_0]$, the bodies $K_\zeta$ and $K_0$ have the same intersection with $W$. Let $\Pi$ be a hyperplane orthogonal to $u$ with $\vol_{d-1}(K_0\cap\Pi)=M_{K_0}(u)$. By Proposition~\ref{p:max}(vi) the compact set $\partial K_0\cap\Pi$ lies in the interior of $W$, and so does its convex hull $K_0\cap\Pi$. The same is true for $K_0\cap\Pi'$ if $\Pi'$ is parallel to $\Pi$ and close to $\Pi$. For such $\Pi'$ the part of the convex set $K_\zeta\cap\Pi'$ in $W$ is $K_0\cap\Pi'$, which does not meet the boundary of $W$. So $K_\zeta\cap\Pi'$ is contained in $W$, and $K_\zeta\cap\Pi'=K_0\cap\Pi'$. Hence the volume of the sections of $K_\zeta$ parallel to $\Pi$ has a local maximum at $\Pi$, with the value $M_{K_0}(u)$. By Brunn's theorem this is the global maximum.
+\end{proof}
+
+Let
+\[
+\cF=\{f\in C^\infty[x_0,1]:f\text{ is flat at }x_0,\ f(1)=0\},
+\]
+and for $\zeta\in\cU_0$ let
+\begin{equation}\label{e:M}
+\cM(\zeta)(x)=S_{H_\zeta}\big(x,\tau_{H_\zeta}(x)\big)-S_{H_1}\big(x,\tau_{H_1}(x)\big),\qquad x\in[x_0,1].
+\end{equation}
+
+\begin{lemma}\label{l:M}
+We have $\cM(\zeta)\in\cF$ for $\zeta\in\cU_0$, and $M_{K_\zeta}=M_{K_0}$ on $\bS^{d-1}$ if and only if $\cM(\zeta)=0$. The derivative of $\cM$ at $\zeta$ in the direction $\eta\in\cE$ is
+\[
+D\cM(\zeta)\eta\,(x)=2m\kappa\,x^{\frac{3-d}2}\int_{-y_-}^{y_+}N_{H_\zeta}\big(x,\tau_{H_\zeta}(x),y\big)^{m-1}\,p_{H_\zeta}(y)\,q_{H_\zeta}(y)\,G_\eta(y)\dd y,\qquad y_\pm=y_\pm^{H_\zeta}(x).
+\]
+\end{lemma}
+
+\begin{proof}
+The right side of \eqref{e:M} is a smooth function on $[\frac18,1]$. It vanishes on $[\frac18,x_0]$ by Lemma~\ref{l:far}. It also vanishes at $x=1$: by Lemma~\ref{l:proj}(ii), $S_{H_\zeta}(1,\cdot)$ is the value of $P_{K_\zeta}=P_{K_0}$ at the vectors $u\perp e$. So $\cM(\zeta)\in\cF$. The second statement follows from Lemma~\ref{l:far}, Proposition~\ref{p:max}(iv) and $M_K(-u)=M_K(u)$. For the last one we use Lemma~\ref{l:var} and the chain rule; the derivative of $\tau_{H_\zeta}(x)$ does not contribute, because $\partial_\tau S_{H_\zeta}(x,\tau_{H_\zeta}(x))=0$ by \eqref{e:dS}.
+\end{proof}
+
+\section{The linearized equation}\label{s:lin}
+
+\subsection{Fractional integrals}
+For $\varrho>0$ and a continuous function $f$ on an interval with the left end point $y_0$ let
+\[
+I^\varrho f(y)=\frac1{\Gamma(\varrho)}\int_{y_0}^y(y-t)^{\varrho-1}f(t)\dd t .
+\]
+Then $I^\varrho I^{\varrho'}=I^{\varrho+\varrho'}$. On $\cE$ the operator $I^\varrho$ commutes with the derivative, so it maps $\cE$ to $\cE$ and $\nr{I^\varrho f}k\le C\nr fk$. It is a bijection of $\cE$. The inverse is $D^\varrho=\partial^nI^{n-\varrho}$ with $n=\lceil\varrho\rceil$ and $I^0=\mathrm{id}$, and $\nr{D^\varrho f}k\le C\nr f{k+n}$.
+
+\begin{lemma}\label{l:frac}
+Let $\varrho>0$, let $J$ be a compact interval, $\Lambda$ a box, and $k\in C^\infty(\Lambda\times J)$. There is a function $\kp=\kp[k]\in C^\infty(\Lambda\times J\times J)$ such that for all $\lambda\in\Lambda$, all $y_0<Y$ in $J$ and all $\eta\in C[y_0,Y]$ we have, with $E=I^\varrho\eta$,
+\begin{equation}\label{e:frac}
+\frac1{\Gamma(\varrho)}\int_{y_0}^Yk(\lambda,t)(Y-t)^{\varrho-1}\eta(t)\dd t=k(\lambda,Y)E(Y)+\int_{y_0}^Y\kp(\lambda,Y,t)E(t)\dd t .
+\end{equation}
+The function $\kp[k]$ depends linearly on $k$, $\nr{\kp[k]}j\le C_j\nr k{j+r}$ for all $j$ with some $r=r(\varrho)$, and $\kp(\lambda,Y,Y)=-\varrho\,\partial_tk(\lambda,Y)$.
+\end{lemma}
+
+\begin{proof}
+We omit $\lambda$. For $Y,Y-w\in J$ we write $k(Y-w)=k(Y)+w\,\tilde k(w)$ with $\tilde k(w)=-\int_0^1k'(Y-\theta w)\dd\theta$. We look for $\kp$ in the form $\kp(Y,t)=\hat\kp(Y-t)$, where $\hat\kp$ may depend on $Y$ as well. By Fubini's theorem \eqref{e:frac} holds if
+\begin{equation}\label{e:abel}
+\int_0^w\hat\kp(v)(w-v)^{\varrho-1}\dd v=w^\varrho\,\tilde k(w)\qquad\text{for }0\le w\le Y-y_0 .
+\end{equation}
+Let $n=\lceil\varrho\rceil$. Put $k^\sharp(w)=\frac1{\Gamma(n-\varrho)}\int_0^1(1-\theta)^{n-\varrho-1}\theta^\varrho\,\tilde k(\theta w)\dd\theta$ if $\varrho<n$ and $k^\sharp=\tilde k$ if $\varrho=n$, and let
+\[
+\hat\kp(w)=\frac1{\Gamma(\varrho)}\,\frac{d^n}{dw^n}\big[w^nk^\sharp(w)\big].
+\]
+This is a smooth function of $Y$ and $w$ for $Y,Y-w\in J$, also for negative $w$, and it has the stated linearity and bounds. To verify \eqref{e:abel} let $\cI^\varrho$ be the fractional integral with the base point $0$ in place of $y_0$. The substitution $v=\theta w$ gives $w^nk^\sharp=\cI^{n-\varrho}[w^\varrho\tilde k]$. The derivatives of $w^nk^\sharp$ of order less than $n$ vanish at $0$, so $\cI^n\hat\kp=\Gamma(\varrho)^{-1}w^nk^\sharp$. Since $\cI^n=\cI^{n-\varrho}\cI^\varrho$ and $\cI^{n-\varrho}$ is injective on continuous functions, $\cI^\varrho\hat\kp=\Gamma(\varrho)^{-1}w^\varrho\tilde k$, and this is \eqref{e:abel}. If we divide \eqref{e:abel} by $w^\varrho$ and let $w\to0$, then we get $\hat\kp(0)/\varrho=\tilde k(0)=-k'(Y)$.
+\end{proof}
+
+\subsection{The kernels}
+Let $H\in\cN\cap C^\infty[-1,1]$, and write $N(x,y)=N_H(x,\tau_H(x),y)$ and $y_\pm(x)=y_\pm^H(x)$ for $x\in[\frac18,1]$. By Proposition~\ref{p:max}(ii)
+\begin{equation}\label{e:Q}
+N(x,\pm y)=(y_\pm(x)-y)\,Q_\pm(x,y)\qquad(\tfrac14\le y\le1)
+\end{equation}
+with smooth functions $Q_\pm\ge\frac14$; the point $y$ may lie on both sides of $y_\pm(x)$. Let $J=[\frac38,1]$. For $x\in[\frac18,1]$ and $t\in J$ let
+\begin{equation}\label{e:k}
+k_\pm(x,t)=\frac{\Gamma(m+1)}{(d-1)\,p_H(\pm t)^{d-2}\,t^2}\int_0^1(1-\theta)^{m-1}g_\pm\big(x,t+\theta(y_\pm(x)-t)\big)\dd\theta,\qquad g_\pm(x,y)=Q_\pm(x,y)^{m-1}(p_Hq_H)(\pm y)\,y .
+\end{equation}
+These functions are smooth and positive, because $t+\theta(y_\pm-t)\in[\frac14,1]$. Since $Q_\pm(x,y_\pm)=|\partial_yN(x,\pm y_\pm)|$ and $\Gamma(m+1)=m\Gamma(m)$,
+\begin{equation}\label{e:kdiag}
+k_\pm(x,y_\pm)=\frac{\Gamma(m)}{d-1}\cdot\frac{|\partial_yN(x,\pm y_\pm)|^{m-1}\,q_H(\pm y_\pm)}{y_\pm\,p_H(\pm y_\pm)^{d-3}},\qquad y_\pm=y_\pm(x).
+\end{equation}
+Let $\kp_\pm(x,t)=\kp[k_\pm](x,y_\pm(x),t)$, where $\kp[k_\pm]$ is the function of Lemma~\ref{l:frac} for $\varrho=m+1$ and $\Lambda=[\frac18,1]$. If $H\equiv1$, then $N(x,y)=x-y^2$ is even in $y$, so $k_+=k_-$ and $\kp_+=\kp_-$.
+
+\begin{lemma}\label{l:formula}
+Let $y_0\in(\frac12,1)$, $\eta\in\cE$, $E=I^{m+1}\eta$, and let $G\in C^\infty[-1,1]$ be defined by \eqref{e:G} with $p_H$ in place of $p_\zeta$. If $x\in[\frac18,1]$ and $y_\pm=y_\pm(x)\ge y_0$, then
+\begin{multline}\label{e:formula}
+\int_{-y_-}^{y_+}N(x,y)^{m-1}\,p_Hq_HG\dd y=-k_+(x,y_+)E(y_+)-\int_{y_0}^{y_+}\kp_+(x,t)E(t)\dd t\\
++k_-(x,y_-)E(y_-)+\int_{y_0}^{y_-}\kp_-(x,t)E(t)\dd t .
+\end{multline}
+\end{lemma}
+
+\begin{proof}
+The part of the integral over $y>0$ is, by \eqref{e:G}, \eqref{e:Q} and Fubini's theorem,
+\[
+-\int_{y_0}^{y_+}(y_+-y)^{m-1}g_+(x,y)\int_{y_0}^y\frac{\eta(t)\dd t}{(d-1)\,p_H(t)^{d-2}\,t^2}\dd y=-\frac1{\Gamma(m+1)}\int_{y_0}^{y_+}k_+(x,t)\,(y_+-t)^m\,\eta(t)\dd t ;
+\]
+the inner integral over $y\in[t,y_+]$ was transformed by $y=t+\theta(y_+-t)$. In the same way the part over $y<0$ is $\frac1{\Gamma(m+1)}\int_{y_0}^{y_-}k_-(x,t)(y_--t)^m\eta(t)\dd t$. Now apply Lemma~\ref{l:frac} with $\varrho=m+1$.
+\end{proof}
+
+\subsection{The functional equation}
+By Proposition~\ref{p:max}(v) the function $z=y_-(x)$ has an inverse function $x=x(z)$, which is defined and smooth for $z\in[\frac25,1]$. For $z\in[\frac25,1]$ and $t\in J$ let
+\begin{equation}\label{e:Tnu}
+\begin{gathered}
+T(z)=y_+(x(z)),\qquad\nu(z)=\frac{k_-(x(z),z)}{k_+(x(z),T(z))},\\
+L_1(z,t)=-\frac{\kp_+(x(z),t)}{k_+(x(z),T(z))},\qquad L_2(z,t)=\frac{\kp_-(x(z),t)}{k_+(x(z),T(z))} .
+\end{gathered}
+\end{equation}
+These functions are smooth, $\nu>0$ and $T(z)\in J$. If $H\equiv1$, then $T(z)=z$, $\nu=1$ and $L_1+L_2=0$.
+
+\begin{lemma}\label{l:pole}
+For every $H\in\cN\cap C^\infty[-1,1]$ we have $T(1)=1$, $\nu(1)=1$, and $L_1(1,t)+L_2(1,t)=0$ for $\frac12\le t\le1$.
+\end{lemma}
+
+\begin{proof}
+The first equation holds since $y_\pm(1)=1$. Let $y_0\in(\frac12,1)$ and $\eta\in\cE$. For small $r$ let $H_r$ be the function \eqref{e:Hz} for $r\eta$ in place of $\zeta$ and $H$ in place of $H_1$. By Lemma~\ref{l:Hz} the projection function of $K_{H_r}$ does not depend on $r$, and by Lemma~\ref{l:proj}(ii) neither does $S_{H_r}(1,\cdot)$. The derivative of $H_r$ at $r=0$ is the function $G$ of Lemma~\ref{l:formula}. So by Lemma~\ref{l:var} the left side of \eqref{e:formula} is $0$ for $x=1$, and
+\[
+\big(k_-(1,1)-k_+(1,1)\big)E(1)+\int_{y_0}^1\big(\kp_-(1,t)-\kp_+(1,t)\big)E(t)\dd t=0
+\]
+for all $E\in\cE$. Functions $E$ with support in $(y_0,1)$ show that $\kp_-(1,t)=\kp_+(1,t)$ for $t\in[y_0,1]$, and then $k_-(1,1)=k_+(1,1)$. Here $y_0\in(\frac12,1)$ is arbitrary.
+\end{proof}
+
+We return to the perturbations $H_\zeta$ of a function $H_1$ that satisfies (C), and denote the functions \eqref{e:Tnu} for $H=H_\zeta$ by $T_\zeta$, $\nu_\zeta$, $L_{1,\zeta}$, $L_{2,\zeta}$, and the functions $k_+$ and $x(z)$ by $k_{+,\zeta}$ and $x_\zeta(z)$.
+
+\begin{lemma}\label{l:fe}
+Let $\zeta\in\cU_0$, $\eta\in\cE$, $E=I^{m+1}\eta$ and $f\in\cF$. Then $D\cM(\zeta)\eta=f$ if and only if for all $z\in I$
+\begin{equation}\label{e:fe}
+E(T_\zeta(z))=\nu_\zeta(z)E(z)+\int_{y_0}^{T_\zeta(z)}L_{1,\zeta}(z,t)E(t)\dd t+\int_{y_0}^zL_{2,\zeta}(z,t)E(t)\dd t+\tilde f(z),
+\end{equation}
+where
+\begin{equation}\label{e:ftilde}
+\tilde f(z)=-\frac{f(x)\,x^{\frac{d-3}2}}{2m\kappa\,k_{+,\zeta}(x,T_\zeta(z))},\qquad x=x_\zeta(z).
+\end{equation}
+The function $\tilde f$ belongs to $C^\infty(I)$, it is flat at $y_0$, and $\tilde f(1)=0$. Moreover, $T_\zeta(y_0)=y_0$, and the numbers $\nu_\zeta(y_0)$ and $T_\zeta^{(j)}(y_0)$, $j\ge1$, do not depend on $\zeta$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:far}, $y_\pm^{H_\zeta}(x_0)=y_0$. So $x_\zeta$ maps $I$ onto $[x_0,1]$, and $y_\pm^{H_\zeta}\ge y_0$ on $[x_0,1]$. By Lemma~\ref{l:M} the equation $D\cM(\zeta)\eta=f$ says that the right side of \eqref{e:formula}, for $H=H_\zeta$, is equal to $f(x)x^{(d-3)/2}/(2m\kappa)$ for all $x\in[x_0,1]$. We divide by $-k_{+,\zeta}(x,T_\zeta(z))$, put $x=x_\zeta(z)$, and obtain \eqref{e:fe}. The statements on $\tilde f$ are clear. For $x\le x_0$ the functions $y_\pm^{H_\zeta}$ do not depend on $\zeta$, so $T_\zeta(z)$ does not depend on $\zeta$ for $z\in[\frac25,y_0]$. Since $T_\zeta$ is smooth on $[\frac25,1]$, the same is true for its derivatives at $y_0$. By \eqref{e:kdiag}, $\nu_\zeta(y_0)$ depends only on $x_0$, $\tau_{H_\zeta}(x_0)$ and on the values of $H_\zeta$ and its derivatives at $\pm y_0$, which do not depend on $\zeta$.
+\end{proof}
+
+\section{A linear functional equation}\label{s:fe}
+
+In this section $I=[y_0,1]$ with $0<y_0<1$. We consider quadruples $\pp=(T,\nu,L_1,L_2)$ of functions $T,\nu\in C^\infty(I)$ and $L_1,L_2\in C^\infty(I\times I)$ with the following properties.
+\begin{enumerate}
+\item[(A1)] $T(y_0)=y_0$, $T(1)=1$, $T(z)>z$ for $y_0<z<1$, $T'>0$, $T'(y_0)=1$, $T''(y_0)>0$ and $T'(1)<1$.
+\item[(A2)] $\nu>0$, $\nu(y_0)>1$ and $\nu(1)=1$.
+\item[(A3)] $L_1(1,t)+L_2(1,t)=0$ for $t\in I$.
+\item[(A4)] $\Xi(z)<1$ for $y_0\le z<1$, where
+\[
+\Xi(z)=\frac1{\nu(z)}\bigg[\Big(\frac{1-T(z)}{1-z}\Big)^{1/2}+(1-z)^{-1/2}\int_I|L(z,t)|(1-t)^{1/2}\dd t\bigg],\qquad L(z,t)=L_1(z,t)1_{\{t<T(z)\}}+L_2(z,t)1_{\{t<z\}} .
+\]
+\end{enumerate}
+We write $\LL E(z)=\int_IL(z,t)E(t)\dd t$ and $[\pp]_k=1+\nr Tk+\nr\nu k+\nr{L_1}k+\nr{L_2}k$, and $T^i$ is the $i$-th iterate of $T$.
+
+\begin{proposition}\label{p:fe}
+Let $\pp_0=(T_0,\nu_0,L_{1,0},L_{2,0})$ satisfy \textup{(A1)--(A4)}. For $\rho>0$ let $\PP_\rho$ be the set of all quadruples $\pp$ whose distance from $\pp_0$ in $C^3$ is less than $\rho$ and which satisfy $T(y_0)=y_0$, $T'(y_0)=1$, $T(1)=1$, $\nu(1)=1$ and \textup{(A3)}. If $\rho$ is small enough, then the following holds.
+\begin{enumerate}
+\item[(a)] Let $\pp\in\PP_\rho$, $c\in\R$ and $f\in C^\infty(I)$ with $f(1)=0$. There is exactly one function $E\in C^\infty(I)$ with
+\begin{equation}\label{e:lin}
+E\circ T=\nu E+\LL E+f\quad\text{on }I,\qquad E(1)=c .
+\end{equation}
+\item[(b)] If $f$ is flat at $y_0$, then $E$ is flat at $y_0$.
+\item[(c)] For every $k\ge1$ there is a number $C_k$, which does not depend on $\pp\in\PP_\rho$, such that
+\[
+\nr Ek\le C_k\big(\nr fk+[\pp]_{k+1}(|c|+\nr f1)\big).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In this proof $C$ and $C_k$ do not depend on $\pp\in\PP_\rho$, and $\rho$ is as small as necessary.
+
+\emph{Step 0: uniform bounds.} By (A1), $T_0(z)-z=(z-y_0)^2(1-z)g_0(z)$ with a continuous positive function $g_0$ on $I$. If $\pp\in\PP_\rho$, then $T-T_0$ has a zero of order at least two at $y_0$ and a zero at $1$, so $T-T_0=(z-y_0)^2(1-z)g$ with $\nr g0\le C\nr{T-T_0}3$. Hence there is $C>0$ with
+\begin{equation}\label{e:gap}
+T(z)-z\ge C^{-1}(z-y_0)^2(1-z)\qquad(z\in I,\ \pp\in\PP_\rho).
+\end{equation}
+By (A3), $|(L_1+L_2)(z,t)|\le C(1-z)$. As $L=L_1+L_2$ for $t<z$ and $L=L_1$ for $z<t<T(z)$, and $1-t\le1-z$ in the second case,
+\begin{equation}\label{e:Lsmall}
+(1-z)^{-1/2}\int_I|L(z,t)|(1-t)^{1/2}\dd t\le C(1-z)^{1/2}+C(T(z)-z)\le C(1-z)^{1/2} .
+\end{equation}
+So $\Xi$ extends to a continuous function on $I$ with $\Xi(1)=T'(1)^{1/2}$. By (A4) and (A1) the maximum of this function for $\pp_0$ is less than $1$. If $\pp\to\pp_0$ in $C^3$, $\pp\in\PP_\rho$, then the function $\Xi$ of $\pp$ converges uniformly to that of $\pp_0$; the left side of \eqref{e:Lsmall} is small near $z=1$, uniformly in $\pp$. So for small $\rho$ there are $\vartheta<1$ and $c_1>0$ such that for all $\pp\in\PP_\rho$
+\begin{equation}\label{e:unif}
+\Xi\le\vartheta\ \text{ on }I,\qquad\nu\ge c_1,\qquad\nu(y_0)\ge1+c_1,\qquad T'\ge c_1,\qquad T'(1)\le1-c_1 .
+\end{equation}
+
+\emph{Step 1: existence, uniqueness, and the bound in $C^0$.} Let $\cX$ be the Banach space of all $g\in C(I)$ with $\nr g*=\sup_{z<1}|g(z)|(1-z)^{-1/2}<\infty$. For $E=c+g$ the equations \eqref{e:lin} are equivalent to
+\begin{equation}\label{e:fix}
+g=\nu^{-1}\big(g\circ T-\LL g-F\big),\qquad F=f+c(\nu-1)+c\,\LL1,\qquad g(1)=0 .
+\end{equation}
+The function $F$ is of class $C^1$, and $F(1)=0$ by (A2) and (A3), so $|F(z)|\le C(\nr f1+|c|)(1-z)$. By the definition of $\Xi$ and by \eqref{e:unif}, the map $g\mapsto\nu^{-1}(g\circ T-\LL g-F)$ is a contraction of $\cX$ with the constant $\vartheta$. So \eqref{e:fix} has exactly one solution in $\cX$, and
+\begin{equation}\label{e:E0}
+\nr E0\le C(|c|+\nr f1).
+\end{equation}
+If $E$ is a solution of \eqref{e:lin} of class $C^1$, then $E-c\in\cX$. This proves uniqueness.
+
+\emph{Step 2: products along orbits.} Let $w\in C(I)$, $w\ge0$, and let $\bar\vartheta<1$ and $\delta>0$ be such that $w\le\bar\vartheta$ on $[y_0,y_0+\delta]\cup[1-\delta,1]$. By \eqref{e:gap} the orbit $z,T(z),T^2(z),\dots$ is increasing, and at most $n(\delta)$ of its points lie in $[y_0+\delta,1-\delta]$. Therefore
+\begin{equation}\label{e:prod}
+\prod_{i<n}w(T^i(z))\le C\,\bar\vartheta^{\,n}\qquad(z\in I,\ n\ge0),
+\end{equation}
+where $C$ depends on $\bar\vartheta$, $\delta$, $n(\delta)$ and $\max w$. So for $R\in C(I)$ the equation $v=w\cdot v\circ T+R$ has exactly one solution $v\in C(I)$, $\nr v0\le C\nr R0$, and if $v_{n+1}=w\cdot v_n\circ T+R_n$ with $R_n\to R$ uniformly, then $v_n\to v$ uniformly. We use this for $w_k=(T')^k/\nu$ with $k\ge1$. By \eqref{e:unif}, $w_k(y_0)=1/\nu(y_0)<1$ and $w_k(1)=T'(1)^k<1$. For fixed $k$ the numbers $\bar\vartheta$ and $\delta$, and hence $C$, can be chosen independently of $\pp\in\PP_\rho$.
+
+\emph{Step 3: smoothness.} Let $E$ be the continuous solution found in Step~1. Put $w_0=1/\nu$, $R_0=-\nu^{-1}(\LL E+f)$ and $R_{k+1}=R_k'+w_k'\cdot E^{(k)}\circ T$. We show by induction on $k\ge0$ that $E\in C^k(I)$, $R_k\in C^1(I)$, and
+\begin{equation}\label{e:Ek}
+E^{(k)}=w_k\cdot E^{(k)}\circ T+R_k .
+\end{equation}
+For $k=0$ this is \eqref{e:lin}. Suppose that it is true for some $k$. Let $v=E^{(k)}$, let $v_0$ be the constant $v(1)$, and let $v_{n+1}=w_k\cdot v_n\circ T+R_k$. Then $v_n\in C^1(I)$, $v_n(1)=v(1)$, and
+\begin{equation}\label{e:vn}
+v_n(z)-v(z)=\prod_{i<n}w_k(T^i(z))\cdot(v_0-v)(T^n(z)).
+\end{equation}
+This tends to $0$ uniformly on $I$. For $k\ge1$ we use \eqref{e:prod}. Let $k=0$. Near $z=1$ we have $|w_0-1|\le C(1-z)$, and $1-T^i(z)$ decreases geometrically, since $T'(1)<1$; near $y_0$ we have $w_0<1$. So the products in \eqref{e:vn} are bounded. If $T^n(z)$ is close to $1$, then $(v_0-v)(T^n(z))$ is small. If $T^n(z)\le1-\delta'$, then the first $n$ points of the orbit, with at most $n(\delta')$ exceptions, lie near $y_0$, where $w_0\le\bar\vartheta<1$, and the product is small if $n$ is large.
+
+Differentiation gives $v_{n+1}'=w_{k+1}\cdot v_n'\circ T+(w_k'\cdot v_n\circ T+R_k')$. The bracket converges uniformly to $R_{k+1}$. By Step~2 for $w_{k+1}$ the functions $v_n'$ converge uniformly. So $v\in C^1(I)$, and \eqref{e:Ek} holds for $k+1$. The function $R_{k+1}$ is built from $E^{(j)}$ and $E^{(j)}\circ T$ with $j\le k$, from integrals $\int\partial_z^iL_j(z,t)E(t)\dd t$ over $[y_0,z]$ and $[y_0,T(z)]$, and from smooth functions. Since $E\in C^{k+1}(I)$, we have $R_{k+1}\in C^1(I)$. This completes the induction and the proof of (a).
+
+\emph{Step 4: estimates.} Let $k\ge1$. By \eqref{e:Ek} and Step~2, $\nr{E^{(k)}}0\le C_k\nr{R_k}0$. The function $R_k$ is the $k$-th derivative of $\nu^{-1}(E\circ T-\LL E-f)$ without the term $w_k\cdot E^{(k)}\circ T$. By the formulas of Leibniz and Fa\`a di Bruno it is the sum of $-(\nu^{-1}f)^{(k)}$, of terms
+\[
+\mathrm{const}\cdot(\nu^{-1})^{(i)}\,\big(E^{(l)}\circ T\big)\prod_{j=1}^lT^{(i_j)},\qquad 0\le l\le k-1,\quad i_j\ge1,\quad i+\sum_{j=1}^l(i_j-1)=k-l,
+\]
+and of terms that come from $\nu^{-1}\LL E$; these contain $E^{(l)}$ or $E^{(l)}\circ T$ with $l\le k-1$ and one derivative less of the coefficients, or an integral of $E$ against $\partial_z^iL_1$ or $\partial_z^iL_2$, $i\le k$. The norms of the coefficients in $C^3$ are bounded. So the interpolation inequalities \cite[Theorem~II.2.2.1 and Corollary~II.2.2.2]{Ham82} show that the factor in front of $E^{(l)}\circ T$ is at most $C_k[\pp]_{k-l+1}$. The point $(l,k-l+1)$ lies on the segment from $(k-1,2)$ to $(0,k+1)$, and $[\pp]_2$ is bounded; so again by interpolation
+\[
+[\pp]_{k-l+1}\nr El\le C_k\big(\nr E{k-1}+[\pp]_{k+1}\nr E0\big)\qquad(0\le l\le k-1).
+\]
+Altogether $\nr Ek\le C_k\big(\nr fk+[\pp]_k\nr f0+\nr E{k-1}+[\pp]_{k+1}\nr E0\big)$. By induction on $k$ and \eqref{e:E0} we obtain (c).
+
+\emph{Step 5: flatness.} Let $f$ be flat at $y_0$. At $z=y_0$ equation \eqref{e:lin} gives $E(y_0)=\nu(y_0)E(y_0)$, so $E(y_0)=0$. Suppose that $E^{(j)}(y_0)=0$ for all $j<k$. We differentiate \eqref{e:lin} $k$ times at $y_0$. The derivatives of $\LL E$ of order at most $k$ at $y_0$ are linear combinations of the numbers $E^{(j)}(y_0)$, $j<k$. Hence $T'(y_0)^kE^{(k)}(y_0)=\nu(y_0)E^{(k)}(y_0)$. As $T'(y_0)=1\ne\nu(y_0)$, we get $E^{(k)}(y_0)=0$.
+\end{proof}
+
+\section{The first body}\label{s:body}
+
+\subsection{First order at the ball}
+For an even function $\al\in C[-1,1]$ and $0<z\le1$ let
+\begin{equation}\label{e:mean}
+\bal(z)=\int_{-z}^z\al(y)(z^2-y^2)^{m-1}\dd y\,\Big/\int_{-z}^z(z^2-y^2)^{m-1}\dd y .
+\end{equation}
+If $\al(y)=y^{2j}$, $j\ge1$, then $\bal(z)=\gamma_jz^{2j}$ with
+\begin{equation}\label{e:gamma}
+\gamma_j=\prod_{i=0}^{j-1}\frac{2i+1}{2i+d-1}\in(0,1).
+\end{equation}
+
+\begin{lemma}\label{l:first}
+Let $a$ be an odd polynomial, $\al=a'$, and let $T$ and $\nu$ be the functions \eqref{e:Tnu} for $H=1+\eps a$. Then in $C^\infty[\frac25,1]$, as $\eps\to0$,
+\begin{align}
+T(z)&=z-2\eps(1-z^2)\,(\al-\bal)(z)+O(\eps^2),\label{e:T1}\\
+\nu(z)&=1-2\eps(1-z^2)\Big(m\al'(z)+\frac{(\al-\bal)(z)}z\Big)+O(\eps^2).\label{e:nu1}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By Remark~\ref{r:param} all functions depend smoothly on $\eps$, so we only have to compute the terms of first order; we omit $O(\eps^2)$. We have
+\[
+p=1+\eps(a-y\al),\qquad q=1+\eps\big(a-y\al+(1-y^2)\al'\big),\qquad X=y+\eps\big(ya+(1-y^2)\al\big).
+\]
+
+\emph{The number $\tau_H$.} By Lemma~\ref{l:var} for $H=1$, $\partial_\eps S_{1+\eps a}(x,\tau)|_{\eps=0}=2m\kappa x^{\frac{3-d}2}\int N_1(x,\tau,y)_+^{m-1}a(y)\dd y$. By \eqref{e:N1}, up to terms of second order in $\tau$ the function $N_1(x,\tau,\cdot)$ is the translate of $x-y^2$ by $(1-x)\tau$. So the derivative with respect to $\tau$ at $\tau=0$ is $2m\kappa x^{\frac{3-d}2}(1-x)\int(x-y^2)_+^{m-1}\al(y)\dd y$. Comparison with \eqref{e:dS} gives
+\[
+\partial_\eps D_{1+\eps a}(x,0)|_{\eps=0}=-x\int(x-y^2)_+^{m-1}\al(y)\dd y ,
+\]
+first for $x<1$ and then by continuity for $x=1$. By \eqref{e:D1}, $\partial_\tau D_1(x,0)=x\int(x-y^2)_+^{m-1}\dd y$. Hence $\tau_H(x)=\eps\,\bal(\sqrt x)$.
+
+\emph{The function $T$.} Let $z=\sqrt x$ and $\tau=\eps\bal(z)$. Then $N(x,y)=x-y^2+2\eps\,\Sigma(x,y)$ with
+\[
+\Sigma(x,y)=x(1-y^2)(a-y\al)+(1-x)\,y\,\big(\bal(z)-ya-(1-y^2)\al\big).
+\]
+This function is odd in $y$, and $\Sigma(x,z)=z(1-z^2)(\bal-\al)(z)$. So $y_\pm(x)=z\pm\eps(1-z^2)(\bal-\al)(z)$, and \eqref{e:T1} follows.
+
+\emph{The function $\nu$.} By \eqref{e:dyN}, $|\partial_yN(x,y)|=2q\,\big(xyp+(1-x)(X-\tau)\big)$ for $y=y_+$. If we insert $x=z^2$, $y_+=z+\eps(1-z^2)(\bal-\al)(z)$ and $\tau=\eps\bal(z)$, then the terms with $\bal$ cancel, and
+\[
+xyp+(1-x)(X-\tau)=z+\eps\big((1-z^2)(-\al+za+(1-z^2)\al)+z^3(a-z\al)\big)=z\big(1+\eps(a-z\al)\big),
+\]
+where $a$ and $\al$ are taken at $z$. By \eqref{e:kdiag}, $\log k_+(x,y_+)$ is the sum of a function of $x$ alone, which does not depend on $a$, and of $\eps\varsigma(z)$, where
+\begin{multline*}
+\varsigma=(m-1)\big[2(a-z\al)+(1-z^2)\al'\big]+\big[a-z\al+(1-z^2)\al'\big]-\frac{(1-z^2)(\bal-\al)}z-(d-3)(a-z\al)\\
+=(1-z^2)\Big(m\al'+\frac{\al-\bal}z\Big),
+\end{multline*}
+because $2(m-1)+1-(d-3)=0$. The reflection $y\mapsto-y$ replaces $a$ by $-a$ and exchanges the roles of $y_+$ and $y_-$. So $\log k_-(x,y_-)$ is the sum of the same function of $x$ and of $-\eps\varsigma(z)$, and $k_-(x,y_-)/k_+(x,y_+)=1-2\eps\varsigma(\sqrt x)$. As $y_-(x)=\sqrt x+O(\eps)$, this proves \eqref{e:nu1}.
+\end{proof}
+
+\subsection{The profile}
+Let
+\[
+\Delta(w)=\begin{cases}w(w-1)^2(w-\frac45)&\text{if }d=3,\\ w^2(w-1)^2&\text{if }d\ge4,\end{cases}\qquad
+\Delta(w)=\sum_{j=1}^4\Delta_jw^j,\qquad \beta(w)=\sum_{j=1}^4\frac{\Delta_j}{1-\gamma_j}w^j,\qquad\bar\beta(w)=\sum_{j=1}^4\frac{\gamma_j\Delta_j}{1-\gamma_j}w^j .
+\]
+Then $\beta-\bar\beta=\Delta$, and for every $\rho>0$ the mean \eqref{e:mean} of $\al(y)=\beta(y^2/\rho^2)$ is $\bal(z)=\bar\beta(z^2/\rho^2)$. There is $c_*>0$ with
+\begin{equation}\label{e:cstar}
+\Delta(w)\ge c_*(w-1)^2\qquad(w\ge1).
+\end{equation}
+Since $\Delta'(1)=0$, the number $\sigma_d:=\beta'(1)$ is equal to $\bar\beta'(1)$.
+
+\begin{lemma}\label{l:sigma}
+We have $\sigma_3=\frac{184}{25575}$, and for $d\ge4$, with $D=d-1$,
+\[
+\sigma_d=\frac{6D(D-3)(D+1)(D+2)(D+5)}{(D-1)(D+3)(D+7)(D^2+7D+15)(D^2+6D+15)} .
+\]
+So $\sigma_4=0$, and $\sigma_d>0$ for all other $d\ge3$.
+\end{lemma}
+
+\begin{proof}
+Let $\rho_j=\gamma_j/(1-\gamma_j)$; then $\sigma_d=\sum_jj\Delta_j\rho_j$. If $d=3$, then $\gamma_j=\frac12,\frac38,\frac5{16},\frac{35}{128}$ and $\rho_j=1,\frac35,\frac5{11},\frac{35}{93}$ for $j=1,2,3,4$, and $\Delta(w)=w^4-\frac{14}5w^3+\frac{13}5w^2-\frac45w$. So
+\[
+\sigma_3=-\frac45+\frac{78}{25}-\frac{42}{11}+\frac{140}{93}=\frac{184}{25575}.
+\]
+Let $d\ge4$. Then $\Delta(w)=w^4-2w^3+w^2$ and $\sigma_d=2(\rho_2-3\rho_3+2\rho_4)$. By \eqref{e:gamma}
+\[
+\rho_2=\frac3{(D-1)(D+3)},\qquad\rho_3=\frac{15}{(D-1)(D^2+7D+15)},\qquad\rho_4=\frac{105}{(D-1)(D+7)(D^2+6D+15)} .
+\]
+If we add the fractions, then the numerator of $\rho_2-3\rho_3+2\rho_4$ over the common denominator is $3(D^5+5D^4-7D^3-41D^2-30D)=3D(D-3)(D+1)(D+2)(D+5)$.
+\end{proof}
+
+\subsection{The construction}
+
+\begin{proposition}\label{p:body}
+Let $d\ge3$, $d\ne4$. There are $y_0\in(\frac12,1)$, $\eps_0>0$ and, for $0<\eps<\eps_0$, odd polynomials $a_\eps$ of degree $9$ whose coefficients are bounded uniformly in $\eps$, such that the function $H_1=1+\eps a_\eps$ belongs to $\cN$ and satisfies \textup{(C)}, the quadruple \eqref{e:Tnu} of $H_1$, restricted to $I=[y_0,1]$, satisfies \textup{(A1)--(A4)}, and $a_\eps'$ is not constant on $[-y_0,y_0]$.
+\end{proposition}
+
+\begin{proof}
+Let $s\in[\frac12,1]$; later we take $s=y_0$. For small real $\mu$ and $\lambda$ let
+\begin{equation}\label{e:family}
+\al(y)=-\beta\Big(\frac{y^2}{s^2(1+\mu)}\Big)-\lambda y^2,\qquad a(y)=\int_0^y\al,\qquad H=1+\eps a .
+\end{equation}
+By Remark~\ref{r:param} the functions $T$, $\nu$, $L_1$, $L_2$ for $H$ are smooth functions of the parameters $(\eps,\mu,\lambda,s)$ and of $z\in[\frac25,1]$, $t\in J$. For $\eps=0$ we have $T(z)=z$, $\nu=1$ and $L_1+L_2=0$. Hence
+\begin{equation}\label{e:Xnl}
+T(z)=z+\eps X(z),\qquad\nu(z)=1+\eps n(z),\qquad L_1(z,t)+L_2(z,t)=\eps\,\ell(z,t)
+\end{equation}
+with functions $X$, $n$, $\ell$ that are smooth in all variables and parameters, also at $\eps=0$. By Lemma~\ref{l:pole}, and by continuity for $\eps=0$,
+\begin{equation}\label{e:atone}
+X(1)=0,\qquad n(1)=0,\qquad\ell(1,t)=0\quad(\tfrac12\le t\le1).
+\end{equation}
+We have $(\al-\bal)(z)=-\Delta\big(\frac{z^2}{s^2(1+\mu)}\big)-\lambda(1-\gamma_1)z^2$. So by Lemma~\ref{l:first}, for $\eps=0$,
+\begin{equation}\label{e:X0}
+X(z)=2(1-z^2)\Big[\Delta\Big(\frac{z^2}{s^2(1+\mu)}\Big)+\lambda(1-\gamma_1)z^2\Big],\qquad n(z)=2(1-z^2)\Big[-m\al'(z)+\frac{(\bal-\al)(z)}z\Big].
+\end{equation}
+
+\emph{Constants, and the choice of $y_0$.} Let $C_1>0$ be a bound for $|L_1(z,t)|$, $\frac12\le z,t\le1$, at $\eps=0$ (this is the function $L_1$ of the unit ball). Let $C_2>0$ be a bound for $|\partial_z\ell(z,t)|$, $\frac12\le z,t\le1$, at $\eps=\mu=\lambda=0$, for all $s\in[\frac12,1]$. The numbers $C_1$, $C_2$, $c_*$ and $\sigma_d$ depend only on $d$.
+
+Let $\eps=\mu=\lambda=0$, $s=y_0$ and $h=1-y_0$. For $z\in I$ the number $w=z^2/y_0^2$ lies in $[1,y_0^{-2}]$. If $h$ is small, then $\beta'(w)\ge\frac12\sigma_d$ for these $w$, and so $-\al'(z)=\frac{2z}{y_0^2}\beta'(w)\ge\frac z{y_0^2}\sigma_d$. Since $(\bal-\al)(z)=\Delta(w)\ge0$ and $z(1+z)\ge y_0^2$, we obtain
+\begin{equation}\label{e:n}
+n(z)\ge2m\sigma_d\,(1-z)\qquad(z\in I).
+\end{equation}
+Let $\hat X(z)=X(z)/(1-z)$; this function is smooth on $I$ by \eqref{e:atone}. By \eqref{e:X0} and \eqref{e:cstar}, and since $w-1=\frac{(z-y_0)(z+y_0)}{y_0^2}\ge z-y_0$,
+\begin{equation}\label{e:Xhat}
+\hat X(z)=2(1+z)\Delta(w)\ge2c_*(w-1)^2\ge2c_*(z-y_0)^2\qquad(z\in I).
+\end{equation}
+We claim that for small $h$
+\begin{equation}\label{e:claim}
+n(z)+\tfrac14\hat X(z)>2C_2\,h^{3/2}(1-z)^{1/2}\qquad\text{for all }z\in I .
+\end{equation}
+Let $1-z=\rho h$ with $\rho\in[0,1]$, so $z-y_0=(1-\rho)h$. By \eqref{e:n} and \eqref{e:Xhat} the left side is at least $2m\sigma_d\rho h+\frac{c_*}2(1-\rho)^2h^2$, and the right side is $2C_2\rho^{1/2}h^2$. Choose $\rho_0\in(0,\frac12)$ with $2C_2\rho_0^{1/2}<\frac{c_*}8$. If $\rho\le\rho_0$, then the second term on the left is at least $\frac{c_*}8h^2$, which is larger than the right side. If $\rho>\rho_0$, then the first term on the left is larger than the right side if $h<m\sigma_d\rho_0/C_2$. This proves the claim. We fix $y_0$ so close to $1$ that \eqref{e:n}, \eqref{e:Xhat} and \eqref{e:claim} hold and $h\le\frac1{8C_1}$. From now on $s=y_0$.
+
+\emph{The exact double zero.} For given $\eps$ we solve the two equations $X(y_0)=0$ and $X'(y_0)=0$ for $(\mu,\lambda)$. At $\eps=0$ the pair $(\mu,\lambda)=(0,0)$ is a solution, because $\Delta(1)=\Delta'(1)=0$. By \eqref{e:X0} we have at this point
+\[
+\partial_\mu X(y_0)=0,\qquad\partial_\lambda X(y_0)=2(1-y_0^2)(1-\gamma_1)y_0^2\ne0,\qquad\partial_\mu X'(y_0)=-\frac4{y_0}(1-y_0^2)\Delta''(1)\ne0 .
+\]
+By the implicit function theorem there are smooth functions $\mu(\eps),\lambda(\eps)$ with $\mu(0)=\lambda(0)=0$ such that for these parameters and small $\eps$ the function $X$ has a zero of order at least two at $y_0$. For $\eps>0$ let $a_\eps$ be the polynomial $a$ and $H_1=1+\eps a_\eps$ the function $H$ in \eqref{e:family} with these parameters. Its degree is $9$, since $\Delta_4\ne0$. If $\eps$ is small, then $H_1\in\cN$. As $T(y_0)=y_0$, condition (C) holds with $x_0=x(y_0)$. Moreover, $a_\eps'\to-\beta(y^2/y_0^2)$ as $\eps\to0$, and this function is not constant on $[-y_0,y_0]$; so $a_\eps'$ is not constant there if $\eps$ is small.
+
+It remains to verify (A1)--(A4) for small $\eps>0$. Below, $X$, $\hat X$, $n$ and $\ell$ are taken for the parameters $(\eps,\mu(\eps),\lambda(\eps),y_0)$, and we write $X_0$, $\hat X_0$, $n_0$ for the functions at $\eps=\mu=\lambda=0$.
+
+\emph{Conditions \textup{(A1)--(A3)}.} By \eqref{e:X0}, $X_0=(z-y_0)^2(1-z)g_0(z)$ with a continuous positive function $g_0$ on $I$. As $\eps\to0$, $X\to X_0$ in $C^3(I)$. Since $X$ has a zero of order at least two at $y_0$ and a zero at $1$, we have $X=(z-y_0)^2(1-z)g(z)$, where $g\to g_0$ uniformly. So $X>0$ on $(y_0,1)$, $X''(y_0)>0$ and $X'(1)<0$ for small $\eps$, and (A1) follows from $T=z+\eps X$. By \eqref{e:n}, $n_0(y_0)>0$, so $\nu(y_0)>1$ for small $\eps$. Together with \eqref{e:atone} this gives (A2) and (A3).
+
+\emph{Condition \textup{(A4)}.} We have $\frac{1-T(z)}{1-z}=1-\eps\hat X(z)$, and the square root of this number is at most $1-\frac\eps2\hat X(z)$. For small $\eps$ we have $|\ell(z,t)|\le2C_2(1-z)$ by \eqref{e:atone}, and $|L_1|\le2C_1$. The function $L(z,t)$ is $\eps\ell(z,t)$ for $t<z$ and $L_1(z,t)$ for $z<t<T(z)$. As $\int_I(1-t)^{1/2}\dd t\le h^{3/2}$ and $T(z)-z=\eps(1-z)\hat X(z)\le\eps h\hat X(z)$, we get
+\[
+(1-z)^{-1/2}\int_I|L(z,t)|(1-t)^{1/2}\dd t\le2\eps C_2h^{3/2}(1-z)^{1/2}+2C_1(T(z)-z)\le2\eps C_2h^{3/2}(1-z)^{1/2}+\frac\eps4\hat X(z).
+\]
+Hence $\nu(z)\Xi(z)\le1-\frac\eps4\hat X(z)+2\eps C_2h^{3/2}(1-z)^{1/2}$. Since $\nu(z)=1+\eps n(z)$, we have $\Xi(z)<1$ if
+\[
+n(z)+\tfrac14\hat X(z)>2C_2h^{3/2}(1-z)^{1/2} .
+\]
+For $n_0$ and $\hat X_0$ this is \eqref{e:claim}, a strict inequality between continuous functions on the compact interval $I$. As $n\to n_0$ and $\hat X\to\hat X_0$ uniformly on $I$, it holds for small $\eps$.
+\end{proof}
+
+\begin{remark}\label{r:four}
+The method fails for $d=4$. In this case $m=1$, and $D_H(x,\tau)=\int_{-y_-}^{y_+}(\tau-X_H)\dd X_H$ vanishes if and only if $\tau$ is the midpoint of $X_H(-y_-)$ and $X_H(y_+)$. Since $N_H=0$ at both ends, the radius $r=\sqrt{1-y^2}\,p_H$ of the parallels satisfies $r(T(z))=r(-z)$. By \eqref{e:pqX}, $r'=-y\,q_H/\sqrt{1-y^2}$. If $T(y_0)=y_0$, then $p_H(y_0)=p_H(-y_0)$ and $T'(y_0)=q_H(-y_0)/q_H(y_0)$, and by \eqref{e:kdiag} this number is also equal to $\nu(y_0)$. So $T'(y_0)=1$ implies $\nu(y_0)=1$.
+\end{remark}
+
+\section{Proof of Theorem \ref{t:main}}\label{s:nm}
+
+\subsection{The Nash--Moser theorem}
+We use the terminology of Hamilton \cite[Part~II]{Ham82}. A \emph{graded space} is a Fr\'echet space with a fixed increasing sequence of seminorms $\nr\cdot k$, $k\ge0$, that defines its topology. A map $\Phi$ from an open subset $\cU$ of a graded space $\mathcal A$ to a graded space $\mathcal B$ is \emph{tame} if it is continuous and every point of $\cU$ has a neighbourhood on which $\nr{\Phi(\zeta)}k\le C_k(1+\nr\zeta{k+r})$ for all $k\ge b$, with some $r$, $b$ and $C_k$. It is \emph{smooth tame} if it is smooth and all its derivatives $D^j\Phi:\cU\times\mathcal A^j\to\mathcal B$ are tame. A graded space is \emph{tame} if it is a tame direct summand of a space of exponentially decreasing sequences in a Banach space \cite[Definition~II.1.3.2]{Ham82}. For compact manifolds $X$ without boundary $C^\infty(X)$ is tame \cite[Theorem~II.1.3.6]{Ham82}; tame direct summands and finite products of tame spaces are tame \cite[Lemmas~II.1.3.3 and~II.1.3.4]{Ham82}.
+
+\begin{quoted}[{\cite[Theorem~III.1.1.1]{Ham82}}]\label{t:NM}
+Let $\mathcal A$ and $\mathcal B$ be tame spaces, $\cU\subset\mathcal A$ open, and $\Phi:\cU\to\mathcal B$ a smooth tame map. Suppose that for every $\zeta\in\cU$ and every $g\in\mathcal B$ the equation $D\Phi(\zeta)\eta=g$ has a unique solution $\eta=V(\zeta)g$, and that $V:\cU\times\mathcal B\to\mathcal A$ is a smooth tame map. Then $\Phi$ is locally invertible, and each local inverse is a smooth tame map.
+\end{quoted}
+
+\begin{quoted}[{\cite[Theorem~II.3.1.1]{Ham82}}]\label{t:inv}
+Let $D:\cU\times\mathcal A\to\mathcal B$ be a smooth tame map that is linear in the second variable. Suppose that for every $\zeta\in\cU$ and $g\in\mathcal B$ the equation $D(\zeta)\eta=g$ has a unique solution $\eta=V(\zeta)g$, and that $V:\cU\times\mathcal B\to\mathcal A$ is continuous and tame. Then $V$ is a smooth tame map.
+\end{quoted}
+
+\begin{lemma}\label{l:spaces}
+The spaces $\cE$ and $\cF$ are tame.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be a circle that contains the interval $[y_0-1,2]$ as an arc. For $\zeta\in\cE$ let $i\zeta\in C^\infty(X)$ be an extension of $\zeta$ that vanishes on $X\setminus[y_0,2]$; to the right of $1$ we use a linear extension operator as in the proof of Proposition~\ref{p:max}, multiplied by a cut-off function. For $f\in C^\infty(X)$ let $f_*$ be a linear extension of the restriction of $f$ to $[y_0-1,y_0]$ to the interval $[y_0-1,2]$, again bounded in all norms, and let $\pi f$ be the restriction of $f-f_*$ to $I$. Since $f-f_*$ vanishes on $[y_0-1,y_0]$, $\pi f\in\cE$. The maps $i$ and $\pi$ are linear and tame, and $\pi i=\mathrm{id}$, because $i\zeta$ vanishes on $[y_0-1,y_0]$. So $\cE$ is a tame direct summand of $C^\infty(X)$. (Compare \cite[Corollary~II.1.3.8]{Ham82}.) In the same way the space of all functions in $C^\infty[x_0,1]$ that are flat at $x_0$ is tame. Let $\chi$ be a fixed function in this space with $\chi(1)=1$. Then $f\mapsto f-f(1)\chi$ is a tame projection onto $\cF$.
+\end{proof}
+
+\subsection{Calculus of tame maps}
+In this subsection $\cU$ is an open subset of a tame space, and $Q$ and $Q\times[\alpha_1,\alpha_2]$ are boxes.
+
+\begin{lemma}\label{l:calc}
+\begin{enumerate}
+\item[(a)] A linear map $\Phi$ between graded spaces with $\nr{\Phi\zeta}k\le C_k\nr\zeta{k+r}$ for all $k$ is smooth tame. Compositions of smooth tame maps, and sums and products of smooth tame maps with values in $C^\infty(Q)$, are smooth tame.
+\item[(b)] Let $\Phi:\cU\to C^\infty(Q)^n$ be smooth tame, and let $\Psi$ be a smooth function on an open set in $Q\times\R^n$ that contains all points $(z,\Phi(\zeta)(z))$. Then $\zeta\mapsto\Psi(\cdot,\Phi(\zeta)(\cdot))$ is a smooth tame map to $C^\infty(Q)$.
+\item[(c)] Let $\Phi:\cU\to C^\infty(Q\times[\alpha_1,\alpha_2])$ and $\omega:\cU\to C^\infty(Q)$ be smooth tame, with $\alpha_1\le\omega(\zeta)\le\alpha_2$. Then the map $\zeta\mapsto\Phi(\zeta)(\cdot,\omega(\zeta)(\cdot))$ to $C^\infty(Q)$ is smooth tame.
+\item[(d)] Let $\Phi:\cU\to C^\infty(Q\times[\alpha_1,\alpha_2])$ be smooth tame. Suppose that for all $\zeta\in\cU$ and $z\in Q$ the function $\Phi(\zeta)(z,\cdot)$ has exactly one zero $w_\zeta(z)$ in $[\alpha_1,\alpha_2]$, that $w_\zeta(z)\in(\alpha_1,\alpha_2)$, and that $\partial_w\Phi(\zeta)(z,w)\ne0$ for $w=w_\zeta(z)$. Then the map $\zeta\mapsto w_\zeta$ to $C^\infty(Q)$ is smooth tame.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On boxes the interpolation inequalities \cite[Theorem~II.2.2.1 and Corollary~II.2.2.2]{Ham82} hold as well: extend the functions to a torus by a linear operator that is bounded in all norms \cite{See64}. Together with the chain rule they give, for $k\ge1$,
+\begin{equation}\label{e:comp}
+\nr{\Psi(\cdot,g(\cdot))}k\le C_k(1+\nr gk),\qquad\nr{g(\cdot,\omega(\cdot))}k\le C_k\big(\nr gk+\nr g1\nr\omega k\big),
+\end{equation}
+where $C_k$ depends on $\Psi$ and on a compact set of values of $g$ in the first case, and on a bound for $\nr\omega1$ in the second. (a) is \cite[Theorems~II.2.1.5 and~II.2.1.6]{Ham82} and the product rule. (b) and (c) are proved as in \cite[Theorems~II.2.2.6 and~II.2.3.3]{Ham82}: the maps are smooth, their derivatives are again of the form considered here by the chain rule, and all of them satisfy tame estimates by \eqref{e:comp}.
+
+(d) By the implicit function theorem, $w_\zeta\in C^\infty(Q)$, and $w_\zeta$ depends continuously on $\zeta$ in the norm of $C^1(Q)$. Let $\zeta$ be in a small neighbourhood of a point of $\cU$. We have $\partial_{z_i}w_\zeta=-\partial_{z_i}\Phi(\zeta)/\partial_w\Phi(\zeta)$ at the points $(z,w_\zeta(z))$, and the denominator is bounded away from $0$. So \eqref{e:comp} gives $\nr{w_\zeta}{k+1}\le C_k(1+\nr{\Phi(\zeta)}{k+1}+\nr{w_\zeta}k)$, and by induction $\nr{w_\zeta}k\le C_k(1+\nr{\Phi(\zeta)}k)$ for $k\ge1$. This is a tame estimate. It also shows, together with the theorem of Arzel\`a and Ascoli, that $\zeta\mapsto w_\zeta\in C^\infty(Q)$ is continuous. By the implicit function theorem with a parameter, the derivative in a direction $\eta$ is
+\[
+(Dw_\zeta\,\eta)(z)=-\frac{(D\Phi(\zeta)\eta)(z,w_\zeta(z))}{\partial_w\Phi(\zeta)(z,w_\zeta(z))} .
+\]
+By (a)--(c) the right side is a continuous tame function of $(\zeta,\eta)$, and by induction the same is true for all higher derivatives.
+\end{proof}
+
+\begin{lemma}\label{l:tame}
+Let $H_1\in\cN\cap C^\infty[-1,1]$ satisfy \textup{(C)}. The following maps on $\cU_0$ are smooth tame, with values in the spaces $C^\infty$ of the respective boxes: $\zeta\mapsto H_\zeta$; $\zeta\mapsto y_\pm^{H_\zeta},S_{H_\zeta},D_{H_\zeta}\in C^\infty(R)$; $\zeta\mapsto\tau_{H_\zeta},y_\pm^{H_\zeta}\in C^\infty[\frac18,1]$; $\zeta\mapsto x_\zeta,T_\zeta,\nu_\zeta,k_{+,\zeta}(x_\zeta(\cdot),T_\zeta(\cdot))\in C^\infty(I)$; $\zeta\mapsto L_{1,\zeta},L_{2,\zeta}\in C^\infty(I\times I)$. The map $\cM:\cU_0\to\cF$ is smooth tame.
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{l:calc} without mentioning it. The map $\zeta\mapsto O\zeta$ is linear and preserves the norms. So $\zeta\mapsto p_\zeta$ is smooth tame, and so is $\zeta\mapsto H_\zeta$, because the integrand in \eqref{e:Hz} vanishes for $|t|\le y_0$. We extend $H_\zeta$ to $[-\frac32,\frac32]$ as in the proof of Proposition~\ref{p:max}. The function $N_{H_\zeta}(x,\tau,y)$ is a polynomial in $x,\tau,y,H_\zeta(y),H_\zeta'(y)$, and $y_\pm^{H_\zeta}(x,\tau)$ is its only zero with $\pm y\in[\frac14,\frac32]$; so (d) applies. The function $Q_+$ in \eqref{e:fold} at the point $\theta'y_+$, $\theta'\in[0,1]$, is $-\int_0^1\partial_yN_{H_\zeta}\big(x,\tau,(\theta'+\theta(1-\theta'))y_+\big)\dd\theta$. It is a smooth tame function of $\zeta$ with values in $C^\infty(R\times[0,1])$, and it is positive, so its powers are smooth tame, too. By \eqref{e:fold} the same holds for $S_{H_\zeta}$ and $D_{H_\zeta}$; the integration against the weight $(1-\theta)^j$, $j>-1$, is a bounded linear map. By (d) $\tau_{H_\zeta}$ is smooth tame, and by (c) $y_\pm^{H_\zeta}(x)$ and $\cM(\zeta)$ are. The kernels \eqref{e:k} are obtained by the same operations, and $\kp[k_\pm]$ is linear in $k_\pm$ with the bounds of Lemma~\ref{l:frac}. The function $x_\zeta(z)$ is the zero of $x\mapsto y_-^{H_\zeta}(x)-z$. In order to apply (d) also at $z=1$ we extend $y_-^{H_\zeta}$ to $[\frac18,\frac32]$ by $\sqrt x+\Ext\big(y_-^{H_\zeta}-\sqrt x\big)$ with an extension operator from $[\frac18,1]$; if $\cN$ is small, then the derivative of the extended function is positive. The remaining maps are compositions and quotients.
+\end{proof}
+
+\subsection{Conclusion}
+Let $\cW$ be a neighbourhood of $1$ in $C^\infty(\bS^{d-1})$. We fix $y_0$ and $H_1=1+\eps a_\eps$ as in Proposition~\ref{p:body}, with $\eps$ so small that the support function $H_1(\ip ve)$ of $K_0=K_{H_1}$ belongs to $\cW$. Let
+\[
+\Phi:\cU_0\to\cF\times\R,\qquad\Phi(\zeta)=\big(\cM(\zeta),\ (I^{m+1}\zeta)(1)\big).
+\]
+By Lemma~\ref{l:tame} this map is smooth tame; the second component is a continuous linear functional. We have $\Phi(0)=(0,0)$. Let $\pp_\zeta=(T_\zeta,\nu_\zeta,L_{1,\zeta},L_{2,\zeta})$, restricted to $I$. By Proposition~\ref{p:body} the quadruple $\pp_0$ satisfies (A1)--(A4). Let $\rho$ be as in Proposition~\ref{p:fe} for $\pp_0$. The map $\zeta\mapsto\pp_\zeta$ is continuous from $\cU_0$ to $C^3$. By Lemmas~\ref{l:pole} and~\ref{l:fe} we have $T_\zeta(1)=1$, $\nu_\zeta(1)=1$, (A3), $T_\zeta(y_0)=y_0$ and $T_\zeta'(y_0)=T_0'(y_0)=1$. So there is a neighbourhood $\cU\subset\cU_0$ of $0$ with $\pp_\zeta\in\PP_\rho$ for all $\zeta\in\cU$.
+
+\emph{The inverse of the derivative.} Let $\zeta\in\cU$ and $(f,c)\in\cF\times\R$. By Lemma~\ref{l:fe} the equation $D\Phi(\zeta)\eta=(f,c)$, $\eta\in\cE$, holds if and only if $E=I^{m+1}\eta$ satisfies \eqref{e:fe} and $E(1)=c$. By Proposition~\ref{p:fe}(a) and (b) there is exactly one such function in $C^\infty(I)$, and it belongs to $\cE$. As $I^{m+1}$ is a bijection of $\cE$, the equation has the unique solution $\eta=V(\zeta)(f,c):=D^{m+1}E$.
+
+The map $V:\cU\times(\cF\times\R)\to\cE$ is tame: this follows from Proposition~\ref{p:fe}(c), from the tameness of $\zeta\mapsto\pp_\zeta$ and of $(\zeta,f)\mapsto\tilde f$ (Lemma~\ref{l:tame} and \eqref{e:ftilde}), and from $\nr{D^{m+1}E}k\le C\nr E{k+n}$, $n=\lceil m+1\rceil$. It is also continuous. Indeed, let $(\zeta_i,f_i,c_i)\to(\zeta,f,c)$, and let $E_i$ and $E$ be the corresponding solutions of \eqref{e:fe}. By Proposition~\ref{p:fe}(c) the sequence $(E_i)$ is bounded in every norm $\nr\cdot k$. So every subsequence contains a subsequence that converges in $C^\infty(I)$. The limit satisfies the equation for $(\zeta,f,c)$, and by uniqueness it is $E$. Hence $E_i\to E$ in $C^\infty(I)$. By Theorem~\ref{t:inv}, $V$ is a smooth tame map.
+
+\emph{The family.} The spaces $\cE$ and $\cF\times\R$ are tame by Lemma~\ref{l:spaces}. By Theorem~\ref{t:NM} there are $c_0>0$ and functions $\zeta_c\in\cU$, $|c|<c_0$, with
+\[
+\cM(\zeta_c)=0,\qquad(I^{m+1}\zeta_c)(1)=c,\qquad\zeta_0=0,\qquad\zeta_c\to0\ \text{ in }\cE\text{ as }c\to0 .
+\]
+Let $K_1=K_0$ and $K_2(c)=K_{\zeta_c}$ for $0<|c|<c_0$. By Lemma~\ref{l:support} and Proposition~\ref{p:max}(i) these are convex bodies of revolution about $\R e$ with $C^\infty$ boundaries of positive curvature. By Lemmas~\ref{l:Hz} and~\ref{l:M} they have the same functions $M$ and $P$. As $H_{\zeta_c}\to H_1$ in $C^\infty[-1,1]$, the support functions converge in $C^\infty(\bS^{d-1})$, and we can choose $c_0$ so small that all of them belong to $\cW$.
+
+\emph{No two of the bodies are congruent.} Let $|c|,|c'|<c_0$ and $K_{\zeta_{c'}}=gK_{\zeta_c}$ with an isometry $g$. We have $H_{\zeta_c}=H_{\zeta_{c'}}=H_1=1+\eps a_\eps$ on $[-y_0,y_0]$. This is not of the form $\varrho+by$, because $a_\eps$ is odd and $a_\eps'$ is not constant on $[-y_0,y_0]$; so none of the bodies is a ball. The body $K_{\zeta_{c'}}$ is a body of revolution about the lines $\R e$ and $g(\R e)$. If these lines were different, then both would contain the centroid $\xi_0$ of the body, and the body would be invariant under the group generated by the rotations about both lines. The orbits of this group on the spheres with centre $\xi_0$ are open, because they contain with a point its parallels with respect to both axes; so the group is transitive on these spheres, and the body would be a ball, a contradiction. Hence $g(\R e)=\R e$, that is, $g(\xi)=R\xi+be$ with $R\in O(d)$, $Re=\pm e$ and $b\in\R$. For the support functions this means that
+\[
+H_{\zeta_{c'}}(y)=H_{\zeta_c}(\pm y)+by\qquad(-1\le y\le1).
+\]
+On $[-y_0,y_0]$ this is the equation $H_1(y)=H_1(\pm y)+by$. In the case of the sign $+$ we get $b=0$ and $H_{\zeta_{c'}}=H_{\zeta_c}$, hence $p_{\zeta_{c'}}=p_{\zeta_c}$, $\zeta_{c'}=\zeta_c$ and $c'=c$. In the case of the sign $-$ we get $2\eps a_\eps(y)=by$ on $[-y_0,y_0]$, which is false. So $c=c'$. This completes the proof of Theorem~\ref{t:main}; for its first part take $K_2=K_2(c)$ with any $c\ne0$. \qed
+
+\section{Zero divisors: proof of Theorem \ref{t:zero}}\label{s:zero}
+
+We write the proof for all dimensions $d\ge3$, $d\ne4$; Theorem~\ref{t:zero} is the case $d=3$. For $u\in\bS^{d-1}$ let $S_u=\bS^{d-1}\cap u^\perp$, let $|S_u|$ be its $(d-2)$-dimensional measure, and for $a,b\in C^1(\bS^{d-1})$ let
+\[
+B(a,b)(u)=\int_{S_u}\partial_ua\,\partial_ub-\frac1{|S_u|}\int_{S_u}\partial_ua\int_{S_u}\partial_ub .
+\]
+For $d=3$ this is \eqref{e:B}. Again $m=\frac{d-2}2$. Let $\Delta$ and $\beta$ be the polynomials of Section~\ref{s:body}, let $y_0\in(0,1)$ be arbitrary, and let $w_0=y_0^2$.
+
+\begin{proof}[Proof of Theorem~\ref{t:zero}]
+\emph{Reduction to one variable.} Let $a(\theta)=a_0(\ip\theta e)$ and $b(\theta)=b_0(\ip\theta e)$ with odd functions $a_0,b_0\in C^\infty[-1,1]$, and let $\al=a_0'$. Let $\ip ue=s$ and $r=1-s^2$. On $S_u$ we have $\partial_ua(\theta)=s\,\al(\ip\theta e)$ and $\partial_ub(\theta)=s\,b_0'(\ip\theta e)$. The function $\ip\theta e$ on $S_u$ takes values in $[-\sqrt r,\sqrt r]$, and its distribution with respect to the normalized measure on $S_u$ has a density proportional to $(r-y^2)^{m-1}$. With the mean \eqref{e:mean} we obtain
+\begin{equation}\label{e:Bzonal}
+B(a,b)(u)=C\,s^2\,r^{\frac12-m}\int_0^{\sqrt r}\big(\al(y)-\bal(\sqrt r)\big)\,b_0'(y)\,(r-y^2)^{m-1}\dd y\qquad(0<r\le1)
+\end{equation}
+with a constant $C>0$ that depends only on $d$. We take $\al(y)=\beta(y^2/w_0)$. Then $a_0$ is an odd polynomial of degree $9$, and it is not linear. We look for $b_0$ in the form $b_0(y)=\sgn(y)\,\psi(y^2)$, where $\psi\in C^\infty[0,1]$ vanishes on $[0,w_0]$. Then $b_0$ is an odd function in $C^\infty[-1,1]$, and $b_0'(y)=2y\,\psi'(y^2)$ for $y>0$. We substitute $t=y^2$ in \eqref{e:Bzonal}. By the definition of $\beta$ we have $\al(y)=\beta(t/w_0)$ and $\bal(\sqrt r)=\bar\beta(r/w_0)$. So $B(a,b)\equiv0$ if and only if
+\begin{equation}\label{e:abel2}
+\int_{w_0}^r\Big(\beta\Big(\frac t{w_0}\Big)-\bar\beta\Big(\frac r{w_0}\Big)\Big)\psi'(t)\,(r-t)^{m-1}\dd t=0\qquad(w_0<r\le1).
+\end{equation}
+
+\emph{A singular Volterra equation.} In this section the base point of the fractional integrals is $w_0$. Let $\cE_0$ be the space of all functions in $C^\infty[w_0,1]$ that are flat at $w_0$; we identify $\psi$ with its restriction to $[w_0,1]$, which belongs to $\cE_0$. Put $\Lambda=I^m\psi$. The map $\psi\mapsto\Lambda$ is a bijection of $\cE_0$, and $I^m\psi'=\Lambda'$. By Lemma~\ref{l:frac} with $\varrho=m$ and $k(t)=\beta(t/w_0)$, and since $\beta-\bar\beta=\Delta$, equation \eqref{e:abel2} is equivalent to
+\[
+\Delta\Big(\frac r{w_0}\Big)\Lambda'(r)+\int_{w_0}^r\kp(r,t)\Lambda'(t)\dd t=0,\qquad\kp(r,r)=-m\,k'(r).
+\]
+We integrate by parts and write $\delta(r)=\Delta(r/w_0)$ and $\gamma(r)=m\,k'(r)=\frac m{w_0}\beta'(r/w_0)$. The equation becomes
+\begin{equation}\label{e:volt}
+\delta(r)\Lambda'(r)=\gamma(r)\Lambda(r)+\int_{w_0}^r\partial_t\kp(r,t)\,\Lambda(t)\dd t\qquad(w_0<r\le1).
+\end{equation}
+By \eqref{e:cstar}, $\delta(r)\ge C^{-1}(r-w_0)^2$ on $[w_0,1]$ with some $C>0$. We have $\delta(w_0)=\delta'(w_0)=0$, and by Lemma~\ref{l:sigma} $\gamma(w_0)=m\sigma_d/w_0>0$.
+
+\emph{A flat solution.} Let $\epsilon(r)=\exp\big(-\int_r^1\gamma/\delta\big)$ for $w_0<r\le1$. Since $\delta$ has a zero of order two at $w_0$ and $\gamma(w_0)>0$, there are $C,c>0$ with
+\begin{equation}\label{e:flat}
+\epsilon(r)\le C\exp\Big(-\frac c{r-w_0}\Big).
+\end{equation}
+Near $w_0$ we have $(\delta\epsilon)'=(\delta'+\gamma)\epsilon\ge\frac12\gamma(w_0)\epsilon$, and $\delta\epsilon\to0$ at $w_0$. So $\int_{w_0}^r\epsilon\le C\delta(r)\epsilon(r)$ for $r$ near $w_0$, and with another constant for all $r\in(w_0,1]$. We insert $\Lambda=\epsilon g$ into \eqref{e:volt}. Since $\delta\epsilon'=\gamma\epsilon$, we obtain
+\begin{equation}\label{e:g}
+g'(r)=\frac1{\delta(r)\epsilon(r)}\int_{w_0}^r\partial_t\kp(r,t)\,\epsilon(t)\,g(t)\dd t .
+\end{equation}
+The absolute value of the right side is at most $C\sup_{[w_0,r]}|g|$. So the equation $g(r)=1+\int_{w_0}^rg'$, with $g'$ given by \eqref{e:g}, is a Volterra equation, and it has exactly one solution $g\in C[w_0,1]$. The function $\Lambda=\epsilon g$ solves \eqref{e:volt} on $(w_0,1]$. By \eqref{e:volt} it is smooth on $(w_0,1]$. We have $|\Lambda|\le C\epsilon$ and $\int_{w_0}^r|\Lambda|\le C\delta\epsilon$, and by induction \eqref{e:volt} gives $|\Lambda^{(k)}(r)|\le C_k(r-w_0)^{-2k}\epsilon(r)$ for all $k$. By \eqref{e:flat}, $\Lambda$ extends to a function in $\cE_0$. It is not identically $0$, because $g(w_0)=1$. So $\psi=D^m\Lambda\in\cE_0$, extended by $0$ to $[0,w_0]$, is a solution of \eqref{e:abel2} that does not vanish identically, and $B(a,b)\equiv0$. Finally, $b_0$ vanishes on $[-y_0,y_0]$, but not identically, so $b$ is not linear.
+\end{proof}
+
+\begin{remark}\label{r:dims}
+The proof shows that Theorem~\ref{t:zero} holds in the same form on $\bS^{d-1}$ for every $d\ge3$, $d\ne4$. For $d=4$ there is no such pair. In this case $m=1$ and $\bal(\varrho)=\varrho^{-1}\int_0^\varrho\al$, so $\varrho\bal'=\al-\bal$. Let $\al=a_0'$ and $\al_1=b_0'$, and let $F(\varrho)$ be the mean \eqref{e:mean} of $\al\al_1$ at $\varrho$ minus $\bal(\varrho)\bal_1(\varrho)$. By \eqref{e:Bzonal}, $B(a,b)\equiv0$ means $F\equiv0$, and a direct computation gives
+\[
+\varrho F'+F=(\al-\bal)(\al_1-\bal_1).
+\]
+If $a_0$ is a polynomial and not linear, then $\al-\bal$ is a polynomial and not $0$. So $F\equiv0$ implies $\al_1=\bal_1$ on $(0,1]$, hence $\varrho\bal_1'=0$, and $b_0$ is linear.
+\end{remark}
+
+\begin{remark}\label{r:limit}
+Theorem~\ref{t:zero} is the limit case of the linearized equation of Section~\ref{s:lin}. If $h_{K}=1+\eps a$ and the support function is changed in the direction $G_\eta$, for which $P_K$ does not change, then by the expansion of $P_K-M_K$ quoted before Theorem~\ref{t:zero} the derivative of $M_K$ is $-\eps B(a,G_\eta)+O(\eps^2)$ for $d=3$. So to first order in $\eps$ the equation $D\cM(0)\eta=0$ says that $B(a,G_\eta)=0$.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begingroup\raggedright
+\begin{thebibliography}{ANRY23}
+
+\bibitem[ANRY23]{ANRY23}
+M.~A. Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[Bon26a]{Bon26}
+T.~Bonnesen, \emph{Beweis f\"ur die Maximaleigenschaft der Kugel nebst einem Beitrag zur Theorie der konvexen K\"orper}, Math. Ann. \textbf{95} (1926), 267--276.
+
+\bibitem[Bon26b]{Bon26b}
+T.~Bonnesen, \emph{Om Minkowskis uligheder for konvekse legemer}, Mat. Tidsskr. B (1926), 74--80.
+
+\bibitem[BF34]{BF34}
+T.~Bonnesen and W.~Fenchel, \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934; English translation: \emph{Theory of Convex Bodies}, BCS Associates, Moscow, Idaho, 1987.
+
+\bibitem[CS]{CS}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}, companion paper, 2026.
+
+\bibitem[Gar06]{Gar06}
+R.~J. Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Gar26]{Gar26}
+R.~J. Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version~3.0, September~14, 2026.
+
+\bibitem[GRYZ12]{GRYZ12}
+R.~J. Gardner, D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{A problem of Klee on inner section functions of convex bodies}, J. Differential Geom. \textbf{91} (2012), no.~2, 261--279.
+
+\bibitem[Ham82]{Ham82}
+R.~S. Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), no.~1, 65--222.
+
+\bibitem[Iv]{Iv}
+Curated by Paata Ivanisvili, \emph{On Bonnesen's uniqueness question for maximal sections and projections}, companion paper, 2026.
+
+\bibitem[Kle69]{Kle69}
+V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly \textbf{76} (1969), no.~5, 539--542.
+
+\bibitem[Kle71]{Kle71}
+V.~Klee, \emph{Shapes of the future}, Amer. Scientist \textbf{59} (1971), 84--91.
+
+\bibitem[MM96]{MM96}
+E.~Makai, Jr. and H.~Martini, \emph{On bodies associated with a given convex body}, Canad. Math. Bull. \textbf{39} (1996), no.~4, 448--459.
+
+\bibitem[MMO00]{MMO00}
+E.~Makai, Jr., H.~Martini and T.~\'Odor, \emph{Maximal sections and centrally symmetric bodies}, Mathematika \textbf{47} (2000), 19--30.
+
+\bibitem[NRZ13]{NRZ13}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221; arXiv:1112.3976. Page numbers refer to the arXiv version.
+
+\bibitem[NRZ14]{NRZ14}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), no.~1, 43--68; arXiv:1201.0393.
+
+\bibitem[RY13]{RY13}
+D.~Ryabogin and V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), no.~8, 2869--2874; arXiv:1201.0544.
+
+\bibitem[RYZ12]{RYZ12}
+D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. \textbf{25}, Springer, New York, 2013, 327--337.
+
+\bibitem[Sch14]{Sch14}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+
+\bibitem[See64]{See64}
+R.~T. Seeley, \emph{Extension of $C^\infty$ functions defined in a half space}, Proc. Amer. Math. Soc. \textbf{15} (1964), 625--626.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

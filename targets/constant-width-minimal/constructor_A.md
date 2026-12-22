@@ -29,6 +29,7 @@ With the known upper bound: 0.7919 < r_∞ < 0.8908.
 | Theorem 2 | [proved] Section 5; the only computation is that one quartic polynomial is positive on [0,1] (done by hand) |
 | Theorem 3 | [proved] Section 6; uses the known description of spherical bodies of constant width by completeness and polarity |
 | Proposition 4 | [proved] Section 7 |
+| checks by computer: `code_A/check_theorems.py` (exact arithmetic for the quartic; Lemmas 3, 4 for explicit bodies) | not part of the proofs |
 | best constant of the method of Section 5 is about 0.7989; bodies with \|p(u)\|² ≈ 2 for most u satisfy 0.8207 | [numerical / remark], not used |
 
 ## 3. Facts on bodies of constant width
@@ -173,11 +174,13 @@ So every single body of constant width in every dimension gives an upper bound f
 - G. Kalai, MathOverflow question 29000 (2010), with the same question; the two answers (Nazarov 2022, Kalai 2024) do not concern the limit.
 - A. Arman, A. Bondarenko, F. Nazarov, A. Prymak, D. Radchenko, *Small volume bodies of constant width*, IMRN 2025, rnaf020, arXiv:2405.18501v2: limsup r_n ≤ 0.89071…; quotes Schramm's lower bound as the known one.
 - A. Hall, A. Prymak, C. Sujsuntinukul, *Exponential bounds for the spherical Blaschke–Lebesgue problem*, arXiv:2606.30960v2 (11 August 2026), Section 1: "We note that existence of the limit lim_{n→∞} σ_n(w) is not known, which is also the case for the Euclidean situation (see [22, Problem 2])." Their lower bound tends to √3−1 for w → 0.
+- S. Artstein-Avidan, D. I. Florentin, *An in-depth study of ball-bodies*, arXiv:2505.09200 (May 2025), Section 6.3: "Finding optimal asymptotic behavior of the volume of the minimizer(s) remains an open problem"; "Recall that the currently best known lower bound is √3 − 1 ≈ 0.732, and was given by Schramm". They also note that the problem is equivalent to a sharp Rogers–Shephard inequality Vol(K−K) ≤ C_n Vol(K) for bodies of constant width; by Theorem 1 the best constants satisfy C_n^{1/n} → 2/r_∞.
+- A. Bondarenko, lecture slides *Small volume bodies of constant width* (ICBS, 17 August 2026): the upper bound; nothing on the limit or on lower bounds.
 - D. Radchenko, *The solid angle of a self-dual cone*, Hexagon 2612.02091v1 (December 2026, unrefereed): solid angle ≥ 2^{−N}; this is the case w = π/2, and it answers a question of F. Nazarov (MathOverflow, quoted in the previous paper).
 - *An exponential improvement for Borsuk's problem*, note curated by A. Prymak, Hexagon 2610.00163v1 (October 2026): improves Schramm's other bound of 1988 (partition number) by a transport of Gaussian measure into a self-dual cone. No statement on volumes of bodies of constant width. Section 5 above is related in spirit.
 - B. Duan, D. Zhang, arXiv:2610.38257 (October 2026): structure of minimizers in fixed dimension. Not used.
 
-**Searched (22 December 2026, 02:25–03:10 PT).** arXiv interface (7 queries on constant width, Blaschke–Lebesgue, effective radius, completeness; all titles since 2024 read), web search (4 phrasings), the preprint server hexagonmath.org (6 queries), the page of notes of A. Prymak, MathOverflow. No proof of the existence of the limit and no improvement of the constant √3−1 was found. (One automatic summary of a search engine stated that the limit exists "by Fekete's lemma" for Schramm's recursive construction. It gave no source, and the pages it cites do not contain this. It is not an argument: the recursion concerns one particular sequence of bodies.)
+**Searched (22 December 2026, 02:25–03:30 PT).** arXiv interface (7 queries on constant width, Blaschke–Lebesgue, effective radius, completeness; all titles since 2024 read), web search (5 phrasings), the preprint server hexagonmath.org (6 queries), the page of notes of A. Prymak, MathOverflow, the works that cite the paper of the five authors (OpenAlex, 9 entries). No proof of the existence of the limit and no improvement of the constant √3−1 was found. (One automatic summary of a search engine stated that the limit exists "by Fekete's lemma" for Schramm's recursive construction. It gave no source, and the pages it cites do not contain this. It is not an argument: the recursion concerns one particular sequence of bodies.)
 
 **Verdict.** Theorems 1, 2, 3 and Proposition 4: NEW AS FAR AS WE CAN TELL. Credit: the problem and the case β = 0 of Section 5 are Schramm's; the upper bound is due to the five authors.
 

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A.md` (target almost-centered-lambda, problem N029, question (b))
 
-Audited file: `constructor_A.md`, md5 `69b2b2d989201ca1b0866fe9699d1fbf` (unchanged during the audit). Audit: 22 December 2026, 01:20–03:20 PT. No `blind_*` file of this target was opened. The addendum `constructor_A2.md` has its own report, `audit_hostile_A2.md`.
+Audited file: `constructor_A.md`, md5 `69b2b2d989201ca1b0866fe9699d1fbf` (unchanged during the audit). Audit: 22 December 2026, 01:20–03:20 PT; the verdicts are those of the version of 02:49 PT, later changes concern only optional remarks. No `blind_*` file of this target was opened before the verdicts were on file. The addendum `constructor_A2.md` has its own report, `audit_hostile_A2.md`.
 
 ## 1. Verdicts
 
@@ -100,5 +100,7 @@ So the two questions of the source are answered in their main form, but not comp
 File `code_audit_A/N029_text_x.tex`, blocks T1–T5 (heading paragraph, item (v), new item (x), "Still open", credits and audit record). It was compiled in a copy of the present sheet (7 pages, no errors, no undefined references). Core statement:
 
 > For all \(n\ge1\) and \(1<p<\infty\) there is \(c=c(n,p)>0\) such that \(\|M_\lambda f\|_p^p\ge(1+c\lambda^2)\|f\|_p^p\) for every symmetric convex body \(K\subset\mathbb R^n\), every \(\lambda\in(0,1]\) and every \(0\le f\in L^p(\mathbb R^n)\). For Euclidean balls, \(n\ge3\) and \(p>\frac n{n-2}\) the order \(\lambda^2\) is exact. For balls, \(n\ge3\) and \(p=\frac n{n-2}\) we know only \(c\lambda^2\le\varepsilon^*(n,p,\lambda)\le(1+\lambda)^n-1\).
+
+(03:15 PT: the result has been recorded in the meantime as item (xii) of the sheet, md5 `4b6b04a286c327f52eb458e7ee5d6cb7`, with a different sketch of the lower bound and the upper bound \(M_\lambda(u^\alpha)\le(1+C\lambda^2)u^\alpha\) for positive superharmonic \(u\), \(0<\alpha<1\). I have read this item and re-derived the upper bound: correct, and nothing is claimed beyond the proofs.)
 
 Not to be claimed: anything on the dependence of the constants on \(n\); sharpness of \(\lambda^2\) for bodies that are not ellipsoids; the order at \(p=\frac n{n-2}\).

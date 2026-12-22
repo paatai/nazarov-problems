@@ -2,7 +2,7 @@
 
 This answers the question at the end of Section 1 (see optional_E.diff, Proposition 2.11).
 J = (-1/2, 1/2), dl = 1/10, r_j = (-1)^j dl/|j| for 1 <= |j| <= n, r_0 = 1 - (sum of the others),
-R(z) = sum_j r_j/(z - 2 pi j).  R has exactly one zero xi_k in (2 pi k - pi, 2 pi k + pi), 1 <= |k| <= n.
+R(z) = sum_j r_j/(z - 2 pi j).  R has exactly one zero xi_k in (2 pi k - pi/2, 2 pi k + pi/2), 1 <= |k| <= n.
 Z = {0, xi_k (1 <= |k| <= n), 2 pi j (n < |j| <= M)}.  For M -> infinity the normalized even function v
 in the kernel of (D+D*)/2 tends to  const * (1 + r_0 + 2 dl sum_{j<=n} cos(2 pi j x)/j).
 
@@ -35,19 +35,20 @@ def example(n, dl):
         r = np.where(j == 0, 0.0, (-1.0) ** j * dl / np.abs(j))
     r[n] = 1 - r.sum()
     R = lambda z: np.sum(r / (z - 2 * np.pi * j))
-    y = 2 * np.pi * (np.arange(0, n + 1) + 0.5)
+    k1 = np.arange(1, n + 1)
+    y = 2 * np.pi * np.concatenate([k1 - 0.25, k1 + 0.25])
     low = min(R(t) * t for t in y)
     zeros = []
     for k in range(1, n + 1):
         p = 2 * np.pi * k
         left = r[n + k] > 0            # R -> -infinity to the left of the pole
-        a, b = (p - np.pi, p - 1e-9) if left else (p + 1e-9, p + np.pi)
+        a, b = (p - np.pi / 2, p - 1e-9) if left else (p + 1e-9, p + np.pi / 2)
         zeros.append(brentq(R, a, b, xtol=1e-13))
     return r, np.array(zeros), low
 
 
-print("Part 1: n, M, min z R(z) at the half-integers, eigenvalue, |v(0)|, limit by the formula, sup d|v|^2, mean")
-for dl in (0.1, 0.2):
+print("Part 1: n, M, min z R(z) at z = 2 pi (k +- 1/4) (proved: >= 1/10), eigenvalue, |v(0)|, limit by the formula, sup d|v|^2, mean")
+for dl in (0.1,):
     for n, M in ((5, 20), (20, 80), (20, 320), (80, 320), (300, 900)):
         r, z, low = example(n, dl)
         far = 2 * np.pi * np.arange(n + 1, M + 1)

@@ -293,3 +293,13 @@ $\tilde v\approx|1-\lambda|\sigma+|f|\bigl(G(\sigma)-\kappa-\theta\log(Q|f|)\big
 \textbf{Novelty.} Before, only $\liminf C(Q)/(Q\log Q)\ge\frac1{432}$ \cite{Os21} and $C(Q)\lesssim Q\log Q$ \cite{LOP} were known.
 \textbf{What remains.} The exact function $\mathbf B_Q$, and $C(Q)$ for fixed $Q$.
 ```
+
+---
+
+## Errata after the audit (2026-12-22 03:17 PT)
+
+The hostile audit (`audit_hostile_A_asymptotics.md`) and the blind reconstruction (`blind_reconstruction_A_asymptotics.md`) found no mathematical error. The text above is unchanged (md5 before this section: 66eac77ad07b271f28dae5c6c03b75d0); it is to be read with the following corrections.
+
+* **F1 (§5, Remark 4).** The sentence "This suggests C(Q) = θ\*Q(log Q−log log Q+O(1)), which is not claimed" is withdrawn. Computations on finer lattices (`code_audit_A_asymptotics/dp_original.log`) contradict it. Nothing is said about the second term.
+* **F2 (§5, Remark 3).** Theorem 6 of `targets/weak-type-multipliers/constructor_A_twosided.md` is not needed for the line: the lower bound follows from Theorem 2 there (one-sided level sets, signs), and the upper bound for |ε_J| ≤ 1 and two-sided level sets from T_εφ = T_ε^{I_N}φ+r_N on I_N = [0,2^N), r_N → 0.
+* **F3 (§3, last paragraph).** For signs the lower bound also has a direct proof that does not use N026: Section 3 of `audit_hostile_A_asymptotics.md`, and in another way Section 2 of `blind_reconstruction_A_asymptotics.md`.

@@ -1,0 +1,26 @@
+ratios for the kernels (i), (ii), (iii); (iii) has to grow with the number of scales
+  segment                  N =   64 : 0.007 0.011 0.258   (int R^2 = 3.01, Lambda^2 = 4.50)
+  segment                  N =  256 : 0.007 0.011 0.393   (int R^2 = 3.21, Lambda^2 = 4.50)
+  segment                  N = 1024 : 0.007 0.011 0.532   (int R^2 = 3.27, Lambda^2 = 4.50)
+  curve, angle .5 random   N =   64 : 0.004 0.015 0.129   (int R^2 = 3.76, Lambda^2 = 4.52)
+  curve, angle .5 random   N =  256 : 0.004 0.016 0.142   (int R^2 = 4.38, Lambda^2 = 4.92)
+  curve, angle .5 random   N = 1024 : 0.003 0.015 0.131   (int R^2 = 5.69, Lambda^2 = 7.27)
+  curve, angle 1/sqrt j    N =   64 : 0.003 0.012 0.079   (int R^2 = 1.91, Lambda^2 = 4.00)
+  curve, angle 1/sqrt j    N =  256 : 0.004 0.015 0.122   (int R^2 = 3.84, Lambda^2 = 4.59)
+  curve, angle 1/sqrt j    N = 1024 : 0.003 0.014 0.116   (int R^2 = 2.90, Lambda^2 = 4.00)
+  Cantor gaps 1/(j+2)      N =   64 : 0.002 0.015 0.171   (int R^2 = 4.17, Lambda^2 = 9.00)
+  Cantor gaps 1/(j+2)      N =  256 : 0.002 0.012 0.174   (int R^2 = 5.93, Lambda^2 = 18.00)
+  Cantor gaps 1/(j+2)      N = 1024 : 0.002 0.012 0.196   (int R^2 = 9.05, Lambda^2 = 25.00)
+  Cantor gaps .3           N =   64 : 0.002 0.012 0.106   (int R^2 = 6.92, Lambda^2 = 25.00)
+  Cantor gaps .3           N =  256 : 0.002 0.012 0.123   (int R^2 = 16.17, Lambda^2 = 64.00)
+  Cantor gaps .3           N = 1024 : 0.003 0.015 0.146   (int R^2 = 43.67, Lambda^2 = 144.00)
+  four corners             N =   64 : 0.005 0.029 0.109   (int R^2 = 1.51, Lambda^2 = 1.00)
+  four corners             N =  256 : 0.004 0.032 0.131   (int R^2 = 2.01, Lambda^2 = 1.00)
+  four corners             N = 1024 : 0.004 0.034 0.146   (int R^2 = 2.52, Lambda^2 = 1.00)
+random search for large ratios, kernels (i), (ii)
+  kernel (i) N =  64 : largest ratio found 0.007
+  kernel (i) N = 128 : largest ratio found 0.006
+  kernel (i) N = 256 : largest ratio found 0.005
+  kernel (ii) N =  64 : largest ratio found 0.025
+  kernel (ii) N = 128 : largest ratio found 0.022
+  kernel (ii) N = 256 : largest ratio found 0.012

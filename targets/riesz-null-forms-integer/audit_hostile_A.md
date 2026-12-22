@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A.md` (target `riesz-null-forms-integer`; N037, N041, N045, N050, N056, also N046)
 
-VERSION: first version, 02:19 PT, 22 December 2026. Work from 01:16 PT. Audited: `constructor_A.md` (md5 96d1d9280f082fae825d4fba130ea6fe), `code_A/forms_alldim.json` (sha256 1be7eff6…), `code_A/certificates_fd.json` (sha256 fa54b16f…), `code_A/verify_alldim.py`, `code_A/verify_fd.py`. [I] = `targets/riesz-square-function/constructor_A.md`, which I had read line by line for the record of that target.
+VERSION: FINAL, @@TIME@@ PT, 22 December 2026 (first version 02:19 PT). Audited: `constructor_A.md` (md5 96d1d9280f082fae825d4fba130ea6fe), `code_A/forms_alldim.json` (sha256 1be7eff6…), `code_A/certificates_fd.json` (sha256 fa54b16f…), `code_A/verify_alldim.py`, `code_A/verify_fd.py`. [I] = `targets/riesz-square-function/constructor_A.md`, which I had read line by line for the record of that target.
 No `blind_*` file of this target was opened. Scripts and outputs of this audit: `code_audit_A/`.
 
 ---
@@ -18,10 +18,10 @@ No `blind_*` file of this target was opened. Scripts and outputs of this audit: 
 | Proposition 5.1 (14 pairs in fixed dimension) | **VALID**; verified by my own program, by a different method |
 | Theorem 1 (which pairs are positive) | **VALID**. For integers s = n it even gives all pairs with d ≤ 52 (Section 6) |
 | Theorem 2 (all consequences of [I]) | **VALID**; nothing new is needed for integer s |
-| Section 8, item 5 (where the class of kernels ends) | numerical remark; my numerics do not support the suggestion that the method ends near s = 15 (Section 7) |
+| Section 8, item 5 (where the class of kernels ends) | numerical remark, true only for integer exponents (F5). The method does end: see Section 7 |
 | Novelty | new as far as I can tell |
 
-I found no error in a proof. The result is complete for d ≤ 50 (integers: d ≤ 52), for s ≤ 13 and for d−s ≤ 3; it is not a result for all pairs.
+I found no error in a proof. The result is complete for d ≤ 50 (integers: d ≤ 52), for s ≤ 13 and for d−s ≤ 3. It is not a result for all pairs, and by `constructor_A2.md` the method cannot give all pairs: no pair with s ≥ 62, d−s ≥ 36 or with s ≥ 32, d−s ≥ 60 is positive (audited in `audit_hostile_A2.md`: VALID).
 
 # 1. Required fixes (all minor)
 
@@ -29,7 +29,7 @@ I found no error in a proof. The result is complete for d ≤ 50 (integers: d �
 - **F2.** After (2.7): "Let v ≥ −K for all pairs" is not an extra assumption; it follows from (K2), since Q occurs in L only with exponents ≥ −H−K. Say so.
 - **F3.** Section 9 and 12: for d ≥ 51 the range of [I] still adds 3 < d−s ≤ s_d (s_51 = 3.19…). It is empty for integers. The open range is d ≥ 51, s > 13, d−s > s_d, minus the rectangles. The text of Section 12 can stay if it says "among the remaining pairs some are also settled".
 - **F4 (sheets).** On N037 the criterion of Menger curvature type is stated with the explicit kernel B_x of [I]. For the new pairs it holds with B_x+N_x, not with B_x. The sheet must say this. The same holds for the identity on N041.
-- **F5 (wording).** Section 8, item 5: "this suggests … that this class ends between s = 13 and s = 15" is about integer exponents only; see Section 7.
+- **F5 (wording).** Section 8, item 5: "this suggests … that this class ends between s = 13 and s = 15" is about integer exponents only; see Section 7.3.
 
 # 2. The kernels and their multipliers (Section 2 of the text)
 
@@ -38,7 +38,7 @@ I found no error in a proof. The result is complete for d ≤ 50 (integers: d �
   The bounds hold up to and including collinear triangles (D = 0 is harmless, since D/(PQR) is bounded by 4M^{−2} in absolute value: it is −1/ϱ², ϱ the circumradius). Numerically the three quotients converge to constants as μ/M → 10^{−6}, for s = 13 (K = 1), 15, 21, 49 (`aud2_numeric.py`).
 - *Lemma 2.2.* ℓ = u^{−1}F(u,C) with F(0,C) = Σ_k(C²−4)^kW_k(1,0,1) = 0; |Cu|+u² ≤ 0.88. Correct.
 - *Lemma 2.3.* Correct. The Beta integral, the continuation in ζ in the half-strip Re ζ > −1, |Im ζ| < |τ| (β_n decays like e^{−|t|} although its single terms do not), the shift identity αΦ(α,ν)−νΦ(α+1,ν+1)+νΦ(α−1,ν+1) = iτΦ(α,ν), and (q)_n/Γ(q+n) = 1/Γ(q) also for integers q ≤ 0: all recomputed.
-- *Lemma 2.4.* A_{l,n} is right. The Abel limit is legitimate: R_θ ≥ R/2, so (2.4) is a majorant. Gauss' sum needs c−a−b = Δ−u−v > 0. For L = L₀ (2.9) is the multiplier of [I]. (2.10) recomputed (a_j = G_{j+1}/G_j). Direct quadrature of the kernels against (2.9): (13,15), (13,17), (13,30), (15,56), (21,53), (27,53), (37,53), l = 0,1,2,3,5, τ = 0.4, 1.5, 5: relative differences at most 6·10⁻¹² (4·10⁻⁸ for (13,15), where the kernel is most singular).
+- *Lemma 2.4.* A_{l,n} is right. The Abel limit is legitimate: R_θ ≥ R/2, so (2.4) is a majorant. Gauss' sum needs c−a−b = Δ−u−v > 0. For L = L₀ (2.9) is the multiplier of [I]. (2.10) recomputed (a_j = G_{j+1}/G_j). Direct quadrature of the kernels against (2.9): (13,15), (13,17), (13,30), (15,56), (21,53), (27,53), (37,53), (43,57), (49,57), l = 0,1,2,3,5, τ = 0.4, 1.5, 5: relative differences at most 6·10⁻¹² (4·10⁻⁸ for (13,15), where the kernel is most singular).
 - *Lower bounds (A3).* For fixed l: near τ = 0 the factor τη|Γ(x_l−K+iη)|² or τη|G₀|² is ≥ cτ², and ≥ c > 0 for l = 1 (pole of Γ at 0); the polynomial factor is positive on the closed half-line, hence bounded below; for |τ| ≥ 1 Stirling gives a power of |τ|. No uniformity in l is claimed or needed: in [I, Theorem 3] the degree l of ψ is fixed. Correct also for l = 0, where x_0 = −1/2.
 
 # 3. Change of dimension and order (Section 3 of the text)
@@ -51,6 +51,7 @@ I found no error in a proof. The result is complete for d ≤ 50 (integers: d �
   Step 3: the kernels 2(t·t′)C^{n−1}k_nω are positive definite because m′_n ≥ 0 for **all** n; so this lemma can be used only for the form that is positive in all dimensions, and it is used only there. (3.8): the orders of the singularities are as stated; I also checked the uniformity for |t| ≤ 1, where t′ = 0 and w = 0 merge. Correct.
   Numerical test of (3.6), j = 0.3, 0.5, 0.8: the vertex sum of the continued kernel is the multiple (3.4) of p_s with relative error below 10⁻⁷; the same for j = 1, 1.7, 2.5, 4 within the accuracy of the quadrature (`aud3_order.py`).
 - *A second proof for s ≤ 13.* Remark 3.6 (m_n = Σ_kw_{n,k}m′_{n+2k}, w_{n,k} > 0 for all real j > 0) follows from the binomial formula, the moments of (1−ξ²)^{(j−3)/2} and two Beta integrals; I derived it independently. It shows m_n > 0 for all n at once, for every real j ∈ (0,12), hence positivity in every dimension d > s. This confirms Theorem 1(a) by a route that does not use Lemma 3.4 or Step 3 of Lemma 3.5.
+  Numerically (`aud3_order.py`): the kernel (3.6) at given triangles agrees with ΣC^nk_n, k_n the inverse transform of m_n, for j = 0.4, 0.7 (relative difference < 10⁻⁹) and j = 2.5 (2·10⁻⁵, the accuracy of the quadrature). For the new pairs (6,12), (6.5,13), (7.5,15), (12.5,16), (12.5,40), (9.3,31), (3.7,60), (11.99,25) all multipliers at l ≤ 4 and five values of τ are positive, while the kernel of [I] has b_0(0.1) < 0 for all of them except (12.5,16).
 
 # 4. The certificates (Sections 4 and 5 of the text)
 
@@ -75,29 +76,19 @@ Planes: for integer s = n an n-plane must be in the null space. Indeed b_l(0) = 
 (a), (b), (c), (d) and the table of intervals recomputed by hand and by enumeration (all d ≤ 50, s in steps of 1/20): no gap. For integers s = n the rectangles (d) cover more: **all pairs with d ≤ 52**. For d = 53 the integers n = 20, 22, …, 38, 44 remain open; the first open integer pair is (20,53).
 Open: d ≥ 51, s > 13, d−s > s_d, minus the rectangles; for integers d ≥ 53, n ≥ 14, d−n ≥ 4, minus the rectangles. This is an infinite set (all large s and large d−s), so the distance to "all pairs" is not a matter of more certificates of the present kind.
 
-# 7. Is there an obstruction?
+# 7. How far is it from all pairs, and is there an obstruction?
+
+**Answer.** Yes, there is an obstruction when s and d−s are both large; the method cannot give all pairs.
 
 **7.1. A criterion (proved).** *Let T be a function on 𝒯, symmetric in P,Q,R, homogeneous of degree s−d, |T| ≤ C(16A²)^{(s−d)/2} (A the area), and let θ(t,C) = T(e^t,e^{−t},2cosh t−C). Suppose that (t,ω′) ↦ θ(t,2ω·ω′) is integrable on ℝ×S^{d−1}, that its transforms θ̂_l(τ) are ≥ 0 for all l and τ, that θ̂_1(0) = 0, and that θ̂_l ≢ 0 for some l. Then (s,d) is not positive.*
 Proof. Integrate B·T over the space of triangles modulo similarity with the invariant measure (16A²)^{(d−3)/2}dPdQdR. By (A2) and s > 1 the integral converges absolutely. T and the measure are symmetric, so the integral is one third of the integral of c_Bp_sT. Each of the three terms of p_sT is integrable (½(P+Q−R)(PQ)^{−H} is C/2 on the cylinder), and they have the same integral, a multiple of θ̂_1(0) = 0. By Plancherel the integral of B·T is also a sum over l of positive multiples of ∫b̂_l(τ)θ̂_l(τ)dτ > 0. Contradiction. ∎
 The function T₀ = (16A²)^{(s−d)/2} ("s-planes of fractional dimension") is not integrable in t: θ is independent of t, even in C, with positive coefficients in every even degree. With a symmetric truncation (largest side at most Λ times the smallest, Λ → ∞) the same argument gives ∫B·T₀ = 0, that is b_l(0) = 0 for all even l, for **every** kernel with (A1)–(A3). This explains the factor τ².
 
-**7.2. Numerical search for T** (dimension infinity, where positivity is hardest; T = T₀·G, a part independent of t being allowed as for T₀, G a polynomial of degree ≤ 6 in ∏cos A_i and in ∏sin A_i, A_i the angles; n ≤ 3·10⁵, τ ≤ 6000). The smallest possible value of the normalized integral of p_sT, which would be 0 for an obstruction:
+**7.2. The obstruction exists.** After the first version of this report the constructor found functions T of the kind 7.1 (finite sums of P^{−a₁}Q^{−a₂}R^{−a₃}, symmetrized, a_j < (d−s)/2) for (s,d) = (31,91), (61,97), (101,202). With Theorem 3 it follows that no pair with s ≥ 62, d−s ≥ 36, or with s ≥ 32, d−s ≥ 60, is positive; moreover only the trivial decomposition of p_s is positive semi-definite there. I audited this separately, with my own exact program for the certificates: `audit_hostile_A2.md`, verdict VALID.
+My own earlier search (dimension infinity, a smaller class of test functions T, n ≤ 3·10⁵, τ ≤ 6000; `lead_dual.py`) is consistent with it. The smallest value of the normalized integral of p_sT, which is 0 for an obstruction, was .255, .180, .144, .125, .085, .066, .004 for s = 5, 9, 13, 15, 21, 31, 61.
 
-| s | 5 | 9 | 13 | 14 | 15 | 17 | 21 | 31 | 61 | 121 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| degree ≤ 3 | .289 | .217 | .198 | .195 | .193 | .190 | .189 | .185 | .175 | .166 |
-| degree ≤ 6 | .255 | .180 | .144 | .134 | .125 | .106 | .085 | .066 | .004 | .046 |
-
-It decreases slowly with s and with the degree, without a jump between s = 13 and s = 15. **No obstruction was found**; it is not excluded for large s.
-
-**7.3. The class (K1), (K2) is not the largest possible.** The bounds (A2) allow all real exponents u, v ∈ {0}∪[½,∞) (for ½ ≤ v < 1 with Σ_uβ(u,v) = 0). A linear programme in dimension infinity (largest t with m_n(τ) ≥ t·(natural size); n ≤ 2·10⁴, τ ≤ 3·10⁴; own normalization; not a proof):
-
-| | integer exponents, K = 2 | half-integer exponents, K = 2 |
-|---|---|---|
-| s = 13 | +0.21 | +0.98 |
-| s = 15 | −0.61 | −0.06 (coefficients bounded by 10⁵) |
-
-So for s = 15 the failure reported in Section 8 of the text comes at least partly from the restriction to integer exponents. With half-integer exponents two families of Gamma factors occur, so a proof would need more than polynomials. This is a lead for the work on all pairs.
+**7.3. What remains undecided for the method.** For d ≥ 51: (a) s ≥ 62 and 3 < d−s < 36; (b) 32 ≤ s < 62 and 3 < d−s < 60; (c) 13 < s < 32 and d−s > 3; in each case minus the rectangles of Section 6 (and minus the pairs s = 31, d ≥ 91 and s = 61, d ≥ 97). These sets are infinite. Numerical indications (linear programmes on grids, not proofs):
+@@NUM@@
 
 # 8. Novelty
 

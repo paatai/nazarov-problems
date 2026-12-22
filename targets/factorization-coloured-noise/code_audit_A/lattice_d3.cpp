@@ -40,27 +40,41 @@ static void p2l(int B,int Mmax,const Tilt&t,const Tilt&u,vector<double>&G,vector
   Box g(B); g.at({0,0,0})=c[2][0]/(c10*c10)-1; Gh[1]=c[0][2]/(c01*c01)*(1+g.at({0,0,0}).real());
   for(int M=2;M<=Mmax;M++){g=fwd(g,t,u,D,one); for(size_t i=0;i<g.x.size();i++) g.x[i]+=sb.x[i]; Gh[M]=c[0][2]/(c01*c01)*(1+g.at({0,0,0}).real());}}
 int main(int argc,char**argv){
-  double b=0.55,kap=0.6; double uv[3]={-1,0.2,1.6},up[3]={0.5,0.3,0.2}; // skewed three-valued noise
+  double b=argc>3?atof(argv[3]):0.55,kap=0.6; double uv[3]={-1,0.2,1.6},up[3]={0.5,0.3,0.2}; // skewed three-valued noise
   for(int i=0;i<5;i++)for(int j=0;j<5;j++){c[i][j]=0; for(int k=0;k<3;k++) c[i][j]+=up[k]*exp(b*(i+kap*j)*uv[k]);}
   double p0=0.25; p[0]=p0; for(int e=1;e<7;e++) p[e]=(1-p0)/6;
   int Bl=argc>1?atoi(argv[1]):40, Ml=argc>2?atoi(argv[2]):160; printf("drift m = %.6f e1;  c11/(c10 c01)=%.4f\n",vel(0),c[1][1]/(c[1][0]*c[0][1]));
+  if(argc>4){ // series mode: <X^2>_n for all n<=Nmax at the end point z=0 (velocity 0), for a sharp extrapolation
+    int Nmax=atoi(argv[4]),Lp=16,B=16,L2=34; double th=solve(0.0); Tilt t=mk(th); auto D=defects(t,t); vector<double> X2(Nmax+1,0),K(Nmax+1,0),G,Gh; p2l(Bl,Ml,t,t,G,Gh);
+    for(int M=8;M<=Ml;M+=M<40?4:20) printf("G %d %.10f %.10f\n",M,G[M],Gh[M]);
+    auto grid=[&](int L,auto fn){double f=2*M_PI/L; for(int i=0;i<=L/2;i++)for(int j=0;j<=L/2;j++)for(int k=j;k<=L/2;k++) fn((i==0||2*i==L?1:2)*(j==0||2*j==L?1:2)*(k==0||2*k==L?1:2)*(j==k?1:2)*1.0,phase(f*i,f*j,f*k));};
+    grid(L2,[&](double mult,Ph ph){C lam=0,s=0; for(int a=0;a<7;a++){lam+=t.w[a]*ph.z[a]; s+=t.q[a]*ph.z[a];} C q=c[1][0]*c[0][1]*s/t.L; for(int n=1;n<=Nmax;n++){K[n]+=mult*q.real(); q*=lam;}});
+    grid(Lp,[&](double mult,Ph ph){Box x=start(B,t,t,ph); X2[1]+=mult*(x.at({0,0,0})*c[0][2]).real(); for(int n=2;n<=Nmax;n++){x=fwd(x,t,t,D,ph); X2[n]+=mult*(x.at({0,0,0})*c[0][2]).real();}});
+    for(int n=4;n<=Nmax;n++){double k=K[n]/pow(L2,3); printf("X %d %.10f\n",n,X2[n]/pow(Lp,3)/(k*k));} return 0; }
   int Ns[3]={32,64,96}; double vs[3]={0.0,0.25,-0.25};
   for(int iv=0;iv<3;iv++){ double v=vs[iv],th=solve(v); Tilt t=mk(th),z=mk(0); vector<double> G,Gh,G0,Gh0,X0,Xh0; p2l(Bl,Ml,t,t,G,Gh); p2l(Bl,Ml,z,z,G0,Gh0); p2l(Bl,Ml,t,z,X0,Xh0);
-    auto lim=[&](vector<double>&g){int M=Ml,m=Ml/4; double r=2.0; /* error ~ M^{-1/2} */ return (r*g[M]-g[m])/(r-1);};
+    auto lim=[&](vector<double>&g){ // error c M^{-1/2}+c' M^{-3/2}
+      int M=Ml,m=Ml/4,k=Ml/2; double a1=1/sqrt(M),b1=pow(M,-1.5),a2=1/sqrt(k),b2=pow(k,-1.5),a3=1/sqrt(m),b3=pow(m,-1.5); double p1=g[M]-g[k],p2=g[M]-g[m],A1=a1-a2,B1=b1-b2,A2=a1-a3,B2=b1-b3,det=A1*B2-A2*B1,x=(p1*B2-p2*B1)/det,y=(A1*p2-A2*p1)/det; return g[M]-x*a1-y*b1;};
     double g=lim(G),gh=lim(Gh); printf("\nv=%.2f theta=%.6f  second moments: <Z_M^2>=%.6f (M=%d), limit %.6f; backwards %.6f, limit %.6f; product of the limits %.6f\n",v,th,G[Ml],Ml,g,Gh[Ml],gh,g*gh);
     double tiltdist=lim(G)-2*lim(X0)+lim(G0); printf("  squared L2 distance of the tilted and untilted forward limits: %.6f\n",tiltdist);
-    for(int in=0;in<3;in++){int N=Ns[in],M=N/8,Lp=N<=32?12:(N<=64?14:16),B=N<=32?10:(N<=64?13:15); auto D=defects(t,t),Dz=defects(t,z); double X2=0,XY=0,XY0=0,K=0; double zz=N*v;
+    double xs[3],ns[3];
+    for(int in=0;in<3;in++){int N=Ns[in],M=N/8,Lp=N<=32?12:(N<=64?14:16),B=N<=32?10:(N<=64?13:16); auto D=defects(t,t),Dz=defects(t,z); double X2=0,XY=0,XY0=0,K=0; double zz=N*v;
+      // two Fourier grids: the pinned pair has a narrow law (Lp points per coordinate), the single walk a wide one (L2 points)
+      int L2=N<=32?20:(N<=64?28:34),Bw=12;
       auto cross=[&](const Tilt&u,const vector<Def>&DD,const Ph&ph,C lam){ // first replica tilt t, second replica tilt u on the two windows
-        Box x=start(B,t,u,ph); for(int k=2;k<=M;k++) x=fwd(x,t,u,DD,ph); C Lh=0; int S=x.S; C tot=0; for(auto&q:x.x) tot+=q;
+        Box x=start(Bw,t,u,ph); for(int k=2;k<=M;k++) x=fwd(x,t,u,DD,ph); C Lh=0; C tot=0; for(auto&q:x.x) tot+=q;
         for(int e=0;e<7;e++){double fr=single(e)*c[0][1]; C s=tot*fr; auto corr=[&](V d){V si[3]={E[e],e1,add(d,e1)}; int ty[3]={0,1,1}; return wt(si,ty,3)-fr;}; V d0={0,0,0},d1=sub(E[e],e1); s+=x.at(d0)*corr(d0); if(!(d1==d0)) s+=x.at(d1)*corr(d1); Lh+=s*t.q[e]/t.L*ph.z[e];}
-        Box y(B); y.at({0,0,0})=c[0][2]; for(int k=1;k<M;k++) y=bwd(y,t,u,DD,ph); C Rh=0; C toty=0; for(auto&q:y.x) toty+=q;
+        Box y(Bw); y.at({0,0,0})=c[0][2]; for(int k=1;k<M;k++) y=bwd(y,t,u,DD,ph); C Rh=0; C toty=0; for(auto&q:y.x) toty+=q;
         for(int e=0;e<7;e++){double fr=single(e)*c[1][0]; C s=toty*fr; auto corr=[&](V d){V si[3]={E[e],e1,add(E[e],d)}; int ty[3]={0,1,0}; return wt(si,ty,3)-fr;}; V d0={0,0,0},d1=sub(e1,E[e]); s+=y.at(d0)*corr(d0); if(!(d1==d0)) s+=y.at(d1)*corr(d1); Rh+=s*t.q[e]/t.L*ph.z[e];}
         return Lh*pow(lam,N-2*M-1)*Rh*u.s0/u.L;};
-      for(int i=0;i<=Lp/2;i++)for(int j=0;j<=Lp/2;j++)for(int k=j;k<=Lp/2;k++){ double mult=(i==0||2*i==Lp?1:2)*(j==0||2*j==Lp?1:2)*(k==0||2*k==Lp?1:2)*(j==k?1:2); double f=2*M_PI/Lp; Ph ph=phase(f*i,f*j,f*k); C lam=0,s=0; for(int e=0;e<7;e++){lam+=t.w[e]*ph.z[e]; s+=t.q[e]*ph.z[e];}
-        C e=polar(1.0,-f*i*zz); K+=mult*(c[1][0]*c[0][1]*s/t.L*pow(lam,N-1)*e).real();
-        XY+=mult*(cross(t,D,ph,lam)*e).real(); XY0+=mult*(cross(z,Dz,ph,lam)*e).real();
-        Box x=start(B,t,t,ph); for(int n=2;n<=N;n++) x=fwd(x,t,t,D,ph); X2+=mult*(x.at({0,0,0})*c[0][2]*e).real(); }
-      double V3=pow(Lp,3); K/=V3; X2/=V3*K*K; XY/=V3*K*t.r*t.r; XY0/=V3*K*z.r*z.r;
-      double Y2=G[M]*Gh[M],Y20=G0[M]*Gh0[M];
+      auto grid=[&](int L,auto fn){double f=2*M_PI/L; for(int i=0;i<=L/2;i++)for(int j=0;j<=L/2;j++)for(int k=j;k<=L/2;k++) fn((i==0||2*i==L?1:2)*(j==0||2*j==L?1:2)*(k==0||2*k==L?1:2)*(j==k?1:2)*1.0,phase(f*i,f*j,f*k),polar(1.0,-f*i*zz));};
+      grid(L2,[&](double mult,Ph ph,C e){C lam=0,s=0; for(int a=0;a<7;a++){lam+=t.w[a]*ph.z[a]; s+=t.q[a]*ph.z[a];} K+=mult*(c[1][0]*c[0][1]*s/t.L*pow(lam,N-1)*e).real();
+        if(pow(abs(lam),N-2*M-1)>1e-12){XY+=mult*(cross(t,D,ph,lam)*e).real(); XY0+=mult*(cross(z,Dz,ph,lam)*e).real();}});
+      grid(Lp,[&](double mult,Ph ph,C e){Box x=start(B,t,t,ph); for(int n=2;n<=N;n++) x=fwd(x,t,t,D,ph); X2+=mult*(x.at({0,0,0})*c[0][2]*e).real();});
+      double V3=pow(L2,3); K/=V3; X2/=pow(Lp,3)*K*K; XY/=V3*K*t.r*t.r; XY0/=V3*K*z.r*z.r;
+      double Y2=G[M]*Gh[M],Y20=G0[M]*Gh0[M]; xs[in]=X2; ns[in]=N;
       printf("  N=%3d M=%2d: <X^2>=%.6f  <XY>=%.6f  <Y^2>=%.6f  <(X-Y)^2>=%.6f (times sqrt M: %.4f) | untilted windows: <(X-Y0)^2>=%.6f\n",N,M,X2,XY,Y2,X2-2*XY+Y2,(X2-2*XY+Y2)*sqrt(M),X2-2*XY0+Y20); fflush(stdout);}
+    // fit <X^2>_N = A + B/sqrt N + C/N
+    double a[3][4]; for(int i=0;i<3;i++){a[i][0]=1;a[i][1]=1/sqrt(ns[i]);a[i][2]=1/ns[i];a[i][3]=xs[i];} for(int i=0;i<3;i++){double q=a[i][i]; for(int j=0;j<4;j++)a[i][j]/=q; for(int k=0;k<3;k++)if(k!=i){double r=a[k][i]; for(int j=0;j<4;j++)a[k][j]-=r*a[i][j];}}
+    printf("  extrapolation of <X^2> (fit A+B/sqrt N+C/N): %.5f, to be compared with the product of the limits %.5f\n",a[0][3],g*gh); fflush(stdout);
   } }

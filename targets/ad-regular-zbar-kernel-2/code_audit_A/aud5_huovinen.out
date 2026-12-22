@@ -1,0 +1,7 @@
+m1, m2 = (8, 32), double steps 1,      64 segments: E|T_K 1|^2 =   4.34, imaginary part 0.46 (increase 0.46);  kernel xy^2/|z|^4: 0.0124
+m1, m2 = (8, 32), double steps 2,    4096 segments: E|T_K 1|^2 =   5.46, imaginary part 1.17 (increase 0.71);  kernel xy^2/|z|^4: 0.0230
+m1, m2 = (8, 32), double steps 3,  262144 segments: E|T_K 1|^2 =   6.58, imaginary part 1.87 (increase 0.71);  kernel xy^2/|z|^4: 0.0292
+m1, m2 = (32, 128), double steps 1,     256 segments: E|T_K 1|^2 =   6.49, imaginary part 1.53 (increase 1.53);  kernel xy^2/|z|^4: 0.0031
+m1, m2 = (32, 128), double steps 2,   65536 segments: E|T_K 1|^2 =   9.39, imaginary part 3.12 (increase 1.59);  kernel xy^2/|z|^4: 0.0064
+m1, m2 = (128, 512), double steps 1,    1024 segments: E|T_K 1|^2 =   7.26, imaginary part 2.11 (increase 2.11);  kernel xy^2/|z|^4: 0.0009
+m1, m2 = (128, 512), double steps 2, 1048576 segments: E|T_K 1|^2 =  11.82, imaginary part 4.60 (increase 2.48);  kernel xy^2/|z|^4: 0.0018

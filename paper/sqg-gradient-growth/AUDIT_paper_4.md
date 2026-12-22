@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 4 (hostile), version 2 of `paper/sqg-gradient-growth` (problem N165)
 
-22 December 2026, 02:13 PT – @@TIME@@ PT. Read for context: STATUS.md, REVISIONS.md (state of 02:10 PT), `targets/ROLES.md`, `targets/sqg-gradient-growth-2/AUDIT.md`. `AUDIT_paper_3.md` was not opened.
+22 December 2026, 02:13 PT – 03:18 PT. Read for context: STATUS.md, REVISIONS.md (state of 02:10 PT), `targets/ROLES.md`, `targets/sqg-gradient-growth-2/AUDIT.md`. `AUDIT_paper_3.md` was not opened.
 
 **Versions.** The audited file is `main.tex` with md5 c0fbe144fc208141b42b19e5fcb8d285 (11 pages). At 03:00 PT, before this report was finished, both audits were merged; the folder now contains `main.tex` with md5 077bc4faf5dbc00844b0e69fe63b63f2. That merge used my `fixes.diff` of 02:35 PT and a draft of this report with empty fields. This is the final report; it replaces that draft, and the verdict and the fixes are the same. The merged version was checked separately, see Section 8.
 
@@ -106,7 +106,12 @@ The proof is complete and I have checked every line; it needs a second reader, s
 |---|---|
 | audited `main.tex` | c0fbe144fc208141b42b19e5fcb8d285 |
 | merged `main.tex` (checked in Section 8) | 077bc4faf5dbc00844b0e69fe63b63f2 |
-@@FILES@@
+| `code_audit4/fixes.diff` (against c0fbe144…) | a0ba1e1a0e200663a50e233dddf404c7 |
+| `code_audit4/optional_equality.diff` (against 077bc4fa…) | 3c8c08ffda6737032d7e31492a2365e2 |
+| `code_audit4/checks.py` | f403e9ad25a749aff10e9b5b640779ad |
+| `code_audit4/results.txt` | 04acd7c8546d626c9ef949e5bae43866 |
+| `code_audit4/simulate.py` | d717848704602340c0b38dbab3871791 |
+| `code_audit4/simulation.txt` | 8281a32c65364647238eda51000d5539 |
 
 STATUS.md records the md5 fadabd8c21d675d619f0b73a2eddbf80 of the draft of this report and says that the file with the proof of G_𝕋 = G_ℝ is not in the folder. Both entries are outdated by the present files; I have not edited STATUS.md.
 
