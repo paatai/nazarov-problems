@@ -1,0 +1,108 @@
+% Curated by Paata Ivanisvili
+% Text for the N098 sheet from hostile audit A of targets/landis-split-potentials/constructor_A.md (md5 4cdfb05edb171552b61a152ccf36f425).
+% RECOMMENDATION OF THE AUDIT: a remark only. The header line "Our progress: No progress yet." and the disc stay as they are.
+% The sections "Statement" and "Previous results" are not changed; the credit for the claimed counterexample stays as it is.
+% Macros and environments used: only those of the sheet. New labels in the bibliography: Sit23, Elt20, AN63.
+% Use this text only after the blind reconstruction of Theorem 1, Corollary 2 and Theorem 3 has also succeeded.
+
+% ======================================================================================================================
+% (A) HEADER LINE (unchanged)
+% ======================================================================================================================
+% \textbf{Our progress:} No progress yet.
+%
+% Only if the coordinator decides for the half disc, this line may be used instead (nothing stronger):
+% \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest; for real potentials a direct
+% application of the spectral theorem) --- the strong form holds for potentials $V_1(x_1)+V_2(x_2,\dots,x_n)$ on the whole space, and the
+% weak form holds if $V$ has this form only in a half-space $\{x_1>R\}$ --- see the section \emph{Our progress} below.
+
+% ======================================================================================================================
+% (B) SECTION (replaces the present section "Our progress")
+% ======================================================================================================================
+\section{Our progress}
+No progress yet on the question for general potentials. We record a remark on a special class of potentials.
+
+\begin{quote}
+\textbf{Remark (potentials that split off one variable).} Let $n\ge2$ and write $x=(x_1,x')\in\R\times\R^{n-1}$. Let
+$V_1\in L^\infty(\R)$ and $V_2\in L^\infty(\R^{n-1})$; both may be complex-valued.
+\begin{itemize}
+\item[(i)] \emph{Whole space, exponential decay.} Let $|V_1-c|\le p$ a.e.\ for some $c\in\C$, $p\ge0$. If
+$\Delta u+\bigl(V_1(x_1)+V_2(x')\bigr)u=0$ in $\R^n$ and $|u(x)|\le C_0e^{-\kappa|x_1|}$ for some $C_0<\infty$ and some
+$\kappa>\sqrt{2p}$, then $u\equiv0$. Nothing is assumed about the decay in $x'$, and $V_2$ does not enter the constant. The bound on
+$\kappa$ is optimal: for all $n\ge2$, $p>0$ and $0<\kappa<\sqrt{2p}$ there are real bounded $V_1$, $V_2$ with $|V_1|\le p$ and a real solution
+$u\not\equiv0$ with $|u(x)|\le C_0e^{-\kappa|x_1|-|x'|}$.
+\item[(ii)] \emph{Half-space, superexponential decay.} Let $V\in L^\infty(\R^n)$, and suppose that $V(x)=V_1(x_1)+V_2(x')$ for a.e.\ $x$
+with $x_1>R$; for $x_1<R$ the potential is arbitrary. Let $\Delta u+Vu=0$ in $\R^n$. If $V_2$ is real and
+$\sup_x|u(x)|e^{\kappa|x|}<\infty$ for every $\kappa>0$, or if $V_2$ is complex and $|u(x)|\le\exp(-|x|^{1+\varepsilon})$ for some
+$\varepsilon>0$ and all large $|x|$, then $u\equiv0$.
+\end{itemize}
+
+\emph{Consequences for the question.} Let $|V|\le1$. If $V=V_1(x_1)+V_2(x')$ in $\R^n$, then the strong form holds with every $C>\sqrt2$,
+because for almost every $x_0'$ we have $|V_1+V_2(x_0')|\le1$ a.e., so that $p\le1$. If $V=\sum_jV_j(x_j)$ is real, then every $C>\sqrt{2/n}$
+is enough, because the oscillations of the $V_j$ add up to that of $V$, so one of them is at most $2/n$. The weak form holds for every
+potential that has, after a rotation, the form $V_1(x_1)+V_2(x')$ in some half-space $\{x_1>R\}$. The remark says nothing about other
+potentials. It is independent of the unrefereed claim \cite{FI26} recorded above; if that claim is correct, the potentials
+constructed there do not have this form in any half-space.
+\end{quote}
+
+\noindent\emph{Proof for real potentials and decay in all directions.} Put $t=x_1$ and $A=-\Delta'-V_2$, a self-adjoint operator in
+$L^2(\R^{n-1})$. The equation is $\partial_t^2u=(A-V_1(t))u$. In a spectral representation of $A$, almost every component $\theta(t)$ of
+$u(t,\cdot)$ satisfies $\theta''=(a-V_1(t))\theta$ with a real number $a$, and inherits the decay of $u$ in the mean. By Gronwall's
+inequality a nonzero $\theta$ cannot decay faster than every exponential; so $u=0$ for $x_1>R$ in (ii), and $u\equiv0$ by unique
+continuation. In (i) we may take $c=0$ and $p>0$. If $\theta\not\equiv0$, multiply the equation by $\bar\theta$ and integrate over $\R$:
+this gives $a\le p$. Let $\nu^2=3p-a\ge2p$ and $S=|\theta'|^2+\nu^2|\theta|^2$. Then
+\[
+|S'|=2\bigl|\mathrm{Re}\,\overline{\theta'}\,(\nu^2+a-V_1)\theta\bigr|\le\frac{4p}{\nu}\,S\le2\sqrt{2p}\,S ,
+\]
+so $S(t)\ge S(0)e^{-2\sqrt{2p}\,|t|}$, which contradicts the decay with $\kappa>\sqrt{2p}$.
+
+\smallskip
+\noindent\emph{Outline of the proof in general.} For complex $V_2$, or if nothing is assumed about the decay in $x'$, we separate the
+variable $x_1$ instead. (i) Let $c=0$. For $E\in\C$ let $\psi$ be a solution of $\psi''+(V_1+E)\psi=0$ with fixed Cauchy data at $0$, and
+let $\hat u(E,x')=\int_\R u(t,x')\psi(t)\,dt$. If $\kappa>\sqrt{2p}$, this integral converges and is analytic in $E$ in a connected
+neighbourhood $\mathcal O$ of the set $\{s+w:\ s\ge0,\ |w|\le p\}$, which contains the numerical range of $H=-\partial_1^2-V_1$. As a
+function of $x'$ it is bounded and solves $(-\Delta'-V_2+E)\hat u=0$. So by the maximum principle it vanishes if $\mathrm{Re}\,E$ is large,
+and then for all $E\in\mathcal O$. It follows that $(H-E)^{-1}u(\cdot,x')$ extends to a bounded entire function of $E$, which tends to $0$ as
+$E\to-\infty$. So $u(\cdot,x')=0$. For the optimality let $V_1=p$ on a long interval and $V_1=-p$ outside, and multiply the ground state of
+$H$ by $\exp(-\sqrt{1+|x'|^2})$.
+
+(ii) Let $V_2$ be complex and $t_0>R$. The same integrals over $(t_0,\infty)$ give two entire functions $F(E)$ with values in
+$L^2(\R^{n-1})$, for which $(-\Delta'-V_2+E)F(E)$ is equal to $u(t_0,\cdot)$ and to $-\partial_1u(t_0,\cdot)$, respectively. The numerical range of
+$-\Delta'-V_2$ shows that they are bounded outside a half-strip $\{\mathrm{Re}\,E<C,\ |\mathrm{Im}\,E|<C\}$, and the
+Phragm\'en--Lindel\"of principle gives a bound inside. So $F=0$, the Cauchy data vanish for every $t_0>R$, and $u\equiv0$ by unique continuation.
+
+\smallskip
+\noindent\emph{Credit and limits.}
+\begin{itemize}
+\item For continuous $V=V_1(x_1)$ with $|V_1|\le\lambda^2$, outside a ball and for decay $e^{-(\lambda+\varepsilon)|x|}$, the result is
+due to Sitnik \cite[Theorem~1]{Sit23}. He also states, without proof, that his results carry over to sums of functions of one variable
+\cite[\S3]{Sit23}. In contrast to his theorem, (i) concerns solutions in the whole space.
+\item For bounded potentials that are periodic in $x'$, real or complex and without any splitting, Elton \cite[Theorem~1.1]{Elt20} excludes
+superexponential decay in a half-space if $n=2$; for $n=3$ he needs a rational lattice and a weight in $x'$ in the decay condition. If $V_2$
+is real and $V_1$ is constant for $x_1>R$, then (ii) follows from the convexity theorem of Agmon and Nirenberg
+\cite[Theorem~1.6]{AN63}.
+\item For real potentials the proof is a direct application of the spectral theorem, and we do not claim that the idea is new. We did
+not find the statements for complex potentials, or for decay in the direction $x_1$ only, in the literature.
+\item By Meshkov's example \cite{Mes92} one variable cannot be replaced by two for complex potentials: if $\Delta f+Wf=0$ in $\R^2$ and
+$|f(y)|\le e^{-c|y|^{4/3}}$, then $f(y)f(z)$ has the same decay in $\R^4$ and solves the equation with the potential $W(y)+W(z)$.
+\end{itemize}
+
+\noindent\emph{What remains.} The question for all potentials that do not split. For potentials that split we do not treat exponential decay in
+half-spaces and in the exterior of a ball.
+
+% ======================================================================================================================
+% (B') OPTIONAL: supplement S1 of the audit (complete proof in audit_hostile_A.md, Section 7; not among the audited claims, not checked by anybody
+% else; use it only after an independent check). In (ii) replace
+%   "or if $V_2$ is complex and $|u(x)|\le\exp(-|x|^{1+\varepsilon})$ for some $\varepsilon>0$ and all large $|x|$"
+% by
+%   "or if $V_2$ is complex and $|u(x)|\le\exp(-C|x|\sqrt{\log|x|})$ for all large $|x|$, where $C$ depends only on $\|\mathrm{Im}\,V_2\|_\infty$
+%   (this is the rate of Theorem~1.1 of \cite{LMNN25})".
+
+% ======================================================================================================================
+% (C) NEW BIBLIOGRAPHY ENTRIES (add at the end of the list)
+% ======================================================================================================================
+\bibitem{Sit23} S.~M.~Sitnik, \emph{On the decay rate of solutions to the stationary Schr\"odinger equation with a potential depending on
+one variable} (Russian), Itogi Nauki i Tekhniki. Sovrem.\ Mat.\ Pril.\ Temat.\ Obz.\ \textbf{225} (2023), 115--122.
+\bibitem{Elt20} D.~M.~Elton, \emph{Decay rates at infinity for solutions to periodic Schr\"odinger equations}, Proc.\ Roy.\ Soc.\ Edinburgh
+Sect.~A \textbf{150} (2020), no.~3, 1113--1126; arXiv:1703.06194.
+\bibitem{AN63} S.~Agmon, L.~Nirenberg, \emph{Properties of solutions of ordinary differential equations in Banach space}, Comm.\ Pure Appl.\
+Math.\ \textbf{16} (1963), 121--239.

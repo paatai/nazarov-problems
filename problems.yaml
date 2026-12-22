@@ -2392,6 +2392,9 @@ problems:
   - label: 'I. Kukavica, Q. Xu, unrefereed 2026 preprint — claims a negative answer: real planar solutions decaying like exp(−c|x|√log|x|)'
     url: https://arxiv.org/abs/2611.33801
     locator: Thm 4 (decay at infinity)
+  - label: 'A. Fernández-Bertolin, L. Roncal, D. Stan, survey, RIMS Kôkyûroku Bessatsu B99 (2026) — reports a private communication of A. Logunov and F. Nazarov (2024): a real nonzero u with |Δu| ≤ |u| and |u(x)| ≤ C exp(−c|x|√log|x|), which disproves the exponential form in the plane; no text of the example is available to us'
+    url: https://arxiv.org/abs/2412.00788
+    locator: introduction (acknowledgments) and the remark after the theorem of Logunov–Malinnikova–Nadirashvili–Nazarov
 - id: N098
   slug: landis-conjecture-for-real-potentials-in-dimensi
   title: Landis' conjecture for real potentials in dimensions $n\ge3$

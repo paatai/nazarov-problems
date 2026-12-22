@@ -84,6 +84,9 @@ with $u(0)=\|u\|_\infty=1$ and $\|V\|_\infty\le1$, such that for some $c>0$ and 
 for real potentials.'' (Their sign convention $\Delta u=Vu$ is equivalent, replacing $V$ by $-V$.) They also claim that
 the local bound $\exp(-CR\log^{3/2}R)$ of \cite{LMNN25} is sharp and that the vanishing order for $|V|\le M$ is
 $\asymp\sqrt{M\log M}$. If correct, Theorem~1.1 of \cite{LMNN25} is sharp up to constants and the conjecture is false.
+\item \emph{An unpublished counterexample.} The survey \cite{FSR26} (introduction, and the remark after its statement of Theorem~1.1 of \cite{LMNN25}) reports a private communication
+of A.~Logunov and F.~Nazarov (2024): ``F.~Nazarov sent us an example of a real non-zero function satisfying $|\Delta u|\le|u|$ and $|u(x)|\le C\exp[-c|x|\log^{1/2}|x|]$, therefore showing
+the optimality of Theorem [1.1 of \cite{LMNN25}] and hence disproving the (strong) Landis' conjecture in the plane.'' We have not seen a text with this example.
 \item \emph{Why not counted as solved}: the preprint is unrefereed and 11 days old (as of Dec.~6, 2026), has no
 citations and no independent check, and its acknowledgments state: ``The authors have used AI tools to assist with the
 proofs and writing.''
@@ -93,7 +96,60 @@ planar potentials, remained open.''
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+No progress yet on the question for general potentials. We record a remark on a special class of potentials.
+
+\begin{quote}
+\textbf{Remark (potentials $V_1(x_1)+V_2(x_2)$).}
+\begin{itemize}
+\item[(i)] Let $V_1,V_2\in L^\infty(\R)$ be real, $V(x)=V_1(x_1)+V_2(x_2)$ and $|V|\le1$ a.e.\ in $\R^2$. If $\Delta u+Vu=0$ in $\R^2$ and
+$|u(x)|\le C_0e^{-\kappa|x|}$ for some $C_0<\infty$ and some $\kappa>1$, then $u\equiv0$.
+\item[(ii)] Let $V$ be real and bounded in $\R^2$, and suppose that $V(x)=V_1(x_1)+V_2(x_2)$ for a.e.\ $x$ with $x_1>R$; for $x_1<R$ the
+potential is arbitrary. If $\Delta u+Vu=0$ in $\R^2$ and $\sup_x|u(x)|e^{\kappa|x|}<\infty$ for every $\kappa>0$, then $u\equiv0$.
+\end{itemize}
+
+So the conjecture holds for the potentials in (i), with every $C>1$. This is the range of exponents in the original question of
+Kondrat'ev and Landis (\cite[\S3.5]{KL88}, quoted in \cite[\S1]{FSR26}), who ask it in the exterior of a ball. For decay $e^{-C|x|\sqrt{\log|x|}}$ with a large $C$, the
+conclusion of (ii) is true for all bounded real potentials, by Theorem~1.1 of \cite{LMNN25}. The remark says nothing about
+potentials that do not split. It is independent of the unrefereed claim \cite{KX26} recorded above; if that claim is correct, the
+potential constructed there does not have, after any rotation, the form in (ii) in any half-plane.
+\end{quote}
+
+\noindent\emph{Proof.} The oscillations $\mathrm{ess\,sup}-\mathrm{ess\,inf}$ of $V_1$ and $V_2$ add up to that of $V$, which is at most $2$ in
+(i). So in (i) we may exchange the variables and move a constant from $V_1$ to $V_2$, and assume that $|V_1|\le\frac12$ a.e. Put $t=x_1$ and
+$A=-\partial_2^2-V_2$, a self-adjoint operator in $L^2(\R)$. The equation is $\partial_t^2u=(A-V_1(t))u$. In a spectral
+representation of $A$, almost every component $\theta(t)$ of $u(t,\cdot)$ satisfies $\theta''=(a-V_1(t))\theta$ with a real number $a$, and
+inherits the decay of $u$ in the mean: $\int(|\theta|^2+|\theta'|^2)e^{2\kappa'|t|}dt<\infty$ for every $\kappa'<\kappa$, over $\R$ in (i) and
+over $(R+1,\infty)$ in (ii).
+
+In (ii) this holds for every $\kappa'$, and by Gronwall's inequality $\theta=0$. So $u=0$ for $x_1>R+1$, and $u\equiv0$ by unique
+continuation. In (i) let $\theta\not\equiv0$. Multiplying the equation by $\bar\theta$ and integrating over $\R$ gives
+$a\le\frac12$. Let $\nu^2=\frac32-a\ge1$ and $S=|\theta'|^2+\nu^2|\theta|^2$. Then
+\[
+|S'|=2\bigl|\mathrm{Re}\,\overline{\theta'}\,(\nu^2+a-V_1)\theta\bigr|\le4|\theta'||\theta|\le\frac2\nu\,S\le2S ,
+\]
+so $S(t)\ge S(0)e^{-2|t|}$, which contradicts the decay with $1<\kappa'<\kappa$.
+
+\smallskip
+\noindent\emph{Complements.} If $V_1,V_2$ are complex and $|V|\le1$, the conclusion of (i) still holds for $\kappa>\sqrt2$, although for general
+complex potentials it is false by Meshkov's example \cite{Mes92}. Moreover, only the decay in the direction $x_1$ is needed, and for this
+decay the constant is sharp. These statements have a different proof; they are recorded, in all dimensions, in the sheet of problem N098, section
+\emph{Our progress}.
+
+\smallskip
+\noindent\emph{Credit.} For continuous $V=V_1(x_1)$, $|V_1|\le\lambda^2$, outside a ball and for decay $e^{-(\lambda+\varepsilon)|x|}$, the result is
+due to Sitnik \cite[Theorem~1]{Sit23}. He also states, without proof, that his results carry over to sums of functions of one
+variable \cite[\S3]{Sit23}; this would contain (i) for continuous $V_1,V_2$. For potentials that are periodic in $x_2$, with or without
+splitting, (ii) is a theorem of Elton \cite[Theorem~1.1]{Elt20}; if $V_1$ is constant for $x_1>R$, it follows from the convexity theorem of
+Agmon and Nirenberg \cite[Theorem~1.6]{AN63}. The growth estimate for $\theta$ is contained in
+Theorem~II.2 of \cite{FHHH82}. The proof above is a direct application of the spectral theorem, and we do not claim that
+the idea is new.
+
+\smallskip
+\noindent\emph{What remains.} The conjecture for all real potentials that do not split.
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build. The remark is verified (passed hostile audit and blind reconstruction); audit record:\\
+\texttt{targets/landis-split-potentials/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{LMNN25} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The Landis conjecture on exponential
@@ -112,5 +168,13 @@ order elliptic equations in the plane}, Anal.\ PDE \textbf{19} (2026), 1061--110
 Bessatsu \textbf{B99} (2026), 35--78; arXiv:2412.00788.
 \bibitem{KX26} I.~Kukavica, Q.~Xu, \emph{The sharp logarithmic loss in vanishing order for real planar Schr\"odinger
 equations}, arXiv:2611.33801 (2026), unrefereed preprint.
+\bibitem{Sit23} S.~M.~Sitnik, \emph{On the decay rate of solutions to the stationary Schr\"odinger equation with a potential depending on
+one variable} (Russian), Itogi Nauki i Tekhniki. Sovrem.\ Mat.\ Pril.\ Temat.\ Obz.\ \textbf{225} (2023), 115--122.
+\bibitem{Elt20} D.~M.~Elton, \emph{Decay rates at infinity for solutions to periodic Schr\"odinger equations}, Proc.\ Roy.\ Soc.\ Edinburgh
+Sect.~A \textbf{150} (2020), no.~3, 1113--1126; arXiv:1703.06194.
+\bibitem{AN63} S.~Agmon, L.~Nirenberg, \emph{Properties of solutions of ordinary differential equations in Banach space}, Comm.\ Pure Appl.\
+Math.\ \textbf{16} (1963), 121--239.
+\bibitem{FHHH82} R.~Froese, I.~Herbst, M.~Hoffmann-Ostenhof, T.~Hoffmann-Ostenhof, \emph{$L^2$-exponential lower bounds to solutions of the Schr\"odinger equation}, Comm.\ Math.\ Phys.\
+\textbf{87} (1982), 265--286.
 \end{thebibliography}
 \end{document}
