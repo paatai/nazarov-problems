@@ -21,7 +21,7 @@ for L in (1., 1.2, 2., 5., 30., 1000.):
     worst[1] = min(worst[1], (exp(-2) - np.where(ok1, val, -9).max()))
 print("(A) min over L of L*(1/e - bound), K=0: %.5f; min of e^{-2} - bound, K=1: %.5f (both must be > 0)" % (worst[0], worst[1]))
 
-mx = 0
+mx = -9e9
 for _ in range(3000):
     N = int(rng.integers(1, 13)); s = rng.uniform(.05, 1); base = np.arange(N) * s / (8 * N); room = 1 - base[-1]
     x = base + np.sort(rng.random(N)) * room * rng.random(); v = rng.choice([-1., 1.], N) if rng.random() < .5 else (-1.) ** np.arange(N)
@@ -35,10 +35,11 @@ print("(C) min of (1-s/6)-e^{-s/4}: %.2e;  max of e^{s/4}(1-s/4): %.9f" % ((1 - 
 
 def bang(A, l):
     q = 0.; N = int(l)
-    while True:
+    while N < len(A) - 1:
         q += 1 / A[N]
         if q >= e: return N
         N += 1
+    return N + int(np.ceil((e - q) * A[-1])) - 1              # A is constant from here on
 
 
 x = np.linspace(0, 1, 20001); out = []
@@ -47,7 +48,7 @@ for _ in range(4000):
     for j in range(d + 1): nr.append(abs(Pl.polyval(x, g)).max()); g = Pl.polyder(g) if len(g) > 1 else np.zeros(1)
     l = rng.choice([0, rng.uniform(0, 4)]); inc = np.diff(np.concatenate([[0], np.log(nr[1:]) - l]))
     A = np.exp(np.maximum.accumulate(inc)) if len(inc) else np.ones(1)
-    A = np.concatenate([A, A[-1] * 10 ** rng.uniform(0, 3) * np.ones(10 ** 5)])     # a jump after order d
+    A = np.concatenate([A, [A[-1] * 10 ** rng.uniform(0, 3)] * 12])     # a jump after order d
     n = bang(A, l); t = np.sort(abs(Pl.polyval(x, f)) * exp(-l))[len(x) // 3]          # |{|f| <= t}| = 1/3
     out.append(log(1 / t) / (n + 1))
 print("(D) largest log(1/t)/(n_f+1), |{|f|<=t}| = 1/3, over %d functions with irregular weights: %.3f (3 log(3*96e) = %.1f)" % (len(out), max(out), 3 * log(3 * 96 * e)))

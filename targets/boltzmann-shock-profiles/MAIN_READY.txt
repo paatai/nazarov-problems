@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target boltzmann-shock-profiles (problem N183). Constructor A. Everything below is proved; the Boltzmann equation itself (hard spheres) at large Mach number stays OPEN.
+A. (main) BGK model of the Boltzmann equation, xi d_x f = nu(rho,u,T)(M[f]-f) on R x R^d, d >= 1, continuous velocities: for every Mach number > 1 there is a positive shock profile f with f -> M_-, M_+ (jump conditions), Gaussian bounds, C^infinity for nu = 1. Bounds: rho >= j^2/P, 0 < u <= P/j, T <= (P/2j)^2.
+B. Finite systems xi_k f_k' = N_k(f), quasi-positive, with m conserved fluxes and a Lyapunov function: every hyperbolic rest point in the flux polytope is joined to another rest point. No continuation from weak shocks, no smallness.
+C. Discrete velocity models with BGK term: exactly two Maxwellians with admissible flux J, one nondegenerate => profile, every amplitude.
+D. Discrete Boltzmann equation: the same if no boundary equilibrium (some f_i = 0) has an entropy flux between those of M_-, M_+; true for all J outside finitely many hyperplanes if proper closed velocity sets do not span the invariants.
+Known before: weak shocks only (Boltzmann, discrete models); every amplitude only Broadwell and scalar kinetic models.
+Time: 04:00 PT, 22 December 2026
+md5 of constructor_A.md: b511e44d9949eb1b91339e7752fcdb05

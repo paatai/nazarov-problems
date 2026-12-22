@@ -61,3 +61,43 @@ where $\|F_P\|_2^2=4\pi r^2\int|\chi|^2$. Choose a realization which is at least
 **Consequence.** For arbitrary sets in $d=3$ the $L^2$ estimates of Lemma 8.1 of A and of Proposition 8.1(e) of B are false, for every choice of parameters depending on $U$ only. A proof of (DI)$_p$ in $d=3$ must bound the level sets of the removed part, (3.1), without its $L^2$ norm (or use a decomposition with a number of levels that grows with $L$). In addition, for one scale the density $u$ alone only bounds the far pairs at distance $\approx V$ by $CuL^2$ per point and dyadic $V$, which can exceed $U^\delta EL^2$; so some incidence information about light-ray-like structures at the scales $V\ge X$ is needed as well.
 
 **Ideas that were not completed (level 1).** (i) At a given level $\lambda$ one may run the decomposition again on the removed part with a larger parameter $U'$; the retained parts then have an $L^1$ gain that grows with $U'$, which handles sparse light rays (of any length) at the scale $D(U')^2\approx s$ where they become dense, and the $L^2$ cost of light-ray-like far pairs with borderline density in one cap at scale $D'$ is only $\approx A'L^2/D'^2$ per point and scale. (ii) Far pairs in many directions at many scales would have to be excluded by an incidence estimate for near-tangent spheres (light-ray tubes and complete bipartite families are the extremal cases). I did not find a proof of this incidence estimate for arbitrary sets with density $u$, nor a complete argument combining (i) and (ii).
+
+---
+
+# Level 2: proof of (DI)$_p$ for arbitrary separated sets
+
+## 5. Set-up, exponents, packets
+
+**5.1 What has to be proved.** Notation of `constructor_A.md` (quoted as A) with $d=3$, $s=1$, $q=4$, $p_*=4/3$, $\kappa=1/2$; $e(x)=e^{2\pi ix}$, $S=S^2$, $\pi_\omega(P)=r+\langle y,\omega\rangle$ for $P=(y,r)$. Let $\mathcal P\subset\mathbb R^3\times[1,\infty)$ be an arbitrary finite 1-separated set and $\Gamma(P)=|c_P|$. For $j\in\mathbb Z$, $u\in\{1,2,4,\dots\}$ let $S_L=S_{L,j,u}$, $W_L$, $M_L=L^2W_L$, $M=\sum_LM_L$ be as in A, 5.1. These definitions and (5.1)–(5.4) of A do not use any product structure; I use
+
+(5.1) if a ball of radius $R\in[1,L]$ meets $S_L$, it contains at most $2uR$ points of $S_L$; for $R\ge L$: $\#\{(y,r)\in S_L:|y-y_0|\le R\}\le CuL(R/L)^3$; $\#S_L\le W_L$.
+
+Let $1\le E\le U$, $2u\le U$, $U$ dyadic, $k\ge1$, $0<\varepsilon<1/4$, $|a_P|\le1$. In A, 8.1, the sum $\sum_{L\ge L_0}\sum_{P\in S_L}a_PF_P$ is written as $G_0+G_1+\dots+G_k$, $G_i=\sum_{L\ge L_0}\sum_{P\in S_L}\mathcal Vg^{(i)}_P$, $g_P^{(i)}=a_Pr_P(A_P^{(i-1)}-A_P^{(i)})\varphi(t-\pi_\omega(P))$ for $i\ge1$. The product structure is used in A only in Proposition 5.1, and Proposition 5.1 only in Lemma 8.1 ($\|G_i\|_2^2\le CU^{3\varepsilon}EM$), which is false in general by Section 4. It is replaced by:
+
+**Proposition 5.1.** There are an absolute constant $B\ge10$ and $C_9=C_9(k)$ such that the following holds, when A, Proposition 4.1 is used with this $B$ and with suitable translates of the dyadic grids, and $L_0$ is a suitable power of two $\le U^{C_9}$. For $1\le i\le k$ there is a decomposition $G_i=G_i^{\rm del}+G_i^\flat$ with
+$$\|G_i^{\rm del}\|_{L^1(\mathbb R^3)}\le CU^{-1}M,\qquad\|G_i^\flat\|_{L^2(\mathbb R^3)}^2\le CU^{3\varepsilon}EM .$$
+$C$ depends on $\chi,k,\varepsilon$ only.
+
+Sections 5–9 prove this. Section 10 deduces (DI)$_p$.
+
+**5.2 Exponents.** Fix once and for all
+$$c=\tfrac1{200},\quad\eta=\tfrac c{100},\quad\gamma=\tfrac\eta{20},\quad c'=\tfrac\eta8,\quad\varepsilon_2=\tfrac{c'}{100},\quad\varepsilon_1=\tfrac{\varepsilon_2}{100}.$$
+$H$ denotes powers of two, $K=K(H)=H^{\varepsilon_1}$, $\delta=\delta(H)=KH^{-1/2}$, $M_1=K^{20}$. "$H$ is large" means $H\ge H_0$ with an absolute $H_0$. Let $B$ be an integer with $B\ge10/\varepsilon_1$, $2^B\ge H_0$. In A, (4.1), $X_i=(UD_i)^B$; so for all $H\ge X_i$:
+
+(5.2) $H\ge H_0$, $\ u\le U\le H^{\varepsilon_1/10}$, $\ D_i\le H^{\varepsilon_1/10}$.
+
+(In A, Proposition 4.1, the integer $B\ge10$ is arbitrary; the constants there depend on $B$, which is now absolute.) Constants in the *geometric* statements (Sections 6, 7) are absolute. Constants $C$ in the *analytic* statements may depend on $\chi,k,\varepsilon$; they occur only as factors, never in a condition "$H$ is large".
+
+**5.3 Packets.** $\partial^\alpha_\omega$ denotes products of $|\alpha|$ rotation fields $\omega_a\partial_b-\omega_b\partial_a$ on $S$. A function $G(\omega,t)=g(\omega,t-\pi_\omega(P))$ on $S\times\mathbb R$ is a *packet at $P$ of order $D\ge1$* if $g(\omega,\cdot)$ has frequencies in $[c_0/2,2C_0]$ and $|\partial_\omega^\alpha g(\omega,x)|\le C_{\alpha,N}D^{|\alpha|}(1+|x|)^{-N}$ for all $\alpha,N$, with fixed constants $C_{\alpha,N}$. If $|\partial^\alpha a(\omega)|\le C_\alpha D^{|\alpha|}$ then $aG$ is a packet of order $D$ again. For packets $G,G'$ at $P,P'$ of order $\le D$ put $\Delta=P'-P=(\Delta y,\Delta r)$, $h(\omega)=\pi_\omega(\Delta)=\Delta r+\langle\Delta y,\omega\rangle$. By Plancherel in $t$
+
+(5.3) $\langle G,G'\rangle=\iint b(\omega,\rho)e(\rho h(\omega))\,d\omega\,d\rho$, $\ b=\hat g\,\overline{\hat g'}$, $\ \operatorname{supp}b\subset\{c_0/2\le\rho\le2C_0\}$, $\ |\partial_\omega^\alpha\partial_\rho^lb|\le C_{\alpha,l}D^{|\alpha|}$.
+
+The gradient of $h$ on $S$ at $\omega$ is $(\Delta y)_{\perp\omega}=\Delta y-\langle\Delta y,\omega\rangle\omega$; the derivatives of $h$ of order $\ge2$ are $O(|\Delta y|)$. Put $\mathsf h=\mathsf h(P,P')=||\Delta y|-|\Delta r||$ and, if $\Delta y\ne0\ne\Delta r$, $\omega_0=\omega_0(P,P')=-\operatorname{sgn}(\Delta r)\Delta y/|\Delta y|$ (both symmetric in $P,P'$): the direction in which the two spheres $|x-y|=r$, $|x-y'|=r'$ are (nearly) internally tangent.
+
+**Lemma 5.2 (kernel).** Let $|\Delta|\ge1$ and let $G,G'$ be packets at $P,P'$ of order $\le C|\Delta|^{1/2}$.
+(i) $|\langle G,G'\rangle|\le C_N|\Delta|^{-1}(1+\mathsf h)^{-N}$ for every $N$.
+(ii) If $\Delta y\neq0\neq\Delta r$, $1\le K'\le|\Delta|^{1/2}$, and $G$ or $G'$ vanishes for $|\omega-\omega_0|\le K'|\Delta|^{-1/2}$, then $|\langle G,G'\rangle|\le C_N|\Delta|^{-1}(K'+\mathsf h)^{-N}$.
+
+*Proof.* Let $R=|\Delta y|$. If $R\le|\Delta r|/2$ then $|h|\ge|\Delta r|/2\ge|\Delta|/3$ on $S$, and integrations by parts in $\rho$ give $O(|\Delta|^{-N'})$ for every $N'$; since $K'+\mathsf h\le2|\Delta|$, both claims follow. Let $R>|\Delta r|/2$, so $|\Delta|/3\le R\le|\Delta|$. Take a smooth partition of unity $1=\vartheta_++\vartheta_-+\vartheta_0$ on $S$ (a rotate of a fixed one), $\vartheta_\pm$ supported in $|\omega\mp\Delta y/R|\le1/2$ and equal to 1 for $|\omega\mp\Delta y/R|\le1/4$. On $\operatorname{supp}\vartheta_0$ we have $|\nabla h|\ge R/5$; each integration by parts in $\omega$ gains $CR^{-1}(1+|\Delta|^{1/2})\le CR^{-1/2}$. So this part is $O(R^{-N'})$. In the part with $\vartheta_\pm$ put $\nu=\pm\Delta y/R$ and $\omega=(1-|v|^2/2)\nu+(1-|v|^2/4)^{1/2}v$, $v\perp\nu$. Then $\langle\nu,\omega\rangle=1-|v|^2/2$, $|\omega-\nu|=|v|$, the Jacobian is smooth, and the part equals
+$$\iint b_\pm(v,\rho)\,e(\rho(\Delta r\pm R))\,e(\mp\rho R|v|^2/2)\,dv\,d\rho ,\qquad|\partial_v^\alpha\partial_\rho^lb_\pm|\le C|\Delta|^{|\alpha|/2}\le C'R^{|\alpha|/2}.$$
+Insert $1=\sum_{m\ge0}\lambda_m(v)$, $\lambda_0$ supported in $|v|\le2R^{-1/2}$, $\lambda_m$ ($m\ge1$) in $|v|\approx2^mR^{-1/2}$ with derivatives of order $l$ bounded by $C_l(2^{-m}R^{1/2})^{l}$. For $m\ge1$ the gradient in $v$ of the phase is $\approx2^mR^{1/2}$ and its second derivatives are $O(R)$; so each integration by parts in $v$ gains $C2^{-m}$. The factor $e(\rho(\Delta r\pm R))$ allows $N'$ integrations by parts in $\rho$ with gain $(1+|\Delta r\pm R|)^{-N'}$ and cost $(1+R|v|^2)^{N'}\le C2^{2mN'}$. So the term with $\lambda_m$ is at most $C(2^mR^{-1/2})^22^{-mN''}2^{2mN'}(1+|\Delta r\pm R|)^{-N'}$. With $N''=2N'+N+3$ the sum over $m$ is $\le CR^{-1}(1+|\Delta r\pm R|)^{-N'}$, and $|\Delta r\pm R|\ge\mathsf h$. This is (i). For (ii): for the sign with $\pm=-\operatorname{sgn}(\Delta r)$ we have $\nu=\omega_0$, $|\Delta r\pm R|=\mathsf h$ and $b_\pm(v,\rho)=0$ for $|v|\le K'|\Delta|^{-1/2}$. So only the $m$ with $2^{m+1}\ge K'(R/|\Delta|)^{1/2}\ge K'/2$ occur, and the sum is $\le CR^{-1}K'^{-N}(1+\mathsf h)^{-N'}$. For the other sign $|\Delta r\pm R|=|\Delta r|+R\ge|\Delta|$. $\square$

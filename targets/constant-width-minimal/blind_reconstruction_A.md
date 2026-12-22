@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): bodies of constant width of small volume in high dimensions
 
-Input: `blind_statements_A.md` (md5 fc6892efe72d44c8ce29aa08f2d057f9) and `/tmp/work/RULES_BLIND2.md`. Nothing else of the target folder was opened, no sheet, no other note of the repository on constant width, no git history. Started 22 December 2026, 03:21 PT. Second version 03:50 PT (proofs complete; first version 03:44 PT). The literature search follows.
+Input: `blind_statements_A.md` (md5 fc6892efe72d44c8ce29aa08f2d057f9) and `/tmp/work/RULES_BLIND2.md`. Nothing else of the target folder was opened, no sheet, no other note of the repository on constant width, no git history. (From a file listing in an earlier task I knew the names of some files of the folder, not their contents.) Started 22 December 2026, 03:21 PT. First version with all proofs 03:44 PT, final version 03:58 PT.
 
 ## 0. Verdicts
 
 | Claim | Verdict | What is proved here |
 |---|---|---|
 | Theorem 1: $r_{kn}\le(8n)^{1/n}r_n$, the limit exists, $r_\infty\le(8n)^{1/n}r_n$ | **VALID** | complete proof (Section 2); the factor can be replaced by $(6n^{1/4})^{1/n}$ for finite $k$ and by $3^{1/n}$ in the limit |
-| Theorem 2: $r_\infty\ge\frac{14\sqrt2}{25}=0.79196\ldots$ | **VALID** | complete proof (Section 4) of the stronger bound $r_\infty\ge0.795$ |
+| Theorem 2: $r_\infty\ge\frac{14\sqrt2}{25}=0.79195\ldots$ | **VALID** | complete proof (Section 4) of the stronger bound $r_\infty\ge0.795$ |
 | Theorem 3: $\lim_NV_N(w)^{1/N}$ exists for every $w\in(0,\pi)$ | **VALID** | complete proof (Section 3); moreover $V_{N+1}(w)\le V_N(w)$ |
 | Proposition 4: $r_\infty=\inf_{n,K}\Theta(K)$ | **VALID** | complete proof (Section 2) |
 
@@ -79,7 +79,7 @@ $$G_K(y)=\min_{q\in K}\langle y,q\rangle\qquad(y\in\mathbb R^N).$$
 $G_K$ is concave, positively homogeneous of degree $1$, $1$-Lipschitz, and $G_K(y)\le|y|$. A set $K\in\mathcal C_N(w_0)$ is closed, non-empty (the empty set does not satisfy the definition), $K=\{x\in S^{N-1}:G_K(x)\ge c_0\}$, and its polar is $K^*=\{x\in S^{N-1}:G_K(x)\ge0\}$. So in both cases
 $$V_N(w)=\inf\big\{\nu_N(\{G_K\ge a_0\}):K\in\mathcal C_N(w_0)\big\}.\tag{3.1}$$
 
-**(3.2) Completion.** *Every $A\subset S^{N-1}$ with $\langle p,q\rangle\ge c_0$ for all $p,q\in A$ is contained in some $M\in\mathcal C_N(w_0)$.* By Zorn's lemma there is a maximal set $M\supset A$ with this property. If $\langle x,q\rangle\ge c_0$ for all $q\in M$, then $M\cup\{x\}$ has the property too, so $x\in M$. The converse inclusion is the property itself.
+**(3.2) Completion.** *Every $A\subset S^{N-1}$ with $\langle p,q\rangle\ge c_0$ for all $p,q\in A$ is contained in some $M\in\mathcal C_N(w_0)$.* By Zorn's lemma there is a maximal set $M\supset A$ with this property. If $\langle x,q\rangle\ge c_0$ for all $q\in M$, then $M\cup\{x\}$ has the property too, so $x\in M$. The converse inclusion is the property itself. In particular $\mathcal C_N(w_0)\ne\emptyset$.
 
 **(3.3) Monotonicity.** *$V_{N+1}(w)\le V_N(w)$.* Let $K\in\mathcal C_N(w_0)$ and $M\in\mathcal C_{N+1}(w_0)$ with $M\supset K\times\{0\}$. If $x=(x',\xi)\in S^N$, $x'\ne0$ and $G_M(x)\ge a_0$, then $G_K(x')\ge a_0\ge0$, so $G_K(\frac{x'}{|x'|})\ge\frac{a_0}{|x'|}\ge a_0$. If $x$ is uniformly distributed on $S^N$, then $\frac{x'}{|x'|}$ is uniformly distributed on $S^{N-1}$. So $\nu_{N+1}(G_M\ge a_0)\le\nu_N(G_K\ge a_0)$.
 
@@ -203,17 +203,26 @@ Scripts and outputs are in `code_blind_A/` (no proof depends on them).
 1. *Lemma 4.1.* For $K\subset\mathbb R^2$ with $h=1+\frac18\cos3\varphi$ and $K\subset\mathbb R^3$ with $g=\frac{x_1x_2x_3}{2|x|^2}$, and 300 random choices of $s,a,b,Q$ each, $nJ(Q)-\max_{q\in\hat K}|q-Z(Q)|^2$ was positive in all cases ($T_s$ was replaced by the mean over a finite sample; the inequality is true for every averaging measure).
 2. *Proposition 4.3.* The bodies with $h(x)=|x|+\kappa\sum_ix_i|x_i|/(2|x|)$, $0\le\kappa\le\frac23$, have constant width $2$ in every dimension, since the eigenvalues of $D^2g$ on $x^\perp$, $|x|=1$, are at most $\frac32\kappa$ in modulus. Their volume radius for $n\to\infty$ can be computed from $|K|/\kappa_n=\int h\det(D^2h|_{x^\perp})d\nu$: it is $0.995$, $0.980$, $0.954$, $0.943$ for $\kappa=0.2,0.4,0.6,\frac23$. The lower bounds of Proposition 4.3 (best $s,b$) are $0.838,0.839,0.843,0.844$.
 3. *Proposition 4.* $\Theta=1.117$ for the interval, $1.065$ for the disc, $1.006$ for the Reuleaux triangle; all are larger than $r_\infty$, as they must be. The inequality of Lemma 2.2 was confirmed in these cases.
-4. *The known upper bound.* For $C=\{x\ge0,|x|\le\sqrt2\}$, which has diameter $2$, every body $M\supset C$ of constant width $2$ lies in $C'=\{F_C\le2\}=\{|x|^2+2\sqrt2|x_-|\le2\}$. The volume radius of $C'$ tends to $0.89071$. This is the constant quoted in the statements file, so the normalizations agree, and $0.795<0.891$.
+4. *The known upper bound.* For $C=\{x\ge0,|x|\le\sqrt2\}$, which has diameter $2$, every body $M\supset C$ of constant width $2$ lies in $C'=\{F_C\le2\}=\{|x|^2+2\sqrt2|x_-|\le2\}$. The volume radius of $C'$ tends to $0.89071$. This is the constant quoted in the statements file, so the normalizations agree, and $0.795<0.891$. (In the literature it is shown that $C'$ itself has constant width $2$, so $M=C'$.)
 5. *Special cases.* $n=1$: $r_1=1$, Theorem 1 is trivial. $k=1$: trivial. Theorem 3 for $w=\frac\pi2$: $V_1=\frac12$, $V_2=\frac14$ (quarter circle), $V_N\le2^{-N}$ (orthant), in agreement with (3.3). $w\to\pi$ and $w\to0$ need no separate treatment, since $w$ is fixed.
 6. *Is Theorem 2 trivial?* No. For $M\supset C$ as in 4 the radius of $M$ in almost all directions, seen from the centre of the smallest ball, is $\sqrt3-1+o(1)$ (it is at most that of $C'$, and at least $\sqrt3-1-o(1)$ by Schramm's argument). So no argument that only looks at typical directions can improve $\sqrt3-1$; the gain has to come from exponentially rare directions. In Section 4 it does: the points $Z(Q)$ have rare directions, and the price is the determinant.
 
 ## 6. Remarks
 
 1. *Factor in Theorem 1.* The proof gives $r_{kn}\le(6n^{1/4})^{1/n}r_n$ and $r_\infty\le3^{1/n}r_n$. The second inequality is a bound from below, $r_n\ge3^{-1/n}r_\infty$; nothing is proved on the speed with which $r_n$ approaches $r_\infty$ from above.
-2. *A short proof of $r_\infty>\sqrt3-1$.* Without averaging ($s=1$, $Z=aQ+bY(Q)$; instead of (4.4) only $\|D(x)\|\le\sqrt n/|x|$ is used) the same argument gives $r_\infty\ge(a^2-b^2)^{1/2}$ for $a^2+2a=2+b$, for instance $0.763$ for $b=0.21$. This already is larger than $\sqrt3-1$. The averaging is needed for $0.7919$.
+2. *A short proof of $r_\infty>\sqrt3-1$.* Without averaging ($s=1$, $Z=aQ+bY(Q)$; instead of (4.4) only $\|D(x)\|\le\sqrt n/|x|$ is used) the same argument, with a small change in the proof of the injectivity near $Q=0$, gives $r_\infty\ge(a^2-b^2)^{1/2}$ for $a^2+2a=2+b$, for instance $0.763$ for $b=0.21$. This already is larger than $\sqrt3-1$. The averaging is needed for $0.7919$.
 3. *Optimization.* With the best $s,b$ for each sequence $(q_m)$ the method gives about $0.81$ (numerically, not proved here). I did not try to improve this.
 4. *What Section 4 uses about $K$:* the diameter, Jung's theorem, the evenness of $Y$, and $\|D\|\le1$ on the sphere. The bound holds for every sequence of bodies $K_n$ of constant width $2$: $\liminf(|K_n|/\kappa_n)^{1/n}\ge0.7959$. The existence of the limit is not used.
+5. *A lead for the sphere (not proved, not part of the claims, checked by nobody).* The method of Section 4 seems to work for widths $w>\frac\pi2$. Let $w_0=\pi-w$, $\kappa=\sin\frac{w_0}2$, $c=\cos w_0$, $K\in\mathcal C_n(w_0)$, $x(\nu)$ the point of $K$ nearest to $\nu\in S^{n-1}$, and $p$ the centre of the smallest cap that contains $K$. For most $\nu$ one expects $G_K(\nu)=-\kappa+o(1)$ and $x(\nu)=\kappa\nu+y(\nu)+o(1)$ with $y$ even, $|y|^2=1-\kappa^2$ and $\|Dy\|\le\kappa$; moreover $G_K(p)\ge\sqrt c$ by (3.4). Since $G_K$ is superadditive, $z=a\nu+b\,y(\nu)+e\,p$ lies in the cone over $K^*$ if $a\ge b\kappa$ and $bc-(a-b\kappa)\kappa+e\sqrt c\ge0$. As in 4.4 this would give $V_n(w)^{1/n}\ge(a^2-b^2\kappa^2)^{1/2}/|z|-o(1)$ with $|z|^2\le a^2+(b\sqrt{1-\kappa^2}+e)^2$. For $b=0$ this is the known bound by Schramm's method; at $w=\frac{2\pi}3$ it is $\sqrt{2/3}=0.8165$. With $a=1$, $b=0.35$ one gets $0.829$. According to Remark 5.5 of the paper of Hall, Prymak and Sujsuntinukul (Section 7) any exponential gain at $w=\frac{2\pi}3$ improves Schramm's upper bound $(\sqrt{3/2}+o(1))^n$ for Borsuk's numbers; $0.829$ would mean about $1.206^n$ instead of $1.225^n$. The numbers are in `code_blind_A/lead_sphere.py`; they do not contradict the known example. All this has to be written out and checked before it is used.
 
 ## 7. Literature
 
-To be added after the search.
+Search on 22 December 2026, 03:50–03:57 PT, after the first version with all proofs was on file: arXiv listings ("constant width", "Blaschke–Lebesgue", "diametrically complete"), web searches, and the works that cite the second and third paper below (Semantic Scholar). No result came from a copy of this repository.
+
+* O. Schramm, *On the volume of sets having constant width*, Israel J. Math. 63 (1988), 178–182: $r_n\ge\sqrt{3+\frac2{n+1}}-1$; Problem 1 (is $r_n$ decreasing?); Problem 2: "Show that $\lim r_n$ exists and compute it."
+* A. Arman, A. Bondarenko, F. Nazarov, A. Prymak, D. Radchenko, *Small volume bodies of constant width*, IMRN 2025, no. 4, rnaf020 (arXiv:2405.18501): $r_n<0.9$ for large $n$, with the constant $0.89071\ldots$ in Remark 1. As the lower bound they quote Schramm's.
+* A. Hall, A. Prymak, C. Sujsuntinukul, *Exponential bounds for the spherical Blaschke–Lebesgue problem*, arXiv:2606.30960v2 (11 August 2026): bounds for the lower and the upper limit of $\sigma_n(w)$ for every $w\in(0,\pi)$. They write: "We note that existence of the limit $\lim_{n\to\infty}\sigma_n(w)$ is not known, which is also the case for the Euclidean situation (see [22, Problem 2])." Their lower bound tends to $\sqrt3-1$ as $w\to0$.
+* D. Radchenko, *The solid angle of a self-dual cone*, Hexagon preprint 2612.02091v1 (14 December 2026): a self-dual cone in $\mathbb R^N$ has at least the fraction $2^{-N}$ of the sphere, with equality for orthants. So $V_N(\frac\pi2)=2^{-N}$, and for $w=\frac\pi2$ the limit in Theorem 3 is $\frac12$. (I read the statement and the outline, not the whole proof.)
+* Bounds in dimensions three and four (arXiv:2606.01754, 2610.13964, and Hexagon preprints of December 2026) and necessary conditions for minimizers in $\mathbb R^n$ (B. Duan, D. Zhang, arXiv:2610.38257) do not touch the claims.
+
+**Verdict.** As far as I can tell Theorem 1 (it settles the existence part of Schramm's Problem 2), Theorem 2, Proposition 4, and Theorem 3 for $w\ne\frac\pi2$ are new. For $w=\frac\pi2$ Theorem 3 follows from the preprint of 14 December 2026.

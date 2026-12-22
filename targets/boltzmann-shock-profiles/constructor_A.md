@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Shock profiles at every Mach number for the BGK model of the Boltzmann equation, and at every amplitude for finite velocity models (N183)
 
-Constructor A. Started 02:44 PT, Tuesday 22 December 2026.
+Constructor A. Started 02:44 PT, main result complete 04:00 PT, Tuesday 22 December 2026.
 
 **Status: PROVED for the BGK equation (Theorem 1), audit and blind reconstruction pending; PARTIAL for the question of the sheet.** Theorem 1: the BGK model of the Boltzmann equation on $\mathbb R^d$, $d\ge1$, has a positive shock profile for every pair of states that satisfies the jump conditions and the Lax condition, i.e. at every Mach number larger than $1$. Theorems 2–4: a general theorem for finite systems (no continuation from weak shocks), and shock profiles of every amplitude for discrete velocity models with the BGK collision term, and with the Boltzmann collision term under an exact condition on boundary equilibria.
 **Not claimed:** anything about the Boltzmann equation itself for strong shocks (Section 10 says what is missing); uniqueness, stability or monotonicity of the profiles; the BGK model with a collision frequency that depends on $v$.
@@ -51,6 +51,7 @@ There is no smallness assumption in Theorems 1–4.
 | Theorem 1 (Sections 7, 8) | [proved] |
 | Theorems 3 and 4 (Section 9) | [proved] |
 | Boltzmann equation for hard spheres at large Mach number | open; Section 10 lists the missing estimates |
+| The bounds (c) of Theorem 1 at Mach numbers 3 and 8 ($d=3$) | consistent with a short time-stepping computation, `code_A/`; not used |
 
 *Idea.* (i) Finite systems. For fixed fluxes the nonnegative states form a compact polytope $\mathcal K$. The flow enters through the facets $f_k=0$ with $\xi_k>0$ and leaves through those with $\xi_k<0$. There is a point $y$ of the flux leaf with $\xi_ky_k>0$ for all $k$; from $y$ one sees exactly the exit facets, so the exit set is a deformation retract of $\mathcal K$. Hence the set of the bounded orbits has a trivial index, and a hyperbolic rest point (index = sphere) cannot stay alone. (ii) BGK. The transverse temperature obeys a maximum principle: it is an average of $T$ along the backward free flight. Together with the exact formula $P/\rho-u^2$ for the longitudinal temperature this gives $T\le(P/2j)^2$, already for the discretized system, and makes the polytope compact. (iii) The flux of energy relative to the local mean velocity is at least $E-P^2/j>0$ at every $x$; fast particles cannot carry it, so the pressure $\rho T$ is bounded below. (iv) The density: at the maximum $R$ of $\rho$ most particles have a speed at least $cR^{-1/2}$, so $\rho\ge cR$ on an interval of length $cR^{-1/2}$; on it the entropy production per particle is $O(R^{-1/2})$ at some point; there the gas is close to a cold equilibrium, which cannot carry the energy flux. So $R$ is bounded. (v) These bounds do not depend on the discretization, and one passes to the limit.
 

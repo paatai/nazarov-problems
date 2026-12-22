@@ -5,7 +5,7 @@
  
  \begin{abstract}
 -For $Q\ge1$ we consider the best constant in the weighted weak-type $(1,1)$ inequality for dyadic martingale transforms, taken over all dyadic $A_1$ weights with characteristic at most $Q$. We show that this constant is the same for transforms by signs $\varepsilon_J=\pm1$ and for transforms by arbitrary multipliers $|\varepsilon_J|\le1$. This answers a question of Nazarov, Reznikov, Vasyunin and Volberg. The result holds for the inequality that they consider, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, and also for the quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. In both cases the Bellman functions of the two classes coincide. We prove more: a step function together with a step weight and multipliers in $[-1,1]$ can be replaced, with an arbitrarily small loss, by a step function with signs and with a rearranged weight that has the same distributions on dyadic intervals as the given one. For two-sided level sets an example shows that in general the weight has to be rearranged. No formula for the Bellman functions is used. For one-sided level sets the proof is based on homogeneity. For two-sided level sets the value functions for signs satisfy, away from two points, a maximum principle with respect to affine functions; this excludes any gain from multipliers in $(-1,1)$.
-+For $Q\ge1$ we consider the best constant in the weighted weak-type $(1,1)$ inequality for dyadic martingale transforms, taken over all dyadic $A_1$ weights with characteristic at most $Q$. We show that this constant is the same for transforms by signs $\varepsilon_J=\pm1$ and for transforms by arbitrary multipliers $|\varepsilon_J|\le1$. This answers a question of Nazarov, Reznikov, Vasyunin and Volberg. The result holds for the inequality that they consider, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, and also for the quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. In both cases the Bellman functions of the two classes coincide. We prove more: a step function together with a step weight and multipliers in $[-1,1]$ can be replaced, with an arbitrarily small loss, by a step function with signs and with a rearranged weight that has the same distributions on dyadic intervals as the given one. Examples show that in general the weight has to be rearranged. For one-sided level sets the proof is based on homogeneity, and the constants are equal even for every single weight. For two-sided level sets the value functions for signs satisfy, away from two points, a maximum principle with respect to affine functions; this excludes any gain from multipliers in $(-1,1)$.
++For $Q\ge1$ we consider the best constant in the weighted weak-type $(1,1)$ inequality for dyadic martingale transforms, taken over all dyadic $A_1$ weights with characteristic at most $Q$. We show that this constant is the same for transforms by signs $\varepsilon_J=\pm1$ and for transforms by arbitrary multipliers $|\varepsilon_J|\le1$. This answers a question of Nazarov, Reznikov, Vasyunin and Volberg. The result holds for the inequality that they consider, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, and also for the quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. In both cases the Bellman functions of the two classes coincide. We prove more: a step function together with a step weight and multipliers in $[-1,1]$ can be replaced, with an arbitrarily small loss, by a step function with signs and with a rearranged weight that has the same distributions on dyadic intervals as the given one. Examples show that in general the weight has to be rearranged. The constants are equal even for every single weight. For one-sided level sets the proof is based on homogeneity. For two-sided level sets the value functions for signs satisfy, away from two points, a maximum principle with respect to affine functions; this excludes any gain from multipliers in $(-1,1)$.
  \end{abstract}
  
  \maketitle
@@ -18,7 +18,7 @@
  
  On the line, let $w>0$ be locally integrable with $[w]_{A_1}=\sup_{J\in\cD}\av w_J/\essinf_Jw<\infty$. For $\varphi\in L^1(\R,w)$ the series $T_\eps\varphi=\sum_{J\in\cD}\eps_J(\varphi,h_J)h_J$ converges almost everywhere (see Section~\ref{s:constants}). Let $C^\R_\cE(Q)$ and $C^{*,\R}_\cE(Q)$ be the best constants in the estimates \eqref{eq:weak} and \eqref{eq:weak2} with $\R$ in place of $I$, $T_\eps$ in place of $T^I_\eps$, and $[w]_{A_1}\le Q$.
  
-@@ -106,18 +106,26 @@
+@@ -106,18 +106,30 @@
  
  The last theorem concerns the Bellman functions of the two problems. Let $G_0=[0,\infty)$ or $G_0=\R\setminus(-1,1)$. For $x=(x_1,\dots,x_5)$ with
  \begin{equation}\label{eq:domain}
@@ -36,27 +36,34 @@
  We have $\bB_{[-1,1]}(x)=\bB_{\{-1,1\}}(x)$ for all $x$ with \eqref{eq:domain}, for $G_0=[0,\infty)$ and for $G_0=\R\setminus(-1,1)$.
  \end{theorem}
  
-+For one-sided level sets the constants of the two classes are equal even for every single weight. Let $w$ be a weight on $I$ with $[w]_{A_1(I)}<\infty$, and let $c_\cE(w)$ be the smallest constant $C$ such that \eqref{eq:weak} holds for this $w$, for all $\varphi\in L^1(I,w)$, all $\eps_J\in\cE$ and all $\lambda>0$. If $w>0$ is locally integrable on $\R$ and $[w]_{A_1}<\infty$, let $c^\R_\cE(w)$ be the best constant in the same estimate with $\R$ and $T_\eps$ in place of $I$ and $T^I_\eps$.
++In Theorem~\ref{thm:main} the weight is rearranged. The next theorem keeps the weight, but not the mean of $\varphi$.
 +
 +\begin{theorem}\label{thm:single}
-+If $w$ is a weight on $I$ with $[w]_{A_1(I)}<\infty$, then $c_{[-1,1]}(w)=c_{\{-1,1\}}(w)$. If $w$ is a weight on $\R$ with $[w]_{A_1}<\infty$, then $c^\R_{[-1,1]}(w)=c^\R_{\{-1,1\}}(w)$.
++Let $G=[1,\infty)$ or $G=\R\setminus(-1,1)$. Let $w$ be a weight on $I$ with $\essinf_Iw>0$, let $\varphi$ and $\psi$ be step functions on $I$ such that $\psi$ is a transform of $\varphi$ with multipliers in $[-1,1]$, and let $\delta>0$. Then there are step functions $\tilde\varphi$ and $\tilde\psi$ on $I$ such that $\tilde\psi$ is a transform of $\tilde\varphi$ with multipliers in $\{-1,1\}$ and
++\[
++\av{\tilde\psi}_I=\av\psi_I,\qquad\int_I|\tilde\varphi|\,w\le\int_I|\varphi|\,w+\delta,\qquad w\{\tilde\psi\in G\}\ge w\{\psi\in G\}-\delta .
++\]
++Consequently, if $[w]_{A_1(I)}<\infty$, then the best constants in \eqref{eq:weak} for this single weight $w$ and for the two sets $\cE$ are equal, and the same holds for \eqref{eq:weak2}. This is also true on the line for every $w$ with $[w]_{A_1}<\infty$.
 +\end{theorem}
 +
-+This contains the first part of Theorem~\ref{thm:const}, since $C_\cE(Q)$ is the supremum of $c_\cE(w)$ over all $I$ and all $w$ with $[w]_{A_1(I)}\le Q$. Theorem~\ref{thm:single} is about functions $\psi$ with a prescribed mean, while the mean of $\varphi$ is free. In Theorem~\ref{thm:main} both means are prescribed.
++This contains Theorem~\ref{thm:const}, and the proof in Section~\ref{s:single} does not use Theorem~\ref{thm:main}. By Proposition~\ref{prop:example} one cannot always keep both the weight and the mean of $\varphi$.
 +
  \subsection{What was known}
  \emph{Comparison of the two classes.} Every $\eps\in[-1,1]$ is a sum $\sum_{k\ge1}2^{-k}\eps_k$ with $\eps_k\in\{-1,1\}$. So every transform with multipliers in $[-1,1]$ is an average of transforms by signs, and in an estimate with a norm on the left side both classes have the same constant; this is the argument of Burkholder \cite[Lemma~2.1]{Bu84} for the norm of $L^p$. But $L^{1,\infty}(w)$ carries only a quasi-norm. A lemma of Stein and Weiss \cite[Lemma~2.3]{SW} on sums in $L^{1,\infty}$ gives $C^*_{[-1,1]}(Q)\le4(1+\log2)\,C^*_\pm(Q)$; see \cite[Section~2.6]{NRVV18}, where this is written for the Lebesgue measure. The lemma holds for every measure, and it can also be applied to the positive parts of the functions $T^I_{\eps_k}\varphi$. This gives $C_{[-1,1]}(Q)\le4(1+\log2)\,C_\pm(Q)$. Here $4(1+\log2)<6.8$.
  
-@@ -139,7 +147,7 @@
+@@ -138,8 +150,10 @@
+ 
  For $G=\R\setminus(-1,1)$ there is no homogeneity. Let $V$ be the negative of the smallest cost, roughly speaking. This function is concave in $p$ and in $q$. We show that no strictly concave quadratic polynomial touches $V$ from above, except at the two points with $\varphi=0$, $\psi=\pm1$. For smooth functions this means that the Hessian is not negative definite. The property passes from the two halves of an interval to the interval, and it is equivalent to a maximum principle with respect to affine functions; functions with this property are the subaffine functions of Harvey and Lawson \cite{HL}. It implies that, for affine $\ell$, the maximum of $V-\ell$ over $p$ in an interval is a convex function of $q$, as long as the maximum is not attained at the ends of the interval. Suppose now that a step with $|\eps|<1$ is better than all steps with signs. We take the best such step and, if there are several, one with the largest value of $q$ at $P_+$. Then we increase $q$ at $P_+$, decrease it at $P_-$ by the same amount $\tau$, and choose the coordinates $p$ of both points in the best way. The gain is at least a convex function of $\tau$ that attains its maximum, the original gain, at $\tau=0$. So this function is constant, and we obtain a contradiction to the choice of the step.
  
++For Theorem~\ref{thm:single} we count. The unknowns are the positions of $(\varphi,\psi)$ on the intervals at which a strategy ends. For each of them there is a direction in which the cost is affine or concave. Every step with $\eps=\pm1$ is one linear condition, and the prescribed mean of $\psi$ is one more. Only if all steps are of this kind, there are as many conditions as intervals. Otherwise a configuration with the smallest cost can be moved along a line without a change of the cost, and this can be excluded by an extremal choice.
++
  \subsection{What stays open}
 -For a single weight $w$ on $I$ one can ask whether the best constants in \eqref{eq:weak} for this $w$ and for the two classes of multipliers are equal; the same question arises for \eqref{eq:weak2}. We do not know the answer. Proposition~\ref{prop:example} shows only that the replacement in Theorem~\ref{thm:main} is not always possible with $\tilde w=w$. The exact values of $C_\pm(Q)$ and $C^*_\pm(Q)$ for $Q>1$ are not known to us either.
-+By Theorem~\ref{thm:single} the best constants in \eqref{eq:weak} for a single weight $w$ are the same for the two classes of multipliers. We do not know whether this is also true for \eqref{eq:weak2}. Propositions~\ref{prop:example} and~\ref{prop:example1} show only that the replacement in Theorem~\ref{thm:main} is not always possible with $\tilde w=w$. The exact values of $C_\pm(Q)$ and $C^*_\pm(Q)$ for $Q>1$ are not known to us either.
++By Theorem~\ref{thm:single} the best constants in \eqref{eq:weak} and in \eqref{eq:weak2} for a single weight are the same for the two classes of multipliers. Propositions~\ref{prop:example} and~\ref{prop:example1} show only that the replacement in Theorem~\ref{thm:main} is not always possible with $\tilde w=w$. The exact values of $C_\pm(Q)$ and $C^*_\pm(Q)$ for $Q>1$ are not known to us either.
  
  \subsection*{Acknowledgments}
  The proofs in this paper were generated using Grok Bot using Grok Build.
-@@ -397,6 +405,10 @@
+@@ -397,6 +411,10 @@
  Thus $g_J$ is finite and locally bounded, and $-g_J$ is biconcave by Lemma~\ref{lem:cost}(c) and the theorem of Bernstein and Doetsch. If $J$ is not a leaf and $(P_+,P_-)$ is an axis-parallel pair with the midpoint $P$, then $-g_J(P)\ge-\frac12(g_{J_+}(P_+)+g_{J_-}(P_-))\ge\frac12(V_{J_+}(P_+)+V_{J_-}(P_-))$ by Lemma~\ref{lem:cost}(b) and (iii) for $J_\pm$. So $-g_J\in\cG_J$, and $V_J\le-g_J$.
  \end{proof}
  
@@ -67,70 +74,71 @@
  \subsection{A maximum principle}
  
  \begin{definition}
-@@ -575,18 +587,80 @@
+@@ -575,18 +593,81 @@
  \]
  Let $n\to\infty$. The same argument applies to the intervals $[-2^n,0)$. Adding the two estimates we obtain $C^\R_\cE(Q)\le C_\cE(Q)$. This completes the proof of Theorem~\ref{thm:const}.\qed
  
 +\section{A single weight: proof of Theorem \ref{thm:single}}\label{s:single}
 +
-+In this section $G=[1,\infty)$ and $R=\R^2\setminus(0,\infty)^2$. Let $w$ be a weight on $I$ with $[w]_{A_1(I)}<\infty$. It need not be a step function, and it is not rearranged. The proof uses only homogeneity.
++\subsection*{Strategies without rearrangement}
++Let $w$, $\varphi$, $\psi$ be as in the theorem. Let $N$ be so large that $\varphi$ and $\psi$ are constant on the leaves, that is, on the intervals $J\in\cD(I)$ with $|J|=2^{-N}|I|$, and let $T=\{\psi\in G\}$. Nodes are defined as in Section~\ref{s:prep}, but $w$ need not be constant on the leaves. For a node $J$ let $w_J=\av w_J$ and $m_J=\essinf_Jw>0$. A \emph{plain strategy} on $J$ with the start $P$ is a pair $(\tilde\varphi,\tilde\psi)$ of step functions on $J$ with the position $P$ on $J$ such that $\tilde\psi$ is a transform of $\tilde\varphi$ with multipliers in $\{-1,1\}$. Its cost is $\av{|\tilde\varphi|w}_J$, and its defect is $|J|^{-1}|\{t\in J\cap T:\tilde\psi(t)\notin G\}|$. Two plain strategies on $J_-$ and $J_+$ whose starts form an axis-parallel pair can be put together as in \eqref{eq:concat}; the cost and the defect are the arithmetic means.
 +
-+\subsection*{Plain strategies}
-+For $J\in\cD(I)$ let $m_J=\essinf_Jw>0$. Let $T\subset I$ be a finite union of intervals of $\cD(I)$. A \emph{plain strategy} on $J$ with the start $P$ is a pair $(\tilde\varphi,\tilde\psi)$ of step functions on $J$ with the position $P$ on $J$ such that $\tilde\psi$ is a transform of $\tilde\varphi$ with multipliers in $\{-1,1\}$. Its cost is $\av{|\tilde\varphi|w}_J$, and its defect is $|J|^{-1}|\{t\in J\cap T:\tilde\psi(t)<1\}|$. The cost is at least $m_J|\xi(P)|$. As in Lemma~\ref{lem:onesided}(a), a plain strategy with the start $P$ can be multiplied by $t>0$: this gives one with the start $tP$, the cost is multiplied by $t$, and the defect does not change. Plain strategies on $J_-$ and $J_+$ whose starts form an axis-parallel pair with the midpoint $P$ can be put together to a plain strategy on $J$ with the start $P$; the cost and the defect are the arithmetic means.
++Let $g=|\xi|$ on $R$, and for $P=(p,q)\in S$ let $g(P)=p+q$ if $G=[1,\infty)$ and $g(P)=p+q-2pq$ if $G=\R\setminus(-1,1)$. The function $g$ is continuous, and $g\ge|\xi|$.
 +
-+If $P\in R$ and $\eta>0$, then there is a plain strategy on $J$ with the start $P$, a cost of at most $m_J|\xi(P)|+\eta$ and a defect of at most $\eta$. This is shown as in the proof of Lemma~\ref{lem:cost}(a), where $L\in\cD(J)$ is now an interval with $|L|\le\eta|J|$ and $|\xi(P)|\av w_L\le m_J|\xi(P)|+\eta$; it exists by the differentiation theorem.
++\begin{lemma}\label{lem:plain}
++Let $J$ be a node, $P\in\R^2$ and $\eta>0$.
++\begin{enumerate}
++\item[(i)] If $P\in R$, there is a plain strategy on $J$ with the start $P$, a cost of at most $m_J|\xi(P)|+\eta$ and a defect of at most $\eta$.
++\item[(ii)] If $J$ is a leaf and $J\subset T$, there is a plain strategy on $J$ with the start $P$, a cost of at most $w_Jg(P)+\eta$ and a defect of at most $\eta$.
++\item[(iii)] If $J$ is a leaf and $J\cap T=\emptyset$, there is a plain strategy on $J$ with the start $P$, the cost $w_J|\xi(P)|$ and the defect $0$.
++\end{enumerate}
++\end{lemma}
 +
-+Let $\ell=(\alpha,\beta)$ be a pair of real numbers with $\alpha+\beta\ge0$. We write $\ell(P)=\alpha p+\beta q$ and $\|\ell\|=\max(|\alpha|,|\beta|)=\max(\alpha,\beta)$. For $\eta>0$ let $h^\eta_J(\ell)$ be the supremum of $\ell(P)$ over the starts $P$ of all plain strategies on $J$ with a cost of at most $1$ and a defect of at most $\eta$, and let $h_J(\ell)=\lim_{\eta\to0}h^\eta_J(\ell)\in[0,\infty]$. Here $h_J(\ell)\ge0$, because the constant functions $\tilde\varphi=0$, $\tilde\psi=1$ have the position $(0,0)$. The points $(1,0)$ and $(0,1)$ lie in $R$; so
-+\begin{equation}\label{eq:hlow}
-+h_J(\ell)\ge\|\ell\|/m_J .
-+\end{equation}
-+We shall use the following inequality for $X=(p,q)$ and $\ell=(\alpha,\beta)$ with $\alpha+\beta\ge0$:
-+\begin{equation}\label{eq:ellR}
-+\ell(X)=\alpha(p-q)+(\alpha+\beta)q\le|\alpha|\,|\xi(X)|\quad\text{if }q\le0,\qquad\ell(X)\le|\beta|\,|\xi(X)|\quad\text{if }p\le0 .
-+\end{equation}
++\begin{proof}
++(i) We argue as in the proof of Lemma~\ref{lem:cost}(a) with an interval $L\in\cD(J)$ such that $|L|\le\eta|J|$ and $|\xi(P)|\av w_L\le m_J|\xi(P)|+\eta$. It exists by the differentiation theorem.
 +
-+\begin{proposition}\label{prop:single}
-+Let $\varphi$ and $\psi$ be step functions on $I$ that are constant on the intervals $J\in\cD(I)$ with $|J|=2^{-N}|I|$. Suppose that $\psi$ is a transform of $\varphi$ with multipliers in $[-1,1]$, and let $T=\{\psi\ge1\}$. For $J\in\cD(I)$ let $P_J$ be the position of $(\varphi,\psi)$ on $J$, and let $c_J=\av{|\varphi|w}_J$. Then
++(iii) Take constant functions.
++
++(ii) If $P\in R$, this follows from (i). Let $P=(p,q)\in S$. We first consider the constant weight $1$. For $G=[1,\infty)$ there is a plain strategy with the start $P$, a cost of at most $g(P)+\eta/w_J$ and a defect of at most $\eta$ by the proof of Lemma~\ref{lem:onesided}(b). For $G=\R\setminus(-1,1)$ this follows from the convexity of the smallest cost in $p$ (see the end of the proof of Lemma~\ref{lem:VJ}) and from Lemma~\ref{lem:cost}(a), because $g(P)=(1-p)|\xi(0,q)|+p\,|\xi(1,q)|$. Let $(\tilde\varphi,\tilde\psi)$ be this strategy, so $\av{|\tilde\varphi|}_J\le g(P)+\eta/w_J$. If we interchange the functions on the two halves of an interval of $\cD(J)$, we obtain another plain strategy with the same start and the same defect. We claim that by such changes one can achieve $\av{|\tilde\varphi|w}_J\le w_J\av{|\tilde\varphi|}_J$. We use induction on the number $k$ for which $\tilde\varphi$ and $\tilde\psi$ are constant on the intervals of length $2^{-k}|J|$; for $k=0$ the claim is clear. Let $k\ge1$ and $c_\pm=\av{|\tilde\varphi|}_{J_\pm}$. By the induction hypothesis we can achieve a cost of at most $\frac12(w_{J_+}c_++w_{J_-}c_-)$, and, if we first interchange the two halves of $J$, a cost of at most $\frac12(w_{J_+}c_-+w_{J_-}c_+)$. The arithmetic mean of these two numbers is $w_J\av{|\tilde\varphi|}_J$. So one of them is not larger than that.
++\end{proof}
++
++\subsection*{Configurations}
++Let $\mathcal T$ be a set of nodes that contains $I$ and has the following property: for every $K\in\mathcal T$ either both halves of $K$ belong to $\mathcal T$, or no proper subinterval of $K$ does. In the first case $K$ is called an \emph{inner node}, in the second case an \emph{end node} of $\mathcal T$; we also require that every $K\in\mathcal T$ with $K\ne I$ is a half of an inner node. If there are $\tau$ end nodes, then there are $\tau-1$ inner nodes. A \emph{configuration} $X$ on $\mathcal T$ consists of a point $P_J\in\R^2$ for every end node $J$, with $P_J\in R$ if $J$ is not a leaf. We define $P_K=\frac12(P_{K_+}+P_{K_-})$ for the inner nodes $K$. The configuration is called \emph{admissible} if the pairs $(P_{K_+},P_{K_-})$ are admissible for all inner nodes $K$ and if $p+q=1-\av\psi_I$ for $P_I=(p,q)$. Its cost is
 +\[
-+\ell(P_J)\le h_J(\ell)\,c_J
++\Gamma(X)=\sum_J\frac{|J|}{|I|}\,\gamma_J(P_J),\qquad\gamma_J=\begin{cases}w_J\,g&\text{if $J$ is a leaf and }J\subset T,\\ w_J|\xi|&\text{if $J$ is a leaf and }J\cap T=\emptyset,\\ m_J|\xi|&\text{if $J$ is not a leaf},\end{cases}
 +\]
-+for all $J\in\cD(I)$ with $|J|\ge2^{-N}|I|$ and all $\ell=(\alpha,\beta)$ with $\alpha+\beta\ge0$ and $h_J(\ell)<\infty$.
++where the sum is over all end nodes. In all cases $\gamma_J\ge m_J|\xi|$.
++
++\begin{proposition}\label{prop:config}
++There are a set $\mathcal T$ and an admissible configuration $X$ on $\mathcal T$ with $\Gamma(X)\le\av{|\varphi|w}_I$ for which all pairs $(P_{K_+},P_{K_-})$, $K$ an inner node, are axis-parallel.
 +\end{proposition}
 +
 +\begin{proof}
-+We use induction from the small intervals to $I$. Note that $c_J\ge m_J|\xi(P_J)|$.
++\emph{Minimal configurations.} On every $\mathcal T$ there are admissible configurations; for instance, all $P_J$ can be equal to the same point $(p,q)\in R$ with $p+q=1-\av\psi_I$. We fix $\mathcal T$ and consider the admissible configurations whose cost is at most some constant. For them $|\xi(P_J)|$ is bounded for all end nodes, hence for all nodes in $\mathcal T$. By \eqref{eq:length} the differences $P_{K_+}-P_{K_-}$ are bounded, and since $p+q=1-\av\psi_I$ for $P_I$, all points $P_J$ are bounded. The set of the admissible configurations is closed and $\Gamma$ is continuous. So $\Gamma$ attains its minimum, and the set of the minimal configurations is compact. There are only finitely many sets $\mathcal T$. Let $\Gamma^*$ be the smallest cost of an admissible configuration on any of them. The positions of $(\varphi,\psi)$ on the leaves form an admissible configuration on the set of all nodes, and its cost is $\av{|\varphi|w}_I$. So $\Gamma^*\le\av{|\varphi|w}_I$. Among the sets $\mathcal T$ on which $\Gamma^*$ is attained we choose one with the smallest number $\tau$ of end nodes. Let $\mathcal X$ be the compact set of the admissible configurations on $\mathcal T$ with the cost $\Gamma^*$. If $\tau=1$, there is no inner node, and we are done. Let $\tau\ge2$.
 +
-+Let $|J|=2^{-N}|I|$. If $J\cap T=\emptyset$, then $(\varphi,\psi)$ is a plain strategy on $J$ with the cost $c_J$ and the defect $0$, and the assertion follows by scaling. Otherwise $\psi\ge1$ on $J$, so $P_J\in R$, and there are plain strategies on $J$ with the start $P_J$, costs that tend to $m_J|\xi(P_J)|\le c_J$ and defects that tend to $0$. Again the assertion follows by scaling.
++\emph{Inner nodes.} For $X\in\mathcal X$ we have $P_K\in S$ for every inner node $K$. Otherwise we remove all proper subintervals of $K$ from $\mathcal T$. Then $K$ becomes an end node, and
++\[
++|K|\,m_K|\xi(P_K)|\le\sum_{J\subset K}|J|\,m_J|\xi(P_J)|\le\sum_{J\subset K}|J|\,\gamma_J(P_J),
++\]
++where the sums are over the end nodes $J\subset K$ of $\mathcal T$. So $\Gamma^*$ is attained on a smaller set, a contradiction. It follows that $P_J\ne(0,0)$ for the end nodes $J$, and also $P_J\ne(1,1)$ if $G=\R\setminus(-1,1)$. Indeed, $J$ is a half of an inner node $K$, and $P_K=(p,q)\in S$. If $P_J=(0,0)$, the point of the other half of $K$ is $2P_K$, and $\Delta p\,\Delta q=4pq>0$; if $P_J=(1,1)$, then $\Delta p\,\Delta q=4(1-p)(1-q)>0$ in the same way. But the pair is admissible.
 +
-+Let $|J|>2^{-N}|I|$, and let the assertion hold for $J_+$ and $J_-$. Suppose that $h_J(\ell)<\infty$ and $\ell(P_J)>h_J(\ell)\,c_J$. We choose a number $h>h_J(\ell)$ with $\ell(P_J)>h\,c_J$. We shall show that for every $\eta>0$ there is a plain strategy on $J$ with a defect of at most $\eta$ whose start $P$ and whose cost $c$ satisfy $\ell(P)>h\,c$. By scaling, $h^\eta_J(\ell)\ge h$ for every $\eta>0$, a contradiction.
-+
-+\emph{An axis-parallel pair.} Let $P_\pm=P_{J_\pm}$, $c_\pm=c_{J_\pm}$ and $a_\pm=\ell(P_\pm)-h\,c_\pm$. Then $a_++a_->0$. The roles of $J_+$ and $J_-$ can be exchanged; so let $a_+>0$. Since $h\ge\|\ell\|/m_J$ and $c_+\ge m_J|\xi(P_+)|$, \eqref{eq:ellR} shows that both coordinates of $P_+=(p_+,q_+)$ are positive. The pair $(P_+,P_-)$ is admissible, so $p_+\le p_-$ or $q_+\le q_-$. The roles of $p$ and $q$ can be exchanged, too (replace $\varphi$ by $-\varphi$ and $(\alpha,\beta)$ by $(\beta,\alpha)$); so let $q_+\le q_-$. We put $q=q_-$ and multiply $P_+$ and $c_+$ by $q/q_+\ge1$. Then $a_+$ does not decrease, and the inequalities of the induction hypothesis for $J_+$ remain true. So we have
-+\begin{equation}\label{eq:pairq}
-+P_+=(p_+,q),\quad P_-=(p_-,q),\quad q>0,\quad c_\pm\ge m_J|\xi(P_\pm)|,\quad a_++a_->0 .
++\emph{Good directions.} Let $X\in\mathcal X$, and let $J$ be an end node. There are a vector $e_J\ne0$ and a number $\lambda_J$ such that for all $t\in\R$ with small $|t|$
++\begin{equation}\label{eq:good}
++\gamma_J(P_J+te_J)\le\gamma_J(P_J)+\lambda_Jt,\qquad\text{and}\qquad P_J+te_J\in R\ \text{ if $J$ is not a leaf.}
 +\end{equation}
++If $J$ is a leaf with $J\cap T=\emptyset$, or if $P_J$ is an interior point of $R$, we take $e_J=(1,1)$ and $\lambda_J=0$, because $|\xi|$ is constant on the lines parallel to $(1,1)$. If $P_J=(p,q)$ lies on the boundary of $S$, then one of its coordinates, say $q$, is equal to $0$, or to $1$ if $G=\R\setminus(-1,1)$, and $\xi(P_J)\ne0$ by the last paragraph. We take $e_J=(1,0)$: the points $P_J+te_J$ lie in $R$, and $\gamma_J$ is a multiple of $|\xi|$ on $R$, so it is an affine function of $t$ for small $|t|$. If $P_J=(p,q)\in S$, then $J$ is a leaf and we may assume that $J\subset T$. We take $e_J=(1,1)$, because $g(P_J+te_J)$ is equal to $g(P_J)+2t$ or to $g(P_J)+2(1-p-q)t-2t^2$.
 +
-+\emph{A plain strategy on $J_+$.} We claim that there is a plain strategy on $J_+$ with a defect of at most $\eta$ whose start $X_+$ has the second coordinate $q$ and whose cost $c'_+$ satisfies $\ell(X_+)-h\,c'_++a_->0$. Let $\ell'=(\alpha q,\beta q+a_-)$. Then $\alpha q+\beta q+a_-\ge0$, since otherwise
++\emph{Counting.} We consider sets $A$ of inner nodes together with the choice of one of the two coordinates for every $K\in A$, such that there is an $X\in\mathcal X$ for which $P_{K_+}$ and $P_{K_-}$ agree in the chosen coordinate for every $K\in A$. We take a set $A$ with the largest possible number of elements. Let $\mathcal X_A$ be the set of the corresponding $X$; it is compact. Suppose that $A$ does not contain all inner nodes. Let $X\in\mathcal X_A$ be a configuration for which $\sum_J|P_J|^2$ is as large as possible, and let $e_J$, $\lambda_J$ be as in \eqref{eq:good}. For real numbers $t_J$ and $s$ let $X_s$ be the configuration with the points $P_J+st_Je_J$. We require that the sum $p+q$ for the point $P_I$ does not change, and that for every $K\in A$ the two points $P_{K_+}$ and $P_{K_-}$ still agree in the chosen coordinate. These are at most $1+(\tau-2)$ homogeneous linear equations for the $\tau$ numbers $t_J$. So they have a solution $(t_J)\ne0$. If $K$ is an inner node that is not in $A$, then $\Delta p\,\Delta q<0$ for the pair $(P_{K_+},P_{K_-})$ by the choice of $A$, and this remains true for small $|s|$. So $X_s$ is an admissible configuration on $\mathcal T$ for small $|s|$. By \eqref{eq:good}
 +\[
-+h\,c_+<\ell(P_+)+a_-=\alpha(p_+-q)+(\alpha q+\beta q+a_-)<\|\ell\|\,|\xi(P_+)|\le h\,m_J|\xi(P_+)|\le h\,c_+ .
++\Gamma^*\le\Gamma(X_s)\le\Gamma^*+s\sum_J\frac{|J|}{|I|}\lambda_Jt_J .
 +\]
-+Moreover $\ell'(P_+)=q(\ell(P_+)+a_-)>qh\,c_+$. By the induction hypothesis for $J_+$ and $\ell'$ we have $h_{J_+}(\ell')>qh$. So there is a plain strategy on $J_+$ with a defect of at most $\eta$ and a cost $c'\le1$ whose start $X=(x_p,x_q)$ satisfies $\ell'(X)>qh\ge qh\,c'$. If $x_q\le0$, then $\ell'(X)\le q|\alpha|\,|\xi(X)|\le q\|\ell\|\,c'/m_J\le qh\,c'$ by \eqref{eq:ellR}. So $x_q>0$. We multiply the strategy by $q/x_q$. The new start is $X_+=(qx_p/x_q,q)$, the new cost is $c'_+=qc'/x_q$, and
-+\[
-+\ell(X_+)+a_-=\frac{\alpha qx_p}{x_q}+\beta q+a_-=\frac{\ell'(X)}{x_q}>\frac{qh\,c'}{x_q}=h\,c'_+ .
-+\]
-+
-+\emph{End of the proof.} Let $a'_+=\ell(X_+)-h\,c'_+$, so $a'_++a_->0$. The same argument with $J_-$ and $P_-$ in place of $J_+$ and $P_+$ and with $a'_+$ in place of $a_-$ gives a plain strategy on $J_-$ with a defect of at most $\eta$ whose start $X_-$ has the second coordinate $q$ and whose cost $c'_-$ satisfies $\ell(X_-)-h\,c'_-+a'_+>0$. The starts $X_+$ and $X_-$ form an axis-parallel pair. We put the two strategies together. The start $P=\frac12(X_++X_-)$ and the cost $c=\frac12(c'_++c'_-)$ of the new strategy satisfy $\ell(P)-h\,c>0$, and the defect is at most $\eta$.
++This holds for positive and for negative $s$; so the sum is $0$, $\Gamma(X_s)=\Gamma^*$ and $X_s\in\mathcal X_A$ for small $|s|$. But $\sum_J|P_J+st_Je_J|^2$ is a strictly convex function of $s$, so it is not maximal at $s=0$. This contradicts the choice of $X$. Hence $A$ contains all inner nodes, and every $X\in\mathcal X_A$ has the required properties.
 +\end{proof}
 +
 +\begin{proof}[Proof of Theorem~\ref{thm:single}]
-+Let $C=c_{\{-1,1\}}(w)$; we may assume that $C<\infty$. Let $\varphi$ be a step function on $I$, $\eps_J\in[-1,1]$, $\psi=T^I_\eps\varphi$ and $T=\{\psi\ge1\}\ne\emptyset$. Then $\varphi\ne0$. We use Proposition~\ref{prop:single} for $J=I$ and $\ell=(1,1)$. Since $\av\psi_I=0$, we have $\ell(P_I)=1$. So $h_I(\ell)\ge1/\av{|\varphi|w}_I$. Let $0<M<1/\av{|\varphi|w}_I$ and $\eta>0$. There is a plain strategy on $I$ with a cost of at most $1$ and a defect of at most $\eta$ whose start satisfies $p+q>M$. We multiply it by $1/(p+q)$ and obtain $(\tilde\varphi,\tilde\psi)$ with $\av{\tilde\psi}_I=0$. So $\tilde\psi=T^I_{\tilde\eps}\tilde\varphi$ with $\tilde\eps_J\in\{-1,1\}$, and
-+\[
-+w(T)-w\{t\in T:\tilde\psi(t)<1\}\le w\{\tilde\psi\ge1\}\le C\int_I|\tilde\varphi|\,w\le\frac{C|I|}M .
-+\]
-+The set $\{t\in T:\tilde\psi(t)<1\}$ has measure at most $\eta|I|$. Let $\eta\to0$ and $M\to1/\av{|\varphi|w}_I$. We get $w\{T^I_\eps\varphi\ge1\}\le C\int_I|\varphi|\,w$. By scaling the same holds with $\lambda$ in place of $1$.
++Let $X$ be as in Proposition~\ref{prop:config}, and let $\eta>0$. For every end node $J$ we take a plain strategy on $J$ with the start $P_J$ from Lemma~\ref{lem:plain}, with a cost of at most $\gamma_J(P_J)+\eta$ and a defect of at most $\eta$. We put them together and obtain a plain strategy $(\tilde\varphi,\tilde\psi)$ on $I$ with the start $P_I$, a cost of at most $\Gamma(X)+\eta\le\av{|\varphi|w}_I+\eta$ and a defect of at most $\eta$. Since $p+q=1-\av\psi_I$ for $P_I$, we have $\av{\tilde\psi}_I=\av\psi_I$. Moreover $w\{\tilde\psi\in G\}\ge w(T)-w\{t\in T:\tilde\psi(t)\notin G\}$, and the last set has measure at most $\eta|I|$. Since $w$ is integrable, the first assertion follows if $\eta$ is small.
 +
-+Let now $\varphi\in L^1(I,w)$ and $\varphi_n=E_n\varphi$. As in Section~\ref{s:constants}, $T^I_\eps\varphi_n\to T^I_\eps\varphi$ almost everywhere and $\int_I|\varphi_n|\,w\le\int_I|\varphi|\,E_nw\to\int_I|\varphi|\,w$. By Fatou's lemma $w\{T^I_\eps\varphi>\lambda\}\le\frac C\lambda\int_I|\varphi|\,w$. This proves the first assertion.
-+
-+Let $w$ be a weight on $\R$ with $[w]_{A_1}<\infty$. The choice of the multipliers for the ancestors of $I$ in Section~\ref{s:constants} shows that $c_\cE(w|_I)\le c^\R_\cE(w)$ for all $I\in\cD$; the periodic extension is not needed, because $w$ is given on $\R$. The last part of Section~\ref{s:constants} shows that $c^\R_\cE(w)\le\sup_{I\in\cD}c_\cE(w|_I)$. So $c^\R_\cE(w)=\sup_{I\in\cD}c_\cE(w|_I)$ for both sets $\cE$, and the second assertion follows from the first.
++Let $[w]_{A_1(I)}<\infty$. The estimate for signs implies that for multipliers in $[-1,1]$, with the same constant, as in Section~\ref{s:constants}: for step functions $\varphi$ and $\psi=T^I_\eps\varphi$ we use the first part of the theorem with $\av\psi_I=0$, and for $\varphi\in L^1(I,w)$ we use $\varphi_n=E_n\varphi$ and $\int_I|\varphi_n|\,w\le\int_I|\varphi|\,E_nw\to\int_I|\varphi|\,w$. Let now $w$ be a weight on $\R$ with $[w]_{A_1}<\infty$. The last two parts of Section~\ref{s:constants} show that the best constant for $w$ on the line is the supremum of the best constants for the restrictions of $w$ to the intervals $I\in\cD$; the periodic extension is not needed, because $w$ is given on $\R$. So the assertion for the line follows from that for the intervals.
 +\end{proof}
 +
  \section{The Bellman functions: proof of Theorem \ref{thm:bellman}}\label{s:bellman}
@@ -151,7 +159,7 @@
  
  \subsection*{The inequality}
  Let $(\varphi,\psi,w)$ be a triple in the definition of $\bB_{[-1,1]}(x)$. For large $n$ let $w_n=E_nw$ as in Section~\ref{s:constants}. If $\varphi$ and $\psi$ are constant on the intervals of length $2^{-n}|I|$, then $\av{w_n}_I=x_4$, $\av{|\varphi|w_n}_I=x_3$ and $w_n\{\psi\in G_0\}=w\{\psi\in G_0\}$. We have seen that $[w_n]_{A_1(I)}\le Q$. The numbers $x_5^{(n)}=\min_Iw_n\ge x_5$ converge to $x_5$, since $w_n\to w$ almost everywhere. Choose $n$ such that also $x_3>|x_1|x_5^{(n)}$. Note that $x_5^{(n)}\le x_4\le Qx_5\le Qx_5^{(n)}$.
-@@ -603,11 +677,26 @@
+@@ -603,11 +684,26 @@
  \[
  b(x)\ge b\bigl(x_1,x_2,x_3,x_4,x_5^{(n)}\bigr)\ge|I|^{-1}w\{\psi\in G_0\}.
  \]
@@ -180,7 +188,7 @@
  
  \begin{proposition}\label{prop:example}
  Let $w=1$ on $I_-$ and $w=2$ on $I_+$. For step functions $\varphi$, $\psi$ on $I$ put
-@@ -671,6 +760,41 @@
+@@ -671,6 +767,41 @@
  By (U1), $U(1,\frac1{12})=1-\frac{13}6=-\frac76$, $U(\frac1{12},-\frac1{12})\ge0$ and $U(1,-\frac1{12})=1-\frac{11}6=-\frac56$. Since $\frac16=\frac{10}{11}\cdot\frac1{12}+\frac1{11}\cdot1$ and $U$ is concave in $u$, we have $U(\frac16,-\frac1{12})\ge-\frac1{11}\cdot\frac56=-\frac5{66}$. The sum is at least $-\frac7{12}-\frac5{66}=-\frac{29}{44}$.
  \end{proof}
  

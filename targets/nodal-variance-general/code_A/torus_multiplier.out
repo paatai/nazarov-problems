@@ -1,0 +1,5 @@
+A 10 mean/T^2 0.0712 var/T^2 0.0439 +- 0.0025 skew 0.44 kurt 3.13 9s
+A 20 mean/T^2 0.0595 var/T^2 0.0524 +- 0.0037 skew 0.37 kurt 3.04 31s
+A 40 mean/T^2 0.0554 var/T^2 0.0449 +- 0.0041 skew 0.52 kurt 3.50 95s
+B 10 mean/T^2 0.1271 var/T^2 0.0907 +- 0.0052 skew 0.14 kurt 3.18 105s
+B 20 mean/T^2 0.1142 var/T^2 0.0828 +- 0.0059 skew 0.12 kurt 2.97 130s

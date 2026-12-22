@@ -1,0 +1,8 @@
+Lemma 1, real, 10^6 random triples: max relative excess (a) 5.2e-16, (b) 5.9e-16
+Lemma 1, complex, 10^6 random triples: max relative excess (a) -1.1e-14, (b) -8.9e-15
+Lemma 2, extremal configuration (x_j=alpha_j, f_j=c b_j on B; the rest of the mass on settled coordinates with |h_j|<=|x_j|<=T_j-|h_j|):
+  c=1.0: gain/(K w) = 1.000000
+  c=0.8: gain/(K w) = 1.000000
+  c=0.5: gain/(K w) = 1.000000
+  c=0.2: gain/(K w) = 1.000000
+  random configurations with m<=6: minimum of gain/(K w) = 1.0103 (>= 1 is proved)

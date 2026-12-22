@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2 — paper/boundary-doubling-c1-domains
 
-- Audited: `main.tex`, draft 1, 934 lines, 21 pages, md5 `8929cf5d96ba83a3176627ad617bea13` (unchanged when this version was written).
-- Tuesday 22 December 2026, PT. Start 03:10; first full version 03:39; second version, with F10 and the optional additions, 04:00.
+- Audited: `main.tex`, draft 1, 934 lines, 21 pages, md5 `8929cf5d96ba83a3176627ad617bea13` (unchanged at the end of the audit).
+- Tuesday 22 December 2026, PT. Start 03:10; first full version 03:39; final version, with F10 and the optional additions, 03:57.
 - `AUDIT_paper_1.md` was not opened. `main.tex` was not edited. No git command that writes was run.
 
 ## Verdict: ACCEPT WITH FIXES (0 FATAL, 0 MAJOR, 10 MINOR)
@@ -102,7 +102,7 @@ If (1.2) fails, then (d/ds)e^{C_*W} ≥ C_*c with s = log(1/r). Conversely W(r_j
 - Theorem 1 = sheet Theorem 1 = Theorems 1, 2 and Corollary 3 of `lipschitz-cone-nodal-count`. The errata F1–F8 are respected.
 - Theorems 2, 3 and Corollary 4 = sheet Theorem 2 = Theorems 1, 2, Corollary 3 of `boundary-doubling-modulus`. The sheet states the condition in the form of Remark 9.1.
 - Theorem 5 and Corollary 6 (with limsup) = sheet Theorem 3 = Theorems 1, 2, Corollary 3 of `boundary-singular-set-dimension`, erratum 3 included.
-- Beyond the sheet: Proposition 8.1 (b) (reason in STATUS; proof checked above) and Remark 9.2 (from the reports; checked). Nothing else.
+- Beyond the theorems of the sheet: Proposition 8.1 (b) (reason in STATUS; proof checked above) and side remarks from the reports of the targets (Remarks 9.2–9.6; checked). Nothing else.
 
 ## Sources
 
@@ -130,7 +130,7 @@ Both diffs are to be applied after `fixes.diff`; they can be applied together, i
 
 **O1. `code_audit2/optional_plane.diff` (a remark at the end of the section on the plane, about half a page).** Proposition 8.1 (b) needs L ≤ 1. The new remark shows that for large L there is no bound of this kind: for L = 150 there are one domain Ω ⊂ ℝ² above the graph of an L-Lipschitz function and harmonic functions h_n, zero on ∂Ω ∩ B_1, with N_{h_n}(p,r) ≤ C for all p ∈ ∂Ω ∩ B_{1/4} and 1/64 ≤ r < 1/16, but sup_r N_{h_n}(0,r) ≥ (2n+2) log 2. The point 0 lies in a narrow wedge between two thin teeth of height 1/2; every ball of radius 1/64 about a boundary point also sees the region outside the teeth. The functions are Im P_n(Φ), Φ a conformal map onto a half-disc, P_n a polynomial with a zero of order n at Φ(0) that is close to z on the image of the outer region (Runge). So the open question on the sheet N099 on a quantitative bound in the plane has the answer yes for L ≤ 1 and no for L ≥ 150. For every L part (a) gives a bound if the scales between c_L and 1/16 are used.
 
-**O2. `code_audit2/optional_dimension.diff` (new Section 8, about three pages).** Proposition: for every d ≥ 3 and ε > 0 the functions f ∈ C¹, |∇f| ≤ ε, and h can be chosen such that the set of p ∈ S_f ∩ B_{1/4} with N_h(p,r) → ∞ has upper Minkowski dimension d − 2. So the bound in Corollary 6 is sharp, and the open question of Section 1.5 on the largest possible dimension is answered for the Minkowski dimension; for the Hausdorff dimension it stays open (the set is countable for d = 3). Proof: (1) a small change of the boundary in a fixed ring prescribes finitely many coefficients at finitely many vertices (linear independence as in Step 1 of Lemma 3.1); so Lemma 3.1 can be used at one point while the leading parts at finitely many other points are kept. (2) If h agrees near 0 with a multiple of Im(y_1+iy_3)^N up to high order, then for small t a change of the boundary of size t^A at the scale t^{1+6A} makes h vanish to the order N at ⌊t^{-A}⌋ points of the line {y_1 = y_3 = 0} with distances about t^{1+A}. (3) The degrees at all points are raised one after the other as in Section 5, and the clusters accumulate only at 0. The exponents 1/(1+1/A) tend to 1.
+**O2. `code_audit2/optional_dimension.diff` (new Section 8, about three pages).** Proposition: for every d ≥ 3 and ε > 0 the functions f ∈ C¹, |∇f| ≤ ε, and h can be chosen such that the set of p ∈ S_f ∩ B_{1/4} with N_h(p,r) → ∞ has upper Minkowski dimension d − 2. So the bound in Corollary 6 is sharp, and the open question of Section 1.5 on the largest possible dimension is answered for the Minkowski dimension; for the Hausdorff dimension it stays open (the set is countable for d = 3). Proof: (1) a small change of the boundary in a fixed ring prescribes finitely many coefficients at finitely many vertices (linear independence as in Step 1 of Lemma 3.1); so Lemma 3.1 can be used at one point while the leading parts at finitely many other points are kept. (2) If h agrees near 0 with a multiple of Im(y_1+iy_3)^N up to high order, then for small t a change of the boundary of size t^A at the scale t^{1+6A} makes h vanish to the order N at ⌊t^{-A}⌋ points of the line {y_1 = y_3 = 0} with distances about t^{1+A}. (3) The degrees at all points are raised one after the other as in Section 5, and the clusters accumulate only at 0. The exponents A/(A+1) tend to 1. If O2 is used, the abstract can say so: `This set contains all points with unbounded doubling index.` → `This set contains all points with unbounded doubling index, and these points alone can form a set of the same dimension.`
 
 ## Form
 

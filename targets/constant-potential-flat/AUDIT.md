@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Problems: N051 (flatness of AD-regular reflectionless measures for the `n`-Riesz transform) and N052, part (b) (Jaye–Nazarov 2019, Question 1.2(b)).
 
+This file has two parts: codimension one and one flat blow-down (`constructor_A.md`), and higher codimension (`constructor_A2.md`, from the heading "Second part" on).
+
 ## Verdict (22 December 2026, 00:03 PT): VERIFIED — partial
 Both questions are answered for `n = d-1`: every `(d-1)`-AD-regular measure on `R^d`, `d >= 2`, that is reflectionless for the `(d-1)`-Riesz transform is `c H^{d-1}` on a hyperplane. For `2 <= n <= d-2` the answer is yes for measures with one blow-down close to an `n`-plane; the general case is open. N051 and N052 stay partial.
 
@@ -80,3 +82,79 @@ The implication is known in one direction only. If all `n`-AD-regular reflection
 ## Recorded
 Sheets N051 and N052 (`problem.tex`, `problem.pdf`), status partial on both; one dated line each in `catalog/openness/B_riesz.md` (P091-Q1; P092-Q2/P104-Q1).
 First recorded at 00:04 PT, before the third reading in the form above was requested; the third reading changed no statement. Revised at 00:15 PT: the second proof is shorter (about 32,000 against 36,000 characters; for the end of Theorem 1 about 4,900 against 7,500), so the sheets now follow it for measures on a plane and for the end of Theorem 1. The last three steps are written out in full on the sheet N051; the first proof of this part is described there in one paragraph.
+
+---
+
+# Second part: higher codimension (`constructor_A2.md`; 22 December 2026, PT)
+
+Problems: N051 for `2 <= n <= d-2`, and N052, part (b), for `2 <= s <= d-2`.
+
+## Verdict (22 December 2026, 03:57 PT): VERIFIED — partial
+Flatness is proved for further classes of `n`-AD-regular reflectionless measures. The general case `2 <= n <= d-2` is open. N051 and N052 stay partial.
+
+| Statement | Hostile audit A2 (22 December, 01:29 PT) | Blind reconstruction A2 (level 1; 22 December, final version of 03:58 PT) |
+|---|---|---|
+| Potential `u` (existence, uniqueness, normalization) and regular points (`G` is `C^1`, `u` is constant on `G`, near points where `G` is flat at one scale) | VALID | VALID, own complete proof |
+| Theorem A: support in an `(n+1)`-plane, also asymptotically at one sequence of scales | VALID (corollary of Theorems 1 and 2) | VALID (first statement; the second one was not shown to him) |
+| Theorem B: pinching `C_0 <= (1+kappa)c_0`; uniform measures | VALID | VALID, own complete proof |
+| Theorem C: no compact relatively open piece `Z` with `H^{n-1}(Z cap S) = 0` | VALID; one example needs a hypothesis (F2) | VALID, own complete proof |
+| Theorem D (good pairs) (a) conical measures, (b) potential bounded below by an affine function, (c) `mu(S) = 0` and one-sided bounds at a point, (d) small singular sets, (e) no boundary mod 2 | VALID | VALID, own complete proof, given the positivity theorem of `targets/riesz-square-function` |
+
+## Files
+| File | md5 | Remarks |
+|---|---|---|
+| `constructor_A2.md` | 8a74776d2369ea1cc04f96e28458adc6 | audited version 500cd5582128afe04ef65a481adc5351; after that only the section "Errata after the audit" was added |
+| `audit_hostile_A2.md` | 329f3cb996a7b3b2cf0a7c4105ca00f0 | final, 22 December 2026, 01:29 PT |
+| `blind_statements_A2.md` | 9510bc931e6b83f429531f38d7dd226b | level 1: definitions and statements only |
+| `blind_reconstruction_A2.md` | a2ece5deac4405a75c95ac0fc44d386a | final version, 03:58 PT |
+| `code_audit_A2/`, `code_blind_A2/` | | numerical checks; no proof depends on them |
+
+## How the two proofs differ
+1. *Regular points.* First proof: the improvement of flatness of `constructor_A.md`. Second proof: the same idea, written out again with the excess `sup_k 2^{-k/2}E(x,2^k r)`.
+2. *Theorem B.* Both apply the Laplacian of `G` at a smooth point to averages of `mu` that are constant on `G`. First proof: Poisson type averages and the potential, normalized by the reflectionless condition. Second proof: Gaussian averages and the truncated Riesz transform; it does not use the potential.
+3. *Theorem C.* First proof: area-minimizing surface, maximum principle on it, and `u > c` off `G` near a regular point. Second proof: a quantitative form, the flux inequality `H^n(M cap Omega) <= C_1 M(D)` (Proposition 5.2), by testing the stationarity of the minimizing surface in the layer `{c < u < c+s}`.
+4. *Theorem D(a).* Both show that the measure is conical about every point of its support. The vanishing of the end terms is computed in different ways (two shell integrals; a regularization with `|z|^e`, `e -> 0`).
+5. *Theorem D(c), first statement.* The second proof does not use (a): almost every tangent measure is conical about all its points.
+6. *Theorem D(d), (e).* First proof: cycles of small density do not exist (compactness), lower growth of level pieces from one scale to all larger ones, infinitely many pieces near a singular point. Second proof: lower growth of level pieces without boundary from the flux inequality; so there are finitely many such levels; for (d) a blow-up at a typical boundary point of a level piece. The second proof is much shorter; the sheet N051 follows it.
+
+## Third reading of the second proof (22 December 2026, finished 03:57 PT)
+Object: `blind_reconstruction_A2.md`, version of the table above, all sections. The reader is the recorder, who also wrote the hostile audit. **No gap and no error.**
+
+| Step | What was checked | Result |
+|---|---|---|
+| 4.3, 4.4 | growth of the heights over the best plane, Caccioppoli inequality with the mean value corrected by a bump, strong convergence, the limit is affine; no holes in the graph | correct |
+| 5.0–5.1 | boundary of a level piece is carried by its singular boundary points; `\|\|d[[M]]\|\| <= C H^{n-1}` there | correct |
+| 5.2 (flux inequality) | reduction to a least mass `D`; first variation with the boundary term; `h' >= 1`, `h >= (u-c)/4` in the layer; the limit of `\|pi_T grad u\|^2+(u-c)tr_T D^2u` near a flat point is `(c'gamma_n)^2 tr(pi_T pi_{P^perp}) >= (c'gamma_n)^2`; the constancy theorem for `(pi_P,u-c)_# V`; the final constant does not depend on the compact set `M'` | correct |
+| 5.3 | isoperimetric inequality for slices, `(m^{1/n})' >= c`; number of closed levels | correct |
+| 6.2 | the identity `H.grad g_s = 4s^2 int \|pi_N(x-y)\|^2 e^{-s\|x-y\|^2}`; the truncated transforms are normal to `G` and converge to a constant on `G` near the smooth point; the linear algebra in Step 5 | correct |
+| 7.1–7.3 | cancellation in the bounds (7.2); signs in (7.4), compared with (6.1), (6.2) of `constructor_A2.md`; test functions with Fourier transform supported off `0`, so that only `b_l > 0` off `0` is used | correct |
+| 7.4 | average over the radius of the ball; Lebesgue differentiation; the tangent measures are conical about all their points | correct |
+| 7.6 (Lemma 7.4) | homogeneity of `G` (degree `1+e`) and `H` (degree 1, because `int theta dsigma = 0`); integration by parts along rays; limit `e -> 0` | correct |
+| 7.9, 7.10 | levels `u < t` are cycles for almost all `t`; blow-up at a boundary point: the boundary tends to a plane `W` on which the limit potential is `0`, all other levels are closed | correct |
+
+Small additions in the second proof (Sections 7.11, 7.12; read by the recorder, not part of the claims, not on the sheets): in (b) it is enough that `u(y) >= b.y - o(|y|)` as `|y| -> infinity` on `G`, and in (c) that `u(z) >= u(y)+b.(z-y) - o(|z-y|)`; the flux inequality and the bound for the number of closed levels hold for all pairs `2 <= n <= d-2`.
+The second statement of Theorem A (planes only asymptotically) was checked in the audit; it was not among the statements given to the second author. Its proof is a short compactness argument with Theorem 2.
+
+## Fixes required by the audit (its Section 9)
+| No. | Fix | Where it is done |
+|---|---|---|
+| F1 | credit Engelstein–Guillén-Mola 2025 for the identity behind Theorem B | sheet N051; errata 1 |
+| F2 | "pairwise disjoint" in the last example of Theorem C | errata 2; the example is not on the sheets |
+| F3 | credit Beckenbach–Radó, Choe, Harvey–Lawson for the subharmonicity on minimal surfaces | sheet N051; errata 3 |
+| F4 | `mu(S) = 0` is not new | errata 4; not claimed as new on the sheets |
+| F5 | references for facts on chains | errata 5 |
+| F6 | Theorem A is a corollary; convex hull of dimension at least `n+2` | sheets N051, N052; errata 6 |
+| F7 | range: good pairs (`d <= 11` or `min(n,d-n) <= 3`) | sheets; errata 7 |
+
+All fixes are applied.
+
+## Known and new
+- *Known:* the identity behind Theorem B for uniform measures; the subharmonicity of `-|x-p|^{1-n}` on `(n+1)`-dimensional minimal surfaces; `mu(S) = 0` (from uniform rectifiability, see N046).
+- *New as far as we can tell:* Theorems B and C and the flux inequality; Theorem D (a), (b), (d), (e) and the second statement of (c). Theorem A is a corollary of the first part of this file.
+- The good pairs come from `targets/riesz-square-function` (problems N041, N050): all `n` if `d <= 11`; every `d` if `min(n,d-n) <= 3`; a few more.
+
+## Open
+- `2 <= n <= d-2`. In good pairs a measure that is not flat must have `H^{n-1}(S cap B) = infinity` for some ball `B`, and `G minus S` is not a cycle mod 2. For the other pairs (`d >= 12`) only Theorems A, B, C are known.
+
+## Recorded
+Sheets N051 and N052 (Theorem 3 on both), status partial on both; one dated line each in `catalog/openness/B_riesz.md` (P091-Q1; P092-Q2/P104-Q1). The paper `paper/flat-reflectionless-measures` does not contain this part.

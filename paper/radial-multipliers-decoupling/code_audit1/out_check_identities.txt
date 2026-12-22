@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
 (1) Lemma 2.1(c), d=3, b=1: L * max |F_P - main term| = 0.037 (bounded)
 (2) error 4.8e-16; max |LP|/|P| = 1.393 <= 2; max |P|/(D^2|LP|) = 0.097 <= 4
 (3) relative error of (4.11) = 1.0e-13
-(4) error of (6.8) = 2.0e-15; max |w|/rho = 1.998 <= 2
+(4) error of (6.7) = 2.0e-15; max |w|/rho = 1.998 <= 2
 (5) min det/(sigma^5/8) = 7.65 >= 1; min of 1/(|M^-1| sigma^5) = 0.343 > 0
 (6) second solution z = (H/q(z_1)) z_1 lies on all four cones: residual 6.3e-16
 (7) subordination formula: error 4.5e-10

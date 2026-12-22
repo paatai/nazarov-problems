@@ -12,7 +12,7 @@ Notation as in constructor_A4.md: e(x) = e^{2πix}, I = [-1/2, 1/2], f = Σ_ja_j
 
 ## 1. Statements
 
-> **Theorem 16.** For K ∈ N and 0 < η ≤ 1 there is c(K, η) > 0 with the following property. Let Λ = {λ_1 < … < λ_N} be 1-separated and
+> **Theorem 16.** For K ∈ N = {1, 2, …} and 0 < η ≤ 1 there is c(K, η) > 0 with the following property. Let Λ = {λ_1 < … < λ_N} be 1-separated and
 > θ ∈ R, and suppose that any K+1 consecutive elements λ < … < λ' of Λ, none of which lies in θ+Z, satisfy λ' - λ ≥ K+η. Then
 > ∫_{-1/2}^{1/2}|Σ_ja_je(λ_jt)|dt ≥ c(K, η) Σ_j|a_j|/j for all a ∈ C^N.
 
@@ -60,8 +60,10 @@ R and outside m(S) (as m(S)∩H_B = m(B)), and |σ-β| ≤ ρ.
 So Theorem 13 applies with K₁ = 1, K₂ = K⌈1/η⌉+2, K₃ = (K+1)(K+4)/η, and these depend on K and η only. ∎
 
 ## 3. Remarks
-1. Theorem 16 contains the results for length 1 of constructor_A3.md (Corollary 10, second statement) and of constructor_A4.md (Corollary 14)
-in one statement. For lengths T ≠ 1, for the density condition D⁺ < T and for explicit constants, constructor_A3.md is still needed.
+1. Theorem 16 contains the results for length 1 of constructor_A3.md (Corollary 10, both statements) and of constructor_A4.md
+(Corollary 14) in one statement, and its proof does not use Kahane's theorem. For the first statement of Corollary 10 (at most θR_0
+points in every closed interval of length R_0) take K = ⌊θR_0⌋ and η = min{1, R_0 - ⌊θR_0⌋} > 0: K+1 points never lie in an interval of
+length < R_0, so any K+1 consecutive elements span at least R_0 ≥ K+η; choose θ (the coset) with Λ∩(θ+Z) = ∅. For lengths T ≠ 1, for the density condition D⁺ < T and for explicit constants, constructor_A3.md is still needed.
 2. The remaining open case of N138 (Corollary 17) is exactly the situation in which the functions of Theorem 13 degenerate: long
 stretches in at least two cosets, almost consecutive. For the dyadic chains with cosets Z and ½+Z the ℓ² bounds of Theorem 13 are critical
 (constructor_A4.md, Section 4).

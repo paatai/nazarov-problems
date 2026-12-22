@@ -1,5 +1,26 @@
 # Revisions — paper/disc-capacity
 
+## Version 2, draft 2 (22 December 2026, 03:57 PT): paper audits 3 and 4 merged
+
+Before: `main.tex` md5 db1e4327d24de3380870af47058557d9 (12 pages). After: `main.tex` md5 dd80369c093969cb4ce81c8f9ece7232, `main.pdf` md5 01762cd1c27b65cd0f155be435d0033e (14 pages). Both audits: ACCEPT WITH FIXES; FATAL 0, MAJOR 0; MINOR 3 (audit 3) and 5 (audit 4).
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 3, MINOR 1 | §1.5 | "The first part of the proof is similar there." |
+| Audit 3, MINOR 2 = audit 4, M2 | §5, Remark 5.2 | V_𝔻(F) defined for all F ⊂ 𝔻; values in [0,∞], t/0 = ∞, t/∞ = 0 |
+| Audit 3, MINOR 3; audit 4, M5 | §1.4, proof of Corollary 1.8 | P ≢ 0; zeros counted with multiplicity |
+| Audit 4, M1 | §7 | "we have not carried this out": both paragraphs are gone, because the statements are now proved |
+| Audit 4, M3 | §6.4 (before: 6.3) | v = U_{μ−mδ_a} − M, so that v(a) is defined |
+| Audit 4, M4 | §1.5 | "compact with cap K > 0" |
+| Audit 4, addition 1 | abstract, Theorem 1.4(c), the text after it and after Proposition 1.6, §4 | exact order up to absolute constants, for all c |
+| Audit 4, addition 2 | abstract, Theorem 1.9, §3.3 | sharp bound for the area |
+| Audit 4, addition 3; audit 3, optional addition 1 | §1.2, §6.3 | sets in the closed disc (proof of audit 4; remark on the upper bounds after audit 3) |
+| Audit 3, optional addition 2 | §1.4, Proposition 4.2 | polynomials attain the order |
+| Writer | Corollary 1.5(ii); sentence before (1.3); §7 | constant 2C by Theorem 1.4(c); wording; question on the area for variable c and δ |
+
+Numbers that changed: Theorem 1.9 (Green capacity) is now Theorem 1.10; Section 6.3 is now Section 6.4. New: (3.7), (4.2), (4.3).
+Build: three pdflatex runs, no warnings, no overfull or underfull boxes, no undefined references.
+
 ## Version 2 (22 December 2026): the question is answered
 
 Reason: the inequality that version 1 stated as Problem 2 is proved (sheet N147; `targets/disc-capacity-2/AUDIT.md`). The paper was rewritten around it. The text of version 1.2 (`main.tex` md5 454531e23b04aaa07b1c672614cb32b5) is not repeated here. This is the list of the changes.

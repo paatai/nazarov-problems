@@ -1,0 +1,1 @@
+40 random planar bodies, 3758 directions with |h(u)-1|<=0.01: largest F_K(S(u)) = 1.8784 < 2, at |p(u)|^2 = 1.120

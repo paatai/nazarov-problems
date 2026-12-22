@@ -218,3 +218,13 @@ the set of these points. (With the second summand omitted this is Schramm's proo
 ```
 
 Bibliography entries to add: Hall, Prymak, Sujsuntinukul, *Exponential bounds for the spherical Blaschke–Lebesgue problem*, arXiv:2606.30960 (2026) [key HPS26]; Radchenko, *The solid angle of a self-dual cone*, Hexagon 2612.02091 (2026).
+
+## 12. Errata after the audit (22 December 2026, 03:59 PT; added by the recorder)
+
+No statement and no proof changes. The references are to `audit_hostile_A.md` and `blind_reconstruction_A.md`.
+
+1. Section 2, last line of the ledger: the best constant of the method of Section 5 is about 0.7985 (α = 0.576, β = 0.265), not 0.7989. It is not used.
+2. Section 6: the proof gives the existence of the limit in [0,∞). That the limit is positive and less than 1 is Theorem 1.1 of Hall, Prymak and Sujsuntinukul (arXiv:2606.30960v2).
+3. Section 9, verdict: Theorem 3 is new as far as we can tell for w ≠ π/2. For w = π/2 the limit follows from D. Radchenko's preprint (Hexagon 2612.02091v1, 14 December 2026): the minimum of the measure is exactly 2^{−N}.
+4. Section 9, add: A. R. Pullagurla, *Exponential rate for spherical polars and constant-width illumination*, Zenodo, DOI 10.5281/zenodo.24733815 (2 December 2026, unrefereed): a better lower bound for the lower limit of σ_n(2π/3). Nothing on the existence of limits or on Euclidean volumes.
+5. The class 𝒞_N(w) of Section 6 is the class of all spherical bodies of constant width w: M. Lassak, J. Geom. 111 (2020), no. 35, Theorem 2; H. Han, D. Wu, Aequationes Math. 95 (2021), 167–174, Theorem 1 and Lemma 2.3. A direct proof is in the audit, Section 5.

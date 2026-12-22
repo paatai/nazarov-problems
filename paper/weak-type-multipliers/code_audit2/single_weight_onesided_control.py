@@ -2,7 +2,7 @@
 # control: with BOTH means prescribed the minimal costs for signs and for multipliers differ for some single weights
 import itertools, sys, numpy as np
 import importlib.util
-sys.argv=['x','5','2','0']; spec=importlib.util.spec_from_file_location('m','single_weight_lp.py'); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+sys.argv=['x','5','2','0']; spec=importlib.util.spec_from_file_location('m','single_weight_onesided_lp.py'); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 from scipy.optimize import linprog
 n=m.n; rows=m.rows
 def mincost(P,w,T,pattern,signs):

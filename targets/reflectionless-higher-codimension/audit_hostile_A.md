@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `reflectionless-higher-codimension` (N051, N052(b), 2 <= n <= d-1)
 
-Audited file: `constructor_A.md`, md5 155356b7b1629b2feb2654d17df8f5ab. Work: 22 December 2026, 03:23–03:53 PT. FINAL VERSION (two complete readings).
+Audited file: `constructor_A.md`, md5 155356b7b1629b2feb2654d17df8f5ab. Work: 22 December 2026, 03:23–03:53 PT. FINAL VERSION (two complete readings; item 2 of Section 8 was added at 03:58 PT, nothing else changed after 03:53 PT).
 Of the `blind_*` files of the target I opened only `blind_statements_A.md` (allowed). Notation as in the audited file: Σ = supp μ, S = singular set, u = potential, 𝓡 = 𝓡(d,n,c_0,C_0).
 [A], [A2] = `targets/constant-potential-flat/constructor_A.md`, `constructor_A2.md`; [P] = `paper/flat-reflectionless-measures/main.tex`; [RSF] = `targets/riesz-square-function/constructor_A.md`.
 
@@ -100,7 +100,8 @@ Searched 03:28-03:37 PT: arXiv lists ("reflectionless" with measure and with Rie
 ## 8. Remarks of the auditor (optional; mine, one check only)
 
 1. *All pairs.* The proofs of 9.3, 9.4 use good pairs only through μ(S) = 0 and (9.2). Since μ(S) = 0 for all pairs (F5), one gets for every 2 <= n <= d-1: if ∂[Σ] = 0 (for example if Σ is a Lipschitz graph), then u takes at most C values on Σ. [For generic intervals J the piece {u in J} has no boundary, so it has measure >= cr^n in B(y,r) for each of its points y and every r; disjoint pieces are at most C in number.] Hence every blow-down has a potential that is constant on its support. So for Lipschitz graphs in pairs that are not good only this is missing: *a measure in 𝓡 with constant potential on Σ is flat.*
-2. The numerical tests (`check_identity.py`): trace formula; constants in (7.1); positivity of Q_x for measures on 12 random surfaces, n = 2, d = 4, 5 (all positive, at least 12 standard errors); signs of the multipliers for eight pairs. `check_edges.py`: k half-planes with a common edge V (S = V, finite edge mass) have the radial force c_n π cot(π/k), which vanishes only for k = 2, in agreement with Theorem 6. Evidence only.
+2. *A stronger form of Theorem 6(a) (good pairs).* Let I^{n-1} be the (n-1)-dimensional integral-geometric measure: the mean over the orthogonal projections π to (n-1)-planes of ∫#(π^{-1}(z)∩K)dz; I^{n-1} <= C H^{n-1}. Then I^{n-1}(S∩B(x,r)) = infty for all x in S and r > 0. *Proof.* For a.e. s < r let σ_s be the slice of Σ\S by ∂B(x,s), which has finite mass, and T_s = ∂[Σ∩B(x,s)]+σ_s. This is a flat (n-1)-chain modulo 2 with support in the compact set S∩B̄(x,s), and T_s = ∂[Σ] in B(x,s). By White, Acta Math. 183 (1999), Section 5 (Theorem 5.1 and the remark after Proposition 5.2), M(T_s) <= C I^{n-1}(spt T_s). So if I^{n-1}(S∩B(x,r)) < infty, then ∂[Σ] has finite mass in B(x,s), and 9.5 gives S∩B(x,s) = ∅, a contradiction. (White's remark is stated without proof for sets of infinite Hausdorff measure; its argument needs that almost every translate of spt T_s misses the (d-n)-skeleton of a cubical grid, and this holds here because H^n(S) = 0.) This contains 9.3(a), and it excludes sets S whose projections to almost all (n-1)-planes are null sets, even if H^{n-1}(S∩B) = infty.
+3. The numerical tests (`check_identity.py`): trace formula; constants in (7.1); positivity of Q_x for measures on 12 random surfaces, n = 2, d = 4, 5 (all positive, at least 12 standard errors); signs of the multipliers for eight pairs. `check_edges.py`: k half-planes with a common edge V (S = V, finite edge mass) have the radial force c_n π cot(π/k), which vanishes only for k = 2, in agreement with Theorem 6. Evidence only.
 
 ## 9. Accepted wording for the sheets N051 and N052
 

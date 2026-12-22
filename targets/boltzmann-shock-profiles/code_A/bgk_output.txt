@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+python3 bgk.py 3 400 120 40 60 ; python3 bgk.py 8 500 160 120 90   (time stepping, first order upwind; sanity check only)
+Mach 3.0  T_+ 3.667  max T 3.675  bound a^2/4 4.267  rho_+ 3.000  min rho 1.0000  j^2/P 0.9375  max rho 3.037
+Mach 8.0  T_+ 20.872 max T 21.010 bound a^2/4 27.169 rho_+ 3.821  min rho 1.0000  j^2/P 0.9907  max rho 3.870
+(the small overshoot of rho and T is of the size of the discretization error; relative variation of the fluxes 0.5 - 2 percent)

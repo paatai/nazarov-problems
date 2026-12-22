@@ -51,7 +51,6 @@ for delta in (0.5, 0.1, 0.02):
         gk = c[blocks == k] @ E_ex[blocks == k]
         mu = cond(gk, levels[k]) - cond(gk, levels[k - 1]); d = cond_nu(mu, levels[k - 1], dens)
         Gt += mu; TG += d; M2 += np.sum((np.abs(mu) ** 2 - np.abs(d) ** 2) * nu)
-    M = Gt - TG; S = G - Gt
-    err = np.max(np.abs(G - (M + TG + S)))
+    M = Gt - TG
     print(f"|E|={m_E:.4f} log(1/|E|)={np.log(1/m_E):.3f} sum h_k={sum(h.values()):.3f}  ||T||_HS^2={HS:.3f} <= 8 N_B sum h={8*NB*sum(h.values()):.3f}"
-          f"  ||M||_nu^2={np.sum(np.abs(M)**2*nu):.4f} vs sum={M2:.4f}  sup|e-mu|={Ssup:.3f}  identity err={err:.1e}")
+          f"  ||M||_nu^2={np.sum(np.abs(M)**2*nu):.4f} vs sum={M2:.4f}  sup|e-mu|={Ssup:.3f}")

@@ -3,7 +3,7 @@
 #  (1) (2.1) and Lemma 2.1(c): leading constants c_+-, main term of F_P[chi b]
 #  (2) (3.1): pi_{omega_theta(v)}(P) = b + <z,v> - a gamma_D(v);  |L P| <= 2|P|, |P| <= 4 D^2 |L P|
 #  (3) (4.11): reproducing identity for the masked sums
-#  (4) (6.8): rho pi_omega(P-P_*) = <(rho,w),beta> + q ;  Jacobian in (6.5)
+#  (4) (6.7): rho pi_omega(P-P_*) = <(rho,w),beta> + q ;  Jacobian in (6.5)
 #  (5) Lemma 6.2(b): |z| <= C sigma^{-5} max |pi_{omega_i}(z)|, determinant >= sigma^5/8
 #  (6) Lemma 6.3, Step 3: four exact contacts determine P up to two points, z = (H/q(z_1)) z_1
 #  (7) Section 7.4: subordination formula; exponents in Sections 3, 4, 5, 7
@@ -69,7 +69,7 @@ for _ in range(2000):
     dy = rng.normal(size=3) * A * A; t = rng.normal() * A * A; w = A * p * (om - (om @ th) * th)
     beta = (t + dy @ th, (dy - (dy @ th) * th) / A); q = p * (dy @ th) * (om @ th - 1)
     m1 = max(m1, abs(p * (t + dy @ om) - (p * beta[0] + w @ beta[1] + q)) / (A * A)); m2 = max(m2, np.linalg.norm(w) / p)
-print(f"(4) error of (6.8) = {m1:.1e}; max |w|/rho = {m2:.3f} <= 2")
+print(f"(4) error of (6.7) = {m1:.1e}; max |w|/rho = {m2:.3f} <= 2")
 
 # (5)
 r1 = r2 = np.inf

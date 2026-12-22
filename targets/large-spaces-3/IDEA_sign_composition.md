@@ -1,15 +1,17 @@
 Curated by Paata Ivanisvili
 
-# Idea (22 December, about 04:30 PT): composition with a sign field. Keeps d(K), may increase L(K) => possible counterexample to N141
+# Idea (22 December 2026): composition with a sign field. Keeps (D), can increase L(K), but iteration stays bounded (killed)
 
-Data: K = conv(+-W) in the unit ball of L^2(Omega) (finite probability space, target 1), W a finite set of functions such that for every b >= 0 some v_b in W has int b|v_b| >= c|b|_2  [(D) with constant c].
-New space Omega+ = Omega' x Omega, Omega' = finite probability space, sign field sigma : W x Omega' -> {+-1} (our choice).
+Data: K = conv(+-W) in the unit ball of L^2(Omega) (finite probability space, target 1), W a finite set such that for every b >= 0 some v_b in W has int b|v_b| >= c|b|_2.
+New space Omega+ = Omega' x Omega, sign field sigma : W x Omega' -> {+-1} (our choice),
 K+ = conv{ +- V_{beta,s} }, V_{beta,s}(w',w) = beta(w') sigma(s(w'),w') s(w')(w), beta >= 0, |beta|_2 = 1, s : Omega' -> W arbitrary.
-- (D) for K+ holds with the SAME c: given b on Omega+, take beta(w') = |b(w',.)|_2, s(w') = v_{b(w',.)}.
-- u = sum over w' fibres: u(w',.) = sum_{v in W} sigma(v,w') lambda_v(w') v(.), and the norm is EXACTLY  N(lambda) = | |lambda^+(w')|_1 |_{L^2} + | |lambda^-(w')|_1 |_{L^2}.
-So L(K+) = inf N(lambda) over all lambda such that for every w' the function sum_v sigma(v,w') lambda_v(w') v has modulus >= 1 on Omega.
-Trivially L(K+) >= L(K); equality iff the positive and negative masses P(w'), Q(w') (P+Q >= L(K)) can be kept in constant ratio. If optimal representations are forced to have unbalanced
-masses for some w', L(K+) > L(K). Example: optimal solution u = (L/2) v1 + (L/2) v2 essentially unique, signs independent: L(K+) = 1.144 L(K).
-Upper bound from Theorem 1: L <= C(c) (ln m)^{gamma/2}, so after k steps (m ~ 2^{hk}) the growth can be at most polynomial in k.
-TO DO: lower bound for L after k steps -> infinity?  (would disprove N141)
-Kill test: R can spread the representation over many functions so that P and Q concentrate (no gain).
+Facts (checked by hand):
+1. (D) holds for K+ with the SAME constant c (take beta(w') = |b(w',.)|_2, s(w') = v_{b(w',.)}).
+2. If u(w',.) = sum_v sigma(v,w') lambda_v(w') v, the norm of u in K+ is the infimum over lambda of | |lambda^+(w')|_1 |_{L^2} + | |lambda^-(w')|_1 |_{L^2}.
+3. L(K) <= L(K+) <= sqrt2 L(K); strict increase is possible. Example: Omega = 3 points of mass 1/3, v1 = sqrt(3/2)(1,1,0), v2 = sqrt(3/2)(0,1,1): c = 1/2, L(K) = 1.633,
+   two values of the relative sign of v1, v2: L(K+) = 1.868. So L is not determined by d, and L can be increased at fixed d.
+4. KILL: let L_unc(W) = inf{ sum |mu_v| : |sum_v eps_v mu_v v(w)| >= 1 for all w and all signs eps }. With the constant selections s = v and the coefficients mu_v one fixed unconditional solution of W solves
+   every iterate, so L(K_k) <= L_unc(W) for all k. Iteration from a fixed W cannot give L -> oo.
+5. What would be needed: W_n with (D) constant c fixed and L_unc(W_n) -> oo, and a proof that the iterates approach it. For "flat" functions only this is easy (types p_tau in {0,1}^q with zero sets of density 1-c:
+   L_unc >= 2^{(1-c)q}, and L >= (1-c)q for signed types), but functions for targets on small sets must be added to keep (D), and with them the problem is solvable again with a bounded constant
+   (partition into S_tau = A_tau minus the earlier A's). Any example must make the functions for small sets spill over at every density between exp(-Lambda^C) and c^2.

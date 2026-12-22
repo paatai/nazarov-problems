@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: bodies of constant width of small volume in high dimensions (N122)
 
-Audited file: `constructor_A.md`, md5 6171a1211f8afe644d5ad52917021be9 (main proof complete 03:18 PT, 22 December 2026). First version of this report: 22 December 2026, 03:41 PT. Of the `blind_*` files I opened only `blind_statements_A.md`.
+Audited file: `constructor_A.md`, md5 6171a1211f8afe644d5ad52917021be9 (main proof complete 03:18 PT, 22 December 2026). First version of this report: 22 December 2026, 03:41 PT; final version: 03:58 PT. Of the `blind_*` files I opened only `blind_statements_A.md`.
 
 ## 1. Verdicts
 
@@ -84,6 +84,20 @@ I tried to break every step and did not succeed. All four proofs are complete. T
 
 *Accepted text for the sheet:* Section 11 of the audited file, with two changes: add "as far as we know" as above, and say for the sphere "the same proof gives the limit for every width; its existence was also not known \cite{HPS26}".
 
-## 9. Computations (evidence only)
+## 9. List of recommended changes (none concerns a proof)
 
-`code_audit_A/check_theorem2.py` (exact identities, Sturm count, worst case of Lemma 4, best constants), `code_audit_A/check_theorems_1_3_4.py` (Lemma 3 and the product step for the Reuleaux triangle, volume ratio of balls, Θ, Lemma 5 for three spherical bodies on S²); outputs in the `.txt` files. All agree with the text.
+1. Ledger: "about 0.7989" should read "about 0.7985".
+2. Section 6: add that the limit is positive and < 1 by Theorem 1.1 of arXiv:2606.30960v2.
+3. Section 9: add the text Zenodo 24733815 (Section 7 above).
+4. Sheet text: the two changes in Section 8 above.
+
+## 10. Computations (evidence only)
+
+`code_audit_A/check_theorem2.py` (exact identities, Sturm count, worst case of Lemma 4, best constants), `code_audit_A/check_lemma4_bodies.py` (Lemma 4 for 40 random planar bodies: F_K(S(u)) ≤ 1.879 < 2), `code_audit_A/check_theorems_1_3_4.py` (Lemma 3 and the product step for the Reuleaux triangle, volume ratio of balls, Θ, Lemma 5 for three spherical bodies on S²); outputs in the `.txt` files. All agree with the text.
+
+## 11. Addendum (03:59 PT, written after I had read `blind_reconstruction_A.md`)
+
+Sections 1–10 were final at 03:58 PT, before I opened the blind report. Reading it changes one point of the novelty verdict and nothing else.
+
+- *Theorem 3 for w = π/2.* D. Radchenko, *The solid angle of a self-dual cone*, Hexagon 2612.02091v1 (14 December 2026, unrefereed), proves that a self-dual cone in R^N contains at least the part 2^{−N} of the sphere, with equality for orthants. So V_N(π/2) = 2^{−N}, and for this width the limit is known: 1/2, that is lim σ_n(π/2) = 1/√2. The audited text says so in the last line of its Section 6; my Section 7 did not. The novelty verdict for Theorem 3 is therefore: new as far as we can tell for w ≠ π/2. The sheet must cite the preprint.
+- *A second proof of Theorem 2.* The blind report has a different proof (averages in Gauss space) with the constant 0.7959. I read Section 4 of that report line by line and recomputed its numbers; no gap. It confirms Theorem 2 independently. I do not propose to change the constant on the sheet.

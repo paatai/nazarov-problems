@@ -1,4 +1,5 @@
 Curated by Paata Ivanisvili
+Output of check_two_halves.py (evidence only), 22 December 2026. a: cone estimate, b: comparison with the plane, c: window energy minus n (see the script).
 front   l=  25  A=1.0210  a/l=0.038  b/l=0.038  c/l=0.018
 front   l=  50  A=1.0105  a/l=0.011  b/l=0.011  c/l=0.001
 front   l= 100  A=1.0053  a/l=0.005  b/l=0.005  c/l=0.000
@@ -10,3 +11,4 @@ random  l= 200  A=1.0000  a/l=0.002  b/l=0.002  c/l=-0.045
 blocks  l=  25  A=1.0211  a/l=0.036  b/l=0.036  c/l=0.016
 blocks  l=  50  A=1.0106  a/l=0.010  b/l=0.010  c/l=0.008
 blocks  l= 100  A=1.0000  a/l=0.005  b/l=0.004  c/l=0.001
+blocks  l= 200  A=1.0000  a/l=0.003  b/l=0.002  c/l=-0.045

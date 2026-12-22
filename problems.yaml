@@ -1585,7 +1585,7 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes for n = d − 1, for every d ≥ 3. Every (d − 1)-AD-regular measure on ℝᵈ that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; the L²(μ) bound in the definition of a good measure is not needed. This answers Question 1.2(b) of Jaye and Nazarov (2019) for s = d − 1 and the Ahlfors regular case of Question 4.10 in Tolsa’s ICM 2026 survey for n = d − 1; by Proposition 3.1 of Jaye and Nazarov (2019) it gives another proof of the theorem of Nazarov, Tolsa and Volberg. For every 1 ≤ n < d an n-AD-regular reflectionless measure is c·ℋⁿ on an n-plane as soon as one of its blow-downs is close to an n-plane. Proof: flatness improves from each scale to the next smaller one (divide the heights over a plane by the flatness; the limit solves (−Δ)^(1/2) f = const and is affine). In codimension one the potential u of μ is c + |h| with h harmonic near flat places, and points where |∇u| is almost maximal lead to flatness at all large scales. The first statement is new for d ≥ 3 as far as we can tell; the mechanism of the second one is also in the unrefereed preprint of 2026 that solves problem N046. The David–Semmes theorem (N046) does not settle the problem: it gives uniform rectifiability of these measures, not flatness. Flatness of all of them implies that theorem; no argument in the other direction is known. Open: 2 ≤ n ≤ d − 2, for measures without a blow-down close to an n-plane'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes for n = d − 1, for every d ≥ 3. Every (d − 1)-AD-regular measure on ℝᵈ that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; the L²(μ) bound in the definition of a good measure is not needed. This answers Question 1.2(b) of Jaye and Nazarov (2019) for s = d − 1 and the Ahlfors regular case of Question 4.10 in Tolsa’s ICM 2026 survey for n = d − 1; by Proposition 3.1 of Jaye and Nazarov (2019) it gives another proof of the theorem of Nazarov, Tolsa and Volberg. For 2 ≤ n ≤ d − 2 an n-AD-regular reflectionless measure μ with support G is c·ℋⁿ on an n-plane in each of these cases: one of its blow-downs is close to an n-plane; G lies in an (n+1)-plane; μ(B(x, r))/rⁿ is almost constant on G, in particular if μ is n-uniform. If moreover d ≤ 11 or min(n, d − n) ≤ 3, the same holds if μ is conical, if its potential is bounded below on G by an affine function, or if the singular set S of G (the points near which G is not a C¹ submanifold) has locally finite ℋⁿ⁻¹ measure; in particular if G is a C¹ submanifold. For all n < d, G has no nonempty compact relatively open piece Z with ℋⁿ⁻¹(Z ∩ S) = 0. Tools: improvement of flatness; in codimension one the subharmonic function |∇u|², where u is the potential of μ; in higher codimension a maximum principle for u on (n+1)-dimensional minimal surfaces and the positivity of a quadratic form (problem N041). New as far as we can tell, except that the mechanism of the statement on blow-downs is also in the unrefereed preprint of 2026 that solves problem N046, and that the identity for uniform measures is due to Engelstein and Guillén-Mola (2025). The David–Semmes theorem (N046) does not settle the problem: it gives uniform rectifiability of these measures, not flatness. Open: 2 ≤ n ≤ d − 2 in general. If d ≤ 11 or min(n, d − n) ≤ 3, a measure that is not flat must have a very large singular set (ℋⁿ⁻¹(S ∩ B) = ∞ for some ball B).'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); lists the classification as open for 2 ≤ n ≤ d − 1, also for Ahlfors regular measures
@@ -1602,20 +1602,21 @@ problems:
   target: constant-potential-flat
   progress: partial
   result: partial
-  short_title: AD-regular reflectionless measures for the n-Riesz transform are flat if n = d − 1, and for every n if one blow-down is close to an n-plane
+  short_title: AD-regular reflectionless measures for the n-Riesz transform are flat if n = d − 1; in higher codimension if they are uniform or lie in an (n+1)-plane, and for d ≤ 11 if conical or with C¹ support
   keywords:
   - reflectionless measures
   - Riesz transform
   - Ahlfors–David regular measures
   - flat measures
   - codimension one
+  - higher codimension
   - improvement of flatness
-  - stationary harmonic functions
+  - maximum principle on minimal surfaces
+  - uniform measures
+  - conical measures
   - fractional Laplacian
-  - blow-downs
   - David–Semmes problem
-  recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd967807f'
+  recorded: '2026-12-22 03:59 PT'
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
   title: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -1629,7 +1630,7 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer to (b) is yes for s = d − 1. Every (d − 1)-AD-regular measure on ℝᵈ, d ≥ 2, that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; new for d ≥ 3 as far as we can tell. It also answers the Ahlfors regular case of Question 4.10 in Tolsa’s ICM 2026 survey for n = d − 1. For every integer 1 ≤ s < d the answer to (b) is yes for measures with one blow-down close to an s-plane (the mechanism is also in the unrefereed preprint of 2026 that solves problem N046). The David–Semmes theorem (N046) gives uniform rectifiability of the measures in (b), not flatness; (b) implies that theorem, and no argument in the other direction is known. A related statement without a lower mass bound: if a Lipschitz function u satisfies Δu = ω_d μ ≠ 0 and div(2∇u⊗∇u − |∇u|²I) = 0 on ℝᵈ and attains its infimum over the support of μ, then μ is flat (known in substance if u is constant on the support, by Tavares and Terracini). Earlier results that stay on the sheet: if the support bounds a UR domain and μ = hσ with 0 < h ≤ C is reflectionless, then μ is flat, also for densities h without a positive lower bound; every rotation-invariant reflectionless measure with 0 < s ≤ d − 1 is zero (new for 1 ≤ s ≤ d − 1); for every integer n the closed convex hull of the support of an n-AD-regular reflectionless measure is an affine subspace. For s-AD-regular measures (a) follows from Jaye–Nazarov I and a theorem of Vihtilä (1996). Open: (b) for integers 2 ≤ s ≤ d − 2, for measures without a blow-down close to an s-plane; (a) for s ∈ (1, d − 1), for measures without a lower mass bound; Question 4.10 for measures without a lower mass bound, for all 2 ≤ n ≤ d − 1'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer to (b) is yes for s = d − 1. Every (d − 1)-AD-regular measure on ℝᵈ, d ≥ 2, that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; new for d ≥ 3 as far as we can tell. It also answers the Ahlfors regular case of Question 4.10 in Tolsa’s ICM 2026 survey for n = d − 1. For integers 2 ≤ s ≤ d − 2 the answer to (b) is yes if one blow-down of μ is close to an s-plane (the mechanism is also in the unrefereed preprint of 2026 that solves problem N046), if the support lies in an (s+1)-plane, and if μ(B(x, r))/rˢ is almost constant on the support, in particular for s-uniform measures. If moreover d ≤ 11 or min(s, d − s) ≤ 3, it is yes for conical measures, for measures whose potential is bounded below on the support by an affine function, and for measures whose support is a C¹ submanifold outside a closed set of locally finite ℋˢ⁻¹ measure. The David–Semmes theorem (N046) gives uniform rectifiability of the measures in (b), not flatness; (b) implies that theorem, and no argument in the other direction is known. A related statement without a lower mass bound: if a Lipschitz function u satisfies Δu = ω_d μ ≠ 0 and div(2∇u⊗∇u − |∇u|²I) = 0 on ℝᵈ and attains its infimum over the support of μ, then μ is flat (known in substance if u is constant on the support, by Tavares and Terracini). Earlier results that stay on the sheet: if the support bounds a UR domain and μ = hσ with 0 < h ≤ C is reflectionless, then μ is flat, also for densities h without a positive lower bound; every rotation-invariant reflectionless measure with 0 < s ≤ d − 1 is zero (new for 1 ≤ s ≤ d − 1); for every integer n the closed convex hull of the support of an n-AD-regular reflectionless measure is an affine subspace, of dimension at least n + 2 if the measure is not flat. For s-AD-regular measures (a) follows from Jaye–Nazarov I and a theorem of Vihtilä (1996). Open: (b) for integers 2 ≤ s ≤ d − 2 in general; (a) for s ∈ (1, d − 1), for measures without a lower mass bound; Question 4.10 for measures without a lower mass bound, for all 2 ≤ n ≤ d − 1'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); lists (b) as open for 2 ≤ n ≤ d − 1, also for Ahlfors regular measures
@@ -1652,21 +1653,21 @@ problems:
   target: constant-potential-flat
   progress: partial
   result: partial
-  short_title: 'Reflectionless measures for the s-Riesz transform: AD-regular ones with s = d − 1 are multiples of the surface measure of a hyperplane'
+  short_title: 'Reflectionless measures for the s-Riesz transform: AD-regular ones are flat if s = d − 1, and in higher codimension if they are uniform or, for d ≤ 11, conical or with C¹ support'
   keywords:
   - reflectionless measures
   - Riesz transform
   - Ahlfors–David regular measures
   - flat measures
   - improvement of flatness
-  - stationary harmonic functions
+  - maximum principle on minimal surfaces
+  - uniform measures
+  - conical measures
   - half-space theorem
   - UR domains
-  - two-phase gluing
   - rotation-invariant measures
   - Newton's shell theorem
-  recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd967807f'
+  recorded: '2026-12-22 03:59 PT'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?

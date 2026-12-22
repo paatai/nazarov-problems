@@ -321,3 +321,94 @@ $$\mathbb P^*\Big\{\sum_{a\in\mathcal C:\kappa_a\ge C_0}\kappa_a\ge\eta V\Big\}\
 **Proof of Theorem 2.** The proof of Theorem 1.1 in [E], Section 7.4, uses its Proposition 6.2 — the estimate (7.1) with $Ce^{-cL^2}$ on the right — exactly once, in the last step, to bound $\sum_j(\mathsf n_j-M)_+$. All other exceptional events there have probability at most $e^{-\epsilon_1^2V/8}$ (Gaussian isoperimetry). With (7.1) in the place of that proposition the total probability is $Ce^{-cV}$, and $V=\operatorname{vol}(X)L^m$. The constants $C_0$, $M$, $\beta$, $\mu$, $\epsilon_1$ are chosen in the same order. $\square$
 
 **Corollary 4(b)** follows from Theorem 2, the lower tail at the speed $L^m$ ([E] Theorem 1.2), and the convergence of the means ([E] Corollary 1.3 and its proof). For Kostlan's ensemble the order $n^{m/2}$ is exact for both tails: [E] Proposition 1.5 ($\mathbb P\{N(f_n-\ell)\ge\Lambda n^{m/2}\}\ge e^{-Cn^{m/2}}$ for every $\Lambda$), and for the lower tail item (8) of the N095 sheet.
+
+---
+
+## 8. Fields on $\mathbb R^m$: Theorems 1 and 3
+
+$L=\infty$, $X=\mathbb R^m$, $X_{\mathbb C}=\mathbb C^m$, $d(x,y)=|x-y|$, $\chi_c(s)=c+s$. (P1) is clear.
+
+### 8.1 Spectral densities between two Gaussians ($q=2$)
+
+Let $F$ be as in Theorem 1 and $f=F$. The Cameron–Martin space is $H=\{g=\int e^{i\xi\cdot x}\hat g(\xi)d\xi\}$ with $\|g\|^2=\int|\hat g|^2/\varrho$.
+
+**(P0).** [BF] Lemma 1.1, Definition 2.2, (P1)–(P3) there, and §12 (M1): almost surely $\ell$ is a regular value, and every bounded component $\Gamma$ of $\{F=\ell\}$ has a peak in the nodal domain adjacent to $\Gamma$ from inside.
+
+**(P2).** $F$ extends to an entire function ([BF] §12 (M2)), and for $z=x+iy$
+$$\mathbb E|F(z)|^2=\int e^{-2\xi\cdot y}\varrho(\xi)d\xi\le Ce^{|y|^2/\beta},\qquad\int_{\mathbb C^m}|g(z)|^2e^{-\frac2\beta|y|^2}dx\,dy=C\int|\hat g(\xi)|^2e^{\beta|\xi|^2/2}d\xi\le C\|g\|^2 .$$
+(The second formula: Plancherel in $x$, then integrate $e^{-2\xi\cdot y-\frac2\beta|y|^2}$ over $y$.) These are the hypotheses (3.2), (3.3) of [E] Lemma 3.1 with $L=1$, $q=2$, $A_1=2/\beta>A_0=1/\beta$, $x(z)=\operatorname{Re}z$, $d\mu=dx\,dy$; its proof gives (P2) with $\mathfrak e_c(g)=C_A\int|g(z)|^2e^{-A_1|\operatorname{Im}z|^2}(1+|\operatorname{Re}z-c|)^{-m-1}dz$, also for $g=F$, for which this integral is almost surely finite.
+
+**(P3).** For $\deg Q\le3r^2$ let $\mathcal W_{c,r}[Q](z)=e^{-(z-c)\cdot(z-c)/(4\alpha)}Q(z-c)$, $w(s)=e^{-s\cdot s/(4\alpha)}$. The Fourier transform of $\mathcal W_{c,r}[Q]$ is a polynomial times $e^{-\alpha|\xi|^2}e^{-ic\cdot\xi}$, so $\mathcal W_{c,r}[Q]\in H_{\mathbb C}$, and since $\varrho\ge c_\varrho e^{-\alpha|\xi|^2}$ its norm is at most $C$ times the norm in the Cameron–Martin space of the field with the spectral density $(\alpha/\pi)^{m/2}e^{-\alpha|\xi|^2}$. This field is $F_{BF}(x/\sqrt{2\alpha})$, $F_{BF}$ the Bargmann–Fock field; in the Cameron–Martin space of $F_{BF}$ the functions $e^{-z\cdot z/2}z^\gamma/\sqrt{\gamma!}$ are orthonormal. With $Q(\sqrt{2\alpha}z)=\sum\tilde Q_\gamma z^\gamma$ and Cauchy's estimates on the polydisc of radius $r/\sqrt m$
+$$\|\mathcal W_{c,r}[Q]\|^2\le C\sum_\gamma|\tilde Q_\gamma|^2\gamma!\le C|Q|_r^2\sum_{|\gamma|\le3r^2}\Big(\frac{2\alpha m}{r^2}\Big)^{|\gamma|}(3r^2)^{|\gamma|}\le e^{Cr^2}|Q|_r^2 .$$
+$|w|\ge e^{-36r^2/\alpha}$ on $B_{\mathbb C}(12r)$. For $D=|c-c'|\ge2\gamma r$, $\gamma\ge12$, and $|s|<12r$, the point $z=c'+s$ has $|\operatorname{Re}(z-c)|\ge D/2$, $|\operatorname{Im}z|\le12r$, $|z-c|\le2D$, and $|Q(z-c)|\le|Q|_r(2D/r)^{3r^2}$ (maximum principle). So $|\mathcal W_{c,r}[Q](z)|\le|Q|_r\exp\big(-\frac{D^2}{16\alpha}+\frac{36r^2}\alpha+3r^2\log\frac{2D}r\big)$, which is at most $e^{-\vartheta r^2}D^{-2m}|Q|_r$ if $\gamma=\gamma(\vartheta)$ is large.
+
+So Proposition 5.2 holds with $h_{\max}=\infty$; this is Theorem 6 for $F$.
+
+**Proof of Theorem 1.** In [BF] §11.5 the upper tail is derived from [BF] Theorem 2(i): for every $\eta>0$ there is $M_\eta$ with
+$$\sum_{a\in\mathcal C_0}\big(N^*(Q_a)-M_\eta\big)_+\le\eta|\mathcal C_0|\tag{8.1}$$
+outside an event of outer probability $\exp(-c|\mathcal C_0|^{2/m})$, for finite $\mathcal C_0\subset\mathbb Z^m$; $N^*(Q_a)$ is the number of peaks in $Q_a=a+[0,1)^m$. This input is used exactly once, in the paragraph "Tails" of §11.5, for the cells in the tiles that meet $RS$, whose number is of order $R^m$; every other exceptional event has probability at most $e^{-cR^m}$, and the truncated face counts need only the means §11.4(b). For general $\varrho$ and $\ell$ see [BF] §12, (M6), (M7).
+
+(8.1) holds with probability at least $1-Ce^{-c|\mathcal C_0|}$: let $\mathsf F\subset[0,1]^m$ be a finite set with $[0,1]^m\subset\bigcup_{b\in\mathsf F}\bar B(b,1)$ and $\mathcal C=\mathcal C_0+\mathsf F$. Every ball of radius $1$ contains at most $k_0(m)$ points of $\mathcal C$, every point of $\mathcal C$ has at most $|\mathsf F|$ representations $a+b$, and $|\mathcal C|\le|\mathsf F||\mathcal C_0|$. As $N^*(Q_a)\le\sum_{b\in\mathsf F}\kappa_{a+b}\le|\mathsf F|C_0+\sum_{b:\kappa_{a+b}\ge C_0}\kappa_{a+b}$, (8.1) with $M_\eta=|\mathsf F|C_0$ follows from Theorem 6 for $\mathcal C$ and $\eta/|\mathsf F|^2$ (note $|\mathcal C|\ge|\mathcal C_0|/|\mathsf F|$ for the probability).
+
+With this the last line of [BF] §11.5 reads: the exceptional probability is at most $e^{-c'R^m}+Ce^{-c'R^m}$. $\square$
+
+**Corollary 4(a).** The lower tail at the speed $R^m$ at every level is item (16) of the N095 sheet; its hypotheses are checked in [BF] (Corollary 8 and (M6), (M7)) for every $m\ge2$. The upper tail is at least $\frac14e^{-CR^m}$ by item (26) of the sheet ([BF] Theorem 6), and for the Bargmann–Fock field the lower tail is at least $e^{-CR^m}$ by item (11). So for this field the order $R^m$ is exact on both sides; for the upper tail it is exact for all $\varrho$ as in Theorem 1. $\square$
+
+### 8.2 Stationary band-limited fields ($q=1$)
+
+Let $F$ have the spectral density $\varrho\le g_+$, $\varrho=0$ off $\bar B(0,\Lambda_0)$, $\varrho\ge g_->0$ on $B(\xi_0,\delta_0)$; $\ell=0$. (P0): [BL] Lemma 5.5(iv); the peaks are chosen in the nodal domains contained in $[0,R]^m$. (P2): $\mathbb E|F(x+iy)|^2\le Ce^{2\Lambda_0|y|}$ and $\int|g(x+iy)|^2dx\le Ce^{2\Lambda_0|y|}\|g\|^2$, so [E] Lemma 3.1 applies as in 8.1 with $q=1$, $A_0=2\Lambda_0$, $A_1=2\Lambda_0+1$. (P3): [BL] §10, (G3) for $\mathbb R^m$:
+$$\mathcal W_{c,r}[Q](x)=e^{i\xi_0\cdot(x-c)}\prod_{j=1}^m\operatorname{sinc}\Big(\frac{c_*(x_j-c_j)}{2N}\Big)^{2N}Q(x-c),\qquad N=\lceil C_9r\rceil,\ C_9\ge4m+6 .$$
+Its properties (a)–(d) there are: $\mathcal W_{c,r}[Q]\in H_{\mathbb C}$ with $\|\cdot\|\le C\|\cdot\|_{L^2}$ for $\deg Q\le3r$; $|w|\ge e^{-Cr}$ on $B_{\mathbb C}(12r)$; and for $Q=1$, $|w(x-c)|\le\min(1,Cr/|x-c|)^{2N}$ on $\mathbb R^m$ and $|w(c'+s-c)|\le e^{C|s|}(Cr/D)^{2N}$ for $|s|\le D/8$, $D=|c-c'|$. With $|Q(z)|\le|Q|_r\max(1,|z|/r)^{3r}$ and $2N-3r\ge r+2m$ the bounds of (P3) follow as in [E] Section 3.2.
+
+So Proposition 5.2 holds with $h_{\max}=\infty$. In [BL] §8.7, case (R), the input is its Theorem 4(i), $\mathbb P^*\{\sum_a(\kappa_a-M_0)_+\ge\eta V\}\le Ce^{-cV^{2/m}}$, $V=R^m$; it is used once, and all other exceptional events have probability at most $e^{-\epsilon_1^2V/8}$. Proposition 5.2, with $\mathcal C$ the set of the points $x_l$ there, gives this estimate with $Ce^{-cV}$. So [BL] (8.7) holds with $e^{-c'V}$, and with the convergence of the means ([BL] §11, proof of Corollary 1) this is Theorem 3. $\square$
+
+---
+
+## 9. The cost of $\kappa$ components in a ball: Theorem 5
+
+$F$ is the Bargmann–Fock field, $\ell=0$, $B=B(0,1)$.
+
+**Upper bound.** Let $\kappa$ be large (for bounded $\kappa$ enlarge $C$). Every component of $\{F=0\}$ contained in $B$ has its peak in $B$. By Lemma 4.1(ii) with $\rho=1$ there is $c_8>0$ such that for $h=c_8\kappa^{1/m}$ at most $\kappa/2$ peaks in $B$ have a height $\le2h$, unless $\mathfrak e_0(F)>e^h$. So on $\{N(F;B)\ge\kappa,\mathfrak e_0(F)\le e^h\}$ at least $\kappa/2$ peaks have heights $>2h$, and since $\sum_{j\ge0}2^{-j/2}<4$, for some $j\ge0$ at least $\frac18 2^{-j/2}\kappa$ peaks have heights in $[h_j,2h_j]$, $h_j=2^{j+1}h$. Proposition 4.2 with one ball about $0$ gives
+$$\mathbb P\{N(F;B)\ge\kappa\}\le\mathbb P\{\mathfrak e_0(F)>e^h\}+\sum_{j\ge0}\Big[\mathbb P\{\mathfrak e_0(F)>e^{2\kappa_0h_j}\}+\exp\Big(-\frac{c_2h_j2^{-j/2}\kappa}{8(1+\log h_j)^p}\Big)\Big].$$
+$h_j2^{-j/2}\kappa=2c_8\,2^{j/2}\kappa^{1+1/m}$, so the sum of the exponentials is at most $C\exp(-c\kappa^{1+1/m}(\log\kappa)^{-p})$. By Lemma 4.1(i) the other terms are at most $C\exp(-\theta_0e^{c\kappa^{1/m}})$ in total.
+
+**Lower bound.** Let $T_d$ be the Chebyshev polynomial of even degree $d\ge4$ and $P(x)=\sum_{i=1}^mT_d(\sqrt m\,x_i)-(m-\frac12)$ on the cube $|x_i|<1/\sqrt m$, which is contained in $B$. $T_d=1$ at the points $\cos(2\pi j/d)$, and $T_d$ vanishes at the end points of the interval between the two neighbouring zeros; for $1\le j\le\frac d2-1$ these intervals $J_j$ lie in $(-1,1)$ and are disjoint. In the centre (the point where all $T_d=1$) of a box $\prod J_{j_i}/\sqrt m$ we have $P=\frac12$, and on its boundary $P\le(m-1)-(m-\frac12)=-\frac12$. So if $G$ is continuous and $|G-P|<\frac12$ on $B$, every box contains a component of $\{G=0\}$, and $N(G;B)\ge(\frac d2-1)^m$ (for $G$ with $0$ as a regular value).
+
+Let $P=\sum_{|\gamma|\le d}P_\gamma x^\gamma$; $|P_\gamma|\le C^d$. Write $F=e^{-|x|^2/2}\sum_\gamma\xi_\gamma x^\gamma/\sqrt{\gamma!}$ with independent $\xi_\gamma\sim N(0,1)$, let $\epsilon=C^{-d}(d!)^{-1/2}$, so that $b_\gamma:=\epsilon\sqrt{\gamma!}P_\gamma$ satisfies $|b_\gamma|\le1$, and let $D_1=A_3d$ with a large constant $A_3=A_3(m)$. Consider the event
+$$|\xi_\gamma-b_\gamma|\le\frac\epsilon{8(D_1+1)^m}\ \ (|\gamma|\le D_1;\ b_\gamma=0\text{ if }|\gamma|>d),\qquad\sum_{|\gamma|>D_1}\frac{|\xi_\gamma|}{\sqrt{\gamma!}}\le\frac\epsilon8 .$$
+On it $|\epsilon^{-1}e^{|x|^2/2}F-P|\le\frac14$ on $B$, so $N(F;B)\ge(\frac d2-1)^m$. As $\gamma!\ge|\gamma|!\,m^{-|\gamma|}$, the mean of the last sum is at most $\sum_{j>D_1}(j+1)^m(m^j/j!)^{1/2}\le\epsilon/16$ if $A_3$ is large, so the second condition has probability at least $\frac12$. It is independent of the first one, whose probability is at least $\big(\frac{c\,\epsilon}{(D_1+1)^m}\big)^{(D_1+1)^m}\ge\exp(-Cd^m\cdot d\log d)$. Given $\kappa$, choose the smallest even $d\ge4$ with $(\frac d2-1)^m\ge\kappa$; $d\le C\kappa^{1/m}$. $\square$
+
+*Remark.* This answers the question about the "heavy tail exponent" of one cell: $\log\mathbb P\{N(F;B)\ge\kappa\}=-\kappa^{1+1/m+o(1)}$. The exponent is larger than $1$ in every dimension. A strategy with a cost $\kappa^{\mathsf a}$, $\mathsf a<1$, which would have made the upper tail slower than $R^m$, does not exist. The bound $e^{-c\kappa^{2/m}\log\kappa}$ on the sheet (item (26)) is not sharp for $m\ge3$, and also not for $m=2$.
+
+---
+
+## 10. Fields that are holomorphic only in a strip
+
+[TU] = `targets/natural-upper-tail-tube/constructor_A.md` (audited; item (25) of the sheet). There $F=q*W$, $W$ white noise on $\mathbb R^m$, under
+- (H) $q\not\equiv0$ is real and extends holomorphically to $\{|\operatorname{Im}z|<\tau_*\}$ with $|q(z)|\le A_*(1+|\operatorname{Re}z|)^{-\beta_*}$ there, $\beta_*>m$;
+- (L) $\int_{\mathbb R^m}e^{-b_*|\xi|}|\hat q(\xi)|^{-2}d\xi<\infty$ for some $b_*<\infty$;
+
+for example $q=(1+|x|^2)^{-\gamma}$, $\gamma>\frac m2$, and $q=\prod_j\operatorname{sech}x_j$.
+
+> **Theorem 7.** Let $m\ge2$, let $F=q*W$ satisfy (H) and (L), $\ell\in\mathbb R$, $S\ni0$ bounded, open and convex, $\varepsilon>0$. There are $c,C>0$, $R_0$ with $\mathbb P\{N(F-\ell;RS)>(\nu(\ell)+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR^m}$ for $R\ge R_0$. Theorem 6 holds for $F$.
+
+The proof is that of Sections 3–5 and 8 with trigonometric in the place of algebraic polynomials. We list the changes. Constants depend on $m,q,\ell$. For $h\ge1$ let $\rho_h=A_4\sqrt h$ with a constant $A_4\ge1$ fixed below; $\rho_h$ plays the role of $\rho=3r_h$, and $h_{\max}=\infty$.
+
+**(C1) Energies.** $F$ extends to $\{|\operatorname{Im}z|<\tau_*/2\}$ ([TU] (F2)). Let $\mathfrak e_c(g)=C\int_{|\operatorname{Im}z|<\tau_*/2}|g(z)|^2(1+|\operatorname{Re}z-c|)^{-m-1}dz$. Then (a) $|g(c+s)|\le(1+|s|)^m\mathfrak e_c(g)^{1/2}$ for $|\operatorname{Im}s|\le\tau_*/4$ (mean value inequality), (b) $\sum_a\mathfrak e_a(g)\le C_1k_0\|g\|^2$, because for $g=q*\phi$, $\|g\|=\|\phi\|_{L^2}$, Young's inequality gives $\int|g(x+iy)|^2dx\le\|q(\cdot+iy)\|_{L^1}^2\|\phi\|^2_{L^2}$, and (c) $\mathbb E\,\mathfrak e_c(F)\le C_1$, because $\mathbb E|F(z)|^2=\int|q(z-y)|^2dy$. Lemma 4.1(i) holds. In the place of Lemma 4.1(ii): the number of the peaks of height at most $2h$ in $\bar B(c,\rho)$, $\rho\ge1$, is at most $C\rho^m(h+\log^+\mathfrak e_c(F)+\log\rho)^m$ (cover the ball by $C\rho^m$ balls of a fixed radius $\le\tau_*/32$ and use Taylor polynomials in each of them as in 4.1). For $\rho=\rho_h$ this is a power of $h$ as long as $\mathfrak e_c(F)\le e^{Ch}$, and it is at most $\mathfrak e_c(F)^{1/2}$ if $\mathfrak e_c(F)>e^{2\kappa_0h}$, $h\ge h_0$. That is all that was used. (P0) is [TU] Lemma 2.1.
+
+**(C2) Polynomials.** Lemma 2.4 and Lemma 2.5 and their proofs hold verbatim for $X\subset\mathbb T^m$, $\mathcal L_T$, $\mathcal L_t$ in the place of $\mathcal P_T$, $\mathcal P_t$. Corollary 2.3 holds with $4(3+2\log T)^m$ in the place of $2^{m+2}(3+2\log T)^m$ and $A_0=2^{-l}A+\frac m2\log(T+1)+1$, by Lemma 2.1 and the same recursion.
+
+**(C3) Selection.** *In the situation of Proposition 3.4 let $\rho=\rho_h$, and let $u$ be holomorphic for $|\operatorname{Im}z|\le\tau_*/4$, real on real points, with $|u(z)|\le e^h(1+|z|)^{C_g}$ there. Then the conclusion holds with $\ell_a\in\mathcal L_t$ in (ii), where the condition is $\ell_a(x_b/4\rho)=\delta_{ab}$ (points of $\mathbb T^m$), $t\le C_*(\frac23)^l\rho h$ and $\Lambda\le C_*2^{-l}h+C_*\log h$.*
+*Proof.* Let $X_0\subset B(2\rho)$ be as in the proof of Proposition 3.4, and let $L_x$ be defined as in Lemma 3.3, now for $|\operatorname{Im}z|<\tau_*/8$. There $|L_x(z)|\le e^{C_3h}(1+|z|)^C$, and $L_x(x')=\delta_{xx'}$. Let $g_x(z)=L_x(z)e^{-(z-x)\cdot(z-x)}$ and
+$$\mathsf g_x(\theta)=\sum_{k\in\mathbb Z^m}g_x(4\rho\theta+8\pi\rho k),$$
+a $2\pi$-periodic function, holomorphic for $|\operatorname{Im}\theta|<\tau_*/(32\rho)$ and bounded there by $e^{C_3h}h^C$. So its Fourier coefficients are at most $h^Ce^{C_3h-c|\beta|_\infty/\rho}$, and its partial sum $L_x^T=\sum_{|\beta|_\infty\le T}\hat{\mathsf g}_x(\beta)e_\beta\in\mathcal L_T$ satisfies $\|L_x^T\|\le h^Ce^{C_3h}$ and $|L_x^T-\mathsf g_x|\le e^{-h}$ on $\mathbb T^m$, if $T\ge C_4\rho h$ and $h\ge h_*$. For $x'\in X_0$, $\mathsf g_x(x'/4\rho)=\delta_{xx'}+\sum_{k\ne0}g_x(x'+8\pi\rho k)$, and for $k\ne0$, $|x'+8\pi\rho k-x|\ge20\rho|k|$, so the sum is at most $e^{C_3h}h^Ce^{-300\rho^2}\le e^{-h}$, since $\rho^2=A_4^2h$ and we take $A_4^2\ge C_3+2$ ($C_3$ depends on $m$ only). So Lemma 2.4 applies; continue as in the proof of Proposition 3.4 with $T=3^ls$, $s=\lceil C_4\rho h/3^l\rceil$. $\square$
+
+**(C4) Joint density.** In Proposition 4.2 the balls are $\bar B(c_i,\rho_h)$ and the centres have distances $\ge L_1\rho_h$. For $x=x_{i,b}\in B(c_i,2\rho)$ let $\lambda(z)=\ell_{i,b}((z-c_i)/4\rho)$ and
+$$G_0(z)=e^{-(z-x)\cdot(z-x)}\lambda(z)^2\big(1-2\nabla\lambda(x)\cdot(z-x)\big),\qquad G_\nu(z)=e^{-(z-x)\cdot(z-x)}\lambda(z)^2(z-x)_\nu .$$
+At the points $x_{i,b'}$ they have the values and gradients required in Step 3. *Norms.* For $|\operatorname{Im}z|\le b_*/2$, $|\lambda(z)|\le(2t+1)^{m/2}e^{\Lambda+mtb_*/(8\rho)}$, and $t/\rho\le C_*(\frac23)^lh$. So the $L^1$ norms of $G_\nu$ on the planes $\operatorname{Im}z=y$, $|y|\le b_*/2$, are at most $h^C\exp(3\Lambda+C(\frac23)^lh)$. Shifting the contour, $|\hat G_\nu(\xi)|\le Ce^{-b_*|\xi|/2}\sup_{|y|\le b_*/2}\|G_\nu(\cdot+iy)\|_{L^1}$, and by (L) $\|G_\nu\|^2=C\int|\hat G_\nu|^2|\hat q|^{-2}d\xi\le C\sup_y\|G_\nu(\cdot+iy)\|^2_{L^1}$. So $\|G_\nu\|\le e^{\varepsilon_1h}$ if $l$ is large and $h\ge h_1$. *Other balls.* On $\mathbb R^m$ $|\lambda|\le(2t+1)^{m/2}e^\Lambda$, so at the points $x_{j,b'}$, $j\ne i$, whose distance $D'$ from $x$ is at least $\frac12|c_i-c_j|\ge\frac12L_1A_4\sqrt h$ (for $L_1\ge8$), the values and gradients of $G_\nu$ are at most $h^Ce^{3\Lambda-D'^2/2}\le e^{-2h}|c_i-c_j|^{-2m}$. The rest of the proof of Proposition 4.2 does not change.
+
+**(C5)** Sections 5.1 and 5.2 hold with $\rho_h$ in the place of $r_h$ (balls $\bar B(c,\rho_h)$ about the points of a maximal set $\mathcal C_h\subset\mathcal C$ with mutual distances $\ge\rho_h-1$). This is Theorem 6 for $F$.
+
+**(C6) The bulk.** The proof of Theorem 1 in Section 8, that is [BF] §§11.3–11.5 with (8.1), uses of the field: stationarity and regularity on coordinate planes ([TU] Lemma 2.1), the existence of $\nu(\ell)$ with $\mathbb EN(F-\ell;(0,t)^m)\le\nu(\ell)t^m$ ([TU] Lemma 8.1), the bound $Cs^{m-1}$ for the mean of the face counts of a tile ([TU] Theorem 1 for one cell of dimension $\le m-1$), the weak law for truncated counts ([TU] Lemma 8.2), the inequality $\sum_j\sup_{Q_j}(|g|+|\nabla g|)^2\le C\|g\|^2$ on the Cameron–Martin space ([TU] (9.5)) and Gaussian isoperimetry ([TU] Lemma 8.4). So Theorem 7 follows. $\square$
+
+With the lower tail (item (11) of the sheet, speed $R^m$) and the lower bound for the upper tail ([TU] Proposition 6, if $\hat q$ has no zeros) this is exponential concentration at the exact speed $R^m$, in every dimension, at every level.

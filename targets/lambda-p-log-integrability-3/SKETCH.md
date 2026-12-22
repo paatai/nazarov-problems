@@ -20,7 +20,8 @@ Every mechanism for small values on large sets (point zeros, cubes, products, ne
 needs structure that F_r does not have (cubes of dimension > log_2(1/eps)) or is noise-dominated after restriction to F_r.
 
 ## Idea 3 (part (i), positive) — contains N132
-(b)_p => (c)_q for one pair (p,q) implies uniform bounds for unions of two dissociate sets (NOTE of the previous pass, O1); for Zygmund spectra and
+(b)_p => (c)_q for one pair (p,q) implies C(E) <= F(mu(E), Sidon constant) for all Sidon sets (NOTE, 2.8), in particular for unions of two
+dissociate sets (O1 of the previous pass); for Zygmund spectra and
 p = 4 it is the open part of N128/N133 (u^(−1/2) -> u^(−1+eps)).
 
 ## Idea 4 (reformulation) — proved, elementary

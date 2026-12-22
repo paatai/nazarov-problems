@@ -2,10 +2,10 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2 — paper/weak-type-multipliers (problem N026)
 
-- Audited file: `main.tex`, draft 1, 14 pages, md5 `3cad5455de7355e494a0af7f3a149263` (the same at the start and at the end of the audit). Tuesday 22 December 2026, 03:01–03:37 PT.
+- Audited file: `main.tex`, draft 1, 14 pages, md5 `3cad5455de7355e494a0af7f3a149263` (the same at the start and at the end of the audit). Tuesday 22 December 2026, 03:01–04:00 PT.
 - **Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 12.** No theorem, no proof and no number has to be changed. The findings concern credit (1–5), precision of three statements in the introduction and the abstract (6, 7), locators and wording (8–12).
 - `code_audit2/fixes.diff` (md5 `372d3d244b58a3cfed43ec64a541c91d`) contains all replacements; use it with `patch -p1` in the paper folder. Tested on a copy: 15 pages, three runs, no warnings, no undefined references, no overfull or underfull boxes.
-- Four optional additions with complete proofs (Section 5). They need a second check before they are used. **The most important one is number 4: for one-sided level sets, the form of the source, the two constants are equal for every single weight.** The paper asks this in Section 1.5 and says "We do not know the answer"; the proof is one page and uses no rearrangement.
+- Four optional additions with complete proofs (Section 5). They need a second check before they are used. **The most important one is number 4: the best constants for signs and for multipliers in [−1,1] are equal for every single weight, for both kinds of level sets.** The paper asks this in Section 1.5 and says "We do not know the answer". The proof takes one and a half pages, is elementary, contains Theorem 2 and does not use Theorem 1.
 - Not opened: the report and the folder of the first paper auditor.
 
 ## 1. Theorems and proofs, line by line
@@ -111,17 +111,18 @@ Search for earlier work on the question with weights: citations of [NRVV15], [NR
 - Theorem 1 for complements of open intervals and half-lines: the change of variables multiplies φ by the same factor, and for (a, ∞) one also replaces ε by −ε.
 - Lemma 4.1: the infimum in the definition of V_J is taken over a non-empty set, because −m_J|ξ| belongs to 𝒢_J.
 - "The value functions" in the abstract: the paper proves only g_J ≤ −V_J, and calls V the negative of the smallest cost "roughly speaking". In fact g_J = −V_J (optional addition 3), so the word is correct.
-- Section 1.5: the question about a single weight has a positive answer for one-sided level sets (optional addition 4). For the quasi-norm I found no difference between the two classes for two-piece weights (numerically); this part stays open.
+- Section 1.5: the question about a single weight has a positive answer (optional addition 4).
 - Two numbered displays, (1.8) and (2.4), are never referred to; harmless.
 
 ## 5. Optional additions (each needs a second check)
 
-`code_audit2/optional_additions.py IN.tex OUT.tex 1 2 3 4` applies any subset to the text after `fixes.diff` by exact replacement; the order does not matter. The diffs show the single additions and all four together, relative to the text after `fixes.diff`; some of them change the same line, so use the script to combine them. Every version was compiled without warnings (15 or 16 pages; all together 18 pages).
+`code_audit2/optional_additions.py IN.tex OUT.tex 1 2 3 4` applies any subset to the text after `fixes.diff` by exact replacement; the order does not matter. The diffs show the single additions and all four together, relative to the text after `fixes.diff`; some of them change the same line, so use the script to combine them. Every version was compiled without warnings (15 to 17 pages; all together 18 pages).
 
-**4. A single weight, one-sided level sets** (`optional_4_single_weight.diff`; new Theorem 4 and new Section 6). *Let w be a weight on I with [w]_{A_1(I)} < ∞, and let c_ℰ(w) be the best constant in (1.1) for this w. Then c_{[−1,1]}(w) = c_{±1}(w). The same holds on the line for every dyadic A_1 weight.* This contains the first half of Theorem 2, with a proof that needs neither the rearrangement nor convexity.
-- Idea: for a node J and a linear functional ℓ(P) = αp + βq with α + β ≥ 0 let h_J(ℓ) be the supremum of ℓ(P) over the starts P of strategies with signs (without waiting steps), cost at most 1 and defect tending to 0. Claim: ℓ(P_J) ≤ h_J(ℓ)⟨|φ|w⟩_J for every pair (φ, ψ) with multipliers in [−1,1]; for J = I and ℓ(P) = p + q = 1 − y this is the theorem. Induction step: if ℓ(P) > hc for the parent, then ℓ(P_±) − hc_± have a positive sum; the child with the positive term has both coordinates positive, so one can rescale it until the two end points have the same second (or first) coordinate q; for a common coordinate q the positivity of the sum is a statement ℓ′(P_+) > qhc_+ with another functional ℓ′ of the same kind, so the induction hypothesis gives a strategy with signs for one child, and then for the other.
-- Control: exact linear programs for random weights with 2, 4 and 8 pieces, random sets T and random ℓ (`single_weight_lp.py`, 180 cases): the values for signs and for multipliers agree up to 10⁻¹⁵. If both means are prescribed, they differ in 19 of 80 random cases, by up to 15 percent (`single_weight_control.py`); so the theorem does not contradict the examples.
-- If it is accepted, the sheet N026 ("Not addressed: whether the two best constants agree for each fixed weight") and Section 1.5 change.
+**4. A single weight** (`optional_4_single_weight.diff`; new Theorem 4 in Section 1.2 and new Section 6). *Let w be a weight on I with ess inf w > 0, φ, ψ step functions, ψ a transform of φ with multipliers in [−1,1], G = [1,∞) or ℝ∖(−1,1), δ > 0. Then there are step functions φ̃, ψ̃, ψ̃ a transform of φ̃ with signs, with ⟨ψ̃⟩ = ⟨ψ⟩, ∫|φ̃|w ≤ ∫|φ|w + δ and w{ψ̃ ∈ G} ≥ w{ψ ∈ G} − δ. Consequently the best constants in (1.1), and also those in (1.2), for this single weight are the same for the two classes, on dyadic intervals and on the line.* So one can keep the weight if one gives up the mean of φ; Theorem 1 keeps the mean of φ and gives up the weight; by the examples one cannot always keep both.
+- Proof by counting. Take the tree of the averages of (φ, ψ), stop at the first interval J where the position is outside S (there the cost m_J|ξ| can be reached with signs), and minimize the cost over all admissible positions of the τ end intervals with ⟨ψ⟩ fixed. Every end position has a direction in which its cost is affine or concave: (1,1), or the direction of the side of S on which it lies. The corners φ = 0, ψ = ±1 of S are the only exceptions, and they cannot occur, because the step above would not be admissible. A step with signs is one linear equation, the mean of ψ is one more. If one of the τ − 1 steps is not a step with signs, there are at most τ − 1 equations for τ parameters, so the minimal configuration can be moved along a line without a change of the cost; this contradicts an extremal choice (as many steps with signs as possible, then Σ|P_J|² as large as possible).
+- The count also explains the examples: with both means prescribed there is one more equation, so one step with |ε| < 1 can be necessary, and in Proposition 7.1 it is one step.
+- Controls (not used in the proof): two-sided level sets, random weights with 2, 4 and 8 pieces and random sets T on lattices (`single_weight_twosided.c`): with ⟨ψ⟩ prescribed no difference between the classes in 564 comparisons; with both means prescribed a difference for 23 of 25 weights with 8 pieces. One-sided level sets, exact linear programs (`single_weight_onesided_lp.py`): 180 cases, agreement up to 10⁻¹⁵; with both means prescribed a difference in 19 of 80 cases.
+- If it is accepted, Section 1.5 and the sheet N026 ("Not addressed: whether the two best constants agree for each fixed weight") change, and the statement deserves a sentence in the abstract (contained in the diff).
 
 **1. The weight also has to be rearranged for one-sided level sets** (`optional_1_onesided_example.diff`), if both means are prescribed as in Theorem 1. New Proposition 7.2: w = 1 on I₋, w = 3/2 on I₊, ⟨φ⟩ = 2, ⟨ψ⟩ = −3, Π₁ = |I|⁻¹(w{ψ ≥ 1} − ∫|φ|w). With signs Π₁ ≤ −9/16 − 3√6/8 = −1.4810…; with multipliers in [−1,1] (first multiplier 1/3) every number below −59/40 = −1.475 is exceeded. The proof has the pattern of Proposition 7.1 with the function 1 − (b−a) for a ≤ 0, (1−a)(1−b) for 0 < a, b ≤ 1, (b−a)(1/b − 1) for a > 0, b > 1, where a = min(p,q), b = max(p,q). With this addition the original sentence of the abstract is correct for both kinds of level sets.
 
@@ -134,12 +135,12 @@ Search for earlier work on the question with weights: citations of [NRVV15], [NR
 | File | md5 or content |
 |---|---|
 | `fixes.diff` | 372d3d244b58a3cfed43ec64a541c91d |
-| `optional_additions.py` | 3b51e554245296086b6e8321a9058ccd |
+| `optional_additions.py` | 3219616134e5ea4e1c74137ab003dd5c |
 | `optional_1_onesided_example.diff` | 30bf2fbff04caa63e77db76243098415 |
 | `optional_2_boundary_points.diff` | 03eb8d2453377b5114e244323273bfbf |
 | `optional_3_value_function.diff` | 4e4d7e84be985b5e4248483c9a475f36 |
-| `optional_4_single_weight.diff` | d9a80f65053d4445cf4c869a9609f206 |
-| `optional_all.diff` | 1bbaa195b00c22819bd9eecff6d8d9c2 |
+| `optional_4_single_weight.diff` | 96d4062eeeaab37e5447c9593c8c04ad |
+| `optional_all.diff` | 4f1c26af0bf902518d818302e6418f15 |
 | `check_examples.py`, `.log` | exact checks for Proposition 7.1 and for optional addition 1 |
 | `lattice_prop46.c`, `.log` | lattice test of Proposition 4.6 |
-| `single_weight_lp.py`, `single_weight_control.py`, `single_weight_lp.log` | linear programs for optional addition 4 |
+| `single_weight_twosided.c`, `.log`; `single_weight_onesided_lp.py`, `single_weight_onesided_control.py`, `.log` | controls for optional addition 4 |
