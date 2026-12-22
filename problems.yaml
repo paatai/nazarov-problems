@@ -7537,7 +7537,7 @@ problems:
   - K-closedness
   - sum-of-squares certificates
   recorded: '2026-12-22 04:18 PT'
-  recorded_commit: '997ad6e6'
+  recorded_commit: '1bec1999'
 - id: N214
   slug: uniqueness-of-global-solutions-one-force-one-sol
   title: Uniqueness of global solutions (one force, one solution) in weak disorder
@@ -8215,7 +8215,7 @@ problems:
   - gap in the middle of an interval
   - unions of intervals
   recorded: '2026-12-22 01:41 PT'
-  recorded_commit: 'bea91bf7'
+  recorded_commit: '1bec1999'
 - id: N235
   slug: uniform-l-bound-for-the-forced-constant-coeffici
   title: Uniform L^∞ bound for the forced constant-coefficient dyadic chain
@@ -8251,7 +8251,7 @@ problems:
   - entropy conditions
   - Hamilton–Jacobi equations
   recorded: '2026-12-22 05:36 PT'
-  recorded_commit: '585e34d3'
+  recorded_commit: '1bec1999'
 - id: N236
   slug: is-every-f-subset-of-the-circle-a-set-of-converg
   title: Is every F_σδ subset of the circle a set of convergence of a power series?
