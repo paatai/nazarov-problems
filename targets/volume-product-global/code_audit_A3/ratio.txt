@@ -1,24 +1,11 @@
-Part 1: small perturbations
-n= 3 k=4: D(M) 1.618e-06 delta 1.134e-05  D/delta 0.14270  prediction 0.14286  = 6/((n+3)(n+4)) = 0.14286
-n= 3 k=6: D(M) 4.055e-07 delta 1.648e-07  D/delta 2.46011  prediction 2.50000
-n= 3 k=8: D(M) 1.421e-07 delta 1.209e-06  D/delta 0.11752  prediction 0.11785
-n= 4 k=4: D(M) 4.171e-07 delta 3.899e-06  D/delta 0.10699  prediction 0.10714  = 6/((n+3)(n+4)) = 0.10714
-n= 4 k=6: D(M) 5.920e-08 delta 1.197e-07  D/delta 0.49446  prediction 0.50000
-n= 4 k=8: D(M) 1.332e-08 delta 2.293e-07  D/delta 0.05806  prediction 0.05844
-n= 5 k=4: D(M) 1.418e-07 delta 1.704e-06  D/delta 0.08318  prediction 0.08333  = 6/((n+3)(n+4)) = 0.08333
-n= 5 k=6: D(M) 1.227e-08 delta 6.887e-08  D/delta 0.17814  prediction 0.18182
-n= 5 k=8: D(M) 1.855e-09 delta 6.344e-08  D/delta 0.02923  prediction 0.02991
-n=10 k=4: D(M) 4.143e-09 delta 1.272e-07  D/delta 0.03257  prediction 0.03297  = 6/((n+3)(n+4)) = 0.03297
-n=10 k=6: D(M) 5.836e-11 delta 6.406e-09  D/delta 0.00911  prediction 0.01172
-n=10 k=8: D(M) 1.892e-12 delta 2.386e-09  D/delta 0.00079  prediction 0.00198
-n=30 k=4: D(M) 9.661e-12 delta 3.236e-09  D/delta 0.00299  prediction 0.00535  = 6/((n+3)(n+4)) = 0.00535
-n=30 k=6: D(M) 2.998e-15 delta 1.449e-09  D/delta 0.00000  prediction 0.00018
-n=30 k=8: D(M) -6.661e-16 delta 1.429e-09  D/delta -0.00000  prediction 0.00001
-Part 2: large deviations; f = exp(s P_k), f = (sin^p + a cos^p)^(-s) and bumps
-n= 3: largest D/delta: 2.1218 (n^2 D/delta 19.10, exp -1.0 P6, D 8.9e-04, delta 4.2e-04); 1.8978 (n^2 D/delta 17.08, exp 1.0 P6, D 1.1e-03, delta 5.7e-04); 1.1606 (n^2 D/delta 10.45, exp -3.0 P6, D 5.4e-03, delta 4.6e-03) | min D 1.5e-05 min delta 6.5e-05
-n= 4: largest D/delta: 0.4708 (n^2 D/delta 7.53, exp 1.0 P6, D 1.7e-04, delta 3.6e-04); 0.4601 (n^2 D/delta 7.36, exp -1.0 P6, D 1.3e-04, delta 2.9e-04); 0.3758 (n^2 D/delta 6.01, exp -3.0 P6, D 9.4e-04, delta 2.5e-03) | min D 8.4e-06 min delta 7.8e-05
-n= 5: largest D/delta: 0.1793 (n^2 D/delta 4.48, exp 1.0 P6, D 3.5e-05, delta 2.0e-04); 0.1738 (n^2 D/delta 4.35, exp -1.0 P6, D 2.8e-05, delta 1.6e-04); 0.1532 (n^2 D/delta 3.83, exp -3.0 P6, D 2.1e-04, delta 1.4e-03) | min D 2.3e-06 min delta 2.7e-05
-n= 8: largest D/delta: 0.0636 (n^2 D/delta 4.07, lp p=12.0 a=0.5 s=1.0, D 4.8e-03, delta 7.5e-02); 0.0634 (n^2 D/delta 4.06, lp p=12.0 a=2.0 s=1.0, D 4.4e-03, delta 6.9e-02); 0.0593 (n^2 D/delta 3.80, lp p=12.0 a=0.5 s=0.8, D 2.0e-03, delta 3.4e-02) | min D 1.2e-07 min delta 2.9e-06
-n=16: largest D/delta: 0.0664 (n^2 D/delta 17.00, exp 1.0 P2, D 1.1e-08, delta 1.7e-07); 0.0241 (n^2 D/delta 6.17, lp p=12.0 a=0.5 s=1.4, D 7.7e-04, delta 3.2e-02); 0.0241 (n^2 D/delta 6.17, lp p=12.0 a=2.0 s=1.4, D 7.7e-04, delta 3.2e-02) | min D -2.9e-07 min delta 8.3e-08
-n=32: largest D/delta: 0.0699 (n^2 D/delta 71.55, exp 3.0 P2, D 2.8e-08, delta 4.0e-07); 0.0082 (n^2 D/delta 8.41, lp p=12.0 a=0.5 s=2.8, D 2.4e-04, delta 2.9e-02); 0.0082 (n^2 D/delta 8.40, lp p=12.0 a=2.0 s=2.8, D 2.4e-04, delta 2.9e-02) | min D -8.7e-06 min delta -2.7e-09
-n=64: largest D/delta: 0.0238 (n^2 D/delta 97.48, lp p=4.0 a=2.0 s=1.0, D 2.0e-08, delta 8.5e-07); 0.0173 (n^2 D/delta 70.98, lp p=12.0 a=2.0 s=1.0, D 6.0e-08, delta 3.5e-06); 0.0169 (n^2 D/delta 69.27, lp p=12.0 a=0.5 s=1.0, D 6.0e-08, delta 3.6e-06) | min D -2.6e-04 min delta -2.6e-08
+Error test, ellipsoids with axes ratio^2 = 3:  n=3: D -5.1e-14 delta -4.6e-14; n=4: D -5.4e-14 delta -4.5e-14; n=5: D -5.2e-14 delta -4.3e-14; n=8: D -4.2e-14 delta -3.2e-14; n=12: D -3.1e-14 delta -2.5e-14; n=20: D -1.9e-14 delta -2.8e-14; n=40: D -1.0e-14 delta 0.0e+00; n=80: D 6.4e-14 delta 5.7e-14; n=160: D 1.4e-13 delta 2.3e-13;
+Part 1: h_K = 1 + e P_k, D/delta and its prediction
+n=  3 | k=4: D 1.14e-03 delta 7.80e-03 ratio 0.146349 (0.142857) | k=6: D 3.16e-04 delta 1.39e-04 ratio 2.275460 (2.500000) | 6/((n+3)(n+4)) = 0.142857
+n=  4 | k=4: D 2.77e-04 delta 2.52e-03 ratio 0.109895 (0.107143) | k=6: D 4.46e-05 delta 9.22e-05 ratio 0.483439 (0.500000) | 6/((n+3)(n+4)) = 0.107143
+n=  5 | k=4: D 9.06e-05 delta 1.06e-03 ratio 0.085400 (0.083333) | k=6: D 9.04e-06 delta 5.06e-05 ratio 0.178684 (0.181818) | 6/((n+3)(n+4)) = 0.083333
+n=  8 | k=4: D 7.93e-06 delta 1.71e-04 ratio 0.046325 (0.045455) | k=6: D 2.49e-07 delta 9.09e-06 ratio 0.027412 (0.027473) | 6/((n+3)(n+4)) = 0.045455
+n= 12 | k=4: D 8.94e-07 delta 3.53e-05 ratio 0.025329 (0.025000) | k=6: D 8.87e-09 delta 1.51e-06 ratio 0.005892 (0.005882) | 6/((n+3)(n+4)) = 0.025000
+n= 20 | k=4: D 5.21e-08 delta 4.76e-06 ratio 0.010946 (0.010870) | k=6: D 1.02e-10 delta 1.20e-07 ratio 0.000856 (0.000855) | 6/((n+3)(n+4)) = 0.010870
+n= 40 | k=4: D 9.76e-10 delta 3.07e-07 ratio 0.003179 (0.003171) | k=6: D 1.65e-13 delta 2.84e-09 ratio 0.000058 (0.000060) | 6/((n+3)(n+4)) = 0.003171
+n= 80 | k=4: D 1.68e-11 delta 1.95e-08 ratio 0.000864 (0.000861) | k=6: D 4.33e-14 delta 5.50e-11 ratio 0.000788 (0.000004) | 6/((n+3)(n+4)) = 0.000861
+n=160 | k=4: D 3.58e-13 delta 1.23e-09 ratio 0.000291 (0.000224) | k=6: D 8.05e-14 delta 1.25e-12 ratio 0.064364 (0.000000) | 6/((n+3)(n+4)) = 0.000224

@@ -2,3 +2,7 @@
    beta=0.2: max relative increase of e_i/d_i = -1.84e-03 (<= 0 expected); control 6.02e+00; residual 3.8e-15
    beta=0.7: max relative increase of e_i/d_i = -7.81e-04 (<= 0 expected); control 5.45e-01; residual 2.5e-14
 2./3. w = 1: gaps of P(1,1,1,...) nonincreasing; local exponent of the mass
+
+real	3m20.019s
+user	6m39.388s
+sys	0m0.057s

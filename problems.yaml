@@ -7863,6 +7863,7 @@ problems:
     locator: Theorem 1
   papers:
   - heat-smoothing-real
+  - heat-smoothing-l4
   target: heat-smoothing-real
   progress: partial
   result: partial

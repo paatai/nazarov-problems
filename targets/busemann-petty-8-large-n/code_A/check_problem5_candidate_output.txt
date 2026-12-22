@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+  control n=3: |closed form/integral-1| <= 1.5e-05
+n=3 p=1: left/right 0.9995 p=2: left/right 1.0003 p=8: left/right 0.9998  min,max of h*A/(kappa_{n-1} vr^{n-1}/(|K^o|/kappa_n)^{1/n}): 0.567 1.271
+n=5 p=1: left/right 0.9922 p=2: left/right 0.9944 p=8: left/right 1.0007  min,max of h*A/(kappa_{n-1} vr^{n-1}/(|K^o|/kappa_n)^{1/n}): 0.486 1.259
+n=8 p=1: left/right 0.9733 p=2: left/right 0.9758 p=8: left/right 0.9877  min,max of h*A/(kappa_{n-1} vr^{n-1}/(|K^o|/kappa_n)^{1/n}): 0.512 1.205
+n=12 p=1: left/right 0.9577 p=2: left/right 0.9598 p=8: left/right 0.9709  min,max of h*A/(kappa_{n-1} vr^{n-1}/(|K^o|/kappa_n)^{1/n}): 0.583 1.167

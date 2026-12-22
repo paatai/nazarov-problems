@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 - **Solved in this repository:** 99 (81 answered positively or constructively, 18 disproved).
 - **Partially solved in this repository:** 63 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 187 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 188 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -179,7 +179,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N209 | solved | The two-point Bellman condition is not necessary for gradient inequalities on the cube | answer NO: there are obstacles, including the source's own L¹-Poincaré obstacle \|x\| − Λy, for which the cube inequality E Õ(f, \|∇f\|) ≤ F(E f) holds for all n and f but no real-valued two-point supersolution M ≥ Õ exists; the least supersolution is the value … | [The two-point Bellman condition is not necessary for gradient estimates on the Hamming cube](paper/two-point-bellman/main.pdf) |
 | N210 | partial | Exponentially many maximal self-avoiding paths: true in the plane unless P(largest value) is exactly the critical value of site percolation; open there and in dimension d ≥ 3 | partial: in the plane the conjecture holds, with at least 2^(δn) maximal self-avoiding paths of n sites outside an event of probability at most e^(−δn) for all large n, for every finite law for which the probability of the largest value is different from … | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) |
 | N211 | solved | Many maximal paths in last-passage percolation with countable or unbounded weights | solved: the DKNPS theorems (exponentially many maximal paths, point-to-anywhere and point-to-point, with probability at least 1 − e^{−δn}) extend to countable value sets and unbounded weights exactly under an exponential upper tail: for purely atomic … | [Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights](paper/lpp-weights/main.pdf) |
-| N213 | partial | Heat smoothing for functions on the Hamming cube with spectrum above level d: false for 1 < p < 2, open for p > 2; equivalent forms, special classes, and p = 4 in Gauss space on windows of degrees | partial (modest): equivalent forms, special levels, for p > 2 a reduction to one inequality for nonnegative functions and a special class of functions, and for p = 4 in Gauss space explicit rates in all dimensions on eight finite windows of Hermite degrees. … | [The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra](paper/heat-smoothing-real/main.pdf) |
+| N213 | partial | Heat smoothing for functions on the Hamming cube with spectrum above level d: false for 1 < p < 2, open for p > 2; equivalent forms, special classes, and p = 4 in Gauss space on windows of degrees | partial (modest): equivalent forms, special levels, for p > 2 a reduction to one inequality for nonnegative functions and a special class of functions, and for p = 4 in Gauss space explicit rates in all dimensions on eight finite windows of Hermite degrees. … | [The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra](paper/heat-smoothing-real/main.pdf); [Heat smoothing in Gauss space: a criterion in L^4 and a comparison with one variable](paper/heat-smoothing-l4/main.pdf) |
 | N214 | solved | One force, one solution in weak disorder (d ≥ 3): for every velocity exactly one global solution of the random Hamilton–Jacobi equation, for Gaussian forcing white in time; open for forcing correlated in time | solved for Gaussian forcing that is white in time and of finite range in space. (a) For the random Hamilton–Jacobi equation on ℝ^d, d ≥ 3, with forcing βξ, ξ white in time and mollified in space by a bounded kernel φ ≥ 0 of compact support, and for every β … | [One force, one solution in weak disorder: global solutions of the random Hamilton–Jacobi equation in dimensions three and higher](paper/global-solutions-weak-disorder/main.pdf) |
 | N215 | solved | Factorization formula for Brownian polymers in three classes of random fields correlated in time (small β; open for general mixing fields); for white-in-time Gaussian noise and Poisson points in the whole L² region | solved: the formula that the source expects holds in the fully continuous case. For d ≥ 3, small β and every σ < 1, Z^{y,t}_{x,s} = ⟨Z^{y,t}_{x,s}⟩(Z^∞_{x,s}Z^{y,t}_{−∞} + δ) with ⟨\|δ\|⟩ ≤ C(t−s)^{−ϑ(σ)}, ϑ(σ) > 0, for \|y−x−m(t−s)\| ≤ (t−s)^σ, for stationary … | [The factorization formula for Brownian polymers in random fields correlated in time](paper/coloured-noise-factorization/main.pdf); [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) |
 | N216 | solved | Tails of the free energy of directed polymers in weak disorder | answer, in terms of tail probabilities on the log scale: the right-tail conjecture holds — −ln P(Φ > u) ≍ u^{1+d} for d ≥ 3, bounded non-degenerate environment and β > 0 in the L² region (which contains all small β > 0); the lower bound holds for every β > 0 … | [The right tail of the free energy of directed polymers in weak disorder](paper/polymer-tails/main.pdf) |
@@ -217,6 +217,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-petty-5-linear/`
 - `targets/busemann-petty-5-r3/` — N112: The fifth Busemann-Petty problem (partial): the answer is yes in all dimensions n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 3 ≤ n < n₀
+- `targets/busemann-petty-8-dim-n/`
 - `targets/busemann-petty-8-large-n/` — N113: The eighth Busemann-Petty problem has a positive answer in dimensions 3 and 4: only ellipsoids, no smoothness assumed; in higher dimensions solved for bodies of revolution
 - `targets/cauchy-pv-zero-density/`
 - `targets/centroid-circumcentre-diameter/`
@@ -273,7 +274,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-187 final papers (each passed two independent paper audits), 3959 pages in total.
+188 final papers (each passed two independent paper audits), 3971 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -364,7 +365,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The length of the gradient curve to the sink for the Gaussian entire function: exact order of the tail](paper/gradient-curve-tail/main.pdf) | N064 | 25 | final |
 | [On the necessity of the Green-potential conditions of Nazarov, Treil and Volberg for the two-weight Hilbert transform](paper/green-potential/main.pdf) | N006 | 27 | final |
 | [Two-weight L^p inequalities for the Haar multiplier family: the copied list suffices](paper/haar-lp-two-weight/main.pdf) | N004 | 16 | final |
-| [Heat smoothing in Gauss space: a criterion in L^4 and a comparison with one variable](paper/heat-smoothing-l4/main.pdf) | — | 12 | in preparation |
+| [Heat smoothing in Gauss space: a criterion in L^4 and a comparison with one variable](paper/heat-smoothing-l4/main.pdf) | N213 | 12 | final |
 | [The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra](paper/heat-smoothing-real/main.pdf) | N213 | 19 | final |
 | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) | N140 | 22 | final |
 | [Homogeneous Calderón–Zygmund operators of non-integer dimension and the Wolff energy](paper/homogeneous-kernels-wolff-energy/main.pdf) | N056 | 17 | final |

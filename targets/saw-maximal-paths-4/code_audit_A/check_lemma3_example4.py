@@ -1,7 +1,8 @@
 # Curated by Paata Ivanisvili
 """Hostile audit A: Lemma 3 and Example 4 (own code, standard library).
  A  Lemma 3 as a finite local statement: for d=2,3 all choices of A and of the two path neighbours of every o+a (a in A) are enumerated; those without bump and free turn that involve o have |A|>=3 (d=3), |A|=4 (d=2).
- B  an explicit path with 12 sites in Z^3 itself (no quotient) with a free site o that has exactly three neighbours on the path and is in no bump and no free turn: the planar filling lemma fails in Z^3, Lemma 3 is sharp.
+ B  an explicit path with 14 sites in Z^3 itself (no quotient) with a free site o that has exactly three neighbours on the path, is in no bump and no free turn and has distance >=3 from both ends: all hypotheses of the
+    planar filling lemma (Lemma 3.1 of part 2) hold, its conclusion fails; Lemma 3 is sharp.
  C  Example 4: own generator (union-find merging, other sizes, also odd T) and the cycles made by code_A/tunnel_example.py, both tested with an own test: one closed path, all sites except the tunnels, no bump, no free turn,
     exactly 1/9 of the sites free, balls of radius 2 as in Z^3.  Second family: the exchange through a tunnel is really carried out for all places; number of cycles afterwards.
 usage: python3 check_lemma3_example4.py [folder of tunnel_example.py]"""
@@ -39,10 +40,10 @@ def bumps_turns(s,opn,closed=False):
         if w!=y and w not in S and opn(w) and sum(abs(a-c) for a,c in zip(x,z))==2 and sum((a-c)**2 for a,c in zip(x,z))==2: out.append(('turn',w))
     return out
 def partB():
-    s=[(2,0,0),(1,0,0),(1,1,0),(1,2,0),(0,2,0),(0,1,0),(0,1,1),(0,1,2),(0,0,2),(0,0,1),(1,0,1),(2,0,1)]; o=(0,0,0)
-    assert len(set(s))==12 and all(sum(abs(a-b) for a,b in zip(x,y))==1 for x,y in zip(s,s[1:])) and o not in s
-    nb=[u for u in units(3) if u in s]; inv=[t for t in bumps_turns(s,lambda z:True) if o in t[1:]]; assert not inv and len(nb)==3 and not any(sum(abs(c) for c in e)==1 for e in (s[0],s[-1]))
-    print(f'B  path with 12 sites in Z^3: neighbours of o on it: {nb}; bumps and free turns that involve o: {len(inv)}; free neighbours of o: 3 (the planar statement would give 0)')
+    s=[(3,0,0),(2,0,0),(1,0,0),(1,1,0),(1,2,0),(0,2,0),(0,1,0),(0,1,1),(0,1,2),(0,0,2),(0,0,1),(1,0,1),(2,0,1),(3,0,1)]; o=(0,0,0)
+    assert len(set(s))==14 and all(sum(abs(a-b) for a,b in zip(x,y))==1 for x,y in zip(s,s[1:])) and o not in s
+    nb=[u for u in units(3) if u in s]; inv=[t for t in bumps_turns(s,lambda z:True) if o in t[1:]]; assert not inv and len(nb)==3 and all(sum(abs(c) for c in e)>=3 for e in (s[0],s[-1]))
+    print(f'B  path with 14 sites in Z^3: neighbours of o on it: {nb}; bumps and free turns that involve o: {len(inv)}; free neighbours of o: 3 (the planar statement would give 0)')
 def test(cyc,T,L):
     """own test on (Z/T)x(Z/L)^2 of a closed path given as a list of sites"""
     w=lambda x:(x[0]%T,x[1]%L,x[2]%L); S=set(cyc); n=len(cyc); U=units(3); assert len(S)==n and all(w(x)==x for x in cyc)
@@ -76,7 +77,7 @@ def own(T,M,seed):
             c+=1
         return lab,c,nb
     lab,c,nb=label(); tries=0
-    while c>1 and tries<200000:
+    while c>1 and tries<20000:
         tries+=1; t,i,j=r.randrange(T),r.randrange(M),r.randrange(M); p=[(t,3*i+2+x,3*j+2+y) for x,y in ((0,0),(1,0),(1,1),(0,1))]; k=r.randrange(4); a,b=p[k],p[(k+1)%4]
         if r.random()<.5: a1,b1=add(a,(1,0,0)),add(b,(1,0,0)); old=(e(a,b),e(a1,b1)); new=(e(a,a1),e(b,b1))
         else: a1,b1=p[(k+3)%4],p[(k+2)%4]; old=(e(a,b),e(a1,b1)); new=(e(a,a1),e(b,b1))
@@ -89,9 +90,8 @@ def own(T,M,seed):
         cyc.append(y)
     return cyc
 def partC(folder):
-    for T,M,seed in ((6,2,11),(7,2,12),(7,3,13),(9,2,14),(10,3,15)):
-        cyc=own(T,M,seed)
-        if cyc is None: print(f'   own generator: T={T}, L={3*M}: not joined to one cycle'); continue
+    for T,M in ((6,2),(7,2),(7,3),(8,2),(10,3)):
+        cyc=next((c for c in (own(T,M,seed) for seed in range(11,31)) if c),None); assert cyc
         n,f,b,ft,tun=test(cyc,T,3*M); assert ball_ok(T,3*M) and b==0 and ft==0 and tun and 9*f==T*9*M*M and n+f==T*9*M*M; print(f'C  own generator: T={T}, L={3*M}: closed path with {n} sites, {f} free sites (1/9), bumps 0, free turns 0')
     sp=importlib.util.spec_from_file_location('te',os.path.join(folder,'tunnel_example.py')); te=importlib.util.module_from_spec(sp)
     with contextlib.redirect_stdout(io.StringIO()): sp.loader.exec_module(te)

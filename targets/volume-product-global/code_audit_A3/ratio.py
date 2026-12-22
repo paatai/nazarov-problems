@@ -1,36 +1,62 @@
 # Curated by Paata Ivanisvili
-"""Theorem 4 of constructor_A3.md on explicit bodies of revolution (no position needed: D(M) and delta(K,M) are linearly invariant).
-K has the prescribed density f of S_K (explicit h_K); A_K = mean of rho_K^{n-1} over great subspheres, h_M = 1/A_K; |M| from the boundary points of M.
-D(M) = -log(E rho_M^n E h_M^{-n}), delta(K,M) = n log E[h_M f] - (n-1) log E[h_K f] - log E rho_M^n.
-Part 1: f = 1 + e P_k (small e): D/delta against the second order prediction n(E_k/2-n)(n-1)^2 lam_k^2 / ((n/2)(E_k-n+1)(1+(n-1)lam_k)^2); for k = 4 this is 6/((n+3)(n+4)).  Part 2: large deviations from the ball: n^2 D/delta."""
-from revolution import *
-def radon(R, F, m=3000):
-    x = (np.arange(m)+.5)/m*np.pi/2; w = np.exp((R.n-3)*np.log(np.cos(x))); w /= w.sum(); t = np.sin(x); out = np.empty(len(R.th))
-    for i in range(0, len(R.th), 400): out[i:i+400] = (F(np.arccos(np.clip(np.outer(R.sn[i:i+400], t), 0, 1)))*w).sum(1)
-    return out
+"""Theorem 4 of constructor_A3.md on explicit bodies of revolution K in R^n (linear position irrelevant: D(M) and delta(K,M) are linearly invariant).
+K is given by its radial function rho(alpha), alpha = angle to the axis (piecewise smooth bodies allowed: edges carry no surface measure).  G = mean of rho^{n-1} over great subspheres (normalized), h_M = 1/G.
+V1(K,M) = (1/n) int_{bd K} h_M(nu) = const int h_M(theta(alpha)) r^{n-2} ds;  |M| from the boundary points of M (cubic splines).  D = -log(E rho_M^n E h_M^{-n}), delta = n log V1 - (n-1) log|K| - log|M|.
+Test of the error: ellipsoids (D = delta = 0).  Part 1: h_K = 1 + e P_k against second order theory; Part 2: bodies far from the ball."""
+import os
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1'); os.environ.setdefault('OMP_NUM_THREADS', '1')
+import numpy as np
+from scipy.interpolate import CubicSpline, PchipInterpolator
+from scipy.special import gammaln
+from numpy.polynomial.legendre import leggauss
+def composite(breaks, m=40, deg=12):                                       # Gauss nodes on [0, pi/2], graded to nothing, broken at the edges of K
+    x, w = leggauss(deg); X, W = [], []
+    for a, b in zip(breaks[:-1], breaks[1:]):
+        g = np.linspace(a, b, m+1); h = (g[1:]-g[:-1])/2; X.append((g[:-1, None]+h[:, None]*(x+1)).ravel()); W.append((h[:, None]*w).ravel())
+    return np.concatenate(X), np.concatenate(W)
+class Test:
+    def __init__(s, n): s.n = n; x, w = composite([0, .3, .8, np.pi/2], 60); u = (n-3)*np.log(np.cos(x)); s.t = np.sin(x); s.w = w*np.exp(u); s.w /= s.w.sum(); s.sph = lambda a: np.exp((n-2)*np.log(np.maximum(np.sin(a), 1e-300)))
+    def run(s, lrho, dlrho, breaks=(), N=1601):
+        n = s.n; br = [0.0]+sorted(breaks)+[np.pi/2]; a, wa = composite(br, 80); L = lrho(a); c = L.max(); sp = wa*s.sph(a); Z = (np.pi**.5/2)*np.exp(gammaln((n-1)/2)-gammaln(n/2))   # int_0^{pi/2} sin^{n-2}
+        volK = (sp*np.exp(n*(L-c))).sum()/Z; th = np.linspace(0, np.pi/2, N); A = np.empty(N)
+        for i in range(0, N, 200): A[i:i+200] = (np.exp((n-1)*(lrho(np.arccos(np.clip(np.outer(np.sin(th[i:i+200]), s.t), 0, 1)))-c))*s.w).sum(1)
+        S = CubicSpline(th, np.log(A), bc_type='clamped'); sig = lambda q: s.sph(q)                    # log A is even at 0 and pi/2
+        lh = lambda q: -S(q); g, wg = composite([0, np.pi/2], 200); mean = lambda F: (wg*sig(g)*F).sum()/Z
+        h = np.exp(lh(th)); dh = -S(th, 1)*h; dh[0] = dh[-1] = 0; X, Y = h*np.sin(th)+dh*np.cos(th), h*np.cos(th)-dh*np.sin(th); X[0] = 0; Y[-1] = 0; al = np.arctan2(X, Y); lr = np.log(np.hypot(X, Y)); ok = (np.diff(al) > 1e-9).all()
+        if ok: lM = CubicSpline(al, lr, bc_type='clamped')
+        else: j = np.concatenate([[True], al[1:] > np.maximum.accumulate(al)[:-1]+1e-9]); lM = PchipInterpolator(al[j], lr[j])      # vertices or flat pieces of M (low dimension)
+        volM = mean(np.exp(n*lM(g))); D = -np.log(volM*mean(np.exp(-n*lh(g))))
+        rho, d = np.exp(L-c), dlrho(a); r, dr, dy = rho*np.sin(a), rho*(d*np.sin(a)+np.cos(a)), rho*(d*np.cos(a)-np.sin(a)); tn = np.arctan2(-dy, dr); V1 = (wa*np.exp(lh(tn))*np.exp((n-2)*np.log(np.maximum(r, 1e-300)))*np.hypot(dr, dy)).sum()/Z
+        return D, n*np.log(V1/n), volK, volM, ok
+def deficits(T, *b, **k):
+    D, lv, vK, vM, ok = T.run(*b, **k); n = T.n; return D, lv-(n-1)*np.log(vK)-np.log(vM)+T.c0, ok
+def calibrate(n):                                                                                      # additive constant of log V1: delta(B, multiple of B) = 0
+    T = Test(n); T.c0 = 0.0; D, d, ok = deficits(T, lambda a: 0*a, lambda a: 0*a); T.c0 = -d; return T
+def lq(q): e = 1e-300; return (lambda a: -np.logaddexp(q*np.log(np.maximum(np.sin(a), e)), q*np.log(np.maximum(np.cos(a), e)))/q), (lambda a: -(np.sin(a)**(q-1)*np.cos(a)-np.cos(a)**(q-1)*np.sin(a))/(np.sin(a)**q+np.cos(a)**q))
+def ell(b): return (lambda a: -.5*np.log(np.sin(a)**2+b*np.cos(a)**2)), (lambda a: -(1-b)*np.sin(a)*np.cos(a)/(np.sin(a)**2+b*np.cos(a)**2))
+def slab(c): a0 = np.arccos(c); return (lambda a: np.where(a < a0, np.log(c)-np.log(np.maximum(np.cos(a), 1e-300)), 0)), (lambda a: np.where(a < a0, np.tan(a), 0)), [a0]           # ball cut by |x_n| <= c
+def tube(c): a0 = np.arcsin(c); return (lambda a: np.where(a > a0, np.log(c)-np.log(np.maximum(np.sin(a), 1e-300)), 0)), (lambda a: np.where(a > a0, -1/np.tan(np.maximum(a, 1e-300)), 0)), [a0]  # ball cut by |x'| <= c
+def spike(L): b = np.arccos(1/L); p = np.pi/2-b; return (lambda a: np.where(a < b, -np.log(np.cos(b-a)), 0)), (lambda a: np.where(a < b, -np.tan(b-a), 0)), [b]                        # convex hull of the ball and +-L e_n
 def P(k, n, x):
-    p, c = np.ones_like(x), x.copy()
-    for j in range(1, k): p, c = c, ((2*j+n-2)*x*c-j*p)/(j+n-2)
-    return c
+    p, c, dp, dc, ep, ec = np.ones_like(x), x.copy(), np.zeros_like(x), np.ones_like(x), np.zeros_like(x), np.zeros_like(x)
+    for j in range(1, k): a, b = (2*j+n-2)/(j+n-2), j/(j+n-2); p, c, dp, dc, ep, ec = c, a*x*c-b*p, dc, a*(c+x*dc)-b*dp, ec, a*(2*dc+x*ec)-b*ep
+    return c, dc
+def pert(n, k, e):
+    th = np.linspace(0, np.pi/2, 4001); c, dc = P(k, n, np.cos(th)); h = 1+e*c; dh = -e*dc*np.sin(th); X, Y = h*np.sin(th)+dh*np.cos(th), h*np.cos(th)-dh*np.sin(th); X[0] = 0; Y[-1] = 0; al = np.arctan2(X, Y); S = CubicSpline(al, np.log(np.hypot(X, Y)), bc_type='clamped'); return S, (lambda a: S(a, 1))
 def lam(k, n):
     r = (-1)**(k//2)
     for i in range(1, k, 2): r *= i
     for i in range(n-1, n+k-2, 2): r /= i
     return r
-def deficits(R, f):
-    n = R.n; h, rho = R.body(f); lr = np.log(rho); c = lr.max(); A = radon(R, lambda t: np.exp((n-1)*(np.interp(t, R.th, lr)-c))); A = A/R.E(A); hM = 1/A; dh = np.gradient(hM, R.th, edge_order=2); dh[0] = dh[-1] = 0
-    X, Y = hM*R.sn+dh*R.cs, hM*R.cs-dh*R.sn; al, ro = np.arctan2(X, Y), np.hypot(X, Y); o = np.argsort(al, kind='stable'); lM = np.interp(R.th, al[o], np.log(ro[o])); vM = R.E(np.exp(n*lM)); D = -np.log(vM*R.E(A**n)); d = n*np.log(R.E(hM*f))-(n-1)*np.log(R.E(h*f))-np.log(vM); return D, d, A
 if __name__ == "__main__":
-    print("Part 1: small perturbations"); 
-    for n in (3, 4, 5, 10, 30):
-        R = Rev(n, 12001)
-        for k in (4, 6, 8):
-            e = {4: .02, 6: .02, 8: .02}[k]; D, d, A = deficits(R, 1+e*P(k, n, R.cs)); E = k*(k+n-2); L = lam(k, n); pr = (E/2-n)*(n-1)**2*L*L/(.5*(E-n+1)*(1+(n-1)*L)**2)
-            print("n=%2d k=%d: D(M) %.3e delta %.3e  D/delta %.5f  prediction %.5f%s" % (n, k, D, d, D/d, pr, "  = 6/((n+3)(n+4)) = %.5f" % (6/(n+3)/(n+4)) if k == 4 else ""))
-    print("Part 2: large deviations; f = exp(s P_k), f = (sin^p + a cos^p)^(-s) and bumps"); best = {}
-    for n in (3, 4, 5, 8, 16, 32, 64):
-        R = Rev(n, 6001); out = []
-        F = [("exp %.1f P%d" % (s, k), np.exp(s*P(k, n, R.cs))) for k in (2, 4, 6) for s in (-3, -1, 1, 3)]+[("lp p=%.1f a=%.1f s=%.1f" % (p, a, s), (R.sn**p+a*R.cs**p)**(-s)) for p in (1.2, 4, 12) for a in (.5, 2) for s in (1, (n+1)/p)]+[("pole %.1f" % c, 1+c*np.exp(-(R.th/.4)**2)) for c in (-.9, 5, 50)]+[("equator %.1f" % c, 1+c*np.exp(-((R.th-np.pi/2)*n**.5)**2)) for c in (-.9, 5, 50)]
-        for nm, f in F:
-            D, d, A = deficits(R, f); out.append((D/d if d > 1e-7 else 0, nm, D, d))
-        out.sort(reverse=True); print("n=%2d: largest D/delta:" % n, "; ".join("%.4f (n^2 D/delta %.2f, %s, D %.1e, delta %.1e)" % (r, n*n*r, nm, D, d) for r, nm, D, d in out[:3]), "| min D %.1e min delta %.1e" % (min(o[2] for o in out), min(o[3] for o in out)), flush=True)
+    Ts = {n: calibrate(n) for n in (3, 4, 5, 8, 12, 20, 40, 80, 160)}
+    print("Error test, ellipsoids with axes ratio^2 = 3: ", " ".join("n=%d: D %.1e delta %.1e;" % ((n,)+deficits(T, *ell(3.0))[:2]) for n, T in Ts.items()))
+    print("Part 1: h_K = 1 + e P_k, D/delta and its prediction")
+    for n, T in Ts.items():
+        s = ""
+        for k in (4, 6):
+            e = .6/(k*(k+n-2)); D, d, ok = deficits(T, *pert(n, k, e)); E = k*(k+n-2); L = lam(k, n); s += " | k=%d: D %.2e delta %.2e ratio %.6f (%.6f)" % (k, D, d, D/d, (E/2-n)*(n-1)**2*L*L/(.5*(E-n+1)*(1+(n-1)*L)**2))
+        print("n=%3d%s | 6/((n+3)(n+4)) = %.6f" % (n, s, 6/(n+3)/(n+4)), flush=True)
+    print("Part 2: n^2 D/delta (and delta) for bodies far from the ball")
+    B = [("l_1 (double cone)", lq(1.0)), ("l_1.2", lq(1.2)), ("l_1.6", lq(1.6)), ("l_3", lq(3.0)), ("l_6", lq(6.0)), ("l_30", lq(30.0)), ("ball, |x_n|<=.5", slab(.5)), ("ball, |x_n|<=.1", slab(.1)), ("ball, |x'|<=.9", tube(.9)), ("ball, |x'|<=.5", tube(.5)), ("ball+spike 1.5", spike(1.5)), ("ball+spike 4", spike(4.0)), ("ball+spike 30", spike(30.0))]
+    for nm, b in B: print("%-18s" % nm, " ".join("n=%d: %.2f (%.1e)" % (n, n*n*D/d, d) if d > 1e-7 and D > 1e-11 else "n=%d: - (%.0e)" % (n, d) for n, T in Ts.items() for D, d, ok in [deficits(T, *b)]), flush=True)

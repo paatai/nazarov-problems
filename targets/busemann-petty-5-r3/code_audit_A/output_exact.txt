@@ -1,0 +1,9 @@
+2.1: coefficients of t and t^3: 0 0
+2.1: p0 - (2+(n-1)sqrt(n+2))/(n(n+1)) = 0 ; g_2 = 2/3 ; g_3 = 1/4 + sqrt(5)/4
+2.1: difference to the polynomial (4.4)-(4.5) of Koenig and Tomczak-Jaegermann: [0, 0, 0]
+3.2: 0  value at -1/2: 21/128
+2.4: N, D as in the report: True True  same integral of k^2: True
+2.4: tau_1 = 0.449237435835  zeros of 1.649 D - N in [0,1]: [0.44971754136783213164, 0.64570331950795358337]  sqrt(N/D) at tau_1 = 1.283990533
+     sup of sqrt(N/D) on [0,1] (no bound for C needed): 1.2996141689684753
+3: eta^2 = 0.129132, theta = 0.124175, 4*omega*theta*3/2 = 0.957388  eta^2<0.1292: True  theta<0.12418: True  <0.958: True
+3.2: P_k(0), k = 4..398 even, in [-5/16,3/8]: True True

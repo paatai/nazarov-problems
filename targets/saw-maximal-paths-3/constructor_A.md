@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # N210: exponentially many maximal self-avoiding paths in every dimension when the top value does not percolate
 
 Problem N210 (source: Duminil-Copin, Kesten, Nazarov, Peres, Sidoravicius, Ann. Probab. 48 (2020), 2176-2188). Constructor report, target saw-maximal-paths-3.
-22 December 2026, started 09:20 PT, first complete version 12:35 PT.
+22 December 2026, started 09:20 PT, first complete version 12:15 PT, final version 12:23 PT.
 
 **Status: PROVED (every d >= 2, every finite law whose largest value has probability < p_c^site(Z^d)); not yet audited.** The missing lemma of
 `saw-maximal-paths-2/constructor_A.md` (called PART 1 below), Section 8, is replaced by a re-linking lemma in l1-balls, which holds in every dimension and has
@@ -155,7 +155,8 @@ on re-linking with prescribed outside pairs; it is not used. No paper on maximal
 4. 4.5: the inner component retreats while the others advance; dead rays; the choice of the free pair of rays depends on s, but D, H, e^1, e^2 do not.
 5. 4.2, Case E: the formal edge prevents that the two ends of s are joined too early.
 6. Section 5: only the radius M is large; s* is built from the maximiser in the new environment, for which nothing is known except that it visits Q°.
-Test: `code_A/relink_ball.py` carries out Lemmas 2 and 3 for d = 2, 3 (M = 60, all sites of L_M live, also densities 0.9, 0.6, 0.4, random and neighbouring partners, both cases) and d = 4, and checks disjointness and the single path. No failure.
+Test: `code_A/relink_ball.py` carries out Lemmas 2 and 3 for d = 2, 3 (M = 60, all sites of L_M live, also densities 0.9, 0.6, 0.4, random and neighbouring partners, both cases) and for d = 4 (M = 38, about 1200 live ends),
+and checks disjointness and the single path: no failure. `code_A/chains_orthant.cpp` looks for the chains of Lemma 3 among the sites with x >= 0 for d <= 6: found for d = 5, m = 24 and d = 6, m = 32, 38, not for all sites for d = 6, m = 26; so m_0 is really needed.
 
 ## 9. Proposed text for the sheet (LaTeX)
 \begin{quote}

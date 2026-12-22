@@ -115,3 +115,53 @@ On [c_i+η/4,β_i] we have |g−𝒜g| ≥ ¼ for small ε. After division by 2(
 Let g₀ = g_{J+1}^ε with a small ε. It is smooth on [0,1], 0 near 0, V[g₀] = ŵ = w on every I_i∩[S₀,S₁], and |g₀−𝒜g₀| ≥ 1/8 there. The sets I_i∩[S₀,S₁] that have interior points are the intervals I_1, …, I_J of the claim. They cover [S₀,S₁] up to a set of length ≤ 3η(J+1) < δ₁. **This proves Claim 3.** ∎
 
 *Remark.* The proof works for every d ≥ 7 in the same way. The switching of the sign is used to make 𝒜g_* and 𝒩(g_*,g_*) small, so that the bracket in (2.1) stays positive; for d ≤ 6 this is not necessary, because (𝒜g)²+𝒩(g,g) ≥ 0 (d = 4, 5, 6) or by a maximum principle (d = 3), see `blind_reconstruction_A2.md`, Section 5.
+
+## 3. Proof of Claim 2
+
+**3.1. What is used from `blind_reconstruction_A2.md`.** Write [R] for that report; its α is our k = (d−2)/2, and I write 𝓕_ε(g) for its 𝒩_ε(g). I checked the following facts, which hold for every d ≥ 3.
+
+* (R1) ([R], Section 1.) For g ∈ C^∞[0,1] that is constant near 0 and small ε > 0 there is a body of revolution K(ε,g) with C^∞ boundary of positive curvature, P_K ≡ κ_{d−1} and h_K → 1 in C^∞ as ε → 0, uniformly for g in bounded sets of C^∞. With b(ξ) = −(d−1)ε∫_0^ξη(d/dη)g(|η|)dη and p = (1+b)^{1/(d−1)} its support function is h(⟨v,e⟩), h(ξ) = 1+εg(0)ξ−ξ∫_0^ξ(p(η)−1)η^{−2}dη.
+* (R2) ([R], Section 2.) M_K(u) = κ_{d−1}−½|S^{d−2}|ε²𝓕_ε(g)(S), S = √(1−⟨u,e⟩²), where 𝓕_ε(g)(S) is smooth in (ε,S), S ∈ (0,1), also at ε = 0, and 𝓕_0(g)(S) = (1−S²)Var g(St).
+* (R3) ([R], 3.1, 3.2.) The maximal section in the direction u cuts the meridian at the normals ξ₊(S) and −ξ₋(S), ξ_±(S) = S+O(ε). If f ∈ C^∞[0,1] vanishes near 0, then 𝓕_ε′(g)f at S depends only on f on [0,max ξ_±(S)].
+* (R4) ([R], 3.3–3.6.) *The right inverse for one interval.* Let I = [S₀,S₁] ⊂ [S₀″,S₁″] ⊂ (0,1), S₀″ < S₀, S₁ < S₁″, and let 𝔼g₀(St)−g₀(S) > 0 on [S₀″,S₁″]. Let g = g₀+χu, χ a fixed cut-off function that vanishes near 0, |u|_{r₀} ≤ δ₀, 0 < ε ≤ ε_*. For φ ∈ C^∞(I) there is f = Ψφ ∈ C^∞[0,1], linear in φ, with 𝓕_ε′(g)f = φ on I, f = 0 on [0,S₀″], f constant on [S₁″,1], and
+
+|Ψφ|_s ≤ C_s(|φ|_{s+r}+|u|_{s+r}|φ|_r) for all s ≥ 0, (3.1)
+
+with r and C_s independent of ε, u and φ. Only the sign of 𝔼g₀(St)−g₀(S) on [S₀″,S₁″] is used, nothing about the size of Var g₀(St).
+* (R5) ([R], 3.4.) 𝓕_ε is tame, uniformly in ε: |𝓕_ε(g₀+χu)|_s ≤ C_s(1+|u|_{s+r}), |𝓕_ε′(g₀+χu)f|_s ≤ C_s(|f|_{s+r}+|u|_{s+r}|f|_r) on compact subsets of (0,1), for f that vanish near 0, and in the same way for the second derivative.
+
+(The points that decide (R4) are these. The two ends satisfy ξ₊−ξ₋ = 2ε(1−S²)(𝔼g(St)−g(S))+O(ε²) ≥ a₀ε. In the variable z = ξ₊(S) the linearized equation becomes, after a derivative of order k, β(z) = (1+εm)β(z−εe)+ε∫K₁β−∫_{z−εe}^zK₂β+εΘ with e ≥ a₀; in the norm sup e^{−γz}|β(z)| with large γ the right side has the factor 1−cε, which cancels the ε in front of Θ. I derived these formulas again.)
+
+**3.2. The other sign.** *𝓕_ε(−g) = 𝓕_ε(g).* Indeed, b is odd in ξ and changes its sign with g; so p_{−g}(ξ) = p_g(−ξ) and h_{−g}(ξ) = h_g(−ξ): K(ε,−g) is the mirror image of K(ε,g) in e^⊥, and M depends on S only. Differentiation gives 𝓕_ε′(g)f = 𝓕_ε′(−g)(−f). Hence, if 𝔼g₀(St)−g₀(S) < 0 on [S₀″,S₁″], then (R4) for −g₀, −u yields an operator Ψ⁻, and Ψφ := −Ψ⁻φ has all the properties in (R4). So (R4) holds if 𝔼g₀(St)−g₀(S) ≠ 0 on [S₀″,S₁″].
+
+**3.3. The right inverse for several intervals.** Let I_j = [p_j,q_j], q_j < p_{j+1}, j = 1, …, J, and g₀ as in Claim 2. By continuity there is ϑ > 0 such that the intervals [p_j−2ϑ,q_j+2ϑ] ⊂ (0,1) are disjoint and 𝔼g₀(St)−g₀(S) has no zero on them. Let Ψ_j be the operator of (R4) for I_j and [S₀″,S₁″] = [p_j−ϑ,q_j+ϑ], with a common cut-off function χ, χ = 0 near 0 and χ = 1 on [p₁−2ϑ,∞), and common r, r₀, δ₀, ε_*. For φ ∈ C^∞(I₁∪…∪I_J) define successively
+
+f₁ = Ψ₁(φ|_{I₁}), f_j = Ψ_j((φ−𝓕_ε′(g)(f₁+…+f_{j−1}))|_{I_j}), Ψφ = f₁+…+f_J. (3.2)
+
+*Then 𝓕_ε′(g)Ψφ = φ on I₁∪…∪I_J.* On I_j we have 𝓕_ε′(g)(f₁+…+f_j) = φ by construction. For i > j, f_i = 0 on [0,p_i−ϑ] ⊃ [0,q_j+ϑ]; for small ε max ξ_±(S) ≤ q_j+ϑ for S ≤ q_j, so 𝓕_ε′(g)f_i = 0 on I_j by (R3).
+
+*Estimates.* Ψ is composed of at most 2J tame linear operators. By induction, from (3.1) and (R5), |f_j|_s ≤ C_s(|φ|_{s+r_j}+|u|_{s+r_j}|φ|_{r_j}), if |u|_{r₀} ≤ δ₀ with an r₀ that is larger than all the r_j; for in |u|_{s+r}|f_{j−1}|_r the second factor is ≤ C|φ|_{r_j}, and |u|_{s+r}|u|_{r₀} ≤ δ₀|u|_{s+r}. So (3.1) holds for Ψ with a larger r, uniformly in ε ∈ (0,ε_*]. As in [R], 3.6, f_j is extended by a constant and cut off outside [0,2], so that Ψφ ∈ C_c^∞(ℝ).
+
+**3.4. Conclusion.** Now Section 4 of [R] applies word for word with Ω = the union of the interiors of I₁, …, I_J in place of (S₀,S₁). The theorem of Saint Raymond (L'Enseignement Math. 35 (1989), 217–226), quoted there, holds for open sets Ω ⊂ ℝⁿ; on finitely many disjoint intervals the norms of C^s and H^s are compared interval by interval. The map is Φ_ε(u) = 𝓕_ε(g₀+χũ)−1 on Ω, ũ = θ(|u|²_{3D₀}/δ²)u. By (R5) and 3.3 its hypotheses hold with constants that do not depend on ε, and
+
+Φ_ε(0) = 𝓕_ε(g₀)−𝓕_0(g₀) = O(ε) in every C^s(Ω),
+
+because 𝓕_0(g₀)(S) = (1−S²)Var g₀(St) = 1 on I₁∪…∪I_J. So for all sufficiently small ε > 0 there is u with 𝓕_ε(g₀+χũ) = 1 on I₁∪…∪I_J, and |χũ|_s is bounded independently of ε for any prescribed s. The body K = K(ε,g₀+χũ) has all the properties in Claim 2, by (R1) and (R2). ∎
+
+## 4. Proof of Claim 1
+
+Let S(u) = √(1−⟨u,e⟩²). The image of the surface measure under S is absolutely continuous on [0,1]. So there are 0 < S₀ < S₁ < 1 and δ₁ > 0 such that the complement of {u : S(u) ∈ Z} has measure < δ for every Z ⊂ [S₀,S₁] with |[S₀,S₁]∖Z| < δ₁.
+
+*d ≥ 7.* Take g₀, I₁, …, I_J from Claim 3 and ε₀ > 0 from Claim 2 (all ε ∈ (0,ε₀) are admissible). *3 ≤ d ≤ 6.* Take g₀ from Claim 4 of A2, J = 1, I₁ = [S₀,S₁], and ε₀ from Claim 3 of A2. In both cases let 𝒟 = {u : S(u) ∈ I₁∪…∪I_J}, a closed set, and δ′ = ½|S^{d−2}|ε₀². For c₁ ∈ (κ_{d−1}−δ′,κ_{d−1}) let ε be given by ½|S^{d−2}|ε² = κ_{d−1}−c₁. The body K of Claim 2 (or of Claim 3 of A2) has h_K ∈ 𝒲, P_K ≡ κ_{d−1}, M_K = c₁ on 𝒟, and a C^∞ boundary of positive curvature. For a ball M = P; so K is not a ball. ∎
+
+## 5. Proof of Claim 4
+
+In this section k is the dimension of the subspaces, 2 ≤ k < n. Let d = k+1 ≥ 3 and let e be a unit vector.
+
+*The body.* Let K′ ⊂ ℝ^d be the body of Claim 1 with a number τ > 0 in place of δ; τ is chosen below. K′ = {ze+y : |y| ≤ R(z)}, y ⊥ e, with a concave function R on an interval. Let K ⊂ ℝⁿ be given by the same formula with y ∈ e^⊥ ⊂ ℝⁿ. It is a convex body of revolution. For a (k+1)-dimensional subspace E that contains e, K∩E is a copy of K′, and K|E = K∩E, because (ze+y)|E = ze+y|E and |y|E| ≤ |y|.
+
+*Projections.* Let H be a k-dimensional subspace and E ⊃ H a (k+1)-dimensional subspace with e ∈ E. Then K|H = (K|E)|H = (K∩E)|H, and vol_k(K|H) = P_{K′}(u) = κ_k =: c₂, where u ∈ E is a unit vector orthogonal to H.
+
+*Sections.* Let x = x_E+y, y ⊥ E. If ze+y′ ∈ K∩(H+x), then its projection to E lies in K∩(H+x_E), and this projection is an isometry on H+x. So max_x vol_k(K∩(H+x)) is attained for x ∈ E and is equal to M_{K′}(u).
+
+*The exceptional set.* M_{K′}(u) depends only on S(u) = √(1−⟨u,e⟩²), and S(u) = |e|H|, the length of the projection of e to H. Let Z be the set of all s ∈ (0,1) for which M_{K′} ≠ c₁ on {S(u) = s}. The set {u ∈ S^{d−1} : S(u) ∈ Z} is disjoint from 𝒟, so its measure is < τ. For a random k-dimensional subspace H of ℝⁿ, |e|H|² has a beta distribution with the parameters k/2, (n−k)/2. So the law of |e|H| is absolutely continuous on (0,1) with respect to the image of the surface measure of S^{d−1} under S, which has a positive density on (0,1). Hence τ can be chosen so small that P(|e|H| ∈ Z) < δ. (|e|H| ∈ {0,1} has probability 0.) Then max_x vol_k(K∩(H+x)) = c₁ for all H outside a set of measure < δ, and c₁ < κ_k = c₂. K is not a ball, since c₁ ≠ c₂. ∎

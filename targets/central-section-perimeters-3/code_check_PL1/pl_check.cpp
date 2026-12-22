@@ -124,11 +124,13 @@ int main(int argc, char **argv) {
         cells++; bool useP = h.usable; int from = max(a, 0);
         vector<char> endA(N+1, 0), endB(N+1, 0), a0A(N+1, 0); double lPE[2][2], iPE[2][2], FC_l[2][2], FC_i[2][2], cPE = 0;
         if (useP) {
-          for (int p = from; p <= h.pHi && useP; p++) { A r = phr(p);
+          bool closedB = false; for (int p = from; p <= h.pHi && useP; p++) { A r = phr(p);
             if (!provedLess(r, h.w[0])) endA[p] = 1; else { A i0 = invX(r, RA[1], rEnd, xEnd, h.w[0]), i1 = invX(r, RA[1], rEnd, xEnd, h.w[1]); endA[p] = !(provedLess(A(1)/BE, i0) && provedLess(A(1)/BE, i1)); }
-            r = phl(p); A dd = h.w[1]-h.w[0], infl = A(1)/(A(1)-dd*dd/A(8)); if (provedLess(r, h.w[0])) { A i0 = invX(r, RA[0], PI, R0[0], h.w[0])*infl, i1 = invX(r, RA[0], PI, R0[0], h.w[1])*infl; endB[p] = !(provedLess(i0, A(1)/BE) && provedLess(i1, A(1)/BE)); } else endB[p] = 1;
-            if ((endB[p] || h.qB[p] <= N) && !provedLess(phr(p), h.w[0])) useP = false;                          // a neighbour of P in the same interval: not treated
-            if (h.qB[p] <= N && !provedLess(h.w[1], phl(h.qB[p]))) useP = false; }
+            // P has to be above the chord from U_p to -A0. The admissible angles of U form an interval that ends at a threshold; if the threshold
+            // cannot be separated from w (U could meet P during the rounding), the condition at P is dropped in this cell.
+            if (!closedB) { if (!provedLess(phr(p), h.w[0])) { useP = false; break; }
+              r = phl(p); A dd = h.w[1]-h.w[0], infl = A(1)/(A(1)-dd*dd/A(8)); A i0 = invX(r, RA[0], PI, R0[0], h.w[0])*infl, i1 = invX(r, RA[0], PI, R0[0], h.w[1])*infl;
+              if (provedLess(i0, A(1)/BE) && provedLess(i1, A(1)/BE)) closedB = true; else { endB[p] = 1; if (h.qB[p] <= N && !provedLess(h.w[1], phl(h.qB[p]))) { useP = false; break; } } } }
           cPE = up(A(2)*A(max(0.0, up(BE*A(h.cw2)-R0[0])))*A(h.da2)*A(h.sw2));
           for (int e = 0; e < 2; e++) for (int i = 0; i < 2; i++) { V2 E0{A(0), -R0[i]}; lPE[e][i] = up(dist(h.P[e], E0)); iPE[e][i] = lo(R0[i]*Log(h.P[e].z/(A(2)*R0[i]))); A Z(zeta); V2 VV{Z, -R0[i]-Z}; FC_l[e][i] = up(dist(h.P[e], VV)+Sqrt(A(2))*Z); FC_i[e][i] = lo(edgeI(h.P[e], VV)+R0[i]*Log(Z/(A(2)*R0[i]))); }
           if (a < 0) for (int q = h.qLo; q <= N; q++) { A t = phl(q); if (!provedLess(h.w[1], t)) { a0A[q] = 1; continue; } A z0 = Hull(A(0), A(B1)), x0 = Hull(R0[0], RA[1]); A i0 = invX(z0, x0, t, RA[1], h.w[0]), i1 = invX(z0, x0, t, RA[1], h.w[1]); a0A[q] = !(provedLess(A(1)/BE, i0) && provedLess(A(1)/BE, i1)); } }
@@ -144,8 +146,8 @@ int main(int argc, char **argv) {
                 for (int p = (a < 0 ? 0 : v); p <= p1; p++) { double pre = a < 0 ? S[p] : R*BB[ix(v, p)]; if (!(pre > -INFINITY)) continue; double m = -INFINITY;
                   int qa = h.qA[p]; if (p >= h.qLo) m = max(m, W[p]); for (int q = max(p+1, h.qLo); q <= qa; q++) m = max(m, R*ff[ix(p, q)]+W[q]);
                   if (endA[p] && okE[p]) m = max(m, la*lF[i][k][N-p]+(-gF[i][k][N-p])+cE[p]);
-                  for (int e = 0; e < 2; e++) { double t = -INFINITY; for (int q = max(h.qB[p], h.qLo); q <= N; q++) t = max(t, la*h.lPV[e][k][q]+(-h.iPV[e][k][q])+W[q]);
-                    if (endB[p]) { t = max(t, la*lPE[e][i]+(-iPE[e][i])+cPE); t = max(t, la*FC_l[e][i]+(-FC_i[e][i])+cPE); } m = max(m, la*h.lUP[e][k][p]+(-h.iUP[e][k][p])+h.cUP[p]+h.cPU[p]+t); }
+                  if (endB[p]) for (int e = 0; e < 2; e++) { double t = -INFINITY; for (int q = max(h.qB[p], h.qLo); q <= N; q++) t = max(t, la*h.lPV[e][k][q]+(-h.iPV[e][k][q])+W[q]);
+                    t = max(t, la*lPE[e][i]+(-iPE[e][i])+cPE); t = max(t, la*FC_l[e][i]+(-FC_i[e][i])+cPE); m = max(m, la*h.lUP[e][k][p]+(-h.iUP[e][k][p])+h.cUP[p]+h.cPU[p]+t); }
                   Gm = max(Gm, pre+m); }
                 if (a < 0) { for (int q = h.qLo; q <= N; q++) if (a0A[q]) Gm = max(Gm, la*lF[i][k][q]+(-gF[i][k][q])+cF[q]+W[q]);
                   if (a0B) for (int e = 0; e < 2; e++) { double t = max(la*lPE[e][i]+(-iPE[e][i]), la*FC_l[e][i]+(-FC_i[e][i]))+cPE; for (int q = h.qLo; q <= N; q++) t = max(t, la*h.lPV[e][k][q]+(-h.iPV[e][k][q])+W[q]); Gm = max(Gm, la*lA0P[e][i]+(-iA0P[e][i])+t); } } }

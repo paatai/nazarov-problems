@@ -1,0 +1,2 @@
+(1) identity for p_k: rel. error 3.15e-41  (3) constraint and norm of v for K = {k}: rel. error 3.46e-41
+(2) k = 3, masses 6+-sqrt2: G = 97 , |p_3|^2 at 1, -1 = 56*sqrt(2) + 81 , 81 - 56*sqrt(2) , average = 299/3

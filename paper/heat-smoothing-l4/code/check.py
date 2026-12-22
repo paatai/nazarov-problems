@@ -56,6 +56,7 @@ def positive_definite(M):
 
 def certificate(c):
     (d, D), lam, A, ok, longest, size = c["window"], Q(c["lambda"]), {}, True, 0, 0
+    ok &= len({(b["l"], b["j"]) for b in c["blocks"]}) == len(c["blocks"])     # at most one matrix for each pair (l,j)
     for b in c["blocks"]:
         l, j, L = b["l"], b["j"], [tuple(i) for i in b["I"]]
         ok &= len(set(L)) == len(L) and 0 <= 2 * j <= l
