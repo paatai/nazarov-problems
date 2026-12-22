@@ -2256,3 +2256,5 @@ following one (problems.yaml, README).
   On the circle Simon's conjecture is true when all multiplicities are 1. Literature status: UNCLEAR → PARTIALLY SOLVED (the case A = U_l² is Theorem 6.4 of the source, A = (4 − x²)² is due to Kupin).
 - 2026-12-21 16:30 PT — **Paper FINAL after two paper audits:** `paper/cube-poincare-duality` (N205, N207; 18 pages). No error in a theorem or proof was found. Credits were added to Ben Efraim–Lust-Piquard, Hytönen–Naor and Naor–Schechtman.
   Part (b) of Proposition 1.3 is now stated for both constants c_p and T_p, with a complete proof.
+- 2026-12-21 16:36 PT — **N123: a claim that would answer the question is under check.** Theorem 3 of `targets/flotation-homothety-revolution/`: an origin-symmetric planar convex body that is homothetic to one of its convex bodies of flotation is an ellipse (one density, no smoothness, no closeness to the disc).
+  Hostile audit and two blind reconstructions launched 16:33 PT, due 17:40–17:45 PT. Not recorded.

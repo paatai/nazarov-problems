@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# N123: the homothety conjecture for a single density, for bodies with rotational symmetry
+# N123: the homothety conjecture for a single density: all origin-symmetric planar bodies, and bodies with rotational symmetry in R^n
 
 ## CLAIMS
 
@@ -9,31 +9,36 @@ Curated by Paata Ivanisvili
 * *Body of buoyancy*: the convex body `B_delta(K)` with support function `h(theta) = (1/delta) int_{K n {<x,theta> >= t_delta(theta)}} <x,theta> dx`.
 * `O(p)xO(q)` acts on `R^p x R^q` by `(y,z) -> (Uy,Vz)`; `p,q >= 1`. An ellipsoid is a linear image of the unit ball (centred at 0).
 
+> **Theorem 3 (main claim: it answers the Question of the sheet).** Let `K` in `R^2` be a convex body with `K = -K`. If `K_delta = lambda K` for **one** `delta` in `(0,|K|/2)` and some `lambda > 0`, then `K` is an ellipse.
+
 > **Theorem 1.** Let `p,q >= 1`, `n = p+q`, and let `K` in `R^n = R^p x R^q` be a convex body invariant under `O(p)xO(q)`. If `K_delta = lambda K` for **one** `delta` in `(0,|K|/2)` and some `lambda > 0`, then `K` is an ellipsoid.
 >
-> *Special cases.* (a) `n = 2`: every origin-symmetric planar convex body that has an axis of symmetry (a line in which it is mirror symmetric); hence also every origin-symmetric planar convex body `K` with `SK = K` for some linear map `S`, `S^2 = Id`, `S != Id, -Id`.
+> *Special cases.* (a) `n = 2` (contained in Theorem 3; the proof here is independent of the one of Theorem 3): every origin-symmetric planar convex body that has an axis of symmetry (a line in which it is mirror symmetric); hence also every origin-symmetric planar convex body `K` with `SK = K` for some linear map `S`, `S^2 = Id`, `S != Id, -Id`.
 > (b) `q = 1`: every origin-symmetric convex body of revolution in `R^n`, `n >= 2`.
 >
 > **Theorem 2.** Let `K` be as in Theorem 1. If `B_delta(K) = lambda K` for **one** `delta` in `(0,|K|)` and some `lambda > 0`, then `K` is an ellipsoid.
 
 No smoothness, no closeness to the ball or to an ellipse, no restriction on `delta` or `lambda` is assumed. (For origin-symmetric `K` a homothety between `K` and `K_delta` or `B_delta(K)` is automatically centred at 0.)
 
-**Not claimed:** origin-symmetric bodies without these symmetries; bodies that are not origin-symmetric (for them the planar conjecture is false, [ANRSY26, Theorem 1.2]).
+**Not claimed:** for `n >= 3`, origin-symmetric bodies without the symmetry of Theorem 1; for the body of buoyancy, bodies (also planar ones) without the symmetry of Theorem 2; bodies that are not origin-symmetric (for them the planar conjecture is false, [ANRSY26, Theorem 1.2]).
 
 ---
 
-Problem id: N123 (half sheet). Role: constructor A, seventeenth pass, convex geometry. Times (PT, 21 December 2026): started 15:44, target fixed 15:52; last change: see the end.
+Problem id: N123 (half sheet). Role: constructor A, seventeenth pass, convex geometry. Times (PT, 21 December 2026): started 15:44, target fixed 15:52; Theorem 3 (Section 7) was found late and added between 16:20 and 16:40; last change: see the end.
 
-**Status: PROVED** (complete proofs below, not audited). One external theorem is used: Meyer-Reisner [MR91, Theorem 3] (for origin-symmetric `K` every support hyperplane of `K_delta` cuts off volume exactly `delta`, `K_delta` is strictly convex, and its boundary points are the centroids of the corresponding sections of `K`).
+**Status: PROVED** (complete proofs below, not audited; Theorem 3 has had less checking time than Theorems 1 and 2). One external theorem is used, for Theorems 1 and 3: Meyer-Reisner [MR91, Theorem 3] (for origin-symmetric `K` every support hyperplane of `K_delta` cuts off volume exactly `delta`, `K_delta` is strictly convex, and its boundary points are the centroids of the corresponding sections of `K`).
 
-**Idea.** The problem is invariant under linear maps. If the radial function of `K` is monotone in the angle from `R^q`, then in every section `K n {<x,theta> = t}` the half on one side of the foot point contains the mirror image of the other half; so the centroid lies on that side, and this gives the sign of the derivative of the support function of `K_delta`: monotone in, monotone out.
+**Idea (Theorems 1, 2).** The problem is invariant under linear maps. If the radial function of `K` is monotone in the angle from `R^q`, then in every section `K n {<x,theta> = t}` the half on one side of the foot point contains the mirror image of the other half; so the centroid lies on that side, and this gives the sign of the derivative of the support function of `K_delta`: monotone in, monotone out.
 A map `(y,z) -> (y,mu z)` makes the support function of `K` monotone with a critical point inside `(0,pi/2)`. There the section is mirror symmetric, so the radial function is constant on an interval; Section 5 shows by an elementary argument on the circle that this interval is everything.
+
+**Idea (Theorem 3).** The same equation, but with all of `SL(2)`. For very eccentric `T` the support function of `TK` has one maximum and one minimum per half-turn; if `K` is not an ellipse, then for the `T` that minimizes `int h_{TK}^2` its derivative has at least four sign changes per half-turn. So some `TK` is at the border: still monotone on two complementary arcs, but with a degenerate critical point. The equation excludes this, first if the monotonicity is strict, and then in general by an argument on the circle for the arcs where `h` is constant.
 
 | Claim | Tag |
 |---|---|
+| Theorem 3 | [proved], given [MR91, Theorem 3] |
 | Theorem 1 | [proved], given [MR91, Theorem 3] |
 | Theorem 2 | [proved], self-contained |
-| the homothety conjecture for all origin-symmetric bodies | [open] |
+| one density, all origin-symmetric bodies in `R^n`, `n >= 3` | [open] |
 
 ---
 
@@ -188,69 +193,156 @@ the chord shrinks to `X(phi) = h(phi)theta_phi`; so `r_s = h(phi)` and `gamma_s 
 
 ---
 
-## 7. How this bears on the sheet; what stays open
+## 7. The plane without an axis of symmetry (proof of Theorem 3)
 
-* The sheet's **Question** (planar, origin-symmetric, one `D` in `(0,1/2)`, no closeness to the disc): Theorem 1(a) answers it positively for bodies with one additional (affine) mirror symmetry. Before, for a single `D` that is not small, only bodies near ellipses were covered ([ANRSY26, Theorem 1.1] and items (6)-(11) of the sheet), and results for `D -> 1/2`.
-* The sheet mentions the analogous questions in `R^n`, `n >= 3`, as open; Theorem 1(b) settles them for origin-symmetric bodies of revolution. For `n >= 3` and one fixed `D` only small `D` (depending on `K`, [WY11]) was known.
-* In the class of Theorem 1(a) there are no non-elliptic solutions at all, for any `D < 1/2`. In particular Radon curves with two axes of symmetry, such as the affine-regular hexagon, are not limits of non-elliptic solutions with these symmetries as `D -> 1/2` (last item under "Still open" on the sheet, for this class).
-* Theorem 2 answers Question 2 of [Zaw25] (body of buoyancy) for the same class, for every density.
-* **Open:** origin-symmetric bodies without such a symmetry. The proof uses that the profile depends on one angle in `[0,pi/2]` and that the maps `T_mu` act on it.
+`K` in `R^2`, `K = -K`, `0 < delta < |K|/2`, `K_delta = lambda K`. In this section `theta_phi = (cos phi, sin phi)`, `theta_phi' = (-sin phi, cos phi)`, `phi` real; `h(phi) = h_K(theta_phi)`, `rho(beta) = rho_K(theta_beta)`; both have period `pi`. `S = R/pi Z`. "Sign changes" of a function of period `pi` are counted on the circle `S`.
+As in Section 1, by [MR91, Theorem 3]: `0 < lambda < 1`, `K` is strictly convex, `h` is `C^1`, `X(phi) = h theta_phi+h'theta_phi'` is the boundary point with normal `theta_phi`, and the chord `K n {<x,theta_phi> = lambda h(phi)}` has the midpoint `lambda X(phi)`. Let `E_+-(phi) = lambda X(phi) +- l(phi)theta_phi'`, `l(phi) > 0`, be its ends. Then
+
+(7.1) `|E_+(phi)|^2-|E_-(phi)|^2 = 4 lambda l(phi)h'(phi)`.
+
+The hypotheses are invariant under `K -> TK`, `T` in `SL(2)`, with the same `delta` and `lambda`.
+
+**Step 1 (regularity). `h` is `C^2` and `R := h''+h > 0`.** Let `r_0B` be contained in `K` and `K` in `R_0B` (`B` the unit disc), `d = (1-lambda)r_0`. As `X(phi)` is in `K`, `lambda X(phi)+dB` is contained in `K`.
+
+(a) *`E_+-` and `X` are Lipschitz.* Let `eps = |phi-phi'|` be small, `y = E_+(phi)`, `E = E_+(phi')`, `m = lambda X(phi')`, `l = l(phi')`, `theta = theta_{phi'}`. Write `y = E+u theta'+v theta`. `|v|` is the distance of `y` from the line of the chord at `phi'`, so `|v| = |<y,theta_{phi'}-theta_phi>+lambda h(phi)-lambda h(phi')| <= C eps`; by continuity `|u| < l`. If `u <= 0`: `y` is a boundary point, so it is not interior to the triangle with the vertices `E, m+-d theta`; this gives `|v| >= d|u|/l`.
+If `u > 0`: `E` is not interior to the triangle with the vertices `y, m+-d theta`; its section at the `theta'`-coordinate of `E` has the centre `vl/(l+u)` and the half-length `du/(l+u)`, so `|v| >= du/l`. Hence `|y-E| <= C' eps`. The same holds for `E_-`, and `X = (E_+ +E_-)/(2 lambda)`. So `h'` is Lipschitz, and `X' = R theta_phi'` with `R = h''+h` bounded, a.e.
+
+(b) *`R >= c > 0` a.e.* Let `E_+-` be differentiable at `phi`. From `<E_+-,theta_phi> = lambda h` we get `<E_+-',theta_phi> = lambda h'-<E_+-,theta_phi'> = -+l`. So `E_+-' = -+l theta_phi+c_+-theta_phi'` and `c_+ +c_- = 2 lambda R`. Let `w(s)` be the length of `K n {<x,theta_phi> = s}`; it is even and concave on `(-h(phi),h(phi))`. Its ends for `s` near `t = lambda h(phi)` are the points of the boundary near `E_+-(phi)`, so `w` is differentiable at `t` and `w'(t) = -(c_+ +c_-)/l = -2 lambda R/l`.
+By concavity `-w'(t) >= (w(0)-w(t))/t`, and `w(0)-w(t) = 2(rho(phi+pi/2)-l(phi)) > 0`, because `l theta_phi' = (E_+ +(-E_-))/2` is the midpoint of two different points of the strictly convex body `K`, i.e. an interior point. By continuity and compactness `R >= c > 0`, with `c` independent of `phi`.
+
+(c) So `|X(phi)-X(phi')| >= c'|phi-phi'|` for `|phi-phi'| <= pi/2`; every boundary point `y` has exactly one outer unit normal `theta_{nu(y)}`, and `nu` is Lipschitz. Let `nu(E_+(phi)) = phi+a_+(phi)`, `nu(E_-(phi)) = phi-a_-(phi)`. As `K` contains `lambda X(phi)+dB`, `l sin a_+- = <E_+--lambda X,theta_{phi+-a_+-}> >= d`. So `sin a_+- >= d/R_0`, and as `E_+-'` is tangent to the boundary, a.e.
+
+(7.2) `E_+' = (l/sin a_+)theta'_{phi+a_+}`, `E_-' = (l/sin a_-)theta'_{phi-a_-}`, hence `2 lambda R = l(cot a_+ +cot a_-)`.
+
+`l, a_+, a_-` are Lipschitz functions of `phi`, so `R` is (a.e. equal to) a Lipschitz function; hence `h` is `C^2`, `R >= c > 0` everywhere, `E_+-` are `C^1` and (7.2) holds everywhere.
+
+*Directions of the ends.* Let `alpha_+-(phi)` be the continuous arguments of `E_+-(phi)` with `phi-pi/2 < alpha_-(phi) < alpha_+(phi) < phi+pi/2` (note `<E_+-,theta_phi> = lambda h > 0`). By (7.2) `alpha_+-` are `C^1` with `alpha_+-' = l h(phi+-a_+-)/(sin a_+-|E_+-|^2) > 0`, and `alpha_+-(phi+pi) = alpha_+-(phi)+pi`. So they induce orientation preserving homeomorphisms of `S`, and `0 < alpha_+ -alpha_- < pi`: *`alpha_+(phi)` and `alpha_-(phi)` are different points of `S`.*
+
+**Step 2 (the critical set).** `rho` is `C^1`, and as in Lemma 2(a) `rho'(beta)/rho(beta) = tan(beta-phi) = h'(phi)/h(phi)`, where `phi = phi(beta)` is the normal angle at the boundary point in direction `beta`, an increasing homeomorphism of `S`. So `rho'(beta) = 0` iff `h'(phi(beta)) = 0`, and then `phi(beta) = beta`. With `Q = rho^2` and
+`D(phi) = Q(alpha_+(phi))-Q(alpha_-(phi)) = 4 lambda l h'`:
+
+(7.3) `Crit := {h' = 0} = {rho' = 0} = {Q' = 0} = {D = 0}`; on `Crit` `rho = h`; `sign Q'(beta) = sign h'(phi(beta))`, and `beta -> phi(beta)` fixes the points of `Crit`.
+
+For `phi` in `Crit` `alpha_+-(phi) = phi +- gamma(phi)`, `0 < gamma(phi) < pi/2`, `cos gamma(phi) = lambda h(phi)/|E_+-(phi)|`.
+
+**Step 3 (normalization).** Let `G` be the set of `T` in `SL(2)` such that `(h_{TK})'` has at most two sign changes. `G` is closed (four values of alternating sign persist under uniformly small perturbations).
+
+(i) *`G` is not empty.* For `T = diag(mu^{-1/2},mu^{1/2})`, `h_{TK}(theta_phi) = mu^{-1/2}h_K(cos phi,mu sin phi)`. Let `theta_psi` be the direction of `(cos phi,mu sin phi)`; `phi -> psi` is an increasing homeomorphism of `S`. With `X = (x_1,x_2)`, `(h_{TK})'(phi)` is a positive multiple of `w_mu(psi) = x_2(psi)cos psi-mu^{-2}x_1(psi)sin psi`. As `mu -> infinity`, `w_mu -> w = x_2 cos psi` in `C^1(S)`. On `(-pi/2,pi/2)` `x_2` increases strictly from `-h(pi/2)` to `h(pi/2)` (`x_2' = R cos psi`);
+so `w` has exactly two zeros on `S`: the zero `psi_1` of `x_2`, `w'(psi_1) = R cos^2 psi_1 > 0`, and `pi/2`, `w'(pi/2) = -h(pi/2) < 0`. Both are simple, so `w_mu` has exactly two zeros for large `mu`, and `T` is in `G`.
+
+(ii) *If `K` is not an ellipse, `G` is not `SL(2)`.* `F(T) = int_0^pi h_{TK}(theta_phi)^2d phi` is continuous and tends to infinity with `||T||` (`h_{TK}(theta) >= r_0|T^t theta|`); let `T` be a minimizer and `H = h_{TK}`. For symmetric `A` with trace 0 let `q(phi) = <theta_phi,A theta_phi>`; `q' = 2<theta_phi',A theta_phi>`, `q'' = -4q`. The derivative of `F(exp(sA)T)` at `s = 0` is
+`2 int H<grad h_{TK}(theta_phi),A theta_phi> = int (2H^2q+HH'q') = int (2H^2q-(1/2)H^2q'') = 4 int H^2q`. So `H^2`, and hence `HH'`, is orthogonal to `cos 2phi` and `sin 2phi`; `HH'` is also orthogonal to `1`. If `H'` had at most two sign changes, there would be `m <= M <= m+pi` with `H' >= 0` on `[m,M]`, `H' <= 0` on `[M,m+pi]`; then
+`sin(phi-m)sin(M-phi) = (cos(2phi-m-M)-cos(M-m))/2` is orthogonal to `HH'` and their product is `>= 0`; so `H' = 0`, `TK` is a disc and `K` an ellipse.
+
+(iii) From now on suppose that `K` is not an ellipse. `SL(2)` is connected, so there are `T_0` in `G` and `T_j -> T_0`, `T_j` not in `G`. Replace `K` by `T_0K`; all of the above holds for the new `K`, `h` is not constant, and `h'` is the limit in `C^1(S)` of functions with at least four sign changes, while `h'` itself has at most two, hence exactly two. If all zeros of `h'` were simple, `h'` would have exactly two zeros, and so would the approximating functions for large `j`, a contradiction. So:
+
+(7.4) there are `m < M < m+pi` in `Crit` with `h' >= 0` on `[m,M]`, `h' <= 0` on `[M,m+pi]`, and `phi_0` in `Crit` with `h''(phi_0) = 0`.
+
+By (7.3) also `Q' >= 0` on `[m,M]` and `Q' <= 0` on `[M,m+pi]`. Let `A = (m,M)`, `B = (M,m+pi)` (open arcs of `S`).
+
+**Step 4. `Crit` contains an arc of positive length.** Suppose not. Then `Q` is strictly increasing on `[m,M]` and strictly decreasing on `[M,m+pi]`. So two different points of `S` with the same value of `Q` lie one in `A` and one in `B`. Let `phi` be in `Crit`. By (7.3) and Step 1 this applies to `alpha_-(phi), alpha_+(phi)`: either `alpha_-` is in `A` and `alpha_+` in `B` (type M: the interval `(alpha_-,alpha_+)` contains a translate of `M`), or `alpha_-` is in `B` and `alpha_+` in `A` (type m).
+*There is at most one `phi` in `Crit` (mod `pi`) of type M.* Let `phi < phi' < phi+pi` be of type M, `alpha_-(phi)` in `A+j pi`, `alpha_-(phi')` in `A+j'pi`; then `alpha_+(phi)` is in `B+j pi`, `alpha_+(phi')` in `B+j'pi`, and `j' = j` or `j' = j+1` by monotonicity of `alpha_-`. In the second case replace `(phi,phi')` by `(phi',phi+pi)`; so let `j' = j`. As `alpha_+-` are strictly increasing, `Q(alpha_-(phi)) < Q(alpha_-(phi'))` and `Q(alpha_+(phi)) > Q(alpha_+(phi'))`, which contradicts `D(phi) = D(phi') = 0`. In the same way there is at most one of type m.
+So `Crit = {m,M}`, and `phi_0` is `m` or `M`. As `h'(phi_0) = h''(phi_0) = 0`, `0 = D'(phi_0) = Q'(alpha_+)alpha_+' -Q'(alpha_-)alpha_-'` at `phi_0`. One of the points `alpha_+-(phi_0)` is in `A`, where `Q' >= 0`, the other in `B`, where `Q' <= 0`, and `alpha_+-' > 0`; so `Q'` vanishes at both, i.e. both are in `Crit = {m,M}`. But `A` and `B` do not contain `m,M`: a contradiction.
+
+**Step 5. Arcs of `Crit` are translated into arcs of `Crit`.** Let `P` be a connected component of `Crit` of positive length; `P` is not `S`. On `P` `Q` is constant and `rho = h = r`. On the interior of `P` `D = 0`, so `D' = 0`, i.e. `Q'(alpha_+)alpha_+' = Q'(alpha_-)alpha_-'`; so `Q'(alpha_+)`, `Q'(alpha_-)` are both positive, both negative, or both 0. If both are positive, `alpha_+(phi)` and `alpha_-(phi)` are two different points of `A` with the same value of `Q`; `Q` is nondecreasing on `A`, hence constant between them, and `Q' = 0` at these points, a contradiction. "Both negative" is excluded in the same way with `B`.
+So `alpha_+(P)` and `alpha_-(P)` are contained in `Crit`, hence in components `P_+`, `P_-`, on which `rho` is constant, with the same constant `r'` (as `D = 0` on `P`). So `cos gamma(phi) = lambda r/r'` for `phi` in `P`: *`gamma` is a constant `gamma_P` in `(0,pi/2)` on `P`, and `alpha_+-(P) = P +- gamma_P`.*
+
+Let `L < pi` be the maximal length of a component of `Crit` (it exists: the components are disjoint), and `PP` the finite set of the components of length `L`. For `P` in `PP`, `P+gamma_P` is contained in `P_+` and has the length `L`, so it equals `P_+`; the same for `P_-`. So `alpha_+` and `alpha_-` induce injective, hence bijective maps of `PP` to itself, `alpha_+-(P) = P+-gamma_P`. As `0 < 2 gamma_P < pi`:
+
+(7.5) `alpha_+(P)`, `alpha_-(P)` and `P` satisfy `alpha_+(P) != alpha_-(P)`, `alpha_+(P) != P`, `alpha_-(P) != P`; `rho` has the same value on `alpha_+(P)` and `alpha_-(P)`.
+
+**Step 6. Conclusion.** By monotonicity of `Q` on `[m,M]` and on `[M,m+pi]` the set where `rho` has a given value is one arc if the value is `max rho` or `min rho`, and otherwise consists of one arc (or point) in `A` and one in `B`. So for each value there are at most two elements of `PP`, and if there are two, one is in `A` and the other in `B`. Let `tau = alpha_- o alpha_+^{-1}`, an orientation preserving homeomorphism of `S`. By (7.5) and bijectivity, `tau` maps each `P` in `PP` to a different element of `PP` with the same value of `rho`.
+So the elements of `PP` are `A_1,...,A_g` in `A` and `B_1,...,B_g` in `B`, numbered such that `rho` on `A_i` and `B_i` is `v_i`, `v_1 < ... < v_g`, and `tau` interchanges `A_i` and `B_i`. As `rho` is nondecreasing on `A` and nonincreasing on `B`, the cyclic order on `S` is `A_1,...,A_g,B_g,...,B_1`.
+If `g >= 2`, the triple `A_1,A_2,B_2` is positively oriented and its image `B_1,B_2,A_2` is negatively oriented; this is impossible for an orientation preserving homeomorphism. If `g = 1`, then by (7.5) `alpha_+(A_1)` and `alpha_-(A_1)` are both different from `A_1`, so both are `B_1`, which contradicts `alpha_+(A_1) != alpha_-(A_1)`. So `K` is an ellipse. []
+
+*Where the hypotheses enter.* `K = -K`: `h` has period `pi`, so that `SL(2)` gives four sign changes in Step 3(ii); for bodies that are not symmetric only the period `2 pi` is available, and the statement is false. `delta < |K|/2`: `alpha_+ -alpha_- < pi`, i.e. `gamma < pi/2`; for `lambda -> 0` the two ends become the same point of `S`, and there are other solutions (Radon curves).
 
 ---
 
-## 8. Numerical checks (evidence only, plane only, 1 core)
+## 8. How this bears on the sheet; what stays open
+
+* The sheet's **Question** (`K` in `R^2` origin-symmetric, `K^D = lambda K` for some `D` in `(0,1/2)`, no closeness to the disc; must `K` be an ellipse?): Theorem 3 says **yes**. Before, for a single `D` that is not small, only bodies near ellipses were covered ([ANRSY26, Theorem 1.1], items (6)-(11) of the sheet), and limits `D -> 1/2`.
+* The two other items under "Still open" concern symmetric planar solutions with `D -> 1/2` (uniform rigidity in `C^2`; solutions with non-smooth Radon limits such as the affine-regular hexagon). By Theorem 3 there are no non-elliptic symmetric solutions for any `D < 1/2`, so both are settled as well.
+* The sheet mentions the analogous questions in `R^n`, `n >= 3`, as open; Theorem 1(b) settles them for origin-symmetric bodies of revolution. For `n >= 3` and one fixed `D` only small `D` (depending on `K`, [WY11]) was known.
+* Theorem 2 answers Question 2 of [Zaw25] (body of buoyancy) for the class of Theorem 2, for every density.
+* *Reformulation.* `K_delta = lambda K` in the plane means that each chord of `K` tangent to `lambda K` is bisected by the point of contact, i.e. the boundary of `K` is an invariant curve of the outer billiard about the table `lambda K`. So Theorem 3 says: if the outer billiard about a strictly convex table symmetric about 0 has an invariant curve that is a multiple of the boundary of the table (factor `> 1`), the table is an ellipse.
+* **Open:** `n >= 3` without rotational symmetry; the body of buoyancy without such a symmetry (for it the ends of a whole family of chords enter, and Step 4 of Section 7 does not apply as it stands); restricted versions for bodies that are not symmetric.
+
+---
+
+## 9. Numerical checks (evidence only, plane only, 1 core)
 
 * *Search for counterexamples* (`code_A/search_planar.py`): bodies with two axes of symmetry, `h = sum_{j<=7} c_j cos(2j phi)`, normalized by `h(0) = h(pi/2) = 1`; Gauss-Newton for "the cut-off area at the level `lambda h(phi)` is constant", from random bodies with `max|h-1|` up to 0.15. `lambda = 0.7, 0.4, 0.2, 0.05`, 15 runs each: 15, 15, 13, 9 runs converged, all of them to the disc; the
   other 8 runs did not converge. A run with `lambda = 0.8, 0.5, 0.3, 0.1` (5 runs each) gave 19 converged runs, all to the disc. Calibration: the linearization at the disc reproduces the multipliers `m_k` of the sheet to 5 digits.
 * *End of Section 5 by brute force:* for 61 values of `gamma_0` and all `[a,b]` on a grid of 90 steps, no proper subinterval of `[0,pi/2]` satisfies (5.1).
 * *Monotonicity:* for `D = 0.02, 0.05` (40 random bodies each) the range of `g` for `K_delta` lies inside the range of `g` for `K`.
+* *Key step of Theorem 3* (`code_A/unimodal.py`): if `Q = rho^2` has one maximum and one minimum per half-turn, then so has the support function of `K_delta` (this is what Step 4 proves for strictly monotone `Q`; it holds for every `K = -K`, not only for solutions). 400 random planar `K = -K` without an axis of symmetry, `D = 0.02, 0.1, 0.25, 0.4`: 1600 tests, 1544 of them with exactly 2 sign changes of `rho'`; in all 1544 the derivative of `h_{K_delta}` had exactly 2 sign changes.
+* *Search for planar counterexamples without an axis of symmetry* (`code_A/search_planar_general.py`, seed 1): `lambda = 0.8, 0.5, 0.3, 0.12`, 10 runs each, all 40 converged to the disc. The starts had only `max|h-1| <= 0.075`, so this says little beyond the known local theorem.
+* *Test against Radon curves* (`code_A/radon.py`): for one non-elliptic Radon curve close to the disc the chords tangent to `lambda K` are not bisected (difference of the halves up to 0.0012, 0.020, 0.059, 0.091, 0.094 for `lambda = 0.1, 0.3, 0.5, 2^{-1/2}, 0.9`), and the difference is only 0.00001 for `lambda = 0.02`: consistent with Theorem 3 and with the limit `lambda -> 0`.
 * No numerics for `n >= 3`. A first script with crude quadrature of discontinuous integrands gave meaningless values and was discarded.
 
 ---
 
-## 9. Literature
+## 10. Literature
 
 **Read.** The sheet N123 and its sources as quoted there. [MR91], Theorem 3 (statement (a)-(d), read in an online copy of the paper). [WY11] = arXiv:0911.0642 (definition, affine covariance (1), main theorem). [Zaw25] = arXiv:2507.11850, introduction (Questions 1-3, Theorems 1-3: relation between flotation and buoyancy, no result on Questions 1, 2 for special classes). [FRSY26] = arXiv:2610.10229, Section 5 (intervals of `delta`).
 **Searched.** arXiv API: abstracts with "homothety conjecture", "floating body" and "homothetic", "body of flotation", "flotation" and "bodies of revolution", "floating bodies" and "ellipsoid", "buoyancy" (math.MG); one web search on the conjecture for bodies of revolution. The works found on rotationally symmetric bodies (floating bodies that are balls, in `R^4`; polytopes) are different problems.
-**Verdict.** Theorems 1 and 2: NEW AS FAR AS WE CAN TELL. The mechanism (monotone profile, noncompact invariance, strictness) is the one of `targets/busemann-petty-8-revolution/` (under check); Lemma 1 for sections off the centre, Lemma 4 and the propagation argument of Section 5 are specific to this problem. No result of that target is used here.
+**Verdict.** Theorems 1, 2 and 3: NEW AS FAR AS WE CAN TELL. (For Theorem 3 a separate search was made after it was found, 16:27-16:30 PT, so a short one: see the next paragraph. A longer one should be part of the audit.) The mechanism (monotone profile, noncompact invariance, strictness) is the one of `targets/busemann-petty-8-revolution/` (under check); Lemma 1 for sections off the centre, Lemma 4 and the propagation argument of Section 5 are specific to this problem. No result of that target is used here.
+
+**Search aimed at Theorem 3.** The equation says that `K`'s boundary is an invariant curve of the outer (dual) billiard about `lambda K`, so that literature was searched too. arXiv API: "homothety conjecture" (3 hits, all known to the sheet), "body/bodies of flotation", "floating body" and "ellipse", "outer billiard(s)" with "homothetic" (0 hits), "ellipse", "rigidity", "invariant curve(s)", "dual billiard(s)"; two web searches. Nothing on one invariant curve homothetic to the table was found. Nearest results (abstracts read, and the theorem statements shown by the searches; none of these three was read in full):
+* *Integrable outer billiards and rigidity*, arXiv:2306.12494: the table is an ellipse if its whole exterior is foliated by invariant curves. (Survey: *Integrable billiards and related topics*, arXiv:2510.03790.)
+* *Outer billiards of symplectically self-polar convex bodies*, arXiv:2501.12165: smooth strictly convex Radon curves are the tables with an invariant curve of 4-periodic orbits. The word "homothetic" does not occur in its text; by Theorem 3 this curve is homothetic to the table only for ellipses.
+* *On the homothety conjecture for the body of buoyancy in the Euclidean plane*, DOI 10.14288/1.0452427 (2026; abstract read): for the body of buoyancy, one `delta`, planar bodies close to the disc. This is the nearest result to Theorem 2 and is not on the sheet.
 
 **References.** [MR91] M. Meyer, S. Reisner, *A geometric property of the boundary of symmetric convex bodies and convexity of flotation surfaces*, Geom. Dedicata 37 (1991), 327-337, DOI 10.1007/BF00181409. [ANRSY26], [FRSY26], [WY11], [Zaw25]: as on the sheet.
 
 ---
 
-## 10. Steps an auditor should attack hardest
+## 11. Steps an auditor should attack hardest
 
-1. Section 5: Lemma 6 and the four cases at the end (all inequalities between `a`, `b`, `gamma_0`; the folding `[phi+gamma]`).
-2. Lemma 4: endpoint limits `phi_* = 0, pi/2`; the estimate `beta^+ -beta^- >= c eps_j` and the conclusion `h'(beta_*) = 0` without assuming that the boundary is smooth.
-3. Lemma 3, lower bound (strict convexity is used in (i)).
-4. Lemma 1: equality case, and `4s sigma sin phi cos phi > 0` (this is where `s > 0` enters).
-5. The use of [MR91, Theorem 3]: (1.3).
+*Theorem 3 (Section 7), first priority.*
+1. Step 4: at most one critical point of each type; this uses only that `alpha_+` and `alpha_-` are increasing and `0 < alpha_+ -alpha_- < pi`. Then the exclusion of the degenerate critical point.
+2. Step 3: `G` is closed, not empty (i), not everything (ii); passage to the border case (iii), which needs convergence in `C^1` of the derivatives, i.e. `h` in `C^2`.
+3. Step 1: regularity from the equation alone (Lipschitz bound for the ends of the chords; `R >= c > 0`).
+4. Steps 5 and 6: constancy of `gamma` on an arc, the arcs of maximal length, the orientation argument (`g >= 2`) and `g = 1`.
+5. The use of [MR91, Theorem 3].
 
-Weakest step: Lemma 4 (soft limit argument at the two ends).
+*Theorems 1 and 2.*
+6. Section 5: Lemma 6 and the four cases at the end (all inequalities between `a`, `b`, `gamma_0`; the folding `[phi+gamma]`).
+7. Lemma 4: endpoint limits `phi_* = 0, pi/2`; the estimate `beta^+ -beta^- >= c eps_j` and the conclusion `h'(beta_*) = 0` without assuming that the boundary is smooth.
+8. Lemma 3, lower bound (strict convexity is used in (i)); Lemma 1: equality case, and `s > 0`.
+
+Weakest steps: for Theorem 3, Step 3(iii) together with Step 4 (everything rests on the existence of the border case); for Theorems 1 and 2, Lemma 4.
 
 ---
 
-## 11. Proposed sheet text (N123, new item after (11))
+## 12. Proposed sheet text (N123, new item after (11))
 
 ```latex
-\item[(12)] \emph{One density, bodies with rotational symmetry} (sixth pass; claimed, audit pending). Let $p,q\ge1$, $n=p+q$, and let
-$K\subset\R^p\times\R^q$ be a convex body invariant under $O(p)\times O(q)$. If $K_\delta=\lambda K$ for one $\delta\in(0,\frac12\mathrm{vol}_n(K))$ and some
-$\lambda>0$, then $K$ is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. In particular this answers the Question positively for every
-origin-symmetric planar convex body with an axis of symmetry (or with $SK=K$ for a linear involution $S\ne\pm\mathrm{Id}$), and it proves the homothety
-conjecture for origin-symmetric convex bodies of revolution in every dimension $n\ge2$. The same holds if $K$ is homothetic to its body of buoyancy for one
-density in $(0,1)$ (Question~2 of \cite{Zaw25} for this class).
+\item[(12)] \emph{The Question: one density, all origin-symmetric planar bodies} (sixth pass; claimed, audit pending). Let $K\subset\R^2$ be an
+origin-symmetric convex body with $K^D=\lambda K$ for one $D\in(0,\frac12)$ and some $\lambda>0$. Then $K$ is an ellipse. No smoothness and no closeness to an
+ellipse is assumed. In particular there are no non-elliptic symmetric solutions with $D\to\frac12$, smooth or not.
 
-\emph{Proof in brief.} Let $\phi$ be the angle between a normal and $\R^q$, $h(\phi)$ the support function and $\rho$ the radial function of $K$. By a theorem of
-Meyer and Reisner \cite[Theorem~3]{MR91}, $\lambda h'(\phi)$ is the coordinate, in the direction of increasing $\phi$, of the centroid of the section
-$S_\phi=K\cap\{\langle x,\theta_\phi\rangle=\lambda h(\phi)\}$. If $\rho$ is nonincreasing in the angle from $\R^q$, the reflection in the foot point maps the part of $S_\phi$
-with positive coordinate into $S_\phi$; so $h'\le0$, with equality only if $S_\phi$ is symmetric. The equation is invariant under $(y,z)\mapsto(y,\mu z)$, and
-for a suitable $\mu$ the function $h$ is nonincreasing and has a critical point $\phi\in(0,\frac\pi2)$. There the chord of the meridian section is symmetric, so $\rho$ is
-constant between the directions $\phi-\gamma$ and $\phi+\gamma$ of its ends (folded into $[0,\frac\pi2]$), and all these directions are again critical. An elementary argument with
-these intervals, which uses $\gamma<\frac\pi2$, shows that $\rho$ is constant.
+\emph{Proof in brief.} Let $h$ and $\rho$ be the support and the radial function. By a theorem of Meyer and Reisner \cite[Theorem~3]{MR91} the chord of $K$ with normal
+$e(\phi)$ at the level $\lambda h(\phi)$ is bisected by $\lambda X(\phi)$, where $X(\phi)$ is the boundary point of $K$ with normal $e(\phi)$. This implies $h\in C^2$, $h''+h>0$ and
+$\rho(\alpha_+(\phi))^2-\rho(\alpha_-(\phi))^2=4\lambda\ell(\phi)h'(\phi)$, where $2\ell$ is the length of the chord and $\alpha_\pm(\phi)$ are the directions of its ends; these are increasing
+functions of $\phi$ with $0<\alpha_+-\alpha_-<\pi$. The equation is invariant under $SL(2)$. For very eccentric $T$ the function $h_{TK}$ has one maximum and one minimum per
+half-turn. If $K$ is not an ellipse, then for the $T$ minimizing $\int h_{TK}^2$ the derivative $h_{TK}'$ is, up to the positive factor $h_{TK}$, orthogonal to $1,\cos2\phi,\sin2\phi$, so it has at least
+four sign changes per half-turn. As $SL(2)$ is connected, for some $T$ the function $h=h_{TK}$ is still monotone on two complementary arcs but has a degenerate critical point.
+If $\rho$ is strictly monotone on the two arcs, then at a critical point the ends of the chord lie in different arcs; as $\alpha_\pm$ increase, there are only two critical points, and
+both are nondegenerate, a contradiction. So $h$ is constant on some arc. On such an arc $\alpha_\pm(\phi)=\phi\pm\gamma$ with a constant $\gamma\in(0,\frac\pi2)$, and both images are again arcs of constancy,
+with the same value of $\rho$. So $\alpha_-\circ\alpha_+^{-1}$ interchanges the two arcs of maximal length on each level; as it preserves the orientation of the circle, this is impossible.
+
+\item[(13)] \emph{One density, bodies with rotational symmetry in $\R^n$} (sixth pass; claimed, audit pending). Let $p,q\ge1$, $n=p+q$, and let
+$K\subset\R^p\times\R^q$ be a convex body invariant under $O(p)\times O(q)$. If $K_\delta=\lambda K$ for one $\delta\in(0,\frac12\mathrm{vol}_n(K))$ and some
+$\lambda>0$, then $K$ is an ellipsoid; in particular this holds for origin-symmetric convex bodies of revolution in every dimension $n\ge2$. The same is true if $K$ is
+homothetic to its body of buoyancy for one density in $(0,1)$ (Question~2 of \cite{Zaw25} for this class). The proof uses only the maps $(y,z)\mapsto(y,\mu z)$: for a suitable
+$\mu$ the support function is a nonincreasing function of the angle from $\R^q$ with a critical point in $(0,\frac\pi2)$, where the section must be mirror symmetric; this forces the
+radial function to be constant on an interval of angles, and then everywhere.
 ```
 
-Changed lines on the sheet: "Still open: the Question above for origin-symmetric planar bodies without an (affine) axis of symmetry; [...]"; in the last item under "Still open" add "without an axis of symmetry". Bibliography: [MR91] and [Zaw25] are already on the sheet.
+Changed lines on the sheet (only after the audit): status of the Question: answered, yes, by item (12). "Still open": the versions in `R^n`, `n >= 3`, for origin-symmetric bodies without rotational symmetry, and restricted versions for bodies that are not symmetric; the last two items of the present list are settled by item (12). Bibliography: [MR91] and [Zaw25] are already on the sheet.
 
 ---
 
-Last change: 16:08 PT.
+Last change: 16:30 PT. (Version of 16:08 PT, before Theorem 3 was added: md5 b66410070b2338a9e0959671ea900f3f; Sections 1-6 have not changed since.)
