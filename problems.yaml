@@ -4925,7 +4925,7 @@ problems:
   - C*-algebras
   - cotype 2
   recorded: '2026-12-22 01:38 PT'
-  recorded_commit: '0a4d371d'
+  recorded_commit: '876c7834'
 - id: N142
   slug: is-largeness-determined-by-finite-subsystems
   title: Is largeness determined by finite subsystems?
@@ -4970,7 +4970,7 @@ problems:
   - complex convexity
   - C*-algebras
   recorded: '2026-12-22 01:38 PT'
-  recorded_commit: '0a4d371d'
+  recorded_commit: '876c7834'
 - id: N143
   slug: bounding-the-bang-degree-by-the-degree-or-by-the
   title: Bounding the Bang degree by the degree or by the Bernstein degree
@@ -7674,7 +7674,7 @@ problems:
   - quasi-periodic sets
   - superlevel sets of Hölder functions
   recorded: '2026-12-22 03:29 PT'
-  recorded_commit: 'ff2fc89b'
+  recorded_commit: '876c7834'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)
@@ -7747,7 +7747,7 @@ problems:
   - long-range dependence
   - bounded spectral density
   recorded: '2026-12-22 03:06 PT'
-  recorded_commit: 'f9484777'
+  recorded_commit: '876c7834'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies
