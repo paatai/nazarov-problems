@@ -209,7 +209,8 @@ restricting actions to a subgroup, the same set works in every countable group t
 measurable recurrence is a set of topological recurrence \cite{Be1,Be2}, an example in $F_2$ was known: \cite[Theorem~2.6(c)]{BM}.)
 \item[(5)] \emph{Periodic colourings.} A colouring of a locally finite graph is periodic if the automorphisms that preserve it have finitely many orbits on the vertices. Decorating the edges of the
 graph of Theorem~\ref{thm:pairs} for the pair $(3,K)$ one gets for every $K$ a connected locally finite graph with chromatic number $3$ that has periodic proper colourings, all of them with
-at least $K$ colours. This answers Problem~4.9 of \cite{AEG} in the negative.
+at least $K$ colours. This answers Problem~4.9 of \cite{AEG} in the negative. The graph can also be chosen as a Cayley graph
+(\texttt{paper/invariant-colouring-gap}, Proposition~6.1).
 \end{itemize}
 Proofs of (2) and (5): \texttt{targets/invariant-colouring-gap/constructor\_A.md}, Sections 6, 8, 9 and 10.
 
@@ -218,6 +219,11 @@ The first negative answer is due to Ferudun \cite{Fer}: one group with torsion, 
 monochromatic pair, and the construction of the colouring along a tree of cosets, are in \cite{Fer}; Remark (1) uses them on the free group. As far as we can tell the following is new:
 examples on free, torsion-free and one-ended groups, the unbounded gap, the description of all pairs, Corollary~\ref{cor:groups}, Theorem~\ref{thm:infinite} with the answer to
 \cite[Question~4.3~C]{BM}, and Remark (5).
+
+Simon and Tomkowicz \cite{ST} asked a question of the same kind in another language: can the rule that neighbours in a Cayley graph have different colours, with finitely many colours, be
+\emph{paradoxical} for a measure preserving action? This means that some colouring satisfies the rule almost everywhere, but no such colouring is measurable for a finitely additive invariant extension of the
+measure. They have an example with at most $17$ colours in which the adjacency depends on the point. Each of \cite{Fer} and Theorem~\ref{thm:pairs} answers their question in the affirmative
+(\texttt{paper/invariant-colouring-gap}, Corollary~9.3).
 
 \subsection*{What remains}
 (i) Non-amenable groups without non-abelian free subgroups: does each finitely generated one have a finite generating set $S$ with $\chi_{\mathrm{inv}}(\Gamma,S)>\chi(\Gamma,S)$? (If Cayley graphs are
@@ -242,6 +248,7 @@ The blind reconstruction proved all the statements above with its own arguments.
 \bibitem{Be1} V.~Bergelson, \emph{Ergodic Ramsey theory---an update}, in: Ergodic theory of $\Z^d$ actions, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{228}, Cambridge Univ.\ Press, 1996, 1--61 (Conjecture on p.~55).
 \bibitem{Be2} V.~Bergelson, \emph{Questions on amenability}, Enseign.\ Math.\ (2) \textbf{54} (2008), 28--30 (Conjecture~11.5).
 \bibitem{AEG} T.~Abrishami, L.~Esperet, U.~Giocanti, M.~Hamann, P.~Knappe, R.~G.~M\"oller, \emph{Periodic colorings and orientations in infinite graphs}, Combin.\ Theory \textbf{5}(4) (2025), \#5; arXiv:2411.01951 (Problem~4.9).
-\bibitem{BSS} S.~Barbieri, M.~Sablik, V.~Salo, \emph{Self-simulable groups}, preprint, arXiv:2104.05141.
+\bibitem{BSS} S.~Barbieri, M.~Sablik, V.~Salo, \emph{Self-simulable groups}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{379} (2026), 2255--2306; arXiv:2104.05141.
+\bibitem{ST} R.~S.~Simon, G.~Tomkowicz, \emph{Paradoxical decompositions and finitary colouring rules}, preprint, 2022, arXiv:2211.05126 (Question~3 and Proposition~5).
 \end{thebibliography}
 \end{document}

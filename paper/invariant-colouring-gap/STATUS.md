@@ -2,21 +2,16 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/invariant-colouring-gap
 
-**Status: draft 1, before the paper audits** (21 December 2026, PT).
+**Status: FINAL** (21 December 2026, 16:22 PT).
 
-- Title: "Invariant random colourings of Cayley graphs can need arbitrarily many colours". 15 pages, `amsart`.
+- Title: "Invariant random colourings of Cayley graphs can need arbitrarily many colours". 17 pages, `amsart`.
 - Target: `targets/invariant-colouring-gap` (problem N194, question of Lyons and Schramm, 1997; Lyons–Nazarov, arXiv:0911.0092, Section 5).
-- Verification of the results: `targets/invariant-colouring-gap/AUDIT.md` (hostile audit A: VALID WITH FIXES; blind reconstruction A, level 1: VALID;
-  coordinator's verdict: VERIFIED). The paper itself has not been audited yet.
-- Files and md5 sums:
-
-| File | md5 |
-|---|---|
-| `main.tex` (631 lines) | 50b8b45edff4f80c8b7db72b9d944b7f |
-| `main.pdf` (15 pages) | 9a3c60507b2d3b1bd6410ee8238663d8 |
-
-- Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull
-  boxes. Auxiliary files removed.
+- Two independent paper audits: `AUDIT_paper_1.md` (ACCEPT WITH FIXES: fatal 0, major 0, minor 6) and `AUDIT_paper_2.md` (ACCEPT WITH FIXES: fatal 0, major 1, a credit, minor 12). No error in a theorem was found. All fixes are in.
+- Two statements were added after these audits: Proposition 6.1 (periodic colourings of Cayley graphs) and Corollary 9.3 (question of Simon and Tomkowicz). Both passed a hostile audit and a blind reconstruction of their own (`AUDIT.md` of the target, audit B and reconstruction B).
+- Not in the paper: a stronger form of Proposition 6.1 with the free group itself (`targets/invariant-colouring-gap/code_audit_B/insertion1_F2.tex`). It has one check only and is unverified.
+- Files and md5 sums: `main.tex` 52c944151557e84b06ad975382461c78, `main.pdf` 25b77b4ff222ad6c5ed7fb4805d9c932.
+- Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull boxes. Auxiliary files removed.
+- The rest of this file describes draft 1 (before the audits).
 
 Source versions: `constructor_A.md` md5 a144020b93d47bd3399a3f94dfc3d1d9 (below: C), `audit_hostile_A.md` md5 26ba460144ea0a05355dc90b5b1a5222 (H),
 `blind_reconstruction_A.md` md5 525de235c691cd5226da669b10de077e (B), `problems/N194-*/problem.tex` (sheet).

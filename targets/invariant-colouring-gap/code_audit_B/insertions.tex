@@ -1,0 +1,64 @@
+% Curated by Paata Ivanisvili
+% Final text of the two insertions into paper/invariant-colouring-gap/main.tex after hostile audit B.
+% Blocks 1a-1c: "Fix 10".  Blocks 2a-2c: "Fix 1".  Every block starts with a line "%%%% BLOCK name | place".
+% Only macros of main.tex are used.  apply_insertions.py puts the blocks into a copy of the paper.
+
+%%%% BLOCK 1a | Section 1.2, new paragraph directly after Theorem 1.6 (thm:periodic)
+The graph $G$ can also be chosen as a Cayley graph, see Proposition~\ref{prop:periodicCayley}.
+
+%%%% BLOCK 1b | Section 6, at its end (after the proof of Theorem 1.6); becomes Proposition 6.1
+The graph in this proof is not a Cayley graph. With some more care one can also use Cayley graphs.
+
+\begin{proposition}\label{prop:periodicCayley}
+For every $K\ge3$ there are a group $\Gamma$ and a finite symmetric generating set $S\not\ni1$ of $\Gamma$ such that the graph $G=\Cay(\Gamma,S)$ has $\chi(G)=3$ and a periodic proper colouring, but every periodic proper colouring of $G$ uses at least $K$ colours.
+\end{proposition}
+
+\begin{proof}
+Let $T=S_{3,K}\subset F_2$. Since $F_2$ is residually finite, there is a homomorphism from $F_2$ to a finite group $Q$ that is injective on $T$. The group $Q$ embeds into the symmetric group of every degree $n\ge|Q|$. So for all large $n$ there is a homomorphism $\phi$ from $F_2$ to the symmetric group $N$ of degree $n$ that is injective on $T$. We take $n\ge5$ with $|N|>|T|+4$. The permutations $y_1=(1\,2)$ and $y_2=(1\,2\,\dots\,n)$ generate $N$ and have different orders, and the centre of $N$ is trivial. Let $M=N\setminus\{y_1,y_2\}$, $H=N\times\Z/3$, $\Gamma=F_2\times H$ and
+\[
+S=\{(t,h_t):t\in T\}\cup\{(1,(u,1))^{\pm1}:u\in M\},\qquad h_t=(\phi(t),0)\in H .
+\]
+The set $S$ is symmetric, because $(t,h_t)^{-1}=(t^{-1},h_{t^{-1}})$, and $1\notin S$. We have $1\in M$, and $M$ generates $N$, because $|M|>|N|/2$. So the elements $(1,(u,1))$, $u\in M$, generate $\{1\}\times H$, and $S$ generates $\Gamma$.
+
+\emph{Chromatic numbers.} If $f_1\colon F_2\to\Z/3$ is a proper colouring of $\Cay(F_2,T)$, then $(g,(u,i))\mapsto f_1(g)+i$ is a proper $3$-colouring of $G$. The map $g\mapsto(g,(\phi(g),0))$ is an isomorphism of $F_2$ onto a subgroup of $\Gamma$, and it maps $T$ into $S$. So $\chi(G)=3$ and $\chinv(\Gamma,S)\ge K$ by Lemma~\ref{lem:facts}(b) and Theorem~\ref{thm:SkK}. With $\pi$ as in Section~\ref{ss:lower} the homomorphism $(g,(u,i))\mapsto(\pi(g),i)$ from $\Gamma$ to $\Z/K\times\Z/3$ maps no element of $S$ to $0$. It is a proper colouring of $G$ that is preserved by the left multiplications with the elements of its kernel, so it is periodic.
+
+\emph{The vertex stabilizers in $\Aut(G)$ are finite.} We call $\{x,xs\}$ an edge of the first kind if $s=(t,h_t)$ with $t\in T$, and an edge of the second kind if $s=(1,(u,1))^{\pm1}$ with $u\in M$. For $s\in S$ the edge $\{x,xs\}$ lies in exactly $|\{y\in S:y^{-1}s\in S\}|$ triangles. Let $s=(t,h_t)$ with $t\in T$. If $y=(1,(u,1))^{\pm1}$ with $u\in M$, then $y^{-1}s\notin S$, because its first coordinate is $t\ne1$ and its $\Z/3$-coordinate is not $0$. So an edge of the first kind lies in at most $|T|$ triangles. Every edge of the second kind has the form $\{x,xs\}$ with $s=(1,(u,1))$, $u\in M$. If $v\in M$ and $(vu)^{-1}\in M$, then $y=(1,(v,1))^{-1}$ satisfies $y^{-1}s=(1,(vu,2))=(1,((vu)^{-1},1))^{-1}\in S$. So the edge lies in at least $|N|-4>|T|$ triangles. Hence every $\theta\in\Aut(G)$ permutes the edges of the second kind, and also the components of the graph formed by them, which are the sets $\{g\}\times H$, $g\in F_2$. So $\theta(g,h)=(\bar\theta(g),\alpha_g(h))$, where $\bar\theta$ is a permutation of $F_2$ and $\alpha_g$ belongs to the finite group $A$ of all automorphisms of the graph $\Cay(H,S_H)$, $S_H=(M\times\{1\})\cup(M\times\{1\})^{-1}$. Let $g\in F_2$ and $t\in T$. The edges between $\{g\}\times H$ and $\{gt\}\times H$ are the edges $\{(g,h),(gt,hh_t)\}$, $h\in H$. They are mapped to the edges between $\{\bar\theta(g)\}\times H$ and $\{\bar\theta(gt)\}\times H$. So there is $t'\in T$ with
+\[
+\bar\theta(gt)=\bar\theta(g)t'\qquad\text{and}\qquad\alpha_{gt}(h)=\alpha_g(hh_t^{-1})\,h_{t'}\quad(h\in H).
+\]
+Given $\alpha_g$ and $t$, there is only one $t'\in T$ for which $h\mapsto\alpha_g(hh_t^{-1})h_{t'}$ belongs to $A$. Indeed, if $t'$ and $t''$ have this property, then the right multiplication with $h_{t'}^{-1}h_{t''}=(z,0)$, $z=\phi(t')^{-1}\phi(t'')$, belongs to $A$. So $S_H$ is invariant under the conjugation with $(z,0)$. Since $S_H\cap(N\times\{1\})=M\times\{1\}$, the conjugation with $z$ maps $M$ onto itself, and hence also the set $\{y_1,y_2\}$. Since $y_1$ and $y_2$ have different orders, $z$ commutes with both of them. So $z=1$, and $t'=t''$, because $\phi$ is injective on $T$. Since $T$ generates $F_2$, it follows that $\theta$ is determined by $\bar\theta(1)$ and $\alpha_1$. So the stabilizer $R$ of the vertex $1$ in $\Aut(G)$ has at most $|A|$ elements.
+
+\emph{Lower bound for periodic colourings.} Let $c$ be a periodic proper colouring of $G$ with $r$ colours, let $P$ be the group of all automorphisms of $G$ that preserve $c$, and let $x_1,\dots,x_q\in\Gamma$ represent the orbits of $P$ on $V(G)=\Gamma$. We consider $\Gamma$ as a subgroup of $\Aut(G)$. If $\gamma\in\Gamma$ is the image of $x_i$ under $p\in P$, then $x_i^{-1}p^{-1}\gamma$ fixes the vertex $1$. So $\Gamma$ is contained in the union of the finitely many cosets $Px_i\rho$, $1\le i\le q$, $\rho\in R$. Each of them meets $\Gamma$ in the empty set or in a coset of $\Gamma\cap P$. So $\Gamma\cap P$ has finite index in $\Gamma$. As in the proof of Theorem~\ref{thm:periodic}, a random translate of $c$ is an invariant random proper colouring of $\Cay(\Gamma,S)$ with at most $r$ colours. So $r\ge\chinv(\Gamma,S)\ge K$.
+\end{proof}
+
+%%%% BLOCK 1c | Section 10, replaces the item (4) of the list
+\item[(4)] \emph{Periodic colourings and amenable groups.} If $\Gamma$ is residually finite, then every graph $\Cay(\Gamma,S)$ with a finite symmetric generating set $S\not\ni1$ has a periodic proper colouring: take a homomorphism $\pi$ to a finite group with $1\notin\pi(S)$. If $\Gamma$ is also amenable, then $\chinv(\Gamma,S)=\chi(\Gamma,S)$ by Lemma~\ref{lem:facts}(e), and the lower bounds of Section~\ref{s:periodic} give nothing. Is there a function $\varphi$ such that for all residually finite amenable groups $\Gamma$ and all such sets $S$ the graph $\Cay(\Gamma,S)$ has a periodic proper colouring with $\varphi(\chi(\Gamma,S))$ colours?
+
+%%%% BLOCK 2a | Section 1.4 (Credits), new paragraph at its end (before the subsection "Conventions")
+Simon and Tomkowicz asked a question of the same kind in another language. They call a colouring rule for a measure preserving action \emph{paradoxical} if some colouring satisfies it almost everywhere, but no colouring that satisfies it almost everywhere is measurable with respect to a finitely additive invariant extension of the measure. They asked whether the rule that neighbours in the Cayley graph have different colours, with finitely many colours, can be paradoxical for a measure preserving action of a finitely generated group \cite[Question~1]{ST1}, \cite[Question~3]{ST2}; their ``first instinct is to believe'' that it cannot \cite[Section~6]{ST2}. They gave an example with at most $17$ colours in which the adjacency depends on the place in the probability space \cite[Proposition~5]{ST2}. By Corollary~\ref{cor:paradoxical} below, each of \cite{Fer} and Theorem~\ref{thm:pairs} gives a positive answer to their question.
+
+%%%% BLOCK 2b | Section 9, at its end (before the section "Open questions"); becomes Corollary 9.3
+The following corollary concerns finitely additive measures. It answers the question of Simon and Tomkowicz that was mentioned in the introduction: in their terminology it says that the rule ``$c(s\cdot x)\ne c(x)$ for all $s\in S$'' with $k$ colours is paradoxical.
+
+\begin{corollary}\label{cor:paradoxical}
+Let $S\not\ni1$ be a finite symmetric generating set of $\Gamma$, let $k$ be an integer with $\chi(\Gamma,S)\le k<\chinv(\Gamma,S)$, and consider a measure preserving action of $\Gamma$ on a probability space $(X,\mu)$ that is free outside a null set. There is a map $c\colon X\to[k]$ with $c(s\cdot x)\ne c(x)$ for almost all $x\in X$ and all $s\in S$. But no such map is measurable with respect to a finitely additive $\Gamma$-invariant probability measure that extends $\mu$ to a $\Gamma$-invariant algebra of subsets of $X$.
+\end{corollary}
+
+\begin{proof}
+Let $f_0$ be a proper $k$-colouring of $\Cay(\Gamma,S)$. In every orbit of points with trivial stabilizer we choose a point $x_0$ and put $c(g^{-1}\cdot x_0)=f_0(g)$ for $g\in\Gamma$; on the other orbits, which lie in a null set, $c$ is arbitrary. Since $s\cdot(g^{-1}\cdot x_0)=(gs^{-1})^{-1}\cdot x_0$ and $g$ is adjacent to $gs^{-1}$, the map $c$ has the required property.
+
+Now let $c$ be any map with this property, and suppose that it is measurable with respect to a measure $m$ as in the statement, that is, the sets $c^{-1}(i)$, $i\in[k]$, belong to the domain of $m$. For finite sets $E\subset\Gamma$ and $p\in[k]^E$ let
+\[
+\nu_E(p)=m\bigl(\{x\in X:c(g^{-1}\cdot x)=p(g)\text{ for all }g\in E\}\bigr).
+\]
+The sets on the right are finite intersections of sets $g\cdot c^{-1}(i)$, so they belong to the domain of $m$. Since $m$ is finitely additive, the $\nu_E$ are consistent probability measures. By Kolmogorov's extension theorem there is a probability measure $\nu$ on $[k]^\Gamma$ with these finite-dimensional distributions. It is $\Gamma$-invariant, because $m$ is. For $g\in\Gamma$ and $s\in S$ the set of all $x$ with $c(g^{-1}\cdot x)=c(s^{-1}g^{-1}\cdot x)$ belongs to the domain of $m$ and is contained in a $\mu$-null set. So its $m$-measure is $0$, that is, $\nu(\{f:f(g)=f(gs)\})=0$. Hence $\nu$ is the law of an invariant random proper $k$-colouring of $\Cay(\Gamma,S)$, in contradiction to $k<\chinv(\Gamma,S)$.
+\end{proof}
+
+For $S=S_{3,K}$ with $K\ge4$ this applies to every free measure preserving action of $F_2$ and to all $k$ with $3\le k\le K-1$. For the group and the seven generators of \cite{Fer} it applies to $k=3$.
+
+%%%% BLOCK 2c | bibliography, before \bibitem{Ti}
+\bibitem{ST1}
+R.~S.~Simon and G.~Tomkowicz, \emph{Paradoxical decompositions and finitary rules}, preprint, 2018, arXiv:1805.10225.
+
+\bibitem{ST2}
+R.~S.~Simon and G.~Tomkowicz, \emph{Paradoxical decompositions and finitary colouring rules}, preprint, 2022, arXiv:2211.05126.

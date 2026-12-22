@@ -1,0 +1,4 @@
+gadgets R(k, n), 4 <= k <= 7, 2k <= n <= 2k+6: all checks passed
+k=4 K=4 m=3: |S|=490, rank=86, ordered triangles at 1: 1344 = predicted
+k=4 K=5 m=2: |S|=490, rank=86, ordered triangles at 1: 1344 = predicted
+k=5 K=5 m=2: |S|=728, rank=100, ordered triangles at 1: 2982 = predicted

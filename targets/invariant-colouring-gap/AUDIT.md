@@ -35,3 +35,10 @@ F7 and F8 concern only wording and script labels in the constructor's file, whic
 
 ## Blind reconstruction B, level 1, for the statements added to the paper (bc-46bf8aa4; 15:58 PT)
 **VALID, with own complete proofs.** Precisions: Aut(G) = Γ and exactly K colours; the invariance of the algebra must stay in the statement on paradoxical rules. The second hostile audit is still running (16:05 PT); nothing is added to the paper before it ends.
+
+## Hostile audit B, for the statements added to the paper (bc-c14fa449; 16:10 PT; `audit_hostile_B.md`)
+**VALID:** the proposition on periodic colourings of Cayley graphs and the corollary on paradoxical rules (question of Simon and Tomkowicz), with one convention made explicit (the action is free outside a null set). One proposed open question had a short answer and was replaced.
+A further observation of the auditor (F_2 itself works for 3 ≤ k ≤ K, `code_audit_B/insertion1_F2.tex`) has one check only and is not used.
+
+## Coordinator's verdict (16:22 PT)
+**VERIFIED** (hostile audit B and blind reconstruction B). Both statements are in the final version of `paper/invariant-colouring-gap` (Proposition 6.1 and Corollary 9.3); the sheet of N194 mentions them and credits Simon and Tomkowicz.

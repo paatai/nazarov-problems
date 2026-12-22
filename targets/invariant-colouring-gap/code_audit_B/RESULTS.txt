@@ -1,0 +1,43 @@
+Curated by Paata Ivanisvili
+
+Output of the scripts of hostile audit B (evidence only).
+
+== python3 check_periodic_cayley.py
+N = S_5: y1,y2 generate, orders 2 and 5, normalizer of {y1,y2} trivial, M generates
+|H| = 360  degree 236  |A| = |Aut Cay(H,S_H)| = 720
+right multiplication by (z,0) is an automorphism of Cay(H,S_H) only for z = 1  -> t' is unique
+F=S_4, inclusion: |F|=24 |T|=3 |V|=8640 deg=239 triangles 1st kind 0..0 (<= 3), 2nd kind 116..117 (>= 116); |Aut G|=8640, stabilizer of 1 has order 1 <= |A|=720
+F=S_4, inclusion, larger T: |F|=24 |T|=7 |V|=8640 deg=243 triangles 1st kind 0..3 (<= 7), 2nd kind 116..117 (>= 116); |Aut G|=8640, stabilizer of 1 has order 1 <= |A|=720
+F=A_5, inclusion: |F|=60 |T|=4 |V|=21600 deg=240 triangles 1st kind 0..1 (<= 4), 2nd kind 116..117 (>= 116); |Aut G|=21600, stabilizer of 1 has order 1 <= |A|=720
+F=S_4xC_2, projection: |F|=48 |T|=5 |V|=17280 deg=241 triangles 1st kind 1..2 (<= 5), 2nd kind 116..117 (>= 116); |Aut G|=17280, stabilizer of 1 has order 1 <= |A|=720
+F=C_21, phi onto a 3-cycle: |F|=21 |T|=2 |V|=7560 deg=238 triangles 1st kind 0..0 (<= 2), 2nd kind 116..117 (>= 116); |Aut G|=7560, stabilizer of 1 has order 1 <= |A|=720
+ALL OK
+
+== python3 check_free_group_rigidity.py
+part 1: k=3 K=3 m=27 |S|=60: 3-cycles only of type b (6 ordered products), 4-cycles only of type b or inside one block (100 distance-2 classes), none with an a-edge
+part 1: k=3 K=4 m=64 |S|=262: 3-cycles only of type b (6 ordered products), 4-cycles only of type b or inside one block (496 distance-2 classes), none with an a-edge
+part 1: k=4 K=4 m=64 |S|=264: 3-cycles only of type b (18 ordered products), 4-cycles only of type b or inside one block (496 distance-2 classes), none with an a-edge
+part 1: k=3 K=5 m=125 |S|=756: 3-cycles only of type b (6 ordered products), 4-cycles only of type b or inside one block (1476 distance-2 classes), none with an a-edge
+part 1: k=5 K=5 m=125 |S|=760: 3-cycles only of type b (36 ordered products), 4-cycles only of type b or inside one block (1476 distance-2 classes), none with an a-edge
+part 1: k=3 K=6 m=216 |S|=1734: 3-cycles only of type b (6 ordered products), 4-cycles only of type b or inside one block (3424 distance-2 classes), none with an a-edge
+part 1: k=6 K=6 m=216 |S|=1740: 3-cycles only of type b (60 ordered products), 4-cycles only of type b or inside one block (3424 distance-2 classes), none with an a-edge
+part 2: m=3: all edges of a block are connected by 4-cycles
+part 2: m=4: all edges of a block are connected by 4-cycles
+part 2: m=5: all edges of a block are connected by 4-cycles
+part 2: m=27: all edges of a block are connected by 4-cycles
+part 3: k=3 K=3: common neighbours 2k-3-j; identities for the blocks with delta=2
+part 3: k=3 K=4: common neighbours 2k-3-j; identities for the blocks with delta=2
+part 3: k=4 K=4: common neighbours 2k-3-j; identities for the blocks with delta=2
+part 3: k=5 K=7: common neighbours 2k-3-j; identities for the blocks with delta=2
+part 3: k=7 K=7: common neighbours 2k-3-j; identities for the blocks with delta=2
+ALL OK
+
+== g++ -O2 -o ball ball_rigidity.cpp; ball r k K m p1 q1 [p2 q2 ...]
+r=3 k=3 K=3 m=3 places: (2,4)  degree=12 |B_r|=1319 classes=237 rounds=7 : NOT separated in this ball: { b^2 b^2^-1 } { s(2,4)_1 s(2,4)_1^-1 } { b^1 b^1^-1 } { a a^-1 } { s(2,4)_3 s(2,4)_3^-1 } { s(2,4)_2 s(2,4)_2^-1 }
+r=4 k=3 K=3 m=3 places: (2,4)  degree=12 |B_r|=12999 classes=4567 rounds=9 : all neighbours of 1 separated -> Aut = F_2
+r=5 k=3 K=3 m=3 places: (2,4)  degree=12 |B_r|=128051 classes=44631 rounds=9 : all neighbours of 1 separated -> Aut = F_2
+r=6 k=3 K=3 m=3 places: (4,6)  degree=12 |B_r|=1267229 classes=253435 rounds=13 : all neighbours of 1 separated -> Aut = F_2
+r=4 k=4 K=4 m=3 places: (2,4) (6,9)  degree=20 |B_r|=112049 classes=23937 rounds=11 : all neighbours of 1 separated -> Aut = F_2
+r=6 k=3 K=4 m=3 places: (4,6) (9,12)  degree=18 |B_r|=20317181 classes=3091056 rounds=13 : all neighbours of 1 separated -> Aut = F_2
+control without the elements s_{delta,j} (this graph has reflections):
+r=5 k=3 K=3 m=3 places:  degree=6 |B_r|=1695 classes=168 rounds=6 : NOT separated in this ball: { b^1 b^1^-1 } { b^2 b^2^-1 } { a a^-1 }
