@@ -9,3 +9,4 @@ n = 4, c = 1.00: lambda 1.1023, N 1.0262, mean of a 0.9998; left 0.4697, E Gamma
 n = 4, c = 1.45: lambda 1.0676, N 1.0187, mean of a 1.0000; left 0.3839, E Gamma -0.1071; E F_cell 0.0680 <= V_2 - N^th(1 + E Gamma) = 0.4956; min C(a-1)^2 - Gamma 5.6e-03; E F - B1 = 0.0129
 n = 4, c = 1.90: lambda 1.0259, N 1.0073, mean of a 1.0009; left 0.2779, E Gamma -0.0394; E F_cell 0.0301 <= V_2 - N^th(1 + E Gamma) = 0.3184; min C(a-1)^2 - Gamma 9.9e-06; E F - B1 = 0.0084
 n = 4, c = 2.50: lambda 1.0507, N 1.0151, mean of a 1.0004; left 0.3927, E Gamma -0.0584; E F_cell 0.0569 <= V_2 - N^th(1 + E Gamma) = 0.4545; min C(a-1)^2 - Gamma 4.0e-03; E F - B1 = 0.0139
+n = 4, c = 3.10: lambda 1.1089, N 1.0313, mean of a 1.0005; left 0.6755, E Gamma -0.1455; E F_cell 0.0866 <= V_2 - N^th(1 + E Gamma) = 0.8338; min C(a-1)^2 - Gamma 6.5e-03; E F - B1 = 0.0222

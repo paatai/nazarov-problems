@@ -62,12 +62,13 @@ Theorem E is not contained in these files. There 𝔼log(h/ρ) is bounded by wei
 
 ```latex
 \item[(xiv)] \emph{Two energy inequalities for convex bodies in $\R^3$.} Let $K\subset\R^3$ be a convex body with $0$ in its interior, let $\sigma$ be the normalized measure and $\nabla$ the gradient on $S^2$. Then
+\begin{align*}
+\int\log\frac{h_K}{\varrho_K}\,d\sigma&\le\min\Bigl(\int|\nabla\log h_K|^2d\sigma,\ \int|\nabla\log\varrho_K|^2d\sigma\Bigr),\\
+\int|\nabla\log\varrho_K|^2d\sigma&\le\int\bigl(3|\nabla\log h_K|^2+|\nabla\log h_K|^4\bigr)d\sigma .
+\end{align*}
+No smoothness, symmetry or closeness to a ball is assumed. The constants $1$ and $3$ are best possible; for the unit ball without finitely many disjoint caps the first integral is equal to $\int|\nabla\log h_K|^2d\sigma$. For smooth bodies with positive curvature let $A=\nabla^2h_K+h_K\mathrm{Id}$ and $R=(h_K^2+|\nabla h_K|^2)^{1/2}$; then
 \[
-\int\log\frac{h_K}{\varrho_K}\,d\sigma\le\min\Bigl(\int|\nabla\log h_K|^2d\sigma,\int|\nabla\log\varrho_K|^2d\sigma\Bigr),\qquad\int|\nabla\log\varrho_K|^2d\sigma\le\int\bigl(3|\nabla\log h_K|^2+|\nabla\log h_K|^4\bigr)d\sigma .
-\]
-No smoothness, symmetry or closeness to a ball is assumed. The constants $1$ and $3$ are best possible; for the unit ball without finitely many disjoint caps the first integral is equal to $\int|\nabla\log h_K|^2d\sigma$. For smooth bodies with positive curvature
-\[
-\int|\nabla\log h_K|^2d\sigma-\int\log\frac{h_K}{\varrho_K}\,d\sigma=\int\frac{\langle A\nabla h_K,\nabla h_K\rangle}{h_K\,R\,(R+h_K)}\,d\sigma\ge0,\qquad A=\nabla^2h_K+h_K\mathrm{Id},\quad R=(h_K^2+|\nabla h_K|^2)^{1/2},
+\int|\nabla\log h_K|^2d\sigma-\int\log\frac{h_K}{\varrho_K}\,d\sigma=\int\frac{\langle A\nabla h_K,\nabla h_K\rangle}{h_K\,R\,(R+h_K)}\,d\sigma\ge0
 \]
 by integration by parts, because $\operatorname{div}\bigl((\operatorname{tr}A)\mathrm{Id}-A\bigr)=0$; the general case follows by approximation, and the second bound in the minimum by polarity. For a solution of (1) in $\R^3$ this gives $\log\frac{4C}{3|K|}\le\int\log\frac{h_K}{\varrho_K}\,d\sigma\le\int|\nabla\log h_K|^2d\sigma$.
 ```
