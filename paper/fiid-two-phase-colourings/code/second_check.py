@@ -1,9 +1,8 @@
 # Curated by Paata Ivanisvili
-# Second verification of the hypotheses of Lemma 5.1, written separately from phase1.py and certificate.cpp.
+# Second verification of the hypotheses of Lemma 5.2, written separately from phase1.py and certificate.cpp.
 #   usage: OPENBLAS_NUM_THREADS=1 python3 second_check.py d q thresholds_file grid_file      (needs numpy and mpmath)
 # Differences: the numbers of the first phase are enclosed with the interval arithmetic of mpmath (600 binary digits); all
-# time intervals of the grid are treated at the same time with numpy arrays; condition (a) is checked with the upper bounds
-# hat x_k (and hat x_0 = 1) in place of bar x_k, which is a stronger condition, because bar x_k <= hat x_k.
+# time intervals of the grid are treated at the same time with numpy arrays; the candidates are computed in another way.
 # Only the grid is taken from certificate.cpp.
 import sys, time
 from math import comb
@@ -165,7 +164,8 @@ for it in range(1, 3001):
 assert all(np.all(v[k] > 0) for k in live)
 print("weights v: %d iterations, largest component %.1f" % (it, max(np.max(v[k]) for k in live)), flush=True)
 EPS = 1e-7
-low = {k: np.maximum(0.0, x[k] - EPS * v[k]) for k in live}; hat = {k: np.minimum(1.0, x[k] + EPS * v[k]) for k in live}
+low = {k: np.maximum(0.0, x[k] - EPS * v[k]) for k in live}      # underline x_k
+hat = {k: np.minimum(1.0, x[k] + EPS * v[k]) for k in live}      # overline x_k
 
 # ---------- the checks, with intervals
 s = Interval(down(1 - tt), up(1 - tt))

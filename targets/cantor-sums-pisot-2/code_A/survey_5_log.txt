@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 lam=1.00000  longest 0.5525 -> 0.5525   components 109 -> 109   measure 1.99633 -> 1.99633
 lam=1.02547  longest 0.5763 -> 0.5763   components 101 -> 101   measure 2.02239 -> 2.02239
 lam=1.05158  longest 0.3956 -> 0.3956   components 103 -> 103   measure 2.04929 -> 2.04929

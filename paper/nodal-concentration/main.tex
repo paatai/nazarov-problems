@@ -53,7 +53,7 @@
 
 \title[Concentration of the number of nodal domains]{Exponential concentration of the number of nodal domains of random spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.3, 22 December 2026}
+\date{Version 1.4, 22 December 2026}
 \subjclass[2020]{Primary 60G60; Secondary 60G15, 58J50, 33C55}
 \keywords{Random spherical harmonics, nodal domains, concentration of measure, Gaussian isoperimetry, local multiplicity of nodal lines}
 
@@ -120,9 +120,9 @@ For every $\gamma>0$ there is $C_\gamma<\infty$ such that $\Var N(f_n)\le C_\gam
 
 Corollary~\ref{cor:var} improves the bound $\Var N(f_n)\le Cn^{7/2}$ of the companion paper \cite{Iva26}, which in turn improved the bound $n^{4-2/15}$ recorded in \cite[\S1]{NS20}; that bound follows from the proof of \cite{NS09}, which gives $c(\eps)\gtrsim\eps^{15}$ with a prefactor independent of $\eps$ for the concentration around the median. A bound of the form \eqref{eq:main} with rate $\eps^p$ and a prefactor independent of $\eps$ gives $\Var N(f_n)\lesssim n^{4-2/p}$. This is why the prefactors matter, and why Theorem~\ref{thm:nine} (with $p$ slightly above $9$) does not improve $n^{7/2}$, while Theorem~\ref{thm:main} does.
 
-\emph{Note added in versions~1.1--1.3 (December 2026).} Corollary~\ref{cor:var} is no longer the best bound: $c\,n\le\Var N(f_n)\le C\,n^{5/2}$ for all large $n$, with absolute constants $c,C>0$ \cite{N096}. The proof does not use concentration. The optimal exponent has been determined as well: $p_*=1$ \cite{N087}. There are absolute constants $c,C>0$ such that for all small $\eps$ and all $n\ge n_0(\eps)$
+\emph{Note added in versions~1.1--1.4 (December 2026).} Corollary~\ref{cor:var} is no longer the best bound: $c\,n\le\Var N(f_n)\le C\,n^{5/2}$ for all large $n$, with absolute constants $c,C>0$ \cite{N096}. The proof does not use concentration. The optimal exponent has been determined as well: $p_*=1$ \cite{Iva26b}. There are absolute constants $c,C>0$ such that for all small $\eps$ and all $n\ge n_0(\eps)$
 \[
-\Prob\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a\Bigr|>\eps\Bigr\}\le2\exp\Bigl(-\frac{c\,\eps\,n}{\log^{5/2}(1/\eps)}\Bigr),\qquad\Prob\Bigl\{\frac{N(f_n)}{n^2}<a-\eps\Bigr\}\ge e^{-C\eps n}.
+\Prob\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a\Bigr|>\eps\Bigr\}\le2\exp\Bigl(-\frac{c\,\eps\,n}{\log^{3/2}(1/\eps)}\Bigr),\qquad\Prob\Bigl\{\frac{N(f_n)}{n^2}<a-\eps\Bigr\}\ge e^{-C\eps n}.
 \]
 So \cite[Theorem~1.1]{NS09} holds with $c(\eps)=c_p\,\eps^p$ for every $p>1$ and for no $p<1$. The proof compares two laws of $f_n$ and not two functions. It does not contain Theorems~\ref{thm:main} and~\ref{thm:nine}, whose prefactors do not depend on $\eps$ and which hold for all $n\ge1$.
 
@@ -173,7 +173,7 @@ As far as we can tell, the power $15$ has not been improved before. Rozenshein \
 As far as we can tell, Theorems~\ref{thm:main} and~\ref{thm:nine} and Corollary~\ref{cor:var} are new. Each ingredient is standard. Lemma~\ref{lem:local} is a localized form of \cite[Claim~4.2]{NS09}. Proposition~\ref{prop:exc} uses the Gaussian concentration inequality for Lipschitz functions \cite{TIS76}. Lemma~\ref{lem:localcount} counts zeros after complexification, by Jensen's formula and a two-constants estimate. Lemma~\ref{lem:smallball} is a Gaussian small-ball bound based on the positive definiteness of a Bessel kernel. What is new is the combination and the bookkeeping, in particular the use of a perturbation-stable small-ball event to control the local multiplicity of nodal lines (Proposition~\ref{prop:mult}).
 
 \subsection{Limitations}
-This paper does not determine $p_*$. Theorem~\ref{thm:main} gives $p_*\le3$, and the method does not decide whether the exponent $3$ itself is admissible. (Both points are settled by \cite{N087}, see the note after Corollary~\ref{cor:var}.) In Remark~\ref{rem:limit} we explain, heuristically, why $3$ is a natural barrier for the one-sided scheme of \cite{NS09} that we follow. Corollary~\ref{cor:var} remains far from the conjectured order $n^2$.
+This paper does not determine $p_*$. Theorem~\ref{thm:main} gives $p_*\le3$, and the method does not decide whether the exponent $3$ itself is admissible. (Both points are settled by \cite{Iva26b}, see the note after Corollary~\ref{cor:var}.) In Remark~\ref{rem:limit} we explain, heuristically, why $3$ is a natural barrier for the one-sided scheme of \cite{NS09} that we follow. Corollary~\ref{cor:var} remains far from the conjectured order $n^2$.
 
 \subsection{Organization}
 Section~\ref{sec:prelim} collects notation and standard facts. Section~\ref{sec:local} proves the local stability lemma, Section~\ref{sec:count} counts nodal lines near a set of cells, and Section~\ref{sec:exc} estimates the exceptional set. Section~\ref{sec:stab} proves Theorem~\ref{thm:nine}. Section~\ref{sec:mult} proves the multiplicity bound, and Section~\ref{sec:proofs} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:var}. Section~\ref{sec:discussion} discusses the exponent $3$, and Section~\ref{sec:numerics} reports numerical evidence.
@@ -684,7 +684,7 @@ We explain why we expect the exponent $3$ to be the limit of the one-sided schem
 In all three items the count ``number of cells times squared level'' gives $\eps\cdot\eps^2=\eps^3$. This does not prove that no choice of parameters beats $3$; for instance, the values of $f$ on different cells are not independent ($\dim\Hn=2n+1$). We expect, however, that going below $3$ requires a genuinely two-sided argument, one that also accounts for the nodal lines a perturbation creates, or a decomposition of martingale or Efron--Stein type.
 \end{remark}
 
-In the other direction, a construction as in \cite[\S6]{NS09}, which makes $f$ close to a multiple of a zonal harmonic on a cap of radius $r$, lowers $N(f)/n^2$ by about $r^2$ and plausibly costs a probability of order $e^{-Crn}$. If this heuristic is correct, then $c(\eps)\lesssim\eps^{1/2}$, which would give $p_*\ge\frac12$; we have not verified it. Our methods give rigorously only that $p_*\ge0$: for a fixed small $\kappa>0$, the bound $\Prob\{N(f)<\kappa n^2\}\ge e^{-C(\kappa)n}$ of \cite[Remark~1.2]{NS09} forces $c(\eps)\le C(\kappa)$ for all $\eps<a-\kappa$. We close with the questions that this paper leaves open. Questions~(1) and~(2) have been answered since \cite{N087}: $p_*=1$, and for small $\eps$ one can take $c(\eps)=c\,\eps/\log^{5/2}(1/\eps)$.
+In the other direction, a construction as in \cite[\S6]{NS09}, which makes $f$ close to a multiple of a zonal harmonic on a cap of radius $r$, lowers $N(f)/n^2$ by about $r^2$ and plausibly costs a probability of order $e^{-Crn}$. If this heuristic is correct, then $c(\eps)\lesssim\eps^{1/2}$, which would give $p_*\ge\frac12$; we have not verified it. Our methods give rigorously only that $p_*\ge0$: for a fixed small $\kappa>0$, the bound $\Prob\{N(f)<\kappa n^2\}\ge e^{-C(\kappa)n}$ of \cite[Remark~1.2]{NS09} forces $c(\eps)\le C(\kappa)$ for all $\eps<a-\kappa$. We close with the questions that this paper leaves open. Questions~(1) and~(2) have been answered since \cite{Iva26b}: $p_*=1$, and for small $\eps$ one can take $c(\eps)=c\,\eps/\log^{3/2}(1/\eps)$.
 \begin{itemize}
 \item[(1)] Does \cite[Theorem~1.1]{NS09} hold with $c(\eps)\ge c_0\eps^3$? What is $p_*$? Theorem~\ref{thm:main} gives $p_*\le3$.
 \item[(2)] Can one take $c(\eps)\ge\eps^{3+\gamma(\eps)}$ with $\gamma(\eps)\to0$ as $\eps\to0$? Along our route this would require control of $C_m$ and $n_m$ in Lemma~\ref{lem:smallball} for $m$ growing with $1/\eps$, which our argument does not give (Remark~\ref{rem:constants}(b)).
@@ -758,11 +758,11 @@ C.~Borell, \emph{The Brunn--Minkowski inequality in Gauss space}, Invent. Math. 
 \bibitem[Iva26]{Iva26}
 Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of nodal domains of random spherical harmonics}, companion preprint, 2026.
 
+\bibitem[Iva26b]{Iva26b}
+Curated by Paata Ivanisvili, \emph{The optimal exponent in the exponential concentration of the number of nodal domains of random spherical harmonics}, companion preprint, 2026.
+
 \bibitem[LP26]{LP26}
 M.~E.~Lakshmi Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{62} (2026), no.~3, 1926--1968; arXiv:2012.10302.
-
-\bibitem[N087]{N087}
-Curated by Paata Ivanisvili, \emph{Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$}, problem sheet N087 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[N096]{N096}
 Curated by Paata Ivanisvili, \emph{Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny--Schmit: $n^{2\pm\epsilon}$)}, problem sheet N096 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.

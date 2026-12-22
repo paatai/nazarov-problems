@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # Audit record: `reflectionless-higher-codimension` (N051; N052, part (b); 2 <= n <= d-1)
 
+Part 1: `constructor_A.md` (Theorems 1-7). Parts 2 and 3: `constructor_A2.md`, `constructor_A3.md` (Theorems 8-12, Proposition 13), see the second half of this file.
+
 Target: is every n-AD-regular measure on R^d that is reflectionless for the n-Riesz transform a multiple of H^n on an n-plane? The case n = d-1 and further classes in higher codimension are in `targets/constant-potential-flat/AUDIT.md`. This target adds statements on the boundary modulo 2 of the support.
 
 ## Verdict (22 December 2026, 04:24 PT): VERIFIED — partial
@@ -22,7 +24,7 @@ Notation: Σ = support, S = singular set (closed), u = potential. "Good pairs": 
 ## Files
 | File | md5 | Remarks |
 |---|---|---|
-| `constructor_A.md` | c3345883ad625bead4557faa77e9fb04 | audited version 155356b7b1629b2feb2654d17df8f5ab; after that only the section "Errata after the audit" was added |
+| `constructor_A.md` | f3e1193f4bb7ba8812ba954b2bc41eb6 | audited version 155356b7b1629b2feb2654d17df8f5ab; after that only the section "Errata after the audit" was added |
 | `audit_hostile_A.md` | aeda554aed9857c67d5e91bd66410f3a | final; Section 8, item 2 was added at 03:58 PT, nothing else after 03:53 PT |
 | `blind_statements_A.md` | 8ec464d61303c1550ce2b56650b7b4de | level 1: definitions and statements only |
 | `blind_reconstruction_A.md` | 3b515c8de2fe4e03f2dd819b9acf6901 | final version, 04:07 PT; no correction of the statements was necessary |
@@ -74,7 +76,7 @@ All fixes are applied.
 
 ## Known and new
 - *Known:* subharmonicity of the potentials on minimal submanifolds; μ(S) = 0; for Lipschitz graphs with finite H^{1/2} energy and density in a_infinity + L^2 flatness is due to Chen–Liu–Liu (arXiv:2609.32179, Theorem 1.2), for all pairs.
-- *New as far as we can tell:* Theorem 2 (quantitative form), Theorem 3, Theorem 4(i), Theorem 6(a),(b),(c) in the range not covered by `constant-potential-flat`, Theorem 7.
+- *New as far as we can tell:* Theorem 2 (quantitative form), Theorem 3, Theorem 4(i), Theorem 6(a),(b),(c) in the range not covered by `constant-potential-flat`, Theorem 7. Correction (`audit_hostile_A2.md`, Section 10): flatness for Lipschitz graphs, bi-Lipschitz images of R^n and Lipschitz submanifolds follows already from Theorem D(e) of `constant-potential-flat/constructor_A2.md` (no boundary modulo 2). The examples are stated here for the first time; new in Theorem 6(b) is that the boundary is only assumed to have locally finite mass.
 
 ## Open
 - 2 <= n <= d-2. For good pairs only measures with S not empty and H^{n-1}(S∩B(x,r)) = infinity for all x in S, r > 0 are left. For the other pairs (all with d >= 12) flatness is not known even if Σ is a Lipschitz graph, unless one blow-down is close to an n-plane or C_0/c_0 is close to 1.
@@ -86,3 +88,89 @@ All fixes are applied.
 
 ## Recorded
 Recorded at 04:24 PT. Sheets N051 and N052 (Theorem 4 on both; the outline of the proof on N051 follows the second proof for Theorem 6 and for μ(S) = 0), status partial on both; on both sheets the reference to Proposition 8.5 of Jaye–Nazarov (2014) now has the condition that the Cauchy transform is bounded on L^2(μ); one dated line each in `catalog/openness/B_riesz.md` (P091-Q1; P092-Q2/P104-Q1).
+
+---
+
+# Parts 2 and 3: the singular set (`constructor_A2.md`, `constructor_A3.md`; 22 December 2026, PT)
+
+## Verdict (22 December 2026, 04:51 PT): VERIFIED — partial
+The general case 2 <= n <= d-2 stays open. N051 and N052 stay partial.
+
+| Statement | Hostile audit (22 December, 04:41 PT) | Blind reconstruction (level 1; 22 December, final version of 04:41 PT) |
+|---|---|---|
+| Theorem 8 (good pairs): dim_H(S∩B(x,r)) >= n-1+α for x in S; upper Minkowski dimension <= n-α'; criterion at infinity | VALID | VALID, own complete proof, shorter |
+| Theorem 9 (good pairs): Σ is one C^1 graph in B(x,c dist(x,S)) | VALID | VALID, own complete proof |
+| Theorem 10 (good pairs): if a measure is not flat, there is one with a line in S on which u is linear with the smallest slope | VALID | VALID, own complete proof |
+| Theorem 11 (all pairs): b μ(A) <= ∫_Y \|∇u\| dH^n if ∂Y = ∂[A] and H^n(spt Y∩Σ) = 0 | VALID | VALID, own complete proof, shorter; also in a more general form |
+| Theorem 12 (good pairs): if S is invariant under a linear space W of translations along which u is affine, then u is constant along W and dim W <= n-2; Λ > λ_0 | VALID | VALID, own complete proof; ξ = 0 for all pairs |
+| Proposition 13 (good pairs): slopes of u on S at typical points | VALID; known general facts, applied to S | VALID, own complete proof |
+
+## Files
+| File | md5 | Remarks |
+|---|---|---|
+| `constructor_A2.md` | 5a130abf40dcb313fb4053147b4c9cbf | audited version b8f1f851d4c02a179701dba4ddfb341c; after that only the section "Errata after the audit" was added |
+| `constructor_A3.md` | bf7083f3473bd26e261346e047b244c6 | audited version 621bfc91257bb77307db801daf049e15; after that only the section "Errata after the audit" was added |
+| `audit_hostile_A2.md` | ac9154d05a49ae8b9eb8226025a2ecde | parts 2 and 3; final, 04:41 PT; its Section 10 corrects the audit of part 1 |
+| `blind_statements_A2.md`, `blind_statements_A3.md` | f0595527cb33a290e104120588591f0f, 7a79605872a9ff5c934f0aca40ded157 | level 1: definitions and statements only |
+| `blind_reconstruction_A2.md` | 336421e2729f75ee770f61780a81d327 | parts 2 and 3; final version, 04:41 PT; no correction of the statements was necessary |
+| `code_audit_A2/`, `code_blind_A2/` | | numerical checks; no proof depends on them |
+
+## Black boxes
+Part 1 (Theorems 5, 6, 7, Lemmas 3.3–3.5, 4.3, 7.6, 9.9, Proposition 9.1); Fleming 1966 and Allard 1972 (compactness); monotonicity formula for area-minimizing chains; Eilenberg's inequality (Federer 2.10.25); existence of doubling measures (Luukkainen–Saksman 1998; only in Proposition 13). No circular use.
+
+## How the two proofs differ
+1. *Theorem 8.* First proof of (b): the number of separated points is supermultiplicative; at suitable scales a limit measure would have a singular set of finite H^{n-1} measure. Second proof: balls are cut out of Σ, and the mass of the boundary modulo 2 is lower semicontinuous. The second proof is shorter; the sheet N051 follows it. (a): the same Cantor construction; for the Minkowski dimension cubes of Σ (first proof) or neighbourhoods of S (second proof).
+2. *Theorem 9.* The same proof.
+3. *Theorem 10.* The same idea. In the second proof descents of slope close to λ_0 are found without a blow-down, and the chains of points are replaced by curves in S parametrized by arc length.
+4. *Theorem 11.* First proof: blow-ups of the minimizing chain M at boundary points are cones, and the slice of the cone by the unit sphere is projected to the tangent plane. Second proof: u is regularized by one additional dimension, and M is sliced by the distance from the tangent plane; no monotonicity formula and no varifolds are needed. The sheet N051 follows the second proof.
+5. *Theorem 12.* ξ = 0 and (b): the same ideas. dim W <= n-2: the first proof finds a connected set in a cross-section of S; the second one shows that u(S) would be a null set, although it contains a half-line.
+6. *Proposition 13.* The same proof (points of density).
+
+## Third reading of the second proof (22 December 2026, 04:46–04:49 PT)
+Object: `blind_reconstruction_A2.md`, version of the table above, all sections. The reader is the recorder, who also wrote the hostile audit. **No gap and no error.**
+
+| Step | What was checked | Result |
+|---|---|---|
+| Lemma 1.1, 2.1 | the radii s_z; the removed mass tends to 0; the closure of the rest consists of regular points; mass of its boundary; lower semicontinuity; contradiction to Theorem 6(a) | correct |
+| 2.2, 2.3 | number of points at half the radius; distances of the balls; measure of small sets; the inequality for neighbourhoods of S and its iteration | correct |
+| 2.4, 3 | contraposition with 2ε and 2^{n-1}K; projections to V; compactness in Theorem 9 | correct |
+| Lemma 4.1, Prop. 4.2, 4.3, 4.4 | minimum of u+λ\|y\| over S; curves as limits of polygons; equality in the triangle inequality; translations along the half-line; (1.4) with \|l\| <= L | correct |
+| 5.1, 5.2 | μ as a measure on R^{d+1}; C^2 convergence at height 1; the lower bound (5.4); first variation; the limits on A and on Y | correct |
+| Lemma 5.1, 5.4 | coarea formula for the distance from the tangent plane; boundary of the truncated chain; the images of dimension n+1 and of the lateral boundary vanish; mass of the slices; Fubini with the sharp density of A; order of the limits | correct |
+| 6.1–6.4 | remarks; 6.3 (no condition on spt Y) follows from the same proof | correct |
+| 9.1–9.4 | level sets with null singular part are cycles; finitely many values; u(S) would be a null set; semicontinuity of the Lipschitz constant; invariance in both directions after the limit | correct |
+| 10 | the sets F_{a,ρ} are closed; density for a doubling measure; both one-sided slopes; blow-ups | correct |
+
+## Fixes required by the audit
+| No. | Fix | Where it is done |
+|---|---|---|
+| G1 | credit for the method of Theorem 8: Fraser–Howroyd–Käenmäki–Yu 2019, Balka–Orgoványi–Rutar (arXiv:2412.20594), David 2004 | errata 1 of `constructor_A2.md`; sheet N051, "Novelty and credit" (the outline there follows the second proof, which does not use this method) |
+| G2 | proof for sets V of dimension at most n-1 and for planes that depend on the scale | errata 2; sheet N051, Theorem 5(i) |
+| G3 | hypotheses and meaning of the weight in Theorem 11 | errata 3; sheet N051, Theorem 5(iv) |
+| G4 | Theorem 10: direct statement instead of an "equivalence" | errata 4; sheet N051, "What remains open" |
+| G5 | references for the blow-up at the boundary | errata 5 |
+| G6 | closed and open balls in 3.4 | errata 6 |
+| G7 | superseded statements | errata 7 |
+| H1 | ξ = 0 follows from Theorem D(d) of `constant-potential-flat/constructor_A2.md` | errata 1 of `constructor_A3.md`; sheet N051 |
+| H2 | credit for Proposition 13: Ambrosio–Gigli–Savaré 2014, Cheeger 1999 | errata 2; Proposition 13 is not on the sheets |
+| H3 | Theorem 12(b): direct statement | errata 3; not on the sheets |
+| H4 | notation | errata 4 |
+| H5 | sheet text for n = 2 | errata 5; sheet N051, Theorem 5(iii) |
+| H6 | references for doubling measures | errata 6 |
+
+All fixes are applied.
+
+## Known and new
+- *Known:* the method of the first proof of Theorem 8 for single compact sets; the case n = d-1 of Theorem 11 (divergence theorem); Proposition 13 as a statement on Lipschitz functions and doubling measures; that Riesz potentials are p-plurisubharmonic (Harvey–Lawson, Indiana Univ. Math. J. 63 (2014), Section 10 of arXiv:1303.0437; additional credit for Theorem 1).
+- *New as far as we can tell:* Theorems 8–12 as statements on reflectionless measures.
+
+## Open
+- 2 <= n <= d-2 in general. For good pairs only measures with S not empty and dim_H(S∩B(x,r)) >= n-1+α for all x in S, r > 0 are left; it would be enough to exclude an extremal measure as in Theorem 10. For the other pairs (all with d >= 12) only Theorems 1–4 and 11 and Theorems A–C of `constant-potential-flat` are known.
+
+## Recorded
+Recorded at 04:51 PT. Sheet N051 (Theorem 5; Theorem 10 under "What remains open"), sheet N052 (Theorem 4(ii), "What remains open"), status partial on both; one dated line each in `catalog/openness/B_riesz.md` (P091-Q1; P092-Q2/P104-Q1). Theorem 12(b) and Proposition 13 are not on the sheets.
+
+## Remarks with one check only
+1. Theorem 11 without the condition on spt Y: b μ(A minus Y) <= ∫ of |∇u| over Y minus Σ, for all rectifiable n-chains Y with compact support and ∂Y = ∂[A] (`blind_reconstruction_A2.md`, 6.3; read by the recorder, correct). It is on the sheet N051 as a remark on the proof.
+2. In Theorem 12(a) the conclusion ξ = 0 holds for all pairs 2 <= n <= d-1 (`blind_reconstruction_A2.md`, 11.5; read by the recorder, correct). On the sheet N051 as a remark on the proof.
+3. Good pairs: from every singular point of every measure starts a curve in S along which u decreases with slope at least λ_0 with respect to arc length (`blind_reconstruction_A2.md`, Proposition 4.2; read by the recorder, correct). In an extremal measure of Theorem 10 the set of points of S where u = -λ_0 y.e is invariant under translations by te, t >= 0 (same file, 6.2). Not on the sheets.

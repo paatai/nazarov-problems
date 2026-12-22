@@ -2886,6 +2886,7 @@ problems:
     url: https://doi.org/10.1093/imrn/rnw226
     locator: Theorem 1.3
   papers:
+  - nodal-concentration-exponent
   - nodal-concentration
   target: nodal-concentration-exponent
   progress: full

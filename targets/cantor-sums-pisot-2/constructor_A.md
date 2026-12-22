@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # N190(b): a zero–one law for the null scalings of C_a + λC_b, and what it says about certificates for Pisot pairs
 
 Problem N190 (F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850, Section 5). Constructor A, second wave, 22 December 2026.
-Start 00:20 PT; this version: see the end of the file.
+Start 00:20 PT, finished 04:55 PT (Pacific time).
 
 **Status: PARTIAL.** Proved: for every pair 0 < a, b < 1/2 with log b/log a irrational, the set of λ ≠ 0 with Leb(C_a+λC_b) = 0 is either empty or a dense G_δ, and the same holds for the set of λ for which C_a+λC_b has empty interior and for the set of λ for which the natural measure ν^λ is singular (Theorem 1). Consequences: one null λ gives a dense G_δ of null λ; positive measure (or an interval) for λ in one nonempty open set gives it for every λ ≠ 0; and for every pair with one null λ, in particular for all multiplicatively independent integers p, q ≥ 3, no recurrent compact set in the sense of Moreira and Yoccoz exists, so this method cannot give intervals at any λ, including λ = 1 (Corollaries 2–4). Not claimed: a decision of the open case of (b) (Pisot pairs with (1/a−2)(1/b−2) > 1 and Λ*(1/a)+Λ*(1/b) ≥ 1) for any single pair; the numerical experiments of Section 5 prove nothing.
 
@@ -36,7 +36,7 @@ Start 00:20 PT; this version: see the end of the file.
 | Corollary 4 | [proved]; its last sentence uses Theorem B(i) of the sheet (proved in `targets/cantor-sums-pisot`) |
 | Remark (general homogeneous self-similar sets), Section 4 | [proved] |
 | Section 5.1: for 1/a = 1+√2, 1/b = 5 no recurrent family with margin ≥ 10^{−5} in a rational model | [numerical] |
-| Section 5.2: certificate search for three Pisot pairs with thickness products 0.994–0.998 | [numerical] |
+| Section 5.2: no recurrent set found by grid search for three Pisot pairs with thickness products 0.994–0.998, nor for three non-Pisot pairs with product 0.994 | [numerical] |
 | Refined H-set criterion for ((3+√13)/2, 3) and for (1+√2, q), q = 5, 6, 7 | [failed] (numerically no gap; see SKETCH.md, K2, K3) |
 | Decision of (b) for any pair in the open region | not obtained |
 
@@ -106,11 +106,11 @@ For multiplicatively independent integers p, q ≥ 3 one of them is ≥ 4, so (p
 |---|---|---|---|
 | (3.53857…, 2.66312…) (pair of `cantor-sums-2`, control) | no | 0.980 | **stable after 3 rounds**, 99.95 % of the cells left, longest word 17 |
 | (1+√2, root of x³−4x²−x−4) | yes | 0.9937 | 66 % left after 31 rounds, 74,000 cells deleted per round |
-| ((3+√5)/2, root of x³−3x²−2x−1) | yes | 0.9943 | 64 % left after 34 rounds, 56,000 per round |
-| (root of x³−3x²+x−1, (3+√13)/2) | yes | 0.9978 | 66 % left after 47 rounds, 50,000 per round |
-| (2.5, 4.0128…) (non-Pisot control) | no | 0.9937 | 52 % left after 34 rounds, 70,000 per round |
-| (2.38095…, 4.6418…) (non-Pisot control) | no | 0.9937 | NP042 |
-| (2.85714…, 3.1741…) (non-Pisot control) | no | 0.9937 | NP035 |
+| ((3+√5)/2, root of x³−3x²−2x−1) | yes | 0.9943 | 62 % left after 35 rounds, 55,000 per round |
+| (root of x³−3x²+x−1, (3+√13)/2) | yes | 0.9978 | 63 % left after 49 rounds, 52,000 per round |
+| (2.5, 4.01276…) (non-Pisot control) | no | 0.9937 | 50 % left after 35 rounds, 69,000 per round |
+| (2.38095…, 4.64174…) (non-Pisot control) | no | 0.9937 | 53 % left after 46 rounds, 34,000 per round |
+| (2.85714…, 3.17411…) (non-Pisot control) | no | 0.9937 | 69 % left after 50 rounds, 19,000 per round |
 
 (The last three pairs are a = 0.40, 0.42, 0.35, with b chosen so that the product of the thicknesses is 1/1.006378.) At 2560 × 320 cells the control pair is also lost, so a success depends sharply on the resolution.
 

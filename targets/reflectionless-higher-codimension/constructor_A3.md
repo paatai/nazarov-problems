@@ -85,3 +85,15 @@ The picture behind 4.2 is that of weak KAM theory (λ_0 is a critical slope, lin
 ```latex
 \emph{Symmetries of the singular set.} Let $(n,d)$ be good and let $\mu$ be a non-flat $n$-AD-regular reflectionless measure with singular set $S$ and potential $u$. If $S+w=S$ and $u(x+w)=u(x)+\xi\cdot w$ for all $x\in S$ and all $w$ in a linear subspace $W$, then $\xi\cdot w=0$ on $W$ and $\dim W\le n-2$. In particular, for $n=2$ the singular set has no translations along which $u$ is affine.
 ```
+
+## Errata after the audit (22 December 2026)
+
+Added after the hostile audit (`audit_hostile_A2.md`, Part 3: Theorem 12 and Proposition 13 VALID, no gap) and the blind reconstruction (`blind_reconstruction_A2.md`, Part 3, level 1: all claims VALID). The text above is not changed; its md5 was 621bfc91257bb77307db801daf049e15. No proof changes. Where these lines differ from the text above, they replace it.
+
+1. **(H1) Theorem 12(a), ξ=0.** `targets/constant-potential-flat/constructor_A2.md`, Theorem D(d) (verified), says: if H^{n-1}(S∩{u=c})=0 for every c, then μ is flat. With the first paragraph of 3.1 this gives ξ=0 at once. The rest of 3.1 is a second proof.
+2. **(H2) Proposition 13, credit.** D^+=D^- almost everywhere for a Lipschitz function on a space with a doubling measure: L. Ambrosio, N. Gigli and G. Savaré, Invent. Math. 195 (2014), no. 2, 289–391, Proposition 2.7, with the same proof. For the Lipschitz constant of tangent functions at almost every point see J. Cheeger, Geom. Funct. Anal. 9 (1999), no. 3, 428–517, Theorems 3.7 and 10.2. New is only the consequence a(x)>=Λ.
+3. **(H3) Theorem 12(b), (M4), Status.** Λ and λ_0 are defined only if 𝓡 contains a measure that is not flat; in this case Λ is attained and Λ>λ_0. The "equivalence" is a formal consequence.
+4. **(H4) Notation.** In 3.1 the union of the balls B(y_i,r_i') should have another name than the subspace W; in 3.1' the set S∩V^⊥ should not be denoted by C.
+5. **(H5) Section 7.** The last sentence must read: for n=2 there is no line Re such that S+te=S and u(x+te)=u(x)+st for all x in S and t in R, with a constant s. The text on the sheet N051 (Theorem 5(iii)) supersedes Section 7. It also contains this consequence: if μ is not flat, it is not invariant under the translations of an (n-1)-dimensional linear subspace.
+6. **(H6) References.** A. L. Vol'berg and S. V. Konyagin, Math. USSR-Izv. 30 (1988), no. 3, 629–638; J. Luukkainen and E. Saksman, Proc. Amer. Math. Soc. 126 (1998), no. 2, 531–534 (bibliographic data checked).
+7. **From the blind reconstruction (`blind_reconstruction_A2.md`, Part 3; no correction).** (a) ξ=0 holds for all pairs 2<=n<=d-1, because Theorem 2 of [A] and H^n(S)=0 are true for all pairs. (b) A shorter proof of dim W<=n-2: otherwise H^1(S∩V^⊥)=0 by Eilenberg's inequality, so u(S)=u(S∩V^⊥) is a null set; but u(S) contains a half-line by [A, Theorem 7(b)]. The sheet N051 follows this proof.

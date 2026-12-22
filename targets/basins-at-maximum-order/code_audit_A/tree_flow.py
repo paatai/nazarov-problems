@@ -23,24 +23,22 @@ def Tlog(z, n, h):
     return np.where((X + h).real > 0, a, b)
 
 
-def junction(n, h, rho0=5.0, dv=0.6, reg=1e-6, wid=0.3, L=4.5):
-    """coefficients c_v (kernels at v) of the correction P, and the largest relative error near the crests."""
-    g = np.arange(-9, 10) * dv
+def junction(n, h, reg=1e-2, dv=0.6, rho0=9.0):
+    """Correction P of small Fock norm (Theorem 3), from junction_gradient.py, rewritten as a sum of kernels:
+    P = (1/pi) int P(v) e^{-|v|^2/2} k_v dv, lattice sum with spacing 0.6 (error about e^{-27})."""
+    from math import lgamma
+    import junction_gradient as jg
+    c = jg.solve(n, h, reg)
+    a = jg.adverse(c, n, h)
+    g = np.arange(-15, 16) * dv
     V = (g[:, None] + 1j * g[None, :]).ravel()
-    V = V[np.abs(V) <= rho0]
-    t = np.arange(-L, L + 1e-9, 0.1)
-    o = np.linspace(-wid, wid, 7)
-    Z = np.concatenate([(t[:, None] + 1j * o[None, :]).ravel(), (o[:, None] + 1j * t[None, :]).ravel()])
-    lt = Tlog(Z, n, h)
-    W = np.exp(-lt.real)
-    phi = np.exp(lt) - np.exp(Z * Z / 2) - np.exp(-h - Z * Z / 2)
-    A = np.exp(Z[:, None] * np.conj(V)[None, :] - np.abs(V)[None, :] ** 2 / 2) * W[:, None]
-    b = phi * W
-    m = len(V)
-    M = np.vstack([A, np.sqrt(reg) * np.eye(m)])
-    c = np.linalg.lstsq(M, np.concatenate([b, np.zeros(m)]), rcond=None)[0]
-    err = np.abs(A @ c - b)
-    return V, c, err.max(), np.linalg.norm(c)
+    V = V[(np.abs(V) <= rho0)] + 0.013
+    k = np.arange(len(c))
+    lf = np.array([lgamma(2 * j + 1) / 2 for j in k])
+    val = (np.exp(2 * k[None, :] * np.log(V)[:, None] - lf[None, :] - np.abs(V)[:, None] ** 2 / 2) * c[None, :]).sum(1)
+    cv = val * dv * dv / np.pi
+    keep = np.abs(cv) > 1e-13
+    return V[keep], cv[keep], a, np.linalg.norm(c)
 
 
 class Tree:
@@ -80,10 +78,7 @@ def build(levels, n, h, corr=True, **kw):
             cj = c0 + u * s
             loc = amp * np.exp(-mu * (np.sqrt(s * s + 0.25) - 0.5))
             # near cj the bar is loc * M_{c0,u} e^{zeta^2/2} = loc * phase * M_{cj,u} e^{w^2/2}
-            ph = np.exp(1j * np.imag(np.conj(cj) * 0 + (cj * np.conj(c0))))
-            # determine the phase numerically and exactly from the value at cj
-            val_bar = np.exp((s ** 2) / 2 + cj * np.conj(c0) - abs(c0) ** 2 / 2 - abs(cj) ** 2 / 2)
-            ph = val_bar / abs(val_bar)
+            ph = np.exp(1j * np.imag(cj * np.conj(c0)))
             if corr:
                 tr.place(V, c, cj, u, loc * ph)
             rec(k + 1, cj, 1j * u, loc * ph * np.exp(-h))
@@ -250,9 +245,32 @@ def analyse(tr, lam, seed, Rx, Ry, grid=0.2, verbose=True, name=""):
     return dict(F=F, zeros=zeros, mx=mx, sd=sd, p=mx[p], area=area, M=len(basins), near=near, A=A, Z=Z)
 
 
+def crest_fraction(R, tr, off=0.15):
+    """share of the points on the crests (offset 0, +-off; 1.5 away from the ends) whose ascending curve ends at p."""
+    pts = []
+    for (c0, u, ell, _) in tr.bars:
+        t = np.arange(-ell + 1.5, ell - 1.5 + 1e-9, 0.25)
+        for o in (-off, 0, off):
+            pts.append(c0 + u * (t + 1j * o))
+    z = np.concatenate(pts)
+    e = flow(R["F"], z, +1)
+    return np.mean(np.abs(e - R["p"]) < 0.25)
+
+
+TREES = {
+    "A: root 9, 2 children of half-length 5": ([(9, .06, [-5, 5]), (5, .06, [])], 13, 9),
+    "B: root 16, 4 children of half-length 5": ([(16, .06, [-12, -4, 4, 12]), (5, .06, [])], 19, 9),
+    "C: root 12, 2 children (8), 4 grandchildren (4)": ([(12, .06, [-8, 8]), (8, .06, [-4, 4]), (4, .06, [])], 15, 12),
+}
+
 if __name__ == "__main__":
-    for n in (1, 2, 3, 4):
-        for h in (2.0,):
-            for reg in (1e-4, 1e-6, 1e-8):
-                V, c, err, nrm = junction(n, h, reg=reg)
-                print("junction n=%d h=%.1f reg=%.0e: largest relative error near the crests %.2e, coefficient norm %.2f" % (n, h, reg, err, nrm))
+    h = 2.0
+    for name, (lev, Rx, Ry) in TREES.items():
+        print(name)
+        for corr, n in ((False, 1.5), (True, 1.5)):
+            tr, a, nrm = build(lev, n, h, corr=corr)
+            v, c = np.concatenate(tr.v), np.concatenate(tr.c)
+            for lam in ((1e-5, 1e-4, 1e-3) if corr else (1e-5,)):
+                R = analyse(tr, lam, 7, Rx, Ry, name="with P" if corr else "without P")
+                print("      share of crest points that ascend to p: %.3f" % crest_fraction(R, tr))
+        print(flush=True)

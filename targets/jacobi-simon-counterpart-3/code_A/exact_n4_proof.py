@@ -1,8 +1,8 @@
 """Exact verification for Theorem 1 (theta_0 = pi/4).  Everything is a finite computation with rational polynomials.
 (1) The 8-periodic real Verblunsky coefficients (u, v, 0, -v, -u, -v, 0, v): Geronimus coefficients of the Szego image,
     periodic and antiperiodic characteristic polynomials (factorizations).
-(2) Gap at -sqrt2 for the single harmonic u = 2c, v = sqrt2 c: the inequality G >= 2 sqrt2 c^3 (0 < c <= 1/2),
-    via s1 s2 <= 2(1 - 3c^2) and (s1 + s2)^2 <= 8(1 - c^2)^2.
+(2) Gap at -sqrt2 for the single harmonic u = 2c, v = sqrt2 c: the inequality G >= 2 sqrt2 c^3 (1 - c^2) (0 < c <= 1/4),
+    via s1 s2 <= 2(1 - 3c^2) and (s1 + s2)^2 <= 8(1 - x), x = 2c^2(1 - c^2), and (1 - x)^(-1/2) >= 1 + x/2.
 (3) Gap at -sqrt2 for the corrected harmonic u = 2c - c^3, v = sqrt2 (c + c^3/2): Taylor series starts with c^5.
 (4) Gap at sqrt2 for the single harmonic: 4 sqrt2 c + O(c^3)."""
 import sympy as sp
@@ -55,7 +55,11 @@ S1, S2 = sp.expand(((1 + u) * (2 - v ** 2 * (1 - u))).subs(sub)), sp.expand(((1 
 print('(2) s1^2 =', S1, ';  s2^2 =', S2)
 print('    s1^2 + s2^2 =', sp.expand(S1 + S2), ';  s1^2 s2^2 =', sp.expand(S1 * S2))
 print('    (1-3c^2)^2 - (s1 s2/2)^2 =', sp.factor(sp.expand((1 - 3 * c ** 2) ** 2 - S1 * S2 / 4)))
-print('    8(1-c^2)^2 - (s1^2 + s2^2 + 4(1 - 3c^2)) =', sp.factor(sp.expand(8 * (1 - c ** 2) ** 2 - (S1 + S2 + 4 * (1 - 3 * c ** 2)))))
+print('    8(1 - 2c^2(1-c^2)) - (s1^2 + s2^2 + 4(1 - 3c^2)) =', sp.expand(8 * (1 - 2 * c ** 2 * (1 - c ** 2)) - (S1 + S2 + 4 * (1 - 3 * c ** 2))))
+Gf = sp.lambdify(c, 8 * c / (sp.sqrt(S1) + sp.sqrt(S2)) - 2 * sp.sqrt(2) * c - 2 * sp.sqrt(2) * c ** 3 * (1 - c ** 2), 'mpmath')
+import mpmath as mp
+mp.mp.dps = 40
+print('    min over c = j/4000, 1 <= j <= 1000, of (G - 2 sqrt2 c^3(1-c^2))/c^5 (sanity check, should be > 0):', mp.nstr(min(Gf(mp.mpf(j) / 4000) / (mp.mpf(j) / 4000) ** 5 for j in range(1, 1001)), 6))
 G = 8 * c / (sp.sqrt(S1) + sp.sqrt(S2)) - 2 * sp.sqrt(2) * c
 print('    Taylor series of the gap at -sqrt2:', sp.series(G, c, 0, 8))
 # (3) corrected harmonic

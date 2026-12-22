@@ -45,4 +45,4 @@ The printed question asks for a smaller power than 15; the power 3 + γ was reco
 
 Recorded on the sheet N087. The earlier theorem (`targets/nodal-concentration/AUDIT.md`, paper `paper/nodal-concentration`) stays on the sheet, because it is uniform in n.
 
-**Paper.** `paper/nodal-concentration-exponent` (draft 1, 22 December 2026, before the paper audits): complete proofs, Section 4 of the constructor with simplification S1, lower bound from the blind reconstruction (S2).
+**Paper.** `paper/nodal-concentration-exponent` (final, version 1.1, 22 December 2026, 04:50 PT; both paper audits ACCEPT WITH FIXES, all fixes applied): complete proofs, Section 4 of the constructor with simplification S1, lower bound from the blind reconstruction (S2). Theorems 1 and 4 have the power 3/2 of the logarithm there, in place of 5/2 (proposed by paper auditor 2, one independent check: `SECOND_CHECK_optional.md` in that folder).

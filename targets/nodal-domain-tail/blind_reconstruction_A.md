@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) of the statements of target `nodal-domain-tail` (N093)
 
-22 December 2026. Started 03:23 PT, first version 04:03 PT; time of this version: see the end of the file.
+22 December 2026 (Pacific time). Started 03:23, verdict table 04:03, all proofs on file 04:14, corrections after re-reading 04:38, literature search 04:39–04:50; time of the final version: see the end of the file.
 
 Only `blind_statements_A.md` (md5 07c5b80a558e3ec68360d636076b8d07) was read in the target folder. Not opened: the constructor, audit, sketch, note and code files of the target, the sheet N093, the git history. The literature search (Section 10) was made after Sections 1–9 were on file.
 
@@ -215,7 +215,7 @@ Let N ∈ ℕ and p_j ∈ γ with |p_j| = 1+2j/N, j = 1,…,N. Move p_j to a nea
 
 ## 9. Tests, special cases, weakest points
 
-*Programs* (`code_blind_A/`, evidence only). `check_function_U.py`: the identity of Lemma 2.1(d) for 200 random states by quadrature, largest relative error 6·10^{−13}; 𝒰 ≥ 0; the quartic equation at η. `lattice_mc.py`: (1) for 20 000 random 25×25 environments the exploration gives the same projections as a breadth-first search of the cluster; (2) 4·10⁶ samples of the exact chain: P(σ reaches T)·T^η = 0.6816, 0.6823, 0.6825, 0.6836, 0.6842, 0.6841, 0.6832 for T = 10², …, 10⁸ (statistical errors 0.0006–0.0018).
+*Programs* (`code_blind_A/`, evidence only). `check_function_U.py`: the identity of Lemma 2.1(d) for 200 random states by quadrature, largest relative error 6·10^{−13}; 𝒰 ≥ 0; the quartic equation at η. `lattice_mc.py`: (1) for 20 000 random 25×25 environments the exploration gives the same projections as a breadth-first search of the cluster; (2) 4·10⁶ samples of the exact chain: P(σ reaches T)·T^η = 0.6816, 0.6823, 0.6825, 0.6836, 0.6842, 0.6841, 0.6832 for T = 10², …, 10⁸ (statistical errors 0.0006–0.0018). `gaussian_mc.py`: the field of Theorem A itself, 2500 independent realizations with 100 starting points each, P(max(|I|,|J|) > R) for R ≤ 10⁴. Local exponents between R = 10^{2.5}, 10³, 10^{3.5}, 10⁴: for two kernels with positive covariances 0.154, 0.158, 0.152 (errors 0.001–0.003), in agreement with η = 0.158; for two oscillating kernels (−r_i up to about 0.4) 0.185, 0.181, 0.166 (errors 0.002–0.004), after a maximum 0.200 near R = 50. The slow decrease in the second case is the expected effect of deep minima next to high maxima, whose relative size is of order R^{−(1−ρ)/(1+ρ)} up to logarithms, ρ = max(−r_i). The data do not contradict Theorem A, but for oscillating covariances they alone would not determine the exponent.
 
 *Special and degenerate cases.* (1) The statement of Theorem A does not depend on the ratio of the λ_i: in a column phase only the ratio of the rates of obstacles and records matters, and both have the factor c₁. (2) Equal variances are necessary for the exponent: with ∫q₁² ≠ ∫q₂² the levels p(u) of the two processes scale differently, and the ratio of the rates in the rows is a power of the ratio in the columns; this is another chain, which I did not study. (3) If β ≤ ½, the integrals ∫q_i² may diverge; for ½ < β < 1 the covariance may decay only like |t|^{1−2β}; the decay enters only through 4.1. (4) If q_i is such that −r_i(t) is close to 1 for some t, then a high maximum comes with a deep minimum nearby. This is harmless, because the two levels of the chain are comparable during one step (5.4); without the restarts of 5.6 it would not be. (5) In Proposition C, P{n ≥ 1} = ½, so the bounds are not vacuous for small k. (6) Proposition B(i) for F(x) = ξ₁cos x₁+ξ₂sin x₁ with independent standard normal ξ₁, ξ₂: the components are strips of infinite diameter, and the probability is 1. An example with small diameters of all components in the plane would contradict Lemma 8.1; the lemma does not use that the field is Gaussian.
 
@@ -244,3 +244,5 @@ Let N ∈ ℕ and p_j ∈ γ with |p_j| = 1+2j/N, j = 1,…,N. Move p_j to a nea
 **Verdict on novelty.** Theorem A: new as far as I could see, with the exponent known from additive Brownian motion. Proposition C: the statement for the whole plane was not found; it follows from a known chain. Proposition B: elementary, not found in this form.
 
 The search did not show any text from the public copy of this repository.
+
+Final version of 04:51 PT, 22 December 2026.

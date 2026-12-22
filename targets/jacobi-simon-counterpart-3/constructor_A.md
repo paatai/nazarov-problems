@@ -7,7 +7,7 @@ Work started 02:36 PT, main result complete 05:20 PT, Tuesday 22 December 2026.
 **STATUS: PARTIAL.** The natural criterion (Lukic's decomposition of the coefficients into pieces that oscillate at the zeros of A) is **disproved in both directions**:
 (1) for every A ≥ 0 with a zero of multiplicity ≥ 6 at √2 and A(−√2) ≠ 0 (Theorem 1);
 (2) for every A ≥ 0 with a zero of multiplicity ≥ 4 at 1, a zero of multiplicity ≥ 2 at the edge 2, and A(−1) ≠ 0 (Theorem 2).
-In both examples the condition becomes correct after adding one explicit cubic term, the third-order normal form 𝒩_3 of the critical pieces. We state the corrected criterion as Conjecture C (multiplicities ≤ 6 inside, ≤ 2 at ±2). A characterization of Λ_A(J) < ∞ for general A and general J is **not** proved.
+In both examples the functional becomes finite when one explicit cubic term is added to the coefficients, the third-order normal form 𝒩_3 of the critical pieces. We state the corrected criterion as Conjecture C (multiplicities ≤ 6 inside, ≤ 2 at ±2); it is supported by exact and numerical computations. A characterization of Λ_A(J) < ∞ for general A and general J is **not** proved.
 
 ---
 
@@ -54,7 +54,7 @@ So (LJ) fails for A in both directions. By Fact 0 with A = (x−√2)⁶, Lukic'
 
   (1 − cos(θ−π/4))³ (1 − cos(θ+π/4))³ (1 − cos θ)(1 + cos θ).  (1.3)
 
-(The same with √2 and −√2 exchanged: replace α_n by (−1)^nα_n, which rotates μ_α by π and J by −J up to signs.)
+(The same holds with √2 and −√2 exchanged: replace α_n by (−1)^{n+1}α_n. By (1.1) this changes q_m into −q_m and leaves p_m unchanged, so it changes J into a matrix unitarily equivalent to −J.)
 
 **Theorem 2.** Let A have a zero of multiplicity μ(2) ≥ 2 at 2 and a zero of multiplicity μ(1) ≥ 4 at 1, and let A(−1) ≠ 0 (for example A = (2−x)²(x−1)⁴); other zeros are arbitrary. Let s_0 > 1/8, s_1 > 1/6, 2s_0 + 4s_1 ≤ 1 (for example s_0 = 0.13, s_1 = 0.17), let b_0, c_0 > 0 be small, b_n = b_0(n+1)^{−s_0}, c_n = c_0(n+1)^{−s_1}, and
 
@@ -67,7 +67,7 @@ So (LJ) fails in both directions already for an interior zero of multiplicity 4,
 
 ### 1.3 The right statement
 
-For w_1, w_2, w_3 ∈ 𝕋 (unit circle) put c(w_1,w_2,w_3) = w_1w_2/((1 − w_2w_3)(1 − w_1w_2)). For sequences β = (β^{(k)}) let
+For w_1, w_2, w_3 ∈ 𝕋 (unit circle) put c(w_1,w_2,w_3) = w_1w_2/((1 − w_2w_3)(1 − w_1w_2)). For sequences β = (β^{(k)}), with β^{(k')} = \overline{β^{(k)}} if θ_{k'} = −θ_k (so β^{(k)} is real at 0 and π), let
 
   𝒩_3(β)_n = Σ c(e^{−iθ_{k_1}}, e^{−iθ_{k_2}}, e^{−iθ_{k_3}}) β^{(k_1)}_n β^{(k_2)}_n β^{(k_3)}_n,  (1.4)
 
@@ -78,16 +78,16 @@ where the sum is over all ordered triples of critical points for which θ_{k_1}+
   α = Σ_kβ^{(k)} + 𝒩_3(β) + ρ with β^{(k)} as in (1.2) and ρ ∈ ℓ².
 
 *Remarks.* (i) In Theorem 1, with β^{(±)}_n = c_0r_ne^{∓iπn/4}, one gets 𝒩_3(β)_n = −c_0³r_n³cos(3πn/4); in Theorem 2, with β^{(0)}_n = b_n, β^{(±)}_n = c_ne^{∓iπn/3}, 𝒩_3(β)_n = −4b_nc_n²cos(2πn/3). These are exactly the corrections that make the functional finite.
-(ii) If Σ_{i=1}^3 1/(m_{k_i}+1) ≥ 1 for every triple in (1.4), then 𝒩_3(β) ∈ ℓ² by Hölder, and Conjecture C reduces to (LJ). This is the case if all interior multiplicities are at most 4 and A(±2) ≠ 0; so for these A (LJ) stays the conjectured criterion (it is consistent with the recorded Theorems 8 and 9 of the sheet). For an interior zero of multiplicity 6 at 2cos θ_0 the correction is needed if 3θ_0 is noncritical, that is, if x_0 ∉ {0, 1, −1} and A(2cos 3θ_0) ≠ 0; for x_0 = 0 or ±1 the third-order combinations of ±θ_0 are critical.
+(ii) If Σ_{i=1}^3 1/(m_{k_i}+1) ≥ 1 for every triple in (1.4), then 𝒩_3(β) ∈ ℓ² by Hölder, and Conjecture C reduces to (LJ). This is the case if all interior multiplicities are at most 4 and A(±2) ≠ 0; so for these A (LJ) stays the conjectured criterion (it is consistent with the recorded Theorems 8 and 9 of the sheet). For an interior zero x_0 = 2cos θ_0 of multiplicity 6, 𝒩_3(β) is in general not in ℓ² if 3θ_0 is noncritical, that is, if x_0 ∉ {0, 1, −1} and A(2cos 3θ_0) ≠ 0; for x_0 = 0 or ±1 all third-order combinations of ±θ_0 are critical.
 (iii) For larger multiplicities the normal form must be continued to the odd orders ≤ max m_k, with terms that contain the variations (S − e^{−iθ_k})^jβ^{(k)}; we do not write it down.
 (iv) For general J ∈ 𝒥 (no Szegő preimage) the same statement should hold locally, with dj replaced by the third-order Taylor polynomial of the map (1.1) applied to Σβ^{(k)} + 𝒩_3(β); we have not tested this form.
 
 ### 1.4 Numerical facts [numerical]
 
-- **(N1)** One harmonic: α_n = 2c cos(θ_0n + τ), θ_0 = πl/N, nine pairs (N, l) with N ≤ 11: no gap of the image J has order c²; the gap at 2cos 3θ_0 is κc³, κ = 2|sin 3θ_0|/sin²θ_0 (agreement 10^{−3} or better), and the correction −c³cos(3(θ_0n+τ))/(2sin²θ_0) (this is 𝒩_3) makes it O(c⁵).
+- **(N1)** One harmonic: α_n = 2c cos(θ_0n + τ), θ_0 = πl/N, nine pairs (N, l) with N ≤ 11: no gap of the image J has order c²; the gap at 2cos 3θ_0 is κc³, κ = 2|sin 3θ_0|/sin²θ_0 (relative deviation at most 5·10^{−5}), and the correction −c³cos(3(θ_0n+τ))/(2sin²θ_0) (this is 𝒩_3) makes it O(c⁵).
 - **(N2)** Several harmonics with random complex amplitudes, 8 configurations, N ≤ 12: every noncritical gap is 8|sin t||T|c³ + O(c⁵) at 2cos t, T = Σ c(w_1,w_2,w_3)a_1a_2a_3 over the triples with w_1w_2w_3 = e^{it} (relative deviation at most 3·10^{−4}); adding 𝒩_3 makes all noncritical gaps O(c⁵) and the edges O(c^{10}).
 - **(N3)** Constant plus harmonic: the gap at 2cos 2θ_0 is 4|sin 2θ_0||b|c²/sin²(θ_0/2) to leading order. For θ_0 = π/3 this is 8√3|b|c², in agreement with the exact value √192|b|c² of Lemma 2.
-- **(N4)** The sum rule itself for A = (x−√2)⁶: the dyadic block sums for α grow from some block on, those for α' decay with ratios close to the predicted 0.92.
+- **(N4)** The sum rule itself for A = (x−√2)⁶ and s = 0.14 (`sum_rule_growth.py`): the dyadic block sums for α increase and are positive from the seventh block on (their ratios decrease towards the predicted 2^{1−6s} = 1.117); those for α' are negative and decrease in absolute value, with ratios increasing towards the predicted 2^{1−8s} = 0.920.
 
 ---
 
@@ -104,7 +104,8 @@ where the sum is over all ordered triples of critical points for which θ_{k_1}+
 | Remark (ii) (Hölder part) | [proved]; that the correction is needed otherwise: proved only in the cases of Theorems 1 and 2 |
 | Conjecture C | conjecture |
 | (N1)–(N4) | [numerical] |
-| Failed approaches | Section 6 |
+| Direct check of the actual sequences (Geronimus relations, local matrices J_k, k up to 10⁶; `local_gaps_check.py`): the gaps at −√2 and −1 agree with 2√2c_k³ and √192·b̂_kĉ_k² for α, and with O(k^{−s−1}) and √192·|b̂_k|³ĉ_k² for α', α'' | [numerical] |
+| Approaches tried | Section 6 |
 
 ---
 
@@ -131,7 +132,7 @@ and the periodic and antiperiodic characteristic polynomials are
   Q_1 = E² − 2v(1−u)E − 2(1+u) + 2v²(1−u) with roots v(1−u) ± s_1, s_1² = (1+u)(2 − v²(1−u)),
   Q_2 = E² + 2v(1+u)E − 2(1−u) + 2v²(1+u) with roots −v(1+u) ± s_2, s_2² = (1−u)(2 − v²(1+u)).
 
-Consequently, for (u, v) near (0,0): the edges of σ(M_{u,v}) are exactly ±2; the gap near 0 is closed, at the point −2uv; the gaps near √2 and −√2 have the lengths
+Consequently, if |u|, |v| ≤ 1/2: the edges of σ(M_{u,v}) are exactly ±2, the gap near 0 is closed (at the point −2uv), and the gaps near √2 and −√2 have the lengths
 
   |2v + 4u/(s_1+s_2)| and |2v − 4u/(s_1+s_2)|.  (4.1)
 
@@ -141,7 +142,7 @@ On sites 0,…,3 the Floquet matrix M(κ) for κ = 0, π is real symmetric with 
   even: [[u(1−v) + ε(1+v), √P], [√P, −u(1+v) + (1−v)]],  odd: [[u(1−v) − ε(1+v), √P], [√P, −u(1+v) − (1−v)]].
 
 Computing traces and determinants: for ε = 1, even: trace 2 − 2uv, determinant −4uv, i.e. (E−2)(E+2uv); odd: trace −2 − 2uv, determinant 4uv, i.e. (E+2)(E+2uv). For ε = −1, even: trace −2v(1+u), determinant −2(1−u) + 2v²(1+u), i.e. Q_2; odd: trace 2v(1−u), determinant −2(1+u) + 2v²(1−u), i.e. Q_1. (Example: for ε = 1 the even determinant is (u(1−v)+1+v)(−u(1+v)+1−v) − P = −u²(1−v²) − 4uv + 1 − v² − (1−u²)(1−v²) = −4uv.) The roots of Q_1: v²(1−u)² − (2v²(1−u) − 2(1+u)) = 2(1+u) − v²(1−u)(1+u) = s_1²; similarly for Q_2.
-At (u,v) = (0,0) the periodic eigenvalues are −2, 0, 0, 2 and the antiperiodic ones −√2, −√2, √2, √2. So by (B3) and continuity, for small (u,v) the bands are bounded by −2 and the smaller of the two antiperiodic eigenvalues near −√2, etc.; the edges are the periodic eigenvalues ±2, the gap near 0 is the interval between the two periodic eigenvalues near 0, both equal to −2uv, and the gap near ∓√2 is the interval between the two antiperiodic eigenvalues near ∓√2. Near −√2 these are v(1−u) − s_1 and −v(1+u) − s_2, with difference 2v − (s_1 − s_2); near √2 they are v(1−u) + s_1 and −v(1+u) + s_2, with difference 2v + (s_1 − s_2). Finally s_1² − s_2² = 4u, so s_1 − s_2 = 4u/(s_1+s_2). ∎
+If |u|, |v| ≤ 1/2, then s_1², s_2² ≥ ½(2 − ¼·3/2) > 0.8, so s_1 + s_2 > 2|v|, and |2uv| < 2. Hence the periodic eigenvalues in increasing order are −2, −2uv, −2uv, 2, and the two smaller antiperiodic eigenvalues are v(1−u) − s_1 and −v(1+u) − s_2, the two larger ones v(1−u) + s_1 and −v(1+u) + s_2. By (B3) the bands are bounded by −2 and λ_1^A, by λ_2^A and −2uv, by −2uv and λ_3^A, and by λ_4^A and 2 (λ_j^A the antiperiodic eigenvalues in increasing order). So the edges are ±2, the gap at −2uv is closed, and the other two gaps have the lengths |2v − (s_1 − s_2)| (near −√2) and |2v + (s_1 − s_2)| (near √2). Finally s_1² − s_2² = 4u, so s_1 − s_2 = 4u/(s_1+s_2). ∎
 
 ### 4.2 The two families
 
@@ -164,7 +165,7 @@ The sequence (2c cos(πn/4))_n is the pattern a of Lemma 1 with (u,v) = (2c, √
 
 ### 4.3 The local periodic matrices
 
-Let α be one of the two sequences of Theorem 1, J = J(α), and N = 4. By (1.1), the coefficients p_m, q_m with 4k < m ≤ 4k+4 depend only on α_n with 8k−1 ≤ n ≤ 8k+8. Put c_k = c_0r_{8k}. For these n, |r_n − r_{8k}| = O(k^{−s−1}) and |r_n³ − r_{8k}³| = O(k^{−3s−1}), so α_n differs from the periodic pattern of 4.2 with c = c_k (family (A) for α, family (B) for α') by O(k^{−s−1}). Hence the coefficients of J_k differ from those of the corresponding M_{u,v} by O(k^{−s−1}), the same holds for the operator norm of the difference of the Floquet matrices for κ = 0, π, and by Weyl's inequality (B3) all edges E_±(k), a_l(k), b_l(k) of σ(J_k) differ from the corresponding points of σ(M_{u,v}) by O(k^{−s−1}). (c_k → 0, so for large k the labelling in Lemma 1 applies.) With x_1 = √2, x_2 = 0, x_3 = −√2:
+Let α be one of the two sequences of Theorem 1, J = J(α), and N = 4. By (1.1), the coefficients p_m, q_m with 4k < m ≤ 4k+4 depend only on α_n with 8k−1 ≤ n ≤ 8k+8. Put c_k = c_0r_{8k}. For these n, |r_n − r_{8k}| = O(k^{−s−1}) and |r_n³ − r_{8k}³| = O(k^{−3s−1}), so α_n differs from the periodic pattern of 4.2 with c = c_k (family (A) for α, family (B) for α') by O(k^{−s−1}). Hence the coefficients of J_k differ from those of the corresponding M_{u,v} by O(k^{−s−1}), the same holds for the operator norm of the difference of the Floquet matrices for κ = 0, π, and by Weyl's inequality (B3) all edges E_±(k), a_l(k), b_l(k) of σ(J_k) differ from the corresponding points of σ(M_{u,v}) by O(k^{−s−1}). (For large k the ordered eigenvalues of J_k and M_{u,v} are close to those of the free matrix, so the gaps correspond to each other.) With x_1 = √2, x_2 = 0, x_3 = −√2:
 
   |E_±(k) ∓ 2| = O(k^{−s−1}); g_2(k) = O(k^{−s−1}), d_2(k) = O(k^{−2s}+k^{−s−1}); g_1(k)+d_1(k) = O(k^{−s}).  (4.2)
 
@@ -218,7 +219,7 @@ H is real-analytic in (B,C) near (0,0) (r and Π are square roots of functions n
  - H(B,0) = 0: for c = 0 the sequence is constant, so M has constant coefficients p = 1−b², q = −2b², and no gaps (in (5.2): r³ = Π = (1−B)³).
  - H(0,C) = 0: for b = 0, det(E − M(0)) = (E−2)(E+1+3C)², so the gap near −1 is closed (in (5.2): r = 1+C, Π = (1−C)²(1−4C)).
  - ∂_CH(B,0) = 0: at C = 0, ∂_C(r³) = 3(1−B)(1+7B), ∂_CΠ = −6(1−B²), and the polynomial contributes 27B² − 18B − 9; the sum 3(1−B)(1+7B) + 27B² − 18B − 9 + 6(1−B²) vanishes identically.
- - the coefficient of BC² in the Taylor expansion of H is 72.
+ - the coefficient of BC² in the Taylor expansion of H is 72 (by hand: it is 21 in r³, −9 in Π, and 42 in the polynomial).
 So H = BC²K_0(B,C) with K_0 real-analytic, K_0(0,0) = 72, hence H ≥ 36b²c⁴ for small b, c, and by (5.1) g_2 ≥ (16·36/7)^{1/2}|b|c² ≥ 9|b|c².
 
 *(ii)* For e = −2bc² the functions H, H_1, E_1, E_+, E_- are real-analytic in (b,c) near 0. Their Taylor expansions to total degree 10, computed exactly (`corrected_mixed_n3b.py`), are
@@ -233,16 +234,16 @@ where O(11) denotes a function bounded by a constant times (|b|+|c|)^{11}. (With
 
 ### 5.2 End of the proof
 
-*Local matrices.* Let α be one of the two sequences of Theorem 2 and J = J(α). By (1.1), p_m, q_m with 3k < m ≤ 3k+3 depend on α_n with 6k−1 ≤ n ≤ 6k+6. Put b_k = b_{6k}, c_k = c_{6k} (as in the theorem) and e_k = 0 for α, e_k = −2b_kc_k² for α''; put s = min(s_0,s_1). As in 4.3, the coefficients of J_k and the edges and gaps of σ(J_k) differ from those of M_{b_k,c_k,e_k} by O(k^{−s−1}), and the assumption of (B1) holds with N = 3; x_1 = 1, x_2 = −1.
+*Local matrices.* Let α be one of the two sequences of Theorem 2 and J = J(α). By (1.1), p_m, q_m with 3k < m ≤ 3k+3 depend on α_n with 6k−1 ≤ n ≤ 6k+6. Let b̂_k = b_{6k} and ĉ_k = c_{6k} be the values of the amplitudes there, ê_k = 0 for α, ê_k = −2b̂_kĉ_k² for α'', and s = min(s_0,s_1). As in 4.3, the coefficients of J_k and the edges and gaps of σ(J_k) differ from those of M_{b̂_k,ĉ_k,ê_k} by O(k^{−s−1}), and the assumption of (B1) holds with N = 3; x_1 = 1, x_2 = −1.
 
-*(a).* By Lemma 2 (i), g_2(k) ≥ 9b_kc_k² − O(k^{−s−1}) ≥ 4b_kc_k² for large k, because s_0+2s_1 ≤ 1/2 < s+1. As A(−1) ≠ 0, the term of (B1) at x_2 is at least 16b_k²c_k⁴ ≥ const·k^{−2s_0−4s_1}, and 2s_0+4s_1 ≤ 1. So Λ_A(J(α)) = ∞.
-Condition (1.2): the critical points are 0 with m = μ(2)+1 ≥ 3, ±π/3 with m = μ(1)/2 ≥ 2, π, and possibly others. Take β^{(0)}_n = b_n, β^{(±π/3)}_n = c_ne^{∓iπn/3}, and 0 at the others. (S−1)^mb_n = O(n^{−s_0−m}) and b ∈ ℓ^{2μ(2)+4} because (2μ(2)+4)s_0 ≥ 8s_0 > 1; (S − e^{∓iπ/3})^m β^{(±π/3)} ∈ ℓ² as before, and β^{(±π/3)} ∈ ℓ^{μ(1)+2} because (μ(1)+2)s_1 ≥ 6s_1 > 1.
+*(a).* By Lemma 2 (i), g_2(k) ≥ 9b̂_kĉ_k² − O(k^{−s−1}) ≥ 4b̂_kĉ_k² for large k, because s_0+2s_1 ≤ 1/2 < s+1. As A(−1) ≠ 0, the term of (B1) at x_2 is at least 16b̂_k²ĉ_k⁴ ≥ const·k^{−2s_0−4s_1}, and 2s_0+4s_1 ≤ 1. So Λ_A(J(α)) = ∞.
+Condition (1.2): the critical points are 0 with m = μ(2)+1 ≥ 3, ±π/3 with m = μ(1)/2 ≥ 2, π, and possibly others. Take β^{(0)}_n = b_n, β^{(±π/3)}_n = c_ne^{∓iπn/3}, and 0 at the others. (S−1)^mb_n = O(n^{−s_0−m}) and b ∈ ℓ^{2μ(2)+4} because (2μ(2)+4)s_0 ≥ 8s_0 > 1; (S − e^{∓iπ/3})^m β^{(±π/3)} ∈ ℓ² as in 4.4 (a), and β^{(±π/3)} ∈ ℓ^{μ(1)+2} because (μ(1)+2)s_1 ≥ 6s_1 > 1.
 
-*(b).* Write R_k = (b_k+c_k)^{11} = O(k^{−11s}) and Θ_k = k^{−s−1} for the error from 5.2 (squares of Θ_k are summable, 11s > 11/8 > 1). By Lemma 2 (ii):
- - |E_+(k)−2|^{μ(2)+2} ≤ C(b_k^{2μ(2)+4} + R_k + Θ_k²), and Σb_k^{2μ(2)+4} < ∞ because (2μ(2)+4)s_0 > 1;
- - |E_-(k)+2|^{μ(−2)+2} ≤ C(c_k^{12} + R_k + Θ_k²), summable;
- - gap at 1: g_1(k)+d_1(k) ≤ C(c_k + b_k² + R_k^{1/2} + Θ_k) (E_1 lies in the gap or is the closed gap, so d_1 ≤ |E_1−1| + g_1), so g_1²(g_1+d_1)^{μ(1)} ≤ C(c_k^{μ(1)+2} + b_k^{2μ(1)+4} + R_k + Θ_k²), summable since 6s_1 > 1 and 12s_0 > 1;
- - gap at −1: g_2(k)² ≤ C(b_k⁶c_k⁴ + R_k + Θ_k²), summable since 6s_0+4s_1 > 1.
+*(b).* Put R_k = (b̂_k+ĉ_k)^{11} = O(k^{−11s}) and Θ_k = k^{−s−1}; ΣR_k < ∞ since 11s > 11/8, and ΣΘ_k² < ∞. By Lemma 2 (ii), for large k:
+ - |E_+(k)−2|^{μ(2)+2} ≤ C(b̂_k^{2μ(2)+4} + R_k + Θ_k²), and Σb̂_k^{2μ(2)+4} < ∞ because (2μ(2)+4)s_0 > 1;
+ - |E_-(k)+2|^{μ(−2)+2} ≤ C(ĉ_k^{12} + R_k + Θ_k²), summable;
+ - gap at 1: g_1(k)+d_1(k) ≤ C(ĉ_k + b̂_k² + R_k^{1/2} + Θ_k) (E_1 lies in the gap or is the closed gap, so d_1 ≤ |E_1−1| + g_1), so g_1²(g_1+d_1)^{μ(1)} ≤ C(ĉ_k^{μ(1)+2} + b̂_k^{2μ(1)+4} + R_k + Θ_k²), summable since 6s_1 > 1 and 12s_0 > 1;
+ - gap at −1: g_2(k)² ≤ C(b̂_k⁶ĉ_k⁴ + R_k + Θ_k²), summable since 6s_0+4s_1 > 1.
 So by (B1) Λ_A(J(α'')) < ∞.
 P_A(S)α'' ∉ ℓ²: P_A(S)α ∈ ℓ² as in (a). The frequencies ±2π/3 are not critical (2cos(2π/3) = −1, A(−1) ≠ 0), so P_A(S)(b_nc_n²cos(2πn/3)) = |P_A(e^{2iπ/3})|b_nc_n²cos(2πn/3+φ) + O(n^{−s_0−2s_1−1}) is not in ℓ², because Σb_n²c_n⁴ = ∞ (2s_0+4s_1 ≤ 1). ∎
 
@@ -259,18 +260,18 @@ Exact instances: for one real harmonic at ±θ_0, only w³ and w̄³ are noncrit
 ### 6.2 The three suggested approaches
 
 - **(iii) Direct computation (resolvent/Floquet).** This is what works here: Theorem 6 reduces the question, for coefficients of bounded variation modulo a period, to the gaps of the local periodic matrices, and the natural criterion controls only the gaps at the critical energies. It gives the counterexamples and predicts the correction.
-- **(i) Inductive renormalisation (removing one zero at a time).** Folding with the Chebyshev polynomial T_N(J) moves the zeros 2cos(πl/N) to the edges ±2. For x⁴ this is one of the two proofs of Theorem 8. For multiplicity 6 it does not remove the obstruction: the folded matrix is a block Jacobi matrix, and the third-order gap at 2cos 3θ_0 becomes a gap of the folded matrix at a noncritical energy. We did not find a renormalisation that avoids the normal form.
+- **(i) Inductive renormalisation (removing one zero at a time).** Folding with the Chebyshev polynomial T_N(J) moves the zeros 2cos(πl/N) to the edges ±2; for x⁴ the proof of Theorem 8 in the sheet uses the folded matrix 2−J². For multiplicity 6 it does not remove the obstruction (heuristically): the folded matrix is a block Jacobi matrix, and the third-order gap at 2cos 3θ_0 becomes a gap of the folded matrix at a noncritical energy. We did not find a renormalisation that avoids the normal form.
 - **(ii) Large deviations and gems.** In the sum rules of Breuer–Simon–Zeitouni and Yan the sextic coefficient of a mixed resonance is the value of the weight at the three-wave point (Yan, Lemma 4.1). This is the same obstruction as in 6.1, seen from the coefficient side; we used it only as a cross-check.
 
 ### 6.3 What is not proved
 
-Conjecture C is open even for coefficients of bounded variation modulo a period (there it would follow from a third-order perturbation theory of the gaps for all N, uniformly in the amplitudes, which we have only checked numerically), and certainly for general J: the necessity part needs a positivity argument for the full functional like those for Theorem 8.
+Conjecture C is open even for coefficients of bounded variation modulo a period (there we expect it to follow from Theorem 6 and a third-order perturbation theory of all gaps, which we have checked only numerically), and certainly for general J: the necessity part needs a positivity argument for the full functional, like those in the proofs of Theorem 8.
 
 ---
 
 ## 7. Bearing on N149, and what remains open
 
-1. For A with a zero of multiplicity ≥ 6 at √2 and A(−√2) ≠ 0 (for example A = (x−√2)⁶), the criterion cannot be a decomposition of the coefficients into pieces that oscillate at the zeros of A with the conditions of Lukic: such a decomposition is neither sufficient nor necessary. The same holds for multiplicity 4 at 1 if A(2) = 0, A(−1) ≠ 0. By numerics (N1), (N2) the same obstruction is present for a zero of multiplicity 6 at every 2cos θ_0 with 3θ_0 noncritical.
+1. For A with a zero of multiplicity ≥ 6 at √2 and A(−√2) ≠ 0 (for example A = (x−√2)⁶), the criterion cannot be a decomposition of the coefficients into pieces that oscillate at the zeros of A with the conditions of Lukic: such a decomposition is neither sufficient nor necessary. The same holds for multiplicity 4 at 1 if A(2) = 0, A(−1) ≠ 0. By the numerics (N1), (N2) the same obstruction occurs for a zero of multiplicity 6 at 2cos θ_0 for all θ_0 = πl/N that we tested with 3θ_0 noncritical.
 2. The right criterion must contain the third-order normal form 𝒩_3 (Conjecture C), and for multiplicities > 6 higher-order terms. Theorems 1 and 2 show in particular that the condition on the coefficients is genuinely nonlinear at third order; the quadratic correction of Theorem 8 is not enough.
 3. Open: Conjecture C, for general J and even for bounded variation modulo a period; the natural criterion (LJ) for interior zeros of multiplicity 4 at general points and A(±2) ≠ 0; multiplicities > 6; and the version for J with eigenvalues outside [−2,2] (remark (iv) in 1.3).
 
@@ -289,7 +290,7 @@ Searches on 22 December 2026 (arXiv, August to December 2026, and works citing L
 ## 9. Steps an auditor should attack hardest
 
 1. **(B1)**, used as a black box: that the condition in (B1) is an equivalence for these J and that the term at a noncritical gap is g² (A ≠ 0 there).
-2. **Lemma 1**: the coefficients (1.1) for the pattern (index offsets), the splitting under the reflection, and that the gap near −√2 is the difference of *one* root of Q_1 and *one* root of Q_2 (not two roots of the same factor). An independent check: numerical eigenvalues of the 4×4 Floquet matrices.
+2. **Lemma 1**: the coefficients (1.1) for the pattern (index offsets), the splitting under the reflection, and that the gap near −√2 is the difference of *one* root of Q_1 and *one* root of Q_2 (not two roots of the same factor). An independent check: numerical eigenvalues of the 4×4 Floquet matrices (`local_gaps_check.py` does this for the actual sequences).
 3. **The indexing of the Geronimus relations** (1.1) and the claim that J_k uses exactly α_n, 8k−1 ≤ n ≤ 8k+8.
 4. **Lemma 2 (ii)**: the exact Taylor coefficients (degree ≤ 10) of H, H_1, E_±, and that the gap lengths are controlled by H, H_1 through (5.1).
 5. The claim that α' (resp. α'') does not satisfy (1.2): P_A(S)α' ∉ ℓ² needs that 3π/4 (resp. 2π/3) is not critical, that is, A(−√2) ≠ 0 (resp. A(−1) ≠ 0).
@@ -299,11 +300,20 @@ Searches on 22 December 2026 (arXiv, August to December 2026, and works citing L
 
 ## 10. Proposed sheet text (LaTeX)
 
+Status line (``Our progress''), replace the last sentence ``Open: general $J$ for all other $A$ with a zero of multiplicity at least $4$ in $[-2,2]$.'' by:
+
+```latex
+For multiplicity at least $6$ at $\sqrt2$, and for multiplicity at least $4$ at $1$ together with a zero at $2$, the natural criterion (the analogue of Lukic's modified conjecture: a decomposition of the
+coefficients into pieces that oscillate at the zeros of $A$) is false in both directions; a corrected criterion with an explicit cubic term is stated as a conjecture (Theorems~10 and~11).
+Open: a characterization for general $J$ for all other $A$ with a zero of multiplicity at least $4$ in $[-2,2]$.
+```
+
 Insert after Theorem 9 and the paragraph following it:
 
 ```latex
 \medskip\noindent\textbf{Decomposition of the coefficients.} Let $\alpha=(\alpha_n)_{n\ge0}$ be real with $|\alpha_n|<1$ and $\alpha_n\to0$, and let
-$J(\alpha)$ be the Jacobi matrix of the image of the measure with Verblunsky coefficients $\alpha$ under $e^{i\theta}\mapsto2\cos\theta$; with $\alpha_{-1}=-1$,
+$J(\alpha)$ be the Jacobi matrix of the image of the measure with Verblunsky coefficients $\alpha$ under $e^{i\theta}\mapsto2\cos\theta$; let $w$ be the density of its absolutely continuous part
+with respect to $\frac{d\theta}{2\pi}$. With $\alpha_{-1}=-1$,
 \begin{equation}\label{eq:ger}
 p_m^2=(1-\alpha_{2m-3})(1-\alpha_{2m-2}^2)(1+\alpha_{2m-1}),\qquad q_m=(1-\alpha_{2m-1})\alpha_{2m}-(1+\alpha_{2m-1})\alpha_{2m-2}
 \end{equation}

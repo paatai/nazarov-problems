@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `neighbour-tail-lower` (problem N066)
 
-First version 22 December 2026, 04:34 PT; final version @TIME@ PT. Audited file: `constructor_A.md`, md5 70989434fde921c331ade4e5b2ed5fa3 (389 lines); statements: `blind_statements_A.md`, md5 2995fa9e8d9c4dd9f46fe11bcbbe12d8. Both files did not change during the audit. The blind reconstruction was not opened before this file was final.
+First version 22 December 2026, 04:34 PT; final version 04:51 PT. Audited file: `constructor_A.md`, md5 70989434fde921c331ade4e5b2ed5fa3 (389 lines); statements: `blind_statements_A.md`, md5 2995fa9e8d9c4dd9f46fe11bcbbe12d8. Both files did not change during the audit. The blind reconstruction was not opened before this file was final.
 
 ## 1. Verdicts
 
@@ -43,7 +43,7 @@ No mathematical fix is required. Section 5 has four remarks on wording. Status o
 *Numerical tests* (`code_audit_A/`, own code, evidence only).
 - `check_vertex.py`: Proposition 3, (4.2), (4.3) for four values of r; Lemma 4.1 for 40 random cases (perturbations, both sides, |y−ỹ| = 10^{−2}, 10^{−4}, 10^{−7}): no violation; the time grows like 0.0605·log(1/|y−ỹ|), as 1/V_yy = 0.0603 predicts (the proof uses 1/6).
 - `check_tree.py`: Lemma 5.4 with random parameters for n ≤ 7: |h| ≤ 0.5(e^{−gx}+e^{−g(p−x)/2}) if (5.1) nearly holds, g_j²|η̂| ≤ 16 in the normalization of the program, both without growth in n; distant edges contribute e^{−0.33μ_j²} (the proof uses e^{−μ_j²/100}); Lemma 5.2 by brute force for n = 7.
-- `flow_tree.cpp` (33 digits): the function (5.4) for n = 2, G = 3, μ = 22, with three free parameters and the non-symmetric angles 0.4, 1.9, −1.1. The parameters are found as in Section 7, by ascending curves only; the iteration converges to |Y_v−ỹ_v| < 2·10^{−28}. Then, as an independent test, all separatrices are followed *downwards*: the three lower ones end at the same zero a (distance < 10^{−31}, times 13.7, 20.3, 20.3; two of them pass the first saddle at a distance 1.5·10^{−7}), the three upper ones at three different zeros. @STAB@
+- `flow_tree.cpp` (33 digits): the function (5.4) for n = 2, G = 3, μ = 22, with three free parameters and the non-symmetric angles 0.4, 1.9, −1.1. The parameters are found as in Section 7, by ascending curves only; the iteration converges to |Y_v−ỹ_v| < 2·10^{−28}. Then, as an independent test, all separatrices are followed *downwards*: the three lower ones end at the same zero a (distance < 10^{−31}, times 13.7, 20.3, 20.3; two of them pass the first saddle at a distance 1.5·10^{−7}), the three upper ones at three different zeros. *Stability with fixed parameters:* I added a random entire function H with |H| ≤ ε|F| on the crests. For ε = 9·10^{−24} all three connections persist. For ε = 9·10^{−15} the short one persists and the two long ones break; for ε = 9·10^{−9} all break. This agrees with the predicted accuracy e^{−2t}: 10^{−12} for t = 13.7 and 2·10^{−18} for t = 20.3. So the accuracy that the proof asks for is not an artefact.
 
 ## 4. Literature and novelty
 
@@ -58,7 +58,7 @@ Credit is given correctly: the single crest with a small slope and the balance b
 ## 5. Remarks on wording (optional)
 
 1. Section 1: say that C is absolute but not explicit and very large, so the older explicit bound exp(−½N² log N − 4N²) keeps its interest for moderate N.
-2. Section 12: the perturbation in (9.1) is measured against F on the whole set 𝒩_e. Near a fork |F| grows by a factor of about e^{(8/3)g²} within the distance 4g/3, so a perturbation that is small only relative to |F| at the arms is not small on the stem. This is respected in the proof (the sets 𝒩_e of both edges contain the fork, and the smaller of the two bounds holds there).
+2. Section 9: it may help the reader to say that the bound (9.1) has to hold on the whole set 𝒩_e, also near its fork. A perturbation of size ε|F| at a point of an arm at the distance 4g/3 from the fork has the relative size of about εe^{(8/3)g²} on the stem (10^{13}ε for g = 3.4; a first version of my test failed for this reason). The proof respects this: near a fork the bounds for both edges hold, hence the smaller one.
 3. Section 2 above, point (1): the bound also holds for the number of saddles joined to a.
 4. Section 14: add the preprint on the mean by name when the sheet cites it.
 

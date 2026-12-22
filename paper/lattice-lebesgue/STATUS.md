@@ -11,8 +11,8 @@ Status: draft 1, before the paper audits (22 December 2026, 04:50 PT)
 
 | File | md5 |
 |---|---|
-| `main.tex` (633 lines) | `4bebbf00645eff5d9d3710b950c61e3c` |
-| `main.pdf` (14 pages) | `ea756c9beaaeab393011ae04d35760fd` |
+| `main.tex` (633 lines) | `5a6855e9db6bddc210e50eb44a061dbd` |
+| `main.pdf` (14 pages) | `37279fa3b9edb37dab52f7ddf37ca8f2` |
 | `version_3_2/main.tex` | `d1c20e21d30a21b896d3733713d6f835` |
 | `version_3_2/main.pdf` | `2933de5d92fc94ca5a2d5a0b219cf31b` |
 | `code/check_v4.py`, output `code/check_v4.txt` | `7e9fc869f39ff7b0307e3685a062b956`, `ba47cc73c611952753d90d1be74fbb86` |
@@ -29,7 +29,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | `targets/quasiperiodic-halos/lead_level_sets.md`, `audit_hostile_B.md`, `blind_reconstruction_B.md` (= BB; Theorem L) | `a93b0c95fa08109b9019b1dd3ff103a6`, `2fca1e19cbf4d4d2ce243c60931c4795`, `fbc5d194048e43224f8e9851861b1df4` |
 | `targets/quasiperiodic-halos/AUDIT.md` | `93a5483e98d3370ea98345a963771fab` |
 | version 3.2 of this paper, Section 3 (lattice form, descent) | see above |
-| sheet N223, `problem.tex` | `03e1d330523fa5d00eb62b9a13cf121b` |
+| sheet N223, `problem.tex` | `03e1d330523fa5d00eb62b9a13cf121b` (since then only the link to version 3.2 was changed: `08c62bec430d1c71c74a6ca683bf29b5`) |
 
 ## Statements and how they were checked
 
@@ -79,5 +79,5 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 
 ## For the merger
 
-- Sheet N223: the sentence on the paper (now "version 3.2, 40 pp.") and item (ix), which says "in the paper" for results of version 3; they stay in `version_3_2/`.
+- Sheet N223: the sentence on the paper points to `version_3_2/main.pdf` for now; add version 4. Item (ix) says "in the paper" for results of version 3; they stay in `version_3_2/`.
 - `REVISIONS.md`, first section.

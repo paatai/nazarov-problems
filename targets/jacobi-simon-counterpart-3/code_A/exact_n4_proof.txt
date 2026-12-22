@@ -7,7 +7,8 @@
 (2) s1^2 = 8*c**4 - 2*c**2 + 4*c + 2 ;  s2^2 = 8*c**4 - 2*c**2 - 4*c + 2
     s1^2 + s2^2 = 16*c**4 - 4*c**2 + 4 ;  s1^2 s2^2 = 64*c**8 - 32*c**6 + 36*c**4 - 24*c**2 + 4
     (1-3c^2)^2 - (s1 s2/2)^2 = -8*c**6*(2*c**2 - 1)
-    8(1-c^2)^2 - (s1^2 + s2^2 + 4(1 - 3c^2)) = -8*c**4
+    8(1 - 2c^2(1-c^2)) - (s1^2 + s2^2 + 4(1 - 3c^2)) = 0
+    min over c = j/4000, 1 <= j <= 1000, of (G - 2 sqrt2 c^3(1-c^2))/c^5 (sanity check, should be > 0): 4.24264
     Taylor series of the gap at -sqrt2: 2*sqrt(2)*c**3 + sqrt(2)*c**5 + sqrt(2)*c**7 + O(c**8)
 (3) Taylor series of the corrected gap at -sqrt2: sqrt(2)*c**7 + O(c**8)
 (4) Taylor series of the gap at sqrt2: 4*sqrt(2)*c + 2*sqrt(2)*c**3 + O(c**4)

@@ -2,52 +2,44 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/nodal-concentration-exponent
 
-Status: draft 1, before the paper audits. Tuesday 22 December 2026, 03:37 PT.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: "The optimal exponent in the exponential concentration of the number of nodal domains of random spherical harmonics". 15 pages, `amsart`, 14 references.
-- Target: `targets/nodal-concentration-exponent` (problem N087, recorded as solved on 22 December 2026; `AUDIT.md` there).
+- **Title:** The optimal exponent in the exponential concentration of the number of nodal domains of random spherical harmonics. **Version 1.1, pages:** 15, `amsart`, 17 references. **Date:** 22 December 2026, 04:49 PT.
+- **Problem:** N087 (solved). **Target:** `targets/nodal-concentration-exponent`, recorded there after a hostile audit and a blind reconstruction of level 1 (`AUDIT.md`).
+- **Paper audits:** `AUDIT_paper_1.md` a041ed246e3ddd3b00b67a18baf0518a (ACCEPT WITH FIXES, 0 fatal, 0 major, 4 minor); `AUDIT_paper_2.md` 7e0ca6e92c705dcb6b0e1ba7966c3a89 (ACCEPT WITH FIXES, 0 fatal, 0 major, 5 minor). Both read all of draft 1, `main.tex` 9458f8917d99197b66423a1abf834e75, and found all statements correct and all proofs complete.
+- **Changes against draft 1:** `REVISIONS.md` d0750ed3a828edd803b029a64bed473e (all 9 points). Optional improvement of audit 2: used after a complete second check, `SECOND_CHECK_optional.md` aa71fa2b8d7f87605dd53e1464bd7fe8.
+- **Compilation:** three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 9458f8917d99197b66423a1abf834e75 |
-| `main.pdf` | e49c0a0bf31760f6d32730d3fe582890 |
-| `targets/nodal-concentration-exponent/constructor_A.md` (with errata) | 479e412e8611cf9109a8bc2b212df520 |
-| `targets/nodal-concentration-exponent/audit_hostile_A.md` | d5fe5ad90f019cdae1fb7cae42c409b1 |
-| `targets/nodal-concentration-exponent/blind_reconstruction_A.md` | ee3da2a620507c8d55d260b9a96f8698 |
+| `main.tex` | 8a945c8d748943f3613450640d97bb32 |
+| `main.pdf` | 1fcd95a0dbfc42d089c2d1157510cc5e (changes with every build) |
 
 ## Contents
-- Theorem 1: P{|N(f_n)/n² − a| > ε} ≤ 2 exp(−cεn/log^(5/2)(1/ε)) for n ≥ n₀(ε), 0 < ε ≤ ε₀.
-- Theorem 2: P{N(f_n)/n² < a − ε} ≥ e^(−Cεn) for n ≥ n₀(ε), 0 < ε ≤ ε₀.
-- Corollary 3: p_* = 1 (every p > 1 is admissible, no p < 1).
-- Theorem 4: relative entropy at most η(2n+1) changes the mean of N by at most Cη log^(5/2)(1/η) n², n ≥ n₁(η).
+
+- Theorem 1: P{|N(f_n)/n² − a| > ε} ≤ 2 exp(−cεn/log^(3/2)(1/ε)) for 0 < ε ≤ ε₀, n ≥ n₀(ε).
+- Theorem 2: P{N(f_n)/n² < a − ε} ≥ e^(−Cεn) for 0 < ε ≤ ε₀, n ≥ n₀(ε).
+- Corollary 3: p_* = 1 (every p > 1 is admissible, no p < 1). For the lower tail alone the optimal power is 1 as well; for the upper tail alone only "at most 1" is known; p = 1 itself is open.
+- Theorem 4: relative entropy at most η(2n+1) changes the mean of N by at most Cη log^(3/2)(1/η) n², 0 < η ≤ η₀, n ≥ n₁(η) = η^(−12).
 - Proposition 3.3: the second-order entropy inequality for averages of discontinuous local functionals.
 
-## Which proof is used for which step
-| Step | Source |
-|---|---|
-| Averages, local entropies, second-order inequality (Section 3) | constructor, Sections 3.1–3.4; stated for functionals that are homogeneous of degree 0, for which the first two orders vanish exactly (this observation is from the blind reconstruction, (4.5)) |
-| Nodal lines of diameter about L (Section 4) | constructor, Section 4 (weights by the distance to the line; Jensen's formula on finitely many geodesics), but the modes of order > K are dropped and not averaged, as in the blind reconstruction (S1 of the errata). So Lemma 4.5 of the constructor (second chaos of the truncated functional) is not needed |
-| Theorems 4 and 1 (Section 5) | constructor, Section 5 |
-| Theorem 2 (Section 6) | blind reconstruction, Section 1 (nodal domains counted by 1/area, Markov's inequality, explicit density), with a Lipschitz cut-off, so that no non-degeneracy at two points is needed |
+## Deviations from the audits
 
-## Deviations from the reports (to be checked by the paper auditors)
-1. Lemma 2.3 (decay of the modes of high order) has a new short proof: Fourier coefficients of P_n(1 − 2s² sin²(φ/2)) and a shift of the contour.
-2. Lemma 2.4 (correlation of the modes at two points) is derived from the bound of Erdélyi, Magnus and Nevai for orthonormal Jacobi polynomials (Theorem 1 there; the paper itself was not accessible, the statement was compared with its quotation in arXiv:1602.08626, p. 3). A weaker constant than in the constructor's Lemma 3.3 (K^(9/2) in place of K³), which is enough. Checked numerically for K = 2, 5 and n ≤ 3200.
-3. Lemma 6.1 (number of nodal domains of large diameter) has a new elementary proof.
-4. Lemma 6.2 (continuity of the functional) is proved in full; the reports only state it.
-5. Remark 5.1 (explicit range n ≥ ε^(−13), centred at the mean) was checked only by the hostile audit (there with ε^(−5)). It is a remark; the proof consists of the conditions on n that are written in (4.1).
-6. Remark 3.4 (functionals with a second chaos) and Remark 6.5 (sharpness of Theorem 4) are contained in the constructor's report (Proposition 3.4; Step 1 of Section 6 together with Theorem 2).
-7. Not in the paper: the strategy with the Kac–Rice formula, the numerics, the remark on the random plane wave (a plan only).
+None in the fixes. Where both audits treat the same point (the two tails), the text of audit 2 is used, with one more sentence on p = 1. In Section 1.3 the words "the same scheme" became "the scheme of [NS09]", because a new sentence stands before them.
 
-## What a referee should check first
-1. Proposition 3.3: Itô's formula along the drift, the factor d/D twice, the time integrals, and that only ∫E|b_t|² dt is used.
-2. Lemma 4.4(d): the factor 1/ℓ of Lemma 3.2(c) cancels the factor ℓ of the height M = Aℓ/L.
-3. Lemma 4.1: the correspondence of the nodal lines and the size of the change.
-4. Lemma 6.3: the weak limit of the measures μ_n, the boundary points ±cos ϱ, and the passage from the sphere to the plane.
-5. Section 6.3: the order of the choices κ, A, R₀, ϱ₀, ε, then n.
-6. Section 1.3: credits.
+## Statements and their sources
 
-## Compilation
-`TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`, three runs in a scratch directory: no errors, no warnings, no undefined references, no overfull or underfull boxes. Only `main.tex`, `main.pdf` and this file are in the folder. No code belongs to the paper.
+| Paper | Source | Checked before in |
+|---|---|---|
+| Theorems 1 and 4 with log^(5/2) | constructor, Sections 3–5; the first two orders vanish exactly for functionals homogeneous of degree 0 (this form is from the blind reconstruction) | sheet N087, Theorems A and B; hostile audit; blind reconstruction (own proof) |
+| the power 3/2 of the logarithm | Section 5 of `AUDIT_paper_2.md` | `SECOND_CHECK_optional.md` (one independent check) |
+| Theorem 2, Corollary 3 | blind reconstruction, Section 1 | the same files |
 
-Bibliographic data: Crossref and arXiv (22 December 2026), except [NS10], [Sze75] and [Vil68] (data of the publishers) and [Roz17] (volume data from the earlier audited paper `paper/nodal-concentration`).
+**First written in this paper, checked line by line by both paper auditors:** Lemmas 2.3, 2.4, 6.1, 6.2, Remarks 3.4, 5.1 and 6.5. The bound of Erdélyi, Magnus and Nevai in Lemma 2.4 was compared with the original paper by auditor 2.
+
+**Not in the paper:** the random plane wave and arithmetic random waves (question (4) of Section 1.5); numerics; a lower bound for the upper tail (question (2)).
+
+## Links
+
+- Sheet N087: one sentence with the link; the theorems there keep the power 5/2.
+- `paper/nodal-concentration` (version 1.4) quotes this paper for p_* = 1. Its own theorem (exponent 3 + γ, uniform in n) is not contained here and is quoted here as [Iva26].

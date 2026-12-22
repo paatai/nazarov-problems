@@ -1,0 +1,1 @@
+maxima of the six ratios over 400 configurations: [0.874 0.361 0.435 0.447 0.272 0.468]

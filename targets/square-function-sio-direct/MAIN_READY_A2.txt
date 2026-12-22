@@ -10,4 +10,4 @@ For every s in (1,d):
 4. Theorems A, A': a form at one scale is a sum of forms with cancellation in both variables at the three vertices iff the "fractional s-plane" functional and its s-derivative vanish on it.
 Not covered: general radial factors (neither bounded variation nor superpositions of powers), and pairs that are not good.
 
-md5 of constructor_A2.md: db82e6c5bbbe611a87c00be1454a2bb6
+md5 of constructor_A2.md: 6c6fe2c4cb8ef3c9d6631a88daeecee1

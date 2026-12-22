@@ -791,3 +791,15 @@ Bibliography entries needed (data checked on arXiv and on the sheets): \cite{JN1
 
 [EN18] V. Eiderman, F. Nazarov, arXiv:1701.04500. [JN13] B. Jaye, F. Nazarov, arXiv:1309.6661. [JN18] B. Jaye, F. Nazarov, *Reflectionless measures for Calderón–Zygmund operators I: general theory*, J. Anal. Math. 135 (2018), 599–638, arXiv:1409.8556 (numbering of the arXiv version). [JN19] B. Jaye, F. Nazarov, *Reflectionless measures for Calderón–Zygmund operators II: Wolff potentials and rectifiability*, J. Eur. Math. Soc. 21 (2019), 549–583, arXiv:1507.08329.
 [PT15] L. Prat, X. Tolsa, *Non-existence of reflectionless measures for the s-Riesz transform when 0<s<1*, Ann. Acad. Sci. Fenn. Math. 40 (2015), 957–968, arXiv:1502.01483. [SW71] E. M. Stein, G. Weiss, *Introduction to Fourier analysis on Euclidean spaces*, Princeton, 1971. [Stein70] E. M. Stein, *Singular integrals and differentiability properties of functions*, Princeton, 1970.
+
+---
+
+# Errata after the audit (22 December 2026)
+
+Added by the recorder after two hostile audits and the blind reconstruction. No argument, constant or hypothesis changes. The audited text is everything above this section (md5 5b7bfee3ee863cacacdef634796fd4ee).
+
+1. *Credit, Section 5 and Section 11.* The scheme of 5.3 and 5.4 (scales that are dominated from above or from below are absorbed; the others are treated by a blow-up whose limits are classified) is known for κ=0: B. Jaye, F. Nazarov, *On the boundedness of non-integer dimension Calderón–Zygmund operators with antisymmetric kernels*, arXiv:1604.02014, Sections 4–10; B. Jaye, F. Nazarov, X. Tolsa, *The measures with an associated square function operator bounded in L^2*, Adv. Math. 339 (2018), 60–112, arXiv:1612.04754; compare V. Chousionis, L. Prat, X. Tolsa, *Square functions of fractional homogeneity and Wolff potentials*, Int. Math. Res. Not. IMRN 2016, no. 8, 2295–2319, arXiv:1410.5272. New here are the weight r^{-κ}, the moment condition at the exponent σ=s+κ/2, the uniformity as κ->0, and that only the s-Riesz transform is used.
+2. *Sheet texts, Section 14.* The label "claimed, audit pending" is replaced after the checks. The sentence on an unaudited note in 14.2 is deleted, and target names are not used on the sheets. In 14.2 it has to be said that for s<4/3+η_d the statement is empty, because there is no non-zero measure.
+3. *Known ranges of N052(a).* s in (0,1) (Prat–Tolsa; there the Riesz transform is assumed to be bounded on L^2(μ)), s in (1,4/3+η_d) (this file), s in (d-1,d) (Jaye–Nazarov).
+4. *A shorter proof for s=4/3* is in `blind_reconstruction_A.md`, 10.1–10.2: the bound for the square functions with σ=2 is enough; the distance δ_ν to 2-planes is needed only for Theorem 5(b). The sheet N052 follows it.
+5. *A second proof of 3.3 for d<=11, 3<s<d-3* (positivity of the multiplier) is written out in `AUDIT.md`.

@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Rigorous enclosures of the numbers of phase 1 (formulas (2.4)-(2.6) of the paper) for given thresholds.
+# Rigorous enclosures of the numbers of the first phase (formulas (2.4)-(2.6) of the paper) for given thresholds.
 #   usage: python3 phase1.py d thresholds_file output_file
 # Fixed point arithmetic with BITS binary digits; every operation is rounded outwards. Only integers are used.
 # The output contains lower and upper bounds as double numbers (hexadecimal), rounded outwards.

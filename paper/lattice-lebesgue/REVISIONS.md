@@ -4,20 +4,20 @@ Curated by Paata Ivanisvili
 
 ## Version 4 (22 December 2026, 04:50 PT): new text, draft 1, before the paper audits
 
-Before: version 3.2, `main.tex` md5 d1c20e21d30a21b896d3733713d6f835, 40 pages; kept unchanged in `version_3_2/`. After: `main.tex` md5 4bebbf00645eff5d9d3710b950c61e3c, 14 pages.
+Before: version 3.2, `main.tex` md5 d1c20e21d30a21b896d3733713d6f835, 40 pages; kept unchanged in `version_3_2/`. After: `main.tex` md5 5a6855e9db6bddc210e50eb44a061dbd, 14 pages.
 Reason: the conjecture is now proved for large classes of sets in every dimension (sheet N223, items (ii)–(viii); `targets/quasiperiodic-halos`). The paper was written again around these results; no sentence of version 3.2 is kept except the quotation of the source and parts of the bibliography.
 
 | New | Relation to version 3.2 |
 |---|---|
 | Title "Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov" | before: "Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation, fat extremes, and localization in the plane" |
-| Theorem 1.2, Corollary 1.3 (corkscrew and horn conditions) | contain Theorem 1.7 for convex sets and Corollary 1.6(a)–(c), without explicit constants |
-| Theorem 1.4, Corollary 1.6 (one good exposed point) | contain Theorems 1.10, 7.4, 7.6 and Corollaries 7.7–7.9, 8.2, without explicit constants, in every dimension |
+| Theorem 1.2, Corollary 1.3 (corkscrew and horn conditions) | contain Corollary 1.6(a)–(c), without explicit constants |
+| Theorem 1.4, Corollary 1.6 (one good exposed point) | contain Theorems 1.7 and 1.10 and Corollaries 7.7, 7.8 and 8.2 (dilates of a fixed set), without explicit constants, in every dimension |
 | Theorem 1.5 (stability) | contains Theorem 1.8 and Corollary 1.9: N^{n−ε} points in place of N^{1−ε} hyperplanes |
 | Theorem 1.7 (polyhedra, tame sets), Theorem 1.8 (domains), Theorem 1.9 (superlevel sets) | new |
 | Theorem 1.10 (quasi-periodic sets) | contains Proposition 10.3 for Hölder continuous profiles |
 | Theorem 1.11 (finite sets of lattice points) | Theorem 1.2 and Corollary 1.3, shorter proof |
 | Proposition 9.1 (vertices) | replaces Proposition 10.1(1), (4) near the vertices, in every dimension |
-| Section 1.6 | lists the results of version 3 that are not repeated: condition (H) with the constant C₀²/(48γ); uniform bounds for unions of m convex sets and for rectilinear sets; the multiscale perturbation theorem; concave profiles; the negative answer to Problem 10.6 |
+| Section 1.6 | lists the results of version 3 that are not repeated: Theorems 7.4 and 7.6 (explicit constants for sets of lattice points); condition (H) with the constant C₀²/(48γ); uniform bounds for unions of m convex sets and for rectilinear sets; the multiscale perturbation theorem; concave profiles; the negative answer to Problem 10.6 |
 
 ## Round 1 (2026-12-07 08:35 PT), after paper audits 1 and 2 (both PASS WITH MINOR REVISIONS)
 Source before the round saved as /tmp/llp_main_before_rev.tex; code and output before as /tmp/example_o_before.py, /tmp/example_o_before.txt.

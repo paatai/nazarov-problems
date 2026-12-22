@@ -1,0 +1,8 @@
+n=2: 3 vertices, 30 cells, K=8.0, h(root)=2445.9, smallest distance of two centres 8.57
+  Jacobian d(offsets)/d(alpha,beta): -0.4812 0.5188; 0.5188 -0.4812 (model E/(1+2E)=0.4814: -0.4814 0.5186; 0.5186 -0.4814)
+  vertex level 0: alpha -0.015334 beta 0.015334, exit height of its separatrix 0.000000, offsets +1.000e-02 -1.000e-02
+largest hop phase 0.0063
+level 0: saddle at 1.3422-0.0000i (model 1.3281), rates 16.512 -16.485; ends: |a-x_a| kappa = 1.0e-06 same zero; other zero at 1.5904-0.0000i (model 1.5752)
+level 1: saddle at 1.3268-0.0000i (model 1.3281), rates 16.478 -16.447; ends: |a-x_a| kappa = 1.0e-06 same zero; other zero at 1.5752-0.0000i (model 1.5752)
+level 1: saddle at 1.3268+0.0000i (model 1.3281), rates 16.478 -16.447; ends: |a-x_a| kappa = 1.0e-06 same zero; other zero at 1.5752+0.0000i (model 1.5752)
+RESULT: 3 of 3 saddles have one separatrix ending at the common zero; distinct zeros b_k: smallest distance 107.97

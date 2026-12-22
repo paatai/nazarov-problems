@@ -1,5 +1,5 @@
 Curated by Paata Ivanisvili
-Target reflectionless-square-function, second part (problems N055, N052(a)). Main proofs complete: 04:55 PT, 22 December 2026.
+Target reflectionless-square-function, second part (problems N055, N052(a)). NOT FROZEN YET (04:51 PT, 22 December 2026): internal check in progress; do not start the audit from this version. The frozen version with final md5 values will replace this file.
 constructor_A2.md      md5 ebcc6b8b38eeb5d1f73425a7f20267aa
 blind_statements_A2.md md5 da8c18580e30a138db6b29bd641a7def
 (constructor_A.md, md5 5b7bfee3ee863cacacdef634796fd4ee, is unchanged; constructor_A2.md uses its Sections 3-7B.)

@@ -131,3 +131,40 @@ Curated by Paata Ivanisvili, \emph{Improve $c(\varepsilon)\gtrsim\varepsilon^{15
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` c98f13ae49a9e4fe396e260194cf1063, `main.pdf` e52c6da9c9fd51483ac071cb3c76cddb. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.4 (04:50 PT, 22 December 2026): the optimal exponent is quoted from its paper; the paper stays FINAL
+
+Reason: the result p_* = 1 (problem N087) now has a final paper, `paper/nodal-concentration-exponent`; it replaces the citation of the problem sheet. That paper has the power 3/2 of the logarithm in the upper bound, in place of 5/2.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.3, 22 December 2026}`
+   - New: `\date{Version 1.4, 22 December 2026}`
+2. Section 1, dated note after Corollary 1.3, heading.
+   - Old: `\emph{Note added in versions~1.1--1.3 (December 2026).}`
+   - New: `\emph{Note added in versions~1.1--1.4 (December 2026).}`
+3. The same note, citation of the optimal exponent.
+   - Old: `The optimal exponent has been determined as well: $p_*=1$ \cite{N087}.`
+   - New: `The optimal exponent has been determined as well: $p_*=1$ \cite{Iva26b}.`
+4. The same note, power of the logarithm (as in the final paper).
+   - Old: `\le2\exp\Bigl(-\frac{c\,\eps\,n}{\log^{5/2}(1/\eps)}\Bigr)`
+   - New: `\le2\exp\Bigl(-\frac{c\,\eps\,n}{\log^{3/2}(1/\eps)}\Bigr)`
+5. Section 1.5 (limitations), citation.
+   - Old: `(Both points are settled by \cite{N087}, see the note after Corollary~\ref{cor:var}.)`
+   - New: `(Both points are settled by \cite{Iva26b}, see the note after Corollary~\ref{cor:var}.)`
+6. Section 9, sentence before the list of questions: citation and power of the logarithm.
+   - Old: `Questions~(1) and~(2) have been answered since \cite{N087}: $p_*=1$, and for small $\eps$ one can take $c(\eps)=c\,\eps/\log^{5/2}(1/\eps)$.`
+   - New: `Questions~(1) and~(2) have been answered since \cite{Iva26b}: $p_*=1$, and for small $\eps$ one can take $c(\eps)=c\,\eps/\log^{3/2}(1/\eps)$.`
+7. Bibliography: the problem sheet is replaced by the paper.
+   - Old: `\bibitem[N087]{N087}
+Curated by Paata Ivanisvili, \emph{Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$}, problem sheet N087 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+   - New: (removed)
+8. Bibliography, new entry after [Iva26].
+   - Old: `\emph{An $n^{7/2}$ bound for the variance of the number of nodal domains of random spherical harmonics}, companion preprint, 2026.`
+   - New: `\emph{An $n^{7/2}$ bound for the variance of the number of nodal domains of random spherical harmonics}, companion preprint, 2026.
+
+\bibitem[Iva26b]{Iva26b}
+Curated by Paata Ivanisvili, \emph{The optimal exponent in the exponential concentration of the number of nodal domains of random spherical harmonics}, companion preprint, 2026.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 6a51e682827e84db4023a1b8e93356b7, `main.pdf` 89931654d6f9216ecd74f712e7164976. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

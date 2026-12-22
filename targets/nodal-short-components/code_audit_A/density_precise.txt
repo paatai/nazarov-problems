@@ -1,0 +1,5 @@
+eta=0.5: E D^0_t=1.37422e-03, mean weight 0.2233+-0.0009, nu(0) = 3.0687e-04+-1.2e-06; largest Q/t on the event [0.90348717 0.90716572 0.92664434]
+eta=0.6: E D^0_t=2.00577e-03, mean weight 0.2215+-0.0009, nu(0) = 4.4429e-04+-1.8e-06; largest Q/t on the event [0.8912858  0.9085631  0.91202977]
+eta=1.0: E D^0_t=5.53900e-03, mean weight 0.1967+-0.0009, nu(0) = 1.0897e-03+-5.1e-06; largest Q/t on the event [0.8578516  0.85888691 0.89054094]
+eta=1.5: E D^0_t=1.08674e-02, mean weight 0.1682+-0.0009, nu(0) = 1.8283e-03+-9.8e-06; largest Q/t on the event [0.80446781 0.81849038 0.82535729]
+eta=2.0: E D^0_t=1.63280e-02, mean weight 0.1449+-0.0010, nu(0) = 2.3660e-03+-1.6e-05; largest Q/t on the event [0.76155134 0.78020064 0.8046236 ]

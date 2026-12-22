@@ -1,12 +1,196 @@
 Curated by Paata Ivanisvili
 
-# Hostile audit A of `constructor_A.md` and `constructor_A2.md` (variance of the number of nodal components on closed manifolds; N094)
+# Hostile audit A for N094 (variance of the number of nodal components on closed manifolds)
 
-**Status: first version, 22 December 2026 (started 04:03 PT).**
+**Status: first version, 22 December 2026, 04:52 PT (version 1 finished 04:47 PT; version 2 from 04:35 PT)**
 
-**Objects.** `constructor_A.md`, md5 52a9d079d018774a4cc1a99767909545 (Theorems 1–3, Corollaries 4, 5; below [I]); `constructor_A2.md`, md5 fe1c64361d80aaa74cf0ff0f7eb666f9 (Theorems 6–8, Corollaries 9–11; below [II]); `blind_statements_A.md`, md5 b1dde57b9ccfb38f8c81db445f549156. No `blind_reconstruction_*` file was opened. A stronger second version of [I] is announced in the folder since 04:05 PT; it is not the object of this report (Section 13).
+**Objects.**
+- **Version 2, main object: `constructor_A_v2.md`** ([I], Theorems 1–3, Corollaries 4–6), md5 c9cd59019449adf068093af74401e22b as assigned; the present file has md5 0201ecd6298b003a51612aaa080c7412. I compared the two: only three remarks differ (end of Theorem 2, remark (2) after Section 11.3, list of searches); no statement and no proof. The verdicts below hold for both. Part A of this report.
+- Version 1: `constructor_A.md`, md5 52a9d079d018774a4cc1a99767909545, and `constructor_A2.md`, md5 fe1c64361d80aaa74cf0ff0f7eb666f9 (Theorems 6–8, Corollaries 9–11). Part B.
+- Used from version 2 of the second part ([II] = `constructor_A2_v2.md`, md5 43bff689fae940f7de32876adf176a1f; audited in `audit_hostile_B.md`): only Theorem 8(c), for the positivity of $\sigma^2$ (see A.3.7).
+- No `blind_reconstruction_*` file was opened before this report was saved.
 
-## 0. Verdicts
+---
+
+# Part A. Version 2 of [I]
+
+## A.0 Verdicts
+
+| Claim | Verdict |
+|---|---|
+| Theorem 1: $\operatorname{Var}N(f_L)\le C\,B_L\,L^m$, hypotheses at one point only | **VALID** |
+| Theorem 2: $\operatorname{Var}N(f_L)\sim\sigma^2L^m$ and central limit theorem for bounded $B_L$ and uniformly square integrable correlations | **VALID** ($\sigma^2>0$ by Theorem 8(c) of [II]; my own check of that proof is positive, A.3.7) |
+| Theorem 3: at the level 0 no saddle joins two unbounded components, all $m\ge2$ | **VALID** |
+| Corollary 4: Kostlan on $\mathbb S^m$ and $\mathbb{RP}^m$, real algebraic hypersurfaces | **VALID** |
+| Corollary 5: band-limited ensembles with sharp cut-off, all multipliers of bounded variation, on every closed manifold | **VALID** |
+| Corollary 6: trigonometric polynomials with frequencies in a cube, a ball, any symmetric Jordan measurable set | **VALID** |
+| Remark after Corollary 6: (S3)(ii) cannot be dropped | **VALID** |
+
+No error was found in the theorems. Two corrections in the *proposed sheet text* are required (G1, G2 in A.8).
+
+**Is N094 solved?** Yes, in the sense of the source and of the restatement on the sheet, provided the sheet states the scope in its first lines (A.6). Novelty: A.7.
+
+---
+
+## A.1 Theorem 1 (new proof)
+
+*Representation.* Let $\mathsf X^t$ be the Ornstein–Uhlenbeck copy with correlation $t$ and $\Phi_K(t)=\mathbb E[N_K(\mathsf X)N_K(\mathsf X^t)]$. Independent derivation of Lemma 4.1: if $P_r$ is the Ornstein–Uhlenbeck semigroup in the parametrisation $P_r\phi(x)=\mathbb E\phi(rx+\sqrt{1-r^2}\,\mathsf X')$, then $\Phi_K(t)=\mathbb E|P_{\sqrt t}N_K|^2$ and $\Phi_K'(t)=\frac1t\mathbb E|\nabla P_{\sqrt t}N_K|^2$ (chaos expansion), and $\nabla P_{\sqrt t}N_K(z)=\sqrt t\,\mathcal V(z)$ with
+$$\mathcal V(z)=\int_{\Delta_{reg}}J_K(\xi)\,\mathbf v(\xi)\,g_{1-t}(\xi-\sqrt tz)\,d\mathcal H^{D-1}(\xi).$$
+So $\Phi_K'(t)=\mathbb E|\mathcal V(\mathsf Z)|^2$. This agrees with the text.
+
+*Duality step.* $\langle h,\mathbf v(\xi)\rangle=f_h(p(\xi))/|Y(p(\xi))|$ with $\|f_h\|_{\mathcal H_L}\le|h|$. So $|\langle h,\mathcal V(\mathsf Z)\rangle|\le2n_0\sum_a\sup_{Q_a}|f_h|\,\mathsf m_{Q_a}(\mathsf Z)$, where $\mathsf m_Q(\mathsf Z)$ is the conditional density of singular zeros in $Q$ given $\mathsf Z$. Cauchy–Schwarz over the cells and the Bessel inequality give $|\mathcal V|^2\le CB_L\sum_a\mathsf m_{Q_a}^2$. The second moment of $\mathsf m_Q$ is exactly the integral of the two-point density of singular zeros of the pair $(\mathsf X,\mathsf X^t)$ over $Q\times Q$: I checked the factor, $|Y(p)|^{-1}(K_L(p,p)/\det A(p))^{1/2}=(\det A(p))^{-1/2}$. *Only pairs of points in the same small cell remain.* Everything else (distant pairs, their correlations, signs) is contained in $B_L$. Correct.
+
+*Diagonal bound.* Lemma 4.2 needs a lower bound of $1-\rho_2^2$ only ($\rho_1$ may be 1). By Courant–Fischer it is at least the smallest ratio of conditional and unconditional variance on the $m$-dimensional space $\{v\cdot\nabla F(w)\}$, and this ratio is $\ge c|w|^2$ by the Taylor formula with (S1)$_3$ and the Hessian condition in (S2). So the hypotheses are indeed at one point. $\int_0^1(1-t)^{-1/2}\log\frac e{1-t}dt<\infty$. The number of cells is $\le CL^m$, and the centres of the cells can be split into boundedly many separated sets. Correct.
+
+*Passage to general $f_L$.* Lemma 2.1 keeps the Bessel constant ($\le3B_L+1$; and $B_L\ge a^2$): an element of the reproducing kernel space of $f^{(n)}$ is an element of $\mathcal H_L$ plus a uniformly small function, and for fixed $L$ a separated set has boundedly many points. Lemma 2.2 (median and Chebyshev) needs no a priori moments. Correct.
+
+*Attempts to break it.* (i) One coefficient with a macroscopic plane wave of variance $s$: $B_L\asymp sL^m$, and the true variance is $\ge c(s)L^{2m}$ (Theorem 6(b)); consistent. (ii) Spherical harmonics: $B_n\asymp n$, bound $n^{m+1}$; on $\mathbb S^2$ this is $n^3$, weaker than the known $n^{5/2}$ at the level 0; but the same proof applies to all levels, and for the random plane wave $R^{3}$ is the exact order at most levels $\ell\ne0$ (sheet N225); consistent. (iii) Fields with many exact copies (functions invariant under a finite group): $B_L$ is multiplied by the number of copies, as the variance; consistent. (iv) Infinite variance under $C^{2,2}$ (Theorem 6(c)): excluded here by (S1)$_3$.
+
+---
+
+## A.2 Theorem 3
+
+*Splitting.* $F=q*W+F_2$ with $\hat q\in C_c^\infty(O\cup-O)$ and an independent stationary $F_2$ with the remaining spectral measure. $F_2$ has $C^3$ paths, because on a dense countable set it is the difference of a field with a $C^3$ extension and a smooth field. $(W,F_2)$ is stationary. No ergodicity, no decay and no regularity of the spectrum of $F_2$ is used: $F_2$ is revealed completely at the beginning of the exploration, and given $F_2$ the blocks of $W$ are independent. Correct. This is the reason why sharp cut-offs, whose correlations are not integrable, are admitted.
+
+*Steps 1–3.* Checked again with $F_2$: the covariance matrices of 1-jets are at least those of the component $q*W^\perp$, for which (11.1) follows from "smooth is not proportional to discontinuous"; $q$ is now band-limited, hence real analytic, and does not vanish identically on the boundary of all cubes. The truncation error $(q_s-q)*W$ does not involve $F_2$. In Step 2 the path $g_\theta$ stays $2n$-regular with probability $\to1$: near 0 by the smallest singular value of the Hessian ($\geq n^{-1}$) against $\|\mathcal D\|_{C^3}\le n^{-4}$, elsewhere by the Kac–Rice bound with the factor $\mathbb E|\mathcal D|=O(n^{-k})$ against polynomial densities. Correct.
+
+*Step 4 (exploration).* Checked line by line:
+- $g_i$ depends on $F_2$ and $W|_{\mathbb B_i}$ only ($M=4(s+s'+m)$, so the cube that carries $h^{(i)}$, enlarged by $s$, lies in $\mathbb B_i$), is bounded because $z_i$ is at a distance $\ge\eta/2$ from the ends of the window, and has conditional mean 0 given $F_2$ and $\hat F^{(i)}$.
+- The order of exploration is predictable. The blocks that are revealed after the first step are exactly those with $i\in\mathcal R(\mathcal C)$: if a unit cube $Q$ meets $\partial B_n$ and $i\in\mathcal R(Q)$, then $i\in\mathcal R_\partial$.
+- $\sum_c\#\mathcal R(\mathcal C_c)^{1/2}\le\nu^{1/2}(\sum_ik_i)^{1/2}$ with $\mathbb E\nu\le Cn^{m-1}$, $\mathbb E\sum k_i\le Cn^m$.
+- Lower bound: when $\zeta_i$ passes $z_i$, $F_s$ increases at $x_i$, the two positive cones are joined and nothing is separated, because $D^2$ has exactly one positive eigenvalue; so $k_i^+-k_i^-\in\{-1,0\}$, and it is $-1$ exactly if two different clusters are joined. If only one of the two components reaches $\partial B_n$, $k_i$ does not change. Correct.
+- Result $\mathbb P(\mathcal E_n)\le C_\eta M^m(\log n)^{1/2}n^{-1/2}$; valid in every dimension $m\ge2$.
+
+*Lemma 11.1.* For $m\ge3$ and one positive eigenvalue the set $\{g-\varepsilon p=0\}$ near 0 is a two-sheeted hyperboloid; a compact connected hypersurface that is properly embedded in a ball separates it into two sides (parity of crossings). So two different components of the nodal set that both reach $\partial B_R$ separate the two cones. The case $b_R^+\ge2$ follows by $g\mapsto-g$. Correct. For $m=2$ this is the four-arm event.
+
+*Attempts to break it.* A plane wave with random amplitude as $F_2$ (atoms, not ergodic): the positive set of $F$ has many unbounded stripes at moderate scales; the number of clusters in $B_n$ is then of the maximal order $n^{m-1}$, and the argument still gives density $\lesssim n^{-1/2+}$ of joining saddles. No contradiction. Numerical test: A.5.2.
+
+---
+
+## A.3 Theorem 2
+
+*A.3.1 Operators (Lemmas 4.3(a), 8.1).* $\langle\varphi,\mathcal K\varphi\rangle=|\int\varphi Y|^2\le CB_L\|\varphi\|^2$ by the same duality. The far part $\mathcal K^{>b}$ has a norm bounded uniformly in $b$, because the cut-off is a Schur multiplier $\int\check\chi(\zeta)M_\zeta\cdot M_\zeta^*d\zeta$ with unitary $M_\zeta$. This replaces the $L^1$ norm of the kernel. Correct (the embedding of $X$ into $\mathbb R^M$ is used only for this).
+
+*A.3.2 Approximation (Lemma 8.2).* One finite family of odd functions of finitely many values approximates $\Theta(p;\cdot)$ in $L^2$ outside a set of $p$ of small measure, uniformly in the sense of $\limsup_L$. Checked: a countable family is dense for all laws at once; the odd part of an approximation of an odd functional is at least as good; the choice $i(p)$ is measurable. The family depends on the sequence $L_n\to\infty$; this is harmless, since the limits do not. Correct.
+
+*A.3.3 Odd functions (Lemma 8.3).* Independent derivation for two functions: $\mathbb EA_1(G_1)A_2(G_2)=\iint_{[0,1]^2}\partial_1\partial_2\Phi$, since $\Phi$ vanishes if one $\theta_i$ is 0; so the correlation is at most linear in the cross-covariance. For four functions the pairs that occur cover $\{1,2,3,4\}$, and a cover of four points by pairs contains two disjoint pairs or a star. The stars do occur (term $\mathbb E[A_1''']\mathbb E[A_2']\mathbb E[A_3']\mathbb E[A_4']\rho_{12}\rho_{13}\rho_{14}$), so they cannot be omitted. Correct. *Remark:* oddness is essential. For even functionals (levels $\ne0$, or local functionals such as the volume) the correlation has a constant term, and a first chaos appears.
+
+*A.3.4 Variance.* Far part $\le C_s\varepsilon^{1/2}+C_\varepsilon\eta_L((b-C_\varepsilon)_+)$ after division by $L^m$; near part by local convergence. Order of the limits: $\varepsilon$ fixed, $L\to\infty$, $b\to\infty$, $\varepsilon\to0$, and at the end $s\to1$, for which the error is uniform in $L$ by Theorem 1. Correct.
+
+*A.3.5 The constant (Lemma 9.2).* $\sigma_s^2(F)$ is a conditionally convergent integral; the monotonicity in $s$ is proved by averages over balls and positivity of $k$. Correct. Lemma 9.3 quotes [McA26, Theorem 2.3(1)] correctly (numbering of version 2 on arXiv).
+
+*A.3.6 Central limit theorem (Section 10).* $\Gamma=\Gamma^{\le b}+\Gamma^{>b}$. I recomputed the four-fold integrals. Matching $\{pq\}\{p'q'\}$: $(C\eta L^m)^2$. Matchings $\{pp'\}\{qq'\}$, $\{pq'\}\{qp'\}$: $\|K^{>b}\|_{HS}^2\cdot\iint\rho_L^2\le C\eta L^{2m}$. Stars: $L^m\cdot C\eta\cdot C(\eta L^m)^{1/2}$. So $\mathbb E|\tilde\Gamma^{>b}|^2\le C_\varepsilon(\eta^2+\eta+\eta^{3/2}L^{-m/2})L^{2m}$. The near part is asymptotically uncorrelated at almost every pair of points. $\mathbb E|\Gamma-\mathbb E\Gamma|=o(L^m)$ is enough for Stein's equation. Correct.
+
+*A.3.7 Positivity.* $\sigma^2>0$ comes from Theorem 8(c) of [II]. I checked version 1 of its proof completely (Part B, Section 7) and compared Sections 6 and 7 of version 2 with it: the only change is in the proof of (c), where the integrability of $J_L$ is replaced by [I, Lemma 4.3(b)]: $\sup_{d_L\ge b}|J_L|\to0$ (needed for the two-point condition) and $\iint K_L^2dVdV\le CL^{-m}$. Correct. No circularity.
+
+*A.3.8 Necessity of (S3)(ii).* The example in the remark (frequencies with even first coordinate for odd $L$) is correct: $f_L$ is a pull-back under a double covering of the torus, the local fields are the same, $B_L$ is bounded, and the variance doubles. Confirmed numerically (A.5.3). It shows that local limits and boundedness of $B_L$ do not determine the asymptotics.
+
+---
+
+## A.4 The corollaries
+
+*A.4.1 Corollary 4.* On $\mathbb S^m$ the hypothesis (S3)(ii) fails (antipodal points); the proof works on $\mathbb{RP}^m$ with the line bundle of the parity of $n$ and with the covering count. $|K_L|=\cos^n\theta\le e^{-n\theta^2/2}$ on $\mathbb{RP}^m$. Constants $2|\mathbb S^m|\sigma_{BF}^2$ and $\frac12|\mathbb S^m|\sigma^2_{BF}$ agree with the variance limits on the sheet. Part (b): exponential off-diagonal decay of the Bergman kernel on one component, and $Ce^{-c\sqrt d}$ between different components. Correct.
+
+*A.4.2 Corollary 5: is the correlation condition really satisfied uniformly, also near conjugate points?* Yes. The pointwise off-diagonal behaviour of the spectral projector is *not* used. The proof of (S3)(ii) uses three facts, all uniform in $p\in X$:
+1. $\sum_{k\le\tau_j<k+1}\varphi_j(p)^2\le C(1+k)^{m-1}$ (local Weyl law with sharp remainder, Avakumović, Levitan, Hörmander); this holds on every closed manifold at every point, whatever the geodesic flow does.
+2. Finite propagation speed: the projector $\chi_\lambda$ differs from a kernel supported in $d(p,y)\le r/2$ by a multiplier that is $O((1+r|\tau-\lambda|)^{-N})$.
+3. Orthogonality. So $\int_{d(p,y)>r/2}|\chi_\lambda(p,y)|^2dV(y)\le\sum_k(1+r|k-\lambda|)^{-2N}C(1+k)^{m-1}\le C\lambda^{m-1}/r$ (verified file [BL], Proposition 3.4; re-derived).
+
+In scaled variables this is $\int_{d_T(p,y)\ge b}|K_T|^2dV_T\le C/b$, uniformly in $p$ and $T$. Focusing at conjugate points can make $K_T$ large at single points (on $\mathbb S^2$: $K_T(p,-p)\asymp T^{-1}$ instead of $T^{-3/2}$), but the integral of the square does not see it. The local suprema in (S3)(ii) follow by elliptic regularity, since $(T^{-2}P)^iK_T$ are kernels of the same type. For multipliers of bounded variation one integrates over $\lambda$ (Minkowski). I checked the range of $r$ and the small $\lambda$ ($\lambda\le1/b$: trivial bound). On $\mathbb S^2$, where every point has a conjugate point of maximal order, I computed $b\int_{d_T\ge b}K_T^2dV_T$ numerically: between $0.040$ and $0.054$ for $4\le b\le64$ and all $T$ from $21$ to $641$; the hemisphere of the antipode contributes $0.0254/T$ (`tail_sphere.py`).
+
+*Pointwise Weyl law on the diagonal scale:* (S1), (S2), (S4) need $K_T(E_pu,E_pv)\to k_\chi(u-v)$ in $C^k$ on compact sets, uniformly in $p$; this is [BV, Lemma 2.4] (heat kernel, Stone–Weierstrass, window bound), again without any condition on the geodesic flow; moving edges $\lambda_T\to\lambda$ are covered, and $\lambda\to0$ by the window bound. Correct.
+
+*(S3)(i):* Lemma 12.1, elliptic regularity and Plancherel; correct. *(S5):* a function of bounded variation that is not 0 almost everywhere is $\ge\varepsilon$ in modulus on an interval; correct.
+
+*A.4.3 Corollary 6.* (S3)(ii) by Parseval's formula and continuity of translations in $L^2$; the function $w=\chi^2$ must be Riemann integrable, which is assumed. The mean of $|e^{ijx_i}-1|^2$ over $1\le j\le H$, $H|x_i|\ge4\pi$, is $\ge\frac32$. Correct. The cube gives the first example of [NS16, Section 2], Kostlan's ensemble is the second one.
+
+---
+
+## A.5 Numerical tests (evidence only)
+
+*A.5.1 Gradient formula, variance identity:* Section 9.1 of Part B; agreement within $1$–$2$ standard errors for $D=9$ and $D=21$.
+
+*A.5.2 Theorem 3* (`lu_test.py`): plane, field conditioned to have a singular zero at 0; probability that the two positive cones lie in different components of the positive set in $B_R$ that both reach $\partial B_R$.
+
+| $R$ (unit: wave length$/2\pi$) | 6 | 12 | 24 | 48 | 96 |
+|---|---|---|---|---|---|
+| spectral density on $0.6\le\lvert\xi\rvert\le1$ | 0.874(15) | 0.571(12) | 0.299(9) | 0.126(6) | 0.056(4) |
+| spectral density on $\lvert\xi\rvert\le1$ | 0.553(17) | 0.351(13) | 0.178(9) | 0.093(7) | 0.045(5) |
+| 90% of the variance on a thin ring $\lvert\xi\rvert\approx1$, 10% on $0.6\le\lvert\xi\rvert\le1$ | 0.785(20) | 0.467(15) | 0.232(11) | 0.104(7) | 0.044(5) |
+
+The decay from $R=24$ to $96$ is like $R^{-1.0}$ to $R^{-1.2}$ in all three cases (four-arm exponent of critical planar percolation: $5/4$). The third row is the situation that is new in version 2: a weak component with a density and a dominating component $F_2$ with slowly decaying correlations.
+
+*A.5.3 Sharp cut-offs* (`sharp_cutoff.py`): number of nodal domains; $T^2$ normalised by the number of eigenfunctions. If Corollary 5 is right, the variance per unit volume must be the same for the sphere $\mathbb S^2$ (all degrees $\le L$) and for the torus with the ball cut-off.
+
+| $10^3\operatorname{Var}/(\operatorname{vol}\cdot T^2)$ | $L=10$ | $L=20$ |
+|---|---|---|
+| sphere $\mathbb S^2$, degrees $\le L$ | 2.42(4) | 2.52(5) |
+| torus, $\lvert k\rvert\le L$ | 2.45(4) | 2.47(4) |
+| torus, $\lvert k\rvert_\infty\le L$ | 3.63(6) | — |
+| the same with even $k_1$ | 7.47(12) | — |
+
+Ratio sphere : ball $=0.99(2), 1.02(3)$ (expected 1). Ratio (even $k_1$) : cube $=2.06(5)$ (expected 2, remark after Corollary 6). There is no growth with $L$. Skewness $\le0.26$, excess kurtosis $\le0.09$ in modulus. Sample sizes: ball 10: 8000, ball 20: 6000, cube 10: 8000, cube2 10: 8000, sphere 10: 8000, sphere 20: 6000. All geodesics of $\mathbb S^2$ focus at the antipode; the constant is nevertheless that of the flat torus.
+
+---
+
+## A.6 Is N094 solved?
+
+*Source, word by word* ([NS16, §1.5.2]): "If the manifold $X$ is compact, we can apply the conclusion of Theorem 3 to $\varphi\equiv1$ and to obtain the asymptotics $(n_\infty(X)+o(1))L^m$ for the typical (and the mean) total number of nodal components of $f_L$ on $X$ as $L\to\infty$. Of course, this asymptotic law is really useful only when $n_\infty(X)>0$. Finding an asymptotic formula (or even a decent estimate) for the variance of the total number of nodal components in such regimes remains an open problem." "Such regimes" are: tame parametric Gaussian ensembles on a compact manifold with $n_\infty(X)>0$. The restatement on the sheet asks for "an asymptotic formula for $\operatorname{Var}N(f_L)$ as $L\to\infty$, or at least nontrivial upper and lower bounds".
+
+| Part of the question | Answer | Where |
+|---|---|---|
+| asymptotic formula for the two example ensembles of [NS16, Section 2] | yes, $\sigma^2L^m$ with $\sigma^2>0$, and the central limit theorem | Corollaries 6 (cube) and 4(a) |
+| asymptotic formula for a general class | yes: bounded $B_L$, uniformly square integrable correlations, a spectral density bounded below somewhere; includes all short-range ensembles, band-limited ensembles on every closed manifold, real algebraic hypersurfaces | Theorem 2, Corollaries 4–6 |
+| asymptotic formula for *every* tame ensemble | impossible in terms of the data that enter the definition: the same local limits are compatible with $\varepsilon(L)L^{2m}$ for every $\varepsilon\to0$, and even for bounded $B_L$ with two different constants | Theorem 6(b); remark after Corollary 6 |
+| "a decent estimate", from above | $CB_LL^m$; for tame ensembles with a little more smoothness it is $o(L^{2m})$, and nothing better is true for the whole class; under $C^{2,2}$ only the variance can be infinite ($m\ge4$) | Theorems 1, 6 |
+| "a decent estimate", from below | $c/\iint K_L^2$ under a two-point non-degeneracy | Theorem 8 |
+| tame ensembles with concentrated spectrum (spherical harmonics, monochromatic windows, arithmetic waves) | two-sided bounds $c\,T^{m-1}\le\operatorname{Var}\le C\,T^{m+1}$ (upper bound only for arithmetic waves: $CT^{m+2}$); the exact order is open | Corollaries 9–11 of [II]; N096 |
+
+*Decision.* The question is open-ended, and it asks for "an asymptotic formula (or even a decent estimate)". The formula is found for both ensembles that the source gives as examples and for a class that contains the usual ensembles with a bounded spectral density; for the remaining tame ensembles there are two-sided power estimates, and it is proved that the class as a whole admits nothing better than $o(L^{2m})$. In this sense **N094 is solved**. I accept the label "solved" under two conditions:
+1. The first lines of the sheet say *in the sense of the source* and name the scope (wording in A.8); never "completely solved".
+2. "What remains open" names: the exact order for ensembles with unbounded $B_L$, first of all random spherical harmonics (N096) and monochromatic windows; rates in Theorem 2; a lower bound without the two-point condition; whether the additional smoothness in Theorem 6(a) is needed for $m=2,3$.
+
+A stricter reader could ask for the exact order for *every natural* tame ensemble, spherical harmonics included. Under that reading the answer would be "partial". I think that this reading is not that of the source: spherical harmonics are not among its examples in Section 2, they are a separate problem of the collection (N096), and the parenthesis "or even a decent estimate" is satisfied for them.
+
+---
+
+## A.7 Novelty
+
+*Searches* 04:15–04:47 PT, arXiv (21 queries, titles, abstracts, full-text fields), citing works of [BMM24], [BMM25], [McA26], [Sev] (Semantic Scholar), Crossref. New items looked at: arXiv:2512.17076 (vanishing of the second chaos of the number of components for random spherical harmonics with normalised coefficients; no variance bound for the number of components), arXiv:2610.37240 (volume, area, Euler characteristic of the unbounded component), arXiv:2607.09946 (nodal volume on manifolds). No competing result.
+
+- **Theorem 1: new as far as I can tell**, also in $\mathbb R^m$: for the number of components [BMM25, Theorem 4] has $R^m\int_{\Lambda_{2R}}\sup|K|$, i.e. $R^{(3m-1)/2}$ for a sharp spectral cut-off, and its authors point out that the bound should not be optimal for oscillating correlations. The use of the reproducing kernel space removes this loss.
+- **Theorem 2: new as far as I can tell.** Known in $\mathbb R^m$ for integrable covariances ([BMM24], [BMM25], [McA26]). Neither the manifold case nor non-integrable correlations were known.
+- **Theorem 3: new as far as I can tell**; method of Aizenman, Kesten and Newman. Known (Severo) if the density is positive near 0.
+- **Corollaries 4–6: new as far as I can tell**, except the variance limits in Corollary 4, which are items (6), (8) of the sheet. Lower bounds of the order $T^m$, $L^m$ were on the sheet; the upper bounds there had the factor $(\log L)^m$ (cube) and the exponent $\frac{3m-1}2$ (ball, band-limited).
+
+---
+
+## A.8 Required corrections and accepted wording
+
+*Proofs and theorems of [I], version 2:* none.
+
+*Proposed sheet text ([I, Section 16]):*
+- **G1.** Item (13), last sentence: "for every function $\chi\not\equiv0$ of bounded variation with compact support" must read "for every function $\chi$ of bounded variation with compact support that is not zero almost everywhere". (For $\chi=\mathbf 1_{\{1\}}$ the statement is false: the ensemble is then a single eigenspace or 0.) The statement of Corollary 5 is correct.
+- **G2.** Item (11): "uniformly square integrable at large distances (in the scale $1/L$)" must be made precise: $\lim_{b\to\infty}\limsup_{L\to\infty}\sup_{p,\mathcal P}\sum_{q\in\mathcal P,\,d(p,q)\ge b/L}\ \sup_{d(q,q')\le1/L}|K_L(p,q')|^2=0$, $\mathcal P$ running through the sets of points with mutual distances $\ge1/L$. One sentence with the counterexample of A.3.8 is worth its place on the sheet.
+- G3 (optional). The line "$B_L$ is bounded if and only if, roughly, the spectral density is bounded" is a heuristic; keep the word "roughly".
+
+*Accepted:* items (11) (with G2), (12), (13) (with G1), (14), and the paragraph "Proof in brief".
+
+*Accepted head of the sheet:*
+
+> **solved** in the sense of the source, which asks for "an asymptotic formula (or even a decent estimate)": for all ensembles with a bounded spectral density and uniformly square integrable correlations, $\operatorname{Var}N(f_L)\sim\sigma^2L^m$ with $\sigma^2>0$, and $N(f_L)$ satisfies the central limit theorem. This includes both examples of Nazarov and Sodin, Kostlan's ensemble and trigonometric polynomials with frequencies in a cube, and also random real algebraic hypersurfaces and band-limited functions on every closed manifold. In general $\operatorname{Var}N(f_L)\le C\,B_L\,L^m$ with the Bessel constant $B_L$ of the ensemble, and for the class of all tame ensembles nothing better than $o(L^{2m})$ is true. The exact order for ensembles with a concentrated spectrum (random spherical harmonics, problem N096; monochromatic waves), where we have $c\,T^{m-1}\le\operatorname{Var}\le C\,T^{m+1}$, remains open.
+
+(The last two sentences depend on [II] and on `audit_hostile_B.md`. The supplement `constructor_A3.md` of 04:46 PT, on stationary fields on $\mathbb R^m$, is not covered by this report.)
+
+*Index entry:* `result: solved`, `progress: full`; the literature status stays as it is.
+
+---
+
+# Part B. Version 1
+
+*This part was finished before version 2 was assigned. The verdicts on `constructor_A2.md` remain useful for [II], whose Sections 3, 4, 6 and 7 are unchanged. The decision "partial" in Sections 0 and 1 below refers to version 1 only and is replaced by A.6.*
+
+## B.0 Verdicts for version 1
 
 | Claim | Verdict |
 |---|---|

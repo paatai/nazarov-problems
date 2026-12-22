@@ -4,15 +4,22 @@ Curated by Paata Ivanisvili
 
 Started 2026-12-22, 04:03 PT. Input: `blind_statements_A.md` (md5 b1dde57b9ccfb38f8c81db445f549156) and nothing else of the target folder. WORK IN PROGRESS.
 
-## Verdict table (state 05:00 PT)
+## Verdict table, version 2 (Group I)
+
+| claim | verdict | where |
+|---|---|---|
+| Theorem 1 (v2), $\operatorname{Var}N\le CB_LL^m$ | VALID, proved | §V1 |
+| Theorem 2 (v2) | VALID, proved from Theorem 3 | §V2 |
+| Theorem 3 (v2), no saddle at level 0 joins two unbounded components | in progress | §V3 |
+| Corollaries 4, 5, 6 | in progress | §V4 |
+
+## Verdict table, version 1 (saved 04:35 PT, not continued)
 
 | claim | verdict | where |
 |---|---|---|
 | Theorem 1 | VALID, proved | §§0, 1 |
 | Theorem 2 | VALID, proved (positivity of the Schwartz case from the permitted black box) | §2 |
-| Theorem 3 | not yet examined | |
-| Corollaries 4, 5 | not yet examined | |
-| Theorems 6, 7, 8, Lemma, Corollaries 9-11 | not yet examined | |
+| the other claims | not examined in version 1 | |
 
 ## 0. Conventions and tools
 
@@ -89,4 +96,43 @@ Any weak limit $Y$ of $Y_L$ satisfies $\mathbb E[Y\phi(Y)]=\sigma_{t_0}^2\mathbb
 **2.6 Nodal domains.** *Deterministic: if $\mathcal D$ is the number of components of $X\setminus Z$, then $b_0(X)+N-\beta\le\mathcal D\le b_0(X)+N$, $\beta=\dim H_{m-1}(X;\mathbb Z_2)$.* Remove the components $Z_1,\dots,Z_N$ one after another; each step increases the number of components of the complement by $1$ or $0$. Let $I$ be the set of steps with $0$. A path joining the two sides of $Z_i$ in the complement of $Z_1,\dots,Z_{i-1}$ also avoids the $Z_{i'}$, $i'\in I$, $i'<i$; so $\bigcup_{i\in I}Z_i$ does not separate any component of $X$. Hence no non-empty subset of $\{Z_i\}_{i\in I}$ is a boundary mod 2, the classes $[Z_i]$, $i\in I$, are linearly independent, and $|I|\le\beta$. $\square$ So all statements carry over from $N$ to $\mathcal D$.
 
 **2.7 Schwartz covariance.** Let $F=F_p$ have (LU), a Schwartz covariance and the non-degeneracy inherited from $(\mathrm S2)$; let $N_Q$ be the number of components of $Z(F)$ contained in a cube $Q$ of side $R_1$. $N_Q$ changes only when the field passes a singular zero in the interior of $Q$ or a singular zero of its restriction to an open face of $\partial Q$ of some dimension $d\le m-1$ (a component becomes tangent to $\partial Q$), each time by at most $1$. So (T5), (T6) hold with $\bar\varrho_gdV$ replaced by the sum of the corresponding measures on the open strata; restrictions to faces satisfy the assumptions of 1.1–1.3 in dimension $d$, and by Cauchy–Schwarz all terms in which a boundary stratum occurs are $O(R_1^{m-1})$ and $O((R_1^{m}R_1^{m-1})^{1/2})$. In the interior the argument of 2.2–2.4 gives $R_1^{-m}\operatorname{Var}N_Q\to\sigma^2(F)$. By the known theorem this limit is positive. $\blacksquare$
+
+# Version 2 of the statements, Group I
+
+Input: `blind_statements_A_v2.md` (md5 5ad03d4f753cd9ed40591afa9edc55d2), read at 04:35 PT. Sections 0–2 above are used; (T1)–(T6), 1.2, 1.3, 2.1, 2.2, 2.6 do not use the integrability assumptions of version 1.
+
+## V1. Theorem 1 (v2) — VALID
+
+By the semigroup identity in (T6), $\operatorname{Var}N=\int_0^1t^{-1}\mathbb E\|DN_t(g)\|_{\mathcal H}^2dt$. Let $B_i$ be the cells of 1.4 (diameter $\le r<1$, $\le CL^m$ of them); they split into $C$ families with separated centres. By (0.1), for $\|h\|_{\mathcal H}\le1$,
+$$|D_hN_t(g)|\le\sqrt t\sum_i\sup_{B_i}|h|\,\bar\varrho_g(B_i)\le\sqrt t\,\Big(\sum_i\sup_{B_i}|h|^2\Big)^{1/2}\Big(\sum_i\bar\varrho_g(B_i)^2\Big)^{1/2}\le\sqrt{CtB_L}\Big(\sum_i\bar\varrho_g(B_i)^2\Big)^{1/2},\tag{V.1}$$
+$\bar\varrho_g(B_i)=\int_{B_i}\bar\varrho_gdV_L$. Since $\mathbb E_g\bar\varrho_g(B_i)^2=W_{B_iB_i}(t)\le C(1-t)^{-1/2}$ by 1.2,
+$$\operatorname{Var}N(f_L)\le CB_L\sum_i\int_0^1\frac{dt}{\sqrt{1-t}}\le C\,B_L\,L^m .\qquad\blacksquare$$
+More generally, for every random signed density $\theta_g$ (measurable in $g$),
+$$\mathbb E_g\Big\|\int K_L(p,\cdot)\theta_g(p)dV_L(p)\Big\|_{\mathcal H}^2\le CB_L\sum_i\mathbb E_g\Big(\int_{B_i}|\theta_g|dV_L\Big)^2.\tag{V.2}$$
+
+## V2. Theorem 2 (v2) — VALID, given Theorem 3 (which supplies $\mathbb P(G_p\in\mathsf{Good}_R)\to1$ for a.e. $p$ by $(\mathrm S5)$); positivity belongs to Group II
+
+Notation of 2.1–2.3; $M=N$ or $N_\pi$. Now $K_L$ is only square summable, so far pairs need decorrelation of the marks. Two observations give it.
+
+**(A) Oddness.** $\mathsf j_R(-g)=-\mathsf j_R(g)$ and $\mathsf{Good}_R=-\mathsf{Good}_R$, so $\mathsf m$ is odd and $\mathbb E_g\omega_g^t(p)=0$.
+
+**(B) Mollified marks.** In 2.2 replace $g$ by $g^{(\epsilon)}$: in the coordinates $E_p$ let $g^{(\epsilon)}=g*\psi_\epsilon$ near $p$ and $\omega^{t,\epsilon}_g(p)=\omega^t_{g^{(\epsilon)}}(p)$ (the averaging over the independent noise $\lambda f$ is not changed). We also replace $|\det D^2G|$ in $\omega$ by $\min(|\det D^2G|,\kappa^{-1})$. $\omega_g^t(p)$ is a function of $g|_{B_{R+1}(p)}\in C^3$; it is Lipschitz on bounded sets, with a constant $C_{t,\kappa,R}(1+\|g\|_{C^3(B_{R+1}(p))})^C$: $\mathsf m$ is Lipschitz in $C^3$ (constant $\kappa^{-1}$), and shifting $g$ by $h$ changes the value of $\lambda f$ at which $U_p$ is conditioned by $\sqrt tU_p(h)$ and the conditional mean by a smooth function of size $C|U_p(h)|$. Hence for $h\in\mathcal H_L$
+$$|D_h\omega_g^{t,\epsilon}(p)|\le\Gamma_p(g)\sup_{B_{R+2}(p)}|h|,\qquad\Gamma_p(g)=C_{t,\kappa,R,\epsilon}\big(1+\sup_{B_{R+2}(p)}|g|\big)^C,\tag{V.3}$$
+because $\|h^{(\epsilon)}\|_{C^3}\le C_\epsilon\sup|h|$. All moments of $\Gamma_p$ are bounded.
+
+**V2.1 The error is small.** (2.1) holds with $\omega^{t,\epsilon}$ in place of $\omega^t$ and a remainder $\theta$ with
+$$\limsup_{(R,\kappa,\epsilon)}\limsup_{L\to\infty}L^{-m}\sum_i\mathbb E_g\Big(\int_{B_i}|\theta_g^t|dV_L\Big)^2=0\quad(t<1),\qquad\sum_i\mathbb E_g\Big(\int_{B_i}|\theta^t_g|\Big)^2\le\frac{CL^m}{\sqrt{1-t}},$$
+where the limit is taken first in $\epsilon\to0$, then $\kappa\to0$, then $R\to\infty$. [For $\bar\varrho^{bad}$ see 2.3 (only $(\mathrm S4)$, Theorem 3 and dominated convergence are used there). For $\omega^t_g-\omega^t_{g^{(\epsilon)}}$: the local fields $g_{L,p}$ converge in law in $C^3$ for a.e. $p$, $\omega$ depends continuously on $g$ and, with it, on the covariance of the noise, so $\limsup_L\mathbb E|\omega_g^t(p)-\omega^t_{g^{(\epsilon)}}(p)|^2$ is the same quantity for $F_p$, which tends to $0$ with $\epsilon$.] By (V.2) and $\sup_LB_L<\infty$, replacing $n_M\omega^{t,\epsilon}+\theta$ by $n_M\omega^{t,\epsilon}$ in $\Xi_t:=\int K_L(p,\cdot)(\dots)(p)dV_L(p)$ changes $L^{-m/2}(\mathbb E_g\|\Xi_t\|^2_{\mathcal H})^{1/2}$ by a quantity with iterated limit $0$, uniformly dominated by $C(1-t)^{-1/4}$.
+
+**V2.2 Almost orthogonality of the marks.** *For real $c_i$, points $p_i\in B_i$ and $Y=\sum_ic_i\omega_g^{t,\epsilon}(p_i)$: $\mathbb EY^2\le C_*\sum c_i^2$, $C_*=C_{t,\kappa,R,\epsilon}\sup_LB_L$; and $\mathbb EY^4\le C_*^2(\sum c_i^2)^2$.* By (A) $\mathbb EY=0$. By the Gaussian Poincaré inequality ($\|Y\|_{L^4}\le C\|\,\|DY\|_{\mathcal H}\|_{L^4}$), (V.3), Cauchy–Schwarz and the definition of $B_L$ (balls of radius $R+2$ are covered by $C_R$ unit balls), $\|DY\|_{\mathcal H}^2\le C_RB_L\sum_ic_i^2\Gamma_{p_i}(g)^2$. $\square$ So the matrices $(\mathbb E_g\omega_g^{t,\epsilon}(p_i)\omega_g^{t,\epsilon}(q_j))_{ij}$, $p_i\in B_i$, $q_j\in B_j$, have operator norm $\le C_*$ and squared Hilbert–Schmidt norm $\le C_*^2CL^m$.
+
+**V2.3 Far pairs.** Parametrise the cells by a common domain. By Cauchy–Schwarz over the pairs of cells, for fixed parameters $v,w$,
+$$\sum_{d_L(p_i,q_j)\ge b}|K_L(p_i,q_j)||\mathbb E_g\omega(p_i)\omega(q_j)|\le\Big(CL^m\sup_p\sum_{j:d_L(p,q_j)\ge b}|K_L(p,q_j)|^2\Big)^{1/2}(C_*^2CL^m)^{1/2}=L^m\,o_{b\to\infty}(1)$$
+by $(\mathrm S3)$(ii), for fixed $t,\kappa,R,\epsilon$ and $L\ge L_0(b)$.
+
+**V2.4 Limit of the variance.** The near part $L^{-m}\iint_{d_L<b}K_L\mathbb E_g[\omega\omega]$ converges for fixed $t<1$ as in 2.4 to $\int_XdV(p)\int_{|x|<b}k_p(x)\Omega_t^{R,\kappa,\epsilon}(F_p;x)dx$. With V2.1, V2.3 and the majorant $C(1-t)^{-1/2}$ the numbers $L^{-m}\operatorname{Var}N$ converge, and
+$$\sigma^2=\int_X\sigma^2(F_p)dV(p),\qquad\sigma^2(F)=\int_0^1dt\lim_{R}\lim_\kappa\lim_\epsilon\lim_{b}\int_{|x|<b}k(x)\Omega^{R,\kappa,\epsilon}_t(F;x)dx\in[0,\infty).$$
+[For one stationary field the limits exist by the same estimates: by Fatou's lemma $(\mathrm S3)$ gives $\sum_{z\in\mathbb Z^m}\sup_{z+[0,1]^m}|k_p|^2<\infty$ and the Bessel bound for $F_p$ on finite sets, for a.e. $p$.] As in 2.4: $L^{-m}\operatorname{Var}N_\pi\to n_0^2\sigma^2$ and $\operatorname{Var}(n_0N-N_\pi)=o(L^m)$, because the marks of $n_0N-N_\pi$ vanish and only the remainder $\theta$ is left in (2.1).
+
+**V2.5 Central limit theorem.** As in 2.5 with $\sum_q(1-t_0^q)\|\Pi_qN\|^2\le CB_LL^m\sqrt{1-t_0}$ from V1. By V2.1 and Cauchy–Schwarz in $\mathcal H_L$, $S_L$ differs in $L^1$ by a quantity with iterated limit $0$ from $\mathcal M_L=\frac{\sqrt{t_0}}2\int_0^{t_0}\frac{du}{\sqrt u}Q_L^u$, $Q_L^u=L^{-m}\iint K_L(p,q)\omega_g^{t_0,\epsilon}(p)\omega_g^{u,\epsilon}(q)dV_LdV_L$. $\mathbb E\mathcal M_L$ converges by V2.3, V2.4. *$\operatorname{Var}Q^u_L\to0$:* for $\|h\|_{\mathcal H}\le1$, $|D_hQ_L^u|\le L^{-m}\int\Gamma_p\sup_{B_{R+2}(p)}|h|\,|Z_p|dV_L(p)+(\text{the symmetric term})$ with $Z_p=\int K_L(p,q)\omega_g^{u,\epsilon}(q)dV_L(q)$; so by the definition of $B_L$, $\|DQ_L^u\|_{\mathcal H}^2\le C_RB_LL^{-2m}\int(\Gamma_p^2Z_p^2+\dots)dV_L(p)$. By V2.2 (fourth moments) and $\sup_p\sum_j|K_L(p,q_j)|^2\le CB_L$ (apply the definition of $B_L$ to $h=K_L(p,\cdot)$, $\|h\|^2=K_L(p,p)\le A^2$), $\mathbb E\,\Gamma_p^2Z_p^2\le C$. Hence $\operatorname{Var}Q_L^u\le\mathbb E\|DQ_L^u\|^2\le CL^{-m}\to0$. So $S_L\to\sigma^2_{t_0}$ in $L^1$, and Stein's equation and (2.4) finish the proof as in 2.5. Nodal domains: 2.6. $\blacksquare$
 

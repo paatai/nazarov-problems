@@ -1,6 +1,6 @@
 // Curated by Paata Ivanisvili
 //
-// Verification of the hypotheses (a) and (b) of the finite criterion (Lemma 5.1 of the paper).
+// Verification of the hypotheses (a) and (b) of the finite criterion (Lemma 5.2 of the paper).
 //
 //   compile:  g++ -O2 -ffp-contract=off -o certificate certificate.cpp
 //   check:    certificate d q thresholds_file enclosures_file grid_file
@@ -258,7 +258,7 @@ int main(int argc, char **argv) {
     }
   };
 
-  // ---------- the check; in the k-th step x, v, top belong to t_k and x1, v1, low, hat to t_{k+1}
+  // ---------- the check; in the k-th step x, v, top (= bar x_k) belong to t_k, and x1, v1, low (= underline x_{k+1}), hat (= bar x_{k+1}) to t_{k+1}
   const double EPS = 1e-7, ETA = 0.995;
   Vec x(N, 1.0), v(N, 1.0), top(N, 1.0);
   double t = 0, step = 1e-4, worst = 0, where = 0, vmax = 0;
@@ -308,7 +308,7 @@ int main(int argc, char **argv) {
     }
     if (search) grid.push_back(t1);
     t = t1; x = x1; v = v1; step *= 1.25;
-    for (int i = 0; i < N; i++) top[i] = min(hat[i], top[i]);
+    top = hat;
   }
   printf("VERIFIED: (a) and (b) hold for %d intervals that cover [0,1]; largest eta %.6f (at t=%.6f); largest component of the v_k: %.1f\n",
          k, worst, where, vmax);

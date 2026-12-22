@@ -171,18 +171,21 @@ def solve(gr, a, eps, phi, f, lin, coef=None, tol=1e-14, itmax=60, verbose=False
 
 
 def lowest(gr, a):
-    """smallest singular direction of the mode 4 block"""
+    """mode 4 block: singular values, smallest right singular vector phi (sign fixed), and a smooth function f that is not
+    in the range (image of phi under the operator of another body, a = 0.3)"""
     M = gr.linear(a)
     W = np.sqrt(gr.wu)[:, None]
     U, S, Vt = np.linalg.svd(W * M[4])
-    return M, S, Vt[-1], U[:, S.size - 1] / np.sqrt(gr.wu)
+    phi = Vt[-1] * np.sign(Vt[-1][0])
+    f = gr.linear(0.3)[4] @ phi
+    return M, S, phi, f / np.max(np.abs(f))
 
 
 def find_pair(nb, nu, nt, nbeta, J, eps, a0=0.1555, verbose=True):
     modes = list(range(0, J + 1, 4))
     gr = Grid(modes, nb, nu, nt, nbeta)
     # locate the singular parameter of the mode 4 block (sign change of the bordered multiplier)
-    M, S, phi, f = lowest(gr, a0)
+    M, S, phi, f = lowest(gr, 0.1554)
 
     def mult(a):
         L = gr.linear(a)[4]
@@ -261,7 +264,7 @@ def verify(a, coef, modes, nb, nrand=60, nt=8192, seed=1):
 
 if __name__ == "__main__":
     eps = float(sys.argv[1]) if len(sys.argv) > 1 else 1e-3
-    for nb, nu, nt, nbeta, J in ((16, 28, 240, 6, 16), (24, 40, 320, 7, 20), (36, 56, 440, 8, 24), (50, 76, 560, 9, 28), (66, 100, 700, 10, 32)):
+    for nb, nu, nt, nbeta, J in ((16, 28, 240, 6, 16), (24, 40, 320, 7, 20), (36, 56, 440, 8, 24), (50, 76, 560, 9, 28), (64, 96, 680, 10, 32)):
         a, coef, modes = find_pair(nb, nu, nt, nbeta, J, eps)
         d, d1, gm, lo, hi, kmin = verify(a, coef, modes, nb)
         print(f"   random normals: max |per K_2 - per K_1| = {d:.2e} (mode 4 part alone: {d1:.1e}); max |Gamma_2/Gamma_1 - 1| = "

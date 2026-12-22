@@ -1,0 +1,1 @@
+claim B exit + horizontal transport, 100 random configurations (2-4 exits): largest error 5.5e-14
