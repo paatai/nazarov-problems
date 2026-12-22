@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2 (level 1): the volume product and the intersection body near ellipsoids (Part 2)
 
-**State of this file: first version, 22 December 2026, in progress.** Statements: `blind_statements_A.md`, Part 2, md5 1e40d4e678b7478e816cb6740b97b0bd. Part 1 is not treated.
+**State of this file: complete version, 22 December 2026, 11:01 PT** (first version with all proofs of 2.1–2.4: 10:40 PT; they have been read once more line by line since then, and no argument changed). Statements: `blind_statements_A.md`, Part 2, md5 1e40d4e678b7478e816cb6740b97b0bd. Part 1 is not treated.
 
 | Statement | Verdict | Where |
 |---|---|---|
@@ -12,12 +12,12 @@ Curated by Paata Ivanisvili
 | 2.3 | **VALID**, complete proof (from 2.1) | Section 9.2 |
 | 2.4 | **VALID**, complete proof (from 2.1) | Section 9.3 |
 
-*Corrections to the statements:* none is needed. No hints were used (level 1).
+*Corrections to the statements:* none is needed. No hints were used (level 1). *Addition (Section 10):* for `c = (3/(n+1))^2` itself the inequality in 2.1 fails, too, for every `n >= 3` and every `δ > 0`. So `c > (3/(n+1))^2` is exactly the right condition.
 
-*Route.* Write `ρ_K = e^a`, `h_K = e^b`, `G = b-a >= 0`. To second order `𝒟(K) = n⟨G⟩-n^2 Var(a)`, and for smooth `a` also `⟨G⟩ ≈ ½⟨|∇a|^2⟩`. In spherical harmonics this gives the weights `w_l = (n/2)(l(l+n-2)-2n)`, which vanish for `l = 2`, and `K → IK` multiplies the component of degree `l` by `μ_l`, `|μ_2| = 1`, `μ_4 = 3/(n+1)`, `|μ_l| < μ_4` for `l >= 6`. For bodies that are not smooth `⟨G⟩` is *not* close to `½⟨|∇a|^2⟩` (Section 10), so Taylor's formula is not enough. It is replaced by two estimates that hold for all bodies near the ball, `c_0⟨|∇a|^2⟩ <= ⟨G⟩`, and `⟨G⟩ <= (½+2s)⟨|∇(low part of a)|^2⟩+C_s⟨|∇(high part of a)|^2⟩`. Both follow from convexity and the maximal theorem. The high part is harmless, because the Radon transform makes it small (`μ_l → 0`, here `n >= 3` is used).
+*Route.* Write `ρ_K = e^a`, `h_K = e^b`, `G = b-a >= 0`. To second order `𝒟(K) = n⟨G⟩-n^2 Var(a)`, and for smooth `a` also `⟨G⟩ ≈ ½⟨|∇a|^2⟩`. In spherical harmonics this gives the weights `w_l = (n/2)(l(l+n-2)-2n)`, which vanish for `l = 2`, and `K → IK` multiplies the component of degree `l` by `μ_l`, `|μ_2| = 1`, `μ_4 = 3/(n+1)`, `|μ_l| < μ_4` for `l >= 6`. For bodies that are not smooth `⟨G⟩` is *not* close to `½⟨|∇a|^2⟩` (Section 11), so Taylor's formula is not enough. It is replaced by two estimates that hold for all bodies near the ball, `c_0⟨|∇a|^2⟩ <= ⟨G⟩`, and `⟨G⟩ <= (½+2s)⟨|∇(low part of a)|^2⟩+C_s⟨|∇(high part of a)|^2⟩`. Both follow from convexity and the maximal theorem. The high part is harmless, because the Radon transform makes it small (`μ_l → 0`, here `n >= 3` is used).
 
 ## 0. What was read
-- Read: the rules, `blind_statements_A.md` (both parts are in one file), the sheets N112 and N113. The papers named on these sheets were not opened. No other file of the target was opened.
+- Read: the rules, `blind_statements_A.md` (both parts are in one file), the sheets N112 and N113. The project papers named on these sheets were not opened; published papers were opened only after the proofs were written (Section 12). No other file of the target was opened.
 - Disclosure: at 10:23 PT, in the same command that printed the rules, I listed the target folder. So I saw the names and sizes of its files before I had read that this is not allowed.
 - I had worked before on another local theorem of this collection (N118, volumes of k-intersection bodies near ellipsoids). Nothing was copied from there; the estimates of Sections 3 and 5 below were found for this task.
 
@@ -110,12 +110,12 @@ The sum of the coefficients of the three means is `0`. By Poincaré's inequality
  `(s/4)T^2 <= k(y_1)-k(0) <= C_θT⨍_Q|∇e~|dy+6θ^2T^2`.
 We choose `θ` with `6θ^2 = s/8` and get `T <= C_s⨍_Q|∇e~|dy <= C_s⨍_{B(v,arctan 3T)}|∇e|dσ <= C_sM(|∇e|)(v)`. Since `Ψ(v) <= T^2`, (5.1) is proved. ∎
 
-*Remark.* For `L = 0` and `s = 1/4` the same proof gives `⟨G⟩ <= CE(a)`. So `⟨G⟩` and `E(a)` are comparable for all bodies near the ball, but no better: see Section 10.
+*Remark.* For `L = 0` and `s = 1/4` the same proof gives `⟨G⟩ <= CE(a)`. So `⟨G⟩` and `E(a)` are comparable for all bodies near the ball, but no better: see Section 11.
 
 ## 6. The intersection body, and the position of K
 **Lemma 5.** *Let `K` be η-round, `η <= η_0`, `⟨a⟩ = 0`. Then `K' = κ_{n-1}^{-1}IK` is an nη-round body, and* `a_{K'} = (n-1)Ra+f` *with* `E(f) <= Cη^2E(a)`.
 
-*Proof.* `ρ_{K'} = R(e^{(n-1)a})` takes values in `[e^{-(n-1)η},e^{(n-1)η}]`, so `e^{-(n-1)η}B ⊂ K' ⊂ e^{(n-1)η}B`; `K'` is convex by Busemann's theorem. Let `p = R(e^{(n-1)a})-1`, `F = e^{(n-1)a}-1-(n-1)a`. Then `p = (n-1)Ra+RF`, `|p| <= Cη`. `R` maps Lipschitz functions to Lipschitz functions, and by (1.1) and `|λ_l| <= 1`, `E(Rf) <= E(f)`. As `∇F = (n-1)(e^{(n-1)a}-1)∇a`, `E(RF) <= E(F) <= Cη^2E(a)`, so also `E(p) <= CE(a)`. Finally `a_{K'} = log(1+p)` and
+*Proof.* `ρ_{K'} = R(e^{(n-1)a})` takes values in `[e^{-(n-1)η},e^{(n-1)η}]`, so `e^{-(n-1)η}B ⊂ K' ⊂ e^{(n-1)η}B`; `K'` is convex by Busemann's theorem. Let `p = R(e^{(n-1)a})-1`, `F = e^{(n-1)a}-1-(n-1)a`. Then `p = (n-1)Ra+RF`, `|p| <= Cη`. `R` maps Lipschitz functions `χ` to Lipschitz functions, and `E(Rχ) <= E(χ)` by (1.1) and `|λ_l| <= 1`. As `∇F = (n-1)(e^{(n-1)a}-1)∇a`, `E(RF) <= E(F) <= Cη^2E(a)`, so also `E(p) <= CE(a)`. Finally `a_{K'} = log(1+p)` and
  `∇a_{K'}-(n-1)∇Ra = ∇p((1+p)^{-1}-1)+∇RF`. ∎
 
 **Lemma 6.** *Let `d_BM(K,B) <= 1+δ`, `0 < δ <= δ_0`. There is `T ∈ GL(n)` such that `K_1 = TK` is η-round with `η = Cδ`, `⟨a⟩ = 0` for `a = a_{K_1}`, and* `‖a_2‖^2 <= Cη^2Σ_{l>=4}‖a_l‖^2`.
@@ -163,7 +163,7 @@ Let `Y ≠ 0` be a real spherical harmonic of degree `4`, and let `K_ε` be the 
 
 *`𝒟(K_ε)`.* By Lemma 4 with `L = 4` and any fixed `s`, `⟨G⟩ <= (½+2s)E(a)` for small `ε`. So `⟨G⟩ <= (½+o(1))E(a)`, and by Lemma 1
  `𝒟(K_ε) <= (n/2+o(1))E(a)-(n^2-o(1))‖a‖^2 = (w_4+o(1))ε^2‖Y‖^2`.
-It is positive, because it is `0` only for ellipsoids, and by Lemmas 1 and 3 also `𝒟(K_ε) >= (w_4-o(1))ε^2‖Y‖^2 > 0`.
+By Lemmas 1 and 3 also `𝒟(K_ε) >= (w_4-o(1))ε^2‖Y‖^2 > 0`.
 
 *`𝒟(IK_ε)`.* By Lemma 5, `a' = εμY+f`, `E(f) <= Cη^2E(a) = O(ε^4)`. So `E(P_4a') = (1+o(1))ε^2μ^2ν_4‖Y‖^2` and `Var a' = (1+o(1))ε^2μ^2‖Y‖^2`. By Lemma 3 with `L = 4`, `⟨G'⟩ >= ½E(P_4a')-o(1)Var a'`, and by Lemma 1
  `𝒟(IK_ε) >= (n-o(1))⟨G'⟩-(n^2+o(1))Var a' >= (w_4-o(1))μ^2ε^2‖Y‖^2`.
@@ -183,7 +183,7 @@ By `A_K^n <= C_1^{-n/(n+1)}f_K^{n/(n+1)}`, Hölder's inequality with the exponen
  `|IK| <= C_1^{-n/(n+1)}(1/n)∫(h_Kf_K)^{n/(n+1)}h_K^{-n/(n+1)}du <= C_1^{-n/(n+1)}|K|^{n/(n+1)}|K°|^{1/(n+1)}`.
 So `|K|^{n-1}|(IK)°| <= C_2^n|IK|^n` and `|IK|^{n+1} <= C_1^{-n}|K|^n|K°|`. The product of the two is (9.1). ∎
 
-*Check.* For `C_1 = C_2` we get `𝒟(K) = 0`: a body near the ball that satisfies the equation of Problem 5 or of Problem 8 is an ellipsoid. This is the theorem of Alfonseca, Nazarov, Ryabogin and Yaskin quoted on the sheets.
+*Check.* For `C_1 = C_2` we get `𝒟(K) = 0`: a body near the ball that satisfies the equation of Problem 5 or of Problem 8 is an ellipsoid. This is the theorem of Alfonseca, Nazarov, Ryabogin and Yaskin quoted on the sheets. *On the order.* `log(C_2/C_1)` enters linearly, and for general bodies this is the right order: for a polytope inscribed in `B` whose facets have diameter about `√δ` one has `h_K = 1+O(δ)`, `A_K = κ_{n-1}(1+O(δ))`, `Var a = O(δ^2)` and `E(a)` of order `δ`, so both sides of 2.2(i) are of order `δ` (Lemmas 1 and 2). For smooth perturbations of the ball `𝒟(K)` is of second order.
 
 ### 9.2 Statement 2.3
 As `3/(n+1) <= 3/4`, it is enough to treat `(3/(n+1))^2 < c < 1` (a smaller `c` gives a stronger statement). Let `δ` be as in 2.1 for this `c`.
@@ -194,3 +194,35 @@ Let `δ' <= δ` with `n log(1+2δ') <= ε`. If `d_BM(K,B) <= 1+δ'`, then by ind
 ### 9.3 Statement 2.4
 *(b) ⇒ (a).* `𝒟(IK) <= c_n𝒟(K) <= 𝒟(K)`, because `𝒟(K) >= 0`; this is the inequality in (a). If there is equality, then `(1-c_n)𝒟(K) <= 0`, so `𝒟(K) = 0` and `K` is an ellipsoid. (For ellipsoids there is equality, both sides are `κ_n^2`.)
 *(a) ⇒ (b).* Fix `c` with `(3/(n+1))^2 < c < 1` and the `δ` of 2.1. For `d_BM(K,B) <= 1+δ` we have `𝒟(IK) <= c𝒟(K)`. Let `𝒦` be the set of the bodies `K` with `B ⊂ K ⊂ √n B` and `d_BM(K,B) >= 1+δ`. It is compact in the Hausdorff metric, and every body with `d_BM(K,B) > 1+δ` has a linear image in `𝒦`. On `𝒦` the functions `𝒟(K)` and `𝒟(IK)` are continuous (`ρ_K`, `h_K`, `A_K`, `h_{IK}` depend continuously on `K` in the uniform norm), `𝒟(K) > 0`, and `𝒟(IK) < 𝒟(K)` by (a). So `c' = max_𝒦 𝒟(IK)/𝒟(K) < 1`, and `c_n = max(c,c')` has the property (b). (If `𝒦` is empty, take `c_n = c`.) ∎
+
+## 10. An addition: the constant itself is not possible
+This is not among the statements. *For every `n >= 3` and `δ > 0` there is a body `K` with `d_BM(K,B) <= 1+δ` and `𝒟(IK) > (3/(n+1))^2𝒟(K)`.* So near ellipsoids `𝒟(IK) <= c𝒟(K)` holds for some `δ > 0` if and only if `c > (3/(n+1))^2`.
+
+*Proof (exact computation in the field `Q(n)`).* Let `G_l` be the zonal harmonic of degree `l` with the value `1` at the pole, as a polynomial in `x = cos ψ`, and `log ρ_{K_ε} = ε(G_4+εtG_6)` with a real number `t`. For small `ε` the body is smooth and
+ (10.1) `⟨h^{-n}⟩ = ⟨e^{-na}(1+xa_x)^{n-2}(1+xa_x-(1-x^2)a_{xx}+(1-x^2)a_x^2)⟩`, `a = a(x)`,
+by the substitution of the normal angle `φ = ψ-arctan(da/dψ)`. Moreover `R(x^{2k}) = (1-x^2)^k·1·3···(2k-1)/((n-1)(n+1)···(n+2k-3))`. So in the expansions of `𝒟(K_ε)` and `𝒟(IK_ε)` in powers of `ε` every coefficient is the mean of a polynomial in `x`, a rational function of `n`. The result, with `μ = 3/(n+1)`:
+ `𝒟(IK_ε)-μ^2𝒟(K_ε) = ε^4(Q_0+B_6t-A_6t^2)+O(ε^5)`, `𝒟(K_ε) = w_4‖G_4‖^2ε^2+O(ε^3)`, `w_4‖G_4‖^2 = 24(n+4)/((n-1)(n+1)(n+6))`,
+where `A_6 = (μ_4^2-μ_6^2)w_6‖G_6‖^2 > 0`. For `t = B_6/(2A_6)` the coefficient of `ε^4`, divided by `μ^2w_4‖G_4‖^2`, is
+ `24(n-2)(n+4)p(n)/((n-1)^2(n+1)^4(n+3)(n+5)(n+6)(n+8)(n+10)(n+12)^2(n+14))`,
+ `p(n) = 27n^10+1676n^9+31974n^8+316536n^7+1807815n^6+6059684n^5+11431896n^4+10201144n^3+881728n^2-4087680n-2150400`.
+It is positive for `n >= 3` (as a polynomial in `n-3` the numerator has only positive coefficients); for `n = 3` it is `3.417`, for `n = 4` it is `3.490`. ∎
+Programs: `exact_borderline_all_n.py` (symbolic `n`), `exact_borderline.py` (each `n` from `3` to `30`, separate arithmetic; the results agree for `n = 3, 4, 5, 9`), `check_borderline.py` (floating point, by the independent program of test 1 below: for `n = 3`, `ε = ±0.01`, with degrees up to `10`, the maximum is `3.54` and `4.00`; the exact limit with degrees `6` and `8` is `3.743`).
+
+*Why the order `ε^3` gives nothing* (by hand; checked exactly for `Y = G_4`, `n = 3, 4, 5, 7, 11`). For every harmonic `Y` of degree `4` and `log ρ = εY`, the coefficients of `ε^3` are `¼w_4ν_4⟨Y^3⟩` for `𝒟(K_ε)` and `¼μ^3w_4ν_4⟨Y^3⟩+μ^2(n-1-μ)w_4⟨Y^3⟩` for `𝒟(IK_ε)`. As `ν_4 = 4(n+2)`, the second minus `μ^2` times the first is `μ^2w_4⟨Y^3⟩((μ-1)(n+2)+n-1-μ) = μ^2w_4⟨Y^3⟩(μ(n+1)-3) = 0`. For `t = 0` the coefficient `Q_0` of `ε^4` is negative; the correction of degree `6` is needed.
+
+## 11. Tests (evidence only; programs in `code_blind_A2/`)
+1. *Smooth bodies of revolution* (`check_revolution.py`), `log ρ = εG_l`, `n = 3, 4, 5, 8`: `𝒟(IK)/𝒟(K)` tends to `μ_l^2`; for `l = 4` and `ε = ±0.01` it is `0.562497, 0.359999, 0.249999, 0.11111` (`μ^2 = 0.5625, 0.36, 0.25, 0.1111`). For `l = 2` one finds `𝒟(K) = O(ε^4)`, as it must be.
+2. *The gap and the energy for bodies that are not smooth* (`check_gap.py`, `check_nonsmooth.py`). `⟨G⟩/E(a)` is not close to `½` even if the body is close to the ball: for the convex hull of `B` and two points it tends to `(n-1)/2`, for `B` without two small caps to `1/n` (both by hand and numerically, `n = 3, 4, 5`). So the constants in Lemma 2 and in the remark after Lemma 4 cannot be replaced by `½`, and the separation of low and high frequencies is necessary. For random polytopes with up to `3000` vertices the quotient was between `0.41` and `0.57`.
+3. *`𝒟(IK)/𝒟(K)` for `54` bodies of revolution that are not smooth*, `n = 3, 4, 5` (meridian polygons with 2 to 20 pieces in a quarter; balls with cones, without caps, with a cylindrical belt; isotropic position): always below `(3/(n+1))^2`; the largest values were `0.464` (`n = 3`), `0.247` (`n = 4`), `0.136` (`n = 5`), for balls without two caps. For finer polygons the quotient tends to `0`, in agreement with the smoothing by `R`.
+4. *`n = 2`* (excluded): `|μ_l| = 1` for all `l >= 2` and `IK` is `2K` turned by a right angle, so `𝒟(IK) = 𝒟(K)`; the formula `3/(n+1) = 1` fits.
+
+## 12. Literature (searched 10:53–10:55 PT, after the proofs of Sections 1–9 (10:40 PT) and Section 10 (10:52 PT) were on file; eight web searches; no result came from a copy of this repository)
+- *The linear theory.* (1.5) is Lemma 3.4.7 in Groemer's book (quoted from the next paper). A. Fish, F. Nazarov, D. Ryabogin, A. Zvavitch, Adv. Math. 226 (2011), 2629–2642 (arXiv:1003.4056), Section 2, write down the linearization of `K → IK` at the ball, `(n-1)|λ_2| = 1` and `(n-1)|λ_l| <= 3/(n+1)` for even `l >= 4`. The spectrum is also stated in S. Spektor, arXiv:2607.09412v1 (10 July 2026), Theorem 1.2.
+- *Iteration near the ball (2.3).* Fish, Nazarov, Ryabogin and Zvavitch prove `I^mK → B` in the Banach–Mazur distance for all star bodies near `B`. First the iteration makes the body smooth; then, in a suitable position, the `L^2` distance of the radial function to a constant decreases in each step by a factor `λ_n < 1`, and by the proof of their Lemma 6 every `λ_n > 3/(n+1)` is possible. Spektor, Corollary 1.5: near `B` in the Sobolev space `H^s`, `s > (n-1)/2`, the part of the shape transversal to the ellipsoids is contracted by `3/(n+1)+o(1)` in each step. So the geometric convergence and the number `3/(n+1)` are known. The volume product does not occur in these papers. New as far as I can tell is the statement for `𝒟`: no constant in front of `c^m`, valid from the first step on, for all convex bodies in a Banach–Mazur neighbourhood. (For `n >= 4` such bodies need not belong to `H^s`; polytopes do not.)
+- *Local rigidity and its stability (2.2).* The case `C_1 = C_2` is the theorem of M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, Adv. Math. 390 (2021), 107920 (arXiv:2101.08384). For Problem 5 an estimate is in F. D. S. de Melo, *Signatures of centroid sections of convex bodies*, Zenodo, 4 December 2026, DOI 10.5281/zenodo.24842078, Theorem 10.3 (read in the text of the Portuguese version): if `‖ρ_K-1‖_{C^2} < η_n`, then after a linear normalization `‖ρ-1‖_2 <= C_n‖R-R̄‖_2`, where `R(u) = 2h_K(u)A_K(u)/|K|` and `R̄` is its mean. The estimate 2.2, with the volume product and for all convex bodies near ellipsoids, was not found, and nothing of this kind for Problem 8.
+- *The method.* After my proofs were written I compared them with the paper of Alfonseca, Nazarov, Ryabogin and Yaskin. The isotropic position, the splitting into low and high frequencies and the maximal function in `L^2` are there, too (Lemmas 2 and 3, Section 8). They bound `‖h_K-ρ_K‖_2`, a quantity of first order. Lemmas 2–4 above bound the *integral* `⟨log(h_K/ρ_K)⟩`, a quantity of second order, from both sides by the Dirichlet energy, with the sharp constant for the low part.
+- *Stability of the Blaschke–Santaló inequality* is known for all convex bodies: K. J. Böröczky, Adv. Math. 225 (2010), 1914–1928 (arXiv:0901.3340, Theorem 1.1, exponent `1/(6n)` for the Banach–Mazur distance, up to a logarithm), and K. M. Ball, K. J. Böröczky (exponent `1/(5n)`, quoted from arXiv:1206.0369, Theorem 2.3). It is not needed here; in 9.2(a) compactness is enough. An operator that increases the volume product is Petty's curvature image (see M. N. Ivaki, arXiv:1911.04534); for `K → IK` no such inequality was found, neither local nor global.
+- *Verdict.* Statements 2.1–2.4 and the addition in Section 10 are new as far as I can tell. The linear theory behind 2.1, with the number `3/(n+1)`, is known since 2011, and geometric convergence of the iterates near the ball, too; both should be credited, and the preprints of Spektor and de Melo cited.
+
+## 13. What rests on what
+2.2, 2.3 and 2.4 follow from 2.1 in a few lines each (Busemann, Minkowski, Hölder, compactness). (9.1) holds for all bodies, not only near ellipsoids. The proof of 2.1 uses `n >= 3` only through (1.6). Convexity of `K` is used in Lemma 2, convexity of `IK` in Lemma 4; both are essential for the comparison of `⟨G⟩` with `⟨|∇a|^2⟩`. The size of `δ` is not computed; it is explicit in principle except for the constants of the finite-dimensional spaces `𝓗_L`. In 2.3 and 2.4 compactness is used, so there `δ'` and `c_n` are not explicit. The inequality 2.4(a) itself is not proved here.

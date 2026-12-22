@@ -47,7 +47,7 @@
 \keywords{Reflectionless measure, Riesz transform, Ahlfors--David regular measure, flat measure, first variation, stationary varifold, monotonicity formula, singular set, conical measure}
 
 \begin{abstract}
-A measure $\mu$ on $\R^d$ is reflectionless for the $n$-dimensional Riesz transform if, in a weak and renormalized sense, the Riesz transform of $\mu$ is constant on the support of $\mu$. Jaye and Nazarov asked whether every $n$-dimensional Ahlfors--David regular reflectionless measure is flat, that is, a constant multiple of the Hausdorff measure on an $n$-plane. The answer is yes for $n=1$ and for $n=d-1$, and the question is open for $2\le n\le d-2$. We study the support $\Sigma$ of such a measure as a generalized surface. For all $2\le n<d$ we prove that $\mu$ is flat if the $n$-dimensional Hausdorff measure on $\Sigma$ is a stationary varifold, and also if this holds only for a part of $\Sigma$ of positive measure on which the potential of $\mu$ is constant. In general, the first variation of $\Sigma$ in a ball of radius $r$ centred at a singular point has total variation at least $cr^{n-1}$. If the first variation has locally finite total variation, then the singular set has $(n-1)$-dimensional Hausdorff measure zero, and the first variation has no mass on it. Consequently $\mu$ is flat if $\Sigma$ is a locally finite union of convex polyhedra, or a closed $C^2$ submanifold whose mean curvature belongs to $L^n$. We also show for $n=4$ and all $d$, and for some other pairs $(n,d)$, that the support of a conical reflectionless measure that is not flat can be singular only at the vertex.
+A measure $\mu$ on $\R^d$ is reflectionless for the $n$-dimensional Riesz transform if, in a weak and renormalized sense, the Riesz transform of $\mu$ is constant on the support of $\mu$. Jaye and Nazarov asked whether every $n$-dimensional Ahlfors--David regular reflectionless measure is flat, that is, a constant multiple of the Hausdorff measure on an $n$-plane. The answer is yes for $n=1$ and for $n=d-1$, and the question is open for $2\le n\le d-2$. We study the support $\Sigma$ of such a measure as a generalized surface. For all $2\le n<d$ we prove that $\mu$ is flat if the $n$-dimensional Hausdorff measure on $\Sigma$ is a stationary varifold, and also if this holds only for a part of $\Sigma$ of positive measure on which the potential of $\mu$ is constant. In general, the first variation of $\Sigma$ in a ball of radius $r$ centred at a singular point has total variation at least $cr^{n-1}$. If the first variation has locally finite total variation, then the singular set has $(n-1)$-dimensional Hausdorff measure zero, and the first variation has no mass on it. Consequently $\mu$ is flat if $\Sigma$ is a locally finite union of $n$-dimensional convex polyhedra, or a closed $C^2$ submanifold whose mean curvature belongs to $L^n$. We also show for $n=4$ and all $d$, and for some other pairs $(n,d)$, that the support of a conical reflectionless measure that is not flat can be singular only at the vertex.
 \end{abstract}
 
 \maketitle
@@ -69,11 +69,11 @@ Let $\mu$ be such a measure, and let $f$ be a real-valued Lipschitz function on 
 \end{equation}
 Both integrals converge absolutely, and the vector $\pair f\in\R^d$ does not depend on $N$; see \cite[Section~2.3]{JN19} and \cite[Section~2.1]{Flat}. The measure $\mu$ is \emph{reflectionless} (for the $n$-dimensional Riesz transform) if $\pair f=0$ for all such $f$. Formally $\pair f=-\int f\,R\mu\,d\mu$ with $R\mu=K*\mu$. So $\mu$ is reflectionless if $R\mu$, suitably renormalized at infinity, is constant on $\supp\mu$ in a weak sense.
 
-We call $\mu$ \emph{flat} if $\mu=c\,\cH^n\rest L$, where $L$ is an affine $n$-plane, $\cH^n\rest L$ is the $n$-dimensional Hausdorff measure on $L$, and $c>0$ is a constant. By symmetry, every flat measure is reflectionless. Jaye and Nazarov asked for the converse; in their notation $s$ is the dimension, $0<s<d$.
+We call $\mu$ \emph{flat} if $\mu=c\,\cH^n\rest L$, where $L$ is an affine $n$-plane, $\cH^n\rest L$ is the $n$-dimensional Hausdorff measure on $L$, and $c>0$ is a constant. We normalize $\cH^k$ such that it is the Lebesgue measure on $k$-planes. By symmetry, every flat measure is reflectionless. Jaye and Nazarov asked for the converse; in their notation $s$ is the dimension, $0<s<d$.
 \begin{quote}
 If $s\in\mathbb Z$, and $\mu$ is $s$-AD regular, then does $\mu$ coincide with a constant multiple of the $s$-dimensional Hausdorff measure restricted to an $s$-plane? \cite[Question~1.2(b)]{JN19}
 \end{quote}
-Tolsa states the question for all measures with $\mu(B(x,r))\le Cr^n$ \cite[Question~4.10]{Tol26}. The interest of the question comes from the problem of David and Semmes \cite{DS93}: by \cite[Proposition~3.1]{JN19}, a positive answer for some $n$ implies that every $n$-AD-regular measure whose $n$-dimensional Riesz transform is bounded in $L^2(\mu)$ is uniformly rectifiable. This is known by other methods, for $n=1$ \cite{MMV96}, for $n=d-1$ \cite{NToV14}, and for $2\le n\le d-2$ by the unrefereed preprint \cite{UR26}. It is not known to imply a positive answer to the question.
+Tolsa states the question for all measures with $\mu(B(x,r))\le Cr^n$ whose Riesz transform is bounded in $L^2(\mu)$ \cite[Question~4.10]{Tol26}. For non-integer $s$ Jaye and Nazarov ask whether a reflectionless measure with $\mu(B(x,r))\le Cr^s$ must be zero \cite[Question~1.2(a)]{JN19}. Among the known cases are $0<s<1$, if the $s$-dimensional Riesz transform is bounded in $L^2(\mu)$ \cite{PT15}, and $d-1<s<d$ \cite[Proposition~3.3]{JN19}. The interest of the question for integers $s$ comes from the problem of David and Semmes \cite{DS93}: by \cite[Proposition~3.1]{JN19}, a positive answer for some $n$ implies that every $n$-AD-regular measure whose $n$-dimensional Riesz transform is bounded in $L^2(\mu)$ is uniformly rectifiable. This is known by other methods, for $n=1$ \cite{MMV96}, for $n=d-1$ \cite{NToV14}, and for $2\le n\le d-2$ by the unrefereed preprint \cite{UR26}. It is not known to imply a positive answer to the question.
 
 The answer is known to be yes for $n=1$ (see \cite[Proposition~8.5 of the arXiv version]{JN14} for $d=2$, where the Cauchy transform is assumed to be bounded in $L^2(\mu)$, and the remark after \cite[Question~4.10]{Tol26} for all $d$) and for $n=d-1$: \emph{every $(d-1)$-AD-regular measure on $\R^d$ that is reflectionless for the $(d-1)$-dimensional Riesz transform is flat} \cite[Theorem~1]{Flat}. This answers \cite[Question~1.2(b)]{JN19} for $s=d-1$, and \cite[Question~4.10]{Tol26} for AD-regular measures with $n=d-1$. It is not assumed that the Riesz transform is bounded in $L^2(\mu)$. (For AD-regular reflectionless measures this is no restriction, by (P3) below and the $T(1)$ theorem.) For $2\le n\le d-2$ the question is open. In \cite{Flat,HC} it is answered for several classes of measures in this range. In this paper we add conditions on the shape of the support. They come from the theory of minimal surfaces, and most of them do not restrict $n$ and $d$. Since for $n=d-1$ all measures in question are flat, our results on measures are of interest for $2\le n\le d-2$.
 
@@ -122,7 +122,7 @@ Let $2\le n<d$, and let $\mu\in\cR(d,n,c_0,C_0)$ have the support $\Sigma$, the 
 \end{enumerate}
 \end{theorem}
 
-In (a) nothing is assumed about the rest of $\Sigma$. By (c) the first variation near a singular point is, at every scale, at least of the order of the boundary of an $n$-dimensional surface.
+In (a) nothing is assumed about the rest of $\Sigma$. By (c) the first variation in a ball of radius $r$ centred at a singular point is at least of the order $r^{n-1}$, as near a point of the boundary of an $n$-dimensional surface.
 
 \begin{theorem}[finite first variation]\label{th:finite}
 Let $2\le n<d$, $\mu\in\cR(d,n,c_0,C_0)$, let $\varpi$ be a weight on $\Sigma$ and $V=\varpi\cH^n\rest\Sigma$. If $U\subset\R^d$ is open and $|\delta V|(U)<\infty$, then $|\delta V|(S\cap U)=0$ and $\cH^{n-1}(S\cap U)=0$.
@@ -146,7 +146,7 @@ Let $(n,d)$ be a good pair, and let $\mu\in\cR(d,n,c_0,C_0)$ be not flat. Then $
 If this total variation is finite, then $\cH^{n-1}(S\cap B(x,r))=0$ by Theorem~\ref{th:finite}. This contradicts \cite[Theorem~4(i)]{HC}, which we quoted in Section~\ref{ss:potential}.
 \end{proof}
 
-We do not know whether for $2\le n\le d-2$ there are measures in $\cR$ that are not flat. If there are none, then Theorem~\ref{th:stat}(c), Theorem~\ref{th:finite}, and Theorems~\ref{th:cone} and~\ref{th:Fx} below are empty.
+We do not know whether for $2\le n\le d-2$ there are measures in $\cR$ that are not flat. If there are none, then Theorem~\ref{th:stat}(c), Theorem~\ref{th:finite}, Corollary~\ref{co:infinite}, and Theorems~\ref{th:cone} and~\ref{th:Fx} below are empty.
 
 \subsection{Conical measures}\label{ss:conical}
 A measure $\mu$ is \emph{conical} if $\mu(\lambda A)=\lambda^n\mu(A)$ for all $\lambda>0$ and all Borel sets $A$. For good pairs all conical measures in $\cR$ are flat \cite[Theorem~3(ii)]{HC}. For the other pairs this is not known.
@@ -175,7 +175,7 @@ For good pairs $\cQ_x[h]\ge0$, and the reflectionless condition expresses $\cQ_x
 \sfK_{\alpha,\beta}(y,z)=\alpha\bigl(K_s(y)-K_s(z)\bigr)\cdot K_s(y-z)+(\alpha+\beta)\,K_s(y)\cdot K_s(z)\\
 +\beta\Bigl[\frac{\Phi_s(y-z)-\Phi_s(z)}{|y|^{s+1}}+\frac{\Phi_s(y-z)-\Phi_s(y)}{|z|^{s+1}}\Bigr].
 \end{multline}
-So $\sfK_{s-1,-(s-1)}$ is the kernel $\sfB_s$ of \cite[(1.2)]{RSF}, and $\sfB_n=\sfB$. For $l\ge0$ let $\{Y_{lm}\}_m$ be an orthonormal basis in $L^2(S^{d-1})$ of the space of real spherical harmonics of degree $l$.
+We write $\sfB_s=\sfK_{s-1,-(s-1)}$. This is the kernel $B_x(y,z)$ of \cite[(1.2)]{RSF} for $x=0$, and $\sfB_n=\sfB$. For $l\ge0$ let $\{Y_{lm}\}_m$ be an orthonormal basis in $L^2(S^{d-1})$ of the space of real spherical harmonics of degree $l$.
 
 \begin{theorem}\label{th:kernels}
 Let $d\ge2$ be an integer, $1<s<d$ and $\alpha,\beta\in\R$. There are continuous, bounded, even functions $b_l$ on $\R$, $l=0,1,2,\dots$, such that
@@ -226,14 +226,14 @@ The question of Jaye and Nazarov stays open for $2\le n\le d-2$. For good pairs 
 
 \section{Preliminaries}\label{s:prelim}
 
-Throughout, $2\le n<d$ and $\mu\in\cR=\cR(d,n,c_0,C_0)$. The letters $C$ and $c$ denote positive constants that depend only on $d,n,c_0,C_0$ and, where a weight occurs, on $c_1,C_1$; they may change from line to line, and other dependences are indicated. We write $\omega_n$ for the volume of the unit ball of $\R^n$, $z_T$ and $z_{T^\perp}$ for the orthogonal projections of $z$ to a linear space $T$ and to its orthogonal complement, and $|T-T'|$ for the norm of the difference of the orthogonal projections to $T$ and $T'$. For $a\in\R^d$ and $r>0$ let $\mu_{a,r}(A)=r^{-n}\mu(a+rA)$. Measures $\mu_j$ converge to $\mu$ if $\int\chi\,d\mu_j\to\int\chi\,d\mu$ for all continuous functions $\chi$ with compact support. If several measures occur, we write $S(\mu)$ for the singular set of $\mu$, and $\Sigma_j,u_j$ for the support and the potential of $\mu_j$.
+Throughout, $2\le n<d$ and $\mu\in\cR=\cR(d,n,c_0,C_0)$. The letters $C$ and $c$ denote positive constants that depend only on $d,n,c_0,C_0$ and, where a weight occurs, on $c_1,C_1$; they may change from line to line, and other dependences are indicated. We write $\omega_n$ for the volume of the unit ball of $\R^n$, $z_T$ and $z_{T^\perp}$ for the orthogonal projections of $z$ to a linear space $T$ and to its orthogonal complement, and $|T-T'|$ for the norm of the difference of the orthogonal projections to $T$ and $T'$. For $a\in\R^d$ and $r>0$ let $\mu_{a,r}(A)=r^{-n}\mu(a+rA)$. Measures $\mu_j$ converge to $\mu$ if $\int\chi\,d\mu_j\to\int\chi\,d\mu$ for all continuous functions $\chi$ with compact support. If several measures occur, we write $S(\mu)$ for the singular set of $\mu$, $E_\mu$ for the function $E$ in (P5) below, and $\Sigma_j,u_j$ for the support and the potential of $\mu_j$.
 
 \subsection{Facts that we use}\label{ss:facts}
 The following facts are proved in \cite{Flat} and \cite{HC}.
 
 (P1) For all $x\in\R^d$ and $r>0$
 \begin{equation}\label{eq:basic}
-\mu(B(x,r))\le Cr^n,\qquad\int_{|x-y|\ge r}|x-y|^{-n-1}\,d\mu(y)\le\frac Cr,
+\mu(B(x,r))\le Cr^n,\qquad\int_{B(x,r)}|x-y|^{1-n}\,d\mu(y)\le Cr,\qquad\int_{|x-y|\ge r}|x-y|^{-n-1}\,d\mu(y)\le\frac Cr,
 \end{equation}
 and $C^{-1}\mu(A)\le\cH^n(A)\le C\mu(A)$ for all Borel sets $A\subset\Sigma$ \cite[Section~2.1]{Flat}.
 
@@ -460,7 +460,7 @@ The first inequality is Theorem~\ref{th:stat}(c). For the second one let $\eta\i
 \end{lemma}
 
 \begin{proof}
-(ii) follows from \eqref{eq:scalevar} and the definitions. (iii) By (P2), Lemma~\ref{le:varcompact} and \eqref{eq:lambda} there is a subsequence with these limits. The first equation in \eqref{eq:X} passes to the limit. By (P7) $0\in S(\nu)$. If $y\in S(\nu)$, then $\lambda(B(y,r))=|\delta W|(B(y,r))\ge c_*r^{n-1}$ for all $r>0$ by Theorem~\ref{th:stat}(c), so $y\in\supp\lambda$. Every $y\in\supp\lambda$ is a limit of points of $\supp\lambda_j=S(\nu_j)$, so $y\in S(\nu)$ by (P7).
+(ii) follows from the formula for $\delta V_{a,r}(Z)$ before \eqref{eq:scalevar} and from the definitions. (iii) By (P2), Lemma~\ref{le:varcompact} and \eqref{eq:lambda} there is a subsequence with these limits. The first equation in \eqref{eq:X} passes to the limit. By (P7) $0\in S(\nu)$. If $y\in S(\nu)$, then $\lambda(B(y,r))=|\delta W|(B(y,r))\ge c_*r^{n-1}$ for all $r>0$ by Theorem~\ref{th:stat}(c), so $y\in\supp\lambda$. Every $y\in\supp\lambda$ is a limit of points of $\supp\lambda_j=S(\nu_j)$, so $y\in S(\nu)$ by (P7).
 
 (i) By the differentiation theorem for Radon measures \cite[Corollary~2.14]{Mat95} there is $x\in S\cap U$ such that, with $e:=\xi(x)$, $|e|=1$,
 \begin{equation}\label{eq:typical}
@@ -472,7 +472,7 @@ Let $q(r)=r^{1-n}|\delta V|(B(x,r))$, and let $\eta\in C_c^1(B(x,2r))$ be a cut-
 \]
 So $q(r)\le C+\frac12q(2r)$ for small $r$, and $\limsup_{r\to0}q(r)\le C$ by iteration.
 
-Let $r_j\to0$. By (P2) and Lemma~\ref{le:varcompact} we may assume that $\mu_{x,r_j}\to\nu$ in $\cR$ and $V_{x,r_j}\to W$ as varifolds. Because of the bound for $q$ we may also assume that the measures $\lambda_j(A)=r_j^{1-n}|\delta V|(x+r_jA)$ converge weakly to a measure $\lambda$ on $\R^d$. By \eqref{eq:typical} the measures $\lambda_j$ satisfy $\delta V_{x,r_j}(Z)=\int Z\cdot e\,d\lambda_j+o(1)$ for fixed $Z$, so the first equation in \eqref{eq:X} holds. By \eqref{eq:typical} also $\lambda_j(B_R\setminus S(\mu_{x,r_j}))\to0$ for every $R$. Hence every $y\in\supp\lambda$ is a limit of points of $S(\mu_{x,r_j})$, and $y\in S(\nu)$ by (P7). In the same way $0\in S(\nu)$. If $y\in S(\nu)$, then $y\in\supp\lambda$ by Theorem~\ref{th:stat}(c), as in (iii).
+Let $r_j\to0$. By (P2) and Lemma~\ref{le:varcompact} we may assume that $\mu_{x,r_j}\to\nu$ in $\cR$ and $V_{x,r_j}\to W$ as varifolds. Because of the bound for $q$ we may also assume that the measures $\lambda_j(A)=r_j^{1-n}|\delta V|(x+r_jA)$ converge weakly to a measure $\lambda$ on $\R^d$. By \eqref{eq:typical} the measures $\lambda_j$ satisfy $\delta V_{x,r_j}(Z)=\int Z\cdot e\,d\lambda_j+o(1)$ for fixed $Z$, so the first equation in \eqref{eq:X} holds. By \eqref{eq:typical} also $\lambda_j(B_R\setminus S(\mu_{x,r_j}))\to0$ for every $R$. Hence every $y\in\supp\lambda$ is a limit of points of $S(\mu_{x,r_j})$, and $y\in S(\nu)$ by (P7). Since $x\in S$, the point $0$ belongs to $S(\mu_{x,r_j})$ for all $j$, and $0\in S(\nu)$ by (P7). If $y\in S(\nu)$, then $y\in\supp\lambda$ by Theorem~\ref{th:stat}(c), as in (iii).
 \end{proof}
 
 From now on let $e$ be the vector in Lemma~\ref{le:class}(i).
@@ -536,7 +536,7 @@ For $y=w+te_i\in P_i$ with $w\in L_0$ the component of $K(y)$ in $L_0^\perp$ is 
 \]
 There is $a\in(0,1)$, which may depend on $\nu$, with $a\log R\le m_i(R)\le a^{-1}\log R$ for $R\ge4$ and all $i$. The upper bound follows from \eqref{eq:basic}. For the lower bound let $l\ge0$ be an integer. The annulus $\{2^l\le|y|<2^{l+1}\}$ contains a ball with centre $\frac32\,2^le_i\in P_i$ and radius $a'2^l$ that does not meet the other $P_j$ and in which $y\cdot e_i\ge2^l$; here $a'\in(0,\frac12)$ depends only on $e_1,\dots,e_k$. By \eqref{eq:AD} this ball contributes at least a positive constant to the integral. So for a sequence $R\to\infty$ the numbers $m_i(R)/\log R$ converge to numbers $\vk_i\in(0,\infty)$, and $\sum_i\vk_ie_i=0$. (For $k=1$ this is impossible, so then there is no such measure $\nu$.)
 
-Let $\varpi=\vk_i$ on $P_i\setminus L_0$ and $\varpi=\vk_1$ on the null set $L_0$. This is a weight on $\supp\nu$, and by \eqref{eq:halfplane}
+Let $\varpi=\vk_i$ on $P_i\setminus L_0$ and $\varpi=\vk_1$ on the null set $L_0$. This is a weight on $\supp\nu$, with bounds that depend on $\nu$; Theorem~\ref{th:stat}(b) allows this. By \eqref{eq:halfplane}
 \[
 \delta\bigl(\varpi\cH^n\rest\supp\nu\bigr)(Z)=\sum_i\vk_i\int_{P_i}\dv_{P_i}Z\,d\cH^n=-\sum_i\vk_i\int_{L_0}Z\cdot e_i\,d\cH^{n-1}=0 .
 \]
@@ -588,7 +588,7 @@ Let $\Sigma$ be a closed $n$-dimensional $C^2$ submanifold of $\R^d$ (closed as 
 \begin{remark}[polyhedra]\label{re:poly}
 Let $\Sigma$ be a locally finite union of sets $Q_1,Q_2,\dots$, each of which is a closed convex polyhedron with nonempty interior in an affine $n$-plane, that is, a finite intersection of closed half-spaces of this plane. Then $\mu$ is flat.
 
-To see this let $V=\cH^n\rest\Sigma$. Let $P$ run through the planes that contain at least one of the $Q_i$, and let $Q_P$ be the union of all $Q_i\subset P$. Different planes intersect in a set of $\cH^n$-measure zero. So $V=\sum_P\cH^n\rest Q_P$, and for $Z\in C_c^1(\R^d;\R^d)$ we have $\delta V(Z)=\sum_P\int_{Q_P}\dv_PZ\,d\cH^n$. By the divergence theorem in $P$ the summand is an integral of $Z\cdot e_P$ over the boundary of $Q_P$ in $P$, where $|e_P|=1$. This boundary is contained in the union of the $(n-1)$-dimensional faces of the $Q_i\subset P$. So $|\delta V|$ is finite on bounded sets. On the other hand let $x\in\Sigma\setminus S$. Near $x$ the set $\Sigma$ is a $C^1$ submanifold, its tangent space is continuous, and at $\cH^n$-almost every point the tangent space is parallel to one of finitely many planes $P$. So the tangent space is constant near $x$, and $\Sigma$ coincides with an $n$-plane in a neighbourhood of $x$. Hence $|\delta V|$ vanishes near $x$, and $|\delta V|(\R^d\setminus S)=0$. By Theorem~\ref{th:finite} $|\delta V|(S)=0$. So $V$ is stationary, and $\mu$ is flat by Theorem~\ref{th:stat}(b).
+To see this let $V=\cH^n\rest\Sigma$. Let $P$ run through the planes that contain at least one of the $Q_i$, and let $Q_P$ be the union of all $Q_i\subset P$. Different planes intersect in a set of $\cH^n$-measure zero. So $V=\sum_P\cH^n\rest Q_P$. At a point of $\Sigma\setminus S$ in the interior of $Q_P$ relative to $P$ the tangent space of $\Sigma$ is parallel to $P$. Hence $\delta V(Z)=\sum_P\int_{Q_P}\dv_PZ\,d\cH^n$ for $Z\in C_c^1(\R^d;\R^d)$. By the divergence theorem in $P$ the summand is an integral of $Z\cdot e_P$ over the boundary of $Q_P$ in $P$, where $|e_P|=1$. This boundary is contained in the union of the $(n-1)$-dimensional faces of the $Q_i\subset P$. So $|\delta V|$ is finite on bounded sets. On the other hand let $x\in\Sigma\setminus S$. Near $x$ the set $\Sigma$ is a $C^1$ submanifold, its tangent space is continuous, and at $\cH^n$-almost every point the tangent space is parallel to one of finitely many planes $P$. So the tangent space is constant near $x$, and $\Sigma$ coincides with an $n$-plane in a neighbourhood of $x$. Hence $|\delta V|$ vanishes near $x$, and $|\delta V|(\R^d\setminus S)=0$. By Theorem~\ref{th:finite}, applied to the balls $B_R$, $|\delta V|(S)=0$. So $V$ is stationary, and $\mu$ is flat by Theorem~\ref{th:stat}(b).
 \end{remark}
 
 \begin{remark}[one minimal piece]\label{re:piece}
@@ -800,6 +800,9 @@ P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge 
 
 \bibitem{NToV14}
 F.~Nazarov, X.~Tolsa and A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension $1$}, Acta Math. \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
+
+\bibitem{PT15}
+L.~Prat and X.~Tolsa, \emph{Non-existence of reflectionless measures for the $s$-Riesz transform when $0<s<1$}, Ann. Acad. Sci. Fenn. Math. \textbf{40} (2015), 957--968; arXiv:1502.01483.
 
 \bibitem{UR26}
 \emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, 56~pp., DOI~10.83295/x64v-efgw; no human author is named.

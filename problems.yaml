@@ -1672,6 +1672,7 @@ problems:
   papers:
   - flat-reflectionless-measures
   - reflectionless-higher-codimension
+  - reflectionless-first-variation
   target: constant-potential-flat
   progress: partial
   result: partial
@@ -1725,6 +1726,7 @@ problems:
   papers:
   - flat-reflectionless-measures
   - reflectionless-higher-codimension
+  - reflectionless-first-variation
   target: constant-potential-flat
   progress: partial
   result: partial

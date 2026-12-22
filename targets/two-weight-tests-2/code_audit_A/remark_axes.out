@@ -1,0 +1,3 @@
+(a) v, f(0+,v), f(0-,v), phi(v): [(1.0, -0.264, 0.264, 0.264), (1.2, -0.368, 0.368, 0.368), (1.4, -0.264, 0.264, 0.264)]
+(b) 10000 squares, violations of int_R kappa dnu = 0: 0
+(b) with the truncation a = 0.25, R = [-0.7,0.3]x[-0.5,0.5]: pi*int_R chi kappa dnu = -0.0758

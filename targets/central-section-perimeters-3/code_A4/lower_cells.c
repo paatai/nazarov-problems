@@ -7,7 +7,9 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
+#ifndef MU
 #define MU 0.56
+#endif
 #define PI 3.14159265358979323846
 #define NMAX 200
 #define NL 16
@@ -64,7 +66,7 @@ static void rec(const Cell*c,int depth){ static const double sc[5]={.012,.05,.25
   Cell d=*c; double m=(c->a[k]+c->b[k])/2; d.b[k]=m; rec(&d,depth+1); d=*c; d.a[k]=m; rec(&d,depth+1); }
 int main(int c,char**v){ double sh=atof(v[2]); n=atoi(v[3]); MM=sqrt(PI*PI/4-1); for(int l=0;l<NL;l++) lam[l]=.35+.13*l; tolQ=MM*PI/2/n;
   for(int i=0;i<=n;i++){ sn[i]=sin(i*PI/2/n); cs[i]=cos(i*PI/2/n); }
-  double Y[200],L[200]; int N=0; FILE*f=fopen(v[1],"r"); char buf[300]; while(fgets(buf,300,f)) if(buf[0]!='#'&&sscanf(buf,"%lf %lf",&Y[N],&L[N])==2) N++; fclose(f);
+  double Y[200],L[200]; int N=0; FILE*f=fopen(v[1],"r"); char buf[300]; while(fgets(buf,300,f)) if(buf[0]!='#'&&sscanf(buf,"%lf %lf",&Y[N],&L[N])==2){ if(getenv("RHO_TABLE")) Y[N]=log(Y[N]); N++; } fclose(f);
   int i0=c>4?atoi(v[4]):0,i1=c>5?atoi(v[5]):N-2; int bad=0;
   for(int i=i0;i<=i1&&i+1<N;i++){ Ra=i?exp(Y[i]):MU; Rb=(i+2==N)?MM:exp(Y[i+1]); Ta=L[i]-sh; Tb=L[i+1]-sh; fail=0; minslack=9; cells=0; long e0=evals; maxev=evals+4000000;
     Cell q={{Ra,MU,-1.93,Ra,0},{Rb,MM,1.93,MM,PI/2}}; rec(&q,0); if(fail) bad++;

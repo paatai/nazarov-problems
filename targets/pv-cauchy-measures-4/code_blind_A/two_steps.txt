@@ -1,0 +1,8 @@
+Part A: l, max |V lambda_delta + g| on the middle 80% of J for delta/l=1e-2,1e-3,1e-4; min density weight; mass/(l*N(g))
+     2e-01  1.07e-01 1.08e-02 1.08e-03   5.9e-08   0.005
+     2e-02  4.78e-02 4.82e-03 4.84e-04   4.9e-09   0.005
+     1e-04  1.63e-01 1.64e-02 1.64e-03   4.4e-11   0.003
+Part B: alpha=0.1, nu_0(K_0)=1.  Step 1: 1000 arcs, total mass 0.0622, min mass 7.3e-07; max|V| on K_0: 0.5 -> 0.0706
+        max|V| on the new arcs (half-length tau=1e-07): 50.59  (does not depend on tau)
+Step 2: coupled system solved (last change 9.1e-09); added mass near K_0 1.60e-03, near the 1000 new arcs 1.86e-03; min weights 3.8e-09, 6.9e-10
+        delta=0.0002 (K_0), 0.02*tau (new arcs): max|V| on K_0 3.8e-03; on the new arcs 20.51; nu(K_0)/nu(C)=0.9384; sup_rho|V_rho| of the added measure near K_0 at 3 points 3.1e-02

@@ -1,0 +1,23 @@
+\item[(xi)] \emph{The volume product inequality near ellipsoids.} For an origin-symmetric convex body $K\subset\R^n$ let
+$\mathcal D(K)=\log\big(\kappa_n^2/(|K||K^\circ|)\big)\ge0$ be its Santal\'o deficit, where $\kappa_n$ is the volume of the unit ball. \emph{Let $n\ge3$ and
+$c>\big(\frac3{n+1}\big)^2$. There is $\delta>0$, depending only on $n$ and $c$, such that $\mathcal D(IK)\le c\,\mathcal D(K)$ whenever the Banach--Mazur distance of $K$
+and the ball is at most $1+\delta$. For $c<\big(\frac3{n+1}\big)^2$ there is no such $\delta$.} So the inequality of item (iii), $|IK||(IK)^\circ|\ge|K||K^\circ|$
+with equality only for ellipsoids, is true near ellipsoids; no smoothness is assumed, and $\delta$ is not computed. Consequences:
+(a) One inequality gives the local theorem of \cite{ANRY21} for Problems~5 and~8, with stability. Let $K$ be in this neighbourhood for some $c<1$, let
+$A_K(u)=\mathrm{vol}_{n-1}(K\cap u^\perp)$, and let $C_1\le h_KA_K\le C_2$, or let the surface area measure of $K$ have a density $f_K$ with
+$C_1A_K^{n+1}\le f_K\le C_2A_K^{n+1}$. Then $\mathcal D(K)\le\frac n{1-c}\log\frac{C_2}{C_1}$.
+(b) The conjecture in item (iii), with its equality case, is equivalent to the existence of a number $c_n<1$ with $\mathcal D(IK)\le c_n\mathcal D(K)$ for all
+origin-symmetric convex bodies $K\subset\R^n$.
+
+\emph{Idea of the proof.} Put $\varphi=\log\varrho_K$, $\psi=\log h_K$, $e(K)=\int(\psi-\varphi)\,d\sigma$, where $\sigma$ is the normalized measure on the sphere; near the ball
+$\mathcal D(K)=n\,e(K)-\frac{n^2}2(\mathrm{Var}\,\varphi+\mathrm{Var}\,\psi)(1+o(1))$. If the claim fails, there are $K_j$ converging to the ball, in the position in which
+$\varphi_j$ has mean $0$ and no harmonic part of degree $2$. Let $f$ be the weak limit in $H^1$ of $\varphi_j/\|\nabla\varphi_j\|$. Convexity gives
+$e(K_j)\ge7^{-n}\|\nabla\varphi_j\|^2$, and $e(K_j)/\|\nabla\varphi_j\|^2\ge\frac12\|\nabla f\|^2-o(1)$. Let $\mathcal R$ be normalized by $\mathcal R1=1$. The logarithm of the
+radial function of $\kappa_{n-1}^{-1}IK_j$, divided by $\|\nabla\varphi_j\|$, converges \emph{strongly} in $H^1$ to $(n-1)\mathcal Rf$, because $\mathcal R$ is compact on $H^1$ for
+$n\ge3$; a one-sided estimate for the transport from normals to boundary points then gives
+$e(IK_j)/\|\nabla\varphi_j\|^2\le\frac12\|\nabla(n-1)\mathcal Rf\|^2+o(1)$. On the spherical harmonics of even degree $k\ge4$ the operator $(n-1)\mathcal R$ is the
+multiplication by $\pm\frac{3\cdots(k-1)}{(n+1)\cdots(n+k-3)}$, at most $\frac3{n+1}$ in absolute value, and the claim follows by comparing the two sides degree by degree.
+
+\emph{Credits.} The local theorem for solutions is in \cite{ANRY21}, and so are the multipliers of $\mathcal R$ and, implicitly (Lemma~3 there), an $L^2$ stability estimate for
+Problem~5. For smooth bodies the rate $\frac3{n+1}$ of the linearized operator is also in the unrefereed preprint \cite{Spe26}. The inequality for $\mathcal D$, its consequence (a) for
+$C_1<C_2$ and its consequence (b) are new as far as we can tell.

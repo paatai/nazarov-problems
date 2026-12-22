@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+
+MAIN_READY - target semi-one-sided-6 (N134), 10:56 PT, 22 December 2026. Status: PARTIAL (N134 and Statement (L*) stay open).
+
+Frozen files (md5):
+  constructor_A.md        000826e7c8e72aac94b7b3f943bedc51
+  blind_statements_A.md   7928ac87dc7b48cab6676015fb8fb365
+  blind_hints_A.md        203e130451a080095a28235cbb398c07
+
+Claims (all proved in constructor_A.md):
+  Theorem 1. For heads [1,L] u K_1 u ... u K_q, where K_j lies in an interval of length w and x_j - max K_{j-1} - 1 >= x_{j-r} for j > r (x_j = min K_j):
+             cost_delta(head) <= cost_delta([1,L]) ||delta||_2^{min(q,r)(w+1)}, with no dependence on q.
+  Corollary 2. If max K_{j-1} <= eta x_j for all j, then cost_delta(K_1 u ... u K_q) <= ||delta||_2^{R(eta)(w+1)}.
+  Corollary 3. For these heads the inequality of (L*) holds for all F with |F| >= nu > R(eta)(w+1)/(R(eta)(w+1)+1), with constants that do not depend on
+             the number of clusters. w = 0 is Theorem H / Proposition 11.4 of paper/semi-one-sided; w >= 1 is new as far as I can tell.
+  Theorem 4, Corollary 5. A bounded number p of clusters of arbitrary width can be added, each with a factor 2^{width} rho^{-3(1-nu)}.
+  Lemmas 2.2, 2.3. Monotonicity and nesting of Gram determinants of reversed partial sums under shifts.
+Not claimed: (L*), N134, any bound with a coefficient of the mass that does not depend on w, any new case of N134 (only better constants in Theorem I).
+Numerics (no proof uses them): code_A/, 800 random cases, no violation. Re-read as a hostile referee before freezing. Later results go to separate files.

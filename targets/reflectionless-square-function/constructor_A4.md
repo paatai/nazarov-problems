@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Constructor A, fourth part. Tuesday 22 December 2026, started 05:55 PT; this version TIMESTAMP PT. Supplement to `constructor_A.md` (= [A]; "[A, 4.5]" means Section 4.5 there; its audited text has md5 5b7bfee3ee863cacacdef634796fd4ee).
 
-**Status.** PROVED: three negative results, Theorems A4.1 and A4.2 and Proposition A4.3. They are self-contained; [A] is needed only for the motivation. N052(a) itself stays open for s>=4/3+η_d.
+**Status.** PROVED: negative results, Theorems A4.1 and A4.2, Proposition A4.3 and Corollary A4.4. They are self-contained; [A] is needed only for the motivation. N052(a) itself stays open for s>=4/3+η_d.
 *In words.* [A, Theorem 1] (N052(a) for s<4/3) rests on the identity ∫R^sρ.(K_W*ρ)ρ=∫𝒬_x(ρ)ρ(x)dx with a quadratic form 𝒬_x>=0 and a pure power W'(r)=r^{-s-κ}, s<κ<κ_c=2(2-s). For s>=4/3 there is no such κ. (For 4/3<=s<4/3+η_d [A, Theorem 5] uses the limit κ->κ_c.) For larger s one would like to use a kernel W whose exponent is s+κ_1, κ_1<κ_c, at small scales and s+κ_2, κ_2>s, at large scales, together with a better choice of the free ("null") part of 𝒬_x. We show that this is impossible: if κ_1<κ_2, then no choice of the null part (of natural size at small scales) makes 𝒬_x>=0.
 The reason is an invariance. Powers of the area of the triangle x,y,z are positive definite kernels in (y,z), and the area does not change if x is translated parallel to y-z. This makes the trace of 𝒬_x against such kernels equal to 0 and forces 𝒬_x to vanish on even functions; then some values of the form on odd functions are determined as well, and they violate the Cauchy–Schwarz inequality.
 
@@ -41,10 +41,13 @@ is false.
 
 **Proposition A4.3 (pure powers).** Let W'(r)=r^{-s-κ}, 0<κ<2, σ=s+κ/2<d, let N be a null kernel that is homogeneous of degree -2σ, and suppose that ∬_{|y|,|z|<=T}|𝒦||y∧z|^{-θ}dydz<∞ for all T and all θ<d-σ close to d-σ. Suppose that 𝒬_0(ρ)=Σ_{l,m}∫_RM_l(ξ)|ρ^_{lm}(σ+iξ)|^2dξ for ρ in C_c^∞(R^d\{0}), with continuous M_l and ρ^_{lm}(w)=∫|y|^{-w}Y_{lm}(y/|y|)ρ(y)dy, {Y_{lm}}_m an orthonormal basis of the real spherical harmonics of degree l. If (P1) holds, then M_l(0)=0 for every even l.
 
-*Comments.* 1. For pure powers forms with (P1) exist [A, Theorem 4]; there κ_1=κ_2, and Theorem A4.2 does not apply. It also does not apply if the exponent decreases with the scale: superpositions of pure powers with positive coefficients have (P1). Only the direction κ_1<κ_2 is excluded, and it is the one that is needed for s>=4/3.
+**Corollary A4.4 (non-negative remainders do not help).** Suppose that 𝒦=𝒦_1+𝒦_2, where 𝒦_1 is a symmetric Borel function that satisfies (S) and ∬𝒦_1(y,z)ρ(y)ρ(z)dydz>=0 for all real ρ in C_c^∞(R^d), and 𝒦_2>=0. Then 𝒦_2=0 almost everywhere, and W'=0.
+
+*Comments.* 1. For pure powers forms with (P1) exist [A, Theorem 4]; there κ_1=κ_2, and Theorem A4.2 does not apply. It also does not apply if the exponent decreases with the scale: superpositions of pure powers with positive coefficients have (P1). Only the direction κ_1<κ_2 is excluded, and it is the one that is needed for s>=4/3. On the other hand only upper bounds for |W'| are assumed; so kernels that are less singular at 0 are covered as well, for example K_W=K_{s+κ}*φ_ε*φ_ε with a mollifier φ_ε and 0<κ<=2, s+κ/2<d (with any κ_1 in (0,κ) and κ_2=κ). These are the kernels in the hypothesis (RP) of [A, 10.5] before the limit ε->0.
 2. For the forms of [A, Theorem 4] M_l has a double zero at ξ=0 for every l. By A4.3 this zero is forced for even l; it cannot be moved by another choice of N, in particular not to the point ξ=i(σ-2) that corresponds to 2-planes. This confirms the remark in [A, 10.4] that there seem to be no positive forms with null planes and M_l>0 on the real line (see `errata_A.md`).
 3. If κ_1<κ_c<κ_2, then θ=d-2 is in (d-σ_2,d-σ_1), and |y∧z|^{-(d-2)}dydz is, up to a constant, the average of H^2|_P×H^2|_P over the 2-planes P through 0. So the trace identity in 2.3 contains the fact that (P1) forces the 2-planes through 0 to be null for 𝒬_0.
-4. The theorems are about quadratic forms, that is about all real ρ. We did not examine forms that are non-negative only for ρ>=0.
+4. The measures in the application are non-negative, so it would be enough to have 𝒬_x(ρ)>=0 for ρ>=0. The usual reason for this is a decomposition as in Corollary A4.4, which is excluded. We did not examine forms that are non-negative for ρ>=0 for another reason.
+5. For κ=0, that is for the three-point kernel of |R^sμ|^2, the kernels |y∧z|^{-(d-s)} are used in `targets/riesz-forms-higher-degree/constructor_A.md` (= [HD]) as three-point correlation functions of an "s-plane continued to real s", with zero Riesz transform (Theorem 2 there), and Corollary A4.4 is the analogue of Theorem 3(i) there. What is new here is that for a kernel W with κ_1<κ_2 the pairing with |y∧z|^{-θ} converges for an interval of θ, and that this excludes every non-negative form.
 
 ---
 
@@ -194,6 +197,8 @@ The first term is |y|^{-δ'}(|y|^{δ'}ζ(ny)f), and the Fourier transform of |y|
 
 *Step 5.* By Step 4 x(ω_1,-ω_2)=-x(ω_1,ω_2). So (3.8) in the limit is the three-term relation of 3.2(b), and (3.1) follows. QED
 
+**3.8. Proof of Corollary A4.4.** Let θ in I. As in 2.1 and 2.2, ∬𝒦_1G_Rdydz+∬𝒦_2G_Rdydz=S_R->0. The first term is >=0 as in 2.3, because only (S), the non-negativity of the form and the expansion of G_R are used there; the second term is >=0. So ∬𝒦_2G_Rdydz->0, and by Fatou's lemma ∬𝒦_2(y,z)|y∧z|^{-θ}dydz=0, that is 𝒦_2=0 almost everywhere. Now Theorem A4.2 applies to 𝒦=𝒦_1. QED
+
 ---
 
 # 4. Proof of Proposition A4.3
@@ -214,7 +219,7 @@ with X_w(r)=0 for large r, so it is χ(w)/(δ-iξ)+O(1) for |ξ|<=1, uniformly i
 
 # 5. Remarks
 
-**5.1. What it means for the problem.** For s>=4/3 the argument of [A] would need W with κ_1<κ_c<=s<κ_2. By Theorem A4.2 no null kernel with (S) gives a form 𝒬_x>=0 for such W. So for s>=4/3+η_d, N052(a) cannot be obtained from an identity of this type whose right side is non-negative for each x separately. Positivity can only come from the integration in x with respect to the same measure, as in the hypothesis (RP) of [A, 10.5], which is not touched by the results above, or perhaps from ρ>=0 (Comment 4). The theorems hold for all s>1 with σ_2<d; so they also limit attempts to prove the maximum principle N047 for larger s with such forms.
+**5.1. What it means for the problem.** For s>=4/3 the argument of [A] would need W with κ_1<κ_c<=s<κ_2. By Theorem A4.2 no null kernel with (S) gives a form 𝒬_x>=0 for such W. So for s>=4/3+η_d, N052(a) cannot be obtained from an identity of this type whose right side is non-negative for each x separately. Positivity can only come from the integration in x with respect to the same measure, as in the hypothesis (RP) of [A, 10.5], which is not touched by the results above, or perhaps from ρ>=0 in a way that is not covered by Corollary A4.4. The theorems hold for all s>1 with σ_2<d; so they also limit attempts to prove the maximum principle N047 for larger s with such forms.
 
 **5.2. Numerical checks** (`code_A4/check_sum_rule.py`, `code_A4/check_one_dim.py`, output in `code_A4/results_obstruction.txt`).
 (a) For pure powers and absolutely convergent sums the argument of Section 4 gives the identity Σ_{l even}dim(l)b_lM_l(0)=0, where b_l>0 is the coefficient of degree l of (1-t^2)^{-(d-σ)/2}. For the kernels of `constructor_A5.md`, whose multipliers are computed there by a different method, the sum over l>=2 and the term l=0 cancel with a relative error of at most 2·10^{-9} in seven cases (d=3, 4, 5, 8); all b_l and all M_l(0), l>=2 even, are positive, and M_0(0)<0.

@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 # Search for a counterexample to Theorem 1 (evidence only): n = 2, s = 2, p in {2, 1.3, 4}, discrete measures with M atoms, common atoms allowed.
 # Maximize  A / (T + T^t)  by a random local search over the masses (log scale) and the positions.
-# T and T^t are computed with all squares cut out by the atoms and 9 truncations only; so the printed ratio is an upper bound for the true one.
+# T, T^t and A are computed with one square for each set of atoms that a square can cut out, T and T^t with 9 truncations; so the printed ratio is an approximation, not a bound.
 import sys, numpy as np, time
 rng=np.random.default_rng(int(sys.argv[1]) if len(sys.argv)>1 else 0)
 def chi(r):

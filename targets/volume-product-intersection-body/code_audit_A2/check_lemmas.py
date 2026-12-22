@@ -23,8 +23,9 @@ def polytope(m, spread):
     return A / b[:, None], V          # K = {x: A x <= 1}, vertices V
 
 
+used, emax, emin = 0, 0.0, 1.0
 tot = dict(l1a=1e9, l2=1e9, l2theta=1e9, l3=1e9, e_ratio=1e9)
-for trial in range(24):
+for trial in range(60):
     m = int(rng.integers(14, 90))
     A, V = polytope(m, 0.05 * rng.random())
     R = np.linalg.norm(V, axis=1).max(); r = 1 / np.linalg.norm(A, axis=1).max()
@@ -32,6 +33,7 @@ for trial in range(24):
     eps = np.log(R / r) / 2
     if eps > 0.1:
         continue
+    used += 1; emax = max(emax, eps); emin = min(emin, eps)
     lognorm = lambda x: np.log(np.max(x @ A.T, axis=1))          # -phi
     logh = lambda x: np.log(np.max(x @ V.T, axis=1))             # psi
     An = unit(A)
@@ -65,6 +67,7 @@ for trial in range(24):
         rhs = np.exp(4 * eps) / (2 * (1 - 3 * th) * (1 - th)) * I
         # quadrature error of the midpoint rule for piecewise smooth integrands: allow 1%
         tot['l3'] = min(tot['l3'], np.min((rhs * 1.01 + 1e-9 - b_minus_a)))
+print(f"{used} polytopes with eps in [{emin:.3f}, {emax:.3f}]")
 print("smallest value of 5 eps - tan^2(alpha)                         ", tot['l1a'])
 print("smallest value of (psi-phi)(Theta(w)) - |grad phi(w)|^2/7      ", tot['l2'])
 print("smallest value of |Theta(w1)-Theta(w2)|/|w1-w2| (claim >= 1/7)  ", tot['l2theta'])

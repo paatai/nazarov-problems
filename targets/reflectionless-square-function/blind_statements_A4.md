@@ -31,6 +31,8 @@ No proofs and no indication of the method. This file is self-contained. The proo
       𝒬_0(ρ) = Σ_{l,m}∫_RM_l(ξ)|∫|y|^{-σ-iξ}Y_{lm}(y/|y|)ρ(y)dy|^2dξ   for all real ρ in C_c^∞(R^d\{0}).
 If (P1) holds, then M_l(0) = 0 for every even l.
 
+**Corollary A4.4.** Let 𝒦 = 𝒦_1+𝒦_2, where 𝒦_1 is a symmetric Borel function on R^d×R^d that satisfies (S) in place of 𝒦 and ∬𝒦_1(y,z)ρ(y)ρ(z)dydz >= 0 for all real ρ in C_c^∞(R^d), and 𝒦_2 >= 0. Then 𝒦_2 = 0 almost everywhere, and W' = 0.
+
 ## 3. Not claimed
 
-Nothing about reflectionless measures: the results say that a certain method of proof of N052(a) for s >= 4/3 cannot work. Nothing about forms that are non-negative only for ρ >= 0.
+Nothing about reflectionless measures: the results say that a certain method of proof of N052(a) for s >= 4/3 cannot work. Nothing about forms that are non-negative for ρ >= 0 only, except for Corollary A4.4.

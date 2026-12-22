@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+SUPPLEMENT READY, 10:56 PT, Tuesday 22 December 2026. Problem N054, target pv-cauchy-measures-4.
+supplement_A.md md5 98425b432334849516086c3f631bed00; blind_statements_supplement_A.md md5 6e5de8b9f317aecab0b8192db5e775f7; blind_hints_supplement_A.md md5 116bbc3b2247cd3a43c43cb66b184a17.
+constructor_A.md is unchanged since MAIN_READY.txt (md5 ec2ae517065da217c9180bdcc15eb6c6).
+
+Theorem 4. A positive solution with compact support on a real-algebraic curve is a pull-back p^*nu_0 of a positive solution nu_0 on the real line under a polynomial p; and conversely.
+Corollary 5. (a) A bounded subset E of a real-algebraic curve carries a positive solution if and only if it contains, up to length zero, the full preimage p^(-1)(E_0) of a set E_0 in R of positive length under a non-constant polynomial p. (b) A real-algebraic curve contains a bounded carrier if and only if it contains p^(-1)(I) for some p and some interval I. (c) Among the irreducible conics exactly the rectangular hyperbolas do.
+Not done: an equally explicit answer for finite unions of analytic arcs that are not algebraic (Lemma S3 gives the structure).

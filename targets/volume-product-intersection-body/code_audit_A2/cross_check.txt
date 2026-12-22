@@ -1,12 +1,5 @@
-smooth program: D(K) = 0.04876, D(IK) = 0.02861, quotient 0.5868, convexity margin 0.085
-polygon program, 60 tangents: D(K) = 0.04867, D(IK) = 0.02849, quotient 0.5855
-polygon program, 120 tangents: D(K) = 0.04874, D(IK) = 0.02858, quotient 0.5864
-polygon program, 240 tangents: D(K) = 0.04876, D(IK) = 0.02860, quotient 0.5867
-smooth program: D(K) = 0.02690, D(IK) = 0.01530, quotient 0.5689, convexity margin 0.037
-polygon program, 60 tangents: D(K) = 0.02682, D(IK) = 0.01521, quotient 0.5671
-polygon program, 120 tangents: D(K) = 0.02690, D(IK) = 0.01529, quotient 0.5684
-polygon program, 240 tangents: D(K) = 0.02690, D(IK) = 0.01530, quotient 0.5688
-smooth program: D(K) = 0.00864, D(IK) = 0.00461, quotient 0.5342, convexity margin 0.419
-polygon program, 60 tangents: D(K) = 0.00871, D(IK) = 0.00461, quotient 0.5292
-polygon program, 120 tangents: D(K) = 0.00865, D(IK) = 0.00461, quotient 0.5329
-polygon program, 240 tangents: D(K) = 0.00864, D(IK) = 0.00461, quotient 0.5338
+c = [-0.0002, 0.1396, -0.0381, 0.0235, -0.0108, 0.005, -0.0035]: D(K) = 0.05796, D(IK) = 0.03424, quotient 0.5907, convexity margin 0.018; polygon program (M = 120, 240, 480): 0.5904, 0.5906, 0.5907
+c = [0.037, 0.1468, -0.0287, 0.0234, -0.0111, 0.004, -0.0036]: D(K) = 0.06333, D(IK) = 0.03750, quotient 0.5922, convexity margin 0.019; polygon program (M = 120, 240, 480): 0.5918, 0.5920, 0.5921
+c = [-0.0102, -0.1076, -0.0263, 0.0061, 0.0099, 0.0037, -0.0035]: D(K) = 0.02550, D(IK) = 0.01527, quotient 0.5987, convexity margin 0.017; polygon program (M = 120, 240, 480): 0.5982, 0.5985, 0.5987
+c = [0.02, 0.1, -0.02]: D(K) = 0.02690, D(IK) = 0.01530, quotient 0.5689, convexity margin 0.037; polygon program (M = 120, 240, 480): 0.5684, 0.5688, 0.5688
+c = [0.0, -0.06, 0.01]: D(K) = 0.00864, D(IK) = 0.00461, quotient 0.5342, convexity margin 0.419; polygon program (M = 120, 240, 480): 0.5329, 0.5338, 0.5341

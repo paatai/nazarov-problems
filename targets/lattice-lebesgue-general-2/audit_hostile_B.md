@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of part 3 — target `lattice-lebesgue-general-2` (problem N223), claims B1–B7
 
-22 December 2026, 10:10–… PT. Audited: `constructor_B.md`, md5 a3f5df876c4e772825d642c6ba7633c4. No `blind_*` file of the target was opened. Own programs: `code_audit_B/` (evidence, not proof). [I] is `paper/lattice-lebesgue/main.tex` (version 4), A2 is `constructor_A2.md` (my audit: `audit_hostile_A2.md`), "the sheet" is the sheet N223.
+22 December 2026, 10:10–10:55 PT. Audited: `constructor_B.md`, md5 a3f5df876c4e772825d642c6ba7633c4 (the same at the end). All verdicts were saved at 10:48 PT, before any `blind_*` file of the target was opened; after that only this line, the numbers for n = 2 at the end of 5.2 and the wording of the example in 5.3 were changed. Own programs: `code_audit_B/` (evidence, not proof). [I] is `paper/lattice-lebesgue/main.tex` (version 4), A2 is `constructor_A2.md` (my audit: `audit_hostile_A2.md`), "the sheet" is the sheet N223.
 
 ## 1. Verdicts
 
@@ -113,7 +113,7 @@ Let I_N = ∫_{[−N,N]ⁿ}|1̂_W(ξ)|dξ, m_λ(W) = ∫_{[0,1)ⁿ}‖ℤⁿ∩(
 
 *Consequences.* (1) (N) for sets with a regular boundary does not change if W is changed on a null set (as long as the boundary stays regular). For general W null sets decide ([I, Theorem 1.11]). (2) By [I, Theorem 1.1] and (b), ∫_{[−N,N]ⁿ}|1̂_W| ≥ c lnⁿN for all bounded John domains and Hölder domains; their boundaries have dimension < n. (3) For n = 1: ∫_{−N}^{N}|1̂_E| ≥ c ln N for every bounded E ⊂ ℝ with |E| > 0 whose boundary has upper Minkowski dimension < 1. By Theorem M of A2 this is false without the condition on the boundary. (4) There is no conflict with Theorem M. On the contrary: by (b) the sets W in it that satisfy (N) must have a boundary of upper Minkowski dimension n. (5) In (b) only |W△(W+h)| ≤ C|h|^γ is used. (6) The open problem of Section 6 is equivalent to: *is ∫_{[−N,N]²}|1̂_W| ≥ c ln²N, c = c(W) > 0, for every bounded W ⊂ ℝ² with |W| > 0 and upper Minkowski dimension of ∂W less than 2?* This contains no lattice and is invariant under linear maps.
 
-*Numbers* (`continuous_vs_lattice.py`, n = 1, E = the middle thirds removed at even generations of the Cantor construction, γ = 0.369): I_{λ/2} = 1.82, 2.35, 2.98 ≤ m_λ = 2.30, 2.96, 3.78 for λ = 16, 32, 64; I_N = 11.6 for N = 4096 > 16^{1/γ}.
+*Numbers* (`continuous_vs_lattice.py`, n = 1, E = the middle thirds removed at even generations of the Cantor construction, γ = 0.369): I_{λ/2} = 1.82, 2.35, 2.98 ≤ m_λ = 2.30, 2.96, 3.78 for λ = 16, 32, 64; I_N = 11.6 for N = 4096 > 16^{1/γ}. `continuous_vs_lattice_2d.py`, W a distorted snowflake polygon with 192 edges: I_{λ/2} = 2.21, 3.40, 5.39, 8.29, 12.37 ≤ m_λ = 2.74, 4.36, 6.82, 10.36, 15.46 for λ = 4, 8, 16, 32, 64.
 
 ### 5.3 B7 at locally exposed points
 
@@ -131,7 +131,7 @@ Part (b) is the local form of item (ix)(a) of the sheet. It overlaps with [I, Th
 
 (a) By 5.1, applied to the lines ν·(x−q) = t with 0 < t < h′, the hypothesis implies that the measure of the t ∈ (0,h′) for which V_t contains no segment of length δ is O(δ^{γ″}) for some γ″ > 0. (A point of V_t outside of (∂W)_η with small η is the centre of a segment of length 2η in V∩B(q,r₁).) By B1 with a rotation T, Tν = e₁, it is enough to show that typical translates of W satisfy a bound c ln²N if ν = e₁. The expected number of the k₁ with t ∈ (0,h′) whose section contains no segment of length N^{−1/2} is O(N^{1−γ″/2}), so with probability 1−o(1) there are at most N^{1−γ″/4} of them. The other columns with t ∈ (0,h′) have at least N^{1/2}−1 coefficients ≥ 9/16. As in (b), ‖P‖ ≥ (9/16)C₀²ln(N^{1/2}−1)·Σ1/j over N^{1−γ″/4}+2 < j ≤ h′N−1. ∎
 
-*Example.* Let S be a snowflake domain and q the foot of a bump of its boundary. Near q the complement of S lies in a sector with vertex q and angle 120°, and it contains a sector of angle 60° with the same axis. Attach to the sides near q thin cusps parallel to this axis, about t^{−a} of them (0 < a < ½) with length t/4 at distances between t/2 and t from q, for t = 2^{−i}, such that they cover at most half of each section. This W satisfies (N) by (a), and W may be changed away from q as long as its boundary stays regular. Near q there is no arc and no corner as in B4, and the complement of W does not satisfy the corkscrew or the horn condition of [I, Theorem 1.4].
+*Example.* Let S be a snowflake domain and q the foot of a bump of its boundary. Near q the complement of S lies in a sector with vertex q and angle 120°, and it contains a sector of angle 60° with the same axis. Attach to the sides near q thin cusps parallel to this axis, about t^{−a} of them (0 < a < ½) with length t/4 at distances between t/2 and t from q, for t = 2^{−i}, such that they cover at most half of each section. This W satisfies (N) by (a), and W may be changed away from q as long as its boundary stays regular. Near q there is no arc and no corner as in B4, and for suitable positions of the cusps the complement of W satisfies neither the corkscrew nor the horn condition of [I, Theorem 1.4] near q: the gaps between the cusps have width about t^{1+a}, and cusps of the next larger scale stand in front of some of them.
 
 ### 5.4 Exact list for a counterexample with a regular boundary (n = 2)
 

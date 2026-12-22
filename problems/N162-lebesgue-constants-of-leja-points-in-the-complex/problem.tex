@@ -33,8 +33,8 @@ sequences of uniformly perfect subsets of such arcs;
 smooth Jordan curves and arcs, and for $\tau$-Leja sequences on this boundary;
 (\ref{it:disc})~polynomial growth of $\Lambda_n$ for all $\tau$-Leja sequences of every compact set between a circle and the closed disc bounded by it, for every
 $\tau\in(0,1]$ and every starting point, with an exponent that depends only on $\tau$;
-(\ref{it:doubling})~$\Lambda_n\le\exp(C\log^Cn)$ for $\tau$-Leja sequences on every uniformly perfect outer boundary with a doubling equilibrium measure, in particular on
-the boundary of a square and on every other Jordan polygon;
+(\ref{it:doubling})~$\Lambda_n\le\exp(C\log^Cn)$ for $\tau$-Leja sequences with all points on the outer boundary, if this boundary is uniformly perfect and the equilibrium measure is
+doubling; this includes the boundary of a square and all other Jordan polygons;
 (\ref{it:rate})~$\Lambda_n\le\exp(C\sqrt n\log n)$ for every compact set with a H\"older continuous Green function, in particular for every uniformly perfect $K\subset\C$;
 (\ref{it:most})~for these sets, polynomial bounds for most of the fundamental Lagrange polynomials, which give no new bound for $\Lambda_n$;
 (\ref{it:circ})~the bound of \cite{AN}, with twice the exponent, on every regular compact subset of a circle, hence polynomial growth on the uniformly perfect ones;
@@ -112,16 +112,19 @@ $r$ about $a$. Suppose that $\Gamma$ is uniformly perfect and that $\mu$ is doub
 is $z\in\Gamma$ with $c_0r\le|z-a|\le r$, and $\mu(B(a,2r))\le C_0\,\mu(B(a,r))$. Let $x_j\in\Gamma$ for all $j\ge0$; for $\tau=1$ and $j\ge1$ this is automatic. Then for every $\kappa\ge1$ there is $C\ge1$, depending
 only on $K$, $\tau$ and $\kappa$, such that for all $n\ge3$}
 \[
-\Lambda_n\le\exp(C\log^Cn),\qquad|w_n'(x_k)|\ge\|w_n\|_K\exp(-C\log^Cn),\qquad|w_n(z)|\ge\|w_n\|_K\exp(-C\log^Cn)
+\Lambda_n\le\exp(C\log^Cn),\qquad\min\bigl(|w_n'(x_k)|,|w_n(z)|\bigr)\ge\|w_n\|_K\exp(-C\log^Cn)
 \]
 \emph{for all $k<n$ and all $z\in K$ with distance at least $n^{-\kappa}$ from $x_0,\dots,x_{n-1}$. Moreover, for $0\le s<t\le n$, $z\in\C$ and $r\ge n^{-\kappa}$ the number $N_{s,t}(z,r)$ of the indices $i$ with
 $s\le i<t$ and $x_i\in B(z,r)$ satisfies}
 \begin{equation}\label{eq:window}
-N_{s,t}(z,r)\le(t-s)\,\mu(B(z,3r))+C\log^Cn,\qquad N_{s,t}(z,3r)\ge(t-s)\,\mu(B(z,r))-C\log^Cn.
+\begin{aligned}
+N_{s,t}(z,r)&\le(t-s)\,\mu(B(z,3r))+C\log^Cn,\\
+N_{s,t}(z,3r)&\ge(t-s)\,\mu(B(z,r))-C\log^Cn.
+\end{aligned}
 \end{equation}
 The hypotheses on $\Gamma$ and $\mu$ hold if $\Gamma$ is a Jordan polygon. So for the boundary of a square, and for the closed square, every Leja sequence that starts at a boundary point satisfies
-$\Lambda_n\le\exp(C\log^Cn)$; for these sets (\ref{it:rate}) gives $\exp(C\sqrt n\log n)$. The bound is weaker than the polynomial growth asked for. That $\mu$ is doubling is a restriction: for the letter T, for
-example, it is not, because near the foot of the stem the three sides of the figure carry harmonic measure of different order.
+$\Lambda_n\le\exp(C\log^Cn)$; for these sets (\ref{it:rate}) gives only $\exp(C\sqrt n\log n)$. The bound is weaker than the polynomial growth asked for. The hypothesis on $\mu$ is a restriction. For the letter T, for
+example, $\mu$ is not doubling: at the junction its density tends to $0$ along the stem, but not along the bar.
 \item\label{it:rate} \textbf{A rate for general $K$.} \emph{Let $K$ have positive capacity $c$ and a Green function with $g(z)\le A\operatorname{dist}(z,K)^b$ whenever
 $\operatorname{dist}(z,K)\le1$, for some $A\ge1$ and $b\in(0,1]$; every uniformly perfect $K$ has this property. Then, for all $m,n\ge2$,}
 \[
@@ -243,6 +246,78 @@ $\|w_n/(z-x_k)\|\le en\|w_n\|$ gives the theorem.
 A second proof bounds $L_{k,n}$ directly, as in \cite{AN}, for the nodes at distance $O(\log n/n)$ from $\mathbb T$, and reaches the other nodes $x_k$ by duality, with polynomials of degree less than $n$
 that are $1$ at $x_k$, bounded on the disc, and small at the other nodes of this kind.
 
+\textbf{Proof of (\ref{it:doubling}).} The constants $C,c>0$ depend only on $K$, $\tau$ and $\kappa$, and the exponents of $\log n$ only on $c_0$ and $C_0$. We may assume that $n$ is large: for bounded $n\ge3$ the
+claims follow from the separation of the nodes, since $\log n>1$. By the hypotheses on $\Gamma$ and $\mu$ there is $\alpha=\alpha(c_0,C_0)>0$ with
+\begin{equation}\label{eq:power}
+\mu(B(a,s))\le2(s/\rho)^\alpha\mu(B(a,\rho))\qquad(a\in\Gamma,\ 0<s\le\rho\le2\operatorname{diam}\Gamma),
+\end{equation}
+because $B(a,\rho)\setminus B(a,c_0\rho/4)$ contains a disc whose measure is at least a fixed part of $\mu(B(a,\rho))$. The Green function satisfies $g(z)\le A\operatorname{dist}(z,K)^b$ near $K$ \cite{CT}. Let
+$\delta=n^{-\kappa_1}$, where $\kappa_1$ is large, depending on $K$ and $\kappa$. Then $ng\le1$ at distance at most $9\delta$ from $K$. By the Bernstein--Walsh inequality and Cauchy's estimate, every polynomial $p$ of degree at
+most $n$ with $|p(x)|\ge\tau\|p\|_K$ at a point $x\in K$ satisfies $|p|\ge\frac12|p(x)|$ on $B(x,8\delta)$. With $p=w_j$ and $x=x_j$ this shows that $x_0,\dots,x_{n-1}$ have mutual distances larger than $8\delta$, and that
+$|w_j|\ge\frac\tau2\|w_j\|_K$ on $B(x_j,8\delta)$ for $1\le j<n$. For $m\le n$ let
+\[
+h_m=\log\|w_m\|_K+mg-\log|w_m|\ \ge0,
+\]
+and let $H$ be the supremum of $h_m(z)$ over all $m\le n$ and all $z\in\C$ with $|z-x_l|\ge\delta$ for every $l<m$. We show that $H\le C\log^Cn$.
+
+\emph{Step 1: distribution of the nodes.} Let $\nu_{s,t}$ be the counting measure of $x_s,\dots,x_{t-1}$. Since $\Delta g=2\pi\mu$, we have $2\pi(\nu_{s,t}-(t-s)\mu)=\Delta(h_s-h_t)$. We integrate against a smooth function
+between the indicators of $B(z,r)$ and $B(z,3r)$ with Laplacian at most $C/r^2$. By the maximum principle $h_m(y)\le H+1+\log(\delta/|y-x_l|)$ for $|y-x_l|<\delta$ and $l<m$. So \eqref{eq:window} holds with an error
+$L\le C(H+1)$ in place of $C\log^Cn$, for all $r\ge n^{-\kappa'}$, where $\kappa'\ge\kappa$ is any constant that is fixed before $\kappa_1$; we need $\kappa'>1/\alpha$.
+
+\emph{Step 2: random reference points.} Let $1\le m\le n$, let $a_0$ be one of the nodes $x_0,\dots,x_{m-1}$, and let $|z_0-a_0|=3\delta$. Choose $\zeta\in K$ with $|w_m(\zeta)|=\|w_m\|_K$. If $|z_0-\zeta|<2\delta$, then
+$h_m(z_0)\le2$. Otherwise let $W_j$, $-1\le j<m$, be the complement in $\overline\C$ of the closed discs of radius $\delta$ about $\zeta$ and about $x_{j+1},\dots,x_{m-1}$, let $G_j$ be its Green function with pole $z_0$, and let $X_j$ be
+the point where Brownian motion from $z_0$ leaves $W_j$, with the same path for all $j$. The function $\log|z-x_j|$, plus the Green function of $W_j$ with pole $x_j$, minus the one with pole $\infty$, is harmonic in $W_j$. Hence
+$\E\log|X_j-x_j|\le\log|z_0-x_j|+G_j(x_j)$. If $X_{j-1}\ne X_j$, the path meets the disc about $x_j$ before it leaves $W_j$. This has probability at most $G_j(x_j)$, because the Green function of $W_j$ with pole $x_j$ is larger than $1$ on this
+disc; and then $|w_j(X_{j-1})|\ge\frac\tau2\|w_j\|_K$, while always $|w_j(X_j)|\le e\|w_j\|_K$. We start with $|w_m(X_{m-1})|\ge\frac12\|w_m\|_K$ and go down in the index as in \cite{AN}, with
+$w_{j+1}(z)=(z-x_j)w_j(z)$. This gives
+\begin{equation}\label{eq:dref}
+h_m(z_0)\le2+\Bigl(3+\log\frac1\tau\Bigr)\sum_{j<m}G_j(x_j).
+\end{equation}
+
+\emph{Step 3: the sum of the squares.} Let $\gamma_j=\lim_{z\to z_0}(G_j(z)+\log|z-z_0|)$. Then $\gamma_j-\gamma_{j-1}$ is the integral of $G_j$ over the circle $|z-x_j|=\delta$ against the harmonic measure of $W_{j-1}$ seen from
+$z_0$. On this circle $G_j\ge\frac13G_j(x_j)$ by Harnack's inequality, and the harmonic measure of the circle is at least $cG_j(x_j)/\log n$, because the Green function of $W_j$ with pole $x_j$ is at most $C\log n$ on it.
+Since $\gamma_{m-1}\le C\log n$ and $\gamma_{-1}\ge\log\delta$,
+\begin{equation}\label{eq:squares}
+\sum_{j<m}G_j(x_j)^2\le C\log n\sum_{j<m}(\gamma_j-\gamma_{j-1})\le C\log^2n.
+\end{equation}
+This holds for all separated nodes. Together with \eqref{eq:dref}, Step~5 and the Cauchy--Schwarz inequality it gives a second proof of the bound for $\Lambda_n$ in (\ref{it:rate}).
+
+\emph{Step 4: locality.} Let $J_k=\{j<m:2^k\le m-j<2^{k+1}\}$ for $k\ge0$. Let $k\ge1$ and $J_k\ne\emptyset$; then $|J_{k-1}|=2^{k-1}$ and $\lambda:=|J_k|/|J_{k-1}|\le2$. Let $U$ be the complement of the closed discs of
+radius $\delta$ about the nodes $x_i$, $i\in J_{k-1}$, and $G_U$ its Green function. For $j\in J_k$ we have $W_j\subset U$ and so $G_j(x_j)\le G_U(z_0,x_j)$. \emph{First,}
+\begin{equation}\label{eq:block6}
+S(y):=\sum_{j\in J_k}G_U(y,x_j)\le6H\qquad\text{if }y\in U,\ |y-x_i|\ge\delta\text{ for all }i<m.
+\end{equation}
+Indeed, let $J_k=[s,t)$, $J_{k-1}=[t,u)$ and $f=\log|w_t/w_s|-\lambda\log|w_u/w_t|$. As in Step~2, $S(y)$ is the mean of $f$ with respect to the harmonic measure of $U$ seen from $y$, minus $f(y)$; the terms with pole $\infty$
+cancel by the choice of $\lambda$. Now $f=h_s+\lambda h_u-(1+\lambda)h_t+\mathrm{const}$, and $0\le h_s,h_t,h_u\le H$ at all points that occur. So $S(y)\le(2+2\lambda)H$.
+
+\emph{Second,} for $0<\rho\le\operatorname{diam}\Gamma$ put $\eta=\rho\log^{-2/\alpha}n$. Since $\mu$ is doubling, there is a number $Q$ with $1\le Q\le C\log^Cn$ such that
+$\mu(B(a_0,\rho))\le Q\,\mu(B(a,\eta))$ for all these $\rho$ and for all points $a$ of $\Gamma\cap B(a_0,\rho)$. Let $r_k$ be the infimum of all $\rho$ with $2^{k-1}\mu(B(a_0,\rho))\ge(L+1)Q$; by \eqref{eq:power}, $r_k\ge cn^{-1/\alpha}$. If
+$r_k<\rho\le\operatorname{diam}\Gamma$ and $a\in\Gamma\cap B(a_0,\rho)$, then by Step~1 at least $2^{k-1}\mu(B(a,\eta))-L\ge1$ of the nodes $x_i$, $i\in J_{k-1}$, lie in $B(a,3\eta)$. We claim that, therefore, Brownian motion from any
+point of $B(a_0,2\rho)$ meets a disc of radius $\delta$ about one of these nodes before it leaves $B(a_0,8\rho)$ with probability at least $p_0$, where $p_0>0$ depends only on $c_0$ and $C_0$.
+
+To prove the claim, let $M=\mu(B(a_0,\rho))$. Take a maximal set of points of $\Gamma\cap B(a_0,\rho/2)$ with mutual distances at least $8\eta$, and for each of them a node as above at distance less than $3\eta$. Move the part of
+$\mu$ in $B(a_0,\rho/2)$ to these nodes, every point by at most $11\eta$, and spread it uniformly over the circles of radius $\delta$ about them. The Green potential of the new measure in the disc $B(a_0,8\rho)$ is at least $c'M$ on
+$B(a_0,2\rho)$ and at most $C'M$ everywhere, where $c'$ and $C'$ depend only on $c_0$ and $C_0$. For the upper bound at a point $z$, note that by \eqref{eq:power} the node nearest to $z$ contributes at most
+$C(\eta/\rho)^\alpha M\log n\le M$, and the others at most the integral of $\log^+\frac{200\rho}{|z-\xi|}$ over $B(a_0,\rho/2)$ with respect to $d\mu(\xi)$. The claim, with $p_0=c'/C'$, follows from the maximum principle.
+
+We apply the claim to $\rho=2r_k,8r_k,32r_k,\dots$ Brownian motion from $z_0$ reaches a circle $|y-a_0|=R_k$ with $R_k$ between $r_k\log^{C}n$ and $2r_k\log^{C}n$ before it meets one of these discs with probability at most
+$C\log^{-3}n$; we choose $R_k$ such that all nodes have distance larger than $\delta$ from the circle. By \eqref{eq:block6} the nodes $x_j$, $j\in J_k$, outside the circle contribute at most $CH\log^{-3}n$ to $\sum_{j\in J_k}G_j(x_j)$. By Step~1 and the doubling property at most $C(L+1)\log^Cn$ of the nodes $x_j$, $j\in J_k$,
+lie inside; if $R_k>\operatorname{diam}\Gamma$ or if there is no $r_k$, this is a bound for $|J_k|$. There are at most $2\log n$ blocks $J_k$, and $J_0$ has only one element. With \eqref{eq:squares} and the Cauchy--Schwarz inequality,
+\[
+\sum_{j<m}G_j(x_j)\le C(L+1)^{1/2}\log^Cn+CH\log^{-2}n.
+\]
+
+\emph{Step 5: end of the proof.} Outside the nodes $h_m$ is subharmonic, and for $l<m$ the function $\log|w_m(z)/(z-x_l)|$ is harmonic in $B(x_l,8\delta)$. So $H\le3+\max h_m(z_0)$, where the maximum is over all $m\le n$, $l<m$ and
+$z_0$ with $|z_0-x_l|=3\delta$. By Steps 1, 2 and 4, $H\le C+C(H+1)^{1/2}\log^Cn+CH\log^{-2}n$, and hence $H\le C\log^Cn$. This gives \eqref{eq:window} and the lower bound for $|w_n(z)|$. The one for $|w_n'(x_k)|$ follows from the
+minimum principle for $w_n(z)/(z-x_k)$ in $B(x_k,\delta)$. Finally $|L_{k,n}(z)|=|w_n(z)/(z-x_k)|/|w_n'(x_k)|\le e\delta^{-1}e^H$ on $K$.
+
+\emph{Step 6: polygons.} Let $\Gamma$ be a Jordan polygon with the vertices $c_l$ and the exterior angles $\alpha_l\pi$, $0<\alpha_l<2$. By the reflection principle the conformal map of the exterior of $\Gamma$ onto $\{|w|>1\}$ that fixes $\infty$
+is near $c_l$ an analytic and injective function of $(z-c_l)^{1/\alpha_l}$. It maps $\mu$ to the normalized arc length; so the density of $\mu$ with respect to the arc length on $\Gamma$ is comparable to $\prod_l|z-c_l|^{1/\alpha_l-1}$. All
+exponents are larger than $-1$, and therefore $\mu$ is doubling. Every continuum is uniformly perfect.
+
+\emph{Credit.} New as far as we can tell. The change of reference points is from \cite{AN}, and a random choice between them is in \cite[Section~3.1]{Po}. New are the reference points distributed by the harmonic measure of discs about all later nodes,
+the bound \eqref{eq:squares}, and the estimate of $H$ in terms of itself.
+
 \textbf{Proof of (\ref{it:rate}).} Put $V=\log(1/c)$, let $\mu$ be the equilibrium measure of $K$ and $I(\nu)=\iint\log\frac1{|z-t|}\,d\nu\,d\nu$. For $0<r\le1$ let $\sigma_a$ be the uniform
 probability measure on the circle $|z-a|=r$; its potential is $\min(\log\frac1{|z-a|},\log\frac1r)$. By comparison of the Green functions the $r$-neighbourhood of $K$ has capacity at most
 $ce^{Ar^b}$. So for distinct $y_1,\dots,y_k\in K$ the measure $\frac1k\sum_i\sigma_{y_i}$ has energy at least $V-Ar^b$, and therefore
@@ -327,10 +402,10 @@ polynomial in $D/\Delta$. The ingredients are classical: the bit-reversal Leja s
 (\cite{CP}; \cite[Theorem~2.2]{Ch}), and the quotient $I_\tau$ of \cite{AN}. A second proof, with golden-ratio rotations on the circles in place of
 binary blocks, works under the Sudler-product hypothesis used above.
 
-\textbf{Still open.} Polynomial growth of $\Lambda_n$ for general uniformly perfect $K\subset\mathbb C$, already for the boundary of a square, for a bent segment $[e^{i\beta},0]\cup[0,1]$ with
-$0<\beta<3\pi/4$, and for outer boundaries with cusps. For $K$ as in (\ref{it:rate}) it is equivalent to
-$|w_n'(x_k)|\ge n^{-C}\|w_n\|_K$ for all $n\ge2$ and $k<n$, and it implies $\|w_n\|_K\le c^nn^C$ for $n\ge2$. For general $K$ neither is known, nor is a bound $\Lambda_n\le\exp(C\log^Cn)$. For smooth domains other than discs, $\tau$-Leja sequences ($\tau<1$)
-with points inside the outer boundary are open, too. A Key Lemma for mutually separated points is
+\textbf{Still open.} Polynomial growth of $\Lambda_n$ for general uniformly perfect $K\subset\mathbb C$, already for the boundary of a square, where (\ref{it:doubling}) gives
+$\exp(C\log^Cn)$, for a bent segment $[e^{i\beta},0]\cup[0,1]$ with $0<\beta<3\pi/4$, and for outer boundaries with cusps. For $K$ as in (\ref{it:rate}) it is equivalent to
+$|w_n'(x_k)|\ge n^{-C}\|w_n\|_K$ for all $n\ge2$ and $k<n$, and it implies $\|w_n\|_K\le c^nn^C$ for $n\ge2$. For general $K$ neither is known, nor is a bound $\Lambda_n\le\exp(C\log^Cn)$ without the doubling property of $\mu$ in (\ref{it:doubling}).
+For smooth domains other than discs, and for the sets in (\ref{it:doubling}), $\tau$-Leja sequences ($\tau<1$) with points inside the outer boundary are open, too. A Key Lemma for mutually separated points is
 proved here on lines, on circles and on convex arcs of turning at most $\pi/4$, and it is false on the disc; it is open on two circles and on general analytic curves. Restricted to the configurations generated by
 $\tau$-Leja sequences, it is open for $\tau=1$, and for $\tau<1$ with constants depending on $K$; (\ref{it:disc}) does not decide it, because the reference points in its proof are not nodes.
 \end{quote}
@@ -339,12 +414,13 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit records: \texttt{targets/leja-smooth-curves/AUDIT.md} (result (\ref{it:smooth}));\\
 \texttt{targets/leja-complex-2/AUDIT.md} (results (\ref{it:disc}) and (\ref{it:rate}));\\
+\texttt{targets/leja-complex-5/AUDIT.md} (result (\ref{it:doubling}));\\
 \texttt{targets/leja-complex-3/AUDIT.md} (results (\ref{it:convex}) and (\ref{it:most}));\\
 \texttt{targets/leja-complex/AUDIT.md} and \texttt{paper/leja-complex/} (results (\ref{it:circ}) and (\ref{it:key})).\\
 Paper on (\ref{it:convex}), (\ref{it:disc}), (\ref{it:rate}) and (\ref{it:most}), with complete proofs: Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: the disc, convex arcs and
 general compact sets} (\texttt{paper/\allowbreak leja-plane/\allowbreak main.pdf}, 15~pp.; paper final, passed two independent paper audits).\\
 Paper on (\ref{it:circ}) and (\ref{it:key}): Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}
-(\texttt{paper/\allowbreak leja-complex/\allowbreak main.pdf}, version~3.5, 21~pp.; paper final, passed four independent paper audits). It was written before (\ref{it:convex})--(\ref{it:most}); version~3.5 adds a note on them. Problem~10.4 and the second question
+(\texttt{paper/\allowbreak leja-complex/\allowbreak main.pdf}, version~3.5, 21~pp.; paper final, passed four independent paper audits). It was written before (\ref{it:convex})--(\ref{it:most}); version~3.5 adds a note on (\ref{it:convex}), (\ref{it:smooth}), (\ref{it:disc}) and (\ref{it:rate}). Problem~10.4 and the second question
 of Problem~10.5 there are answered (positively) by (\ref{it:disc}) and its proof. Problem~10.3 there, a Key Lemma for separated points on analytic curves, is answered positively by (\ref{it:convex}) for analytic
 convex arcs of turning at most $\pi/4$, and stays open for other curves.
 
@@ -352,6 +428,8 @@ convex arcs of turning at most $\pi/4$, and stays open for other curves.
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{AN} V.~Andrievskii, F.~Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J.\ Approx.\ Theory \textbf{275} (2022), 105699; arXiv:2111.04607.
 \bibitem{TT} R.~Taylor, V.~Totik, \emph{Lebesgue constants for Leja points}, IMA J.\ Numer.\ Anal.\ \textbf{30} (2010), 462--486.
+\bibitem{An17} V.~V.~Andrievskii, \emph{On Lebesgue constants for interpolation points on a quasiconformal arc}, J.\ Approx.\ Theory \textbf{217} (2017), 57--63; arXiv:1612.00519.
+\bibitem{BKS} L.~Bia{\l}as-Cie{\.z}, M.~Kosek, M.~Stawiska, \emph{On Lagrange polynomials and the rate of approximation of planar sets by polynomial Julia sets}, J.\ Math.\ Anal.\ Appl.\ \textbf{464} (2018), 507--530; arXiv:1709.06630.
 \bibitem{BCC} L.~Bia{\l}as-Cie{\.z}, J.-P.~Calvi, \emph{Pseudo Leja sequences}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{191} (2012), 53--75.
 \bibitem{CZ} C.~K.~Chui, L.~Zhong, \emph{On Marcinkiewicz--Zygmund inequalities and $A_p$-weights for $L$-shape arcs}, J.\ Geom.\ Anal.\ \textbf{31} (2021), 9276--9294; arXiv:2209.04550.
 \bibitem{Si} J.~Siciak, \emph{Degree of convergence of some sequences in the conformal mapping theory}, Colloq.\ Math.\ \textbf{16} (1967), 49--59.

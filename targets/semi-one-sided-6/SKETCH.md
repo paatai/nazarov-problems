@@ -16,5 +16,5 @@ Tuesday 22 December 2026, started 09:00 PT. **Main problem: N134**, in the form 
 4. (b) *Block by block, through Gram determinants.* **Survives:** the Gram determinant of the reversed partial sums at the positions x+T (T a fixed pattern) is non-decreasing in x, because one shift adds a positive rank-one matrix. So the block factors of Remark 12.1(b) of the paper telescope over lacunary clusters of bounded width. → Theorem 1.
 
 ## Target of this pass
-Theorem 1: if K consists of clusters K_j ⊂ [x_j, x_j+w] at lacunary positions, then cost_δ(K) ≤ ‖δ‖₂^{r(w+1)}, with r depending on the lacunarity only, for every δ∈H² with δ(0)=1; no dependence on the number of clusters. For w=0 this is Proposition 11.5 of the paper; for w≥1 it covers heads with consecutive positions in unboundedly many scales, where the product formula of the paper is trivial (its Remark 12.1(a)).
+Theorem 1: if K consists of clusters K_j ⊂ [x_j, x_j+w] at lacunary positions, then cost_δ(K) ≤ ‖δ‖₂^{r(w+1)}, with r depending on the lacunarity only, for every δ∈H² with δ(0)=1; no dependence on the number of clusters. For w=0 this is Proposition 11.4 of the paper; for w≥1 it covers heads with consecutive positions in unboundedly many scales, where the product formula of the paper is trivial (its Remark 12.1(a)).
 Not achieved: a bound with the coefficient of M independent of w, and general heads.

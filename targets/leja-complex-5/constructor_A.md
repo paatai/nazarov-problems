@@ -263,3 +263,15 @@ The sheet asks for polynomial growth of Λ_n for uniformly perfect K ⊂ ℂ and
 ```
 
 *Proof in brief.* Let $H$ be the maximum over $t\le n$ and over discs of radius $n^{-C}$ of the mean of $\log\|w_t\|_K+tg-\log|w_t|$. A subharmonicity argument bounds $\log(\|w_n\|/|w_n'(x_k)|)$ by $H$, and the potentials of the discrepancy of any window of nodes are bounded by $2H$, which gives a local law with error $O(H)$. To bound $\log|w_m(y)|$ from below one goes down in the index, as in \cite{AN}, but the reference is the harmonic measure, seen from $y$, of the small discs around all later nodes. The costs $\gamma_j$ satisfy $\sum\gamma_j^2=O(\log^2n)$, because each of them lowers a Robin constant that can fall only by $O(\log n)$. By the local law and the doubling property, the last $q$ nodes screen $y$ from all but $\le H\log^Cn$ of the preceding $q$ nodes, up to an escape probability that is a negative power of $\log n$. So $H\le\frac1{16}H+C\log^Cn\,\sqrt{H+\log n}+C$, and $H\le C\log^Cn$.
+
+---
+
+## Errata after the audit (added by the recorder, 10:55 PT, 22 December 2026; the text above is unchanged)
+
+Both checks (`audit_hostile_A.md`, `blind_reconstruction_A.md`) confirm Theorem A and Corollary B for all n ≥ 3. The proof needs no correction.
+- **E0 (Theorem A, Corollary B, Section 6; found by the blind reader).** Read "for all n ≥ 3" for "for all n ≥ 2", or replace C(log n)^C by C(log(n+1))^C. For n = 2 the statement is false as written: log 2 < 1, so C(log 2)^C ≤ 1.004 for every C ≥ 1 and E_2 < 2.74. For example K = [−1,1], τ = 1, x_0 = 0 has Λ_2 = 3, and claim 2 fails for n = 2 on every large square. In Section 6 read "3 ≤ n < n_0".
+- **E1 (Section 4, "Hitting").** Read "u_F ≤ log 4 (M ≥ 8)" for "(M ≥ 2)", because the discs of F reach the distance MR + δ from a.
+- **E2 (Section 7).** "Exterior maps" is Section 4.4 of the book of Driscoll and Trefethen. The formula is not needed: by the reflection principle (φ − c_l)^{1/α_l} is analytic and injective near w_l, and this gives (7.1).
+- **E3 (Section 7, case r > d/4).** The constant c in r < cd_0 depends on Γ and is so small that D(c_l,6r) meets only the two sides at c_l.
+- **E4 (Section 12).** "over circles of radius n^{−C}" for "over discs of radius n^{−C}"; the smoothed potential of the discrepancy of a window has *oscillation* at most 2H, not absolute value.
+- **Sheet.** Section 12 was not used. The sheet has the statement with n ≥ 3 and the proof of `blind_reconstruction_A.md`, which is shorter: it compares each dyadic block of indices with the block after it and does not need the sets Z_i.

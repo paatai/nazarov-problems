@@ -33,6 +33,7 @@ def run(M,na,name,mode,eps=1/16,onea=False,ext=True):
             for s in range(1,E):
               for s2 in ((s-1,s,s+1) if ext else (s,)):
                 if i+s>=E or j+s2>=E or s2<1: continue
+                if max(s,s2)==E-1 and s!=s2: continue      # 2M+1 columns only for the full square
                 if edges[i+s]<0 or edges[j+s2]<0: continue
                 m=(X>edges[i])&(X<edges[i+s])&(Y>edges[j])&(Y<edges[j+s2])
                 for a in A:
@@ -57,6 +58,10 @@ def run(M,na,name,mode,eps=1/16,onea=False,ext=True):
     s=linprog(c,A_ub=Aub,b_ub=bub,A_eq=Aeq,b_eq=beq,bounds=[(0,None)]*(N+1),method='highs')
     return s.x[-1],len(T),N
 if __name__=='__main__':
+    if len(sys.argv)>1:                      # finer grid for two kernels
+        for name in ('beurling e^{-2i th}/r^2','rotating e^{7i th}/r^2'):
+            print('lemma1 |',name,'| grid 17: %.2e'%run(8,6,name,'lemma1')[0],flush=True)
+        sys.exit()
     for mode in ('lemma1','lemma6'):
         for name in KER:
             out=[]

@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 - **Solved in this repository:** 99 (81 answered positively or constructively, 18 disproved).
 - **Partially solved in this repository:** 63 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 184 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 185 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -59,8 +59,8 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N047 | partial | Maximum principle for the s-Riesz transform for 1 < s < 4/3 in every dimension d ≥ 3; sharp constants on planes, lower bounds for all s | partial: the maximum principle sup_{ℝᵈ}\|Rˢμ\| ≤ C(d, s) sup_{supp μ}\|Rˢμ\|, for all μ ≥ 0 with continuous compactly supported density, holds for 1 < s < 4/3 in every dimension d ≥ 3, and for 4/3 ≤ s < 4/3 + η_d with some η_d > 0 that is not explicit. This is … | [The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds](paper/riesz-max-principle/main.pdf) |
 | N049 | solved | Local Tb theorem with L^p test functions: testing Tb_Q on the cube Q itself suffices for all exponents if d ≤ 2; for d ≥ 3 exactly if 1/p + 1/q ≤ d/(d − 1), with counterexamples beyond | solved: for d ≤ 2 the buffer is not needed, for d ≥ 3 it can be dropped if and only if 1/p + 1/q ≤ d/(d − 1) (1 < p, q < ∞; every pair is decided). Setting, as in the source: T is a Calderón–Zygmund operator on ℝᵈ whose standard kernel is bounded … | [The local Tb theorem without buffer: the sharp range of exponents](paper/local-tb-unbuffered/main.pdf) |
 | N050 | partial | A set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ and bounded n-Riesz transform is n-rectifiable, for 1 < n < d − 1 if d ≤ 59, and in every dimension if n ≤ 14 or d−n ≤ 14 | partial: the answer is yes for all integers 1 < n < d − 1 if d ≤ 59, and in every dimension if n ≤ 14 or d − n ≤ 14 (and for some further pairs). For these pairs every ℋⁿ-measurable set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ whose n-Riesz transform is bounded on L²(ℋⁿ\|E) … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) |
-| N051 | partial | AD-regular reflectionless measures for the n-Riesz transform are flat if n = d − 1; for n ≤ d − 2 on polyhedral or stationary supports, and for d ≤ 11 if conical or on a Lipschitz graph | partial: the answer is yes for n = d − 1, for every d ≥ 3. Every (d − 1)-AD-regular measure on ℝᵈ that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; the L²(μ) bound in the definition of a good measure is not needed. This answers … | [Ahlfors–David regular reflectionless measures of codimension one are flat](paper/flat-reflectionless-measures/main.pdf); [Ahlfors–David regular reflectionless measures in codimension at least two](paper/reflectionless-higher-codimension/main.pdf) |
-| N052 | partial | Reflectionless measures for the s-Riesz transform: zero for 1 < s < 4/3; if AD-regular, flat for s = d − 1, for polyhedral or stationary supports, and for d ≤ 11 if conical or on a Lipschitz graph | partial: the answer to (a) is yes for 1 < s < 4/3 in every dimension d ≥ 3, and for 4/3 ≤ s < 4/3 + η_d with some η_d > 0 that is not explicit: the only measure μ on ℝᵈ with μ(B(x, r)) ≤ rˢ for all balls that is reflectionless for the s-Riesz transform is … | [Ahlfors–David regular reflectionless measures of codimension one are flat](paper/flat-reflectionless-measures/main.pdf); [Ahlfors–David regular reflectionless measures in codimension at least two](paper/reflectionless-higher-codimension/main.pdf) |
+| N051 | partial | AD-regular reflectionless measures for the n-Riesz transform are flat if n = d − 1; for n ≤ d − 2 on polyhedral or stationary supports, and for d ≤ 11 if conical or on a Lipschitz graph | partial: the answer is yes for n = d − 1, for every d ≥ 3. Every (d − 1)-AD-regular measure on ℝᵈ that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; the L²(μ) bound in the definition of a good measure is not needed. This answers … | [Ahlfors–David regular reflectionless measures of codimension one are flat](paper/flat-reflectionless-measures/main.pdf); [Ahlfors–David regular reflectionless measures in codimension at least two](paper/reflectionless-higher-codimension/main.pdf); [The first variation of the support of a reflectionless measure](paper/reflectionless-first-variation/main.pdf) |
+| N052 | partial | Reflectionless measures for the s-Riesz transform: zero for 1 < s < 4/3; if AD-regular, flat for s = d − 1, for polyhedral or stationary supports, and for d ≤ 11 if conical or on a Lipschitz graph | partial: the answer to (a) is yes for 1 < s < 4/3 in every dimension d ≥ 3, and for 4/3 ≤ s < 4/3 + η_d with some η_d > 0 that is not explicit: the only measure μ on ℝᵈ with μ(B(x, r)) ≤ rˢ for all balls that is reflectionless for the s-Riesz transform is … | [Ahlfors–David regular reflectionless measures of codimension one are flat](paper/flat-reflectionless-measures/main.pdf); [Ahlfors–David regular reflectionless measures in codimension at least two](paper/reflectionless-higher-codimension/main.pdf); [The first variation of the support of a reflectionless measure](paper/reflectionless-first-variation/main.pdf) |
 | N053 | partial | AD-regular purely unrectifiable sets and the kernel z̄/z²: Huovinen's set, self-similar sets and uniformly separated Moran sets are no examples; the question of Jaye and Nazarov stays open | partial. Let T_K be the singular integral with kernel K(z) = z̄/z². (A) If T_K is bounded on L²(μ), μ AD-regular and not uniformly rectifiable, then some blow-up limit ν of μ is reflectionless for K, has a constant density h, and its support is not contained … | [Singular integrals with kernel z̄/z^2 on self-similar and Moran sets](paper/ad-regular-zbar-kernel/main.pdf) |
 | N054 | partial | Measures whose principal-value Cauchy transform vanishes on them: all solutions without atoms are limits of explicit algebraic ones; on a line the positive ones are described completely | partial: all solutions without atoms are known as limits of explicit algebraic ones (complex solutions in total variation, positive ones after small motions of the plane); every solution is a sum of point masses and of a density on a rectifiable set, and a … | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf); [The structure of complex measures with vanishing principal-value Cauchy transform](paper/pv-cauchy-structure/main.pdf) |
 | N055 | partial | Nonzero reflectionless measures for the s-Riesz transform: mass at least R^(s/2+ε) in B(0,R) for 1 < s < 1.808 and 2 < s < 2.561, and a power lower bound for every s > 1 | partial: the answer to Question 10.4 of Jaye and Nazarov is yes for 1 < s < (1 + √97)/6 ≈ 1.808, for 2 < s < (1 + √17)/2 ≈ 2.561, and, if d ≤ 11, for 3 < s < (5 + √217)/6 ≈ 3.288: every nonzero measure μ on ℝᵈ with μ(B(x, r)) ≤ Λrˢ that is reflectionless for … | [Power growth of reflectionless measures for Riesz transforms](paper/reflectionless-growth/main.pdf) |
@@ -215,8 +215,10 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/boltzmann-shock-profiles-2/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections (Bonnesen): open; with chords (ℝ³, question of Gardner) or hyperplane sections (3 ≤ d ≤ 6) through a fixed point instead, only balls
 - `targets/burkholder-heat-flow/`
+- `targets/busemann-petty-5-r3/`
 - `targets/cauchy-pv-zero-density/`
 - `targets/centroid-circumcentre-3/`
+- `targets/centroid-circumcentre-diameter-large-d/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/congruent-pieces-small-n/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
@@ -233,7 +235,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/lambda-p-log-integrability-3/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N128: Havin's question: a function whose spectrum has distinct differences and whose logarithm is not integrable; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets; N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N
 - `targets/landis-split-potentials/`
 - `targets/leja-complex-4/`
-- `targets/leja-complex-5/`
 - `targets/local-asymmetry-smooth/` — N084: The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp
 - `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
 - `targets/natural-upper-tail-high-dim/` — N095: Number of nodal components: exponential concentration at the natural speed, in every dimension, for Kostlan, trigonometric and band-limited ensembles and for Bargmann–Fock and other stationary fields
@@ -256,6 +257,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/saw-maximal-paths-4/`
 - `targets/scalar-to-convex-body/`
 - `targets/semi-one-sided-6/`
+- `targets/semi-one-sided-maximizers/`
 - `targets/separated-bumps/`
 - `targets/sqg-gradient-growth-3/`
 - `targets/sqg-gradient-growth-4/`
@@ -270,7 +272,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-184 final papers (each passed two independent paper audits), 3891 pages in total.
+185 final papers (each passed two independent paper audits), 3908 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -418,7 +420,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps](paper/rademacher-fourier-exponent-two/main.pdf) | N080 | 13 | final |
 | [Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher](paper/radial-multipliers-decoupling/main.pdf) | N157, N159, N160, N219 | 24 | final |
 | [On Nazarov's question about polynomials with random sparse spectrum](paper/random-sparse-zygmund/main.pdf) | N233 | 26 | final |
-| [The first variation of the support of a reflectionless measure](paper/reflectionless-first-variation/main.pdf) | — | 17 | in preparation |
+| [The first variation of the support of a reflectionless measure](paper/reflectionless-first-variation/main.pdf) | N051, N052 | 17 | final |
 | [Power growth of reflectionless measures for Riesz transforms](paper/reflectionless-growth/main.pdf) | N055 | 25 | final |
 | [Ahlfors–David regular reflectionless measures in codimension at least two](paper/reflectionless-higher-codimension/main.pdf) | N051, N052 | 22 | final |
 | [Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres](paper/reflectionless-products/main.pdf) | N060 | 154 | final |

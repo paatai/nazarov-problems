@@ -1,0 +1,25 @@
+ok    sin 20/sin 60 = 1/(c^2-1) = 2*c**2/3 - c/3 - 4/3
+ok    norm of 4cos^2 20 - 1 is -3
+ok    (20, 80, 120, 140) eta = [1, -1, 1, 1]
+ok       v solves the system; A(v) = -2
+ok       the vector of the 3x3 minors is proportional to v; minor 3 = c (v_3 = c, a unit)
+ok    (20, 80, 140, 120) eta = [1, -1, -1, 1]
+ok       v solves the system; A(v) = -2
+ok       the vector of the 3x3 minors is proportional to v; minor 3 = c (v_3 = c, a unit)
+ok    (15, 90, 120, 135) q_0, q_1 solve the closing equations
+ok       G_2-G_6 = sqrt2 (P^2+R^2); denominators: [1, 2]
+ok       the other form G_1 agrees with the table
+      eta = [0, 6, 2, 5] (exponents of zeta_8)
+ok    (15, 90, 135, 120) q_0, q_1 solve the closing equations
+ok       G_2-G_6 = sqrt2 (P^2+R^2); denominators: [1, 2]
+ok       the other form G_3 agrees with the table
+      eta = [0, 6, 1, 5] (exponents of zeta_8)
+ok    (30, 45, 120, 165) q_0, q_1 solve the closing equations
+ok       G_2-G_6 = sqrt2 (P^2+R^2); denominators: [1, 2]
+ok       the other form G_3 agrees with the table
+      eta = [0, 1, 5, 6] (exponents of zeta_8)
+ok    (30, 45, 165, 120) q_0, q_1 solve the closing equations
+ok       G_2-G_6 = sqrt2 (P^2+R^2); denominators: [1, 2]
+ok       the other form G_3 agrees with the table
+      eta = [0, 1, 2, 6] (exponents of zeta_8)
+ALL OK

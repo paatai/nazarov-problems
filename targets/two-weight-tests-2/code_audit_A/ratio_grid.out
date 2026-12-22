@@ -1,0 +1,15 @@
+grid 4x4 riesz squares 70 best ratio 2
+grid 4x4 beurling squares 70 best ratio 2.07
+grid 4x4 rot7 squares 70 best ratio 2.49
+grid 4x4 spiral squares 70 best ratio 1.97
+grid 4x4 riesz1 squares 70 best ratio inf
+grid 5x5 riesz squares 135 best ratio 2
+grid 5x5 beurling squares 135 best ratio 1.38
+grid 5x5 rot7 squares 135 best ratio 1.57
+grid 5x5 spiral squares 135 best ratio 1.65
+grid 5x5 riesz1 squares 135 best ratio inf
+grid 6x6 riesz squares 231 best ratio 1.21
+grid 6x6 beurling squares 231 best ratio 2.03
+grid 6x6 rot7 squares 231 best ratio 2.12
+grid 6x6 spiral squares 231 best ratio 1.7
+grid 6x6 riesz1 squares 231 best ratio inf
