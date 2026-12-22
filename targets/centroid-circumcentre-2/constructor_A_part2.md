@@ -346,3 +346,12 @@ resulting inequality holds on each ray from $o$.
 ```
 
 In "What remains open", item (1): "Is $|c(K)-o|\le c_dR$ for every convex body $K\subset\R^d$ if $d\ge10$?" In the text after Theorem `t:go`: "$c_3 = G_3$" instead of $0.5970<G_3<0.7072$. The folder of the programs is `targets/centroid-circumcentre-2/code_A`.
+
+## Errata after the audit (22 December 2026, 11:50 PT; added when the result was recorded)
+
+The text above is unchanged. Hostile audit: VALID (`audit_hostile_A_part2.md`); there is no blind reconstruction of this proof. No statement was changed. R1–R4 are the remarks in its Section 7.
+
+* **R1.** Section 7, "Simplification": where w_I′ < 0, condition (B2) for w_I cannot hold literally. Read: "w_I ≤ W or (w_I−W)𝒦 ≤ Y cos u·w_I′ at each point of [u_1′,u_2′]". This is what the argument needs and what the program checks.
+* **R2.** Section 10, (B2), item (3): the bound w_I ≤ b(Y−η) uses cos t ≤ cos u for u_1 ≤ t ≤ u ≤ u_0. This holds because u_0 < 0 for σ < 0; so C = cos u_1.
+* **R3.** Section 13 (b): w̄(K) ≥ 2γ_dR is a theorem of J. Linhart, Arch. Math. (Basel) 29 (1977), 558–560.
+* **R4.** Item (1) is now settled for every d ≥ 3 (verified) by Theorem 10 of `../centroid-circumcentre/constructor_A3.md`. So the sentences "for d ≥ 10 item (1) stays open" (header, Sections 13, 14, 17) are outdated. Theorem 4 is a second, independent proof for 3 ≤ d ≤ 9.

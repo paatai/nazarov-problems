@@ -132,3 +132,12 @@ The constant is sharp in both cases (thin cones that converge to a segment).
 \end{theorem}
 ```
 In "What remains open", item (2): "the sharp bounds for the centroid and the circumcentre relative to the diameter, if d ≥ 3, and relative to the mean width, if d < 20 (for d ≥ 3 we expect the constant of Theorem `t:gom`)".
+
+## Errata after the audit (22 December 2026, 11:50 PT; added when the result was recorded)
+
+The text above is unchanged. The status is now: verified (`AUDIT.md`, Part 5). No statement was changed. R1–R3 are from `audit_hostile_A_part5.md`.
+
+* **Extension.** `../centroid-circumcentre-3/blind_reconstruction_A2.md` (Theorem A and Section 4) proves Theorem 11 (a) for every d ≥ 7. For 7 ≤ d ≤ 19 this is the only proof; it has been checked by one other person and is not counted as verified.
+* **R1.** Header: part (b) for d = 4 is not entirely by hand; it uses Theorem 7 of `../centroid-circumcentre/constructor_A2.md`, whose proof contains a computation in interval arithmetic for 3 ≤ d < 100.
+* **R2.** Section 7, item 2: the statement on d ≥ 14 (d ≥ 10) was not proved here; see the extension above.
+* **R3 (credit), Section 10.** V(K) ≥ 2R, with equality only for segments: J. Linhart, Arch. Math. (Basel) 29 (1977), 558–560. A stability theorem with constants that depend on the dimension: K. J. Böröczky, D. Hug, Proc. Amer. Math. Soc. 148 (2020), 4907–4922, Theorem 1.4.

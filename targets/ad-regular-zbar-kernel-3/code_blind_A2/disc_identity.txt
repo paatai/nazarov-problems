@@ -1,0 +1,22 @@
+sigma: centre 0 radius 2  area check 12.5663706144 12.5663706144
+  s=(0.7-0.4j) tau=(0.3+0.5j)  (1) |period| 2.9e-15   (2) left -2.41503153-4.73390365i  right -2.41503153-4.73390365i
+  s=(1.1+0.6j) tau=(1.1-0.6j)  (1) |period| 6.4e-15   (2) left -4.15791695-0.00000000i  right -4.15791695+0.00000000i
+  s=(-0.8+1.5j) tau=(0.2-0.9j)  (1) |period| 4.6e-16   (2) left -13.30080568+8.54169531i  right -13.30080568+8.54169531i
+  s=(2+2j) tau=(2-2j)  (1) |period| 7.1e-14   (2) left -8.75808969-0.00000000i  right -8.75808969-0.00000000i
+  (3) bump at -0.64+3.04i : int R(C) = 0.020686   int |u|^2 (d dbar R)(C) = 0.020686
+  (3) bump at -1.97+1.26i : int R(C) = 0.071225   int |u|^2 (d dbar R)(C) = 0.071225
+  (3) bump at -2.19+0.16i : int R(C) = 0.087979   int |u|^2 (d dbar R)(C) = 0.087979
+  (3) bump at -1.80-1.66i : int R(C) = 0.061733   int |u|^2 (d dbar R)(C) = 0.061733
+  (3) bump at -0.59-3.08i : int R(C) = 0.018187   int |u|^2 (d dbar R)(C) = 0.018187
+  (4) points of D off the support with |C-c| > M: max |u/C'| = 1.4995, B = 1.8719
+sigma: centre (0.4+0.3j) radius 1.9  area check 11.3411494795 11.3411494795
+  s=(0.7-0.4j) tau=(0.3+0.5j)  (1) |period| 1.8e-15   (2) left -1.68444190-9.84712385i  right -1.68444190-9.84712385i
+  s=(1.1+0.6j) tau=(1.1-0.6j)  (1) |period| 6.2e-15   (2) left -1.22250098+0.36104352i  right -1.22250098+0.36104352i
+  s=(-0.8+1.5j) tau=(0.2-0.9j)  (1) |period| 5.7e-15   (2) left 0.20531117+6.51243904i  right 0.20531117+6.51243904i
+  s=(2+2j) tau=(2-2j)  (1) |period| 2.7e-14   (2) left -2.83328901+0.39825351i  right -2.83328901+0.39825351i
+  (3) bump at -1.11+3.20i : int R(C) = 0.001678   int |u|^2 (d dbar R)(C) = 0.001678
+  (3) bump at -2.59+1.22i : int R(C) = 0.039620   int |u|^2 (d dbar R)(C) = 0.039620
+  (3) bump at -2.83-0.00i : int R(C) = 0.041423   int |u|^2 (d dbar R)(C) = 0.041423
+  (3) bump at -2.40-2.02i : int R(C) = 0.017891   int |u|^2 (d dbar R)(C) = 0.017891
+  (3) bump at -1.06-3.59i : int R(C) = 0.000000   int |u|^2 (d dbar R)(C) = 0.000000
+  (4) points of D off the support with |C-c| > M: max |u/C'| = 0.7279, B = 1.7013

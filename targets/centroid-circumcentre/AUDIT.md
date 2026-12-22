@@ -99,3 +99,65 @@ Whether |g−o| ≤ c_dR for all convex bodies, d ≥ 3. A counterexample would 
 ## Recorded
 Sheet N121 (stays partial; new Theorem D), the index entry, `catalog/openness/D_convex.md` (last line of P139-Q3), log and progress entries, at 05:32 PT.
 Earlier paper: `paper/centers-mean-width/main.tex`, Section 9, item 4: see above; it is still a question and not false. No other paper is affected.
+
+---
+
+# Supplement A3: Theorem 10, |g−o| < c_dR for every convex body in every dimension d ≥ 3 (22 December 2026, 11:50 PT)
+
+## Files
+| File | md5 | Remark |
+|---|---|---|
+| `constructor_A3.md` (constructor bc-63bd641b, 06:14 PT) | c42300558a0ab14e71dd9c77a91c90b3 | audited version 31100391422b5e78ab7aaed74c0179e9; only the section "Errata after the audit" was added |
+| `blind_statements_A3.md` | 3ee21e0bba592671a0ebd35cb7a62baf | statement for the blind readers |
+| `blind_hints_A3.md` | 5d64b4df8e75019616e1df7a39543b98 | hints for level 2: main idea and order of the lemmas, no proofs |
+| `audit_hostile_A3.md` (bc-4267ccef) | 21101798b06ed6b53f316deb66050dad | final 06:58 PT |
+| `blind_reconstruction_C3.md` (bc-f2dc0ce7) | 5816544fe364fc854e1d32f4a0d3ae80 | **level 2**, complete 11:34 PT, last change (tests, remarks) 11:44 PT: VALID for every d ≥ 3, and the optimality of c_d |
+| `blind_reconstruction_B3.md` (bc-6bcaba80) | 65b77f2a245b8684a580c7f61e880fe0 | level 1, final 10:23 PT: d = 3 VALID, own proof; d ≥ 4 not reconstructed |
+| `blind_reconstruction_A3.md` (bc-86a611db) | d77ae9e2e1f7ec6ac72d2a4af21b3318 | level 1, final 07:47 PT: theorem not decided, partial results |
+| `../centroid-circumcentre-2/constructor_A_part2.md` (constructor bc-ccfb61b0, 08:36 PT) | see the record there | second, independent proof for 3 ≤ d ≤ 9, audited |
+
+Programs of the proofs: `code_A3/one_sided.py` b57a1382a91354c7c87d7db343b62810, `code_A3/large_d_one_sided.py` d29442d9faf38b4e3fca55378513ec38; `code_audit_A3/own_check.cpp` 2db0dc9a12200c83d8b1ff4ac1a703ac; `code_blind_C3/ballfun.py` 8defab204064163df8bd348a9aaa3827, `code_blind_C3/verify.py` af8a51abd4ad48c6254cd311d9233ed2; for the third proof (d = 3) `code_blind_B3/verify_A.py`, `verify_B.py` with `certA.json`, `certB.json`.
+
+## Verdict: VERIFIED
+**Theorem 10.** Let d ≥ 3. Then |g−o| < c_dR for every convex body K ⊂ ℝ^d. The constant c_d is sharp for every d ≥ 3. (For d = 2 the bound |g−o| ≤ c_2R is the theorem of Dutkevich and Scott.)
+
+| Range | What has been checked |
+|---|---|
+| d = 3 | hostile audit; blind reconstructions of level 1 (other proof) and level 2; a third proof by the second author, audited |
+| 4 ≤ d ≤ 9 | hostile audit; blind reconstruction of level 2; an independent proof with another method by the second author, audited |
+| d ≥ 10 | hostile audit; blind reconstruction of level 2 |
+
+* **Hostile audit A3 (06:57 PT): VALID.** Every line of the reduction re-derived; no error; four remarks on wording (errata R1–R4). Own program with other formulas and another arithmetic.
+* **Blind reconstruction C3, level 2 (11:34 PT): VALID** for every d ≥ 3, and the optimality of c_d with an own short proof. *Level 2 means:* this reader had read all nine hints, that is, the main idea (cones from an indefinite form), the type of the extremal sets and the way to fix ϱ. The proofs, the reduction to one variable, the scaling for large d and the program are its own. Disclosure of the reader: it listed the folder once before it had read the rule against it, saw file names and opened nothing else.
+* **Blind reconstruction B3, level 1 (10:23 PT): VALID for d = 3.** Another proof: a vector field on the half disc that depends only on α = Σλ_j⟨p_j,v⟩², two explicit piecewise polynomial fields, interval arithmetic. For d ≥ 4 the reduction holds, but no field was constructed.
+* **First blind reader, level 1 (07:47 PT): not decided.** No counterexample; |g−o| < 0.601R in ℝ³ and < 0.696R in ℝ⁴ by an own method (c_3 = 0.59708…, c_4 = 0.68964…).
+* So without hints the theorem was found again only for d = 3 (this reader) and for 3 ≤ d ≤ 9 (the second author).
+* **Independence of the proof for 3 ≤ d ≤ 9.** Its author confirmed in writing (09:00 PT) that no part of `constructor_A3.md`, its statements, audit or code had been read before the proof was finished. The recorder checked this in the log of that run: the name of the file occurs there for the first time at 08:54 PT, after part 2 was on file. The author knew `constructor_A.md` (the constant, its sharpness, the symmetric case, the question).
+* **Third reader.** The recorder is the auditor. After my verdict I read the three blind reports. Of C3 I checked Sections 2–5 and 7 line by line (version of 11:34 PT; the proof is unchanged in the final version) (among them the null vector in Lemma 2, Case B, the map in Step 2, the monotone parts of g in Step 4, the strictness): no error. I read its program; every logarithm and root is evaluated only where it is analytic, as the integration routine requires. I ran both of its computations again from a copy (11:42–11:50 PT): the same output, line by line. Of B3 I checked the reduction (Sections 2 and 6), not its two certificates.
+
+## What depends on a computation
+The sign of one explicit function of one variable, and a few inequalities between the constants; the rest is by hand. Three programs, written independently of each other:
+
+| Program | Range |
+|---|---|
+| constructor | each 3 ≤ d < 1000 separately; all d ≥ 1000 at once |
+| auditor | each 3 ≤ d ≤ 1000 separately; all d ≥ 100 at once |
+| blind reader C3 | each 3 ≤ d ≤ 1000 separately; all real d ≥ 125 at once (also d ≥ 25) |
+
+The other proofs for 3 ≤ d ≤ 9 and for d = 3 have programs of their own.
+
+## Known and new
+Known: d = 2 (Dutkevich 1976, Scott 1989). New as far as we can tell: d ≥ 3. Searches of 06:50–06:56 PT (auditor), 10:21–10:23 PT and 11:28–11:33 PT (two blind readers): nothing for d ≥ 3 beyond our own results. For d ≥ 3 Theorem 10 contains the bounds in Theorem 3 (a), (b), Theorem 4 (since c_d ≤ √((d−1)/(d+1))) and Theorem 7; these have proofs without a computer (Theorem 7 for d ≥ 100).
+
+## The sheet
+The sheet was rewritten and shortened (one table for all pairs of centres; 10 pages). It describes the ideas of the proofs only. Theorem 10 is in the table (Theorem A) and is Theorem B (a). The complete proofs that stood on the sheet of 06:08 PT were taken off. They remain here: `constructor_A.md`, `blind_reconstruction_A.md` (Theorems 1–4), `constructor_A2.md`, `blind_reconstruction_A2.md` (Theorem 7). The version of the lemma for Theorem 3 (a), (b) that combined both proofs was only on the sheet; no statement depends on it.
+
+## Correction to the section "Not recorded: no second reader" above
+S1 and S3 (the directional width for (g,o) and (i,o)) are now verified: Theorem 8 in part 4 of `../centroid-circumcentre-2`. S2 (|i−o| < w̄(K)/(2γ_d), sharp) is on the sheet as an immediate consequence of |i−o| < R and Linhart's theorem; the recorder checked the needles that show the sharpness.
+
+## Open
+The pair (g,o) relative to the diameter for every fixed d ≥ 3, and relative to the mean width for d ≤ 6 (see the records of the two other folders).
+
+## Recorded
+Sheet N121 (stays partial), the index entry, `catalog/openness/D_convex.md` (last line of P139-Q3), log and progress entries, at 11:50 PT.
+Earlier paper: `paper/centers-mean-width/main.tex`, Section 9, item 4 (line 827) asks how far apart the centroid and the circumcentre can be for d ≥ 3, relative to the diameter or the circumradius. For the circumradius this is now answered. The sentence is a question; it was not changed.

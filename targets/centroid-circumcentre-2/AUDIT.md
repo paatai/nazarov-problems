@@ -50,3 +50,64 @@ Theorem E (= Theorems 1, 1'): complete, proof of the constructor, shortened by t
 ## Recorded
 Sheet N121 (stays partial; new Theorems E and F), the index entry, `catalog/openness/D_convex.md` (last line of P139-Q3), log and progress entries, at 06:08 PT.
 Earlier paper: `paper/centers-mean-width`, Version 1.2 (06:04 PT) with a dated note. It would be better to have a Version 2 with the proof of Theorem 1 as a new part of Section 6 and without the conditional statements; this needs a paper audit.
+
+---
+
+# Parts 2–5 (22 December 2026, 11:50 PT)
+
+The sheet N121 was rewritten when these parts were recorded. Letters of theorems in the sections above refer to the sheet of 06:08 PT. On the new sheet Theorem A is the table of all sharp constants, Theorem B collects what is known on the centroid and the circumcentre, Theorem C contains three further inequalities; the old Theorem E is in the table and in Theorem C (c), the old Theorem F is the first row of the table.
+
+## Files
+| File | md5 | Remark |
+|---|---|---|
+| `constructor_A_part2.md` (constructor bc-ccfb61b0, 08:36 PT) | bd134349351891dc0657dab928ea28c9 | audited version cf7009906170d4430ecc6682d08633e7; only "Errata after the audit" was added |
+| `audit_hostile_A_part2.md` (bc-4267ccef) | 7cf0b893f4af5f872ecd6c5957faebd0 | final 09:29 PT |
+| `constructor_A_part3.md` (same constructor, 09:23 PT) | d5e4029050b5af1c504f012c596a0917 | audited version d3e017cb1c3247acf54d0c52caf0a259; only errata added |
+| `audit_hostile_A_part3.md` (bc-bab3678a) | be655aa688e228df08f953b24d8ea061 | final 09:32 PT |
+| `blind_reconstruction_A_part3.md` (bc-f8afb62e) | 0002cb828f11bbd942be84ec23bfdbcc | level 1, final 09:34 PT |
+| `constructor_A_part4.md` (same constructor, 09:48 PT) | 2c9224100d200d8cd002af8d7c563810 | audited version eb9d497345980dec100d3d18d270fd9e; only errata added |
+| `audit_hostile_A_part4.md` (bc-4267ccef) | 569c957ad81d489fb9f9f2e48ff972e5 | final 10:25 PT |
+| `blind_reconstruction_A_part4.md` (bc-f8afb62e) | 345be612216106104fd0e1762cc39f96 | level 1, final 11:09 PT |
+| `constructor_A_part5.md` (same constructor, 10:06 PT) | 39ea5af60522c44f889e03ad1409abf3 | audited version c853ab3f54dcb1a8fcd78a91828120cb; only errata added |
+| `audit_hostile_A_part5.md` (bc-4267ccef) | d27f1939e71ca49fc22794fe8f8ba370 | final 10:25 PT |
+| `blind_reconstruction_A_part5.md` (bc-0b761883) | bf9ad89c9092de32dea5e1729d090863 | level 1, 10:24 PT, last change 11:19 PT; the proofs are in `../centroid-circumcentre-3/blind_reconstruction_A2.md` |
+
+The statements files `blind_statements_A_part2.md` to `_part5.md` belong to them. The blind readers did not open the hints files.
+
+## Part 2: a second proof of |g−o| < c_dR for 3 ≤ d ≤ 9. Hostile audit: VALID; no blind reconstruction
+Theorem 4 is Theorem 10 of `../centroid-circumcentre/constructor_A3.md` in these dimensions. Other method (one contact point at a time, the divergence theorem with a weight, inequalities between functions of three variables); found without knowledge of `constructor_A3.md` (see the record there). Programs that belong to the proof: `code_A/oc_common.py` 7c76ba9db59644557c1235c7a88e37c2, `code_A/oc_near.py` 84e3b10e3ba8f3780af4d410704dcf13, `code_A/oc_far.py` a803d4d212c613b6cdd649759df85a7d; second program `code_audit_A_part2/own_rays.cpp` bf49cfa59ca8d476859eac42536a5dc1. The statement itself is verified for every d ≥ 3 (Supplement A3 there); the sheet mentions this proof as a further one.
+
+## Part 3: boundary centroid and incentre. Verdict: VERIFIED
+1. **Theorem 5.** d·⟨c(∂K)−p,u⟩ ≤ (d−1)·max_{x∈K}⟨x−p,u⟩ + d|K|/|∂K| − dist(p,∂K) for every p ∈ K and every unit vector u, d ≥ 2; equality for cones with apex p.
+2. **Theorem 6.** For every incentre i: |⟨c(∂K)−i,u⟩| < ((d−1)/d)w_K(u), |c(∂K)−i| < ((d−1)/d)diam K, < (2(d−1)/d)R, < ((d−1)/(dγ_d))w̄(K); all four constants are sharp for every d ≥ 2.
+
+Hostile audit VALID; required: two citations (F1, F2; both on the sheet) and one sentence for the proof of the sharpness (F3; in the errata, since the sheet no longer prints this proof). Blind reconstruction, level 1: VALID, complete own proof (comparison of ∂K and ∂(tK) by the nearest point map; a second proof by polytopes). The same theorem was found independently by the second author (`../centroid-circumcentre-3/constructor_A.md`, Theorem 1). The recorder read the proof line by line before the reports were opened: no error.
+
+## Part 4: the circumcentre and the directional width; the Steiner point in the plane. Verdict: VERIFIED
+1. **Theorem 7.** |⟨c(∂K)−o,u⟩| < ((2d−3)/(2d−2))w_K(u), sharp for every d ≥ 2.
+2. **Theorem 8.** (a) |⟨g−o,u⟩| < ((d−1)/d)w_K(u), sharp for every d ≥ 2. (b) |⟨i−o,u⟩| < w_K(u), sharp for d ≥ 3; for d = 2 the bound is ½w_K(u), attained. (c) |⟨s(K)−o,u⟩| < w_K(u), sharp for d ≥ 3; for d = 2 the bound is ½w_K(u), strict and sharp.
+3. **Theorem 9.** d = 2: |s(K)−o| ≤ R/π and ≤ diam K/(2π); equality exactly for half-discs.
+
+Hostile audit VALID; one citation (F1: Durocher–Kirkpatrick 2006; on the sheet) and remarks on wording. Blind reconstruction, level 1: VALID, all statements, complete own proofs. Theorem 8 (c) and Theorem 9 (without the equality case) were found independently by the second author. No computation is used.
+*Third reader.* The recorder is the auditor. After my verdict was final I read the blind reconstruction (version of 11:02 PT) line by line; no error found. Its proof of Theorem 7 for d = 2 is much shorter than Section 4 of the constructor's text.
+*Correction to the audit report* (`audit_hostile_A_part4.md`, F1; found by the auditor at 11:04 PT, the report itself was not changed): "Conjecture 4.23" is wrong; there is no source for this number. In dimension three the thesis of S. Durocher has Theorem 4.22 (the constant is at least 1.2017) and the remark that this bound is conjectured to be tight. The auditor saw these passages (Theorem 4.20, Corollary 4.21, Theorem 4.22) in excerpts shown by a search tool, not in the complete thesis.
+
+## Part 5: centroid and circumcentre relative to the mean width. Verdict: VERIFIED (Theorem 11); an extension to 7 ≤ d ≤ 19 has one check only
+1. **Theorem 11.** Let κ_d = (d−1)/(2(d+1)γ_d). (a) |g−o| < κ_dw̄(K) for every K if d ≥ 20. (b) The same for d ≥ 4 if diam K = 2R. (c) κ_d is optimal in both classes for every d ≥ 2.
+2. **Extension, not counted as verified:** (a) for every d ≥ 7. This is the proof of the blind reader (`../centroid-circumcentre-3/blind_reconstruction_A2.md`, Theorem A and Section 4). For 7 ≤ d ≤ 19 it is the only proof, and one other person (the recorder) has checked it. On the sheet it stands under "Checked by one reader only".
+
+Hostile audit of Theorem 11: VALID; all numerical estimates verified in ball arithmetic by an own program. Blind reconstruction, level 1: VALID, own proof. *Check of the extension (recorder, after the verdict on Theorem 11 was final):* I read Lemmas 1–4, Theorem A and Section 4 line by line; the four cases of Lemma 1, the reflection argument of Lemma 4 and the three coefficients at the end are correct. Own tests (`code_record/check_mean_width_d7.py`): Lemma 1 on 200000 random data, the closed formula for J(χ) against numerical integration, and J(χ) ≥ 1+0.17 sin²χ in ball arithmetic for cos(χ/2) ∈ [.01,.9999] (near the end points the proof by hand was checked). The infimum of (J−1)/sin²χ is 0.1884…, so this method cannot give d = 6.
+*What depends on a computation:* (b) for d = 4 uses |g−o| < c_4R for diam K = 2R (Theorem 7 of `../centroid-circumcentre/constructor_A2.md`, verified).
+*Not used here:* `IDEA_mean_width.md` in this folder (all d ≥ 4; its checks are not finished). The sheet has a place for it.
+*Remark on a program.* `code_blind_A_part5/check_width.py` calls the integration routine of the library Arb without the flag that is necessary for powers with half-integer exponents. No proof recorded here uses it; the recorder found no changed number in 312 sample values.
+
+## Known and new
+* Known: the inequality of Minkowski and Radon; |K| < r|∂K|; for the boundary centroid the sharp ratio of the distances from two parallel supporting planes, d = 2, 3 (Sz.-Nagy 1949); for triangles |c(∂K)−i| < ½diam K (from Sz.-Nagy 1949 and Franzsen 2011); in the plane max_{x∈K}|x−s(K)| ≤ 1.1153…R (Durocher, Kirkpatrick 2006); w̄(K) ≥ 2γ_dR (Linhart 1977), stability with constants that depend on d (Böröczky, Hug 2020).
+* New as far as we can tell: Theorems 5–9 and 11, with the exceptions just named; Theorem 8 (b), (c) for d ≥ 3 say that a trivial bound is sharp.
+
+## Open
+The boundary centroid and the circumcentre relative to R, the diameter and the mean width; the centroid and the circumcentre relative to the mean width for d ≤ 6 (d = 2, where the constant is larger; d = 3; 4 ≤ d ≤ 6 if diam K < 2R), and a second check for 7 ≤ d ≤ 19.
+
+## Recorded
+Sheet N121 (stays partial; new table of all ten pairs; ideas of the proofs, the complete proofs are here), the index entry, `catalog/openness/D_convex.md` (last line of P139-Q3), log and progress entries, at 11:50 PT.
+Earlier paper: `paper/centers-mean-width/main.tex`, Section 9, items 3 and 4 (lines 826–827), are partly answered now; not changed.

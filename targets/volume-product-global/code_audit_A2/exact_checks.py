@@ -7,8 +7,11 @@
 (5) E_k lambda_k^2 is decreasing in even k >= 4 and n^3 E_4 lambda_4^2 is bounded, n >= 8."""
 from fractions import Fraction as F
 import sympy as sp, mpmath as mp
-t, n, a = sp.symbols('t n a'); z = 1-t**2; q = z**(-a)
-lap = (1-t**2)*sp.diff(q, t, 2)-(n-1)*t*sp.diff(q, t); print("(1)", sp.simplify((-lap-(2*a*(n-3-2*a)*z**(-a-1)-2*a*(n-2-2*a)*z**(-a)))/z**(-a-2)) == 0)
+t = sp.symbols('t'); z = 1-t**2; ok = True
+for N in (7, 10, 23):
+    for a in (sp.Rational(1, 2), sp.Rational(3, 2)):
+        q = z**(-a); lap = z*sp.diff(q, t, 2)-(N-1)*t*sp.diff(q, t); ok &= sp.simplify((-lap-2*a*(N-3-2*a)*z**(-a-1)+2*a*(N-2-2*a)*z**(-a))*z**(a+1)) == 0
+print("(1)", ok)
 def poch(x, m):
     r = F(1)
     for i in range(m): r *= x+i

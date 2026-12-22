@@ -1,0 +1,1 @@
+d=3: largest |g-o|/(kappa_d wbar) = 0.9147 (claimed < 1); largest |g-o|/R = 0.5595 (C_d = 0.6025); Theorem 2 (a): smallest slack 0.143; smallest M(K)-sum lam J over the bodies with r > 1: 0.0950 (9 = no such body)

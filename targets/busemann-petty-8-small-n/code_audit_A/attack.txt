@@ -14,3 +14,14 @@ n = 4, minimisation of L/J, start 2 (4 points): 23.6068
 n = 4, minimisation of L/J, start 3 (5 points): 11.5255
 n = 4, minimisation of L/J, start 4 (3 points): 17.0367
 n = 4, minimisation of L/J, start 5 (5 points): 23.6068
+n = 4, minimisation of L/J, start 6 (2 points): 17.0367
+n = 4, minimisation of L/J, start 7 (2 points): 23.6068
+n = 4, minimisation of L/J, start 8 (3 points): 17.0366
+n = 4, minimisation of L/J, start 9 (3 points): 23.6068
+n = 4, minimisation of L/J, start 10 (2 points): 23.6068
+n = 4, minimisation of L/J, start 11 (3 points): 15.2582
+smallest quotient found: 11.5255
+
+real	1m49.016s
+user	0m22.333s
+sys	0m0.106s

@@ -220,3 +220,12 @@ Sheet N121 asks for "the analogous sharp bounds for other pairs of distinguished
 4. Section 6 (a), Step 2: dW/dτ' and the case θτ' = X_1; Step 1: cotχ_h < θτ.
 5. (7.1), (7.2) and the use of the Taylor bound in `one_sided.py`.
 6. Section 8: (8.1)–(8.4), and the enclosures in `large_d_one_sided.py` (relative factors, D'').
+
+## Errata after the audit (22 December 2026, 11:50 PT; added when the result was recorded)
+
+The text above is unchanged. The status is now: verified for every d ≥ 3 (`AUDIT.md`, Supplement A3). No statement was changed. R1–R4 are the remarks in `audit_hostile_A3.md`, Section 7.
+
+* **R1.** Section 1: the text uses more of [A2] than "two formulas": (2.2), (3.1), (3.2), (4.3), the substitution of Section 4 and the bound ε < 0.105 of Section 6. All are elementary.
+* **R2.** Section 5 (i): add the trivial cases ℓ(u_χ) ≤ 0 for χ > π/2, s ≥ 0, τ ≤ 0, and ℓ(1,0) = s < h for χ = 0.
+* **R3.** Section 9: "Equality in the limit occurs only for s = 0, τ = 1, i.e. for thin bodies …" is a remark without proof. The computation shows it for the planar problem, not for sequences of bodies.
+* **R4.** The range of the computation: the program of the auditor treats all d ≥ 100 in one computation; so only 3 ≤ d ≤ 99 has to be checked dimension by dimension.

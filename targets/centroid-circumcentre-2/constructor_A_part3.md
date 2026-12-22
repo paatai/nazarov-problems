@@ -121,3 +121,11 @@ All four constants are sharp for every $d\ge2$.
 ```
 
 *Proof on the sheet (sketch that can be printed).* Let K be a polytope, p = 0, b = h_K(u), φ(x) = b−⟨x,u⟩. On a facet with outer normal ν and ⟨x,ν⟩ = h the tangential field φ(x)(x−hν) has the divergence (d−1)b−d⟨x,u⟩+h⟨u,ν⟩. Integrate over all facets. A ridge between two facets contributes tan(θ/2)(h+h')∫φ ≥ 0, where θ is the angle between the normals. So d∫_{∂K}⟨x,u⟩dS ≤ (d−1)b|∂K|+∫_{∂K}h⟨u,ν⟩dS, and ∫h⟨u,ν⟩ = ∫h−∫h(1−⟨u,ν⟩) ≤ d|K|−dist(0,∂K)|∂K|, because ∫h = d|K|, h ≥ dist(0,∂K), ∫ν = 0. This is (a) for polytopes, and (a) follows by approximation. For p = i the last two terms in (a) are smaller than (d−1)r, because |K| < r|∂K|, and r ≤ h_{K−i}(−u). This is the first inequality in (b); the others and the sharpness follow as in Theorem `t:gi`, with the same bodies K_ε.
+
+## Errata after the audit (22 December 2026, 11:50 PT; added when the result was recorded)
+
+The text above is unchanged. The status is now: verified (`AUDIT.md`, Part 3). No statement was changed. F1–F3 are the required fixes in `audit_hostile_A_part3.md`.
+
+* **F1 (credit).** Gy. v. Sz.-Nagy, *Schwerpunkt von konvexen Kurven und von konvexen Flächen*, Portugaliae Math. 8 (1949), 17–22: for d = 2, 3 the distance of c(∂K) from a supporting line or plane lies strictly between w/(2d) and (2d−1)w/(2d), w the distance of the two parallel supporting lines or planes, and this is best possible. So an inequality of the type of Minkowski and Radon for the boundary centroid was known. Theorem 5 is a different inequality.
+* **F2 (known special case).** By Theorem III of the same paper c(∂K)−i = ((d+1)/d)(g−i) for a triangle and a tetrahedron. For triangles |g−i| is less than one third of the longest median (W. N. Franzsen, Forum Geom. 11 (2011), 231–236, Lemma 3). So for triangles |c(∂K)−i| < ½diam K was known.
+* **F3 (proof sketch in Section 10).** The sharpness for the boundary centroid needs one more sentence: the surface measure of K_ε, projected along the y-axis, is up to a factor 1+O(ε) twice the Lebesgue measure on the projection D_ε; so ⟨c(∂K_ε),e_1⟩ and the first coordinate of the centroid of D_ε have the same limit (d−1)/d.

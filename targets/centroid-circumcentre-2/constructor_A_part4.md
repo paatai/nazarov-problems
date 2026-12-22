@@ -183,3 +183,13 @@ and both constants are sharp for every $d\ge2$. For $d\ge3$ the trivial bounds $
 For every convex body $K\subset\R^2$ we have $|s(K)-o|\le\frac1\pi R$ and $|s(K)-o|\le\frac1{2\pi}\diam K$. Equality holds in either inequality if and only if $K$ is a half-disc.
 \end{theorem}
 ```
+
+## Errata after the audit (22 December 2026, 11:50 PT; added when the result was recorded)
+
+The text above is unchanged. The status is now: verified (`AUDIT.md`, Part 4). No statement was changed. F1 and R1–R3 are from `audit_hostile_A_part4.md`.
+
+* **F1 (credit), Section 12.** S. Durocher, D. Kirkpatrick, *The Steiner centre of a set of points: stability, eccentricity, and applications to mobile facility location*, Internat. J. Comput. Geom. Appl. 16 (2006), 345–371: a planar convex body K lies in the disc with centre s(K) and radius 1.1153…R, and this is best possible. This is a bound for max_{x∈K}|x−s(K)|; it gives only |s(K)−o| < .494R and does not contain Theorem 9.
+* **R1.** Section 8, table: the entry "open" for the Steiner point and an incentre in the plane is settled: ½ (`../centroid-circumcentre-3/constructor_A.md`, Theorem 3 (a)).
+* **R2.** Section 2, after (2.1): read "∂K would lie, up to a null set, in two parallel hyperplanes".
+* **Shorter proof.** Theorem 7 for d = 2 (Section 4) has a proof of a few lines in `blind_reconstruction_A_part4.md`, Section 2.2.
+* **R3.** Header: the directional width is the size in the printed question of Nazarov, Ryabogin and Yaskin; Problem A25 of Croft, Falconer and Guy speaks of a "natural linear size".

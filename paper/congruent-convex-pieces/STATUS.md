@@ -29,7 +29,7 @@ H = hostile audits of the target (parts 1 and 2, both VALID). B = blind reconstr
 | Second proof for n = 7, Section 11 | H, B (A, other method); P read the programs or ran them again |
 | New proofs in the text: Lemmas 2.2 and 2.3, arrangement of Proposition 4.1, tables of Section 10 | P (complete reading by both auditors, tables also by own programs) |
 
-One step is computer-assisted: Proposition 4.2 (exact arithmetic). It was confirmed by five programs written independently of each other or with other methods.
+One step is computer-assisted: Proposition 4.2 (exact arithmetic). There are five programs for it, by different readers: the one in `code/`, and those of the hostile audit of part 1, of the blind reconstruction A and of both paper audits. All give the same list.
 
 ## Files
 
@@ -61,7 +61,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 1. **1-4 and 2-m1** are the same point; the text and the place of audit 1 are used.
 2. **1-M1:** "Sections 3–10" was made precise ("Sections 3 and 7–10"). **1-3:** the review of Mahlo's dissertation is cited exactly.
 3. **Section 1.2:** "We do not know whether the other angles in (b) occur" → "We do not decide whether …", because `blind_reconstruction_B2.md`, 3.3 (e), excludes {30, 45, 120, 165} for every n.
-4. **Section 1.3:** one new sentence says that the conjecture on squares with an odd number of pieces is a theorem on the sheet N230 (target `odd-congruent-rectangle`, hostile audit and blind reconstruction VALID). It must be removed if that theorem is not recorded on the sheet.
+4. **Section 1.3:** one new sentence says that the conjecture on squares with an odd number of pieces is a theorem on the sheet N230 (target `odd-congruent-rectangle`, hostile audit and blind reconstruction VALID; recorded on the sheet at 11:48 PT).
 5. **Not used:** the optional remark on n ≡ 2 (mod 4), proposed by both audits (correct, both checks of the target), because the order for the merge does not name it.
 
 Points 3 and 4 were written by the second paper auditor at the merge; the first auditor has not read them.

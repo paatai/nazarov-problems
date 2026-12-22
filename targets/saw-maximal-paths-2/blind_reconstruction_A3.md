@@ -77,7 +77,7 @@ Both contradict (P\*). ∎
 
 ## 5. Statement L
 
-Let 𝓔_K hold, K large. Let J_1, J_2 be the curves of Lemma 2 for σ = 1−4θ and σ = 1−10θ. The depth of a site is its distance from the complement of Q. J_1 has depth between θK and 3θK, J_2 between 4θK and 6θK. Let C be an open circuit around z_0 at depth between 3.3θK and 3.7θK. By Lemma 2 and 𝓔_K the assumptions of Lemma 4 hold for (J_1, int J_1, C) and for (J_2, ext J_2, C).
+Let 𝓔_K hold, K large. Let J_1, J_2 be the curves of Lemma 2 for σ = 1−4θ and σ = 1−10θ. The depth of a site is its distance from the complement of Q. J_1 has depth between θK and 3θK, J_2 between 4θK and 6θK. Let C be an open circuit around z_0 at depth between 3.3θK and 3.7θK. By Lemma 2 and 𝓔_K the assumptions of Lemma 4 hold for (J_1, int J_1, C) and for (J_2, ext J_2, C). (For ext J_2 we regard the sites outside Q as open. Curves with at most 7 open sites that start on J_2 do not leave Q, and the links are within distance C log K of J_2; so these sites are not used.)
 
 Let s be as in Statement L, and let u be a path that attains m(Q). If m(Q) ≤ 25θK², take s″ = s. Otherwise u visits int J_2.
 *Pieces.* Consider s as a curve (sites and edges). It meets J_1 only in sites. The part of s outside int J_1 consists of closed arcs U_0, …, U_k with their ends on J_1, where U_0 starts at the first site and U_k ends at the last site of s. As s visits int J_1, k ≥ 1. We drop the arcs that consist of one site (they lie in Q). In the same way the part of u in the closed interior of J_2 consists of arcs V_1, …, V_l, l ≥ 1; we drop those with one site. All ends are different open sites of J_1, or of J_2.

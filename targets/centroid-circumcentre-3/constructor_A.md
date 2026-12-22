@@ -201,3 +201,13 @@ $|\ip{s(K)-i}u|<\frac12w_K(u)$ and $|\ip{s(K)-o}u|<\frac12w_K(u)$, both sharp, a
 \textup{(c)} For $d\ge3$ the trivial bound $|\ip{s(K)-o}u|<w_K(u)$ is sharp.
 \end{theorem}
 ```
+
+## Errata after the audit (22 December 2026, 11:50 PT; added when the result was recorded)
+
+The text above is unchanged. The status is now: verified (`AUDIT.md`). No statement was changed; the auditor required no fix. Remarks:
+
+* Proposition 4 (iii) has a proof by hand for every d ≥ 5: `blind_reconstruction_A.md`, Section 3. So no statement of this file depends on a computation.
+* Theorem 3 (b): equality holds only for half-discs (Theorem 9 of `../centroid-circumcentre-2/constructor_A_part4.md`).
+* Section 6: for d = 2 the constant is known, Δ_2 = c_2/2 (H. G. Eggleston, Compositio Math. 21 (1969), 125–136).
+* Section 7 is partly out of date: the directional width is now settled for all pairs with the circumcentre (part 4 of `../centroid-circumcentre-2`).
+* Section 4: a shorter proof of Theorem 2 is in `blind_reconstruction_A.md`, Section 1; the sheet describes that proof.

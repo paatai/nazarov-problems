@@ -157,3 +157,11 @@ Sheet N121, "What remains open", item (2): "The sharp bounds for the centroid an
 3. (4.6): that y is independent of (b_j), the variances τ_j, and the two cases |r_j| ≤ 0.7, |r_j| > 0.7.
 4. (4.3): the constant 1/1000.
 5. The strictness in (2.2) (only for the strict sign in (b)).
+
+## Errata after the audit (22 December 2026, 11:50 PT; added when the result was recorded)
+
+The text above is unchanged. The status is now: verified (`AUDIT.md`). No statement was changed; the auditor required no fix. Remarks:
+
+* Explicit constants: `blind_reconstruction_A2.md` proves Proposition 6 with c_0 = 1/6 and Theorem 5 (b) with d_0 = 7. Theorem 5 (b) with d_0 = 20 is also Theorem 11 of `../centroid-circumcentre-2/constructor_A_part5.md`; for 7 ≤ d ≤ 19 there is one proof and one check. By the example of the auditor (the triangle conv{p,−p,v}, p ⊥ v) c_0 cannot be larger than (√2−1)/2 = 0.2071….
+* Section 7: part (a) for d = 4, 5 depends on Theorem 7 of [T1], whose proof contains a computation for 3 ≤ d ≤ 99.
+* Section 6: open are now d = 3 for all bodies, 4 ≤ d ≤ 6 for bodies with diam K < 2R, and a second check for 7 ≤ d ≤ 19.

@@ -62,9 +62,9 @@ def test(name, blocks, T, N, invariant4=False, fourth=None):
     R = np.vstack(res); m = R[:, 0].mean(); G = R[:, 0]/m; S = (R[:, 1]/m**2).mean(); se = (R[:, 1]/m**2).std()/np.sqrt(N); b = R[:, 3].mean(); L2 = ((R[:, 2]/m)**2).mean()
     lam4 = 3/((n-1)*(n+1)); E4 = 4*(n+2); line = f"{name:26s} n={n:4d} n^2S={n*n*S:.4f}(+-{n*n*se:.4f}) E(Lap G)^2={L2:.4f} b/S={b/S:.4f} b/(S+(nS)^2)={b/(S+(n*S)**2):.4f} n^2b={n*n*b:.4f} min L5a={R[:, 4].min():+.1e} G in [{G.min():.4f},{G.max():.4f}] hom={R[:, 6].max():.0e}"
     if invariant4:
-        vg = (105*n+9*n*(n-1))/(n*(n+2)*(n+4)*(n+6))-9/(n+2)**2; g4 = (R[:, 5]-3/(n+2))/np.sqrt(vg); c4 = (G*g4).mean()/lam4; line += f" A4={c4*c4/n:.4f}"
+        vg = (105*n+9*n*(n-1))/(n*(n+2)*(n+4)*(n+6))-9/(n+2)**2; g4 = (R[:, 5]-3/(n+2))/np.sqrt(vg); c4 = ((G-1)*(g4-g4.mean())).mean()/lam4; line += f" A4={c4*c4/n:.4f}"
         if fourth: f4 = fourth(n)/np.sqrt(vg); line += f" A4(4.2)={f4*f4/n:.4f} T6={n*n*(S-E4*lam4**2*f4**2):.4f}"
-    if len(blocks) > 1: q = blocks[0][1]/n; x = R[:, 7]-q; line += f" G_2/lam_2={(G*x).mean()/np.sqrt((x*x).mean())*(-(n-1)):+.4f}"
+    if len(blocks) > 1: q = blocks[0][1]/n; x = R[:, 7]-q; line += f" G_2/lam_2={((G-1)*(x-x.mean())).mean()/np.sqrt((x*x).mean())*(-(n-1)):+.4f}"
     print(line, flush=True)
 def lapl(one, n, pw, extra):
     """E[ extra_1(X) |X|^{-pw} ] for iid coordinates: 1/Gamma(pw/2) int t^{pw/2-1} E[extra(x)e^{-t x^2}] (E e^{-t x^2})^{n-1} dt."""
