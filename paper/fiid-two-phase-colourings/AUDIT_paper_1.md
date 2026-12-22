@@ -3,9 +3,9 @@ Curated by Paata Ivanisvili
 # AUDIT_paper_1: hostile audit of `main.tex` (problem N193)
 
 - Paper: "Factor of i.i.d. colourings of the regular trees of degree 7 and 10", 15 pages, 680 lines.
-- Audited version: `main.tex` md5 `d5da459501dd2bca76713a83376aa5f6` (the same at the start and at the end).
+- Audited version (Sections 1–8): `main.tex` md5 `d5da459501dd2bca76713a83376aa5f6`. While I was finishing, the file was replaced by the merged version, md5 `2427a0379b62cf3be4ccb3639ed6ea81` (16 pages). It already uses the first version of this report. I checked it too: see Section 9.
 - Date: 22 December 2026. Auditor 1. The files of auditor 2 (`AUDIT_paper_2.md`, `code_audit2/`) were not opened.
-- Corrections: `code_audit1/fixes.diff` (use `patch -p1` in the paper folder). Applied to a fresh copy it builds without warnings and without overfull lines: 16 pages, the last one with six references.
+- Corrections: `code_audit1/fixes.diff`, for the version `d5da…` (use `patch -p1`). Applied to a fresh copy it builds without warnings and without overfull lines: 16 pages, the last one with six references.
 
 ## 1. Verdict
 
@@ -78,7 +78,7 @@ All programs are in `code_audit1/`, the outputs in the files with the same names
 1. **Rerun of the paper's programs.** `phase1.py`: the enclosures are identical to the recorded files. `certificate.cpp`: both outputs are identical. `second_check.py`: VERIFIED for both cases. The programs were read line by line: formulas, roundings and the order of the tests agree with the text. Table 2 agrees with the threshold files. The largest relative widths are 1.2e−145 and 4.2e−141, so "less than 10^{−140}" is right. 390 and 393 types, 116 and 306 intervals: right.
 2. **Own program `check_paper.py`.** It reads the thresholds from Table 2 of `main.tex`, uses the printed formulas (2.1), (2.4)–(2.10), (3.5), its own candidates and ball arithmetic of a different kind (1500 bits in the first phase). Result: VERIFIED for (7,3), 116 boxes, largest quotient 0.994455, and for (10,4), 306 boxes, largest quotient 0.994963. Only the grids are taken from the paper.
 3. **Simulation of the first phase, `phase1_simulation.py`.** Lemma 2.2 holds for every J and all thresholds. For four short schedules (d = 5, 7, 7, 10) and random weights y the probabilities of all types and all quotients H_κ(y)/H_κ(1) were compared with random regular graphs (20 independent graphs in each case, 200000 to 400000 vertices). The deviations have the size of the statistical error; the mean of t² is between 0.4 and 1.4 (expected 1.1). *Note for other readers:* a direct simulation with the thresholds of Table 2 does not work with graphs of this size. A random deviation in one round is amplified in the next rounds. This is the same effect that the paper mentions for the widths of the enclosures.
-4. **Simulation of both phases, `phase2_simulation.py`.** The thresholds are adapted to the graph in each round. For (7,3) and (10,4), on graphs with 200000 and 1000000 vertices, 1, 2, 5 and 5 vertices get no colour, and there is no edge with two equal colours. In a tree there is no conflict at all. For contrast: for (d,q) = (8,3) and (11,4) about 3.8 and 2.3 per cent of the vertices of F get no colour, for both sizes of the graph, and there are chains that contain more than half of F. With the exponents D and 6D − 5 instead of 3D − 2 in (3.1), and with 700 rounds and activation probability 0.002, the percentage is still at least 3.1 and 1.8. This agrees with the numerical statement in question (1) of Section 1.5, which speaks only of the rule of this paper. It should not be extended to all local rules.
+4. **Simulation of both phases, `phase2_simulation.py`.** The thresholds are adapted to the graph in each round. For (7,3) and (10,4), on graphs with 200000 and 1000000 vertices, 1, 2, 5 and 5 vertices get no colour, and there is no edge with two equal colours. In a tree there is no conflict at all. With the fixed thresholds of Table 2 and 1000000 vertices the density of I is wrong and the second phase fails (six runs of six). For contrast: for (d,q) = (8,3) and (11,4) about 3.8 and 2.3 per cent of the vertices of F get no colour, for both sizes of the graph, and there are chains that contain more than half of F. With the exponents D and 6D − 5 instead of 3D − 2 in (3.1), and with 700 rounds and activation probability 0.002, the percentage is still at least 3.1 and 1.8. This agrees with the numerical statement in question (1) of Section 1.5, which speaks only of the rule of this paper. It should not be extended to all local rules.
 
 ## 5. Citations
 
@@ -101,3 +101,24 @@ Author line and pdfauthor "Curated by Paata Ivanisvili": right. The disclosure s
 ## 8. Not checked
 
 - Printed versions of the journal articles: theorem numbers were compared with the arXiv versions (Kechris–Marks: with the version of 9 October 2020). The full text of Shi–Wormald.
+
+## 9. Check of the merged version (md5 `2427a0379b62cf3be4ccb3639ed6ea81`)
+
+**Verdict: ACCEPT. FATAL 0, MAJOR 0, MINOR 0.** One optional wording.
+
+The differences to the audited version were read line by line. No statement and no proof of the first version changed. All corrections of Section 2 are in the text. For B3 and B5 the merger chose other correct roundings (0.944 and 0.976; 0.24959…). New texts:
+
+| place | result |
+|---|---|
+| Abstract, Section 1.1 (F_2, F_3, quotation of Thornton's Problem 4.1) | correct; the quotation is verbatim |
+| Table (1.3), the sentences after it | correct: five exact values; each is the least k ≥ 3 with (1.2); open for d = 5, 8, 9 and d ≥ 11 |
+| Density 0.31068 (Section 1.4) | agrees with Table 8.1 of Hoppen and Wormald |
+| Question (2) | correct; Table I of Krząkała, Pagnani and Weigt has four colours for the degrees 8 and 9 |
+| Remark 3.3 | correct. For J = 1, θ_1 = 1: α_1 = β_1 = γ_1 = δ_1 = 0, σ_1 = 1, W_1(d) = 1, so H = y_e^{d−1} for the types s_1 and e; G has the factor (1−t)·(1−t)^{3(d−1)}; M has only one column different from 0, so its spectral radius is the entry (e,e); z > 0 by Lemma 3.1. The condition is (1.2) in Theorem 1.1 of [C], and the number of Lemma 3.2 there is right |
+| Paragraph on simulations after Table 2 | correct. Own computation (`amplification.py`): a perturbation of p_1(i) changes P_100 by the factor 7·10^5 (d = 7) and 8·10^6 (d = 10), and the last law l_100 by 1·10^5 and 1·10^6. The two statements on simulations agree with my runs |
+| Section 5.2, "interval arithmetic overestimates this effect" | correct: 10^5 to 10^7 in 100 rounds against a factor of about 5 per round |
+| Bibliography, 21 entries | all are cited; the data are right |
+
+Build: 16 pages, no warnings, no overfull lines, all fonts of Type 1. Disclosure sentence exactly once; author line right.
+
+*Optional* (`code_audit1/optional_v2.diff`, for this version): in the abstract "as far as we know, exact values were known only for d = 3, 4, 6", in agreement with Section 1.3 ("all exact values that are known to us").

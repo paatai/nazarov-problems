@@ -35,3 +35,8 @@ Large vectors (off the clusters): do not move, multiply mass (weight C1); off-pl
 Tuples with (5,6) in (2,3) (n~e1) carry exactly (3/8)theta of W (identity E m_x = (3/16) theta h_K(x)) and all have degree >=1 (up to negligible ones).
 So dW/dt >= c theta - small theta, but dW/dt = o(theta). Contradiction. => cube isolated too.
 A-priori bounds: E min(|D(ij)|,|D(ik)|), E min(|D(ij)|,|D(kj)|) <= C theta; products (ik)(kj) <= C theta; adjacent products of small parts <= C vartheta theta; vectors off the clusters: N(E_2)*(12),(32),(21),(23) <= C_vartheta theta, int_{E_i}|w_i| <= C_vartheta theta, N(E_i)N(E_k) <= C_vartheta theta.
+
+## Fourth part: very short proof of Theorem 1 with the same identity
+C not a parallelogram: three separated directions in supp nu. Random axes u0 (cap), u1,u2,u3 (band) and Lemma 3 give  int min(|v'|,|v_3|) dN <= C theta  (all deviations are O(theta)).
+Field: v_3 e_3 for |v_3|<=|v'| (band), v' for |v_3|>|v'| (cap). D = D_0+D_1+D_2+D_3 by the number of deviation factors; D is homogeneous up to products of two deviations, integral O(theta^2).
+v5,v6 in the band: all q_i have degree >=1, except for (band,band,cap,cap), where m <= product of two independent deviations = O(theta^2). So dW >= (3/16) Z theta - O(theta^2), but dW = (9/32) theta d|K| = O(theta^2). Contradiction.

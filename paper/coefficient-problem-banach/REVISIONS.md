@@ -2,7 +2,34 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/coefficient-problem-banach
 
-## Final version (22 December 2026, 05:35 PT)
+## Version 2, draft 1 (22 December 2026, 09:40 PT)
+
+Reason: order of the coordinator (paper on the part of N141/N142 recorded on 22 December 2026, `targets/large-spaces-3/` and `targets/large-spaces-4/`). Version 1 is kept as `main_v1.tex`, `main_v1.pdf`, `STATUS_v1.md`. No theorem, proof or constant of version 1 changed, and no number of a theorem, equation or section, except that Sections 1.3, 1.4, 1.5 are now 1.4, 1.5, 1.6; the references from [10] on are shifted.
+
+**Added (complete new text):** Section 1.3 (Theorem 8, Corollary 9, Propositions 10 and 11); the last paragraph of Section 1.5; Section 6 (proofs of Theorem 8 and Corollary 9); Section 7 (proofs of Propositions 10 and 11); references [10] (Erdős–Hajnal) and [17] (Pisier).
+
+**Changed lines.** Each old text occurs exactly once in `main_v1.tex`, each new text exactly once in `main.tex`.
+
+1. Author line, version line.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}} / \date{Version 2.0, 22 December 2026}`
+2. Abstract, one sentence added.
+   - Old: `have positive answers up to a power of a logarithm. We also show that nothing is lost`
+   - New: `have positive answers up to a power of a logarithm. If $c=1-\eps$ with a small $\eps$, then the exponent $\gamma$ can be taken of the order $\sqrt\eps$, and for $m$ functionals the loss is bounded by an absolute constant as long as $\ln(em)\le\exp(c_0/\sqrt\eps)$. We also show that nothing is lost`
+3. Abstract, one sentence added.
+   - Old: `cannot be omitted. The conjecture itself remains open.`
+   - New: `cannot be omitted. For the problem in $\R^m$ we prove that the signs in the dual condition cannot be taken from a bounded list, and that a large loss leads to a bounded martingale in the dual space with a large quadratic variation. The conjecture itself remains open.`
+4. Section 1.4 (was 1.3), novelty.
+   - Old: `As far as we know, the results of Section~\ref{ssec:results} are new.`
+   - New: `As far as we know, the results of Sections~\ref{ssec:results} and~\ref{ssec:close} are new, except for the last statement of Proposition~\ref{prop:mart}. (Section~\ref{ssec:close} and Sections~\ref{sec:close} and~\ref{sec:fdq} were added in version~2 of this paper.)`
+5. Section 1.6 (was 1.5), (1).
+   - Old: `for every $p>1+2\log_2\frac1c$.`
+   - New: `for every $p>1+2\log_2\frac1c$. If $c$ is close to $1$, then by Theorem~\ref{thm:close} the numbers $2+4\log_2\frac1c$ and $1+2\log_2\frac1c$ can be replaced by a constant times $\sqrt{1-c}$. But there is no $c<1$ for which we know whether $L(V)$ stays bounded.`
+6. Section 3.2, label.
+   - Old: `\subsection{Finite dimension: proof of Corollary \ref{cor:fd}}`
+   - New: `\subsection{Finite dimension: proof of Corollary \ref{cor:fd}}\label{ssec:fd}`
+
+## Version 1, final version (22 December 2026, 05:35 PT)
 
 Two paper audits of draft 1 (`main.tex` md5 `d2abd1ff94f6b992b9758dc53a651364`), both ACCEPT WITH FIXES (FATAL 0, MAJOR 0; MINOR 6 and 8): `AUDIT_paper_1.md` (A1), `AUDIT_paper_2.md` (A2). All fixes are applied. No statement, no proof of a theorem and no constant has changed. 11 pages, 16 references (draft: 11 pages, 14 references).
 
@@ -27,5 +54,5 @@ Two paper audits of draft 1 (`main.tex` md5 `d2abd1ff94f6b992b9758dc53a651364`),
 
 Changed passages were read line by line. The Khinchin inequality in Section 3.5 is used for real or complex coefficients with the constant 2^(−1/2); any constant that is at least 1/2, for example 3^(−1/2) from fourth moments, would be enough for the bound β/2.
 
-## Draft 1 (22 December 2026, 04:50 PT)
+## Version 1, draft 1 (22 December 2026, 04:50 PT)
 `main.tex` md5 `d2abd1ff94f6b992b9758dc53a651364`, `main.pdf` md5 `fc9ea172730bfb18fbcbda39d1251852`. Its sources and its deviations from the reports of the target are listed in STATUS.md.

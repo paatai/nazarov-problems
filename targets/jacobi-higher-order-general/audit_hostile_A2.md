@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A2.md` (target `jacobi-higher-order-general`, problem N149)
 
-Audited file: `constructor_A2.md`, md5 05340a309ce51aa41ed3104d154f8ba9. Tuesday 22 December 2026, 09:08 PT to VERSIONTIME. I did not open any `blind_*` file, `constructor_A.md` or its audit. Own code: `code_audit_A2/`.
+Audited file: `constructor_A2.md`, md5 05340a309ce51aa41ed3104d154f8ba9. Tuesday 22 December 2026, 09:08 PT to 09:40 PT (final). I did not open any `blind_*` file, `constructor_A.md` or its audit. Own code: `code_audit_A2/`.
 
 ## 1. Verdicts
 
@@ -46,14 +46,14 @@ All with own code, written from the definitions. They are evidence, not proof.
 | Lemma 4 for resonant critical sets (roots of unity with ω_1+ω_4 = ω_2+ω_3, arithmetic progressions, some multiplicities 1) | F_6 = 2ΣD_k\|ζ_k\|⁶, with equality | `periodic_mp.py` |
 | Slow waves with complex envelopes at 0.3, 1.1, 2.0, 2.8 (0.3+2.8 = 1.1+2.0) and at 0.4, 1.3, 2.2; mixed multiplicities | H tends to the sum of the single-point functionals; deviations O(ε) | `scaling.py` |
 | Best further perturbation v on the circle, from the exact gradient | gain/H = O(ε²) | `worst_case_circle.py` |
-| Minimization of H against ΣD_k(‖z_k^{(m_k)}‖²+‖z_k‖_{2m_k+2}^{2m_k+2}) from random and resonant starting points | MINIMIZE | `minimize.py` |
+| Direct minimization of R = H/(quadratic form of the waves + ΣD_k‖z_k‖_{2m_k+2}^{2m_k+2}) from random and resonant starting points; R ≥ 1 without interaction | smallest values 0.62, 0.83, 0.97, 0.99 for ‖α‖_∞ ≤ 0.2, 0.1, 0.05, 0.025 (multiplicities 2, 1, 1, 2): the possible gain by interaction tends to 0 with δ, as Proposition 5 needs | `minimize_ring.py`, `minimize_waves.py`, `minimize.py` |
 | Sum rule SR with up to four eigenvalues outside [−2,2] | 10 digits | `line.py` |
 | Lemma 6 for four polynomials A, one not even and one with complex zeros | 12 digits | `line.py` |
 | Decoupling of r when 3θ = π, 3θ = 2π, 2θ_1+θ_2 = π (also with θ_2 a double zero), θ_1+θ_2+θ_3 = π: best r from the exact gradient | gain/H_A = O(ε²) in all cases | `worst_case.py` |
 | Corollary 2, 2c = 0.6, x_j ~ j^{−1/5} on 2^{21} indices, with tB in place of B | growth (1−t)²·const·Σj^{−4/5}: 1.00, 0.251, 0.002, 1.003 for t = 0, ½, 1, 2 | `worst_case.py` |
 | The same with r_j = 0.4j^{−0.6} ∈ ℓ² (infinitely many eigenvalues above 2) and r_j = 0.4j^{−0.45} ∉ ℓ² | bounded; respectively growth with the predicted constant ½A(2)·0.16 | `worst_case.py` |
 
-Two mismatches occurred on the way. Both were errors in my test code (a starting value of the Jost solution, one site of padding) and disappeared after correction. A third apparent failure came from a window that violated the condition on κ_1.
+*False alarms, for later readers.* (i) Two mismatches in the sum rule test were errors in my code (a starting value of the Jost solution, one site of padding). (ii) A gain that did not decrease in `worst_case.py` came from a window that violated the condition on κ_1 (3θ = 3 is only 0.14 away from π). (iii) If D_k‖z_k^{(m_k)}‖² is used as the quadratic part (`minimize.py`), values below 1 occur for κ = 0.2, because a(ω_k+ξ) < D_kξ^{2m_k} there; this is the factor 1−Cκ in step (a). (iv) For ‖α‖_∞ ≈ 0.001 the minimization in double precision reported R = 0.74 and 0.54; with 40 digits the same sequences have R = 1.27 and 1.28 (H ≈ 10^{−17} is a difference of terms of size 10^{−6}).
 
 ## 4. Consistency with recorded results
 
@@ -93,4 +93,4 @@ To be added: Theorem 12 contains Theorems 4 and 9, and it settles Lukic's modifi
 
 **What remains** (new item (i)): all J ∈ 𝒥 if A has a zero of multiplicity ≥ 6 in (−2,2), or a zero of multiplicity ≥ 4 in [−2,2] and A(2)A(−2) = 0. Items (ii), (iii) are unchanged. N149 stays partial.
 
-*Statements that become outdated* in `paper/jacobi-higher-order-szego/main.tex` (md5 46313e319d855798f3564dbb7a6d77b7): lines 211–212 (Section 1.6), 1078, 1080 (Section 10, items 1, 2), and in the abstract and introduction the sentences that call Theorem 3 the only case of multiplicity 4 with an exact condition.
+*Statements that become outdated* in `paper/jacobi-higher-order-szego/main.tex` (md5 46313e319d855798f3564dbb7a6d77b7): lines 211–212 (Section 1.6: "open even for one zero of multiplicity 4 at a point x_0 ≠ 0") and lines 1078, 1080 (Section 10, items 1 and 2: the same statement, for all J and for J(α), and "we also do not know a formulation in terms of p_n and q_n, or a version for matrices with eigenvalues outside [−2,2]").

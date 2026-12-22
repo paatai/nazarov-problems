@@ -1,0 +1,2 @@
+disc: left 38.3786   right 38.3786
+star: left 28.9950   right 28.9950

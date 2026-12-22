@@ -5,7 +5,7 @@
 // every n there are finitely many possible shapes.  For every shape: exhaustive search, always filling the smallest free sector (oldest
 // vertex first); all placements of a corner with one side along the border of the sector; pieces are tested for overlap (separating axes)
 // and for being inside the triangle.  Directions are exact integers (degrees), lengths in floating point: a control, not a proof.
-// usage: ./tiler n [all]
+// usage: ./tiler n [all [k]]     all: print every order of angles;  k: skip the first k orders (k = 1 skips the trapezoid 60,60,120,120, whose search is long)
 #include <bits/stdc++.h>
 using namespace std;
 static const double EPS = 1e-7, PI = acos(-1.0);
@@ -75,11 +75,11 @@ static bool sequence(const array<int, 4>& a, const bool* fill, array<int, 4> x) 
 }
 int main(int argc, char** argv) {
   for (int i = 0; i < 360; i++) { CO[i] = cos(i * PI / 180); SI[i] = sin(i * PI / 180); }
-  int n = atoi(argv[1]); bool verbose = argc > 2;
+  int n = atoi(argv[1]); bool verbose = argc > 2; int skip = argc > 3 ? atoi(argv[3]) : 0;
   vector<array<int, 4>> ord = {{60, 60, 120, 120}, {60, 120, 60, 120}, {60, 90, 120, 90}, {60, 30, 120, 150}, {60, 80, 120, 100}, {60, 90, 90, 120}, {60, 30, 150, 120}, {60, 150, 30, 120}, {30, 90, 120, 120}, {30, 120, 90, 120}, {60, 60, 90, 150}, {60, 90, 60, 150}};
   for (auto t : vector<array<int, 4>>{{20, 80, 120, 140}, {40, 60, 100, 160}, {15, 90, 120, 135}, {30, 45, 120, 165}, {45, 60, 105, 150}, {60, 75, 90, 135}, {60, 72, 96, 132}}) { ord.push_back({t[0], t[1], t[2], t[3]}); ord.push_back({t[0], t[1], t[3], t[2]}); ord.push_back({t[0], t[2], t[1], t[3]}); }
   for (int th : {10, 20, 36, 40, 45, 50, 70, 75, 84}) { ord.push_back({60, th, 120, 180 - th}); ord.push_back({60, th, 180 - th, 120}); ord.push_back({60, 180 - th, th, 120}); }
-  long long total = 0; int found = 0; printf("n = %d\n", n);
+  ord.erase(ord.begin(), ord.begin() + skip); long long total = 0; int found = 0; printf("n = %d\n", n);
   for (auto& a : ord) {
     auto d = dirsOf(a); // plane of closed quadrilaterals: null space of two rows; extreme rays of the positive cone
     double M[2][4]; for (int i = 0; i < 4; i++) { M[0][i] = cos(d[i] * PI / 180); M[1][i] = sin(d[i] * PI / 180); }

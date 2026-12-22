@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of domain_version.py
+
+teeth outside of the square: 198797 sampled; joined by the horizontal tooth at y = s - sgn(s): 198797
+W_1: 7 components on the grid; share of the area in the component of the origin 0.88311
+W_1 with its mirror image: 1 components on the grid; share of the area in the component of the origin 1.00000

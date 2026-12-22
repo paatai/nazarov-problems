@@ -1,0 +1,35 @@
+Curated by Paata Ivanisvili
+ok    gamma_6 = (9+12 log 2)/10, lambda_6 = 12 log 2/5 - 47/50 1.73177662 0.723553233
+ok    6 lambda_6 < 4.3416, 10.3906 < 6 gamma_6 < 10.3907, 6.049 < 6 gamma_6 - 4.3416 4.3413194 10.3906597
+== Lemma 5.2 for n = 6, Case 2
+ok    eta_6 = 0.0667..., u(eta_6) > -3.1, u(1/2) > -3.4454 0.0667086788 -3.09804914 -3.44532985
+ok    second critical point 0.823..., u there > -4.135 0.823845664 -4.13421742
+ok    63 exp(-3.4454) > 2, 63 exp(-4.135+7/16) > 1.56 > (7/6)^2
+== final inequality for n = 6
+     differences j=2..12: ['16.6584', '102.0613', '134.7556', '-12.72836', '-552.6313', '-1584.385', '-2863.481', '-3675.405', '-2936.579', '513.4764', '7599.776']
+ok    negative differences exactly for j = 5..10
+ok    rounded coefficients; left side increasing, right side decreasing from j = 12 on
+ok    range 0<eta<=0.4: N(0.4)/0.4 < 127.3, discriminant < 0 127.244237
+ok    T_1: maximum at 0.513..., value < 0.980; T_1(0.45) < 0.927; T_4(0.4) < 0.054; T_4(0.45) < 0.008 0.513674563 0.979684954 0.926588464 0.0537350041 0.00767911874
+ok    1+6 eta - eta exp(6.049 eta)/2 is decreasing for eta >= 0.4
+ok    grid test of exp(-6 gamma_6 eta)(Q-1-6 eta) > eta log(2-exp(-6 lambda_6 eta)); minimum of the difference/eta^2 0.060506801 0.50726045
+== (n+1)q < 1, n = 6
+ok    f_6 at 7^6 and at 2.4*10^6 15.9446229 2.6785744
+ok    Lemma 5.3(b) for n = 6: r_0 > 1/10 1.1852633 1.1814924
+ok    larger Q
+== condition (5.2) for n = 6, k_1 = k_0: grid test
+ok    minimum of P - 7/3 4.55727139
+== Theorem 1.4: integers k with lambda_{d-1}(d-k) < k+1
+     d= 3 lambda=0.772589  smallest k = 1   (d-1)/2 = 1.0
+     d= 4 lambda=0.750000  smallest k = 2   (d-1)/2 = 1.5
+     d= 5 lambda=0.737281  smallest k = 2   (d-1)/2 = 2.0
+     d= 6 lambda=0.729167  smallest k = 2   (d-1)/2 = 2.5
+     d= 7 lambda=0.723553  smallest k = 3   (d-1)/2 = 3.0
+     d= 8 lambda=0.719444  smallest k = 3   (d-1)/2 = 3.5
+     d= 9 lambda=0.716309  smallest k = 4   (d-1)/2 = 4.0
+     d=10 lambda=0.713839  smallest k = 4   (d-1)/2 = 4.5
+     d=11 lambda=0.711844  smallest k = 4   (d-1)/2 = 5.0
+     d=12 lambda=0.710198  smallest k = 5   (d-1)/2 = 5.5
+     d=13 lambda=0.708819  smallest k = 5   (d-1)/2 = 6.0
+ok    lambda_5 = 35/48, so d = 6, k = 2: 4*35/48 < 3
+ALL OK

@@ -2,12 +2,16 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 (hostile): `paper/square-function-riesz-all-odd-kernels`
 
-Tuesday 22 December 2026, times in Pacific time. Audited file: `main.tex`, md5 2d6f9cfb08d85f4dda80af25f18b6549 (28 pages, 1281 lines). First version 09:25.
+Tuesday 22 December 2026, times in Pacific time. Audited file: `main.tex`, md5 2d6f9cfb08d85f4dda80af25f18b6549 (28 pages, 1281 lines). First version 09:25, final version 09:42.
 I did not open the files of auditor 2.
 
 ## Verdict: ACCEPT WITH FIXES
 
-**0 FATAL, 1 MAJOR, 4 MINOR.** All proofs are complete and correct. The MAJOR point is no error in a proof: the paper describes the question of [JN16] (problem N056) as it was before today; it is now answered for all non-integer s, by another method. `code_audit1/fixes.diff` contains all fixes; it was applied to a copy and compiled (28 pages, no warnings).
+**0 FATAL, 2 MAJOR, 4 MINOR.** All proofs are complete and correct. Both MAJOR points are no errors in proofs: two results that were recorded today, after the draft, make statements of the paper outdated.
+- **F1:** the question of [JN16] (problem N056) is now answered for all non-integer s, by another method. Fixed in `code_audit1/fixes.diff`.
+- **G1:** the range of the positive pairs in Theorem 1.2 is now larger (`targets/riesz-null-forms-integer`, Part 2, recorded 09:30). A complete new text with proofs is in `code_audit1/optional_A5_A6/`; it needs the check of auditor 2 before it is used.
+
+`fixes.diff` contains the fixes F1–F5; it was applied to a copy and compiled (28 pages, no warnings). With `optional_A5_A6.diff`, applied after it, the paper has 30 pages, no warnings.
 
 ## A. Issues
 
@@ -75,8 +79,46 @@ Theorem 1.4 says what it should: positive semi-definite for real ρ of any sign;
 ## F. Notes for the coordinator (outside this paper)
 
 - [RSF] (`paper/riesz-square-function`), text after Theorem 1.4 and Section 1.8: "the intermediate problem of [JN16, p. 3]" is called open for the pairs that are left, and the range is the older one (d ≤ 50, s ≤ 13).
-- Supplement A5 (min(s,d−s) ≤ 14): see Section G.
+- `paper/homogeneous-kernels-wolff-energy`, Section 1.5, quotes this paper with "d ≤ 51 or min{s,d−s} ≤ 13"; if Section G is accepted: "d ≤ 58 or min{s,d−s} ≤ 14", and the open range there is d ≥ 59, 14 < s < d−14.
+- Section G proves the case d = 58 for all real s; the sheets have d ≤ 57 for real s (d = 58 has one check there).
 
-## G. If supplement A5 is accepted before the merge
+## G. The new range of positive pairs (supplements A5 and A6, recorded 09:30)
 
-Places that change: abstract (13 → 14, number of explicit forms), Theorem 1.2(a), the sentence after Theorem 1.2, Proposition 4.2 and the proof of Theorem 1.2, Section 1.7 (positive kernels), Section 1.8 ("s > 13, d−s > 13" → 14), `anc/`. Not changed: (b) d ≤ 51, (c) d ≤ 53, the first open integers d = 54, 20 ≤ s ≤ 34. A complete text for this is in preparation as a separate optional diff.
+**G1. MAJOR (outdated range).** Theorem 1.2 has min(s,d−s) ≤ 13; d ≤ 51; integers with d ≤ 53; the pairs from Σ. Section 1.8 says that for the other pairs outside Theorem 1.4 "we do not know". By the record min(s,d−s) ≤ 14, d ≤ 57 for real s and d ≤ 59 for integers are also positive. The statements of the paper are still true, except this sentence of Section 1.8.
+
+*Proposed text:* `code_audit1/optional_A5_A6/optional_A5_A6.diff`, to be applied after `fixes.diff`. New Theorem 1.2: (s,d) is positive if (a) min(s,d−s) ≤ 14; (b) d ≤ 58; (c) s is an integer and d ≤ 59; (d) s is an odd integer and d = 60. First integer pairs that are not listed: d = 60, s = 16, 18, …, 44. Eight explicit kernels replace the fourteen old ones; Σ, Table 1 and the printed example are not needed any more.
+
+| New statement | Content | Relation to the record |
+|---|---|---|
+| Lemma 4.2 | if all coefficients m_n(τ) in the expansion of a kernel in powers of P+Q−R are ≥ 0, then b_l ≥ (positive number)·m_{l+2k} in every dimension d > s, for every k ≥ 0 | shorter than A5, Proposition 2.1: the double series is not needed, and no condition d > 2s |
+| Lemma 4.3 | m_n(τ) for monomial kernels, with a bound for the power series | the analogue of Proposition 2.5 and Corollary 2.6 |
+| Proposition 4.4 | the kernel of order 15 of A5, written with monomials (95 terms) | exact computation |
+| Proposition 4.5 | (14,d) for every d ≥ 15: integration over one variable, series for m_n, signs, lower bounds | A5, Theorem 12, for the order 14 and j = 1 only; all other s ≤ 14 and all d−s ≤ 14 follow from (R1), (R3) |
+| Proposition 4.6 | eight kernels in dimension 60, orders 15, 17, 19, 21, 23, 25, 27, 31 | A6, Proposition 2, written with monomials; new: the kernel of order 15 satisfies (C3) for d = 60, so the pairs (15,76), (16,65), (49,65), (61,76) are not needed |
+| Theorem 1.2(b) for d = 58 | if [s+1,s+2] contains no odd integer, then the interval for 58−s does, and (R1) applies to the kernel of (58−s,58) | the record has d ≤ 57 for real s, and most of d = 58 with one check |
+
+*Checked by me:* every step of the new proofs. `anc/verify.py` in this folder (new version, exact, about 3 minutes; output `anc/verify.txt`): all verified. Own second programs with other methods: `../recheck.py anc/certificates.json` (Bernstein subdivision and finite differences instead of Sturm sequences and shifted coefficients; output `recheck_dim60.txt`) confirms the eight kernels and the dual certificates; `check_order15.py` (output `check_order15.txt`) confirms Proposition 4.4 ((iii) for n ≥ 322 already with the exponent 31). Numerical test of formula (4.3) by a triple integral, `test_series.py`: relative differences at most 2·10⁻⁶ (evidence only).
+
+*For auditor 2, what to check first:* (1) Lemma 4.3(a), the bound of the power series for |w| > 2, which uses (C2); (2) in the proof of Proposition 4.5 the majorant ρ^(−4)e^(−|u|) (11 < 15 is used) and formula (4.3); (3) Step 3 for l = 1; (4) the end of the proof of Theorem 1.2, d = 58 and 59.
+
+*If the new text is used:* copy `optional_A5_A6/anc/` over `anc/`, update `STATUS.md` (sources, md5, range). If it is not used, at least the sentence "for the others we do not know" in Section 1.8 has to be changed, for example into "some further pairs are known to be positive; for most of the others we do not know."
+
+## H. Files (md5)
+
+| File | md5 |
+|---|---|
+| `main.tex` (at the end of the audit, unchanged) | 2d6f9cfb08d85f4dda80af25f18b6549 |
+| `code_audit1/fixes.diff` | adff3fa55116545bec2662620b6048d6 |
+| `code_audit1/recheck.py` | 2950f841387c66dc90b04a11353f433f |
+| `code_audit1/recheck.txt` | 7325d8a2d35e3399d72369bb9fcfdfd4 |
+| `code_audit1/multipliers.py` | ab594bf0fdd41452098b3b7e5fcfa92a |
+| `code_audit1/multipliers.txt` | e9b779f7cbd915e4ae53759048813993 |
+| `code_audit1/optional_A5_A6/optional_A5_A6.diff` | 56dbb7d6554d80aface5732bb20b1bc8 |
+| `code_audit1/optional_A5_A6/anc/certificates.json` | 646a40aae99896870e1978cc11a9cd47 |
+| `code_audit1/optional_A5_A6/anc/verify.py` | c4be5c09e691ec13205aecfe1b9243fb |
+| `code_audit1/optional_A5_A6/anc/verify.txt` | 9692ccfe643df9b2c40cc8a93938090a |
+| `code_audit1/optional_A5_A6/recheck_dim60.txt` | 2128a5d26e9f87516131a4e0718d844e |
+| `code_audit1/optional_A5_A6/check_order15.py` | a4a2a8ba4acebe3131c901c406e72e9e |
+| `code_audit1/optional_A5_A6/check_order15.txt` | dc94a470e398592df5629199141a5254 |
+| `code_audit1/optional_A5_A6/test_series.py` | 6335a87a5a6dcd2e12108cb81b2eab9e |
+| `code_audit1/optional_A5_A6/test_series.txt` | f8c21825064efb481315eda5fe8898cb |

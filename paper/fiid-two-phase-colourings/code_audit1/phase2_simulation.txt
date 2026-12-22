@@ -30,3 +30,15 @@ d=11 q=4 n=200000 seed=15 power=3 alpha=0.002 rounds=700: density of I 0.2426, a
    vertices of F: 151473; forced: 0.7531 of F; largest chain: 81025; vertices without a colour: 2848; monochromatic edges: 0
 d=11 q=4 n=200000 seed=16 power=6 alpha=0.002 rounds=700: density of I 0.2432, average degree of F 7.4654, available after the rounds 0.0007
    vertices of F: 151363; forced: 0.7517 of F; largest chain: 80654; vertices without a colour: 2766; monochromatic edges: 0
+fixed thresholds: d=7 q=3 n=1000000 seed=1 power=3 alpha=0.01 rounds=100: density of I 0.2726, average degree of F 4.3773, available after the rounds 0.0000
+   vertices of F: 727450; forced: 0.8043 of F; largest chain: 362490; vertices without a colour: 5365; monochromatic edges: 0
+fixed thresholds: d=7 q=3 n=1000000 seed=2 power=3 alpha=0.01 rounds=100: density of I 0.1644, average degree of F 5.6225, available after the rounds 0.3338
+   vertices of F: 835570; forced: 0.8190 of F; largest chain: 609963; vertices without a colour: 76488; monochromatic edges: 0
+fixed thresholds: d=7 q=3 n=1000000 seed=3 power=3 alpha=0.01 rounds=100: density of I 0.2831, average degree of F 4.2356, available after the rounds 0.0000
+   vertices of F: 716893; forced: 0.7842 of F; largest chain: 263466; vertices without a colour: 1272; monochromatic edges: 0
+fixed thresholds: d=10 q=4 n=1000000 seed=1 power=3 alpha=0.01 rounds=100: density of I 0.2118, average degree of F 7.3126, available after the rounds 0.0000
+   vertices of F: 788181; forced: 0.7441 of F; largest chain: 368685; vertices without a colour: 9343; monochromatic edges: 0
+fixed thresholds: d=10 q=4 n=1000000 seed=2 power=3 alpha=0.01 rounds=100: density of I 0.0571, average degree of F 9.3941, available after the rounds 0.6148
+   vertices of F: 942867; forced: 0.7620 of F; largest chain: 624524; vertices without a colour: 101908; monochromatic edges: 0
+fixed thresholds: d=10 q=4 n=1000000 seed=3 power=3 alpha=0.01 rounds=100: density of I 0.2335, average degree of F 6.9536, available after the rounds 0.0000
+   vertices of F: 766497; forced: 0.7116 of F; largest chain: 250119; vertices without a colour: 1573; monochromatic edges: 0

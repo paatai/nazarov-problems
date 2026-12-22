@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+# output of: python3 fronts_and_cutoffs_audit.py
+(1) Lemma 3.2(a): B_y (|y|+delta)^2/(kappa b_+) >= 0.637, B_y (|y|+delta)/b_+ <= 1.925, B_y y^2/(kappa b_+) <= 0.848 for |y| >= 2h
+    Lemma 3.2(b): (b_+-B) y/(kappa b_+) in [0.593, 0.699]
+    Lemma 3.3: (a) C >= 3.988; (b) C >= 2.801; (c) c <= 0.1243; (d) C >= 1.208
+(2) lam_e * int_{y'>0} K_1 sin(ax) sin(y) = 0.7500000000 (a = 0.75)
+(3) Lemma 6.2: 90931 active points, 0 with D_t chi > 0, largest relative value -5.76e-04
+    near (0,pi): smallest pi-y on supp chi: exponent 0.2101 of kappa; b has 0.4333; largest |x| there: exponent 0.1886
+    Lemma 6.4 (Y >> b L^2, as in the paper): 237122 active points, 0 with D_t chi > 0, largest relative value -5.55e-04
+    near (0,pi): smallest pi-y on supp chi: exponent 0.1708 of kappa; b has 0.4333; largest |x| there: exponent 0.2310
+    Lemma 6.4 (control: Y = 400 b < b L^2 violates the hypothesis, so the sign must fail): 234162 active points, 6504 with D_t chi > 0, largest relative value 3.86e+00

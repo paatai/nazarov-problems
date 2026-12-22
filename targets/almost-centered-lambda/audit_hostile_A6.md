@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A6 — N029, question (b), balls in ℝ³, the endpoint p = n/(n−2) = 3
 
-Tuesday 22 December 2026, 08:57 PT to @TIME@ PT.
-Audited file: `constructor_A6.md`, md5 f5b0f688b465f863feb99e27c6d28351, the same at the start and at the end. Also read: `constructor_A5.md`, `constructor_A3.md` (both with errata), `NOTE_endpoint.md`. No `blind_*` file of this target was opened for this audit.
+Tuesday 22 December 2026, 08:57 PT to 09:39 PT.
+Audited file: `constructor_A6.md`, md5 f5b0f688b465f863feb99e27c6d28351, the same at the start and at the end. Also read: `constructor_A5.md`, `constructor_A3.md` (both with errata), `NOTE_endpoint.md`. The verdict and all sections except the numbers in Section 4 were saved at 09:32 PT. No `blind_*` file of this target was opened before that; the blind reconstruction was opened at 09:36 PT, after the instruction to record.
 
 ## 1. Verdict
 
@@ -56,9 +56,14 @@ I derived every step again. The points that carry the proof:
 ## 4. Numerical tests (evidence only, `code_audit_A6/`)
 
 - `radial_minimize.py`, `radial_small_lambda.py`: minimization of J = (∫(M_λf)³ − ∫f³)/∫f³ over **all** radial f, periodic in log|x| after multiplication by |x|, exact weights for the averages. The minimum of J/λ found is
-@TABLE@
+
+  | λ | 0.1 | 0.05 | 0.02 | 0.01 | 0.005 |
+  |---|---|---|---|---|---|
+  | min J/λ found | 0.50 | 0.56 | 0.60 | 0.67 | 0.71 |
+
+  The minimizers have a flux that grows by the factor e over about 0.05/λ units of log|x| and is then cut off. `check_cells.py`: for λ = 0.02, cells of a half and of a quarter of the size give values between 0.59 and 0.63. The method is local; for the smallest λ the values depend on the start and are only upper bounds for the minimum.
   For f = 1/|x| the value is about 3. So the order λ is not beaten by growth and destruction of the flux, but the constant for 1/|x| is not the best one.
-- `walk_many_poles.py`: the walk of Lemma B with 33 poles (a full lattice of spacing 2Ls in B(z,d)) and with one pole, Monte Carlo: d·W₀·max(δ,s)² lies between 41 and 58 near the poles in the first case and between 46 and 74 in the second. The mean of W₁ over B(y,s) stays ≥ 0 for c_* up to about 0.65 and 0.8.
+- `walk_many_poles.py`: the walk of Lemma B with 33 poles (a full lattice of spacing 2Ls in B(z,d)) and with one pole, Monte Carlo: for δ ≤ 18s, d·W₀·max(δ,s)² lies between 41 and 58 in the first case and between 45 and 75 in the second. (About 1% of the walkers in the first case were stopped before they had left G.) The mean of W₁ over B(y,s) stays ≥ 0 for c_* up to about 0.65 and 0.8.
 - `walk_two_poles.py`: two poles, deterministic, axisymmetric (smaller G, L = 4): W₁ ≥ 0 in every cell for c_* ≤ 0.53.
 - The constructor's `code_A/lemma_B_walk_check.py` was run again: same numbers.
 

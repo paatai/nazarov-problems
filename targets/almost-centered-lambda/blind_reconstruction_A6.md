@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 22 December 2026. Started 08:57 PT. The time of this version is in the last line.
 
-**Read.** `/tmp/work/RULES_BLIND2.md`; `targets/almost-centered-lambda/blind_statements_A6.md` (md5 d17806daaf8e3bb534f2afddb9cabc4a); the sheet `problems/N029-*/problem.tex` and the paper `paper/almost-centered-lower-bounds/main.tex` (both allowed). Nothing else of the target folder was opened or listed; no hints, no git history. Level 1 throughout.
+**Read.** `/tmp/work/RULES_BLIND2.md`; `targets/almost-centered-lambda/blind_statements_A6.md` (md5 d17806daaf8e3bb534f2afddb9cabc4a); the sheet `problems/N029-*/problem.tex` and the paper `paper/almost-centered-lower-bounds/main.tex` (both allowed). In the folder of the paper only `main.tex` was opened, and `main.pdf` for the numbering of the lemmas; I saw the names of the other files there (audits, status) but did not open them. Nothing else of the target folder was opened or listed; no hints, no git history. Level 1 throughout.
 
 ## 0. Verdict table
 
@@ -16,6 +16,10 @@ Curated by Paata Ivanisvili
 | Quoted facts 1 and 2 | checked against the sheet and the paper | §4 |
 
 No correction of the statements is necessary.
+
+**Route.**
+- *Intermediate statement.* A random walk with steps that are uniform in balls starts near z at the scale d₁, walks at this scale until it leaves B(z,7d₁), jumps to the scale d₂, and so on. Every step costs at most g at the current point. The steps near y ∈ Y_l are chosen such that 1/|x−y| stays exactly harmonic; so every y is visited with a probability ≥ s_l/(8d_l), whatever the other points are. At each visit the oscillation hypothesis gives a gain. The occupation density is ≤ C/(d·max(dist(x,Y),s)²), and so the flux hypothesis bounds the cost.
+- *Theorem.* If ‖M_λf‖₃ is close to ‖f‖₃, fact 2 gives many pairs (y,s) at which f oscillates. Where g is large at the same scale, a covering argument gives a gain without λ. Otherwise fact 1 says that Φ = sA_sf(y) is paid by g at larger distances, with the weight (s/|x−y|)^β, or that the flux grows like (R/s)^β. In both cases the additivity gives Σ(Φ/|x−y|)² ≤ CF(x)² for each fixed ratio |x−y|/s ≈ 2^q, and the sum over q costs 1/β ≤ C/λ.
 
 ## 1. Conventions
 
@@ -239,13 +243,26 @@ As m* ≥ m_T, this implies ‖m*‖₃³ ≥ (3/2)‖f‖₃³ − ½‖u_T‖�
 4. *Intermediate statement, trivial cases.* It is not empty: let λ = 0 and f = 1/max(|x−y|,s), cut off continuously far away. The untruncated function is superharmonic, so g = 0 near y, and the oscillation condition holds with an absolute η. The oscillation condition cannot be dropped: for f = a on a huge ball g = 0 inside, but with s_l = d_l/C₄ the sum over l is Ma/C₄ or more, while F(z) = a.
 5. *The separation* 2(2Λ+1)s is used in Lemma 2.1 (the special steps at y′ keep h_y exactly harmonic) and in Lemma 2.2 (S3). *The ratio* C₅ is used only for the jump from one scale to the next.
 6. *Not used:* the parameter λ > 0 in §2 (only centred averages occur there), and any information on g beyond the distance C₆d_l from Y_l.
+7. *Other dimensions (not claimed, not checked in detail).* §2 should work for all n ≥ 3 with s^{n−2}A_sf and (s/d)^{n−2}. In §3 the exponent of F is p₀ − 1 = 2/(n−2). The step "a sum of powers is at most the power of the sum" needs an exponent ≥ 1, so n ≤ 4, and §3.1 uses p > 2. So the proof as it stands is restricted to n = 3.
 
 ## 6. Numerical checks
 
-Not done in this version.
+`code_blind_A6/checks_A6.py`, output `checks_A6.txt`. Evidence only; no proof depends on it.
+
+- *The walk of §2* (d = 1, |w| = 1, Λ = 2; one point y with s = 0.1, 0.02, 0.005, and random separated sets of 29, 188 and 600 points with s = 0.05, 0.025, 0.015). The hitting probability is at least 0.59·s/d for every y (Lemma 2.1 claims s/(8d)). The expected number of visits of B(y,s) is between 0.04·s/d and 0.4·s/d (lower bound of the lemma: s/(216d)). The occupation density times dδ_s², averaged over dyadic ranges of δ_s, is at most 0.48 for one point and at most 1.05, 1.15, 1.42 for the three sets; Lemma 2.2 gives an absolute bound, which is much larger. All exit points satisfy |X_T| < 11d.
+- *Fact 1.* For λ = 0.01, 0.005, 0.001 the root is β = 39.4λ to 39.5λ. With the ball used in the sheet λ₀ is about 0.01: for λ ≥ 0.02 one has z(½) > 1.
+- *Radial functions* f = min(1,|x|^{−α})1_{|x|<R}, α = 1−eλ, large R, with e from 0.5 up to 19, 36, 40 for λ = 0.05, 0.025, 0.0125. The smallest value of (‖M_λf‖₃³/‖f‖₃³ − 1)/λ is 0.79, 1.12, 1.27. For the two smaller λ it is attained inside the range of e; for λ = 0.05 the values are between 0.79 and 0.84 for all e ≥ 12. The family interpolates between the example for the order λ (α = 1) and powers of superharmonic functions, and in it the gain does not fall below the order λ.
+- *Not tested:* Lemma 3.1, the covering arguments of §3.3 and §3.4, and functions f that are not radial.
 
 ## 7. Literature
 
-Not searched in this version (rules: only after the proofs are written down).
+Search on 22 December 2026, 09:34–09:36 PT, after the proofs were on file (09:27 PT): 13 queries to the arXiv interface; the last four papers below were read only in part (introductions and a keyword search). No result came from a copy of this repository. The search was short.
 
-*Version of 09:29 PT, 22 December 2026.*
+- P. Ivanisvili, B. Jaye, F. Nazarov (arXiv:1602.05895; known to me from the sheet, not opened): the inequality with a constant that is not quantitative in λ; the question on the dependence comes from there.
+- S. Zbarsky (arXiv:1908.08487): for balls and d ≥ 3 the centred operator has fixed points in L^p if and only if p > d/(d−2). Nothing on almost centred operators at p = d/(d−2) in quantitative form.
+- W.-Y. Pan, X.-H. Dong (arXiv:2210.00526), W.-Y. Pan (arXiv:2211.15147): uncentred operators, no parameter λ → 0.
+- V. Ciccone, M. Hormozi, J. Madrid, J. Niksiński, B. Wróbel, *On L^p norms of maximal operators* (arXiv:2610.10247): upper norms, not lower bounds for ‖M_λf‖_p/‖f‖_p.
+
+**Verdict.** I found no paper that contains the Theorem or the intermediate statement. The tools are standard: potential theory of the ball walk, a heat-semigroup square function, covering lemmas. The combination seems to be new.
+
+*Final version: 09:55 PT, 22 December 2026. The proofs in §2 and §3 were on file at 09:27 PT. After that §4–§7 and the route were added; in §3 only two references to the paper and the first sentences of "Splitting" were changed.*

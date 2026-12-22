@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+
+Table 1. l(v) = 0, A(v) = -2; v is proportional to the vector of the 3x3 minors of (closing equations, l)
+  angles (20, 80, 120, 140)  signs of the sides [1, -1, 1, 1]  v = (1 - c, 2 - c**2, c, 1 - c**2)  A(v) = -2  norm of the factor of the minors 1
+  angles (20, 80, 140, 120)  signs of the sides [1, -1, -1, 1]  v = (c - 1, c**2 - c - 3, c, c**2 - c - 2)  A(v) = -2  norm of the factor of the minors 1
+  angles (20, 120, 80, 140)  signs of the sides [1, -1, 1, 1]  v = (c**2 - c - 2, 2 - c**2, -c**2 + c + 3, 1 - c**2)  A(v) = -2  norm of the factor of the minors 1
+Table 2. G(P,R) = G1 + sqrt2 G2 + sqrt3 G3 + sqrt6 G6
+  angles (15, 90, 120, 135) : G2 - G6 = 1 * sqrt2 (P^2+R^2), G1 = -P**2*z**2 - 3*P**2/2 + P*R + R**2*z**2 - 3*R**2/2 (i = z^2)
+  angles (15, 90, 135, 120) : G2 - G6 = 1 * sqrt2 (P^2+R^2), G3 = -P**2/2 - P*R - R**2/2 (i = z^2)
+  angles (15, 120, 90, 135) : G2 - G6 = 4/3 * sqrt2 (P^2+R^2), G1 = -4*P**2*z**2/3 + 2*P**2 + 4*P*R/3 + 4*R**2*z**2/3 + 2*R**2 (i = z^2)
+  angles (30, 45, 120, 165) : G2 - G6 = 1 * sqrt2 (P^2+R^2), G3 = P**2*z**2/2 - P**2/2 - R**2*z**2/2 - R**2/2 (i = z^2)
+  angles (30, 45, 165, 120) : G2 - G6 = 1 * sqrt2 (P^2+R^2), G3 = P**2*z**2 - R**2*z**2 (i = z^2)
+  angles (30, 120, 45, 165) : G2 - G6 = 2/3 * sqrt2 (P^2+R^2), G3 = 2*P**2*z**2/3 - 2*P**2/3 - 2*R**2*z**2/3 - 2*R**2/3 (i = z^2)
+all checks passed

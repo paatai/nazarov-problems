@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+Output of lemma_S_and_fibres.py
+
+(A) total weight 28.437 (exact (16/3)^2 = 28.444)
+    quasi-periodic t = 0.0: least delta over quadrants  7.125, over matched edges 14.211
+    quasi-periodic t = 0.1: least delta over quadrants  8.543, over matched edges 14.212
+    quasi-periodic t = 0.5: least delta over quadrants 14.218, over matched edges 14.218
+    quasi-periodic t = 0.9: least delta over quadrants 19.893, over matched edges 14.212
+    quasi-periodic t = 1.0: least delta over quadrants 21.312, over matched edges 14.211
+    random         t = 0.0: least delta over quadrants  7.125, over matched edges 14.211
+    random         t = 0.1: least delta over quadrants  8.538, over matched edges 14.208
+    random         t = 0.5: least delta over quadrants 14.206, over matched edges 14.201
+    random         t = 0.9: least delta over quadrants 19.882, over matched edges 14.210
+    random         t = 1.0: least delta over quadrants 21.312, over matched edges 14.211
+(B) M <= 400, all b: violations 0, least difference 0.0100
+(C) N = 50.5: mean number of columns with h > 0.3: 20.62, N |G| = 20.50; bad ones among them: 0.000
+(C) N = 200.25: mean number of columns with h > 0.3: 81.21, N |G| = 81.28; bad ones among them: 0.000
+(C) N = 800.75: mean number of columns with h > 0.3: 325.06, N |G| = 325.04; bad ones among them: 0.000

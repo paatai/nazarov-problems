@@ -1,0 +1,44 @@
+Curated by Paata Ivanisvili
+Paper audit 2 of draft 3 of paper/boltzmann-shock-profiles/main.tex (md5 03a007e536143b4d3738753cb9642b74): fixes. Use in the paper folder: patch -p1 < code_audit2_v3/fixes.diff. Result: md5 bb6e28ab2681a0d53abdaabae4dcfef8.
+--- a/main.tex
++++ b/main.tex
+@@ -159,14 +159,14 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-The solutions that we construct satisfy all hypotheses, also $\rho\in L^2_{\loc}(\R)$. The proof is in Appendix~\ref{s:every}. (Theorem~\ref{thm:every} has one proof, which was checked line by line by a second reader.)
++The solutions that we construct satisfy all hypotheses, also $\rho\in L^2_{\loc}(\R)$. The proof is in Appendix~\ref{s:every}.
+ 
+ \subsection{What was known}\label{ss:known}
+ The structure of shock waves is one of the first problems of kinetic theory in which the gas is far from equilibrium. Mott-Smith \cite{MS} proposed to approximate the profile by a combination of the two Maxwellians. Grad \cite{Gr} studied it with his system for thirteen moments, which has continuous profiles only up to a Mach number of about $1.65$; for general hyperbolic systems of balance laws such a restriction is a theorem of Boillat and Ruggeri \cite{BR}. Strong shocks were computed for the Boltzmann equation, for instance by Ohwada \cite{Oh} for hard spheres, and the limit of infinite Mach number was studied in \cite{CFG}.
+ 
+ For the Boltzmann equation itself existence was known for weak shocks. Nicolaenko and Thurber \cite{NT} proved it for hard spheres, by bifurcation from the constant state, and Caflisch and Nicolaenko \cite{CN} for hard potentials with cut-off. Liu and Yu \cite{LY1} proved that weak profiles are positive, and constructed invariant manifolds for the stationary equation in \cite{LY2}. M\'etivier and Zumbrun \cite{MZ} gave another construction with sharp localization in velocity; Pogan and Zumbrun \cite{PZ2} obtained weak profiles from a centre manifold. More recent papers treat weak shocks for the Landau equation \cite{ABN}, for kernels without cut-off \cite{Wy}, and for mixtures of two gases with cut-off kernels, $-3<\gamma\le1$, by a method that also works for one gas \cite{DLZ}. In \cite{PZ1,NZ} it is shown for hard spheres that solutions on a half-line that stay close to a Maxwellian $M$ in $L^2$ with the weight $M^{-1}$ decay exponentially and are smooth; no smallness of the shock is needed there, but the existence of the profile and its closeness to $M_\pm$ in this space are assumed (see Section~\ref{ss:upstream}).
+ 
+-Profiles of every amplitude were known for simpler models: for the Broadwell model, where they are explicit \cite{Br,Ca}, for kinetic models of scalar conservation laws \cite{Go,CS}, and for one kinetic model of a system of conservation laws, a scheme for isentropic gas dynamics with the exponent $3$ that is discrete in time. For this scheme Vasseur \cite{Va} joined all admissible pairs of end states, by compactness on growing intervals and a Liouville theorem for solutions without entropy production. For general discrete velocity models the known results are for weak shocks, by Bose, Illner and Ukai \cite{BIU} and by Bernhoff and Bobylev \cite{BB}; shock waves in a model with coplanar velocities were studied by Gatignol \cite{Ga}. Models with velocities on a regular grid in $\R^3$ were used to approximate the Boltzmann equation, see \cite{PSB} for the consistency of the collision term and \cite{Mi} for the convergence of solutions. The lattice in the variables $(\xi,|v|^2)$ in Section~\ref{s:systems} is adapted to the symmetry of the profile. An index argument was used by Ka\'zmierczak and Piech\'or \cite{KP} for a model with four velocities of a van der Waals gas; it gives waves that join two phases. For the Boltzmann equation Golse \cite[Section~12]{Gol} wrote that the constructions of weak profiles ``suggested some topological structure that remains to be unraveled and could ultimately lead to a construction of shock profiles of arbitrary strength''.
++Profiles of every amplitude were known for simpler models: for the Broadwell model, where they are explicit \cite{Br,Ca}, for kinetic models of scalar conservation laws \cite{Go,CS}, and for one kinetic model of a system of conservation laws, a scheme for isentropic gas dynamics with the exponent $3$ that is discrete in time. For this scheme Vasseur \cite{Va} joined all admissible pairs of end states, by compactness on growing intervals and a Liouville theorem for solutions without entropy production. For a one-dimensional BGK model of isentropic gas dynamics Cuesta, Hittmeir and Schmeiser \cite{CHS} constructed weak profiles. For general discrete velocity models the known results are for weak shocks, by Bose, Illner and Ukai \cite{BIU} and by Bernhoff and Bobylev \cite{BB}; shock waves in a model with coplanar velocities were studied by Gatignol \cite{Ga}. Models with velocities on a regular grid in $\R^3$ were used to approximate the Boltzmann equation, see \cite{PSB} for the consistency of the collision term and \cite{Mi} for the convergence of solutions. The lattice in the variables $(\xi,|v|^2)$ in Section~\ref{s:systems} is adapted to the symmetry of the profile. An index argument was used by Ka\'zmierczak and Piech\'or \cite{KP} for a model with four velocities of a van der Waals gas; it gives waves that join two phases. For the Boltzmann equation Golse \cite[Section~12]{Gol} wrote that the constructions of weak profiles ``suggested some topological structure that remains to be unraveled and could ultimately lead to a construction of shock profiles of arbitrary strength''.
+ 
+ For large data the stationary Boltzmann equation has been solved in a bounded slab. Arkeryd, Cercignani and Illner \cite{ACI} found measure solutions. Arkeryd and Nouri \cite{AN1,AN2} proved the existence of $L^1$ solutions for Maxwellian, hard and soft forces, with given ingoing data or diffuse reflection and a prescribed weighted mass. In \cite{AN2} they use the space variable $y$ with $dy=\rho\,dx$, which Krook \cite{Kr} introduced into gas kinetics for the BGK equation and Cercignani \cite{Ce} used for the Boltzmann equation with Maxwellian forces, and since \cite{AN0} they obtain compactness from the entropy production. We use both of these tools. For a truncated collision operator they also studied a half-space problem \cite{AN3}. On the whole line there are no boundary data; the bounds have to be derived from the fluxes, and one has to exclude that the transition between the two states is lost in the limit.
+ 
+@@ -1438,10 +1438,11 @@
+ \begin{equation}\label{eq:ev12}
+ \chi_N(z)-\frac2{z^2}\int_0^zt\,\chi_N(t)\,dt=z^{-1/2}\phi_N(z) .
+ \end{equation}
+-The function $\chi_N$ decreases in $N$, and one checks that
++The function $\chi_N$ decreases in $N$, and
+ \begin{equation}\label{eq:ev13}
+ \chi_N+z|\chi_N'|\le C\,\frac{z^{3/2}}{N+z},\qquad|N\,\partial_N\chi_N|\le C\min\bigl(z^{3/2}N^{-1},\,N^{1/2}\bigr).
+ \end{equation}
++Indeed, $\int_0^z\mathsf h_N(t)\frac{dt}t\le\int_0^z\min(t^{1/2}N^{-1},t^{-1/2})\,dt\le C\mathsf h_N(z)$ and $z\chi_N'=z\mathsf h_N'+2\mathsf h_N$ with $0\le z\mathsf h_N'\le\frac32\mathsf h_N$. Moreover $-N\partial_N\mathsf h_N=\frac{Nz^{3/2}}{(N+z)^2}$, and $\int_0^z\frac{Nt^{1/2}}{(N+t)^2}\,dt$ is at most $z^{3/2}N^{-1}$ and at most $\frac\pi2N^{1/2}$.
+ For $M\ge N$ let $\chi_{N,M}=\chi_N-\chi_M\ge0$ and $\psi(v)=\xi\,\chi_{N,M}(|v|^2)$; by \eqref{eq:ev13} $\chi_{N,M}\le CM^{1/2}$. For $v_*=0$ we have $|v'|^2=\frac{1+\mu}2z$ with $\mu=\sigma\cdot\frac v{|v|}$, and the mean of $v'$ for given $\mu$ is $\frac{1+\mu}2v$; for $v_*'$ replace $\mu$ by $-\mu$. So \eqref{eq:ev12} gives for $v_*=0$
+ \[
+ g\,\mathsf I[\psi]=|v|\,\xi\,\Bigl[\frac2{z^2}\int_0^zt\,\chi_{N,M}(t)\,dt-\chi_{N,M}(z)\Bigr]=-\xi\,(\phi_N-\phi_M)(z) .
+@@ -1598,6 +1599,9 @@
+ \bibitem{Co}
+ C.~Conley, \emph{Isolated Invariant Sets and the Morse Index}, CBMS Regional Conference Series in Mathematics \textbf{38}, Amer. Math. Soc., Providence, RI, 1978.
+ 
++\bibitem{CHS}
++C.~M. Cuesta, S.~Hittmeir and C.~Schmeiser, \emph{Weak shocks of a BGK kinetic model for isentropic gas dynamics}, Kinet. Relat. Models \textbf{3} (2010), no.~2, 255--279.
++
+ \bibitem{CS}
+ C.~M. Cuesta and C.~Schmeiser, \emph{Kinetic profiles for shock waves of scalar conservation laws}, Bull. Inst. Math. Acad. Sin. (N.S.) \textbf{2} (2007), no.~2, 391--408.
+ 

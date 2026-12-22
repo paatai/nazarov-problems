@@ -97,3 +97,115 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[Rus08]{Rus08}
 ```
+
+## Version 2 (22 December 2026)
+
+Reason: the existence question (E) is answered near a ball in every dimension and for polars of zonoids, and there is a stability theorem for two bodies (target `targets/central-section-perimeters-3`, VERIFIED). Version 1.1 called these questions open. Version 1.1 is kept unchanged in `version_1_1/` (its two paper audits `AUDIT_paper_1.md`, `AUDIT_paper_2.md` and `code/`, `code_audit1/`, `code_audit2/` stay in this folder).
+
+**Numbering.** Theorems A, B, B′, C and Corollaries A.1, A.2, B.1 keep their names. Sections 1–6 keep their numbers, and so do all numbered items of Section 3 (up to 3.7), Section 5 and Section 6 (up to 6.3), and Lemma 4.1. Old Lemma 2.6 is Lemma 2.5, old Proposition 8.3 is Remark 4.2. The numbers cited from other texts (Theorems A and C, Corollaries A.1 and B.1) are unchanged.
+
+**New.** Theorem 1 (near a ball, all n ≥ 3 and all section dimensions), Theorem 2 (two bodies, two-sided stability), Theorem 3 with (1.1) (polars of zonoids and a neighbourhood), Proposition 8.13 (the hypothesis on the first body is needed), Corollary 3.8, Remark 9.7; Sections 7–10.
+
+**Changed.** Theorem A has the constant 1/3 (version 1.1: 0.2743 with a computation for l ≤ 200); the bounds in Lemmas 3.5, 3.7 and 4.1 are proved by hand. Corollary B.1(a) has the short proof that was Remark 5.10 before; the former proof is now Remark 5.10. Introduction, credits and open questions are rewritten; references added.
+
+**Left out** (kept in `version_1_1/`): old Lemma 2.5, the lower bound for 𝒦 and the sharp constant in Lemma 3.7, old Remark 4.2, Corollary 4.3, Remarks 4.4, 6.4, 6.5, Section 7 (polytopes, numerical evidence), Section 8.1 (the missing lemma; it follows from Theorem 1, and its second form (ML-X) is false for two bodies that are both only Hausdorff-close to the ball), Section 9 (computations).
+
+### From the audited draft (`main_v2.tex`, md5 7ba1fb86f93c93a7946286742697f746) to the final version
+
+`AUDIT_paper_3_1.md`: M1–M5. `AUDIT_paper_3_2.md`: F1–F6. All are applied. The list is complete: applied to the draft it gives `main.tex` exactly.
+
+1. Theorem 3, second statement (audit 3_1: M1; audit 3_2: F1; text of F1)
+   - Old:
+```
+Moreover, there is $\eps'>0$ such that $K=B$ for every origin-symmetric convex body $K\subset\R^3$ with $\per_K\equiv2\pi$ whose Hausdorff distance from some body with this property is at most $\eps'$.
+```
+   - New:
+```
+Moreover, there is $\eps'>0$ with the following property. Let $K,L\subset\R^3$ be origin-symmetric convex bodies whose Hausdorff distance is at most $\eps'$. If $\per_K\equiv2\pi$ and $L^\circ$ is a zonoid, then $K=B$.
+```
+2. After (1.1) (F2)
+   - Old:
+```
+For polars of zonoids the opposite inequality is true.
+```
+   - New:
+```
+If, in addition, $K^\circ$ is a zonoid, then the opposite inequality is true.
+```
+3. Corollary B.1(a) (F3)
+   - Old:
+```
+More generally, if $K$ is such a body and all central sections by planes
+```
+   - New:
+```
+More generally, if $K$ is an origin-symmetric convex body of revolution and all central sections by planes
+```
+4. Section 1.2, largest sections (F4)
+   - Old:
+```
+If $K$ is origin-symmetric and $A$ is a section parallel to $u^\perp$, then
+```
+   - New:
+```
+If $K$ is an origin-symmetric convex body and $A$ is a section parallel to $u^\perp$, then
+```
+5. Section 7.1, after (7.3) (F5)
+   - Old:
+```
+These statements did not use the normalization of $z$ or any property of the sections, and they hold for every origin-symmetric convex body $K$ with $(1-\eps)rB\subset K\subset(1+\eps)rB$.
+```
+   - New:
+```
+The estimates \eqref{eq:slope} and \eqref{eq:semiconcave} do not use the normalization of $z$ or any property of the sections. They hold for every origin-symmetric convex body $K$ with $(1-\eps)rB\subset K\subset(1+\eps)rB$, $\eps\le\frac1{40}$.
+```
+6. Remark 9.9, last sentence (F6)
+   - Old:
+```
+So for a body with constant section perimeters that is not a ball this integral is negative.
+```
+   - New:
+```
+So this integral is negative if $1/\rho_K$ is smooth, $\per_K\equiv2\pi$ and $K\ne B$.
+```
+7. Section 10, question (1), last sentence (M2, other words)
+   - Old:
+```
+By Theorem~\ref{thmC} the answer depends on the regularity if convexity is not assumed.
+```
+   - New:
+```
+By Theorem~\ref{thmC} there are star bodies with Lipschitz radial functions and constant section perimeters that are not balls.
+```
+8. Section 10, question (3), first sentence (M3)
+   - Old:
+```
+For $n\ge4$ we have no result for bodies that are not close to a ball, and no analogue of Theorem~\ref{thm2} for the surface areas of central hyperplane sections.
+```
+   - New:
+```
+For $n\ge4$ we have no result on the surface areas of the central hyperplane sections of bodies that are not close to a ball, and no analogue of Theorem~\ref{thm2} for these areas.
+```
+9. Section 1.6, theorem of Jörgens (M4)
+   - Old:
+```
+one can use the theorem of J\"orgens on entire solutions of $\det D^2V=1$ in its form for generalized solutions.
+```
+   - New:
+```
+one can use the theorem of J\"orgens \cite{Jor54} on entire solutions of $\det D^2V=1$ in its form for generalized solutions, see \cite[Theorem~1.1]{JX14} with $\alpha=0$.
+```
+10. Bibliography, two new entries before [Kol05] (M4)
+   - Old:
+```
+\bibitem[Kol05]{Kol05}
+```
+   - New:
+```
+\bibitem[JX14]{JX14} T.~Jin and J.~Xiong, \emph{A Liouville theorem for solutions of degenerate Monge--Amp\`ere equations}, Comm. Partial Differential Equations \textbf{39} (2014), 306--320; arXiv:1211.6183.
+
+\bibitem[J\"or54]{Jor54} K.~J\"orgens, \emph{\"Uber die L\"osungen der Differentialgleichung $rt-s^2=1$}, Math. Ann. \textbf{127} (1954), 130--134.
+
+\bibitem[Kol05]{Kol05}
+```
+11. Remark 4.2 (M5): the weight `w_0` is called `W_0` (five places), because w_0 is a Wallis number in (2.3).

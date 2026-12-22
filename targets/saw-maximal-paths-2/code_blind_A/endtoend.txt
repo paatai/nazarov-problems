@@ -1,0 +1,67 @@
+seed 1 all constructions verified: 53
+('ports', 0, 'level', 0, 'ends in Q', False, 'tail', False) 6
+('ports', 0, 'level', 0, 'ends in Q', True, 'tail', True) 5
+('ports', 0, 'level', 1, 'ends in Q', False, 'tail', False) 5
+('ports', 0, 'level', 1, 'ends in Q', True, 'tail', False) 8
+('ports', 10, 'level', 0, 'ends in Q', False, 'tail', False) 1
+('ports', 10, 'level', 1, 'ends in Q', False, 'tail', False) 4
+('ports', 10, 'level', 1, 'ends in Q', True, 'tail', False) 4
+('ports', 10, 'level', 1, 'ends in Q', True, 'tail', True) 2
+('ports', 20, 'level', 1, 'ends in Q', False, 'tail', False) 8
+('ports', 20, 'level', 1, 'ends in Q', True, 'tail', False) 3
+('ports', 20, 'level', 1, 'ends in Q', True, 'tail', True) 1
+('ports', 30, 'level', 1, 'ends in Q', False, 'tail', False) 4
+('ports', 30, 'level', 1, 'ends in Q', True, 'tail', True) 1
+('ports', 40, 'level', 1, 'ends in Q', False, 'tail', False) 1
+no D 7
+
+seed 2 all constructions verified: 1246
+('ports', 0, 'level', 0, 'ends in Q', False, 'tail', False) 115
+('ports', 0, 'level', 0, 'ends in Q', True, 'tail', True) 116
+('ports', 0, 'level', 1, 'ends in Q', False, 'tail', False) 101
+('ports', 0, 'level', 1, 'ends in Q', True, 'tail', False) 99
+('ports', 0, 'level', 1, 'ends in Q', True, 'tail', True) 7
+('ports', 10, 'level', 0, 'ends in Q', False, 'tail', False) 12
+('ports', 10, 'level', 0, 'ends in Q', True, 'tail', True) 42
+('ports', 10, 'level', 1, 'ends in Q', False, 'tail', False) 224
+('ports', 10, 'level', 1, 'ends in Q', True, 'tail', False) 121
+('ports', 10, 'level', 1, 'ends in Q', True, 'tail', True) 37
+('ports', 20, 'level', 0, 'ends in Q', False, 'tail', False) 1
+('ports', 20, 'level', 0, 'ends in Q', True, 'tail', True) 17
+('ports', 20, 'level', 1, 'ends in Q', False, 'tail', False) 164
+('ports', 20, 'level', 1, 'ends in Q', True, 'tail', False) 54
+('ports', 20, 'level', 1, 'ends in Q', True, 'tail', True) 28
+('ports', 30, 'level', 0, 'ends in Q', False, 'tail', False) 1
+('ports', 30, 'level', 0, 'ends in Q', True, 'tail', True) 5
+('ports', 30, 'level', 1, 'ends in Q', False, 'tail', False) 67
+('ports', 30, 'level', 1, 'ends in Q', True, 'tail', False) 6
+('ports', 30, 'level', 1, 'ends in Q', True, 'tail', True) 12
+('ports', 40, 'level', 1, 'ends in Q', False, 'tail', False) 14
+('ports', 40, 'level', 1, 'ends in Q', True, 'tail', False) 1
+('ports', 40, 'level', 1, 'ends in Q', True, 'tail', True) 2
+no D 253
+
+seed 3 all constructions verified: 1237
+('ports', 0, 'level', 0, 'ends in Q', False, 'tail', False) 96
+('ports', 0, 'level', 0, 'ends in Q', True, 'tail', True) 108
+('ports', 0, 'level', 1, 'ends in Q', False, 'tail', False) 111
+('ports', 0, 'level', 1, 'ends in Q', True, 'tail', False) 106
+('ports', 0, 'level', 1, 'ends in Q', True, 'tail', True) 12
+('ports', 10, 'level', 0, 'ends in Q', False, 'tail', False) 8
+('ports', 10, 'level', 0, 'ends in Q', True, 'tail', True) 28
+('ports', 10, 'level', 1, 'ends in Q', False, 'tail', False) 194
+('ports', 10, 'level', 1, 'ends in Q', True, 'tail', False) 128
+('ports', 10, 'level', 1, 'ends in Q', True, 'tail', True) 33
+('ports', 20, 'level', 0, 'ends in Q', False, 'tail', False) 2
+('ports', 20, 'level', 0, 'ends in Q', True, 'tail', True) 18
+('ports', 20, 'level', 1, 'ends in Q', False, 'tail', False) 193
+('ports', 20, 'level', 1, 'ends in Q', True, 'tail', False) 56
+('ports', 20, 'level', 1, 'ends in Q', True, 'tail', True) 31
+('ports', 30, 'level', 0, 'ends in Q', True, 'tail', True) 3
+('ports', 30, 'level', 1, 'ends in Q', False, 'tail', False) 65
+('ports', 30, 'level', 1, 'ends in Q', True, 'tail', False) 14
+('ports', 30, 'level', 1, 'ends in Q', True, 'tail', True) 14
+('ports', 40, 'level', 1, 'ends in Q', False, 'tail', False) 12
+('ports', 40, 'level', 1, 'ends in Q', True, 'tail', False) 3
+('ports', 40, 'level', 1, 'ends in Q', True, 'tail', True) 2
+no D 263

@@ -552,3 +552,15 @@ For $\mathbf E_pN^\alpha<\infty$ at every $p$ the same holds with ``finite for e
 \end{quote}
 So the property depends only on local approximation numbers with the step of \cite{HNP} (a Besov-type quantity) and on the behaviour at $0$ and $1$. It is none of the conditions $B^{2\alpha}_{\infty,1}$, $B^{2\alpha}_{\infty,\infty}$, $F^{2\alpha}_{\infty,1}$. With windows of constant size, $|\vartheta(y)-\vartheta(p)|\le Hn^{-1/2}$, condition (2) is necessary but not sufficient; with the natural ranking $\pi_{m,y}(n)=1+\log_2\frac mn$ it is sufficient but not necessary. The iterated logarithm is unavoidable (Farrell's effect). A sum of smooth bumps with disjoint supports and bounded atomic sum $\sup_x\sum_Qn(Q)^\alpha|c_Q|(1+\sqrt{n(Q)}|x-x_Q|)^{-2\alpha}$ can fail (U), and even the pointwise property (in substance \cite{Lon}).
 ```
+
+---
+
+# Errata after the audit (22 December 2026, 09:45 PT; added by the recorder)
+
+From `audit_hostile_A.md`, Section 5. No statement, no proof and no constant changes. The text above is as it was audited (md5 9119fd8d710ef3ae6e020f95f2bda513).
+
+1. **Credits for Section 6 (to be read with Section 11).** The three ingredients of the construction are known tools: a coin from an unbiased estimator with values in [0,1] (K. Łatuszyński, I. Kosmidis, O. Papaspiliopoulos, G. O. Roberts, Random Structures Algorithms 38 (2011), 441–452, Lemma 2.1); an expansion into corrections, one of which is chosen at random with a probability proportional to its size (for Bernoulli factories: J. Taylor, arXiv:2610.38964, Proposition 3.3, and J. Koskela, T. Karvonen, K. Łatuszyński, D. Spanò, arXiv:2510.01941; in general: D. McLeish 2011, C.-H. Rhee and P. W. Glynn 2015); Boolean sums I−(I−𝓑_N)^ν of Bernstein operators (C. A. Micchelli, J. Approx. Theory 8 (1973), 1–18). New is their combination with adaptive height times, and the proof that what is left is smooth on the right scale.
+2. **Corollary C** is, up to its form, due to Long: Theorem 2.1 of his preprint for (P), Proposition 2.4 for (U). This credit belongs to the statement in Section 1.4.
+3. **Integers α** (Sections 9(i), 10, 13). For α ∈ ℕ the function ½+c|x−½|^{2α} is a polynomial and no counterexample. Use ½+c(x−½)₊^{2α} instead: for n ∈ 𝔻, n ≥ 4, the number n^α b_n(f;½) is positive and does not depend on n, so (P) fails by Corollary C, for every α > 0 (Long, Proposition 2.8).
+4. **Section 13, literature status.** Not "open in the literature" but "partially solved (unrefereed preprint)": dual characterization, necessity of the local condition in the interior, failure of the local condition in both directions (Long).
+5. **Section 13, headline.** The free ranking of the scales has to be named in the headline. The sentence "The iterated logarithm is unavoidable" is replaced by "windows of constant size are not enough"; this is what Theorem 2 proves.

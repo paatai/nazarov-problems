@@ -162,3 +162,15 @@ By Lemmas A, D, E, $\int f^3\le C(S_{\rm I}+S_{\rm II})+C\int gF^2\le\frac C\bet
 ## 9. For the sheet
 
 At the endpoint $p=\frac n{n-2}$ for balls: for $n=3$ ($p=3$) $\ c\lambda\le\varepsilon^*(3,3,\lambda)\le(1+\lambda)^3-1$; for $n\ge4$ $\ c\lambda^2\le\varepsilon^*\le C\lambda$, and the order is exactly $\lambda$ on radial non-increasing functions.
+
+## Errata after the audit (22 December 2026, 09:42 PT; the text above is unchanged, md5 f5b0f688b465f863feb99e27c6d28351)
+
+Hostile audit (`audit_hostile_A6.md`) and blind reconstruction (`blind_reconstruction_A6.md`, level 1): the Theorem, the Corollary and Lemmas A–E are VALID. No change in a proof is needed. Remarks of the audit, all optional:
+
+- E1 (§2 (d)). Vitali's lemma is used with balls whose radius is at least half of the supremum of the remaining radii; this gives τ ≤ 4τ_m.
+- E2 (§4). The set {t(y,s) > τ} = {H_{y,s}(C₉τ) < κ₀a(y,s)} is open; so the sets I, II and Y(Q) are measurable.
+- E3 (§3). The constants of Lemma B depend on η and Λ, which are fixed in §2.
+- E4 (§5). The dyadic cubes are half-open, so that every pair belongs to exactly one cube.
+- E5. By linear invariance the Theorem holds for ellipsoids in ℝ³.
+- E6 (from the blind reconstruction, Section 2). Another walk gives Lemma B with explicit constants. Let δ(x) be the distance from x to Y. The jump is uniform in B(x,δ(x)/2) if δ(x) > 2s, and uniform in B(x,3s) if s < δ(x) ≤ 2s; if δ(x) ≤ s, the walk makes two jumps of radius Λs. The occupation measure of this walk is at least s/(216d) times the uniform distribution on every B(y,s), y ∈ Y. No parameter c_* is needed, and C₄ = max(4,2Λ), C₅ = 11, C₆ = 12, c₄ = η/432 are possible.
+- E7. The status line "not yet audited" refers to the time of writing. The result is item (xvii) of the sheet N029.

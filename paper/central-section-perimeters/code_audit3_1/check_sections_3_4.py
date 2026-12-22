@@ -5,7 +5,7 @@ mp.dps = 30
 LM = 3000
 w = [mpf(1)]
 for a in range(LM): w.append(w[-1]*(2*a+1)/(2*a+2))
-print('Wallis bounds (2.4) hold for a <=', LM, ':',
+print('Wallis bounds (2.3) hold for a <=', LM, ':',
       all(1/(pi*(a+mpf(1)/2)) <= w[a]**2 <= 1/(pi*(a+mpf(1)/4)) for a in range(LM+1)))
 def T(l): return sqrt(1+mpf(l)*(l+1))*sum(w[a]*w[l-a]/(1+(2*a-l)**2) for a in range(l+1))
 def B(l): return coth(pi/2)+(2+log(mpf(2*l+1)))/(pi*(l+mpf(1)/2))

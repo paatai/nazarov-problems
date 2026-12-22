@@ -384,3 +384,12 @@ For c = 0: y_{2n} = 2(p_n−1)+¼q_n², y_{2n+1} = q_n, and the condition is q_n
 6. Lemma 8: the relations (9.3), (9.4), and Steps 2, 3 (division by the simple zero of \bar s at 0 and π).
 7. Proposition 9: ⟨𝒢_1(α),r⟩ ≥ 0.
 8. Theorem D, "⇐": the uniform bounds for the truncated sequences.
+
+---
+
+## Errata after the audit (22 December 2026)
+
+No statement and no proof step needed a change. Fixes of the hostile audit (`audit_hostile_A2.md`, Section 5):
+- **F1** (Section 12, credits). Known cases of Theorem C to be added: L. Golinskii, A. Zlatoš, Constr. Approx. 26 (2007), Theorem 1.4 (all multiplicities if α ∈ ℓ⁴); Z. Du, arXiv:2312.01323, Theorem 4.52 (multiplicities 2, 2 at opposite points if α ∈ ℓ⁶ and (S−1)α ∈ ℓ³). For one critical point of any order: J. Yan 2018 (one direction); the other direction is claimed by D. Piao, arXiv:2605.06722 (2026, unrefereed).
+- **F2** (Section 9, before Lemma 8). Replace "‖α‖_∞ ≤ ½·(small)" by "‖α‖_∞ ≤ ½ and so small that ‖Γ(α)‖_∞ < 1".
+- The status line "not yet audited" is outdated. In Lemma 4 there seems to be equality (numerically, to many digits, in both checks); the proof needs only "≥".

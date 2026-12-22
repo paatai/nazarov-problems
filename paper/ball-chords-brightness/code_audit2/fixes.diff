@@ -1,0 +1,74 @@
+--- a/main.tex	2026-12-22 17:43:10.912170053 +0000
++++ b/main.tex	2026-12-22 17:43:10.936170066 +0000
+@@ -18,7 +18,7 @@
+ \newcommand{\Sn}{S^n}
+ \newcommand{\eps}{\varepsilon}
+ \newcommand{\ph}{\varphi}
+-\newcommand{\vr}{\varrho}
++\newcommand{\vr}{\Gamma}
+ \newcommand{\ip}[2]{\langle #1,#2\rangle}
+ \newcommand{\cH}{\mathcal{H}}
+ \newcommand{\tv}{\tilde v}
+@@ -95,14 +95,14 @@
+ Let $d\ge3$ and let $\ph\in C^3(S^{d-1})$ be odd. If $\int_{C_u}(\partial_u\ph)^2$ does not depend on $u\in S^{d-1}$, then $\ph=0$.
+ \end{theorem}
+ 
+-As far as we know, these results are new.
++These results are new as far as we can tell.
+ 
+ \subsection{What was known}
+-\emph{Two conditions on projections, sections or chords.} A convex body in $\R^3$ of constant width and constant brightness is a ball. For bodies with a boundary of class $C^2_+$ this was proved by Nakajima \cite{Nak26}, and in general by Howard \cite{How06}. Howard and Hug \cite{HH07a,HH07b} and Hug \cite{Hug08} proved that a convex body in $\R^d$ is a ball if its projections on subspaces of the dimensions $i$ and $j$ have constant volumes, where $1\le i<j\le d-2$ and $(i,j)\ne(1,d-2)$. Question~11 in \cite{RYZ12} concerns the pairs $(d-2,d-1)$ and $(1,d-1)$ for $d\ge4$. A convex body of constant width with an equichordal point, that is, an interior point through which all chords have the same length, is a ball \cite[Theorem~4]{PC70}. For other theorems on equichordal points of a body in $\R^3$ and of its projections or sections see \cite{AAJM26}.
++\emph{Two conditions on projections, sections or chords.} A convex body in $\R^3$ of constant width and constant brightness is a ball. For bodies with a boundary of class $C^2_+$ this was proved by Nakajima \cite{Nak26}, and in general by Howard \cite{How06}. Howard and Hug \cite{HH07a,HH07b} and Hug \cite{Hug08} proved that a convex body in $\R^d$ is a ball if its projections on subspaces of the dimensions $i$ and $j$ have constant volumes, where $1\le i<j\le d-2$ and $(i,j)\ne(1,d-2)$. Question~11 in \cite{RYZ12} concerns the pairs $(d-2,d-1)$ and $(1,d-1)$ for $d\ge4$. A convex body of constant width with an equichordal point, that is, an interior point through which all chords have the same length, is a ball (\cite[Theorem~4]{PC70}; see also \cite[Proposition~1]{MM96}). For other theorems on equichordal points of a body in $\R^3$ and of its projections or sections see \cite{AAJM26}.
+ 
+ \emph{Bonnesen's question.} If the inner section function and the brightness function are equal to the same constant, then $K$ is a ball; see \cite[Section~7]{RYZ12}, where a simple proof is credited to Nazarov. Convex bodies that are not balls and have a constant inner section function were constructed in \cite{NRZ13} for $d=4$ and in \cite{NRZ14} for all $d\ge3$; this answered a question of Klee \cite{Kle69}. The question of Bonnesen is Problem~1 in the survey \cite{ANRY23}, where the authors write that they do not know the answer even in a small neighbourhood of the ball. A counterexample has no mirror hyperplane \cite{Iv}.
+ 
+-\emph{Two bodies.} There are two convex bodies that are not congruent and have the same volumes of all sections by hyperplanes through $o$ and of all projections on hyperplanes \cite[Corollary~2.3]{RY13}. So Theorem~\ref{thm:sections} is a property of the ball.
++\emph{Two bodies.} There are two convex bodies that are not congruent and have the same volumes of all sections by hyperplanes through $o$ and of all projections on hyperplanes \cite[Corollary~2.3]{RY13}. So the analogue of Theorem~\ref{thm:sections} for two arbitrary bodies is false.
+ 
+ \subsection{The idea of the proofs}\label{ss:idea}
+ We describe the case of Theorem~\ref{thm:sections}; let $n=d-1$. Let $\rho$ be the radial function of $K$. After a dilatation the hypothesis on the sections becomes $\rho(\theta)^n+\rho(-\theta)^n=2$. The hypothesis on the projections says that $s(\nu)+s(-\nu)$ is constant, where $s$ is the product of the principal radii of curvature of $\partial K$ as a function of the outer normal $\nu$ (Lemma~\ref{l:regular}). So both hypotheses are pointwise relations between antipodal points; the first one is a relation for directions, the second one for normals. Let $h$ be the support function of $K$. If $K$ is not the unit ball, we consider
+@@ -465,7 +465,7 @@
+ $n$&left side, $j=2,3,\dots$&right side, $j=2,3,\dots$\\\hline
+ $2$&$3,\,10,\,13,\,16,\,19,\,\dots$&$2,\,5.6,\,7.7,\,7.2,\,5,\,\dots$\\
+ $3$&$6,\,28,\,45,\,66,\,91,\,120,\,\dots$&$3,\,13.5,\,30.4,\,45.6,\,51.3,\,46.2,\,\dots$\\
+-$4$&$10,\,60,\,115,\,196,\,308,\,456,\,645,\,\dots$&$4,\,25.5,\,81,\,171.8,\,273.4,\,348,\,369,\,\dots$\\
++$4$&$10,\,60,\,115,\,196,\,308,\,456,\,645,\,\dots$&$4,\,25.5,\,81,\,171.8,\,273.3,\,348,\,369,\,\dots$\\
+ $5$&$15,110,245,476,840,1380,2145,3190,4576,\dots$&$5,41.7,173.7,482.3,1004.7,1674.5,2325.7,2768.7,2884.1,\dots$
+ \end{tabular}
+ \end{center}
+@@ -613,7 +613,7 @@
+ By Lemma~\ref{l:chordsupper} we have $a\ge r_0\ge a_Q:=\max(4^{-c(Q)},r_*)$. Note that $a_Q=r_*$ for $Q\ge Q_*:=32.17\ldots$, and $a_Q=4^{-c(Q)}$ for $Q\le Q_*$. We take $\mu=1$ for $4.9\le Q\le10.5$ and $\mu=1.3$ for $Q>10.5$. The following facts reduce the comparison to finitely many numbers.
+ 
+ \begin{enumerate}
+-\item[(i)] Let $R(Q)=(2-a_Q)^3J(Q,a_Q)$. As $q<\frac23$, the function $(2-a)^3J^+(Q,a)$ is non-increasing in $a$. So the hypothesis of Lemma~\ref{l:mu} holds for all $a\ge a_Q$ if $2\mu^3Qa_Q^2\ge R(Q)$. The function $R$ is increasing in $Q$, because $q$ and $a_Q$ are non-increasing.
++\item[(i)] Let $R(Q)=(2-a_Q)^3J(Q,a_Q)$. As $q<\frac23$, the function $(2-a)^3J^+(Q,a)$ is non-increasing in $a$. So the hypothesis of Lemma~\ref{l:mu} holds for all $a\ge a_Q$ if $2\mu^3Qa_Q^2\ge R(Q)$. The function $R$ is positive and increasing in $Q$, because $q$ and $a_Q$ are non-increasing and $J(Q,a_Q)=0.318\ldots$ for $Q=4.9$.
+ \item[(ii)] $T_\mu(Q,a)$ is increasing in $a\in[a_Q,1]$. Indeed $a\,\partial_aT_\mu\ge2Qa^2-\mu^{-3}a(2-a)^3(3\mu-2+qa)$. For $\mu=1$ the subtracted term is at most $\max_{0\le a\le1}a(2-a)^3(1+0.452\,a)<2.1$, and $2Qa_Q^2>2.14$. For $\mu=1.3$ it is at most $\frac{27}{16}\cdot\frac{1.9+0.31}{2.197}<1.7$, and $2Qa_Q^2>3$.
+ \item[(iii)] $Qa_Q^2$ is increasing for $4.9\le Q\le\frac{27}{2\log2}=19.4\ldots$, decreasing between this number and $Q_*$, and increasing for $Q\ge Q_*$. For $Q\le9$ this follows from $Qa_Q^2=(4^{q-1}/q)^2$ and $q<\frac1{\log4}$, and for $9\le Q\le Q_*$ from $Qa_Q^2=\frac Q4\,2^{-2Q/27}$.
+ \item[(iv)] The second term of $T_\mu(Q,a_Q)$ is increasing for $Q\le Q_*$. To see this, we write $a'$ and $q'$ for the derivatives of $a_Q$ and $q$ with respect to $Q$. The derivative of $(2-a_Q)^4(3\mu-2+qa_Q)$ is $(2-a_Q)^3$ times
+@@ -643,7 +643,7 @@
+ 
+ \section{Sections of lower dimension near a ball: proof of Theorem~\ref{thm:local}}\label{s:local}
+ 
+-Let $n=d-1$, $p=k$ and $m=n/p$. For $p=n$ the theorem is contained in Theorem~\ref{thm:sections}, because $\frac2d<1$. So let $\frac n2<p<n$; then $1<m<2$. We argue by contradiction as before, and we show that there is no body $K$ with the properties \eqref{eq:H1}, \eqref{eq:H2}, $\rho_K\not\equiv1$ and
++Let $n=d-1$, $p=k$ and $m=n/p$. For $p=n$ the theorem follows from Theorem~\ref{thm:sections}: since $\frac2d<1$, the ball $(1-\eps)B$ satisfies the condition in (b) if $\eps$ is small. So let $\frac n2<p<n$; then $1<m<2$. We argue by contradiction as before, and we show that there is no body $K$ with the properties \eqref{eq:H1}, \eqref{eq:H2}, $\rho_K\not\equiv1$ and
+ \begin{equation}\label{eq:near}
+ e^{-\eps}\le\rho_K\le e^\eps ,
+ \end{equation}
+@@ -755,7 +755,7 @@
+ \bibitem[HH07b]{HH07b}
+ R.~Howard and D.~Hug, \emph{Nakajima's problem: convex bodies of constant width and constant brightness}, Mathematika \textbf{54} (2007), 15--24, doi:10.1112/S0025579300000164.
+ 
+-\bibitem[Hug08]{Hug08}
++\bibitem[Hug09]{Hug08}
+ D.~Hug, \emph{Nakajima's problem for general convex bodies}, Proc. Amer. Math. Soc. \textbf{137} (2009), no.~1, 255--263, doi:10.1090/S0002-9939-08-09432-X.
+ 
+ \bibitem[Iv]{Iv}
+@@ -782,7 +782,7 @@
+ \bibitem[RY13]{RY13}
+ D.~Ryabogin and V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), no.~8, 2869--2874, doi:10.1090/S0002-9939-2013-11539-X.
+ 
+-\bibitem[RYZ12]{RYZ12}
++\bibitem[RYZ13]{RYZ12}
+ D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat.~25, Springer, New York, 2013, pp.~327--337, doi:10.1007/978-1-4614-4565-4\_26.
+ 
+ \bibitem[Sch43]{Sch43}

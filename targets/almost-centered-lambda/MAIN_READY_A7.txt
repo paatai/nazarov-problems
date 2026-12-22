@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+N029, part 7, constructor A: the endpoint p=n/(n-2) for balls in every dimension n>=3.
+Claim: ||M_lambda f||_p^p >= (1+c_n lambda)||f||_p^p for all 0<=f in L^p(R^n), 0<=lambda<=1, p=n/(n-2). With the known upper bound the order lambda is exact.
+Uses only Theorem 1 of constructor_A5.md (audited). For n=3 this is a second proof of the theorem of constructor_A6.md.
+Not claimed: values of constants, dependence of c_n on n, bodies other than ellipsoids.
+Time: 10:04 PT, December 22, 2026
+constructor_A7.md        49e4e871a1845f16c71b81de3a4d41d0
+blind_statements_A7.md   af4e133c7b3b7510d6e15a1663c762dc
+blind_hints_A7.md        fb9b27d2a2c14b3aebcba12fee400d3a
+Evidence only: code_A/endpoint_radial_general_n.py, code_A/lemmas_2_3_check.py and their outputs.

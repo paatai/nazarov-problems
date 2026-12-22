@@ -80,3 +80,4 @@ For superharmonic $f$ this is the additivity of the Riesz measure. With it, the 
 - E1 (cosmetic). §6, item 4: for $n=3$ the number $1-z(a_1)$ vanishes at $\lambda=0.0127$, not $0.0125$. Nothing depends on it.
 - E2 (remark of the blind reconstruction). In Theorem 1 one may take $\lambda_0=1$: for $\lambda_0<\lambda\le1$ use $\beta(\lambda_0)$, since $g$ increases with $\lambda$.
 - E3. The status line "not yet audited" refers to the time of writing. The result is item (xv) of the sheet N029.
+- E4 (22 December 2026, 09:39 PT). §5: for n = 3 the missing step is proved in `constructor_A6.md` (Lemma B there), and the order is λ for all f. For n ≥ 4 the last sentence of §5 stays true.

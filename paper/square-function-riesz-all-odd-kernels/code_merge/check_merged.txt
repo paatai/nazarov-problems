@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+Output of check_merged.py (exact arithmetic)
+(15,60): 95 terms, K = 11; l < 9 one by one, l >= 9 with 45 triangles: OK
+(17,60): 77 terms, K = 11; l < 9 one by one, l >= 9 with 67 triangles: OK
+(19,60): 86 terms, K = 12; l < 6 one by one, l >= 6 with 75 triangles: OK
+(21,60): 95 terms, K = 13; l < 9 one by one, l >= 9 with 293 triangles: OK
+(23,60): 106 terms, K = 14; l < 6 one by one, l >= 6 with 579 triangles: OK
+(25,60): 117 terms, K = 15; l < 14 one by one, l >= 14 with 137 triangles: OK
+(27,60): 127 terms, K = 16; l < 9 one by one, l >= 9 with 857 triangles: OK
+(31,60): 152 terms, K = 18; l < 40 one by one, l >= 40 with 5 triangles: OK
+(15,56): 26 terms, K = 8; l < 1 one by one, l >= 1 with 41 triangles: OK
+order 15: 95 terms, K = 11; (i) n <= 12: OK; (ii) 13 <= n < 100 one by one, n >= 100 with 57 boxes: OK
+   N_1(xi_n,T) < 0 at (n: T) {3: '0', 4: '0', 5: '1', 6: '13/4', 7: '23/4', 8: '37/4', 9: '5/4', 10: '3/2', 11: '7/4', 12: '123/4'}
+Theorem 1.2 from (R1), (R3): OK for d <= 60; integers that are not covered for d = 60: [16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44]
+ALL CHECKS PASSED

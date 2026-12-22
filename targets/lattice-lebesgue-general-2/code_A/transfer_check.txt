@@ -1,0 +1,9 @@
+(1) transfer
+N = 1e+06, lam = 15.8: sets equal for 40 of 40 random b2, largest difference 0 of 917 points
+N = 1e+08, lam = 39.8: sets equal for 40 of 40 random b2, largest difference 0 of 5825 points
+N = 1e+10, lam = 100.0: sets equal for 40 of 40 random b2, largest difference 0 of 36758 points
+(2) two frequencies
+N = 1e+06, lam = 15.8, sigma = (0.62, 0.41): |Theta w_i| <= 8.2e-04, |Theta a - sigma| = 3.7e-04, difference 29 of 1119 points
+N = 1e+06, lam = 15.8, sigma = (0.1, 0.45): |Theta w_i| <= 8.2e-04, |Theta a - sigma| = 3.9e-04, difference 26 of 715 points
+N = 1e+08, lam = 39.8, sigma = (0.62, 0.41): |Theta w_i| <= 2.8e-04, |Theta a - sigma| = 1.6e-04, difference 115 of 7119 points
+N = 1e+08, lam = 39.8, sigma = (0.1, 0.45): |Theta w_i| <= 2.8e-04, |Theta a - sigma| = 7.0e-05, difference 60 of 4455 points

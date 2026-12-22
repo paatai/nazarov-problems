@@ -1,0 +1,4 @@
+Lemma 1, min R(p,1):  4 generic segments 1.5   prism over a hexagon (isolated line) 1.0   cube 1.0
+Lemma 2, smallest ratio of the first moments: 4 generic segments 1.1259 ; l = +-e3: 1.25
+Lemma 2, smallest ratio of the first moments: prism over a hexagon 1.0088 ; l = +-e3: 1.0
+Lemma 2, smallest ratio of the first moments: cube 1.0 ; l = +-e3: 1.0

@@ -1,0 +1,14 @@
+$ python3 check_F.py
+local states without bump and free turn: 2 ; with all four neighbours in s: 2 ; counterexamples: 0
+$ python3 pattern.py 500
+K0 500 rooms 14400 frame sites 11856 rooms > frame: True open sites in D_B 145196
+$ python3 reflex.py
+ring 0 path True ring 1 path True disjoint True every entry site has a private lane True corner site is no entry site True
+$ python3 polygon_test.py 2 30 25
+seed 2 verified constructions {'a': 566, 'b': 238} largest number of active ports {'a': 120, 'b': 120} corners met (90, 270 degrees; summed over cases) {'a': [2786, 522], 'b': [197, 1149]} {('a', 'level', 1): 508, ('b', 'level', 1): 207, ('a', 'level', 0): 58, ('b', 'level', 0): 31}
+$ python3 polygon_test.py 3 30 25
+seed 3 verified constructions {'a': 592, 'b': 271} largest number of active ports {'a': 124, 'b': 118} corners met (90, 270 degrees; summed over cases) {'a': [2988, 620], 'b': [269, 1353]} {('a', 'level', 1): 536, ('b', 'level', 1): 246, ('a', 'level', 0): 56, ('b', 'level', 0): 25}
+$ python3 polygon_test.py 4 30 25
+seed 4 verified constructions {'a': 565, 'b': 210} largest number of active ports {'a': 124, 'b': 112} corners met (90, 270 degrees; summed over cases) {'a': [2848, 588], 'b': [164, 1004]} {('a', 'level', 1): 505, ('b', 'level', 1): 194, ('a', 'level', 0): 60, ('b', 'level', 0): 16}
+$ python3 polygon_test.py 5 30 25
+seed 5 verified constructions {'a': 617, 'b': 231} largest number of active ports {'a': 132, 'b': 126} corners met (90, 270 degrees; summed over cases) {'a': [3330, 862], 'b': [290, 1214]} {('a', 'level', 1): 550, ('b', 'level', 1): 203, ('a', 'level', 0): 67, ('b', 'level', 0): 28}

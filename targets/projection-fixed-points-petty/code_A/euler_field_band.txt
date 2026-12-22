@@ -1,0 +1,6 @@
+hexagon        F=0.01  W/F=3.93677  derivative/W=1.10445
+hexagon        F=0.001  W/F=1.86629  derivative/W=1.00517
+hexagon        F=0.0001  W/F=0.95998  derivative/W=1.00659
+parallelogram  F=0.01  W/F=0.07245  derivative/W=2.01924
+parallelogram  F=0.001  W/F=0.01481  derivative/W=2.01363
+parallelogram  F=0.0001  W/F=0.00004  derivative/W=1.99729

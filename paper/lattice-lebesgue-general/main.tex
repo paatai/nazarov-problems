@@ -61,7 +61,7 @@ If $W\subset\R^n$ is bounded and $N>0$, then $\norm{\Z^n\cap NW}$ is the norm of
 \begin{quote}
 Nazarov brought our attention to the fact that these assumptions seem to be unnatural and restrictive; his conjecture is that the only, in a sense, assumption should be the one that a ball is contained in a generating set. This conjecture is a natural extension of the Littlewood conjecture. This problem is still open.
 \end{quote}
-For $n=1$ the bound holds by the theorem of McGehee, Pigno and Smith \cite{MPS} and Konyagin \cite{Ko} on Littlewood's problem. For $n\ge2$ the conjecture is open. In \cite{I} it is proved for many classes of sets, for example for John and H\"older domains, for semialgebraic sets, and for sets with one well-behaved exposed boundary point. The proofs there rest on the fact that these sets have few thin sections. The present paper is about the plane and about sets with an irregular boundary, to which this does not apply. We use two other methods, localization in frequency and stationary phase, and we show where such methods must stop.
+For $n=1$ the bound holds by the theorem of McGehee, Pigno and Smith \cite{MPS} and Konyagin \cite{Ko} on Littlewood's problem. For $n\ge2$ the conjecture is open. In \cite{I} it is proved for many classes of sets, for example for John and H\"older domains, for semialgebraic sets, and for sets with one well-behaved exposed boundary point. The proofs there rest on the fact that these sets have few thin sections. The present paper is about sets in the plane with an irregular boundary, to which this does not apply. We use two other methods, localization in frequency and stationary phase, and we show where such methods must stop.
 
 From now on $n=2$, unless we say otherwise, and $N$ denotes a real number. We say that a bounded set $W\subset\R^2$ \emph{satisfies} \eqref{e:N} \emph{with the constant} $c>0$ if there is $N_0$ such that
 \begin{equation}\tag{N}\label{e:N}
@@ -150,7 +150,7 @@ For $f\in L^1(\R^n)$ let $\hat f(\xi)=\int f(x)e(-x\cdot\xi)\,dx$. For every bou
 \begin{equation}\label{e:average}
 \int_{[0,1)^n}\norm{\Z^n\cap(NW+b)}\,db\ \ge\ \int_{[-N/2,N/2]^n}\abs{\widehat{\one_W}(\xi)}\,d\xi ;
 \end{equation}
-see Section~\ref{s:cont}. So a lower bound $c\ln^nN$ for the right side would prove the bound of the conjecture for some translates. Such a bound does not hold in general.
+see Section~\ref{s:cont}. So a lower bound $c\ln^nN$ for the right side would prove the bound of the conjecture for some translates. (For all translates the Fourier transform of $\one_W$ alone cannot decide, because by \cite[Theorem~1.11]{I} a counterexample, if there is one, can be chosen as a set that differs from a cube by a null set.) But such a lower bound does not hold in general.
 
 \begin{theorem}\label{t:cont}
 Let $n\ge1$, and let $\psi:[1,\infty)\to(0,\infty)$ be nondecreasing and unbounded. There is a bounded open set $W\subset\R^n$ with $W\supset(-1,1)^n$ and $\abs{\partial W}=0$ such that
@@ -160,7 +160,7 @@ Let $n\ge1$, and let $\psi:[1,\infty)\to(0,\infty)$ be nondecreasing and unbound
 If $n=2$, then $W$ can be chosen so that in addition every nonempty section $W_u$ is an open interval that contains $(-1,1)$. For such a set $\norm{\Z^2\cap(NW+b)}\ge C_0^2\ln^2N$ for all real $N\ge1$ and all $b\in\R^2$.
 \end{theorem}
 
-For $n=1$ the left side of \eqref{e:average} is at least $C_0\ln N$ if $W\supset(-1,1)$ and $N\ge1$. So already Littlewood's problem cannot be treated through \eqref{e:average}. The set $W$ in Theorem~\ref{t:cont} has a boundary layer that looks like a smooth density at every scale. The continuous Fourier transform does not see such a layer. For the lattice sums it is harmless in this example, because all vertical sections are long.
+In the first part we can also choose a connected set $W\subset\R^2$ (Proposition~\ref{p:domain}). For every bounded domain in the plane the Lebesgue constants divided by $\ln N$ tend to infinity \cite[Theorem~1.8]{I}, so the two sides of \eqref{e:average} can behave differently. For $n=1$ the left side of \eqref{e:average} is at least $C_0\ln N$ if $W\supset(-1,1)$ and $N\ge1$. So not even this bound can be derived from \eqref{e:average}. The set $W$ in Theorem~\ref{t:cont} has a boundary layer that looks like a smooth density at every scale. The continuous Fourier transform does not see such a layer. For the lattice sums it is harmless in this example, because all vertical sections are long.
 
 \subsection{What a counterexample must look like}\label{s:counterintro}
 Suppose that $W\subset\R^2$ is bounded and contains a disc, and that
@@ -184,10 +184,10 @@ The estimates for arcs and for corners are linear in the number of the wrong poi
 
 \emph{Cusps.} There is a point of the circle such that all cusps in its neighbourhood of a size comparable with a power of $\frac1{\ln N}$ are so short that they are thinner than $\frac1N$. So they contain only few lattice points. The rest is stationary phase.
 
-\emph{Theorem~\ref{t:cont}.} We start with a smooth function $\theta_0$ with values in $[0,1]$ and replace $\theta_i$ by $\Phi(M_{i+1}x_1,\theta_i(x))$, where $\Phi(\cdot,\tau)$ is a smooth periodic function with mean $\tau$ that is equal to $0$ or $1$ most of the time. This is a halftone picture of $\theta_i$ with the frequency $M_{i+1}$. The norm of the new function in the Wiener algebra has a bound that does not depend on $M_{i+1}$. So we may choose $M_{i+1}$ after this bound is known.
+\emph{Theorem~\ref{t:cont}.} We start with a smooth function $\theta_0$ with values in $[0,1]$ and replace $\theta_i$ by $\Phi(M_{i+1}x_1,\theta_i(x))$, where $\Phi(\cdot,\tau)$ is a smooth periodic function with mean $\tau$ that is equal to $0$ or $1$ on most of the period. This is a halftone picture of $\theta_i$ with the frequency $M_{i+1}$. The norm of the new function in the Wiener algebra has a bound that does not depend on $M_{i+1}$. So we may choose $M_{i+1}$ after this bound is known.
 
 \subsection{What was known}\label{s:known}
-Nazarov's conjecture, the results before 2026 and the results for sets with few thin sections are described in \cite{I}. Theorem~\ref{t:corner} is a geometric form of a multiscale perturbation theorem for corners in version~3 of \cite{I}, with a shorter proof and a better constant. Localization at a vertex of a polygon was used by Travaglini \cite{Tr}, and localization by smooth windows is standard \cite[Lemma~4.2]{Li}. Stationary phase for curved boundary pieces was used by Liflyand, Ramm and Zaslavsky \cite{LRZ}, see also \cite[Section~4.2]{Li}. Hanson's inequality for fibres \cite[Theorem~1.2]{Ha} was used in \cite{I} to show that a small proportion of thin sections is harmless; here we use it for typical translates.
+Nazarov's conjecture, the results before 2026 and the results for sets with few thin sections are described in \cite{I}. Theorem~\ref{t:corner} is a geometric form of a multiscale perturbation theorem for corners in version~3 of \cite{I}, with a shorter proof and a better constant. Localization at a vertex of a polygon was used by Travaglini \cite{Tr}, and localization by smooth windows is standard \cite[Lemma~4.2]{Li}. Stationary phase for curved boundary pieces was used by Liflyand, Ramm and Zaslavsky \cite{LRZ}, see also \cite[Section~4.2]{Li}. Hanson's inequality for fibres \cite[Theorem~1.2]{Ha} was used in \cite{I} to show that a small proportion of thin sections is harmless; here we use it for typical translates. The case of long fibres, which we use for the last statement of Theorem~\ref{t:cont}, is \cite[Theorem~1.3]{Ha}.
 
 Nazarov and Olevskii \cite{NO} constructed a set $S\subset\R$ of finite measure for which the support of $\widehat{\one_S}$ has density zero, and they remark that $\abs{\supp\widehat{\one_S}\cap(-N,N)}$ can grow arbitrarily slowly. Since $\abs{\widehat{\one_S}}\le\abs S$, the integral of $\abs{\widehat{\one_S}}$ over $(-N,N)$ then grows arbitrarily slowly, too. Kislyakov \cite{Ki} and Kislyakov and Perstneva \cite{KP} obtained sets with a thin spectrum by a small change of an arbitrary set of finite positive measure, also in $\R^n$. These sets are not bounded, because the Fourier transform of the indicator function of a bounded set of positive measure is an entire function, and its support is $\R^n$. In Theorem~\ref{t:cont} we use their idea, but we control the norm in the Wiener algebra instead of the spectrum. For domains with a $C^1$ boundary the integrability of $\abs{\widehat{\one_W}}^p$ for $p>1$ was studied by Lebedev \cite{Leb}.
 
@@ -757,6 +757,30 @@ Let $N\ge\frac12M_1$, and let $i\ge1$ with $\frac12M_i\le N<\frac12M_{i+1}$. Sin
 Now let $n=2$. We consider the sections of $W$. Let $H_0(u,\tau)=\tau$ and $H_{i+1}(u,\tau)=\Phi(M_{i+1}u,H_i(u,\tau))$. Then $\theta_i(x)=H_i(x_1,\theta_0(x))$, and $H_i(u,\cdot)$ is continuous and nondecreasing on $[0,1]$ with $H_i(u,1)=1$. Let $\tau_i(u)$ be the smallest $\tau\in[0,1]$ with $H_i(u,\tau)=1$. The section of $E_i$ over $u$ is $\{y:\chi(u)\chi(y)\ge\tau_i(u)\}$. Since $\chi$ is even, nonincreasing on $[0,\infty)$ and equal to $1$ on $[-1,1]$, this section is empty, or it is a closed interval that is symmetric with respect to $0$ and contains $[-1,1]$; it is not $\R$, because $E_i\subset[-2,2]^2$. Let $(u,y)\in\interior E_i$. For all $u'$ near $u$ the section of $E_i$ over $u'$ contains $y$, and hence $[-a,a]$ with $a=\max(\abs y,1)$. So $\{u\}\times(-a,a)\subset\interior E_i$. It follows that every nonempty section of $\interior E_i$ is an open interval that is symmetric with respect to $0$ and contains $(-1,1)$. The same holds for $W$.
 
 Finally let $N\ge1$ and $b\in\R^2$. By what we have just shown every nonempty column of $\Z^2\cap(NW+b)$ consists of at least $2N-1$ consecutive integers, and there are at least $2N-1$ nonempty columns. By Lemma~\ref{l:fibres}(1) and \eqref{e:MPS} the norm is at least $C_0\ln(2N)\cdot C_0\ln(2N)\ge C_0^2\ln^2N$. \qed
+
+\subsection{Connected sets}
+The set $W$ that we have constructed is not connected if there are nonempty sections $W_u$ with $\abs u>1$, because then $W$ has separate vertical teeth outside of the square $(-1,1)^2$. For $n=2$ we can connect them.
+
+\begin{proposition}\label{p:domain}
+Let $\psi$ be as in Theorem~{\rm\ref{t:cont}}. There is a bounded connected open set $W\subset\R^2$ with $W\supset(-1,1)^2$, $\abs{\partial W}=0$ and $\int_{[-N,N]^2}\abs{\widehat{\one_W}}\le\psi(N)$ for all sufficiently large $N$.
+\end{proposition}
+
+\begin{proof}
+We keep the notation of the construction for $n=2$. For functions $f$ and sets on $\R^2$ let a star denote the reflection $(x_1,x_2)\mapsto(x_2,x_1)$, so $f^*(x_1,x_2)=f(x_2,x_1)$. Let
+\[
+\Theta_i=1-(1-\theta_i)(1-\theta_i^*)=\theta_i+\theta_i^*-\theta_i\theta_i^* .
+\]
+Since $\norm\cdot_A$ is submultiplicative, $\norm{\Theta_i}_A\le B_i^2+2B_i$ for $i\ge1$. If we insert the series of Step~1 for $\theta_{i+1}$ and for $\theta_{i+1}^*$, we see that $\Theta_{i+1}-\Theta_i$ is a sum over all $(m,m')\in\Z^2\setminus\{0\}$ of functions $G_{m,m'}(x)\,e(M_{i+1}(mx_1+m'x_2))$, where the functions $G_{m,m'}$ do not depend on $M_{i+1}$ and $\sum\norm{G_{m,m'}}_A<\infty$. As in Step~2 the integral of $\abs{\hat\Theta_{i+1}-\hat\Theta_i}$ over $[-\frac12M_{i+1},\frac12M_{i+1}]^2$ tends to $0$ as $M_{i+1}\to\infty$. So we can choose the numbers $M_{i+1}$ in such a way that in addition this integral is at most $2^{-i-1}$ and $\psi(\frac12M_{i+1})\ge(B_{i+1}+1)^2$. Let $W_1$ be the set that was called $W$ in the last subsection, and let now $W=W_1\cup W_1^*$. Then $\partial W\subset\partial W_1\cup\partial W_1^*$ is a null set, $\norm{\Theta_i-\one_W}_{L^1}\le2\abs{S_i}\to0$, and as before
+\[
+\int_{[-N,N]^2}\abs{\widehat{\one_W}}\le B_i^2+2B_i+1\le\psi(N)\qquad\text{for }\tfrac12M_i\le N<\tfrac12M_{i+1} .
+\]
+
+It remains to show that $W$ is connected. Let $W_1$ have a nonempty section over $u_0$. This section is $\{u_0\}\times(-a,a)$ with $a\ge1$. If $\abs{u_0}<1$, it meets the square $(-1,1)^2$. Let $\abs{u_0}\ge1$, and let $\sigma\in\{1,-1\}$ be the sign of $u_0$. For some $i$ the point $(u_0,0)$ belongs to $\interior E_i$, and so $\chi(u)\ge\tau_i(u)$ for all $u$ near $u_0$. We choose a point $u_1$ in this neighbourhood with $\abs{u_1}>\abs{u_0}$ and the same sign, and put $y=u_1-\sigma$. As $\chi(u_1)>0$, we have $1<\abs{u_1}<2$ and $0<\abs y<1$. The numbers $M_1,\dots,M_i$ are integers, so the function $\tau_i$ has the period $1$. For all $y'$ near $y$ and all $x$ with $\abs x\le\abs{y'+\sigma}$ we have
+\[
+\chi(x)\chi(y')=\chi(x)\ge\chi(y'+\sigma)\ge\tau_i(y'+\sigma)=\tau_i(y') .
+\]
+This means that $(x,y')\in E_i^*$. Since $\abs{y+\sigma}=\abs{u_1}>\abs{u_0}$, the segment $[-\abs{u_0},\abs{u_0}]\times\{y\}$ lies in $\interior E_i^*\subset W_1^*$. It meets the square $(-1,1)^2$, and at $(u_0,y)$ it meets the section $\{u_0\}\times(-a,a)$. So every point of $W_1$ can be joined with the square inside of $W$. By symmetry the same is true for $W_1^*$.
+\end{proof}
 
 \section{Counterexamples and the limits of the method}\label{s:limits}
 

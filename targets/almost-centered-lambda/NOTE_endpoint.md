@@ -25,3 +25,5 @@ then multiplication by $K^{kq}$ and summation give $\sum_kN_kK^{kp_0}\le CK^{-q}
 *What is missing:* (i) a definition of the structures for which the destroyed masses at different levels do not use the same part of $g$ (a point $x$ near a high peak can lie in structures of many levels; the packing argument of `constructor_A6.md`, §5, handles this only if the flux of the pole is comparable with the total flux at its scale); (ii) a replacement of Lemma A for $p_0\le2$, which counts mass, not drops by a fixed factor.
 
 *No sign of a smaller order.* We found no example with a gain $o(\lambda)$. Lattices of poles on $N$ scales, each with a small part $\frac1N$ of the flux, are the natural candidates for $n\ge5$; there the fluctuations of the sum over the scales make $g$ larger than the charging argument sees, and the inequality survives.
+
+*Added on 22 December 2026, 09:39 PT:* `constructor_A6.md` passed the hostile audit and the blind reconstruction (`AUDIT.md`, Part 6); so the case n = 3 is settled. The text on n ≥ 4 is unchanged, and everything under "Heuristics" is still unproved.

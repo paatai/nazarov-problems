@@ -1,0 +1,484 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lower bounds for trace reconstruction from few letters of each trace},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bbb}{\mathbf{b}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\blank}{\mathord{\perp}}
+\newcommand{\cL}{\mathcal{L}}
+
+\begin{document}
+
+\title[Trace reconstruction from few letters]{Lower bounds for trace reconstruction\\ from few letters of each trace}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 62C20, 68W32; Secondary 60C05, 68Q32, 94A40}
+\keywords{trace reconstruction, deletion channel, statistical queries, lower bounds, vanishing moments, negative binomial distribution}
+
+\begin{abstract}
+A trace of a word $x\in\{0,1\}^n$ is obtained by deleting each letter independently with a fixed probability $q\in(0,1)$. We study how well a word can be recovered from independent traces if only $k$ letters of each trace are used. The places of these letters in the trace are arbitrary; they need not be consecutive. We prove that for $n\ge n_0(q)$ and $1\le k\le\log n/(100\log\log n)$ there are two different words $x,y$ of length $n$ such that every function of $k$ letters of the trace with values in $[-1,1]$ has expectations for $x$ and for $y$ that differ by at most $\exp(-n^{1/(7k)})$. So an estimator that uses the letters at $k$ fixed places of each trace needs at least a constant times $\exp(n^{1/(7k)})$ traces, and an algorithm that is based on statistical queries of size $k$ needs a tolerance below $\exp(-n^{1/(7k)})$. For $k=2$ this proves a statement that Chen, De, Lee and Servedio posed as a goal; in this case $n^{1/14}$ can be replaced by $n^{1/9-o(1)}$. For $k=1$ the sharp bound $\exp(cn^{1/3})$ is due to Nazarov and Peres and to De, O'Donnell and Servedio. A similar bound holds for bounded sums of functions of $k$ letters. We claim nothing new on the number of traces that unrestricted estimators need. The words are built on $\lceil\log_2(k+1)\rceil$ nested scales from a sign pattern with many vanishing moments. We show by induction that a word of the $j$-th scale cannot be told from its opposite by a statistic that has fewer than $2^j$ letters in it. The random shifts that are needed for this are produced by the deletions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $0<q<1$ and $p=1-q$. A \emph{trace} of a word $x=(x_0,\dots,x_{n-1})\in\{0,1\}^n$ is the random word that arises if each letter of $x$ is deleted with probability $q$, independently of the others, and the remaining letters are written down in their order. In trace reconstruction the word $x$ is unknown, and one has $T$ independent traces of it. An estimator $\widehat X$ is a function of these traces. Nazarov and Peres \cite[Section~1]{NP17} state the main question as follows.
+\begin{quote}
+Given $\delta>0$, how many samples are needed so that there is a choice of $\widehat X$ that satisfies $\P_x[\widehat X=x]\ge1-\delta$ for every $x\in\{0,1\}^n$?
+\end{quote}
+Here $\P_x$ is the law of the traces if the original word is $x$. Let $T(n)=T(n,q,\delta)$ be this number. For fixed $q$ and fixed $\delta<\frac12$ the best known bounds are
+\begin{equation}\label{eq:Tn}
+c\,(\log n)\log\log n\le\log T(n)\le C_q(\log n)^3\qquad\text{for large }n .
+\end{equation}
+They come from recent texts that are not refereed.
+\begin{itemize}
+\item For every $c<\frac1{4\log2}$ and all large $n$ one has $T(n)\ge n^{c\log\log n}$ \cite[Theorem~1.1]{QLB}.
+\item Burudgunte, Valiant and Wang \cite[Theorem~43]{BVW} proved that $\exp(p^{-7/3}(\log_2n)^C)$ traces are enough, with an absolute constant $C$.
+\item By \cite[Theorem~1]{LAI}, $\exp(Cp^{-1}(\log n)^3(1+\log\log(2n))^6)$ traces are enough. For rational $q$ this is also contained in \cite[Theorem~1.1]{UQT}, together with an algorithm. The proof in \cite{UQT} gives the bound without the factor $(1+\log\log(2n))^6$; see Section~\ref{ss:known}.
+\end{itemize}
+In the last two items the success probability is $\frac23$; for smaller $\delta$ one repeats the procedure. The best refereed bounds are $\widetilde\Omega(n^{3/2})\le T(n)\le\exp(\widetilde O(n^{1/5}))$, both due to Chase \cite{Cha21a,Cha21b}. \emph{We claim nothing new on $T(n)$.} This paper is about estimators that see only few letters of each trace.
+
+\subsection{Statistics of few letters}\label{ss:few}
+Let $Y(x)=(Y_1,\dots,Y_n)\in\{0,1,\blank\}^n$ be the trace of $x$, continued by blanks $\blank$ up to the length $n$. The bound $T(n)\le\exp(Cn^{1/3})$, which was proved independently in \cite{NP17} and \cite{DOS19}, uses only the expectations of single letters $Y_s$. For single letters it is sharp: by \cite[Theorem~1.2]{NP17} there are for each $n$ two different words $x,y\in\{0,1\}^n$ such that, for every $s$, the laws of $T$ independent copies of the $s$-th letter for $x$ and for $y$ have total variation distance at most $T\exp(-cn^{1/3})$ with $c=c(q)>0$; see also \cite[Theorem~1.2]{DOS19}. De, O'Donnell and Servedio \cite[Section~7]{DOS19} mention the covariances of all pairs of letters of the trace as a possible source of further information, and they ask for lower bounds for larger classes of algorithms.
+
+Chen, De, Lee and Servedio \cite{CDLS24} study algorithms that use the traces only through \emph{statistical queries}. A query is a function $f$ with values in $[-1,1]$, and the answer is a number that differs from $\E f(Y(x))$ by at most the \emph{tolerance} $\tau$. If each $f$ depends on at most $c_0n^{1/5}(\log n)^{-2/5}$ \emph{consecutive} letters of the trace, then the tolerance must be below $\exp(-\Omega(n^{1/5}(\log n)^{-2/5}))$ \cite[Theorem~6]{CDLS24}, and this is almost sharp \cite[Theorem~15]{CDLS24}. A query has \emph{size} $k$ if it depends on at most $k$ letters, at arbitrary places. For such queries they write \cite[Section~1.3]{CDLS24}:
+\begin{quote}
+Even the following goal appears to be quite challenging: Show that any SQ algorithm for the worst-case trace reconstruction problem that makes only size-2 queries must have tolerance $\tau=1/n^{\omega(1)}$.
+\end{quote}
+Here SQ stands for statistical query. Statistics of few letters at distant places are important, because the quasipolynomial upper bounds in \cite{BVW,LAI,UQT} are based on them. The means of products of $k$ letters are called $k$-th order statistics in \cite{BVW}, and the joint laws of $k$ letters are called $k$-bit statistics in \cite{CGLSZ}.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+Let $0<q<1$. There is $n_0(q)$ such that for all integers $n\ge n_0(q)$ and $1\le k\le\frac{\log n}{100\log\log n}$ there are two different words $x,y\in\{0,1\}^n$ with the following properties.
+\begin{itemize}
+\item[(a)] For every function $f\colon\{0,1,\blank\}^n\to[-1,1]$ that depends on at most $k$ coordinates
+\[
+|\E f(Y(x))-\E f(Y(y))|\le\exp\bigl(-n^{1/(7k)}\bigr).
+\]
+\item[(b)] For every function $f\colon\{0,1,\blank\}^n\to[-1,1]$ that is a sum of functions each of which depends on at most $k$ coordinates
+\[
+|\E f(Y(x))-\E f(Y(y))|\le\exp\bigl(-n^{1/(8k)}\bigr).
+\]
+\item[(c)] Let $k$ be fixed, let $2^b$ be the smallest power of $2$ that is larger than $k$, and let $\kappa=\frac1{3(2^b-1)}$. Then for $n\ge n_0(q,k)$ the right-hand sides in \textup{(a)} and \textup{(b)} can be replaced by $\exp(-c\,n^\kappa(\log n)^{-2/3})$ with $c=c(q,k)>0$.
+\end{itemize}
+\end{theorem}
+
+The coordinates are arbitrary; they need not be consecutive. In (c) we have $\kappa=\frac13$ for $k=1$, $\kappa=\frac19$ for $k=2$ and $k=3$, $\kappa=\frac1{21}$ for $4\le k\le7$, and in general $\frac1{6k-3}\le\kappa\le\frac1{3k}$.
+
+\begin{corollary}[numbers of traces]\label{cor:traces}
+Let $0<\delta<\frac12$, and let $q$, $n$, $k$ be as in Theorem~\ref{thm:main}. Suppose that an estimator uses only the letters $Y_s$ at $k$ places $s$ of each of $T$ independent traces (beyond the end of a trace it sees a blank). The places are fixed in advance, and they may be different for different traces. If the estimator recovers every $x\in\{0,1\}^n$ with probability at least $1-\delta$, then
+\[
+T\ge(1-2\delta)\exp\bigl(n^{1/(7k)}\bigr).
+\]
+\end{corollary}
+
+\begin{corollary}[statistical queries]\label{cor:SQ}
+Let $0<q<1$, $n\ge n_0(q)$ and $k\ge1$. Suppose that an algorithm uses the traces only through statistical queries of size $k$ with tolerance $\tau$, and that for every $x\in\{0,1\}^n$ and for all answers within the tolerance its output is $x$ with probability larger than $\frac12$.
+\begin{itemize}
+\item[(a)] If $k\le\frac{\log n}{100\log\log n}$, then $\tau<\exp(-n^{1/(7k)})$.
+\item[(b)] If $k=2$, then $\tau<\exp(-n^{1/14})$, and even $\tau<\exp(-c\,n^{1/9}(\log n)^{-2/3})$ with $c=c(q)>0$ if $n$ is large.
+\item[(c)] If $\tau=\exp(-(\log n)^A)$ with $A\ge1$, then $k>\min\bigl\{\frac{\log n}{7A\log\log n},\frac{\log n}{100\log\log n}\bigr\}$.
+\end{itemize}
+\end{corollary}
+
+The algorithm may be randomized, and its queries may depend on the earlier answers. In \cite{CDLS24} the traces are continued by zeros. This is a special case, because a function of $k$ letters of the trace continued by zeros is a function of the same $k$ coordinates of $Y$. Since $\exp(-n^{1/14})$ is smaller than every negative power of $n$ for large $n$, (b) proves the statement quoted above.
+
+\begin{corollary}[size of the statistics]\label{cor:size}
+Let $A\ge1$ and $n\ge n_0(q)$. Suppose that for every pair of different words $x,y\in\{0,1\}^n$ there is a function $f$ as in Theorem~\ref{thm:main}\textup{(b)}, which may depend on the pair, with $|\E f(Y(x))-\E f(Y(y))|\ge\exp(-(\log n)^A)$. Then
+\[
+k\ge\min\Bigl\{\frac{\log n}{8A\log\log n},\,\frac{\log n}{100\log\log n}\Bigr\}.
+\]
+\end{corollary}
+
+In the other direction, \cite[Theorem~2.2]{UQT} shows for fixed $q$ that for every pair of different words the expectations of some product of at most $C(\log n)^2$ letters of the trace (with blanks read as zeros) differ by more than $\exp(-(\log n)^{3+o(1)})$. So, for fixed $A>3$ and large $n$, the least $k$ for which the hypothesis of Corollary~\ref{cor:size} holds lies between $c_A\log n/\log\log n$ and $C(\log n)^2$.
+
+\begin{remark}[lengths of the traces, and places chosen one after another]\label{rem:length}
+After an increase of $n_0(q)$, the bound in Theorem~\ref{thm:main}(a) is also true for every function $f$ of the trace with values in $[-1,1]$ that can be computed as follows: one reads first the length of the trace and then at most $k$ of its letters, one after another, where each place may depend on the length and on the letters that have been read before. So Corollary~\ref{cor:traces} is also true for estimators that know the lengths of all $T$ traces and read at most $k$ letters of each trace, in an arbitrary adaptive way. In particular, for fixed $\delta<\frac12$, fixed $A\ge1$ and large $n$ an estimator that uses at most $\exp((\log n)^A)$ traces and recovers every word of length $n$ with probability at least $1-\delta$ must read at least $c_A\log n/\log\log n$ letters of some trace. The proofs are in Section~\ref{sec:length}.
+\end{remark}
+
+\begin{remark}[constants, and explicit words]\label{rem:const}
+The numbers $7$, $8$ and $100$ have no significance. For every $0<\gamma<\frac16$ there is $c_0=c_0(\gamma)>0$ such that (a) and (b) hold with the bound $\exp(-n^{\gamma/k})$ for $1\le k\le c_0\log n/\log\log n$ and $n\ge n_0(q,\gamma)$. The words of Theorem~\ref{thm:main} are explicit up to a sign pattern, which is found by the pigeonhole principle. With the signs of Thue and Morse one gets explicit words. For these words, fixed $k$ and $n\ge n_0(q,k)$, (a) and (b) hold with the weaker bound $\exp(-c(\log n)^2)$, $c=c(k)>0$. For $k=2$ this is still enough for the statement quoted in Section~\ref{ss:few}. The proofs are at the end of Section~\ref{sec:proof}.
+\end{remark}
+
+\subsection{What was known}\label{ss:known}
+\emph{Single letters.} For $k=1$ the bound in (c) contains the superfluous factor $(\log n)^{-2/3}$; the bounds in \cite{NP17,DOS19} are stronger and sharp. They are proved with polynomials that have coefficients $-1,0,1$ and are small on an arc of the unit circle.
+
+\emph{Consecutive letters.} For fixed $k\ge2$ and consecutive letters the bound of \cite{CDLS24} is stronger than Theorem~\ref{thm:main}. Cheng, Grigorescu, Li, Sudan and Zhu \cite[Theorem~2]{CGLSZ} proved a similar bound for algorithms that are based on smoothed counts of the subwords of at most $n^{1/5}$ consecutive letters of $x$. For $k$ letters at arbitrary places it was known that the tolerance must be at most $C_qkn^{-1/2}$, because a change of the letter in the middle of a word changes the expectations at most by this amount \cite[Claim~24]{CDLS24}.
+
+\emph{Unrestricted estimators.} By Hoeffding's inequality, $C_k\tau^{-2}\log n$ traces are enough to answer all statistical queries of a fixed size $k$ with tolerance $\tau$, with probability close to one. So the lower bound in \eqref{eq:Tn} implies that the tolerance must be below $n^{-c\log\log n}$ for fixed $k$. For $k=2$ this already contains the statement quoted above. Theorem~\ref{thm:main} gives a much smaller tolerance, and its proof does not use \cite{QLB}.
+
+\emph{The upper bound in \eqref{eq:Tn}.} In \cite{UQT} the additional factor has the form $(1+\log\mathsf X)^6$, and it enters only in (4.23). The preceding bounds for $(1+R)E_h$ and $(1+R)4^hA_0$ contain $Y^{t+\alpha-1}$ and $Y^{1+\alpha}$, where $t=\log_27.98$ and $\alpha=0.001$. These exponents are smaller than $2$, and this absorbs the factors $1+\log Y$ there. So in \cite[Theorem~2.2]{UQT} one can replace $B(n,p)$ by $p^{-1}(\log n)\mathsf X(n,p)^2\le C_q(\log n)^3$. This theorem, with the evaluation at a second word as moment functional, separates any two words by the mean of a product of letters of the trace, with an accuracy $\exp(-C_q(\log n)^3)$, and \eqref{eq:Tn} follows. See also \cite[Section~2]{N203}.
+
+\emph{The method.} Our words are modelled on \cite{QLB}: there, too, sign patterns with vanishing moments are used on $b$ nested scales, and only products of at least $2^b$ factors see the difference between the two words; there the factors are likelihood ratios of shorter words. In \cite{QLB} special parts of the words produce the random shifts that are needed. Here the deletions themselves produce them. Theorem~\ref{thm:main} for $k\ge2$ and its corollaries are new as far as we know.
+
+\subsection{Idea of the proof}
+Let $\rho_1<\rho_2<\dots$ be the places of the letters that are not deleted. Then $Y_s=x_{\rho_s}$, and the law of the random walk $(\rho_s)$ does not depend on $x$. The law of $\rho_s$ is smooth on the scale $\sqrt s$.
+
+\emph{One scale.} Let $\sigma\in\{-1,0,1\}^L$ be orthogonal to all polynomials of degree less than $r$. Let $x$ and $y$ be zero except in a middle part of length $L$; there $x$ has ones where $\sigma_c=-1$, and $y$ has ones where $\sigma_c=1$. The difference of the probabilities of $Y_s=1$ for $y$ and for $x$ is $\sum_c\sigma_c\P(\rho_s=a+c)$ with a fixed $a$. This is a combination of differences of order $r$ of a smooth function, so it is very small. But two letters can tell $x$ from $y$, because in general the two sets of ones have different numbers of pairs with a given distance.
+
+\emph{Several scales.} Let $W_0^+=0$ and $W_0^-=1$. Let $W_{j+1}^+$ consist of a long run of copies of $W_j^+$, of $L$ words $W_j^+$ or $W_j^-$ with signs given by $\sigma$, and of another long run of copies of $W_j^+$. In $W_{j+1}^-$ the signs with $\sigma_c\ne0$ are reversed. We claim that the sign of $W_j^\pm$ is invisible for statistics that have fewer than $2^j$ letters in this word. Suppose that this is true for $j$, and consider a statistic that has fewer than $2^{j+1}$ letters in $W_{j+1}^\pm$. At most one of the $L$ words in the middle contains $2^j$ or more of these letters. The signs of all other words are invisible, so we may replace them by $W_j^+$. Then only one word $W_j^{\pm}$ is left in a long run of copies of $W_j^+$, and it matters only through its number $c$. We move this word, together with the letters of the statistic that see it and with all letters that are close to them in the trace. The law of the places is smooth with respect to this motion. So the sum over $c$ is again as small as a difference of order $r$.
+
+With $b$ scales one can treat $k<2^b$ letters. The places are random only on the scale of the square root of the length. Therefore the length of $W_{j+1}^\pm$ must be larger than the square of the length of $W_j^\pm$, and this leads to the power $n^{1/(2^b-1)}$.
+
+\subsection{What remains open}
+The order of $\log T(n)$ in \eqref{eq:Tn} is not known, and Theorem~\ref{thm:main} says nothing about it. For fixed $k\ge2$ we do not know the right order of the tolerance. By Theorem~\ref{thm:main}(c) it must be below $\exp(-n^{\kappa-o(1)})$, and $\exp(-Cn^{1/3})$ is enough already for single letters. We do not know whether statistics of two letters permit a larger tolerance than single letters. The least number of letters for which an accuracy $\exp(-(\log n)^A)$ is possible is also not known; see Corollary~\ref{cor:size}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+All logarithms are natural unless a base is written. $C\ge1$ and $c>0$ are absolute constants, and $C_q\ge1$ and $c_q>0$ depend only on $q$; they can change from line to line. For $u\colon\Z\to\R$ let $\|u\|_1=\sum_{z\in\Z}|u(z)|$ and, for an integer $S\ge1$,
+\[
+(\Delta_Su)(z)=u(z+S)-u(z).
+\]
+
+\subsection{The places of the letters}\label{ss:places}
+Let $\xi_0,\xi_1,\dots$ be independent random variables with $\P(\xi_a=1)=p$ and $\P(\xi_a=0)=q$. Let $\rho_1<\rho_2<\dots$ be the indices $a$ with $\xi_a=1$, and let $\rho_0=-1$. We extend every word $x\in\{0,1\}^n$ by $x_a=\blank$ for $a\ge n$ and put
+\[
+Y_s=x_{\rho_s}\qquad(s\ge1).
+\]
+The letters before the first blank form a trace of $x$, and there are at most $n$ of them. So $Y(x)=(Y_1,\dots,Y_n)$ is the trace continued by blanks. The steps $\rho_s-\rho_{s-1}$ are independent, with $\P(\rho_s-\rho_{s-1}=d)=pq^{d-1}$ for $d\ge1$. Let $\nu_m$ be the law of the sum of $m$ steps, $m\ge1$.
+
+Let $k\ge1$, let $1\le s_1<\dots<s_k$ be places in the trace, and put $s_0=0$. For $\ba=(a_1,\dots,a_k)\in\Z^k$ and $a_0=-1$ let
+\begin{equation}\label{eq:mu}
+\mu(\ba)=\P(\rho_{s_1}=a_1,\dots,\rho_{s_k}=a_k)=\prod_{i=1}^k\nu_{s_i-s_{i-1}}(a_i-a_{i-1}).
+\end{equation}
+If $f(Y)=g(Y_{s_1},\dots,Y_{s_k})$, then
+\begin{equation}\label{eq:Ef}
+\E f(Y(x))=\sum_{\ba}\mu(\ba)\,g(x_{a_1},\dots,x_{a_k}).
+\end{equation}
+The function $\mu$ does not depend on $x$. A sum of $m$ steps is at least $m$. Therefore
+\begin{equation}\label{eq:gaps}
+a_i-a_{i-1}\ge s_i-s_{i-1}\quad(1\le i\le k)\qquad\text{if }\mu(\ba)>0 .
+\end{equation}
+
+\subsection{Smoothness}
+
+\begin{lemma}\label{lem:nu}
+There is a constant $C_q$ such that $\|\Delta_S^i\nu_m\|_1\le\bigl(C_qS\sqrt{i/m}\bigr)^i$ for all integers $S\ge1$ and $1\le i\le m$.
+\end{lemma}
+
+\begin{proof}
+We have $\nu_m(d)=\binom{d-1}{m-1}p^mq^{d-m}$ for $d\ge m$ and $\nu_m(d)=0$ for $d<m$. The quotient $\nu_m(d+1)/\nu_m(d)=qd/(d-m+1)$ does not increase in $d\ge m$. So $\nu_m$ is first nondecreasing and then nonincreasing, and $\|\Delta_1\nu_m\|_1=2\max\nu_m$. As $(\Delta_Su)(z)=\sum_{t=0}^{S-1}(\Delta_1u)(z+t)$, it follows that $\|\Delta_S\nu_m\|_1\le2S\max\nu_m$.
+
+The characteristic function of a step is $\varphi(\theta)=pe^{i\theta}/(1-qe^{i\theta})$, and
+\[
+|\varphi(\theta)|^{-2}=1+\frac{4q}{p^2}\sin^2\frac\theta2\ge1+\frac{4q}{\pi^2p^2}\,\theta^2\qquad(|\theta|\le\pi).
+\]
+So $|\varphi(\theta)|\le e^{-c_q\theta^2}$ for $|\theta|\le\pi$. By Fourier inversion $\max\nu_m\le\frac1{2\pi}\int_{\R}e^{-c_qm\theta^2}d\theta=C_qm^{-1/2}$.
+
+Now write $m=m_1+\dots+m_i$ with integers $m_l\ge\lfloor\frac mi\rfloor\ge\frac m{2i}$. Then $\nu_m$ is the convolution of the $\nu_{m_l}$, and $\Delta_S^i\nu_m$ is the convolution of the functions $\Delta_S\nu_{m_l}$. Hence $\|\Delta_S^i\nu_m\|_1\le\prod_l\|\Delta_S\nu_{m_l}\|_1\le\bigl(2SC_q\sqrt{2i/m}\bigr)^i$.
+\end{proof}
+
+For $J\subset\{1,\dots,k\}$ let $\one_J\in\Z^k$ be the vector with the entries $1$ at the places $i\in J$ and $0$ at the other places. For a fixed integer $S\ge1$ and a function $u$ on $\Z^k$ let
+\[
+(D_Ju)(\ba)=u(\ba+S\one_J)-u(\ba).
+\]
+
+\begin{lemma}\label{lem:group}
+Let $m_0>0$, let $1\le i_-\le i_+\le k$ and $J=\{i_-,\dots,i_+\}$. Suppose that $s_{i_-}-s_{i_--1}\ge m_0$, and that $s_{i_++1}-s_{i_+}\ge m_0$ if $i_+<k$. Then for every integer $1\le r\le m_0$
+\[
+\sum_{\ba\in\Z^k}|(D_J^r\mu)(\ba)|\le\bigl(2C_qS\sqrt{r/m_0}\bigr)^r .
+\]
+\end{lemma}
+
+\begin{proof}
+The numbers $d_i=a_i-a_{i-1}$, $1\le i\le k$, are coordinates on $\Z^k$, and $\mu(\ba)=\prod_i\nu_{s_i-s_{i-1}}(d_i)$ is a product of functions of one variable with $\ell^1$ norm $1$. If $\ba$ is replaced by $\ba+S\one_J$, then $d_{i_-}$ increases by $S$, $d_{i_++1}$ decreases by $S$ if $i_+<k$, and the other $d_i$ do not change. Let $E_1$ and $E_2$ be the corresponding translations of functions in the variables $d_{i_-}$ and $d_{i_++1}$; if $i_+=k$, let $E_2$ be the identity. Then $D_J=E_1E_2-1=E_1(E_2-1)+(E_1-1)$. These operators commute, and so
+\[
+D_J^r=\sum_{i=0}^r\binom riE_1^i\,(E_2-1)^i(E_1-1)^{r-i}.
+\]
+The translation $E_1$ preserves the $\ell^1$ norm. Put $m_1=s_{i_-}-s_{i_--1}$ and $m_2=s_{i_++1}-s_{i_+}$. Up to a translation and a sign, $E_2-1$ acts on $\nu_{m_2}$ as $\Delta_S$. Hence the sum in the lemma is at most
+\[
+\sum_{i=0}^r\binom ri\|\Delta_S^i\nu_{m_2}\|_1\,\|\Delta_S^{r-i}\nu_{m_1}\|_1,
+\]
+where only the term $i=0$ occurs if $i_+=k$. By Lemma~\ref{lem:nu} each product is at most $(C_qS\sqrt{r/m_0})^r$.
+\end{proof}
+
+\subsection{Sign patterns with vanishing moments}
+
+\begin{lemma}\label{lem:sigma}
+\textup{(a)} There is an absolute constant $C_1$ with the following property. For every integer $r\ge1$ and $L=\lceil C_1r^2\log(2r)\rceil$ there is $\sigma=(\sigma_0,\dots,\sigma_{L-1})\in\{-1,0,1\}^L$, $\sigma\ne0$, with
+\begin{equation}\label{eq:van}
+\sum_{c=0}^{L-1}\sigma_cc^i=0\qquad(0\le i<r),\qquad\text{where }0^0=1 .
+\end{equation}
+\textup{(b)} If $\sigma\in\{-1,0,1\}^L$ satisfies \eqref{eq:van} and $\sigma\ne0$, then $L>r$, and there are numbers $\beta_0,\dots,\beta_{L-1-r}$ with $|\beta_l|\le\binom Lr$ such that for every function $H$ on $\{0,\dots,L-1\}$
+\[
+\sum_{c=0}^{L-1}\sigma_cH(c)=\sum_{l=0}^{L-1-r}\beta_l\,(\Delta_1^rH)(l).
+\]
+\end{lemma}
+
+\begin{proof}
+(a) For $v\in\{0,1\}^L$ the number $\sum_cv_cc^i$ is an integer in $[0,L^{i+1}]$. So the vector of these numbers, $0\le i<r$, takes at most $\prod_{i<r}2L^{i+1}\le2^rL^{r^2}$ values. If $C_1$ is large, then $L>r+r^2\log_2L$, and $2^L$ is larger than this number. So two different $v,v'$ give the same vector, and $\sigma=v-v'$ has the required property.
+
+(b) By \eqref{eq:van} the polynomial $\sum_c\sigma_cX^c$ has a zero of order at least $r$ at $X=1$. So it is equal to $(1-X)^rB(X)$ with a polynomial $B(X)=\sum_lB_lX^l$ of degree at most $L-1-r$. As a power series $B(X)$ is the product of $\sum_c\sigma_cX^c$ and $\sum_{i\ge0}\binom{i+r-1}{r-1}X^i$. Hence $|B_l|\le\sum_{i=0}^l\binom{i+r-1}{r-1}=\binom{l+r}r\le\binom Lr$. Comparing coefficients we get
+\[
+\sum_c\sigma_cH(c)=\sum_lB_l\sum_{i=0}^r(-1)^i\binom riH(l+i)=(-1)^r\sum_lB_l\,(\Delta_1^rH)(l).\qedhere
+\]
+\end{proof}
+
+That there are polynomials with coefficients $-1,0,1$ and a zero of high order at $1$ is well known; see \cite{BEK99}.
+
+\subsection{The words}\label{ss:words}
+Let $b,K,r\ge1$ be integers, and let $\sigma\in\{-1,0,1\}^L$, $\sigma\ne0$, satisfy \eqref{eq:van}. Let $W_0^+=0$, $W_0^-=1$ and $S_0=1$. If $W_j^+$ and $W_j^-$ are words of length $S_j$, then for $t\in\{+,-\}$ let
+\begin{equation}\label{eq:W}
+W_{j+1}^t=\underbrace{W_j^+\cdots W_j^+}_{KS_j}\;W_j^{(t,0)}\,W_j^{(t,1)}\cdots W_j^{(t,L-1)}\;\underbrace{W_j^+\cdots W_j^+}_{KS_j},
+\end{equation}
+where $W_j^{(t,c)}$ is $W_j^+$ if $\sigma_c=0$, $W_j^t$ if $\sigma_c=1$, and $W_j^{-t}$ if $\sigma_c=-1$. Both words $W_{j+1}^\pm$ have the length $S_{j+1}=(2KS_j+L)S_j$. By induction $W_j^+\ne W_j^-$ for all $j$, since $\sigma\ne0$. If $L\le K$, then $S_{j+1}\le3KS_j^2$, so $3KS_{j+1}\le(3KS_j)^2$, and therefore
+\begin{equation}\label{eq:Sb}
+S_b\le(3K)^{2^b-1}.
+\end{equation}
+If $S_b\le n$, let $x$ and $y$ be the words $W_b^+$ and $W_b^-$, continued by zeros up to the length $n$:
+\begin{equation}\label{eq:xy}
+x=W_b^+0^{n-S_b},\qquad y=W_b^-0^{n-S_b}.
+\end{equation}
+
+\section{The main estimate}\label{sec:main}
+
+\begin{proposition}\label{prop:main}
+Let $b$, $K$, $r$, $L$, $\sigma$ be as in Section~\ref{ss:words}, and let $k\ge1$ be an integer with $k<2^b$ and $pK\ge10kL$. Suppose that $S_b\le n$, and let $x,y$ be the words \eqref{eq:xy}. Then
+\[
+|\E f(Y(x))-\E f(Y(y))|\le2k^2(2L^2)^b\,\eta,\qquad\eta=L\binom Lr\Bigl(\frac{C_qkr}K\Bigr)^{r/2}+e^{-pK/20},
+\]
+for every function $f\colon\{0,1,\blank\}^n\to[-1,1]$ that depends on at most $k$ coordinates.
+\end{proposition}
+
+In this section the hypotheses of the proposition are in force. We can add places to the statistic, and $Y_s$ is defined for all $s\ge1$; so let $f(Y)=g(Y_{s_1},\dots,Y_{s_k})$ with $1\le s_1<\dots<s_k$. These numbers are fixed from now on, and $\mu$ is the function \eqref{eq:mu}. In sums over $\ba$ and in the definitions of sets of vectors $\ba$ we consider only the $\ba\in\Z^k$ with $\mu(\ba)>0$. By Lemma~\ref{lem:sigma}(b) $L\ge2$; so $pK\ge10kL$ implies $K\ge20$ and $K\ge2L$.
+
+\subsection{Words that contain few places}
+Let $\cL$ be a set of letters that contains $0$ and $1$. A \emph{text} is a function $z$ on $\{0,1,2,\dots\}$ with values in $\cL$. For $\ba$ as above and a set $M$ of nonnegative integers let
+\[
+z(\ba)=(z(a_1),\dots,z(a_k)),\qquad I_M(\ba)=\{i\in\{1,\dots,k\}:a_i\in M\}.
+\]
+We say that a text \emph{carries} a word on a set of consecutive integers if its letters on this set, read from left to right, form the word.
+
+\begin{lemma}\label{lem:few}
+Let $0\le j\le b$ and $\eps_j=2k^2\eta\sum_{0\le i<j}(2L^2)^i$. Let $U$ be a set of $S_j$ consecutive nonnegative integers. Let $z^+$ and $z^-$ be two texts that agree outside $U$ and carry the words $W_j^+$ and $W_j^-$ on $U$. Then for every function $g$ of a set of indices and of $k$ letters, with values in $[-1,1]$,
+\begin{equation}\label{eq:few}
+\biggl|\sum_{\ba:\,|I_U(\ba)|<2^j}\mu(\ba)\Bigl(g\bigl(I_U(\ba),z^+(\ba)\bigr)-g\bigl(I_U(\ba),z^-(\ba)\bigr)\Bigr)\biggr|\le\eps_j .
+\end{equation}
+\end{lemma}
+
+For $j=b$, $U=\{0,\dots,S_b-1\}$, $\cL=\{0,1,\blank\}$ and the words $x$ and $y$, extended by blanks, this gives Proposition~\ref{prop:main}. Indeed, $|I_U(\ba)|\le k<2^b$ for all $\ba$, and $\eps_b\le2k^2(2L^2)^b\eta$.
+
+\emph{Addition.} In \eqref{eq:few} the function $g$ may also depend on the sets $I_M(\ba)$ for finitely many given sets $M$, each of which is disjoint from $U$ or contains $U$. Indeed, the set $\cL$ and the texts outside $U$ are arbitrary. So we can attach to each letter outside $U$ the information to which of the sets $M$ its place belongs. Then $I_U(\ba)$ and the letters determine the sets $I_M(\ba)$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:few}]
+We use induction on $j$. If $j=0$, then for the $\ba$ in the sum no $a_i$ lies in $U$. So $z^+(\ba)=z^-(\ba)$, and the sum is zero.
+
+Let $0\le j<b$, and suppose that the lemma is true for $j$. Let $U$, $z^\pm$ and $g$ be as in the lemma for $j+1$, and put $S=S_j$. By \eqref{eq:W} $U$ is divided into $2KS+L$ sets of $S$ consecutive integers that carry words $W_j^\pm$. Let $B_0,\dots,B_{L-1}$ be the $L$ sets in the middle. For signs $\theta=(\theta_0,\dots,\theta_{L-1})$ let $z^\theta$ be the text that agrees with $z^\pm$ outside $U$, carries $W_j^{\theta_c}$ on $B_c$, and carries $W_j^+$ on each of the other $2KS$ sets. So $z^+$ and $z^-$ are of this form. Their signs with the number $c$ are both $+$ if $\sigma_c=0$; if $\sigma_c\ne0$, the sign is that of $\sigma_c$ for $z^+$ and the opposite one for $z^-$. For texts $z,z'$ and a set $\cA$ of vectors $\ba$ put
+\[
+D_\cA(z,z')=\sum_{\ba\in\cA}\mu(\ba)\Bigl(g\bigl(I_U(\ba),z(\ba)\bigr)-g\bigl(I_U(\ba),z'(\ba)\bigr)\Bigr).
+\]
+We have to estimate $D_\cA(z^+,z^-)$ for $\cA=\{\ba:|I_U(\ba)|<2^{j+1}\}$.
+
+\emph{One sign is changed.} Let $\theta$ and $\theta'$ differ only in the sign with the number $c'$. Let $\cA'\subset\cA$ be defined by conditions on the sets $I_U(\ba),I_{B_0}(\ba),\dots,I_{B_{L-1}}(\ba)$, and suppose that $|I_{B_{c'}}(\ba)|<2^j$ for all $\ba\in\cA'$. Then
+\begin{equation}\label{eq:one}
+|D_{\cA'}(z^\theta,z^{\theta'})|\le\eps_j .
+\end{equation}
+This is the lemma for $j$ with $B_{c'}$ in place of $U$, applied to the function that is equal to $g(I_U(\ba),\cdot)$ if $\ba\in\cA'$ and to $0$ otherwise. By the addition it may depend on $I_U(\ba)$ and on the sets $I_{B_c}(\ba)$.
+
+\emph{At most one word contains many places.} We pass from $z^+$ to $z^-$ by changing the signs with $\sigma_c\ne0$ one after another. Then $D_\cA(z^+,z^-)$ is the sum of the contributions $D_\cA(z^\theta,z^{\theta'})$ of the steps. Consider the step from $z^\theta$ to $z^{\theta'}$ in which the sign with the number $c$ is changed. Let $\cA_c=\{\ba\in\cA:|I_{B_c}(\ba)|\ge2^j\}$. By \eqref{eq:one} the vectors in $\cA\setminus\cA_c$ contribute at most $\eps_j$ to $D_\cA(z^\theta,z^{\theta'})$. If $\ba\in\cA_c$ and $c'\ne c$, then $|I_{B_{c'}}(\ba)|<2^{j+1}-2^j=2^j$. So by \eqref{eq:one} we can replace in $D_{\cA_c}(z^\theta,z^{\theta'})$ all signs with numbers $c'\ne c$ by $+$, one after another and in both texts; this changes the value by at most $2(L-1)\eps_j$. Let $z^*$ be the text $z^\theta$ in which all signs are $+$, let $z^{(c)}$ be the text in which only the sign with the number $c$ is $-$, and let
+\[
+E_c=D_{\cA_c}(z^*,z^{(c)}).
+\]
+After the replacements we have $D_{\cA_c}(z^*,z^{(c)})=E_c$ if $\sigma_c=1$, and $D_{\cA_c}(z^{(c)},z^*)=-E_c$ if $\sigma_c=-1$. So we have $\sigma_cE_c$ in both cases. There are at most $L$ steps. Therefore
+\[
+\Bigl|D_\cA(z^+,z^-)-\sum_{c=0}^{L-1}\sigma_cE_c\Bigr|\le L(2L-1)\eps_j\le2L^2\eps_j .
+\]
+In Section~\ref{ss:move} we shall prove that
+\begin{equation}\label{eq:move}
+\Bigl|\sum_{c=0}^{L-1}\sigma_cE_c\Bigr|\le2k^2\eta .
+\end{equation}
+It follows that $|D_\cA(z^+,z^-)|\le2L^2\eps_j+2k^2\eta=\eps_{j+1}$.
+\end{proof}
+
+\subsection{Moving one word}\label{ss:move}
+We prove \eqref{eq:move} and keep the notation of the last proof. The text $z^*$ carries $2KS+L$ copies of $W_j^+$ on $U$. So it is periodic on $U$ with the period $S$. The text $z^{(c)}$ differs from $z^*$ only on $B_c$, where it carries $W_j^-$; on $U$ it has the form
+\[
+\underbrace{W_j^+\,W_j^+\cdots W_j^+}_{KS}\;\underbrace{W_j^+\cdots W_j^+\;\boxed{W_j^-}\;W_j^+\cdots W_j^+}_{L}\;\underbrace{W_j^+\,W_j^+\cdots W_j^+}_{KS}\,,
+\]
+and the word in the box has the number $c$ among the $L$ words in the middle. We shall move this word.
+
+If $\ba\in\cA_c$, then $I_{B_c}(\ba)$ is not empty, and it consists of consecutive integers, because $a_1<\dots<a_k$. There are at most $k^2$ such sets. So it is enough to prove for each fixed set $I$ that
+\begin{equation}\label{eq:fixedI}
+\Bigl|\sum_{c=0}^{L-1}\sigma_c\sum_{\ba\in\Omega_c}\mu(\ba)\varphi_c(\ba)\Bigr|\le2\eta,
+\end{equation}
+where $\Omega_c$ is the set of all $\ba\in\cA_c$ with $I_{B_c}(\ba)=I$, and
+\[
+\varphi_c(\ba)=g\bigl(I_U(\ba),z^*(\ba)\bigr)-g\bigl(I_U(\ba),z^{(c)}(\ba)\bigr)\in[-2,2].
+\]
+Let $i_0$ be the smallest element of $I$.
+
+\emph{\textup{(i)} The group.} Put $m_0=\frac{pKS^2}{10k}$. By hypothesis $m_0\ge LS^2\ge LS$. Recall that $s_0=0$ and $a_0=-1$. Let $J=\{i_-,\dots,i_+\}$ be the largest set of consecutive integers in $\{0,1,\dots,k\}$ that contains $i_0$ and satisfies $s_i-s_{i-1}<m_0$ whenever $i-1,i\in J$. So
+\begin{equation}\label{eq:isolated}
+s_{i_-}-s_{i_--1}\ge m_0\ \text{ if }i_->0,\qquad s_{i_++1}-s_{i_+}\ge m_0\ \text{ if }i_+<k .
+\end{equation}
+The set $J$ depends only on $i_0$ and on the numbers $s_i$. By \eqref{eq:gaps}
+\begin{equation}\label{eq:far}
+|a_i-a_{i'}|\ge m_0\ge LS\qquad\text{if }\mu(\ba)>0,\ i\in J,\ i'\in\{0,\dots,k\}\setminus J .
+\end{equation}
+If $\ba\in\Omega_c$ and $i\in I$, then $a_i$ and $a_{i_0}$ lie in $B_c$, so $|a_i-a_{i_0}|<S\le m_0$. Hence $I\subset J$ by \eqref{eq:far}.
+
+\emph{\textup{(ii)} Exceptional vectors.} We call $\ba$ exceptional if $a_{i_+}-a_{i_-}>\frac12KS^2$. We claim that
+\begin{equation}\label{eq:exc}
+\sum_{\ba\text{ exceptional}}\mu(\ba)\le e^{-pK/20}.
+\end{equation}
+Let $i_-<i_+$ and $m=s_{i_+}-s_{i_-}$; otherwise there are no exceptional vectors. Then $m\le km_0=\frac1{10}pKS^2$. Put $N=\lfloor\frac12KS^2\rfloor$. The sum in \eqref{eq:exc} is at most the probability that $\rho_{s_{i_+}}-\rho_{s_{i_-}}>N$. This means that fewer than $m$ of the $N$ variables $\xi_a$ that follow the place $a=\rho_{s_{i_-}}$ are equal to $1$. The number of these ones has the binomial law with the parameters $N$ and $p$. As $K\ge20$, we have $N\ge\frac25KS^2$ and $m\le\frac12Np$. By Chernoff's inequality the probability is at most $e^{-Np/8}\le e^{-pKS^2/20}$.
+
+\emph{\textup{(iii)} The motion.} Let $\ba\in\Omega_c$ be not exceptional, and let $0\le c'<L$. For $i\in J$ the distance of $a_i$ from $a_{i_0}\in B_c$ is at most $\frac12KS^2$, and $|(c'-c)S|\le LS\le\frac12KS^2$. By \eqref{eq:W} $U$ contains all integers whose distance from a point of $B_c$ is at most $KS^2$. Hence
+\begin{equation}\label{eq:inU}
+a_i\in U,\qquad a_i+(c'-c)S\in U\qquad(i\in J).
+\end{equation}
+In particular $a_i\ne-1$ for $i\in J$. So $0\notin J$, that is, $J\subset\{1,\dots,k\}$. Let $\ba'=\ba+(c'-c)S\one_J$; the $a_i$ with $i\in J$ are moved by $(c'-c)S$, and the others stay. We claim:
+\begin{equation}\label{eq:motion}
+\ba'\text{ is not exceptional};\qquad\ba'\in\Omega_{c'}\text{ if }\mu(\ba')>0;\qquad\varphi_{c'}(\ba')=\varphi_c(\ba).
+\end{equation}
+The differences $a_i-a_{i'}$ with $i,i'\in J$ do not change. So $\ba'$ is not exceptional. Let $i\in\{1,\dots,k\}\setminus J$. By \eqref{eq:far} the distance of $a_i$ from $a_{i_0}$ is at least $LS$, and its distance from $a'_{i_0}$ is at least $LS-(L-1)S=S$. Since $a_{i_0}\in B_c$, $a'_{i_0}\in B_{c'}$, and both sets consist of $S$ consecutive integers, it follows that $a_i\notin B_c\cup B_{c'}$. As $B_{c'}=B_c+(c'-c)S$, we conclude that $I_{B_{c'}}(\ba')=I_{B_c}(\ba)=I$, and $I_U(\ba')=I_U(\ba)$ by \eqref{eq:inU}. This proves the second claim. Next we compare the letters. We have $z^*(\ba')=z^*(\ba)$, because $z^*$ is periodic on $U$ with the period $S$. If $i\in I$, then $z^{(c')}(a'_i)$ and $z^{(c)}(a_i)$ are the same letter of $W_j^-$. If $i\notin I$, then $a'_i\notin B_{c'}$ and $a_i\notin B_c$, so $z^{(c')}(a'_i)=z^*(a'_i)=z^*(a_i)=z^{(c)}(a_i)$. Hence $z^{(c')}(\ba')=z^{(c)}(\ba)$, and $\varphi_{c'}(\ba')=\varphi_c(\ba)$.
+
+\emph{\textup{(iv)} Summation.} The sets $\Omega_0,\dots,\Omega_{L-1}$ are pairwise disjoint, because $a_{i_0}\in B_c$ for $\ba\in\Omega_c$. So by \eqref{eq:exc} the exceptional vectors contribute at most $2e^{-pK/20}$ to the left side of \eqref{eq:fixedI}. Let $\Lambda\subset\Z^k$ be the set of all $\ba-cS\one_J$, where $0\le c<L$ and $\ba\in\Omega_c$ is not exceptional. By \eqref{eq:motion} there is a function $\varphi\colon\Lambda\to[-2,2]$ with the following property: if $\bbb\in\Lambda$, $0\le c<L$ and $\mu(\bbb+cS\one_J)>0$, then $\bbb+cS\one_J$ is an element of $\Omega_c$ that is not exceptional, and $\varphi_c(\bbb+cS\one_J)=\varphi(\bbb)$. Therefore the vectors that are not exceptional contribute
+\[
+\sum_{\bbb\in\Lambda}\varphi(\bbb)\sum_{c=0}^{L-1}\sigma_c\,\mu(\bbb+cS\one_J).
+\]
+By Lemma~\ref{lem:sigma}(b) with $H(c)=\mu(\bbb+cS\one_J)$ the inner sum is equal to $\sum_{l=0}^{L-1-r}\beta_l\,(D_J^r\mu)(\bbb+lS\one_J)$, where $|\beta_l|\le\binom Lr$. We sum over all $\bbb\in\Z^k$ and apply Lemma~\ref{lem:group}. Its hypotheses hold by \eqref{eq:isolated}, since $0\notin J$ and $r<L\le m_0$. So the contribution of the vectors that are not exceptional is at most
+\[
+2L\binom Lr\Bigl(2C_qS\sqrt{r/m_0}\Bigr)^r=2L\binom Lr\Bigl(\frac{40C_q^2kr}{pK}\Bigr)^{r/2}.
+\]
+This proves \eqref{eq:fixedI}, with a new constant $C_q$ in the definition of $\eta$. The proofs of Lemma~\ref{lem:few} and of Proposition~\ref{prop:main} are complete.\qed
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\emph{The parameters.} Let $2^b$ be the smallest power of $2$ with $2^b>k$. So $2^{b-1}\le k$ and $2^b-1\le2k-1$. Put
+\begin{equation}\label{eq:par}
+K=\Bigl\lfloor\frac{n^{1/(2^b-1)}}3\Bigr\rfloor,\qquad Q=\frac Kk,\qquad r=\Bigl\lfloor\lambda\,\frac{Q^{1/3}}{(\log Q)^{2/3}}\Bigr\rfloor,
+\end{equation}
+and let $L$ and $\sigma$ be as in Lemma~\ref{lem:sigma}(a). Here $\lambda=\lambda(q)\in(0,1]$ is a small constant, and we assume that $Q\ge Q_0(q)$ with a large constant $Q_0(q)$. In particular $r\ge1$, $2r\le Q$ and $L\le2C_1r^2\log(2r)\le2C_1Q^{2/3}$. If $Q_0(q)$ is large, it follows that $pK\ge20kL$. Then also $L\le K$, and \eqref{eq:Sb} gives $S_b\le(3K)^{2^b-1}\le n$. So the words \eqref{eq:xy} are defined, and Proposition~\ref{prop:main} can be applied.
+
+We have $\binom Lr\le(\frac{eL}r)^r$, and therefore
+\[
+L\binom Lr\Bigl(\frac{C_qkr}K\Bigr)^{r/2}\le L\Bigl(\frac{eC_q^{1/2}L}{r^{1/2}Q^{1/2}}\Bigr)^r\le L\Bigl(2eC_1C_q^{1/2}\,\frac{r^{3/2}\log(2r)}{Q^{1/2}}\Bigr)^r\le Le^{-r},
+\]
+if $\lambda$ is small, because $r^{3/2}\log(2r)\le\lambda^{3/2}Q^{1/2}$ by \eqref{eq:par}. Moreover $\frac{pK}{20}\ge\frac{pQ}{20}\ge r$ if $Q_0(q)$ is large. So $\eta\le(L+1)e^{-r}$. As $k\le n$ and $L\le K\le n$, Proposition~\ref{prop:main} yields
+\begin{equation}\label{eq:bound}
+|\E f(Y(x))-\E f(Y(y))|\le2k^2(2L^2)^b(L+1)e^{-r}\le\exp(-r+Cb\log n)
+\end{equation}
+for all functions $f$ with values in $[-1,1]$ that depend on at most $k$ coordinates. In Section~\ref{sec:length} we need that $\eta\le(L+1)e^{-r}$ is also true if $k$ is replaced by $k+1$ in the definition of $\eta$. This holds by the same estimate if $\lambda$ is small enough.
+
+\emph{Proof of \textup{(a)}.} Let $1\le k\le\frac{\log n}{100\log\log n}$, and let $n$ be large. Then $n^{1/(2k)}\ge(\log n)^{50}$, and
+\[
+Q\ge\frac{n^{1/(2k)}}{4k}\ge\frac{n^{1/(2k)}}{4\log n}\ge(\log n)^{48}.
+\]
+So $Q\ge Q_0(q)$ if $n\ge n_0(q)$, and
+\[
+r\ge\lambda\,\frac{Q^{1/3}}{(\log n)^{2/3}}-1\ge c_q\,\frac{n^{1/(6k)}}{\log n}.
+\]
+Now $n^{1/(6k)}=n^{1/(7k)}n^{1/(42k)}$ and $n^{1/(42k)}\ge(\log n)^{100/42}\ge(\log n)^{2.3}$. Hence $r\ge c_qn^{1/(7k)}(\log n)^{1.3}$. On the other hand $b\le1+\log_2k$, so $Cb\log n\le(\log n)^2\le n^{1/(7k)}$. For $n\ge n_0(q)$ we get $r-Cb\log n\ge n^{1/(7k)}$, and \eqref{eq:bound} gives (a).
+
+\emph{Sums of functions.} Let $f\colon\{0,1,\blank\}^n\to[-1,1]$ be a sum of functions each of which depends on at most $k$ coordinates. For $R\subset\{1,\dots,n\}$ and $Y\in\{0,1,\blank\}^n$ let $Y^R$ have the same coordinates as $Y$ at the places in $R$ and zeros at the other places. For every function $f$ on $\{0,1,\blank\}^n$ put
+\[
+f_R(Y)=\sum_{R'\subset R}(-1)^{|R\setminus R'|}f(Y^{R'}).
+\]
+Then $f=\sum_Rf_R$, and $f_R$ depends only on the coordinates in $R$. If $f$ does not depend on some coordinate $s\in R$, then $f_R=0$, because the terms with $R'$ and $R'\cup\{s\}$ cancel. The map $f\mapsto f_R$ is linear. So for our function $f$ we have $f_R=0$ if $|R|>k$. Moreover, $|f_R|\le2^{|R|}$, and $f_\varnothing$ is constant. Let $\eps$ be a bound for the left side of (a) for all functions with values in $[-1,1]$ that depend on at most $k$ coordinates. Then
+\begin{equation}\label{eq:sums}
+|\E f(Y(x))-\E f(Y(y))|\le\sum_{1\le|R|\le k}2^{|R|}\eps\le\sum_{i=1}^k\frac{(2n)^i}{i!}\,\eps\le(4n)^k\eps .
+\end{equation}
+
+\emph{Proof of \textup{(b)}.} Let $k$ be as in (a) and $n$ large. Then $k\log(4n)\le(\log n)^2\le n^{1/(8k)}$ and $n^{1/(7k)}\ge(\log n)^{100/56}n^{1/(8k)}\ge2n^{1/(8k)}$. So (a) and \eqref{eq:sums} give the bound $\exp(k\log(4n)-n^{1/(7k)})\le\exp(-n^{1/(8k)})$.
+
+\emph{Proof of \textup{(c)}.} Let $k$ be fixed. Then $Q\ge c(k)\,n^{1/(2^b-1)}$ for large $n$, and $r\ge c(q,k)\,n^\kappa(\log n)^{-2/3}$. In \eqref{eq:bound} the term $Cb\log n$ is much smaller than $r$, and so is $k\log(4n)$ in \eqref{eq:sums}.\qed
+
+\emph{Proof of Remark~\ref{rem:const}.} Let $0<\gamma<\frac16$, $c_0=\frac14(\frac16-\gamma)$ and $1\le k\le c_0\log n/\log\log n$. Then $n^{(1/6-\gamma)/k}\ge(\log n)^4$ and $n^{1/(2k)}\ge(\log n)^{12}$. As in the proof of (a) we get $r\ge c_qn^{1/(6k)}(\log n)^{-1}\ge c_qn^{\gamma/k}(\log n)^3$ for large $n$. The factors $\exp(Cb\log n)$ and $(4n)^k$ in \eqref{eq:bound} and \eqref{eq:sums} are at most $\exp((\log n)^2)$. So (a) and (b) hold with the bound $\exp(-n^{\gamma/k})$ for $n\ge n_0(q,\gamma)$.
+
+Now let $k$ be fixed, let $b$ and $K$ be as in \eqref{eq:par}, $r=\lfloor\frac14\log_2K\rfloor$ and $L=2^r\le K^{1/4}$. Let $\sigma_c=1$ if the number of ones in the binary expansion of $c$ is even, and $\sigma_c=-1$ if it is odd, $0\le c<2^r$. Then $\sum_c\sigma_cX^c=\prod_{i=0}^{r-1}(1-X^{2^i})$ has a zero of order $r$ at $X=1$, and this implies \eqref{eq:van}. For large $n$ the hypotheses of Proposition~\ref{prop:main} are satisfied, and
+\[
+L\binom Lr\Bigl(\frac{C_qkr}K\Bigr)^{r/2}\le L\Bigl(\frac{L\,(C_qkr)^{1/2}}{K^{1/2}}\Bigr)^r\le K^{1/4}K^{-r/8}.
+\]
+As $K\ge\frac14n^{1/(2^b-1)}$, the bound in Proposition~\ref{prop:main} is at most $\exp(-c(\log n)^2)$ with $c=c(k)>0$, and the factor $(4n)^k$ in \eqref{eq:sums} does not matter.\qed
+
+\section{Proofs of the corollaries}\label{sec:cor}
+
+Let $x$, $y$ be the words of Theorem~\ref{thm:main}.
+
+\emph{Proof of Corollary~\ref{cor:traces}.} Let $\eps=\exp(-n^{1/(7k)})$. The estimator may be randomized. We condition on its random choices, which are independent of the traces. Let $Z_t\in\{0,1,\blank\}^k$ be the letters that it uses of the $t$-th trace. By Theorem~\ref{thm:main}(a), applied to indicator functions, the laws of $Z_t$ for $x$ and for $y$ have total variation distance at most $\eps$. As the traces are independent, the laws of $(Z_1,\dots,Z_T)$ have total variation distance at most $T\eps$. Hence
+\[
+1-\delta\le\P_x[\widehat X=x]\le\P_y[\widehat X=x]+T\eps\le\delta+T\eps ,
+\]
+that is, $T\ge(1-2\delta)/\eps$.\qed
+
+\emph{Proof of Corollary~\ref{cor:SQ}.} (a) Suppose that $\tau\ge\exp(-n^{1/(7k)})$. We answer each query $f$ by $\E f(Y(y))$. By Theorem~\ref{thm:main}(a) this answer is within the tolerance both for $y$ and for $x$. So the output of the algorithm has the same law for $x$ and for $y$. It cannot be equal to $x$ with probability larger than $\frac12$ and to $y$ with probability larger than $\frac12$. This is a contradiction. (b) This is the case $k=2$ of (a), if $n_0(q)$ is large. For the second bound we use Theorem~\ref{thm:main}(c) in the same way. (c) If $k\le\frac{\log n}{100\log\log n}$, then $(\log n)^A>n^{1/(7k)}$ by (a), that is, $k>\frac{\log n}{7A\log\log n}$.\qed
+
+\emph{Proof of Corollary~\ref{cor:size}.} Let $k\le\frac{\log n}{100\log\log n}$; otherwise there is nothing to prove. For the pair of Theorem~\ref{thm:main} we get $\exp(-(\log n)^A)\le\exp(-n^{1/(8k)})$ by (b). So $n^{1/(8k)}\le(\log n)^A$, that is, $k\ge\frac{\log n}{8A\log\log n}$.\qed
+
+\section{The length of the trace}\label{sec:length}
+
+In this section we prove Remark~\ref{rem:length}. Let $x$, $y$ be the words \eqref{eq:xy} with the parameters \eqref{eq:par}, let $\ell$ be the length of the trace, and let $f$ be a function as in Remark~\ref{rem:length}.
+
+\emph{Reduction.} Let $0\le m\le n$. If $\ell=m$, then $f$ is computed by reading at most $k$ letters at places $s\le m$, one after another. These letters are $0$ or $1$, so there are at most $2^k$ possible courses of the computation. Hence $\one_{\{\ell=m\}}f$ is a sum of at most $2^k$ functions of the form $\one_{\{\ell=m\}}g(Y_{s_1},\dots,Y_{s_h})$ with $0\le h\le k$, $1\le s_1<\dots<s_h\le m$ and $|g|\le1$. If $h=0$, the expectation is the same for $x$ and $y$, because the law of $\ell$ does not depend on the word. Let $1\le h\le k$.
+
+\emph{An additional place.} By the definitions in Section~\ref{ss:places}, we have $\rho_{m+1}=n$ if and only if $\ell=m$ and $\xi_n=1$. The variable $\xi_n$ is independent of the trace. Therefore
+\begin{equation}\label{eq:extra}
+p\,\E\bigl(\one_{\{\ell=m\}}g(Y_{s_1},\dots,Y_{s_h})\bigr)=\E\bigl(\one_{\{\rho_{m+1}=n\}}g(x_{\rho_{s_1}},\dots,x_{\rho_{s_h}})\bigr)=\sum_{\ba:\,a_{h+1}=n}\mu(\ba)\,g(x_{a_1},\dots,x_{a_h}),
+\end{equation}
+where $\mu$ is the function \eqref{eq:mu} for the $h+1$ places $s_1<\dots<s_h<s_{h+1}=m+1$. The same is true for $y$.
+
+\emph{The main estimate with one fixed place.} We claim that Lemma~\ref{lem:few}, for these $h+1$ places, remains true if all sums are restricted to the vectors $\ba$ with $a_{h+1}=n$, provided that $U\subset\{0,\dots,n-1\}$. The proof is the same. All sets that occur in the induction lie in $U$. In part (iii) of Section~\ref{ss:move} the places $a_i$, $i\in J$, lie in $U$. So $h+1\notin J$, and the motion does not change $a_{h+1}$. In parts (ii) and (iv) the sums over the restricted set are at most the sums over all vectors. The number $h+1$ of places is at most $k+1$, and by Section~\ref{sec:proof} the hypothesis $pK\ge10(k+1)L$ and the bound $\eta\le(L+1)e^{-r}$ hold also with $k+1$ in place of $k$.
+
+We apply this to $U=\{0,\dots,S_b-1\}$. For all $\ba$ with $a_{h+1}=n$ we have $|I_U(\ba)|\le h<2^b$. So the difference of the sums in \eqref{eq:extra} for $x$ and for $y$ is at most $2(k+1)^2(2L^2)^b(L+1)e^{-r}$. We sum over the at most $2^k$ functions and over $0\le m\le n$, and get
+\[
+|\E f(\text{trace of }x)-\E f(\text{trace of }y)|\le\frac{2^k(n+1)}p\cdot2(k+1)^2(2L^2)^b(L+1)e^{-r}\le\exp\Bigl(-r+Cb\log n+k+\log\frac1p\Bigr).
+\]
+As in the proof of Theorem~\ref{thm:main}(a) this is at most $\eps=\exp(-n^{1/(7k)})$ for $n\ge n_0(q)$, if $n_0(q)$ is large.
+
+\emph{Estimators.} Consider an estimator as in Remark~\ref{rem:length}. We condition on its random choices and replace the $T$ traces of $x$ by traces of $y$, one after another. If all traces except the $t$-th one are fixed, then the indicator function of $\widehat X=x$ is a function of the $t$-th trace that can be computed by reading its length and then at most $k$ of its letters, one after another. So each replacement changes the probability of $\widehat X=x$ by at most $\eps$. Hence $1-\delta\le\P_x[\widehat X=x]\le\P_y[\widehat X=x]+T\eps\le\delta+T\eps$, that is, $T\ge(1-2\delta)\exp(n^{1/(7k)})$. Now let $T\le\exp((\log n)^A)$ and $k\le\frac{\log n}{100\log\log n}$. Then $n^{1/(7k)}\le(\log n)^A+\log\frac1{1-2\delta}\le(\log n)^{A+1}$ for large $n$, and $k\ge\frac{\log n}{7(A+1)\log\log n}$.\qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{CGLSZ}
+
+\bibitem[BEK99]{BEK99} P.~Borwein, T.~Erd\'elyi, G.~K\'os, \emph{Littlewood-type problems on $[0,1]$}, Proc.\ London Math.\ Soc.\ (3) \textbf{79} (1999), no.~1, 22--46.
+
+\bibitem[BVW]{BVW} A.~Burudgunte, P.~Valiant, H.~Wang, \emph{Quasipolynomial trace reconstruction}, unrefereed preprint, arXiv:2607.04073v1, 5~July 2026.
+
+\bibitem[Cha21a]{Cha21a} Z.~Chase, \emph{New lower bounds for trace reconstruction}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021), no.~2, 627--643.
+
+\bibitem[Cha21b]{Cha21b} Z.~Chase, \emph{Separating words and trace reconstruction}, Proceedings of the 53rd Annual ACM SIGACT Symposium on Theory of Computing (STOC 2021), 21--31.
+
+\bibitem[CDLS24]{CDLS24} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local statistical queries}, Approximation, Randomization, and Combinatorial Optimization. Algorithms and Techniques (APPROX/RANDOM 2024), LIPIcs \textbf{317}, 52:1--52:24; arXiv:2407.11177.
+
+\bibitem[CGLSZ]{CGLSZ} K.~Cheng, E.~Grigorescu, X.~Li, M.~Sudan, M.~Zhu, \emph{On $k$-mer-based and maximum likelihood estimation algorithms for trace reconstruction}, IEEE Trans.\ Inform.\ Theory \textbf{71} (2025), no.~4, 2591--2603; arXiv:2308.14993 (theorem number of the arXiv version).
+
+\bibitem[DOS19]{DOS19} A.~De, R.~O'Donnell, R.~A.~Servedio, \emph{Optimal mean-based algorithms for trace reconstruction}, Ann.\ Appl.\ Probab.\ \textbf{29} (2019), no.~2, 851--874; arXiv:1612.03148 (numbers of the arXiv version).
+
+\bibitem[LAI]{LAI} \emph{A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction}, unrefereed preprint without named human authors, 5~October 2026, DOI 10.83295/argy-99np.
+
+\bibitem[N203]{N203} Curated by Paata Ivanisvili, \emph{Sample complexity of worst-case trace reconstruction}, problem sheet N203 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NP17]{NP17} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, Proceedings of the 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2017), 1042--1046; arXiv:1612.03599 (theorem numbers of the arXiv version).
+
+\bibitem[QLB]{QLB} \emph{Quantitative lower bounds for trace reconstruction}, unrefereed preprint without named human authors, 24~September 2026, DOI 10.83295/x4x9-capg.
+
+\bibitem[UQT]{UQT} \emph{Uniform quasipolynomial-time trace reconstruction}, unrefereed preprint without named human authors, 5~October 2026, DOI 10.83295/wutv-gb4e.
+
+\end{thebibliography}
+
+\end{document}

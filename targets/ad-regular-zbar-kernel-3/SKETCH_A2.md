@@ -18,3 +18,32 @@ Phi_t: dPhi_t = lambda_t = e^{tC}d(zbar) - t(u-gamma(t))e^{tC}dz, single valued,
  => gamma is bounded on every generic ray => gamma constant = 0 (Phragmen-Lindelof).
  (d) gamma = 0: positivity: sum_{C(p)=w} |C''(p)|^{-1}|u(p)|^2 = 0 => u(p) = 0 at all critical points => S = zbar + u/C' holomorphic, entire, affine => E in a line. Contradiction.
  CONSEQUENCE if everything can be made rigorous: no non-flat nu with all densities constant => T_K bounded => UR. Answer to N053: NO.
+
+## 2. Algebra for the moments z^k (in progress)
+Functionals (small parameters: true integrals over U; then analytic continuation, N large): A_N(F) = int_U F e^{NC} dz^dzbar, A_N(uF). z-bar = Phi_0.
+Master relation (Stokes) for G = G(z, Phi_S), all t:
+ (R) int_Gamma G dPhi_t = A_t(G_z) + sum_{s in S} [ (t-s) A_{s+t}(u G_{Phi_s}) + (s gamma(s) - t gamma(t)) A_{s+t}(G_{Phi_s}) ].
+ Boundary terms are O(N gamma(N)) x nat.  A_N(z^m) = int_Gamma z^{m+1}/(m+1) dPhi_N ~ N gamma(N) x nat x l(z^{m+1}), l(f) = sum alpha_i f(q_i).
+ GOAL: A_N(z^m) = o(N gamma(N)) nat for every m. Done: m = 0 (from G = Phi_s, two values of s), m = 1 (from G = zPhi_s and Phi_{s1}Phi_{s2}).
+ On a fixed power of z the system is degenerate (solution A_{N-s}(Phi_s) = c e^{bs}); different powers of z must be combined.
+
+## 3. Status of the moment algebra, and two ways to finish
+Set psi(s) = s gamma(s). Relation for T = {s_i}, |T| = n+1, t = N - sum T, x_n(S) = A(z^{m-n}Phi_S), y_n(S) = A(u z^{m-n} Phi_S) (total exponent N):
+   (m-n) x_{n+1}(T) + sum_{i in T} [ (t-s_i) y_n(T\i) + (psi(s_i)-psi(t)) x_n(T\i) ] = boundary term (size g(t) prod g(s_i) nat).
+Leading order N -> infinity, s_i fixed, gamma(N-s) = gamma(N) r, r = e^{-bs}: product weights theta_i(ds_i) with moments int r^p dtheta_i = 0 (p < i), != 0 (p = i) annihilate all unknowns except X = A_N(z^m). So X = 0 at leading order for every m. (Checked by hand m = 1, 2.)
+Problem: other unknowns are not bounded a priori (kernel of the leading order system for m = 2), so exact elimination is needed. Losses N^c, e^{eps N} are harmless if gamma grows exponentially.
+Way I: exact elimination with s_i = sigma_i N, sigma_i > 0 generic (sizes e^{b sigma N} well separated).
+Way II (monodromy): top level of int_Gamma e^{NC}dz vanishes to all orders => sum_i eps_i (z_{i,+}(w) - z_{i,-}(w)) = 0 for the local branches of C^{-1}; same for squares (m = 1). Such finite relations sum n_j z_j(w) = const persist under analytic continuation along all paths; since |z_j'(w)| ~ d(z_j), the two largest scales d(z_j) must be comparable along every path. k = 2 critical points: contradiction from m = 0, 1.
+
+## 4. KEY SIMPLIFICATION: planar duality of loops (needs only the law (L), no multilinear identities)
+Setting: nu uniformly non-flat, gamma entire. For a critical value w of C: q_1..q_K the zeros of C' over w, C = w - tau^2, z = q_i + alpha_i tau + ..., alpha_i != 0.
+For a direction phi let L(phi) in Z^K be the group of the coefficient vectors eps = (eps_i) of closed cycles in {Re(e^{i phi}C) <= Re(e^{i phi}w)} which touch the level only at the q_i (eps_i = passages through q_i, orientation by e^{-i phi/2}alpha_i).
+(D) DUALITY: loops for phi and for phi+pi have intersection number 0 = sum eps_i eps'_i, and rank L(phi) + rank L(phi+pi) = K. So L(phi+pi) = L(phi)^perp (for phi with no other critical value on the level of w). L is locally constant in such phi.
+Law (L) + steepest descent: for eps in L(phi):  gamma(t) sum eps_i alpha_i - sum eps_i alpha_i u(q_i) = O((1+|gamma|)/|t|), t = r e^{i phi}.
+ (i) phi with gamma unbounded:  alpha perp L(phi).
+ (ii) phi with gamma -> b_0:    (alpha_i (u(q_i)-b_0)) perp L(phi).
+ If gamma is unbounded for phi and for phi+pi: alpha perp everything: contradiction. If gamma is bounded for both: u(q_i) = b_0 for all i.
+ => gamma bounded in all directions (gamma = 0): u = b_0 at all critical points, S = zbar + (u-b_0)/C' entire, contradiction.
+ => otherwise the directions split into two half circles, right: unbounded, left: bounded; special directions +-pi/2 (after rotation: gamma ~ e^{bt}, b > 0).
+ If w has no other critical value on its level at phi = pi/2, then L(pi/2-0) = L(pi/2+0) = L(-pi/2+0)^perp, so alpha perp everything: contradiction. HENCE every critical value w has a partner w' != w with Im w' = Im w, and at phi = pi/2 the critical points lie on closed curves on which Im C is constant ("perfect cells").
+ Then (to be done): perfect cells at all points and scales contradict osc C = O(1) on good curves (P5).

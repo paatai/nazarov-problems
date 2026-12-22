@@ -1,0 +1,8 @@
+A.2: min of (E[psi(v')+psi(v*')]-(8/7)psi(v))/psi(v) = 0.0000 [>=0]
+(A.10): min of normalized (left side - right side) = 0.00001 [>=0]; case z*<=min(z,N)/100: min I/Lambda_N = 0.3203 [>=1/6]
+(A.12): largest relative defect 3.0e-07 [0]
+(A.13): sup of the two ratios 7.500, 3.141 [bounded]; largest N d/dN chi_N / N^(1/2) = 0.0e+00 [<=0]
+Step 3 of Lemma A.1: sup of error/(|v*| z^2/(N+z)) = 3.26 [bounded]; error for v* close to 0, relative 1.5e-04 [0]
+A.4: min over z of int_1^inf N^(-7/8) Lambda_N(z) dN / z^(9/8) = 0.602 [>=1/9]
+A.4 (4): recursion with C_3=1, B_1=B_2=1: C_4 = 4.556, K_0 = 9.11, max B_k k^2/(omega_0 K_0^k) = 1.000 [<=1]; true growth rate 4.98
+stronger form, (vi): min of (production of |xi| - (m_2/4-1/(4 rho)-2))/(m_2+1) = 0.0910 [>=0]; W' minus its bound, normalized, max -0.0000 [<=0]; largest density in the samples 1.5e+08

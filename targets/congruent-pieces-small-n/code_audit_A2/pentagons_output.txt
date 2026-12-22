@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+pentagons with arbitrary angles: plantri -a n+3 | tri_del 5 | sort -u | enum 5   (n = 8 : no graph)
+k=5 n=9: plane graphs read 1; with a marked face, up to isomorphism: 1; patterns of flat angles 1; labellings with possible angles 4; also with possible lengths 4; systems 4
+   1 x angles: (0,0,0,0,2)=180 (0,0,0,3,0)=360 (0,1,1,0,1)=360 (0,3,0,0,0)=360 (1,0,0,0,0)=60 (1,0,2,0,0)=360 (1,1,0,0,0)=180  sides: s1=s2 s1=s5 s2=s5 s3=s4
+   1 x angles: (0,0,0,0,3)=360 (0,0,3,0,0)=360 (0,1,0,1,1)=360 (0,2,0,0,0)=180 (1,0,0,0,0)=60 (1,0,0,0,1)=180 (1,0,0,2,0)=360  sides: s1=s4 s1=s5 s2=s3 s4=s5
+   1 x angles: (0,0,0,0,3)=360 (0,1,0,0,1)=180 (0,1,1,1,0)=360 (1,0,0,0,0)=60 (1,0,0,0,1)=180 (1,0,1,1,0)=360  sides: s1=s2 s1=s3 s1=s4 s1=s5 s2=s3 s2=s4 s2=s5 s3=s4 s3=s5 s4=s5
+   1 x angles: (0,0,1,1,1)=360 (0,1,0,0,1)=180 (0,3,0,0,0)=360 (1,0,0,0,0)=60 (1,0,1,1,0)=360 (1,1,0,0,0)=180  sides: s1=s2 s1=s3 s1=s4 s1=s5 s2=s3 s2=s4 s2=s5 s3=s4 s3=s5 s4=s5
+k=5 n=10: plane graphs read 10; with a marked face, up to isomorphism: 4; patterns of flat angles 7; labellings with possible angles 1; also with possible lengths 0; systems 0
+k=5 n=11: plane graphs read 127; with a marked face, up to isomorphism: 36; patterns of flat angles 212; labellings with possible angles 6; also with possible lengths 0; systems 0
+k=5 n=12: plane graphs read 799; with a marked face, up to isomorphism: 215; patterns of flat angles 4304; labellings with possible angles 13; also with possible lengths 0; systems 0
+k=5 n=13: plane graphs read 4261; with a marked face, up to isomorphism: 1193; patterns of flat angles 77295; labellings with possible angles 28; also with possible lengths 0; systems 0

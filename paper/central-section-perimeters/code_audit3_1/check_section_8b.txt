@@ -1,0 +1,5 @@
+(8.4): largest relative error on 20 great circles: 2.9e-07
+(d) degree 2: int H (Delta+2)phi = 2.606911417719, int (|grad f|^2 - det Hess f) phi = 2.606911417719
+(d) degree 4: int H (Delta+2)phi = 1.094109623948, int (|grad f|^2 - det Hess f) phi = 1.094109623948
+(d) degree 6: int H (Delta+2)phi = 3.489110934824, int (|grad f|^2 - det Hess f) phi = 3.489110934825
+(d) degree 8: int H (Delta+2)phi = -2.364026399930, int (|grad f|^2 - det Hess f) phi = -2.364026399931

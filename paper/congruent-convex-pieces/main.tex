@@ -1,0 +1,1024 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Dividing an equilateral triangle into congruent convex pieces},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\sq}{\mathsf{q}}
+\newcommand{\dg}{^\circ}
+\newcommand{\dD}{\partial\Delta}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\sgn}{sgn}
+
+\begin{document}
+
+\title[Dividing an equilateral triangle]{Dividing an equilateral triangle\\ into congruent convex pieces}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52C20; Secondary 05B45, 11R18, 52B45, 52A38}
+\keywords{Dissection, congruent pieces, equilateral triangle, tiling, convex quadrilateral, convex pentagon, group of directions, mixed area, reduction modulo $p$}
+
+\begin{abstract}
+Nazarov asked for which $n$ an equilateral triangle can be divided into $n$ congruent polygons. We consider the case in which the pieces are convex; they may be reflected, and they need not meet edge to edge. We prove that the pieces are then triangles or quadrilaterals, for every $n\ge2$, and we give a short list of the possible angles of the quadrilaterals. We prove that there is no such division if $n=p$ or $n=2p$ with a prime number $p\ge5$. So $7$, $10$, $11$, $13$, $14$, $17$ and $19$ are impossible with convex pieces, and of the numbers up to $20$ only $15$ and $20$ remain undecided. For triangular pieces and $n=p$ this is a theorem of Beeson, and for $n=5$ it was obtained by Z.~He. The proof uses homomorphisms from the group of directions to the roots of unity, the rigidity of a dissection with given angles, and reduction modulo $p$. One step, the list of the possible angles of pentagons, is computer-assisted. For $n=7$ we also give a second proof, by an enumeration of all combinatorial types. For pieces that are not convex or not connected the question remains open, in particular for $n=7$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Problem~2 of Nazarov's list of unsolved problems \cite{Naz} reads as follows.
+\begin{quote}
+Divide a triangle into congruent pieces. For which integer $n$ is it possible to divide an equilateral triangle into $n$ congruent polygons (not necessarily connected)?
+\end{quote}
+In this paper the pieces are convex. Let $\Delta$ be a closed equilateral triangle. A \emph{dissection of $\Delta$ into $n$ congruent convex pieces} is a representation $\Delta=T_1\cup\dots\cup T_n$, where the $T_i$ are closed convex sets with interior points, their interiors are pairwise disjoint, and any two of them are images of each other under an isometry of the plane. Reflections are allowed. The pieces need not meet edge to edge: a corner of one piece may lie in the interior of a side of another piece. The pieces are automatically polygons (Section~\ref{ss:polygons}). A convex $k$-gon has exactly $k$ corners, and its angles lie strictly between $0\dg$ and $180\dg$.
+
+We measure angles in degrees and omit the degree sign in lists of angles. Round brackets, as in $(60,90,120,90)$, mean that the angles are listed in their cyclic order; curly brackets, as in $\{30,90,120,120\}$, mean that the order is not specified.
+
+\subsection{Results}\label{ss:results}
+
+\begin{theorem}\label{t:sides}
+Suppose that an equilateral triangle is dissected into $n\ge2$ congruent convex pieces.
+\begin{enumerate}
+\item[(a)] The pieces are triangles or quadrilaterals.
+\item[(b)] If the pieces are quadrilaterals, then up to a reflection their angles are $(60,\theta,120,180-\theta)$ with $0<\theta\le90$, or $(60,90,90,120)$, or $(60,30,150,120)$, or they form one of the sets
+\[
+\{30,90,120,120\},\quad\{20,80,120,140\},\quad\{15,90,120,135\},\quad\{30,45,120,165\}.
+\]
+\end{enumerate}
+\end{theorem}
+
+The first family in (b) contains the trapezoid $(60,60,120,120)$ and the kite $(60,90,120,90)$. For $30<\theta\le90$ it occurs already with $n=3$: three segments from the centre of the triangle to its three sides that form angles of $120\dg$ with each other cut the triangle into three such quadrilaterals. The angles $(60,90,90,120)$ occur with $n=6$: cut the three trapezoids obtained for $\theta=60$ into halves. We do not know whether the other angles in (b) occur. For triangular pieces the possible angles were determined by Laczkovich; see Theorem~\ref{t:lac} below.
+
+\begin{theorem}\label{t:main}
+Let $p\ge5$ be a prime number. An equilateral triangle cannot be dissected into $p$ or into $2p$ congruent convex pieces.
+\end{theorem}
+
+\begin{corollary}\label{c:twenty}
+Let $1\le n\le20$. There is a dissection of an equilateral triangle into $n$ congruent convex pieces if $n\in\{1,2,3,4,6,8,9,12,16,18\}$. There is none if $n\in\{5,7,10,11,13,14,17,19\}$.
+\end{corollary}
+
+We do not know the answer for $n=15$ and $n=20$.
+
+\subsection{What was known}\label{ss:known}
+An equilateral triangle can be cut into $m^2$ equilateral triangles, and each of these into $2$, $3$ or $6$ congruent triangles. So the numbers $m^2$, $2m^2$, $3m^2$ and $6m^2$ occur, with triangular pieces. Laczkovich \cite{Lac1,Lac2} found infinitely many other triangles that tile an equilateral triangle. There are also dissections into trapezoids that consist of $m$ unit triangles in a row of a triangular grid: for $m=5$ and $n=5j^2$, $j\ge6$ (a result of M.~Reid, reported in \cite{MO1}), and, by public but unrefereed computations \cite{QA2,Sic}, for $m=7$ and $n=7j^2$, $j\ge36$. So $5j^2$ and $7j^2$ occur for all large $j$, although $5$ and $7$ do not occur by Theorem~\ref{t:main}.
+
+\emph{Triangular pieces.} Beeson proved that no triangle can be cut into $7$ or $11$ congruent triangles \cite{Bee1}, and that an equilateral triangle cannot be cut into a prime number $n>3$ of congruent triangles \cite{Bee2}; see also \cite[Theorem~3]{BR}. This is Theorem~\ref{t:main} for triangular pieces and $n=p$. We have not found the case $n=2p$ for triangular pieces in the literature, but it follows at once from Laczkovich's list of the possible triangles (Theorem~\ref{t:lac} below) and \cite[Corollary~1]{Bee2}, which is based on a theorem of J.~P.~Harries. So for triangular pieces Theorem~\ref{t:main} is known in substance. We include a proof because it is short. Its main identity is the ``coloring equation'' of \cite{Bee2}, and it is used in a similar way.
+
+\emph{Pieces with more than four sides.} If $k\ge6$, then a triangle is not a union of convex $k$-gons with disjoint interiors, congruent or not; see Bernheim and Motzkin \cite[Theorem~5]{BM}. It is a union of nine, but not of fewer, convex pentagons with disjoint interiors \cite{QA6}. In 2025 P.~Majer asked whether a triangle can be dissected into congruent $m$-gons with $m>4$. According to the reply in \cite{MO3}, no such dissection with convex pieces was known, and it was not known to be impossible. Theorem~\ref{t:sides}(a) settles this for convex pieces of an equilateral triangle.
+
+\emph{Five pieces.} For $n=5$ and convex pieces the question was asked in 2020 \cite{QA5}. The author of the question noted that the pieces are polygons, and proved in an answer that they are not pentagons. Z.~He \cite{He} (unrefereed preprint) excluded five congruent quadrilaterals by an enumeration.
+
+\emph{Other polygons.} Soifer's book \cite{Soi} is devoted to related questions for general triangles. It contains the theorem that $n$ is a square if and only if every triangle can be cut into $n$ congruent triangles, and Erd\H{o}s's question for which $n$ this is possible for at least one triangle. For the square instead of the triangle there is a conjecture of Yuan, Zamfirescu and Zamfirescu \cite{YZZ} and of Rao, Ren and Wang \cite{RRW}: if a square is dissected into an odd number of congruent convex pieces, then the pieces are rectangles. It was proved for $5$ pieces in \cite{YZZ}, and for $7$ and $9$ pieces by Maldonado and Rold\'an-Pensado \cite{MR}, who enumerated graphs in a way similar to our Section~\ref{s:seven}.
+
+As far as we know, the following is new: Theorem~\ref{t:sides}, except for the bound $k\le5$, and Theorem~\ref{t:main} for quadrilaterals and $n\ne5$.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Counting the angles at the vertices of the dissection leaves a short list of possible angles of the pieces. For pentagons this is a finite computation. The pentagons that survive are then excluded by looking at the pieces near one corner of the triangle: these are forced, and after at most five pieces one gets a contradiction.
+
+Let now $n$ be $p$ or $2p$ and let the pieces be quadrilaterals. Let $\chi$ be a homomorphism from the group generated by the directions of all sides to the complex numbers of modulus $1$ with $\chi(-1)=-1$ and $\chi(e^{2\pi i/3})=1$. If one adds $\chi(\text{direction})\cdot\text{length}$ over the boundaries of all pieces, traversed counterclockwise, then everything in the interior cancels, and the boundary of the triangle gives $3L$, where $L$ is its side. On the other hand, the sum over one piece is $\chi$(rotation of the piece) times a fixed linear form in the side lengths, or its conjugate. For the angles $(60,\theta,120,180-\theta)$, with a few exceptional values of $\theta$, a variant of this argument and the formula for the area give two integers $N_1,N_{-1}$, each a sum of $n$ signs, with $N_1N_{-1}=3n$. If $n=2p$, both are even, which is impossible. If $n=p$, then one of them is $p$, so all its signs are equal. Then all vertices are of known types, and this contradicts the shape of the pieces. For the finitely many exceptional angles the side lengths lie in a fixed number field. There we compare the numbers modulo $p$ and use the following rigidity: for given angles, the side lengths of the pieces are determined up to a common factor by the linear relations that hold along the segments of the dissection. This follows from the equality case of Minkowski's inequality for mixed areas.
+
+\subsection{Computations}\label{ss:comp}
+The proof of Theorem~\ref{t:sides}, and with it the proof of Theorem~\ref{t:main}, uses one computation in exact rational arithmetic, described in the proof of Proposition~\ref{p:pent}. Section~\ref{s:special} contains two small tables that can be checked by hand; we checked them by exact computer algebra. The second proof for $n=7$ in Section~\ref{s:seven} is a longer computation. The programs and their outputs are in the directory \texttt{code} that accompanies this paper: \texttt{pentagon\_angles.py} for Proposition~\ref{p:pent}, \texttt{tables.py} for Section~\ref{s:special}, \texttt{types.cpp} and \texttt{search.cpp} for Section~\ref{s:seven}, and \texttt{check\_formulas.py}, which checks the closed formulas of Sections~\ref{s:pent}--\ref{s:thirty} symbolically. The computations of Proposition~\ref{p:pent} and of Section~\ref{s:seven} were repeated with independently written programs, with the same results.
+
+\subsection{What remains open}\label{ss:open}
+The original question allows pieces that are not convex or not connected. Then nothing is known to be impossible; $n=5$ is possible with disconnected pieces \cite{Pat}, and $n=7$ is open. For convex pieces the smallest open cases are $n=15$ and $n=20$. For composite $n$ the equation $N_1N_{-1}=3n$ has other solutions, for example $5\cdot9=3\cdot15$, and our method does not exclude them. We also do not know which of the angles in Theorem~\ref{t:sides}(b) with $\theta\le30$ occur.
+
+\section{Vertices, walls and rigidity}\label{s:walls}
+
+\subsection{The pieces are polygons}\label{ss:polygons}
+Let $\Delta$ be dissected into $n\ge2$ congruent convex pieces $T_1,\dots,T_n$. For $i\ne j$ there is a line that separates $T_i$ from $T_j$. Let $H_{ij}$ be the closed half-plane bounded by this line that contains $T_i$. The convex polygon $K_i=\Delta\cap\bigcap_{j\ne i}H_{ij}$ contains $T_i$, and no interior point of $K_i$ belongs to a $T_j$ with $j\ne i$. Since the pieces cover $\Delta$, the interior of $K_i$ is contained in $T_i$, and therefore $T_i=K_i$.
+
+So all pieces are congruent to one convex $k$-gon $Q$, $k\ge3$. The corners of $Q$ are numbered $1,\dots,k$ counterclockwise, and $\alpha_j$ is the angle at the corner $j$. The \emph{side} $j$ joins the corners $j$ and $j+1$ (numbers modulo $k$); its length is $s_j>0$, and $s=(s_1,\dots,s_k)$. For every piece $T$ we fix an isometry that maps $Q$ onto $T$. We call $T$ \emph{direct} if it preserves the orientation and \emph{reflected} otherwise. The corners and sides of $T$ get the numbers of the corresponding corners and sides of $Q$. If we replace $Q$ by its mirror image, then direct and reflected pieces are exchanged.
+
+\subsection{Vertices}\label{ss:vertices}
+A \emph{vertex} is a point that is a corner of some piece. If a piece contains the vertex $v$, but not as a corner, then $v$ lies in the relative interior of a side of this piece; we say that the piece is \emph{flat at $v$}. There are three kinds of vertices: the three corners of $\Delta$; the \emph{half vertices}, that is, the vertices in the open sides of $\Delta$ and the inner vertices at which a piece is flat (at most one piece is flat at an inner vertex); and the \emph{full vertices}, that is, all other inner vertices. The angles of the pieces that have a corner at $v$ have the sum $\tau(v)=60\dg$, $180\dg$ and $360\dg$, respectively. The \emph{type} of $v$ is the vector $m(v)=(m_1,\dots,m_k)$, where $m_j$ is the number of corners with the number $j$ at $v$. We also write a type as the collection of the angles, for example $\{60,120\}$. Then
+\begin{equation}\label{e:types}
+\sum_vm(v)=n\,(1,\dots,1),\qquad\sum_jm_j(v)\alpha_j=\tau(v).
+\end{equation}
+In particular the angles are \emph{balanced}:
+\begin{equation}\label{e:balance}
+\text{if }w\in\R^k\text{ and }\sum_jw_j=0,\text{ then }\sum_vw\cdot m(v)=0 .
+\end{equation}
+
+\begin{lemma}\label{l:count}
+Let $H$ and $F$ be the numbers of half and full vertices. For a vertex $v$ at which $c$ corners meet, put $e(v)=c-1$, $c-2$, $c-3$ if $v$ is a corner of $\Delta$, a half vertex, a full vertex, respectively, and let $E=\sum_ve(v)$. Then $e(v)\ge0$ and
+\[
+F=n(k-4)+1+E,\qquad H=n(6-k)-3-2E .
+\]
+Hence $k\le5$. If $k=4$, there is a full vertex with exactly three corners; if $k=5$, there are at least $n+1$ such vertices.
+\end{lemma}
+
+\begin{proof}
+All angles are less than $180\dg$, so $e(v)\ge0$. The sum of all angles gives $n(k-2)=1+H+2F$, and the number of all corners is $nk=3+2H+3F+E$. We solve for $F$ and $H$. If $k\ge6$, then $H<0$, which is impossible. A full vertex with more than three corners contributes at least $1$ to $E$; so at least $F-E=n(k-4)+1$ full vertices have exactly three corners.
+\end{proof}
+
+\subsection{Walls}\label{ss:walls}
+The vertices divide the union of the boundaries of the pieces into finitely many segments, the \emph{edges}. Every edge in the interior of $\Delta$ is contained in a side of exactly two pieces, one on each side of the edge. At an inner half vertex $v$ exactly two edges lie on the flat side at $v$, and we call them continuations of each other. In this way the edges in the interior of $\Delta$ are joined to chains. Consecutive edges of a chain have the same direction, so a chain forms a segment; we call it a \emph{wall}. So a wall ends at a point $v$ if and only if $v\in\dD$, or $v$ is a full vertex, or $v$ is an inner half vertex and the flat side at $v$ does not lie along the wall.
+
+Let $W$ be a wall, and give it one of its two directions. The pieces that have an edge of $W$ on their boundary lie on the left or on the right of $W$. At an interior vertex of $W$ exactly one of the two sides of $W$ is flat, and all corners at this vertex lie on the other side. At an end of $W$ no piece is flat along $W$. So $W$ is the union of complete sides of the left pieces, and also the union of complete sides of the right pieces. Let $\delta_j(W)$ be the number of sides $j$ on the left of $W$ minus the number of sides $j$ on the right. Then
+\begin{equation}\label{e:wall}
+\sum_{j=1}^k\delta_j(W)\,s_j=0 .
+\end{equation}
+In the same way each side $S$ of $\Delta$ is the union of complete sides of pieces. If $x_j(S)$ is the number of sides $j$ on $S$, then $L=\sum_jx_j(S)s_j$, where $L$ is the side of $\Delta$. Every side of every piece lies on exactly one wall or on exactly one side of $\Delta$.
+
+A convex piece has at most one side on a given line. Hence
+\begin{equation}\label{e:few}
+\sum_j|\delta_j(W)|\le n .
+\end{equation}
+
+A corner of $Q$ is called \emph{low} if it occurs at a half vertex or at a corner of $\Delta$. We say that an angle is low if a corner with this angle is low. The following three facts will be used many times.
+\begin{equation}\label{e:low1}
+\begin{minipage}{0.86\textwidth}
+If a side of a piece lies on $\dD$, then both of its ends are low. If a single piece fills the angle at a corner of $\Delta$, then both of its sides at this corner lie on $\dD$; so the two neighbours of the corresponding corner of $Q$ are low.
+\end{minipage}
+\end{equation}
+\begin{equation}\label{e:low2}
+\begin{minipage}{0.86\textwidth}
+Let two pieces have a corner at the same point, and let a side of the first and a side of the second piece start at this point in the same direction. If the first of these sides is shorter than the second one, then the other end of the first side is low.
+\end{minipage}
+\end{equation}
+\begin{equation}\label{e:low3}
+\begin{minipage}{0.86\textwidth}
+Suppose that a side of a piece $T$ does not lie on $\dD$ and that walls end at both of its ends. Then this side alone forms one side of a wall $W$, the other side of $W$ is a union of complete sides of pieces with the same total length, and the vertices in the interior of $W$ are half vertices at which $T$ is flat.
+\end{minipage}
+\end{equation}
+In \eqref{e:low3}, ``walls end at both of its ends'' means that each end lies on $\dD$, or is a full vertex, or is a half vertex whose flat side is not along the side considered. For \eqref{e:low2} note that the end of the shorter side lies in the relative interior of the longer one, so it is a half vertex.
+
+\subsection{The area identity and rigidity}\label{ss:rigid}
+We identify the plane with $\CC$. Let $u_1=1$ and $u_{j+1}=u_je^{i(180\dg-\alpha_{j+1})}$. After a rotation of $Q$, these are the directions of the sides of $Q$, traversed counterclockwise. Let
+\[
+\cC=\Big\{v\in\R^k:\ \sum_jv_ju_j=0\Big\},\qquad \cV=\Big\{v\in\R^k:\ \sum_j\delta_j(W)v_j=0\text{ for all walls }W\Big\}.
+\]
+Then $\dim\cC=k-2$ and $s\in\cC\cap\cV$. For $v\in\R^k$ let
+\[
+A(v)=\frac2{\sqrt3}\sum_{i<j}v_iv_j\im(\bar u_iu_j).
+\]
+If $v\in\cC$ and all $v_j>0$, then $\frac{\sqrt3}4A(v)$ is the area of the convex polygon with the side lengths $v_j$ and the directions $u_j$. So $A$ measures areas in units of the equilateral triangle with side $1$. For a piece $T$ let $d_T(j)$ be the direction of its side $j$ when $\partial T$ is traversed counterclockwise, and put $\rho_T=d_T(1)$. The isometry from $Q$ to $T$ is $z\mapsto\rho z+\text{const}$ or $z\mapsto-\rho\bar z+\text{const}$ with $|\rho|=1$. In the second case the image of the side $j$ has the direction $-\rho\bar u_j$, but it is traversed clockwise around $T$. Hence $\rho=\rho_T$ and
+\begin{equation}\label{e:dirs}
+d_T(j)=\rho_Tu_j\ \text{ if $T$ is direct},\qquad d_T(j)=\rho_T\bar u_j\ \text{ if $T$ is reflected}.
+\end{equation}
+
+\begin{lemma}\label{l:area}
+Let $v\in\cC\cap\cV$. Then the numbers $\sum_jx_j(S)v_j$ for the three sides $S$ of $\Delta$ are equal, and if $L(v)$ is their common value, then $nA(v)=L(v)^2$. In particular $nA(s)=L^2$.
+\end{lemma}
+
+\begin{proof}
+Give every wall one of its two directions, and direct the sides of $\Delta$ counterclockwise. Let $W$ be a wall with the direction $d$. For an end point $x$ of a side of a left piece on $W$ let $\pi(x)$ be the sum of the numbers $v_j$ over the sides (with the number $j$) on the left of $W$ that precede $x$. For the end points of the sides of the right pieces define $\pi(x)$ in the same way with the right pieces. An interior vertex of $W$ is an end point of sides on one side of $W$ only, and at the last point of $W$ the two definitions agree because $v\in\cV$. So $\pi$ is well defined on the vertices on $W$. For a side of $\Delta$ define $\pi$ in the same way. If an edge $e$ of $W$ (or of a side of $\Delta$) goes from the vertex $x$ to the vertex $y$ in the direction $d$, put $D(e)=(\pi(y)-\pi(x))d$, and let $D(-e)=-D(e)$ for the reversed edge. If we traverse the side $j$ of a piece $T$ counterclockwise around $T$, then the sum of $D$ over its edges is $v_jd_T(j)$. By \eqref{e:dirs} and $v\in\cC$ the sum of $D$ over $\partial T$ is $0$. Now $\Delta$ is a disc that is divided into the pieces, so there is a function $X$ from the set of vertices to $\CC$ such that $X(y)-X(x)=D(e)$ for every edge $e$ from $x$ to $y$.
+
+For a closed path $x_0,x_1,\dots,x_m=x_0$ along edges consider the signed area $\frac12\sum_i\im\big(\overline{X(x_{i-1})}X(x_i)\big)$ of its image. The images of the vertices on one side of a piece lie on a line, so the vertices in the interior of the side may be omitted. Hence the image of $\partial T$, traversed counterclockwise, has the signed area of the closed polygon with the sides $v_jd_T(j)$, taken in the order $1,\dots,k$ if $T$ is direct and in the order $k,\dots,1$ if $T$ is reflected. In both cases this is $\frac{\sqrt3}4A(v)$, because a reflection and the reversal of the order both change the sign. Add these areas over all pieces. The inner edges cancel, and so $n\frac{\sqrt3}4A(v)$ is the signed area of the image of $\dD$. This image is the closed polygon with the sides $L_1$, $L_2\omega$, $L_3\omega^2$, up to a rotation, where $\omega=e^{2\pi i/3}$ and $L_i=\sum_jx_j(S_i)v_j\in\R$. Since $L_1+L_2\omega+L_3\omega^2=0$, the three real numbers $L_i$ are equal, and the signed area is $\frac{\sqrt3}4L_1^2$.
+\end{proof}
+
+\begin{lemma}[rigidity]\label{l:rigid}
+$\cC\cap\cV=\R s$. So the angles of $Q$ and the relations \eqref{e:wall} of the walls determine the side lengths up to a common factor.
+\end{lemma}
+
+\begin{proof}
+Let $v\in\cC\cap\cV$ and $w=v-\frac{L(v)}Ls$. Then $w\in\cC\cap\cV$ and $L(w)=0$. Let $A(\cdot,\cdot)$ be the symmetric bilinear form that belongs to $A$. By Lemma~\ref{l:area} and polarization, $A(w)=0$ and $A(s,w)=\frac1nL\cdot L(w)=0$. For small $\eps>0$ the vector $s+\eps w$ is the vector of the side lengths of a convex polygon $Q_\eps$ with the directions $u_j$. If two convex polygons have the same directions of the sides, then the side lengths of their Minkowski sum are the sums of their side lengths. So $\frac{\sqrt3}4A(s,s+\eps w)$ is the mixed area of $Q$ and $Q_\eps$. We have $A(s,s+\eps w)=A(s)=A(s+\eps w)$, that is, equality in Minkowski's inequality for mixed areas \cite[Theorem~7.2.1]{Sch}. Therefore $Q$ and $Q_\eps$ are homothetic. As they have the same area, $w=0$.
+\end{proof}
+
+\begin{lemma}\label{l:field}
+Let $K\subset\R$ be a field such that $\cC$ is defined by linear equations with coefficients in $K$. Then $s_j/L\in K$ for all $j$.
+\end{lemma}
+
+\begin{proof}
+$\cC\cap\cV$ is defined by linear equations with coefficients in $K$, and its dimension over $\R$ is $1$. So $s=ts'$ with $t\in\R$ and $s'\in K^k$, and $L=t\sum_jx_j(S)s'_j\in tK$.
+\end{proof}
+
+\section{Characters}\label{s:char}
+
+\subsection{Multipliers}\label{ss:mult}
+Let $\zeta=e^{i\pi/3}$ and $\omega=\zeta^2=e^{2\pi i/3}$. We place $\Delta$ so that its sides, traversed counterclockwise, have the directions $1,\omega,\omega^2$. A \emph{multiplier} of the dissection is a $k$-tuple of complex numbers $c_1,\dots,c_k$ of modulus $1$ such that
+\begin{equation}\label{e:mult}
+\prod_{j=1}^kc_j=(-1)^k\qquad\text{and}\qquad\prod_{j=1}^kc_j^{\,m_j(v)}=\begin{cases}1&\text{if $v$ is a full vertex,}\\-1&\text{if $v$ is a half vertex or a corner of $\Delta$.}\end{cases}
+\end{equation}
+
+\emph{Main example.} Let $G$ be the group generated by $\zeta$ and $e^{i\alpha_1},\dots,e^{i\alpha_k}$, and let $\chi$ be a homomorphism from $G$ to the complex numbers of modulus $1$ with $\chi(\zeta)=-1$. Then $\chi(-1)=-1$ and $\chi(\omega)=1$. Since the sum of the angles of $Q$ is $(k-2)180\dg$, \eqref{e:types} shows that the numbers $c_j=\chi(e^{i\alpha_j})$ form a multiplier.
+
+In general $c_j$ is the factor by which the value of a direction changes when the direction is rotated through the angle $\alpha_j$:
+
+\begin{lemma}\label{l:mult}
+Let $c$ be a multiplier. There is exactly one way to assign to every side $j$ of every piece $T$ a number $\chi_T(j)$ of modulus $1$ such that
+\begin{enumerate}
+\item[(a)] $\chi_T(j+1)=-c_{j+1}^{-1}\chi_T(j)$ if $T$ is direct, and $\chi_T(j+1)=-c_{j+1}\chi_T(j)$ if $T$ is reflected;
+\item[(b)] $\chi_{T'}(j')=-\chi_T(j)$ if the side $j$ of $T$ and the side $j'$ of another piece $T'$ contain the same edge;
+\item[(c)] $\chi_T(j)=1$ if the side $j$ of $T$ lies on $\dD$.
+\end{enumerate}
+In the main example, $\chi_T(j)=\chi(d_T(j))$.
+\end{lemma}
+
+\begin{proof}
+If an edge $e$ lies on the side $j$ of $T$ and is directed counterclockwise around $T$, we write $\chi_T(e)=\chi_T(j)$. Let $e,e'$ be edges that start at a vertex $v$ and bound the angle of $T$ at its corner $j$, such that the counterclockwise rotation through $\alpha_j$ maps the direction of $e$ to that of $e'$. Then $e$ and $-e'$ are directed counterclockwise around $T$, and (a) says for direct and for reflected pieces that
+\begin{equation}\label{e:turn}
+\chi_T(-e')=-c_j\,\chi_T(e).
+\end{equation}
+By the first condition in \eqref{e:mult}, the rule (a) is consistent around every piece $T$, and the number $\chi_T(1)$ may be prescribed. Condition (b) prescribes the quotient $\chi_{T'}(1)/\chi_T(1)$ for any two pieces with a common edge. These conditions can be satisfied if they are consistent for the closed chains of pieces around each inner vertex, because every closed path in the interior of $\Delta$ that avoids the vertices can be deformed, without meeting a vertex, into a product of loops around inner vertices. Let $T_1,\dots,T_c$ be the pieces with a corner at an inner vertex $v$, in counterclockwise order, let $j_i$ be the number of the corner of $T_i$ at $v$, and let $e_i,e_{i+1}$ be the edges that bound its angle. By \eqref{e:turn} and (b), $\chi_{T_{i+1}}(e_{i+1})=-\chi_{T_i}(-e_{i+1})=c_{j_i}\chi_{T_i}(e_i)$. If $v$ is a full vertex, the product of all $c_{j_i}$ is $1$, and the chain is consistent. If $v$ is a half vertex with the flat piece $T_0$, the product is $-1$. So $\chi_{T_0}(e_{c+1})=-\chi_{T_1}(e_1)=\chi_{T_0}(-e_1)$. This is what we need, because $-e_1$ and $e_{c+1}$ lie on the same side of $T_0$. So (a) and (b) have a solution, and it is unique up to a common factor. By the same computation the two sides on $\dD$ that meet at a vertex on $\dD$ have the same value. Hence all sides on $\dD$ have the same value, and (c) determines the common factor.
+
+In the main example the directions of all sides lie in $G$, since they arise from $1,\omega,\omega^2$ by multiplications with $-1$ and $e^{\pm i\alpha_j}$. The numbers $\chi(d_T(j))$ satisfy (a) and (b) because $\chi(-1)=-1$, and (c) because $\chi(\omega)=1$.
+\end{proof}
+
+\subsection{The basic identity}\label{ss:basic}
+Put $\eta_1=1$, $\eta_{j+1}=-c_{j+1}^{-1}\eta_j$ and $\kappa_T=\chi_T(1)$. By (a),
+\begin{equation}\label{e:kappa}
+\chi_T(j)=\kappa_T\eta_j\ \text{ if $T$ is direct},\qquad\chi_T(j)=\kappa_T\bar\eta_j\ \text{ if $T$ is reflected}.
+\end{equation}
+In the main example $\eta_j=\chi(u_j)$. Let $W$ be a wall with a direction. All its edges have the same value $\chi(W)$ in this direction, because consecutive edges lie on one side of a flat piece. So the sides of the left pieces on $W$ have the value $\chi(W)$, and those of the right pieces have the value $-\chi(W)$. Hence for every $j$
+\begin{equation}\label{e:sumchi}
+\sum_T\chi_T(j)=\sum_W\chi(W)\,\delta_j(W)+b_j,\qquad b_j=\text{number of the sides $j$ on }\dD .
+\end{equation}
+Let $P$ be the sum of $\kappa_T$ over the direct pieces and $R$ the sum of $\kappa_T$ over the reflected pieces, and let
+\[
+\ell(v)=\sum_j\eta_jv_j,\qquad\bar\ell(v)=\sum_j\bar\eta_jv_j .
+\]
+Multiply \eqref{e:sumchi} by $s_j$ and add over $j$. By \eqref{e:wall}
+\begin{equation}\label{e:basic}
+P\,\ell(s)+R\,\bar\ell(s)=3L .
+\end{equation}
+If all $c_j$ are $\pm1$, then all $\eta_j$ and $\kappa_T$ are $\pm1$, and
+\begin{equation}\label{e:signs}
+N\,\ell(s)=3L,\qquad N=\sum_T\kappa_T\in\Z,\qquad0<|N|\le n,\qquad N\equiv n\pmod2 .
+\end{equation}
+
+\begin{lemma}[equal signs]\label{l:equal}
+Let $c_j=\pm1$ for all $j$ and $|N|=n$. Then all $\kappa_T$ are equal to $\kappa=\sgn N$, and $\chi_T(j)=\kappa\eta_j$ for all pieces $T$. Call the side $j$ positive or negative according to the sign of $\kappa\eta_j$, and let $\mu_j\in\{0,1,2\}$ be the number of negative sides of $Q$ at the corner $j$.
+\begin{enumerate}
+\item[(i)] The sides on $\dD$ are positive. One of the two sides of every wall consists of positive sides of pieces, the other one of negative sides.
+\item[(ii)] Let $c$ corners meet at the vertex $v$. The sum of the numbers $\mu_j$ over these corners is $c$ if $v$ is a full vertex; it is $c-1$ if $v\in\dD$ or if $v$ is an inner half vertex whose flat side is negative; and it is $c+1$ if $v$ is an inner half vertex whose flat side is positive.
+\item[(iii)] Suppose that $\mu_j\le1$ for all $j$. Then all corners at a full vertex have $\mu_j=1$. At every other vertex exactly one corner has $\mu_j=0$ and the others have $\mu_j=1$. The flat sides at inner half vertices are negative, and every wall contains exactly one negative side.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is contained in Lemma~\ref{l:mult}(b), (c). For (ii) consider the rays that separate consecutive corners at $v$. There are $c$ of them at a full vertex and $c-1$ at every other vertex, and along each of them one of the two adjacent sides is negative and the other one is positive. If $v$ is not a full vertex, two more sides at $v$ lie along the boundary line. They are positive if $v\in\dD$ or if the flat side is negative, and they are negative if the flat side is positive. (iii) The sum in (ii) is now at most $c$, so the flat sides are negative and the first statements follow. If two negative sides met at an interior vertex of a wall, then the side opposite to them would be flat there and positive.
+\end{proof}
+
+\subsection{Angles that are multiples of \texorpdfstring{$30\dg$}{30 degrees}}\label{ss:thirty}
+If all angles of $Q$ are multiples of $30\dg$, then $u\mapsto u^3$ is a homomorphism as in the main example. It gives
+\begin{equation}\label{e:thirty}
+c_j=i,\ -1,\ -i,\ 1,\ i\qquad\text{for the angles }30,\ 60,\ 90,\ 120,\ 150 .
+\end{equation}
+Here $\kappa_T\in\{\pm1,\pm i\}$. We put
+\[
+g=\re(P+R),\quad h=\im(P-R),\quad g'=\re(P-R),\quad h'=\im(P+R),\quad\ell(s)=\ell_1+i\ell_2
+\]
+with real $\ell_1,\ell_2$. The numbers $g,h,g',h'$ are integers, and \eqref{e:basic} says that
+\begin{equation}\label{e:gh}
+g\,\ell_1-h\,\ell_2=3L,\qquad h'\ell_1+g'\ell_2=0 .
+\end{equation}
+
+\begin{lemma}\label{l:parity}
+We have $|g|+|h|\le n$. If $\ell_1$ and $\ell_2$ are linearly independent over $\Q$, then $n$, $g$ and $h$ are even.
+\end{lemma}
+
+\begin{proof}
+A piece with $\kappa_T=\pm1$ contributes $1$ or $-1$ to $g$ and to $g'$ and nothing to $h,h'$. A piece with $\kappa_T=\pm i$ contributes $1$ or $-1$ to $h$ and to $h'$ and nothing to $g,g'$. This gives the inequality. If $\ell_1,\ell_2$ are linearly independent over $\Q$, then $g'=h'=0$, so there is an even number of pieces of both kinds.
+\end{proof}
+
+We say that we are in the \emph{dependent case} or in the \emph{independent case} according to whether $\ell_1$ and $\ell_2$ are linearly dependent over $\Q$ or not. If $n$ is odd, we are in the dependent case.
+
+\section{The angles}\label{s:angles}
+
+In this section we use only the angles at the vertices, that is, Lemma~\ref{l:count}, \eqref{e:types}, \eqref{e:balance} and \eqref{e:low1}.
+
+\begin{proposition}\label{p:quad}
+Let $k=4$. Then the angles of $Q$ are $\{60,120,\theta,180-\theta\}$ with some $\theta$, or they form one of the sets $\{30,90,120,120\}$, $\{20,80,120,140\}$, $\{15,90,120,135\}$, $\{30,45,120,165\}$, $\{60,60,90,150\}$, or they are $(60,40,160,100)$ up to a reflection.
+\end{proposition}
+
+\begin{proposition}\label{p:pent}
+Let $k=5$. Then the angles of $Q$ are $\{60,120,x,y,z\}$ with $x+y+z=360$, or they form one of the sets $\{30,90,120,135,165\}$, $\{60,90,105,135,150\}$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{p:quad}]
+\emph{In this proof the unit of angle is $60\dg$.} So every angle lies in $(0,3)$, the sum of the angles of $Q$ is $6$, and $\tau(v)=1,3,6$ at corners of $\Delta$, at half vertices and at full vertices. An angle is called obtuse if it is greater than $\frac32$. By a \emph{corner vertex} we mean a corner of $\Delta$.
+
+\emph{At most two angles are obtuse.} No obtuse corner lies at a corner vertex, at most one at a half vertex, and at most three at a full vertex. The sum of all angles gives $H+2F=2n-1$, so $F\le n-1$. If there are $o$ obtuse angles, then $on\le H+3F=2n-1+F<3n$, so $o\le2$.
+
+By Lemma~\ref{l:count} there is a full vertex with exactly three corners. These are not three different corners of $Q$, since otherwise the fourth angle would be $0$. So $2$ is an angle of $Q$, or $2\varphi+\psi=6$ for two angles $\varphi,\psi$ of $Q$.
+
+\medskip
+\noindent\textbf{Case 1: $2$ is an angle of $Q$.} If $1$ is also an angle of $Q$, we have the first possibility of the proposition. Suppose that this is not the case. The other three angles have the sum $4$. At a corner vertex there is an angle $\le1$, hence $<1$. So the other two have a sum greater than $3$ and are not both $\le\frac32$. As $2$ is obtuse, exactly one of the three angles is obtuse; call it $Y$. The remaining angles $a,b$ are $\le\frac32$, and $a+b=4-Y$.
+
+(i) \emph{Let $Y\le2$.} Then $a+b\ge2$, so $a,b\ge\frac12$. At a corner vertex there are only angles $a$ and $b$. Since they are not $1$, there are exactly two of them, both equal to $\frac12$, and they have the same number because $a+b\ge2$. Say $a=\frac12$. Then $b=\frac72-Y\le\frac32$, so $Y=2$ and $b=\frac32$. This is $\{30,90,120,120\}$.
+
+(ii) \emph{Let $Y>2$.} Let $(k,l,j,i)$ be the numbers of the angles $a,b,2,Y$ at a vertex. As $Y=4-a-b$,
+\begin{equation}\label{e:q1}
+(k-i)a+(l-i)b=\tau-4i-2j .
+\end{equation}
+By \eqref{e:balance} the sum of the left sides over all vertices is $0$, and each of the corner vertices contributes $1$. So $4i+2j>\tau$ at some half or full vertex. There the left side is at least $-i(a+b)>-2i$, so $2i+2j<\tau$. This leaves $\tau=3$, $i=1$, $j=0$ and $\tau=6$, $i=2$, $j=0$. In both cases there are integers $k,l\ge0$ with $ka+lb=6-2Y=2a+2b-2$ (in the first case double the numbers). At a corner vertex we have $m_1a+m_2b=1$. Together
+\[
+(k+2m_1-2)a+(l+2m_2-2)b=0 .
+\]
+If both coefficients vanish, then $(m_1,m_2)$ is $(1,0)$, $(0,1)$ or $(1,1)$, so $a=1$ or $b=1$ or $Y=3$, which is excluded. So one coefficient is negative; exchanging $a$ and $b$ if necessary we may assume that it is the second one. Then $m_2=0$, $l\le1$ and $a=\frac1r$ with an integer $r=m_1\ge2$.
+
+If $l=1$, then $b=2+\frac{k-2}r\le\frac32$, so $k=0$, $r\le4$ or $k=1$, $r=2$. The case $k=0$, $r=2$ gives $b=1$ and the case $k=1$, $r=2$ gives $Y=2$; both are excluded. The cases $k=0$, $r=3,4$ give $\{20,80,120,140\}$ and $\{15,90,120,135\}$.
+
+If $l=0$, then $b=1+\frac{k-2}{2r}$. We write $q$ for this number $k$. Since $a+b>1$ and $b\ne1$, we have $q=1$ or $q\ge3$. With $u=\frac1{2r}$ we have $a=2u$, $b=1+(q-2)u$, $Y=3-qu$, and $b\le\frac32$, $Y>2$ say that $q\le r+2$, $q<2r$. For the numbers $(k,l,j,i)$ at any vertex put $t=\tau-l-2j-3i$. Then
+\[
+f:=2k+(q-2)l-qi=2rt,\qquad\sum_vf=0 .
+\]
+At the corner vertices $l=0$ and $t=1$ (if $q\ge3$, because $b>1$; if $q=1$, because $2b>1$ and $0<1-b=u<a,b$). So there is a half or full vertex with $t<0$, that is,
+\begin{equation}\label{e:q2}
+l+2j+3i=\tau+|t|,\qquad qi=2k+(q-2)l+2r|t| .
+\end{equation}
+Let $q\ge3$. Then $i\ge1$. Here $i=1$ is impossible because $q<2r$, and $i\ge3$ is impossible because $Y>2$. So $i=2$, $\tau=6$ and $l+2j=|t|$. If $l=0$, then $|t|\ge2$ and $2q\ge4r$, a contradiction. If $l=1$, then $q+2=2k+2r|t|$ and $q<2r$ give $|t|=1$, $k=0$, $q=2r-2\le r+2$, so $r\le4$; since $q\ge3$, we have $r=3$ or $r=4$, and these are the two sets found above. If $l=2$, then $4=2k+2r|t|$ with $|t|\ge2$, a contradiction. If $l\ge3$, then $2q\ge3(q-2)+6r$, a contradiction. Let $q=1$. Then \eqref{e:q2} gives $i+l=2k+2r|t|$ and $(2r-1)|t|=\tau-2(i+j+k)$. If $\tau=3$, then $(2r-1)|t|\le3$ and $r=2$. If $\tau=6$, the right side is even and $\le6$, and $2r-1$ is odd and $\ge3$; so again $r=2$. For $r=2$ we get $a=\frac12$, $b=\frac34$, $Y=\frac{11}4$, which is $\{30,45,120,165\}$.
+
+\medskip
+\noindent\textbf{Case 2: $2$ is not an angle of $Q$.} Then there are two angles $\varphi$ and $\psi=6-2\varphi$ with $\frac32<\varphi<3$, $\varphi\ne2$, and the other two angles $a,b$ satisfy
+\[
+a+b=6-\varphi-\psi=\varphi .
+\]
+
+(i) \emph{Let $\varphi>2$ and $a,b\le\frac32$.} Then $\psi<2$ and $a,b\ge\varphi-\frac32$.
+
+Suppose first that $\varphi<\frac52$. Then $\psi>1$, so only $a$ and $b$ can occur at a corner vertex. Both are greater than $\frac12$. So a corner vertex is filled by one piece with the angle, say, $a=1$, and $b=\varphi-1\in(1,\frac32)$. All angles are at least $1$. The angle $\varphi$ is not low because $3-\varphi<1$. The number $3-b$ lies between $\frac32$ and $2$. So if $b$ were low, $3-b$ would be equal to one of the angles $1,b,\varphi,\psi$; only $3-b=\psi$ is possible, and this means $\varphi=2$, a contradiction. So $\varphi$ and $b$ are not low. But by \eqref{e:low1} both neighbours of the corner with the angle $a$ are low, and only the corner with the angle $\psi$ is left. Contradiction.
+
+Suppose next that $\varphi=\frac52$. Then $\psi=1$, $a+b=\frac52$ and $a,b\ge1$. If one of $a,b$ is $1$, we have $\{60,60,90,150\}$. Otherwise $1<a,b<\frac32$, and a corner vertex is filled by one piece with the angle $\psi$. As before, none of the angles $a,b,\varphi$ is low ($3-\varphi=\frac12$, and $3-a$, $3-b$ lie between $\frac32$ and $2$ and are not angles of $Q$). This contradicts \eqref{e:low1}.
+
+Suppose finally that $\varphi>\frac52$. Then $\psi<1<a,b$, so only $\psi$ occurs at the corner vertices and $\psi=\frac1r$ with an integer $r\ge2$. Put $a=\frac32-\beta$ and $b=\frac32-\gamma$. Then $\beta,\gamma\ge0$ and $\beta+\gamma=3-\varphi=\frac\psi2$. For a vertex with the numbers $(k,l,m,q)$ of the angles $\psi,a,b,\varphi$ let $D=l+m+2q-\frac23\tau$ and
+\[
+\Lambda=\beta l+\gamma m+\tfrac\psi2q-\psi k .
+\]
+The sum of the angles gives $\Lambda=\frac32D$. By \eqref{e:balance} $\sum_v\Lambda=0$, and $\Lambda=-1$ at the corner vertices. At a half or full vertex $\Lambda\le\frac\psi2(l+m+2q)\le\frac14(D+\frac23\tau)\le\frac14(D+4)$, so $\frac32D\le\frac14(D+4)$. As $D$ is an integer, $D\le0$ and $\Lambda\le0$. Contradiction.
+
+(ii) \emph{Let $\varphi<2$.} Then $\varphi$ and $\psi>2$ are obtuse, so $a,b\le\frac32$. Since $a+b=\varphi>1$, a corner vertex contains only one of the angles $a,b$; call it $a$. So $a=\frac1r$ with an integer $r\ge1$, and $b=\varphi-a$.
+
+Let $r=1$. Then $b=\varphi-1\in(\frac12,1)$ and $\psi=4-2b$. The angle $\psi$ is not low, because $3-\psi=2b-1$ is positive and smaller than all angles of $Q$. The corner vertices contain no $b$ (since $b<1<2b$), so they are filled by one piece with the angle $a$, and by \eqref{e:low1} the neighbours of the corner with the angle $a$ have the angles $b$ and $\varphi$, and both are low. So $3-\varphi=2-b\in(1,\frac32)$ is a sum of angles of $Q$. It is not of the form $1+\dots$, because $0<1-b<b$. So it is a multiple of $b$, and $b=\frac2{m+1}$ with an integer $m$. As $\frac12<b<1$, $b=\frac23$. These are the angles $(60,40,160,100)$.
+
+Let $r\ge2$. Then $b=\varphi-a>1$, so the corner vertices contain only $a$. For the numbers $(k,l,j,i)$ of the angles $a,b,\varphi,\psi$ at a vertex we have
+\begin{equation}\label{e:q3}
+(k-l)a+(l+j-2i)\varphi=\tau-6i .
+\end{equation}
+By \eqref{e:balance} the sum of $k-l$ over all vertices is $0$, and $k-l=r$ at the corner vertices. So $l>k$ at some half or full vertex. There $i\le2$, since $\psi>2$. We go through the possibilities; note that $a\le\frac12$, $b>1$ and $\frac32<\varphi<2$.
+\begin{itemize}
+\item $i=2$. The other angles have the sum $6-2\psi=4\varphi-6<2$. As $b>1$, this gives $l=1$, $k=j=0$ and $b=4\varphi-6$, that is, $\varphi=2-\frac a3$.
+\item $i=1$, $\tau=3$. The other angles have the sum $3-\psi=2\varphi-3<1$, which is impossible.
+\item $i=1$, $\tau=6$. By \eqref{e:q3} $(l+j-2)\varphi=(l-k)a>0$. Since $6-\psi=2\varphi<4$, we have $l\le3$. So $\varphi\le(l-k)a\le\frac32$, which is impossible.
+\item $i=0$, $\tau=3$. Then $(l+j)\varphi=3+(l-k)a$ and $l+j\le2$. So $l+j=2$ and $\varphi=\frac32+\frac{(l-k)a}2$ with $l-k\in\{1,2\}$.
+\item $i=0$, $\tau=6$. Then $(l+j)\varphi=6+(l-k)a$ and $l+j\le5$. So $l+j=4$ and $\varphi=\frac32+\frac{(l-k)a}4$; or $l+j=5$, and then $\varphi>\frac32$ gives $(l-k)a>\frac32$, so $a=\frac12$ and $l-k\in\{4,5\}$ or $a=\frac13$ and $l-k=5$.
+\end{itemize}
+So $\varphi=\frac32+\frac{qa}4$ with $q\in\{1,2,3,4\}$, or $\varphi=2-\frac a3$, or $(a,\varphi)$ is one of $(\frac12,\frac85)$, $(\frac12,\frac{17}{10})$, $(\frac13,\frac{23}{15})$. If $\varphi=2-\frac a3$, then $b=2-\frac43a\le\frac32$ gives $r=2$. Hence, apart from the first family, the angles $a,b,\varphi,\psi$ are in degrees
+\[
+30,80,110,140;\qquad30,66,96,168;\qquad30,72,102,156;\qquad20,72,92,176 .
+\]
+These four sets are not balanced. In all four cases the corner vertices and the half vertices contain only the angle $a$. For $30,80,110,140$ the types $(k,l,j,i)$ of full vertices are $(0,0,2,1)$, $(0,1,0,2)$, $(1,0,3,0)$, $(1,1,1,1)$, $(2,1,2,0)$, $(2,2,0,1)$, $(3,2,1,0)$, $(4,3,0,0)$, $(12,0,0,0)$, and $w=(3,-4,-1,2)$ satisfies $w\cdot m\ge0$ for all of them. In the other three cases the full types are among $(0,0,2,1)$, $(0,4,1,0)$, $(0,5,0,0)$, $(1,1,1,1)$, $(1,5,0,0)$, $(2,2,0,1)$, $(12,0,0,0)$, $(18,0,0,0)$, and the same holds for $w=(1,0,1,-2)$. In all cases the sum of the coordinates of $w$ is $0$, and $w\cdot m>0$ at the corner vertices. This contradicts \eqref{e:balance}.
+
+It remains to exclude $\varphi=\frac32+\frac{qa}4$ with $q\in\{1,2,3,4\}$. Put $\nu=\frac a4=\frac1{4r}$. Then $a=4\nu$, $b=\frac32+(q-4)\nu$, $\varphi=\frac32+q\nu$, $\psi=3-2q\nu$. For every vertex let $D=\frac23\tau-(l+j+2i)$. Then
+\[
+f:=4k+(q-4)l+qj-2qi=6rD,\qquad\sum_vf=0,
+\]
+and $f=4r$ at the corner vertices. So there is a half or full vertex with $D<0$, that is,
+\begin{equation}\label{e:q4}
+l+j+2i=\tfrac23\tau+|D|,\qquad(4-q)l+2qi=4k+qj+6r|D|\ge12|D| .
+\end{equation}
+\emph{Half vertices} ($l+j+2i=2+|D|$, $i\le1$). If $i=0$, the left side of the second relation is at most $3(2+|D|)<12|D|$. If $i=1$, it is at most $(4-q)|D|+2q<12|D|$. \emph{Full vertices} ($l+j+2i=4+|D|$, $i\le2$). If $i=0$, it is at most $(4-q)(4+|D|)$. This is less than $12|D|$ for $q\ge2$. For $q=1$ we need $12+3|D|\ge6r|D|$, so $r=2$, $|D|=1$, $l+j=5$ and $3l=4k+j+12$, that is, $4l=4k+17$, a contradiction. If $i=1$, it is at most $(4-q)(2+|D|)+2q=8+(4-q)|D|<12|D|$. If $i=2$, it is at most $(4-q)|D|+4q$, so $4q\ge(6r-4+q)|D|$; hence $r=2$, $|D|=1$ and $q\in\{3,4\}$. Here $q=4$ means $\varphi=2$, which is excluded. For $q=3$ we get $l+j=1$ and $l=4k+3j$, a contradiction.
+
+(iii) \emph{Let $\varphi>2$, let one of $a,b$ be obtuse, and suppose that no choice of $\varphi$ and $\psi$ leads to {\upshape(ii)}.} Say $b>\frac32$. At most two angles are obtuse, so $\psi\le\frac32$ and $a\le\frac32$. We have $\varphi=3-\frac\psi2$ and $b=\varphi-a=3-\frac\psi2-a>\frac32$, so
+\begin{equation}\label{e:q5}
+\tfrac\psi2+a<\tfrac32 .
+\end{equation}
+Let $(k,l,j,i)$ be the numbers of the angles $\psi,a,b,\varphi$ at a vertex. Then
+\[
+\big(k-\tfrac{i+j}2\big)\psi+(l-j)a=\tau-3(i+j) .
+\]
+The sum of the left sides over all vertices is $0$, and each corner vertex contributes $1$. So there is a vertex with $3(i+j)>\tau$. A half vertex has at most one obtuse corner, so this is a full vertex, and $i+j=3$. Since $\varphi>2$ and $2\varphi+b=6-\psi+b>6$, we have $i\le1$.
+
+Let $i=1$, $j=2$. Then $k\psi+la=6-\varphi-2b=\frac32\psi+2a-3$. This number is not $0$, because otherwise $b$ and $\varphi=6-2b$ would lead to (ii). By \eqref{e:q5} it is less than $\frac\psi2$. So $k=0$ and $(2-l)a=3-\frac32\psi>0$, hence $l=1$ and $a=3-\frac32\psi$. Then $\frac\psi2+a=3-\psi\ge\frac32$, a contradiction to \eqref{e:q5}.
+
+Let $i=0$, $j=3$. Then $(3-l)a=3-(\frac32-k)\psi\ge\frac34$, so $l\le2$. If $l=2$, then $\frac\psi2+a\ge3-\psi\ge\frac32$, a contradiction. If $l=1$, then $2a<3-\psi$ by \eqref{e:q5}, so $\frac32-k>1$, $k=0$ and $2a+\frac32\psi=3$. This means $\varphi+2b=6$, which is excluded as before. So $l=0$. Here $k=0$ would give $b=2$. So $q:=k\ge1$, and
+\[
+a=1+\tfrac{2q-3}6\psi,\qquad b=2-\tfrac q3\psi,\qquad\varphi=3-\tfrac\psi2,\qquad q\psi<\tfrac32 .
+\]
+The corner vertices contain only $\psi$: for $q\ge2$ we have $a>1$; for $q=1$ we have $a=1-\frac\psi6\ge\frac34$, and $1-a=\frac\psi6$ is not a sum of angles. So $\psi=\frac1r$ with an integer $r\ge1$. For every vertex let $t=\tau-l-2j-3i$. Then
+\[
+f:=6k+(2q-3)l-2qj-3i=6rt,\qquad\sum_vf=0,
+\]
+and $t=1$ at the corner vertices. So there is a half or full vertex with $t<0$, that is,
+\begin{equation}\label{e:q6}
+l+2j+3i=\tau+|t|,\qquad2qj+3i=6k+(2q-3)l+6r|t| .
+\end{equation}
+If $q=1$, the two equations give $(6r-1)|t|=\tau-6k$, which is impossible for $\tau\in\{3,6\}$. Let $q\ge2$. As $q\psi<\frac32$, we have $2q<3r$, so $r\ge2$. At a half vertex $i+j\le1$, and $2q<6r$, $3<6r$ contradict the second equation. At a full vertex $i+j\le3$. For $j=3$, $i=0$ we have $l=|t|$ and $6q=6k+(2q-3)|t|+6r|t|$; if $|t|=1$, then $4q+3$ would be even, and if $|t|\ge2$, then $2q\ge12r-6>3r$. For $j=2$, $i=1$ we have $l=|t|-1$ and $4q+3=6k+(2q-3)(|t|-1)+6r|t|$; again $|t|=1$ is impossible by parity, and $|t|\ge2$ gives $2q\ge12r-6>3r$. For $j=2$, $i=0$ we have $l\ge3$ and $4q\ge3(2q-3)+6r$. For $j=1$, $i=0$ we have $l\ge5$ and $2q\ge5(2q-3)+6r$. For $j=1$, $i=1$ we have $l\ge2$ and $2q+3\ge2(2q-3)+6r$. All three are impossible for $q,r\ge2$. The case $j=1$, $i=2$ is impossible because $2\varphi+b>6$. For $j=0$ we have $i\le2$ and $6\ge6r$. So (iii) does not occur.
+
+The cases (i), (ii), (iii) exhaust Case 2: if $\varphi<2$, we are in (ii), and if $\varphi>2$, we are in (i) or (iii), or some other choice of $\varphi$ and $\psi$ leads to (ii).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:pent}]
+\emph{The unit of angle is again $60\dg$.} The angles lie in $(0,3)$ and have the sum $9$.
+
+\smallskip
+\noindent\emph{Step 1: one-parameter families.} Let $\mathcal T$ be the set of all vectors $T\in\Z_{\ge0}^5$ with $\sum_jT_j=3$ and $\sum_jT_j\alpha_j=6$. By Lemma~\ref{l:count} more than $n$ vertices have a type in $\mathcal T$, and by \eqref{e:types} the sum of these types is at most $n(1,\dots,1)$ in each coordinate. So the linear program
+\[
+\max\sum_{T\in\mathcal T}z_T,\qquad z_T\ge0,\quad\sum_Tz_TT\le(1,1,1,1,1)
+\]
+has a value greater than $1$. An optimal basic solution has a linearly independent support. Five linearly independent types would determine the angles by $\sum_jT_j\alpha_j=6$, so all angles would be $2$, which contradicts the sum $9$. Hence there is a family of at most four linearly independent types for which this linear program has a value greater than $1$. The program \texttt{pentagon\_angles.py} lists all minimal families of this kind, up to a renaming of the angles, for which there is a vector $\alpha$ with $0<\alpha_j<3$, $\sum\alpha_j=9$, $\min\alpha_j\le1$ and $\sum_jT_j\alpha_j=6$ for the types $T$ of the family. It uses exact rational arithmetic, and it computes the values of the linear programs from their basic solutions. One of the families consists of the types of $\{\alpha_1,\alpha_1,\alpha_1\}$ and $\{\alpha_2,\alpha_3,\alpha_4\}$; here $\alpha_1=2$, $\alpha_2+\alpha_3+\alpha_4=6$, $\alpha_5=1$, which is the first possibility of the proposition. Five other families force the angles $1$ and $2$, so they are special cases of it. The remaining families give nine sets of angles that depend on one parameter $t$:
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{ll@{\qquad}ll}
+2,\ 2,\ 1+t,\ 4-2t,\ t&(\frac12,2)&\frac{12-2t}5,\ \frac{6+4t}5,\ \frac{9+t}5,\ \frac{18-8t}5,\ t&(\frac38,\frac94)\\
+2,\ 2t,\ 4-2t,\ 3-t,\ t&(\frac12,\frac32)&3-t,\ 2t,\ \frac{3+t}2,\ \frac{9-5t}2,\ t&(\frac35,\frac32)\\
+2,\ \frac{4+2t}3,\ \frac{10-4t}3,\ \frac{7-t}3,\ t&(\frac14,\frac52)&2+\frac t3,\ 2-\frac{2t}3,\ 2-\frac t6,\ 3-\frac t2,\ t&(0,3)\\
+2,\ 2+\frac t2,\ 2-t,\ 3-\frac t2,\ t&(0,2)&\frac{3+t}2,\ 3-t,\ 6-2t,\ \frac{3t-3}2,\ t&(\frac32,3)\\
+3-t,\ 2t,\ 2t,\ 6-4t,\ t&(\frac34,\frac32)&&
+\end{array}
+\]
+The interval is the set of all $t$ for which the five angles lie in $(0,3)$.
+
+\smallskip
+\noindent\emph{Step 2: at most $24$ pieces meet at a corner of $\Delta$.} Suppose that more than $24$ pieces meet there. Then some angle is less than $\frac1{24}$. The angles in the table are affine functions of $t$, and at the ends of the intervals their values are $0$ or at least $\frac14$. So this angle tends to $0$ at one end of the interval. Let $\sigma$ be the smallest of the angles that vanish at this end. Then $\sigma<\frac1{24}$, and the angles are $\alpha_j=A_j+B_j\sigma$ with $\sum_jB_j=0$. The table (and the program) shows: if $A_j=0$, then $B_j\ge1$; if $A_j>0$, then $A_j\ge\frac32$, $4A_j\in\Z$ and $|B_j|\le\frac32$. Let $m$ be the type of a vertex, $m\cdot A+\sigma\,m\cdot B=\tau$. If $m\cdot A>\tau$, then $m\cdot A-\tau\ge\frac14$ and $m\cdot B\le-\frac1{4\sigma}<-6$. But the angles with $A_j>0$ are greater than $\frac32-\frac1{16}>\frac65$, so at most four of them meet at a vertex, and $m\cdot B\ge-6$. Hence $m\cdot A\le\tau$ and $m\cdot B\ge0$ for the types of all vertices. At a corner of $\Delta$ there are no angles with $A_j>0$, so $m\cdot A=0$ and $m\cdot B=\frac1\sigma>0$. This contradicts \eqref{e:balance} with $w=B$.
+
+\smallskip
+\noindent\emph{Step 3: finitely many angles.} At a corner of $\Delta$ at most two different corners of $Q$ occur, since three angles $\le1$ would leave a sum of at least $6$ for the other two, which are less than $3$. By Step 2 the parameter $t$ satisfies an equation $m\cdot\alpha(t)=1$ with $m\in\Z^5_{\ge0}$ that has at most two non-zero coordinates and $\sum_jm_j\le24$. The program solves all these equations (even for $\sum_jm_j\le40$); this gives $365$ different sets of angles. For each of them it computes all possible types of corner, half and full vertices and looks for a rational vector $w$ with $\sum_jw_j\le0$ such that $w\cdot m\ge0$ for all types of half and full vertices and $w\cdot m>0$ for all types of corners of $\Delta$. If such a vector exists, then the angles are impossible, because $\sum_vw\cdot m(v)=n\sum_jw_j\le0$ by \eqref{e:types}. The vectors are proposed by a floating point routine for linear programs, but the inequalities are verified in exact arithmetic. A vector is found in all cases except for $\{30,90,120,135,165\}$, $\{60,90,105,135,150\}$ and four sets that contain $60$ and $120$.
+\end{proof}
+
+\section{There are no pentagons}\label{s:pent}
+
+\begin{lemma}\label{l:orders}
+Let $k=5$. Up to a reflection the angles of $Q$ are
+\begin{enumerate}
+\item[(P1)] $(120,60,60,y,z)$ with $y+z=300$ and $120<y,z<180$, or
+\item[(P2)] $(60,90,120,150,120)$, or
+\item[(P3)] $(60,90,150,120,120)$, or
+\item[(P4)] $30,90,120,135,165$, where $30$ and $90$ are neighbours.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use Proposition~\ref{p:pent}. For $\{60,90,105,135,150\}$ the only type of a corner of $\Delta$ is $\{60\}$, and the half vertices have the types $\{60,60,60\}$ and $\{90,90\}$. So only $60$ and $90$ are low. By \eqref{e:low1} both neighbours of the corner with the angle $60$ would have to be low, but there is only one corner with the angle $90$. Contradiction.
+
+Now let the angles be $\{60,120,x,y,z\}$ with $x\le y\le z$ and $x+y+z=360$. As $z<180$, we have $x+y>180$, so $y$ and $z$ are greater than $90$. Not both $60$ and $120$ occur among $x,y,z$, because the third angle would be $180$. We shall use the following remark.
+\begin{equation}\label{e:words}
+\begin{minipage}{0.86\textwidth}
+Let all corners of $\Delta$ have the type $\{60\}$, let $S$ be a side of $\Delta$, and suppose that $60$ and $120$ occur at the half vertices on $S$ only in the types $\{60,120\}$ and $\{60,60,60\}$. Consider the ends of all sides of pieces on $S$. Then there are at least two more ends with the angle $60$ than ends with the angle $120$.
+\end{minipage}
+\end{equation}
+Indeed, the first and the last end on $S$ have the angle $60$, and at the half vertices there are at least as many ends with the angle $60$ as with the angle $120$.
+
+\emph{(i) Suppose that none of $x,y,z$ is $60$ or $120$.} We claim that $x,y,z$ are not low. If $y$ were low, the other angles at a half vertex would have the sum $180-y$, which is less than $x$ and less than $90$. So this sum would be $60$ and $y=120$, which is excluded. In the same way $z$ is not low. Suppose that $x$ is low. Then half vertices and corners of $\Delta$ contain only $60$, $120$ and $x$. So $ix=180-60h$ or $ix=60$ with integers $i\ge1$, $0\le h\le2$, and hence
+\begin{equation}\label{e:xlist}
+x\in\{\tfrac{180}i:i\ge2,\,i\ne3\}\cup\{\tfrac{120}i:i\ge3\}\cup\{\tfrac{60}i:i\ge2\} .
+\end{equation}
+In particular $x\le90$. For a vertex let $\upsilon$ be the number of the corners with the angles $y$ and $z$ minus twice the number of the corners with the angle $x$. The sum of $\upsilon$ over all vertices is $0$ by \eqref{e:balance}, and $\upsilon<0$ at the half vertices and corners of $\Delta$ that contain $x$. So there is a vertex with $\upsilon>0$; it is a full vertex. Let it contain $j$ angles $y$, $j'$ angles $z$ and $i$ angles $x$. The other angles have a sum $60h$. We have $2i<j+j'\le3$.
+If $j+j'=1$, then $y$ or $z$ is a multiple of $60$ between $90$ and $180$, that is, $120$, which is excluded. If $j+j'=2$ and $i=0$, then $y+z=360-60h$ would give $x=60h$, which is excluded, and $2y$ or $2z$ equal to $360-60h$ gives $y=150$ or $z=150$. If $j+j'=3$ and $i=1$, the sum of these four angles is at least $(x+y)+2y>360$. If $j+j'=3$ and $i=0$, then $3y$ or $3z$ equal to $360-60h$ gives $y=100$ or $z=100$, while $2y+z=360-60h$ gives $y=x-60h\le90$ and $y+2z=360-60h$ gives $z=x-60h\le90$, which is impossible.
+\begin{itemize}
+\item $z=100$ is impossible, because then $x=260-y\ge160$.
+\item Let $y=100$. Then $x=260-z>80$, so $x=90$ by \eqref{e:xlist}, and $z=170$. The rest $190$ at a vertex with $z$ can only be filled by $90$ and $100$. So each of the $n$ corners with the angle $z$ lies at a full vertex that contains a corner with the angle $x$. Then no such corner is left for the half vertices and the corners of $\Delta$, and $x$ is not low, a contradiction.
+\item Let $z=150$. Then $x=210-y\ge60$, so $x=90$ by \eqref{e:xlist}, and $y=120$, which is excluded.
+\item Let $y=150$. Then $x=210-z$ with $150\le z<180$, so $30<x<60$ and $x\in\{45,40,36\}$, $z\in\{165,170,174\}$. A vertex contains at most one $z$, because $360-2z\in\{30,20,12\}$ is less than all angles. A vertex with $z$ contains an $x$, since otherwise $360-z=150+x$ would be a sum of angles $60$, $120$ and at most one $150$. So at every vertex there are at least as many $x$ as $z$. By \eqref{e:balance} the numbers are equal at every vertex. As $z$ is not low, $x$ is not low, a contradiction.
+\end{itemize}
+So $x,y,z$ are not low, and all ends of sides of pieces on $\dD$ have the angles $60$ and $120$. Each of these angles occurs only once in $Q$. So all sides on $\dD$ join the corners with the angles $60$ and $120$. This contradicts \eqref{e:words}.
+
+\emph{(ii) Suppose that one of $x,y,z$ is $120$.} Then the angles are $60,120,120,x,z$ with $x+z=240$ and $60<x\le120\le z<180$. If $x\ne90$ and $x\ne120$, then $x$ and $z$ are not low: $180-z<60$, and $180-x$ lies between $60$ and $120$ and is not $x$. So in the cases $x\ne90$ all ends on $\dD$ have the angles $60$ or $120$, and since $60$ occurs only once in $Q$, every side on $\dD$ has at least as many ends with the angle $120$ as with the angle $60$. This contradicts \eqref{e:words}. Let $x=90$, $z=150$. Then $150$ is not low, and the types of the half vertices are $\{60,60,60\}$, $\{60,120\}$, $\{90,90\}$. By \eqref{e:words} there is a side on $\dD$ that has more ends with the angle $60$ than with the angle $120$. Its angles are $60$ and $90$. So $60$ and $90$ are neighbours, and by \eqref{e:low1} the other neighbour of $60$ is not $150$. So it is $120$, and we have (P2) or (P3).
+
+\emph{(iii) Suppose that one of $x,y,z$ is $60$.} Then the angles are $60,60,120,y,z$ with $y+z=300$, so $y,z>120$, and $y,z$ are not low. By \eqref{e:low1} one of the corners with the angle $60$ has neighbours with the angles $60$ and $120$. This is (P1).
+
+Finally let the angles be $30,90,120,135,165$. The types of half vertices are $\{30^6\}$, $\{30^3,90\}$, $\{90,90\}$, $\{30,30,120\}$, where exponents denote multiplicities, and corners of $\Delta$ have the type $\{30,30\}$. So $135$ and $165$ are not low. Each of the two pieces at a corner of $\Delta$ has a side on $\dD$ that starts at the angle $30$. So one of the neighbours of $30$ is $90$ or $120$. Suppose that it is $120$ and that $90$ is not a neighbour of $30$. Then the first side on a side $S$ of $\Delta$ goes from $30$ to $120$. The next side starts at a half vertex of the type $\{30,30,120\}$ with the angle $30$, so it ends with $120$ again, and so on. So the last side ends with $120$ at a corner of $\Delta$, a contradiction. Hence $90$ is a neighbour of $30$.
+\end{proof}
+
+\begin{proposition}\label{p:nopent}
+An equilateral triangle cannot be dissected into congruent convex pentagons.
+\end{proposition}
+
+\begin{proof}
+Suppose that there is such a dissection. We treat the cases of Lemma~\ref{l:orders}. Let $C$ be a corner of $\Delta$. In the cases (P1)--(P3) all angles are at least $60$, so exactly one piece $T$ contains $C$, and it has the angle $60$ there. The formulas for side lengths below follow from the equations $\sum_js_ju_j=0$ for closed polygons. Figure~\ref{f:corner} shows the pieces that are forced.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25,line join=round,every node/.style={font=\small}]
+\draw[fill=black!6] (0.5000,0.8660) -- (0.0000,0.0000) -- (2.3518,-0.0000) -- (2.0518,0.5196) -- (1.1000,0.8660) -- cycle;
+\draw[fill=black!6] (2.1759,2.0367) -- (1.6759,2.9027) -- (0.5000,0.8660) -- (1.1000,0.8660) -- (1.8759,1.5171) -- cycle;
+\draw[dashed] (1.8660,1.5088) -- (1.1000,0.8660) -- (3.3099,0.0617) -- (3.2057,0.6526) -- (2.4299,1.3036) -- cycle;
+\draw[very thick] (1.7000,2.9445) -- (0,0) -- (2.8000,0);
+\node at (1.2007,0.4503) {$T$};
+\node at (1.4655,1.6377) {$U$};
+\node at (2.3823,0.8785) {$X$};
+\fill (0.0000,0.0000) circle (0.031) node[below left] {$C$};
+\fill (0.5000,0.8660) circle (0.031) node[left] {$V_A$};
+\fill (1.1000,0.8660) circle (0.031) node[below right] {$V$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.25,line join=round,every node/.style={font=\small}]
+\draw[fill=black!6] (0.0000,0.0000) -- (1.7165,0.0000) -- (1.7165,0.7410) -- (1.5000,0.8660) -- (0.5000,0.8660) -- cycle;
+\draw[fill=black!6] (1.5000,0.8660) -- (2.0000,1.7321) -- (2.0000,1.9821) -- (1.3583,2.3526) -- (0.5000,0.8660) -- cycle;
+\draw[dashed] (2.9865,1.0078) -- (2.1205,1.5078) -- (1.8705,1.5078) -- (1.5000,0.8660) -- (2.9865,0.0078) -- cycle;
+\draw[very thick] (1.5000,2.5981) -- (0,0) -- (2.9000,0);
+\node at (1.0866,0.4946) {$T$};
+\node at (1.4717,1.5597) {$U$};
+\node at (2.2928,0.9794) {$X$};
+\fill (0.0000,0.0000) circle (0.031) node[below left] {$C$};
+\fill (1.5000,0.8660) circle (0.031) node[below left] {$V$};
+\fill (1.7165,0.7410) circle (0.031) node[right] {$V'$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.25,line join=round,every node/.style={font=\small}]
+\draw[fill=black!6] (0.0000,0.0000) -- (1.6500,0.0000) -- (1.6500,0.3464) -- (1.4250,0.7361) -- (0.4250,0.7361) -- cycle;
+\draw[fill=black!6] (2.8750,0.7361) -- (1.8750,0.7361) -- (1.6500,0.3464) -- (1.6500,0.0000) -- (3.3000,0.0000) -- cycle;
+\draw[fill=black!6] (1.6500,0.3464) -- (2.4750,1.7754) -- (2.1750,1.9486) -- (1.7250,1.9486) -- (1.2250,1.0825) -- cycle;
+\draw[dashed] (1.4250,0.7361) -- (0.6000,2.1651) -- (0.3000,1.9919) -- (0.0750,1.6021) -- (0.5750,0.7361) -- cycle;
+\draw[very thick] (1.4500,2.5115) -- (0,0) -- (3.4000,0);
+\node at (1.0300,0.3637) {$T$};
+\node at (2.2700,0.3637) {$T'$};
+\node at (1.8500,1.4203) {$X$};
+\node at (0.5950,1.4463) {$U$};
+\fill (0.0000,0.0000) circle (0.031) node[below left] {$C$};
+\fill (1.6500,0.3464) circle (0.031) node[right] {$V$};
+\fill (1.4250,0.7361) circle (0.031) node[below] {$V'$};
+\end{tikzpicture}
+\caption{Pieces near a corner of $\Delta$ in the cases (P1), (P2) and (P3). In the first two pictures the piece $X$ leads to a contradiction, in the third one the piece $U$ leaves $\Delta$.}\label{f:corner}
+\end{figure}
+
+\medskip
+\noindent\textbf{Case (P1).} Let $A,B,B',Y,Z$ be the corners of $Q$ with the angles $120,60,60,y,z$. The lines $B'Y$ and $AZ$ meet at a point $O$ beyond $Y$ and $Z$. The triangle $YOZ$ has the angle $120\dg$ at $O$, and $ABB'O$ is a trapezoid with $|AB|=|B'O|$ and $|BB'|=|AB|+|AO|$. Hence
+\[
+|BB'|=|AB|+|AZ|+|ZO|,\qquad|YZ|<|YO|+|OZ|<|AB|+|ZO| .
+\]
+So $BB'$ is longer than $AB$, $AZ$ and $YZ$. The corners $Y$ and $Z$ are not low, because $180-y$ and $180-z$ are less than $60$. So the half vertices have the types $\{60,60,60\}$ and $\{60,120\}$. A full vertex that contains $Y$ or $Z$ contains exactly two of these corners and one angle $60$: three angles greater than $120$ are too many, and if there is only one, then $360-y$ or $360-z$ would be a multiple of $60$ between $180$ and $240$.
+
+The piece $T$ has its corner $B$ at $C$ and not $B'$, since the side $B'Y$ does not lie on $\dD$. The corner $A$ of $T$ lies on $\dD$ at a half vertex $V_A$ of the type $\{120,60\}$. Let $V$ be the full vertex at the corner $Z$ of $T$, and let $W$ be the wall that contains the side $AZ$ of $T$. By \eqref{e:low3} the other side of $W$ is a union of complete sides with the total length $|AZ|$. The first of them starts at $V_A$ with an angle $60$ of a piece $U$. It is not the side $BB'$, which is too long. So it is $BA$, starting with $B$, or $B'Y$, starting with $B'$.
+
+Suppose that it is $BA$. It ends with the angle $120$. This angle does not occur at $V$, so the side ends at a half vertex of the type $\{120,60\}$, and the next side on $W$ belongs to a piece $U'$ with an angle $60$ at this vertex. This side is again $BA$ or $B'Y$, because $BB'$ is too long. Hence the other side of $U'$ at this vertex is $BB'$. It starts at the same point and in the same direction as the side $AZ$ of $U$, which is shorter. By \eqref{e:low2} the corner $Z$ is low, a contradiction.
+
+So the first side is the side $B'Y$ of $U$. Since $Y$ is not low, it ends at $V$. At $V$ there are the corner $Z$ of $T$, the corner $Y$ of $U$ and an angle $60$ of a third piece $X$, which lies between the sides $ZY$ of $T$ and $YZ$ of $U$. One of the two sides of $X$ at $V$ is $BB'$. It is longer than $YZ$, so by \eqref{e:low2} one of the corners $Y,Z$ is low, a contradiction.
+
+\medskip
+\noindent\textbf{Case (P2): $(60,90,120,150,120)$.} Here
+\[
+s_1=s_4+\tfrac12(\sqrt3s_3+s_5),\qquad s_2=\tfrac12(\sqrt3s_5-s_3) .
+\]
+The angle $150$ is not low. The half vertices have the types $\{60,60,60\}$, $\{60,120\}$ and $\{90,90\}$, and a full vertex that contains the angles $150$ and $120$ has the type $\{150,120,90\}$.
+
+The sides $1$ and $5$ of $T$ lie on $\dD$. The corner $5$ of $T$ (angle $120$) lies at a half vertex on $\dD$ of the type $\{120,60\}$; let $U$ be the piece with the angle $60$ there. Let $V$ be the full vertex at the corner $4$ of $T$ (angle $150$), and let $W$ be the wall that contains the side $4$ of $T$. By \eqref{e:low3} the other side of $W$ is a union of complete sides with the total length $s_4$. The first one is the side $1$ or the side $5$ of $U$. As $s_1>s_4$, it is the side $5$, from the angle $60$ to the angle $120$. Suppose that it does not end at $V$. Then it ends at a half vertex of the type $\{120,60\}$, and the next side on $W$ is again the side $5$ of a piece $U'$ with its corner $1$ at this vertex. The side $1$ of $U'$ starts there in the same direction as the side $4$ of $U$. As $s_4<s_1$, the corner $4$ is low by \eqref{e:low2}, a contradiction. So the side $5$ of $U$ ends at $V$, and $s_4=s_5$.
+
+At $V$ there are the angle $150$ of $T$, the angle $120$ of $U$ and therefore a corner $2$ (angle $90$) of a piece $X$, which lies between the side $4$ of $U$ and the side $3$ of $T$. The side $1$ of $X$ does not lie along the side $4$ of $U$, by \eqref{e:low2}, because $s_1>s_4$ and the corner $4$ is not low. So it lies along the side $3$ of $T$. From $s_4=s_5$ and $s_2>0$ we get $\sqrt3s_5>s_3$ and $s_1=\frac32s_5+\frac{\sqrt3}2s_3>\sqrt3s_3$. So the corner $3$ of $T$ (angle $120$) lies in the interior of the side $1$ of $X$, at a half vertex $V'$ of the type $\{120,60\}$. Now consider the side $2$ of $T$. It goes from the corner $2$ of $T$, which lies at a half vertex $\{90,90\}$ on $\dD$, to $V'$. By \eqref{e:low3} the other side of its wall is a union of complete sides with the total length $s_2$. The first one starts with an angle $90$, so it is a side $1$ or $2$. As $s_1=\frac32s_5+\frac{\sqrt3}2s_3>s_2$, it is a side $2$, which has the full length $s_2$ and ends at $V'$ with the angle $120$. But the other angle at $V'$ is $60$. Contradiction.
+
+\medskip
+\noindent\textbf{Case (P3): $(60,90,150,120,120)$.} Here
+\[
+s_1=s_4+\tfrac12(s_3+s_5),\qquad s_2=\tfrac{\sqrt3}2(s_5-s_3),
+\]
+so $s_5>s_3$, $s_1>s_3$ and $s_1>s_4$. The angle $150$ is not low, and the half vertices have the same types as in (P2).
+
+The sides $1$ and $5$ of $T$ lie on $\dD$. The corner $2$ of $T$ (angle $90$) lies at a half vertex $\{90,90\}$ on $\dD$. The other angle $90$ is the corner $2$ of a piece $T'$. The side of $T'$ on $\dD$ is not the side $2$, which ends with $150$. So the sides $2$ of $T$ and $T'$ start at the same point in the same direction, and they have the same other end $V$. There two angles $150$ and therefore one angle $60$ meet. The piece $X$ with this angle $60$ lies between the sides $3$ of $T$ and $T'$. Its two sides at $V$ have the lengths $s_1$ and $s_5$, and both are longer than $s_3$. So the corner $4$ of $T$ (angle $120$) lies in the interior of a side of $X$, at a half vertex $V'$ of the type $\{120,60\}$. Let $U$ be the piece with the angle $60$ at $V'$. It lies between the side $4$ of $T$ and the line of the side of $X$.
+
+The side $4$ of $T$ goes from $V'$ to the corner $5$ of $T$, which lies at a half vertex on $\dD$. By \eqref{e:low3} no side on the other side of its wall is longer than $s_4$. As $s_1>s_4$, the side $5$ of $U$ lies along the side $4$ of $T$. So the side $1$ of $U$ starts at $V'$ on the line of the side of $X$, and it forms the angle $60\dg$ with the side $4$ of $T$. At the other end of the side $4$ of $T$ the line of $\dD$ also forms the angle $60\dg$ with it. So the ray that contains the side $1$ of $U$ reaches the line of $\dD$ at the distance $s_4$ from $V'$. Since $s_1>s_4$, the piece $U$ is not contained in $\Delta$. Contradiction.
+
+\medskip
+\noindent\textbf{Case (P4).} We write $a,b,c,d,e$ for the corners of $Q$ with the angles $30,90,120,135,165$ and for these angles, and $|ab|$ for the length of the side with the ends $a,b$. As noted in the proof of Lemma~\ref{l:orders}, the corners of $\Delta$ have the type $\{a,a\}$, the half vertices have the types $\{a^6\}$, $\{a^3,b\}$, $\{b,b\}$, $\{a,a,c\}$, and $d$ and $e$ are not low. The full vertices that contain $d$ or $e$ have the types $\{e,e,a\}$, $\{e,d,a,a\}$, $\{d,d,b\}$ and $\{d,d,a^3\}$; indeed, $a,b,c$ are multiples of $30$ and $d,e$ are odd multiples of $15$, so such a vertex contains exactly two of the angles $d,e$. In particular
+\begin{equation}\label{e:nocd}
+\text{no vertex contains $c$ together with $d$ or $e$.}
+\end{equation}
+Let $T_1$ and $T_2$ be the two pieces that contain $C$. Each of them has one of its two sides at the corner $a$ on $\dD$ and the other one on the bisector of the angle at $C$. By \eqref{e:low2} we have the following rule: \emph{if two sides start at the same point in the same direction and have the other ends $x$ and $x'$, and $x$ is not low, then the first side is not shorter than the second one; if neither $x$ nor $x'$ is low, the sides have the same length and $x,x'$ lie at the same vertex.} Up to a reflection there are six orders.
+
+\emph{Orders $(a,b,d,e,c)$ and $(a,b,e,d,c)$.} Let $x=e$ in the first and $x=d$ in the second case. Then $c$ lies between the sides $ca$ and $cx$, and
+\begin{align*}
+|ca|&=2|bd|+\sqrt2|de|+|ec|,&|ab|&=\tfrac{\sqrt2}2|de|+\tfrac{\sqrt3}2(|ec|+|ca|),\\
+\text{respectively}\qquad|ca|&=2|be|+2\cos15\dg|de|+|dc|,&|ab|&=\sin15\dg|de|+\tfrac{\sqrt3}2(|dc|+|ca|) .
+\end{align*}
+So $|ca|>|cx|$ and $|ab|>|cx|$. Since $x$ is not low, no side $ab$ or $ac$ of another piece starts at the corner $c$ of a piece in the direction of its side $cx$. In other words, \emph{the piece on the other side of $cx$ does not have its corner $a$ at this vertex.} If $c$ occurred at a half vertex on $\dD$, then the type of this vertex would be $\{a,a,c\}$, the side $cx$ would not lie on $\dD$, and the piece on the other side of $cx$ would have its corner $a$ there, a contradiction. So $c$ does not occur on $\dD$, and the sides of $T_1$ and $T_2$ on $\dD$ are their sides $ab$. Their sides $ac$ lie on the bisector, and they have the same other end $V$. There two angles $c$ meet, so $V$ is a full vertex. The sides $cx$ of $T_1$ and $T_2$ bound the remaining angle of $120\dg$. It is filled by one angle $c$, or by $b$ and $a$, or by four angles $a$. In the last two cases a corner $a$ is next to one of these sides $cx$, a contradiction. In the first case the side $ca$ of the third piece lies along the side $cx$ of $T_1$ or $T_2$, which is impossible as well.
+
+\emph{Order $(a,b,e,c,d)$.} Here
+\[
+|ab|=\sin15\dg|ec|+\cos15\dg|cd|+\tfrac{\sqrt3}2|da|,\qquad|da|=2|be|+2\cos15\dg|ec|+2\sin15\dg|cd| .
+\]
+So $|da|>|ec|$, $|ab|>\sqrt3\cos15\dg|ec|>|ec|$ and $|ab|>(\cos15\dg+\sqrt3\sin15\dg)|cd|>|cd|$. As $d$ is not low, the sides $ad$ of $T_1$ and $T_2$ lie on the bisector, and they have the same other end $V$, a full vertex of the type $\{d,d,b\}$ or $\{d,d,a^3\}$. Let $X$ be the piece on the other side of the side $dc$ of $T_1$ at $V$. Its side along $dc$ is $ab$, $ad$, $ba$ or $be$. It is longer than $|cd|$: for $ab$ we have seen this; the ends $d,e$ of the other two are not low, so these sides are not shorter than $|cd|$, and they are not equal to it by \eqref{e:nocd}. So the corner $c$ of $T_1$ lies in the interior of a side of $X$, at a half vertex of the type $\{a,a,c\}$. The side $cd$ of $T_1$ lies along the side of $X$, so on the other side of $ce$ there is a corner $a$ of a piece at this vertex. One of the sides $ab$, $ad$ of this piece starts there in the same direction as the side $ce$ of $T_1$, and both are longer. So $e$ is low, a contradiction.
+
+\emph{Order $(a,b,d,c,e)$.} Here
+\[
+|ab|=\tfrac{\sqrt2}2|dc|+\cos15\dg|ce|+\tfrac{\sqrt3}2|ea|,\qquad|bd|=\sin15\dg|ce|+\tfrac12|ea|-\tfrac{\sqrt2}2|dc|>0 .
+\]
+As $e$ is not low, the sides $ae$ of $T_1$ and $T_2$ lie on the bisector and end at a full vertex $V$ of the type $\{e,e,a\}$. The third piece $X$ at $V$ has its corner $a$ there, and its sides $ae$ and $ab$ lie along the sides $ec$ of $T_1$ and $T_2$. Exchanging $T_1$ and $T_2$ if necessary, we may assume that $ae$ lies along the side $ec$ of $T_1$. Then $|ea|\ge|ec|$ because $e$ is not low, and $|ea|\ne|ec|$ by \eqref{e:nocd}. So the corner $c$ of $T_1$ lies in the interior of the side $ae$ of $X$, at a half vertex $V'$ of the type $\{a,a,c\}$. Let $X'$ and $X''$ be the pieces with the corners $a$ at $V'$, where $X'$ is next to $T_1$, on the other side of $cd$, and $X''$ has a side along the side $ae$ of $X$. The side of $X'$ along $cd$ is not longer than $|cd|$, because $d$ is not low. It is not $ab$: otherwise $(1-\frac{\sqrt2}2)|dc|\ge\frac{\sqrt3}2|ea|$, so $|ea|<0.34\,|dc|$, but $\frac{\sqrt2}2|dc|<\sin15\dg|ce|+\frac12|ea|<0.76\,|ea|$, which is impossible. So it is $ae$, and $|ea|=|dc|$ because $e$ is not low. Now consider the side $ae$ of $X$. Both of its ends are full vertices, since $e$ is not low. By \eqref{e:low3} the other side of its wall is a union of complete sides with the total length $|ea|$. The first one is the side $ec$ of $T_1$, and the second one is the side $ab$ or $ae$ of $X''$. It is shorter than $|ea|$, so it is $ab$. But $|ab|>\frac{\sqrt2}2|dc|+\frac{\sqrt3}2|ea|>|ea|$, a contradiction.
+
+\emph{Order $(a,b,c,d,e)$.} Here $|ab|=\frac{\sqrt3}2|cd|+\cos15\dg|de|+\frac{\sqrt3}2|ea|$. As before, the sides $ae$ of $T_1$ and $T_2$ lie on the bisector and end at a full vertex of the type $\{e,e,a\}$. The third piece at this vertex has its corner $a$ between the sides $ed$ of $T_1$ and $T_2$. Its side $ae$ lies along one of them, so $|ea|=|de|$, because $d$ and $e$ are not low. Its side $ab$ lies along the other one, so $|ab|\le|de|$, because $d$ is not low. But $|ab|>(\cos15\dg+\frac{\sqrt3}2)|de|>|de|$, a contradiction.
+
+\emph{Order $(a,b,c,e,d)$.} Here
+\[
+|ab|=\tfrac{\sqrt3}2|ce|+\cos15\dg|ed|+\tfrac{\sqrt3}2|da|,\qquad|da|=2|bc|+|ce|+2\sin15\dg|ed|,
+\]
+so $|ab|>(\cos15\dg+\sqrt3\sin15\dg)|ed|>|ed|$. The sides $ad$ of $T_1$ and $T_2$ lie on the bisector and end at a full vertex $V$ of the type $\{d,d,b\}$ or $\{d,d,a^3\}$. In the first case a piece has its corner $b$ at $V$, and its side $ba$ lies along the side $de$ of $T_1$ or $T_2$. As $|ab|>|ed|$, $e$ is low, a contradiction. In the second case let $X_1,X_2,X_3$ be the pieces with the corners $a$ at $V$, in this order from $T_1$ to $T_2$. The side of $X_1$ along the side $de$ of $T_1$ is not $ab$, as before, so it is $ad$, and $|ad|=|ed|$ because $d$ and $e$ are not low. The same holds for $X_3$ and $T_2$. So $X_2$ lies between the sides $ab$ of $X_1$ and $X_3$, and its side $ad$ lies along one of them. As $d$ is not low, $|ad|\ge|ab|>|ed|$, a contradiction.
+\end{proof}
+
+\section{Quadrilaterals: orders of the angles}\label{s:orders}
+
+In this section $n\ge2$ is arbitrary. We complete the proof of Theorem~\ref{t:sides}.
+
+\begin{lemma}\label{l:trap}
+Let $k=4$, and let the angles of $Q$ be $60,120,\theta,\theta'$ with $\theta'=180-\theta$ and $0<\theta\le90$.
+\begin{enumerate}
+\item[(a)] If $\theta\notin\{30,60,80,90\}$, then at every vertex the angles $\theta$ and $\theta'$ occur equally often. If $\theta=80$, this holds at all half vertices and corners of $\Delta$.
+\item[(b)] If $\theta\notin\{30,60,90\}$, then $60$ and $120$ are opposite angles of $Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose that $\theta\notin\{30,60,90\}$ and that $\theta$ occurs $x$ times and $\theta'$ occurs $x'>x$ times at a vertex. The other angles have a sum $60h$, and $(x'-x)\theta=180x'+60h-\tau$, where $\theta<90$. If $\tau=60$, the right side is at least $120x'$, which is impossible. If $\tau=180$, then $x'=1$, $x=0$, since $\theta'>90$, and $\theta=60h=60$, a contradiction. Let $\tau=360$. Then $x'\le3$. For $x'=1$ we get $\theta=60h-180$, for $x'=2$, $x=1$ we get $\theta=60h$, and for $x'=2$, $x=0$ we get $\theta=30h$; all this is excluded. For $x'=3$ we have $(3-x)\theta=180+60h$; $x=1$ and $x=2$ would give $\theta\ge90$, and $x=0$ gives $\theta=60+20h=80$. So $x'\le x$ at all vertices if $\theta\ne80$, and by \eqref{e:balance} $x'=x$ at all vertices. If $\theta=80$, the half vertices have the types $\{80,100\}$, $\{60,60,60\}$, $\{60,120\}$, and the corners of $\Delta$ have the type $\{60\}$.
+
+(b) Suppose that $60$ and $120$ are neighbours. The sides of $Q$ have the end angles $(60,120)$, $(120,\theta_1)$, $(\theta_1,\theta_2)$, $(\theta_2,60)$, where $\{\theta_1,\theta_2\}=\{\theta,\theta'\}$. Let $S$ be a side of $\Delta$. By (a), a half vertex on $S$ that contains $\theta$ or $\theta'$ has the type $\{\theta,\theta'\}$, and the corners of $\Delta$ contain neither of them. So the ends $\theta_1$ and $\theta_2$ occur equally often on $S$. Hence the sides $(120,\theta_1)$ and $(\theta_2,60)$ occur equally often on $S$, and therefore so do the ends $60$ and $120$. This contradicts \eqref{e:words}.
+\end{proof}
+
+\begin{lemma}\label{l:never}
+There is no dissection of $\Delta$ into congruent convex quadrilaterals with the angles
+\[
+(60,120,60,120),\quad(60,150,30,120),\quad\{60,60,90,150\},\quad(60,40,160,100).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{$(60,120,60,120)$.} Here $s_1=s_3$, $s_2=s_4$, and by \eqref{e:thirty} $c=(-1,1,-1,1)$, $\eta=(1,-1,-1,1)$. So $\ell(s)=0$, which contradicts \eqref{e:signs}.
+
+\emph{$(60,150,30,120)$.} This is a trapezoid, and we may scale it such that $s=(x,\sqrt3,x+1,1)$ with $x>0$. Then $A(s)=2x+1$. By \eqref{e:thirty} $c=(-1,i,i,1)$ and $\eta=(1,i,-1,1)$, so $\ell(s)=i\sqrt3$, and \eqref{e:gh} gives $L=-h/\sqrt3$ with an integer $h$. Now $L^2=nA(s)$ shows that $x$ is rational. Let a side $S$ of $\Delta$ contain $x_j$ sides $j$. Then $L=x_1x+x_2\sqrt3+x_3(x+1)+x_4$. Since $L$ is a rational multiple of $\sqrt3$, $x_1x+x_3(x+1)+x_4=0$, so $x_1=x_3=x_4=0$. So $S$ consists of sides $2$, with the end angles $150$ and $30$. The first of them starts with $30$ at a corner of $\Delta$ and ends with $150$. At a half vertex the angle $150$ is followed by $30$. So all these sides start with $30$ and end with $150$, also the last one, which ends at a corner of $\Delta$. Contradiction.
+
+\emph{$\{60,60,90,150\}$.} The angle $150$ is not low, a corner of $\Delta$ has the type $\{60\}$, and the half vertices have the types $\{60,60,60\}$ and $\{90,90\}$. By \eqref{e:low1} there is an angle $60$ in $Q$ whose neighbours are not $150$. So the order is $(60,60,90,150)$, and the piece $T$ at a corner $C$ of $\Delta$ has its corner $2$ at $C$ and its sides $1$ and $2$ on $\dD$. The equations for closed quadrilaterals give $s=(2x-y,\,x,\,\sqrt3(x-y),\,y)$. So $x>y$, and the sides $1$ and $2$ are longer than the side $4$. The corner $1$ of $T$ is a point $V_1\in\dD$. The corner $3$ of $T$ (angle $90$) lies at a half vertex $\{90,90\}$ on $\dD$. The other piece at this vertex does not have its side $3$ on $\dD$, because this side ends with $150$. So the two pieces have the whole side $3$ in common, and at its other end $V$ two angles $150$ and one angle $60$ meet. Consider the side $4$ of $T$, which goes from $V$ to $V_1$. By \eqref{e:low3} the other side of its wall is a union of complete sides with the total length $s_4$. The first one starts at $V$ with the angle $60$. It is not a side $1$ or $2$, so it is a side $4$, and it ends at $V_1\in\dD$ with the angle $150$. But $150$ is not low. Contradiction.
+
+\emph{$(60,40,160,100)$.} A corner of $\Delta$ has the type $\{60\}$, the half vertices have the types $\{40,40,40,60\}$, $\{60,60,60\}$, $\{40,40,100\}$, and $160$ is not low. A full vertex that contains two angles $160$ has the type $\{160,160,40\}$. We have $s_4\sin60\dg=s_2\sin40\dg+s_3\sin20\dg$ and $s_1=s_2\cos40\dg+s_3\cos20\dg+\frac12s_4$, so $s_1>1.1\,(s_2+s_3)$. The piece $T$ at a corner of $\Delta$ has its sides $1$ and $4$ on $\dD$. Its corner $4$ (angle $100$) lies on $\dD$ at a half vertex of the type $\{100,40,40\}$. The side $3$ of $T$ goes from there to the full vertex $V$ at the corner $3$ of $T$. By \eqref{e:low3} the other side of its wall is a union of complete sides with the total length $s_3$. The first one belongs to a piece $U$ and starts with the angle $40$. It is not the side $1$, which is too long. So it is the side $2$, and since $160$ is not low, it ends at $V$. At $V$ there are the angles $160$ of $T$ and $U$, and between the side $2$ of $T$ and the side $3$ of $U$ there is an angle $40$ of a piece $X$. The side $2$ of $T$ goes from $V$ to the corner $2$ of $T$ on $\dD$. By \eqref{e:low3} the other side of its wall is a union of complete sides with the total length $s_2$. The first one is the side $1$ or $2$ of $X$. The side $1$ is too long. So it is the side $2$, and it ends on $\dD$ with the angle $160$. Contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:sides}]
+(a) is contained in Lemma~\ref{l:count} and Proposition~\ref{p:nopent}. (b) By Proposition~\ref{p:quad} and Lemma~\ref{l:never} the angles are $\{60,120,\theta,180-\theta\}$ or one of the four sets in the theorem. In the first case we may assume $0<\theta\le90$. If $60$ and $120$ are opposite angles, the order is $(60,\theta,120,180-\theta)$. Otherwise $\theta\in\{30,60,90\}$ by Lemma~\ref{l:trap}(b). For $\theta=60$ the order is $(60,60,120,120)$ or $(60,120,60,120)$; the first one belongs to the family $(60,\theta,120,180-\theta)$, and the second one is excluded by Lemma~\ref{l:never}. For $\theta=90$ the order is $(60,90,90,120)$. For $\theta=30$ it is $(60,30,150,120)$ or $(60,150,30,120)$, and the second one is excluded by Lemma~\ref{l:never}.
+\end{proof}
+
+\section{Triangular pieces}\label{s:tri}
+
+\emph{In Sections~\ref{s:tri}--\ref{s:special} $p\ge5$ is a prime number, $n=p$ or $n=2p$, and we assume that $\Delta$ is dissected into $n$ congruent convex pieces.} We have to derive a contradiction. In this section the pieces are triangles. We use the following theorem.
+
+\begin{theorem}[Laczkovich {\cite[Theorem~3.3]{Lac2}}]\label{t:lac}
+An equilateral triangle can be dissected into finitely many congruent triangles with the angles $\alpha,\beta,\gamma$ if and only if, after a permutation of the angles, $\alpha=\beta=30\dg$, $\gamma=120\dg$, or $\alpha=30\dg$, $\beta=90\dg$, $\gamma=60\dg$, or $\gamma\in\{60\dg,120\dg\}$ and the quotients of $\sin\alpha,\sin\beta,\sin\gamma$ are rational.
+\end{theorem}
+
+Consider the last case. If $\alpha$ is a rational multiple of $180\dg$, then $\cos2\alpha=1-\frac32r^2$ with the rational number $r=\sin\alpha/\sin60\dg$. By Niven's theorem \cite[Corollary~3.12]{Niv} $\cos2\alpha\in\{0,\pm\frac12,\pm1\}$, and since $r>0$ is rational, $r=1$ and $\alpha\in\{60\dg,120\dg\}$. So the angles of the pieces are $\{60,60,60\}$, $\{30,30,120\}$, $\{30,60,90\}$, or they are $\{60,\beta,120-\beta\}$ or $\{120,\alpha,60-\alpha\}$ with irrational multiples $\beta$, respectively $\alpha$, of $180\dg$.
+
+\emph{The first three cases.} We scale the pieces such that their sides are $1,1,1$; $1,1,\sqrt3$; $1,\sqrt3,2$. Then $A(s)=1,1,2$, respectively, and $L=x+x'\sqrt3$ with integers $x,x'\ge0$. Since $L^2=nA(s)$ is rational, $xx'=0$. So $n=x^2$ in the first case, $n\in\{x^2,3x'^2\}$ in the second and $2n\in\{x^2,3x'^2\}$ in the third case. But $p$, $2p$ and $4p$ are neither squares nor three times squares. Contradiction.
+
+\emph{The angles $60,\beta,\gamma$ with $\beta+\gamma=120$.} If $\beta$ and $\gamma$ occur $x$ and $x'$ times at a vertex, then $(x-x')\beta$ is a rational multiple of $180\dg$, so $x=x'$. The number $e^{i\beta}$ is not a root of unity. So for $Z=\pm1$ there is a homomorphism $\chi$ as in the main example of Section~\ref{ss:mult} with $\chi(e^{i\beta})=Z$. For the angles in the order $60,\beta,\gamma$ it gives $c=(-1,Z,Z)$. Let $c'$, $a$, $b$ be the lengths of the sides that join $60$ with $\beta$, $\beta$ with $\gamma$, and $\gamma$ with $60$. Then $\eta=(1,-Z,1)$, and by \eqref{e:signs} there are integers $N_Z$ with
+\[
+N_Z\,(b+c'-Za)=3L,\qquad|N_Z|\le n,\qquad N_Z\equiv n\pmod2\qquad(Z=\pm1).
+\]
+By the law of cosines $(b+c')^2-a^2=3bc'=3A(s)=3L^2/n$. If we multiply the two equations, we get
+\begin{equation}\label{e:n1}
+N_1N_{-1}=3n .
+\end{equation}
+Both numbers are positive because $b+c'>a$. If $n=2p$, both are even, and $4$ divides $6p$, a contradiction. Let $n=p$. Then one of the two numbers is $p=n$, and Lemma~\ref{l:equal} applies. If $N_{-1}=n$, all sides are positive. But there is a wall, and this contradicts Lemma~\ref{l:equal}(i). If $N_1=n$, exactly the side $a$ is negative, and $\mu_j\le1$ for all $j$. By Lemma~\ref{l:equal}(iii) there are exactly $p$ walls, and each of them has one side $a$ on one side and only sides $b$ and $c'$ on the other side. Since $\beta\ne60$, the angle $60$ is neither the smallest nor the largest angle, so one of $b,c'$ is shorter than $a$ and the other one is longer. So on each of the $p$ walls $a$ is the sum of at least two copies of the shorter one. But there are only $p$ sides of this kind. Contradiction.
+
+\emph{The angles $120,\alpha,\beta$ with $\alpha+\beta=60$.} As before, $\alpha$ and $\beta$ occur equally often at every vertex, and for $Z=\pm1$ there is a homomorphism with $\chi(e^{i\alpha})=Z$. For the angles in the order $120,\alpha,\beta$ it gives $c=(1,Z,-Z)$ and $\eta=(1,-Z,-1)$. If $b,c',a$ are the lengths of the sides that join $120$ with $\alpha$, $\alpha$ with $\beta$, and $\beta$ with $120$, then $N_Z(b-a-Zc')=3L$. Here $(b-a)^2-c'^2=-3ab=-3A(s)$. So $N_1N_{-1}=-3n$, and $n=2p$ is impossible as before. Let $n=p$. Then $|N_Z|=p$ for one $Z$. Since $|b-a|<c'$, we have $N_1<0<N_{-1}$. If $N_{-1}=p$, then exactly the side $a$ is negative, and if $N_1=-p$, then exactly the side $b$ is negative. In both cases $\mu_j\le1$ for all $j$. By Lemma~\ref{l:equal}(iii) there are exactly $p$ walls, and each of them has one negative side on one side, and on the other side only positive sides, that is, sides $c'$ and the other one of $a,b$. As $c'$ is the longest side, it does not occur there. So the negative side is a sum of copies of the other one on each of the $p$ walls. There are only $p$ copies, so it is one copy each time, and $a=b$, $\alpha=\beta=30$. But $\alpha$ is an irrational multiple of $180\dg$. Contradiction.
+
+\section{The quadrilaterals \texorpdfstring{$(60,\theta,120,180-\theta)$}{(60, theta, 120, 180-theta)}}\label{s:cyclic}
+
+\subsection{Formulas}\label{ss:formulas}
+Let the angles of $Q$ be $(60,\theta,120,\theta')$ with $\theta'=180-\theta$, $0<\theta<180$, and let $a,b,c,d$ be the lengths of the sides $1,2,3,4$. So $a$ joins $60$ with $\theta$, $b$ joins $\theta$ with $120$, $c$ joins $120$ with $\theta'$, and $d$ joins $\theta'$ with $60$. We put
+\[
+\sT=a+d,\qquad\sq=b-c,\qquad X=\sT+\sq,\qquad Y=\sT-\sq .
+\]
+The area is $A(s)=ad+bc$. The diagonal that joins the corners with the angles $\theta$ and $\theta'$ gives $a^2+d^2-ad=b^2+c^2+bc$. Hence
+\begin{equation}\label{e:area4}
+3A(s)=\sT^2-\sq^2=XY,\qquad\sT>|\sq|,\qquad X,Y>0 .
+\end{equation}
+The equation for the closed quadrilateral is $a-be^{-i\theta}-ce^{i(60\dg-\theta)}-de^{i60\dg}=0$. We multiply it by $e^{i(\theta/2-30\dg)}$ and take the imaginary and the real part:
+\begin{equation}\label{e:close4}
+\begin{aligned}
+(a+c)\sin(30\dg-\tfrac\theta2)&=(b-d)\sin(30\dg+\tfrac\theta2),\\(a-c)\cos(30\dg-\tfrac\theta2)&=(b+d)\cos(30\dg+\tfrac\theta2).
+\end{aligned}
+\end{equation}
+Since $Y=(a+c)-(b-d)$ and $X=(a-c)+(b+d)$, this means
+\begin{equation}\label{e:sides4}
+\begin{aligned}
+a+c&=\alpha Y,&b-d&=(\alpha-1)Y,&\qquad\alpha&=\tfrac12\Big(1+\frac1{\sqrt3\tan(\theta/2)}\Big),\\
+a-c&=\beta X,&b+d&=(1-\beta)X,&\beta&=\tfrac12\Big(1-\frac{\tan(\theta/2)}{\sqrt3}\Big).
+\end{aligned}
+\end{equation}
+Therefore a relation $\delta_1a+\delta_2b+\delta_3c+\delta_4d=0$ is equivalent to
+\begin{equation}\label{e:rel4}
+Y\big[\alpha\,\sigma_1-(\delta_2-\delta_4)\big]+X\big[\beta\,\sigma_2+(\delta_2+\delta_4)\big]=0,\qquad
+\begin{aligned}\sigma_1&=\delta_1+\delta_2+\delta_3-\delta_4,\\\sigma_2&=\delta_1-\delta_2-\delta_3-\delta_4 .\end{aligned}
+\end{equation}
+
+\emph{Mirror images.} If we replace $Q$ by its mirror image, then $\theta$ and $\theta'$, $a$ and $d$, $b$ and $c$, $X$ and $Y$, and the direct and the reflected pieces are exchanged, and $\sq$ changes its sign.
+
+\subsection{The general case: \texorpdfstring{$\theta\notin\{30,60,80,90,100,120,150\}$}{all but seven values of theta}}\label{ss:generic}
+By Lemma~\ref{l:trap}(a), $\theta$ and $\theta'$ occur equally often at every vertex, say $x$ times. If $60$ occurs $h$ times and $120$ occurs $h'$ times, then $h+2h'+3x\in\{1,3,6\}$. So for $Z=\pm1$ the numbers $c=(-1,Z,1,-Z)$ form a multiplier: the second product in \eqref{e:mult} is $(-1)^{h+x}$, and $h+x$ is even if and only if the vertex is a full vertex. (For irrational multiples $\theta$ of $180\dg$ it comes from a homomorphism as in the main example; for rational multiples it need not.) Here $\eta=(1,-Z,Z,1)$, and \eqref{e:signs} says that $N_Z(\sT-Z\sq)=3L$ with $|N_Z|\le n$, $N_Z\equiv n\pmod2$. We multiply the equations for $Z=1$ and $Z=-1$ and use $\sT^2-\sq^2=3A(s)=3L^2/n$. So again
+\[
+N_1N_{-1}=3n,\qquad N_1,N_{-1}>0 .
+\]
+If $n=2p$, both numbers are even, a contradiction. Let $n=p$. Then one of the numbers is $n$. The mirror image of $Q$ exchanges $N_1$ and $N_{-1}$: it exchanges $Z$ and $-Z$, and the numbers $\kappa_T$ do not change because $\eta_1=\eta_4=1$. So we may assume that $N_1=n$, and we apply Lemma~\ref{l:equal} with $\kappa=1$ and $Z=1$. The side $b$ is negative, and $a,c,d$ are positive. So $\mu=0,1,1,0$ at the angles $60,\theta,120,\theta'$. By Lemma~\ref{l:equal}(iii) only $\theta$ and $120$ occur at full vertices; as $\theta$ and $\theta'$ occur equally often, the full vertices have the type $\{120,120,120\}$. At every other vertex exactly one corner has the angle $60$ or $\theta'$; so the half vertices have the types $\{60,120\}$ and $\{\theta,\theta'\}$, and the corners of $\Delta$ have the type $\{60\}$. Hence $E=0$ and $F=1$ in Lemma~\ref{l:count}. Since $n>3$, there is a piece $T$ whose angle $120$ lies at a half vertex. Its side $b$ is the only side on one side of a wall $W$. The end of $b$ with the angle $\theta$ lies at a half vertex $\{\theta,\theta'\}$. The sides along the boundary line at a half vertex are positive, by the proof of Lemma~\ref{l:equal}. So at both ends of $b$ the wall $W$ separates the two corners at this vertex. On the other side of $W$ the first and the last angle are therefore $60$, at the end $120$ of $b$, and $\theta'$, at the end $\theta$ of $b$. The other side of $W$ consists of sides $a,c,d$, say $x_a,x_c,x_d$ of them, and between two consecutive ones there is a half vertex $\{60,120\}$ or $\{\theta,\theta'\}$. If we count the ends with the angles $60$ and $120$ and those with the angles $\theta'$ and $\theta$, we get
+\[
+x_a+x_d=x_c+1,\qquad x_c+x_d=x_a+1 .
+\]
+So $x_d=1$ and $x_a=x_c=:m$, that is, $b-d=m(a+c)$. If $m=0$, then \eqref{e:close4} gives $\theta=60$, a contradiction. If $m\ge1$, then $b-d\ge a+c>0$, so $\sin(30\dg-\frac\theta2)>0$ by \eqref{e:close4}. But then $\sin(30\dg-\frac\theta2)<\sin(30\dg+\frac\theta2)$, and \eqref{e:close4} gives $a+c>b-d$. Contradiction.
+
+\subsection{The trapezoid \texorpdfstring{$(60,60,120,120)$}{(60, 60, 120, 120)}}\label{ss:trap}
+This is the case $\theta=60$. The sides are $s=(r+\lambda,\lambda,r,\lambda)$ with a leg $\lambda$ and bases $r+\lambda$ and $r$, and $A(s)=\lambda(2r+\lambda)$. By \eqref{e:thirty} $c=(-1,-1,1,1)$ and $\eta=(1,1,-1,1)$, so $\ell(s)=3\lambda$, and \eqref{e:signs} gives $L=N\lambda$ with $1\le N\le n$ and $N\equiv n\pmod2$. From $L^2=nA(s)$ we get $N^2\lambda=n(2r+\lambda)$.
+
+\emph{Suppose that $p\nmid N$.} Scale such that $\lambda=2n$. Then $r=N^2-n$ and $L=2nN$. If a side $S$ of $\Delta$ contains $x$ bases (long or short ones), and if the number of long bases and legs on $S$ is $x'$, then $L=xr+x'\lambda$. So $2n$ divides $x(N^2-n)$. If $n=p$, then $p\mid x$. If $n=2p$, then $N$ is even, so $\frac12(N^2-2p)$ is an odd integer that is not divisible by $p$, and $2p\mid x$. So in both cases $n\mid x$. Since a piece has at most one side on $S$, $x\in\{0,n\}$. A corner of $\Delta$ has the type $\{60\}$, and one of the two sides at an angle $60$ of $Q$ is the long base. So there is a side $S$ of $\Delta$ with $x\ne0$, and then every piece has a base on $S$. In the same way, one of the two sides of $\Delta$ that meet at the corner opposite to $S$ contains a base; call it $S'$. So every piece has a base on $S'$ as well. But the two bases of a piece are parallel, and $S$ and $S'$ are not. Contradiction.
+
+\emph{Suppose that $p\mid N$.} As $N\equiv n\pmod2$, $N=n$, and Lemma~\ref{l:equal} applies with $\kappa=1$. Only the short base is negative; $\mu=0$ at the angles $60$ and $\mu=1$ at the angles $120$. So the full vertices have the type $\{120,120,120\}$, the half vertices have the type $\{60,120\}$, and the corners of $\Delta$ have the type $\{60\}$. Hence $E=0$ and $F=1$. As $n>3$, there is a piece $T$ both of whose angles $120$ lie at half vertices. Let $W$ be the wall that contains the short base of $T$. By Lemma~\ref{l:equal}(iii) the short base is the only side on its side of $W$. As in Section~\ref{ss:generic}, at both ends of $W$ the angle on the other side of $W$ is $60$. The other side of $W$ consists of long bases, with the angles $60$ and $60$, and legs, with the angles $60$ and $120$, and between two consecutive ones there is a half vertex $\{60,120\}$. So on this side there are two more ends with the angle $60$ than ends with the angle $120$. This means that there is exactly one long base. But the long base is longer than the short one. Contradiction.
+
+\subsection{The angles \texorpdfstring{$\theta=80$ and, in the dependent case, $\theta\in\{30,90\}$}{80 and, in the dependent case, 30 and 90}}\label{ss:dep}
+By Lemma~\ref{l:rigid} we get a contradiction if we show that all relations \eqref{e:wall} are trivial, that is, $\delta_j(W)=0$ for all $W$ and $j$: then $\cV=\R^4$, but $\dim\cC=2$. In this section $\sT$ and $\sq$ will be proportional to coprime integers $x$ and $y$, $x>|y|$. We scale such that $\sT=x$, $\sq=y$, $X=x+y$, $Y=x-y$.
+
+\emph{$\theta=80$.} All angles are multiples of $20\dg$, and $e^{i20\dg m}\mapsto(-1)^m$ is a homomorphism as in the main example, with $c=(-1,1,1,-1)$ and $\eta=(1,-1,1,1)$. So $N(\sT-\sq)=3L$, and since $9L^2=9nA(s)=3nXY$, we have
+\begin{equation}\label{e:t80}
+N^2Y=3nX,\qquad N\equiv n\pmod2,\quad1\le N\le n .
+\end{equation}
+So $X/Y$ and $\sT/\sq$ are rational, and \eqref{e:t80} says that $N^2(x-y)=3n(x+y)$. Let $\sigma=\sqrt3\tan40\dg$. By \eqref{e:sides4} $\alpha=\frac12(1+\sigma^{-1})$ and $\beta=\frac12(1-\frac\sigma3)$. The formula for $\tan3\varphi$ with $\varphi=40\dg$ shows that $\sigma$ is a zero of $z^3+9z^2-9z-9$. This polynomial has no rational zero, so it is irreducible, and $1,\sigma,\sigma^{-1}$ are linearly independent over $\Q$. So \eqref{e:rel4} splits into $\sigma_1=0$, $\sigma_2=0$ and $X(\delta_2+\delta_4)=Y(\delta_2-\delta_4)$. This means $\delta_1=\delta_4$, $\delta_3=-\delta_2$ and $y\delta_2+x\delta_4=0$. So for every wall there is an integer $j$ with
+\[
+\delta_1=\delta_4=yj,\qquad\delta_2=-\delta_3=-xj,\qquad\sum_i|\delta_i|=2(x+|y|)\,|j| .
+\]
+By \eqref{e:t80} $y\ne0$, because $3p$ and $6p$ are not squares. \emph{Let $n=p$.} If $p\nmid N$, then $p\mid x-y$. If $p\mid N$, then $N=p$ and $p(x-y)=3(x+y)$, so $p\mid x+y$. In both cases $x+|y|\ge p$, and \eqref{e:few} gives $j=0$. \emph{Let $n=2p$.} Then $N=2N'$ and $2N'^2(x-y)=3p(x+y)$ with $1\le N'\le p$. Suppose that $j\ne0$ for some wall. Then $x+|y|\le p$ by \eqref{e:few}. If $N'<p$, then $p\mid x-y$, so $x-y=p$, $y<0$ and $x+y=p-2|y|$. Hence $2N'^2=3(p-2|y|)$, but the right side is odd. If $N'=p$, then $2p(x-y)=3(x+y)$, so $p\mid x+y$, $x+y=p$ and $2(x-y)=3$, a contradiction. So $j=0$ for all walls.
+
+\emph{$\theta\in\{30,90\}$, dependent case.} We use \eqref{e:thirty}. For $\theta=90$ we have $\eta=(1,-i,i,1)$ and $\ell(s)=\sT-i\sq$; for $\theta=30$ we have $\eta=(1,i,-i,1)$ and $\ell(s)=\sT+i\sq$. In the dependent case $\sq/\sT$ is rational. By \eqref{e:gh} $3L$ is a combination of $x$ and $y$ with integer coefficients, so $\lambda:=3L$ is an integer, and
+\begin{equation}\label{e:lambda}
+\lambda^2=9nA(s)=3n(x^2-y^2) .
+\end{equation}
+\emph{We claim that $y\ne0$ and $x+|y|\ge n$.} If $y=0$, then $x=1$ and $\lambda^2=3n$, which is impossible. Let $n=p$. Then $p\mid\lambda$, so $p\mid x^2-y^2$ and $p$ divides one of the positive numbers $x-y$, $x+y$. Let $n=2p$. Then $\lambda$ is even, so $x^2-y^2$ is even, and since $x,y$ are coprime, both are odd. Again $p$ divides $x-y$ or $x+y$. These numbers are even, so one of them is divisible by $2p$. This proves the claim.
+
+By \eqref{e:sides4} $\alpha=\alpha_0+\alpha_1\sqrt3$ and $\beta=\alpha_0-\alpha_1\sqrt3$ with $(\alpha_0,\alpha_1)=(\frac12,\frac16)$ for $\theta=90$ and $(\alpha_0,\alpha_1)=(1,\frac13)$ for $\theta=30$. So \eqref{e:rel4} splits into $Y\sigma_1=X\sigma_2$ and $\alpha_0(Y\sigma_1+X\sigma_2)=Y(\delta_2-\delta_4)-X(\delta_2+\delta_4)$, that is,
+\begin{equation}\label{e:split}
+x(\delta_2+\delta_3)=y(\delta_1-\delta_4),\qquad
+\begin{cases}x(\delta_1+\delta_4)=-y(\delta_2-\delta_3)&\text{if }\theta=90,\\x\delta_1=y\delta_3&\text{if }\theta=30.\end{cases}
+\end{equation}
+
+Let $\theta=90$. There are integers $j_1,j_2$ with $\delta_1-\delta_4=xj_1$, $\delta_2+\delta_3=yj_1$, $\delta_1+\delta_4=yj_2$, $\delta_2-\delta_3=-xj_2$. Suppose that they are not both $0$. Since $xj_1+yj_2$ and $yj_1-xj_2$ are even and $x,y$ are coprime, either $j_1$ and $j_2$ are even, or $x,y,j_1,j_2$ are all odd. We have
+\[
+\sum_i|\delta_i|=\max(|xj_1|,|yj_2|)+\max(|yj_1|,|xj_2|) .
+\]
+In the first case this is at least $2x+2|y|\ge2n$, in the second case it is at least $2x>x+|y|\ge n$. Both contradict \eqref{e:few}. So all relations are trivial.
+
+Let $\theta=30$. By \eqref{e:sides4} $d=\frac12\big((1-\beta)X-(\alpha-1)Y\big)=\frac{\sqrt3}3y$, so $y>0$. There are integers $j_1,j_2$ with $\delta_1=yj_1$, $\delta_3=xj_1$, $\delta_2=yj_2-xj_1$, $\delta_4=yj_1-xj_2$. If $j_1\ne0$, then $|\delta_1|+|\delta_3|\ge x+y\ge n$, and $\delta_2,\delta_4$ are not both $0$ because $x\ne y$; this contradicts \eqref{e:few}. If $j_1=0$ and $j_2\ne0$, then $|\delta_2|+|\delta_4|=(x+y)|j_2|\ge n$. By \eqref{e:few} $x+y=n$, $|j_2|=1$, every piece has a side on the wall, and one side of the wall consists of exactly $x$ sides $4$. Here $x\ge2$. At the half vertex between two consecutive ones, the ends of these sides have the angles $150$ or $60$, and the sum of the two angles is at most $180$. So both are $60$, and there is a third piece with a corner at this vertex. This piece meets the line of the wall only in this vertex, so it has no side on the wall. Contradiction. So all relations are trivial.
+
+\subsection{The angles \texorpdfstring{$\theta\in\{30,90,150\}$}{30, 90, 150} in the independent case}\label{ss:indep}
+By Lemma~\ref{l:parity} $n=2p$, and $g,h$ are even. In this section we allow $\theta=150$ as well, so that we may replace $Q$ by its mirror image. We have $\eta=(1,-i\eps,i\eps,1)$ and $\ell(s)=\sT-i\eps\sq$ with $\eps=1$ for $\theta=90$ and $\eps=-1$ for $\theta=30,150$. By \eqref{e:gh}
+\[
+3L=g\sT+\eps h\sq=MX+M'Y,\qquad M=\frac{g+\eps h}2,\quad M'=\frac{g-\eps h}2 .
+\]
+$M,M'$ are integers, $M\equiv M'\pmod2$, and $|M|,|M'|\le\frac12(|g|+|h|)\le p$. By \eqref{e:area4} and $L^2=nA(s)$,
+\begin{equation}\label{e:MX}
+(MX+M'Y)^2=9L^2=3nXY=6pXY .
+\end{equation}
+Let $\rho=X/Y$. By Lemma~\ref{l:field} it lies in $\Q(\sqrt3)$, and it is irrational because $\sT$ and $\sq$ are linearly independent over $\Q$. By \eqref{e:MX} $M^2\rho^2+2(MM'-3p)\rho+M'^2=0$. So $M\ne0$, and a quarter of the discriminant is
+\[
+(MM'-3p)^2-M^2M'^2=3p(3p-2MM')=3w^2
+\]
+with a rational number $w>0$. Then $w^2=p(3p-2MM')$ is an integer, so $w=pw'$ with an integer $w'$, and $3p-2MM'=pw'^2$. So $p\mid MM'$. As $w'^2\ne3$, we have $MM'\ne0$. Hence $|M|=p$ or $|M'|=p$. The mirror image of $Q$ exchanges $X$ and $Y$, and it exchanges $M$ and $M'$: the numbers $\kappa_T$ do not change because $\eta_1=\eta_4=1$, so $P$ and $R$ are exchanged, $g$ does not change, and $h$ changes its sign. So we may assume that $M=\eps'p$ with $\eps'=\pm1$. We write $M'=-\eps'v$. Then
+\begin{equation}\label{e:v}
+2v+3=w'^2,\qquad g=\eps'(p-v),\qquad\eps h=\eps'(p+v) .
+\end{equation}
+So $w'$ is odd and $v=\frac12(w'^2-3)$ is odd; moreover $-1\le v\le p$. In particular $|g|+|h|=2p=n$. By the proof of Lemma~\ref{l:parity} this means the following: there are $|g|$ pieces with $\kappa_T=\sgn g$ (\emph{type} I), and all other pieces (\emph{type} II) have $\kappa_T=\sgn(h)i$ if they are direct and $\kappa_T=-\sgn(h)i$ if they are reflected. By \eqref{e:kappa} the sides $1,2,3,4$ have the values
+\[
+\eps',\ \pm i,\ \pm i,\ \eps'\quad\text{for type I},\qquad\pm i,\ \eps',\ -\eps',\ \pm i\quad\text{for type II}.
+\]
+Only sides with the value $1$ lie on $\dD$.
+
+\emph{$\eps'=1$ and $v<p$.} Otherwise $\dD$ contains only sides $b$ (if $\eps'=1$, $v=p$, $g=0$) or only sides $c$ (if $\eps'=-1$). One end of such a side has the angle $120$, and the other one has the angle $\theta$, respectively $\theta'$. The first side on a side of $\Delta$ starts at a corner of $\Delta$ with an angle $\le60$, so this angle is $30$, and the side ends with $120$. At a half vertex the angle $120$ is followed by an angle $\le60$. So the next side also starts with $30$ and ends with $120$, and so on. Hence the last side ends with the angle $120$ at a corner of $\Delta$, a contradiction.
+
+So the sides on $\dD$ are sides $a$ and $d$ of pieces of type I and sides $b$ of pieces of type II, and $3L=pX-vY$. With $z=p\rho$ the equation \eqref{e:MX} reads $(z-v)^2=6z$. Hence
+\[
+z=v+3\pm\sqrt{6v+9}=v+3\pm w'\sqrt3,\qquad\frac{3L}Y=z-v=3\pm w'\sqrt3>0
+\]
+with $w'>0$. We show that the sign is $+$. Otherwise $w'=1$, $v=-1$ and $\rho=\frac{2-\sqrt3}p$. But $\rho>2-\sqrt3$: this follows from $2b=(1-\beta)X+(\alpha-1)Y>0$ if $\theta=90$ or $\theta=150$, because then $\frac{1-\alpha}{1-\beta}=2-\sqrt3$, and from $2d=(1-\beta)X-(\alpha-1)Y>0$ if $\theta=30$, because then $\frac{\alpha-1}{1-\beta}=1$. So the sign is $+$. We scale such that
+\[
+Y=p,\qquad X=v+3+w'\sqrt3,\qquad3L=p(X-v) .
+\]
+Let $\fp$ be a prime ideal of the ring of integers of $\Q(\sqrt3)$ that divides $p$. Then $Y\equiv0$ and $L\equiv0$ modulo $\fp$. The norm of $X$ is $(v+3)^2-3w'^2=v^2$, and $v$ is odd with $|v|<p$. So $X\not\equiv0$. By \eqref{e:sides4}
+\[
+2a\equiv\beta X,\qquad2b\equiv2d\equiv(1-\beta)X\pmod\fp,
+\]
+and $1-\beta$ is $\frac{3+\sqrt3}6$, $\frac{\sqrt3}3$, $\frac{3+\sqrt3}3$ for $\theta=90,30,150$, so it is a unit at $\fp$. Hence $a\equiv\varrho b$ with $\varrho=\frac\beta{1-\beta}=2-\sqrt3$, $\sqrt3-1$, $\frac{1-\sqrt3}2$, respectively. If a side $S$ of $\Delta$ contains $x_1,x_2,x_4$ sides $a,b,d$, then $L=x_1a+x_2b+x_4d$ gives
+\[
+x_1\varrho+x_2+x_4\equiv0\pmod\fp .
+\]
+This holds for every prime ideal $\fp$ that divides $p$. As $p$ is unramified in $\Q(\sqrt3)$, $p$ divides the rational part of $x_1\varrho+x_2+x_4$ and its coefficient of $\sqrt3$. The coefficient of $\sqrt3$ in $\varrho$ is $\pm1$ or $-\frac12$. So $p\mid x_1$ and $p\mid x_2+x_4$. Hence every side of $\Delta$ contains at least $p$ sides of pieces, and $\dD$ contains at least $3p$ of them. On the other hand, a piece of type II has at most one side on $\dD$. If the sides $a$ and $d$ of a piece of type I both lie on $\dD$, then they lie on different sides of $\Delta$, and their common corner is a corner of $\Delta$; this happens for at most three pieces. So $\dD$ contains at most $n+3=2p+3$ sides of pieces. This is a contradiction, because $3p>2p+3$.
+
+\section{The other angles that are multiples of \texorpdfstring{$30\dg$}{30 degrees}}\label{s:thirty}
+
+By Theorem~\ref{t:sides} the remaining angles that are multiples of $30\dg$ are $(60,90,90,120)$, $(60,30,150,120)$ and $\{30,90,120,120\}$. We use the notation of Section~\ref{ss:thirty}.
+
+\subsection{Preparation}\label{ss:prep}
+Suppose that we are in the independent case. Then $n=2p$, and $g,h$ are even with $|g|+|h|\le2p$. If $p$ divides both $g$ and $h$, then one of them is $\pm2p$ and the other one is $0$; they are not both $0$, because $L>0$. In this case we have equality in Lemma~\ref{l:parity}, so
+\begin{equation}\label{e:onetype}
+\begin{minipage}{0.86\textwidth}
+if $g=2p\eps$ with $\eps=\pm1$, then $\kappa_T=\eps$ for all $T$; if $h=2p\eps$, then $\kappa_T=\eps i$ for all direct and $\kappa_T=-\eps i$ for all reflected pieces. In the second case the sides $j$ with $\eta_j=\pm1$ have a value $\pm i$, and the sides $j$ with $\eta_j=\pm i$ have the value $\mp\eps$ for all pieces.
+\end{minipage}
+\end{equation}
+
+\subsection{The trapezoid \texorpdfstring{$(60,90,90,120)$}{(60, 90, 90, 120)}}\label{ss:t90}
+Scale such that $s=(x+1,\sqrt3,x,2)$. By \eqref{e:thirty} $c=(-1,-i,-i,1)$, $\eta=(1,-i,-1,1)$ and $\ell(s)=3-i\sqrt3$. So we are in the independent case, $n=2p$, and \eqref{e:gh} gives $L=g+h/\sqrt3$. From $L^2=nA(s)=2p(4x+2)$ we get
+\[
+x=x_0+x'\sqrt3,\qquad x_0=\frac{3g^2+h^2}{24p}-\frac12,\qquad x'=\frac{gh}{12p} .
+\]
+Let a side $S$ of $\Delta$ contain $x_j$ sides $j$, and let $B=x_1+x_3$ be the number of bases on $S$. The rational part and the coefficient of $\sqrt3$ in $L=\sum_jx_js_j$ give
+\begin{equation}\label{e:B90}
+Bx_0+x_1+2x_4=g,\qquad Bx'+x_2=\tfrac h3 .
+\end{equation}
+The corners of $\Delta$ have the type $\{60\}$, and the half vertices have the types $\{60,60,60\}$, $\{60,120\}$, $\{90,90\}$. By \eqref{e:words} $x_1-x_3\ge2$, because the sides $1$ and $3$ have the end angles $60,90$ and $90,120$, and the sides $2$ and $4$ do not contribute to the difference. So $B>0$. Suppose that $p$ does not divide both $g$ and $h$. If $p\nmid gh$, the second equation in \eqref{e:B90} shows that $p\mid B$. If $p$ divides exactly one of $g,h$, the first equation shows that $p\mid B$. So $B\ge p$ for each of the three sides of $\Delta$. But a piece has at most one base on $\dD$, because its bases are parallel. So $3p\le n=2p$, a contradiction. Hence $p$ divides both $g$ and $h$, and \eqref{e:onetype} applies.
+
+If $h=\pm2p$, then the sides $1$ and $4$ have values $\pm i$. But these are the two sides at the angle $60$, and at a corner of $\Delta$ they lie on $\dD$ and have the value $1$. Contradiction. So $g=2p$ (since $L>0$), and all $\kappa_T=1$. The sides $1$ and $4$ have the value $1$, the sides $3$ have the value $-1$, and the sides $2$ have the value $-i$ for direct and $i$ for reflected pieces. So the sides $2$ do not lie on $\dD$, and a wall that contains a side $2$ contains only sides $2$, on both of its sides. They all have the same length, and at an interior vertex of a wall exactly one of its two sides is flat. So the wall consists of exactly one side $2$ on each side. Thus the pieces are matched in pairs with a common side $2$. The values of the two sides are opposite, so one piece is direct and the other one is reflected. Hence the two pieces are mirror images of each other in the line of the common side. As the angles at the side $2$ are $90\dg$, the union of the two pieces is a trapezoid with the angles $(60,60,120,120)$. So $\Delta$ is dissected into $p$ congruent trapezoids with these angles. This contradicts Section~\ref{ss:trap}.
+
+\subsection{The trapezoid \texorpdfstring{$(60,30,150,120)$}{(60, 30, 150, 120)}}\label{ss:t30}
+Scale such that $s=(x+2,\sqrt3,x,1)$. By \eqref{e:thirty} $c=(-1,i,i,1)$, $\eta=(1,i,-1,1)$ and $\ell(s)=3+i\sqrt3$. So we are in the independent case, $n=2p$, and $L=g-h/\sqrt3$. From $L^2=nA(s)=4p(x+1)$ we get
+\[
+x=x_0+x'\sqrt3,\qquad x_0=\frac{3g^2+h^2}{12p}-1,\qquad x'=-\frac{gh}{6p} .
+\]
+With $x_j$ and $B=x_1+x_3$ as before,
+\begin{equation}\label{e:B30}
+Bx_0+2x_1+x_4=g,\qquad Bx'+x_2=-\tfrac h3 .
+\end{equation}
+Suppose that a side $S$ of $\Delta$ contains no bases. Then it consists of sides $2$, with the angles $30,150$, and $4$, with the angles $120,60$. The first one starts with an angle $\le60$ and ends with $120$ or $150$. At a half vertex such an angle is followed by an angle $\le60$. So all sides on $S$ end with $120$ or $150$, also the last one, a contradiction. So $B>0$ for all three sides of $\Delta$. As before it follows that $p$ divides $g$ and $h$, and that \eqref{e:onetype} applies.
+
+If $h=\pm2p$, then $g=0$, $x'=0$ and $x_2=-\frac h3$, which is not an integer. So $g=2p$, all $\kappa_T=1$, $h=0$, $x=p-1$ and $s=(p+1,\sqrt3,p-1,1)$. The sides $1$ and $4$ have the value $1$, the sides $3$ have the value $-1$, and the sides $2$ have values $\pm i$. So the sides $3$ do not lie on $\dD$. If a wall contains a side $3$, then the pieces on this side of the wall have only sides $3$ on the wall. There is only one of them, since between two of them there would be a half vertex with two angles from $\{120,150\}$. The other side of the wall consists of sides $1$ and $4$. As $p+1>p-1$, it consists of $p-1$ sides $4$. So the $2p$ sides $3$ lie on $2p$ different walls, and there would be at least $2p(p-1)$ sides $4$. Contradiction.
+
+\subsection{The angles \texorpdfstring{$\{30,90,120,120\}$}{30, 90, 120, 120}}\label{ss:t3090}
+There are two orders. The equations for closed quadrilaterals give the following formulas, in which $x,y,z$ are positive real parameters.
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{l|l|l}
+&(30,90,120,120)&(30,120,90,120)\\\hline
+s&(\sqrt3z,\ x,\ z-x,\ z+x)&(x+\sqrt3y,\ x,\ y,\ y+\sqrt3x)\\
+\eta&(1,-i,i,-i)&(1,-1,i,-i)\\
+\ell(s)&\sqrt3z-3ix&\sqrt3(y-ix)\\
+A(s)&z^2+2xz-x^2&x^2+y^2+2\sqrt3xy\\
+L&hx+\frac g{\sqrt3}z&\frac1{\sqrt3}(gy+hx)
+\end{array}
+\]
+In the \emph{dependent case} the quotient of the two parameters is a rational multiple of $\sqrt3$ in the first order, and it is rational in the second order. We scale such that $x$ and $z/\sqrt3$, respectively $x$ and $y$, are rational. Then $L$, respectively $\sqrt3L$, is rational by the last line, so $L^2$ is rational. But $A(s)$ is irrational, because it contains the term $2xz$, respectively $2\sqrt3xy$. This contradicts $L^2=nA(s)$. (This argument works for every $n$.)
+
+In the \emph{independent case} $n=2p$. The equation $L^2=nA(s)$ is a quadratic equation for the quotient of the two parameters. A quarter of its discriminant is
+\[
+n\Big(2n+h^2-\frac{g^2}3-\frac{2gh}{\sqrt3}\Big),\qquad\text{respectively}\qquad3n\big(6n+g^2+h^2-2\sqrt3gh\big).
+\]
+By Lemma~\ref{l:field} the quotient lies in $\Q(\sqrt3)$, so this number is a square in $\Q(\sqrt3)$. Let $\fp$ be a prime ideal of this field over $p$. The second factor is integral at $\fp$, and $\fp$ divides $n=2p$ exactly once. So the second factor is $0$ or the exact power of $\fp$ that divides it has an odd exponent. Hence it is $\equiv0$ modulo every $\fp$ over $p$, and $p$ divides its rational part and its coefficient of $\sqrt3$. In both cases $p\mid gh$, and $p\mid3h^2-g^2$, respectively $p\mid g^2+h^2$. So $p$ divides $g$ and $h$, and \eqref{e:onetype} applies.
+
+\emph{Order $(30,90,120,120)$.} If $h=0$ and $g=\pm2p$, then the discriminant is negative, because $4p-\frac43p^2<0$. So $g=0$, and $L=hx>0$ gives $h=2p$. By \eqref{e:onetype} the sides $1,2,3,4$ have the values $\pm i,1,-1,1$. So $\dD$ consists of sides $2$, with the end angles $90$ and $120$, and sides $4$, with the end angles $120$ and $30$. The corners of $\Delta$ have the type $\{30,30\}$, and the only type of a half vertex with the angle $120$ is $\{30,30,120\}$. So the first side on a side $S$ of $\Delta$ is a side $4$ that starts with $30$ and ends with $120$; the next side starts with $30$, so it is again a side $4$ that ends with $120$; and so on. The last side ends with $120$ at a corner of $\Delta$, a contradiction.
+
+\emph{Order $(30,120,90,120)$.} If $g=\pm2p$, then $g=2p$ because $L>0$, all $\kappa_T=1$, and only the sides $1$ have the value $1$. If $h=\pm2p$, then $h=2p$ because $L>0$, the sides $1,2,3,4$ have the values $\pm i,\mp i,-1,1$, and only the sides $4$ have the value $1$. The end angles of the sides $1$ and of the sides $4$ are $30$ and $120$. So we get the same contradiction as before.
+
+\section{Angles that are multiples of \texorpdfstring{$20\dg$ or $15\dg$}{20 or 15 degrees}}\label{s:special}
+
+By Theorem~\ref{t:sides} the sets $\{20,80,120,140\}$, $\{15,90,120,135\}$ and $\{30,45,120,165\}$ remain. We use the field $K=\Q(\cos20\dg)$ for the first set and $K=\Q(\sqrt2,\sqrt3)$ for the other two.
+
+\subsection{Reduction modulo \texorpdfstring{$p$}{p}}\label{ss:reduction}
+In the first case we divide the imaginary part of the equation $\sum_jv_ju_j=0$ by $\sin60\dg$. Then in all cases $\cC$ is defined by two linear equations with coefficients in $K$, and $A$ has coefficients in $K$; note that $\sin20\dg/\sin60\dg=1/(4\cos^220\dg-1)$. All these coefficients are integral at the prime ideals of $K$ over $p$. The discriminants of the two fields are $81$ and $2304=2^8\cdot3^2$, so $p$ is unramified in $K$. Let $\fp$ be a prime ideal of $K$ over $p$ and $\FF$ its residue field.
+
+\begin{lemma}\label{l:reduce}
+There is a vector $\bar s\in\FF^4$, $\bar s\ne0$, that satisfies the two equations of $\cC$ modulo $\fp$, the equation $A(\bar s)=0$ and the relations \eqref{e:wall} of all walls. If $\chi$ is a homomorphism as in the main example with values in the $m$-th roots of unity, then
+\[
+\sum_{j}\bar s_j\otimes(P\eta_j+R\bar\eta_j)=0\qquad\text{in }\FF\otimes\Z[e^{2\pi i/m}] .
+\]
+\end{lemma}
+
+\begin{proof}
+Scale such that $L=1$. By Lemma~\ref{l:field} $s\in K^4$, and $nA(s)=1$. Let $\mathrm v$ be the valuation of $K$ that belongs to $\fp$, with $\mathrm v(p)=1$. Then $\mathrm v(n)=1$ and $\mathrm v(A(s))=-1$. Put $f=-\min_j\mathrm v(s_j)$. Since the coefficients of $A$ are integral at $\fp$, $-1\ge-2f$, so $f\ge1$. Let $\bar s$ be the reduction of $\tilde s=p^fs$. Then $\bar s\ne0$, $\mathrm v(A(\tilde s))=2f-1>0$, and the linear equations hold for $\tilde s$. In \eqref{e:sumchi} the left side is $P\eta_j+R\bar\eta_j$. We tensor this identity with $\bar s_j$ and add over $j$. The walls contribute $0$, and it remains to show that $\sum_jb_j\bar s_j=0$. This holds because $\sum_jb_j\tilde s_j=3p^fL=3p^f$.
+\end{proof}
+
+\subsection{The angles \texorpdfstring{$\{20,80,120,140\}$}{20, 80, 120, 140}}\label{ss:t20}
+We use the homomorphism $e^{i20\dg m}\mapsto(-1)^m$ and the number $N=P+R$ of \eqref{e:signs}. \emph{We claim that $p\mid N$.} Suppose that $p\nmid N$. Then Lemma~\ref{l:reduce} gives $\ell(\bar s)=0$, where $\ell(v)=\sum_j\eta_jv_j$. The system that consists of the two equations of $\cC$ and of $\ell(v)=0$ has the following solution $v$. Here $c=2\cos20\dg$, so that $c^3=3c+1$.
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{l|l|l|l}
+\text{angles}&\eta&v&A(v)\\\hline
+(20,80,120,140)&(1,-1,1,1)&(1-c,\ 2-c^2,\ c,\ 1-c^2)&-2\\
+(20,80,140,120)&(1,-1,-1,1)&(c-1,\ c^2-c-3,\ c,\ c^2-c-2)&-2\\
+(20,120,80,140)&(1,-1,1,1)&(c^2-c-2,\ 2-c^2,\ 3+c-c^2,\ 1-c^2)&-2
+\end{array}
+\]
+In all three cases $v$ is the vector of the $3\times3$ minors of the system, with the usual signs, and one of its coordinates is a unit of the ring $\Z[c]$. So modulo $\fp$ the system has rank $3$, and $\bar s$ is a multiple of $v$. This contradicts $A(\bar s)=0$ and $A(v)=-2$. (All this can be checked by hand; it was also checked with the program \texttt{tables.py}.) So $p\mid N$. Since $N\equiv n\pmod2$ and $0<|N|\le n$, we have $|N|=n$. A corner of $\Delta$ has the type $\{20,20,20\}$. By Lemma~\ref{l:equal}(ii) the number $\mu$ that belongs to the angle $20$ satisfies $3\mu=3-1=2$. Contradiction.
+
+\subsection{The angles \texorpdfstring{$\{15,90,120,135\}$ and $\{30,45,120,165\}$}{15, 90, 120, 135 and 30, 45, 120, 165}}\label{ss:t15}
+Let $\zeta_8=e^{i\pi/4}$. We use the homomorphism $e^{i15\dg m}\mapsto\zeta_8^m$; it maps $\zeta=e^{i60\dg}$ to $\zeta_8^4=-1$. So $\kappa_T$ is a power of $\zeta_8$, and $P,R\in\Z[\zeta_8]$.
+
+\begin{lemma}\label{l:PR}
+$P$ and $R$ are divisible by $p$ in $\Z[\zeta_8]$.
+\end{lemma}
+
+\begin{proof}
+Let $q_0,q_1\in K^4$ be the vectors in $\cC$ whose third and fourth coordinates are $1,0$ and $0,1$. The sine of the direction of the side $2$ is $\sin\alpha_2\in\{1,\frac{\sqrt3}2,\frac{\sqrt2}2\}$. So $q_0,q_1$ are integral at $\fp$, and their reductions form a basis of the space of the solutions of the two equations of $\cC$ over $\FF$. For $v\in K^4$ let $M(v)=\sum_jv_j\otimes(P\eta_j+R\bar\eta_j)\in K\otimes\Q(\zeta_8)$. By Lemma~\ref{l:reduce} there is a vector $\bar s=t_0q_0+t_1q_1\ne0$ over $\FF$ with $A(\bar s)=0$ and $t_0M(q_0)+t_1M(q_1)=0$. Hence the vector $M(q_1)q_0-M(q_0)q_1$ with coordinates in the ring $\FF\otimes\Z[\zeta_8]$ is a multiple of $\bar s$, and
+\[
+G(P,R):=A\big(M(q_1)q_0-M(q_0)q_1\big)=0\qquad\text{in }\FF\otimes\Z[\zeta_8] .
+\]
+$G$ is a quadratic form in $P$ and $R$ with coefficients in $K\otimes\Q(\zeta_8)$. We write it as $G=G_1+\sqrt2G_2+\sqrt3G_3+\sqrt6G_6$, where the $G_i$ are quadratic forms with coefficients in $\Q(\zeta_8)$ whose denominators contain only the primes $2$ and $3$. The numbers $1,\sqrt2,\sqrt3,\sqrt6$ have the discriminant $2^{10}\cdot3^2$, so they form a basis of the $p$-integral elements of $K$. Since $G(P,R)$ vanishes for all $\fp$ over $p$ and $p$ is unramified, it follows that $G_i(P,R)\equiv0$ modulo $p$ for $i=1,2,3,6$. A direct computation, in which $\sqrt2=\zeta_8-\zeta_8^3$ and $i=\zeta_8^2$ are elements of $\Q(\zeta_8)$, gives the following.
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{l|l|l}
+\text{angles}&G_2-G_6&\text{another form}\\\hline
+(15,90,120,135)&\sqrt2\,(P^2+R^2)&G_1=-(\frac32+i)P^2+PR-(\frac32-i)R^2\\
+(15,90,135,120)&\sqrt2\,(P^2+R^2)&G_3=-\frac12(P+R)^2\\
+(15,120,90,135)&\frac43\sqrt2\,(P^2+R^2)&G_1=(2-\frac43i)P^2+\frac43PR+(2+\frac43i)R^2\\
+(30,45,120,165)&\sqrt2\,(P^2+R^2)&G_3=-\frac12(1-i)P^2-\frac12(1+i)R^2\\
+(30,45,165,120)&\sqrt2\,(P^2+R^2)&G_3=i\,(P^2-R^2)\\
+(30,120,45,165)&\frac23\sqrt2\,(P^2+R^2)&G_3=-\frac23(1-i)P^2-\frac23(1+i)R^2
+\end{array}
+\]
+Up to reflections these are all orders of the angles. The ring $\Z[\zeta_8]/p$ is a product of fields. In each of these fields the images of $P$ and $R$ satisfy $R^2=-P^2$, and the other form in the table becomes
+\[
+P(R-2iP),\quad-PR,\quad\tfrac43P(R-2iP),\quad iP^2,\quad2iP^2,\quad\tfrac43iP^2,
+\]
+respectively. This has to be $0$. If $P=0$ or $R=0$, then both are $0$. If $R=2iP$, then $-P^2=R^2=-4P^2$, so $3P^2=0$ and again $P=R=0$. So $P\equiv R\equiv0$ modulo $p$. (The table was checked with the program \texttt{tables.py}.)
+\end{proof}
+
+Write $P=\sum_{j=0}^3P_j\zeta_8^j$ and $R=\sum_{j=0}^3R_j\zeta_8^j$ with integers $P_j,R_j$. By Lemma~\ref{l:PR} these eight integers are divisible by $p$. They are not all $0$ by \eqref{e:basic}. Since $\kappa_T=\pm\zeta_8^j$ for some $j\in\{0,1,2,3\}$, every piece contributes $1$ or $-1$ to exactly one of them. So the sum of their absolute values is at most $n$ and congruent to $n$ modulo $2$. Hence this sum is $p$ if $n=p$, and it is $2p$ if $n=2p$. In both cases it is equal to $n$, so there are no cancellations. Let the \emph{class} of a piece be its orientation (direct or reflected) together with $\kappa_T$. It follows that \emph{there are at most $n/p$ classes}: one if $n=p$, and one or two if $n=2p$.
+
+\emph{Classes at a corner of $\Delta$.} A corner of $\Delta$ has the type $\{15,15,15,15\}$ or $\{30,30\}$. Let $r$ be the number of pieces at this corner, and let $\alpha=\alpha_j$ be the angle that they have there. Since $\chi(\omega)=1$, we may assume that the side of $\Delta$ that leaves the corner in the counterclockwise direction has the direction $1$. Let $T_1,\dots,T_r$ be the pieces in counterclockwise order, starting from this side. The ray with the direction $e^{i(m-1)\alpha}$ contains the side of $T_m$ that leaves the corner in the counterclockwise direction around $T_m$. This is the side $j$ if $T_m$ is direct and the side $j-1$ if $T_m$ is reflected. By \eqref{e:kappa}
+\begin{equation}\label{e:class}
+\kappa_{T_m}=\chi(e^{i\alpha})^{m-1}\,\bar\eta_j\ \text{ if $T_m$ is direct},\qquad\kappa_{T_m}=\chi(e^{i\alpha})^{m-1}\,\eta_{j-1}\ \text{ if $T_m$ is reflected}.
+\end{equation}
+The numbers $\chi(e^{i\alpha})^{m-1}$, $1\le m\le r$, are $1,\zeta_8,\zeta_8^2,\zeta_8^3$ for $\alpha=15$ and $1,i$ for $\alpha=30$. They are different, so the $r$ pieces at a corner of $\Delta$ belong to $r$ different classes. For $\{15,90,120,135\}$ this is a contradiction, because $r=4$. For $\{30,45,120,165\}$ we have $r=2$. So $n=2p$, there are exactly two classes, and both occur at every corner of $\Delta$.
+
+Let the angle $30$ be the corner $1$. By \eqref{e:class} with $\eta_1=1$ and $\eta_4=-\chi(e^{i30\dg})=-i$, the class of $T_1$ is (direct, $1$) or (reflected, $-i$), and the class of $T_2$ is (direct, $i$) or (reflected, $1$). The values of $\chi$ for the angles $30,45,120,165$ are $i,\zeta_8^3,1,\zeta_8^3$. The angle $165$ is not low, because $15$ is not a sum of angles.
+
+\emph{Orders $(30,45,165,120)$ and $(30,120,45,165)$.} Here $\eta=(1,\zeta_8,i,-i)$ and $\eta=(1,-1,-\zeta_8,-i)$. Let $j=2$ in the first and $j=3$ in the second case. The side $j$ has an end with the angle $165$, so it does not lie on $\dD$. Its values are powers of $\zeta_8$ with odd exponents, and no other side has such values. So for every value $\xi$ of a side $j$ the value $-\xi$ also occurs for a side $j$. In the first case the values of the side $j$ for the classes (direct, $1$), (direct, $i$), (reflected, $1$), (reflected, $-i$) are $\zeta_8,\zeta_8^3,\zeta_8^{-1},\zeta_8^{-3}$, in the second case they are the negatives of these numbers. So $\xi$ and $-\xi$ occur only if the two classes are (direct, $1$) and (reflected, $-i$) or if they are (direct, $i$) and (reflected, $1$). But one of the two classes is a possible class of $T_1$ and the other one a possible class of $T_2$. Contradiction.
+
+\emph{Order $(30,45,120,165)$.} Here $\eta=(1,\zeta_8,-\zeta_8,-i)$. The side $4$ has an end with the angle $165$, so it does not lie on $\dD$. At a corner of $\Delta$ the side of $T_1$ on $\dD$ is the side $1$ if $T_1$ is direct and the side $4$ if $T_1$ is reflected, and the side of $T_2$ on $\dD$ is the side $4$ if $T_2$ is direct and the side $1$ if $T_2$ is reflected. So $T_1$ has the class (direct, $1$) and $T_2$ has the class (reflected, $1$). Hence $\kappa_T=1$ for all pieces. All sides $1$ have the value $1$, and no side has the value $-1$. So all $n$ sides $1$ lie on $\dD$, and no other sides lie there. Therefore each of the three sides of $\Delta$ consists of $\frac n3$ sides $1$. But $3$ does not divide $n=2p$. Contradiction.
+
+\begin{proof}[Proof of Theorem~\ref{t:main} and Corollary~\ref{c:twenty}]
+By Theorem~\ref{t:sides} the pieces are triangles or quadrilaterals with the angles listed there. Triangles were excluded in Section~\ref{s:tri}, the angles $(60,\theta,120,180-\theta)$ in Section~\ref{s:cyclic}, the other angles that are multiples of $30\dg$ in Section~\ref{s:thirty}, and the three remaining sets in this section. This proves Theorem~\ref{t:main}. The impossible numbers in Corollary~\ref{c:twenty} are $5,7,11,13,17,19$ and $10=2\cdot5$, $14=2\cdot7$. The possible ones are of the form $m^2$, $2m^2$, $3m^2$ or $6m^2$; see Section~\ref{ss:known}.
+\end{proof}
+
+\section{The number 7: a second proof by enumeration}\label{s:seven}
+
+For $n=7$ the statement of Theorem~\ref{t:main} can be checked by a complete enumeration of the combinatorial types. This proof is independent of Sections~\ref{s:char}--\ref{s:special}. The same method was used for the square with $7$ and $9$ pieces in \cite{MR} and for the triangle with $5$ quadrilaterals in \cite{He}.
+
+Let $\Delta$ be dissected into $n$ congruent convex $k$-gons; by Lemma~\ref{l:count} $k\le5$. Consider the following graph. Its $n+3$ vertices are the $n$ pieces and the three sides of $\Delta$. Two pieces are joined if they have a segment in common, a piece and a side of $\Delta$ are joined if they have a segment in common, and the three sides of $\Delta$ are joined to each other. This is a plane graph. Its faces correspond to the vertices of the dissection, and there is one more triangular face, which is formed by the three sides of $\Delta$. If two pieces have a segment in common, then the ends of this segment are vertices, and there is no vertex in its interior, because at such a vertex both pieces would be flat. So the graph is simple. If two pieces, or a piece and a side of $\Delta$, both contain two different vertices $v$ and $v'$, then they have the segment $vv'$ in common, and no other piece contains it. So two faces of the graph that belong to vertices of the dissection have at most a vertex or an edge in common, and the same is true for the additional triangular face. Hence the graph is $3$-connected. The degree of a piece is the number of vertices on its boundary. So it is at least $k$, and the piece is flat at exactly (degree${}-k$) of these vertices. They are inner vertices, and only one piece is flat at each of them.
+
+The program \texttt{types.cpp} lists all $3$-connected plane graphs with $n+3$ vertices and a marked triangular face such that the vertices that do not belong to this face have degrees at least $k$, up to isomorphism. It finds all simple triangulations of the sphere with $n+3$ vertices from one of them by flips of edges (this is possible by a theorem of Wagner \cite{Wag}). Then it deletes edges, one after the other, as long as the marked face is kept, the graph remains $3$-connected and the degrees remain at least $k$. Every graph is reached in this way. Indeed, if a face of a $3$-connected plane graph has more than three vertices, then two vertices that are not consecutive on this face are not adjacent, since otherwise they would separate the graph. So a diagonal of the face can be added, and the graph remains $3$-connected.
+
+For every graph the program \texttt{search.cpp} runs through all choices of the vertices at which the pieces are flat and through all numberings of the corners of the pieces by $1,\dots,k$ in cyclic order, in both orientations; the first piece gets one fixed numbering. With exact rational arithmetic it tests whether there are angles $\alpha_1,\dots,\alpha_k$ between $0\dg$ and $180\dg$ with the right sums at all vertices, and then whether there are lengths $s_1,\dots,s_k>0$ such that both sides of every wall have the same length, the vertices on every wall come in the prescribed order, and the three sides of $\Delta$ have the same length. (A choice for which the edges along a line would form a closed chain is impossible and is dropped.) The equations for closed polygons are not used at this stage. For $n=7$ the numbers are as follows.
+\[
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{c|r|r|r|r}
+k&\text{graphs}&\text{choices of flat vertices}&\text{numberings with possible angles}&\text{also with possible lengths}\\\hline
+5&0&0&0&0\\
+4&1893&18484&84735&1\\
+3&286748&27753&95965&206
+\end{array}
+\]
+The numbering that remains for $k=4$ has the angles $(60,60,120,120)$ and $s_1=s_3=s_4=\frac12s_2$. This is impossible, because the sides $2$ and $4$ are the legs of a trapezoid with these angles and have the same length. The $206$ numberings for $k=3$ lead to seven systems of equations. They are the angles $60,30,90$ with three equal sides, and the angles $60,60,60$ with one of the relations $s_1=s_2+s_3$, $s_2=s_1+s_3$, $s_3=s_1+s_2$ or with $s$ proportional to $(1,1,2)$, $(1,2,1)$ or $(2,1,1)$. There are no triangles with these properties. So there is no dissection of an equilateral triangle into $7$ congruent convex pieces.
+
+For $n=5$ the programs give $0$ graphs for $k=5$, no numbering with possible lengths for $k=4$, and two for $k=3$, both with the angles $60,30,90$ and two equal sides, which is impossible. As a test, for $n=3$ the programs find the quadrilaterals $(60,\theta,120,180-\theta)$ of Section~\ref{ss:results} and the triangles with the angles $30,30,120$, and for $n=4$ and $k=3$ they find the equilateral triangles.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bee1} M.~Beeson, \emph{No triangle can be cut into seven congruent triangles}, arXiv:1811.09723 (2018).
+
+\bibitem{Bee2} M.~Beeson, \emph{Tiling an equilateral triangle}, arXiv:1812.07014 (2018; version~4, 2026).
+
+\bibitem{BR} M.~Beeson and G.~Ro\c{s}u, \emph{Tiling a triangle into a prime number of congruent triangles}, arXiv:2607.23453 (2026).
+
+\bibitem{BM} B.~Bernheim and Th.~Motzkin, \emph{A criterion for divisibility of $n$-gons into $k$-gons}, Comment.\ Math.\ Helv.\ \textbf{22} (1949), 93--102.
+
+\bibitem{He} Z.~He, \emph{No equilateral triangle splits into five congruent convex pieces}, unrefereed preprint, version~1.0, 10~December 2026, DOI 10.5281/zenodo.25035492; now paper WRS-P006018 at \url{https://worldresearchstate.com/research/papers/WRS-P006018/v/1/}.
+
+\bibitem{Lac1} M.~Laczkovich, \emph{Tilings of triangles}, Discrete Math.\ \textbf{140} (1995), 79--94.
+
+\bibitem{Lac2} M.~Laczkovich, \emph{Tilings of convex polygons with congruent triangles}, Discrete Comput.\ Geom.\ \textbf{48} (2012), 330--372.
+
+\bibitem{MR} G.~L.~Maldonado and E.~Rold\'an-Pensado, \emph{Dissecting the square into seven or nine congruent parts}, Discrete Math.\ \textbf{345} (2022), no.~5, Paper No.~112800.
+
+\bibitem{MO1} MathOverflow, question 267095 by O.~Cunningham, \emph{Can a row of five equilateral triangles tile a big equilateral triangle?} (2017), with an answer by T.~Chow.
+
+\bibitem{MO3} MathOverflow, question 491729 by R.~Nandakumar, \emph{Convex polygons that tile convex polygons with less number of sides} (2025), with comments of P.~Majer and of the user RavenclawPrefect.
+
+\bibitem{QA5} Mathematics Stack Exchange, question 3922559 by the user RavenclawPrefect, \emph{Can an equilateral triangle be dissected into $5$ congruent convex pieces?} (2020), with an answer by the same user.
+
+\bibitem{QA6} Mathematics Stack Exchange, question 5083351 by the user RavenclawPrefect, \emph{A triangle cannot be dissected into fewer than $9$ convex pentagons. Is there a simple proof of this claim?} (2025), with answers.
+
+\bibitem{QA2} Mathematics Stack Exchange, question 2215781 by O.~Cunningham, \emph{Can a row of five equilateral triangles tile a big equilateral triangle?} (2017), with answers by T.~Sirgedas (2021).
+
+\bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, University of Wisconsin--Madison, archived 2006--2010, \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+
+\bibitem{Niv} I.~Niven, \emph{Irrational numbers}, Carus Mathematical Monographs, vol.~11, Mathematical Association of America, 1956.
+
+\bibitem{Pat} M.~A.~Patrakeev, \emph{Dissection of an equilateral triangle into five congruent open sets}, Amer.\ Math.\ Monthly \textbf{124} (2017), 547.
+
+\bibitem{RRW} H.~Rao, L.~Ren and Y.~Wang, \emph{Dissecting a square into congruent polygons}, Discrete Math.\ Theor.\ Comput.\ Sci.\ \textbf{22} (2020), no.~1, Paper No.~21.
+
+\bibitem{Sch} R.~Schneider, \emph{Convex bodies: the Brunn--Minkowski theory}, second expanded edition, Encyclopedia of Mathematics and its Applications, vol.~151, Cambridge University Press, 2014.
+
+\bibitem{Sic} G.~Sicherman, \emph{Tiling a triangle with a polyiamond}, web page, \url{https://www.sicherman.net/mtriangle/index.html}, revision of 17~December 2026.
+
+\bibitem{Soi} A.~Soifer, \emph{How does one cut a triangle?}, second edition, Springer, New York, 2009.
+
+\bibitem{Wag} K.~Wagner, \emph{Bemerkungen zum Vierfarbenproblem}, Jahresber.\ Deutsch.\ Math.-Verein.\ \textbf{46} (1936), 26--32.
+
+\bibitem{YZZ} L.~Yuan, C.~T.~Zamfirescu and T.~I.~Zamfirescu, \emph{Dissecting the square into five congruent parts}, Discrete Math.\ \textbf{339} (2016), 288--298.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,45 @@
+(15, 90, 120, 135) quadratic for t: ['0.61237244', '-1.0', '-0.35355339'] real roots: 2
+    t = -3.34606521495 sides ['-2.36603', '-1.36603', '1.0', '-3.34607'] positive: False
+    t = 0.517638090205 sides ['1.36603', '-0.366025', '1.0', '0.517638'] positive: False
+(15, 90, 135, 120) quadratic for t: ['0.0', '0.0', '-1.0'] real roots: 2
+    t = 0.0 sides ['0.707107', '-0.707107', '1.0', '0.0'] positive: False
+    t = 0.0 sides ['0.707107', '-0.707107', '1.0', '0.0'] positive: False
+(15, 120, 90, 135) quadratic for t: ['-0.70710678', '-1.0', '-0.35355339'] real roots: 2
+    t = -1.41421356237 sides ['-2.67276e-51', '-1.0', '1.0', '-1.41421'] positive: False
+    t = -1.41421356237 sides ['-2.67276e-51', '-1.0', '1.0', '-1.41421'] positive: False
+(30, 45, 120, 165) quadratic for t: ['-0.3281694', '-1.0', '-0.70710678'] real roots: 2
+    t = -0.896575472168 sides ['-1.06911e-50', '-0.267949', '1.0', '-0.896575'] positive: False
+    t = -0.517638090205 sides ['0.517638', '6.68191e-52', '1.0', '-0.517638'] positive: False
+(30, 45, 165, 120) the two equations (E) coincide
+    chi = u^3: (F) has degree 4 in t, real roots ['-0.267949192431', '1.0']
+        t = -0.267949192431 sides ['7.3501e-51', '-0.896575', '1.0', '-0.267949'] positive: False
+        t = 1.0 sides ['1.73205', '-1.60366e-50', '1.0', '1.0'] positive: False
+    chi = u^9: (F) has degree 4 in t, real roots ['-0.267949192431', '1.0']
+        t = -0.267949192431 sides ['1.20274e-50', '-0.896575', '1.0', '-0.267949'] positive: False
+        t = 1.0 sides ['1.73205', '-6.68191e-51', '1.0', '1.0'] positive: False
+    common real roots: ['-0.267949192431', '1.0']  with positive sides: 0
+(30, 120, 45, 165) quadratic for t: ['-0.51763809', '-1.0', '-4.3646065e-51'] real roots: 1
+    t = -0.517638090205 sides ['0.517638', '-3.34096e-51', '1.0', '-0.517638'] positive: False
+(45, 60, 105, 150) quadratic for t: ['7.4331963e-51', '1.0', '1.0'] real roots: 2
+    t = -7.71560712426e-51 sides ['1.11536', '0.298858', '1.0', '-7.71561e-51'] positive: False
+    t = -1.0 sides ['-5.34553e-51', '-0.517638', '1.0', '-1.0'] positive: False
+(45, 60, 150, 105) quadratic for t: ['-5.6482164e-52', '-0.51763809', '-1.0'] real roots: 2
+    t = -0.517638090205 sides ['0.0', '-1.0', '1.0', '-0.517638'] positive: False
+    t = -1.19816764097e-51 sides ['0.57735', '-0.57735', '1.0', '-1.19817e-51'] positive: False
+(45, 105, 60, 150) the two equations (E) coincide
+    chi = u^3: (F) has degree 4 in t, real roots ['-1.73205080757', '0.0']
+        t = -1.73205080757 sides ['0.0', '-1.0', '1.0', '-1.73205'] positive: False
+        t = 0.0 sides ['0.896575', '0.267949', '1.0', '0.0'] positive: False
+    chi = u^9: (F) has degree 4 in t, real roots ['-1.73205080757', '0.0']
+        t = -1.73205080757 sides ['-8.01829e-51', '-1.0', '1.0', '-1.73205'] positive: False
+        t = 0.0 sides ['0.896575', '0.267949', '1.0', '0.0'] positive: False
+    common real roots: ['-1.73205080757', '0.0']  with positive sides: 0
+(60, 75, 90, 135) quadratic for t: ['0.70710678', '1.0', '0.35355339'] real roots: 2
+    t = -1.41421356237 sides ['9.1909e-26', '-1.0', '1.0', '-1.41421'] positive: False
+    t = -1.41421356237 sides ['-9.1909e-26', '-1.0', '1.0', '-1.41421'] positive: False
+(60, 75, 135, 90) quadratic for t: ['-0.5', '-1.0', '-0.5'] real roots: 2
+    t = -1.0 sides ['1.33638e-51', '-1.41421', '1.0', '-1.0'] positive: False
+    t = -1.0 sides ['1.33638e-51', '-1.41421', '1.0', '-1.0'] positive: False
+(60, 90, 75, 135) quadratic for t: ['0.35355339', '1.0', '0.61237244'] real roots: 2
+    t = -0.517638090205 sides ['0.707107', '-0.189469', '1.0', '-0.517638'] positive: False
+    t = -1.11535507165 sides ['0.408248', '-0.707107', '1.0', '-1.11536'] positive: False

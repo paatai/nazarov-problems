@@ -1,0 +1,7 @@
+cells 0.05: J/lambda = 0.604
+cells 0.025: the same function J/lambda = 0.631;  after further descent 0.602
+cells 0.0125: the same function J/lambda = 0.633;  after further descent 0.588
+
+real	0m29.293s
+user	0m7.979s
+sys	0m1.268s

@@ -1,0 +1,11 @@
+--- a/main_v2.tex
++++ b/main_v2.tex
+@@ -112,7 +112,7 @@
+ Let $K\subset\R^3$ be an origin-symmetric convex body whose polar body $K^\circ$ is a zonoid. If $\per_K$ is constant, then $K$ is a ball. Moreover, there is $\eps'>0$ with the following property. If $K\subset\R^3$ is an origin-symmetric convex body with $\per_K\equiv2\pi$, and if the Hausdorff distance of $K$ from some origin-symmetric convex body whose polar body is a zonoid is at most $\eps'$, then $K=B$.
+ \end{mainthm}
+ 
+-The polar body $K^\circ$ is a zonoid if and only if $K$ is the unit ball of a three-dimensional subspace of $L^1$ \cite{Bol69,Kol05}. The class contains all ellipsoids, the unit balls of $\ell_p^3$ for $1\le p\le2$, and the polars of zonotopes, for example the octahedron and the cuboctahedron. One half of the proof works for every body with constant section perimeters. Let $\avg$ denote the mean over the sphere. If $K$ is an origin-symmetric convex body with $\per_K\equiv2\pi$, then
++The polar body $K^\circ$ is a zonoid if and only if $K$ is the unit ball of a three-dimensional subspace of $L^1$ \cite{Bol69,Kol05}. The class contains all ellipsoids, the unit balls of $\ell_p^3$ for $1\le p\le2$, and the polars of zonotopes, for example the octahedron and the cuboctahedron. The first statement extends to two-dimensional sections in $\R^n$, $n\ge3$: if $K\subset\R^n$ is an origin-symmetric convex body whose polar body is a zonoid, and if all sections of $K$ by two-dimensional linear subspaces have the same perimeter, then $K$ is a ball. Indeed, let $L$ be a three-dimensional subspace. The polar body of $K\cap L$ in $L$ is the orthogonal projection of $K^\circ$ to $L$, which is a zonoid. So $K\cap L$ is a ball, with centre $0$ by symmetry, and any two points of the unit sphere lie in a common $L$. One half of the proof works for every body with constant section perimeters. Let $\avg$ denote the mean over the sphere. If $K$ is an origin-symmetric convex body with $\per_K\equiv2\pi$, then
+ \begin{equation}\label{eq:half}
+ \avg\frac1{\rho_K}\le1+\frac12\avg|\nabla\log\rho_K|^2,\qquad\text{with equality only for }K=B
+ \end{equation}

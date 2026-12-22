@@ -116,3 +116,12 @@ Route 1, (R_d) for all laws with P(max) < p_c: valid pairs + 2-layer shell cut i
 Route 2, sparse laws (P(w != min) small), every d >= 3: keep the sites of positive weight z_1,...,z_m of a maximal path in their order and choose the segments between them anew, at random among shortest
   paths. In d >= 3 two such random segments meet with small probability (xi^{2-d}), so the Lovasz local lemma gives a choice without intersections, and in fact exponentially many. Weight does not
   decrease, length does not increase, free sites can be added at an extreme hyperplane. Difficulty: positive sites that are very close to each other (keep the old path near them).
+
+## Part 3, plane, intermediate range: a new route that does not use renormalised blocks (idea stage, not proved)
+"Rigid" = in every K-box s is the unique longest open filling of its own links L (ports and pairs on the boundary of the box). Not rigid in many boxes => exponentially many (the end pays).
+(1) The number of link data per K-box is e^{CK log K}, so it is enough to show: in a typical K-box (probability -> 1) no rigid s exists; then animals.
+(2) Exactly local surgery: replace the strands of s in a K_0-box by mutually isolated corridors with the same links, each at least as long as the old strand, with one symmetric room. Then every longest filling of the new
+    environment is a flip of the changed s (map corridors back). Multi-valued map: P <= e^{-cK^2}. Works whenever (density of s) + (number of crossing strands per unit length) < 1. This holds for ALL s if
+    p + nu(p) < 1, nu(p) <= p^3 = max flow constant, so for p < 0.682. CANDIDATE THEOREM: (Sat) for all p <= 0.68 (includes p_c).
+(3) Crowded systems (p larger): closed sites allowed at price A (concentration), interpolation of two strand systems with the same links by tree-valued height functions (Lipschitz for the metric "number of open sites
+    crossed", Robertson-Seymour cut condition), rigid systems have strictly subcritical slope because tight cuts pass through corridors with symmetric rooms (van den Berg-Kesten patterns).

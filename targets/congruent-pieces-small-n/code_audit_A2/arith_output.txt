@@ -1,0 +1,14 @@
+4.3: x (N^2 - 2p) = 0 mod 4p, N even, p does not divide N, 0 <= x <= 2p  =>  x = 0 or 2p: True
+4.4: for all p < 2000 and all N = 2 nu the only relation with at most 2p terms is trivial: True
+4.6 dependent: 6p(x^2-y^2) square => x, y odd and x+|y| >= 2p: True
+4.6-4.9 for p = [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43] : no exception; {'4.6 shapes': 172, "4.6 a_4' < 0 (mirror images)": 30, '4.6 compositions of a side': 8, "4.6 a_4' > 0": 30, '4.9 second order: squares': 8, '4.9 first order: squares': 10, '4.8 compositions': 20, '4.7 compositions': 2, '4.6 with a1 <= 0 (only sides b on the boundary)': 48}
+4.11 [15, 90, 120, 135] eta exponents [0, 6, 2, 5] sets of at most two types that pass the local tests: []
+4.11 [15, 90, 135, 120] eta exponents [0, 6, 1, 5] sets of at most two types that pass the local tests: []
+4.11 [15, 120, 90, 135] eta exponents [0, 4, 2, 5] sets of at most two types that pass the local tests: []
+4.11 [30, 45, 120, 165] eta exponents [0, 1, 5, 6] sets of at most two types that pass the local tests: [(((1, 0), (-1, 0)), 'path', [(30, 45), (45, 30)], 'sides forced to the boundary: [1]')]
+4.11 [30, 45, 165, 120] eta exponents [0, 1, 2, 6] sets of at most two types that pass the local tests: []
+4.11 [30, 120, 45, 165] eta exponents [0, 4, 5, 6] sets of at most two types that pass the local tests: []
+
+real	0m7.897s
+user	0m2.112s
+sys	0m0.000s

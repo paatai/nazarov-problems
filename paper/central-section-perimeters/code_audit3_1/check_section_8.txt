@@ -1,0 +1,12 @@
+(8.6), Lipschitz f, degree 2: left -0.34174, -0.34168, -0.34175 (30, 60, 120 latitudes), right -0.34181
+(8.6), Lipschitz f, degree 4: left -0.93429, -0.93340, -0.93351 (30, 60, 120 latitudes), right -0.93362
+(8.6), Lipschitz f, degree 6: left 0.73270, 0.71681, 0.71755 (30, 60, 120 latitudes), right 0.71710
+Prop 8.13, eps = 0.3
+  h = 0.0200: sup E/h^2 = 2.7876, H^(1/2) norm/h^2 = 1.9402, L^2 distance/h = 0.27895
+  h = 0.0100: sup E/h^2 = 2.7882, H^(1/2) norm/h^2 = 1.9463, L^2 distance/h = 0.28047
+  h = 0.0050: sup E/h^2 = 2.7884, H^(1/2) norm/h^2 = 1.9494, L^2 distance/h = 0.28124
+  h = 0.0025: sup E/h^2 = 2.7885, H^(1/2) norm/h^2 = 1.9510, L^2 distance/h = 0.28163
+Prop 8.13, eps = 0.01
+  h = 0.0020: sup E/h^2 = 14.0904, H^(1/2) norm/h^2 = 8.9096, L^2 distance/h = 0.04106
+  h = 0.0010: sup E/h^2 = 14.0910, H^(1/2) norm/h^2 = 8.9110, L^2 distance/h = 0.04108
+  h = 0.0005: sup E/h^2 = 14.0912, H^(1/2) norm/h^2 = 8.9117, L^2 distance/h = 0.04108

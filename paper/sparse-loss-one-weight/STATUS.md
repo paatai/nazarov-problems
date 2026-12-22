@@ -2,69 +2,55 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/sparse-loss-one-weight
 
-Status: DRAFT 1, waits for the checks and for two paper audits
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title:** Sparse operators and one family of singular integrals on a weighted space. **Pages:** 26, 26 references. **Date:** 22 December 2026, 05:58 PT.
-- **Problem:** N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), partial. The paper answers two open points of `paper/sparse-information-loss` (its Section 10, items 1 and 2): one operator other than H on one weight, and Theorem 6 for p ≠ 2.
-- **Target:** `targets/sparse-information-loss-2/`. Main source: `constructor_A.md`, md5 12e5317187600cdd4a09f6a8d7edd6a6 (frozen).
-- **Checks of the target:** hostile audit `audit_hostile_A.md` (05:46 PT, md5 612841fad476daf855a300fda8f3a126): all statements VALID, no gap; its corrections F1–F3 are in the paper. **Blind reconstruction: not yet there**; if it finds an error or a better proof, the paper has to be changed.
+**What the two paper audits have read.** Both read draft 1 (26 pages). At the merge the results of part 3 of the target were added with complete proofs. **No paper auditor has seen the text of these new parts:** Sections 2.5, 3, 10–13, Lemma 4.4, the statements of Theorems 1(a), (d), 2(c), 6, 7 and Corollary 3(a), (e), and the new passages of Section 1. Their statements passed the hostile audit and the blind reconstruction of part 3, with one exception (next paragraph). The text itself was read line by line by the merger and by two further independent readers (`CHECK_new_sections.md`: fatal 0, major 0; all minor points applied). A formal paper audit of these parts is recommended. Theorems 1(a)–(c), 2(a), (b), 4 and 5 do not depend on Sections 10–13, except for the example in Theorem 4(c), which uses a short computation in Section 11.4.
+
+**One statement with a mark.** Theorem 6 (n = 2, real-analytic kernels) for the *exceptional* families, formula (12.2): the blind reconstruction does not contain this case. The proof (Section 12.4) is by the author of part 3; it was checked by the hostile audit and by one reader of the new text, but there is no second independent proof. The paper says so after Theorem 6. For all other families Theorem 6 has two independent proofs.
+
+- **Title:** Sparse operators and one family of singular integrals on a weighted space. **Pages:** 39, 31 references. **Date:** 22 December 2026.
+- **Problem:** N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), partial.
+- **Targets:** `targets/sparse-information-loss-2/` and `targets/sparse-information-loss-3/` (see `AUDIT.md` in both folders). Part 4 (m-linear operators, `targets/sparse-information-loss-4/`) does not fit into this paper; it is one remark with a reference (Section 14, item 6).
+- **Paper audits:** `AUDIT_paper_1.md` af59318e02b3b9eb2f78418610dca293 (fatal 0, major 0, minor 4); `AUDIT_paper_2.md` 94ccfb8319e5437d5260f055fce85e09 (fatal 0, major 2, minor 7; the major points: a withdrawn preprint was cited, and Theorem 5 was out of date).
+- **Changes against draft 1:** `REVISIONS.md`.
 
 ## Files
 
 | file | md5 |
 |---|---|
-| `main.tex` | 6fde1591d44f68f7a12b6b63d0d28cae |
-| `main.pdf` | 4bba117dbd1ffca1e7e297707b3d24bf (changes with every build) |
+| `main.tex` | e14eb6fa5f0f08f6e488d3eaa4bee674 |
+| `main.pdf` | 2f15a6b22d2a8cd1d9c1728fcef0a69a (changes with every build) |
+| `main.tex` of draft 1 (audited) | 6fde1591d44f68f7a12b6b63d0d28cae |
 
-Build: pdfTeX, three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. The paper does not rely on any computation.
+Build: pdfTeX, three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. No proof uses a computation.
 
 ## Statements, sources and checks
 
-C = `constructor_A.md`, H = `audit_hostile_A.md`, W = the writer (line by line, while writing).
+C2, H2, B2 and C3, H3, B3: `constructor_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.md` of parts 2 and 3. P: both paper audits (draft 1). R: readers of the new text. "Two proofs" means two independent proofs.
 
-| paper | source | checks so far |
+| paper | source of the proof | checks |
 |---|---|---|
-| Theorem 1 (a), (b), (c) | C Theorem 1 | H, W |
-| Theorem 2 (a), (b); Proposition 7.1 | C Theorem 2, Proposition 12 | H, W; the proof of Proposition 7.1 (iii) is new (see below): W only |
-| Corollary 3 | C Corollary 3 | H, W |
-| Theorem 4 (a), (b), (c) | C Theorem 4 | H, W |
-| Theorem 5, Remark 9.3 | C Theorem 5, Remark 5.1 | H, W |
-| Lemma 3.3 ([w]_{A_p} ≤ C‖𝒯‖^{2p}, all p) | C 5.1 | H, W |
-| **Remark 4.3** ((E) implies [w]_{A_p} ≤ C‖𝒯‖^p) | W; the same statement is H, F2 | two proofs |
-| **Remark 8.1** (Theorem 4 (b), (c) without logarithms) | H, A2 | one proof, one line-by-line check (W); not checked blindly |
-| **Remark 9.2** (exponent max(1/p, 1/p′) of the logarithm) | H, A3, with a shorter proof | one proof, one line-by-line check (W) |
-| **Remark 9.4** (Banach function spaces) | H, A1, restricted to families with one member that satisfies (ND) | one proof, one line-by-line check (W); rests on Theorem 3.26 and Proposition 3.4 of Nieraeth, read at the source |
+| Theorem 1 (a), every family | C3, Lemmas 2, 3 (Section 3) | H3, B2, B3 (own proofs), R; for families with (ND) also P |
+| Theorem 1 (b), (c) | C2 | H2, B2, P |
+| Theorem 1 (d) | C3, Sections 4–6 (Sections 11, 12) | H3, B3 (own proof), R |
+| Theorem 2 (a), (b); Proposition 7.1 | C2; 7.1 (iii) by the writer of draft 1 | H2, B2, P |
+| Theorem 2 (c); Proposition 10.1 | C3, Section 3 | H3, B3 (own construction), R; two more constructions: H2, A4, and `code_audit1/optional2.diff` |
+| Corollary 3 | (b), (c), (d), (f): C2; (a), (e): C3 | H2, B2, P; H3, B3, R |
+| Theorem 4 (a) | short proof as in B2 (Lemma 3.2) | H2, B2, P, R |
+| Theorem 4 (b), (c), without logarithms, one common zero | H2, A2, with `code_audit2/optional_B.diff` | two proofs (B2, Section 9); checked in audit 2 and again at the merge |
+| Theorem 5, without the logarithm | H2, A3, with `code_audit2/optional_A.diff` | two proofs (B2, 10.4); checked in audit 2 |
+| Theorem 6, families that are not exceptional | C3, Section 6 | H3, B3 (own proof), R |
+| Theorem 6, exceptional families | C3, Lemma 11, Steps 3–5 (Section 12.4) | H3, R; **no second proof** |
+| Theorem 7 (a), (b), (c) | C3, 2.3 and Section 7 | H3, B3 (own proofs), R |
+| Remark 4.3, Remark 9.2, Remark 9.3 | H2, F2; H2, A3; H2, A1 | P; Remark 9.3: one proof, checked in both paper audits. The case of Theorems 1 (d) and 6 in Remark 9.3 was added at the merge (same argument) |
 
-The four remarks in bold type are not in the report C. No theorem uses them. If a paper audit objects, they can be removed (then also the sentence after Theorem 5, point (3) of Section 1.5 and items 2 and 3 of Section 10 have to be adapted).
+Not in the paper, because only one reader has checked them: the bound without the logarithm for real-analytic kernels with (J) (H2, A5; mentioned as such in Section 14, item 3), and the additions B1, B2 of H3 (when boundedness forces w ∈ A_p; the sharp power of the norm that bounds [w]_{A_p} for p ≠ 2).
 
-**Second check of A1–A3 of the hostile audit (by the writer): all three VALID.** A1: the hypotheses of Theorem 3.26 of Nieraeth (order-continuous, Fatou, bounded linear operators) are satisfied; the audit's version for two different operators in (ND) needs the argument of Proposition 3.4 again, therefore the paper assumes that one member satisfies (ND). A2: all block norms recomputed;
-for n ≥ 2 both kinds of off-diagonal blocks have row and column sums ≤ Cδ^{−1/2}. A3: it is Hölder's inequality for the sums over the generations g < m. Together A1 and A3 give the exponent ½ of the logarithm for all p.
+## Deviations from the audits
 
-## Deviations from the report C
+None in substance. (1) `code_audit1/optional2.diff` (exponent μ_p as a lower bound, and as an upper bound for special families, up to a logarithm) is not used, because Theorems 1(d) and 2(c) contain more. (2) Issue 1 of audit 1 (= m1 of audit 2) concerned an open question that is now answered; the sentence is gone. (3) The rotation argument and Lemmas 3.1–3.3 of draft 1 are replaced by Section 3 of the new text, which needs no condition on the family.
 
-1. Lower bound ‖𝒯‖_{L^p(w)} ≥ c: by Lebesgue points, for every family (Lemma 2.1), instead of Lemma 5.
-2. Averages (Lemma 6.1): elementary proof with Hölder's inequality and Buckley's bound; sharp extrapolation is not used.
-3. Proposition 7.1 (iii): ten lines instead of one page. It follows from (i), (ii), Lemma 6.1 (a) and Theorem 1 (c) for H. Stein's inequality for conditional expectations is not used. A numerical check for q = 2, 1.5, 1.25, N ≤ 4 agrees (B_q(u)/N between 3.5 and 6.4, not increasing in N for q < 2).
-4. Lemma 6.2: the part with the signum is written exactly as an average of modulated Hilbert transforms; no kernel estimate is needed for it.
-5. Lemma 2.3: shorter proof. A_∞ constants in Section 8: by the weak type (1,1) bound, without the L log L inequality of Stein.
-6. A slip in C, proof of Proposition 12 (i), Claim 2: there "J ⊂ [5/16, 3/4]"; correct is J ⊂ [1/4, 13/16]. The conclusion (L ⊂ [0,1)) does not change.
-7. In C, 5.3, the sum in Y′ has to run over the cubes that are not bad; the paper says this.
-8. C, Section 6, item 3, and the hostile audit list the theorem on martingale transforms for p ≠ 2 as open. It is Theorem 7 of the final version of `paper/sparse-information-loss`, so it is not listed here.
+## Consequences for other files
 
-## What a referee should check first
-
-1. Lemma 4.2, Steps 1–4, with Lemmas 2.3 and 2.4.
-2. Lemma 5.1 (the only place where (J) is used) and Lemma 5.2 (good cubes).
-3. Lemma 6.1 (a) and the proof of Proposition 7.1 (iii); no other person has read these proofs.
-4. Proposition 7.1 (i), (ii).
-5. Section 9: the absorption of the bad cubes, the order of the constants, Lemma 9.1.
-6. Section 1.5 (Nieraeth): the quotations are from arXiv:2405.20907v3, p. 4 and p. 27; the journal version was not accessible.
-
-## Sources read for the paper (22 December 2026)
-
-Lerner–Nazarov (Theorem 3.1, Remark 3.2, Section 14); Nieraeth, version 3 (Theorem A, Theorem 1.2, Proposition 3.4, Theorem 3.26, proof of Theorem A); Uchiyama (p. 215–218); Janson (p. 150–152); Hytönen–Pérez (introduction); Hytönen–Lacey (Theorem 1.1); Treil (Theorem 2.1); Lerner 2013 (Section 3). Bibliographic data checked with Crossref and arXiv.
-Not opened: the two books of Stein, Buckley, Petermichl 2007, Fujii, Burkholder, Marcinkiewicz–Zygmund, Coifman–Fefferman, Fefferman–Stein, Nazarov–Treil–Volberg (standard statements).
-
-## Related change
-
-`paper/sparse-information-loss` gets a dated note (version 1.1) that refers to this paper; see `REVISIONS.md` there.
+- Sheet N028: the sentence that links this paper was added at the merge.
+- `paper/sparse-information-loss/main.tex`, note of version 1.1 in Section 10: "up to a logarithm" is out of date. The theorem numbers cited there (Theorems 1, 2, 4, 5, Corollary 3, Section 1.5) are still right. A tested patch: `/tmp/coord/N028_companion_note_v1.2.diff` (not applied).

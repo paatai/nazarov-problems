@@ -1,0 +1,8 @@
+S=5 glued families 198, occupied sets 43, patterns 3648, systems 54162, not drawable 0
+
+corner squares of side 4 (first lines only):
+S=4 glued families 198, occupied sets 43, patterns 912, systems 9375, not drawable 728
+O:(0,2) act: arcs: [1:1,3 - 4:3,1] [2:0,3 - 3:3,0]
+O:(0,2) act:(0,0) arcs: [1:1,3 - 4:3,1] [2:0,3 - 0:0,0]
+O:(0,2) act:(0,0)(1,0) arcs: [1:1,3 - 0:1,0] [2:0,3 - 0:0,0]
+O:(0,2) act:(0,0)(1,0) arcs: [1:1,3 - 4:3,1] [2:0,3 - 0:0,0] [0:1,0 - 3:3,0]

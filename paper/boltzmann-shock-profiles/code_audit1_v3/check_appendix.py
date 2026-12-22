@@ -64,3 +64,19 @@ for _ in range(3000):
     v,w=pair(); g=np.linalg.norm(v-w); tau=10**rng.uniform(-4,1.3); s=rng.normal(size=(20000,3)); s/=np.linalg.norm(s,axis=1)[:,None]
     u=(v+w)/2+g/2*s; x=np.abs(u[:,0]); val=g*np.mean(np.exp(-tau*np.linalg.norm(u,axis=1)/(2*x))/x); r=max(r,val/((1+tau**-.5)*np.exp(-tau/4)))
 print('Lemma 9.2: max quotient %.2f (Monte Carlo)'%r)
+# optional_2: production of |xi| for symmetric discrete densities with int xi F = int xi^2 F = 1
+mn=np.inf; mr=np.inf
+for _ in range(4000):
+    n=rng.integers(2,7); x=rng.normal(size=n)*10**rng.uniform(-1.5,1,size=n); x[0]=abs(x[0])
+    w=10**rng.uniform(-2,1.7,size=n)*(rng.random(n)<.8); F=rng.random(n)*10**rng.uniform(-2,2,size=n)
+    a=np.sum(x*F); b=np.sum(x*x*F)
+    if a<=0: continue
+    x*=a/b; w*=a/b; F*=b/a**2                    # now int xi F = int xi^2 F = 1
+    rho=F.sum(); m2=np.sum((x*x+w*w)*F); ph=(np.arange(24)+.5)*2*np.pi/24; tot=0
+    for i in range(n):
+        for k in range(n):
+            g=np.sqrt((x[i]-x[k])**2+w[i]**2+w[k]**2-2*w[i]*w[k]*np.cos(ph)); m=(x[i]+x[k])/2; r=g/2+1e-300
+            lo,up=m-r,m+r; E=np.where(np.abs(m)>=r,np.abs(m),(lo*lo+up*up)/(4*r))   # mean of |xi'| (= mean of |xi_*'|)
+            tot+=F[i]*F[k]*np.mean(g*(2*E-abs(x[i])-abs(x[k])))
+    mn=min(mn,tot/(2*rho)-(m2/2-.5-np.sqrt(2*m2))); mr=min(mr,tot/(2*rho)-(m2/4-3))
+print('optional_2, (vi): min of production - (m2/2 - 1/2 - (2 m2)^(1/2)) = %.2f, - (m2/4 - 3) = %.2f (>= 0)'%(mn,mr))

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `almost-centered-lambda` (N029; 22 December 2026, PT)
 
-Part 3 (question (a), fixed λ) stands first. Then Part 5 (question (b), the endpoint for balls), Part 4 (question (b), other bodies), and Parts 1 and 2 (question (b), the dependence on λ) as recorded at 03:10 PT.
+Part 3 (question (a), fixed λ) stands first. Then Part 6 (question (b), the endpoint for balls in ℝ³, all functions), Part 5 (question (b), the endpoint for balls), Part 4 (question (b), other bodies), and Parts 1 and 2 (question (b), the dependence on λ) as recorded at 03:10 PT.
 
 ## Part 3 (22 December 2026, 05:02 PT), question (a) for every fixed λ: VERIFIED — N029 is recorded as solved
 
@@ -49,7 +49,54 @@ Known: a gain for each n, by a compactness argument (source, Theorem 1 and Lemma
 
 ### Open refinements
 
-Sharp constants (cubes and n ≥ 2 for λ = 1; λ < 1); the order as λ → 0 for balls and p = n/(n−2) (see Part 5), and for bodies that are not ellipsoids what Part 4 leaves open; the best power of λ in bounds that are uniform in n (between 2 and 2max(p,3)).
+Sharp constants (cubes and n ≥ 2 for λ = 1; λ < 1); the order as λ → 0 for balls, n ≥ 4 and p = n/(n−2) (see Parts 5 and 6), and for bodies that are not ellipsoids what Part 4 leaves open; the best power of λ in bounds that are uniform in n (between 2 and 2max(p,3)).
+
+## Part 6 (22 December 2026, 09:44 PT), question (b), balls in ℝ³, the endpoint p = n/(n−2) = 3, all f: VERIFIED — addition to N029 (already recorded as solved)
+
+M_λf(x) is the supremum of the means of f over the balls B(a,r) with |x−a| ≤ λr; c, C > 0 are absolute constants.
+
+| Statement (0 ≤ f ∈ L³(ℝ³), 0 ≤ λ ≤ 1) | Hostile audit | Blind reconstruction (level 1) | Sheet |
+|---|---|---|---|
+| **Theorem.** ‖M_λf‖₃³ ≥ (1+cλ)‖f‖₃³ | VALID | VALID, own proof | (xvii) |
+| **Corollary.** c′λ ≤ ε*(3,3,λ) ≤ (1+λ)³ − 1: the order is exactly λ | VALID | VALID | (xvii) |
+| **Lemma B (additivity of the fluxes at a point).** For the scales d₁ < d₂ < … with large ratios and separated points y ∈ Y_l ⊂ B(z,d_l) at which the means of f drop by a fixed factor from the scale s_l to a multiple of it, and near which g = M_λf − f is small in the sense ∫_{\|x−y\|<Cd_l} g·max(\|x−y\|,s_l)⁻² dx ≤ κ·s_l·A_{s_l}f(y): M_λf(z) ≥ cΣ_lΣ_y (s_l/d_l)A_{s_l}f(y) | VALID | VALID, own proof, explicit constants | (xvii), Step 2 |
+
+*What it changes.* The status of N029 does not change (solved, question (a)). In question (b) the order for balls in ℝ³ is now known for every p: 1 for p < 3, λ for p = 3, λ² for p > 3.
+
+### Files
+
+| File | md5 | Role |
+|---|---|---|
+| `constructor_A6.md` | audited f5b0f688b465f863feb99e27c6d28351; now 235019f7cb97bc0e62786666d9b5dda3 (errata appended) | constructor |
+| `blind_statements_A6.md` | d17806daaf8e3bb534f2afddb9cabc4a | statements for the blind reader |
+| `audit_hostile_A6.md` | bc62b992cffb1f4d34dc0fcb321d185c (verdict 09:32 PT, final 09:39 PT) | hostile audit |
+| `blind_reconstruction_A6.md` | b0217aab9cc9c2bb26a430efb79d2123 (version of 09:29 PT, which the recorder read). The later version adds a summary, one remark, numerical checks and literature; the proofs, Sections 1–4, are unchanged (md5 of these sections in both versions: d2a4963d22b327f524f1a614e5e65aa1) | blind reconstruction, level 1 |
+| `NOTE_endpoint.md` | c8f494a2de780c4d3fdc49b82ffbdd68 | note of the constructor on n ≥ 4; only heuristics there |
+
+`code_A/lemma_B_walk_check.py`, `code_audit_A6/`, `code_blind_A6/`: numerical evidence only.
+
+### Checks
+
+- **Hostile audit.** Every step derived again, also the two results that are used (Theorem 1 of Part 5; the comparison with the heat semigroup of Part 3 for p = 3). No gap, no required fix. Numerical attack on the theorem among all radial functions: the minimum of (‖M_λf‖₃³ − ‖f‖₃³)/(λ‖f‖₃³) that was found stays between 0.5 and 0.71 for λ from 0.1 to 0.005.
+- **Blind reconstruction (level 1).** Complete own proofs of the Theorem, the Corollary and Lemma B from the statements. Two earlier results are used as stated (Theorem 1 of Part 5; the comparison with the heat semigroup); the reader checked their proofs again for n = p = 3. The outline is the same (own scales, additivity, growth of the flux, packing), the steps are different: another walk with explicit constants, for which the lower bound of the occupation measure needs no continuity argument; a compactness argument for the oscillation condition in place of Lemma A; cells with a large g are treated with a maximal function and the square function; the packing inequality comes from integrating Lemma B over small balls, not from counting dyadic cubes. No correction of the statements. After the proofs were written down, the reader added numerical checks (`code_blind_A6/`: the probabilities and the density of the visits of the walk for up to 600 points; β/λ ≈ 39.4; a gain of at least 0.79λ in a family of radial functions) and a short literature search, which found neither the Theorem nor Lemma B.
+- **Recorder.** He is the hostile auditor. He opened the blind reconstruction after his verdict was saved, and read it line by line; no error. So there are two complete proofs of the new part. The sheet gives the idea of the constructor's proof, with the walk of the blind reconstruction in Step 2.
+
+### Fixes
+
+None required. Remarks: errata E1–E7 of `constructor_A6.md`.
+
+### Known and new
+
+Known: M₀ has no non-zero fixed point in L³(ℝ³) (Korry); the upper bound M_λf ≤ (1+λ)³M₀f; the tools (stopped random walks and their potentials, Vitali's lemma, Littlewood–Paley theory, packing conditions of Carleson type). New as far as we can tell (searches of 22 December 2026 in the audit and in the blind reconstruction): the Theorem and Lemma B.
+
+### Open
+
+Balls, n ≥ 4, p = n/(n−2), general f: between λ² and λ. The proof uses p − 1 = 2/(n−2) > 1 in two places (`constructor_A6.md`, Section 7; `NOTE_endpoint.md`). Other bodies at p = p₀(K): see Part 4.
+
+### Sentences in papers that become incomplete (not changed)
+
+- `paper/almost-centered-lower-bounds/main.tex`, l. 838 (open problem (2)): "What is the order … It lies between λ² and λ … contains two partial results": for n = 3 the order is λ.
+- `paper/uncentered-maximal-dimension/main.tex`, l. 1315 (note of version 5.3): "for p = n/(n−2) its order lies between λ² and λ".
 
 ## Part 5 (22 December 2026, 06:36 PT), question (b), balls, n ≥ 3, the endpoint p₀ = n/(n−2): VERIFIED — partial
 
@@ -67,7 +114,7 @@ F = M_λf, g = F−f, b(x,r) = |𝕊^(n−1)|⁻¹∫_{r/e<|y−x|<r} f(y)|y−x
 
 | File | md5 | Role |
 |---|---|---|
-| `constructor_A5.md` | audited 517fba90e3e18bc59567064b1558daa2; now 0d275b491125ffe6ec075a8885f56e99 (errata appended) | constructor |
+| `constructor_A5.md` | audited 517fba90e3e18bc59567064b1558daa2; now 076c7909a260447f68ed7c108a6273ac (errata appended) | constructor |
 | `blind_statements_A5.md` | a0a30f85a8c95f56cdc641a9ac390b88 | statements for the blind reader |
 | `audit_hostile_A5.md` | f2bb26d7cf2331c67b96b6a670d6b8cf (final 06:20 PT) | hostile audit |
 | `blind_reconstruction_A5.md` | d595e314f3527de88c3adb059b300dee (proofs complete about 06:00 PT) | blind reconstruction, level 1 |
@@ -95,7 +142,7 @@ Known: no non-zero fixed point of M₀ in L^(p₀) (Korry; Zbarsky for all bodie
 
 ### Open
 
-Question (b), balls, n ≥ 3, p = n/(n−2), general f: the order between λ² and λ. Missing is the additivity of the fluxes of several poles (`constructor_A5.md`, Section 5).
+Question (b), balls, n ≥ 4, p = n/(n−2), general f: the order between λ² and λ. (For n = 3 it is λ, see Part 6, which contains the additivity of the fluxes of several poles that was missing here.)
 
 ## Part 4 (22 December 2026, 06:53 PT), question (b) for bodies other than balls: VERIFIED — addition to N029 (already recorded as solved)
 

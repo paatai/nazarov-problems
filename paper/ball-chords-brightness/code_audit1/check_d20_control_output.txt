@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Control: for d = 21, 22 the bounds of the note do not contradict each other.
+n=20 d=21 gamma=2.218559 lambda<=0.706023 | (A) False, stopped at eta = 0.2404337, 136 intervals | (B) True, least quotient 7.1989, 9 | (C) True: Q1=10.5(n+1)^(n+1), r_0>0.03769 with y=0.05, margin 0.8156
+n=21 d=22 gamma=2.239918 lambda<=0.705659 | (A) False, stopped at eta = 0.2141704, 96 intervals | (B) True, least quotient 7.0663, 9 | (C) True: Q1=11.1(n+1)^(n+1), r_0>0.0362 with y=0.05, margin 0.8174
+NOT ALL TRUE

@@ -32,7 +32,8 @@ Curated by Paata Ivanisvili
 | `blind_reconstruction_A3.md` | 939e946c9ad95563a250df9e2744817f |
 | `blind_reconstruction_A4.md` | 01d99bccbec72d1d37024a6fbb21e623 |
 | `blind_reconstruction_A5.md` | aaadf5a3c9906c159165e032856d2648 |
-| `../boltzmann-shock-profiles-2/blind_reconstruction_A.md` (state 07:27 PT; its Section 7, numerical checks, was still empty) | 42d3f073b0d4ba517e970cd54aaa75c3 |
+| `../boltzmann-shock-profiles-2/blind_reconstruction_A.md`, version of 07:27 PT, the one that was read for this record (its Section 7, numerical checks, was still empty); in git | 59725f2497044f6985321e2e1d49df3d |
+| the same file, final version of 07:31 PT (new: 6.1(b), Section 7), see "Correction" at the end | 42d3f073b0d4ba517e970cd54aaa75c3 |
 | `literature_A2.md` | 23a7a881d77b6cde378b843676f0bfda |
 
 The folders `code_*` are evidence only; no proof uses a computation. `SKETCH.md` and `MAIN_READY*.txt` contain plans and announcements.
@@ -103,7 +104,7 @@ I am the recorder and the author of the audits A2 and A4. I compared Section 2 o
 
 `blind_reconstruction_A.md` of the second folder proves more than was asked. Let f be **any** mild solution for hard spheres with (a)–(c) of Theorem 5 (axisymmetric; fluxes (j,P,E) and ∫|v|²f ≤ C₀P for a.e. x; ρ ∈ L¹_loc; finite total entropy production; convergence (c)).
 1. Without further hypothesis: (d) and (g) for all x with constants of the same kind; ν(f)(x,v) ≥ c(1+|v|) for a.e. x and all v, c = c(j,P,E) > 0; (e), where C₁ depends also on the total entropy production; (f), which is trivial, since E ≤ ∫|v|³f.
-2. If ρ ∈ L²_loc(ℝ), equivalently if ρ is bounded: all of (d)–(j) with constants that depend only on (j,P,E) (and absolute ones where stated); the total entropy production is at most ∫ξM₋log M₋ − ∫ξM₊log M₊. The solutions constructed in part 2 and in the second folder have bounded density. Whether every solution has it is not known.
+2. If ρ ∈ L²_loc(ℝ), equivalently if ρ is bounded: all of (d)–(j) with constants that depend only on (j,P,E) (and absolute ones where stated); the total entropy production is at most ∫ξM₋log M₋ − ∫ξM₊log M₊. The solutions constructed in part 2 and in the second folder have bounded density. (The hypothesis on ρ is not needed; see "Correction" at the end.)
 3. In case 2 the hypotheses (1.1), (1.2) of part 5 hold, so Theorem 8 holds for f (audit A5, W2; the blind reconstruction A5 also starts from these hypotheses only).
 
 *Status of 1 and 2.* One proof (the blind reconstruction), no separate hostile audit. I read its Sections 1–6 line by line as second reader (07:31–07:45 PT) and derived every estimate again, in particular 1.2(iii), 1.3, 1.4; the concave weights in 3.1; (3.2)–(3.7) and the argument with D ≥ 0 at both ends; 3.4; the recursion (4.1), (4.2) and the induction; 5.2, 5.3; the open set {ρ > K} in 6.1; 6.5. I found no gap. Numerical tests of (3.2), (3.5), (3.6) with random pairs, evidence only: `../boltzmann-shock-profiles-2/code_record/` (no violation; the constant in (3.6) is about 3). The sheet says that this theorem has one proof and one reader. (Remark, mine, not on the sheet: it is enough to assume that ∫|v|²f is bounded in x; Section 2 there then gives the bound C₀P with an absolute C₀.)
@@ -128,7 +129,7 @@ All fixes concern wording, references or one-line additions; no step of a proof 
 
 ## What stays open
 
-Hard spheres: uniqueness up to translation, monotonicity, temperature overshoot, width, stability, values for the rate, infinite Mach number; whether ρ ∈ L²_loc for every solution; whether for weak shocks the profile is that of Caflisch–Nicolaenko. Kernels of part 3 with γ < 1 (and γ = 1 with b not constant): uniform bound of ρ, strong convergence for every x, Gaussian tails, smoothness, rates. Not covered at all: unbounded b, kernels that are not products, no cut-off, soft potentials, Landau equation. BGK: uniqueness, monotonicity, stability, collision frequencies that depend on v, necessity of (E).
+Hard spheres: uniqueness up to translation, monotonicity, temperature overshoot, width, stability, values for the rate, infinite Mach number; whether for weak shocks the profile is that of Caflisch–Nicolaenko. Kernels of part 3 with γ < 1 (and γ = 1 with b not constant): uniform bound of ρ, strong convergence for every x, Gaussian tails, smoothness, rates. Not covered at all: unbounded b, kernels that are not products, no cut-off, soft potentials, Landau equation. BGK: uniqueness, monotonicity, stability, collision frequencies that depend on v, necessity of (E).
 
 *Not recorded* because they have only one check: supplement S1 of `audit_hostile_A4.md` (superseded by Theorem 8); convergence for every x with the weights ξ²(1+|v|^q), γ < 1 (`audit_hostile_A3.md`, 4(A)); kernels that are not products (4(B) there, a remark); one rate δ for all b < b₀ (`blind_reconstruction_A5.md`, 9.1); the Gaussian lower bound and the exact value of the total entropy production (`../boltzmann-shock-profiles-2/optional_lower_bound_and_entropy.tex`).
 
@@ -136,3 +137,9 @@ Hard spheres: uniqueness up to translation, monotonicity, temperature overshoot,
 
 - 22 December 2026, 05:49 PT: part A on the sheet N183 (progress partial).
 - 22 December 2026, 07:47 PT: parts 2–5 and the second folder on the sheet N183 (12 pages); progress full, result solved; literature status unchanged (STILL OPEN: no published solution was found). The paper `paper/boltzmann-shock-profiles` is written by others and is not final.
+
+## Correction (22 December 2026, 09:46 PT)
+
+- The table of files gave the md5 of the final version of `blind_reconstruction_A.md` of the second folder for the version of 07:27 PT, which is the one that I had read. Both are listed now.
+- The final version proves in 6.1(b) that ρ is bounded for **every** solution with (a)–(c) of Theorem 5, without the hypothesis ρ ∈ L²_loc: on a short interval the solution is equal to the minimal solution of the linear equation, because the flux of particles is the same at both ends. I read this step line by line on 22 December 2026, 09:33–09:40 PT (and its version for the paper, `../boltzmann-shock-profiles-2/every_profile_without_L2.diff`): complete and correct. So item 2 of "Statements for every solution" holds without its hypothesis, and item 3 for every solution. Status: one proof, two readers.
+- The sheet N183 (Theorem 2(b) there) and `our_status` still have the hypothesis. They are correct, but weaker than what is proved. In the idea of the proof on the sheet, item (vii), "whose derivative is this flux" must be "whose derivative is minus this flux" (a sign in the description; the proof is not concerned).

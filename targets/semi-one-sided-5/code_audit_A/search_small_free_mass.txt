@@ -1,0 +1,12 @@
+mode 3 M=4 n=1: 10 sets, 600 maximizations, violation 0.0e+00; largest values: 0.00000 {8} 0.00000 {4} 0.00000 {5} 0.00000 {10} 0.00000 {9}
+mode 3 M=4 n=2: 45 sets, 2700 maximizations, violation 0.0e+00; largest values: 0.00000 {3,5} 0.00000 {1,7} 0.00000 {5,6} 0.00000 {1,9} 0.00000 {1,8}
+mode 3 M=4 n=3: 120 sets, 7200 maximizations, violation 0.0e+00; largest values: 0.00000 {4,5,7} 0.00000 {6,7,10} 0.00000 {5,6,9} 0.00000 {3,8,10} 0.00000 {2,7,8}
+mode 3 M=4 n=4: 210 sets, 12600 maximizations, violation 0.0e+00; largest values: 0.00000 {2,5,6,7} 0.00000 {3,5,6,8} 0.00000 {5,8,9,10} 0.00000 {3,5,7,8} 0.00000 {2,3,4,6}
+mode 3 M=12 n=1: 10 sets, 600 maximizations, violation 0.0e+00; largest values: 0.00000 {6} 0.00000 {8} 0.00000 {9} 0.00000 {7} 0.00000 {4}
+mode 3 M=12 n=2: 45 sets, 2700 maximizations, violation 0.0e+00; largest values: 0.00000 {1,9} 0.00000 {2,10} 0.00000 {4,9} 0.00000 {4,5} 0.00000 {3,8}
+mode 3 M=12 n=3: 120 sets, 7200 maximizations, violation 0.0e+00; largest values: 0.00000 {4,6,7} 0.00000 {1,4,7} 0.00000 {5,7,8} 0.00000 {3,5,7} 0.00000 {6,7,10}
+mode 3 M=12 n=4: 210 sets, 12600 maximizations, violation 0.0e+00; largest values: 0.00000 {1,2,4,10} 0.00000 {1,2,7,8} 0.00000 {1,6,9,10} 0.00000 {5,8,9,10} 0.00000 {2,6,9,10}
+mode 3 M=35 n=1: 10 sets, 600 maximizations, violation 0.0e+00; largest values: 0.00000 {7} 0.00000 {2} 0.00000 {6} 0.00000 {3} 0.00000 {5}
+mode 3 M=35 n=2: 45 sets, 2700 maximizations, violation 0.0e+00; largest values: 0.00000 {3,7} 0.00000 {2,8} 0.00000 {2,9} 0.00000 {7,9} 0.00000 {4,6}
+mode 3 M=35 n=3: 120 sets, 7200 maximizations, violation 0.0e+00; largest values: 0.00000 {2,5,10} 0.00000 {1,7,10} 0.00000 {2,7,10} 0.00000 {4,6,10} 0.00000 {1,5,10}
+mode 3 M=35 n=4: 210 sets, 12600 maximizations, violation 0.0e+00; largest values: 0.00000 {1,6,7,10} 0.00000 {4,7,8,10} 0.00000 {1,5,7,9} 0.00000 {1,6,9,10} 0.00000 {3,7,9,10}

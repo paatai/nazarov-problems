@@ -226,3 +226,12 @@ The model for the scalar part (trace formula, interpolation inequality, sign fro
 4. Lemma 5(ii)–(iv): that every remaining cubic term has a factor X, Y or Z; the summation by parts for W_{i−2}²−W_i².
 5. Step 1 of the proof of Theorem B: the gauges of J and of its truncations differ by a constant rotation.
 6. Lemma 6: Φ_A' is the polynomial part of A(z)√(z²−4), with NPVY's normalization.
+
+---
+
+## Errata after the audit (22 December 2026)
+
+No statement and no proof step needed a change. Remarks of the hostile audit (`audit_hostile_A.md`, Section 7) and of the recorder:
+1. *Section 7, "Remark (the constant)".* The number ⅛ refers to Q; for F = ½Q in Theorem A it is 1/16. (`blind_reconstruction_A.md`, Section 9, item 5, has the same constant.)
+2. *Section 11, credits.* The sum rule for block Jacobi matrices with the weight 1 is known: D. Damanik, R. Killip, B. Simon, Ann. of Math. 171 (2010), Theorem 10.1; for operator-valued coefficients B. Missaoui, arXiv:2612.15714 (2026, unrefereed).
+3. *Status line and Section 10.* "Not yet audited" is outdated. The other positions of zeros of multiplicity 4 in (−2,2) are settled by Theorem D of `constructor_A2.md`, if A(±2) ≠ 0. All weights of Theorem B are covered there; for them Theorem B is a second form of the condition, with an independent proof.

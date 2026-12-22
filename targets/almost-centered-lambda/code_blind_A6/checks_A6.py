@@ -5,7 +5,7 @@
    occupation density (Lemma 2.2), for one point y and for separated sets Y
 2  the root beta of z(beta) = 1 in fact 1, n = 3: beta/lambda
 3  the gain ||M_lambda f||^3/||f||^3 - 1 for the radial functions |x|^(-alpha) on [1,R],
-   constant for |x| < 1, log R <= 180: gain/lambda stays bounded below
+   constant for |x| < 1, log R = min(180, 12/(1-alpha)): gain/lambda stays bounded below
 """
 import numpy as np
 from scipy.spatial import cKDTree
@@ -152,9 +152,13 @@ def gain(lam, al, logR, n=4000):
     return np.sum((F ** 3 - f ** 3) * w_) / np.sum(f ** 3 * w_)
 
 
-for lam in (0.2, 0.1, 0.05, 0.025):
-    grid = [(gain(lam, 1 - e * lam, L / lam), e, L) for e in (0, 0.5, 1, 1.5, 2, 3, 4) for L in (0.5, 1, 2, 4, 8) if L / lam <= 180]
-    assert all(np.isfinite(q[0]) for q in grid)
-    best = min(grid)
-    print(f"lambda = {lam}: smallest gain/lambda = {best[0] / lam:.2f} at alpha = 1 - {best[1]} lambda, log R = {best[2]}/lambda;"
-          f"  gain/lambda^2 = {best[0] / lam ** 2:.1f}")
+for lam, es in ((0.0, (0.5, 1, 2, 4, 8, 16)), (0.05, (0.5, 1, 2, 4, 8, 12, 14, 16, 19)),
+                (0.025, (0.5, 1, 2, 4, 8, 12, 16, 20, 28, 36)), (0.0125, (0.5, 1, 2, 4, 8, 10, 12, 14, 16, 24, 40))):
+    unit = lam if lam else 0.025
+    row = []
+    for e in es:
+        al = 1 - e * unit
+        row.append((gain(lam, al, min(180.0, 12 / (1 - al))) / unit, e))
+    assert all(np.isfinite(q[0]) for q in row)
+    print(f"lambda = {lam}: gain/{'lambda' if lam else unit} for alpha = 1 - e*{unit}: "
+          + "; ".join(f"e = {e}: {q:.2f}" for q, e in row) + f";  minimum {min(row)[0]:.2f} at e = {min(row)[1]}", flush=True)

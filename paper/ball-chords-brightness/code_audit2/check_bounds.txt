@@ -1,0 +1,18 @@
+sections, p = n (Theorem 1.2): minimum over Q of (min Phi - upper bound)/(upper bound - 2)
+  n=2  0.7490  at Q=9.185  (min Phi 3.08438, upper bound 2.62000)
+  n=3  0.0669  at Q=66.47  (min Phi 4.13383, upper bound 4.00000)
+  n=4  0.7106  at Q=10.55  (min Phi 2.46072, upper bound 2.26934)
+  n=5  0.3532  at Q=26.98  (min Phi 2.42282, upper bound 2.31245)
+chords, n = 2, p = 1 (Theorem 1.1)
+  0.2034  at Q=1.554  (min Phi 2.11815, upper bound 2.09818)
+Remark 7.1 for n = 2, p = 1: Lambda(c)/c^2 at 0 = 1.52570; 2 lambda_2 = 1.54518 (to be compared with the lower bound 2)
+d >= 7 without the hypothesis on the inner ball (Section 9): minimum of (inf g - upper)/(upper-2) for (n+1)q >= 1, with D >= exp(-n gamma_n eta)
+  d= 6  0.3531 at eta=0.479
+  d= 7  -0.0041 at eta=0.497
+  d= 8  -0.3050 at eta=0.508
+  d= 9  -0.5346 at eta=0.516
+  d=11  -0.8107 at eta=0.527
+  d=16  -0.9870 at eta=0.549
+  d=31  -1.0000 at eta=0.593
+Lemma 5.1 at random points: smallest value of (Phi-g(alpha)) and of Z when (5.2) holds with k_1 = k
+  48782 points, relative minima 1.78e-11, 1.31e-11

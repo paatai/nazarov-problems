@@ -1,0 +1,23 @@
+--- a/main.tex
++++ b/main.tex
+@@ -149,17 +149,17 @@
+ \]
+ \end{theorem}
+ 
+-The last theorem concerns every profile for hard spheres, however it was obtained.
++The last theorem does not use the construction. It concerns arbitrary symmetric profiles for hard spheres that satisfy some weak conditions.
+ 
+ \begin{theorem}\label{thm:every}
+ Let $f$ be a symmetric mild solution of \eqref{eq:B} for hard spheres. Suppose that for almost every $x$ its fluxes are $(j,P,E)$ and $\int|v|^2f(x,v)\,dv\le C_2P$ with the constant $C_2$ of Theorem~\ref{thm:main}{\rm(b)}, that $\rho\in L^1_{\loc}(\R)$ and $\int_\R D(f(x,\cdot))\,dx<\infty$, and that $f$ tends to $M_\pm$ as $x\to\pm\infty$ in the sense of Theorem~\ref{thm:main}{\rm(d)}. After a change of $f$ on a null set the following holds.
+ \begin{enumerate}
+-\item[(a)] For every $x$ the bounds of $\int|v|^sf\,dv$ in Theorem~\ref{thm:main}{\rm(b)} and of $\int(e^{b_0|v|^2}-1)f\,dv$ in Theorem~\ref{thm:structure}{\rm(b)} hold, with constants of the same kind. For almost every $x$ and all $v$ we have $\int|v-v_*|f(x,v_*)\,dv_*\ge c(1+|v|)$, where $c>0$ depends only on $(j,P,E)$.
++\item[(a)] For every $x$ the bounds of $\int|v|^sf\,dv$ in Theorem~\ref{thm:main}{\rm(b)} and of $\int(e^{b_0|v|^2}-1)f\,dv$ in Theorem~\ref{thm:structure}{\rm(b)} hold; here $C_s$ depends only on $s$, and $c_0$ and $C$ are absolute, but these constants may be different from those of the solution in Theorems~\ref{thm:main} and~\ref{thm:structure}. For almost every $x$ and all $v$ we have $\int|v-v_*|f(x,v_*)\,dv_*\ge c(1+|v|)$, where $c>0$ depends only on $(j,P,E)$.
+ \item[(b)] If $\rho\in L^2_{\loc}(\R)$, then $\rho$ is bounded, and $f$ has all the properties of the solution in Theorems~\ref{thm:main}, \ref{thm:structure} and~\ref{thm:smooth}.
+ \end{enumerate}
+ \end{theorem}
+ 
+-The solutions that we construct satisfy all hypotheses, also $\rho\in L^2_{\loc}(\R)$. The proof is in Appendix~\ref{s:every}. (Theorem~\ref{thm:every} has one proof, which was checked line by line by a second reader.)
++The solutions that we construct satisfy all hypotheses, also $\rho\in L^2_{\loc}(\R)$. The proof is in Appendix~\ref{s:every}.
+ 
+ \subsection{What was known}\label{ss:known}
+ The structure of shock waves is one of the first problems of kinetic theory in which the gas is far from equilibrium. Mott-Smith \cite{MS} proposed to approximate the profile by a combination of the two Maxwellians. Grad \cite{Gr} studied it with his system for thirteen moments, which has continuous profiles only up to a Mach number of about $1.65$; for general hyperbolic systems of balance laws such a restriction is a theorem of Boillat and Ruggeri \cite{BR}. Strong shocks were computed for the Boltzmann equation, for instance by Ohwada \cite{Oh} for hard spheres, and the limit of infinite Mach number was studied in \cite{CFG}.

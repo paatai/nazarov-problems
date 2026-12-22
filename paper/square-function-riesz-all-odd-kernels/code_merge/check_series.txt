@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of check_series.py (numerical evidence)
+order 3 -> 2, d = 9, l = 0, tau = 1: quadrature 7.42869471; series with 15, 30, 60 terms: 7.42854724, 7.42867194, 7.4286908
+order 3 -> 2, d = 9, l = 1, tau = 1: quadrature 4.03789678; series with 15, 30, 60 terms: 4.0378454, 4.03789008, 4.03789568
+order 3 -> 2, d = 9, l = 2, tau = 2: quadrature 0.564432176; series with 15, 30, 60 terms: 0.564344139, 0.564423352, 0.564430924
+order 3 -> 2, d = 8, l = 3, tau = 1: quadrature 0.0959691754; series with 15, 30, 60 terms: 0.0959308973, 0.0959656116, 0.0959687774

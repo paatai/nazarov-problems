@@ -1,0 +1,7 @@
+parallelogram+parallelogram, w generic: G(w)/(c_L Phi(w)) = [1.6718 2.     1.5207 2.    ]
+parallelogram+parallelogram, w=e1+l*e3 : G(w)/(c_L Phi(w)) = [1. 1.]
+hexagon+parallelogram,       w generic: G(w)/(c_L Phi(w)) = [1.7315 2.     1.8702 2.    ]
+hexagon+parallelogram,       w=e1+l*e3 : G(w)/(c_L Phi(w)) = [1.3333 1.3333]
+hexagon+hexagon,             w generic: G(w)/(c_L Phi(w)) = [2.6667 2.1036 2.5526 1.7824]
+hexagon+hexagon,             w=e1+l*e3 : G(w)/(c_L Phi(w)) = [1.7778 1.7778]
+(2) largest relative error of T2/F = lnew*T1 for F=1e-6: 7.414569654530644e-09

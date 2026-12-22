@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2: stability, dual centroid bodies, Fourier mean bodies, Radon transform (N118, part 2)
 
-**State of this file: first version, 22 December 2026, 09:40 PT.** Statements: `blind_statements_A2.md`, md5 a0c0076662d70c52b2d5bc1f42104c48.
+**State of this file: final version, 22 December 2026, 09:43 PT** (first version with complete proofs: 09:37 PT). The proofs were read once more line by line after the first version; no argument of Sections 2–5 changed. Statements: `blind_statements_A2.md`, md5 a0c0076662d70c52b2d5bc1f42104c48.
 
 | statement | verdict | level | where |
 |---|---|---|---|
@@ -11,15 +11,16 @@ Curated by Paata Ivanisvili
 | **Corollary 4** (a), (b) | **PROVED**, given (F1), (F3) | 1 | Section 4 |
 | **Corollary 5** | **PROVED**, given (F1) | 1 | Section 5 |
 
-*Corrections to the statements:* none is needed.
+*Corrections to the statements:* none is needed. *Extra:* the Appendix proves (F1) itself for `n = 2, 3, 4`.
 
 ## 0. What was read, and the form of (F1) that is used
-- Read: the rules, `blind_statements_A2.md`, and `paper/busemann-k-intersection-local/main.tex`. Nothing else in the target folder was opened. The statements file refers to `blind_statements_A.md` for the conventions, for Theorem 1 and for the constant `A_{n,k}`. That file is not on the list of allowed files; I asked at 08:40 PT and had no answer when this version was written.
+- Read: the rules, `blind_statements_A2.md`, and `paper/busemann-k-intersection-local/main.tex`. Nothing else in the target folder was opened. The statements file refers to `blind_statements_A.md` for the conventions, for Theorem 1 and for the constant `A_{n,k}`. That file is not on the list of allowed files. I asked at about 08:36 PT whether I may read it, had no answer when this version was written, and did not open it.
 - So I use (F1) in the following form. It is the only form with which the constant in Corollary 5 is right (Section 5), so I take it to be Theorem 1.
 
 **(F1).** Let `n >= 2`, `0 < k < n/2`, `P = n/(n-k)`, `Q = n/k`. For every even `f ∈ L^P(S)`: `‖T_k f‖_{L^Q(S)} <= A_{n,k} ‖f‖_{L^P(S)}`, where `A_{n,k}` is the constant that gives equality for `f = 1`. For `f ≠ 0` equality holds if and only if `f = c·f_E` almost everywhere, `c` a constant, `E` a centred ellipsoid.
 
 - What is needed of it: Theorem 2: real functions of any sign. Theorem 3: star bodies only. Corollary 4: only the inequality, for star bodies (it extends to nonnegative functions by density). Corollary 5: complex functions; by Lemma 0 below the case of real functions is enough.
+- The message with the task also names "equality cases without Lieb's theorem". There is no such statement in `blind_statements_A2.md`, so there is no verdict on it. In this report Lieb's theorem on the Hardy–Littlewood–Sobolev inequality enters only through (T3) (the inequality, not its equality cases) and through (F3) in Corollary 4(b). Theorem 3, Corollary 4(a) and the Appendix do not use it.
 
 ## 1. Conventions and tools
 `S`, `dθ`, `ω = |S|`, `B` as in the statements; `κ = |B| = ω/n`. Norms on `S` are taken with respect to `dθ`. Functions on `S` are even. For `0 < k < n`: `f_{[k]}(x) = |x|^{-n+k} f(x/|x|)`, and `T_k f` is the restriction to `S` of the Fourier transform of `f_{[k]}`. For a star body `f_K = ρ_K^{n-k}`, so `(f_K)_{[k]} = F_K = ‖·‖_K^{-n+k}` and
@@ -27,8 +28,8 @@ Curated by Paata Ivanisvili
 
 **(T1)** (paper, (2.1)) `T_k` is multiplication by `λ_k m_j` on spherical harmonics of degree `2j`, `λ_k = π^{n/2-k}Γ(k/2)/Γ((n-k)/2)`, `m_j = (-1)^j Π_{i<j} (2i+k)/(2i+n-k)`. So `T_k` is real, self-adjoint and injective. For `k = n/2`: `λ_k = |m_j| = 1`, and `T_{n/2}` is an isometry of the even functions in `L^2(S)`.
 **(T2)** (paper, Lemma 2.1) For `0 < k < n/2`, `T_k: L^P(S) → L^Q(S)` is bounded, and the Fourier transform of `f_{[k]}` is the function `|ξ|^{-k} T_k f(ξ/|ξ|)` for `f ∈ L^P(S)`. By density `∫ (T_k f) h = ∫ f T_k h` for `f, h ∈ L^P(S)`.
-**(T3)** *For `0 < k < n/2`, `T_k: L^P(S) → L^2(S)` is compact.* Proof. By the sharp Hardy–Littlewood–Sobolev inequality on the sphere (Lieb, Beckner; paper, (2.3)) `Σ_l γ_l ‖g_l‖_2^2 <= C‖g‖_P^2`, where `g_l` is the component of degree `l` and `γ_l = Π_{i<l}(i+k-σ)/(i+n-k-1+σ)`, `σ = k/n`. By Stirling's formula `m_j^2` is of the order `j^{2k-n}` and `γ_{2j}` of the order `j^{2k-2σ-n+1}`, so `m_j^2/γ_{2j} → 0`, because `σ < 1/2`. Hence `T_k` is the limit in norm of its restrictions to harmonics of degree at most `2N`, which have finite rank. ∎
-**(T4)** (paper, (2.5)) For `A ∈ GL(n)` let `f^A(θ) = |Aθ|^{-n+k}f(Aθ/|Aθ|)`, so `(f^A)_{[k]} = f_{[k]}∘A`. Then `f_{MK} = (f_K)^{M^{-1}}`, and for `A ∈ SL(n)`: `‖f^A‖_P = ‖f‖_P`, `‖T_k f^A‖_Q = ‖T_k f‖_Q`. So `|K|`, `V_k(K)` and `d(K)` do not change under `SL(n)`.
+**(T3)** *For `0 < k < n/2`, `T_k: L^P(S) → L^2(S)` is compact.* Proof. By the sharp Hardy–Littlewood–Sobolev inequality on the sphere (Lieb, Beckner; paper, (2.2)) `Σ_l γ_l ‖g_l‖_2^2 <= C‖g‖_P^2`, where `g_l` is the component of degree `l` and `γ_l = Π_{i<l}(i+k-σ)/(i+n-k-1+σ)`, `σ = k/n`. By Stirling's formula `m_j^2` is of the order `j^{2k-n}` and `γ_{2j}` of the order `j^{2k-2σ-n+1}`, so `m_j^2/γ_{2j} → 0`, because `σ < 1/2`. Hence `T_k` is the limit in norm of its restrictions to harmonics of degree at most `2N`, which have finite rank. ∎
+**(T4)** (paper, (2.4)) For `A ∈ GL(n)` let `f^A(θ) = |Aθ|^{-n+k}f(Aθ/|Aθ|)`, so `(f^A)_{[k]} = f_{[k]}∘A`. Then `f_{MK} = (f_K)^{M^{-1}}`, and for `A ∈ SL(n)`: `‖f^A‖_P = ‖f‖_P`, `‖T_k f^A‖_Q = ‖T_k f‖_Q`. So `|K|`, `V_k(K)` and `d(K)` do not change under `SL(n)`.
 **(BLL)** (Brascamp, Lieb, Luttinger, J. Funct. Anal. 17 (1974), 227–237; Lieb–Loss, *Analysis*, 2nd ed., Theorem 3.8.) For nonnegative measurable `f_1,…,f_M` on `R` whose level sets `{f_j > s}`, `s > 0`, have finite measure, and real numbers `a_{ji}`: `∫_{R^N} Π_j f_j(Σ_i a_{ji}t_i) dt <= ∫_{R^N} Π_j f_j^*(Σ_i a_{ji}t_i) dt`.
 
 **Lemma 0.** *If (F1) holds for real functions, it holds for complex functions.*
@@ -68,7 +69,7 @@ By Lemma 1 there is `η > 0` such that the `n`-tuples with `|det(y_1,…,y_n)| <
 ### 2.3 Compactness
 **Proposition 3.** *Let `K_i` be origin-symmetric star bodies with `|K_i| = κ` and `V_k(K_i) → V_k(B)`. Then `d(K_i) → 0`.*
 
-*Proof.* It is enough to find a subsequence with this property. Put `A = A_{n,k}`, `R(f) = ‖T_k f‖_Q/‖f‖_P`. By Lemma 2 and (T4) we may assume `∫_S f_{K_i}dθ >= c_1 > 0`. Let `g_i = f_{K_i}` and `N = ‖g_i‖_P = (nκ)^{1/P}`; then `R(g_i) → A`. For a subsequence `g_i → g` weakly in `L^P(S)`; `g >= 0`, and `∫g dθ >= c_1`, so `g ≠ 0`. Let `u_i = T_k g_i`, `u = T_k g ≠ 0`. By (T3), `u_i → u` in `L^2(S)`, and for a subsequence almost everywhere. Moreover `‖u_i‖_Q → AN`.
+*Proof.* It is enough to find a subsequence with this property. Put `A = A_{n,k}`, `R(f) = ‖T_k f‖_Q/‖f‖_P`. By Lemma 2 with `c_0 = ½V_k(B)`, for large `i`, and (T4) we may assume `∫_S f_{K_i}dθ >= c_1 > 0`. Let `g_i = f_{K_i}` and `N = ‖g_i‖_P = (nκ)^{1/P}`; then `R(g_i) → A`. For a subsequence `g_i → g` weakly in `L^P(S)`; `g >= 0`, and `∫g dθ >= c_1`, so `g ≠ 0`. Let `u_i = T_k g_i`, `u = T_k g ≠ 0`. By (T3), `u_i → u` in `L^2(S)`, and for a subsequence almost everywhere. Moreover `‖u_i‖_Q → AN`.
 
 *Step 1 (a better sequence).* Let `h_i = |u_i|^{Q-2}u_i`, `h = |u|^{Q-2}u ≠ 0`. As `(Q-1)P = Q`, `‖h_i‖_P = ‖u_i‖_Q^{Q-1} → (AN)^{Q-1}`. By (T2) and Hölder's inequality
  (2.1) `‖u_i‖_Q^Q = ∫(T_k g_i)h_i = ∫g_iT_k h_i <= ‖g_i‖_P‖T_k h_i‖_Q`, *hence* `R(h_i) >= R(g_i) → A`.
@@ -165,7 +166,7 @@ Let `χ = 1_E` and `χ_* = 1_{E^*}`, `E^*` centred at `0` (the left side does no
 The sets `{‖z‖_L^{-p} > τ}` are the dilates `τ^{-1/p}L`. By the Riesz rearrangement inequality for every `τ`
  `ωr_*^n = ∫_0^∞∫_E∫_E1_{τ^{-1/p}L}(x-y)dx dy dτ <= ∫_0^∞∫_{E^*}∫_{E^*}1_{τ^{-1/p}L^*}(x-y)dx dy dτ = r_*^p∫_{E^*}∫_{E^*}|x-y|^{-p}dx dy = r_*^pωh_*`.
 So `r_*^{n-p} <= h_*`, and `‖H_{1_E}‖_P = (n|L|)^{1/P} = ω^{1/P}r_*^{n-p} <= ω^{1/P}h_* = ‖H_{E^*}‖_P`.
-If there is equality, then Riesz's inequality is an equality for almost every `τ > 0`. For `τ` in a nonempty open interval the radii of `E^*`, `E^*` and `τ^{-1/p}L^*` satisfy the strict triangle inequalities. By Burchard's theorem (Ann. of Math. 143 (1996), 499–527, Theorem 2) `E` is an ellipsoid up to a null set. ∎
+If there is equality, then Riesz's inequality is an equality for almost every `τ > 0`. For `τ` in a nonempty open interval the radii of `E^*`, `E^*` and `τ^{-1/p}L^*` satisfy the strict triangle inequalities. By Burchard's theorem on the cases of equality for characteristic functions (Ann. of Math. 143 (1996), 499–527; Theorem 1 of the preprint version) `E` is an ellipsoid up to a null set. ∎
 
 By Lemma 6, (4.1) and Lemma 7
  `∫_SΦ_{1_E}^{n/p}dθ = ‖T_pH_{1_E}‖_Q^Q <= A_{n,p}^Q‖H_{1_E}‖_P^Q <= A_{n,p}^Q‖H_{E^*}‖_P^Q = ‖T_pH_{E^*}‖_Q^Q = ∫_SΦ_{1_{E^*}}^{n/p}dθ`.
@@ -199,3 +200,50 @@ Since `k > 0` and `ĝ(tξ')` decays rapidly in `t`, uniformly for `|ξ'| >= δ`,
 
 *Remark (the form of (F1)).* The computation shows that the constant in Corollary 5 is right if and only if `A_{n,k}` is the norm of `T_k: L^P(S) → L^Q(S)` on even functions, both norms with respect to the surface measure `dθ`. This is the form of (F1) in Section 0. *Test:* `d = 2`, `k = 1`, `g(y) = (1+|y|^2)^{-1}`: `R_1g(ω,s) = π(1+s^2)^{-1/2}`, the left side is `(4π^4)^{1/3}`; `A_{3,1} = π(4π)^{-1/3}`, `‖g‖_{3/2} = (2π)^{2/3}`, and the right side is `2^{2/3}π(4π)^{-1/3}(2π)^{2/3} = (4π^4)^{1/3}`.
 
+## 6. Tests (evidence only; programs in `code_blind_A2/`)
+1. *Corollary 5, `d = 1`.* Here `R_kg(±1,·)` is a constant multiple of `|·|^{-k}*g` (up to the reflection `s → -s`), and the corollary is the sharp Hardy–Littlewood–Sobolev inequality on the line. Its constant agrees with Lieb's constant `π^{k-1/2}Γ((1-k)/2)/Γ(1-k/2)`, by an exact computation and numerically (`check_cor45.py`, (1)). So the form of (F1) in Section 0 is right for `n = 2`.
+2. *Corollary 5, `d = 2`, `k = 1`:* equality for `(1+|y|^2)^{-1}` (Section 5, Remark), `1.5365 < 1.6370` for a Gaussian.
+3. *Lemma 6* for Gaussians, `(n,p) = (2,0.7), (5,2), (6,3)`: `Φ_χ = T_pH_χ` to 12 digits.
+4. *Corollary 4(a)*, `n = 2`, `p = 1`, sets of area `π`: disc 44.76, square 43.72, an L-shaped set 41.06.
+5. *Lemma 5*, `n = 2`, for the disc and for a star body that is neither convex nor symmetric. Monte Carlo (`check_poisson.py`): (i) with `p = 1` agrees within one standard error; (ii) agrees for the disc, but for the star body the estimate is `28.75 ± 0.08` against `28.98`, which is 2.8 standard errors too small. The variable `det^{-1/2}` has a heavy tail, so I checked (ii) also without random numbers: a quadrature of the identity `e^{-γ}∫_SN_0^{-2}dθ = 2∫E[e^{-(X·y)^2}]Ξ(y)dy` gives `28.9950` on both sides for the star body and `38.3786` for the disc (`check_log_formula.py`).
+6. *Theorem 3:* for the same star body `|Γ_pK|/|Γ_pB_K|` is `0.834, 0.795, 0.763, 0.755, 0.736, 0.700, 0.666` for `p = -0.9, -0.5, -0.1, 0, 0.3, 1, 1.9`.
+7. *(F1), functions of any sign* (`check_F1.py`; `n = 2`, and zonal functions for `n = 3, 4, 5`). The map `f ↦ |T_kf|^{Q-2}T_kf` never decreases the ratio `R` of 2.3 (this is (2.1)). From 60 random starts that change sign, for each of nine pairs `(n,k)`, among them `(5,2)`, the iteration ends with `0.99998 <= R/A_{n,k} <= 1.000000`. (With a quadrature rule that does not fit the weight for `n = 4` the values were up to `1.00002`; with the right rule this disappears.)
+
+## 7. Literature (searched 09:37–09:40 PT, after the proofs were on file; four web searches; no result came from a copy of this repository)
+- *Theorem 3.* E. Lutwak, G. Zhang, J. Differential Geom. 47 (1997), 1–16: `1 <= p <= ∞` (quoted here from the next paper and from `paper/busemann-k-intersection-local`). R. Adamczak, G. Paouris, P. Pivovarov, P. Simanjuntak, *From intersection bodies to dual centroid bodies* (J. Eur. Math. Soc., published online 2024; arXiv:2211.16263): Theorem 2.1 for `0 < p < 1`, Theorem 2.2 for `p >= 0` (including `p = 0`, with a volume formula of its own), Theorem 2.3 for `-1 < p < 0` *if `n/|p|` is an integer*; for probability densities instead of bodies. Langharst, Manui and Zvavitch (next item) state in their Theorem G that ellipsoids are known to be the only case of equality for `p >= 1`; they claim this for no `p < 1`.
+ So the inequality for `0 <= p < 2` is known, and the idea in 3.2 (random determinants, Steiner symmetrization, Gaussian mixtures) is the one of that paper and of earlier work of Paouris and Pivovarov. New as far as I can tell: `-1 < p < 0` with `n/|p|` not an integer (from (F1)), and the equality cases for `-1 < p < 1`.
+- *Corollary 4.* D. Langharst, A. Manui, A. Zvavitch, *On the Fourier Mean Bodies of a Convex Body*, arXiv:2601.20117v3 (2026): the star-shaped sets with the radial function `((p/|K|)Φ_{1_K})^{1/p}`. Their Theorem 15 is (a) for convex bodies `K` if `0 < p <= 1` and `n/p` is an integer, with the equality case. After it: "We do not know if (20) can hold for any p > 1." Corollary 4(a) says that (20) holds for all `0 < p <= n/2`, also for measurable sets. (Both sides scale in the same way: `∫_SΦ_{1_K}^{n/p}` is homogeneous of degree `(2n-p)n/p` under dilations.) They also remark that an extension of the `L^p` Blaschke–Santaló inequality to `p > -1` would extend their Theorem 14 (polar mean zonoids) to the same range; Theorem 3 is such an extension.
+ The body `H_χ` and Lemma 7 are from Haddad and Ludwig (F3). I found no version of (b).
+- *Corollary 5.* `k = 1`: D. M. Oberlin, E. M. Stein (boundedness); M. Christ, arXiv:1106.0719 (sharp constant and extremal functions); for `k`-plane transforms A. Drouot, Anal. PDE 7 (2014), and T. C. Flock, arXiv:1307.6551. `d = 1`: Lieb's inequality on the line. For real `k`, boundedness between the same spaces is in the range of B. Rubin, arXiv:2208.09080 (`p = (n+1)/(n+α_0)`, `q = (n+1)/(1-α_0)`, `(1-n)/2 <= α_0 <= 1`; with `n = d`, `α_0 = 1-k` these are `P` and `Q`); "sharp" means there the range of exponents, not the constant. I found no sharp constant for `k ≠ 1`, `d >= 2`.
+- *Theorem 2.* `k = 1`: A. Drouot, J. Funct. Anal. 268 (2015), arXiv:1205.3251, Theorem 2 (a quadratic remainder for the Radon transform). I know no global result for other `k`.
+- *Verdict.* New as far as I can tell, given (F1): Theorem 2 for `k ≠ 1`; the parts of Theorem 3 named above; Corollary 4 except the cases of Theorem 15 of Langharst, Manui and Zvavitch; Corollary 5 for `d >= 2`, `k ≠ 1`. All of this rests on (F1).
+
+## Appendix. A proof of (F1) for `n <= 4` (extra; not needed for the verdicts)
+All verdicts rest on (F1). For `n = 2, 3, 4` I can prove it, with its equality cases, from Plancherel's formula, Riesz's inequality and Burchard's theorem. By Lemma 0 let `f` be real. Let `‖f‖_P = ‖1‖_P`, that is `∫_S|f|^P dθ = ω`, and let `F = f_{[k]}`, `u = F̂`, `F_0(x) = |x|^{-n+k}`, `u_0(ξ) = λ_k|ξ|^{-k}`, `ϱ = ‖T_kf‖_Q/‖T_k1‖_Q > 0`. We show `ϱ <= 1`.
+
+**A.1. The case `n/4 < k < n/2`.** Let `G(r) = r^{-(n/2-k)}/(1+r^{n/2})`. Then
+ (A.1) `F_0(x) = (1+|x|^{-n/2})G(|x|)`.
+With `s = r^{n/2}` and `β = 1-2k/n ∈ (0,1)`, `G = s^{-β}/(1+s)` is a mixture of the functions `e^{-ts}`, `t > 0`. As `n/2 <= 2`, each function `e^{-t|x|^{n/2}}` is a mixture of Gaussians `e^{-πv|x|^2}`. So `G(|x|) = ∫e^{-πv|x|^2}dm(v)` with a positive measure `m`, and `G(|·|) = φ̂_0` with `φ_0(ξ) = ∫v^{-n/2}e^{-π|ξ|^2/v}dm(v)`, a positive, continuous, strictly decreasing function of `|ξ| > 0`. From the behaviour of `G` at `∞` and at `0`, `φ_0` is at most of the order `|ξ|^{-k}` at `0` and `|ξ|^{-n/2-k}` at `∞`. Hence, by `n/4 < k < n/2`, `φ_0 ∈ L^2∩L^{4/3}` and `∫φ_0u_0 < ∞`.
+Let `Ψ` be the odd increasing function with `Ψ(u_0(ξ)) = φ_0(ξ)`, and `φ = Ψ(u/ϱ)`. As `u` is homogeneous of degree `-k`, `|{|u| > τ}| = τ^{-n/k}‖T_kf‖_Q^Q/n`. So `|u|/ϱ` and `u_0` are equimeasurable, `|φ|^* = φ_0`, and `∫φu dξ = ϱ∫φ_0u_0dξ`.
+
+*Parseval's formula* `∫φu dξ = ∫φ̂F dx`. The right side converges absolutely by the estimates below. Let `a = sgn(F)g(|F|^{-1/(n-k)})` with `g` as in 2.2, and `F_τ(x) = ∫_τ^{1/τ}t^{-n+k-1}a(x/t)dt`. Then `|F_τ| <= |F|`, `F_τ → F`, `F_τ ∈ L^1∩L^2`, so `∫φF̂_τ = ∫φ̂F_τ → ∫φ̂F`. Moreover `|F̂_τ(ξ)| <= U(ξ) := ∫_0^∞t^{k-1}|â(tξ)|dt`. For `θ ∈ S` let `e(θ) = ∫_0^∞t^{n-1}|â(tθ)|^2dt`; `∫_Se dθ = ‖a‖_2^2`. By `|â| <= C` for `t < λ` and the Cauchy–Schwarz inequality for `t > λ`, `U(θ) <= C(λ^k+e(θ)^{1/2}λ^{k-n/2})`, and with `λ^n = e(θ)`: `U <= Ce^{k/n}` on `S`, so `U ∈ L^Q(S)`. By homogeneity `∫|φ|U dξ = C∫_S|u|^{Q-1}U dθ < ∞`. As in 2.2, `F̂_τ → u` almost everywhere for a sequence `τ → 0`. So `∫φF̂_τ → ∫φu`.
+
+*The inequality.* Let `W = |F|^{n/(2(n-k))}`. This is `w_{[n/2]}` with `w = |f|^{P/2}`, `‖w‖_2^2 = ω`. So
+ (A.2) `ϱ∫φ_0u_0dξ = ∫φ̂F dx <= ½∫|φ̂|^2(1+W)dx + ½∫F^2/(1+W)dx`.
+The last integral depends only on the distribution function of `|F|`, that is only on `‖f‖_P`; so it does not change if `F, W` are replaced by `F_0, W_0 = |x|^{-n/2}`. It is finite, because `n/4 < k < n/2`. By Plancherel `∫|φ̂|^2 = ∫φ_0^2`. By (T1) the Fourier transform `Ŵ` is homogeneous of degree `-n/2` with `‖Ŵ‖_{L^2(S)}^2 = ‖w‖_2^2 = ω`, so `|Ŵ|^* = |ξ|^{-n/2} = Ŵ_0`. As `φ ∈ L^{4/3}` and `W, Ŵ ∈ L^{2,∞}`, by Riesz's inequality
+ (A.3) `∫|φ̂|^2W dx = ∫∫φ(ξ)φ(η)Ŵ(ξ-η)dξdη <= ∫∫|φ(ξ)||φ(η)||Ŵ(ξ-η)|dξdη <= ∫∫φ_0(ξ)φ_0(η)|ξ-η|^{-n/2}dξdη = ∫φ̂_0^2W_0dx`.
+(The first equality holds for Schwartz functions. Both sides are continuous on `L^{4/3}`: the right one by the weak Young inequality, the left one because the Fourier transform maps `L^{4/3}` into the Lorentz space `L^{4,4/3}`.)
+So the right side of (A.2) is at most `½∫φ̂_0^2(1+W_0)+½∫F_0^2/(1+W_0) = ∫φ̂_0F_0dx = ∫φ_0u_0dξ`, by (A.1) and Parseval's formula for `f = 1`. Hence `ϱ <= 1`.
+
+*Equality.* If `ϱ = 1`, both inequalities in (A.3) are equalities. The level sets of `|φ|` are dilates of `L = {|u| > 1}`, those of `|Ŵ|` are dilates of `M = {|Ŵ| > 1}`. In the layer-cake formula Riesz's inequality is an equality for almost all triples of levels, and for an open set of triples the radii satisfy the strict triangle inequalities. By Burchard's theorem, and since `L = -L`, `M = -M`, the sets `L` and `M` are homothetic centred ellipsoids up to null sets. So `|u| = ‖·‖_D^{-k}` with a centred ellipsoid `D`, and `Ŵ ≠ 0` almost everywhere. Let `ε = sgn u = sgn φ`, `ε' = sgn Ŵ`. Equality in the first inequality of (A.3) gives `ε(ξ)ε(η) = ε'(ξ-η)` for almost all `(ξ,η)`. As `ε` is homogeneous of degree `0`, `ε(ξ)ε(η) = ε'(ξ-tη)` for every `t > 0`. For `t → 0` we get `ε(ξ)ε(η) = ε'(ξ)`, so `ε` is constant. Hence `u = ±‖·‖_D^{-k}`. By (T4) this is a multiple of `T_kf_E` for a centred ellipsoid `E`, and `f = cf_E`, because `T_k` is injective.
+
+**A.2. From `2k` to `k`, for every `n >= 2` and `0 < k <= n/4`.** *If (F1) holds for `2k`, then it holds for `k`. (For `2k = n/2` the isometry `T_{n/2}` takes the place of (F1), with `A_{n,n/2} = 1`.)*
+Let `v = |u|^{Q-2}u` on `S`. Then `v ∈ L^P(S)`, `‖v‖_P = ‖u‖_Q^{Q-1}`. Let `b = |f|^{2-P}` on `S`. Then `∫_Sb^{n/(n-2k)}dθ = ∫_S|f|^Pdθ`, because `(2-P)n/(n-2k) = P`. By (T2) and the Cauchy–Schwarz inequality
+ (A.4) `‖u‖_Q^Q = ∫_Suv dθ = ∫_SfT_kv dθ <= (∫_S|f|^Pdθ)^{1/2}(∫_Sb(T_kv)^2dθ)^{1/2}`.
+Since `2(n-k) > n`, the convolution `v_{[k]}*v_{[k]}` converges absolutely almost everywhere (O'Neil's inequality in `L^{P,∞}`). It is homogeneous of degree `n-2(n-k) = -(n-2k)`, so it is `c_{[2k]}` with a function `c` on `S`. In the same way let `|v_{[k]}|*|v_{[k]}| = c̃_{[2k]}`; so `|c| <= c̃`. We have `T_{2k}c = (T_kv)^2`; for smooth `v` this is the convolution theorem, and the general case follows by density. By self-adjointness, Hölder's inequality and (F1) for `2k`
+ (A.5) `∫_Sb(T_kv)^2dθ = ∫_S(T_{2k}b)c dθ <= ‖T_{2k}b‖_{n/(2k)}‖c‖_{n/(n-2k)} <= A_{n,2k}‖b‖_{n/(n-2k)}‖c̃‖_{n/(n-2k)}`.
+Let `V = |v_{[k]}|` and `M = {V*V > 1}`. By homogeneity and Riesz's inequality `(n/(2k))|M| = ∫_MV*V dξ <= ∫_{M^*}V^**V^* dξ`, and `V^*` is a multiple of `|ξ|^{-n+k}` that depends only on `‖v‖_P`. As in the proof of Lemma 5.1 of the paper this gives `‖c̃‖_{n/(n-2k)} <= C_*‖v‖_P^2`, where `C_*` is the constant that gives equality for `v = 1`.
+All these inequalities are equalities for `f = 1`. Together, `‖u‖_Q^Q <= C(∫_S|f|^P)^{1/2+(n-2k)/(2n)}‖u‖_Q^{Q-1}`, that is `‖u‖_Q <= C‖f‖_P`, and `C = A_{n,k}`.
+*Equality.* If `‖u‖_Q = A_{n,k}‖f‖_P`, then all inequalities are equalities. Riesz's inequality for `M` is then an equality for almost all pairs of level sets of `V`, and by Burchard's theorem the level sets of `V` are centred ellipsoids. So `|u| = c‖·‖_D^{-k}`. From `|c| <= c̃` and equality of the norms, `|v_{[k]}*v_{[k]}| = V*V` almost everywhere. So with `ε = sgn u` for almost every `ξ` the product `ε(η)ε(ξ-η) =: ε''(ξ)` does not depend on `η`. `ε''` is homogeneous of degree `0`, so `ε(η)ε(tξ-η) = ε''(ξ)` for every `t > 0`, and for `t → 0` we get `ε''(ξ) = ε(η)ε(-η) = 1`. Hence `ε(η) = ε(ξ-η) = ε(η-ξ)` for almost all `(ξ,η)`, and `ε` is constant. As in A.1, `f = cf_E`. ∎
+
+By A.1 and repeated use of A.2, (F1) holds for `n = 2, 3, 4` and all `0 < k < n/2`. For `n >= 5` the function `φ_0` in A.1 need not be positive (`n/2 > 2`), and the argument does not apply in this form.

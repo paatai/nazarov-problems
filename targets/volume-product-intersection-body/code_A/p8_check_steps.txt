@@ -1,0 +1,20 @@
+cube         D 0.261 V 0.260 lam 1.101 rmin 1.000 rmax 0.941 grad 1.001 poinc 1.890 om2 0.000 p5 0.002 tmin -0.160 tmax 0.180 T2 0.888 J 0.573 e 0.016 final 13.920
+octahedron   D 0.198 V 0.199 lam 1.086 rmin 1.055 rmax 0.971 grad 0.970 poinc 1.818 om2 0.000 p5 0.002 tmin -0.101 tmax 0.344 T2 0.922 J 0.687 e 0.012 final 10.571
+icosahedron  D 0.067 V 0.067 lam 1.013 rmin 1.206 rmax 0.817 grad 0.902 poinc 3.415 om2 0.000 p5 0.000 tmin -0.052 tmax 0.042 T2 0.656 J 0.602 e 0.002 final 40.092
+cylinder     D 0.161 V 0.159 lam 1.060 rmin 1.000 rmax 0.829 grad 0.968 poinc 1.865 om2 0.013 p5 0.000 tmin -0.151 tmax 0.133 T2 0.910 J 0.613 e 0.010 final 13.674
+double cone  D 0.105 V 0.105 lam 1.047 rmin 1.155 rmax 0.965 grad 0.922 poinc 1.624 om2 0.005 p5 0.001 tmin -0.062 tmax 0.356 T2 0.931 J 0.679 e 0.007 final 10.418
+     D  min 0.0541  max 0.2344
+     V  min 0.0543  max 0.2344
+   lam  min 1.0127  max 1.0901
+  rmin  min 1.0078  max 1.1686
+  rmax  min 0.8096  max 0.9938
+  grad  min 0.9018  max 0.9875
+ poinc  min 1.6633  max 2.6921
+   om2  min 0.0000  max 0.0082
+    p5  min 0.0000  max 0.0009
+  tmin  min -0.1544  max -0.0663
+  tmax  min 0.0964  max 0.3769
+    T2  min 0.7808  max 0.9250
+     J  min 0.5789  max 0.6881
+     e  min 0.0021  max 0.0139
+ final  min 10.3540  max 26.7665

@@ -6742,14 +6742,14 @@ problems:
   source: Holtz–Nazarov–Peres, New coins from old, smoothly, Constr. Approx. 33 (2011), no. 3, 331-363, arXiv:0808.1936
   source_short: Holtz–Nazarov–Peres
   year: 2008
-  literature_status: UNCLEAR
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the uniform version (a factory whose number of tosses has an α-th moment bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition ∑_k k^{2α−1} E_k(f) < ∞ on best polynomial approximation is sufficient (a routine consequence of a construction of Taylor) but not necessary: a sum of small separated bumps has such a factory although E_k(f) decays only like k^{−2α}. For 0 < α < 1 the cusp 1/2 + c|x − 1/2|^{2α} has the same approximation numbers but admits no such factory, so no condition on the approximation numbers alone characterizes the property (new as far as we can tell). Second pass (Dec 2026, verified): a tilt inequality for Bernoulli factories shows that for 0 < α < 1 the cusp fails even the pointwise version and that a local approximation condition is necessary on compact subintervals; these consequences are anticipated, in stronger forms, in an unrefereed preprint of Long (Dec 2026), which claims a full solution. Our conjecture that this local condition characterizes the uniform version is false in both directions (Long; both proofs checked here). The tilt inequality itself appears new. A dual characterization, which is not a smoothness condition, goes back to Le Cam (1955). Open: a characterization by the smoothness of f, as the source expects'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: for every α > 0 a necessary and sufficient condition on f : [0,1] → (0,1) for a Bernoulli factory whose number N of tosses satisfies sup_p E_p N^α < ∞, and one for a factory with E_p N^α < ∞ at every p. The condition uses only the errors b_n(f; p) of best approximation of f by polynomials of degree at most q, where q + 1 > 2α, on the intervals [p − Δ_n(p), p + Δ_n(p)], with the step Δ_n(p) = max{√(p(1−p)/n), 1/n} of the source, and the behaviour of f at 0 and 1. It contains a free ranking of the scales. Exactly, with n and m in {1, 2, 4, 8, …}: (1) at e = 0 and e = 1, with ω_e(δ) = sup{|f(x) − f(e)| : |x − e| ≤ δ}, Σ_n n^α ω_e(1/n) < ∞ if α < 1, and ω_e(δ) = O(δ) if α ≥ 1; (2) for every m and every y with m·y(1−y) ≥ 1 one can give the scales n with 1/(y(1−y)) ≤ n ≤ m different ranks π(n) in {1, 2, 3, …} such that the sum of n^α U_n(p) over all n with n·p(1−p) ≥ 1 is bounded uniformly in p in (0,1) (for the version at every p: is finite for every p in (0,1)); here U_n(p) is the supremum of all b_m(f; y) with m ≥ n ≥ 1/(y(1−y)) and |arcsin √y − arcsin √p| ≤ (log(4 + π(n))/n)^{1/2}. The source suspects a Besov condition. In the usual sense this is not right: with E_k(f) the error of best approximation on [0,1] by polynomials of degree k, Σ_k k^{2α−1} E_k(f) < ∞ is sufficient and not necessary, and E_k(f) = O(k^{−2α}) is necessary (Taylor, unrefereed preprint) and not sufficient. Without a ranking, windows of the size H·n^{−1/2} give a condition that is necessary, but not sufficient, not even for finite moments at every p (both in substance due to C. D. Long, unrefereed preprint, December 2026; here in a sharper form: sums over disjoint smooth bumps that stay bounded with tails of order 2α and a factor of smaller order than the α-th power of the iterated logarithm do not suffice). With the ranking 1 + log₂(m/n) the condition is sufficient. That it is then not necessary follows from an example whose positive half was checked by several readers but not reconstructed independently. The characterization is new as far as we can tell. Long''s preprint, read completely twice in this project without finding a gap, also has a dual characterization by inequalities between values of f; it is not a condition on the smoothness of f. Open: a criterion without a free choice, for example a formula for the best ranking. Earlier verified results on the sheet: an explicit tail bound under the Besov-type condition, a function that shows that this condition is not necessary, and a tilt inequality for Bernoulli factories'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: C. D. Long, Hexagon preprint 2612.01357v1 (12 Dec 2026; claimed, unrefereed; automated assistance disclosed by the author); characterizes the attainable moment budgets by inequalities on finitely many values of f; shows that our local condition is neither necessary (α ≥ 1) nor sufficient (every α > 0)
+  - label: C. D. Long, Hexagon preprint 2612.01357v1 (12 Dec 2026; unrefereed; automated assistance disclosed by the author; read completely twice in this project, no gap found); dual characterization of the attainable moment bounds by inequalities between finitely many values of f; a local approximation condition is necessary inside (0,1), is not necessary at the end points for α ≥ 1, and is not sufficient for any α
     url: https://hexagonmath.org/abs/2612.01357v1
-    locator: Thms 1.1, 2.1, 2.2, 2.5; Prop. 2.4
+    locator: Thms 1.1, 2.1, 2.2, 2.5; Props. 2.4, 2.7, 2.8
   - label: L. Le Cam, Ann. Math. Statist. 26 (1955); compactness and minimax theorem for sequential decision rules, which gives the dual characterization
     url: https://doi.org/10.1214/aoms/1177728594
     locator: Theorem 2, Lemmas 3 and 4
@@ -6762,20 +6762,25 @@ problems:
   - label: S. Nacu, Y. Peres, Ann. Appl. Probab. 15 (2005); relates bounded moments to C^k smoothness and asks if this is an equivalence
     url: https://doi.org/10.1214/105051604000000549
     locator: Prop. 22, Question 3
-  target: factory-moments
-  progress: partial
-  result: partial
-  short_title: Moments of Bernoulli factories are not determined by polynomial approximation
+  papers:
+  - factory-moments
+  - factory-moments-characterization
+  target: bernoulli-factory-moments-2
+  progress: full
+  result: solved
+  short_title: 'Bernoulli factories with a finite α-th moment: the functions f are characterized by errors of local polynomial approximation, with a free ranking of the scales; no usual Besov condition is exact'
   keywords:
   - Bernoulli factory
   - number of tosses
-  - moments
-  - Bernstein polynomials
-  - polynomial approximation
+  - moments of stopping times
+  - local polynomial approximation
   - Besov spaces
-  - simulation
-  recorded: '2026-12-21 22:49 PT'
-  recorded_commit: '20496663'
+  - Bernstein polynomials
+  - iterated logarithm
+  - sequential tests
+  - unbiased estimation
+  - likelihood ratios
+  recorded: '2026-12-22 10:05 PT'
 - id: N187
   slug: uniformly-bounded-orthonormal-basis-of-span-e-i
   title: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a perturbation of the inner product

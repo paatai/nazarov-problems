@@ -26,7 +26,7 @@ Part 3 (certificates["dual"]).  A pair (s,d), delta = d-s, and a list [a1, a2, a
  (D1) all Pol_a(Lam_1,0) > 0 and the sum of the w is 0 (so Pol(Lam_1,0) = 0);
  (D2) Pol(Lam_l,T) > 0 for 0 <= l < l0, l != 1, T >= 0, and Pol(Lam_1,T)/T > 0 for T >= 0 (Sturm's theorem);
  (D3) for l = l0+u the polynomial Pol in u, T has only coefficients >= 0 and a positive constant term.
-usage: python3 verify.py            (about two minutes)
+usage: python3 verify.py            (about three minutes)
 """
 import json
 import os

@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+
+N223, slug lattice-lebesgue-general-2, third part (sets with a boundary of dimension less than n; several frequencies). Constructor A.
+22 December 2026, 09:57 PT. constructor_B.md: md5 a3f5df876c4e772825d642c6ba7633c4
+Partial result; the conjecture for general W is not touched. All claims [proved] in constructor_B.md.
+
+B1. W bounded, upper Minkowski dimension of the boundary < n, T in GL_n(R): a lower bound f(N) for typical translates of N TW gives ||Z^n cap (NW+b)|| >= f(N^kappa)
+    for ALL b and all large real N (kappa < gamma/(n+gamma)). So for these sets typical translates decide (N), and no rational direction is preferred.
+B2. n >= 2, |W| > 0, upper Minkowski dimension of the boundary < n: inf_b ||Z^n cap (NW+b)|| / ln N -> infinity. (Known before for domains, [I, Theorem 1.8].)
+B3. n = 2: (N) if in ONE direction (rational or not) the sections of positive length without an interval of length delta have measure O(delta^gamma').
+B4. n = 2: (N) if near one arc or corner in arbitrary position the area density of the wrong points tends to 0 (hypotheses of Y' in A2).
+B7. n = 2, W a bounded domain with such a boundary: (N) if for ONE direction nu the sections at the distance t from the supporting line contain segments of length
+    >= c t^A for small t. So in a counterexample of this kind every supporting line touches the domain in a tip thinner than every power.
+B5. Quasi-periodic sets with d Diophantine frequencies and a window U in R^n x T^d with boundary of dimension < n+d: >= c ln^n N if the slices satisfy (N) for
+    sigma in a set of positive measure; / ln N -> infinity always (n >= 2). B6: semialgebraic windows. Extends item (vii) of the sheet.
+
+Uses: [I] = paper/lattice-lebesgue version 4, Theorems 1.5, 1.7(2), Lemmas 2.3, 6.1; A2: P1, Lemma 2, Y'.
+Weakest steps: (2.1) and the choice of x_0 and b'' in B1; Step 4 of B5.
+Files: blind_statements_B.md (level 1), blind_hints_B.md (level 2), code_A/transfer_check.py (evidence).
+paper_addition_B.diff: B1, B2, B3, B7 for n = 2 as a new Section 7.1 of paper/lattice-lebesgue-general (patch -p1 against main.tex, md5 63446a9d789bf26a578b7b6128eb3eff;
+    compiles without warnings, 21 pages). Not applied; to be used only after a check of constructor_B.md.
