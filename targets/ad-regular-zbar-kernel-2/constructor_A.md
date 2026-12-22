@@ -168,3 +168,10 @@ sum_{j=k+1}^n E|U_j-U_{j-1}|^2 = sigma^2(R) <= C, sum_j E|V_j-V_{j-1}|^2 = V(R),
 *Proof.* U_j,V_j and G_j (averages of G) are martingales for E with U_n=u, V_n=v, U_k=V_k=0; this gives the first two formulas. Let x=U_j-U_{j-1}, y=V_j-V_{j-1}. Then h_j-h_{j-1} = (G_j-G_{j-1})-U_{j-1}y-V_{j-1}x-xy. Let E_{j-1} be the conditional expectation on D^t_{j-1}; d_j := E_{j-1}(h_j-h_{j-1}) = -E_{j-1}(xy), N_j := h_j-h_{j-1}-d_j.
 |d_j|<=C by Lemma 5.2(b), and with |h_{j-1}|<=C, E|h_j|^2 = E|h_{j-1}+d_j|^2+E|N_j|^2 >= E|h_{j-1}|^2-C E|d_j|+E|N_j|^2. Summing, sum E|N_j|^2 <= C+C sum E|d_j|, and sum_j E|d_j| <= sum_j E|x||y| <= sigma(R)V(R)^{1/2} by Cauchy-Schwarz. Finally E|h_j-h_{j-1}|^2=E|N_j|^2+E|d_j|^2 <= E|N_j|^2+CE|d_j|. QED
 
+## 5.3. The Cauchy sums are controlled by the number of non-flat scales
+For three distinct points let c_M be the Menger curvature (1/circumradius; 0 if collinear) and A_1,A_2,A_3 the angles. Then
+(5.4) sum_i 2Re[c(x_i-x_j)conj c(x_i-x_k)] = c_M^2 (Melnikov),   p := sum_i 2Re[K(x_i-x_j)conj K(x_i-x_k)] = -c_M^2(1+8cosA_1cosA_2cosA_3).
+*Proof of the second formula.* K(e^{i t}w)=e^{-3i t}K(w), so p is invariant under rigid motions; we may take x_i=rho u_i, |u_i|=1. With conj u=1/u, K(u_1-u_2) = -1/(u_1u_2(u_1-u_2)) and conj K(u_1-u_3) = -(u_1u_3)^2/(u_1-u_3) (since conj of u_1-u_3 is -(u_1-u_3)/(u_1u_3)).
+So K(u_1-u_2)conj K(u_1-u_3) = u_1u_3^2/(u_2(u_1-u_2)(u_1-u_3)), and p rho^2 = (1/e_3) sum_i u_i^2(u_j^3+u_k^3)/((u_i-u_j)(u_i-u_k)), e_3=u_1u_2u_3. With p_3=sum u_i^3, u_j^3+u_k^3=p_3-u_i^3, and sum_i u_i^m/((u_i-u_j)(u_i-u_k)) is the complete symmetric polynomial h_{m-2}: 1 for m=2 and h_3 for m=5.
+So p rho^2 = (p_3-h_3)/e_3. As p_3=e_1^3-3e_1e_2+3e_3 and h_3=e_1^3-2e_1e_2+e_3, this is 2-e_1e_2/e_3 = 2-|e_1|^2 (e_2/e_3 = conj e_1).
+**Sign check and value.** For an equilateral triangle e_1=0 this would give +2/rho^2, while directly K(x_1-x_2)conj K(x_1-x_3) has argument -3(+-60 deg)=180 deg and p=-2c_M^2. (*) So a sign has to be corrected, see the next line.

@@ -10,3 +10,4 @@ L=8: 52 modes; untilted, 40000 samples: var D = 0.1597, P(|D|>1/2)=0.1734, P(|D|
    lambda= 25.0  E_lambda[D]=2.5190  log E e^{lambda D} = 47.695   (divided by lambda^2: 0.0763)
 L=16: 73 modes; untilted, 40000 samples: var D = 0.1578, P(|D|>1/2)=0.1743, P(|D|>1)=3.2e-02, max|D|=2.82
    lambda=  1.0  E_lambda[D]=0.1695  log E e^{lambda D} = 0.085   (divided by lambda^2: 0.0848)
+   lambda=  2.0  E_lambda[D]=0.3926  log E e^{lambda D} = 0.366   (divided by lambda^2: 0.0915)

@@ -5977,7 +5977,7 @@ problems:
   - Olevskii absorption
   - Nikolskii inequality
   recorded: '2026-12-22 00:22 PT'
-  recorded_commit: '0c266332'
+  recorded_commit: '8d69bc1d'
 - id: N188
   slug: dimension-of-convolutions-of-arbitrary-self-simi
   title: Dimension of convolutions of arbitrary self-similar measures (correlation dimension)
