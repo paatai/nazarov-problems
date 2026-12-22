@@ -21,8 +21,13 @@ def tree(m, kind):
         s.append(np.stack([p*u, p*(1-u)], 1).ravel())
     return s
 
-def solve(m, kind, iters, T0):
-    s = tree(m, kind); D = [s[0].copy()]
+def from_params(th):            # th: list of arrays of splitting ratios (logits), one per generation
+    s = [np.array([1.0])]
+    for t in th: u = .5+.48*np.tanh(t); s.append(np.stack([s[-1]*u, s[-1]*(1-u)], 1).ravel())
+    return s
+
+def solve(m, kind, iters, T0, starts=2):
+    s = from_params(kind) if isinstance(kind, list) else tree(m, kind); D = [s[0].copy()]
     for j in range(1, m+1): D.append(np.repeat(D[-1], 2)+s[j]*4.0**j)
     w0 = [1/D[0]]
     for j in range(1, m+1):
@@ -46,10 +51,13 @@ def solve(m, kind, iters, T0):
     for t, (j, i) in enumerate(nodes): A[t, i << (m-j):(i+1) << (m-j)] = np.sqrt(s[m][i << (m-j):(i+1) << (m-j)])/s[j][i]
     pq = np.array([Qi[(j, i)] for j, i, k in pairs]); pp = np.array([Qi[(k, i >> (j-k))] for j, i, k in pairs])
     best = 0
-    for start in range(2):
+    for start in range(starts):
         f = np.abs(rng.normal(size=n)) if start == 0 else rng.normal(size=n); f /= np.linalg.norm(f); g = rng.normal(size=nQ); last = 0
         for it in range(iters):
-            F = A@f; c.value = g[pq]*F[pp]; prob.solve(solver=cp.CLARABEL); av = a.value
+            F = A@f; c.value = g[pq]*F[pp]
+            try: prob.solve(solver=cp.CLARABEL); av = a.value
+            except cp.error.SolverError: break
+            if av is None or prob.status != 'optimal': break           # (only solutions reported as optimal are used)
             M = np.zeros((nQ, nQ)); M[pq, pp] = av; U, sv, Vt = np.linalg.svd(M@A, full_matrices=False); f = Vt[0]; g = U[:, 0]
             if sv[0] < last*(1+1e-3): break
             last = sv[0]
@@ -62,6 +70,15 @@ if __name__ == '__main__':
     for kind in ('uniform', 'random', 'light', 'chain', 'chain2', 'alt'):
         res = []
         for m in range(1, mm+1):
-            res.append(round(max(solve(m, kind, 12, t0+budget) for _ in range(1 if kind in ('uniform', 'chain', 'chain2', 'alt') else 2)), 3))
+            res.append(round(float(max(solve(m, kind, 12, t0+budget) for _ in range(1 if kind in ('uniform', 'chain', 'chain2', 'alt') else 2))), 3))
             if time.time()-t0 > budget: break
         print('%-8s norm for depth m=1..%d: %s   (%.0f s)' % (kind, len(res), res, time.time()-t0)); sys.stdout.flush()
+    # adversarial sigma: hill climbing over all splitting ratios
+    for m, n_ev in ((3, 250), (4, 200), (5, 120), (6, 60)):
+        th = [rng.normal(size=2**j)*.8 for j in range(m)]; best = solve(m, th, 5, 1e18, 1)
+        for ev in range(n_ev):
+            if time.time()-t0 > 2*budget: break
+            j = rng.integers(0, m); new = [t.copy() for t in th]; mask = rng.random(2**j) < max(.3, 1/2**j); new[j] = new[j]+mask*rng.normal(size=2**j)*rng.choice([.2, .8, 2.])
+            v = solve(m, new, 5, 1e18, 1)
+            if v > best: best, th = v, new
+        print('adversarial sigma, depth %d: %.3f   (%.0f s)' % (m, best, time.time()-t0)); sys.stdout.flush()

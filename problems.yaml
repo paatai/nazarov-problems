@@ -4077,12 +4077,18 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'No progress by this project yet. Literature: solved for d = 2. For every bounded radial m on ℝ² and every 1 < p < 4/3 the norm of T_m on L^p is comparable to sup_t t^{2/p}‖T_m[η(t·)]‖_p, for any fixed Schwartz function η ≠ 0; for m supported in a fixed annulus it is comparable to the L^p norm of the kernel (Lai, preprint of 19 Dec 2026, Theorems A and B; not refereed, automated assistance disclosed by the author; proof checked independently twice by this project). For d ≥ 4 the characterization is known for p < (2d − 2)/(d + 1) (Heo–Nazarov–Seeger), for d = 4 and compactly supported m for p < 36/29 (Cladek). A second preprint of Lai has the full range p < 2d/(d + 1) for d ≥ 3 and m supported in a fixed annulus, but it is conditional on two estimates from other unrefereed manuscripts of 2026 and is not counted. Open: d = 3, and the rest of the range for d ≥ 4'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
+  - label: 'X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): d = 2, the full range 1 < p < 4/3, all bounded radial m'
+    url: https://hexagonmath.org/2612.04146v2
+    locator: Theorems A and B, (1.3)
   - label: 'L. Cladek, Anal. PDE 11 (2018) — d = 4: p < 36/29; d = 3: restricted strong type for p < 13/12'
     url: https://doi.org/10.2140/apde.2018.11.467
     locator: Thms 1.2, 1.4
+  - label: 'X. Lai, Radial Fourier multipliers on a fixed annulus, Hexagon preprint 2612.04130v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author): d ≥ 3, m supported in a fixed annulus, 1 < p < 2d/(d + 1); conditional on two estimates from other unrefereed manuscripts of 2026'
+    url: https://hexagonmath.org/2612.04130v2
+    locator: Theorem A
 - id: N158
   slug: sogge-s-local-smoothing-conjecture
   title: Sogge's local smoothing conjecture
@@ -4113,7 +4119,7 @@ problems:
   year: 2010
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'No progress by this project yet. Literature: both parts are settled for d = 2. (a) is due to Guth–Wang–Zhang with Mockenhaupt; (b), the weak-type endpoint, holds for all 1 < p < 4/3 by Corollary 1.3 of the source, since its hypothesis Sph(p, 2) is now known for all p < 4/3 (Lai, preprint of 19 Dec 2026; not refereed, automated assistance disclosed by the author; proof checked independently twice by this project). For d ≥ 3, (a) is known for p < 2(d + 1)/(d + 3), and (b) for d ≥ 4 and p < 2(d − 1)/(d + 1). A 2026 preprint of Goel claims (a) for all d (unrefereed, automated assistance disclosed by the author, not checked here). Open: the rest of the range 1 < p < 2d/(d + 1) for d ≥ 3 in both parts'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
   - label: L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — sharp cone square function estimate; with Mockenhaupt's reduction gives (a) for d = 2
@@ -4121,9 +4127,15 @@ problems:
     locator: Thm 1.1
   - label: G. Mockenhaupt, Proc. Amer. Math. Soc. 117 (1993) — reduces the cone multiplier bound to the square function estimate
     url: https://doi.org/10.1090/S0002-9939-1993-1098404-6
+  - label: 'X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): Sph(p, 2) for all p < 4/3, hence (b) for d = 2 by Corollary 1.3 of the source'
+    url: https://hexagonmath.org/2612.04146v2
+    locator: (13.1)
   - label: J. Bourgain, C. Demeter, Ann. of Math. 182 (2015) — decoupling for the cone; with the Garrigós–Seeger reduction gives (a) for p < 2(d+1)/(d+3), d ≥ 3
     url: https://doi.org/10.4007/annals.2015.182.1.9
     locator: Thm 1.2
+  - label: 'D. Goel, Hexagon preprint 2612.02023v1 of 14 Dec 2026 (unrefereed; automated assistance disclosed by the author; not checked by this project): claims (a) for every d; uses the unrefereed local smoothing claim of problem N158'
+    url: https://hexagonmath.org/2612.02023v1
+    locator: Theorem 1.1
 - id: N160
   slug: range-of-validity-of-hypothesis-sph-p-d
   title: Range of validity of Hypothesis Sph(p, d)
@@ -4133,10 +4145,20 @@ problems:
   source: Heo–Nazarov–Seeger, On radial and conical Fourier multipliers, Journal of Geometric Analysis, Vol 21 (2011), issue 1, 96-117, arXiv:1001.2789
   source_short: Heo–Nazarov–Seeger
   year: 2010
-  literature_status: STILL OPEN
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'No progress by this project yet. Literature: solved for d = 2: Sph(p, 2) holds exactly for 1 ≤ p < 4/3, as conjectured (Lai, preprint of 19 Dec 2026, inequality (13.1); not refereed, automated assistance disclosed by the author; proof checked independently twice by this project). For d ≥ 4 the hypothesis is known for p < 2(d − 1)/(d + 1) (Heo–Nazarov–Seeger). Consequences for d = 2: the characterization of radial L^p multipliers (N157), the endpoint of local smoothing (N219) and the weak-type endpoint for cone multipliers (N159(b)). Open: d = 3 and 1 < p < 3/2; d ≥ 4 and 2(d − 1)/(d + 1) ≤ p < 2d/(d + 1)'
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: 'X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): Sph(p, 2) for all 1 ≤ p < 4/3'
+    url: https://hexagonmath.org/2612.04146v2
+    locator: (13.1); Theorem C
+  - label: Y. Heo, F. Nazarov, A. Seeger, Acta Math. 206 (2011) — d ≥ 4 and p < 2(d − 1)/(d + 1)
+    url: https://doi.org/10.1007/s11511-011-0059-x
+    locator: Corollary 3.2, (3.4)
+  - label: L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — gives the version with an ε-loss in the weight for d = 2 and all p ≤ 4/3
+    url: https://doi.org/10.4007/annals.2020.192.2.6
+    locator: Thm 1.2
 - id: N161
   slug: spectrum-of-uniform-density-zero-for-a-function
   title: Spectrum of uniform density zero for a function supported on a set of finite measure
@@ -4371,6 +4393,12 @@ problems:
   - label: L. Silvestre, preliminary version, Dec 2026 (also Hexagon 2612.02082v1); produced using AI, not to be submitted, unrefereed; claims a C^∞ zero-mean datum on the torus with finite-time blow-up
     url: https://math.uchicago.edu/~luis/sqg.pdf
     locator: Thm 1.1; §1.3
+  - label: X. Xu, preprint, version 1.1 (21 Dec 2026; claimed, unrefereed; automated assistance disclosed by the author); claims finite-time blow-up on the plane from compactly supported smooth data, using the strip estimates of Silvestre
+    url: https://doi.org/10.5281/zenodo.25499189
+    locator: Theorem 1
+  - label: Z. Wang, preprint (21 Dec 2026; claimed, unrefereed; automated assistance disclosed by the author); the same claim for the plane, and short lifespan near every even Schwartz function
+    url: https://doi.org/10.5281/zenodo.25473357
+    locator: Theorems 1.1, 1.2
 - id: N170
   slug: uniqueness-of-rough-data-l-p-solutions-of-the-cr
   title: Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation
@@ -4786,13 +4814,19 @@ problems:
   year: 2008
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the uniform version (a factory with the alpha-th moment of the number of tosses bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition sum_k k^(2 alpha − 1) E_k(f) < infinity on best polynomial approximation is sufficient (a routine consequence of a construction of Taylor) but not necessary: a sum of small separated bumps has such a factory although E_k(f) decays only like k^(−2 alpha). For 0 < alpha < 1 the cusp 1/2 + c|x − 1/2|^(2 alpha) has the same approximation numbers but admits no such factory, so no condition on the approximation numbers alone characterizes the property; the characterization must be local (new as far as we can tell). Second pass (Dec 2026, verified): a tilt inequality for Bernoulli factories shows that for 0 < alpha < 1 the cusp fails even the pointwise version and that the ''only if'' half of the conjectured local characterization holds on compact subintervals; these consequences are anticipated, in stronger forms, by the claims of an AI-generated unrefereed preprint (Long, Dec 2026), which also claims a characterization and that the local conjecture is false. The tilt inequality itself appears new'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the uniform version (a factory whose number of tosses has an α-th moment bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition ∑_k k^{2α−1} E_k(f) < ∞ on best polynomial approximation is sufficient (a routine consequence of a construction of Taylor) but not necessary: a sum of small separated bumps has such a factory although E_k(f) decays only like k^{−2α}. For 0 < α < 1 the cusp 1/2 + c|x − 1/2|^{2α} has the same approximation numbers but admits no such factory, so no condition on the approximation numbers alone characterizes the property (new as far as we can tell). Second pass (Dec 2026, verified): a tilt inequality for Bernoulli factories shows that for 0 < α < 1 the cusp fails even the pointwise version and that a local approximation condition is necessary on compact subintervals; these consequences are anticipated, in stronger forms, in an unrefereed preprint of Long (Dec 2026), which claims a full solution. Our conjecture that this local condition characterizes the uniform version is false in both directions (Long; both proofs checked here). The tilt inequality itself appears new. A dual characterization, which is not a smoothness condition, goes back to Le Cam (1955). Open: a characterization by the smoothness of f, as the source expects'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: C. D. Long, Hexagon preprint 2612.01357v1 (12 Dec 2026; primarily AI-generated, unrefereed); claims a characterization of the attainable moment budgets and that the conjectured local characterization fails
+  - label: C. D. Long, Hexagon preprint 2612.01357v1 (12 Dec 2026; claimed, unrefereed; automated assistance disclosed by the author); characterizes the attainable moment budgets by inequalities on finitely many values of f; shows that our local condition is neither necessary (α ≥ 1) nor sufficient (every α > 0)
     url: https://hexagonmath.org/abs/2612.01357v1
-    locator: Abstract; Thms 2.1, 2.2, 2.5; Prop. 2.4
-  - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint; AI assistance disclosed); uniform-tail characterization, giving two-sided bounds on the class with sup_p E_p N^α < ∞
+    locator: Thms 1.1, 2.1, 2.2, 2.5; Prop. 2.4
+  - label: L. Le Cam, Ann. Math. Statist. 26 (1955); compactness and minimax theorem for sequential decision rules, which gives the dual characterization
+    url: https://doi.org/10.1214/aoms/1177728594
+    locator: Theorem 2, Lemmas 3 and 4
+  - label: R. H. Berk, Ann. Statist. 3 (1975), after J. K. Abraham (1969); for α = 1, f is differentiable wherever the expected number of tosses is finite
+    url: https://doi.org/10.1214/aos/1176343063
+    locator: Proposition 1
+  - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint; automated assistance disclosed by the author); uniform-tail characterization, giving two-sided bounds on the class with sup_p E_p N^α < ∞
     url: https://arxiv.org/abs/2610.38964
     locator: Thm 1.1 with Markov's inequality
   - label: S. Nacu, Y. Peres, Ann. Appl. Probab. 15 (2005); relates bounded moments to C^k smoothness and asks if this is an equivalence
@@ -4810,8 +4844,7 @@ problems:
   - polynomial approximation
   - Besov spaces
   - simulation
-  recorded: 2026-12-08 08:24 PT
-  recorded_commit: 08c5521
+  recorded: '2026-12-21 22:49 PT'
 - id: N187
   slug: uniformly-bounded-orthonormal-basis-of-span-e-i
   title: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density
@@ -4900,6 +4933,12 @@ problems:
   - label: P. Shmerkin, Geom. Funct. Anal. 24 (2014); absolute continuity of the convolution for every pair with a or b outside a zero-dimensional, non-explicit exceptional set containing all Pisot reciprocals
     url: https://doi.org/10.1007/s00039-014-0285-4
     locator: Thm 1.3; remark after Prop. 2.3
+  - label: K. D. Nguyen, arXiv:2604.18875 (2026 preprint); for Pisot 1/a, 1/b with log b/log a irrational the Fourier transform of μ_a ∗ (λ-dilate of μ_b) tends to 0 for every algebraic λ ≠ 0
+    url: https://arxiv.org/abs/2604.18875
+    locator: Theorem 1.6
+  - label: K. Jiang, L. Xi, arXiv:2612.30267 (2026 preprint); L² densities at every real algebraic irrational λ when both factors have the same integer base (two different bases remain open)
+    url: https://arxiv.org/abs/2612.30267
+    locator: Theorem 1.2
 - id: N190
   slug: lebesgue-measure-of-c-a-c-b-peres-shmerkin-quest
   title: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
@@ -4917,13 +4956,19 @@ problems:
   - label: P. Shmerkin, Geom. Funct. Anal. 24 (2014); positive measure of C_a + λC_b for every λ ≠ 0 when a or b lies outside a zero-dimensional, non-explicit exceptional set; part (b) untouched
     url: https://doi.org/10.1007/s00039-014-0285-4
     locator: Thm 1.3; remark after Prop. 2.3
-  - label: 'Anonymous, unrefereed preprint (7 Dec 2026; AI assistance disclosed), after J. Branch (preprint, 1 Dec 2026); part (b) for multiplicatively independent integers 1/a, 1/b ≥ 3, in particular a = 1/4, b = 1/3: the sum has measure zero for a dense G_δ set of λ (short proof, checked here)'
+  - label: M. Pourbarat, Commun. Contemp. Math. 17 (2015), no. 5, 1550030; an open set of pairs (a, b), near (0.2826, 0.3755), beyond the thickness range for which C_a + C_b contains an interval
+    url: https://doi.org/10.1142/S0219199715500303
+    locator: Theorem 2, Proposition 3
+  - label: G. Tsoukalas et al., Science 394 (2026), 234–239; the sums of an integer with digits 0, 1 in base 3 and one with digits 0, 1 in base 4 have lower density 0; implies part (b) for a = 1/4, b = 1/3
+    url: https://doi.org/10.1126/science.aej2213
+    locator: arXiv:2605.22763v2, Appendix B.4
+  - label: 'Anonymous, unrefereed preprint (7 Dec 2026; automated assistance disclosed), after J. Branch (preprint, 1 Dec 2026); part (b) for multiplicatively independent integers 1/a, 1/b ≥ 3, in particular a = 1/4, b = 1/3: the sum has measure zero for a dense G_δ set of λ (short proof, checked here)'
     url: https://aixiv.online/pdf/2612.02339
     locator: Thms 1.1 and 3.2
   target: cantor-sums-pisot
   progress: partial
   result: partial
-  short_title: 'Null sums C_a + λC_b for infinitely many non-integer Pisot pairs'
+  short_title: Null sums C_a + λC_b for infinitely many non-integer Pisot pairs
   keywords:
   - Cantor sets
   - arithmetic sums
@@ -4932,8 +4977,7 @@ problems:
   - sets of type H
   - self-similar sets
   - projections of fractals
-  recorded: '2026-12-21 17:08 PT'
-  recorded_commit: '1e28e46d'
+  recorded: '2026-12-21 22:49 PT'
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
   title: Packing measure of C_a + C_b in the subcritical case
@@ -4947,6 +4991,10 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, a routine combination of the transversality method of Peres–Solomyak with the packing-measure argument of Peres–Simon–Solomyak). The same bound holds for Ahlfors-regular parameter measures of dimension above d_a + d_b2, which gives the first pairs with badly approximable log a/log b known to have positive packing measure: for almost every ratio (in the natural dim E_K sense) with partial quotients at most K in a range, a set of b of Hausdorff dimension 1, and one computable ratio (new as far as we can tell). On the critical line d_a + d_b = 1 the packing measure is zero for every pair, by the theorem of Eroğlu, so the range printed in the question is negative there; the packing measure is always finite. Open: positivity for an explicitly given pair with irrational log b/log a, e.g. a = 1/8, b = 8^(-golden ratio); it reduces exactly to a shrinking-target statement for the rotation by log a/log b, and for very Liouville ratios the natural correlation ratio is unbounded, so only a liminf argument can work there (verified)'
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: R. Anttila, J. M. Fraser, arXiv:2610.26119 (2026 preprint); Assouad dimension 1 for sums of multiplicatively independent self-similar sets, so no bound on the overlap multiplicity at all points and scales is possible for an irrational pair
+    url: https://arxiv.org/abs/2610.26119
+    locator: Theorem 2.1
   target: packing-cantor-sums
   progress: partial
   result: partial
@@ -4959,8 +5007,7 @@ problems:
   - self-similar measures
   - irrational rotation
   - correlation dimension
-  recorded: '2026-12-20 22:14 PT'
-  recorded_commit: de1c85cf
+  recorded: '2026-12-21 22:49 PT'
 - id: N192
   slug: furstenberg-s-projection-question-for-the-one-di
   title: Furstenberg's projection question for the one-dimensional Sierpiński gasket
@@ -5156,15 +5203,21 @@ problems:
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: Boundedness and persistence of weakly reversible mass-action systems, unrefereed 2026 preprint; claims a solution
+  - label: Boundedness and persistence of weakly reversible mass-action systems, preprint without named human authors (25 Sep 2026); claimed, unrefereed; states the full conjecture, with boundedness
     url: https://doi.org/10.83295/uqxj-jw3d
     locator: Thm 1.1
-  - label: Uniform permanence in weakly reversible mass-action systems, unrefereed 2026 preprint; claims classwise permanence, which implies persistence
+  - label: Uniform permanence in weakly reversible mass-action systems, preprint without named human authors (5 Oct 2026); claimed, unrefereed; states permanence in every class, which implies persistence
     url: https://doi.org/10.83295/22ah-eh9h
     locator: Thm 1.1
   - label: E. Feliu, arXiv:2610.11679 (2026 preprint); says these claimed proofs still await validation
     url: https://arxiv.org/abs/2610.11679
     locator: Introduction, after Theorem A
+  - label: C. Pantea, SIAM J. Math. Anal. 44 (2012); two-dimensional stoichiometric subspace, any number of species — all bounded trajectories are persistent
+    url: https://doi.org/10.1137/110840509
+    locator: Cor. 5.1
+  - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); permanence if every linkage class has the full stoichiometric subspace, in every dimension
+    url: https://doi.org/10.1137/130928170
+    locator: Thm 1.1, Cor. 8.9
 - id: N200
   slug: extended-persistence-conjecture-endotactic-varia
   title: Extended Persistence Conjecture (endotactic κ-variable systems)
@@ -5179,16 +5232,22 @@ problems:
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: T. Correia, Zenodo deposit (13 Dec 2026; AI-assisted, unrefereed); claims quantitative permanence for every ordinary endotactic network with measurable rates in a fixed positive interval
+  - label: T. Correia, Zenodo deposit (13 Dec 2026; claimed, unrefereed; automated assistance disclosed by the author); claims quantitative permanence for every ordinary endotactic network with measurable rates in a fixed positive interval
     url: https://doi.org/10.5281/zenodo.25154257
     locator: abstract (first result)
-  - label: M. Mislan, Zenodo deposit (17 Oct 2026; primarily AI-generated, unrefereed); claims an absorbing compact set in every positive class
+  - label: M. Mislan, Zenodo deposit (17 Oct 2026; claimed, unrefereed; automated assistance disclosed by the author); claims an absorbing compact set in every positive class
     url: https://doi.org/10.5281/zenodo.23442568
     locator: Thm 2.2
+  - label: G. Craciun, arXiv:1501.02860 (v3, 2026; claimed, unrefereed); claims persistence of all bounded trajectories of weakly reversible, and also of endotactic, κ-variable systems
+    url: https://arxiv.org/abs/1501.02860
+    locator: final Remark of Section 8, with footnote (v3)
   - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension
     url: https://doi.org/10.1137/130928170
     locator: Thm 1.1
-  - label: C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks
+  - label: C. Pantea, SIAM J. Math. Anal. 44 (2012); two-dimensional stoichiometric subspace, κ-variable rates — bounded trajectories are persistent if the stoichiometric subnetworks are lower-endotactic
+    url: https://doi.org/10.1137/110840509
+    locator: Thm 5.1
+  - label: C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks with constant rates
     url: https://doi.org/10.1007/s00285-026-02378-2
     locator: Thm 6.5 (arXiv:2409.01598v2 numbering)
 - id: N201
@@ -5205,15 +5264,18 @@ problems:
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension
+  - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks, also with real exponents, are permanent in every dimension
     url: https://doi.org/10.1137/130928170
-    locator: Thm 1.1
-  - label: C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks
+    locator: Thm 1.1; Section 3.1
+  - label: B. Boros, J. Hofbauer, SIAM J. Appl. Dyn. Syst. 19 (2020); weakly reversible networks with one linkage class, real exponents and variable rates
+    url: https://doi.org/10.1137/19M1248431
+    locator: Thm 4.2
+  - label: C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks with constant rates
     url: https://doi.org/10.1007/s00285-026-02378-2
     locator: Thm 6.5 (arXiv:2409.01598v2 numbering)
-  - label: M. Mislan, Zenodo deposit and Hexagon preprint (Oct 2026), with a machine-checked formalization; primarily AI-generated, unrefereed; claims the full statement
+  - label: M. Mislan, Zenodo deposit and Hexagon preprint (Oct 2026), with a machine-checked formalization; claimed, unrefereed; automated assistance disclosed by the author; claims the full statement
     url: https://doi.org/10.5281/zenodo.23442568
-  - label: T. Correia, Zenodo deposit (13 Dec 2026); AI-assisted, unrefereed; claims a constructive quantitative version
+  - label: T. Correia, Zenodo deposit (13 Dec 2026); claimed, unrefereed; automated assistance disclosed by the author; claims a constructive quantitative version
     url: https://doi.org/10.5281/zenodo.25154258
 - id: N202
   slug: global-attractor-conjecture-horn-1974
@@ -5229,15 +5291,21 @@ problems:
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: G. Craciun, arXiv:1501.02860 (unrefereed preprint, v3 2026); claims a proof
+  - label: G. Craciun, arXiv:1501.02860 (v3, 2026; claimed, unrefereed); claims a proof
     url: https://arxiv.org/abs/1501.02860
     locator: Theorems C–D (v3)
-  - label: Boundedness and persistence of weakly reversible mass-action systems, unrefereed 2026 preprint; its persistence claim would imply the conjecture
+  - label: Boundedness and persistence of weakly reversible mass-action systems, preprint without named human authors (25 Sep 2026); claimed, unrefereed; its persistence claim would imply the conjecture
     url: https://doi.org/10.83295/uqxj-jw3d
     locator: Thm 1.1, Remark 3.5
   - label: E. Feliu, arXiv:2610.11679 (2026 preprint); says the claimed proof still awaits validation
     url: https://arxiv.org/abs/2610.11679
     locator: Introduction, after Theorem A
+  - label: C. Pantea, SIAM J. Math. Anal. 44 (2012); the conjecture for stoichiometric subspaces of dimension three, any number of species
+    url: https://doi.org/10.1137/110840509
+    locator: Thm 6.3
+  - label: D. F. Anderson, A. Shiu, SIAM J. Appl. Math. 70 (2010); every dimension, if all boundary equilibria are vertices or lie in the interior of facets
+    url: https://doi.org/10.1137/090764098
+    locator: Thm 4.6
 - id: N203
   slug: sample-complexity-of-worst-case-trace-reconstruc
   title: Sample complexity of worst-case trace reconstruction
@@ -5297,13 +5365,15 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the answer to the authors'' question is no. For every p in [4/3, 2], every dimension n and every real f on the cube, E|f|^p − |E f|^p ≤ E|∇f|^p, with equality for p < 2 only for constants and multiples of a coordinate function. So the sharp constant is 1 on [4/3, 2], and the Ivanisvili–Nazarov–Volberg constant s_p'' is not sharp there for p < 2, not even to first order as p tends to 2. For 1 < p ≤ 4/3 the p-th power of the sharp constant is at least (2/π)^(4−3p), which also exceeds s_p''^p; so s_p'' is not sharp for any p in (1, 2). In Gauss space the inequality holds with constant 1 for every p in [8/7, 2], in every dimension. The proof: duality and real interpolation reduce the inequality to a quartic inequality at the exponent 4, which has a sum-of-squares proof with coefficients that do not depend on the dimension, verified in exact arithmetic. Earlier passes: the coordinate function x_1 is a strict local minimizer of the Poincaré ratio uniformly in the dimension, for every p in (1, 2); the sharp constant is below 1 for every p in [1, 1.1122] (certified computation); the two-point method cannot go beyond s_p'' at first order (implicit in the companion paper of the source). New as far as we can tell. Open: the value of the constant for 1 < p < 4/3'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the answer to the authors'' question is no. For every p in [4/3, 2], every dimension n and every real f on the cube, E|f|^p − |E f|^p ≤ E|∇f|^p, with equality for p < 2 only for constants and multiples of a coordinate function. So the sharp constant is 1 on [4/3, 2], and the Ivanisvili–Nazarov–Volberg constant s_p'' is not sharp there for p < 2, not even to first order as p tends to 2. For 1 < p ≤ 4/3 the p-th power of the sharp constant is at least (2/π)^(4−3p), which also exceeds s_p''^p; so s_p'' is not sharp for any p in (1, 2). With the literature result for p = 1 (Tomar; Han–Wang; see N206) this lower bound improves to (2/π)^((4−3p)/2), a corollary derived by two readers of this project (see N207). In Gauss space the inequality holds with constant 1 for every p in [8/7, 2], in every dimension. The proof: duality and real interpolation reduce the inequality to a quartic inequality at the exponent 4, which has a sum-of-squares proof with coefficients that do not depend on the dimension, verified in exact arithmetic. Earlier passes: the coordinate function x_1 is a strict local minimizer of the Poincaré ratio uniformly in the dimension, for every p in (1, 2); the sharp constant is below 1 for every p in [1, 1.1122] (certified computation); the two-point method cannot go beyond s_p'' at first order (implicit in the companion paper of the source). New as far as we can tell. Open: the value of the constant for 1 < p < 4/3'
   openness_file: catalog/openness/G_prob_comb.md
-  papers: [cube-poincare-duality, poincare-cube-lp]
+  papers:
+  - cube-poincare-duality
+  - poincare-cube-lp
   target: cube-poincare-duality
   progress: full
   result: solved
-  short_title: 'The constant s_p'' in the L^p Poincaré inequality on the cube is not sharp for any p in (1, 2); the sharp constant is 1 for 4/3 ≤ p ≤ 2, in every dimension'
+  short_title: The constant s_p' in the L^p Poincaré inequality on the cube is not sharp for any p in (1, 2); the sharp constant is 1 for 4/3 ≤ p ≤ 2, in every dimension
   keywords:
   - Hamming cube
   - Poincaré inequality
@@ -5312,8 +5382,7 @@ problems:
   - sum of squares
   - real interpolation
   - Bellman function
-  recorded: '2026-12-21 16:19 PT'
-  recorded_commit: '5eb5841b'
+  recorded: '2026-12-21 22:49 PT'
 - id: N206
   slug: sharp-l-poincar-constant-2-on-the-hamming-cube
   title: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
@@ -5356,22 +5425,22 @@ problems:
   year: 2017
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every p in [4/3, 2], every dimension n and every real f on the cube, E|f|^p − |E f|^p ≤ E|∇f|^p, with equality for p < 2 only for constants and multiples of a coordinate function. So c_p = T_p = 1 for 4/3 ≤ p ≤ 2. The dual inequality |E g|^q + E|∇Δ^(−1)(g − E g)|^q ≤ E|g|^q holds for 2 ≤ q ≤ 4. For 1 < p ≤ 4/3 both constants are at least (2/π)^(4−3p). T_p < 1 for 1 ≤ p ≤ 1.1122. For p near 2 the inequality also holds for functions with values in a Hilbert space. New as far as we can tell. Open: c_p and T_p for 1 < p < 4/3'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every p in [4/3, 2], every dimension n and every real f on the cube, E|f|^p − |E f|^p ≤ E|∇f|^p, with equality for p < 2 only for constants and multiples of a coordinate function. So c_p = T_p = 1 for 4/3 ≤ p ≤ 2. The dual inequality |E g|^q + E|∇Δ^(−1)(g − E g)|^q ≤ E|g|^q holds for 2 ≤ q ≤ 4. For 1 < p ≤ 4/3 both constants are at least (2/π)^(4−3p). T_p < 1 for 1 ≤ p ≤ 1.1122. For p near 2 the inequality also holds for functions with values in a Hilbert space. New as far as we can tell. Corollary, derived by two readers of this project from the quartic case of the dual inequality and the literature result for p = 1 (Tomar; Han–Wang; preprints, see N206): for 1 < p ≤ 4/3 both constants are at least (2/π)^((4−3p)/2), so both tend to √(2/π) = c_1 = T_1 as p tends to 1. Open: c_p and T_p for 1 < p < 4/3'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: P. Ivanisvili, D. Li, R. van Handel, A. Volberg, arXiv:1811.05584; p = 1 constant strictly below π/2
-    url: https://arxiv.org/abs/1811.05584
-    locator: §§2–5
-  - label: T. S. Tomar, unrefereed 2026 preprint; claims the sharp constant at p = 1
+  - label: T. S. Tomar, preprint (October 2026); the sharp constant √(2/π) at p = 1 (proof checked twice by this project, see N206)
     url: https://doi.org/10.5281/zenodo.23524863
     locator: Thm 1.1
-  - label: B.-X. Han, Y.-H. Wang, arXiv:2611.09620 (unrefereed 2026 preprint); independent claim for p = 1
+  - label: B.-X. Han, Y.-H. Wang, arXiv:2611.09620 (preprint, 2026); independent proof for p = 1
     url: https://arxiv.org/abs/2611.09620
-    locator: Thm 1.1 (Cor. 6.1)
+    locator: Cor. 6.1, q = 2
+  - label: P. Ivanisvili, D. Li, R. van Handel, A. Volberg, arXiv:1811.05584; earlier bound at p = 1 (constant strictly below π/2)
+    url: https://arxiv.org/abs/1811.05584
+    locator: §§2–5
   target: cube-poincare-duality
   progress: partial
   result: partial
-  short_title: 'c_p = T_p = 1 for 4/3 ≤ p ≤ 2, in every dimension'
+  short_title: c_p = T_p = 1 for 4/3 ≤ p ≤ 2, in every dimension
   keywords:
   - Hamming cube
   - Poincaré inequality
@@ -5380,8 +5449,7 @@ problems:
   - duality
   - sum of squares
   - square functions
-  recorded: '2026-12-21 16:19 PT'
-  recorded_commit: '5eb5841b'
+  recorded: '2026-12-21 22:49 PT'
 - id: N208
   slug: discrete-surface-measure-constant-p-is-1-1
   title: Discrete surface-measure constant σ(p) (is σ(1) = 1?)
@@ -5439,8 +5507,13 @@ problems:
   year: 2018
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a weak form of the conjecture for a class of laws. In d = 2, for every finite law whose top value has probability at least 0.99, there are at least 2^(c sqrt(n)/log n) maximal self-avoiding walks of n steps, except with probability exp(-3c sqrt(n)/log n), where c depends on the law (the conjecture asks for 2^(delta n) with failure probability exp(-delta n)). In this regime exponentially many open walks exist, with exponentially small failure probability, whenever the origin is connected to distance n/136 through sites of top value; only near-longest walks in large finite enclosed clusters remain. Also verified: the steps of Duminil-Copin–Kesten–Nazarov–Peres–Sidoravicius that do not use directedness carry over to self-avoiding walks; in every dimension, for every law whose top value percolates, the question is equivalent to a large-deviation statement (Sat) for open self-avoiding walks in supercritical site
-    percolation; and three obstructions (exponentially many walks with no free turn, failure of the original local surgery, a tree no-go). A conditional assembly was withdrawn after both audits found a counterexample to one of its hypotheses. New as far as we can tell (modest). Open: the exponential count, i.e. (Sat) for confined clusters'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a weak form of the conjecture for a class of laws. In d = 2, for every finite law whose top value has probability at least 0.99, there are at least 2^(c sqrt(n)/log n) maximal self-avoiding walks of n steps, except with probability exp(-3c sqrt(n)/log n), where c depends on the law (the conjecture asks for 2^(delta n) with failure probability exp(-delta n)). In this regime exponentially many open walks exist, with exponentially small failure probability, whenever the origin is connected to distance n/136 through sites of top value; only near-longest walks in large finite enclosed clusters remain. Also verified: the steps of Duminil-Copin–Kesten–Nazarov–Peres–Sidoravicius that do not use directedness carry over to self-avoiding walks; in every dimension, for every law whose top value percolates, the question is equivalent to a large-deviation statement (Sat) for open self-avoiding walks in supercritical site percolation; and three obstructions (exponentially many walks with no free turn, failure of the original local surgery, a tree no-go). A conditional assembly was withdrawn after both audits found a counterexample to one of its hypotheses. New as far as we can tell (modest). Open: the exponential count, i.e. (Sat) for confined clusters'
+  openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: 'A. Jacquet, Electron. J. Probab. 28 (2023); the analogue for first-passage percolation: every optimal path crosses a linear number of copies of a pattern, except with exponentially small probability, hence exponentially many optimal paths at an atom'
+    url: https://doi.org/10.1214/23-EJP1058
+    locator: Theorem 1.4
+  target: saw-maximal-paths
   progress: partial
   result: partial
   short_title: Maximal self-avoiding paths - reduction and a weak exponential count
@@ -5452,10 +5525,7 @@ problems:
   - multi-valued map principle
   - large deviations
   - Peierls argument
-  openness_file: catalog/openness/G_prob_comb.md
-  target: saw-maximal-paths
-  recorded: 2026-12-08 07:53 PT
-  recorded_commit: f839e25
+  recorded: '2026-12-21 22:49 PT'
 - id: N211
   slug: countable-value-sets-and-unbounded-weights
   title: Countable value sets and unbounded weights
@@ -5558,16 +5628,19 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture holds in continuous space for Gaussian forcing that is white in time and mollified in space, d ≥ 3, in the whole L² region of the coupling, for each fixed average velocity b, with convergence in probability. Every solution with initial data b·x + o(|x|) approaches one global solution up to an additive constant, with a power rate for data b·x + O(|x|^σ), σ < 1. This global solution (its existence was known) is unique up to an additive constant among the global solutions that do not anticipate the noise and are b·x + o(|x|) at one time. In the rest of the weak-disorder region the statements follow from a local limit theorem at zero displacement, which is known in the L² region. New as far as we can tell; the strategy is that of Hurth, Khanin and Navarro Lameda, who treat b = 0 and small coupling in a semi-discrete model (2026 preprint). For some data of sublinear growth almost sure attraction as t → ∞ fails, so convergence in probability is the right notion for the whole class. Open: almost sure versions for data given in the remote past, all b at once, forcing correlated in time, lattice models with b ≠ 0, weak disorder outside the L² region'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture holds in continuous space for Gaussian forcing that is white in time and mollified in space, d ≥ 3, in the whole L² region of the coupling, for each fixed average velocity b, with convergence in probability. Every solution with initial data b·x + o(|x|) approaches one global solution up to an additive constant, with a power rate for data b·x + O(|x|^σ), σ < 1. This global solution (its existence was known) is unique up to an additive constant among the global solutions that do not anticipate the noise and are b·x + o(|x|) at one time. In the rest of the weak-disorder region the statements follow from a local limit theorem at zero displacement, which is known in the L² region. New as far as we can tell; the strategy is that of Navarro Lameda (thesis, 2020) and of Hurth, Khanin and Navarro Lameda (2026 preprint), who treat b = 0 and small coupling in a semi-discrete model. For some data of sublinear growth almost sure attraction as t → ∞ fails, so convergence in probability is the right notion for the whole class. Open: almost sure versions for data given in the remote past, all b at once, forcing correlated in time, lattice models with b ≠ 0, weak disorder outside the L² region'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: 'T. Hurth, K. Khanin, B. Navarro Lameda, arXiv:2605.23222 (2026 preprint); semi-discrete model, slope 0, small β: uniqueness of global solutions'
+  - label: 'B. Navarro Lameda, Ph.D. thesis, University of Toronto (June 2020); semi-discrete model, slope 0, small β: attraction in probability and uniqueness of global solutions'
+    url: https://hdl.handle.net/1807/101338
+    locator: Theorems 1.6–1.8
+  - label: T. Hurth, K. Khanin, B. Navarro Lameda, arXiv:2605.23222 (2026 preprint); the same results in a later version
     url: https://arxiv.org/abs/2605.23222
     locator: Thms 2–3
   target: global-solutions-she
   progress: partial
   result: partial
-  short_title: 'Global solutions of the stochastic heat equation in d ≥ 3 - attraction and uniqueness for every average velocity, in the L² region'
+  short_title: Global solutions of the stochastic heat equation in d ≥ 3 - attraction and uniqueness for every average velocity, in the L² region
   keywords:
   - directed polymers
   - stochastic heat equation
@@ -5575,8 +5648,7 @@ problems:
   - weak disorder
   - one force one solution
   - global solutions
-  recorded: '2026-12-21 16:20 PT'
-  recorded_commit: '5eb5841b'
+  recorded: '2026-12-21 22:49 PT'
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting
@@ -5705,10 +5777,17 @@ problems:
   source: attributed to Nazarov; see catalog/attributed/
   source_short: attributed
   year: ''
-  literature_status: STILL OPEN
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'No progress by this project yet. Literature: solved for d = 2 and all 4 < p < ∞, with 1/2 − 2/p derivatives. This follows from the L^q bound without loss for sums of circular measures of Lai (preprint of 19 Dec 2026, Lemma 13.1; not refereed, automated assistance disclosed by the author; proof checked independently twice by this project) by the argument of Heo, Nazarov and Seeger (Acta Math. 2011, Section 10); the preprint states only the version for one dyadic frequency. For d ≥ 4 the endpoint is known for p > 2(d − 1)/(d − 3) (Heo–Nazarov–Seeger). Open: d = 3, and d ≥ 4 with 2d/(d − 1) < p ≤ 2(d − 1)/(d − 3)'
   openness_file: catalog/openness/ATT_attributed.md
+  status_refs:
+  - label: 'X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): with Section 10 of the next reference it gives d = 2 and all p > 4'
+    url: https://hexagonmath.org/2612.04146v2
+    locator: Theorem C and the display after it; (13.1), Lemma 13.1
+  - label: Y. Heo, F. Nazarov, A. Seeger, Acta Math. 206 (2011) — the endpoint for d ≥ 4 and p > 2(d − 1)/(d − 3)
+    url: https://doi.org/10.1007/s11511-011-0059-x
+    locator: Thm 1.2; Section 10
 - id: N220
   slug: measurable-chromatic-number-of-the-free-group-sh
   title: Measurable chromatic number of the free-group shift graph

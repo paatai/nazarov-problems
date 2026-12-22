@@ -78,8 +78,9 @@ One process, `nice -n 10`; code and logs in `code_audit_A/`.
 | Sidon set | 0.85 | 0.71 | 0.66 | 0.65 | 0.64 |
 
   The starts include functions with one or two large coefficients and binomial coefficients; the sets found are sublevel sets {|f| small} concentrated on few sign patterns. No growth is seen; the values decrease. (For ν = 2^{−4}, 2^{−6}, 2^{−8} the log ratios of the first row are 11.09, 21.01, 33.87, in agreement with the earlier paper, which has 11.10, 21.01, 33.87.) A finite model cannot refute the theorem as the number of signs grows; the proof covers that.
+- `check_random_constants.py`: the same search with random constants |b| ≤ ‖f‖/20 (b chosen for each sign pattern), 6–7 signs, ν = 2^{−2},…,2^{−8}: largest value of the same quotient 1.04 (at ν = 2^{−3}), decreasing to 0.87 at ν = 2^{−8}.
 - `check_dimension.py`: 318 sets; dim W_E ≤ 0.84·log(6/μ(E)), in line with Lemma 2.
-- `check_corollary3.py`: §6. `check_spectrum_lemma.py`: §8.
+- `check_corollary3.py`: §6. `check_spectrum_lemma.py`, `check_local_approx.py`: §8.
 
 ## 6. Corollaries 2 and 3
 
@@ -103,7 +104,7 @@ One process, `nice -n 10`; code and logs in `code_audit_A/`.
 ## 8. Strengthening found during the audit: the exponent 2 is attained (my own addition, NOT audited)
 
 > **Theorem S.** There is an absolute constant C such that for f ∈ L²_RF, random constants b with ‖b‖_∞ < ‖f‖/20 and measurable E ⊂ Q with μ(E) > 0: ‖f‖² ≤ exp(C log²(2/μ(E)))∫_E|f−b|²dμ.
-> Hence κ\* = 2 is a minimum. For ‖f‖ = 1 and ‖b‖_∞ < 1/20: μ{|f−b| < e^{−λ}} ≤ 2e^{−c√λ} (λ ≥ 0) and ∫_Q|log|f−b||^pdμ ≤ (Cp)^{2p} (p ≥ 1). By the example, all three are sharp up to the values of the constants.
+> Hence κ\* = 2 is a minimum. For ‖f‖ = 1 and ‖b‖_∞ < 1/20: μ{|f−b| < e^{−λ}} ≤ 2e^{−c√λ} (λ ≥ 0) and ∫_Q|log|f−b||^pdμ ≤ (Cp)^{2p} (p ≥ 1). By the example (b = 0), all three are sharp up to the values of the constants.
 
 *Idea.* The factor log log comes only from the losses M^{2n} and (C_2n)^{4n} in (LA). Both can be replaced by e^{O(n)} if 2n+1 frequencies are allowed instead of n. The rest of the constructor's proof is unchanged.
 
@@ -138,7 +139,7 @@ In Proposition 8 the cases, the sets Ẽ and the gains do not change, because Le
 
 *Tail and moments.* For F = {|f−b| < e^{−λ}}, ν = μ(F) > 0: 1 ≤ exp(C log²(2/ν))e^{−2λ}, so ν ≤ 2e^{−c√λ}, c = (2/C)^{1/2}. Then ∫(log⁺(1/|f−b|))^p ≤ 2∫_0^∞pλ^{p−1}e^{−c√λ}dλ = 2Γ(2p+1)c^{−2p} ≤ 2(2p/c)^{2p}, and the part |f−b| ≥ 1 contributes at most (p/2e)^p(21/20)². ∎
 
-*Checks made.* `check_spectrum_lemma.py`: Lemma S1 (largest mean 0.565 ≤ 1.292); Lemma S2 with the worst polynomial for 159 581 pairs (Z, t), n ≤ 6: 0 violations, fraction of good t never below 0.995; the identities of S3 by full enumeration for n ≤ 3 (relative error 10^{−15}) and min_ΛF(Λ)/ε² < 1 for all weights tried; the bound with 1/(r−1)! in S4 with 60 digits, 60 random cases: 0 violations. The table in §5 is consistent with Theorem S.
+*Checks made.* `check_spectrum_lemma.py`: Lemma S1 (largest mean 0.565 ≤ 1.292); Lemma S2 with the worst polynomial for 159 581 pairs (Z, t), n ≤ 6: 0 violations, fraction of good t never below 0.995; the identities of S3 by full enumeration for n ≤ 3 (relative error 10^{−15}) and min_ΛF(Λ)/ε² < 1 for all weights tried; the bound with 1/(r−1)! in S4 with 60 digits, 60 random cases: 0 violations. `check_local_approx.py`: S4 from end to end (choice of Λ, partition of the spectrum, all intervals J_i, explicit p_i) for 120 random g with n ≤ 3: 21 560 points, 0 violations, largest |g−p_i|/(Me^MΦ) = 0.16. The tables in §5 are consistent with Theorem S.
 *What its auditor should attack:* the count of good points (N = 2n+2 points, n+1 needed); that θ ≤ 1 lets one pass from Y_t to Z; the weights w(Y)Δ(Y)²; the use of 2n+1 instead of n frequencies in Lemma 7; that Lemmas 3–6 indeed never use (LA).
 *Novelty of S3, S4:* not found in the 1993 and 1995 texts or in the source, which lose (20(n+1))^{4n}, resp. (Cn)^{4n}; not searched further.
 
@@ -173,3 +174,5 @@ Suggested addition to "Previous results" in both versions: Nazarov (preprint, 19
 ## 10. Points not checked
 
 The English journal translation (St. Petersburg Math. J. 25 (2014) 467–494) was not accessible; the version in Algebra i Analiz was compared instead. One citation index was not available today; two others were used. How the improved bounds change the final statements of the papers that use (Cp)^{6p} was not examined.
+
+Report finished Monday 21 December 2026, 22:42 PT.

@@ -1,0 +1,2 @@
+Lemma 1: samples 1598  min of (A_rho - s_0 - A_r) = -0.00017283610371743308 (must be >= 0 up to quadrature error)
+Lemma 5: samples 1200  cases with n(r) != m: 0

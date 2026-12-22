@@ -21,10 +21,11 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{On radial and conical Fourier multipliers}, J.\ Geom.\ Anal.\ \textbf{21} (2011), no.~1, 96--117; arXiv:1001.2789, DOI 10.1007/s12220-010-9171-y \cite{HNS2}. Location: Introduction, statement of Hypothesis Sph$(p,d)$ and Theorem~0.1, pp.~1--2 of the arXiv version.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} PARTIALLY SOLVED: for $d=2$ the hypothesis holds exactly for $1\le p<\frac43$, as conjectured (Lai \cite{Lai}, preprint of December 2026; proof checked independently twice by this project); open for $d\ge3$ (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} No progress yet.
 
 \section{Statement}
@@ -50,15 +51,22 @@ Fix a radial $\psi_\circ\in C^\infty(\R^d)$ supported in the ball of radius $(10
 \begin{problem*}
 Determine the set of $(p,d)$ for which Sph$(p,d)$ holds. Conjecturally it holds for all $d\ge2$ and $1\le p<\frac{2d}{d+1}$ (equivalently, for $1<p<2$ and $d>\frac p{2-p}$, as formulated by Seeger \cite[Problem~10]{GOPSS}).
 \end{problem*}
-By \cite{HNS2}, Sph$(p_1,d)$ implies the characterization of radial $L^p$ multipliers (problem N157) and the weak-type endpoint for cone multipliers (problem N159(b)) for $1<p<p_1$.
+By \cite{HNS2}, Sph$(p_1,d)$ implies the characterization of radial $L^p$ multipliers (problem N157) and the weak-type endpoint for cone multipliers (problem N159(b)) for $1<p<p_1$; by the argument of \cite[\S10]{HNS} it also implies the endpoint of local smoothing for the wave equation (problem N219) for the dual exponents.
+
+\smallskip\noindent\emph{The condition $p<\frac{2d}{d+1}$ is necessary.} With $h(y,r)=f(y)k(r)$ the hypothesis would give $\|\psi*H*f\|_p\le C\|H\|_p\|f\|_p$ for all radial $H$ supported in $\{|x|\ge1\}$. Take $H(x)=|x|^{-(d+1)/2}e^{-2\pi i\rho_0|x|}$ for $1\le|x|\le N$ and $H=0$ elsewhere, where $\widehat\psi\ne0$ on $\{|\xi|=\rho_0\}$. There $|\widehat\psi\,\widehat H|\ge c\log N$, but $\|H\|_p\le C(\log N)^{1/p}$ for $p=\frac{2d}{d+1}$, and $\|H\|_p\le C$ for larger $p$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{The only known range} is that of \cite{HNS}: $d\ge4$ and $1\le p<\frac{2(d-1)}{d+1}$, equivalently $d>\frac{p+2}{2-p}$.
-\item \emph{Weakened version.} With the weight $r^{d-1}$ replaced by $r^{d-1+\varepsilon}$ (an $\varepsilon$-loss), the inequality holds for $d\ge\frac{3p-2}{2-p}$ by Bourgain--Demeter decoupling \cite{BD}; this covers $p\in[1,\frac65]$ for $d=2$ and $p\in[1,\frac43]$ for $d=3$ (as recorded by the openness check).
+\item \emph{$d=2$ (solved).} X.~Lai \cite[(13.1)]{Lai} (preprint, version~2 of 19~December 2026): if $\psi$ is a Schwartz function on $\R^2$ with $\partial^\alpha\widehat\psi(0)=0$ for $|\alpha|<4$ and $1<p<\frac43$, then
+\[
+\Bigl\|\int_0^\infty\psi*\sigma_r*h(\cdot,r)\,dr\Bigr\|_{L^p(\R^2)}\le C_p\Bigl(\int_0^\infty\!\!\int_{\R^2}|h(y,r)|^p\,dy\,r\,dr\Bigr)^{1/p}.
+\]
+For $h$ supported in $r\ge1$ this is Sph$(p,2)$; the case $p=1$ is trivial, and Sph$(p,2)$ fails for $p\ge\frac43$ by the example above. So Sph$(p,2)$ holds if and only if $1\le p<\frac43$. The inequality is a consequence of \cite[Theorem~C]{Lai}: for $1$-separated points $(y,r)\in\R^2\times[1,\infty)$ and arbitrary coefficients, sums of translates of smoothed circular measures satisfy $\|\sum c_{y,r}\,\check\chi*\sigma_r(\cdot-y)\|_p^p\le C\sum r|c_{y,r}|^p$, with $C$ independent of the number and the size of the radii. (Ideas of the proof: see N157.) The preprint is not refereed (automated assistance disclosed by the author). Its proof was checked independently twice by this project, line by line, and no gap was found.
+\item \emph{$d\ge4$.} The known range is that of \cite[Cor.~3.2]{HNS}: $1\le p<\frac{2(d-1)}{d+1}$, equivalently $d>\frac{p+2}{2-p}$. For $d=3$ no $p>1$ is known. The companion preprint of Lai for $d\ge3$ (see N157) treats only coefficients of product form and gives nothing for Sph$(p,d)$.
+\item \emph{Weakened version.} With the weight $r^{d-1}$ replaced by $r^{d-1+\varepsilon}$ (an $\varepsilon$-loss) the inequality follows, by duality on dyadic intervals of radii, from local smoothing for the wave equation with an $\varepsilon$-loss at the exponent $p'$ (problem N158). So it holds for $d=2$ and all $1\le p\le\frac43$ by Guth--Wang--Zhang \cite{GWZ}; for $d\ge3$ and $p'\ge\frac{2(d+1)}{d-1}$, that is $d\ge\frac{3p-2}{2-p}$, by Bourgain--Demeter decoupling \cite{BD}; and for $d\ge3$ in the somewhat larger range of Gan--He--Li--Wu \cite[Theorem~1.3]{GHLW} (preprint), for example $p\le\frac{10}7$ for $d=3$.
 \item \emph{Cladek} \cite{Cl} treats only product-structured families and writes: ``we are currently not able to deduce any local smoothing results for the wave equation as corollaries, as was able to be done in [HNS]''; her work gives no new range for Sph.
-\item No paper from 2018--2026 extends the range of Sph$(p,d)$.
-\item \emph{Most recent confirmation of openness.} Seeger \cite[Problem~10]{GOPSS} (2017) states the conjecture and records that it is known only for $d>(p+2)/(2-p)$; Gan--He--Li--Wu \cite{GHLW} (2025) note that endpoint local smoothing is open for $d=2,3$; an unrefereed 2026 preprint claiming the local smoothing conjecture (problem N158) cites \cite{HNS} as the only lossless result.
+\item \emph{What remains.} $d=3$ and $1<p<\frac32$; $d\ge4$ and $\frac{2(d-1)}{d+1}\le p<\frac{2d}{d+1}$.
+\item \emph{Confirmations of openness before \cite{Lai}.} Seeger \cite[Problem~10]{GOPSS} (2017) states the conjecture and records that it is known only for $d>(p+2)/(2-p)$; Gan--He--Li--Wu \cite{GHLW} (2025) note that endpoint local smoothing is open for $d=2,3$; an unrefereed 2026 preprint claiming the local smoothing conjecture (problem N158) cites \cite{HNS} as the only lossless result.
 \end{itemize}
 
 \section{Our progress}
@@ -68,9 +76,11 @@ No progress yet.
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{HNS2} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{On radial and conical Fourier multipliers}, J.\ Geom.\ Anal.\ \textbf{21} (2011), 96--117; arXiv:1001.2789.
 \bibitem{HNS} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), 55--92; arXiv:0902.0943.
+\bibitem{Lai} X.~Lai, \emph{Radial Fourier multipliers in the plane}, Hexagon preprint 2612.04146v2 (19~December 2026), 48~pp., \url{https://hexagonmath.org/2612.04146v2}.
+\bibitem{GWZ} L.~Guth, H.~Wang, R.~Zhang, \emph{A sharp square function estimate for the cone in $\R^3$}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~2, 551--581; arXiv:1909.10693.
 \bibitem{GOPSS} L.~Grafakos, D.~Oliveira e Silva, M.~Pramanik, A.~Seeger, B.~Stovall, \emph{Some problems in harmonic analysis}, arXiv:1701.06637 (2017), Problem~10 (A.~Seeger).
 \bibitem{BD} J.~Bourgain, C.~Demeter, \emph{The proof of the $\ell^2$ decoupling conjecture}, Ann.\ of Math.\ \textbf{182} (2015), 351--389.
 \bibitem{Cl} L.~Cladek, \emph{Radial Fourier multipliers in $\R^3$ and $\R^4$}, Anal.\ PDE \textbf{11} (2018), 467--498; arXiv:1610.03201.
-\bibitem{GHLW} S.~Gan, D.~He, X.~Li, S.~Wu, \emph{On local smoothing estimates for wave equations}, arXiv:2502.05973 (2025).
+\bibitem{GHLW} S.~Gan, D.~He, X.~Li, S.~Wu, \emph{On local smoothing estimates for wave equations}, arXiv:2502.05973 (2025; v2, January 2026).
 \end{thebibliography}
 \end{document}

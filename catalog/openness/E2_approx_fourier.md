@@ -206,6 +206,7 @@
   - zbMATH `ti:"radial Fourier multipliers"`: 14 (latest relevant: Cladek 2018).
   - WebSearch ×2 (see P062-Q2).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=controlling tangencies and multiple intersections of thin annuli in low dimensions, a Kakeya-type obstruction stronger than Bochner–Riesz; suggested angle=upgrade Cladek's ℝ³ restricted strong type to strong type (her remark: replace ‖K‖_{L^{p,1}} by ‖K‖_p), or feed newer circle/sphere tangency incidence bounds into her multiple-intersection lemma.
+- 2026-12-21: **d = 2 SOLVED (preprint)**, status stays PARTIALLY SOLVED. X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`), Theorems A and B: the characterization for all bounded radial m on ℝ² and all 1 < p < 4/3. For d ≥ 3 and a fixed annulus the companion preprint 2612.04130v2 (same author and date) has the full range, conditional on two estimates from other unrefereed 2026 manuscripts (not counted). Open: d = 3 (beyond Cladek), d = 4 with 36/29 ≤ p < 8/5 (6/5 ≤ p < 8/5 for general m), d ≥ 5 with (2d−2)/(d+1) ≤ p < 2d/(d+1).
 
 ### P062-Q2: Sogge's local smoothing conjecture
 - Statement: For d ≥ 2, q > 2d/(d−1), α > d(1/2 − 1/q) − 1/2 and a compact interval I, is (∫_I ‖e^{it√−Δ}f‖_q^q dt)^{1/q} ≤ C_I‖f‖_{L^q_α} (inequality (1.2) of HNS; often stated with I = [1, 2])?
@@ -261,10 +262,11 @@
   - WebSearch `"local smoothing conjecture" implies "cone multiplier" conjecture relation square function conjecture hierarchy` (5).
   - arXiv `ti:"local smoothing"`: 110.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=(b) needs lossless estimates whose only known source is the Sph inequality, which requires d ≥ 4; (a) for d ≥ 3 is of square-function strength; suggested angle=test whether the Oct 2026 preprint's critical annular estimate (with its log loss), combined with Mockenhaupt-type arguments, gives new cone-multiplier ranges for d ≥ 3.
+- 2026-12-21: **(b) for d = 2 SOLVED (preprint)**, status stays PARTIALLY SOLVED. X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`), (13.1), gives Sph(p₁, 2) for all p₁ < 4/3, and Corollary 1.3 of the source then gives (b) for d = 2 and 1 < p < 4/3. A claim of (a) for every d (D. Goel, Hexagon preprint 2612.02023v1, 14 Dec 2026; unrefereed; automated assistance disclosed by the author; uses the unrefereed local smoothing claim of P062-Q2) was not checked and is not counted. Open: (a) for d ≥ 3, p ≥ 2(d+1)/(d+3); (b) for d = 3, and for d ≥ 4 with p ≥ 2(d−1)/(d+1).
 
 ### P065-Q2: Range of validity of Hypothesis Sph(p, d)
 - Statement: For which (p, d) does ‖∫∫ h(y, r) σ_r ∗ ψ(· − y) dr dy‖_{L^p(ℝ^d)} ≤ C‖h‖_{L^p(dy r^{d−1}dr)} hold? The conjecture is all d ≥ 2 and 1 ≤ p < 2d/(d+1).
-- Status: STILL OPEN.
+- Status: PARTIALLY SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - The only known range is the one in HNS (P062): d ≥ 4 and 1 ≤ p < 2(d−1)/(d+1), equivalently d > (p+2)/(2−p).
   - A. Seeger states the conjecture explicitly as Problem 10 of "Some problems in harmonic analysis", arXiv:1701.06637 (2017), for 1 < p < 2 and d > p/(2−p).
@@ -278,6 +280,7 @@
   - arXiv `all:"radial multiplier" AND all:conjecture`: 1.
   - The WebSearch listed under P065-Q1 surfaced arXiv:1701.06637, §8.1.
 - Attack assessment: precision=precise (Seeger's formulation); tractability in a 2-day intense effort=low; key difficulty=bounding tangencies of spheres for general, non-product families; suggested angle=try to remove the product assumption from Cladek's multiple-intersection lemma in d = 4, 5.
+- 2026-12-21: STILL OPEN → **PARTIALLY SOLVED (preprint): d = 2 solved.** X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`), (13.1): Sph(p, 2) holds for 1 ≤ p < 4/3; it fails for p ≥ 4/3. Correction: the ε-weakened version is known for d = 2 and all 1 ≤ p ≤ 4/3, by Guth–Wang–Zhang (not only for p ≤ 6/5). Open: d = 3, 1 < p < 3/2; d ≥ 4, 2(d−1)/(d+1) ≤ p < 2d/(d+1).
 
 ### P113-Q1: Spectrum of uniform density zero for a function supported on a set of finite measure
 - Statement: Is there a nonzero F ∈ L²(ℝ), supported on a set S of finite measure, whose spectrum Q has uniform density zero: lim_{R→∞} sup_x |Q ∩ (x−R, x+R)|/(2R) = 0?

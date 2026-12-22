@@ -36,7 +36,8 @@ PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial: $\operatorname{Var}N(f_n)\le
 C_\gamma n^{10/3+\gamma}$ for every $\gamma>0$ (earlier $Cn^{7/2}$; both improve $n^{4-2/15}$); two papers, each final (passed two
-independent paper audits) --- see the section \emph{Our progress} below.
+independent paper audits). Also a sufficient condition for a lower bound $n^{2-4\varepsilon}$ (conditional remark; whether the condition holds is open)
+--- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -85,8 +86,7 @@ No improvement in the 14 works citing \cite{NS20} or in those citing \cite{NS09}
 exponent $\varepsilon^{15.625}$ \cite{Pri26} does not help.
 \item \emph{Euclidean analogue of (a)}: for the random plane wave in a box of size $R$, $\operatorname{Var}\le cR^{7/2}$
 (Beliaev--McAuley--Muirhead \cite{BMM25}), improving Priya's $cR^{4-1/8}$. No extension to $\mathbb S^2$ was found; the
-sources mention spherical harmonics only in passing. The catalog suggests (not a result) that transplanting this bound to
-$\mathbb S^2(n)$ with Hilb's estimate $|P_n(\cos\theta)|\lesssim(n\theta)^{-1/2}$ should give $n^{7/2}$.
+sources mention spherical harmonics only in passing. (The bound $n^{7/2}$ on $\mathbb S^2$ is proved in \emph{Our progress} below.)
 \item \emph{Analogue of (b)}: $\operatorname{Var}\ge cR^3$ is known only at nonzero levels \cite{BMM22}; at level $0$ only
 the unquantified $\sigma$ of \cite{NS20} is available.
 \item \emph{Most recent confirmation of openness}: McAuley, arXiv:2601.04002 (Jan.~2026) \cite{McA26}, on long-range
@@ -106,7 +106,7 @@ holds with every $\sigma<\frac23$. This improves our earlier bound $\operatornam
 constant $C$), which in turn improved the bound $n^{4-2/15}$ of Nazarov--Sodin.
 
 \noindent\emph{Open:} the conjectured order $n^{2+o(1)}$ (and $\operatorname{Var}N(f_n)\sim bn^2$), which is far below these upper
-bounds, and any quantitative lower bound (goal (b)).
+bounds, and any unconditional quantitative lower bound (goal (b)).
 \end{quote}
 Mechanism: the bound $n^{10/3+\gamma}$ follows from our exponential concentration estimate for $N(f_n)/n^2$ around its median with rate
 $\varepsilon^{3+6/m}/\log^5(e/\varepsilon)$, $m\ge3$, and a prefactor independent of $\varepsilon$ (problem N087), since a rate
@@ -115,11 +115,50 @@ of Beliaev--McAuley--Muirhead (planar $R^{7/2}$): an exact variance identity alo
 pivotal-jump bound, two-point Kac--Rice estimates and the decay of Legendre correlations. Monte Carlo simulations give
 $\operatorname{Var}N/n^2\approx0.12$--$0.13$ for $n\le160$ (numerical evidence only).
 
-Audit records: for the bound $n^{10/3+\gamma}$, \texttt{targets/nodal-concentration/AUDIT.md}; for the bound $n^{7/2}$,
-\texttt{targets/nodal-variance/AUDIT.md}. Papers: Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random
+\begin{quote}
+\textbf{Remark} (a sufficient condition for the lower half of the conjecture; conditional, no new unconditional lower bound). Let $P_n$ be the
+Legendre polynomial, $e\in\mathbb S^2$, and for $s>0$ let $D_n(s)=\E N\bigl(f_n+sP_n(\langle\cdot,e\rangle)\bigr)-\E N(f_n)$. There is an absolute
+constant $C$ such that
+\[
+\operatorname{Var}N(f_n)\ \ge\ \frac{n^2\,D_n(s)^2}{C\,s^8e^{s^2}\log n}\qquad(n\ge2,\ s>0).
+\]
+So if for every $\varepsilon\in(0,\frac12)$ and all large $n$ there is $s>0$ with $s^2\le\varepsilon\log n$ and $|D_n(s)|\ge n^{-\varepsilon}$, then
+$\operatorname{Var}N(f_n)\ge n^{2-4\varepsilon}$ for all large $n$. This condition concerns only the \emph{mean} number of components after one fixed
+zonal harmonic of small energy has been added. It is open, so goal (b) is not reached; the best unconditional lower bound is still that of
+\cite{NS20}. (Monte Carlo for $n=20$: $D_n(4)\approx-1.6$; this decides nothing for large $n$.)
+\end{quote}
+\emph{Proof of the remark.} Let $\mathcal H_n$ be the space of spherical harmonics of degree $n$ with the inner product for which
+$P_n(\langle x,y\rangle)$ is the reproducing kernel. Then $f_n$ is a standard Gaussian vector in $\mathcal H_n$, and $f_n(x)$ is its inner product with the
+unit vector $P_n(\langle\cdot,x\rangle)$. By the Cameron--Martin formula, $\E[N(f_n)e^{sf_n(x)-s^2/2}]=\E N(f_n+sP_n(\langle\cdot,x\rangle))$ for every
+$x\in\mathbb S^2$, and by rotation invariance this does not depend on $x$. Hence
+\[
+D_n(s)=\operatorname{Cov}\bigl(N(f_n),Z\bigr),\qquad Z=\frac1{4\pi}\int_{\mathbb S^2}e^{sf_n(x)-s^2/2}\,dx .
+\]
+Consider the Wiener chaos expansions. The terms of odd order of $N(f_n)$ vanish, because $N(-f)=N(f)$. The term of order $2$ is a centred quadratic form
+in $f_n$ that is invariant under rotations; since $\mathcal H_n$ is irreducible, it is a multiple of $|f_n|^2-\E|f_n|^2$, and it vanishes, because
+$N(f_n)$ is a function of $f_n/|f_n|$, which is independent of $|f_n|$. So only the terms of even order $k\ge4$ of $Z$ contribute to the covariance. The
+term of order $k$ of $Z$ is $\frac{s^k}{k!}\,\frac1{4\pi}\int_{\mathbb S^2}H_k(f_n(x))\,dx$ with the Hermite polynomial $H_k$, and its variance is
+$\frac{s^{2k}}{k!}\cdot\frac12\int_{-1}^1P_n(t)^k\,dt$. As $|P_n|\le1$ and $\sum_{k\ge4,\,k\text{ even}}\frac{y^k}{k!}\le\frac{y^4}{24}e^{|y|}$, these
+variances add up to at most $\frac{s^8e^{s^2}}{48}\int_{-1}^1P_n(t)^4\,dt=O\bigl(s^8e^{s^2}\,\frac{\log n}{n^2}\bigr)$, by Bernstein's inequality
+$|P_n(\cos\theta)|\le(2/(\pi n\sin\theta))^{1/2}$. The Cauchy--Schwarz inequality now gives the claim. (By Courant's theorem $N\le n^2$ on
+$\mathcal H_n\setminus\{0\}$, and $N$ is a Borel function, since $\mathcal H_n\setminus\{0\}$ is a finite union of semialgebraic sets on which $N$ is
+constant.)
+
+\emph{Credit for the remark.} The inequality with the shift averaged over a compact group is the Chapman--Robbins inequality for orbits
+\cite[Theorem~III.2]{APS18}. The vanishing of the terms of order $1$ and $2$ for functionals of random spherical harmonics that are invariant under
+rotations and under scaling, the number of nodal components among them, is due to Gass, Marinucci, Peccati, Pistolato and Stecconi
+\cite[Corollaries~2.18--2.20]{GMPPS25}. The combination of the two and its use for $N(f_n)$ are new as far as we can tell. The proof works for every
+square integrable functional with these two invariances; for the nodal length and a fixed $s\le1$ it gives the lower bound $\frac1{32}\log n+O(1)$,
+which has the exact leading term of the variance \cite{Wig10}.
+
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+{\raggedright\noindent Audit records: for the bound $n^{10/3+\gamma}$, \texttt{targets/nodal-concentration/AUDIT.md}; for the bound $n^{7/2}$,
+\texttt{targets/nodal-variance/AUDIT.md}; for the remark, \texttt{targets/nodal-variance-lower/AUDIT.md}.\\
+Papers: Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random
 spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$} (\texttt{paper/nodal-concentration/main.pdf}, 19~pp.; paper final,
 passed two independent paper audits); Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of nodal
-domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}, 12~pp.; paper final, passed two independent paper audits).
+domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}, 12~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61}
@@ -137,5 +176,11 @@ components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e P
 fields}, Probab.\ Math.\ Phys.\ \textbf{3} (2022), 105--144; arXiv:1908.10708.
 \bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via
 quasi-association}, arXiv:2601.04002 (2026).
+\bibitem{APS18} E.~Abbe, J.~M.~Pereira, A.~Singer, \emph{Estimation in the group action channel}, in: 2018 IEEE International Symposium on Information
+Theory (ISIT), 561--565, DOI 10.1109/ISIT.2018.8437646; arXiv:1801.04366.
+\bibitem{GMPPS25} L.~Gass, D.~Marinucci, G.~Peccati, F.~Pistolato, M.~Stecconi, \emph{Universal cancellations in uniform random waves},
+arXiv:2512.17076 (2025).
+\bibitem{Wig10} I.~Wigman, \emph{Fluctuations of the nodal length of random spherical harmonics}, Comm.\ Math.\ Phys.\ \textbf{298} (2010), no.~3,
+787--831; erratum, \textbf{309} (2012), no.~1, 293--294 (corrects the constant to $\frac1{32}$); arXiv:0907.1648.
 \end{thebibliography}
 \end{document}

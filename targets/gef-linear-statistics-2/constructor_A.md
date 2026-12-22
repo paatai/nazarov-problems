@@ -136,3 +136,14 @@ $e^{-Br^4}$, if $F$ is replaced by its Taylor polynomial of degree $N$. The larg
 (Zeitouni--Zelditch, Butez) gives the limit for the polynomial. Its rate function, written for the potential normalised by
 $\sup(u-\frac12|w|^2)=0$, is a Dirichlet integral plus an integral over a disc, and it tends to the functional above as $a\to\infty$.
 ```
+
+## Errata after the audit
+Added 21 December 2026, 22:50 PT, by the recorder. The text above is unchanged. Numbering as in `audit_hostile_A.md`.
+
+**F1 (Section 8, "Finiteness"; correction of a wrong step).** The inequality g_{m,κ} ≤ ½|y|² holds for 0 < κ ≤ √(m/e), not for all κ < √m: for |y| ≤ κ, g_{m,κ} = m(½+log(κ/√m)), and at y = 0 this must be ≤ 0. Read "0 < κ ≤ √(m/e)" in place of "0 < κ < √m", and "m = 4κ²" in place of "m = 2κ²" in the case h ≤ 0. Then g_{m,κ}(0) = 4κ²(½−log 2) < 0, u ∈ 𝒰, ν_u(supp h) = 0, ℓ_h(u) = c_*(h), as claimed. In the case max h > 0 only large m is used.
+
+**F2 (Section 3).** The large deviation principle is not published in a journal: Theorem 5.2 is in a chapter of the thesis that is described there as not submitted, and its lower bound is a sketch that refers to Chapter 1. The result does not depend on it: the two bounds that are used have complete proofs from the joint density of the zeros in `blind_reconstruction_A.md`, Section 9, and in `audit_hostile_A.md`, Section 3.2.
+
+**F3 (Section 11, credit).** Add: S. Ghosh, A. Nishry, Comm. Pure Appl. Math. 72 (2019), §§2.1–2.4, 8.3 (truncation at degree αr², the functional I_α, the principle for fixed α); A. Nishry, A. Wennman, Comm. Pure Appl. Math. 77 (2024), 1766–1849, §§1.5, 9 (obstacle problem behind I_α; holes of general shape); T.-C. Dinh, S. Ghosh, H. Wu, arXiv:2402.11672 (the functional in the form −∫U_μω−∫U_μdμ, max U_μ = 0, of which ℰ is the planar form).
+
+**F4 (wording).** "Infimum" in place of "minimum" (existence of a minimizer is not proved). For h ≤ 0 the probability is 0 for all c ≥ (1/π)‖h‖_{L¹}. Δv ≥ −2 is meant in the sense of distributions.

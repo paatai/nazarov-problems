@@ -30,9 +30,9 @@ construction of Taylor) but not necessary: a sum of small separated bumps admits
 only like $k^{-2\alpha}$; for $0<\alpha<1$ the cusp $\frac12+c|x-\frac12|^{2\alpha}$ has approximation numbers of the same order but admits no such
 factory, so no condition on the approximation numbers alone characterizes (U), and the characterization must be local (new as far as we can tell);
 paper final. Second pass (December 2026): an elementary tilt inequality for Bernoulli factories shows that for $0<\alpha<1$ the cusp fails even the
-pointwise version (P) and that the ``only if'' half of the conjectured local characterization holds on compact subintervals; these consequences are
-anticipated, in stronger forms, by the claims of an AI-generated unrefereed preprint \cite{Lon}, which also claims the remaining questions ---
-see the section \emph{Our progress} below.
+pointwise version (P) and that a local approximation condition, (L) below, is necessary for (U) on compact subintervals; these consequences are
+anticipated, in stronger forms, in an unrefereed preprint of Long \cite{Lon}, which claims a full solution. We had conjectured that (L)
+characterizes (U); this is false in both directions \cite{Lon} --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -83,9 +83,20 @@ and
 \end{itemize}
 Taylor's $N$ counts tosses of the input coin only, whereas \cite{HNP} count rounds containing one input toss and one fair-coin toss. The preprint discloses that AI tools were used ``for mathematical exploration, proof development, literature review, and manuscript editing'' (the author takes responsibility), so under the project's policy these two-sided bounds are not counted as established literature; the refereed basis remains \cite[Theorem~8]{HNP}.
 \item \textbf{Earlier related question.} S.~Nacu and Y.~Peres \cite{NP} (before \cite{HNP}): their Proposition~22 relates uniformly bounded $k$-th moments with uniform tails to $C^k$ smoothness, and their Question~3 asks whether this is an equivalence.
-\item \emph{Claimed solution (why UNCLEAR).} C.~D.~Long \cite{Lon} (Hexagon preprint, 12~December 2026), written in response to our manuscript of 8~December 2026 (Section~\emph{Our progress}), claims a characterization of the moment budgets attainable by adaptive factories ``through inequalities on finitely many target values''. Among its claims: a pointwise necessary condition for every $\alpha>0$, by which the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (P) for every non-integer $\alpha$; the ``only if'' half of the local characterization conjectured in Section~\emph{Our progress} for $0<\alpha<1$, on all of $[0,1]$; and counterexamples showing that this half fails for $\alpha\ge1$ and that the ``if'' half fails for every $\alpha>0$. The record of \cite{Lon} declares the text primarily AI-generated, with independent review of the proofs pending; it is unrefereed. Under our literature policy the problem is therefore UNCLEAR.
-\item \emph{Lean archive (automated, unrefereed).} The archive \cite{TT} (October 2026) states, for adaptive factories with auxiliary randomness, that a one-sided power singularity of non-integer order $\beta$ at an interior point $p_0$ forces $\E_{p_0}N^{\beta/2}=\infty$. If correct, this gives the failure of (P) for the cusp whenever $2\alpha\notin\N$. We did not compile it.
-\item \emph{Nonadaptive variant (AI-generated, unrefereed).} The manuscript \cite{Edge} (25~November 2026) proves that if the number of tosses is drawn in advance, independently of the tosses, then an exact factory with $\E(1+N)^r<\infty$ exists if and only if $\sum_j2^{2rj}E_{2^j}(f)<\infty$; for $r=\alpha$ this is condition (B) of Section~\emph{Our progress}. By item~(2) there, this is not the answer for adaptive factories, which the source asks about.
+\item \textbf{Sequential analysis, 1955--1990.} A factory is a (randomized) sequential test with power function $f$, and $\E_pN$ is its expected sample size. Known in this language:
+\begin{itemize}
+\item \emph{A dual characterization.} Let $b:[0,1]\to[0,\infty)$, and let $D_b$ be the set of randomized stopping rules with output $Y\in\{0,1\}$ and $\E_pN^\alpha\le b(p)$ for all $p$. Then $f$ has a factory in $D_b$ if and only if
+\[
+\min_{D_b}\sum_i\bigl[u_i\P_{p_i}(Y=1)+v_i\P_{p_i}(Y=0)\bigr]\le\sum_i\bigl[u_if(p_i)+v_i(1-f(p_i))\bigr]
+\]
+for all finite families of points $p_i\in[0,1]$ and weights $u_i,v_i\ge0$. Constant $b$ gives (U), finite-valued $b$ gives (P). This is an application of the compactness and minimax theorems of Le Cam \cite[Theorem~2, Lemmas~3 and~4]{LeC} for sequential decision rules: $D_b$ is convex and compact, and $\P_p(N>n)\le b(p)n^{-\alpha}$ makes $\P_p(Y=1)$ continuous on it. Like the reformulation above, it is not a condition on the smoothness of $f$.
+\item \emph{$\alpha=1$.} Hoeffding's lower bound for the expected sample size \cite{Hoe} (inequality~(1.4) in \cite{Sim}) says for coins that $|f(p_2)-f(p_1)|\le|p_2-p_1|\,\min_{p_1\le p\le p_2}\E_pN$ for every factory; the Lipschitz bound of \cite[Proposition~23]{NP} is a weaker form. By a theorem of Abraham (1969), published in \cite[Proposition~1]{Berk}, $f$ is differentiable at every $p\in(0,1)$ with $\E_pN<\infty$. So for $\alpha=1$ differentiability is necessary in (P).
+\item \emph{Iterated logarithm.} Let $f=\frac14$ on $[0,p_0)$ and $f=\frac34$ on $(p_0,1]$. A factory that is exact for $p\ne p_0$ has $\P_{p_0}(N=\infty)\ge\frac12$, and then $|p-p_0|^2\E_pN\to\infty$ as $p\to p_0$, by a theorem of Farrell \cite[Theorem~1]{Far} on one-sided tests; the smallest possible order is $|p-p_0|^{-2}\log\log(1/|p-p_0|)$ (simpler proof in \cite[Section~5]{RS}). Sums of local approximation errors, as in (L) below, are only of order $|p-p_0|^{-2}$ here ($\alpha=1$), so they do not give the exact size of $\E_pN$.
+\item \emph{Caution.} Bhandari and Bose \cite[Theorem~2, Remark~(3)]{BB} state that $\E_pN^k<\infty$ for all $p$ implies $f\in C^k$. The proof uses Dini's theorem without the continuity of the limit, and the statement is false: \cite[Proposition~1.2]{Lon} gives a factory with $\E_pN^k<\infty$ for all $k$ and $p$ whose $f$ is not H\"older continuous of any order (checked by us). The authors published a correction \cite{BB}, which we have not seen.
+\end{itemize}
+\item \emph{Claimed solution (why UNCLEAR).} C.~D.~Long \cite{Lon} (Hexagon preprint, 12~December 2026), written in response to our manuscript of 8~December 2026 (Section~\emph{Our progress}), claims a characterization of the moment budgets attainable by adaptive factories ``through inequalities on finitely many target values'' (Theorem~1.1). It is the dual characterization above in a form with truncated rules and an explicit recursion for the minimum. Other results of \cite{Lon}: a pointwise necessary condition for every $\alpha>0$, by which the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (P) for every non-integer $\alpha$ (Theorem~2.1); an $f$ that satisfies (P) for all $\alpha$ and (U) for none (Proposition~1.2); and the statements on the local condition (L) quoted in Section~\emph{Our progress}. The preprint is claimed, unrefereed (automated assistance disclosed by the author; independent review of the proofs pending according to its record). Under our literature policy the problem is therefore UNCLEAR.
+\item \emph{Formalization archive (unrefereed).} The archive \cite{TT} (October 2026) states that a one-sided power singularity of non-integer order $\beta$ at an interior point $p_0$ forces $\E_{p_0}N^{\beta/2}=\infty$ for adaptive factories with auxiliary randomness. If correct, this gives the failure of (P) for the cusp whenever $2\alpha\notin\N$. We did not compile it.
+\item \emph{Nonadaptive variant (unrefereed).} The manuscript \cite{Edge} (25~November 2026) proves that if the number of tosses is drawn in advance, independently of the tosses, then an exact factory with $\E(1+N)^r<\infty$ exists if and only if $\sum_j2^{2rj}E_{2^j}(f)<\infty$; for $r=\alpha$ this is condition (B) of Section~\emph{Our progress}. By item~(2) there, this is not the answer for adaptive factories, which the source asks about.
 \item \textbf{Most recent confirmation of openness (before the claims above).} No paper restates the moment question after \cite{HNP}; Taylor \cite{Tay} (Oct 2026) characterizes only power-law uniform tails. Searches of the literature citing \cite{HNP} (citation indices, arXiv and zbMATH, early December 2026) found no work on moments of $N$.
 \item \textbf{What remained open before December 2026.} (U): the exact criterion between the sufficient condition $E_k(f)=O(k^{-2q})$, $q>\alpha$, and the necessary condition $E_k(f)=O(k^{-2\alpha})$; the expected answer is a Besov-type (summability) condition. (P): only the sufficient condition from \cite[Theorem~8]{HNP} is known. The difficulty is that $\sup_p$ and $\sum_n$ do not commute, so moment bounds do not translate directly into approximation rates.
 \end{itemize}
@@ -127,13 +138,23 @@ condition, nor by any condition invariant under $\asymp$.
 Together with Taylor's necessary condition (Section~\ref{sec:prev}): (B) $\Rightarrow$ (U) $\Rightarrow$ $E_k(f)=O(k^{-2\alpha})$, and neither
 implication can be reversed, the second one for $0<\alpha<1$.
 
-\emph{Conjecture (local characterization; conjectural).} Fix an integer $q\ge1$ with $q+1>2\alpha$, put $M=2q+2$ and
+\emph{A local condition; it does not characterize (U).} Fix an integer $q\ge1$ with $q+1>2\alpha$, put $M=2q+2$ and
 \[
-e_n(f;p)=\min_{\deg P\le q}\ \sup_{y\in[0,1]}|f(y)-P(y)|\Bigl(1+\frac{|y-p|}{\Delta_n(p)}\Bigr)^{-M}.
+e_n(f;p)=\min_{\deg P\le q}\ \sup_{y\in[0,1]}|f(y)-P(y)|\Bigl(1+\frac{|y-p|}{\Delta_n(p)}\Bigr)^{-M},
 \]
-Then (U) holds if and only if $\sup_{p\in[0,1]}\sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p)<\infty$. This condition is implied by (B), holds for the
-functions of (2) and fails for $\frac12+c|x-\frac12|^{2\alpha}$ whenever $2\alpha\notin2\N$, so the conjecture is consistent with (1)--(4).
-\cite{Lon} claims that the conjecture is false: the ``only if'' half for $\alpha\ge1$, and the ``if'' half for every $\alpha>0$.
+\[
+\text{(L)}\qquad\sup_{p\in[0,1]}\ \sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p)<\infty .
+\]
+(L) is implied by (B), holds for the functions of (2) and fails for $\frac12+c|x-\frac12|^{2\alpha}$ whenever $2\alpha\notin2\N$. We had conjectured
+that (U) and (L) are equivalent. This is false in both directions \cite[Theorems~2.2 and~2.5]{Lon} (unrefereed; we checked both proofs).
+(i) \emph{(U) does not imply (L) if $\alpha\ge1$,} because of the endpoint $0$. Let $\alpha=d+\beta$ with an integer $d\ge1$ and $0<\beta<1$. Toss
+$d$ coins and output $0$ unless all are heads; then toss on, output $1$ at the first head, and at the $j$-th tail stop with output $0$ with
+probability $\beta/j$. The output is $1$ with probability $p^\alpha$, and $\P_p(N>d+n)\le Cp^d(1-p)^nn^{-\beta}$ gives $\sup_p\E_pN^\alpha<\infty$; but
+$e_n(x^\alpha;0)\ge c\,n^{-\alpha}$ with $c>0$, so the sum in (L) is infinite at $p=0$. (Replace $x^\alpha$ by $\frac14+\frac12x^\alpha$ to have
+values in $(0,1)$; for integers $\alpha$ there is a similar example.) (ii) \emph{(L) does not imply (U) for any $\alpha>0$,} also inside $(0,1)$:
+for a bump of height $w^{2\alpha}$ and width $w$ the moment must exceed the sum in (L) by an unbounded factor, a power of an iterated logarithm as in
+Farrell's theorem, at some nearby points, and a tree of such bumps gives an $f$ with (L) and $\sup_p\E_pN^\alpha=\infty$ for every factory. What
+remains true: for $0<\alpha<1$, (U) implies (L) on compact subintervals ((6)(d) below), and on all of $[0,1]$ by \cite[Proposition~2.4]{Lon}.
 
 \emph{Proof in brief.} (1): consistent sandwiches $g_n\le f\le h_n$ as in the Reformulation are built at the dyadic degrees with barriers of the size
 of the worst local polynomial approximation error at scale $\Delta_n(x)$, which is controlled by the errors $E_{2^i}(f)$ with $2^i\le\sqrt n$; the
@@ -151,7 +172,7 @@ $h_{2^J}\ge f_0$ and $f_0$ has a cusp of order $2\alpha<2$ at $\frac12$, this fo
 (3)(c) and (4) are new as far as we can tell; their approximation-theoretic parts, (2)(b) and (3)(a), are standard, and the tool behind (3)(b),
 Lorentz's theorem combined with positivity, is the one used for necessity in \cite{HNP} and \cite{Tay}.
 
-\noindent\emph{Left open by the first pass:} the conjecture above; whether the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (U) for $\alpha\ge1$,
+\noindent\emph{Left open by the first pass:} whether the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (U) for $\alpha\ge1$,
 $2\alpha\notin2\N$ (the argument of (3) breaks down there); and the pointwise version (P), even for the cusp with $0<\alpha<1$, since the proof of (3)
 uses a tail bound that is uniform in $p$. For (P) the sufficient H\"older thresholds that follow from \cite[Theorem~8]{HNP} are $\beta>\alpha$ at the
 endpoints and $\beta>2\alpha$ in the interior.
@@ -174,7 +195,7 @@ right-hand side.
 and every $x_0\in(0,1)$. (b) If $c\ne0$ and, near $x_0$, $f(x)=A+c|x-x_0|^{2\alpha}$, or $f(x)=A+c|x-x_0|^{2\alpha}\operatorname{sgn}(x-x_0)$
 with $2\alpha\ne1$, then every factory for $f$ has $\E_{x_0}N^\alpha=\infty$. In particular the cusp of (3) fails (P); and the kink
 $\frac12+c|x-\frac12|$, $0<c<1$, which for each $\gamma<\frac12$ has a factory with $\sup_p\E_pN^\gamma<\infty$ by \cite[Theorem~8]{HNP}, has
-$\E_{1/2}N^{1/2}=\infty$ for every factory. (c) Item (4) holds with (P) in place of (U). (d) The ``only if'' half of the conjecture holds on compact
+$\E_{1/2}N^{1/2}=\infty$ for every factory. (c) Item (4) holds with (P) in place of (U). (d) The condition (L) is necessary on compact
 subintervals: if some factory has $\sup_p\E_pN^\alpha<\infty$, then $\sup_{\delta\le p\le1-\delta}\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;p)<\infty$
 for every $\delta\in(0,\frac12)$; and if $\E_{x_0}N^\alpha<\infty$, then $\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;x_0)<\infty$.
 \item[(7)] \emph{$\alpha=1$.} For every factory and all $\theta,v\in\R$, $|\Phi(\theta+v)+\Phi(\theta-v)-2\Phi(\theta)|\le\frac{v^2}{4}\E_xN$,
@@ -192,12 +213,13 @@ $\Phi$.
 
 \emph{Credit.} The tilt inequality (5) and the explicit inequality in (7) are new as far as we can tell; their mechanism, the log-convexity of
 exponential families, is classical. The consequences (6) and the qualitative part of (7) are anticipated, in stronger forms (all orders, the
-endpoints for $\alpha<1$, and $C^2$ instead of $C^{1,1}$), by the claims of \cite{Lon} (12~December 2026), and (6)(b) for $2\alpha\ne1$ by the
-claims of \cite{TT}. Both are AI-generated and unrefereed; our proofs are independent of them.
+endpoints for $\alpha<1$, and $C^2$ instead of $C^{1,1}$), by \cite{Lon} (12~December 2026), and (6)(b) for $2\alpha\ne1$ by the
+claims of \cite{TT}. Both are unrefereed; our proofs are independent of them. For $\alpha=1$, differentiability of $f$ at a point where $\E_pN<\infty$
+is the theorem of Abraham quoted in Section~\ref{sec:prev}.
 
-\noindent\emph{Still open in refereed or human-written work:} a characterization of (P) and of (U); the cusp for $\alpha\ge1$ with
-$2\alpha\notin2\N$; the endpoints in (6)(d); and the conjecture above. All of these are claimed in \cite{Lon} (the conjecture as false), and the
-cusp for $2\alpha\notin\N$ also in \cite{TT}.
+\noindent\emph{Still open:} a characterization of (P) and of (U) by the smoothness of $f$, as the source expects; by the examples above it can be
+neither (B) nor (L). Known only from the unrefereed preprint \cite{Lon} (we checked these proofs): the cusp fails (P) for every $\alpha\ge1$ with
+$2\alpha\notin2\N$ (Theorem~2.1), and (6)(d) holds up to the endpoints for $\alpha<1$ (Proposition~2.4).
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
@@ -212,9 +234,16 @@ necessary} (\texttt{paper/factory-moments/main.pdf}, 18~pp.; paper final, passed
 \bibitem{NP} S.~Nacu, Y.~Peres, \emph{Fast simulation of new coins from old}, Ann.\ Appl.\ Probab.\ \textbf{15} (2005), no.~1A, 93--115; arXiv:math/0309222.
 \bibitem{DL} R.~A.~DeVore, G.~G.~Lorentz, \emph{Constructive Approximation}, Grundlehren Math.\ Wiss.\ 303, Springer, Berlin, 1993.
 \bibitem{DT} Z.~Ditzian, V.~Totik, \emph{Moduli of Smoothness}, Springer Series in Computational Mathematics~9, Springer, New York, 1987.
-\bibitem{Tay} J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, arXiv:2610.38964 (28 Oct 2026), unrefereed preprint; AI assistance disclosed.
+\bibitem{Tay} J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, arXiv:2610.38964 (28 Oct 2026), unrefereed preprint; automated assistance disclosed by the author.
+\bibitem{LeC} L.~Le Cam, \emph{An extension of Wald's theory of statistical decision functions}, Ann.\ Math.\ Statist.\ \textbf{26} (1955), no.~1, 69--81.
+\bibitem{Hoe} W.~Hoeffding, \emph{Lower bounds for the expected sample size and the average risk of a sequential procedure}, Ann.\ Math.\ Statist.\ \textbf{31} (1960), no.~2, 352--368.
+\bibitem{Sim} G.~Simons, \emph{Lower bounds for average sample number of sequential multihypothesis tests}, Ann.\ Math.\ Statist.\ \textbf{38} (1967), no.~5, 1343--1364.
+\bibitem{Far} R.~H.~Farrell, \emph{Asymptotic behavior of expected sample size in certain one sided tests}, Ann.\ Math.\ Statist.\ \textbf{35} (1964), no.~1, 36--72.
+\bibitem{RS} H.~Robbins, D.~Siegmund, \emph{The expected sample size of some tests of power one}, Ann.\ Statist.\ \textbf{2} (1974), no.~3, 415--436.
+\bibitem{Berk} R.~H.~Berk, \emph{Locally most powerful sequential tests}, Ann.\ Statist.\ \textbf{3} (1975), no.~2, 373--381.
+\bibitem{BB} S.~K.~Bhandari, A.~Bose, \emph{Existence of unbiased estimates in sequential binomial experiments}, Sankhy\=a Ser.~A \textbf{52} (1990), no.~1, 127--130; corrigenda, ibid.\ \textbf{55} (1993), 327.
 \bibitem{Lon} C.~D.~Long, \emph{Stopping-time moments of Bernoulli factories}, Hexagon preprint 2612.01357v1 (12 Dec 2026),
-\url{https://hexagonmath.org/abs/2612.01357v1}; primarily AI-generated text, independent review of the proofs pending, unrefereed.
+\url{https://hexagonmath.org/abs/2612.01357v1}; unrefereed; automated assistance disclosed by the author; independent review of the proofs pending.
 \bibitem{TT} Public Lean source archive \texttt{trureturing}, files \texttt{BernoulliCommonEndpointCharge.lean} and
 \texttt{NativeBernoulliFactoryCriticalMoment.lean} (first committed 12 Oct 2026), \url{https://github.com/the-omega-institute/trureturing};
 automated, unrefereed.

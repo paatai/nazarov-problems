@@ -65,8 +65,8 @@ the meaningful forms of the authors' remark are the two questions above. (An ear
 \]
 Also $s_{p'}\ge\sqrt{2/p'}$ \cite{INV18}.
 \item \textbf{Upper bound.} By the central limit theorem, $\kappa_p$ is at most the best constant in the Gaussian analogue of (3), which is also unknown for $1<p<2$. For $\frac87\le p<2$ the Gaussian constant is at least $1$ (item (viii) below), so this bound does not improve on $\kappa_p\le1$ there.
-\item \textbf{Later work.} No work after 2018 gives new bounds for $1<p<2$. The endpoint $p=1$ (problem N206, the constant $\sqrt{2/\pi}$ for $c_1=T_1$) is claimed in unrefereed 2026 preprints. Durcik--Ivanisvili--Roos--Xie \cite{DIRX} prove the sharp $L^1$ inequality only for Boolean $f$.
-\item \textbf{Most recent confirmation of openness.} Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (Feb 2026), for $p=1$: ``it is still open to determine the sharp constant in this inequality for real-valued $f$''. Nothing newer for $1<p<2$ was found (December 2026).
+\item \textbf{Later work.} No work after 2018 gives new bounds for $1<p<2$. The endpoint $p=1$ is settled: $c_1=T_1=\sqrt{2/\pi}$ (Tomar \cite{Tom}, October 2026; Han and Wang \cite{HW}, November 2026; preprints, proof checked independently twice by this project, see N206). Before, Durcik--Ivanisvili--Roos--Xie \cite{DIRX} proved the sharp $L^1$ inequality for Boolean $f$.
+\item \textbf{Most recent confirmation of openness.} Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (Feb 2026), for $p=1$: ``it is still open to determine the sharp constant in this inequality for real-valued $f$'' (written before the solution of N206). Nothing newer for $1<p<2$ was found (December 2026).
 \item \textbf{What remains open.} The value of $\kappa_p$ for $1<p<\frac43$. For $\frac43\le p\le2$ Section~\ref{sec:prog} gives $\kappa_p=1$, with the functions $cx_j$ as extremizers; so $s_{p'}$ is not sharp near $p=2$.
 \end{itemize}
 
@@ -101,7 +101,7 @@ $\kappa_p\ne s_{p'}$ and $(1-\kappa_p)/(1-s_{p'})=0$ for $\frac43\le p<2$. The p
 $p'=4$. The quartic inequality has a sum-of-squares proof with coefficients that do not depend on $n$, verified in exact arithmetic. This proof does not use a two-point
 inequality, so the ceiling in (v) does not apply. The sheet of N207 describes the proof. It also gives the lower bound $\kappa_p^p\ge(2/\pi)^{4-3p}$ for $1<p<\frac43$, which tends to $1$ as $p\uparrow\frac43$.
 Consequently \emph{$\kappa_p>s_{p'}$ for every $p\in(1,2)$}. Indeed, $s_q$ decreases in $q$ (Sturm's comparison theorem), $s_4=(3-\sqrt6)^{1/2}<0.743$ and $s_6<0.617$. If
-$\frac87\le p<\frac43$, then $\kappa_p\ge(2/\pi)^{(4-3p)/p}\ge(2/\pi)^{1/2}>0.79>s_4>s_{p'}$. If $1<p<\frac87$, then $\kappa_p\ge2/\pi>0.63>s_6>s_{p'}$.
+$\frac87\le p<\frac43$, then $\kappa_p\ge(2/\pi)^{(4-3p)/p}\ge(2/\pi)^{1/2}>0.79>s_4>s_{p'}$. If $1<p<\frac87$, then $\kappa_p\ge2/\pi>0.63>s_6>s_{p'}$. With the result of \cite{Tom,HW} for $p=1$ the lower bound improves to $\kappa_p^p\ge(2/\pi)^{(4-3p)/2}$ for $1<p<\frac43$ (N207, item~(6); a corollary derived by two readers of this project).
 \item[(viii)] \emph{Gauss space: constant $1$ for $\frac87\le p\le2$} (fourth pass). Let $\gamma_n$ be the standard Gaussian measure on $\R^n$ and
 $W^{1,p}(\gamma_n)$ the space of weakly differentiable $\varphi$ with $\varphi,|\nabla\varphi|\in L^p(\gamma_n)$. For every $p\in[\frac87,2]$,
 every $n\ge1$ and every real $\varphi\in W^{1,p}(\gamma_n)$,
@@ -148,7 +148,9 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 Audit record: \texttt{targets/cube-poincare-even-exponents/AUDIT.md} (fourth pass: item (viii); the certificate and the programs are in \texttt{code\_A/} and \texttt{code\_audit\_A/} of the same folder).\\
 Audit record: \texttt{targets/poincare-cube-lp/AUDIT.md} (first and second pass: items (i)--(vi)).\\
 Paper: Curated by Paata Ivanisvili, \emph{On the sharp constant in the $L^p$ Poincar\'e inequality on the Hamming cube and in Gauss space for $1<p<2$}
-(\texttt{paper/poincare-cube-lp/main.pdf}, version~2, 21~pp.; paper final, passed two independent paper audits for each of versions~1 and~2). The paper contains the first two passes. Item (vii) answers its main open problem: the inequality holds near $p=2$ uniformly in the dimension.
+(\texttt{paper/poincare-cube-lp/main.pdf}, version~2.1, 21~pp.; paper final, passed two independent paper audits for each of versions~1 and~2). The paper contains the first two passes. Item (vii) answers its main open problem: the inequality holds near $p=2$ uniformly in the dimension.\\
+Paper: Curated by Paata Ivanisvili, \emph{The sharp $L^p$ Poincar\'e inequality on the Hamming cube for $4/3\le p\le2$}
+(\texttt{paper/cube-poincare-duality/main.pdf}, version~1.1, 18~pp.; paper final, passed two independent paper audits). It contains item (vii) and its Gaussian corollary.
 
 \small
 \begin{thebibliography}{99}
@@ -158,6 +160,8 @@ Paper: Curated by Paata Ivanisvili, \emph{On the sharp constant in the $L^p$ Poi
 \bibitem{BG} S.~G.~Bobkov, F.~G\"otze, \emph{Discrete isoperimetric and Poincar\'e-type inequalities}, Probab.\ Theory Related Fields \textbf{114} (1999), 245--277.
 \bibitem{BELP} L.~Ben-Efraim, F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab.\ Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602; arXiv:math/0702233.
 \bibitem{DIRX} P.~Durcik, P.~Ivanisvili, J.~Roos, X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: the critical exponent}, arXiv:2602.20462 (2026).
+\bibitem{Tom} T.~S.~Tomar, \emph{The $L^1$ Poincar\'e constant of the Hamming cube}, preprint, October 2026, DOI 10.5281/zenodo.23524863 (all versions); not refereed; automated assistance disclosed by the author.
+\bibitem{HW} B.-X.~Han, Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, preprint, arXiv:2611.09620 (version~1, 6~November 2026; not refereed; automated assistance disclosed by the authors).
 \bibitem{IV} P.~Ivanisvili, A.~Volberg, \emph{Improving Beckner's bound via Hermite functions}, Anal.\ PDE \textbf{10} (2017), no.~4, 929--942.
 \bibitem{Ehr} A.~Ehrhard, \emph{In\'egalit\'es isop\'erim\'etriques et int\'egrales de Dirichlet gaussiennes}, Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{17} (1984), no.~2, 317--332.
 \bibitem{BV} S.~G.~Bobkov, B.~Volzone, \emph{On Gilles Pisier's approach to Gaussian concentration, isoperimetry, and Poincar\'e-type inequalities}, Electron.\ J.\ Probab.\ \textbf{29} (2024), article no.~45, 1--27; arXiv:2311.03506.

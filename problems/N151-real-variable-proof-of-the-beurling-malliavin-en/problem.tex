@@ -31,7 +31,7 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} J.~Mashreghi, F.~L.~Nazarov, V.~P.~Havin, \emph{Beurling--Malliavin multiplier theorem: the seventh proof}, Algebra i Analiz \textbf{17} (2005), no.~5, 3--68; English transl.\ St.\ Petersburg Math.\ J.\ \textbf{17} (2006), no.~5, 699--744; DOI 10.1090/S1061-0022-06-00926-5 (no arXiv version) \cite{MNH}. Location: \S3.4 ``Comments on the proofs of Theorem BM1'', pp.~729--730 of the English translation (foreshadowed in \S0.7, p.~701).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (modest, negative): the two-step real-variable method of Mashreghi--Nazarov--Havin and Vasilyev (find a majorant whose Hilbert transform has derivative bounded above, then apply the real-variable admissibility theorem) cannot prove the Beurling--Malliavin energy theorem: there are weights of finite energy and finite logarithmic integral with no such majorant (new as far as we can tell); a one-sided extension of Vasilyev's class of admissible weights (known in substance). Open: a real-variable proof of the energy theorem; a quantized replacement for the majorant step is identified as the missing lemma; no paper yet --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (modest, negative): the two-step real-variable method of Mashreghi--Nazarov--Havin and Vasilyev (find a majorant whose Hilbert transform has derivative bounded above, then apply the real-variable admissibility theorem) cannot prove the Beurling--Malliavin energy theorem: there are weights of finite energy and finite logarithmic integral with no such majorant (new as far as we can tell); a one-sided extension of Vasilyev's class of admissible weights (known in substance). Open: a real-variable proof of the energy theorem; a quantized replacement for the majorant step is identified as the missing lemma; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -64,6 +64,7 @@ Prove the Beurling--Malliavin ``energy'' theorem above (finite logarithmic integ
 \begin{itemize}
 \item \emph{Existing proofs.} The energy theorem is known only through the original proof \cite{BM1} and its expositions, which use energy or potential-theoretic methods (Koosis \cite{Koo}, Havin--J\"oricke \cite{HJ}). The real-variable method of \cite{MNH} proves BM1 (Lipschitz $\Omega$) and the multiplier theorem, but not the energy theorem.
 \item \emph{Partial real-variable extension.} Vasilyev \cite[Thm.~1]{Va24} proved, by real-variable methods, full admissibility for $\Omega\in L^1(dP)\cap V_\beta$: $\Omega$ is $\beta$-H\"older on dyadic blocks $J_j$ with constants $\kappa_j$ such that $\sum_j2^{-|j|}\kappa_j^{1/(1-\beta)}<\infty$ (here $dP=dx/(\pi(1+x^2))$). This is strictly more general than BM1 but does not contain the general finite-energy case.
+\item \emph{Quantitative versions for regular weights.} Effective forms of the real-variable argument of \cite{MNH} were given by Jin and Zhang \cite[Theorem~3.2]{JZ} (for weights whose Hilbert transform has a small Lipschitz constant, with an application to the fractal uncertainty principle) and by Lissy \cite[Theorem~1.3]{Lis} (weights with finite logarithmic integral whose logarithm is globally H\"older continuous; an explicit multiplier). These classes do not contain general weights of finite energy.
 \item The survey of Belov and Havin \cite{BH} records no elementary proof of the energy theorem.
 \item \emph{What remains.} A real-variable proof of the theorem under the sole assumptions $L(\Omega)<\infty$, $E(k)<\infty$.
 \item \emph{Most recent confirmation of openness.} Limani's 2026 lecture notes \cite{Li26}, on this theorem: ``The proof is, again, long, and we refer the reader to [Koosis] and [Havin--J\"oricke] for details.''
@@ -96,6 +97,8 @@ and $\sum_{j\ne0}2^{-|j|}\kappa_j^{1/(1-\beta)}<\infty$ ($\sup_j\kappa_j<\infty$
 \noindent\emph{Still open:} a real-variable proof of the energy theorem, both for $1\le p<\infty$ and for the weights $\omega_\varepsilon$. The missing lemma is a quantized replacement for the majorant step: for $\Omega$ as in the theorem and all $\varepsilon,\eta>0$, construct by real-variable means $\Omega_1\in L^1(P)$ with $\Omega_1\ge P_\varepsilon*\Omega-C$ and a Lipschitz $g$ with $\|g'\|_\infty\le\eta$ such that $h\Omega_1-g\in\pi\Z$ a.e.\ (a real zero of order $N$, i.e.\ a singularity $N\log(1/|x-x_0|)$ of $\Omega_1$, makes $h\Omega_1$ jump by $N\pi$). By \cite[Theorems~1.2 and~1.4]{BaH} this lemma would give the case $p=\infty$, and by~(1) the integer part cannot be dropped.
 \end{quote}
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 {\raggedright
 Audit record: \texttt{targets/bm-energy-real-variable/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{An obstruction to the two-step real-variable proof of the Beurling--Malliavin energy theorem}
@@ -108,6 +111,8 @@ Paper: Curated by Paata Ivanisvili, \emph{An obstruction to the two-step real-va
 \bibitem{Koo} P.~Koosis, \emph{The Logarithmic Integral}, Vol.\ II, Cambridge Univ.\ Press, 1992.
 \bibitem{HJ} V.~Havin, B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Springer, Berlin, 1994.
 \bibitem{Va24} I.~Vasilyev, \emph{A generalization of the Beurling--Malliavin majorant theorem}, Anal.\ PDE \textbf{17} (2024), no.~9, 3355--3369; arXiv:2203.16674.
+\bibitem{JZ} L.~Jin, R.~Zhang, \emph{Fractal uncertainty principle with explicit exponent}, Math.\ Ann.\ \textbf{376} (2020), 1031--1057; arXiv:1710.00250.
+\bibitem{Lis} P.~Lissy, \emph{Effective multipliers for weights whose log are H\"older continuous. Application to the cost of fast boundary controls for the 1D Schr\"odinger equation}, arXiv:2502.04859 (2025).
 \bibitem{BH} Yu.~Belov, V.~Havin, \emph{The Beurling--Malliavin multiplier theorem and its analogs for the de Branges spaces}, arXiv:1309.7130 (2013).
 \bibitem{Li26} A.~Limani, \emph{The uncertainty principle in harmonic analysis -- lecture notes on selected topics}, arXiv:2604.24900 (2026).
 \bibitem{BaH} A.~D.~Baranov, V.~P.~Havin, \emph{Admissible majorants for model subspaces, and arguments of inner functions}, Funct.\ Anal.\ Appl.\ \textbf{40} (2006), no.~4, 249--263; DOI 10.1007/s10688-006-0042-z.

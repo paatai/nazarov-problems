@@ -88,7 +88,10 @@ $F(x)=\exp(-B/x^{2+\varepsilon})$. This explains the restriction $\frac12<p<1$.
 \item \emph{The case $p=1$} (openness check): the statement is false (Fej\'er kernels).
 \item \emph{The range $\frac12<p<1$.} The difference multiplicities are unbounded (about $n^{2p-1}$ on average), so
 \cite{Naz93} does not apply. By Bourgain's theorem \cite{Bou}, $A_n$ is a $\Lambda(q)$ set for every $q<2/p$, with
-constants independent of $n$ (with high probability). This handles $|E|$ close to $2\pi$: by H\"older's inequality,
+a constant independent of $n$, at every fixed confidence level. Burstein, Iosevich and Krause \cite[Corollary~1.2]{BIK} (September 2026;
+preprint, unrefereed) give polynomial failure probabilities: for every $q>2$ and $B>0$, a uniformly random set of $\lceil n^{2/q}\rceil$ elements of
+$\{1,\dots,n\}$ has a $\Lambda(q)$ constant bounded by $C_{q,B}$ with probability at least $1-n^{-B}$. As $p<2/q$, the set $A_n$ can be
+realized as a random subset of such a set, so the same holds for $A_n$. This handles $|E|$ close to $2\pi$: by H\"older's inequality,
 $\int_{[0,2\pi]\setminus E}|P|^2\le C\,|[0,2\pi]\setminus E|^{1-2/q}\int_0^{2\pi}|P|^2$. No estimate uniform in small $|E|$ is
 known for $\Lambda(q)$ sets.
 \item \emph{Related open problems.} Whether the $\Lambda(p)$ property implies uniform estimates of this kind is the
@@ -144,6 +147,8 @@ $\ell(1-p)<2$, which gives (ii). For (iii) and (iv), with high probability every
 contains at most $s$ points of $A_n$; this splits $A_n$ into bounded clusters, each cluster is controlled by Nazarov's form of Tur\'an's
 lemma \cite[Theorem~1.4]{Naz93}, and the interaction between clusters is bounded by a Schur test.
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 Audit record: \texttt{targets/random-sparse-zygmund/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about polynomials with random sparse spectrum}
 (\texttt{paper/random-sparse-zygmund/main.pdf}, 26~pp., version~2 with the second pass, items (vii), (viii); paper final, passed two independent paper audits).
@@ -160,6 +165,8 @@ POMI \textbf{201} (1992), 117--123 (Russian); English transl.: J.\ Math.\ Sci.\ 
 195--198; DOI~10.1007/BF02366034.
 \bibitem{Kov} O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra},
 arXiv:math/0212129 (2002).
+\bibitem{BIK} W.~Burstein, A.~Iosevich, B.~Krause, \emph{Bourgain's $\Lambda(p)$ selection theorem: a greedy proof with polynomial
+failure bounds}, arXiv:2609.12566v1 (11 September 2026).
 \bibitem{Bou} J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math.\ \textbf{162}
 (1989), 227--245; DOI~10.1007/BF02392838.
 \end{thebibliography}

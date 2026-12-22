@@ -13,27 +13,28 @@
 #              sum th_i beta_i/x_i <= beta.
 # If (ii) is dropped (only the Carleson packing of the u(Q)/rho_Q is used, as in all proofs before 2026),
 # the supremum is infinite for every kappa: see also carleson_only() below for an explicit example.
-# usage: nice -n 10 python3 value_function.py kappa iterations [with|without]
+# usage: nice -n 10 python3 value_function.py kappa iterations [with|without] [log2 max rho] [file for g]   or   value_function.py carleson
 import sys
 import time
 import numpy as np
 from scipy.optimize import linprog
 
 
-def run(kappa, iters, superadd, Nr=9, tmax=1e9):
-    lr = np.arange(0, Nr + 1)                       # rho = 2^lr
-    rho = 2.0 ** lr
-    sig = np.concatenate([[0.0], 2.0 ** np.arange(-2, 6.01, 1.0)])      # sigma grid (linear interpolation, linear extrapolation)
-    lb = np.arange(0, 11, 1.0)                      # beta = 2^-lb / rho
+def run(kappa, iters, superadd, Nr=9, save=None):
+    """g is convex in sigma (a supremum of affine functions, one for each tree).  At the grid points sigma_k we keep the value and the
+    slope of ONE admissible tree; between grid points the larger of the two neighbouring tangent lines is used.  So every number
+    printed is attained by an actual tree with these data: a true lower bound of the supremum (no interpolation error in favour of the adversary)."""
+    rho = 2.0 ** np.arange(0, Nr + 1)
+    sig = np.array([0, .25, .5, .75, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 32, 64], float)
+    lb = np.arange(0, Nr + 3, 1.0)                  # beta = 2^-lb / rho
     X = 2.0 ** np.arange(-1.0, 3.01, 0.5)           # averages of the children relative to the parent
     nr, ns, nb = len(rho), len(sig), len(lb)
     R, B = np.meshgrid(rho, 2.0 ** (-lb), indexing='ij')
     beta = B / R
-    g = np.stack([-kappa / R + (2 * s + 1) * beta for s in sig], axis=1)     # (rho, sigma, beta)
-    base = g.copy()
+    g = np.stack([-kappa / R + (2 * s + 1) * beta for s in sig], axis=1)     # value (rho, sigma, beta)
+    sl = np.stack([2 * beta for s in sig], axis=1)                           # slope in sigma
+    base, base_sl = g.copy(), sl.copy()
     t0 = time.time()
-    hist = []
-    # child types
     ri, xi, bi = np.meshgrid(np.arange(nr), np.arange(len(X)), np.arange(nb), indexing='ij')
     ri, xi, bi = ri.ravel(), xi.ravel(), bi.ravel()
     x, rc, bc = X[xi], rho[ri], 2.0 ** (-lb[bi]) / rho[ri]
@@ -41,34 +42,35 @@ def run(kappa, iters, superadd, Nr=9, tmax=1e9):
     if superadd:
         rows.insert(2, x * (rc - 1))
     Aub = np.array(rows)
+    prev = None
     for it in range(iters):
-        new = np.empty_like(g)
+        new, new_sl = base.copy(), base_sl.copy()
         for k, s in enumerate(sig):
             sc = (s + 1) / x
-            # interpolate g in sigma (g is convex and increasing in sigma; linear interpolation is an upper bound inside the grid)
             j = np.clip(np.searchsorted(sig, sc, side='right') - 1, 0, ns - 2)
-            w = (sc - sig[j]) / (sig[j + 1] - sig[j])
-            val = (1 - w) * g[ri, j, bi] + w * g[ri, j + 1, bi]
+            v0 = g[ri, j, bi] + sl[ri, j, bi] * (sc - sig[j])
+            v1 = g[ri, j + 1, bi] + sl[ri, j + 1, bi] * (sc - sig[j + 1])
+            val = np.maximum(v0, v1)
+            sval = np.where(v0 >= v1, sl[ri, j, bi], sl[ri, j + 1, bi])
             c = -(x * val)
             keep = c < -1e-13
             if not keep.any():
-                new[:, k, :] = base[:, k, :]
                 continue
-            A = Aub[:, keep]
-            cc = c[keep]
+            A, cc, sk = Aub[:, keep], c[keep], sval[keep]
             for a in range(nr):
                 for b in range(nb):
                     rhs = [0.5, 1.0, beta[a, b]] if not superadd else [0.5, 1.0, rho[a] - 1, beta[a, b]]
                     r = linprog(cc, A_ub=A, b_ub=rhs, bounds=(0, None), method='highs')
-                    new[a, k, b] = base[a, k, b] + max(0.0, -r.fun)
-        d = np.abs(new - g).max()
-        g = new
+                    if -r.fun > 0:
+                        new[a, k, b] = base[a, k, b] - r.fun
+                        new_sl[a, k, b] = base_sl[a, k, b] + np.dot(r.x, sk)
+        g, sl = new, new_sl
         top = g[:, 0, :].max(axis=1)
-        hist.append(top.max())
-        print('it %2d  sup_beta g(rho=2^j, sigma=0):' % (it + 1), np.round(top, 4), ' change %.2e  (%.0f s)' % (d, time.time() - t0), flush=True)
-        if d < 1e-7 or time.time() - t0 > tmax:
-            break
-    return hist
+        inc = top - prev if prev is not None else top * np.nan
+        prev = top
+        print('it %2d  sup_beta g(rho=2^j, sigma=0):' % (it + 1), np.round(top, 3), ' increments', np.round(inc, 4), '(%.0f s)' % (time.time() - t0), flush=True)
+        if save:
+            np.savez(save, g=g, sl=sl, rho=rho, sig=sig, lb=lb, X=X)
 
 
 def carleson_only():
@@ -107,4 +109,4 @@ if __name__ == '__main__':
         sup = (len(sys.argv) < 4) or sys.argv[3] == 'with'
         Nr = int(sys.argv[4]) if len(sys.argv) > 4 else 9
         print('kappa = %g, superadditivity (ii): %s, rho <= 2^%d' % (kappa, sup, Nr))
-        run(kappa, iters, sup, Nr)
+        run(kappa, iters, sup, Nr, sys.argv[5] if len(sys.argv) > 5 else None)

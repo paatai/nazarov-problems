@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
   major 0, minor 9). No error in a theorem or in a proof was found. All fixes are in: `code_audit1/fixes.diff`, then `code_audit2/fixes_after1.diff`. After that only the abstract was shortened (no new statement).
 - **Paper:** "The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces", author line "Curated by Paata Ivanisvili", 21 pages.
 - **Target:** `targets/local-asymmetry-sharp` (problems N081 and N083(a)). The extensions E1 (measurable coefficients, every K) and E2 (log² in Theorem C) are now in the paper; they are verified in the target folder (hostile audit B and blind reconstruction B).
-- **Files:** `main.tex` (md5 1bbf9d0a4a85cb88a33687352ced3b05), `main.pdf` (md5 b4d48c1bca5d567e2d352133fd73d099). Compiled with `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes, no warnings. No code: the paper contains no numerics.
+- **Files:** `main.tex` (md5 c82d6375421ffbdd0b65290ab0ac7e92), `main.pdf` (md5 9fae0f1f5c3d1b495a899ddb20aae9cd) (version 1.1; version 1: 1bbf9d0a4a85cb88a33687352ced3b05, b4d48c1bca5d567e2d352133fd73d099). Compiled with `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes, no warnings. No code: the paper contains no numerics.
 - The rest of this file describes draft 1 (before the audits); the numbering of some statements has changed since.
 
 ## Map from the paper to the sources
@@ -87,3 +87,8 @@ and those of Ahl and AIM from BA. Bers' §10 was seen on the journal's site.
 ## Third reader (after the merge; 21 December 2026, 17:51 PT)
 
 A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 2f36fc9af7b66273cc91a2eccb07ea01). Verdict: **CONFIRMED WITH CORRECTIONS**. Corrections applied: C1 (the item "Higher dimensions" of the open problems now states the result of the companion paper `positivity-volume-analytic`; new reference [Iv2]), C2 (what Donnelly and Fefferman state) and C3 (sharpness of Theorem C on larger discs). No theorem or proof was changed.
+
+## Version 1.1 (status of [KX])
+
+- 21 December 2026, 22:32 PT: **Version 1.1 (one sentence only).** The paper said that an unrefereed preprint of Kukavica and Xu claims that the factor √log|x| in the theorem of Logunov, Malinnikova, Nadirashvili and Nazarov is necessary.
+  The proof has been checked independently twice since (sheet N097), and the sentence now says that they show it. No theorem or proof changed. Exact old and new text: `REVISIONS.md`. 21 pages, clean log. The paper stays FINAL.

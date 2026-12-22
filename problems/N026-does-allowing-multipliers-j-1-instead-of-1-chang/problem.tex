@@ -60,7 +60,7 @@ Is $C_{[-1,1]}(Q)=C_{\pm}(Q)$ for every $Q$? (Weaker form: are they comparable w
 \sup_{|\varepsilon_J|\le1}\|T_\varepsilon\|_{L^{1,\infty}}\le2\Bigl(2+\log2\sum_{k\ge1}k2^{-k}\Bigr)\sup_{\varepsilon_J=\pm1}\|T_\varepsilon\|_{L^{1,\infty}}=4(1+\log2)\sup_{\varepsilon_J=\pm1}\|T_\varepsilon\|_{L^{1,\infty}}
 \]
 (\cite{NRVV18}, \S2.6, stated for Lebesgue measure). The lemma holds on any measure space, so the same bound holds with $w\,dx$: $C_{[-1,1]}(Q)\le4(1+\log2)\,C_\pm(Q)$.
-\item \emph{Growth.} Both are $\asymp Q\log(e+Q)$: the upper bound $cQ\log Q$ is due to Lerner, Ombrosi and P\'erez \cite{LOP} (as stated in \cite{NRVV18}, Theorem~1.2); the lower bound for $\pm1$ transforms is Os\k{e}kowski's \cite{Os21}: if $w\{T_\varepsilon f\ge1\}\le\varphi([w]_{A_1})\int|f|w$ for all signs, then $\liminf_{c\to\infty}\varphi(c)/(c\log c)\ge1/432$. (The source's motivation, upgrading its exponent $2/7$ to $\pm1$ transforms, is therefore moot.)
+\item \emph{Growth.} Both are $\asymp Q\log(e+Q)$: the upper bound $cQ\log Q$ is due to Lerner, Ombrosi and P\'erez \cite{LOP} (as stated in \cite{NRVV18}, Theorem~1.2), and Os\k{e}kowski \cite[Theorem~5.3]{Os17} proves it by explicit Bellman functions directly for all multipliers with values in $[-1,1]$, without comparing the two constants; the lower bound for $\pm1$ transforms is Os\k{e}kowski's \cite{Os21}: if $w\{T_\varepsilon f\ge1\}\le\varphi([w]_{A_1})\int|f|w$ for all signs, then $\liminf_{c\to\infty}\varphi(c)/(c\log c)\ge1/432$. (The source's motivation, upgrading its exponent $2/7$ to $\pm1$ transforms, is therefore moot.)
 \item \emph{Exact equality without weights} ($w\equiv1$): \cite{NRVV18}, Corollary~2.7, via the exact Bellman function (``the fact of this coincidence is absolutely not evident''); see also Reznikov and Volberg \cite{RV}.
 \item \emph{What remains (why PARTIALLY SOLVED).} Exact equality $C_{[-1,1]}(Q)=C_\pm(Q)$ in the weighted case.
 \item \emph{Most recent confirmation of openness:} none; no paper after 2019 addresses exact equality with weights (openness check, 2026-12-06).
@@ -74,6 +74,7 @@ No progress yet.
 \bibitem{NRVV18} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of martingale transform}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958.
 \bibitem{SW} E.~M. Stein and N.~J. Weiss, \emph{On the convergence of Poisson integrals}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{140} (1969), 35--54.
 \bibitem{LOP} A.~K. Lerner, S.~Ombrosi and C.~P\'erez, \emph{$A_1$ bounds for Calder\'on--Zygmund operators related to a problem of Muckenhoupt and Wheeden}, Math.\ Res.\ Lett.\ \textbf{16} (2009), no.~1, 149--156.
+\bibitem{Os17} A.~Os\k{e}kowski, \emph{Weighted inequalities for martingale transforms and stochastic integrals}, Mathematika \textbf{63} (2017), no.~2, 433--450; DOI 10.1112/S0025579316000322.
 \bibitem{Os21} A.~Os\k{e}kowski, \emph{Explicit counterexamples to the weak Muckenhoupt--Wheeden conjecture}, Math.\ Z. \textbf{298} (2021), 1727--1734; DOI 10.1007/s00209-020-02656-9.
 \bibitem{RV} A.~Reznikov and A.~Volberg, \emph{The weak type estimates of two different martingale transforms coincide}, in: Analysis of Operators on Function Spaces, Trends in Mathematics, Birkh\"auser, 2019, 259--274; DOI 10.1007/978-3-030-14640-5\_11.
 \end{thebibliography}

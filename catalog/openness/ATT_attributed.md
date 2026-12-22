@@ -152,7 +152,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 
 ### ATT-hns-endpoint-local-smoothing: Endpoint ($\varepsilon=0$) local smoothing for the wave equation
 - Statement: For $d\ge2$ and $p>\frac{2d}{d-1}$, does $\big(\int_1^2\|e^{it\sqrt{-\Delta}}f\|_{L^p(\mathbb R^d)}^p\,dt\big)^{1/p}\le C_p\|f\|_{L^p_{\sigma_p}}$ hold with $\sigma_p=\frac{d-1}2-\frac dp$, i.e. with no $\varepsilon$-loss?
-- Status: STILL OPEN
+- Status: PARTIALLY SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - Heo–Nazarov–Seeger, Acta Math. 206 (2011), prove the endpoint for $d\ge4$, $p>\frac{2(d-1)}{d-3}$.
   - The $\varepsilon$-loss conjecture (P062-Q2) is UNCLEAR in `E2_approx_fourier.md`, because of an unrefereed, machine-generated October 2026 preprint that claims it in all dimensions. That preprint's main theorem keeps the $\varepsilon$-loss, and per E2 its §8 shows that the endpoint fails for $p\le p_c=\frac{2d}{d-1}$, outside the conjectured range. This item is therefore unaffected, and there is no conflict with E2.
@@ -168,6 +168,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
   - E2's searches for P062: OpenAlex citing works of HNS 75; arXiv `ti:"local smoothing"` 110.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the HNS summation needs $\ell^p$-decoupling with a power gain, available only in high dimensions; in $d=2,3$ no $\varepsilon$-free estimate of this strength exists;
   suggested angle=feed current decoupling bounds (Bourgain–Demeter, Gan–He–Li–Wu) into the HNS endpoint argument to enlarge the range in $d\ge4$.
+- 2026-12-21: STILL OPEN → **PARTIALLY SOLVED (preprint): d = 2 solved, all p > 4.** Lemma 13.1 of X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`) replaces Lemma 6.2 of Heo–Nazarov–Seeger (Acta 2011) for d = 2, and their Section 10 then gives the endpoint; written out in both check reports. Open: d = 3, p > 3; d ≥ 4, 2d/(d−1) < p ≤ 2(d−1)/(d−3).
 
 ### ATT-nps-doubling-index-conjecture: Average doubling index of Laplace eigenfunctions on surfaces (strong form ≡ P034-Q6 / P067-Q13 / P132-Q3)
 - Statement: On a closed smooth surface, cover $M$ by $\sim\lambda$ discs $B_i$ of radius $C\lambda^{-1/2}$, centred on the nodal set of $\varphi_\lambda$ and with bounded overlap.

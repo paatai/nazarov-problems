@@ -57,6 +57,6 @@ if __name__ == "__main__":
     ps = [1.2, 1.5, 3., 4., 6.]
     print("p =", ps)
     print("radial control (f0 without the two bubbles), I(t):", {t: np.round(I(t, ps, bubbles=False), 11).tolist() for t in (.01, .1)})
-    for t in [1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2, .06, .1, .2]:
+    for t in [3e-3, 1e-2, 3e-2, .06, .1, .2, .5, 1., 2., 4.]:
         v = I(t, ps)
         print(f"t={t:<7} I(t) =", " ".join(f"{a:12.5e}" for a in v), "   ratio to large-t prediction:", " ".join(f"{a/predict(t,p):7.3f}" for a, p in zip(v, ps)), flush=True)

@@ -7,11 +7,14 @@ the fixes of both. The target `targets/cube-poincare-duality/` passed its hostil
 
 - Title: *The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2*. Problems N207 and N205.
 - 18 pages, 21 references.
+- Current version: 1.1 (two status sentences on the case p = 1; see the last section and `REVISIONS.md`).
 
 | file | md5 |
 |---|---|
-| `main.tex` | `ee3e41d0c9aabb0e2875fb313ef89fb1` |
-| `main.pdf` | `629b7584faa71b2f3a925ca68a99fbfa` |
+| `main.tex` (version 1.1) | `86074e1c28e175bbfbba13ecfbab112a` |
+| `main.pdf` (version 1.1) | `8e1dddab3ad93f8a41ccfc5f9b4c77f0` |
+| `main.tex` of version 1, read by the third reader | `ee3e41d0c9aabb0e2875fb313ef89fb1` |
+| `main.pdf` of version 1 | `629b7584faa71b2f3a925ca68a99fbfa` |
 | `main.tex` of draft 1, the audited version | `8d922ee8f3515b0ea9e0be4a94f80827` |
 
 Build: pdfTeX (TeX Live 2023), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in this folder: 0 errors, 0 warnings, no undefined references,
@@ -124,3 +127,9 @@ with a full density proof (§6.1, Step 2). F5 applied (§1.5, §6.2). F6 applied
 ## Third reader (after the merge; 21 December 2026, 17:51 PT)
 
 A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 bc0b147a405e4bab63a7413339f22233). Verdict: **CONFIRMED**. Corrections applied: none.
+
+## Version 1.1 (status of the case p = 1)
+
+- 2026-12-21 22:45 PT: **Version 1.1 (two sentences only).** §1.2 and Remark 7.2 said that T₁ = √(2/π), and the bound √(π/2) for ‖Tg‖_∞/‖g‖_∞, are claimed in unrefereed preprints. The proof has been checked
+  since by two readers of this project (sheet N206). The two sentences now say so, name Tomar first, and state the consequence c_p ≥ (2/π)^((4−3p)/2) without "would". No theorem, proof or number changed;
+  no new reference. Exact old and new text: `REVISIONS.md`. `main.tex` md5 86074e1c28e175bbfbba13ecfbab112a, `main.pdf` 18 pages, md5 8e1dddab3ad93f8a41ccfc5f9b4c77f0; clean log. The paper stays FINAL.

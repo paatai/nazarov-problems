@@ -2,141 +2,165 @@ Curated by Paata Ivanisvili
 
 # Second check, N157 (d >= 3), annulus manuscript, checker B
 
-**Status of this file: THIRD VERSION, Monday 21 December 2026, 22:36 PT. Sections 1-9 were written before any other check of this manuscript (or the block N157 of `sweep2_F.md`) was read; Section 10 (comparison) is still to come.** One exception, for the record: while I was looking for the correct source I ran a search for the author's name in `sweep2_F.md` and saw single truncated lines of that file (server, title, date, and the remark that the general case would follow from Theorem 3.1).
+Monday 21 December 2026, Pacific time. Order of work: the manuscript was read completely, and the verdict on its text, the table of Section 5 and Sections 8-9 were written down (22:36 PT) before I opened the first reading (`sweep2_F.md`) or the check of N158. (While looking for the source I had seen single truncated lines of `sweep2_F.md`: server, title, date, and the remark that the case of general m should follow.) The files `second_check_N157_annulus_A.md` and `second_check_N157_plane_*.md` were not opened.
 
 ## 1. Verdict
 
-* **The text: COMPLETE AND CORRECT AS FAR AS I CAN SEE, but only as a conditional theorem: (LS) + (RS) ==> Theorem A.** I found no gap and no counterexample inside the manuscript.
-* **The two inputs are not established results.** (LS) is the local smoothing conjecture for the wave equation at the critical exponent q = 2d/(d-1) with a logarithmic loss (it contains Sogge's conjecture, problem N158, hence Bochner-Riesz, restriction and Kakeya in R^d). (RS) is the reverse square function estimate for the cone in R^{d+1} at the same exponent. Both are quoted from unrefereed preprints of October/November 2026; the source of (RS) is itself stated under the assumption of the first preprint. The manuscript calls them "known estimates".
-* **N157, d >= 3: CLAIMED, NOT CONFIRMED (conditional on N158 and on (RS)).** The condition cannot be avoided by a small change: Theorem A implies the Bochner-Riesz conjecture in R^d.
-* **Unconditional part (my observation, not in the manuscript, Section 8):** if (LS) and (RS) are replaced by the l^2 decoupling theorem of Bourgain-Demeter, the same proof gives Theorem A for d >= 3 and 1 < p < 2(d+1)/(d+3) (for d = 3: p < 4/3). This would be new for every d >= 3; it needs its own audit.
+* **The text: COMPLETE AND CORRECT AS FAR AS I CAN SEE.** What it proves is an implication, (LS) + (RS) ==> Theorem A. No gap and no counterexample found.
+* **It is not self-contained, and it does not say so clearly.** The two "known estimates" are recent and unrefereed:
+  * (LS) critical local smoothing for the wave equation at q = 2d/(d-1), loss a power of log R. This is (slightly more than) Sogge's conjecture in R^d, i.e. N158; it contains Bochner-Riesz, restriction and Kakeya. Status in this project: `second_check_N158.md` found the proof of the manuscript of 25 October 2026 complete.
+  * (RS) the reverse square function estimate for the cone in R^{d+1} at the same q (F. Temur, arXiv:2611.07085). It is stated there under the assumption of the October manuscript, and I know of no other check of it. **I checked the endpoint case, which is all that is used (Section 6): VALID, on the basis of the N158 proof.**
+* **N157, d >= 3, m supported in an annulus. My verdict as one checker: SOLVED (unrefereed)** - a chain of three unrefereed manuscripts, in which I see no gap. By the rule of two checks this cannot be recorded yet: (RS) has been checked only once in this project as far as I know (by me), and check A has to agree. Until then: CLAIMED.
+* **More than is claimed (Section 8, my arguments, short, not audited):** the same proof gives N157 for all bounded radial m (d >= 3), and for d >= 4 also N160, N219 and N159(b) in the full range. For d = 3 these three stay open.
+* **Independent of all 2026 estimates (Section 9, my observation, not audited):** with l^2 decoupling (Bourgain-Demeter, refereed) in place of (LS) and (RS) the argument of the manuscript still gives everything above for 1 < p < 2(d+1)/(d+3); for d = 3 this is p < 4/3 (known before: 13/12, restricted strong type).
 
 ## 2. Source and provenance
 
 * Xudong Lai, *Radial Fourier multipliers on a fixed annulus*, 37 pp., manuscript dated 17 December 2026.
-* **The number in my task is not an arXiv number.** arXiv:2612.04130 is an unrelated paper on fluid droplets. The manuscript is on the preprint server Hexagon: hexagonmath.org/2612.04130v2. Versions v1 and v2, both of 19 December 2026; the TeX sources are identical (same md5), only the version label on the PDF differs.
-* Unrefereed. Automated assistance disclosed by the author. The server record says: text "a mix of human-written and AI-generated", human understanding "some parts".
-* No withdrawal, objection or later citation found (three days after posting).
+* **The number given in the task is not an arXiv number.** arXiv:2612.04130 is an unrelated paper on fluid droplets. The manuscript is on the preprint server Hexagon, hexagonmath.org/2612.04130v2. Versions v1 and v2, both of 19 December 2026, with identical TeX source (md5 of the archive 6bc3c9a5...); only the version label on the PDF differs.
+* Unrefereed. Automated assistance disclosed by the author. The server record says: text "a mix of human-written and AI-generated", human understanding "some parts". The source of (LS) is automatically generated (disclosed), with a formal proof (see the N158 check).
+* No withdrawal, objection or citation found.
 
 ## 3. The exact theorem, and the match with the sheet
 
-> **Theorem A.** Let d >= 3 and 1 < p < 2d/(d+1). Then ||P_chi(H*f)||_p <= C(p,d,chi) ||H||_p ||f||_p for every radial H in L_p(R^d) and every f in L_p(R^d). Consequently, for radial multipliers supported in A = {a <= |xi| <= b}, ||T_m||_{L_p -> L_p} is comparable to ||F^{-1}m||_p.
+> **Theorem A.** Let d >= 3 and 1 < p < 2d/(d+1). Then ||P_chi(H*f)||_p <= C(p,d,chi) ||H||_p ||f||_p for every radial H in L_p(R^d) and every f in L_p(R^d). Consequently, for radial multipliers supported in A, ||T_m||_{L_p -> L_p} is comparable to ||F^{-1}m||_p.
 
-(P_chi = Fourier multiplier with a smooth cutoff chi supported in a compact annulus.) Theorem 3.1 is the version with a measure mu instead of f and the norm (sum over unit cells of |mu|(cell)^p)^{1/p}.
+Here A = {a <= |xi| <= b}, and P_chi is the Fourier multiplier with a smooth cutoff chi supported in a compact annulus. Theorem 3.1: the same with a measure mu instead of f and the norm (sum over unit cells of |mu|(cell)^p)^{1/p}.
 
 | Point | Question on the sheet | Manuscript |
 |---|---|---|
-| dimension | every d >= 2 | every d >= 3; d = 2 is excluded (last remark of Section 9) |
-| p | 1 < p < 2d/(d+1) | the same, open interval; nothing at p = 2d/(d+1) |
-| multipliers | (i) all bounded radial m; (ii) in particular m supported in an annulus | only (ii) |
-| condition | \hat m in L^p, necessary and sufficient | the same, with comparable norms; necessity is the trivial test with a Schwartz function |
-| type of estimate | strong type (p,p) | strong type (p,p) |
-| conditional? | - | yes, on (LS) and (RS); this is not said in the statement |
+| dimension | every d >= 2 | every d >= 3; d = 2 excluded (end of Section 9) |
+| p | 1 < p < 2d/(d+1) | the same open interval. It is optimal: for 2d/(d+1) <= p <= 2 the statement is false (kernel of size r^{-(d+1)/2} with phase e^{2 pi i r} on 1 <= r <= R: norm at most C(log R)^{1/p}, multiplier of size log R) |
+| multipliers | all bounded radial m; "in particular" m supported in an annulus | only m supported in an annulus |
+| condition | F^{-1}m in L^p, necessary and sufficient | the same, with comparable norms; necessity is the test with one Schwartz function |
+| type | strong type (p,p) | strong type (p,p) |
 
-So the statement answers the second ("in particular") half of the question for d >= 3. The first half (all radial m) is not claimed, but follows from the proof (Section 7).
+So the stated theorem answers the "in particular" half for d >= 3. For the other half see Section 8, (C1).
 
-## 4. Idea of the proof, and where the range of p is used
+## 4. How the proof works; where the range of p is used
 
-1. Discretize: sums of c(y,r) F_{(y,r)}, |c(y,r)| <= |g(y)h(r)|, where F_{(y,r)} is a smoothed sphere (3.2). For each height 2^j and each density u (number of parameters in a ball of radius D <= L is at most 2uD) one gets the set S_L of parameters with radius about L.
-2. Level sets (9.2), with p_0 = 2d/(d+1), Lambda = (2u)^{1/p_0}: for lambda < Lambda the support is small (Heo-Nazarov-Seeger covering). For lambda >= Lambda put U ~ lambda^{p_0} >= 2u and E = lambda^{2-p_0}.
-3. Radii below a fixed power of U: (LS), with a loss of a power of log U only.
-4. Radii above it: near a fixed parameter the spheres are translates phi(t - r - <y,omega>). Proposition 5.1 splits the sum by smooth angular masks into a part with L_1 norm <= U^delta E^{-s} N, and parts with local L_2 norm^2 <= U^delta E N, s = (d-1)/2. The masks depend on (y,r) only at low frequency in parabolic coordinates; this is why (RS) keeps the L_{p_0} bound, and why the L_2 parts keep their orthogonality for distant parameters.
-5. Distant pairs: for d >= 4 the decay |P-P'|^{-s}, s > 1, and the density suffice. For d = 3, s = 1, a logarithm would be lost; Sections 6-7 gain a power from the product structure of g(y)h(r) (incidences of shells) and from an induction over groups of radius scales.
-6. Sum over the level, then over j (the largest j dominates at each point), then over u.
+1. Discretization: sums of c(y,r)F_{(y,r)}, |c(y,r)| <= |g(y)h(r)|, F_{(y,r)} = smoothed sphere (3.2). For a height 2^j and a density u (at most 2uD parameters in a ball of radius D <= L) let S_L be the parameters with radius about L.
+2. Level sets (9.2), p_0 = 2d/(d+1), Lambda = (2u)^{1/p_0}. For lambda < Lambda the support is small (Heo-Nazarov-Seeger covering). For lambda >= Lambda put U ~ lambda^{p_0} >= 2u, E = lambda^{2-p_0}.
+3. Radii below a fixed power of U: (LS), loss a power of log U.
+4. Larger radii: near a fixed parameter the spheres are translates phi(t - r - <y,omega>). Proposition 5.1 splits the sum by smooth angular masks into a part with L_1 norm <= U^delta E^{-s}N and parts with local L_2 norm^2 <= U^delta E N, s = (d-1)/2. In parabolic coordinates the masks have low frequency; so (RS) keeps the L_{p_0} bound, and the L_2 parts stay almost orthogonal for distant parameters. This replaces truncation at a height, and is the new idea.
+5. Distant pairs: for d >= 4 the decay |P-P'|^{-s}, s > 1, and the density suffice. For d = 3 (s = 1) one would lose log L; Sections 6-7 gain a power from the product g(y)h(r) (incidences of shells) and an induction over groups of radius scales.
+6. Summation over levels, over j (the largest j dominates at each point) and over u.
 
-**Where p < 2d/(d+1) is used.** (a) In the last summation: the factor for density u is u^{1/p_0 - (1-delta)/p}; it is summable iff p < p_0(1-delta). The sum over levels above Lambda needs the same, the sum below Lambda needs p > 1. (b) The number p_0 itself comes from the exponent q = 2d/(d-1) in (LS), (RS): the recursion m -> (m^2/E)^{1/q} has the fixed point E^{-1/(q-2)} = E^{-s}, and lambda^{-1}E^{-s} = lambda^{-2}E = lambda^{-p_0} exactly for this q. For p > p_0 the statement is false (focusing example, Section 6), and the proof fails at (a). (c) d >= 3 is used in (5.12)-(5.15): the row sum of H^{1-s} is bounded only for s >= 1.
+**Exact places where p < 2d/(d+1) is used.** (a) Section 9.3: the density u contributes u^{1/p_0-(1-delta)/p}, summable iff p < p_0(1-delta); the levels above Lambda need the same condition, those below need p > 1. (b) p_0 itself comes from q = 2d/(d-1) in (LS), (RS): the recursion m -> (m^2/E)^{1/q} has the fixed point E^{-1/(q-2)} = E^{-s}, and lambda^{-1}E^{-s} = lambda^{-2}E = lambda^{-p_0} only for this q. (c) d >= 3 is used in the row sum of H^{1-s} after (5.15): bounded (up to a logarithm) only for s >= 1.
 
-**Is an open conjecture assumed?** Yes, openly, but not flagged as such: (LS) with any loss R^eps is equivalent to Sogge's conjecture in R^d (interpolate with p = 2 and p = infinity). A loss R^eps instead of the logarithm would also be enough for the whole proof (choose eps after the number k of iterations), so the manuscript needs exactly N158 at the critical exponent, plus (RS).
+**Is an open conjecture assumed?** Yes: (LS), even with a loss R^eps, is equivalent to Sogge's conjecture in R^d (interpolate with p = 2 and p = infinity). This cannot be avoided for the full range, since Theorem A implies the Bochner-Riesz conjecture in R^d. A loss R^eps in (LS) and (RS) would suffice (choose eps after the number k of steps).
 
 ## 5. Table of the proof
 
-s = (d-1)/2, p_0 = 2d/(d+1), q = 2d/(d-1). "Re-derived" means that I did the computation again on paper.
+s = (d-1)/2, p_0 = 2d/(d+1), q = 2d/(d-1). Every computation listed was done again by me.
 
 | Item | Verdict | What I checked |
 |---|---|---|
-| (LS), Section 2.1 | INPUT, NOT PROVED (claimed in an unrefereed preprint, its Theorem 1.2) | Statement compared with the source and with an expository note (arXiv:2611.30274v2, Thm 1.2): same exponent, loss [log(2+N)]^{2/q}. Rescaling from [1,2] at frequency R to [R,2R] at frequency 1: factor R^{(d+1)/q - d/q} = R^{1/q}. Correct. |
-| (RS), Section 2.2 | INPUT, NOT PROVED (claimed in arXiv:2611.07085, Theorem 1, which begins "Assume the October local-smoothing and auxiliary-energy inputs") | Match with n = d, R = D^2: sectors of width 1/D, thickness 1/D^2, loss log^{5/q}, arbitrary functions with these supports, fixed enlargements allowed. The focusing example shows that the exponent is critical and consistent. |
-| Lemma 2.1 (sphere transform) | VALID | Re-derived; for d = 3 the amplitudes are constants (-i and i), no error term. |
-| Lemma 2.2 (one dyadic shell) | VALID given (LS) | Duality, Hoelder in r; s + 1/q = (d-1)/p_0, so the powers of R cancel. |
-| Sections 3.1-3.2 (Theorem 3.1 => Theorem A; discretization) | VALID | Random centers in cells, 3^d colors, r = l + w; Hoelder in w. The estimate is needed and proved for all coefficients with modulus <= abs(g(y)h(r)). |
-| Section 3.3, (3.3)-(3.6) | VALID | (3.5): sum over j <= i+3 of 2^{j(p-1/10)} converges; covering by triples of disjoint balls: sum of radii <= 2 #E~_L / u. |
-| Lemma 4.1 (flat extension) | VALID given (LS) | Transplantation to a sphere of radius R = (100Z)^{4d+10}: phase error Z^2/R; exponent -s + 1/q + (d-1)/q = 0; log R ~ log Z. |
-| (4.3)-(4.4) (parabolic coordinates) | VALID | Re-derived; also tested on 20000 random data in d = 3..6 (relative error 8e-16). |
-| Lemma 4.2 (angular masks) | VALID given (LS), (RS) | Fourier support after removing the masks 1..i-1: the masks l >= i shift the frequency by O(1/D_i) transversally and O(1/D_i^2) normally, because the caps of l and i meet; the shift of the weight is c/Z <= c/D_i^2. Order of steps is right: (RS) at D_1, drop b_1 in the square function, vector valued (RS) at D_2, and so on. Random signs for 2 <= q <= 4. |
-| Prop. 5.1, scales (5.4), (5.5) for i = 1 | VALID | Z_0 = 1 is the triangle inequality. All scales are fixed powers of U. |
-| Prop. 5.1, masses (5.6)-(5.8) | VALID | omega-derivatives of phases and of old masks cost Z/D; the additional mass (Z/D)L_{C,n} has total <= U^{-4s}N <= mN. |
-| Prop. 5.1, new mask (5.9)-(5.10) | VALID | Dense points lie at distance >= 2H_j - 4 from the complement of 5B_j; tails O(U^{-K}) because H_j >= 100U^eps. |
-| Prop. 5.1, retained part (5.2), (5.11) | VALID | The preimage of 7B_j has diameter O(D^2 T) <= Z_i; the measure of the exceptional sets is <= (m/A)N; Hoelder with (4.6) gives (m/A)^{1/q}N = (m^2/E)^{1/q}N. |
-| (5.12) (oscillatory integral) | VALID | Stationary phase with a nondegenerate Hessian (>= identity, uniformly in D). Numerically for d = 3: sup of R times the integral = 0.53 for R = 5, 10, 20, 40, 80; rapid decay if the coefficient of the curvature is small. |
-| Prop. 5.1, removed part (5.3), (5.13)-(5.15) | VALID | The Taylor expansion to a fixed high order keeps the cancellation in a_P; (5.15) is an identity because the profile phi_{i-1} has transform 1 near the needed frequencies; row sums at a non-dense point: A(H_0 + sum of H^{1-s}) <= A U^eps log U for s >= 1; A m = E. **This is the place where d >= 3 is needed.** |
-| Lemma 6.1 (groups) | VALID | At most two groups for each center index; many groups force a pair (y,r) of very large height, whose weight 2^{(i-j)/10} pays for m_0^2 P_0. |
-| Lemma 6.2 (three shells, d = 3) | VALID | Re-derived; numerical maximization of the volume for D = 10^2..10^5: the quotient by D^{7/2} l^{-3} stays bounded. |
-| Lemma 6.3 (incidences) | VALID | Triple counting + coloring. Tested on structured sets (axis x circle, two lines, planar patch x sphere, random), D up to 3200: always true with a margin >= 11. |
-| Lemma 6.4 (gain D^{-1/40}) | VALID | Two bounds for a pair of groups: factor D^{-1/20}N_* (incidences) and N_*^{-1} (sum over radii first); geometric mean. Needs that a completed product stays in the set counted by (3.3): this is where g(y)h(r) is essential. Exponents 7/6 - 19/20 = 13/60, 13/60 + 2/3 < 19/20. |
-| (7.1)-(7.5) (groups of scales) | VALID | All numerical inequalities between alpha = 10^{-4}, beta_0, c_*, B_*, omega_0 recomputed. |
-| Prop. 7.1, dense part (7.7)-(7.8) | VALID | Area of bad directions by Chebyshev; triple counting with t^alpha neighbours against t^{alpha/2} admissible points. |
-| Lemma 7.2 | VALID | Near pairs t^{alpha}/w; far pairs by (6.5); later groups by the induction hypothesis at the smaller scale v, and the sum of v^{-c_*} over v >= t^{10^4} converges, so the bound does not depend on the number of scales. No circularity: only groups after that of t are used. |
-| Prop. 7.1, end of induction (7.12)-(7.15) | VALID | (7.15) re-derived and checked by direct quadrature in R^3 (six random cases, six digits, sign included). Constant: C(1 + sqrt(1+A_0)) <= A_0. |
-| (7.16) | VALID | Contacts by (7.6), other pairs by (7.11) with w = 1. |
-| (8.1), (8.2) (return to spheres) | VALID | Checked numerically for d = 3, 4, 5; error O(1/r). Flat approximation error Z^2/L. |
-| Lemma 8.1 (scalar products) | VALID | Jacobian in the coordinates (abs(x-y), abs(x-z)); derivatives cost 1/delta; phi has vanishing moments. Numerically (d = 3, with angular amplitudes): size r rho/D at tangency, 1e-7 at gap 20. |
-| Lemma 8.2 (all distant pairs) | VALID | D^{2J_1} u X^{-1/40} <= 1 by the choice X = (UD)^B; scales t < L: u t^{1-s} (d >= 4), (6.6) and (7.16) (d = 3). |
-| Lemma 9.1 | VALID given (LS) | As Lemma 2.2, with sampling. |
-| (9.2)-(9.6) (level sets) | VALID | E <= U^{1/d}; losses are powers of log U and U^delta, i.e. lambda^{O(delta)}; no dependence on the largest radius or on u for lambda >= Lambda. |
-| Section 9.3 (summation) | VALID | Exponent of u: 1/p_0 - (1-delta)/p < 0. |
-| Theorem 10.1, Lemmas 10.2, 10.3 (shell condition, d >= 2) | VALID given (LS) | Lemma 10.2: reduction to the flat model for radii > (100D)^{4d+10}, random rotations, n^eps by pigeonholing; Lemma 10.3: stopping argument with p < r. Here too a loss R^eps in (LS) suffices, so for d = 2 this theorem is unconditional (Guth-Wang-Zhang). Not needed for Theorem A. |
+| (LS), Section 2.1 | INPUT; see Section 6 | Same exponent and loss as Theorem 1.2 of the source and of arXiv:2611.30274v2. Rescaling to [R,2R] at frequency 1: factor R^{(d+1)/q-d/q} = R^{1/q}. |
+| (RS), Section 2.2 | INPUT; see Section 6 | Same as Theorem 1, (1.2), of the source with n = d, R = D^2: width 1/D, thickness 1/D^2, log^{5/q}, arbitrary functions with these supports, fixed enlargements allowed. |
+| Lemma 2.1 | VALID | Endpoint contributions; for d = 3 the amplitudes are constants. |
+| Lemma 2.2 (one shell) | VALID given (LS) | Duality, Hoelder in r; s + 1/q = (d-1)/p_0. |
+| Sections 3.1-3.2 | VALID | Random centers, 3^d colors, r = l + w. All coefficients with modulus at most abs(g(y)h(r)) are needed and allowed. |
+| Section 3.3, (3.3)-(3.6) | VALID | Weights 2^{(i-j)/10}: the sum over j converges as 1/10 < p; disjoint balls: sum of radii <= 2#E~_L/u. |
+| Lemma 4.1 | VALID given (LS) | Transplantation to radius R = (100Z)^{4d+10}: phase error Z^2/R; exponent -s+1/q+(d-1)/q = 0; log R ~ log Z. |
+| (4.3), (4.4) | VALID | Also 20000 random tests, relative error 8e-16. |
+| Lemma 4.2 (masks) | VALID given (LS), (RS) | The masks l >= i shift frequencies by O(1/D_i) transversally and O(1/D_i^2) normally, because the caps meet; weight: 1/Z <= 1/D_i^2. Order: (RS) at D_1, drop b_1, vector valued (RS) at D_2, and so on. Random signs for 2 <= q <= 4. |
+| Prop. 5.1: masses (5.6)-(5.8) | VALID | omega-derivatives cost Z/D; the extra mass (Z/D)L_{C,n} has total <= U^{-4s}N <= mN. |
+| Prop. 5.1: new mask (5.9), (5.10) | VALID | Tails O(U^{-K}), since all selected radii are >= 100U^eps. |
+| Prop. 5.1: retained part (5.2), (5.11) | VALID | Preimages of 7B_j have diameter O(D^2T) <= Z_i; exceptional measure <= (m/A)N; Hoelder with (4.6): (m/A)^{1/q}N = (m^2/E)^{1/q}N. |
+| (5.12) | VALID | Hessian >= identity uniformly in D. Numerically (d = 3): R times the supremum = 0.53 for R = 5,...,80; rapid decay for small curvature coefficient. |
+| Prop. 5.1: removed part (5.3), (5.13)-(5.15) | VALID | Taylor expansion of high order keeps the cancellation in a_P; (5.15) is exact by the choice of phi_{i-1}; row sum at a non-dense point <= A U^eps log U for s >= 1; A m = E. |
+| Lemma 6.1 | VALID | Many groups force a pair (y,r) of very large height, which pays for m_0^2 P_0. |
+| Lemma 6.2 | VALID | Numerical maximization, D = 10^2,...,10^5: quotient by D^{7/2}l^{-3} bounded. |
+| Lemma 6.3 | VALID | Triple counting. Tests (axis x circle, lines, patch x sphere, random; D <= 3200): margin >= 11. |
+| Lemma 6.4 | VALID | min(D^{-1/20}N_*, 1/N_*) <= D^{-1/40}. Uses that completed products stay in the set counted in (3.3): here g(y)h(r) is essential. |
+| (7.3)-(7.5), Prop. 7.1, Lemma 7.2 | VALID | All numerical inequalities recomputed. Induction only over groups after that of t: not circular; the sum of v^{-c_*} over v >= t^{10^4} converges, so no dependence on the number of scales. C(1+sqrt(1+A_0)) <= A_0. |
+| (7.15) | VALID | Direct quadrature in R^3, six random cases, six digits, sign included. |
+| (8.1), (8.2) | VALID | (8.1) tested for d = 3, 4, 5. |
+| Lemma 8.1 | VALID | Bipolar coordinates, h^2 <= C(vw/D)delta; tested with angular amplitudes (size r rho/D at tangency, 1e-7 at gap 20). |
+| Lemma 8.2 | VALID | D^{2J_1}uX^{-1/40} <= 1 by the choice of X; other scales: u t^{1-s} (d >= 4), (6.6) and (7.16) (d = 3). |
+| Lemma 9.1, (9.2)-(9.6), Section 9.3 | VALID (9.1 given (LS)) | E <= U^{1/d}; losses lambda^{O(delta)}; no dependence on the largest radius. |
+| Theorem 10.1, Lemmas 10.2, 10.3 (d >= 2) | VALID given (LS) | Not needed for Theorem A. A loss R^eps suffices, so for d = 2 it is unconditional by Guth-Wang-Zhang. |
 
-**Small remarks (no effect on correctness).** (1) The abstract and Theorem A should say that the result depends on two unrefereed preprints. (2) In Lemma 6.4 the density is used on balls of radius l = D^{19/20} with D up to 20L; for small L cover them by O(1) balls of radius L. (3) In Section 3.3 "the supremum is at least one" uses the ball of radius 1 at P.
+Small remarks, no effect: the abstract and Theorem A should name the inputs; in Lemma 6.4 the density is used for l = D^{19/20} with D up to 20L (for small L cover by O(1) balls of radius L).
 
-## 6. Attempts to refute; numerical tests (d = 3 unless stated)
+## 6. The two inputs
 
-* **Focusing** (K = e^{2 pi i r} on R <= r < 2R, f = e^{-2 pi i |y|}): the quotient behaves like R^{2-3/p}. Computed for R = 8..128: local exponents -0.309 (p = 1.3), -0.144 (1.4), 0.000 (1.5), +0.125 (1.6), +0.235 (1.7). So the theorem is false for p > 3/2 and this example is exactly critical at p = 3/2.
-* **Knapp**: the same exponent R^{1+s-d/p}, critical at p_0. **Random signs**: R^{3/2-3/p}, not critical. **One ball / one sphere**: quotient of order 1.
-* **Level set estimate (9.2)** for the full family of parameters in a ball of radius L with a focusing choice of signs: equality (up to constants) at lambda ~ Lambda, no contradiction for other levels.
-* **Operator norms** (nonlinear power method on 3-dimensional grids, one shell, R = 4 and 8, three starting functions): norm / ||K||_p = 0.433 -> 0.436 for p = 1.35 (0.453 -> 0.464 for random radial signs), and 0.424 -> 0.464 for p = 1.60. Consistent with boundedness below 3/2; the small radii prove nothing by themselves.
-* **Contacts between scales**: a simple Cauchy-Schwarz argument gives the gain t^{-1/2} in (7.6) up to a factor (log L)^{1/2}; so (7.6) is what one expects, and the point of Section 7 is only to remove log L. Dupin-type families of mutually tangent spheres are far from violating (7.6).
+**(LS).** This is N158. I read `second_check_N158_proof.md` and tested its Lemma 2 (conservation law) independently: relative divergence 1e-8 for n = 2, 3, 4, against 0.1-0.2 with a wrong power of y. For the rest I rely on that check.
 
-## 7. What the proof gives beyond the stated theorem (conditional on (LS), (RS); not claimed in the manuscript)
+**(RS), endpoint. Verdict: VALID given the N158 proof.** Notation of the N158 proof file (n = dimension, p_c = 2n/(n-1), F = energy, a = Kh, b = 2a). Steps of arXiv:2611.07085, re-derived in that framework:
 
-1. **N157 for all bounded radial m, d >= 3.** In Heo-Nazarov-Seeger I (HNS I) the step from one annulus to all m (Sections 6-8 there) uses only their Proposition 6.1, a gain 2^{-eps l} for radii >= 2^l, besides facts valid for all p < 2d/(d+1). That gain follows from Section 9 of the manuscript: take the dominating function G(y) = sup of |g| over the dyadic cube W of side 2^l containing y, and Y = w + Z^d. Then with (y,r) the set of the same height contains (Y cap W) x {r}, so only densities u >= c 2^{l(d-1)} occur, and the factor u^{1/p_0-(1-delta)/p} is the gain. (The compactly supported psi of HNS is handled by a dyadic decomposition in frequency.)
-2. **d >= 4: no product structure is used.** Sections 6 and 7 are only for d = 3. For d >= 4 the proof works for arbitrary coefficients c(y,r), i.e. it gives Hypothesis Sph(p,d) for 1 <= p < 2d/(d+1) (N160), with the gain 2^{-eps l} of HNS I, Lemma 6.2. By HNS II, Cor. 1.3, this gives N159(b) for d >= 4 and 1 < p < 2d/(d+1); by HNS I, Section 10, it gives the endpoint local smoothing estimate N219 for d >= 4 and q > 2d/(d-1).
-3. **d = 3:** Sph(p,3) for general h(y,r), N219 and N159(b) do **not** follow: the product structure is essential in Sections 6-7.
-4. N159(a) for all d >= 2 follows from (LS) alone (write each dyadic piece of the cone multiplier as an average of half-wave operators and use the dual of (LS) for each fixed t).
+* R1. For a finite family of waves g_theta put A_diag = cutoff(Q) K_h * (sum over theta of chi_theta chi_theta^*) + eps C(H(r)). (6.1) is linear in A^0, and Prop. 5 uses only A >= 0 and (6.1): both hold. Prop. 6 holds with |g_T| replaced by S = (sum |g_theta|^2)^{1/2}: the multiplier bounds are Cauchy-Schwarz for l^2-valued functions, (7.3) needs only S^2 >= 0, the recovery multiplier of Step 6 acts on each component.
+* R2. For fixed fibre and lambda, F is the maximum of J(v) = -int v mu + (1/lambda) int v int_0^1 det H(B_0+tv) dt over v = 0 on the boundary, H(B_0+v) > 0: J is concave (second variation -(1/lambda) int G(w)^* C G(w)) and u is critical. Such v are <= 0 (B_0 has rank one, n >= 2). So F is monotone in mu; and d log F(t mu)/d log t <= (n+1)/(n-1) by Prop. 5(a), so F(L mu) <= L^{(n+1)/(n-1)}F(mu) for L >= 1.
+* R3. Take wavelength h/S, S = A log(1/h), caps of width h^{1/2}. At |tau| = 1 the Gaussian resolves directions at scale (h/S)^{1/2}: only O(1) caps are near, the others contribute O(h^{cA}), which is below the regularizer eps det H(r), eps = (h/S)^{50n}. Hence mu_coh <= C mu_diag and F_coh <= C F_diag at |tau| = 1.
+* R4. M(s) = int_0^3 sin(pi T/3) (circular mean of F) dT satisfies M''+M'/s <= (V+pi^2/9)M. This gives M_coh(b) <= C log(1/b) M_coh(1) and, with the Wronskian of the solution w(b) = 0, w'(b) = 1/b, M_diag(1) <= C log(1/b) M_diag(2b) (numerically: constant about 1.8, stable for h = 1e-2,...,1e-5). With (7.1): the free-wave estimate on the torus, loss log^{2/p_c}.
+* R5. Torus to R^n at scale L = S: the cutoffs are transported along the cap directions, relative error h^{1/2}; the trivial maximal bound over all caps costs h^{-(n-1)/(2n)} in the square, total h^{(n+1)/(2n)}; the tails are O(h^M); one good time removes the factor L.
+* R6. General functions: g_theta(t) = int eta(t-s)U(t-s)g_theta(s)ds, free waves on unit output slabs, and (LS) with random signs on time intervals of length L: factor L^{1/p_c} log^{2/p_c}. Total log^{5/p_c}.
 
-## 8. Unconditional part: decoupling instead of (LS) and (RS) (my observation, to be audited)
+I did not check the part of that paper for p < p_c or for quadrics (not used).
 
-Let q_1 = 2(d+1)/(d-1), p_1 = q_1' = 2(d+1)/(d+3), kappa = (d-1)(1/2 - 1/q_1) = (d-1)/(d+1).
+## 7. Attempts to refute; numerical tests (d = 3)
 
-**Claim.** For d >= 3 and 1 < p < p_1 the discrete inequality (3.2), hence Theorem 3.1 and Theorem A, hold unconditionally; for d >= 4 with arbitrary coefficients c(y,r).
+* **Focusing** (K = e^{2 pi i r} on [R,2R), f = e^{-2 pi i|y|}): quotient R^{2-3/p}. Computed local exponents for R up to 128: -0.309 (p = 1.3), -0.144 (1.4), 0.000 (1.5), 0.125 (1.6), 0.235 (1.7). Exactly critical at p = 3/2.
+* **Knapp:** the same exponent. **Random signs:** R^{3/2-3/p}, not critical. **One ball, one sphere:** bounded.
+* **Operator norms** by a nonlinear power method on 3-dimensional grids, one shell, R = 4 -> 8: norm/||K||_p = 0.433 -> 0.436 for p = 1.35 (random radial signs 0.453 -> 0.464), 0.424 -> 0.464 for p = 1.60. Consistent, but such small radii prove nothing.
+* **(9.2)** for all parameters in a ball of radius L with focusing signs: equality up to constants at lambda ~ Lambda, no contradiction elsewhere. **Prop. 5.1** for a full plank dual to a cap of width 1/W: both alternatives meet exactly at E = W^2.
+* **(7.6):** plain Cauchy-Schwarz gives t^{-1/2}(log L)^{1/2}; so (7.6) is plausible with a large margin, and Section 7 only removes log L. Dupin families of tangent spheres are far from violating it.
+* **Consistency:** Theorem A implies Bochner-Riesz in R^d; the inputs contain it. No contradiction with known results.
 
-*Proof.* (LS) and (RS) enter only through Lemma 4.2 and Lemma 9.1.
+## 8. What the proof gives beyond the statement (my arguments; not claimed by the author)
 
-(a) *One cap.* For Z >= 2, 1 <= D <= Z^{1/2} and a cap theta of width 1/D: ||w_Z E_phi(g 1_theta)||_{q_1} <= C_eps Z^eps D^{-kappa} ||g 1_theta||_{q_1}. Indeed, decouple into caps tau of width Z^{-1/2} (l^2 decoupling for the cone in R^{d+1} at its critical exponent q_1, then Hoelder): cost Z^eps (Z^{1/2}/D)^{kappa}. For one tau: L_2 norm <= C Z^{1/2}||g 1_tau||_2 (Plancherel in y for each r), L_infty norm <= C Z^{-s}||g 1_tau||_infty; interpolation gives Z^{d/q_1 - s} = Z^{-kappa/2}. The powers of Z cancel.
+Let p_* = 2d/(d+1) (or p_* = 2(d+1)/(d+3) under Section 9). HNS I, II = Heo-Nazarov-Seeger, Acta Math. 2011 and J. Geom. Anal. 2011.
 
-(b) *Masks.* In the proof of Lemma 4.2 replace each use of (RS) by decoupling from the D_{i-1}-caps to the D_i-caps (inside one D_{i-1}-cap, after a Lorentz rescaling), D_0 = 1. The Fourier supports are the ones verified there; |b_{i,theta}| <= 1 is dropped after each step. The cost is C_eps (D_i/D_{i-1})^{kappa+eps}, in total D_j^{kappa+eps}, which (a) with D = D_j compensates. So (4.6) holds with p_0, q replaced by p_1, q_1 and with C_eps Z^eps instead of the power of the logarithm.
+**(C1) N157 for all bounded radial m, d >= 3, 1 < p < p_*.** HNS I, Sections 7-8, reduce this to their Prop. 6.1 (a gain 2^{-eps l} for kernels in |x| > 2^l, with sup norms of g over dyadic cubes W of side 2^l) and to facts valid for p < 2d/(d+1). Proof of 6.1: discretize with Y = w + Z^d and use the dominating function G(y) = sup of |g| over the cube W containing y in Section 3.3 of the manuscript. If (y,r) has height 2^j, so has every point of (Y cap W) x {r}; hence only densities u >= c2^{l(d-1)} occur, and the factor u^{1/p_*-(1-delta)/p} of Section 9.3 is the gain. (HNS use a compactly supported psi; decompose it dyadically in frequency: polynomial losses against the vanishing of its transform at 0 and its decay.)
 
-(c) *Recursion.* m_i = (m_{i-1}^2/E)^{1/q_1} tends to E^{-1/(q_1-2)} = E^{-s/2}. With E = lambda^{2-p_1}, Lambda = (2u)^{1/p_1}, U ~ lambda^{p_1}: lambda^{-1}E^{-s/2} = lambda^{-2}E = lambda^{-p_1}. The scales are fixed powers of U, so Z^eps <= U^delta if eps is chosen after k. (5.3) and all of Sections 6, 7, 8 do not involve p_0.
+**(C2) N160, d >= 4: Sph(p,d) for 1 <= p < p_*.** Sections 6-7 are only for d = 3. For d >= 4 the density of S_L is all that is used in Lemma 8.2, so (3.2) holds for arbitrary coefficients c(y,r) on a separated set (define heights by |c(y,r)|); then average as in HNS I, Cor. 3.2.
 
-(d) Lemma 9.1 holds with p_1 and L^eps (local smoothing at q_1 from decoupling; s + 1/q_1 + s - d/q_1 = (d-1)/p_1), used only for L < L_0 = U^{C(k)}.
+**(C3) N159(b), d >= 4, 1 < p < p_*:** (C2) and HNS II, Cor. 1.3. **N159(a), all d >= 2,** follows from (LS) alone: write each dyadic piece as an average of half-wave operators and apply the dual of (LS) for each fixed t.
 
-(e) Then (9.2) holds with p_1 instead of p_0, and Section 9.3 gives the claim. (All exponents re-computed with exact fractions for d = 3..11.) QED
+**(C4) N219, d >= 4, q > p_*':** HNS I, Section 10, needs only their Lemma 6.2, i.e. (C2) with the gain of (C1); the same argument, with the supremum over W taken for each r.
 
-| d | known before | (8): p < 2(d+1)/(d+3) | conjecture |
+**d = 3:** (C2), (C3)(b), (C4) do not follow; the product structure is essential in Sections 6-7.
+
+## 9. The range that needs only refereed inputs (my observation, to be audited)
+
+Let q_1 = 2(d+1)/(d-1), p_1 = 2(d+1)/(d+3), kappa = (d-1)/(d+1). **Claim:** for d >= 3 and 1 < p < p_1, (3.2) and Theorem A hold with (LS), (RS) replaced by the l^2 decoupling theorem for the cone (Bourgain-Demeter 2015).
+
+(LS), (RS) enter only through Lemmas 4.2 and 9.1 (Lemma 4.1 is used only for Lemma 4.2, Lemma 2.2 only in Section 10).
+* (a) One cap theta of width 1/D <= 1, ball of radius Z >= D^2: ||w_Z E_phi(g1_theta)||_{q_1} <= C Z^eps D^{-kappa}||g1_theta||_{q_1}. Decouple into caps of width Z^{-1/2}: cost Z^eps(Z^{1/2}/D)^kappa. For one such cap interpolate L_2 (factor Z^{1/2}, Plancherel in y) with L_infty (factor Z^{-s}): Z^{d/q_1-s} = Z^{-kappa/2}. The powers of Z cancel.
+* (b) In Lemma 4.2 replace (RS) at step i by decoupling from D_{i-1}-caps to D_i-caps (Lorentz rescaling; the supports are those verified there), and drop b_i. Total cost D_j^{kappa+eps}, compensated by (a). So (4.6) holds with p_1, q_1 and C Z^eps.
+* (c) The recursion with q_1 tends to E^{-1/(q_1-2)} = E^{-s/2}; with E = lambda^{2-p_1}: lambda^{-1}E^{-s/2} = lambda^{-2}E = lambda^{-p_1}. All scales are fixed powers of U, so Z^eps <= U^delta. The L_2 estimates (Sections 5.5, 6, 7, 8) do not involve p_0.
+* (d) Lemma 9.1 with p_1 and a loss L^eps (decoupling), used only for L <= U^C. Then (9.2) and Section 9.3 with p_1.
+
+Exponents recomputed with exact fractions for d = 3,...,11. Estimate (a) tested numerically for d = 3 (q_1 = 4) in parabolic coordinates, scales 2 to 14, four kinds of data (one packet, focusing, random, one-dimensional): from scale 2 to scale 14 the quotient grows only from 1.37-1.41 to 1.47-1.48 (random data: from 0.19 to 0.25). This is consistent with (a), no more. One step of the iteration already gives p < 4d/(3d+1) (d = 3: 6/5). I found no such statement in the literature (quick search). The claim depends on the internal part of the manuscript (Section 5 above), not on (LS) or (RS).
+
+| d | known before | Section 9 | full range |
 |---|---|---|---|
-| 3 | 13/12 (Cladek, restricted strong type) | 4/3 | 3/2 |
-| 4 | 36/29 (Cladek), 6/5 (HNS, all m) | 10/7 | 8/5 |
-| d >= 5 | (2d-2)/(d+1) (HNS) | 2(d+1)/(d+3) | 2d/(d+1) |
+| 3 | 13/12 (Cladek, annulus, restricted strong type) | 4/3 | 3/2 |
+| 4 | 36/29 (Cladek, annulus), 6/5 (HNS I, all m) | 10/7 | 8/5 |
+| >= 5 | (2d-2)/(d+1) (HNS I) | 2(d+1)/(d+3) | 2d/(d+1) |
 
-With Section 7 (same argument, p_0 replaced by p_1) this would also give, unconditionally: N157 for all bounded radial m, d >= 3, p < p_1; and for d >= 4 Sph(p,d) for p < p_1 (N160), endpoint local smoothing for q > 2(d+1)/(d-1) (N219) and the weak type endpoint for cone multipliers for p < p_1 (N159(b)). In words: for d >= 4 the eps-loss of the decoupling range is removed.
+With Section 8 this covers, without any 2026 estimate as input: N157 for all radial m (d >= 3, p < p_1), and for d >= 4 N160 (p < p_1), N159(b) (p < p_1), N219 (q > 2(d+1)/(d-1)).
 
-## 9. Weakest points
+## 10. Weakest points
 
-1. (LS): the whole weight of N157 rests on the October 2026 preprint (N158). 2. (RS): only a deduction from the internal estimates of the same preprint, one author, no second source. 3. Inside the manuscript, the parts that deserve a further reader are Proposition 5.1 (removed part, (5.13)-(5.15)) and the induction of Section 7; I checked both twice and found them correct. 4. The text was partly produced with automated assistance, and the server record says that only some parts were checked by a human.
+1. (LS): not refereed; everything above p_1 rests on N158.
+2. (RS): one source, checked only by me.
+3. In the manuscript: Prop. 5.1, removed part, and the induction of Section 7 are the places where a further reader should look first; I went through both twice.
+4. Sections 8 and 9 are short arguments of mine and have not been audited.
+5. The server record says that only some parts of the text were checked by a human.
 
-## 10. Comparison with the first reading
+## 11. Comparison with the first reading (`sweep2_F.md`)
 
-(to be written)
+* Agreement: source, theorem, only the "in particular" half for d >= 3, dependence on the October manuscript and on (RS). The first reader had read only the planar paper, not this proof.
+* Differences: (i) the first reading says that this paper gives nothing for N160 with d >= 3, and that N219 and N159(b) are unchanged for d >= 4. This is right for the statement, but not for the proof: for d >= 4 the product structure is not used (C2). (ii) Its lead L6 (general m) agrees with (C1); my route needs no bilinear interpolation. (iii) New here: the check of (RS), and Section 9.
 
-## 11. Proposed text for the sheet
+## 12. Proposed text for the sheet N157 (after a second check of (RS))
 
-(to be written)
+> *d >= 3 (2026, unrefereed, proof checked in this project).* X. Lai [La] proves that ||T_m||_{p->p} is comparable to ||F^{-1}m||_p for radial m supported in an annulus, all d >= 3 and 1 < p < 2d/(d+1). The proof iterates the density decomposition of [HNS] with smooth angular masks; for d = 3 it uses the product structure and incidences of shells. Inputs: the critical local smoothing estimate of [LS26] (problem N158) and the reverse square function estimate for the cone [Te], both unrefereed. With [HNS, Sections 7-8] the proof extends to all bounded radial m (argument of this project). If the two inputs are replaced by l^2 decoupling [BD], the argument still gives the range 1 < p < 2(d+1)/(d+3) (observation of this project, to be audited). *Not covered:* d = 2 (see the separate planar manuscript).
+
+Bibliography entries:
+[La] X. Lai, *Radial Fourier multipliers on a fixed annulus*, preprint, hexagonmath.org/2612.04130v2 (19 December 2026).
+[Te] F. Temur, *The square function estimates for cones in arbitrary dimensions and elliptic quadrics*, arXiv:2611.07085 (4 November 2026).
+[LS26] *Local smoothing for the Euclidean wave equation*, manuscript, 25 October 2026 (see N158).
+[BD] J. Bourgain, C. Demeter, *The proof of the l^2 decoupling conjecture*, Ann. of Math. 182 (2015), 351-389.

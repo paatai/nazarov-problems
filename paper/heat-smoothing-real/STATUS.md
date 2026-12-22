@@ -1,3 +1,10 @@
+## Version 2.1: FINAL (22:32 PT, 21 December 2026) — status sentences only
+
+The conjecture is now called false for 1 < p < 2 (Heilman–Ivanisvili, preprint) and known up to a factor (log d)² for p ≥ 2 (Cortooms, preprint); both proofs were checked independently twice in this project
+(`catalog/recheck/second_check_N213.md`). One wrong sentence was corrected: (C1) is not "a priori stronger" than (W); by tensor powers the three forms are equivalent for each fixed p. No theorem, proof, number or
+label changed; one new bibliography entry. Exact old and new text: `REVISIONS.md`, section "Version 2.1". `main.tex` md5 6b593fb6feda8ff5c9f11c20fea37399, `main.pdf` 19 pages, md5 bc6fb584ae928e149f4a4ad4798f88ac; clean log.
+The paper stays FINAL. The new sentences were not seen by the two paper audits. The records below are unchanged.
+
 ## Version 2: FINAL (2026-12-10 13:50 UTC) — both v2 auditors confirmed revision 2 (PASS, PASS)
 
 Audit 1 confirmation of revision 2 (`AUDIT_paper_1_v2.md`): PASS — only 0.652 → 0.653 changed; the range 0.606–0.653 brackets the stored values. Audit 2

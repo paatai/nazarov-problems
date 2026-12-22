@@ -1,0 +1,131 @@
+--- a/main.tex
++++ b/main.tex
+@@ -35,7 +35,7 @@
+ \keywords{centered maximal function, lower bounds, Lerner's inequality, fixed points, superharmonic functions, convex bodies, log-concave densities, random walks}
+ 
+ \begin{abstract}
+-For a symmetric convex body $K\subset\R^n$ let $M_Kf(x)$ be the supremum of the averages of $f\ge0$ over the sets $x+rK$, $r>0$. We prove that $\|f\|_p\le C\|M_Kf-f\|_p$ for all non-negative $f\in L^p(\R^n)$ if $n\ge3$ and $1<p<n/(n-2)$, where the constant $C$ depends only on $n$ and $p$. Hence $\|M_Kf\|_p\ge A\|f\|_p$ with a constant $A=A(n,p)>1$. This answers a question of Ivanisvili, Jaye and Nazarov. For balls the range of $p$ is optimal: the inequality fails for every $p\ge n/(n-2)$. For $n\le2$ the same proof gives the inequality for all $1<p<\infty$. This is known from work of P\'erez L\'azaro and of Zbarsky, for $n=2$ with a constant that depends on $K$. The proof is elementary: the iterates of $M_K$ are bounded from below by hitting probabilities of random walks with steps uniformly distributed in $sK$, and these are compared with expected numbers of visits. For general $K$ and $n\ge3$ we show that the inequality holds for some $p>n/(n-2)$ if and only if there is a $q>n/(n-2)$ such that $M_K$ has no non-zero fixed point in $L^q(\R^n)$. We also give an example, the product of a ball and an interval in high dimension, for which there is an interval of exponents $p$ such that $M_K$ has no non-zero fixed point in $L^p(\R^n)$ and the inequality fails.
++For a symmetric convex body $K\subset\R^n$ let $M_Kf(x)$ be the supremum of the averages of $f\ge0$ over the sets $x+rK$, $r>0$. We prove that $\|f\|_p\le C\|M_Kf-f\|_p$ for all non-negative $f\in L^p(\R^n)$ if $n\ge3$ and $1<p<n/(n-2)$, where the constant $C$ depends only on $n$ and $p$. Hence $\|M_Kf\|_p\ge A\|f\|_p$ with a constant $A=A(n,p)>1$. This answers a question of Ivanisvili, Jaye and Nazarov. For balls the range of $p$ is optimal: the inequality fails for every $p\ge n/(n-2)$. For $n\le2$ the same proof gives the inequality for all $1<p<\infty$. This is known from work of P\'erez L\'azaro and of Zbarsky, for $n=2$ with a constant that depends on $K$. The proof is elementary: the iterates of $M_K$ are bounded from below by hitting probabilities of random walks with steps uniformly distributed in a dilate of $K$, and these are compared with expected numbers of visits. For general $K$ and $n\ge3$ we show that the inequality holds for some $p>n/(n-2)$ if and only if there is a $q>n/(n-2)$ such that $M_K$ has no non-zero fixed point in $L^q(\R^n)$. We also give an example, the product of a ball and an interval in high dimension, for which there is an interval of exponents $p$ such that $M_K$ has no non-zero fixed point in $L^p(\R^n)$ and the inequality fails.
+ \end{abstract}
+ 
+ \maketitle
+@@ -72,7 +72,7 @@
+ The two inequalities are equivalent: by the triangle inequality, \eqref{eq:lerner} implies \eqref{eq:main} with $C=1/(A-1)$. The next theorem says that for balls the range of $p$ in Theorem~\ref{thm:main} is optimal.
+ 
+ \begin{theorem}\label{thm:sharp}
+-Let $n\ge3$ and $p\ge\frac n{n-2}$, and let $K\subset\R^n$ be an ellipsoid with centre $0$, for example a ball. Then $\|M_Kf-f\|_p/\|f\|_p$ can be made arbitrarily small by the choice of $0\le f\in L^p(\R^n)$, $f\ne0$. So \eqref{eq:main} and \eqref{eq:lerner} fail for $K$ and $p$, for all constants $C<\infty$ and $A>1$.
++Let $n\ge3$ and $p\ge\frac n{n-2}$, and let $K\subset\R^n$ be an ellipsoid with center $0$, for example a ball. Then $\|M_Kf-f\|_p/\|f\|_p$ can be made arbitrarily small by the choice of $0\le f\in L^p(\R^n)$, $f\ne0$. So \eqref{eq:main} and \eqref{eq:lerner} fail for $K$ and $p$, for all constants $C<\infty$ and $A>1$.
+ \end{theorem}
+ 
+ Hence for balls Lerner's inequality holds if and only if $n\le2$ or $p<\frac n{n-2}$. For $p>\frac n{n-2}$ Theorem~\ref{thm:sharp} is the remark of Ivanisvili, Jaye and Nazarov described above. For $p=\frac n{n-2}$ it is \cite[Proposition~3.1]{Four}; Section~\ref{s:sharp} contains a short proof.
+@@ -127,17 +127,21 @@
+ So for these $K$ and for $\frac{n-1}{n-3}\le p<q_0(K)$ the operator $M_K$ has no non-zero fixed point in $L^p(\R^n)$, but Lerner's inequality fails. For balls this happens for exactly one exponent, $p=\frac n{n-2}$.
+ 
+ \subsection{What was known}\label{ss:known}
++The numbers of theorems and sections in \cite{IJN17,IZ,MS,PL,Zb} are those of the arXiv versions.
++
+ \emph{Dimensions one and two.} For $n=1$, Ivanisvili and Zbarsky \cite[Theorem~1]{IZ} proved \eqref{eq:lerner} for $1<p<2$, and P\'erez L\'azaro \cite[Theorem~1.1]{PL} proved it for all $1<p<\infty$. Zbarsky \cite[Theorem~1]{Zb} proved it for $n\in\{1,2\}$, all $1<p<\infty$ and all $K$, with a constant $1+\epsilon$ that depends on $K$ and $p$. He writes \cite[Remark~2]{Zb}: ``It seems likely that the constant $\epsilon$ depends only on $p$ and not $K$, but it is not clear how to show this.'' Theorem~\ref{thm:main} shows this for $n=2$. For $n=1$ there is nothing to show, because all symmetric intervals define the same operator.
+ 
+ \emph{Dimension $n\ge3$.} If $x\in y+rK$, then $y+rK\subset x+2rK$. So $M_Kf$ is at least $2^{-n}$ times the uncentered maximal function of $f$. For the uncentered operator one can take $A=(1+\frac{b_n}{p-1})^{1/p}$ with some $b_n>0$ \cite[Section~2]{IJN17}, and this tends to infinity as $p\to1$. Hence \eqref{eq:lerner} holds if $p$ is close to $1$; this was noted in \cite[Section~1]{IZ} and \cite[Section~1]{Zb}. These two papers also ask for the largest $p_0$ such that \eqref{eq:lerner} holds for $1<p<p_0$, the first one for balls and the second one for general $K$. For balls the answer is $p_0=\frac n{n-2}$ if $n\ge3$, and $p_0=\infty$ if $n\le2$.
+ 
+-\emph{Fixed points.} Korry \cite[Theorem~1]{Ko} proved that $M_B$ has a non-constant fixed point in $L^p(\R^n)$, $1\le p\le\infty$, if and only if $n\ge3$ and $p>\frac n{n-2}$. For $n\le2$ this was observed before by Fiorenza; see \cite[Remark~2.3]{KM}. For rearrangement invariant spaces see \cite[Theorem~3.5]{MS}. The results of Zbarsky for general $K$ are quoted in Section~\ref{ss:other}. If Lerner's inequality holds for $K$ and $p$, then $M_K$ has no non-zero fixed point in $L^p(\R^n)$. It is pointed out in \cite{IZ,PL,Zb} that the converse does not follow. In fact it is false for balls and $p=\frac n{n-2}$: there is no non-zero fixed point, but Lerner's inequality fails.
++\emph{Fixed points.} Korry \cite[Theorem~1]{Ko} proved that $M_B$ has a non-constant fixed point in $L^p(\R^n)$, $1\le p\le\infty$, if and only if $n\ge3$ and $p>\frac n{n-2}$. For $n\le2$ this was observed before by Fiorenza \cite{Fi}; see \cite[Remark~2.3]{KM}. For rearrangement invariant spaces see \cite[Theorem~3.5]{MS}. The results of Zbarsky for general $K$ are quoted in Section~\ref{ss:other}. If Lerner's inequality holds for $K$ and $p$, then $M_K$ has no non-zero fixed point in $L^p(\R^n)$. It is pointed out in \cite{IZ,PL,Zb} that the converse does not follow. In fact it is false for balls and $p=\frac n{n-2}$: there is no non-zero fixed point, but Lerner's inequality fails.
++
++\emph{Iterates.} If the limit of the iterates $M_B^Nf$ is not identically infinite, then it is the least superharmonic function that is at least $f$ almost everywhere. This is a theorem of Kinnunen and Martio \cite[Theorem~2.5]{KM}, who attribute a version for continuous functions in the plane to Koosis \cite[p.~80]{Koo}. For $n\le2$ the limit is the constant $\|f\|_\infty$; see also Wang and Yan \cite{WY}. The limit of $M_K^N\one_B$ is used in \cite{Zb} to study fixed points for general $K$. The step from a lower bound for $\|M_K^Nf\|_p$ to \eqref{eq:main} (Lemma~\ref{lem:telescope}) is taken from \cite{IZ,Zb}. Sets with a prescribed average of $f$, together with a covering lemma, are used in \cite{IJN17,Zb}.
+ 
+-\emph{Iterates.} If the limit of the iterates $M_B^Nf$ is not identically infinite, then it is the least superharmonic function that is at least $f$ almost everywhere. This is a theorem of Kinnunen and Martio \cite[Theorem~2.5]{KM}, who attribute a version for continuous functions in the plane to Koosis. The limit of $M_K^N\one_B$ is used in \cite{Zb} to study fixed points for general $K$. The step from a lower bound for $\|M_K^Nf\|_p$ to \eqref{eq:main} (Lemma~\ref{lem:telescope}) is taken from \cite{IZ,Zb}. Sets with a prescribed average of $f$, together with a covering lemma, are used in \cite{IJN17,Zb}.
++\emph{Other maximal operators.} Melas, Nikolidakis and Stavropoulos \cite{MNS} found sharp local lower bounds for dyadic maximal operators. Pan and Dong \cite{PD} extended Lerner's inequality for the uncentered operator to a class of metric measure spaces. Lerner \cite[Theorem~1.1]{Le26} proved that $|\{\mathcal M\one_E>\lambda\}|\ge\bigl(1+c_n\frac{1-\lambda}\lambda\bigr)|E|$ with some $c_n>0$ for $0<\lambda<1$ and all subsets $E$ of a cube $Q$ with $0<|E|\le\lambda|Q|$, where $\mathcal M$ is the uncentered maximal operator over the cubes contained in $Q$. Theorem~\ref{thm:sets} is an estimate of this kind for the iterates of $M_K$.
+ 
+ Operator norms of centered maximal operators, that is, best constants in the opposite inequality, are a different subject; see the recent unrefereed preprints \cite{CHMNW,Ma,Wu}.
+ 
+-As far as we know, the following is new: Theorem~\ref{thm:main} for $n\ge3$, the uniformity in $K$ for $n=2$, Theorem~\ref{thm:sets}, and Propositions~\ref{prop:general}(b), \ref{prop:product} and~\ref{prop:cylinder}.
++As far as we know, the following is new: Theorem~\ref{thm:main} for $n\ge3$ (only exponents close to $1$ were covered before), the uniformity in $K$ for $n=2$, Theorem~\ref{thm:sets}, and Propositions~\ref{prop:general}(b), \ref{prop:product} and~\ref{prop:cylinder}.
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
+ Let $n\ge3$. By sublinearity it suffices to find $N=N(n,p)$ with $\|M_K^Nf\|_p\ge2\|f\|_p$ for all $f\ge0$ (Lemma~\ref{lem:telescope}). By monotonicity and integration over the level sets of $f$, it suffices to treat indicator functions: Theorem~\ref{thm:sets} gives $\|M_K^Nf\|_p^p\ge c\,\Lambda^{1-p(n-2)/n}\|f\|_p^p$. The exponent of $\Lambda$ is positive if and only if $p<\frac n{n-2}$, and then we take $\Lambda$ large.
+@@ -174,7 +178,7 @@
+ \begin{proof}
+ (a) Go through the sets in the order of decreasing $r_i$, and keep a set if it is disjoint from all sets that were kept before. If $Q_l$ is not kept, then it meets a set $Q_i$ that is kept and has $r_i\ge r_l$. For $y\in Q_l$ we get $\|y-x_i\|_K\le2r_l+r_i\le3r_i$.
+ 
+-(b) Let $F$ be a compact subset of the open set $\{Mf>\lambda\}$. Every $x\in F$ is the centre of a set $Q_x=x+r_xK$ with $\int_{Q_x}f>\lambda|Q_x|$. The interiors of finitely many of these sets cover $F$. By (a) there are disjoint sets $Q_i$ among them with
++(b) Let $F$ be a compact subset of the open set $\{Mf>\lambda\}$. Every $x\in F$ is the center of a set $Q_x=x+r_xK$ with $\int_{Q_x}f>\lambda|Q_x|$. The interiors of finitely many of these sets cover $F$. By (a) there are disjoint sets $Q_i$ among them with
+ \[
+ |F|\le3^n\sum_i|Q_i|\le3^n\lambda^{-1}\sum_i\int_{Q_i}f\le3^n\lambda^{-1}\|f\|_1 .
+ \]
+@@ -199,7 +203,7 @@
+ Then $1\le H<\infty$, and $M^J\one_E\ge S_J/H$ almost everywhere.
+ \end{lemma}
+ 
+-The number $S_J(x)$ is the expected number of visits to $E$ at the times $0,1,\dots,J$ of a random walk that starts at $x$ and has independent steps with density $\psi$. The probability of at least one visit is at least $S_J(x)/H$ by the strong Markov property, and for almost every $x$ it is at most $M^J\one_E(x)$. The following proof does not use probability.
++If $\psi$ is even, then $S_J(x)$ is the expected number of visits to $E$ at the times $0,1,\dots,J$ of a random walk that starts at $x$ and has independent steps with density $\psi$. For almost every $x$ the probability of at least one visit is at least $S_J(x)/H$, by the strong Markov property, and at most $M^J\one_E(x)$. The following proof does not use probability.
+ 
+ \begin{proof}
+ Since $0\le\psi^{*j}*\one_E\le1$, we have $1\le H\le J+1$. The functions $S_i$ increase with $i$, and $S_{i+1}=\one_E+\psi*S_i$. By Lemma~\ref{lem:prelim}(d), $\one_E\le M^i\one_E\le1$, so $M^i\one_E=1$ almost everywhere on $E$. We show by induction that $S_i\le H\,M^i\one_E$ almost everywhere for $0\le i\le J$. For $i=0$ this is clear. Suppose that it holds for some $i<J$. Almost everywhere on $E$ we have
+@@ -284,7 +288,7 @@
+ M^J\one_E\ \ge\ \frac{c_1\sum_{j=m}^Jj^{-n/2}}{1+C_1\sum_{j=1}^Jj^{-n/2}} .
+ \end{equation}
+ 
+-Let $n\ge3$ and $J=2m$. The denominator is at most $1+3C_1$, because $\sum_{j\ge1}j^{-3/2}<3$. The numerator is at least $c_1m(2m)^{-n/2}=c_12^{-n/2}m^{-(n-2)/2}$, and $m\le5/(c_1s)^2$. So the quotient is at least $c_2s^{n-2}=c_2\delta^\gamma$ with some $c_2=c_2(n)>0$.
++Let $n\ge3$ and $J=2m$. The denominator is at most $1+3C_1$, because $\sum_{j\ge1}j^{-3/2}<3$. The numerator is at least $c_1m(2m)^{-n/2}=c_12^{-n/2}m^{-(n-2)/2}$, and $m\le5/(c_1s)^2$. So the quotient is at least $c_2s^{n-2}=c_2\delta^\gamma$ with some $c_2=c_2(n)>0$, and $J(n,\delta)=2m\le10\,c_1^{-2}\delta^{-2/n}$.
+ 
+ Let $n\le2$. Then $\sum_jj^{-n/2}=\infty$, and the right side of \eqref{eq:quotient} tends to $c_1/C_1$ as $J\to\infty$. It depends only on $n$, $\delta$ and $J$. So it is at least $c_2=c_1/(2C_1)$ for some $J=J(n,\delta)$.
+ \end{proof}
+@@ -372,6 +376,7 @@
+ The following lemma is essentially contained in \cite[Section~2]{Zb}; for balls see also \cite{KM}.
+ 
+ \begin{lemma}\label{lem:v}
++Let $K$, $G$, $M$ and $v_G$ be as above.
+ \begin{enumerate}
+ \item[(a)] The function $v_G$ is lower semicontinuous, $0<v_G\le1$ on $\R^n$, $v_G=1$ almost everywhere on $G$, and $A_rv_G\le v_G$ on $\R^n$ for all $r>0$.
+ \item[(b)] Let $b\ge0$, let $E\subset\R^n$ be measurable with $|E|<\infty$, and let $v_G\ge b$ almost everywhere on $E$. Then $v_G\ge b\,M^N\one_E$ on $\R^n$ for all $N\ge1$, and $v_G\ge b$ at every interior point of $E$.
+@@ -547,8 +552,11 @@
+ \bibitem{Four}
+ Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and coauthors}, companion paper, 2026 (\path{paper/mini-observations/main.pdf} in the same repository).
+ 
++\bibitem{Fi}
++A.~Fiorenza, \emph{A note on the spherical maximal function}, Rend. Accad. Sci. Fis. Mat. Napoli (4) \textbf{54} (1987), 77--83.
++
+ \bibitem{IJN13}
+-P.~Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013, formerly at \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf}.
++P.~Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013, formerly at \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf}; archived copy: \url{https://web.archive.org/web/20150811005626/http://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf}.
+ 
+ \bibitem{IJN17}
+ P.~Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~8, 2464--2479; arXiv:1602.05895.
+@@ -559,12 +567,18 @@
+ \bibitem{KM}
+ J.~Kinnunen and O.~Martio, \emph{Maximal operator and superharmonicity}, in: Function Spaces, Differential Operators and Nonlinear Analysis (Pudasj\"arvi, 1999), Acad. Sci. Czech Repub., Prague, 2000, pp.~157--169.
+ 
++\bibitem{Koo}
++P.~Koosis, \emph{La plus petite majorante surharmonique et son rapport avec l'existence des fonctions enti\`eres de type exponentiel jouant le r\^ole de multiplicateurs}, Ann. Inst. Fourier (Grenoble) \textbf{33} (1983), no.~1, 67--107.
++
+ \bibitem{Ko}
+ S.~Korry, \emph{Fixed points of the Hardy--Littlewood maximal operator}, Collect. Math. \textbf{52} (2001), no.~3, 289--294.
+ 
+ \bibitem{Le}
+ A.~K.~Lerner, \emph{Some remarks on the Fefferman--Stein inequality}, J. Anal. Math. \textbf{112} (2010), 329--349.
+ 
++\bibitem{Le26}
++A.~K.~Lerner, \emph{On an improved restricted reverse weak-type bound for the maximal operator}, Bull. Lond. Math. Soc. \textbf{58} (2026), no.~6, Paper No.~e70419; arXiv:2601.19272.
++
+ \bibitem{LV}
+ L.~Lov\'asz and S.~Vempala, \emph{The geometry of logconcave functions and sampling algorithms}, Random Structures Algorithms \textbf{30} (2007), no.~3, 307--358.
+ 
+@@ -574,9 +588,18 @@
+ \bibitem{MS}
+ J.~Mart\'in and J.~Soria, \emph{Characterization of rearrangement invariant spaces with fixed points for the Hardy--Littlewood maximal operator}, Ann. Acad. Sci. Fenn. Math. \textbf{31} (2006), no.~1, 39--46; arXiv:math/0409017.
+ 
++\bibitem{MNS}
++A.~D.~Melas, E.~N.~Nikolidakis and Th.~Stavropoulos, \emph{Sharp local lower $L^p$-bounds for dyadic-like maximal operators}, Proc. Amer. Math. Soc. \textbf{141} (2013), no.~9, 3171--3181.
++
++\bibitem{PD}
++W.-Y.~Pan and X.-H.~Dong, \emph{Lower bounds for uncentered maximal functions on metric measure space}, preprint, 2022, arXiv:2210.00526.
++
+ \bibitem{PL}
+ F.~J.~P\'erez L\'azaro, \emph{Lower bounds for the centered Hardy--Littlewood maximal operator on the real line}, J. Math. Anal. Appl. \textbf{486} (2020), no.~2, Paper No.~123928; arXiv:1908.08425.
+ 
++\bibitem{WY}
++Z.~Wang and D.~Yan, \emph{Iterated Hardy--Littlewood maximal function}, J. Univ. Chinese Acad. Sci. \textbf{35} (2018), no.~4, 433--437.
++
+ \bibitem{Wu}
+ J.~Wu, \emph{Short-interval norms of centered Hardy--Littlewood maximal operators and Gaussian stripe extremizers}, preprint, 2026, arXiv:2612.32660.
+ 

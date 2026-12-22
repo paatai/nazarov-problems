@@ -192,7 +192,27 @@ In particular P{n(r) = ⌊r² + br^α⌋} = exp(−(2|b|³/3 + o(1))r^{3α−2})
 
 **Numerics** (folder `code_blind_A/`; the proofs do not depend on them).
 
-<!-- NUMTABLE -->
+Notation: S_r(N) := Σ_k(log b_k² − log b_N²)_+, the exact discrete form of R²Z_{N/R}.
+
+1. *Constants* (`constants.py`). The two formulas for Z_p agree to 14 digits for ten values of p between 0 and 5. Z_{1+δ} < Z_{1−δ} on a grid of 2000 values of δ. S_r(N)/(δ³r^{3α−2}) → 2/3: for r = 3000 and both signs it is 0.6666–0.6673 for α ∈ {1.1, 1.2}, and 0.6651 / 0.6683 (upper / lower tail) for α = 4/3, δ = 1. S_r(⌊pr²⌋)/r⁴ agrees with Z_p to 5 digits at r = 1000.
+
+2. *Two-sided bounds for finite r* (`squeeze.py`). Lemma 1, Lemma 2 and the Rouché event, with numerically optimized parameters, give explicit bounds for log P{n(r) − r² > δr^α}/(δ³r^{3α−2}). They close in on −2/3 also for α ≤ 4/3:
+
+| α | δ | r = 10³ | r = 10⁴ | largest r |
+|---|---|---|---|---|
+| 1.2 | 2 | [−1.046, −0.189] | [−0.847, −0.413] | [−0.751, −0.542], r = 10⁵ |
+| 4/3 | 2 | [−0.720, −0.557] | [−0.681, −0.637] | [−0.672, −0.656], r = 6·10⁴ |
+| 1.5 | 1 | [−0.681, −0.611] | [−0.666, −0.657] | |
+| 1.8 | 1 | [−0.594, −0.592] | | |
+
+The last row converges slowly because of the term (1/3)δr^{α−2} of §7(i); for the lower tail the interval is [−0.765, −0.764]. For α = 1.2, δ = 1 the closed forms of Propositions 3 and 4 alone give [−2/3 − 0.018, −2/3 + 0.035] at r = 10^{10} (`props.py`). The same script checks −(Prop. 4) ≤ optimized lower bound ≤ optimized upper bound ≤ (Prop. 3) in 16 cases.
+
+3. *Key lemma* (`lemma2.py`). For r ∈ {1, 1.5, 2}, m ≤ 4 and η ∈ {0.6, 1}, simulation confirms each step: E e^{−(2−η)mU(r)} ≤ E∏|F(z_j)|^{−(2−η)} ≤ (det Σ)^{−1}(Λ^{η/2}Γ(η/2))^m ≤ the bound (2.1). For m = 1 the second quantity is known exactly and agrees.
+
+4. *Rare events* (`splitting_table.py`). Multilevel splitting estimates the true tail probabilities. Each estimate lies between the explicit bounds, and −log P exceeds S_r(N) by less than one unit per suppressed coefficient:
+
+<!-- MCTABLE -->
+
 
 ## 9. The question on the sheet, and the literature
 

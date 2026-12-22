@@ -71,13 +71,21 @@ harmonics, see below) concern $\kappa_D$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Upper bounds}: Courant gives $n^2$; Pleijel \cite{Ple56} gives $(2/j_{0,1})^2=4/j_{0,1}^2\approx0.6917$ ($j_{0,1}$ the
+\item \emph{Origin}: how many domains the zeros of a spherical harmonic of degree $n$ can cut out of the sphere is a question of
+V.~I.~Arnold, Problem~1 of the list \cite{Arn89} (see \cite[Introduction]{Ley96} and \cite[Remark~1.2]{EJN07}).
+\item \emph{Upper bounds for every $n$}: Karpushkin \cite[Corollary]{Kar02} (for the nodal domains already \cite{Kar89}, see
+\cite[Theorem~4]{BH16}) improved Courant's bound to $D(g)\le n^2-2n+4$ for even $n\ge2$ and $D(g)\le(n-1)^2+4$ for odd $n$. For
+nodal components this gives $N(g)\le n^2-2n+2$ for even $n$ and $N(g)\le(n-1)^2+3$ for odd $n$ \cite[Remark~1.2]{EJN07}. The proof uses only
+simple geometric properties of nodal sets that hold for a wider class of algebraic curves, and the bound for $D$ is sharp for that class. For large $n$ these
+bounds are weaker than the next one.
+\item \emph{Upper bounds for large $n$}: Courant gives $n^2$; Pleijel \cite{Ple56} gives $(2/j_{0,1})^2=4/j_{0,1}^2\approx0.6917$ ($j_{0,1}$ the
 first zero of the Bessel function $J_0$). Bourgain \cite{Bou15} and Steinerberger \cite{Ste14} lowered Pleijel's
 constant by a tiny absolute amount for planar domains, and Donnelly \cite{Don14} carried this to closed manifolds. These
 bounds apply to $D(g)$, hence to $N(g)$.
 \item \emph{Lower bound for nodal domains}: the separable harmonics $P_n^m(\cos\theta)\cos m\varphi$ with $m\approx n/2$
 have $\frac12n^2+O(n)$ nodal domains (but a connected nodal set). Leydold's conjecture \cite{Ley96}: the maximum of
-$D(g)$ is $\frac12(n+1)^2$ for odd $n$ and $\frac12n(n+2)$ for even $n$; it is verified only for $n\le6$.
+$D(g)$ is $\frac12(n+1)^2$ for odd $n$ and $\frac12n(n+2)$ for even $n$; it is verified only for $n\le6$. B\'erard and Helffer
+\cite[\S5, Conjecture~2]{BH16} state its asymptotic consequence $\kappa_D\le\frac12$ as an open conjecture of its own.
 \item \emph{Lower bound for nodal components}: Leydold's thesis \cite[Theorem~1, p.~63]{Ley93} constructs nonsingular
 harmonics of degree $2k$ with $k^2+k+1$ nodal domains, i.e.\ $k^2+k$ nodal components, and conjectures
 \cite[Remark, p.~66]{Ley93} that this is the maximal number of nodal domains of nonsingular harmonics of even degree,
@@ -118,6 +126,7 @@ has at least $m(m-1)+2m'(\rho_n-1)^+$ nodal components, with an explicit $\rho_n
 \end{quote}
 
 {\raggedright
+The proofs in this section were generated using Grok Bot using Grok Build.\\
 Audit record: \texttt{targets/spherical-harmonic-components/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Spherical harmonics with more than $n^2/4$ nodal components, and a conjecture of Leydold}
 (\texttt{paper/spherical-harmonic-components/main.pdf}, 22~pp.; paper final, passed two independent paper audits).\par}
@@ -127,6 +136,13 @@ Paper: Curated by Paata Ivanisvili, \emph{Spherical harmonics with more than $n^
 1450--1484, Hindustan Book Agency, New Delhi, 2010; arXiv:1003.4237.
 \bibitem{Ple56} \AA.~Pleijel, \emph{Remarks on Courant's nodal line theorem}, Comm.\ Pure Appl.\ Math.\ \textbf{9}
 (1956), 543--550.
+\bibitem{Arn89} V.~I.~Arnold, M.~I.~Vishik, Yu.~S.~Ilyashenko, et al., \emph{Some unsolved problems in the theory of differential equations
+and mathematical physics}, Russian Math.\ Surveys \textbf{44} (1989), no.~4, 157--171; DOI 10.1070/RM1989v044n04ABEH002139.
+\bibitem{Kar89} V.~N.~Karpushkin, \emph{Topology of the zeros of eigenfunctions}, Funct.\ Anal.\ Appl.\ \textbf{23} (1989), no.~3, 218--220.
+\bibitem{Kar02} V.~N.~Karpushkin, \emph{On the number of components in the complement of certain algebraic curves}, Russian Math.\ Surveys
+\textbf{57} (2002), no.~6, 1228--1229; DOI 10.1070/RM2002v057n06ABEH000584.
+\bibitem{BH16} P.~B\'erard, B.~Helffer, \emph{A.~Stern's analysis of the nodal sets of some families of spherical harmonics revisited},
+Monatsh.\ Math.\ \textbf{180} (2016), no.~3, 435--468; DOI 10.1007/s00605-015-0788-6; arXiv:1407.5564.
 \bibitem{Lew77} H.~Lewy, \emph{On the minimum number of domains in which the nodal lines of spherical harmonics divide
 the sphere}, Comm.\ Partial Differential Equations \textbf{2} (1977), 1233--1244.
 \bibitem{Bou15} J.~Bourgain, \emph{On Pleijel's nodal domain theorem}, Int.\ Math.\ Res.\ Not.\ IMRN (2015).

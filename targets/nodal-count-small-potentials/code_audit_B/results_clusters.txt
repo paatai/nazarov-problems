@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+random harmonics n=60: 12 samples, D/n^2 mean 0.0596, min 0.0486, max 0.0725 [11s]
+random harmonics n=120: 6 samples, D/n^2 mean 0.0605, min 0.0556, max 0.0642 [20s]
+V_p, p=2, n=60, 40 points per wavelength, 121 of 121 eigenfunctions, shifts in [-0.993,0.993]: D/n^2 mean 0.0402, median 0.0411, 75% 0.0489, 90% 0.0589, max 0.0656; share with D/n^2 < 0.03: 0.26; mean unresolved area 0.009 [93s]
+    shift in [-1.1,-0.9):   8 functions, D/n^2 mean 0.0375, max 0.0656; D/n mean 2.25
+    shift in [-0.9,-0.5):  22 functions, D/n^2 mean 0.0383, max 0.0633; D/n mean 2.30
+    shift in [-0.5,-0.1):  24 functions, D/n^2 mean 0.0418, max 0.0578; D/n mean 2.51
+    shift in [-0.1,0.1):  13 functions, D/n^2 mean 0.0440, max 0.0511; D/n mean 2.64
+    shift in [0.1,0.5):  24 functions, D/n^2 mean 0.0418, max 0.0578; D/n mean 2.51
+    shift in [0.5,0.9):  22 functions, D/n^2 mean 0.0383, max 0.0633; D/n mean 2.30
+    shift in [0.9,1.1):   8 functions, D/n^2 mean 0.0375, max 0.0656; D/n mean 2.25
+V_p, p=10, n=60, 40 points per wavelength, 121 of 121 eigenfunctions, shifts in [-0.999,0.999]: D/n^2 mean 0.0402, median 0.0411, 75% 0.0489, 90% 0.0589, max 0.0656; share with D/n^2 < 0.03: 0.26; mean unresolved area 0.000 [91s]
+    shift in [-1.1,-0.9):  16 functions, D/n^2 mean 0.0379, max 0.0656; D/n mean 2.27
+    shift in [-0.9,-0.5):  22 functions, D/n^2 mean 0.0392, max 0.0611; D/n mean 2.35
+    shift in [-0.5,-0.1):  18 functions, D/n^2 mean 0.0430, max 0.0556; D/n mean 2.58
+    shift in [-0.1,0.1):   9 functions, D/n^2 mean 0.0415, max 0.0500; D/n mean 2.49
+    shift in [0.1,0.5):  18 functions, D/n^2 mean 0.0430, max 0.0556; D/n mean 2.58
+    shift in [0.5,0.9):  22 functions, D/n^2 mean 0.0392, max 0.0611; D/n mean 2.35
+    shift in [0.9,1.1):  16 functions, D/n^2 mean 0.0379, max 0.0656; D/n mean 2.27

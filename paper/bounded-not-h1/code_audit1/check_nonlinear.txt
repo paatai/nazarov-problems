@@ -1,0 +1,24 @@
+(A) ratio sqrt2 ||x'|| / |kappa|_{K_1} and the interval [1/(1+g), 1/(1-g)], g = 2 b sup|x|
+  N= 6 random  it=  8  g=0.219  ratio=0.9925 in [0.8205,1.2800] True ; x(0)-G(x(0)) - kappa: 4.1e-15
+  N= 6 hilbert it=  2  g=0.220  ratio=1.0004 in [0.8197,1.2821] True ; x(0)-G(x(0)) - kappa: 0.0e+00
+  N=10 random  it=  9  g=0.218  ratio=0.9974 in [0.8209,1.2789] True ; x(0)-G(x(0)) - kappa: 1.9e-16
+  N=10 hilbert it=  2  g=0.220  ratio=1.0004 in [0.8197,1.2821] True ; x(0)-G(x(0)) - kappa: 0.0e+00
+  N=14 random  it=  8  g=0.220  ratio=1.0011 in [0.8197,1.2821] True ; x(0)-G(x(0)) - kappa: 4.9e-16
+  N=14 hilbert it=  2  g=0.220  ratio=1.0004 in [0.8197,1.2821] True ; x(0)-G(x(0)) - kappa: 0.0e+00
+(B) sup|x|/|h| for the truncated nonlinearity, spectrum of A in {-eps..-alpha} and 2^-k, k < N
+  eps=1.00 N= 6 random  it=  7  sup|x|/|h| = 1.00001 (<= 2)
+  eps=1.00 N= 6 hilbert it=  6  sup|x|/|h| = 1.00000 (<= 2)
+  eps=1.00 N=10 random  it=  6  sup|x|/|h| = 1.00000 (<= 2)
+  eps=1.00 N=10 hilbert it=  6  sup|x|/|h| = 1.00000 (<= 2)
+  eps=1.00 N=14 random  it=  7  sup|x|/|h| = 1.00000 (<= 2)
+  eps=1.00 N=14 hilbert it=  7  sup|x|/|h| = 1.00000 (<= 2)
+  eps=1.00 N=18 random  it=  7  sup|x|/|h| = 1.00001 (<= 2)
+  eps=1.00 N=18 hilbert it=  7  sup|x|/|h| = 1.00000 (<= 2)
+  eps=0.25 N= 6 random  it=  6  sup|x|/|h| = 1.00000 (<= 2)
+  eps=0.25 N= 6 hilbert it=  5  sup|x|/|h| = 1.00000 (<= 2)
+  eps=0.25 N=10 random  it=  6  sup|x|/|h| = 1.00000 (<= 2)
+  eps=0.25 N=10 hilbert it=  6  sup|x|/|h| = 1.00000 (<= 2)
+  eps=0.25 N=14 random  it=  6  sup|x|/|h| = 1.00000 (<= 2)
+  eps=0.25 N=14 hilbert it=  6  sup|x|/|h| = 1.00000 (<= 2)
+  eps=0.25 N=18 random  it=  6  sup|x|/|h| = 1.00000 (<= 2)
+  eps=0.25 N=18 hilbert it=  6  sup|x|/|h| = 1.00000 (<= 2)

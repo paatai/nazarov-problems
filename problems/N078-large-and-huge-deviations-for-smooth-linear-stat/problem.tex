@@ -36,17 +36,16 @@
 DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.4.4 ``Moderate deviations for smooth linear statistics'', last sentence
 (p.~9 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- for $t\asymp r$ the
-log-probability that $\pm r\,\bar n(r,h)$ exceeds $t$ is of order $-r^2$, with two-sided bounds on the rate constants that are
-sharp as $t/r\to\infty$ and, by the follow-up in problem N077, as $t/r\to0$; for $r\ll t\ll r^3$ it equals $-(1+o(1))4rt/A_\pm$,
-$A_+=\max(-\Delta h)$, $A_-=\max\Delta h$ (the sharp constant uses the Seip--Wallst\'en interpolation theorem); at $t=cr^3$ it is of
-order $r^4$ for every $c>0$, with the asymptotics as $c\to0$ and as $c\to\infty$; for $\lambda=t/r\gg r^2$,
-$\log\P\{\pm\bar n(r,h)>\lambda\}=-(1+o(1))(\lambda/M_\pm)^2\log(\sqrt\lambda/r)$ uniformly in $r\ge1$, $M_+=\max h$, $M_-=\max(-h)$,
-with a complete proof of the uniform overcrowding bound it needs; the exponential moments at speed $r^2$ have the threshold
-$4/A_+$, so Tsirelson's Gaussian asymptotics fail at $t=Kr$ for large $K$; part of the results for $t\gtrsim r^3$ follows from
-Krishnapur (2006) (polynomial scales) and from Ghosh--Nishry (2019) (large $c$ at $t=cr^3$); open: the exact rate function for
-$t\asymp r$ and the limit at $t=cr^3$ for fixed $c$; paper version~2 final (passed two independent paper audits) --- see the section
-\emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial result: the exact first-order asymptotics
+of $\log\P\{\pm r\,\bar n(r,h)>t\}$ in the three regimes with $t/r\to\infty$, and the order of magnitude for $t\asymp r$. For $r\ll t\ll r^3$ it is
+$-(1+o(1))4rt/A_\pm$, $A_+=\max(-\Delta h)$, $A_-=\max\Delta h$ (the sharp constant uses the Seip--Wallst\'en interpolation theorem). For $t=cr^3$ with
+fixed $c>0$ it is $-(J_{\pm h}(c)+o(1))\,r^4$, where $J_h(c)$ is the infimum of an explicit convex variational problem of obstacle type (third pass,
+December 2026). For $\lambda=t/r\gg r^2$ it is $-(1+o(1))(\lambda/M_\pm)^2\log(\sqrt\lambda/r)$ uniformly in $r\ge1$, $M_+=\max h$,
+$M_-=\max(-h)$, with a complete proof of the uniform overcrowding bound it needs. For $t\asymp r$ it is of order $-r^2$, with two-sided bounds on the rate
+constants that are sharp as $t/r\to\infty$ and, by the follow-up in problem N077, as $t/r\to0$; the exponential moments at speed $r^2$ have the
+threshold $4/A_+$, so Tsirelson's Gaussian asymptotics fail at $t=Kr$ for large $K$. Part of the results for $t\gtrsim r^3$ follows from
+Krishnapur (2006) (polynomial scales) and from Ghosh--Nishry (2019) (large $c$ at $t=cr^3$). Open: the exact rate function for $t\asymp r$. Paper on the
+first two passes: version~2 final (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -110,6 +109,14 @@ as $r\to\infty$, (a) when $t\asymp r$ (large deviations) and (b) when $t/r\to\in
   $\P\{|\bar n(r,\varphi)|\ge\lambda\}\le\exp(-C\lambda^2/\|\nabla\varphi\|_{L^2}^2+O(r^2\log^2r))$ for $\varphi\in C^2_0$, $\lambda>0$;
   at $\lambda=cr^2$ (i.e.\ $t=cr^3$) this is an upper bound of order $e^{-c'r^4}$ for the probabilities. (This remark was found
   by a paper audit on 2026-12-07; the openness check had missed it.)
+\item \emph{Large deviation principle for polynomials, and holes.} Let $P_N(z)=\sum_{k\le N}\zeta_kz^k/\sqrt{k!}$. The empirical measures of
+  the zeros of $P_N(\sqrt N\,\cdot)$ satisfy a large deviation principle with speed $N^2$ and the rate function
+  $I(\mu)-\min I$, $I(\mu)=2\sup_z\bigl(\int\log|z-w|\,d\mu(w)-\frac12|z|^2\bigr)-\iint\log|z-w|\,d\mu\,d\mu$ (for $\mu$ with compact support). This is due to Zeitouni
+  and Zelditch \cite{ZZ10} for weights that are continuous on the sphere, and to Butez \cite[Theorem~5.2]{But17} for this case (a thesis chapter that is not published in a journal;
+  the lower bound is sketched there and refers to \cite{But16}); see also \cite[Theorem~2.3]{GN18}. With $N\approx\alpha r^2$, Ghosh and Nishry \cite[\S\S2, 8.3]{GN19} use the same functional for the
+  number of zeros in a disc and for linear statistics conditioned on a hole. Nishry and Wennman \cite{NW24} treat holes of general shape; they rewrite the functional as a
+  Dirichlet integral with an obstacle. On compact Riemann surfaces the rate function in terms of the potential with maximum $0$ is in \cite{DGW24}. A limit for
+  unconditioned smooth linear statistics at $t=cr^3$ is not stated in these works.
 \item \emph{Indicator statistics.} For $n(r)$ (i.e.\ $h=\mathbf 1_{\mathbb D}$, not smooth) the exponents of large and huge
   deviations are known: the Jancovici--Lebowitz--Manificat law \cite{NSV08}, \cite[Theorem~1.3]{NS10}. Sharp constants are known
   for overcrowding, $\log\P\{n(r)\ge r^2+\gamma r^\alpha\}=-(\frac\alpha2-1+o(1))\gamma^2r^{2\alpha}\log r$ for fixed $\alpha>2$ and
@@ -124,7 +131,7 @@ as $r\to\infty$, (a) when $t\asymp r$ (large deviations) and (b) when $t/r\to\in
   literature.
 \item \emph{Most recent confirmation of openness:} the survey sentence quoted above. No later unconditional large or huge
   deviation result for smooth linear statistics of GEF zeros was found (GN 2019, the Ghosh--Nishry survey \cite{GN18}, OpenAlex,
-  arXiv, zbMATH and web searches, 2026-12-06).
+  arXiv, zbMATH and web searches, 2026-12-06; repeated on 2026-12-21).
 \end{itemize}
 
 \section{Our progress}
@@ -164,6 +171,12 @@ Audit record: \texttt{targets/gef-deviations/AUDIT.md} (first pass, and ``Second
 Paper: Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function} (\texttt{paper/gef-deviations/main.pdf}, version~2, 25~pp.; paper final, passed two independent paper audits, both for version~1 and for version~2; version~2 contains the second pass).\par}
 
 \begin{thebibliography}{99}
+\bibitem{But16} R.~Butez, \emph{Large deviations for the empirical measure of random polynomials: revisit of the Zeitouni--Zelditch theorem},
+Electron.\ J.\ Probab.\ \textbf{21} (2016), no.~73; DOI 10.1214/16-EJP5; arXiv:1509.09136.
+\bibitem{But17} R.~Butez, \emph{Random polynomials, Coulomb gas and random matrices}, thesis, Universit\'e Paris-Dauphine (PSL), 2017;
+\url{https://theses.hal.science/tel-01827548}.
+\bibitem{DGW24} T.-C.~Dinh, S.~Ghosh and H.~Wu, \emph{Hole event for random holomorphic sections on compact Riemann surfaces}, preprint (2024);
+arXiv:2402.11672.
 \bibitem{GN18} S.~Ghosh and A.~Nishry, \emph{Point processes, hole events, and large deviations: random complex zeros and Coulomb
 gases}, Constr.\ Approx.\ \textbf{48} (2018), 101--136; arXiv:1810.03268.
 \bibitem{GN19} S.~Ghosh and A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region},
@@ -172,6 +185,10 @@ Comm.\ Pure Appl.\ Math.\ \textbf{72} (2019), 3--62; arXiv:1609.00084.
 J.\ Stat.\ Phys.\ \textbf{124} (2006), 1399--1423; arXiv:math/0510588.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{Nis10} A.~Nishry, \emph{Asymptotics of the hole probability for zeros of random entire functions}, Int.\ Math.\ Res.\ Not.\ IMRN
+\textbf{2010}, no.~15, 2925--2946.
+\bibitem{NW24} A.~Nishry and A.~Wennman, \emph{The forbidden region for random zeros: appearance of quadrature domains}, Comm.\ Pure Appl.\ Math.\
+\textbf{77} (2024), no.~3, 1766--1849; DOI 10.1002/cpa.22142; arXiv:2009.08774.
 \bibitem{NSV08} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random
 complex zeroes}, Comm.\ Math.\ Phys.\ \textbf{284} (2008), 833--865; arXiv:0707.3863.
 \bibitem{So00} M.~Sodin, \emph{Zeros of Gaussian analytic functions}, Math.\ Res.\ Lett.\ \textbf{7} (2000), 371--381;
@@ -180,5 +197,7 @@ arXiv:math/0007030.
 arXiv:0801.1050.
 \bibitem{Ts19} B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.\ V}, preprint (2019);
 arXiv:1909.03238.
+\bibitem{ZZ10} O.~Zeitouni and S.~Zelditch, \emph{Large deviations of empirical measures of zeros of random polynomials}, Int.\ Math.\ Res.\
+Not.\ IMRN \textbf{2010}, no.~20, 3935--3992; arXiv:0904.4271.
 \end{thebibliography}
 \end{document}

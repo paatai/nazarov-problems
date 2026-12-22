@@ -56,6 +56,9 @@ Is there a nonzero $F\in L^2(\R)$ supported on a set of finite measure whose spe
 \item \emph{The source} \cite{NO}: centred density zero, $|Q\cap(-R,R)|=o(R)$, with $h(R)$ growing arbitrarily slowly, even for $F=1_S$. The construction $F_n=F_{n-1}+F_{n-1}(1-F_{n-1})\cos k_nt$ produces a spectrum containing intervals $k_n+2Q_{n-1}$ whose lengths tend to infinity, so it never has uniform density zero.
 \item \emph{Amit--Olevskii} \cite{AmO}: if $S$ has finite measure and periodic gaps and $Q$ has centred density zero, then $(S,Q)$ is weakly annihilating; so any example must have $S$ without periodic gaps. They also show that strong annihilation can fail.
 \item \emph{Kislyakov--Perstneva} \cite{KP} (following earlier work of Kislyakov): any set of finite measure can be perturbed to a set $E$ with $\operatorname{spec}1_E\subset K\cup\bigcup_k\pm I_k$, with disjoint intervals $I_k$, $|I_k|\to\infty$; again the long intervals rule out uniform density zero.
+\item \emph{Regular (fractal) spectra.} Jaye and Mitkovski \cite[Theorem~1.6]{JM}, extending a theorem of Bourgain and Dyatlov \cite{BD}. Let $\varphi:[0,\infty)\to[0,\infty)$ be continuous and increasing with $\varphi(0)=0$ and $\sum_n\varphi(n)/n^2<\infty$. A set $Q\subset\R$ is \emph{$\varphi$-regular} if for all $N>1$, $t\in\R$ and $1\le\ell\le N$ the set $Q\cap[t-N,t+N]$ is covered by $\varphi(N/\ell)$ intervals of length $\ell$. If $Q$ is $\varphi$-regular and $|E\cap I|\ge\gamma$ for every interval $I$ of length $1$, then $\|f\|_2\le C(\varphi,\sigma,\gamma)\|f\|_{L^2(E_\sigma)}$ for all $f\in L^2(\R)$ with spectrum in $Q$, where $E_\sigma$ is the $\sigma$-neighbourhood of $E$. \emph{Consequence:} if $F\ne0$ vanishes off a set $S$ of finite measure and its spectrum is $\varphi$-regular with such a $\varphi$, then for all $L,\gamma>0$ there is an interval of length $L$ that contains no interval of length $\gamma$ on which $F=0$. (Otherwise, after rescaling by $L$, which keeps $\varphi$-regularity up to constants, $F$ vanishes on $E_\sigma$ for some relatively dense $E$ and some $\sigma>0$.) So the complement of $S$ cannot have gaps of a fixed length at bounded distances from each other. This applies to the skeletons in item~(4) of the next section: for $A_j=A$, $k_j=W\theta^j$ and $\theta>4A+1$ the set $\Lambda+[-W,W]$ is $\varphi$-regular with $\varphi(t)=Ct^s$, $s=\log(2A+1)/\log\theta<1$.
+\item \emph{Sparse spectra on the circle.} Aleksandrov \cite{Ale}: for $\Lambda=\{\sum_k\varepsilon_km_k:\ \varepsilon_k\in\{-1,0,1\}\}$ (finite sums) with integers $m_k$ such that $m_k$ divides $m_{k+1}$ and $\limsup_km_{k+1}/m_k=\infty$, there is a nonzero positive singular measure on the circle with spectrum in $\Lambda$, and yet every $f\in L^1(\mathbb T)$ with spectrum in $\Lambda$ that vanishes on a set of positive measure is $0$.
+\item \emph{Supports of measure less than $1$.} Bertolini, Florit-Simon, Liehr and Taylor \cite[Theorem~1.1]{BFLT} (preprint, 2026): if $\alpha$ is irrational, $\beta$ is rational and $0<|\beta|<\frac12$, then $F=0$ whenever $F\in L^1(S)$, $|S|<1$, and $\widehat F$ vanishes on $\{n+\beta\{n\alpha\}:n\in\Z\}$. Hence, if $|S|<1$, the spectrum of a nonzero $F$ as in the question meets every translate of each of these sets.
 \item \emph{Most recent confirmation of openness.} The question is stated only in \cite{NO}; none of its 7 citing works (2017--2024) addresses uniform density (openness check of 2026-12-06).
 \end{itemize}
 
@@ -118,6 +121,8 @@ question, and by (1) such a function is not an indicator function); and whether 
 $D^*(\operatorname{spec}1_S)<1$.
 \end{quote}
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 {\raggedright
 Audit record: \texttt{targets/density-zero-spectrum/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{Spectra on separated skeletons and a question of Nazarov and Olevskii} (\texttt{paper/density-zero-spectrum/main.pdf}, version~2, 22~pp.; paper final, passed two independent paper audits, both for version~1 and for version~2; version~2 contains the second pass, items (4), (5)).\par}
@@ -131,6 +136,10 @@ Paper: Curated by Paata Ivanisvili, \emph{Spectra on separated skeletons and a q
 \bibitem{KV} P.~P.~Kargaev, A.~L.~Volberg, \emph{Three results concerning the support of functions and their Fourier transforms}, Indiana Univ.\ Math.\ J.\ \textbf{41} (1992), 1143--1164.
 \bibitem{AmO} T.~Amit, A.~Olevskii, \emph{On the annihilation of thin sets}, arXiv:1711.04131 (2017).
 \bibitem{KP} S.~V.~Kislyakov, P.~S.~Perstneva, \emph{Indicator functions with uniformly bounded Fourier sums and large gaps in the spectrum}, J.\ Fourier Anal.\ Appl.\ (2021); arXiv:2006.02561.
+\bibitem{JM} B.~Jaye, M.~Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022}, no.~16, 12148--12179, DOI 10.1093/imrn/rnab075; arXiv:1808.02149 (numbering of version~4).
+\bibitem{BD} J.~Bourgain, S.~Dyatlov, \emph{Spectral gaps without the pressure condition}, Ann.\ of Math.\ (2) \textbf{187} (2018), 825--867; arXiv:1612.09040.
+\bibitem{Ale} A.~B.~Aleksandrov, \emph{On a uniqueness theorem for functions with a sparse spectrum}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{247} (1997), 7--14 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{101} (2000), no.~3, 3049--3052, DOI 10.1007/BF02673729.
+\bibitem{BFLT} S.~Bertolini, E.~Florit-Simon, L.~Liehr, M.~A.~Taylor, \emph{Universal completeness of exponentials}, arXiv:2609.20805 (2026).
 \bibitem{Na} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \end{thebibliography}
 \end{document}

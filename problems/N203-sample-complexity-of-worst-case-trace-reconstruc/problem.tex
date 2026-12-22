@@ -48,13 +48,13 @@ Determine the growth of $T(n)$ as $n\to\infty$ for fixed $q$ and $\delta$. In pa
 \item \textbf{Refereed bounds.}
 \begin{itemize}
 \item Upper bound: Z.~Chase \cite{Cha21b} (STOC 2021), $T(n)\le\exp(\widetilde O(n^{1/5}))$.
-\item Lower bound: Z.~Chase \cite{Cha21a}, $T(n)\ge\widetilde\Omega(n^{3/2})$, improving $\widetilde\Omega(n^{5/4})$ of Holden--Lyons \cite{HL}.
+\item Lower bound: Z.~Chase \cite{Cha21a}, $T(n)\ge\widetilde\Omega(n^{3/2})$, improving $\widetilde\Omega(n^{5/4})$ of Holden--Lyons \cite{HL}. (In \cite{HL} the proof of Lemma~3.1 had a gap, found by B.~Gunby and X.~He; an erratum of 2022 gives a correct proof, and the results stand.)
 \end{itemize}
 \item \textbf{Quasipolynomial upper bound (unrefereed human preprint).} A.~Burudgunte, P.~Valiant, H.~Wang \cite{BVW} (5 Jul 2026; no AI involvement stated): $\exp\bigl(p^{-7/3}(\log_2n)^c\bigr)$ traces suffice for retention probability $p$, with $c$ an absolute constant. This is quasipolynomial for constant $q$.
-\item \textbf{Claims only in AI-generated preprints (not counted).} Two unrefereed AI-generated preprints \cite{AIT} (24 Sep and 5 Oct 2026) claim $T(n)\ge n^{\Omega(\log\log n)}$ at every fixed $q$, so $T(n)$ would not be polynomial. Their Lean-formalized statement is that the sample complexity is at least $n^{c\log(q^3\log n)}$ for every $c<1/(4\ln2)$; the openness check found it faithful. They also claim, without formalization, a decoder using $\exp(O(\log^3n\,(\log\log n)^6))$ traces. These are excluded as unvalidated.
+\item \textbf{Claimed, unrefereed (not counted).} A manuscript without named human authors \cite{AIT} (dated 24~September 2026, released 6~October 2026; declared as machine-generated) claims $T(n)\ge n^{\Omega(\log\log n)}$ at every fixed $q$, so $T(n)$ would not be polynomial. More precisely, its Theorem~1.1 states that at least $n^{c\log(q^3\log n)}$ traces are necessary, for every $c<1/(4\ln2)$ and all large $n$, if $q^3\log n\to\infty$; a machine-checked formalization of this statement is attached. Companion manuscripts of the same origin \cite{AIT2} (5~October 2026) claim that $\exp(O(\log^3n\,(\log\log n)^6))$ traces suffice for fixed $q$.
 \item \textbf{Restricted models.} Chen--De--Lee--Servedio \cite{CDLS}: lower bounds for reconstruction from local statistical queries.
-\item \textbf{Most recent confirmation of openness.} Burudgunte--Valiant--Wang \cite{BVW} (Jul 2026): ``For constant retention probability $p$, the best lower bound says that $\widetilde\Omega(n^{3/2})$ traces are necessary [Cha21a]; the best previously known upper bound is exponentially higher''.
-\item \textbf{What remains open.} The order of growth of $T(n)$. Rigorously refereed: $\widetilde\Omega(n^{3/2})\le T(n)\le\exp(\widetilde O(n^{1/5}))$; with the 2026 human preprint, $T(n)\le\exp((\log n)^{O(1)})$. Whether $T(n)$ is polynomial is open in the refereed literature (the AI-generated claims say no). Even granting all claims, the gap between $n^{\Omega(\log\log n)}$ and $\exp(O(\log^3n(\log\log n)^6))$ remains.
+\item \textbf{Most recent confirmation of openness.} Burudgunte--Valiant--Wang \cite{BVW} (Jul 2026): ``For constant retention probability $p$, the best lower bound says that $\widetilde\Omega(n^{3/2})$ traces are necessary [Cha21a]; the best previously known upper bound is exponentially higher''. The question is also Problem~92 in B.~Green's list \cite{Gre} (for $q=\frac12$ and success probability $0.9$).
+\item \textbf{What remains open.} The order of growth of $T(n)$. Rigorously refereed: $\widetilde\Omega(n^{3/2})\le T(n)\le\exp(\widetilde O(n^{1/5}))$; with the 2026 human preprint, $T(n)\le\exp((\log n)^{O(1)})$. Whether $T(n)$ is polynomial is open in the refereed literature (the unrefereed claim says no). Even granting all claims, the gap between $n^{\Omega(\log\log n)}$ and $\exp(O(\log^3n(\log\log n)^6))$ remains.
 \end{itemize}
 
 \section{Our progress}
@@ -66,9 +66,11 @@ No progress yet.
 \bibitem{DOS} A.~De, R.~O'Donnell, R.~A.~Servedio, \emph{Optimal mean-based algorithms for trace reconstruction}, Proc.\ STOC 2017, 1047--1056; Ann.\ Appl.\ Probab.\ \textbf{29} (2019), no.~2, 851--874; arXiv:1612.03148.
 \bibitem{Cha21b} Z.~Chase, \emph{Separating words and trace reconstruction}, Proc.\ 53rd Annual ACM SIGACT Symposium on Theory of Computing (STOC 2021), 21--31.
 \bibitem{Cha21a} Z.~Chase, \emph{New lower bounds for trace reconstruction}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021), no.~2, 627--643; arXiv:1905.03031.
-\bibitem{HL} N.~Holden, R.~Lyons, \emph{Lower bounds for trace reconstruction}, Ann.\ Appl.\ Probab.\ \textbf{30} (2020), no.~2, 503--525; arXiv:1808.02336.
+\bibitem{HL} N.~Holden, R.~Lyons, \emph{Lower bounds for trace reconstruction}, Ann.\ Appl.\ Probab.\ \textbf{30} (2020), no.~2, 503--525; erratum, ibid.\ \textbf{32} (2022), no.~4, 3201--3203; arXiv:1808.02336.
 \bibitem{BVW} A.~Burudgunte, P.~Valiant, H.~Wang, \emph{Quasipolynomial trace reconstruction}, arXiv:2607.04073 (5 Jul 2026).
-\bibitem{AIT} AI-generated preprints on lower bounds for worst-case trace reconstruction, with Lean formalization (24 Sep and 5 Oct 2026), unrefereed.
+\bibitem{AIT} \emph{Quantitative lower bounds for trace reconstruction}, preprint without named human authors (24 Sep 2026), DOI 10.83295/x4x9-capg; machine-generated, unrefereed.
+\bibitem{AIT2} \emph{A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction}, preprint without named human authors (5 Oct 2026), DOI 10.83295/argy-99np, and a companion manuscript of the same date; machine-generated, unrefereed.
+\bibitem{Gre} B.~Green, \emph{100 open problems}, \url{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf} (version of 2026), Problem~92.
 \bibitem{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local statistical queries}, arXiv:2407.11177 (2024).
 \end{thebibliography}
 \end{document}

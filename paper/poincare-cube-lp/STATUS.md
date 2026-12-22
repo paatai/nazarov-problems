@@ -1,3 +1,10 @@
+## Version 2.1 (2026-12-21 22:45 PT; status of the case p = 1): FINAL
+
+**Version 2.1 (two sentences, two references, acknowledgment line).** §1.2 said that κ₁ = √(2/π) is widely believed and that the sharp constant at p = 1 for real-valued f is not known. The equality has been
+proved since (Tomar; Han–Wang; preprints of 2026, proof checked independently twice by this project, sheet N206). The two sentences now say so, with the references [Tom26] and [HW26]; the acknowledgment is the
+sentence prescribed for new versions. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 2.1". `main.tex` md5 `cf47b0ab7aee2e222db0730f8a9303c8`,
+`main.pdf` md5 `7b46b3aeaecbc64b7099f16166f6e102`, 21 pages; clean log. The paper stays FINAL.
+
 ## Version 2: FINAL (2026-12-10 14:35 UTC) — both v2 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v2.md`): PASS — R1 verbatim, R2 and R3 in substance; 'Theorem 8.1 and' matches the credits; the 'other constants' clause accurate

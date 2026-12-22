@@ -76,7 +76,16 @@ in the words of \cite[\S9.2]{MSY25}, ``The polytopes $K$ satisfying (9.6) were c
 (9.6) is $\Pi^2K=cK$. Saroglou--Zvavitch \cite[\S1]{SZ17} state Weil's result as follows: ``Weil proved that if $K$ is a
 polytope in $\mathbb{R}^d$, then $\Pi^2K$ is homothetic to $K$ if and only if $K$ is a linear image of cartesian products of
 planar symmetric polygons or line segments''; in $\R^3$ these are the linear images of prisms over centrally symmetric
-polygons (cubes included).
+polygons (cubes included). McMullen \cite[Theorem~3]{McM87} solved an equation of first order in $\Pi$: for $d\ge3$, a polytope
+$P\subset\R^d$ with centre of symmetry at the origin satisfies $\Pi P=2P$ if and only if it is an orthogonal product of unit segments and
+of polygons of area~$1$ with $4$-fold rotational symmetry (equivalently, its projections onto any two orthogonal complementary subspaces
+have equal volumes).
+\item \textbf{Range of the constant in $\R^3$.} Saroglou \cite{Sar15} proved $h_{\Pi^2K}\ge6|K|\,h_K$ for every origin-symmetric convex
+body $K\subset\R^3$ (Theorem~1.4), and $\Pi^2K\subset8|K|\,K$ for every zonoid $K\subset\R^3$, with equality if and only if $K$ is a
+centrally symmetric cylinder (Theorem~1.2). Every solution of $\Pi^2K=cK$ is a zonoid. So in $\R^3$ solutions have $6|K|\le c\le8|K|$, and
+$c=8|K|$ exactly for the linear images of the bodies $C\times[-1,1]$, $C$ a centrally symmetric planar body. Since
+$c=|\Pi K|/|K|$ for a solution, Petty's conjectured inequality in $\R^3$ (see ``Related problems'' below) would give the lower bound
+$c\ge\frac{3\pi^2}4|K|$, with equality exactly for ellipsoids.
 \item \textbf{Local results near the ball.}
  \begin{itemize}
  \item Saroglou--Zvavitch \cite{SZ17}: if a convex body has absolutely continuous surface area measure whose density is
@@ -101,6 +110,8 @@ fixed points; the cube is a fixed point that is not a minimizer.
 curvature-function or $C^2$ sense) the only solutions of $\Pi^2K=cK$ are ellipsoids \cite{SZ17,Iva18}. Since
 non-smooth bodies (Weil's products) are solutions, the task is a classification, not a rigidity statement for
 ellipsoids.
+\item \textbf{The question elsewhere.} W.~Weil asked the same question in the AIM problem list \cite[Problem~1.44]{AIM}: ``If $K$ is an
+arbitrary convex body and $\Pi\Pi K$ is homothetic to $K$, what can we conclude about $K$?''
 \item \textbf{Most recent confirmation of openness:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``It is therefore
 very interesting to classify those convex bodies $K$ in $\R^n$ ($n\ge3$) such that $\Pi^2K=cK$, (9.6) [\ldots] even
 $K=B_\infty^n$ satisfies (9.6). The polytopes $K$ satisfying (9.6) were completely classified by Weil [77].'' Gardner's
@@ -150,6 +161,8 @@ Paper: Curated by Paata Ivanisvili, \emph{Fixed points of the projection body op
 (\texttt{paper/\allowbreak projection-body-fixed-points/\allowbreak main.pdf}, version~4, 41~pp.; paper final, passed two independent paper audits for each of versions~1--4; version~2 contains the second pass, version~3 the third to fifth passes and version~4 the sixth pass).
 
 \begin{thebibliography}{FNRZ10}
+\bibitem[AIM]{AIM} American Institute of Mathematics, problem list \emph{Fourier analytic methods in convex geometry},
+\url{http://aimpl.org/fourierconvex/1/}.
 \bibitem[FNRZ10]{FNRZ10} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the
 intersection body operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010).
 \bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The unit ball is an attractor of the
@@ -165,12 +178,16 @@ J. Funct. Anal. \textbf{272} (2017), no.~12, 5144--5161, DOI 10.1016/j.jfa.2017.
 inequality}, Mathematika \textbf{64} (2018), 1--19, DOI 10.1112/S0025579317000444.
 \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer.
 Math. Soc., Providence, RI, 2005.
+\bibitem[McM87]{McM87} P.~McMullen, \emph{Volumes of complementary projections of convex polytopes}, Monatsh. Math. \textbf{104} (1987),
+265--272, DOI 10.1007/BF01294650.
 \bibitem[MS26]{MS26} F.~Mielke-Sulz, \emph{The Petty conjecture for convex bodies of revolution}, arXiv:2609.13517
 (2026).
 \bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman, A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body
 operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
 \bibitem[OMS21]{OMS21} O.~Ortega-Moreno, F.~E.~Schuster, \emph{Fixed points of Minkowski valuations}, Adv. Math.
 \textbf{392} (2021), 108017, DOI 10.1016/j.aim.2021.108017; arXiv:2104.11552.
+\bibitem[Sar15]{Sar15} C.~Saroglou, \emph{On the shape of a convex body with respect to its second projection body}, Adv. in Appl. Math.
+\textbf{67} (2015), 55--74, DOI 10.1016/j.aam.2015.03.004; arXiv:1409.4347.
 \bibitem[SZ17]{SZ17} C.~Saroglou, A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's
 conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), 613--630, DOI 10.1016/j.jfa.2016.08.015;
 arXiv:1511.03381.

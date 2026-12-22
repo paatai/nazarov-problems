@@ -60,12 +60,17 @@ Let $0<a,b<1/2$ with $s:=d_a+d_b\le1$ and $\log b/\log a\notin\mathbb Q$. Is $\m
 \item \textbf{Hausdorff measure vanishes.} K.~I.~Ero\v{g}lu \cite{Ero}: $\mathcal H^{d_a+d_b}(C_a+C_b)=0$ whenever $d_a+d_b\le1$.
 \item \textbf{Dimension.} Peres--Shmerkin \cite{PS}: $\dim_H(C_a+\lambda C_b)=\min(1,d_a+d_b)$ for all $\lambda\neq0$ when $\log b/\log a\notin\mathbb Q$, so here $\dim_H(C_a+C_b)=\dim_P(C_a+C_b)=s$. \cite[Theorem~1.1]{NPS}: the correlation, Hausdorff and packing dimensions of $\mu_a*\mu_b$ equal $s$.
 \item \textbf{Finiteness.} $\mathcal P^s(C_a+C_b)<\infty$ (stated as easy in \cite{NPS}).
-\item \textbf{Related work does not address it.} No paper studies the packing measure of such sums. Farkas \cite{Far} treats the Hausdorff measure of projections only, and the works citing Orponen's paper on packing dimension of projections are unrelated (searches of December 2026: arXiv ``packing measure'' with projections/sums/self-similar, 12 hits; citation-index full-text search, none relevant).
+\item \textbf{Assouad dimension (2026 preprint).} R.~Anttila and J.~M.~Fraser \cite[Theorem~2.1]{AF} (October 2026): if $X,Y\subset\R$ are self-similar sets, not single points, with multiplicatively independent contraction ratios, then $X+\theta Y$ has Assouad dimension $1$ for every $\theta\ne0$. \emph{Consequence:} for every pair with $s<1$ and $\log b/\log a\notin\mathbb Q$, the measure $\nu=\mu_a*\mu_b$ satisfies
+\[
+\sup\bigl\{r^{-s}\nu(B(x,r)):\ x\in C_a+C_b,\ 0<r\le1\bigr\}=\infty .
+\]
+Indeed $\nu(B(x,r))\ge\frac14(r/4)^s$ for these $x$ and $r$ (this gives item~(3) of Section~\ref{sec:own}); an upper bound of the same order would make $C_a+C_b$ an Ahlfors $s$-regular set, whose Assouad dimension is $s<1$. So a positive answer cannot come from a bound on the overlap multiplicity at all points and scales, for any irrational pair. It has to use typical points and selected scales, as in the density criterion above.
+\item \textbf{Related work does not address it.} No paper studies the packing measure of such sums. Farkas \cite{Far} treats the Hausdorff measure of projections only, and the works citing Orponen's paper on packing dimension of projections are unrelated (searches of December 2026). A discrete relative is open as well: are there only finitely many integers in $A\cap B$ if $A$ and $B$ are sets of integers with restricted digits in two multiplicatively independent bases and the sum of their dimensions is less than $1$? \cite[Question~5.2]{GMR}.
 \item \textbf{Most recent confirmation of openness.} None: the question has not been restated since \cite{NPS}.
-\item \textbf{What remains open.} The question itself, for every non-resonant subcritical pair. The difficulty is to show bounded overlap multiplicity at a positive proportion of scales at typical points; the irrationality of $\log b/\log a$ (the irrational rotation of the scale ratio used in the proof of Theorem~1.1 of \cite{NPS}) is the expected tool.
+\item \textbf{What was open before the work below.} The question itself, for every non-resonant subcritical pair. The difficulty is to show bounded overlap multiplicity at a positive proportion of scales at typical points; the irrationality of $\log b/\log a$ (the irrational rotation of the scale ratio used in the proof of Theorem~1.1 of \cite{NPS}) is the expected tool.
 \end{itemize}
 
-\section{Our progress}
+\section{Our progress}\label{sec:own}
 verified (passed hostile audit and blind reconstruction) --- partial result.
 
 \begin{quote}
@@ -166,6 +171,8 @@ Paper: Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets
 \bibitem{Ero} K.~I.~Ero\v{g}lu, \emph{On the arithmetic sums of Cantor sets}, Nonlinearity \textbf{20} (2007), 1145--1161.
 \bibitem{PS} Y.~Peres, P.~Shmerkin, \emph{Resonance between Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{29} (2009), no.~1, 201--221.
 \bibitem{Far} \'A.~Farkas, \emph{Projections of self-similar sets with no separation condition}, arXiv:1307.2841 (2013).
+\bibitem{AF} R.~Anttila, J.~M.~Fraser, \emph{Local structure of sumsets and projections of self-affine carpets}, arXiv:2610.26119 (19 Oct 2026).
+\bibitem{GMR} D.~Glasscock, J.~Moreira, F.~K.~Richter, \emph{Additive and geometric transversality of fractal sets in the integers}, J.\ London Math.\ Soc.\ (2) \textbf{109} (2024), no.~5, e12902; arXiv:2007.05480.
 \bibitem{PSol} Y.~Peres, B.~Solomyak, \emph{Self-similar measures and intersections of Cantor sets}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{350} (1998), 4065--4087.
 \bibitem{PSS} Y.~Peres, K.~Simon, B.~Solomyak, \emph{Self-similar sets of zero Hausdorff measure and positive packing measure}, Israel J.\ Math.\ \textbf{117} (2000), 353--379.
 \bibitem{Orp} T.~Orponen, \emph{On the packing measure of self-similar sets}, Nonlinearity \textbf{26} (2013), 2929--2934; arXiv:1212.4813.

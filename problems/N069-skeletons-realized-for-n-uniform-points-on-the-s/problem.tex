@@ -95,6 +95,16 @@ configurations of positive measure.
 \item \emph{Status of the attribution.} The project's catalog note on this attribution reads the question as one about statistics
   of the graph; HPZ answer only the counting aspect (number of vertices in expectation). The question as posed, a description of
   all skeletons realized with positive probability, is not addressed in~\cite{HPZ21} or elsewhere.
+\item \emph{The skeleton under another name.} In symplectic geometry the same object is the \emph{Weinstein skeleton} of
+  $\mathbb{CP}^1\setminus\{s=0\}$, where $s$ is a section of $\mathcal O(N)$ with zeros $a_1,\dots,a_N$ and $|s|_h$ is its norm for the
+  Fubini--Study metric: the union of the finite gradient lines of $-\log|s|_h=-V+\mathrm{const}$. Tyurin studies it in his ``special
+  Bohr--Sommerfeld geometry'' \cite{Tyu15,Tyu23,Tyu25}; there the equality of the areas of the basins corresponds to the Bohr--Sommerfeld
+  condition. For $N=2$ the skeleton is a smooth circle for all $a_1\ne a_2$ \cite{Tyu25}. For $N=3$ and $s=z_0^3-z_1^3$ he finds the theta
+  graph (two vertices joined by three edges) \cite{Tyu25}. He also writes that ``for
+  generic holomorphic section'' of $\mathcal O(3)$ the skeleton is ``a 3-valent graph on the 2-sphere with two vertices and three edges''
+  \cite[\S4, Example]{Tyu23}. This is true only for a part of the configurations: if the three zeros are close to one point, then $V$ has one maximum and two
+  saddles, and the skeleton is the figure-eight, also after small perturbations (see the section \emph{Our progress}, where both graphs are
+  shown to occur with positive probability). For $N\ge4$ these papers give no description of the possible graphs.
 \item \emph{Most recent confirmation of openness:} Holden--Peres--Zhai (2021) address only the counting aspect; no
   characterization was found in the works citing~\cite{NSV07} (71 in OpenAlex) or in arXiv and web searches (2026-12-06).
 \end{itemize}
@@ -133,6 +143,8 @@ from Statement~B, which is equivalent to the absence of saddle connections at th
 $\Omega$); the classification for $N\ge4$, where Lemma~P, which would give almost sure Morse--Smale, is also open.
 \end{quote}
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 Audit record: \texttt{targets/sphere-skeletons/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Skeletons of gravitational allocation for random points on the sphere}
 (\texttt{paper/sphere-skeletons/main.pdf}; version~2, 34~pp., final, passed two independent paper audits).
@@ -142,5 +154,10 @@ Paper: Curated by Paata Ivanisvili, \emph{Skeletons of gravitational allocation 
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
 Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\bibitem{Tyu15} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry}, preprint, 2015, arXiv:1508.06804.
+\bibitem{Tyu23} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry: variations}, Izv.\ Math.\ \textbf{87} (2023), no.~3, 595--615;
+DOI 10.4213/im9374e; arXiv:2104.12461.
+\bibitem{Tyu25} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry}, Russian Math.\ Surveys \textbf{80} (2025), no.~2, 299--334;
+DOI 10.4213/rm10219e.
 \end{thebibliography}
 \end{document}

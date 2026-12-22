@@ -24,9 +24,9 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: Poincar\'e and Sobolev-type inequalities on the discrete cube).\\
 \textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: Duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930, DOI 10.19086/da.3113 \cite{INV}. Section~3.5.1 ``The Hamming cube $\{-1,1\}^n$'', eqs.~(41)--(42) and the paragraph after (43), pp.~11--12.\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} PARTIALLY SOLVED: $c_1=T_1=\sqrt{2/\pi}$ (problem N206; preprints of 2026); for $1<p<2$ only bounds are in the literature (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- $c_p=T_p=1$ for every $p\in[\frac43,2]$, in all
-dimensions; for $1<p<\frac43$ the lower bound $c_p,T_p\ge(2/\pi)^{4-3p}$; the values of $c_p$ and $T_p$ for $1<p<\frac43$ remain open --- see the section \emph{Our progress} below.
+dimensions; for $1<p<\frac43$ the lower bound $c_p,T_p\ge(2/\pi)^{4-3p}$. With the literature result for $p=1$ the bound becomes $c_p,T_p\ge(2/\pi)^{(4-3p)/2}$ (a corollary, derived by two readers of this project). The values of $c_p$ and $T_p$ for $1<p<\frac43$ remain open --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -51,15 +51,15 @@ For $f:\{-1,1\}^n\to\R$ let $\partial_jf(x)=\frac12(f(x)-f(S_jx))$, $|\nabla f|=
 \begin{question*}
 Determine $c_p$ and $T_p$ for $1\le p<2$.
 \end{question*}
-\noindent The case $p=1$ ($c_1=T_1$, conjecturally $\sqrt{2/\pi}$) is problem N206. The constant $\kappa_p=c_p^{1/p}$ for $1<p<2$ is the subject of N205.
+\noindent The case $p=1$ is problem N206; there $c_1=T_1=\sqrt{2/\pi}$ (solved in the literature). The constant $\kappa_p=c_p^{1/p}$ for $1<p<2$ is the subject of N205.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{In the source.} $c_2=T_2=1$; $T_1=c_1$; $T_p\ge c_p\ge s_{p'}^p$ for $1<p\le2$ (Theorem~1.1). For $1<p<2$, $2c_p\ge T_p$, via the elementary inequality $2|x-1|^p-|x|^p+1\ge p(1-x)$, eq.~(43). Also $T_p\ge(2/\pi)^p$ \cite{BELP}, and $T_p>0$ for all $p\ge1$ \cite{Tal}. For $p>2$, $c_p=0$ (example (49), $f=1+ax$), while $T_p>0$.
-\item \textbf{The endpoint $p=1$.} $T_1=c_1=\sqrt{2/\pi}$ is claimed in unrefereed 2026 preprints (Tomar \cite{Tom}, with a Lean~4 development; Han--Wang \cite{HW}, AI tools acknowledged); see N206. Without these claims: $T_1\ge2/\pi$ \cite{BELP}, improved to $T_1>2/\pi$ by Ivanisvili--Li--van Handel--Volberg \cite{ILHV}, and to $T_1\ge(\pi/2-0.00013)^{-1}$ by Ivanisvili--Stone \cite{IS}.
+\item \textbf{The endpoint $p=1$.} $T_1=c_1=\sqrt{2/\pi}$. The first public proof is Tomar's \cite[Theorem~1.1]{Tom} (21~October 2026); an independent proof is due to Han and Wang \cite[Corollary~6.1, $q=2$]{HW} (6~November 2026). Both are preprints; the proof was checked independently twice by this project, see N206. Earlier bounds: $T_1\ge2/\pi$ \cite{BELP}, $T_1>2/\pi$ (Ivanisvili--Li--van Handel--Volberg \cite{ILHV}) and $T_1\ge(\pi/2-0.00013)^{-1}$ (Ivanisvili--Stone \cite{IS}).
 \item \textbf{$1<p<2$ in the literature.} No new bounds after 2018 were found. The best published bounds are $T_p\ge c_p\ge s_{p'}^p$, $T_p\ge(2/\pi)^p$ and $c_p\ge T_p/2\ge\frac12(2/\pi)^p$. By the central limit theorem, $c_p$ and $T_p$ are at most the corresponding Gaussian constants. For $\{0,1\}$-valued $f$ the sharp constant in (42) is $1$ for $p\ge1.00114$ \cite[Theorem~1.10 of arXiv~v2]{DIR} and for $p=1$ \cite[Theorem~1.3]{DIRX}.
-\item \textbf{Most recent confirmation of openness.} Durcik--Ivanisvili--Roos \cite[\S1.5]{DIR} consider the best constant $C_p$ in $\|\nabla f\|_p\ge C_p\|f-\E f\|_p$, $1\le p\le2$, for complex-valued $f$, and write: ``The value of $C_p$ remains unknown except for $p=2$ where $C_2=1$.'' Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (unrefereed, Feb 2026), for $p=1$: ``it is still open to determine the sharp constant in this inequality for real-valued $f$''. Nothing newer for $1<p<2$ (searches December 2026).
-\item \textbf{What remains open.} $c_p$ and $T_p$ for $1<p<\frac43$; for $\frac43\le p\le2$ both constants are $1$ (Section~\ref{sec:prog}). At $p=1$ the value awaits validation of the 2026 claims. A natural test is whether the Beckmann-boundary and Fourier-positivity method of \cite{HW} extends from $p=1$ to $p\in(1,\frac43)$.
+\item \textbf{Most recent confirmation of openness.} Durcik--Ivanisvili--Roos \cite[\S1.5]{DIR} consider the best constant $C_p$ in $\|\nabla f\|_p\ge C_p\|f-\E f\|_p$, $1\le p\le2$, for complex-valued $f$, and write: ``The value of $C_p$ remains unknown except for $p=2$ where $C_2=1$.'' Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (unrefereed, Feb 2026), for $p=1$: ``it is still open to determine the sharp constant in this inequality for real-valued $f$'' (written before the solution of N206). Nothing newer for $1<p<2$ (searches December 2026).
+\item \textbf{What remains open.} $c_p$ and $T_p$ for $1<p<\frac43$; for $\frac43\le p\le2$ both constants are $1$ (Section~\ref{sec:prog}). At $p=1$ both are $\sqrt{2/\pi}$ (N206). A natural question is whether the Beckmann-boundary and Fourier-positivity method of \cite{HW} extends from $p=1$ to $p\in(1,\frac43)$.
 \end{itemize}
 
 \section{Our progress}\label{sec:prog}
@@ -86,6 +86,11 @@ For $q>2$ equality holds if and only if $g$ is constant or $g=cx_j$.
 \]
 Hence $(2/\pi)^{4-3p}\le c_p\le T_p\le1$. For $1<p<\frac43$ the lower bound is larger than the published bounds
 $T_p\ge\max\{(2/\pi)^p,s_{p'}^p\}$ and $c_p\ge\max\{\frac12(2/\pi)^p,s_{p'}^p\}$. It tends to $1$ as $p\uparrow\frac43$ and to $2/\pi$ as $p\downarrow1$.
+\item[(6)] \emph{Corollary: a better lower bound for $1<p<\frac43$.} For all $1<p\le\frac43$, all $n\ge1$ and all $f:\{-1,1\}^n\to\R$,
+\[
+\E|f|^p-|\E f|^p\le\Bigl(\frac\pi2\Bigr)^{(4-3p)/2}\,\E|\nabla f|^p .
+\]
+Hence $(2/\pi)^{(4-3p)/2}\le c_p\le T_p\le1$. This lower bound tends to $1$ as $p\uparrow\frac43$ and to $\sqrt{2/\pi}=c_1=T_1$ as $p\downarrow1$. Since $T_p$ is an infimum of functions that are continuous in $p$, $\limsup_{p\downarrow1}T_p\le T_1$; so $c_p$ and $T_p$ tend to $\sqrt{2/\pi}$ as $p\downarrow1$. The corollary combines the case $q=4$ of (2) with the literature result for $p=1$, which is due to Tomar \cite{Tom} and to Han and Wang \cite{HW}. It was derived by two readers of this project and rests on these preprints.
 \end{itemize}
 
 \noindent\emph{Proof in brief.}
@@ -98,9 +103,10 @@ $T_p\ge\max\{(2/\pi)^p,s_{p'}^p\}$ and $c_p\ge\max\{\frac12(2/\pi)^p,s_{p'}^p\}$
 $\|Tg_1\|_\infty\le\frac\pi2\lambda$ (\cite{BELP}, \cite[\S3]{ILHV}), (2) with $q=4$ for $g_0$ gives
 $(|\E g|-\lambda)_+^4+\E(|Tg|-\frac\pi2\lambda)_+^4\le\E(|g|-\lambda)_+^4$. Multiply by $\lambda^{q-5}$ and integrate over $\lambda>0$. The result is
 $|\E g|^q+(\frac2\pi)^{q-4}\,\E|Tg|^q\le\E|g|^q$ for all $q\ge4$, and the argument in (a) gives (5).
+\item[(f)] \emph{Statement (6).} For real $g$, $\|Tg\|_\infty\le\sqrt{\pi/2}\,\|g\|_\infty$. This bound, from which the inequality for $p=1$ follows by duality, is proved in \cite[Appendix~A of version~4]{Tom} and \cite[Theorem~2.4 with Corollary~6.1]{HW}; a proof is also on the sheet of N206. With $\sqrt{\pi/2}$ in place of $\frac\pi2$, step (e) gives $|\E g|^q+(\frac2\pi)^{(q-4)/2}\,\E|Tg|^q\le\E|g|^q$ for all $q\ge4$, and the argument in (a), with $q=\frac p{p-1}$ and $p(1-\frac4q)=4-3p$, gives (6).
 \end{itemize}
 
-\noindent\emph{Credits.} Statements (1)--(3) and (5) are new as far as we can tell. The truncation argument in (e) is Marcinkiewicz's. Duality between gradient estimates on the cube and martingale square functions is the method of the source \cite{INV}. The duality in (a) with the field $Tg$ is in \cite[\S2]{HN} and, for $p=1$, in \cite[\S2]{ILHV}. The bound $\|Tg\|_\infty\le\frac\pi2\|g\|_\infty$ used in (d) and (e) is due to \cite{BELP} (proof of Theorem~5.1, part~1, in arXiv:math/0702233); a short proof is in \cite[\S3]{ILHV}. For $q>2$ the estimate $(\E|Tg|^q)^{1/q}\le C(\E|g|^q)^{1/q}$, $\E g=0$, was known before only with constants $C>1$ that do not depend on $n$: with $C=\frac\pi2$ and $2\le q\le\infty$ it is in the proof of \cite[Theorem~5.1, part~1]{BELP} (case $\beta=1$; numbering of arXiv:math/0702233), and again in the unrefereed preprint \cite[Theorem~2.5]{ZY}. Hyt\"onen and Naor \cite[Theorem~2.1]{HN} treat functions with values in Banach spaces and write $Tg$ as the average of the martingale difference fields over all orders of the coordinates; with Davis' square function estimate this gives $C=1/s_q$ for real $g$, which is smaller than $\frac\pi2$ for $2\le q\le4$.
+\noindent\emph{Credits.} Statements (1)--(3) and (5) are new as far as we can tell. The truncation argument in (e) is Marcinkiewicz's. Duality between gradient estimates on the cube and martingale square functions is the method of the source \cite{INV}. The duality in (a) with the field $Tg$ is in \cite[\S2]{HN} and, for $p=1$, in \cite[\S2]{ILHV}. The bound $\|Tg\|_\infty\le\frac\pi2\|g\|_\infty$ used in (d) and (e) is due to \cite{BELP} (proof of Theorem~5.1, part~1, in arXiv:math/0702233); a short proof is in \cite[\S3]{ILHV}. The bound with $\sqrt{\pi/2}$ for real $g$, and with it the improvement in (6), is due to \cite{Tom,HW}. For $q>2$ the estimate $(\E|Tg|^q)^{1/q}\le C(\E|g|^q)^{1/q}$, $\E g=0$, was known before only with constants $C>1$ that do not depend on $n$: with $C=\frac\pi2$ and $2\le q\le\infty$ it is in the proof of \cite[Theorem~5.1, part~1]{BELP} (case $\beta=1$; numbering of arXiv:math/0702233), and again in the unrefereed preprint \cite[Theorem~2.5]{ZY}. Hyt\"onen and Naor \cite[Theorem~2.1]{HN} treat functions with values in Banach spaces and write $Tg$ as the average of the martingale difference fields over all orders of the coordinates; with Davis' square function estimate this gives $C=1/s_q$ for real $g$, which is smaller than $\frac\pi2$ for $2\le q\le4$.
 
 \smallskip
 \noindent\emph{Still open:} the values of $c_p$ and $T_p$ for $1<p<\frac43$. In Gauss space the inequality in (1) holds with constant $1$ for every $p\in[\frac87,2]$ (N205, item (viii)). So for $p\ge\frac87$ the central
@@ -111,14 +117,17 @@ limit theorem gives no obstruction to $c_p=1$ or $T_p=1$. Numerical experiments 
 
 \noindent Audit record for item (5): \texttt{targets/cube-poincare-even-exponents/AUDIT.md}.
 \noindent Audit record: \texttt{targets/cube-poincare-duality/AUDIT.md}.\\
-Full proofs and code: \texttt{constructor\_A.md} and \texttt{code\_A/} in the same folder.
+Full proofs and code: \texttt{constructor\_A.md} and \texttt{code\_A/} in the same folder.\\
+Item (6) was checked by two readers; it has no audit record of its own.\\
+Paper: Curated by Paata Ivanisvili, \emph{The sharp $L^p$ Poincar\'e inequality on the Hamming cube for $4/3\le p\le2$}
+(\texttt{paper/cube-poincare-duality/main.pdf}, version~1.1, 18~pp.; paper final, passed two independent paper audits). It contains (1)--(5); (6) is in its Remark~7.2.
 
 \begin{thebibliography}{99}
 \bibitem{INV} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930.
 \bibitem{BELP} L.~Ben-Efraim, F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab.\ Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602; arXiv:math/0702233.
 \bibitem{Tal} M.~Talagrand, \emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity}, Geom.\ Funct.\ Anal.\ \textbf{3} (1993), no.~3, 295--314.
-\bibitem{Tom} Tomar, \emph{The L1 Poincar\'e constant of the Hamming cube}, preprint (21 Oct 2026), DOI 10.5281/zenodo.23524863.
-\bibitem{HW} B.-X.~Han, Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, arXiv:2611.09620 (6 Nov 2026).
+\bibitem{Tom} T.~S.~Tomar, \emph{The $L^1$ Poincar\'e constant of the Hamming cube}, preprint, October 2026, DOI 10.5281/zenodo.23524863 (all versions); not refereed; automated assistance disclosed by the author.
+\bibitem{HW} B.-X.~Han, Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, preprint, arXiv:2611.09620 (version~1, 6~November 2026; not refereed; automated assistance disclosed by the authors).
 \bibitem{ILHV} P.~Ivanisvili, D.~Li, R.~van Handel, A.~Volberg, \emph{Improving constant in end-point Poincar\'e inequality on Hamming cube}, arXiv:1811.05584.
 \bibitem{IS} P.~Ivanisvili, Y.~Stone, \emph{Sharpening the gap between $L^1$ and $L^2$ norms}, arXiv:2407.04835 (2024).
 \bibitem{DIRX} P.~Durcik, P.~Ivanisvili, J.~Roos, X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: the critical exponent}, arXiv:2602.20462 (2026).

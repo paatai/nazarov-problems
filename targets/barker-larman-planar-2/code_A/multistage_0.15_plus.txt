@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 stage 0  X=10.25 zeta=4.672e-02  sup|rho|=7.579e-12  mean=-3.0e-20  high-frequency coefficients 1.0e-20  (kappa zeta)^2=1.9e-04  node error 1e-16
 stage 1  X=14.25 zeta=1.413e-02  sup|rho|=7.574e-13  mean=-2.2e-20  high-frequency coefficients 1.8e-20  (kappa zeta)^2=1.8e-05  node error 9e-08
 stage 2  X=18.25 zeta=4.276e-03  sup|rho|=3.008e-14  mean=-1.7e-23  high-frequency coefficients 2.7e-20  (kappa zeta)^2=1.6e-06  node error 4e-08

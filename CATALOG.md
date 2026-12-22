@@ -1454,7 +1454,7 @@ None found (no explicit question/conjecture). Checked: Introduction (pp. 169–1
   > (English abstract) The method of Bellman function is used; however, the exact Bellman function of the problem has not been found. Instead, a certain approximation to the Bellman function is employed, which leads to the factor 2 on the right (in place of the conjectural 1).
 - Restatement: Let \(T\varphi(z)=-\frac1\pi\int_{\mathbb C}\frac{\varphi(\zeta)}{(\zeta-z)^2}\,dA(\zeta)\) be the Beurling–Ahlfors transform, the Fourier multiplier with symbol \(\bar\xi/\xi\), so that \(T=R_2^2-R_1^2+2iR_1R_2\) up to normalization. Prove \(\|T\|_{L^p(\mathbb C)\to L^p(\mathbb C)}=p-1\) for \(p\ge2\) (equivalently \(\max(p,p')-1\) for all \(1<p<\infty\)). The lower bound \(\ge p-1\) is known (Lehto); the paper reproduces the argument in §1.
 - Known in the paper: \(\|T\|_p\le2(p-1)\), improving the earlier \(4(p-1)\) of Bañuelos–Wang. The real and imaginary parts \(R_1^2-R_2^2\) and \(2R_1R_2\) each have norm \(\le p-1\) (Theorem 3.1); the factor 2 comes from combining them. Also \(\|(\sum_{j,k}|\partial^2_{jk}f|^2)^{1/2}\|_p\le\sqrt2\,p\|\Delta f\|_p\) (0.3). §1 explains the consequences for the Beltrami equation: optimal \(W^{1,q}\) regularity, Gehring–Reich, Astala. The paper notes that Bañuelos and Méndez-Hernández independently improved \(4(p-1)\) after the first preprint version.
-- Assessment: precision=precise, difficulty=famous-hard, note=CLAIMED SOLVED: arXiv:2609.28311 (Sept. 2026; Agazzi, Astala, Bañuelos, ..., Šverák, Székelyhidi, Volberg, Yang), "Sharp Higher Integrability Theory, Part I: The \(L^p\)-norm of the Beurling–Ahlfors transform", whose abstract reads "We confirm a conjecture posed by T. Iwaniec in 1982". Before that, the best bound was about \(1.575(p-1)\) (Bañuelos–Janakiraman).
+- Assessment: precision=precise, difficulty=famous-hard, note=SOLVED (preprint; proof checked twice by this project, 2026-12-21; see sheet N015): arXiv:2609.28311 (Sept. 2026; Agazzi, Astala, Bañuelos, ..., Šverák, Székelyhidi, Volberg, Yang), "Sharp Higher Integrability Theory, Part I: The \(L^p\)-norm of the Beurling–Ahlfors transform", whose abstract reads "We confirm a conjecture posed by T. Iwaniec in 1982". Before that, the best bound was about \(1.575(p-1)\) (Bañuelos–Janakiraman).
 
 ##### P032-Q2: how to use Burkholder's function without subordination (heat-extension variables)
 - Type: explicit methodological difficulty ("we do not see the way")
@@ -1465,7 +1465,7 @@ None found (no explicit question/conjecture). Checked: Introduction (pp. 169–1
   > (English translation) We wish we could use this Bellman function of Burkholder in our problem. But we are unable to do that. The reason is simple. The variables in Burkholder's function stand for certain martingales, which in his case are related to each other: one is subordinate to the other. In our case we replace this variables not by martingales but by functions: the first is R_1^2 φ, and the second is φ, where φ is a test function. There is no subordination here. The only differential relation between these two functions (actually, between their heat extensions) is the following: ∂/∂t R_1^2 φ = ∂²/∂x_1² φ. ... That is exactly the obstruction to using Burkholder's function and composing it with our second order Riesz transforms. We do not see the way to win over this difficulty. We prefer another approach, which follows the approach in [30].
 - Restatement: Burkholder's function \(b(x,y)=(|x|-(p-1)|y|)(|x|+|y|)^{p-1}\) has a special convexity that works with differential subordination of martingales. For heat extensions of \(\varphi\) and \(R_1^2\varphi\) the only relation is the second-order identity \(\partial_t(R_1^2\varphi)=\partial^2_{x_1}\varphi\), which is not a subordination. Find a way to compose \(b\) (or an exact Bellman function) with heat extensions of second-order Riesz transforms. The implicit aim is to remove the factor 2, i.e. to prove (0.1).
 - Known in the paper: they bypass the obstruction by dualizing Burkholder's inequality (Lemma 4.1, Theorem 4.2) to obtain the function \(B\) of Theorem 3.2.
-- Assessment: precision=vague, difficulty=hard, note=later work (Bañuelos–Méndez-Hernández space-time Brownian motion; Bañuelos–Janakiraman; Borichev–Janakiraman–Volberg) takes other routes. The obstruction is essentially the Iwaniec conjecture's difficulty.
+- Assessment: precision=vague, difficulty=hard, note=later work (Bañuelos–Méndez-Hernández space-time Brownian motion; Bañuelos–Janakiraman; Borichev–Janakiraman–Volberg) takes other routes. The obstruction is essentially the Iwaniec conjecture's difficulty. The aim (removing the factor 2) is reached by arXiv:2609.28311v2, Corollary 2 (preprint; proof checked twice by this project, 2026-12-21), without subordination and without heat extensions; see sheet N016.
 
 #### Soft remarks
 - §1, pp. 143–145: "Сформулируем аналитические и геометрические следствия, которые имели бы место, если бы удалось избавиться от коэффициента 2 в формуле (0.2)." / "Let us formulate analytic and geometric consequences of the elimination of the factor 2 in (0.2)." The section then asks "two questions" about local regularity of solutions of the Beltrami equation \(f_{\bar z}-\mu f_z=0\), \(\|\mu\|_\infty=k<1\). Both are recalled as already answered: (1) the best \(\varepsilon(k)\) is Astala's theorem (Gehring's problem); (2) the smallest \(q=1+k\) is attainable [30]. These are background, not open problems.
@@ -5193,7 +5193,7 @@ Notation used throughout: for f : {−1,1}^n → ℝ, ∂_j f(x) = (f(x) − f(S
   > However, due to the inequalities of Bobkov--G\"otze and Maurey--Pisier (see the next section), it is widely believed that $c_{1}=T_{1}=\sqrt{\frac{2}{\pi}}$.
 - Restatement: Conjecture: for every n ≥ 1 and every f : {−1,1}^n → ℝ, √(2/π) · E|f − Ef| ≤ E|∇f|, with |∇f| = (Σ_j ((f(x) − f(S_j x))/2)²)^{1/2}. The constant √(2/π) would be optimal (it is the sharp Gaussian constant in ∫|f − ∫f dγ| dγ ≤ √(π/2) ∫|∇f| dγ, eq. (48), which transfers to the cube by the CLT).
 - Known in the paper: T_1 = c_1 ≥ 2/π (Ben-Efraim–Lust-Piquard, eq. (3)); Talagrand: T_p > 0 for all p ≥ 1; Theorem 1.1 gives nothing at p = 1 since s_{p'} → 0.
-- Assessment: precision=precise, difficulty=hard, note=Well-known open problem (Gaussian constant for the L¹ Poincaré inequality on the cube with the ℓ²-gradient); gap 2/π ≈ 0.637 vs √(2/π) ≈ 0.798.
+- Assessment: precision=precise, difficulty=hard, note=Well-known open problem (Gaussian constant for the L¹ Poincaré inequality on the cube with the ℓ²-gradient); gap 2/π ≈ 0.637 vs √(2/π) ≈ 0.798. SOLVED since: the constant is √(2/π) (preprints of October and November 2026; proof checked twice by this project, 2026-12-21); see sheet N206.
 
 ##### P120-Q2: Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2
 - Type: Open question (stated as unknown)
@@ -5208,7 +5208,7 @@ Notation used throughout: for f : {−1,1}^n → ℝ, ∂_j f(x) = (f(x) − f(S
   > This, combined to our theorem, gives the lower bound $T_{p} \geq \max\{\frac{2}{\pi}, s_{p'}\}$ for $1\leq p \leq 2$.
 - Restatement: For 1 ≤ p < 2 determine the optimal dimension-free constants c_p (for E|f|^p − |Ef|^p) and T_p (for E|f − Ef|^p) bounded by E|∇f|^p, over all n and all real f on {−1,1}^n.
 - Known in the paper: c_2 = T_2 = 1; T_1 = c_1; T_p ≥ c_p ≥ s_{p'}^p (Theorem 1.1) for 1 < p ≤ 2; 2c_p ≥ T_p for 1 < p < 2 (via 2|x−1|^p − |x|^p + 1 ≥ p(1−x), eq. (43)); Ben-Efraim–Lust-Piquard's eq. (3) gives T_p ≥ (2/π)^p (the paper writes "T_p ≥ 2/π" and "T_p ≥ max{2/π, s_{p'}}", which mixes the normalizations of (3) and (42); with (42) as stated the bounds read T_p ≥ max{(2/π)^p, s_{p'}^p}); c_p = 0 for p > 2 (example (49)).
-- Assessment: precision=precise, difficulty=hard, note=Contains Q1 as the case p = 1; for p near 2 the lower bound s_{p'}^p is asymptotically sharp only to first order.
+- Assessment: precision=precise, difficulty=hard, note=Contains Q1 as the case p = 1; for p near 2 the lower bound s_{p'}^p tends to the right value 1, but it is not sharp, not even to first order: c_p = T_p = 1 for 4/3 ≤ p ≤ 2 (this project, 2026-12-21; sheets N205 and N207).
 
 ##### P120-Q3: The discrete surface-measure constant σ(p), 1 ≤ p < 2 (is σ(1) = 1?)
 - Type: Implicit open question (exact value not determined; bounds given)
@@ -5381,7 +5381,7 @@ Setting: for f : {−1,1}^n → ℂ with Walsh expansion f = Σ_S a_S w_S, T_z f
   > In this paper we prove Weissler's conjecture for $p=q$. We intend to settle the general case in an upcoming manuscript. Our argument for the case $p<q$ requires checking the positivity of two polynomials with large integer coefficients, which is currently hard to present in a human verifiable way.
 - Restatement: For 1 ≤ p ≤ q < ∞ and z ∈ ℂ, T_z (multiplying the degree-k Walsh component by z^k) is bounded L^p → L^q on {−1,1}^n uniformly in n iff |p − 2 − z²(q − 2)| ≤ p − |z|² q, and then it is a contraction. By tensorization (Lemma 2.1) this is equivalent to the two-point inequality ((|a+zb|^q + |a−zb|^q)/2)^{1/q} ≤ ((|a+b|^p + |a−b|^p)/2)^{1/p} for all a, b ∈ ℂ under that condition. Open cases: 2 < p < q < 3 and 3/2 < p < q < 2.
 - Known in the paper: necessity of the condition (Section 2.2); all cases except 2 < p ≤ q < 3 and 3/2 < p ≤ q < 2 (Bonami 1970, Beckner 1975, Weissler 1979); the case p = q in full (this paper); Gaussian analogue (Epperson 1989; Lieb 1990; Janson 1997). The authors announce a computer-assisted proof for p < q (positivity of two polynomials with large integer coefficients).
-- Assessment: precision=precise, difficulty=hard, note=Classical conjecture; the remaining p < q case reportedly reduces to explicit polynomial positivity, so a rigorous (computer-verifiable) completion may be within reach.
+- Assessment: precision=precise, difficulty=hard, note=Classical conjecture; the remaining p < q case reportedly reduces to explicit polynomial positivity, so a rigorous (computer-verifiable) completion may be within reach. SOLVED since, without a computer: arXiv:2607.19769v2 (preprint, co-authored by the curator; proof checked twice by other readers, 2026-12-21); see sheet N212.
 
 ##### P125-Q2: Heat smoothing conjecture (Mendel–Naor), open even for real-valued functions
 - Type: Open question (posed by Mendel–Naor), mentioned in the paper
@@ -7362,7 +7362,7 @@ with the series converging in the Fréchet topology of \(\mathcal S\)? (Cassese�
 
 ### Which Cayley graphs admit a factor-of-i.i.d. perfect matching? (Lyons–Nazarov)
 
-**Status: LARGELY SOLVED. The non-amenable case and the bipartite case are done. The amenable non-bipartite case (for example one-ended graphs) is OPEN.**
+**Status: LARGELY SOLVED. The non-amenable case, the abelian case (every generating set) and the bipartite case are done. Non-bipartite Cayley graphs of amenable non-abelian groups (for example one-ended ones such as the kagome lattice) are OPEN.**
 
 #### Origin
 R. Lyons, F. Nazarov, *Perfect matchings as IID factors on non-amenable groups*, European J. Combin. 32 (2011). They prove the result for bipartite non-amenable Cayley graphs and ask the general question. The question appears as Question 13.5 in the Kechris–Marks survey on descriptive graph combinatorics.
@@ -7389,8 +7389,9 @@ Question: for which \((\Gamma,S)\) is there a \(\Gamma\)-equivariant measurable 
 #### Known results
 - **Non-amenable \(\Gamma\):** always yes (Csóka–Lippner 2017).
 - **Bipartite \(G\):** yes if and only if \(\Gamma\) is not of the form \(\mathbb Z\ltimes\Delta\) with \(\Delta\) a finite normal subgroup of odd order (Bowen–Kun–Sabok, Theorem 1.4).
-- **Usual Cayley graph of \(\mathbb Z\):** no. **\(\mathbb Z^d\), \(d\ge2\):** yes (Timár).
-- **Open:** amenable non-bipartite Cayley graphs, in particular the one-ended case (Bowen–Kun–Sabok, Question 1.5).
+- **Usual Cayley graph of \(\mathbb Z\):** no. **\(\mathbb Z^d\), \(d\ge2\):** yes (attributed to Timár by Lyons–Nazarov).
+- **Abelian groups, every generating set:** settled by F. Weilacher, *Borel edge colorings for finite-dimensional groups*, Israel J. Math. 263 (2024), arXiv:2104.14646, Theorem 2 and Proposition 1. Free rank \(\ge2\): Borel, hence factor-of-i.i.d., perfect matchings for every generating set (e.g. the triangular lattice as a Cayley graph of \(\mathbb Z^2\)); \(\mathbb Z\times\Delta\): yes iff \(|\Delta|\) is even.
+- **Open:** non-bipartite Cayley graphs of amenable non-abelian groups, in particular the one-ended case (Bowen–Kun–Sabok, Question 1.5); example: the kagome lattice, a Cayley graph of the wallpaper group \(\langle a,b\mid a^3=b^3=(ab)^3=1\rangle\) (Bencs–Hrušková–Tóth, Discrete Math. 347 (2024), give factor-of-i.i.d. Schreier decorations of it but no perfect matching).
 
 #### Assessment
 The remaining case (BKS Question 1.5) is precise. Difficulty: hard, requiring descriptive-combinatorics and measurable-matching technology. Possibly tractable for special classes (for example amenable groups of polynomial growth), but I found no partial progress during this search.

@@ -68,7 +68,7 @@ def analyse(name, mk, R=6, rmax=8):
     for v in L[:200]:
         assert len(set(nb(v))) == d and all(v in nb(w) for w in nb(v))
     sizes = [sum(1 for v in L if dist[v] <= k) for k in range(R + 1)]
-    r0 = odd_radius(G, min(R, 6))
+    r0 = odd_radius(G, min(R, 8))
     E = edges_touching(nb, dist, R - 1)
     S = [v for v in L if dist[v] == R]
     single = maxflow(E, [o], S, d + 1)

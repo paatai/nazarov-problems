@@ -6,9 +6,10 @@ A  Theorem 4, explicit constants at given n: normalization of the exact radial l
    mass of D under one sphere average, final inequality.
 B  Theorem 4, size of the effect: critical gain c*(n) = n-2-alpha(K) for the cylinder, by value iteration for homogeneous functions
    |y|^{-(n-2)+c} Psi(sqrt(n) t/|y|); compared with the needed 2/(n-1).  "inf" is the limit problem n -> infinity.
-C  Theorem 3(c): fourth order coefficient for cube and cross-polytope, and direct averages A_r h(x) - h(x) in R^3.
+C  Theorem 3(c): averages A_r h(x) - h(x) in R^3 for cube and cross-polytope.
+D  the exact laws used in A against direct quadrature in low dimension.
 
-Usage: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 10 python3 checks2.py [A B C]
+Usage: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 10 python3 checks2.py [A B C D]
 """
 import sys
 import numpy as np
@@ -201,6 +202,46 @@ def test_C():
         print("  cross-polytope, r=%.1f: at (1,1,1)/sqrt3: %+.3e, at e_1: %+.3e" % (r, cross_avg(d, r) - 1, cross_avg(e, r) - 1))
 
 
+def test_D():
+    print("D: exact laws of Section 8 against direct quadrature in low dimension")
+    g, w = np.polynomial.legendre.leggauss(400)
+    for n, q, th in ((6, 0.9, 0.7), (6, 0.5, 0.2), (9, 0.95, 0.6)):
+        m = n - 1
+        tau = q * np.sqrt(3 / (n + 1))
+        t = th * tau
+        # direct: z = y + u(-cos f, sin f), density m u^{m-1}/q^m du * sin^{m-2} f df / norm; sigma uniform
+        u = q * (g + 1) / 2
+        wu = w / 2 * q * m * u ** (m - 1) / q ** m
+        f = np.pi * (g + 1) / 2
+        wf = w * np.sin(f) ** (m - 2)
+        wf = wf / wf.sum()
+        U, F = np.meshgrid(u, f, indexing="ij")
+        z2 = 1 + U ** 2 - 2 * U * np.cos(F)
+        gs, ws = np.polynomial.legendre.leggauss(60)
+        val = 0
+        for a, b in zip(gs, ws):
+            val += b / 2 * np.sum(wu[:, None] * wf[None, :] * (z2 + (t + tau * a) ** 2) ** (-(n - 2) / 2))
+        # formula with the law of zeta
+        ze = 1 + q * np.sin(np.pi / 2 * g)
+        wz = w * q * np.pi / 2 * np.cos(np.pi / 2 * g)
+        inner = (upper_int((t + tau) / ze, n) - upper_int((t - tau) / ze, n)) / (2 * tau)
+        val2 = np.sum(wz * law_ball(q, m, ze) * inner)
+        print("  one step: n=%d q=%.2f: direct %.8f, formula %.8f, h(x) %.8f" % (n, q, val, val2, (1 + t * t) ** (-(n - 2) / 2)))
+    for n, s in ((6, 0.3), (9, 0.5)):
+        rho = np.sqrt(1 - s * s)
+        f = np.pi * (g + 1) / 2
+        wf = w * np.sin(f) ** (n - 2)
+        wf = wf / wf.sum()
+        ze = np.sqrt(1 + rho ** 2 - 2 * rho * np.cos(f))
+        d0, d1 = np.sum(wf * ze ** (2.0 - n)), np.sum(wf * ze ** (3.0 - n))
+        lmax = np.log((1 + rho) / s)
+        lam = lmax * np.sin(np.pi / 2 * g)
+        wl = w * lmax * np.pi / 2 * np.cos(np.pi / 2 * g)
+        cn = np.exp(gammaln(n / 2) - gammaln((n - 1) / 2)) / np.sqrt(np.pi)
+        dens = cn * s / rho * np.maximum(1 - (s * np.sinh(lam) / rho) ** 2, 0) ** ((n - 3) / 2) * np.exp(lam)
+        print("  sphere: n=%d s=%.1f: mass %.8f / %.8f, mean of zeta %.8f / %.8f" % (n, s, d0, np.sum(wl * dens), d1, np.sum(wl * dens * s * np.exp(lam))))
+
+
 if __name__ == "__main__":
-    for k in (sys.argv[1:] or ["A", "B", "C"]):
+    for k in (sys.argv[1:] or ["A", "B", "C", "D"]):
         globals()["test_" + k]()

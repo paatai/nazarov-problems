@@ -141,7 +141,7 @@ def main():
     L.append("")
     L.append("These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems "
              "named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified "
-             "remark that does not change the status of N097 and N098. The attack records, including refuted claims and the smallest missing "
+             "remark on a special class of potentials in N097 and N098 (both problems are now solved in the literature). The attack records, including refuted claims and the smallest missing "
              "lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: "
              "the open part of each is stated in its paper and in the table above.")
     L.append("")

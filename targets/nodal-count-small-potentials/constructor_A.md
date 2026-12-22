@@ -317,3 +317,16 @@ integrable non-separable systems are small was observed numerically by Aiba and 
 ```
 
 Bibliography entries for the sheet (checked in Crossref on 21 December 2026): A. Weinstein, Duke Math. J. 44 (1977), 883–892; V. Guillemin, Adv. Math. 42 (1981), 248–282; Y. Colin de Verdière, Comment. Math. Helv. 54 (1979), 508–522; Y. Colin de Verdière, S. Vũ Ngọc, Ann. Sci. École Norm. Sup. (4) 36 (2003), 1–55, DOI 10.1016/S0012-9593(03)00002-8; F. Macià, G. Rivière, Comm. Math. Phys. 345 (2016), 1019–1054, DOI 10.1007/s00220-015-2504-8; H. Aiba, T. Suzuki, Phys. Rev. E 72 (2005), 066214, DOI 10.1103/PhysRevE.72.066214.
+
+---
+
+## Errata after the audit
+
+Added on 21 December 2026, 22:45 PT, by the recorder. The theorems and the proofs are unchanged; the corrections concern credit, the reading of the question, one remark and one notation (hostile audit A, F1–F5). The text above is left as it was when it was audited.
+
+- **E1 (credit; Sections 7, 11, 13).** That a sum of two non-parallel plane waves with different amplitudes has no closed nodal line is known: P. Kurlberg, I. Wigman, *Variation of the Nazarov–Sodin constant for random plane waves and arithmetic random waves*, Adv. Math. 330 (2018), 516–552, Lemma 6.1 and Figure 2 (they conclude that the Nazarov–Sodin constant of a spectral measure with four atoms is 0). In Section 11 replace "in particular the mechanism 'two waves of different amplitude have no closed nodal curves' used to refute the random-wave count" by "this known fact is used here for individual eigenfunctions".
+- **E2 (the question; Section 10).** Later versions of the question by M. Sodin: *Lectures on random nodal portraits*, Proc. Sympos. Pure Math. 91 (2016), 395–422, §4.3, Question 8 (is limsup N(f_λ) = ∞ for generic metrics close to the round one, or for small potentials?); slides, Les Diablerets, February 2020 (joint work with F. Nazarov), Question 4: "Do they (or at least some portion of them) behave similarly to random spherical harmonics?". They confirm that individual eigenfunctions are meant. Corollary 2 does not decide the version "at least some portion of them", because c is only positive, and it does not decide Question 8.
+- **E3 (Remark 9.4).** The counts given there are too low for eigenfunctions that are odd in a coordinate (exact crossings of nodal lines on the coordinate planes) and are not resolved at n = 160. Use the table in Section 4 of `audit_hostile_A.md`.
+- **E4 (credit; Lemma 5.2, Remark 9.2).** Lemma 5.2 is, up to the weights ½, Proposition 4.2 of Macià–Rivière (Comm. Math. Phys. 345 (2016)). That paper proves the invariance under the averaged flow; that the measures of eigenfunctions are carried by level sets of the average follows from the averaging method (Weinstein, Guillemin) and is proved here in Proposition 4.5(1).
+- **E5 (notation; Proposition 6.2, Corollary 6.3).** The letter ψ₁ is used for two different cut-offs. In Proposition 6.2 it must be equal to 1 near the supports of the kernels, so in the application near supp ψ₁ of Corollary 6.3.
+- **Remark.** Only the C¹-distance of V to V_ε is used, so a C¹-neighbourhood is enough in Theorem 1 (Lemma 8.2; also blind reconstruction A, Theorem 1⁺, where moreover c depends on d₁, d₂, d₃, δ only).

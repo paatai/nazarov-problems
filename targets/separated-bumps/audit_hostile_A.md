@@ -109,7 +109,7 @@ v maximal) the testing constant is Σ_j1/ρ_j up to a constant, so it is bounded
 
 ## 4. Theorem 3 and the known counterexamples of Muckenhoupt–Wheeden type
 
-- *What is false:* that M: L^{p′}(v) → L^{p′}(u) (in the present notation) implies T(·u): L^p(u) → L^{p,∞}(v) (Cruz-Uribe–Reznikov–Volberg, Theorem 6.2, from Reguera–Scurry and Reguera–Thiele). The hypothesis of Theorem 3 is strictly stronger than the boundedness of M (Pérez).
+- *What is false:* that boundedness of M(·v): L^{p′}(v) → L^{p′}(u) (in the present notation) implies T(·u): L^p(u) → L^{p,∞}(v) (Cruz-Uribe–Reznikov–Volberg, Section 6, p = 2, from Reguera–Scurry). The hypothesis of Theorem 3 implies the boundedness of M(·v) (Pérez) and is strictly stronger.
 - *Test on these weights (p = 2).* Reguera–Thiele weights in the form of Wu, Section 3: w = Σr^{j+1}1_{P_K}, δ = 3^{−k}, |Hw| ≥ (k/3)w on a third of each platform P_K; u = w, v = 1/w on the platforms. (i) sup_Iu_I‖v‖_{L^∞(I)} ≤ 9 for every k: let j be the smallest generation of a
   platform P_K meeting I, so ‖v‖_{L^∞(I)} = r^{−(j+1)}. If |I| < δ^{j+1}/4 = |P_K|/4, no other part of the support meets I (Wu, (3.9)), and u_I ≤ r^{j+1}. If |I| ≥ δ^{j+1}/4 ≥ δ^{j+2}, let m be the least integer with δ^m ≤ |I|, m ≤ j+2; I is covered by at most 3|I|/δ^m triadic intervals of length δ^m, each of mass ≤ r^mδ^m (Wu, (3.8)), so u_I ≤ 3r^{j+2}.
   So K_2 ≤ C(Φ_2) for every Φ_2, and Theorem 3 predicts a weak type bound for H(·u) that is uniform in k.
@@ -141,13 +141,13 @@ Section 8 (all Φ; general p) and a disclosure of automated assistance added, mi
 | Theorems 2.5, 2.6 | VALID, proof complete | |
 | Remark 7.2 (all CZOs) | VALID | Lerner, J. Anal. Math. 121 (2013), Theorem 1.1 (Hölder kernels, X = L²(v), v > 0). Missing sentence: a finite sparse family in R^d splits into families in finitely many maximal cubes, each a probability space |
 | Prop. 8.1, 8.2 | VALID | Φ(t²) is an N-function because Φ(1) = 1; ∫_1^∞Φ^{−1}(s)s^{−2}ds = 1+∫_1^∞dt/Φ |
-| Section 8, all Φ, p = 2 | outline, **correct, not a complete proof** | see 5.3 |
-| Section 8, 1 < p < ∞ | outline, **correct, not a complete proof** | see 5.3 |
+| Section 8, all Φ, p = 2 | Props. 8.1, 8.2 proved; the rest an outline: **correct, short to complete, not written out** | see 5.3 |
+| Section 8, 1 < p < ∞ | outline: **correct, not a complete proof** | see 5.3 |
 
-**5.3 What is missing in Section 8, and is supplied by `constructor_A.md`.** Zhou gives the potential, the stopping rule, the thresholds and Props. 8.1, 8.2 (p = 2), and says that "the remaining changes … require no new proof ideas". This is true; I filled in the steps in his setting and met no obstacle. Not written there:
-(1) the gain d_r(s) ≥ c_*s^{−(p−1)/2} for s < r/2 (Lemma 3.5 is for ψ; constructor: Lemmas 5.2, 6.2); (2) the proof that ρ_n^Φ is a supermartingale (one line; Lemma 4.1); (3) for p ≠ 2 the maximal and packing estimates (Lemmas 3.1, 3.2, 6.1), not even stated there; (4) the weak and good-λ estimates with p-th powers
-(Lemma 6.3, Prop. 6.4); (5) "the L^p Sawyer-type testing lemma" (Lemma 7.1; in his setting the proof of Lemma 5.1 works with A_n = {u_n(E_n^uf)^p ≥ v_n(E_n^vg)^{p′}}). So the general statement is *claimed* in v2, in the running text and in the abstract, not as a numbered theorem, and its complete proof is in `constructor_A.md`.
-A weak type statement does not occur in the paper.
+**5.3 What is missing in Section 8, and is supplied by `constructor_A.md`.** Zhou gives in full Props. 8.1 and 8.2 (p = 2), and then the potential G, the stopping rule and the thresholds; he says that "the remaining changes … require no new proof ideas". This is true: I went through his Sections 3, 6, 7 with these data and met no obstacle.
+*For p = 2* Lemma 3.5 applies to ψ = G′ = t^{−3/2}/2 (its proof uses only that ψ decreases and t²ψ(t) increases), Lemma 6.4 with q = 2/ρ_{γ_m}, and Corollary 3.7, Lemma 6.5, Prop. 7.1 are repeated with ρ^Φ; also the supermartingale property of ρ^Φ is stated without proof (one line). So for p = 2 about one page of routine work is left to the reader.
+*For 1 < p < ∞* more is missing: the maximal and packing estimates with exponent p (constructor: Lemmas 3.1, 3.2, 6.1) are not even stated; the gain for p > 3 needs a separate computation (t²G′(t) is then no longer increasing; constructor: Lemma 6.2); the weak and good-λ estimates with p-th powers (Lemma 6.3, Prop. 6.4); "the L^p Sawyer-type testing lemma" (Lemma 7.1;
+in his setting the proof of Lemma 5.1 works with A_n = {u_n(E_n^uf)^p ≥ v_n(E_n^vg)^{p′}}). So the general statement is *claimed* in v2 (abstract and running text of Section 8), not as a numbered theorem; its complete proof is in `constructor_A.md`. A weak type statement does not occur in the paper.
 
 **5.4 The general case is not a formality.** If Φ_0 ≤ Φ is a doubling Young function with ∫^∞dt/Φ_0 < ∞ and Φ_0(t)/(t log t) increasing, Theorem 2.5 for Φ_0 gives the theorem for Φ. Such a Φ_0 need not exist. Let x_j = e^{j²} and Φ(t) = ∫_0^tφ(log⁺s)ds with φ nondecreasing, φ = j²x_j on
 [x_{j−1}+j⁴,x_j], and log φ linear between these intervals (j ≥ 3). Φ is convex and doubling, Φ(t) ≤ tφ(log t), and Φ(t) ≥ ctφ(log t) if log t ∈ [x_{j−1}+j⁴+1,x_j]. So ∫^∞dt/Φ ≤ CΣ_j[(x_j−x_{j−1})/(j²x_j)+(j⁴+1)/((j−1)²x_{j−1})] < ∞. But if Φ_0 ≤ Φ and θ_0(x) = Φ_0(e^x)/(xe^x) is nondecreasing for
@@ -169,8 +169,34 @@ TO BE COMPLETED
 
 ## 8. Wording I would accept
 
-TO BE COMPLETED
+**N020.**
+```latex
+\textbf{Literature status:} SOLVED, positively. Theorem and method: Y.~Zhou \cite{Zh} (unrefereed preprint, 2026), who proves the case of doubling $\Phi$ with
+$\Phi(t)/(t\log t)$ increasing and outlines the general case. Complete proof for every $\Phi$ with (4), following his outline: this project.
+% Our progress
+\emph{Theorem.} Let $1<p<\infty$ and let $\Phi_1,\Phi_2$ be Young functions with $\int^\infty(t/\Phi_1(t))^{p-1}\frac{dt}{t}<\infty$ and
+$\int^\infty(t/\Phi_2(t))^{p'-1}\frac{dt}{t}<\infty$ (for $p=2$: $\int^\infty dt/\Phi_i(t)<\infty$). (i) If $\sup_Q\|u\|_{L^{\Phi_1}_Q}^{p-1}\langle v\rangle_Q<\infty$ and
+$\sup_Q\langle u\rangle_Q^{p-1}\|v\|_{L^{\Phi_2}_Q}<\infty$, then $\|T(fu)\|_{L^p(v)}\le C\|f\|_{L^p(u)}$ for every Calder\'on--Zygmund operator $T$ (with a Dini-continuous kernel).
+(ii) The second condition alone gives $\|T(fu)\|_{L^{p,\infty}(v)}\le C\|f\|_{L^p(u)}$. For $p=2$ and $\Phi_1=\Phi_2=\Phi$, (i) is the conjecture; no doubling or regularity of $\Phi$ is needed.
+\emph{Credit.} Part (i) and its method (principal cubes, a concave potential of $\rho_Q=\|u\|_{L^\Phi_Q}/\langle u\rangle_Q$, a good-$\lambda$ inequality) are due to Zhou \cite{Zh}; the details for general $\Phi$ and $p$
+and part (ii), which follows from the same estimate and a testing theorem of Lacey, Sawyer and Uriarte-Tuero, were written out in this project.
+\emph{Not covered.} The version of \cite{CURV} with an arbitrary Young function $A$ applied to $u^{1/p'}$ is covered only when $A(t^{1/p'})$ is equivalent to a convex function for large $t$ (all log and loglog bumps are of this kind).
+```
+**N021.**
+```latex
+\textbf{Literature status:} SOLVED: the restriction can be removed. The conclusions of Theorems~3.1 and~3.2 of \cite{NRV} hold for every convex increasing $\Phi$ with
+$\int_1^\infty dt/\Phi(t)<\infty$; $\Phi_0$, $\varepsilon$ and the regularity of $\Phi$ are not needed. Theorem and method: Y.~Zhou \cite{Zh} (unrefereed preprint, 2026; the general case is outlined there, and Theorem~3.1
+of \cite{NRV} is not discussed); complete proof in this project, see N020. The proof uses no Bellman function: inside the method of \cite{NRV} the function $B$ with the properties (27), which would remove $\varepsilon$, does not exist (N022).
+```
+Bibliography: \[Zh\] Y. Zhou, *The Separated Orlicz Bump Theorem in L²*, arXiv:2610.35949v2 (2026), preprint. The label "verified" may be used only after the blind reconstruction. The text of Section 14 of `constructor_A.md` is acceptable with these changes; it does not overclaim otherwise.
 
 ## 9. Literature search and comparison with the first check
 
-TO BE COMPLETED
+**Searches** (21 December 2026, 21:50–22:20 PT). arXiv, abstracts: "separated bump(s)" (5 hits), "entropy bump(s)" (6), "one-sided bump" (1), "bump conjecture" (7), "bump condition" with weights (21), "bump conditions" with two weight (17), "separated" with "bump" and Orlicz (2: Zhou, Kakaroumpas); all titles read. OpenAlex: works
+citing Treil–Volberg (43), Lerner 2022 (9), Rahm–Spencer (10), all titles read; the lists for the papers of Lacey, of Cruz-Uribe–Reznikov–Volberg and of Lacey–Spencer were refused (rate limit). Web: 3 queries (general proof; weak type for one bump; counterexamples). Crossref for the bibliographic data. Opened in full text: the source, Zhou v1 and v2, Treil–Volberg,
+Cruz-Uribe–Reznikov–Volberg, Lacey 2016, Lacey–Spencer, Lerner 2013, 2016 (also the journal version), 2022, Lacey–Sawyer–Uriarte-Tuero, Li, Kakaroumpas, Reguera–Scurry, Hoang–Moen, Cen, Wu.
+**Result.** *Theorems 1, 2:* the only claim is Zhou's; nobody claims or uses a complete proof for all Φ (Cen: Section 8 "outlines a direct Orlicz argument"; Wu: "derived separated Orlicz bump estimates in L² from a separated entropy bound"). *Theorem 3:* known for log bumps (Cruz-Uribe–Pérez 1999; Cruz-Uribe–Reznikov–Volberg, Theorem 1.3), for loglog bumps with large
+exponent (there, Theorem 1.5) and under the ε-condition (the source, Theorem 3.2); for all Φ ∈ (I_{p′}) I found no statement: new as far as I can tell, but a short corollary. *Proposition A* above: elementary; I did not find it in the literature, and I claim nothing for it.
+**Comparison with the first check** (`catalog/recheck/sweep2_A.md`, blocks N020, N021; read after my verdict was saved). Same mathematical verdict and the same reading of the preprint; its complete proof for p = 2 is the proof of `constructor_A.md` in short form. Differences: (1) it proposes "SOLVED (preprint; proof checked and completed)"; I agree with the substance and ask that
+the sheet says separately what is proved in the preprint and what is only outlined there; (2) it calls the L^p version "the separated bump conjecture of Cruz-Uribe–Reznikov–Volberg … for all Young functions with the natural integrability": too strong for functions A that are not of the form Φ(t^{p′}) up to equivalence (Section 6); (3) it says that Cen and Wu "use or quote it as a theorem":
+true for the L² theorem, not for the general case; (4) the remark that Theorem 2.5 cannot be reduced to monotone Φ (Section 5.4) and the role of superadditivity (Section 3) are additions of this audit.

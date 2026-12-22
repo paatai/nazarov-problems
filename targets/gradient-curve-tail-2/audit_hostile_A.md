@@ -64,7 +64,7 @@ I went through the proof again with this M.
 
 *Match.* Question 12.2 of [NSV] asks for the order of decay of P{ℓ_z > R}. This is a partial answer. It settles the sentence of the sheet "What is missing is a superlinear lower bound: is Λ(R)/R → ∞?": yes. The exact order stays open, between R^{4/3}/log R and R^{3/2}(log R)^{1/4}. The bound covers the length from z to the zero a_z, as in the question.
 
-*Searches (21 December 2026).* DOI registries (all preprints with a DOI, to 21 December 2026): "gradient curve" with "Gaussian entire": one item, on numbers of neighbouring basins (10.5281/zenodo.25026503, December 2026), nothing on lengths; all 32 works in OpenAlex with "Gaussian entire function" in title or abstract; web searches for lengths of steepest descent lines of random fields and gravitational allocation. No result on ℓ_z was found. *Verdict:* new as far as I can tell. The combination (travel time, two-constants theorem with small-ball bound for Taylor coefficients, talweg bound after polynomial approximation) is elementary, and the last ingredient seems new in this subject.
+*Searches (21 December 2026).* Metadata (titles, abstracts) of the DOI registry that contains arXiv and other preprint servers: "gradient curve" with "Gaussian entire" gives one item, on numbers of neighbouring basins (10.5281/zenodo.25026503, December 2026), nothing on lengths; titles of all 32 works in OpenAlex with "Gaussian entire function" in title or abstract; web searches for lengths of steepest descent lines of random fields and gravitational allocation. No result on ℓ_z was found. *Verdict:* new as far as I can tell. The combination (travel time, two-constants theorem with small-ball bound for Taylor coefficients, talweg bound after polynomial approximation) is elementary, and the last ingredient seems new in this subject.
 
 ## 6. Wording I accept for the sheet
 ```latex
@@ -77,8 +77,8 @@ so $\Lambda(R)/R\to\infty$, and $cR^{4/3}/\log R\le\Lambda(R)\le CR^{3/2}(\log R
 \emph{Proof in brief.} Put $M=R^{2/3}\log R$. If the part of the curve on which $U>-M$ is longer than $R/2$, then by the Cauchy--Schwarz
 inequality the travel time is at least $cR^2/M=cR^{4/3}/\log R$, which has probability $\exp(-cR^{4/3}/\log R)$. Otherwise a connected curve of
 length at least $R/2$ lies in $\{U\le-M\}$. If its diameter is at least $R^{-12}$, the two-constants theorem gives $U\le-cM/\log R=-cR^{2/3}$ on
-a disc of radius $1$, so that about $R^{2/3}/\log R$ Taylor coefficients of a translate of $f$ are at most $e^{-cR^{2/3}}$; this has
-probability $\exp(-cR^{4/3}/\log R)$. If the diameter is smaller, the length is at most $1$, off an event of probability $e^{-R^{3/2}}$: after
+a disc of radius $1$ (off a negligible event), so that about $R^{2/3}/\log R$ Taylor coefficients of a translate of $f$ are at most
+$e^{-cR^{2/3}}$; this has probability at most $\exp(-cR^{4/3}/\log R)$. If the diameter is smaller, the length is at most $1$, off an event of probability $e^{-R^{3/2}}$: after
 replacing $f$ by its Taylor polynomial of degree $R^{10}$, the length is controlled by the length of the algebraic curve on which $|\nabla U|$
 is minimal along the level lines of $U$ (method of D'Acunto and Kurdyka), and Crofton's formula and B\'ezout's theorem apply.
 

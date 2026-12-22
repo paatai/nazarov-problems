@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: uncertainty principles for decay in distribution).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. End of Chapter~2, \S2.3 (``The Morgan theorem''), Theorem~2.4 and the remark after it.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); the general question remains open; paper version~2 final --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); third pass (verified): the lemma also holds, for every small set, when the low coefficients lie at distances $k_1<\dots<k_n$ from the top one such that $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, in particular for the lacunary pattern $k_j=2^j$; this settles no new case of the question; the general question remains open; paper version~2 final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -52,12 +52,13 @@ then $f\equiv0$? More modestly: can $e^{(1+\varepsilon)ab\log ab}$ be replaced b
 \begin{itemize}
 \item \textbf{In the source.} Theorem~2.4 with $e^{97ab\log ab}$; the author states (without proof) that $97$ can be replaced by $1+\varepsilon$ \cite[\S2.3]{N93}. The two-sided analogue is \cite[Corollary~2.3]{N93}: if $\Phi,\Psi$ majorize $|f|,|\hat f|$ on all of $\R$, then $\int_a^\infty\Phi^2+\int_b^\infty\Psi^2\ge\frac1{130}e^{-66ab}\|f\|_2^2$, whence the majorants cannot decay like $e^{-Bx^p}$, $e^{-B'x^{p'}}$ ($\frac1p+\frac1{p'}=1$) with $B^{1/p}B'^{1/p'}>33$.
 \item \textbf{What the logarithm costs.} Theorem~2.4 still shows that $\Phi=O(e^{-\varepsilon x^p})$ and $\Psi=O(e^{-\varepsilon x^q})$ with $\frac1p+\frac1q<1$ force $f\equiv0$ (the ``intermediate statement'' of N130). An exponent $Cab$ would give, exactly as after Corollary~2.3, the Morgan-type statement for conjugate exponents $p,p'$ with $B^{1/p}B'^{1/p'}$ large.
-\item \textbf{Origin of the logarithm.} The proof rests on \cite[Lemma~2.5]{N93}: if $f(z)=c_0z^{m_0}+c_1z^{m_1}+\dots\in H^2(\mathbb D)$, $\|f\|_{H^2}\le1$, and the geometric mean $G(f)=\exp\int_{\mathbb T}\log|f|\,d\mu$ satisfies $G(f)\le G\le1$, then $|c_n|\le e^n(1+\log\frac1G)^nG$. According to the project's openness assessment this lemma is sharp for general small sets, so removing the logarithm would need information specific to a half-line.
+\item \textbf{Origin of the logarithm.} The proof rests on \cite[Lemma~2.5]{N93}: if $f(z)=c_0z^{m_0}+c_1z^{m_1}+\dots\in H^2(\mathbb D)$, $\|f\|_{H^2}\le1$, and the geometric mean $G(f)=\exp\int_{\mathbb T}\log|f|\,d\mu$ satisfies $G(f)\le G\le1$, then $|c_n|\le e^n(1+\log\frac1G)^nG$. Already for $n=1$ the factor $1+\log\frac1G$ cannot be replaced by a constant (an example is in the paper named at the end of Section~\ref{sec:progress}); a bound of the form in item (4) below, without a logarithm, is not excluded by this.
 \item \textbf{Related theory.} The pointwise one-sided theory (Morgan's theorem, part (B) \cite{Mor}, \cite[\S2.3]{N93}; Bonami--Demange \cite{BD}; Demange \cite{Dem}) relies on analytic continuation and does not cover majorants in distribution.
+\item \textbf{A related uniqueness question.} Kozma and Olevskii \cite[end of \S4]{KO} call $\Lambda\subset\Z$ a \emph{Privalov spectrum} if $\sum_{n\in\Lambda}c(n)e^{int}=0$ for all $t$ in a set of positive measure implies that all $c(n)$ vanish. They show by a translation that $\{-2^n:n\ge1\}\cup\Z^+$ is one, and they ask: ``how sparse must $Q$ be in order to ensure that $-Q\cup\Z^+$ is a Privalov spectrum? This problem was considered by F.~Nazarov in the early 90s in an unpublished work (private communication).'' It is a qualitative relative of the lemma in item (4) below; we found no later work on it.
 \item \textbf{Most recent confirmation of openness.} No paper states the problem and no citing work addressing Theorem~2.4 was found (openness check of 6 December 2026). Best known: $e^{(1+\varepsilon)ab\log ab}$ (as stated in \cite{N93}); two-sided analogue $e^{66ab}$.
 \end{itemize}
 
-\section{Our progress}
+\section{Our progress}\label{sec:progress}
 verified (passed hostile audit and blind reconstruction) --- partial result.
 
 \begin{quote}
@@ -86,7 +87,7 @@ whenever $h\in H^2(\mathbb D)$, $\|h\|_2\le1$, at most $n\ge1$ of the Taylor coe
 $\int_F|h|^2\le\rho^2$ ($0<\rho\le1$) on a set $F\subset\mathbb T$ with $|F|\ge\frac12$. Then the problem has a positive answer, with every constant
 larger than $32\log C/\vartheta$. Calling the set of $k<N$ with $\hat h(k)\ne0$ the head, this statement holds for fixed $n$ (by
 \cite[Lemma~2.5]{N93}), for heads in one block next to $N$, for heads in boundedly many distance scales, and, by (5), for every head when $F$
-contains a comb or an arc of length bounded below; for other sets $F$ the first open case is the lacunary head $\{N-2^j:1\le j\le n\}$.
+contains a comb or an arc of length bounded below; for other sets $F$ see (7).
 \item[(5)] \emph{Arcs and combs} (second pass). Let $h$, $n$, $N$ and $\rho$ be as in (4), with any head, and let $\int_F|h|^2\le\rho^2$. If $F$
 contains, up to a null set, a comb $A_{M,\alpha}=\{e^{2\pi is}:\cos2\pi(Ms-\alpha)>0\}$ ($M$ equally spaced arcs of length $\frac1{2M}$; for $M=1$ an
 arc of length $\frac12$), then $|\hat h(N)|\le\sqrt2\cdot51200^n\rho^{1/32}$, independently of $M$. If $F$ contains an arc of length $\ell\in(0,1]$,
@@ -96,8 +97,24 @@ at most $q$ intervals. If $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f^{(q)}(a)+\beta
 $C>1.12\cdot10^4$), then $f\equiv0$; there is no condition on the spectral sets. In particular, the problem has a positive answer, with every
 $C>1.12\cdot10^4$, when $\Phi(t)=\varphi(t/2)$ for a non-increasing $\varphi$ with $|f(x)|\le\varphi(|x-x_0|)$ for almost every $x$: for pointwise
 majorants of $f$, as for those of $\hat f$ in (1), the logarithm can be removed.
+\item[(7)] \emph{Heads with arithmetic structure} (third pass). Let $h$, $n$, $N$, $\rho$ and $F$ be as in (4), and let the head be contained in
+$\{N-k_1,\dots,N-k_n\}$, $1\le k_1<\dots<k_n\le N$.
+
+(a) Suppose that for every $j<n$ the number $\gcd(k_{j+1},\dots,k_n)$ does not divide $k_j$. Then $|\hat h(N)|\le4n^{1/8}\rho^{1/64}$ for all $F$ with
+$|F|\ge\frac12$. So the missing lemma (4) holds for all heads of this kind. The condition is satisfied if $k_1\mid k_2\mid\dots\mid k_n$, in
+particular by the lacunary head $\{N-2^j:1\le j\le n\}$. If $|F|\ge\frac34$, then also $|\hat h(N)|\le5n\rho^{3/8}$. If $|F|\ge\frac12$ is replaced
+by $|F|\ge\varphi$ with any fixed $\varphi>0$, then $|\hat h(N)|\le C\sqrt n\,\rho^\theta$, where $C,\theta>0$ depend only on $\varphi$.
+
+(b) If $|F|=1-\beta$ and no $k_j$ is divisible by the integer $m\ge2$, $m\beta<1$, then $|\hat h(N)|\le\sqrt2\,\rho^{1-m\beta}$.
+
+(c) In the reduction (4) it suffices to know the lemma for $|F|\ge1-\delta$ with one fixed $\delta\in(0,\frac12]$; then the problem has a positive
+answer, with every constant larger than $4\log C/(\delta\vartheta)$.
+
+\emph{Limits.} The condition in (a) forces $n\le1+\log_2k_n$, and the heads that the reduction produces from a general spectral set do not satisfy it.
+So no new case of the problem itself follows from (7); it only shows that the lacunary head, with one term in each scale, is not an obstruction to
+this approach.
 \end{itemize}
-The verified statements carry the constants above. The final paper (version~2) also proves, outside the verified record but with complete proofs
+The verified statements carry the constants above. The paper (version~2) also proves, outside the verified record but with complete proofs
 checked by both paper audits, that $48\log2$ can be lowered to $32$ in (1) and $64$ to $16$ in (2), that (5) holds with the bounds
 $\sqrt2\,(2e)^n\rho^{1/4}$ for a comb and $\sqrt2\,(e/\ell)^n\rho^{\ell/2}$ for an arc of length $\ell$, and that every $C>128\,q\log(2eq)$ works
 in (6).
@@ -113,28 +130,81 @@ argument is replaced by an entire weight (for a half circle, $e^{-\mu(1+z)^2/8}$
 closed disc; then the stages cost no logarithm, and the substitution $z\mapsto z^M$ passes to combs. In the reduction, $F$ contains an arc of length
 $\frac1{2q}$ when $E$ is a union of at most $q$ intervals, which gives (6).
 
+\emph{Proof of (7).} Let $\mathbb T=\R/\Z$, $e(x)=e^{2\pi ix}$ and $f(x)=e(-Nx)h(x)$. We use the following consequence of Jensen's inequality.
+(J) If $g\in H^2$, $\|g\|_2\le R$ and $\int_S|g|^2\le\sigma^2$, $0<\sigma\le R$, then $\log|g(0)|\le\int_{\mathbb T}\log|g|$ and the concavity of the
+logarithm on $S$ and on $\mathbb T\setminus S$ give $|g(0)|\le\sqrt2\,R\,(\sigma/R)^\kappa$ for $0\le\kappa\le|S|$.
+
+(a) Let $a_j=\hat h(N-k_j)$ and $D_j=\gcd(k_{j+1},\dots,k_n)$, $0\le j<n$. Let $1\le j<n$ and $t\in\frac1{D_j}\Z$. Then $k_it\in\Z$ for all $i>j$, so
+the terms with the frequencies $0$ and $-k_i$, $i>j$, cancel in $f(x+t)-f(x)$. Hence $g(x)=e(k_jx)\bigl(f(x+t)-f(x)\bigr)$ is in $H^2$, and
+$g(0)=a_j(e(-k_jt)-1)$. Moreover $\|g\|_2\le2$, and the norm of $g$ in $L^2(F\cap(F-t))$ is at most $2\rho$. So (J) gives
+\begin{equation}\label{eq:shift}\tag{$*$}
+|e(-k_jt)-1|\,|a_j|\le2\sqrt2\,\rho^{v(t)},\qquad v(t)=|F\cap(F-t)|,
+\end{equation}
+and (J) for $e(k_nx)f(x)$ gives $|a_n|\le\sqrt2\,\rho^{|F|}$.
+
+\emph{Choice of $t$.} Let $\varphi=|F|\ge\frac12$, let $c_\nu$ be the Fourier coefficients of $\chi_F$, and let $u_j=\sum_{D_j\mid\nu}|c_\nu|^2$. Since
+$D_{j-1}=\gcd(k_j,D_j)$ divides $D_j$, we have $\varphi^2\le u_{n-1}\le\dots\le u_0\le\varphi$. By hypothesis $D_j\nmid k_j$; so every
+$\nu\equiv\pm k_j\pmod{D_j}$ is a multiple of $D_{j-1}$, but not of $D_j$. As $v(t)=\sum_\nu|c_\nu|^2e(\nu t)$, the mean value of
+$|e(-k_jt)-1|^2v(t)$ over the $D_j$ points $t\in\frac1{D_j}\Z/\Z$ is
+\[
+2u_j-\sum_{\nu\equiv k_j}|c_\nu|^2-\sum_{\nu\equiv-k_j}|c_\nu|^2\ \ge\ 2u_j-2(u_{j-1}-u_j)\ \ge\ 2\varphi^2-2(u_{j-1}-u_j),
+\]
+with congruences modulo $D_j$. Call $j$ \emph{bad} if $u_{j-1}-u_j>\frac12\varphi^2$. The sum of these differences is at most $\varphi-\varphi^2$; so if there
+are $b\ge1$ bad indices, then $\frac b2\varphi^2<\varphi-\varphi^2$, that is, $b<2(1-\varphi)/\varphi\le2$. Hence there is at most one. If $j<n$ is not bad, some
+$t$ satisfies $|e(-k_jt)-1|^2v(t)\ge\varphi^2$. As $v(t)\le\varphi$ and $|e(-k_jt)-1|\le2$, this implies $|e(-k_jt)-1|^2\ge\varphi\ge\frac12$ and
+$v(t)\ge\frac14\varphi^2\ge\frac1{16}$, and \eqref{eq:shift} gives $|a_j|\le4\rho^{1/16}$. This holds for $j=n$ as well.
+
+\emph{Subtraction.} Subtract from $f$ all terms $a_je(-k_jx)$, $j\le n$, for which $j$ is not bad. The result $f_1$ has norm at most $1$, and by Parseval's
+identity its norm in $L^2(F)$ is at most $\rho+4\sqrt n\,\rho^{1/16}\le\sigma_1:=5\sqrt n\,\rho^{1/16}$. If there is a bad index $i$ and $\sigma_1<1$,
+then (J) for $e(k_ix)f_1(x)$ gives $|a_i|\le\sqrt2\,\sigma_1^{1/2}$, and we subtract the term $a_ie(-k_ix)$ as well. What remains is in $H^2$, has the
+value $\hat h(N)$ at $0$, and its norm in $L^2(F)$ is at most $\sigma_2:=(1+\sqrt2)\sigma_1^{1/2}$. If $\sigma_2<1$, then (J) gives
+$|\hat h(N)|\le\sqrt2\,\sigma_2^{1/2}\le4n^{1/8}\rho^{1/64}$. If $\sigma_1\ge1$ or $\sigma_2\ge1$, this bound is trivial. For a general $\varphi>0$ the
+number of bad indices is still less than $2/\varphi$, and they are removed one after the other in the same way.
+
+\emph{The case $|F|\ge\frac34$.} Let $j<n$, $k_j/D_j=p/q$ in lowest terms, so $q\ge2$, and $t=s/D_j$ with $sp\equiv\lfloor q/2\rfloor\pmod q$. Then
+$|e(-k_jt)-1|\ge\sqrt3$ and $v(t)\ge2|F|-1\ge\frac12$, and \eqref{eq:shift} gives $|a_j|\le1.64\,\rho^{1/2}$ for every $j$. All head terms are subtracted at
+once, and (J) gives $|\hat h(N)|\le\sqrt2\,(3n\rho^{1/2})^{3/4}\le5n\rho^{3/8}$ if $3n\rho^{1/2}<1$; otherwise $5n\rho^{3/8}>1$.
+
+(b) The function $\frac1m\sum_{i<m}e(-Ni/m)h(x+i/m)$ has the same coefficients as $h$ at the positions $k\equiv N\pmod m$ and no others; so it has no
+head. Its norm in $L^2$ of $\bigcap_{i<m}(F-i/m)$, a set of measure at least $1-m\beta$, is at most $\rho$. Divide by $z^N$ and use (J).
+
+(c) Let $|E|\le a$, and let $b$ be the measure of the exceptional spectral set on $\R_-$. In the reduction one periodizes $f\chi_E$ at a random scale
+$\omega\in(\frac\delta{2a},\frac\delta a)$ instead of $(\frac1{4a},\frac1{2a})$. The periodized function vanishes on a set of measure at least
+$1-\delta$. The head has at most $2ab/\delta$ terms on average, hence by Markov's inequality at most $(1+\eta)2ab/\delta$ terms with positive probability, for
+every $\eta>0$, while the other quantities stay under control up to factors that depend only on $\eta$. The lemma then costs a factor
+$C^{1+(1+\eta)2ab/\delta}$ and gains the power $\vartheta/2$ of the small quantity in the hypothesis; this gives the constant.
+
 \emph{Credit.} (1) and its consequences are new as stated but of low novelty: pointwise one-sided analogues are classical (part (B) of Morgan's
 theorem \cite{Mor}, Dzhrbashyan's one-sided theorems \cite[\S2.2]{Hv}, and Demange \cite{Dem}), and the proofs are short modifications of Nazarov's
 argument. (2) only makes the constant of \cite[Theorem~2.4]{N93} explicit and smaller. The Euler-operator lemma and the results that depend on it,
 including (3), are new as far as we can tell. (5) and (6) for $q\ge2$ are new as far as we can tell; (6) for $q=1$ and its consequence for
 pointwise majorants of $f$ are partly known: they follow in a few lines from the Paley--Wiener theorem and Kovrijkine's local Remez inequality
-(2001). No published improvement of the logarithmic factor is known.
+(2001). As to (7), for spectra of this kind the translation argument is in Kozma and Olevskii \cite[end of \S4]{KO}, who use it for
+$\{-2^n\}\cup\Z^+$ (see Section~\ref{sec:prev}); the quantitative form and the condition on the greatest common divisors are new as far as we can tell,
+and (c) is a variant of the reduction in (4). For a head that is a full block next to $N$ the extremal problem behind (4) is classical: with the
+weight $\chi_F+\rho^2\chi_{\mathbb T\setminus F}$ it is a prediction problem that was solved exactly by Nakazi \cite{Nak}. No published improvement of the
+logarithmic factor is known.
 
-\noindent\emph{Still open:} the problem itself; the missing lemma (4) when $F$ contains neither a comb nor an arc of length bounded below, already
-for the lacunary head (no weight continuous on the closed disc helps when the interior of $\mathbb T\setminus F$ is dense, e.g.\ for nowhere dense
+\noindent\emph{Still open:} the problem itself; the missing lemma (4) when $F$ contains neither a comb nor an arc of length bounded below and the
+head is spread over many scales without the arithmetic structure in (7), for instance $k_j=\lfloor\theta^j\rfloor$ with a fixed $\theta>1$, even for sets
+$F$ of measure close to $1$ (no weight continuous on the closed disc helps when the interior of $\mathbb T\setminus F$ is dense, e.g.\ for nowhere dense
 $F$); the best constant in (1), which lies in $[\pi,32]$; Nazarov's claim that Theorem~2.4 holds with every constant $C>1$; and the removal of the
 factor $\log\log ab$ in (3).
 \end{quote}
 
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
 {\raggedright
-Audit record: \texttt{targets/semi-one-sided/AUDIT.md}.\\
-Paper: \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}, \texttt{paper/semi-one-sided/main.pdf} (Curated by Paata Ivanisvili; version~2, 21~pp., final, passed two independent paper audits).\par}
+Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7).\\
+Paper: \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}, \texttt{paper/semi-one-sided/main.pdf} (Curated by Paata Ivanisvili; version~2, 21~pp., final, passed two independent paper audits). It contains (0)--(6) and was written before (7).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \bibitem{Mor} G.~W.~Morgan, \emph{A note on Fourier transforms}, J.\ London Math.\ Soc.\ \textbf{9} (1934), no.~3, 187--192, DOI 10.1112/jlms/s1-9.3.187.
 \bibitem{BD} A.~Bonami, B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect.\ Math.\ \textbf{2006}, Vol.\ Extra, 1--36.
 \bibitem{Dem} B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.) \textbf{119} (2009), DOI 10.24033/msmf.431.
+\bibitem{KO} G.~Kozma, A.~Olevski\u{\i}, \emph{Perturbing PLA}, J.\ Anal.\ Math.\ \textbf{121} (2013), 279--298, DOI 10.1007/s11854-013-0036-8; arXiv:1202.5538.
+\bibitem{Nak} T.~Nakazi, \emph{Two problems in prediction theory}, Studia Math.\ \textbf{78} (1984), no.~1, 7--14, DOI 10.4064/sm-78-1-7-14.
 \bibitem{Hv} V.~P.~Havin, \emph{On the uncertainty principle in harmonic analysis}, in: Twentieth Century Harmonic Analysis---A Celebration, NATO Sci.\ Ser.\ II Math.\ Phys.\ Chem.\ \textbf{33}, Kluwer, Dordrecht, 2001, 3--29, DOI 10.1007/978-94-010-0662-0\_1.
 \end{thebibliography}
 \end{document}

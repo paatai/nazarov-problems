@@ -70,7 +70,18 @@ connected. Hence $5k^2$ and $10k^2$ are admissible \cite{QA}.
 \item The MathOverflow thread \cite{MO} (summarized in a 2021 answer in \cite{QA}) contains dissections into $5k^2$
 congruent simply connected quadrilaterals for every $k\ge6$; it also mentions an unpublished claim of M.~Reid of a simply
 connected dissection into $7k^2$ congruent trapezoids for some $k$.
+\item \emph{A claim about all straight polyiamonds.} Call $m$ unit triangles in a row the straight $m$-iamond. Sicherman's web catalogue
+\cite{Sic} (revision of 17~December 2026) reports that T.~Chow proved in 2026, with automated assistance, that for every odd $m$ the
+straight $m$-iamond tiles some equilateral triangle; this is the question of \cite{MO} for all odd $m$, also listed in \cite{Kag}. We found no
+manuscript, so this is only a report. If it is correct, then \emph{for every $n$ there is a $k$ with $nk^2\in S$.} Indeed, let $m$ be odd and
+squarefree. If the straight $m$-iamond tiles the triangle of side $N$ by $N^2/m$ copies, then $N=mj$, so $mj^2\in S$. The $m$-iamond is a
+trapezoid with a mirror axis (a triangle for $m=1$), so it can be cut into two congruent halves, and $2mj^2\in S$. Finally, $S$ is closed
+under multiplication by squares.
 \end{itemize}
+\item \emph{Connected pieces made of grid cells.} A.~Ferudun \cite{OEIS} (29~September 2026) counted by computer the tilings of the triangle
+of side $n$ in the unit triangular grid by $n$ congruent polyiamonds, that is, connected unions of unit cells, moved by symmetries of the
+grid. There are none if $n\equiv2\pmod4$ (a counting argument), and for $n\le32$ they exist only for $n=1,3,4,9,12,16,24,25,27$. In
+particular there are none for $n=7$ and $n=11$.
 \item \emph{Results for triangular pieces only} (they do not settle the question for polygonal or disconnected pieces):
 \begin{itemize}
 \item Laczkovich \cite[Thm.~3.3]{Lac}: if $x,y$ are non-zero integers with $x+2y\ne0\ne y+2x$, then for some positive
@@ -89,12 +100,15 @@ of congruent triangles (Erd\H{o}s Problem~633).
 \end{itemize}
 \item \emph{Most recent confirmation of openness:} G.~Dam\'asdi \cite{Dam} (15 May 2025): ``The natural question is if we
 can cut an equilateral triangle into n equal pieces for any n. The question is already open for n=7. I tried running a SAT
-solver to find solutions but no luck so far.'' The latest answer in \cite{QA} (2 Aug 2025) only gives new $6$-piece
+solver to find solutions but no luck so far.'' The journal Kvant \cite{Kv} (2025), after showing Patrakeev's dissection into $5$
+pieces: whether an equilateral triangle can be cut ``into $7$ or, say, into $11$ equal parts, nobody knows!'' (our translation from the
+Russian). The latest answer in \cite{QA} (2 Aug 2025) only gives new $6$-piece
 dissections.
 \item \emph{Best known results now:} $S\supseteq\{k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2:\ k\ge1\}$ (and, by
 Laczkovich's theorem, some multiples $sk^2$ for each squarefree $s$ listed above), and $7j^2$ for every $j\ge36$: public but unrefereed
 straight-heptiamond tilings (T.~Sirgedas, answer in \cite{QA2}, 2021, a trapezium that stacks to a triangle; C.~Cain, November 2026, every
-triangle whose side is a multiple of $7$ and at least $252$, reported in \cite{Sic}) realize M.~Reid's claim. Among $n\le20$ the undecided values are
+triangle whose side is a multiple of $7$ and at least $252$, reported in \cite{Sic}) realize M.~Reid's claim. Cutting each of these
+trapezoids along its axis gives $14j^2\in S$ for $j\ge36$ as well. Among $n\le20$ the undecided values are
 $7,11,13,14,17,19$ (tabulation of the known constructions in this project's openness check). No impossibility result is
 known for polygonal or disconnected pieces; for triangular pieces, primes $N>3$ are impossible \cite{Bee2}.
 \end{itemize}
@@ -115,7 +129,9 @@ side $11$ cannot be cut into $11$ congruent cell-made pieces. The encodings were
 audit re-certified all six certificates and an independent encoding agrees, and the blind reconstruction obtained the same results from
 encodings of its own. Moreover no grid-aligned heptiamond (polyiamond of $7$ cells) tiles an equilateral triangle of side $\le42$, and
 $22$ of the $24$ heptiamonds tile no equilateral triangle at all (a corner test); the straight heptiamond does tile large triangles
-(sides $7j\ge252$, see above). The side-$7$ and side-$11$ results are new as far as we can tell; the heptiamond bound is known in substance.
+(sides $7j\ge252$, see above). For \emph{connected} cell-made pieces the results at sides $7$ and $11$ are also contained in the earlier computation of Ferudun
+\cite{OEIS}; for disconnected cell-made pieces and for tile-made pieces they are new as far as we can tell. The heptiamond bound is known in
+substance.
 
 These are statements about restricted finite families; none of them settles $7\in S$ or any other open $n$.
 
@@ -152,7 +168,12 @@ arXiv:2405.11132 (2024).
 of isosceles targets}, unrefereed manuscript, Zenodo (2026), DOI 10.5281/zenodo.23400433.
 \bibitem{BLZ} M.~Beeson, M.~Laczkovich, Y.~X.~Zhang, \emph{Solution of Erd\H{o}s Problem 633}, arXiv:2604.03609 (2026).
 \bibitem{Dam} G.~Dam\'asdi, \emph{Unusual tilings}, blog post, 15 May 2025.
+\bibitem{Kv} Kvant, 2025, no.~7, p.~59 (answers to the problems for younger readers; in Russian).
 \bibitem{QA2} Mathematics Stack Exchange, question 2215781 (straight-heptiamond tilings), answers by T.~Sirgedas (2021).
-\bibitem{Sic} G.~Sicherman, \emph{Tiling a Triangle with a Polyiamond}, web page, revised 29 November 2026.
+\bibitem{Sic} G.~Sicherman, \emph{Tiling a Triangle with a Polyiamond}, web page, revised 17 December 2026,
+\url{https://www.sicherman.net/mtriangle/index.html}.
+\bibitem{Kag} P.~Kagey, \emph{Problem 78}, web page, \url{https://peterkagey.com/problems/078/}.
+\bibitem{OEIS} A.~Ferudun, sequence A397706 in the On-Line Encyclopedia of Integer Sequences (29 September 2026),
+\url{https://oeis.org/A397706}.
 \end{thebibliography}
 \end{document}

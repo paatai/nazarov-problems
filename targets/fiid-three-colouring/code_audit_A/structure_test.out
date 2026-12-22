@@ -1,0 +1,7 @@
+structure_test.py 200000 7 (version without the last two assertions):
+all assertions hold; {'instances': 200000, 'influence events': 49007, 'max distance of influence': 17, 'closed vertex used': 340, 'E and N<=1': 36610, 'not E, N=1, nontrivial': 25524, 'not E, N=0': 70421, 'N>=2': 60861, 'two sided intervals': 0}
+structure_test.py 60000 11:
+all assertions hold; {'instances': 60000, 'influence events': 15015, 'max distance of influence': 10, 'closed vertex used': 75, 'E and N<=1': 10833, 'not E, N=1, nontrivial': 7621, 'not E, N=0': 21151, 'N>=2': 18439, 'two sided intervals': 0}
+structure_test.py 6000 21 long (lists independent) and structure_test.py 8000 22 long (final version, neighbouring lists correlated):
+all assertions hold; {'instances': 6000, 'influence events': 663, 'max distance of influence': 11, 'closed vertex used': 0, 'E and N<=1': 1156, 'not E, N=1, nontrivial': 883, 'not E, N=0': 3366, 'N>=2': 595, 'two sided intervals': 0}
+all assertions hold; {'instances': 8000, 'influence events': 1328, 'max distance of influence': 12, 'closed vertex used': 5, 'E and N<=1': 1705, 'not E, N=1, nontrivial': 1245, 'not E, N=0': 3930, 'N>=2': 1120, 'two sided intervals': 0}

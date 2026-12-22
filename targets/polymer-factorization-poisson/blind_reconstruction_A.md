@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1, reader A): factorization formula for Brownian polymers in a Poisson environment (N215)
 
-Input: only `blind_statements_A.md` of this folder and published papers (listed in §9; none of their results on polymers is used). Started 21 December 2026, 22:27 PT.
+Input: only `blind_statements_A.md` of this folder and published papers (listed in §9; none of their results on polymers is used). Started 21 December 2026, 22:27 PT; final version 22:44 PT.
 
 ## 0. Verdict table
 
@@ -194,7 +194,7 @@ because the Gaussian characteristic function is positive. Integration over r₁,
 
   E₀v(X_r) − E₀v(X_r+ar) = ∫v̂(k)(1 − cos(r a·k))e^{−r|k|²}dk > 0,
 
-because v̂ > 0 almost everywhere (it is the square of the modulus of a non-zero real-analytic function) and a ≠ 0; and m_1(0) = γ-independent, finite (d ≥ 3). So m_1(a) < m_1(0), D(a) > 0 and c(a) > 0. **Theorem 3 is proved.** ∎
+because v̂ > 0 almost everywhere (it is the square of the modulus of a non-zero real-analytic function) and a ≠ 0. All m_n(0) are finite because γ^n m_n(0)/n! ≤ u(0). So m_1(a) < m_1(0), D(a) > 0 and c(a) > 0. **Theorem 3 is proved.** ∎
 
 ---
 
@@ -210,5 +210,5 @@ because v̂ > 0 almost everywhere (it is the square of the modulus of a non-zero
 ## 9. Literature
 
 - V. Vargas, Ann. Inst. H. Poincaré Probab. Statist. 42 (2006), 521–534, Theorem 2.9 (read in the original): the L¹ factorization formula for this model in the L² region with sup over |y−x| ≤ A√t and error o(1), no rate. The survey F. Comets, C. Cosco, arXiv:1805.10899, Theorem 4.3.1, quotes the same statement. So Theorems 1–3 are not contained in these sources: they add the rates, the range |y−x| = o(t−s), the tilted formula for all endpoints, and the failure on ballistic rays.
-- T. Hurth, K. Khanin, B. Navarro Lameda, F. Nazarov, J. Stat. Phys. (2023), arXiv:2107.12738, Theorem 2.3: the formula for |x−y| < (t−s)^σ, σ < 1, on the lattice ℤ^{d+1} with i.i.d. disorder in the L² region, with some rate θ(σ). Its semi-discrete (Wiener) version is arXiv:2605.09377, Theorem 2.4. These concern discrete space; the Poissonian Brownian model is not covered. The latter paper mentions an extension of the lattice formula to the whole weak disorder regime.
+- T. Hurth, K. Khanin, B. Navarro Lameda, F. Nazarov, J. Stat. Phys. (2023), arXiv:2107.12738, Theorem 2.3: the formula for |x−y| < (t−s)^σ, σ < 1, on the lattice ℤ^{d+1} with i.i.d. disorder in the L² region, with some rate θ(σ). Its semi-discrete (Wiener) version is arXiv:2605.09377, Theorem 2.4, for β small. These concern discrete space; the Poissonian Brownian model is not covered. Earlier results of Sinai (1995) and Kifer (1997) treat the diffusive range |x−y| = O((t−s)^{1/2}). For the lattice model the formula is known in the whole weak disorder regime (S. Junk, Ann. Probab. 53 (2025), 557–596, as quoted in arXiv:2605.09377; not read by me).
 - I found no published statement of Theorems 1–3 for the Poissonian model.

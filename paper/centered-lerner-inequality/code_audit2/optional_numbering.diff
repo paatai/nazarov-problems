@@ -1,0 +1,42 @@
+--- a/main.tex
++++ b/main.tex
+@@ -9,3 +9,2 @@
+ \newtheorem{lemma}{Lemma}[section]
+-\newtheorem{proposition}[lemma]{Proposition}
+ \theoremstyle{remark}
+@@ -276,5 +275,5 @@
+ 
+-\begin{proposition}[local estimate]\label{prop:local}
++\begin{lemma}[local estimate]\label{lem:local}
+ There are a constant $c_2=c_2(n)\in(0,1]$ and, for every $\delta\in(0,1]$, an integer $J(n,\delta)\ge1$ with the following property. Let $Q=z+\rho K$ with $z\in\R^n$ and $\rho>0$, and let $E\subset\R^n$ be measurable with $|E|<\infty$ and $|E\cap Q|\ge\delta|Q|$. Then $M^N\one_E\ge c_2\delta^\gamma$ almost everywhere on $Q$ for all $N\ge J(n,\delta)$.
+-\end{proposition}
++\end{lemma}
+ 
+@@ -310,3 +309,3 @@
+ \begin{proof}[Proof of Theorem~\ref{thm:sets}]
+-Let $\Lambda\ge1$, $\delta=1/(2\Lambda)$ and $N=J(n,\delta)$. By Proposition~\ref{prop:local} the assumption of Lemma~\ref{lem:cover} holds with $b=c_2\delta^\gamma$. Since $\gamma<1$, we have $b\ge\frac12c_2\Lambda^{-\gamma}$. So Lemma~\ref{lem:cover}(a) gives the theorem with $c_0=\min(\frac12c_2,3^{-n})$.
++Let $\Lambda\ge1$, $\delta=1/(2\Lambda)$ and $N=J(n,\delta)$. By Lemma~\ref{lem:local} the assumption of Lemma~\ref{lem:cover} holds with $b=c_2\delta^\gamma$. Since $\gamma<1$, we have $b\ge\frac12c_2\Lambda^{-\gamma}$. So Lemma~\ref{lem:cover}(a) gives the theorem with $c_0=\min(\frac12c_2,3^{-n})$.
+ \end{proof}
+@@ -331,3 +330,3 @@
+ \begin{proof}[Proof of Theorem~\ref{thm:main}]
+-The assumptions on $n$ and $p$ mean that $p\gamma<1$. Let $0<\delta<1$ and $N=J(n,\delta)$. By Proposition~\ref{prop:local} we can apply Lemma~\ref{lem:cover}(b) with $b=c_2\delta^\gamma$, and we get
++The assumptions on $n$ and $p$ mean that $p\gamma<1$. Let $0<\delta<1$ and $N=J(n,\delta)$. By Lemma~\ref{lem:local} we can apply Lemma~\ref{lem:cover}(b) with $b=c_2\delta^\gamma$, and we get
+ \[
+@@ -405,3 +404,3 @@
+ 
+-\emph{Step 1: $\sup_{R\ge1}R^{n-2}a(R)=\infty$.} Suppose that $a(R)\le C'R^{2-n}$ for all $R\ge1$, with some $C'<\infty$. Let $0<\lambda<1$, $R\ge2$ and $F=\{x\in RK:v(x)>\lambda\}$, and suppose that $|F|>0$. By Lemma~\ref{lem:v}(b), $v\ge\lambda M^N\one_F$ for all $N\ge1$. By Proposition~\ref{prop:local}, applied to $F$ and $Q=RK$, we get $v\ge\lambda c_2(|F|/|RK|)^\gamma$ almost everywhere on $RK$. By Lemma~\ref{lem:v}(b) this holds everywhere in the interior of $RK$, in particular on $\frac R2K$. Since $|RK|^\gamma=R^{n-2}|K|^\gamma$,
++\emph{Step 1: $\sup_{R\ge1}R^{n-2}a(R)=\infty$.} Suppose that $a(R)\le C'R^{2-n}$ for all $R\ge1$, with some $C'<\infty$. Let $0<\lambda<1$, $R\ge2$ and $F=\{x\in RK:v(x)>\lambda\}$, and suppose that $|F|>0$. By Lemma~\ref{lem:v}(b), $v\ge\lambda M^N\one_F$ for all $N\ge1$. By Lemma~\ref{lem:local}, applied to $F$ and $Q=RK$, we get $v\ge\lambda c_2(|F|/|RK|)^\gamma$ almost everywhere on $RK$. By Lemma~\ref{lem:v}(b) this holds everywhere in the interior of $RK$, in particular on $\frac R2K$. Since $|RK|^\gamma=R^{n-2}|K|^\gamma$,
+ \[
+@@ -411,5 +410,5 @@
+ 
+-\emph{Step 2: a better local estimate.} We claim: \emph{for every $C_0<\infty$ there are $\delta\in(0,\frac12]$ and $N\ge1$ such that $M^N\one_E\ge C_0\delta^\gamma$ almost everywhere on $Q$ whenever $Q=z+\rho K$ and $E\subset\R^n$ is measurable with $|E|<\infty$ and $|E\cap Q|\ge\delta|Q|$.} As in the proof of Proposition~\ref{prop:local} we may assume that $Q=K$, $E\subset K$ and $|E|=\delta|K|$. We write $\delta=s^n$ and use the operator $T=A_{\eta s}$. The number $\eta\in(0,1)$ will be chosen first, and then $s\in(0,1)$ with $s^n\le\frac12$. Note that $\delta^\gamma=s^{n-2}$. The constants $c_3,c_4>0$ depend only on $n$.
++\emph{Step 2: a better local estimate.} We claim: \emph{for every $C_0<\infty$ there are $\delta\in(0,\frac12]$ and $N\ge1$ such that $M^N\one_E\ge C_0\delta^\gamma$ almost everywhere on $Q$ whenever $Q=z+\rho K$ and $E\subset\R^n$ is measurable with $|E|<\infty$ and $|E\cap Q|\ge\delta|Q|$.} As in the proof of Lemma~\ref{lem:local} we may assume that $Q=K$, $E\subset K$ and $|E|=\delta|K|$. We write $\delta=s^n$ and use the operator $T=A_{\eta s}$. The number $\eta\in(0,1)$ will be chosen first, and then $s\in(0,1)$ with $s^n\le\frac12$. Note that $\delta^\gamma=s^{n-2}$. The constants $c_3,c_4>0$ depend only on $n$.
+ 
+-\emph{Case 1: $T\one_E(x)\ge\eta$ for some $x\in\R^n$.} Then $E$ has density at least $\eta$ in $Q_x=x+\eta sK$. By Proposition~\ref{prop:local}, $M^J\one_E\ge c_2\eta^\gamma$ almost everywhere on $Q_x$ with $J=J(n,\eta)$. Hence for all $N'\ge1$ and $w\in\R^n$
++\emph{Case 1: $T\one_E(x)\ge\eta$ for some $x\in\R^n$.} Then $E$ has density at least $\eta$ in $Q_x=x+\eta sK$. By Lemma~\ref{lem:local}, $M^J\one_E\ge c_2\eta^\gamma$ almost everywhere on $Q_x$ with $J=J(n,\eta)$. Hence for all $N'\ge1$ and $w\in\R^n$
+ \[
+@@ -426,3 +425,3 @@
+ \]
+-here we used $i\eta\le2\eta^{-1-2/n}$ and $-n+(1+\frac1n)(n-2)=-1-\frac2n$. Let $m$ be the smallest integer with $m\ge4/(c_1\eta s)^2$. By \eqref{eq:walk}, $T^j\one_E\ge c_1\eta^{-n}j^{-n/2}$ on $K$ for $j\ge m$. As in the proof of Proposition~\ref{prop:local} it follows that $S_{2m}\ge c_3\eta^{-n}(\eta s)^{n-2}=c_3\eta^{-2}s^{n-2}$ on $K$. By Lemma~\ref{lem:hit}, almost everywhere on $K$,
++here we used $i\eta\le2\eta^{-1-2/n}$ and $-n+(1+\frac1n)(n-2)=-1-\frac2n$. Let $m$ be the smallest integer with $m\ge4/(c_1\eta s)^2$. By \eqref{eq:walk}, $T^j\one_E\ge c_1\eta^{-n}j^{-n/2}$ on $K$ for $j\ge m$. As in the proof of Lemma~\ref{lem:local} it follows that $S_{2m}\ge c_3\eta^{-n}(\eta s)^{n-2}=c_3\eta^{-2}s^{n-2}$ on $K$. By Lemma~\ref{lem:hit}, almost everywhere on $K$,
+ \[

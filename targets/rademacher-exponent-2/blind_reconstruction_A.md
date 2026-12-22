@@ -4,7 +4,11 @@ Curated by Paata Ivanisvili
 
 Level 1. From the repository only `blind_statements_A.md` was read. Third-party sources that were opened are listed at the end.
 
-## 0. Verdicts
+## 0. Statements and verdicts
+
+Setting (from the statements file): ξ_k, k ∈ ℤ, are independent Rademacher signs on (Ω,P); 𝕋 = ℝ/ℤ with Lebesgue measure m; Q = Ω×𝕋, μ = P×m; e(θ) = e^{2πiθ}; L²_RF is the space of f(ω,θ) = Σ_k ξ_k(ω)a_k e(kθ), (a_k) ∈ ℓ²(ℤ), ‖f‖² = ∫_Q|f|²dμ = Σ|a_k|²; a random constant is a function b ∈ L^∞(Ω). κ\* is the infimum of the κ > 0 for which there is C_κ < ∞ with ∫_Q|f|²dμ ≤ exp(C_κ log^κ(2/μ(E)))∫_E|f|²dμ for all f ∈ L²_RF and all measurable E ⊂ Q with μ(E) > 0.
+
+*Theorem 1:* ∫_Q|f|²dμ ≤ exp(C log²(2/μ(E)) max{1, log log(2/μ(E))}) ∫_E|f−b|²dμ if ‖b‖_∞ < ‖f‖/20. *Corollary 2:* κ\* = 2. *Corollary 3:* ∫_Q|log|f||^p dμ ≤ (Cp)^{2p}(log(e+p))^p if ‖f‖ = 1, p ≥ 1.
 
 | Claim | Verdict | What is proved below |
 |---|---|---|
@@ -16,13 +20,13 @@ Level 1. From the repository only `blind_statements_A.md` was read. Third-party 
 
   ∫_Q |f|² dμ ≤ exp( C log²(2/μ(E)) ) ∫_E |f − b|² dμ.
 
-Since max{1, log log(2/μ(E))} ≥ 1, Theorem A implies Theorem 1 with the same C. By the example in Section 8 the exponent log² in Theorem A cannot be lowered, so Theorem A is sharp up to the value of C. No correction of the statements is necessary; the logarithmic factors in Theorem 1 and Corollary 3 are superfluous. (The statements file does not claim this stronger form, so it deserves an independent check; the proof is complete and uses only two imported theorems, (T) and (HW) below.)
+Since max{1, log log(2/μ(E))} ≥ 1, Theorem A implies Theorem 1 with the same C. By the example in Section 8 the exponent log² in Theorem A cannot be lowered, so Theorem A is sharp up to the value of C. No correction of the statements is necessary; the logarithmic factors in Theorem 1 and Corollary 3 are superfluous. (The statements file does not claim this stronger form. The proof uses only two imported theorems, (T) and (HW) below; it was re-checked line by line after the first version, in particular for a hidden factor n^{Cn} and for the number of steps.)
 
 ## 1. Conventions and imported theorems
 
 |S| is Lebesgue measure of S ⊂ 𝕋 or S ⊂ ℝ. For E ⊂ Q, E_ω = {θ : (ω,θ) ∈ E}; subsets of 𝕋 are also regarded as 1-periodic subsets of ℝ. All sets E are taken in the product σ-algebra (change E by a null set). φ_m(ω,θ) = ξ_m(ω)e(mθ) is the orthonormal basis of L²_RF; f = Σ a_m φ_m; f_t(ω,θ) = f(ω,θ+t) = (Σ a_m e(mt) φ_m)(ω,θ) ∈ L²_RF. C, c denote positive absolute constants that may change from line to line.
 
-**1.1. Every ω.** As |ξ_m(ω)| = 1, for every ω the series Σ ξ_m(ω)a_m e(mθ) converges in L²(𝕋), uniformly in ω, and we use the (jointly measurable) representative of f given by it. Hence ∫_𝕋 |f(ω,θ)|² dθ = ‖f‖² for **every** ω. This property of Rademacher (unimodular) coefficients is used again, in a stronger form, in Lemma 5.
+**1.1. Every ω.** As |ξ_m(ω)| = 1, for every ω the series Σ ξ_m(ω)a_m e(mθ) converges in L²(𝕋), uniformly in ω. We use the representative of f given by it; it is jointly measurable (take a subsequence of partial sums whose tails (Σ_{|m|>M_j}|a_m|²)^{1/2} are summable; for every ω it converges for a.e. θ). Hence ∫_𝕋 |f(ω,θ)|² dθ = ‖f‖² for **every** ω. This property of Rademacher (unimodular) coefficients is used again, in a stronger form, in Lemma 5.
 
 **1.2. Imported theorems.**
 
@@ -30,7 +34,7 @@ Since max{1, log log(2/μ(E))} ≥ 1, Theorem A implies Theorem 1 with the same 
 
   sup_I |p| ≤ (K|I|/|S|)^{ν−1} sup_S |p|,  (∫_I |p|²)^{1/2} ≤ (K|I|/|S|)^{ν−1/2} (∫_S |p|²)^{1/2}.
 
-(In [N] the first inequality is stated for I = [−½,½] with K = 316, with the remark that the general case follows by a linear substitution; the second is Lemma 3.3 there and follows from the first by Chebyshev's inequality.) The constant does not depend on the frequencies.
+(In [N] the first inequality is stated for I = [−½,½] with K = 316, with the remark that the general case follows by a linear substitution; the second is Lemma 3.3 there and follows from the first by Chebyshev's inequality; K is the larger of the two constants.) The constant does not depend on the frequencies.
 
 (HW) *Hanson–Wright inequality* [RV, Theorem 1.1], for signs. There is an absolute h ∈ (0,1] such that for every real M×M matrix R and the vector ξ of M independent Rademacher signs, P(|ξᵀRξ − tr R| > s) ≤ 2exp(−h min(s²/‖R‖²_HS, s/‖R‖)) for all s ≥ 0.
 
@@ -108,7 +112,7 @@ Comparing, and using N − n ≥ N/2, 2n ≤ N, N ≥ 4 (so (N+1)log 2 ≤ nN an
 
 By Markov's inequality P(𝓑) ≤ exp(−(A−C₂)N/4 + N log(1+K)) ≤ e^{−AN/8} as soon as A ≥ A₀ := 2C₂ + 8log(1+K). ∎
 
-*Comment.* The exponents are right: if all t_k fall into an interval of length e^{−A}δ (probability about e^{−A(N−1)}), then a suitable p is as small as (Ce^{−A})^n at all t_k. A union bound over a net in W would cost e^{Cn²}; the determinant avoids this.
+*Comment (not used).* The exponents are right: if the frequencies are within distance 1/δ of each other and all t_k fall into an interval of length e^{−A}δ (probability about e^{−A(N−1)}), then a suitable p is as small as (Ce^{−A})^n at all t_k. A union bound over a net in W would cost e^{Cn²}; the determinant avoids this.
 
 **Constants for the rest of the proof.** Fix c₀ ∈ (0, 1/16] with C₁log(1/(1−c₀)) ≤ 1/8, and A = max{A₀, 3}. For a set E with 0 < μ(E) ≤ 1 put
 
@@ -190,9 +194,9 @@ By continuity in s it is enough to test rational s, so δ(·,·) is measurable, 
 
   δ\* = sup{δ ∈ (0,1] : μ{(ω,x)∈E : δ(ω,x) ≥ δ} ≥ ½μ(E)} ∈ (0,1].
 
-By monotone convergence μ{δ(ω,x) ≥ δ\*} ≥ ½μ(E), and if δ\* < 1, then μ{(ω,x)∈E : δ(ω,x) > δ\*} ≤ ½μ(E), i.e. the set F' = {(ω,x)∈E : 0 < δ(ω,x) ≤ δ\*} has μ(F') ≥ ½μ(E). In particular (5.1) holds with δ = δ\*. Let ε > 0 be any number with ∫_E|f−b|² ≤ ε²μ(E), and let Λ, κ₁ be as in Lemma 4 for δ = δ\*. (At the end ε² ↓ μ(E)^{−1}∫_E|f−b|²; the alternative below and the set U depend only on E.)
+By continuity of μ from above μ{(ω,x)∈E : δ(ω,x) ≥ δ\*} ≥ ½μ(E), and if δ\* < 1, then μ{(ω,x)∈E : δ(ω,x) > δ\*} ≤ ½μ(E), i.e. the set F' = {(ω,x)∈E : 0 < δ(ω,x) ≤ δ\*} has μ(F') ≥ ½μ(E). In particular (5.1) holds with δ = δ\*. Let ε > 0 be any number with ∫_E|f−b|² ≤ ε²μ(E), and let Λ, κ₁ be as in Lemma 4 for δ = δ\*. (At the end ε² ↓ μ(E)^{−1}∫_E|f−b|²; the alternative below and the set U depend only on E.)
 
-*Case δ\* = 1.* The e_m are orthonormal in H_1, so d_Λ(m) = 1 for m ∉ Λ, and Lemma 4 says Σ_{m∉Λ}|a_m|² ≤ κ₁². Let q = Σ_{m∈Λ}a_mφ_m; then ‖f(ω,·)−q(ω,·)‖_{L²(𝕋)} ≤ κ₁ for every ω. Let Ω₁ = {ω : |E_ω| ≥ 1−c₀}. If δ(ω,x) = 1 for some x, then ω ∈ Ω₁, hence P(Ω₁) ≥ ½μ(E). For ω ∈ Ω₁ the function q(ω,·) − b(ω) is an exponential sum with frequencies in Λ∪{0}, so (T) with |E_ω| ≥ ½ gives
+*Case δ\* = 1.* The e_m are orthonormal in H_1, so d_Λ(m) = 1 for m ∉ Λ, and Lemma 4 says Σ_{m∉Λ}|a_m|² ≤ κ₁². Let q = Σ_{m∈Λ}a_mφ_m; then ‖f(ω,·)−q(ω,·)‖_{L²(𝕋)} ≤ κ₁ for every ω. Let Ω₁ = {ω : |E_ω| ≥ 1−c₀}. If δ(ω,x) = 1 for some x, then ω ∈ Ω₁, hence P(Ω₁) ≥ ½μ(E). For a.e. ω ∈ Ω₁ (|b(ω)| < 1/20) the function q(ω,·) − b(ω) is an exponential sum with frequencies in Λ∪{0}, so (T) with |E_ω| ≥ ½ gives
 
   (19/20)² ≤ (‖f(ω,·)‖_{L²(𝕋)} − |b(ω)|)² ≤ ∫_𝕋|f−b|² ≤ 2κ₁² + 2(2K)^{2n+1}∫_{E_ω}|q−b|² ≤ 6(2K)^{2n+1}( ∫_{E_ω}|f−b|² + κ₁² ).
 
@@ -268,7 +272,7 @@ Let ‖f‖ = 1, p ≥ 1, and m(s) = μ{|f| ≤ e^{−s}} for s ≥ 0. If m(s) >
 * E = Ω₁×𝕋: ∫_E|f|² = P(Ω₁)‖f‖² by 1.1; E = Ω×S: ∫_E|f|² = |S|‖f‖². No exponential loss; smallness needs simultaneous localization in ω and θ, as in Section 8. In the proof the first example is the case δ\* = 1 in the first step.
 * μ(E) close to 1: log(2/μ(E)) ≥ log 2, so the exponent is bounded below and there is no contradiction for E = Q.
 * The order log(2/μ(E')) in Lemma 1 is right: for E' = {ξ_0 = … = ξ_n = 1}×(0, 1/(100n²)) every combination Σ_{k≤n}a_kφ_k with Σa_k = 0 is a bad direction (|Σa_k(e(kθ)−1)| ≤ 2πθn^{3/2}|a|), so there are at least n of them, while log(2/μ(E')) ≤ Cn.
-* The claim is neither trivially true (Section 8: the exponent log² is attained, the best constant is at least 1/(2 log 2), see Section 12) nor trivially false.
+* The claim is neither trivially true nor trivially false. By Section 8 the exponent log² is attained; with S_N = {|θ| ≤ 4^{−N}} there, log(2/μ(E_N)) = (4N+1)log 2 and log(‖f_N‖²/∫_{E_N}|f_N|²) ≥ 8N²log 2 − CN, so the constant C in Theorem A is at least 1/(2 log 2), even if only small μ(E) are considered.
 * E with parts at very different scales, e.g. E = ⋃_{j≤J}Ω_j×S_j with P(Ω_j) = 1/J and S_j made of intervals of length 2^{−j}, J ≥ e^L: no single scale carries a fixed proportion of E, and a step "at one scale" would gain only a factor 1+C/J. This is why δ\* is a median and why U uses all arcs of length ≤ δ\*/2; the error does not accumulate over the scales because all arcs inside J\*_k use the same approximant p_k, and it does not accumulate over ω because of Lemma 5.
 
 ## 11. The question on the sheet; literature
@@ -281,19 +285,19 @@ Let ‖f‖ = 1, p ≥ 1, and m(s) = μ{|f| ≤ e^{−s}} for s ≥ 0. If m(s) >
 
 They test the logic of the lemmas, not the constants; nothing in the proof depends on them.
 
-* `check_sampling_lemma.py` (Lemma 2, N = 4n, n = 2, 4, 8; frequencies 0..n and 2^j on (0,1), 0..n on (0,½), and algebraic polynomials as the limit of clustered frequencies): −log λ_min(Q_N)/(2n) stays bounded (largest value 1.43 in 20000 trials for n = 2, 0.69 in 6000 trials for n = 8), its tail is far below e^{−AN/8} for A ≥ ½, and the determinant inequality used in the proof holds in all tested cases.
-* `check_bad_directions.py` (Lemma 1): for E' = one pattern × short arc the count of bad directions grows linearly in log(2/μ(E')); over 400 random unions of patterns × arcs the largest ratio count/log(2/μ(E')) is 0.73.
+* `check_sampling_lemma.py` (Lemma 2, N = 4n, n = 2, 4, 8; frequencies 0..n and 2^j on (0,1), 0..n on (0,½), and algebraic polynomials as the limit of clustered frequencies): −log λ_min(Q_N)/(2n) stays bounded (largest value 1.43 in 20000 trials for n = 2, 0.69 in 6000 trials for n = 8), in these runs its tail is far below e^{−AN/8} already for A ≥ ½ (the lemma claims this only for A ≥ A₀), and the determinant inequality used in the proof holds in all tested cases.
+* `check_bad_directions.py` (Lemma 1): for E' = one pattern × short arc the count of bad directions grows linearly in log(2/μ(E')); over 400 random unions of patterns × arcs the largest ratio count/log(2/μ(E')) is 0.73 (this is a test of the linear order, not of the worst constant).
 * `check_one_scale_chain.py`: a toy example with 8 signs (all 256 patterns), a set E = patterns × arcs and f a bad direction of the form ∫_E|g|². The spectral count in Lemma 3(b), (6.2), the exchange step (Step 3 of Lemma 4) and the identity of Lemma 5 (relative error ≤ 10^{−12}) are confirmed.
-* `check_spreading_geometry.py`: the inequality |U| ≥ (1+c₀/10)|E| for random subsets of a discrete circle; the smallest relative gain observed is 0.04, guaranteed is 0.006.
-* `check_lower_bound.py`: for the example of Section 8 with the best arc, log(‖f_N‖²/∫_E|f_N|²)/log²(2/μ(E)) increases to 1/(2 log 2) = 0.7213… (0.7204 for N = 1000). So C ≥ 1/(2 log 2) in Theorem A.
+* `check_spreading_geometry.py`: the inequality |U| ≥ (1+c₀/10)|E| for random subsets of a discrete circle; the test uses c₀ = 1/16, for which the guaranteed relative gain is 0.006; the smallest gain observed is 0.04.
+* `check_lower_bound.py`: for the example of Section 8 with the best arc, log(‖f_N‖²/∫_E|f_N|²)/log²(2/μ(E)) increases to 1/(2 log 2) = 0.7213… (0.7204 for N = 1000), in agreement with Section 10.
 
 ## 13. Where a log log would come from
 
-[NNS, Lemma 2.1] measures the distance to the spectrum by Θ(m) = ∏_{λ∈Λ}min(1, δ|m−λ|). One has d_Λ(m) ≥ (Cn)^{−n}Θ(m) (test e_m − q, q ∈ Exp(Λ), with a convolution of n two-point measures on [0,δ/n], each of which annihilates one e_λ), and a factor of this size is really present when all λ are within distance 1/δ of m: by Newton's interpolation formula for λ ↦ e(λs) then d_Λ(m) ≤ (2π)^nΘ(m)/n!. Working with Θ instead of d_Λ (and with the differential equation of [NNS, Appendix B] instead of Lemma 5) costs n^{Cn} = e^{CL log L} per step and gives exactly the form of Theorem 1 in the statements file. The distances d_Λ themselves are what the exchange argument produces and what Lemma 5 needs, so the factor disappears.
+[NNS, Lemma 2.1] measures the distance to the spectrum by Θ(m) = ∏_{λ∈Λ}min(1, δ|m−λ|). One has d_Λ(m) ≥ (Cn)^{−n}Θ(m) (integrate e_m − q, q ∈ Exp(Λ), against the convolution of the n two-point measures δ_0 − e(−λs_λ)δ_{s_λ}, λ ∈ Λ, 0 < s_λ ≤ δ/n: it annihilates q, its integral against e_m is ∏_λ(1 − e((m−λ)s_λ)), and s_λ can be chosen with |1 − e((m−λ)s_λ)| ≥ c·min(1, δ|m−λ|/n); then use (1.3) to pass from the sup norm to |||·|||), and a factor of this size is really present when all λ are within distance 1/δ of m: by Newton's interpolation formula for λ ↦ e(λs) then d_Λ(m) ≤ (2π)^nΘ(m)/n!. Working with Θ instead of d_Λ (and with the differential equation of [NNS, Appendix B] instead of Lemma 5) costs n^{Cn} = e^{CL log L} per step and gives exactly the form of Theorem 1 in the statements file. The distances d_Λ themselves are what the exchange argument produces and what Lemma 5 needs, so the factor disappears.
 
 ## References
 
-* [NNS] F. Nazarov, A. Nishry, M. Sodin, Log-integrability of Rademacher Fourier series, with applications to random analytic functions, Algebra i Analiz 25 (2013), no. 3, 147–184; arXiv:1301.0529 (source read completely: Theorems 1.1 and 2.1, Sections 2.1–2.14, Section 4, Appendices A–C).
+* [NNS] F. Nazarov, A. Nishry, M. Sodin, Log-integrability of Rademacher Fourier series, with applications to random analytic functions, Algebra i Analiz 25 (2013), no. 3, 147–184; arXiv:1301.0529 (source read completely: Theorems 1.1 and 2.1, Sections 2.1–2.16, Section 4, Appendices A–C).
 * [NNS2] F. Nazarov, A. Nishry, M. Sodin, Distribution of zeroes of Rademacher Taylor series, arXiv:1507.02340 (searched for the exponent).
 * [N] F. Nazarov, Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type, Algebra i Analiz 5 (1993), no. 4, 3–66 = St. Petersburg Math. J. 5 (1994) 663–717 (Theorem 1.5 and Lemma 3.3 checked in the author's file).
 * [RV] M. Rudelson, R. Vershynin, Hanson–Wright inequality and sub-gaussian concentration, Electron. Commun. Probab. 18 (2013), no. 82; arXiv:1306.2872 (Theorem 1.1 checked).

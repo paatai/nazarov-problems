@@ -4,7 +4,22 @@ Conventions.  U_mu(z) = int log|z-w| dmu(w).  An "element" is a straight segment
 half length h) with uniform unit charge; h = 0 is an atom; ring elements (circle of radius h, uniform charge) have
 kind 1.  Capacities are computed from equilibrium measures with nonnegative weights (active-set iteration).
 """
+import ctypes
+import os
+import subprocess
+import tempfile
+
 import numpy as np
+
+_SO = os.environ.get("POTKERN_SO", os.path.join(tempfile.gettempdir(), "potkern_n147.so"))
+if not os.path.exists(_SO):
+    _src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "potkern.c")
+    subprocess.check_call(["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", _src, "-o", _SO, "-lmvec", "-lm"])
+_lib = ctypes.CDLL(_SO)
+_dp = np.ctypeslib.ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")
+_ip = np.ctypeslib.ndpointer(dtype=np.int32, flags="C_CONTIGUOUS")
+_lib.potsum.argtypes = [ctypes.c_long, _dp, _dp, ctypes.c_long, _dp, _dp, _dp, _dp, _dp, _ip, _dp, _dp]
+_lib.potmat.argtypes = [ctypes.c_long, _dp, _dp, ctypes.c_long, _dp, _dp, _dp, _dp, _dp, _ip, _dp]
 
 
 def _F(w):
@@ -28,8 +43,29 @@ class Elements:
         return Elements(np.concatenate([e.p for e in els]), np.concatenate([e.tau for e in els]),
                         np.concatenate([e.h for e in els]), np.concatenate([e.kind for e in els]))
 
-    def pot(self, x, block=4000):
-        """matrix (len(x), n): potential log|x-.| averaged over each element"""
+    def _args(self):
+        if not hasattr(self, "_a"):
+            c = lambda v: np.ascontiguousarray(v, dtype=np.float64)
+            self._a = (c(self.p.real), c(self.p.imag), c(self.tau.real), c(self.tau.imag), c(self.h),
+                       np.ascontiguousarray(self.kind, dtype=np.int32))
+        return self._a
+
+    def pot(self, x):
+        """matrix (len(x), n): mean of log|x-.| over each element (compiled kernel)"""
+        x = np.asarray(x, complex).ravel()
+        out = np.empty((len(x), len(self.p)))
+        _lib.potmat(len(x), np.ascontiguousarray(x.real), np.ascontiguousarray(x.imag), len(self.p), *self._args(), out.reshape(-1))
+        return out
+
+    def potsum(self, x, q):
+        x = np.asarray(x, complex).ravel()
+        out = np.empty(len(x))
+        _lib.potsum(len(x), np.ascontiguousarray(x.real), np.ascontiguousarray(x.imag), len(self.p), *self._args(),
+                    np.ascontiguousarray(q, dtype=np.float64), out)
+        return out
+
+    def pot_py(self, x, block=4000):
+        """same as pot, pure numpy (used to test the compiled kernel)"""
         x = np.asarray(x, complex).ravel()
         out = np.empty((len(x), len(self.p)))
         for s in range(0, len(x), block):

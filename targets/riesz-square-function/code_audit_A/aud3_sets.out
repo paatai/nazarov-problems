@@ -1,11 +1,12 @@
 constants C_1 = 0.09817, C_0 = 0.70942
+E-limit for smooth surfaces: 2|S^1|(h(0)-h(delta))/delta = 8 pi (pi-2) = 28.6914 per unit of area (difference as delta->0)
 validation: flat unit disc, x = centre; exact values 17.727, 35.136, 45.656
-   delta=0.5000  mean Q=  17.2777  2(s-1)mean|R|^2=   0.0000  difference= 17.2777  max S_1^2/(C_1 Q)=0.000  max S_0^2/(C_0 Q)=0.288  min Q=17.278
-   delta=0.2500  mean Q=  34.8004  2(s-1)mean|R|^2=   0.0000  difference= 34.8004  max S_1^2/(C_1 Q)=0.000  max S_0^2/(C_0 Q)=0.318  min Q=34.800
-   delta=0.1250  mean Q=  42.8238  2(s-1)mean|R|^2=   0.0000  difference= 42.8238  max S_1^2/(C_1 Q)=0.000  max S_0^2/(C_0 Q)=0.305  min Q=42.824
-   (1 s)
-flat square [-1,1]^2
-   delta=0.5000  mean Q=  14.6766  2(s-1)mean|R|^2=   8.5174  difference=  6.1593  max S_1^2/(C_1 Q)=0.447  max S_0^2/(C_0 Q)=0.284  min Q=11.178
-   delta=0.2500  mean Q=  26.3202  2(s-1)mean|R|^2=  17.4069  difference=  8.9133  max S_1^2/(C_1 Q)=0.494  max S_0^2/(C_0 Q)=0.307  min Q=19.320
-   delta=0.1250  mean Q=  36.4113  2(s-1)mean|R|^2=  28.3294  difference=  8.0820  max S_1^2/(C_1 Q)=0.547  max S_0^2/(C_0 Q)=0.294  min Q=28.166
-   (43 s)
+   delta=0.5000  mean Q=  17.4773  2(s-1)mean|R|^2=   0.0000  difference= 17.4773  max S_1^2/(C_1 Q)=-0.000  max S_0^2/(C_0 Q)=0.289  min Q=17.477
+   delta=0.2500  mean Q=  34.1530  2(s-1)mean|R|^2=   0.0000  difference= 34.1530  max S_1^2/(C_1 Q)=-0.000  max S_0^2/(C_0 Q)=0.318  min Q=34.153
+   delta=0.1250  mean Q=  42.8713  2(s-1)mean|R|^2=   0.0000  difference= 42.8713  max S_1^2/(C_1 Q)=0.000  max S_0^2/(C_0 Q)=0.304  min Q=42.871
+   (2 s)
+flat square [-1,1]^2, mean over all x
+   delta=0.5000  mean Q=  14.8249  2(s-1)mean|R|^2=   8.4460  difference=  6.3789  max S_1^2/(C_1 Q)=0.466  max S_0^2/(C_0 Q)=0.303  min Q=8.857
+   delta=0.2500  mean Q=  26.9911  2(s-1)mean|R|^2=  15.7694  difference= 11.2217  max S_1^2/(C_1 Q)=0.570  max S_0^2/(C_0 Q)=0.320  min Q=12.726
+   delta=0.1250  mean Q=  35.4613  2(s-1)mean|R|^2=  21.3600  difference= 14.1013  max S_1^2/(C_1 Q)=0.656  max S_0^2/(C_0 Q)=0.309  min Q=16.170
+   (74 s)

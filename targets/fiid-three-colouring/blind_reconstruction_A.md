@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1) — factor-of-IID colourings of regular trees
 
 Protocol. From the repository only the statements file `blind_statements_A.md` was read. The proofs below were complete before any paper was opened;
-after that the two papers listed in the statements file were consulted (Section 9). First version 21 December 2026, 22:10 PT; this version 21 December 2026, 22:45 PT.
+after that the two papers listed in the statements file were consulted (Section 9). First version 21 December 2026, 22:10 PT; this version 21 December 2026, 22:39 PT.
 
 ## 0. Verdicts
 
@@ -323,6 +323,7 @@ For information only (not part of the claims): the smallest k for which (H) hold
 Outputs are in `code_blind_A/outputs.txt`.
 
 - `finite_tree_check.py`: on finite balls of T_d the colouring (7) is proper and agrees, vertex by vertex, with the sequential rule of Section 0 (800 random samples, six pairs (d,k)).
+- `step1_check.py`: the case analysis in Step 1 of Lemma 2 (Case 0 and Case 1 without Q_i), tested on 1.2·10⁶ random inputs for six pairs (d,k); no violation.
 - `message_pairs.cpp`: P(Z_n ≠ Z_{n+1}) by population dynamics (10⁶ members). (4,3): 0.28 at n = 10, 0.072 at n = 100, 0.0035 at n = 200. (6,4): below 10^{−5} at n = 90. (5,4): 0 at n = 28. In the cases (5,3) and (6,3), where (H) fails, it does not tend to 0 (0.75 and 0.83 at n = 120). The values x_n(t) agree with (3).
  For large n the quotient of consecutive values comes down to about 0.95, 0.78, 0.53 in the first three cases; the maximum of m(x) = xg′(x)/g(x), which bounds the rate in (4), is 0.926, 0.780, 0.462 (`branching_mean.py`).
 - `sim_regular_graph.cpp`: the sequential rule on random d-regular graphs with 10⁶ vertices. For (4,3), (6,4), (5,4) the density of the uncoloured vertices agrees with (1−t)P(|N_d(x(t))| ≤ k−2) up to 2·10^{−3} at all times, the largest forced cluster has 709, 127 and 38 vertices, and 4, 5 and 2 edges are monochromatic (loops and

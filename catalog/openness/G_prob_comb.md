@@ -406,14 +406,15 @@
 ### P117-Q2: Sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2
 - Statement: For 1 < p < 2, what is the best constant κ_p with κ_p (E|f|^p − |Ef|^p)^{1/p} ≤ (E|∇f|^p)^{1/p} for all n and all real f on {−1,1}^n, and is κ_p = s_{p′} for p near 2?
 - Status: STILL OPEN.
-- Evidence: no work after 2018 gives new bounds for 1 < p < 2. The endpoint p = 1 (P120-Q1) is claimed solved in unrefereed 2026 preprints. Durcik–Paata Ivanisvili–Roos–Xie (arXiv:2602.20462) prove the sharp L¹ inequality only for Boolean f.
-- Most recent confirmation of openness: Durcik–Paata Ivanisvili–Roos–Xie (Feb 2026), for p = 1: "it is still open to determine the sharp constant in this inequality for real-valued f". Nothing newer for 1 < p < 2 was found.
+- Evidence: no work after 2018 gives new bounds for 1 < p < 2. The endpoint p = 1 (P120-Q1) is solved (two preprints of 2026; proof checked twice by this project, 2026-12-21). Durcik–Paata Ivanisvili–Roos–Xie (arXiv:2602.20462) prove the sharp L¹ inequality only for Boolean f.
+- Most recent confirmation of openness: Durcik–Paata Ivanisvili–Roos–Xie (Feb 2026), for p = 1: "it is still open to determine the sharp constant in this inequality for real-valued f" (written before the solution of P120-Q1). Nothing newer for 1 < p < 2 was found.
 - Best known results now: κ_p ≥ s_{p′} (Theorem 1.1 of the paper); κ_p^p = c_p ≥ (2/π)^p/2 (from T_p ≥ (2/π)^p and 2c_p ≥ T_p); κ_p is at most the Gaussian constant (CLT).
 - Searches done (2026-12-06): as for P117-Q1, plus:
   - OpenAlex full text `"Lust-Piquard" "Poincare"` since 2025-06: 40 (nothing on 1 < p < 2).
   - T. Tao's table of optimization constants, entries 11a and 11b.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=there is no candidate extremizer for 1 < p < 2 (neither half-cubes nor Gaussian limits are known to be extremal);
   suggested angle=exact numerical optimization over small n to locate extremizers, then a Bellman two-point inequality.
+- 2026-12-21: the status stays STILL OPEN for 1 < p < 2; p = 1 is settled (P120-Q1), and with it the lower bound of this project improves to κ_p^p = c_p ≥ (2/π)^{(4−3p)/2} for 1 < p ≤ 4/3, see the last line of P120-Q2.
 
 ### P120-Q1: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
 - Statement: For every n and every f : {−1,1}^n → ℝ, is √(2/π) · E|f − Ef| ≤ E|∇f|, with |∇f| = (Σ_j ((f(x) − f(S_j x))/2)²)^{1/2}?
@@ -436,15 +437,16 @@
 
 ### P120-Q2: Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2
 - Statement: For 1 ≤ p < 2, what are the optimal dimension-free constants c_p and T_p in c_p (E|f|^p − |Ef|^p) ≤ E|∇f|^p and T_p E|f − Ef|^p ≤ E|∇f|^p, over all n and all real f on {−1,1}^n?
-- Status: PARTIALLY SOLVED. The endpoint p = 1 is claimed (P120-Q1); the improvements of the classical bound at p = 1 are preprints (arXiv:1811.05584, arXiv:2407.04835; no journal version found on arXiv or Crossref, 2026-12-07); nothing new for 1 < p < 2.
+- Status: PARTIALLY SOLVED. The endpoint p = 1 is solved (P120-Q1; two preprints of 2026, proof checked twice by this project, 2026-12-21); the earlier improvements of the classical bound at p = 1 are preprints as well (arXiv:1811.05584, arXiv:2407.04835; no journal version found on arXiv or Crossref, 2026-12-07); nothing new for 1 < p < 2.
 - Evidence:
-  - p = 1: T_1 = c_1 = √(2/π) is claimed (P120-Q1). Preprint (no journal version found): the L¹ constant is < π/2, i.e. T_1 > 2/π (arXiv:1811.05584).
+  - p = 1: T_1 = c_1 = √(2/π) (P120-Q1: Tomar, October 2026; Han–Wang, arXiv:2611.09620; preprints). Before: the L¹ constant is < π/2, i.e. T_1 > 2/π (arXiv:1811.05584; preprint, no journal version found).
   - 1 < p < 2: no new bounds were found.
 - Most recent confirmation of openness: as P117-Q2.
-- Best known results now: T_p ≥ c_p ≥ s_{p′}^p; T_p ≥ (2/π)^p; 2c_p ≥ T_p; p = 1 claimed √(2/π).
+- Best known results now: T_p ≥ c_p ≥ s_{p′}^p; T_p ≥ (2/π)^p; 2c_p ≥ T_p; for p = 1: c_1 = T_1 = √(2/π).
 - Searches done (2026-12-06): as for P117-Q1, P117-Q2 and P120-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=as P117-Q2;
   suggested angle=test whether the Beckmann-boundary and Fourier-positivity method of Han–Wang (arXiv:2611.09620) extends from p = 1 to p ∈ (1,2).
+- 2026-12-21: the status stays PARTIALLY SOLVED; p = 1 is settled (P120-Q1). Corollary, derived by two readers of this project (sheet N207, item (6)): c_p, T_p ≥ (2/π)^{(4−3p)/2} for 1 < p ≤ 4/3, so c_p and T_p tend to √(2/π) as p → 1. It combines the bound ‖∇Δ^{−1}(g − Eg)‖_∞ ≤ √(π/2)‖g‖_∞ of Tomar and of Han–Wang with the quartic inequality of this project (N207, item (2), q = 4). Open: c_p and T_p for 1 < p < 4/3.
 
 ### P120-Q3: Discrete surface-measure constant σ(p) (is σ(1) = 1?)
 - Statement: Let σ(p) = inf E w_A^{p/2} over n and balanced A ⊂ {−1,1}^n (|A| = 2^{n−1}), where w_A(x) is the number of boundary edges of A at x. Is σ(1) = 1, i.e. E√(w_A) ≥ 1, and what is σ(p) for 1 ≤ p < 2?
@@ -537,7 +539,7 @@
   - WebSearch `"heat smoothing conjecture" Mendel Naor Hamming cube solved OR resolved OR proof 2026`: 5.
   - Texts of 2401.07699 and 2208.00472 read.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=dimension-free L^p control of the heat semigroup on tail spaces, i.e. a d-linear Bernstein–Markov inequality for scalar functions; the paper's diagonal complex-hypercontractivity route only gives exponent 2 − α_p;
-  suggested angle=take the claimed off-diagonal Weissler region (P125-Q1, p < q) as a working hypothesis, feed it into the paper's sector argument, and see how much the exponent improves.
+  suggested angle=feed the off-diagonal Weissler region (P125-Q1, p < q; proved in a preprint of 2026, see there) into the paper's sector argument, and see how much the exponent improves.
 - 2026-12-21: **PARTIALLY SOLVED (preprints).** For 1 < p < 2 the conjecture is false, also in its weak form: Heilman–Ivanisvili, "Markov–Bernstein inequalities and heat smoothing below L²" (note of 18 Nov 2026, no arXiv version; unrefereed; automated assistance disclosed by the authors), Theorems 1 and 2: the supremum of ‖e^{−(u/d)Δ}f‖_p/‖f‖_p over all n ≥ d ≥ 1 and real f in the d-tail is 1 for every u > 0, and inf ‖Δf‖_p/(d‖f‖_p) = 0. For p ≥ 2: ‖e^{−tΔ}f‖_p ≤ e^{−λt}‖f‖_p with λ = ((p−1)/(256p²))·d/(1+⌊log₂ d⌋)² (Cortooms, Hexagon preprint 2612.03357v2, Theorem 1; unrefereed; automated assistance disclosed by the author). Both proofs checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_G.md`, block N213; `catalog/recheck/second_check_N213.md`). Conflict of interest recorded: the curator is a co-author of the note. Still open: the conjecture for every p > 2 (the factor (log d)²); for 1 < p < 2 the best power of d and the levels d ≥ θn. For each fixed p the weak form, the form with C = 1 and the conjecture are equivalent (tensor powers).
 
 ### P131-Q1: Uniqueness of global solutions (one force, one solution) in weak disorder

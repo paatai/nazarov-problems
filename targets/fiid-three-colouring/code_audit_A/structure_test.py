@@ -13,7 +13,7 @@ sets, random time stamps, random orders of the forced colourings.  Tested, for e
           also the simplification used in the audit report: every maximal interval of non-defects among z_1..z_{m-1} is
           entirely open from its outer end (for the colour of the preceding vertex in one of the two one-sided processes);
   L6      if N_A <= 1 and the event E of (7.3) does not occur, then f' = f^x (or f) on the ball B(o,1);  |nabla| <= 1 + N_A.
-Usage: structure_test.py TRIALS SEED"""
+Usage: structure_test.py TRIALS SEED [long]"""
 import random, sys
 
 INF = None
@@ -322,9 +322,17 @@ def test_lemma6(I, o, rng):
             assert (th[y] is not INF) == (y in C) and (th[y] is INF or th[y][1] == C[y]), "f' differs from f^x"
 
 
-def one(rng, d, k):
-    n = rng.randint(4, 26)
-    I = Inst(n, d, k, rng, rng.choice([0.05, 0.1, 0.2, 0.35, 0.6]), rng.choice([0.5, 0.8, 0.95, 1.0]), rng.choice([0, 0.3, 0.7, 0.95]), rng.choice([0, 0, 0.1]))
+def one(rng, d, k, long=False):
+    if long:                                                       # long paths, lists of size two, few active vertices
+        n = rng.randint(15, 45)
+        I = Inst(n, d, k, rng, rng.choice([0.04, 0.08, 0.15]), rng.choice([0.9, 1.0]), rng.choice([0.7, 0.85, 0.95]), 0)
+        for v in range(1, n):                                      # neighbouring lists share a colour with high probability
+            if rng.random() < 0.9:
+                c = rng.choice(sorted(I.lists[I.adj[v][0]])); rest = [x for x in range(1, k + 1) if x != c]
+                I.lists[v] = frozenset([c] + rng.sample(rest, len(I.lists[v]) - 1))
+    else:
+        n = rng.randint(4, 26)
+        I = Inst(n, d, k, rng, rng.choice([0.05, 0.1, 0.2, 0.35, 0.6]), rng.choice([0.5, 0.8, 0.95, 1.0]), rng.choice([0, 0.3, 0.7, 0.95]), rng.choice([0, 0, 0.1]))
     stat["instances"] += 1
     Y, bd = rand_sub(I, rng, rng.randint(1, n), rng.randrange(n))
     th, L = run(I, Y, rng); th_b, _ = run(I, Y, rng)
@@ -364,5 +372,5 @@ if __name__ == "__main__":
     rng = random.Random(seed)
     for i in range(trials):
         d, k = rng.choice([(3, 3), (4, 3), (5, 4), (6, 4), (4, 5)])
-        one(rng, d, k)
+        one(rng, d, k, long=len(sys.argv) > 3)
     print("all assertions hold;", stat)

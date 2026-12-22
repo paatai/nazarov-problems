@@ -6,10 +6,12 @@ from graphs import GRAPHS, ball
 
 def write(name, R, fn, vmax=4000):
     G = GRAPHS[name](); o, nb = G
-    while True:
-        L, dist = ball(G, R)
-        if len(L) <= vmax: break
-        R -= 1
+    L, dist = ball(G, 2); k = 2
+    while k < R:                                   # largest ball of radius <= R with at most vmax vertices
+        L2, dist2 = ball(G, k + 1)
+        if len(L2) > vmax: break
+        L, dist = L2, dist2; k += 1
+    R = k
     idx = {v: i for i, v in enumerate(L)}; d = len(nb(o))
     with open(fn, "w") as f:
         f.write(f"{len(L)} {d}\n")

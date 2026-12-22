@@ -84,7 +84,8 @@ def main():
 
     # ratios:  upper = cap A * c / ((cap E)^c Rstar^(1-c))   should be <= e^2
     #          lower = cap A     / ((cap E)^c Rstar^(1-c))   should be bounded below (Theorem 3(a))
-    max_upper, min_lower, max_R1, max_kappa = -1e9, 1e9, -1e9, -1e9
+    #          strong = the same ratio as lower, only for c delta >= Rstar;  should be <= 5
+    max_upper, min_lower, max_R1, max_kappa, max_strong = -1e9, 1e9, -1e9, -1e9, -1e9
     count = 0
     for Lam in np.geomspace(1e-3, 1e5, 60):
         for frac in np.concatenate([np.geomspace(1e-6, 0.4999, 60), np.linspace(0.5, 1.0, 11)]):
@@ -107,12 +108,15 @@ def main():
                 ref = c * lE + (1 - c) * lRs
                 max_upper = max(max_upper, lA + math.log(c) - ref)
                 min_lower = min(min_lower, lA - ref)
+                if math.log(c * delta) >= lRs:
+                    max_strong = max(max_strong, lA - ref)
                 count += 1
     print("cases:", count)
     print("max of R_1/R_*            : %.4f   (claimed <= 2)" % math.exp(max_R1))
     print("max of kappa/R_*          : %.4f   (claimed <= e^2 = %.4f)" % (math.exp(max_kappa), math.e ** 2))
     print("max of c*capA/(capE^c R_*^(1-c)) : %.4f   (claimed <= e^2)" % math.exp(max_upper))
     print("min of   capA/(capE^c R_*^(1-c)) : %.4f   (Theorem 3(a): bounded below)" % math.exp(min_lower))
+    print("max of   capA/(capE^c R_*^(1-c)) for c*delta >= R_* : %.4f   (claimed <= 5)" % math.exp(max_strong))
 
 
 if __name__ == "__main__":

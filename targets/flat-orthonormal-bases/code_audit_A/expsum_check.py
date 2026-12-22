@@ -23,11 +23,15 @@ def leggauss_mp(M):
     return xs, ws
 vcos = np.frompyfunc(gmpy2.cos, 1, 1); vsin = np.frompyfunc(gmpy2.sin, 1, 1)
 
+def nodes(Xi):
+    # Gauss-Legendre is accurate for products once 2M exceeds the total phase 3*Lam plus twice the largest multiplicity, with a margin
+    Lam = max(e for e, _ in Xi); return int(1.5*Lam+max(m for _, m in Xi)+12*(1.5*Lam)**(1/3))+40
+
 def orth(Xi, extra, digits):
     """Xi: list of (eta>=0, m). Returns values of a real orthonormal basis of H(Xi) at the points `extra` (coordinate t=x-1/2)."""
     gmpy2.get_context().precision = int(digits*3.33)
     N = sum(m*(1 if eta == 0 else 2) for eta, m in Xi); Lam = max(e for e, _ in Xi)
-    M = int(1.5*2*Lam/np.pi)+N+45
+    M = nodes(Xi)
     x, w = leggauss_mp(M); h = mpfr(3)/2
     t = np.array([h*a for a in x]+[mpfr(float(a)) for a in extra], dtype=object); sw = np.array([gmpy2.sqrt(h*a) for a in w], dtype=object)
     cols = []
@@ -44,9 +48,7 @@ def orth(Xi, extra, digits):
             for q in Q: c = c-q*((q[:M]*c[:M]*sw*sw).sum())
         nn = gmpy2.sqrt(((c[:M]*sw)**2).sum()); mn = min(mn, float(nn/n0)); Q.append(c/nn)
     V = np.array([[float(v) for v in q[M:]] for q in Q]).T
-    G = np.array([[float((a[:M]*b[:M]*sw*sw).sum()) for b in Q[-3:]] for a in Q[:3]+Q[-3:]])
-    err = abs(G[-3:]-np.eye(3)).max() if N > 6 else 0.0
-    return V, N, Lam, mn, err
+    return V, N, Lam, mn
 
 def net(N, Lam, c):
     ys = []; dj = []
@@ -61,8 +63,10 @@ def run(name, Xi, digits, c=0.25, do_opt=True, seed=1):
     N = sum(m*(1 if e == 0 else 2) for e, m in Xi); Lam = max(e for e, _ in Xi); K = max(2*Lam/N, 0.0)
     ng = int(5*(Lam+2*N))+40
     grid3 = np.sin(np.linspace(-np.pi/2, np.pi/2, 2*ng+1)[1:-1])*1.5; gridI = np.linspace(-0.5, 0.5, ng); y, dj = net(N, Lam, c)
-    pts = np.concatenate([grid3, gridI, y]); V, N, Lam, mn, err = orth(Xi, pts, digits)
-    V3 = V[:len(grid3)]; VI = V[len(grid3):len(grid3)+len(gridI)]; Vy = V[len(grid3)+len(gridI):]
+    tq, wq = np.polynomial.legendre.leggauss(2*nodes(Xi))                  # independent quadrature, twice as many nodes
+    pts = np.concatenate([grid3, gridI, y, 1.5*tq]); V, N, Lam, mn = orth(Xi, pts, digits)
+    a = len(grid3); b_ = a+len(gridI); V3 = V[:a]; VI = V[a:b_]; Vy = V[b_:b_+len(y)]; Vq = V[b_+len(y):]
+    err = abs(Vq.T@(1.5*wq[:, None]*Vq)-np.eye(N)).max()
     d3 = 1.5-abs(grid3); r71 = ((V3**2).sum(1)*d3).max()/N
     A = Vy*(dj/2/np.sqrt(N))[:, None]; B = np.linalg.norm(A, 2)**2; na = np.linalg.norm(A, axis=1).max()
     rng = np.random.default_rng(seed); F = np.hstack([rng.normal(size=(N, 60)), V3.T]); F /= np.linalg.norm(F, axis=0)

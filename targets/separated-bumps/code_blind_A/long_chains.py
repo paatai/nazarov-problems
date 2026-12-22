@@ -246,15 +246,14 @@ def part3():
                         m = (lo + hi) / 2
                         lo, hi = (m, hi) if float(Phi(np.array(m))) < s else (lo, m)
                     return hi
-                # u-averages on Q_j in units of 2^{-N(rho-1)};  i = N-j
-                g = [inv(2.0 ** i) ** (rho - 1) for i in range(N + 1)]
+                # i = N-j, |Q_j| = 2^{i-N}; g_i = (Phi^{-1}(2^i)/2^i)^{rho-1}, so <u>_{Q_j} = (2^{i-N})^{rho-1} g_i,
+                # and u = 2<u>_{Q_j} - <u>_{Q_{j+1}} on Q_j minus Q_{j+1}; there x = 2^{i-N} z, z in [1/2,1)
+                g = [(inv(2.0 ** i) / 2.0 ** i) ** (rho - 1) for i in range(N + 1)]
+                z = 0.5 + (np.arange(400) + 0.5) / 800
                 tot = 0.0
-                for i in range(1, N + 1):  # Q_j \ Q_{j+1}, in the variable y = 2^N x, y in [2^{i-1}, 2^i)
-                    dens = 2 * g[i] - g[i - 1]
-                    y = np.linspace(2.0 ** (i - 1), 2.0 ** i, 401)
-                    y = (y[1:] + y[:-1]) / 2
-                    Hv = np.abs(np.log1p(-1 / np.maximum(y, 1 + 1e-9))) / math.pi  # times 2^N
-                    tot += dens * float((Hv ** rho).mean()) * 2.0 ** (i - 1)
+                for i in range(1, N + 1):
+                    hv = np.abs(np.log1p(-(2.0 ** -i) / z)) * 2.0 ** i / math.pi
+                    tot += (2 * g[i] - 2.0 ** (-(rho - 1)) * g[i - 1]) * 0.5 * float((hv ** rho).mean())
                 t = np.geomspace(1, 2.0 ** N, 20001)
                 f = (t / Phi(t)) ** (rho - 1)
                 integ = float(((f[1:] + f[:-1]) / 2 * np.diff(np.log(t))).sum())

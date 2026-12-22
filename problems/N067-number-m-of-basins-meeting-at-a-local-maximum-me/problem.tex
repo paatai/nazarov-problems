@@ -91,13 +91,18 @@ its Palm probability and expectation (the law seen from a typical local maximum)
   a neighbourhood of $p$ into sectors, each lying in one basin, so $M(p)$ is at most their number, with equality unless one
   basin meets $p$ in two different sectors. Hence $\E^0M\le8$, with equality iff such configurations almost surely do not
   occur.
-\item \emph{What remains for (a):} a proof of identity (2): exclude almost surely saddle--saddle connections and the
-  configurations in which the same basin meets a maximum in two sectors (or show that they occur with positive probability,
-  which would give $\E^0M<8$).
-\item \emph{Tails (b): nothing is proved.} Nazarov--Sodin--Volberg suggest that a lower bound can be extracted from perturbations
+\item \emph{What was missing for (a):} a proof of identity (2), that is, to exclude almost surely saddle--saddle connections and the
+  configurations in which the same basin meets a maximum in two sectors, or to show that such configurations occur with positive
+  probability, which gives $\E^0M<8$. The second alternative is the true one; see the section \emph{Our progress}.
+\item \emph{The same count for real Gaussian fields.} For a stationary Gaussian field on $\R^2$ there are on average as many saddles as
+  extrema, so twice as many saddles as maxima, and the count above gives $4$ in place of $8$. This mean number of ridges per maximum is
+  studied in cosmology as the \emph{connectivity of the cosmic web} (Codis, Pogosyan and Pichon \cite{CPP18}), with simulations of the
+  whole distribution.
+\item \emph{Tails (b): nothing is proved in the literature.} Nazarov--Sodin--Volberg suggest that a lower bound can be extracted from perturbations
   of $z^n-1$, as in their Section~9. A heuristic recorded in the project's openness check (unverified): a hole of radius $r$
   with about $er^2$ zeros near its edge, as in the conditional picture of Ghosh--Nishry~\cite{GN19}, and one local maximum
-  inside, suggests $\P^0\{M>m\}\ge e^{-Cm^2}$. No upper bound is known.
+  inside, suggests $\P^0\{M>m\}\ge e^{-Cm^2}$. No upper bound was found in the literature. For our bounds see the section
+  \emph{Our progress}.
 \item \emph{Most recent confirmation of openness:} Abreu (2022), Remark~6 quoted above. None of the 11 works citing~\cite{Ab22}
   in OpenAlex (as of 2026-12-06) treats identity (2) or the tails of $M$.
 \end{itemize}
@@ -160,6 +165,8 @@ Paper (part (a)): Curated by Paata Ivanisvili, \emph{Neighbouring basins of the 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
 Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
+\bibitem{CPP18} S.~Codis, D.~Pogosyan and C.~Pichon, \emph{On the connectivity of the cosmic web: theory and implications for cosmology
+and galaxy formation}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{479} (2018), 973--993; DOI 10.1093/mnras/sty1643; arXiv:1803.11477.
 \bibitem{DSZ04} M.~Douglas, B.~Shiffman and S.~Zelditch, \emph{Critical points and supersymmetric vacua.\ I}, Comm.\ Math.\
 Phys.\ \textbf{252} (2004), 325--358; arXiv:math/0402326.
 \bibitem{GN19} S.~Ghosh and A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region},

@@ -104,3 +104,15 @@ $\int b=2\int a$, since $\int|\nabla w|^2=\nu^2\int w^2$; and $\int(a^3+b^3)d\si
 3. The distribution of $e\cdot ge$ and the factor $\frac12$ in $\Theta_n$; the constant $\frac{1}{16\pi^2}$.
 4. Theorem 2 for small $n$ ($n\ge2$) and all $s>0$.
 5. Corollary 3(i): the exponents.
+
+## Errata after the audit (21 December 2026, 22:47 PT)
+
+The text above is unchanged (its md5 was ec43f563a9c4ebbf84c6d77e02f50cb8). The fixes G1–G6 of `audit_hostile_A.md` concern credit and presentation, not the proofs.
+
+* **E1 (G1, credit).** In Section 6 the sentence "New as far as we can tell: averaging the shift over the group and removing the chaos of order 2" is wrong in its first half. The Chapman–Robbins inequality with the shifted law averaged over a compact group ("Chapman–Robbins for orbits") is Theorem III.2 of E. Abbe, J. M. Pereira, A. Singer, *Estimation in the group action channel*, IEEE ISIT 2018, 561–565, arXiv:1801.04366 (also arXiv:1710.02793v3, Theorem III.5). The vanishing of the chaoses of order 1 and 2 is in arXiv:2512.17076, Corollary 2.18, and for Betti numbers of nodal sets of random spherical harmonics, hence for $N$ itself, in Corollaries 2.19 and 2.20(v) there. New as far as we can tell are the combination of the two, the evaluation for zonal $w$, and the use for $N$.
+* **E2 (G2, attribution).** D. Beliaev, M. McAuley, S. Muirhead (2022) do not use the Chapman–Robbins inequality. They change the field slightly, bound the total variation distance, and use a lemma of Chatterjee together with a second-moment estimate (Sections 2.3 and 3 of arXiv:1908.10708).
+* **E3 (G3, missing sentence).** $N$ is a Borel function: $\{(u,x):u(x)=0\}$ is semialgebraic, so by Hardt's theorem $\mathcal H_n\setminus\{0\}$ is a finite union of semialgebraic sets on which $N$ is constant. $N\le n^2$: Courant's theorem gives at most $n^2+1$ nodal *domains*, and every component of $\{u=0\}$ contains a closed curve, so $N\le\#\{\text{domains}\}-1$.
+* **E4 (G4).** In 5.1 read $0.064,0.104,0.141$ instead of $0.065,0.105,0.142$. In Section 6 the factor $n^2/\log n$ is the gain of both steps together, compared with one shift: averaging gives a factor of order $n$, the removal of the order 2 another factor of order $n/\log n$.
+* **E5 (G5, scope).** The hypothesis of Corollary 3 is a sufficient condition; it is open, and no unconditional bound for $\operatorname{Var}N(f_n)$ follows. The simplest form of the reduction ($s\to0$) is the Cauchy–Schwarz inequality $\operatorname{Var}N\ge\operatorname{Cov}(N,h)^2/\operatorname{Var}h$ with $h=\int H_4(f_n)d\sigma$, $\operatorname{Var}h\sim576\,n^{-2}\log n$.
+* **E6 (G6, citation).** The constant $\frac1{32}$ in the variance of the nodal length is in the erratum to I. Wigman's paper, Comm. Math. Phys. 309 (2012), 293–294; the published Theorem 1.1 has $\frac{65}{32}$.
+* **Status.** Theorems 1, 2 and Corollary 3: hostile audit and blind reconstruction (level 1), both VALID. In Theorem 2 the constant $C=\frac16$ is enough (blind reconstruction). The audit record is `AUDIT.md`.

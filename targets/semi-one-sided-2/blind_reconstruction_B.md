@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction B (level 1): Theorem R, a head lemma that does not degenerate at |F| = 1/2 (problem N134)
 
-Work started 21 December 2026, 22:32 PT. Written from `blind_statements_B.md`, `blind_statements_A.md` and my own `blind_reconstruction_A.md` only. The proofs below were written before any literature search for this task.
+Work started 21 December 2026, 22:32 PT; complete proofs saved 22:36 PT; final version 22:38 PT. Written from `blind_statements_B.md`, `blind_statements_A.md` and my own `blind_reconstruction_A.md` only. The proofs were written down before the literature search for this task. Code: `code_blind_B/check_bad_indices.py`.
 
 ## 0. Verdict table
 
@@ -47,7 +47,7 @@ Since 0 ≤ ψ_j ≤ 1 and ∫ψ_j = f, Cauchy–Schwarz and the monotonicity gi
 
 ## 3. There are few bad indices
 
-Call j ∈ {1,…,n−1} *good* if there is an integer a with ⟨a k_j/d_j⟩ ≥ 1/5 and |F ∩ (F − a/d_j)| ≥ f²/4. Otherwise j is *bad*.
+Call j ∈ {1,…,n−1} *good* if there is an integer a with ⟨a k_j/d_j⟩ ≥ 1/5 and |F ∩ (F − a/d_j)| ≥ f²/4. Otherwise j is *bad*. The index n is never called bad.
 
 **Lemma C.** If j is bad, then A_{j−1} ≥ (3/2)A_j. So the number b of bad indices satisfies (3/2)^b ≤ 1/f.
 
@@ -96,3 +96,19 @@ Since S_0 ≤ 1 and φ ≤ 1, iteration gives S_b ≤ (1+√2)^b S_0^{φ^b} ≤ 
 because 3.41√n ≥ 1 and √2·3.41 < 5. The constants depend only on φ. This is the Addition with C = 5(1+√2)^J. ∎
 
 (For φ = 1/2 one has J = 1 and θ = 1/64, as in Theorem R.)
+
+## 6. Tests
+
+- *Bad indices do occur.* Let F = [0,2^{−m}) and K = {1,2,4,…,2^{n−1}} with n > m + 1. Then d_j = 2^j, and ⟨a k_j/d_j⟩ ≥ 1/5 forces a to be odd, so F ∩ (F − a/2^j) = ∅ for all admissible a if j ≤ m, while for j = m + 1 the translation 2^{−m−1} is good. So exactly the indices 1,…,m are bad. For m = 1 this is a set of measure 1/2 for which no single translation isolates the coefficient c_1; so "at most one bad index" cannot be replaced by "none", and the second step in Section 4 is needed for this method.
+- *Where (G) is used.* Only in (2.1). If d_j | k_j, then q_j = 1 and there is no admissible a.
+- *Not trivially true.* The bound of Theorem R is < 1 only for ρ < 4^{−64}n^{−16}; the content is the positive exponent for ρ → 0, uniformly in F and K and with a power of n. Theorem 1 of the first file gives nothing for |F| = 1/2.
+- *Exact tests of Lemma C* (`check_bad_indices.py`, integer arithmetic, 5895 pairs (K,F), random and adversarial sets): (2.3), A_{j−1} ≥ (3/2)A_j for bad j and (3/2)^b ≤ 1/f hold in all cases. In the 1680 cases with |F| ≥ 1/2 there were 0 bad indices (1542 cases) or 1 (138 cases). The largest value of b log(3/2)/log(1/f) was 0.585, so the count in Lemma C is not sharp.
+- *Extremal values* for |F| = 1/2, ρ = 10^{−3}, 10^{−5}, four pairs (K,N), four sets F, polynomials of degree ≤ N + 160: the largest possible |c_j| for good and bad j and the largest |ĥ(N)| are below the bounds used in Section 4 (largest quotient 0.89). These tests are no part of the proofs.
+
+## 7. Literature
+
+The search was made after the proofs were written, on 21 December 2026 between 22:37 and 22:38 PT. No result came from a copy of this repository.
+
+- The nearest published result is again Lemma 2.5 of F. L. Nazarov, Algebra i Analiz 5 (1993), no. 4, 3–66 (p. 31; checked for reconstruction A). It holds for all heads and gives |ĥ(N)| ≤ eⁿ(1 + log(1/G))ⁿG with G = exp∫log|h| ≤ √2ρ^{|F|}. For fixed n and ρ → 0 it is stronger than Theorem R. Theorem R and the Addition depend on n only through a power of n, but need (G).
+- The averages E_d g along a divisor chain form a reversed martingale. This goes back to B. Jessen, Ann. of Math. (2) 35 (1934), 248–251; see L. E. Dubins, J. Pitman, Trans. Amer. Math. Soc. 251 (1979), 299–308. Section 3 is an energy decrement argument for this martingale. I did not find Lemma C or Theorem R in the literature.
+- Verdict: Theorem R and the Addition appear to be new; the proof is short and elementary. The uniqueness problem stays open, because nothing is said about heads without (G).

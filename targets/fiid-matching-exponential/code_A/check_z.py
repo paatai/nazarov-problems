@@ -11,8 +11,9 @@ h_x = alternating +-1/2 along a shortest odd cycle through x, and we compute
   * max_x |sum_{e at x} z(e) - 1| (claim: 0),
   * min z (claim: > 0 when R is large compared with 1/delta),
   * the minimum of z(boundary S) over all odd S with |S| >= 3 (claim: >= 1 when R is large).
-The minimum odd cut is found with a Gomory-Hu tree (Padberg-Rao: some edge of a Gomory-Hu tree of (H,z) induces a
-minimum odd cut).  Vertex cuts have value exactly 1, so the minimum over odd sets with |S|>=3 and |V-S|>=3 is reported by
+The minimum odd cut is found with a Gomory-Hu cut tree (Padberg-Rao: some edge of a cut tree of (H,z) induces a
+minimum odd cut); "cut_tree_deviation" is the largest difference between the label of a tree edge and the value of the cut
+that the tree edge induces, so 0 means that the tree returned by the library is a genuine cut tree.  Vertex cuts have value exactly 1, so the minimum over odd sets with |S|>=3 and |V-S|>=3 is reported by
 looking at all tree edges with an odd side; the overall minimum must be >= 1 - 1e-9.
 
 Graphs: BS(1,2)-quotients Z_m x| Z_k (2^k = 1 mod m), generators a^{+-1}, t^{+-1}; triangular lattice tori; the
@@ -166,10 +167,27 @@ def run(name, n, E, nmono, delta, R, seed=0, verbose=True):
                     seen[w] = True; parent[w] = v; pf[w] = f; st.append(w)
         for v in reversed(order2[1:]):
             size[parent[v]] += size[v]
-        odd = [(pf[v], size[v]) for v in order2[1:] if size[v] % 2 == 1]
+        # value of the cut given by the subtree of v, for every v (used to verify that T is a genuine cut tree)
+        depth = [0] * tn
+        for v in order2[1:]:
+            depth[v] = depth[parent[v]] + 1
+        cut = [0.0] * tn
+        for (a, c), val in zip(E, cap):
+            cut[a] += val; cut[c] += val
+            while a != c:
+                if depth[a] < depth[c]:
+                    a, c = c, a
+                a = parent[a]
+            cut[a] -= 2 * val
+        for v in reversed(order2[1:]):
+            cut[parent[v]] += cut[v]
+        dev = max(abs(cut[v] - pf[v]) for v in order2[1:])
+        res["cut_tree_deviation"] = dev
+        odd = [(cut[v], size[v]) for v in order2[1:] if size[v] % 2 == 1]
         res["min_odd_cut"] = min(f for f, _ in odd)
         big = [f for f, k in odd if 3 <= k <= n - 3]
         res["min_odd_cut_nontrivial_in_tree"] = min(big) if big else None
+        res["number_of_nontrivial_tree_cuts"] = sum(1 for v in order2[1:] if 2 <= size[v] <= n - 2)
     l1 = sum(abs(z[e] - (e in M)) for e in E)
     res["L1_change_per_vertex"] = 2 * l1 / n
     if verbose:

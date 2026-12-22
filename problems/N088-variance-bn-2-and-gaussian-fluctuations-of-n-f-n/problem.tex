@@ -71,17 +71,31 @@ its zero set. It is known that $\E N(f_n)=(a+o(1))n^2$ with $a>0$, with exponent
 n^2$. (b) $\bigl(N(f_n)-\E N(f_n)\bigr)/\sqrt{\operatorname{Var}N(f_n)}$ converges in distribution to the standard
 normal law as $n\to\infty$.
 \end{conjecture*}
+\noindent Part (a) is stated as Bogomolny and Schmit predicted it. Its exact form is not certain: the order $n^2$ may have to be
+multiplied by a power of $\log n$ (Section~\ref{sec:prev}). The form $\operatorname{Var}N(f_n)=n^{2+o(1)}$ is not affected by this;
+see problem N096.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Spherical harmonics}: only $n^\sigma\lesssim\operatorname{Var}N(f_n)\lesssim n^{4-2/15}$. The lower bound,
 with a small unquantified $\sigma>0$, is Nazarov--Sodin 2020 \cite{NS20} (problem N096); the upper bound follows from the
-$\varepsilon^{15}$ exponential concentration of \cite{NS09} (problem N087). No central limit theorem is known.
+$\varepsilon^{15}$ exponential concentration of \cite{NS09} (problem N087). In this collection the upper bound is improved to
+$C_\gamma n^{10/3+\gamma}$ for every $\gamma>0$ (problems N087 and N096), and in the same way the bound for the random plane wave in the next
+item to $C_\gamma R^{10/3+\gamma}$ (problem N225). No central limit theorem is known.
 \item \emph{Random plane wave} (planar monochromatic analogue, components in a box of size $R$): $\operatorname{Var}\le
 cR^{7/2}$ at all levels (Beliaev--McAuley--Muirhead \cite{BMM25}): ``for the nodal set of the RPW the attained bound
 $cR^{7/2}$ improves the previously best-known bound $cR^{4-1/8}$ \cite{Pri26} (and moreover is valid at all levels)''.
 At nonzero levels $\operatorname{Var}\ge cR^3$ under a derivative condition \cite{BMM22}. The nodal level is expected to
-be anomalous: the Bogomolny--Schmit prediction is a variance of volume order ($R^2$) there.
+be anomalous, with a variance of lower order; the prediction of Bogomolny and Schmit is the volume order $R^2$.
+\item \emph{A logarithmic factor in (a) is possible.} For the random plane wave, Beliaev \cite[Conjecture~6.5]{Bel23} states the
+expectation in the form that the variance of the number of nodal domains in a box of size $R$ ``grows as $R^2$ (possibly up to a
+polylogarithmic factor)'', and Beliaev, McAuley and Muirhead \cite[Question~2.23]{BMM22} ask for its order. For two related quantities
+the logarithm is a theorem. The number of critical points of $f_n$ has variance $cn^2\log n+O(n^2)$ with an explicit $c>0$
+(Cammarota--Wigman \cite[Theorem~1.1]{CW17}); they point out that the critical points are the sites of the percolation model. The length
+of the nodal set of $f_n$ has variance of order $\log n$ (Wigman \cite[Theorem~1.1]{Wig10}), that is, of order $n^2\log n$ if the length is
+measured in units of the wavelength. The nodal length and the number of critical points of the random plane wave in a region of size
+$R$ have variance of order $R^2\log R$ and satisfy a central limit theorem (Gass \cite[Theorem~1.10]{Gas25}, preprint). These are local
+functionals; the number of components is not, and no such result is known for it.
 \item \emph{Short-range fields} (a different universality class): $\operatorname{Var}\sim\sigma^2R^d$ with $\sigma>0$
 and a CLT at all levels, the nodal level included (Beliaev--McAuley--Muirhead \cite{BMM24}; McAuley \cite{McA26}).
 These results need fast decay of correlations and do not cover the monochromatic or spherical case, whose covariance
@@ -97,6 +111,15 @@ lower-order variance. Again it is unclear whether a CLT holds in this case.'' Se
 \section{Our progress}
 No progress yet.
 
+\medskip\noindent\emph{Conditional remark.} Let $P_n$ be the Legendre polynomial, $e\in\mathbb S^2$, and for $s>0$ let
+$D_n(s)=\E N\bigl(f_n+sP_n(\langle\cdot,e\rangle)\bigr)-\E N(f_n)$. If $|D_n(s)|\ge c\log n$ for some fixed $s,c>0$ and infinitely many $n$, then
+$\operatorname{Var}N(f_n)\ge c'n^2\log n$ for these $n$ with some $c'>0$, and (a) fails, also in its weaker form. Whether this condition on the
+\emph{mean} number of components holds is open. The remark follows from the inequality
+$\operatorname{Var}N(f_n)\ge n^2D_n(s)^2/(C\,s^8e^{s^2}\log n)$, $n\ge2$, with an absolute constant $C$, which is proved on the sheet of problem N096
+(passed hostile audit and blind reconstruction; audit record: \texttt{targets/nodal-variance-lower/AUDIT.md}).
+
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
 \begin{thebibliography}{99}
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\
 Math.\ \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
@@ -111,6 +134,14 @@ components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e P
 713--745; arXiv:2303.07823.
 \bibitem{BMM22} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian
 fields}, Probab.\ Math.\ Phys.\ \textbf{3} (2022), 105--144; arXiv:1908.10708.
+\bibitem{Bel23} D.~Beliaev, \emph{Smooth Gaussian fields and percolation}, Probab.\ Surv.\ \textbf{20} (2023), 897--937; DOI 10.1214/23-PS24;
+arXiv:2207.13448.
+\bibitem{CW17} V.~Cammarota, I.~Wigman, \emph{Fluctuations of the total number of critical points of random spherical harmonics},
+Stochastic Process.\ Appl.\ \textbf{127} (2017), no.~12, 3825--3869; DOI 10.1016/j.spa.2017.02.013; arXiv:1510.00339.
+\bibitem{Wig10} I.~Wigman, \emph{Fluctuations of the nodal length of random spherical harmonics}, Comm.\ Math.\ Phys.\ \textbf{298} (2010),
+no.~3, 787--831; erratum, \textbf{309} (2012), no.~1, 293--294 (corrects the constant in Theorem~1.1); arXiv:0907.1648.
+\bibitem{Gas25} L.~Gass, \emph{Spectral criteria for the asymptotics of local functionals of Gaussian fields and their application to nodal
+volumes and critical points}, preprint, 2025, arXiv:2501.07356.
 \bibitem{BMM24} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A central limit theorem for the number of excursion set
 components of Gaussian fields}, Ann.\ Probab.\ (2024), DOI 10.1214/23-AOP1672; arXiv:2205.09085.
 \bibitem{Pri26} L.~Priya, \emph{Concentration for nodal component count of Gaussian Laplace eigenfunctions}, Ann.\ Inst.\

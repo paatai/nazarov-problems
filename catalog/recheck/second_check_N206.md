@@ -77,7 +77,7 @@ So **E|f−Ef| ≤ E 𝔅(∇f)**, and it is enough to show 𝔅(u) ≤ √(π/2
 First check: `sweep2_G.md`, block N206 (proposal SOLVED). Read after the text above was written.
 
 - *Verdict:* the same. Its four-step outline agrees with Sections 4 and 5. It works with the operator ∇Δ^{−1}(f−Ef) through duality; I also give the direct route (5.1), which does not need Theorem 2.4.
-- *Difference on priority:* the first check calls Tomar's preprint the "second proof". Tomar's proof is the earlier one: its version with the sharp constant was public by Oct 23, 2026, two weeks before Han–Wang. The sheet should name both.
+- *Difference on priority:* the first check calls Tomar's preprint the "second proof". Tomar's proof is the earlier one: its version with the sharp constant was public by Oct 23, 2026, two weeks before Han–Wang. The sheet should name both. (Added Dec 21, 2026, 22:46 PT: the list of versions of the record settles the date. Version 1, with the bound 71/50, and version 2, with the sharp constant as Theorem 1.1, are both of Oct 21, 2026; version 3 is of Oct 27 and version 4 of Nov 28. The dual bound ‖∇Δ^{−1}(g−Eg)‖_∞ ≤ √(π/2)‖g‖_∞ is in Appendix A of version 4; opened.)
 - *Where this check goes further:* the Fubini argument in Theorem 4.5, a proof of Hurwitz's identity and of unimodality on ℤ, exact rational tests, the answer to the online objection, and the rebuilt formal proof.
 - *Open question noted in both checks:* the sharp constant for complex-valued f. It is not part of N206; the comparison of signs is the only step that uses real coefficients.
 

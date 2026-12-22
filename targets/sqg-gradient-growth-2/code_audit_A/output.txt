@@ -1,0 +1,22 @@
+lemma2_test.py (60 random odd-odd trigonometric polynomials, 6 points each, |x| in [1e-4,0.5], x2/x1 in [1e-5,1])
+  max |v1/x1 - J|/(L+m)                    = 0.485
+  max |v2/x2 + J|/((L+m)(1+log(x1/x2)))    = 0.227
+
+wkb_hyperbolic.py 512 8,16,32 2.0  (inviscid equation, exact solution versus Th_bar)
+  N   s    |grad|(0)  sup|grad|  exp(s/sqrt2)  N^2||w||_4
+  8  0.5    1.349      2.104      1.424         0.0433
+  8  1.0    1.845      2.433      2.028         0.1799
+  8  1.5    2.550      3.023      2.888         0.4353
+  8  2.0    3.551      3.947      4.113         0.8517
+ 16  0.5    1.387      2.115      1.424         0.0471
+ 16  1.0    1.937      2.476      2.028         0.1944
+ 16  1.5    2.720      3.127      2.888         0.4666
+ 16  2.0    3.837      4.150      4.113         0.9220
+ 32  0.5    1.405      2.121      1.424         0.0490
+ 32  1.0    1.983      2.498      2.028         0.2018
+ 32  1.5    2.805      3.180      2.888         0.4811
+ (stopped by the time limit)
+
+critical_growth.py 256 4.5 25:3 50:3 100:3 200:3 50:6 100:6   (critical equation, sup norm of the data about M)
+  M=25  N=3 ratio 1.41;  M=50 N=3 ratio 2.47;  M=100 N=3 ratio >= 3.8;  M=200 N=3 ratio >= 4.9 (time and resolution limited)
+  M=50  N=6 ratio 1.41;  M=100 N=6 ratio 2.28

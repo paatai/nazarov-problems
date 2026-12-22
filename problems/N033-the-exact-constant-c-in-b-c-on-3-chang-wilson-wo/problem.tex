@@ -58,7 +58,9 @@ Determine $c$: a closed form, or a characterization from which it can be compute
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{In the source} \cite{NVV}: $\Phi$ satisfies the Bellman inequality for $x\ge\sqrt3$ and fails it for small $\tau$ when $0\le x<\sqrt3$ (\S2.6); $\mathbb B/\Phi$ is non-decreasing (\S2.4); $\mathbb B\le1/(1+x^2)$ (\S2.5, Level~3); $\mathbb B=1-\mathfrak A^{-1}$ on $[0,1]$, with $\mathfrak A$ the ``dyadic suspension bridge'' function (\S2.7). The tail bound $\mu\{f\ge x\}\le c\,\Phi(x)$ for $x\ge\sqrt3$ sharpens the Chang--Wilson--Wolff estimate \cite{CWW}.
-\item \emph{Rigorous bounds.} From these facts and $\mathbb B(1)=\frac12$ (\cite{NVV}, \S2.7) one gets elementarily
+\item \emph{The inequality for $\Phi$ was known.} Bobkov, G\"otze and Houdr\'e \cite[proof of Theorem~4.2]{BGH} proved in 2001 that $\Phi$ satisfies the Bellman inequality for $x\ge\sqrt3$. They use it for the same purpose with constant weights, namely for a proof by induction of $\P\{\sum_ia_i\varepsilon_i\ge x\}\le K\,\P\{\eta\ge x\}$, where the $\varepsilon_i$ are independent random signs, $\sum_ia_i^2=1$, and $\eta$ is a standard normal variable. Their computation, in which the sign of $\tau^2(1+x^2)+x^2-3$ decides, also shows the failure for small $\tau$ when $x<\sqrt3$.
+\item \emph{Constant weights: the best constant is known, and it is not $c$.} In terms of probability, $\mathbb B(x)$ is the supremum of $\P\{\sum_iv_i\varepsilon_i\ge x\}$ over all $v_i=v_i(\varepsilon_1,\dots,\varepsilon_{i-1})$ with $\sum_iv_i^2\le1$. For constant $v_i$, Bentkus and Dzindzalieta \cite[Theorem~1.1]{BD15} proved that $\P\{\sum_iv_i\varepsilon_i\ge x\}\le c_*\,\P\{\eta\ge x\}$ for all $x$ with the best constant $c_*=\bigl(4\,\P\{\eta\ge\sqrt2\}\bigr)^{-1}$, attained at $x=\sqrt2$ by $(\varepsilon_1+\varepsilon_2)/\sqrt2$; earlier constants are due to Pinelis and to \cite{BGH} (see \cite{BD15}). In the normalization of $\Phi$ this constant is $c_*/\sqrt{2\pi}\approx1.2681$. The lower bound for $c$ in the section \emph{Our progress} is larger. So weights that depend on the past do better than constant weights, already at $x=\sqrt3$, and the theorem of \cite{BD15} does not determine $c$.
+\item \emph{Rigorous bounds.} From the facts in the first item and $\mathbb B(1)=\frac12$ (\cite{NVV}, \S2.7) one gets elementarily
 \[
 1.2573\approx\frac1{2\Phi(1)}\le c\le\frac{1/4}{\Phi(\sqrt3)}\approx2.3956 .
 \]
@@ -83,12 +85,16 @@ Mechanism: each application of the Bellman inequality to known lower values of $
 
 \emph{Numerical evidence only:} lower bounds for $c$ given by finite chains of splittings with leaves in $\{1\}\cup[\sqrt3,\infty)$, evaluated in $50$-digit floating point but not certified, saturate at $1.28611247743893$, which suggests $c\approx1.2861124774$.
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 Audit record: \texttt{targets/cww-constant/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{On the Gaussian constant of a Bellman function associated with the Chang--Wilson--Wolff theorem} (\texttt{paper/cww-constant/main.pdf}, 17~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{NVV} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336.
 \bibitem{CWW} S.-Y.~A. Chang, J.~M. Wilson and T.~H. Wolff, \emph{Some weighted norm inequalities concerning the Schr\"odinger operators}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), 217--246.
+\bibitem{BGH} S.~G. Bobkov, F.~G\"otze and C.~Houdr\'e, \emph{On Gaussian and Bernoulli covariance representations}, Bernoulli \textbf{7} (2001), no.~3, 439--451; DOI 10.2307/3318495.
+\bibitem{BD15} V.~K. Bentkus and D.~Dzindzalieta, \emph{A tight Gaussian bound for weighted sums of Rademacher random variables}, Bernoulli \textbf{21} (2015), no.~2, 1231--1237; DOI 10.3150/14-BEJ603; arXiv:1307.3451.
 \bibitem{SVZZ} D.~Stolyarov, V.~Vasyunin, P.~Zatitskiy and I.~Zlotnikov, \emph{Sharp moment estimates for martingales with uniformly bounded square functions}, Math.\ Z. \textbf{302} (2022), no.~1, 181--217; DOI 10.1007/s00209-022-03064-x; arXiv:2102.11568.
 \bibitem{Ka} G.~A. Karagulyan, \emph{On the best constants in Khintchine type inequalities for martingales}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{154} (2026), 267--281; DOI 10.1090/proc/17420; arXiv:2401.16153.
 \bibitem{Wu} L.~Wu, \emph{From Hoeffding's inequality to Chang--Wilson--Wolff theorem---a unified approach}, J. Geom.\ Anal.\ \textbf{35} (2025), no.~9, 261; DOI 10.1007/s12220-025-02097-y.

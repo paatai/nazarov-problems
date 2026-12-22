@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 112, PARTIALLY SOLVED: 46, UNCLEAR: 39, SOLVED: 59 (total 256).
+Counts: STILL OPEN: 110, PARTIALLY SOLVED: 48, UNCLEAR: 39, SOLVED: 59 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogued problems have one. Details are in the problem sheets.
@@ -16,7 +16,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 |---|---|---|---|
 | ATT-anp-lp-relaxation-monotonicity | / P142-Q1: Is the $\varepsilon$-consensus time of asynchronous $\ell^p$-relaxation monotone in $p$? | STILL OPEN | N217: answered (disproved) |
 | ATT-eiderman-nazarov-riesz-maximum-principle | / P118-Q1 (≈ P082-Q2 / P083-Q3): Maximum principle for Riesz potentials of positive densities below codimension one | STILL OPEN | N047: partial |
-| ATT-hns-endpoint-local-smoothing | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | STILL OPEN | — |
 | ATT-nazarov-lebesgue-constants-ball-lower-bound | Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball | STILL OPEN | N223: partial |
 | ATT-nazarov-shapiro-wat-conjecture | / P044-Q1: The WAT conjecture for composition operators on $H^2$ | STILL OPEN | N166: answered |
 | ATT-nsv-allocation-maxima-graph | / P037-Q7: Skeletons of the gravitational allocation for $N$ uniform points on the sphere (NSV Question 12.6) | STILL OPEN | N069: partial |
@@ -66,7 +65,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | P064-Q1 | / P067-Q1: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$ | STILL OPEN | N070: answered |
 | P064-Q2 | / P067-Q2: Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$? | STILL OPEN | N071: answered |
 | P064-Q3 | / P067-Q3: Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$ | STILL OPEN | N072: answered |
-| P065-Q2 | Range of validity of Hypothesis Sph(p, d) | STILL OPEN | — |
 | P067-Q10 | Zeros as weakly correlated perturbations of the lattice | STILL OPEN | N073: answered |
 | P067-Q14 | Sharp asymptotic upper bound for the number of nodal components of spherical harmonics | STILL OPEN | N089: partial |
 | P067-Q18 | (Question 6.2): Mean number of large nodal components (diameter $\asymp n^{-\alpha}$) | STILL OPEN | — |
@@ -128,6 +126,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | W001-Q9 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | STILL OPEN | N237: answered (disproved) |
 | ATT-cnp-extended-permanence-conjecture | / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems | PARTIALLY SOLVED | — |
 | ATT-fnrz-intersection-body-fixed-periodic | / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator | PARTIALLY SOLVED | N107: answered |
+| ATT-hns-endpoint-local-smoothing | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | PARTIALLY SOLVED | — |
 | ATT-jaye-nazarov-reflectionless-rigidity | / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform | PARTIALLY SOLVED | N052: partial |
 | ATT-kns-schwartz-convergent-interpolation | / P138-Q1: Schwartz-convergent interpolation formulas for supercritical uniqueness pairs | PARTIALLY SOLVED | N163: answered |
 | ATT-lyons-nazarov-factor-iid-perfect-matchings | / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching? | PARTIALLY SOLVED | N196: partial |
@@ -151,6 +150,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | P061-Q4 | Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching? | PARTIALLY SOLVED | N196: partial |
 | P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED | — |
 | P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED | — |
+| P065-Q2 | Range of validity of Hypothesis Sph(p, d) | PARTIALLY SOLVED | — |
 | P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED | N076: partial |
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
 | P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED | — |
@@ -398,7 +398,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 
 ### ATT-hns-endpoint-local-smoothing: Endpoint ($\varepsilon=0$) local smoothing for the wave equation
 - Statement: For $d\ge2$ and $p>\frac{2d}{d-1}$, does $\big(\int_1^2\|e^{it\sqrt{-\Delta}}f\|_{L^p(\mathbb R^d)}^p\,dt\big)^{1/p}\le C_p\|f\|_{L^p_{\sigma_p}}$ hold with $\sigma_p=\frac{d-1}2-\frac dp$, i.e. with no $\varepsilon$-loss?
-- Status: STILL OPEN
+- Status: PARTIALLY SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - Heo–Nazarov–Seeger, Acta Math. 206 (2011), prove the endpoint for $d\ge4$, $p>\frac{2(d-1)}{d-3}$.
   - The $\varepsilon$-loss conjecture (P062-Q2) is UNCLEAR in `E2_approx_fourier.md`, because of an unrefereed, machine-generated October 2026 preprint that claims it in all dimensions. That preprint's main theorem keeps the $\varepsilon$-loss, and per E2 its §8 shows that the endpoint fails for $p\le p_c=\frac{2d}{d-1}$, outside the conjectured range. This item is therefore unaffected, and there is no conflict with E2.
@@ -414,6 +414,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - E2's searches for P062: OpenAlex citing works of HNS 75; arXiv `ti:"local smoothing"` 110.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the HNS summation needs $\ell^p$-decoupling with a power gain, available only in high dimensions; in $d=2,3$ no $\varepsilon$-free estimate of this strength exists;
   suggested angle=feed current decoupling bounds (Bourgain–Demeter, Gan–He–Li–Wu) into the HNS endpoint argument to enlarge the range in $d\ge4$.
+- 2026-12-21: STILL OPEN → **PARTIALLY SOLVED (preprint): d = 2 solved, all p > 4.** Lemma 13.1 of X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`) replaces Lemma 6.2 of Heo–Nazarov–Seeger (Acta 2011) for d = 2, and their Section 10 then gives the endpoint; written out in both check reports. Open: d = 3, p > 3; d ≥ 4, 2d/(d−1) < p ≤ 2(d−1)/(d−3).
 
 ### ATT-jaye-nazarov-reflectionless-rigidity / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform
 - Statement: Let $\mu$ be a reflectionless measure for the $s$-Riesz transform in $\mathbb R^d$ with $s$-growth.
@@ -1044,6 +1045,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - WebSearch "semi one-sided uncertainty principle distribution majorant Fourier half-line" (5, paraphrased).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the log factor comes from the H²(𝔻) Turán-type Lemma 2.5 (|c_n| ≤ e^n(1 + log(1/G))^n G), which is sharp for general small sets;
   suggested angle=replace Lemma 2.5 by an estimate that uses the extra information that the small set is a half-line (harmonic measure of a slit domain) rather than an arbitrary set of measure G.
+- 2026-12-21: status unchanged (STILL OPEN in the literature; partial results of this project on the sheet N134). The question had been reduced to a lemma on H²-functions with few coefficients below a position N that are small on a set F, |F| ≥ 1/2. The lemma is now proved for all such F when the distances k_1 < … < k_n of these coefficients from N satisfy gcd(k_{j+1},…,k_n) ∤ k_j for every j < n, in particular for the lacunary pattern N − 2^j (sheet N134, item (7); `targets/semi-one-sided-2/AUDIT.md`; hostile audit and blind reconstruction passed). No new case of the question follows. Related: G. Kozma, A. Olevskii, "Perturbing PLA", J. Anal. Math. 121 (2013) 279–298, arXiv:1202.5538, end of §4: Z₊ ∪ {−2^n} is a "Privalov spectrum"; how sparse must Q be for −Q ∪ Z₊ to be one? "This problem was considered by F. Nazarov in the early 90s in an unpublished work (private communication)." The remark above that Lemma 2.5 is sharp for general small sets is proved only for n = 1 (the logarithm cannot be dropped there).
 - Our progress (verified, from `problems.yaml`): N134 — partial; see [sheet](problems/N134-semi-one-sided-uniqueness-without-the-logarithmi/problem.pdf), `targets/semi-one-sided/AUDIT.md`.
 
 ### P006-Q1 / P008: Can L_λ/log²λ converge for a polygon with an irrational slope?
@@ -2040,6 +2042,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 - Searches done: citing works of P040 (204), P067 (38) and P127 (14); zbMATH "number of nodal domains variance" 4; OpenAlex full-text "number of nodal domains of random spherical harmonics" 34 and "random plane wave" 97; WebSearch "variance number of nodal domains random spherical harmonics Bogomolny-Schmit n^2 proof" (5). Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (full statement); key difficulty=level 0 is critical, and there is no RSW or quasi-independence for oscillating $|x|^{-1/2}$ correlations;
   suggested angle=attack the intermediate upper bound of P127-Q1(a), i.e. $n^{7/2}$, below.
+- 2026-12-21: status unchanged (STILL OPEN). The exact form (a) may be false by a power of $\log n$: Beliaev, Probab. Surv. 20 (2023), Conjecture 6.5 ("possibly up to a polylogarithmic factor"); the number of critical points of $f_n$ has variance of order $n^2\log n$ (Cammarota–Wigman 2017). Conditional remark on the sheet N088 (proof on N096, `targets/nodal-variance-lower/AUDIT.md`): if one fixed zonal harmonic added to $f_n$ changes $\mathbb EN$ by at least $c\log n$ for infinitely many $n$, then (a) fails. This condition is open.
 
 ### P043-Q1, P077-Q1: real-variable two-weight characterization for Calderón–Zygmund operators (background)
 - Statement: Characterize the weights (or measures) for which a CZO T (Riesz transforms, general CZOs, 1 < p < ∞) is bounded L^p(u) → L^p(v) by real-variable conditions; also find a Cotlar–Sadosky-type criterion beyond the Hilbert transform.
@@ -2784,6 +2787,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - zbMATH `ti:"radial Fourier multipliers"`: 14 (latest relevant: Cladek 2018).
   - WebSearch ×2 (see P062-Q2).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=controlling tangencies and multiple intersections of thin annuli in low dimensions, a Kakeya-type obstruction stronger than Bochner–Riesz; suggested angle=upgrade Cladek's ℝ³ restricted strong type to strong type (her remark: replace ‖K‖_{L^{p,1}} by ‖K‖_p), or feed newer circle/sphere tangency incidence bounds into her multiple-intersection lemma.
+- 2026-12-21: **d = 2 SOLVED (preprint)**, status stays PARTIALLY SOLVED. X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`), Theorems A and B: the characterization for all bounded radial m on ℝ² and all 1 < p < 4/3. For d ≥ 3 and a fixed annulus the companion preprint 2612.04130v2 (same author and date) has the full range, conditional on two estimates from other unrefereed 2026 manuscripts (not counted). Open: d = 3 (beyond Cladek), d = 4 with 36/29 ≤ p < 8/5 (6/5 ≤ p < 8/5 for general m), d ≥ 5 with (2d−2)/(d+1) ≤ p < 2d/(d+1).
 
 ### P062-Q2: Sogge's local smoothing conjecture
 - Statement: For d ≥ 2, q > 2d/(d−1), α > d(1/2 − 1/q) − 1/2 and a compact interval I, is (∫_I ‖e^{it√−Δ}f‖_q^q dt)^{1/q} ≤ C_I‖f‖_{L^q_α} (inequality (1.2) of HNS; often stated with I = [1, 2])?
@@ -2893,10 +2897,11 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - WebSearch `"local smoothing conjecture" implies "cone multiplier" conjecture relation square function conjecture hierarchy` (5).
   - arXiv `ti:"local smoothing"`: 110.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=(b) needs lossless estimates whose only known source is the Sph inequality, which requires d ≥ 4; (a) for d ≥ 3 is of square-function strength; suggested angle=test whether the Oct 2026 preprint's critical annular estimate (with its log loss), combined with Mockenhaupt-type arguments, gives new cone-multiplier ranges for d ≥ 3.
+- 2026-12-21: **(b) for d = 2 SOLVED (preprint)**, status stays PARTIALLY SOLVED. X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`), (13.1), gives Sph(p₁, 2) for all p₁ < 4/3, and Corollary 1.3 of the source then gives (b) for d = 2 and 1 < p < 4/3. A claim of (a) for every d (D. Goel, Hexagon preprint 2612.02023v1, 14 Dec 2026; unrefereed; automated assistance disclosed by the author; uses the unrefereed local smoothing claim of P062-Q2) was not checked and is not counted. Open: (a) for d ≥ 3, p ≥ 2(d+1)/(d+3); (b) for d = 3, and for d ≥ 4 with p ≥ 2(d−1)/(d+1).
 
 ### P065-Q2: Range of validity of Hypothesis Sph(p, d)
 - Statement: For which (p, d) does ‖∫∫ h(y, r) σ_r ∗ ψ(· − y) dr dy‖_{L^p(ℝ^d)} ≤ C‖h‖_{L^p(dy r^{d−1}dr)} hold? The conjecture is all d ≥ 2 and 1 ≤ p < 2d/(d+1).
-- Status: STILL OPEN.
+- Status: PARTIALLY SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - The only known range is the one in HNS (P062): d ≥ 4 and 1 ≤ p < 2(d−1)/(d+1), equivalently d > (p+2)/(2−p).
   - A. Seeger states the conjecture explicitly as Problem 10 of "Some problems in harmonic analysis", arXiv:1701.06637 (2017), for 1 < p < 2 and d > p/(2−p).
@@ -2910,6 +2915,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - arXiv `all:"radial multiplier" AND all:conjecture`: 1.
   - The WebSearch listed under P065-Q1 surfaced arXiv:1701.06637, §8.1.
 - Attack assessment: precision=precise (Seeger's formulation); tractability in a 2-day intense effort=low; key difficulty=bounding tangencies of spheres for general, non-product families; suggested angle=try to remove the product assumption from Cladek's multiple-intersection lemma in d = 4, 5.
+- 2026-12-21: STILL OPEN → **PARTIALLY SOLVED (preprint): d = 2 solved.** X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`), (13.1): Sph(p, 2) holds for 1 ≤ p < 4/3; it fails for p ≥ 4/3. Correction: the ε-weakened version is known for d = 2 and all 1 ≤ p ≤ 4/3, by Guth–Wang–Zhang (not only for p ≤ 6/5). Open: d = 3, 1 < p < 3/2; d ≥ 4, 2(d−1)/(d+1) ≤ p < 2d/(d+1).
 
 ### P066-Q1: Persistence Conjecture (weakly reversible mass-action systems are persistent)
 - Statement: For a weakly reversible network with constant positive rates, does every solution of the mass-action ODE with positive initial data satisfy liminf_{t→∞} c_i(t) > 0 for all i?
@@ -3038,6 +3044,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 - Searches done: arXiv `au:Canzani AND au:Hanin` 5; P067 citing works (38); OpenAlex full-text "random plane wave" 97 (titles scanned). Dec 6, 2026.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low (deterministic version), medium (writing up the random-window version); key difficulty=no tools exist for individual deterministic eigenfunctions;
   suggested angle=state and prove the random-window version for generic metrics near the round one by checking the Canzani–Hanin hypotheses and applying NS16.
+- 2026-12-21: **Reading (ii) has a negative answer for an open cone of small smooth potentials (this project, verified; sheet N092, `targets/nodal-count-small-potentials/AUDIT.md`).** There is a non-empty $C^2$-open set of $V\in C^\infty(\mathbb S^2)$, invariant under multiplication by $t>0$, such that a positive proportion of the eigenfunctions of $-\Delta+V$ on the round sphere have at most $\frac{2a}3\lambda_j$ nodal components; so $N(\varphi_j)\sim a\lambda_j$ fails along every density-one subsequence. Open: perturbations of the metric; the later version "at least some portion of them" (M. Sodin, slides, Les Diablerets, February 2020, Question 4) and $\limsup N=\infty$ (M. Sodin, Lectures on random nodal portraits, Proc. Sympos. Pure Math. 91 (2016), §4.3, Question 8). Corrections to the lines above: "(ii) Nothing unconditional" is not right, since asymptotics for certain individual eigenfunctions of the flat torus are known (Bourgain, Israel J. Math. 201 (2014); Buckley–Wigman, Ann. Henri Poincaré 17 (2016)); reading (i) for single clusters of $-\Delta+V$ and with an exponential lower tail is now on the sheet N092. The status word stays UNCLEAR.
 - Our progress (verified, from `problems.yaml`): N092 — partial; see [sheet](problems/N092-nodal-components-of-high-energy-eigenfunctions-o/problem.pdf), `targets/bandlimited-lower-tail/AUDIT.md`.
 
 ### P067-Q4: Number of zeros conditioned on the hole event
@@ -4094,14 +4101,15 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 ### P117-Q2: Sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2
 - Statement: For 1 < p < 2, what is the best constant κ_p with κ_p (E|f|^p − |Ef|^p)^{1/p} ≤ (E|∇f|^p)^{1/p} for all n and all real f on {−1,1}^n, and is κ_p = s_{p′} for p near 2?
 - Status: STILL OPEN.
-- Evidence: no work after 2018 gives new bounds for 1 < p < 2. The endpoint p = 1 (P120-Q1) is claimed solved in unrefereed 2026 preprints. Durcik–Paata Ivanisvili–Roos–Xie (arXiv:2602.20462) prove the sharp L¹ inequality only for Boolean f.
-- Most recent confirmation of openness: Durcik–Paata Ivanisvili–Roos–Xie (Feb 2026), for p = 1: "it is still open to determine the sharp constant in this inequality for real-valued f". Nothing newer for 1 < p < 2 was found.
+- Evidence: no work after 2018 gives new bounds for 1 < p < 2. The endpoint p = 1 (P120-Q1) is solved (two preprints of 2026; proof checked twice by this project, 2026-12-21). Durcik–Paata Ivanisvili–Roos–Xie (arXiv:2602.20462) prove the sharp L¹ inequality only for Boolean f.
+- Most recent confirmation of openness: Durcik–Paata Ivanisvili–Roos–Xie (Feb 2026), for p = 1: "it is still open to determine the sharp constant in this inequality for real-valued f" (written before the solution of P120-Q1). Nothing newer for 1 < p < 2 was found.
 - Best known results now: κ_p ≥ s_{p′} (Theorem 1.1 of the paper); κ_p^p = c_p ≥ (2/π)^p/2 (from T_p ≥ (2/π)^p and 2c_p ≥ T_p); κ_p is at most the Gaussian constant (CLT).
 - Searches done (2026-12-06): as for P117-Q1, plus:
   - OpenAlex full text `"Lust-Piquard" "Poincare"` since 2025-06: 40 (nothing on 1 < p < 2).
   - T. Tao's table of optimization constants, entries 11a and 11b.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=there is no candidate extremizer for 1 < p < 2 (neither half-cubes nor Gaussian limits are known to be extremal);
   suggested angle=exact numerical optimization over small n to locate extremizers, then a Bellman two-point inequality.
+- 2026-12-21: the status stays STILL OPEN for 1 < p < 2; p = 1 is settled (P120-Q1), and with it the lower bound of this project improves to κ_p^p = c_p ≥ (2/π)^{(4−3p)/2} for 1 < p ≤ 4/3, see the last line of P120-Q2.
 - Our progress (verified, from `problems.yaml`): N205 — answered; see [sheet](problems/N205-sharp-constant-in-the-l-p-poincar-inequality-on/problem.pdf), `targets/cube-poincare-duality/AUDIT.md`.
 
 ### P120-Q1: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
@@ -4125,15 +4133,16 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 
 ### P120-Q2: Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2
 - Statement: For 1 ≤ p < 2, what are the optimal dimension-free constants c_p and T_p in c_p (E|f|^p − |Ef|^p) ≤ E|∇f|^p and T_p E|f − Ef|^p ≤ E|∇f|^p, over all n and all real f on {−1,1}^n?
-- Status: PARTIALLY SOLVED. The endpoint p = 1 is claimed (P120-Q1); the improvements of the classical bound at p = 1 are preprints (arXiv:1811.05584, arXiv:2407.04835; no journal version found on arXiv or Crossref, 2026-12-07); nothing new for 1 < p < 2.
+- Status: PARTIALLY SOLVED. The endpoint p = 1 is solved (P120-Q1; two preprints of 2026, proof checked twice by this project, 2026-12-21); the earlier improvements of the classical bound at p = 1 are preprints as well (arXiv:1811.05584, arXiv:2407.04835; no journal version found on arXiv or Crossref, 2026-12-07); nothing new for 1 < p < 2.
 - Evidence:
-  - p = 1: T_1 = c_1 = √(2/π) is claimed (P120-Q1). Preprint (no journal version found): the L¹ constant is < π/2, i.e. T_1 > 2/π (arXiv:1811.05584).
+  - p = 1: T_1 = c_1 = √(2/π) (P120-Q1: Tomar, October 2026; Han–Wang, arXiv:2611.09620; preprints). Before: the L¹ constant is < π/2, i.e. T_1 > 2/π (arXiv:1811.05584; preprint, no journal version found).
   - 1 < p < 2: no new bounds were found.
 - Most recent confirmation of openness: as P117-Q2.
-- Best known results now: T_p ≥ c_p ≥ s_{p′}^p; T_p ≥ (2/π)^p; 2c_p ≥ T_p; p = 1 claimed √(2/π).
+- Best known results now: T_p ≥ c_p ≥ s_{p′}^p; T_p ≥ (2/π)^p; 2c_p ≥ T_p; for p = 1: c_1 = T_1 = √(2/π).
 - Searches done (2026-12-06): as for P117-Q1, P117-Q2 and P120-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=as P117-Q2;
   suggested angle=test whether the Beckmann-boundary and Fourier-positivity method of Han–Wang (arXiv:2611.09620) extends from p = 1 to p ∈ (1,2).
+- 2026-12-21: the status stays PARTIALLY SOLVED; p = 1 is settled (P120-Q1). Corollary, derived by two readers of this project (sheet N207, item (6)): c_p, T_p ≥ (2/π)^{(4−3p)/2} for 1 < p ≤ 4/3, so c_p and T_p tend to √(2/π) as p → 1. It combines the bound ‖∇Δ^{−1}(g − Eg)‖_∞ ≤ √(π/2)‖g‖_∞ of Tomar and of Han–Wang with the quartic inequality of this project (N207, item (2), q = 4). Open: c_p and T_p for 1 < p < 4/3.
 - Our progress (verified, from `problems.yaml`): N207 — partial; see [sheet](problems/N207-best-constants-c-p-t-p-in-the-l-p-poincar-sobole/problem.pdf), `targets/cube-poincare-duality/AUDIT.md`.
 
 ### P120-Q3: Discrete surface-measure constant σ(p) (is σ(1) = 1?)
@@ -4247,7 +4256,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - WebSearch `"heat smoothing conjecture" Mendel Naor Hamming cube solved OR resolved OR proof 2026`: 5.
   - Texts of 2401.07699 and 2208.00472 read.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=dimension-free L^p control of the heat semigroup on tail spaces, i.e. a d-linear Bernstein–Markov inequality for scalar functions; the paper's diagonal complex-hypercontractivity route only gives exponent 2 − α_p;
-  suggested angle=take the claimed off-diagonal Weissler region (P125-Q1, p < q) as a working hypothesis, feed it into the paper's sector argument, and see how much the exponent improves.
+  suggested angle=feed the off-diagonal Weissler region (P125-Q1, p < q; proved in a preprint of 2026, see there) into the paper's sector argument, and see how much the exponent improves.
 - 2026-12-21: **PARTIALLY SOLVED (preprints).** For 1 < p < 2 the conjecture is false, also in its weak form: Heilman–Ivanisvili, "Markov–Bernstein inequalities and heat smoothing below L²" (note of 18 Nov 2026, no arXiv version; unrefereed; automated assistance disclosed by the authors), Theorems 1 and 2: the supremum of ‖e^{−(u/d)Δ}f‖_p/‖f‖_p over all n ≥ d ≥ 1 and real f in the d-tail is 1 for every u > 0, and inf ‖Δf‖_p/(d‖f‖_p) = 0. For p ≥ 2: ‖e^{−tΔ}f‖_p ≤ e^{−λt}‖f‖_p with λ = ((p−1)/(256p²))·d/(1+⌊log₂ d⌋)² (Cortooms, Hexagon preprint 2612.03357v2, Theorem 1; unrefereed; automated assistance disclosed by the author). Both proofs checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_G.md`, block N213; `catalog/recheck/second_check_N213.md`). Conflict of interest recorded: the curator is a co-author of the note. Still open: the conjecture for every p > 2 (the factor (log d)²); for 1 < p < 2 the best power of d and the levels d ≥ θn. For each fixed p the weak form, the form with C = 1 and the conjecture are equivalent (tensor powers).
 - Our progress (verified, from `problems.yaml`): N213 — partial; see [sheet](problems/N213-heat-smoothing-conjecture-mendel-naor-real-value/problem.pdf), `targets/heat-smoothing-real/AUDIT.md`.
 
@@ -4306,6 +4315,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 - Searches done: P127 citing works (14, all checked); arXiv `all:"Nazarov-Sodin" AND all:"variance"` 0; zbMATH "number of nodal domains variance" 4; OpenAlex full-text "number of nodal domains of random spherical harmonics" 34; TeX sources of arXiv:2303.07823 and 2205.09085 checked for spherical-harmonics statements (none). Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (goal (a)); key difficulty=BMM's bound rests on the Euclidean covariance formula and stationarity, so on $\mathbb S^2$ one needs the manifold covariance formula (BMR 2020), uniform non-degeneracy, and the antipodal symmetry (work on $\mathbb{RP}^2$, as NS 2020 do);
   suggested angle=transplant BMM's bound $\operatorname{Var}\le cR^d\int_{\Lambda_{2R}}\widetilde K$ to $\mathbb S^2(n)$. Hilb's estimate $|P_n(\cos\theta)|\lesssim(n\theta)^{-1/2}$ gives $\int\widetilde K\asymp n^{3/2}$, hence $\operatorname{Var}N(f_n)\lesssim n^{7/2}$, which beats $n^{4-2/15}$.
+- 2026-12-21: status unchanged (STILL OPEN). Conditional remark of this project (sheet N096; `targets/nodal-variance-lower/AUDIT.md`; hostile audit and blind reconstruction passed): with $D_n(s)=\mathbb E N(f_n+sP_n(\langle\cdot,e\rangle))-\mathbb E N(f_n)$ one has $\operatorname{Var}N(f_n)\ge n^2D_n(s)^2/(Cs^8e^{s^2}\log n)$; so $\operatorname{Var}N(f_n)\ge n^{2-4\varepsilon}$ if some $s^2\le\varepsilon\log n$ has $|D_n(s)|\ge n^{-\varepsilon}$. This condition is open; goal (b) is not reached. Tools: Chapman–Robbins inequality for orbits (Abbe–Pereira–Singer, ISIT 2018, arXiv:1801.04366, Theorem III.2) and vanishing of the chaoses of order 1 and 2 (Gass et al., arXiv:2512.17076, Corollaries 2.18–2.20).
 - Our progress (verified, from `problems.yaml`): N096 — partial; see [sheet](problems/N096-order-of-growth-of-var-n-f-n-bogomolny-schmit-n/problem.pdf), `targets/nodal-variance/AUDIT.md`.
 
 ### P128-Q1: Landis' conjecture (sharp exponential form) for real potentials in the plane

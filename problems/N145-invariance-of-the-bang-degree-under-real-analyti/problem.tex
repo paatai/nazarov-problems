@@ -38,7 +38,7 @@ At last, it looks probable, that Bang's degree has a certain invariance under re
 \noindent --- \cite[\S1, p.~5]{NSV}.
 
 \subsection*{Precise restatement}
-Notation as in N143: for $f$ in the normalized Denjoy--Carleman class $\mathcal C_A([0,1])$ ($\|f^{(j)}\|_{[0,1]}\le M_j$, $\{M_j\}$ logarithmically convex, $M_0=1$), the Bang degree $\mathfrak n_f$ is the largest $N$ with $\sum_{\log\|f\|_{[0,1]}^{-1}<j\le N}M_{j-1}/M_j<e$ \cite[\S1]{NSV}. By Theorems~A and B of \cite{NSV} (on the normalization used in their proofs, see N143), $\mathfrak n_f$ bounds the number of zeros of $f$ and the exponent in a Remez-type inequality; both quantities are invariant (the second up to constants) under diffeomorphisms of $[0,1]$.
+Notation as in N143: for $f$ in the normalized Denjoy--Carleman class $\mathcal C_A([0,1])$ ($\|f^{(j)}\|_{[0,1]}\le M_j$, $\{M_j\}$ logarithmically convex, $M_0=1$), the Bang degree $\mathfrak n_f$ is the largest $N$ with $\sum_{\log\|f\|_{[0,1]}^{-1}<j\le N}M_{j-1}/M_j<e$ \cite[\S1]{NSV}. By Theorems~A and B of \cite{NSV} (on the normalization used in their proofs, see N143), $\mathfrak n_f$ bounds the number of zeros of $f$ and the exponent in a Remez-type inequality; both quantities are invariant (the second up to constants) under diffeomorphisms of $[0,1]$. (A remark on Theorem~A. The printed proof is complete if the function $B_f$ used there has its maximum at an end-point of $[0,1]$. For an interior maximum its last inequality replaces $\sum_{K<j\le N_2}$ by $\sum_{N_1<j\le N_1+N_2}$, where $K$ is the integer attached to $\log\|f\|^{-1}_{[0,1]}$ and $N_1,N_2$ are the numbers of zeros on the two sides; this is not justified if $K\ge1$, because the second sum has more terms. What the argument gives in general is at most $2\mathfrak n$ zeros, with $\mathfrak n$ the Bang degree computed from $\lceil\log\|f\|^{-1}_{[0,1]}\rceil$; this form is \cite[Proposition~10.1]{Rai1}.)
 \begin{question*}
 Let $\varphi$ be a real-analytic diffeomorphism of $[0,1]$. Is there a class $\mathcal C_{A_\varphi}([0,1])$, depending on $\varphi$ and $A$, containing $f\circ\varphi$ for all $f\in\mathcal C_A([0,1])$, and constants $C(\varphi),C'(\varphi)$ such that $\mathfrak n_{f\circ\varphi}\le C(\varphi)\,\mathfrak n_f+C'(\varphi)$, the left side computed in $\mathcal C_{A_\varphi}([0,1])$?
 \end{question*}
@@ -48,6 +48,7 @@ Let $\varphi$ be a real-analytic diffeomorphism of $[0,1]$. Is there a class $\m
 \begin{itemize}
 \item \textbf{In the source.} Nothing beyond the expectation quoted above \cite{NSV}.
 \item \textbf{Later work.} Rainer's papers on effective quasianalytic Remez inequalities and B\'ezout bounds \cite{Rai1,Rai2} use (a variant of) the Bang degree. For compositions with polynomial maps they give upper bounds with dilated weights \cite[Proposition~5.2]{Rai1}, \cite[Proposition~3.3]{Rai2}, but no lower bounds. The qualitative composition theory of Denjoy--Carleman classes (Rainer--Schindl \cite{RS14}) does not see geometric factors $q^j$, which is where the Bang degree changes. No lower bound for the Bang degree under a change of variables was found.
+\item \textbf{Compositions in Dales--Davie algebras.} That $\kappa=\max|\varphi'|$ is what a change of variables costs is known, in another language, from the theory of endomorphisms of the Banach algebras $D([0,1],M)=\{f:\sum_k\|f^{(k)}\|_{[0,1]}/M_k<\infty\}$, where $M_0=1$, $\frac{M_{k+l}}{(k+l)!}\ge\frac{M_k}{k!}\frac{M_l}{l!}$ and $(k!/M_k)^{1/k}\to0$. If an analytic map $\psi:[0,1]\to[0,1]$ has $\|\psi'\|_{[0,1]}<1$, then $f\mapsto f\circ\psi$ maps $D([0,1],M)$ into itself (Kamowitz \cite{Kam98}; see \cite[Theorem~A]{FK04}); if any $\psi:[0,1]\to[0,1]$ has this mapping property, then $\|\psi'\|_{[0,1]}\le1$ (Feinstein--Kamowitz \cite[Theorem~1.2]{FK04}). See also \cite{FK00} for compact plane sets. A change of scale turns this into a statement about $\varphi$: for such weights and $1\le q<\kappa$, composition with $\varphi$ does not map $D([0,1],M)$ into the algebra with the weights $q^kM_k$, while for analytic $\varphi$ and $q>\kappa$ it does (by \cite[Theorem~4]{FK04b}, on maps between two sets). Bang degrees are not considered there.
 \item \textbf{Why the status is UNCLEAR.} The statement is an expectation whose precise form (target class of $f\circ\varphi$, type of inequality) is not specified; no work on it was found, so there is no precise statement that could be called open or solved (openness check of 6 December 2026).
 \end{itemize}
 
@@ -112,7 +113,9 @@ the associated polynomials in the frequency, and a Chebyshev argument on a frequ
 \begin{itemize}
 \item As far as we can tell, the following are new:
 \begin{itemize}
-\item the lower bound for compositions on normalized Denjoy--Carleman classes;
+\item the lower bound for compositions on normalized Denjoy--Carleman classes in the form used here (a bound $c\,q^jM_j$ for every
+large $j$, without the algebra condition on the weights). For the weights in \cite{FK04} the weaker statement that no bound
+$C\,q^jM_j$, $q<\kappa$, holds for all $j$ is known: it follows from \cite[Theorem~1.2]{FK04} (Section~\ref{sec:prev});
 \item the window lemma;
 \item the sharp threshold $\kappa e$;
 \item the dichotomy.
@@ -129,6 +132,10 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{99}
 \bibitem{NSV} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233.
+\bibitem{Kam98} H.~Kamowitz, \emph{Endomorphisms of Banach algebras of infinitely differentiable functions}, in: Banach Algebras '97 (E.~Albrecht, M.~Mathieu, eds.), de~Gruyter, Berlin, 1998, 273--286, DOI 10.1515/9783110802009.273.
+\bibitem{FK00} J.~F.~Feinstein, H.~Kamowitz, \emph{Endomorphisms of Banach algebras of infinitely differentiable functions on compact plane sets}, J.\ Funct.\ Anal.\ \textbf{173} (2000), 61--73, DOI 10.1006/jfan.1999.3555, arXiv:math/9905135.
+\bibitem{FK04} J.~F.~Feinstein, H.~Kamowitz, \emph{Compact endomorphisms of Banach algebras of infinitely differentiable functions}, J.\ London Math.\ Soc.\ (2) \textbf{69} (2004), 489--502, DOI 10.1112/S0024610703005131, arXiv:math/0205020.
+\bibitem{FK04b} J.~F.~Feinstein, H.~Kamowitz, \emph{Compact homomorphisms between Dales--Davie algebras}, in: Banach Algebras and Their Applications, Contemp.\ Math.\ \textbf{363}, Amer.\ Math.\ Soc., 2004, 81--87, DOI 10.1090/conm/363/06643, arXiv:math/0311091.
 \bibitem{Rai1} A.~Rainer, \emph{Effective quasianalytic Remez inequalities on tame sets}, arXiv:2606.08183 (2026).
 \bibitem{Rai2} A.~Rainer, \emph{B\'ezout bounds and rational points on quasianalytic graphs}, arXiv:2610.21725 (2026).
 \bibitem{RS14} A.~Rainer, G.~Schindl, \emph{Composition in ultradifferentiable classes}, Studia Math.\ \textbf{224} (2014), no.~2, 97--131.

@@ -1,10 +1,10 @@
 # Curated by Paata Ivanisvili
-"""Sanity check (not part of any proof) for section 3 of blind_reconstruction_A.md.
+"""Sanity check (not part of any proof) for section 5 of blind_reconstruction_A.md.
 
 Pseudo-spectral solution of  Theta_t + u.grad Theta + kappa*Lambda Theta = 0,
 u = grad^perp Lambda^{-1} Theta on (R/2piZ)^2, datum cos(x2) - p + mean(p), p = slits
 of depth D, half-width W and half-length Y around the points (pi*j, 0)
-(section 3.1 of the report has D = 10w^2, W = w^2, Y = 10w; such thin slits need a very
+(section 5.1 of the report has D = 10w^2, W = w^2, Y = 10w; such thin slits need a very
 fine grid, so the test uses wider slits: it checks signs, invariants and the mechanism).
 
 Printed: time, max|grad Theta|, the L2-norm of Theta - A cos(x2) divided by its a-priori

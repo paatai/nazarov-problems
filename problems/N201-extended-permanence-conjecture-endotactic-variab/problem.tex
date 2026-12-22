@@ -57,10 +57,12 @@ with a finite set of sources $\mathcal{SC}\subset\R^d$ (real exponents), reactio
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{In the source.} True for $d=2$ \cite[Theorem~6.4]{CNP}, including power-law systems with real exponents \cite[Section~8.2]{CNP}. A consequence for $d=2$: autonomous endotactic systems with $\kappa=\kappa(c)$ have a positive equilibrium (remark after Theorem~6.4, via Brouwer's theorem).
-\item \textbf{Strongly endotactic networks.} Gopalkrishnan--Miller--Shiu \cite{GMS}: strongly endotactic networks with $\kappa$-variable (``tempered'') rates are permanent in every dimension.
-\item \textbf{First-order networks.} C.~Xu \cite{Xu} (v2, 30 Nov 2025): first-order endotactic systems are permanent.
-\item \textbf{Weakly reversible networks with constant rates.} Permanence is claimed in an unrefereed AI-generated preprint of 5 Oct 2026 (see N199). That class is neither contained in nor equal to the endotactic $\kappa$-variable class, and the claim awaits validation (Feliu \cite{Fel}).
-\item \emph{Claimed solution (why UNCLEAR).} The full statement is claimed only in AI-generated or AI-assisted, unrefereed work and in a machine-checked formalization (found by the literature re-check of December 2026):
+\item \textbf{Strongly endotactic networks, also with real exponents.} Gopalkrishnan--Miller--Shiu \cite[Theorem~1.1]{GMS}: strongly endotactic networks with $\kappa$-variable (``tempered'') rates are permanent in every dimension. The complexes may be arbitrary real vectors \cite[Section~3.1]{GMS}, so this covers power-law systems. It contains all weakly reversible networks in which every linkage class has the same stoichiometric subspace as the whole network \cite[Corollary~8.9]{GMS}. For weakly reversible networks with one linkage class, real exponents and $\kappa$-variable rates, Boros--Hofbauer \cite[Theorem~4.2]{BH} give a short proof, with a compact forward invariant set in every positive class that all solutions enter in finite time.
+\item \textbf{One-dimensional stoichiometric subspace.} If $\dim\mathrm{span}\{P'-P\}=1$, every endotactic network is strongly endotactic (a direction $v$ that is not orthogonal to this line sees all reactions), so the conjecture holds, for any number of species and real exponents.
+\item \textbf{Bounded trajectories.} Persistence of the bounded trajectories is known in further cases, for example for weakly reversible $\kappa$-variable systems with a two-dimensional stoichiometric subspace (Pantea \cite[Corollary~5.1]{Pan}); see N200. This gives permanence only if boundedness, with a bound that is uniform for each class, is known as well.
+\item \textbf{First-order networks with constant rates.} C.~Xu \cite[Theorem~6.5]{Xu}: a first-order endotactic mass-action system with constant rates has a globally asymptotically stable positive equilibrium in every class, hence is permanent.
+\item \textbf{Weakly reversible networks with constant rates.} For this subclass permanence is claimed in a preprint without named human authors of 5 October 2026 (claimed, unrefereed; see N199); the claim awaits validation (Feliu \cite{Fel}).
+\item \emph{Claimed solution (why UNCLEAR).} The full statement is claimed only in unrefereed work (automated assistance disclosed by the authors) and in a machine-checked formalization:
 \begin{itemize}
 \item M.~Mislan \cite{Mis} claims a compact convex invariant absorbing set in every positive stoichiometric class for finite endotactic networks with arbitrary real complexes and measurable rate coefficients bounded above and away from zero, which contains both the $\kappa$-variable mass-action and the power-law versions of the question. The same statement is formalized in Lean~4 and registered in a public registry of machine-checked proofs (9 Oct 2026); the Hexagon version (2610.00321v1, 20 Oct 2026) is labelled ``Primarily AI-generated'', with only some parts checked by a human.
 \item T.~Correia \cite{Cor26} (13 Dec 2026; AI-assisted, ``Independent human specialist peer review remains pending'') claims a constructive quantitative version for ordinary endotactic networks with measurable rates in a fixed positive interval, in every dimension, and credits the qualitative theorem to the formalization above.
@@ -69,7 +71,7 @@ with a finite set of sources $\mathcal{SC}\subset\R^d$ (real exponents), reactio
 \end{itemize}
 Under our literature policy the problem is therefore UNCLEAR, as N199 and N200; the refereed partial results above stand.
 \item \textbf{Most recent confirmation of openness (before the claims above).} Feliu \cite{Fel} (Oct 2026) writes that the AI-generated proofs of the persistence and permanence conjectures ``still await validation by the mathematical community''. Xu \cite{Xu} (Nov 2025): ``To close the permanence conjecture, it suffices to study nonlinear endotactic but not strongly endotactic mass-action systems of more than two-species.'' Xu \cite{Xu26} (Jan 2026) restates the conjecture; Feliu \cite{Fel} (Oct 2026) still lists the (extended) permanence conjecture as a conjecture.
-\item \textbf{What remains open in refereed or human-written work.} Nonlinear endotactic but not strongly endotactic systems with $d\ge3$ species. For genuinely power-law (real-exponent) endotactic systems nothing beyond $d=2$ was found.
+\item \textbf{What remains open in refereed work.} Endotactic but not strongly endotactic systems with $d\ge3$ species and a stoichiometric subspace of dimension at least two, except first-order systems with constant rates; the same for power-law systems.
 \end{itemize}
 
 \section{Our progress}
@@ -78,7 +80,9 @@ No progress yet.
 \begin{thebibliography}{99}
 \bibitem{CNP} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050.
 \bibitem{GMS} M.~Gopalkrishnan, E.~Miller, A.~Shiu, \emph{A geometric approach to the Global Attractor Conjecture}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{13} (2014), no.~2, 758--797; arXiv:1305.5303.
-\bibitem{Xu} C.~Xu, \emph{First-order endotactic reaction networks}, J. Math. Biol. \textbf{92} (2026), no.~5, 74; arXiv:2409.01598.
+\bibitem{BH} B.~Boros, J.~Hofbauer, \emph{Permanence of weakly reversible mass-action systems with a single linkage class}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{19} (2020), no.~1, 352--365; arXiv:1903.03071.
+\bibitem{Pan} C.~Pantea, \emph{On the persistence and global stability of mass-action systems}, SIAM J.\ Math.\ Anal.\ \textbf{44} (2012), no.~3, 1636--1673; arXiv:1103.0603.
+\bibitem{Xu} C.~Xu, \emph{First-order endotactic reaction networks}, J.\ Math.\ Biol.\ \textbf{92} (2026), no.~5, 74; arXiv:2409.01598.
 \bibitem{Xu26} C.~Xu, \emph{Exponential ergodicity of first order endotactic stochastic reaction systems}, arXiv:2601.00176 (Jan 2026).
 \bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (Oct 2026).
 \bibitem{Shi} S.~Shimizu, \emph{Permanence of finite endotactic mass-action systems with uniformly bounded measurable rates}, Zenodo deposit (11 Oct 2026), DOI 10.5281/zenodo.23252813.

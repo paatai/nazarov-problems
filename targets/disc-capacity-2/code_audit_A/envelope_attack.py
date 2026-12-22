@@ -63,7 +63,7 @@ class Env:
             e = self.all
             self._red = Elements(e.p[act], e.tau[act], e.h[act], e.kind[act])
             self._q = self.q[act]
-        return self._red.pot(z) @ self._q - self.M
+        return self._red.potsum(z, self._q) - self.M
 
     def cap_level(self, t, eps=0.12, **kw):
         return cap_sublevel(lambda z: self.u(z) + t, self.feats, self.fsize, eps=eps, **kw)

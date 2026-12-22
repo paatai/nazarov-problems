@@ -36,8 +36,8 @@ Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Ma
 10.1016/j.aim.2021.107920; arXiv:2101.08384; \S1, Problem~5, p.~1 of the arXiv version \cite{ANRY21}. (2)
 M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs,
 counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv. Anal.
-Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; \S5, p.~15 (page numbers of the
-authors' preprint) \cite{ANRY23}.\\
+Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; \S5, p.~15 of the authors' preprint,
+\url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf} \cite{ANRY23}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- in every dimension $n\ge3$ every body of revolution
 solving (1), and every solution that is invariant under $O(p)\times O(q)$, $p+q=n$, is an ellipsoid; faces of arbitrary solutions are points or strictly convex facets.
@@ -94,13 +94,26 @@ $I^2K=cK$, state that their method does not extend to Problem~5 (quotation below
 works citing \cite{ANRY21} contain no global result. A related planar reformulation: by Zawalski \cite{Zaw25}, for
 origin-symmetric planar bodies at density $1/2$, the homothety question for bodies of flotation is equivalent to the
 planar Problem~5.
+\item \textbf{Two reductions from neighbouring problems} (unrefereed preprints; automated assistance disclosed by the authors).
+\begin{itemize}
+\item[(a)] \emph{All $n\ge3$.} Zhang \cite[Theorem~1.1]{Zha26} (November 2026) solves Petty's polar projection problem: if
+$\Pi K=\lambda K^\circ$ for some $\lambda>0$, where $\Pi K$ is the projection body, then $K$ is an ellipsoid. A solution of (1) satisfies
+$C\,K^\circ=IK\subset\Pi K$, because $\mathrm{vol}_{n-1}(K\cap u^\perp)\,|\langle u,v\rangle|\le\mathrm{vol}_{n-1}(K|v^\perp)$ for all
+unit vectors $u,v$. So a solution of (1) is an ellipsoid if and only if this inclusion is an equality.
+\item[(b)] \emph{$n=3$.} Fei \cite[Theorem~2]{Fei26} (December 2026) proves $\mathrm{vol}_3(K)^2\,\mathrm{vol}_3((IK)^\circ)\le\frac{64}{27}$
+for every origin-symmetric convex body $K\subset\R^3$, with equality only for ellipsoids, and deduces a solution of the sixth
+Busemann--Petty problem in $\R^3$. For a solution of (1) one has $(IK)^\circ=C^{-1}K$, hence $C\ge\frac34\mathrm{vol}_3(K)$, with equality
+only for ellipsoids. So, if this theorem is correct, the fifth problem in $\R^3$ is equivalent to the inequality
+$C\le\frac34\mathrm{vol}_3(K)$ for all solutions of (1).
+\end{itemize}
 \item \textbf{Best known now:} ellipsoids are the only solutions in a Banach--Mazur neighbourhood of the ball
-\cite{ANRY21}.
+\cite{ANRY21}; for solutions with symmetries see the section \emph{Our progress}.
 \item \textbf{Most recent confirmation of openness:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``Problem 5 of
 Busemann and Petty [16], whose equivalent formulation (see [47, Open Problem 12.6]) asks whether the only
 (origin-symmetric) convex bodies satisfying $(IK)^*=cK$ for some $c>0$ are centered ellipsoids; this is known to be false
 in dimension $n=2$ but remains open for $n\ge3$. We do not see how to extend our results in this direction.'' ([16] $=$
-\cite{BP56}, [47] $=$ \cite{Lut93}.)
+\cite{BP56}, [47] $=$ \cite{Lut93}.) Martini, Mustafaev and Zarbaliev \cite[\S1]{MMZ25} also write that of the ten problems of
+\cite{BP56} only Problem~1 ``has been solved completely'', and quote \cite{ANRY21} for Problem~5.
 \end{itemize}
 
 \section{Our progress}
@@ -150,13 +163,18 @@ Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 \bibitem[BP56]{BP56} H.~Busemann, C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
 \bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc.
 \textbf{62} (1947), 320--337.
+\bibitem[Fei26]{Fei26} F.~D.~Fei, \emph{The sixth Busemann--Petty problem in dimension three}, Zenodo preprint (15~December 2026), DOI
+10.5281/zenodo.25217521.
 \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer.
 Math. Soc., Providence, RI, 2005.
 \bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry,
 North-Holland, Amsterdam, 1993, 151--176.
+\bibitem[MMZ25]{MMZ25} H.~Martini, Z.~Mustafaev, S.~M.~Zarbaliev, \emph{Some new minimax inequalities for centered convex bodies},
+Aequationes Math. \textbf{99} (2025), 1143--1152, DOI 10.1007/s00010-024-01109-6.
 \bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman, A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body
 operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
 \bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
 on a plane}, arXiv:2507.11850 (2025).
+\bibitem[Zha26]{Zha26} Y.~Zhang, \emph{A solution to Petty's polar projection problem}, arXiv:2611.17926 (2026).
 \end{thebibliography}
 \end{document}

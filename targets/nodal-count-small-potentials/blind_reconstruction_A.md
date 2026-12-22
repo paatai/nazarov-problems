@@ -149,7 +149,7 @@ is a diffeomorphism from N_i onto B₁×(−κ,κ)². Write its inverse as ξ = 
 
 **Step 3 (microlocal decomposition).** Only k with |E_k−E| < κ/4 are considered.
 
-(∗) *Let b_k ∈ C_c^∞(T*S²) be supported in a fixed compact subset of {1/4 < |ξ|² < 4}, and b_k = b_{1,k}(|ξ|²−1)+b_{2,k}(V̄−E_k) with b_{1,k}, b_{2,k} supported in the same set, everything bounded in C^∞ uniformly in k. Then ‖Op_h(b_k)ψ_k‖ = O(h_k).* In fact v = V̄ on {1/4 ≤ |ξ|² ≤ 4}, so by (C1), (C5) Op_h(b_k) = Op_h(b_{1,k})(−h²Δ−1)+Op_h(b_{2,k})(Op_h(v)−E_k)+O(h), and L1 applies.
+(∗) *Let b_k ∈ C_c^∞(T*S²) be supported in a fixed compact subset of {1/4 < |ξ|² < 4}, and b_k = b_{1,k}(|ξ|²−1)+b_{2,k}(V̄−E_k) with b_{1,k}, b_{2,k} supported in the same set, everything bounded in C^∞ uniformly in k. Then ‖Op_h(b_k)ψ_k‖ = O(h_k).* (Below the symbols depend on k only through E_k, and they are smooth functions of (x,ξ,E') for |E'−E| ≤ κ/4; so the uniformity is clear.) In fact v = V̄ on {1/4 ≤ |ξ|² ≤ 4}, so by (C1), (C5) Op_h(b_k) = Op_h(b_{1,k})(−h²Δ−1)+Op_h(b_{2,k})(Op_h(v)−E_k)+O(h), and L1 applies.
 
 Let β ∈ C_c^∞((−κ,κ)²), β = 1 on [−κ/2,κ/2]²; ω₁ ∈ C_c^∞(B₁), 0 ≤ ω₁ ≤ 1, ω₁ = 1 on a smaller disc B ∋ x₀, B ⊂ 𝒢. Put χ_{±i} := ω₁(x)β(|ξ|²−1,V̄(x,ξ)−E) on N_{±i} and 0 elsewhere. Then χ_{±i} ∈ C_c^∞(T*B₁), and χ_{−i}(x,ξ) = χ_i(x,−ξ).
 
@@ -272,7 +272,7 @@ Only first derivatives of V−V_ε were used.
 
 So D(φ)−1 = b(Z) = Σb(K_j) ≥ N'. ∎
 
-*Proof of Corollary 2.* Let d_j = j, δ := a/2 > 0, fix ε with 0 < |ε| < ε₀ and let 𝒰 be the C¹-ball found in Section 9, c the constant there. Put 𝒱 := ∪_{s>0}s𝒰. Each s𝒰 is open in the C¹-topology, hence in the C²-topology; so 𝒱 is non-empty, open, and t𝒱 ⊂ 𝒱 for t > 0.
+*Proof of Corollary 2.* Let (d₁,d₂,d₃) = (1,2,3), δ := a/2 > 0, fix ε with 0 < |ε| < ε₀ and let 𝒰 be the C¹-ball found in Section 9, c the constant there. Put 𝒱 := ∪_{s>0}s𝒰. Each s𝒰 is open in the C¹-topology, hence in the C²-topology; so 𝒱 is non-empty, open, and t𝒱 ⊂ 𝒱 for t > 0.
 
 Let V ∈ 𝒱, V = tV' with t > 0, V' ∈ 𝒰, and let (φ_j) be an orthonormal basis as in the statement. By min–max |λ_j−n(n+1)| ≤ ‖V‖_∞ for n² < j ≤ (n+1)². So for n > ‖V‖_∞ the indices n² < j ≤ (n+1)² are exactly those of the n-th cluster, and an eigenvalue of multiplicity m belongs to m indices. By Theorem 1 for n ≥ n₀(V',t) at least c(2n+1) of these j have a δ-poor eigenvalue. For them L9 gives, if n is large, N(φ_j) ≤ D(φ_j) ≤ (a/2)n² ≤ (2a/3)λ_j, because λ_j ≥ n(n+1)−‖V‖_∞ ≥ (3/4)n². Let n₁ be such that all this holds for n ≥ n₁. For J > (n₁+1)² let m := ⌊√J⌋; then
   #{j ≤ J : N(φ_j) ≤ (2a/3)λ_j} ≥ Σ_{n=n₁}^{m−1}c(2n+1) = c(m²−n₁²), J < (m+1)²,
@@ -283,15 +283,15 @@ If N(φ_j) = (a+o(1))λ_j held along a set Λ of indices of density one, then N(
 ## 11. Special cases, degenerate cases, uniformity
 
 1. **Uniformity.** V ∈ 𝒰 enters the constants c, σ(S²∖𝒢_{E,V}) and (T) only through ‖K_V−K_{V_ε}‖_{C¹} ≤ ‖V−V_ε‖_{C¹}. Higher derivatives of V enter the constants of L1 and the speed of convergence in L4, L5, thus only n₀(V,t). The compactness argument in Section 9 is made for one fixed (V,t), so no uniformity of n₀ is claimed or needed.
-2. **ε = 0.** Then κ₄ = 0 in L8, the graph of F is symmetric about the direction α, and J₁ = J₂ for every x that satisfies (G1), (G2). So 𝒢_{E,V₀} = ∅ and the argument gives nothing. This is as it should be: for V₀ the variables μ₁(x), μ₂(x) of L7 (sphero-conal coordinates, q = Σ−μ₁−μ₂) separate, the eigenfunctions are products of a function of μ₁ and a function of μ₂, nodal lines really cross, and numerically D/n² stays near 0.2–0.34 (Section 12; this remark is not used). So the theorem is not trivially true, V₀ cannot belong to 𝒰 for small δ, and 𝒰 has to shrink as ε → 0.
-3. **δ large.** For δ > 1 the claim is trivial by Courant's theorem (D(φ) ≤ (n+1)² for the n-th cluster). The content is in small δ. There the window W of the proof approaches the saddle value ½(d₁+d₃) = K₀(e₂) of K₀, because the part of S² that is not covered by the great circles with normals in {K_V = E} (the "shadow", where ψ is only known to be o(1) in L²) is controlled only by its area. This is why the proof gives a fixed proportion for each δ, and not o(n²) for one fixed V.
-4. **t.** For fixed n and t → 0 the eigenfunctions converge to those of Π_nVΠ_n; the theorem needs t fixed and n → ∞, and n₀ depends on t through L1. Large t is allowed.
+2. **ε = 0 and non-triviality.** If ε = 0, then κ₄ = 0 in L8, F is symmetric about the direction α, and J₁ = J₂ for every x with (G1), (G2). So 𝒢_{E,V₀} = ∅ for all E and the argument says nothing about V₀. For a window at the saddle value this has to be so: for V₀ the variables μ₁(x), μ₂(x) of L7 separate (sphero-conal coordinates, q = Σ−μ₁−μ₂), the eigenspaces are spanned by products M(μ₁)N(μ₂), nodal lines cross, and D/n² is largest, about 0.30–0.35, exactly near the saddle value (Section 12). So assertion (a) of Theorem 1⁺ fails for V₀ and small δ, and η has to tend to 0 as ε → 0. The weaker conclusion of Theorem 1 is not violated by V₀: near the two extreme values of K₀ one of the factors M, N has few zeros, so there a small fixed proportion of the eigenvalues is δ-poor. But this uses the product structure and is special to separable potentials (V₀, or V depending on x₃ only). For an open set of potentials and E near an extreme value of K_V the great circles with normals in {K_V = E} cover only a narrow band; in the large rest (the "shadow") ψ is only known to be small, and no bound for the number of nodal domains there, except the trivial one by area, comes out of the present method. This is why the window is placed at the saddle value, where the shadow has small area, and why the asymmetry J₁ ≠ J₂, i.e. ε ≠ 0, is needed. (This item is not used in the proof.)
+3. **δ large.** For δ > 1 the claim is trivial by Courant's theorem (D(φ) ≤ (n+1)² for the n-th cluster). The content is in small δ. As δ → 0 the window W of the proof shrinks to the saddle value K₀(e₂) = ½(d₁+d₃) and c → 0. This is why the proof gives a fixed proportion for each δ, and not o(n²) for one fixed V.
+4. **t.** For fixed n and t → 0 the eigenfunctions converge to those of Π_nVΠ_n (if its spectrum is simple); the theorem needs t fixed and n → ∞, and n₀ depends on t through L1. Large t is allowed.
 5. **Constant K_V** (for instance V odd or constant): excluded, as K_{V_ε} is not constant and 𝒰 is a small C¹-ball.
-6. **Reality and multiplicity.** Reality of ψ is used twice: ν is even, so that the waves ±η_i have conjugate amplitudes, and the two antipodal curves ±C carry the same mass. Without (T) different components of {K_V = E} could carry different masses and (6.1) would have different constants; this is why (T) is checked for all V ∈ 𝒰, E ∈ W.
+6. **Reality and multiplicity.** Reality of ψ is used twice: the waves with phases ±S_{i,k} have conjugate amplitudes, and ν is even, so that the two antipodal curves ±C carry the same mass. Without (T) different components of {K_V = E} could carry different masses and (6.1) would have different constants; this is why (T) is checked for all V ∈ 𝒰, E ∈ W.
 
 ## 12. Numerical checks (not part of the proof)
 
-Folder `code_blind_A/` (d = (0,1,2.3), eigenfunctions of Π_nV_εΠ_n, i.e. the limit t → 0 at fixed n). `check_geometry.py`: formula (8.1), the formulas for F, z, κ₄ and the criterion of L8 agree with direct computation to 10⁻¹⁵; the shadow area tends to 0 at the saddle value. `check_matrix.py`: matrix elements against quadrature (10⁻¹⁴). `check_amplitudes.py`: least-squares fit of the eigenfunction by the two predicted waves at 60 random good points, compared with a_i² = 2c_*/(πJ_i), c_* = 1/(2T), no free constant:
+Folder `code_blind_A/`; the first four scripts named below run without arguments, the counts come from `python3 count_nodal.py 60,120,240 0,0.5,2 1.2,1.45 16`. Data: d = (0,1,2.3) and, unless stated otherwise, eigenfunctions of Π_nV_εΠ_n (the limit t → 0 at fixed n). `check_geometry.py`: formula (8.1), the formulas for F, z, κ₄ and the criterion of L8 agree with direct computation to 10⁻¹⁵; the shadow area tends to 0 at the saddle value. `check_matrix.py`: matrix elements against quadrature (10⁻¹⁴). `check_amplitudes.py`: least-squares fit of the eigenfunction by the two predicted waves at 60 random good points, compared with a_i² = 2c_*/(πJ_i), c_* = 1/(2T), no free constant:
 
 | n | ε | a_i²(fitted)/a_i²(predicted), 10%–90% quantiles | predicted a₁²/a₂², 10%–90% | median relative residual of the fit |
 |---|---|---|---|---|
@@ -311,7 +311,7 @@ Folder `code_blind_A/` (d = (0,1,2.3), eigenfunctions of Π_nV_εΠ_n, i.e. the 
 | 120 | 0.339 / 0.208 | 0.014 / 0.008 | 0.007 / 0.018 |
 | 240 | 0.334 / 0.212 | 0.007 / 0.003 | 0.003 / 0.012 |
 
-For ε = 0 the count is of order n², for ε ≠ 0 it grows roughly like n.
+For ε = 0 the count is of order n², for ε ≠ 0 it grows roughly like n. Over the whole range of E, for ε = 0 and n = 80 (K₀(e₃) = 0.5, saddle 1.15, K₀(e₁) = 1.65): D/n² ≈ 0.01, 0.11, 0.21, 0.31–0.35, 0.25, 0.10, 0.03 at E ≈ 0.53, 0.69, 0.90, 1.15, 1.40, 1.55, 1.62.
 
 ## 13. Literature
 

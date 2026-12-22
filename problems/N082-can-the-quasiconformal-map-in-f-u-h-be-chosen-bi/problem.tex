@@ -74,6 +74,13 @@ where $C(\cdot)$ does not depend on $F$?
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
+\item \emph{The factorization itself is older than \cite{NPS}.} Alessandrini and Magnanini \cite[Theorem~2.1]{AM94} proved: if
+$\Omega\subset\R^2$ is a bounded simply connected domain with Lipschitz boundary, $A$ is a symmetric matrix of bounded measurable functions
+with $\lambda|\xi|^2\le A\xi\cdot\xi\le\lambda^{-1}|\xi|^2$, and $u\in W^{1,2}(\Omega)$ is a nonconstant solution of
+$\operatorname{div}(A\nabla u)=0$, then $u=U\circ h$ with $U$ harmonic in the unit disc and $h\colon\Omega\to\mathbb D$ quasiconformal,
+$|h_{\bar z}/h_z|\le(1-\lambda)/(1+\lambda)$. For $A=\varphi^2I$ this is the factorization below. The reduction to this case, $F=\varphi u$ with a
+positive solution $\varphi$ of the same equation, is classical and was used for this purpose in \cite{Ale98} (see \cite[(1.5)--(1.6)]{Ale12}).
+None of these papers gives a Lipschitz estimate for $h$ or $h^{-1}$.
 \item \emph{Only the quasiconformal factorization is known} \cite[Lemmas~3.3, 3.4]{NPS}. Writing $F=\varphi u$, the
 function $u$ solves $\operatorname{div}(\varphi^2\nabla u)=0$, and $w=u+iv$ ($v$ the $\varphi^2$-conjugate of $u$)
 satisfies the Beltrami equation $w_{\bar z}=\mu\,w_z$ with
@@ -123,7 +130,7 @@ it is the first-order term in $b$ of $\partial_zh$ for the principal solution of
 
 \emph{Proof in brief.} (2): write $U=\operatorname{Re}W$ with $W$ holomorphic; then $W\circ h=u+i\tilde v$ with $\tilde v_{\bar z}=ic\,\overline{u_z}$, and the Beltrami equation of $W\circ h$ reads $(1-c)\,\overline{u_z}=\mu_h(1+\bar c)\,u_z$; the converse uses the Poincar\'e lemma and the measurable Riemann mapping theorem. (3): explicit formulas; for instance $h^{k+1}=z^{k+1}+b\bar z^{k+1}$ gives $h_z=(z/h)^k$, and the plane-wave solution is a shear $z+\eta(\operatorname{Im}z)$ after a rotation. (4): Green's formula and residues; the ring values are sums over roots of unity. (1): blow up at a point $z^*$ with $\varphi(z^*)\ne1$: explicit solutions of $\Delta F+\lambda F=0$ whose rescalings $F(z^*+\delta\zeta)$ tend to $\operatorname{Re}\sum_{j\le N}e^{i\alpha}\zeta^j/j$ turn uniformly bi-Lipschitz NPS maps into uniformly bi-Lipschitz solutions of $h_{\bar z}=\beta e^{i\gamma}\nu_N\,h_z$ with $\beta=|m(z^*)|\ne0$, for every $\gamma$; the holomorphic dependence on the amplitude and Schwarz's lemma bound the first-order term $B\nu_N(1)-B\nu_N(0)$ by a constant depending on $L$ and $\beta$, which contradicts (4) for large $N$. The blind reconstruction proved (1) independently by a soft argument (Runge polynomials approximating $1/(1-w)$ force a radial stretch, which is not bi-Lipschitz).
 
-\emph{Credit.} The similarity principle behind (2) and the models (3) are known in substance (the first model is the local Teichm\"uller map). New as far as we can tell: the parametrization (2) of all admissible maps, the residue formula and the ring computation (4), and the failures (1) and (5) for the NPS map.
+\emph{Credit.} The factorization goes back at least to Alessandrini and Magnanini \cite{AM94} (Section~\ref{sec:prev}). The similarity principle behind (2) and the models (3) are known in substance (the first model is the local Teichm\"uller map). New as far as we can tell: the parametrization (2) of all admissible maps, the residue formula and the ring computation (4), and the failures (1) and (5) for the NPS map.
 
 \noindent\emph{Still open:} (Q2-int), i.e.\ whether a different choice of the free amplitude in (2) gives a uniformly bi-Lipschitz map; and (Q2-Lip) for other admissible maps (for the NPS map it fails, (5)); either would also remove the factor $\sqrt{\log\log\lambda}$ in \cite[Theorems~1.4 and 3.2]{NPS}. That factor has since been removed without any map $h$, by the similarity principle for $\varphi u+iv/\varphi$ (problem N081); (Q2-int) and (Q2-Lip) remain open as questions about the factorization itself. A single blow-up as in (1) cannot disprove (Q2-int), since the amplitude can be made to vanish at any one point.
 \end{quote}
@@ -138,6 +145,12 @@ Paper: Curated by Paata Ivanisvili, \emph{The quasiconformal factorization of Na
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
 Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412.
+\bibitem{AM94} G.~Alessandrini, R.~Magnanini, \emph{Elliptic equations in divergence form, geometric critical points of solutions, and
+Stekloff eigenfunctions}, SIAM J.\ Math.\ Anal.\ \textbf{25} (1994), no.~5, 1259--1268; DOI 10.1137/S0036141093249080.
+\bibitem{Ale98} G.~Alessandrini, \emph{On Courant's nodal domain theorem}, Forum Math.\ \textbf{10} (1998), no.~5, 521--532;
+DOI 10.1515/form.10.5.521.
+\bibitem{Ale12} G.~Alessandrini, \emph{Strong unique continuation for general elliptic equations in 2D}, J.\ Math.\ Anal.\ Appl.\ \textbf{386}
+(2012), 669--676; arXiv:1004.4527.
 \bibitem{Ahl} L.~Ahlfors, \emph{Lectures on quasiconformal mappings}, Van Nostrand, Toronto, 1966.
 \bibitem{Ast} K.~Astala, \emph{Area distortion of quasiconformal mappings}, Acta Math.\ \textbf{173} (1994), 37--60.
 \bibitem{LMNN25} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The Landis conjecture on exponential

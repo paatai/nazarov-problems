@@ -59,7 +59,7 @@ In 8.3 the last step uses [AT15, Theorem 7.1] with p=1, whose proof is only sket
 **Lemma A.4.** Let p>=0, let μ be a finite Borel measure on R^d, θ(x,r)=μ(B(x,r))r^{-n}. Suppose that for μ-a.e. x: limsup_{r->0}θ(x,r)>0 and ∫_0^1β_{μ,2}(x,r)^2θ(x,r)^pdr/r<∞. Then liminf_{r->0}θ(x,r)>0 for μ-a.e. x. Consequently ∫_0^1β_{μ,2}(x,r)^2dr/r<∞ for μ-a.e. x.
 
 *Proof.* Suppose that the set where liminf_{r->0}θ(x,r)=0 has positive measure. Then there are a_0>0 and a compact set F_0 with μ(F_0)>0 such that on F_0: liminf θ(x,r)=0, limsup θ(x,r)>a_0, and ∫_0^ϱβ_{μ,2}(x,r)^2θ(x,r)^pdr/r->0 uniformly as ϱ->0 (Egorov).
-Let c(d) be the constant of the theorem and choose κ in (0,1) with κ<200^{-n}a_0 and 2^{n+1}c(d)κ<100^{-n}a_0/3. Choose r_*>0 such that ∫_0^{r_*}β_{μ,2}(x,r)^2θ(x,r)^pdr/r<=κ^{p+1} for x in F_0. Let x_0 be a point of density of F_0 with respect to μ.
+Let c(d) be the constant of the theorem and choose κ in (0,1) with κ<200^{-n}a_0 and 2^{n+1}c(d)κ<100^{-n}a_0/3. Choose r_* in (0,1] such that ∫_0^{r_*}β_{μ,2}(x,r)^2θ(x,r)^pdr/r<=κ^{p+1} for x in F_0. Let x_0 be a point of density of F_0 with respect to μ.
 There is r_0 with 200r_0<=r_*, θ(x_0,r_0)>a_0 and μ(F_0∩B(x_0,r_0))>=μ(B(x_0,r_0))/2. Take a compact F_1 ⊂ F_0∩B(x_0,r_0) with μ(F_1)>=a_0r_0^n/3, and put R=100r_0.
 Let x in F_1. For 2r_0<=r<=2R, B(x_0,r_0) ⊂ B(x,r), so θ(x,r)>=a_0(r_0/r)^n>=200^{-n}a_0>κ. Let ϱ(x)=sup{r in (0,2R]: θ(x,r)<=κ}. As liminf_{r->0}θ(x,r)=0, ϱ(x)>0; and ϱ(x)<=2r_0=R/50. By left continuity of r->μ(B(x,r)), θ(x,ϱ(x))<=κ. For ϱ(x)<r<=2R, θ(x,r)>κ, hence
 

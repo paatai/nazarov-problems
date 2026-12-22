@@ -107,8 +107,10 @@ $c<\operatorname{Area}\{\varphi_\lambda>0\}/\operatorname{Area}\{\varphi_\lambda
 \emph{Upper bounds}: $C\lambda^{\alpha(n)}$ with an unspecified $\alpha(n)>1/2$ in every dimension (Logunov
 \cite{Log18a}); on surfaces $C\lambda^{3/4-\beta}$ with a small $\beta>0$ (Logunov--Malinnikova \cite{LM18}), improving
 the classical $C\lambda^{3/4}$ (Donnelly--Fefferman \cite{DF90}, Dong \cite{Dong92}); the sharp $C\sqrt\lambda$ for
-real-analytic metrics (Donnelly--Fefferman \cite{DF88}). For Gevrey-class $G^s$ and Denjoy--Carleman metrics only
-$C\lambda^{p_s/2}$ with some $p_s\in(1,s)$ is known (Hezari \cite{Hez23}; Linfeng Li \cite{Li26}, Nov.~2026).
+real-analytic metrics (Donnelly--Fefferman \cite{DF88}). Between the analytic and the smooth case: for metrics of Gevrey
+class $G^s$, $s>1$, the bound $C\lambda^{s/2}$ of Hezari \cite[Theorem~1.1]{Hez23} and the bound $C\lambda^{p_s/2}$ of Linfeng Li
+\cite[Theorem~2.1]{Li26} (preprint), where $p_s\in(1,s)$ stays bounded as $s\to\infty$; for some quasianalytic Denjoy--Carleman
+classes the sharp order up to a power of $\log\lambda$ (\cite[Theorem~1.2]{Hez23}, \cite[Theorem~2.2]{Li26}).
 \item \emph{Sharp bounds in flat domains} (Dirichlet eigenfunctions of the Euclidean Laplacian): $C^1$ domains and
 Lipschitz domains with small local Lipschitz constant (LMNN \cite{LMNN21}), quasiconvex Lipschitz domains (Zhu--Zhuge
 \cite{ZZ26}), polytopes (Cai--Zhuge \cite{CZ24}).
@@ -117,19 +119,26 @@ the mean growth exponent on surfaces, which justifies the reformulation (7.1) of
 \item \emph{Weak NPS form}: known for real-analytic metrics (Donnelly--Fefferman). For smooth metrics only its consequence,
 quasi-symmetry on closed surfaces, is announced, by Logunov--Nazarov \cite{LN} (cited as ``to appear'' in
 \cite{MW26}); quasi-symmetry alone does not give the weak doubling-index statement.
-\item \emph{Claimed solution (why UNCLEAR).} Three AI-generated preprints, released on 6~October 2026 with an AI developer as the only
-(organizational) author, claim to settle the question: \cite{AIs} (Theorem~1.1: $\mathcal H^1(Z_u)\le C(M,g)\sqrt\lambda$ for every
+\item \emph{Claimed, unrefereed (why UNCLEAR).} Three manuscripts without named human authors (an organization is given as the only author;
+automated assistance is disclosed), released on 6~October 2026, claim to settle the question: \cite{AIs} (Theorem~1.1:
+$\mathcal H^1(Z_u)\le C(M,g)\sqrt\lambda$ for every
 eigenfunction on every closed $C^\infty$ surface) and \cite{AI34,AIpl} (counterexamples in every dimension $n\ge3$: $C^\infty$ metrics on
 $S^3$, arbitrarily close to the round metric, and on $S^2\times T^2$, with eigenfunctions $u_k$ such that
 $\mathcal H^{n-1}(Z_{u_k})/\sqrt{\lambda_k}\to\infty$; a metric on $S^4\times S^1$ with $\mathcal H^4(Z_u)\ge\lambda^{1/2+\varepsilon_0}$ along a
 sequence; products give all higher dimensions). If correct, Yau's upper bound holds on surfaces and fails in every dimension $n\ge3$.
-They are unrefereed; proof-assistant formalizations are reported, but as of 20~December 2026 no specialist had publicly reported
-checking the proofs. A further AI-generated preprint (December 2026) claims the surface bound on surfaces with boundary. Under the
-project's policy for such claims the status is UNCLEAR (literature re-check of 21~December 2026).
-\item \emph{Most recent confirmation of openness} (before the claims of October 2026): Z.~Wang, arXiv:2609.11444 v2 (Sep.~2026) \cite{Wang26}: ``The upper
-bound direction of Yau's conjecture remains open''; Kenig--Zhao, La Matematica (Apr.~2026) \cite{KZ26}: ``Lower bound:
-$c_1\sqrt\lambda$, upper bound: $\lambda^c$ (Logunov)''. No proof for smooth metrics was found (searches of
-Dec.~6, 2026).
+They are unrefereed; proof-assistant formalizations are reported, but as of 21~December 2026 no specialist had publicly reported
+checking the proofs. A further unrefereed manuscript \cite{Goel26} claims the surface bound on smooth surfaces with boundary. Because these claims
+have not been confirmed independently, the status is UNCLEAR.
+\item \emph{A related theorem, and a first use of the claims.} Xie and Zhang \cite[Theorem~1.1]{XZ26} (preprint) prove the analogous bound
+$\mathcal H^1(Z_u)\le C\sigma$ for the interior nodal set of Steklov eigenfunctions ($\Delta u=0$, $\partial_\nu u=\sigma u$ on the boundary)
+on every smooth compact surface with boundary. Their proof does not use the manuscripts above, and it does not imply Yau's bound for
+Laplace eigenfunctions. In their introduction they do rely on \cite{AI34}: ``For $d\ge4$, by taking products with an interval and flat
+tori, the smooth Laplace counterexamples in [34] rule out both conjectured linear upper bounds \dots\ for general smooth metrics'' ([34] is
+\cite{AI34}; the bounds are those for the interior and boundary nodal sets of Steklov eigenfunctions in dimension $d$). They do not say
+that they checked the proofs.
+\item \emph{Most recent confirmation of openness} (before the claims of October 2026): Z.~Wang \cite{Wang26} (version~2, September 2026):
+``The upper bound direction of Yau's conjecture remains open''; Kenig--Zhao \cite{KZ26} (April 2026): ``Lower bound:
+$c_1\sqrt\lambda$, upper bound: $\lambda^c$ (Logunov)''.
 \end{itemize}
 
 \section{Our progress}
@@ -162,7 +171,7 @@ lower bound in Yau's conjecture}, Ann.\ of Math.\ \textbf{187} (2018), 241--262.
 \bibitem{LM18} A.~Logunov, E.~Malinnikova, \emph{Nodal sets of Laplace eigenfunctions: estimates of the Hausdorff measure
 in dimensions two and three}, Oper.\ Theory Adv.\ Appl.\ \textbf{261} (2018), 333--344.
 \bibitem{Hez23} H.~Hezari, \emph{Upper bounds on the size of nodal sets for Gevrey and quasianalytic Riemannian
-manifolds}, Comm.\ Math.\ Phys.\ (2023); arXiv:2205.00398.
+manifolds}, Comm.\ Math.\ Phys.\ \textbf{404} (2023), 1341--1359; arXiv:2205.00398.
 \bibitem{Li26} L.~Li, \emph{Upper bounds for nodal sets of Laplace eigenfunctions on Denjoy--Carleman manifolds},
 arXiv:2611.37097 (2026).
 \bibitem{ZZ26} J.~Zhu, J.~Zhuge, \emph{Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains}, Adv.\
@@ -177,12 +186,16 @@ polytopes}, arXiv:2403.00279 (2024).
 arXiv:2609.11444 (2026).
 \bibitem{KZ26} C.~Kenig, Z.~Zhao, \emph{Interior and boundary unique continuation}, La Matematica (2026), DOI
 10.1007/s44007-026-00218-9.
-\bibitem{AIs} \emph{Sharp nodal length on smooth surfaces}, AI-generated preprint (organizational author), 6 October 2026,
-DOI 10.83295/hjra-nn68; unrefereed.
-\bibitem{AI34} \emph{Smooth counterexamples to Yau's nodal upper bound in dimensions three and four}, AI-generated preprint (same
-source), 6 October 2026, DOI 10.83295/duty-da3s; unrefereed.
-\bibitem{AIpl} \emph{Power-law violations of Yau's nodal upper bound}, AI-generated preprint (same source), 6 October 2026,
-DOI 10.83295/pfjx-26d3; unrefereed.
+\bibitem{AIs} \emph{Sharp nodal length on smooth surfaces}, manuscript without named human authors, 6 October 2026,
+DOI 10.83295/hjra-nn68; unrefereed, automated assistance disclosed.
+\bibitem{AI34} \emph{Smooth counterexamples to Yau's nodal upper bound in dimensions three and four}, same source, 6 October 2026,
+DOI 10.83295/duty-da3s; unrefereed, automated assistance disclosed.
+\bibitem{AIpl} \emph{Power-law violations of Yau's nodal upper bound}, same source, 6 October 2026,
+DOI 10.83295/pfjx-26d3; unrefereed, automated assistance disclosed.
+\bibitem{Goel26} D.~Goel, \emph{Yau's nodal conjecture holds on smooth surfaces with boundary}, 17 December 2026,
+DOI 10.5281/zenodo.25323553; unrefereed, automated assistance disclosed by the author.
+\bibitem{XZ26} G.~Xie, C.~Zhang, \emph{Sharp bounds for nodal sets of Steklov eigenfunctions on smooth surfaces}, arXiv:2610.28391v2
+(1 November 2026), preprint.
 \end{thebibliography}
 }
 \end{document}

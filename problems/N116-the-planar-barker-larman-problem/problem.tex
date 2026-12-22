@@ -33,8 +33,8 @@
 \noindent\textbf{Area:} Convex and geometric analysis.\\
 \textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit ball:
 proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv.
-Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version; \S7,
-Problem~5, p.~22 (page numbers of the authors' preprint) \cite{ANRY23}. The problem is from J.~A.~Barker, D.~G.~Larman,
+Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version (authors' preprint:
+\url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf}); \S7, Problem~5, p.~22 of the preprint \cite{ANRY23}. The problem is from J.~A.~Barker, D.~G.~Larman,
 Discrete Math. \textbf{241} (2001), 79--96 \cite{BL01}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- the Poncelet maps of two
@@ -75,7 +75,8 @@ question is open also for bodies close to a disc.
 Barker and Larman posed the question in every dimension: if convex bodies $K,L\subset\R^n$ contain $tB^n$ in their
 interiors and $\mathrm{vol}_{n-1}(K\cap H)=\mathrm{vol}_{n-1}(L\cap H)$ for every hyperplane $H$ tangent to $tB^n$, is
 $K=L$? In terms of the parallel section function $A_{K,\theta}(s)=\mathrm{vol}_{n-1}(K\cap(\theta^\perp+s\theta))$ the
-condition reads $A_{K,\theta}(t)=A_{L,\theta}(t)$ for all $\theta\in S^{n-1}$ \cite{FRSY26}.
+condition reads $A_{K,\theta}(t)=A_{L,\theta}(t)$ for all $\theta\in S^{n-1}$ \cite{FRSY26}. For $n=4$ a December 2026 preprint gives
+a negative answer in which one of the two bodies is a ball \cite{Had26b} (Section~\ref{sec:prev}); in the plane this cannot happen.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -90,7 +91,9 @@ have the same number of vertices $N(K)$, and in a counterexample $N(K_1)$ and $N
 equal if the condition holds for all lines at distance between $1-\varepsilon$ and $1$ from the origin; a similar result
 holds in odd dimensions; for sections by subspaces of codimension larger than $1$ the problem is solved affirmatively;
 in odd dimensions, equality of the parallel section functions for infinitely many values of $t$ implies $K=L$.
-\item \textbf{Special classes.} Polytopes in $\R^n$: positive answer, Yaskin \cite{Yas11}. Two discs: in $\R^2$ the answer is
+\item \textbf{Special classes.} Polytopes in $\R^n$: positive answer, Yaskin \cite{Yas11}; for polygons in the plane, and more general
+symmetric inner bodies in place of the disc, this was proved earlier by Xiong, Ma and Cheung \cite{XMC08} (as quoted in
+\cite[\S1]{MM16}). Two discs: in $\R^2$ the answer is
 positive if the condition holds for two discs, neither contained in the other (Yaskin--Zhang \cite{YZ17}). Dimension $3$
 with $K_2=rB^3$ and equal volumes: Yaskin--Yaskina \cite{YY15}. A polygon is uniquely determined by the lengths of its
 sections by lines supporting a piecewise-analytic hedgehog in its interior (Matthews \cite{Mat26}).
@@ -98,13 +101,24 @@ sections by lines supporting a piecewise-analytic hedgehog in its interior (Matt
 the origin in their interiors, $a=\min_{u\in S^{n-1}}\min\{\rho_K(u),\rho_L(u)\}$, and $A_{K,\theta}(t)=A_{L,\theta}(t)$
 for all $\theta$ and all $t$ in an infinite set $T\subset(-a,a)$ with an accumulation point in $(-a,a)$, then $K=L$.
 This answers Barker--Larman's question for even dimensions.
-\item \textbf{Constant sections in $\R^4$.} Haddad--Ryabogin \cite{HR26}: a symmetric convex body of revolution in $\R^4$
+\item \textbf{An infinitesimal version.} Makai and Martini \cite[Theorem~1]{MM16}: let $K$ be a convex body with $C^2_+$ boundary and
+$K^t\supset K$, $K^0=K$, a $C^2$ family of bodies. The first-order behaviour, as $t\to0$, of the volumes of the sections of $K^t$ by the
+tangent hyperplanes of $K$ determines the derivative of the radial function of $K^t$ at $t=0$. Here the outer body shrinks to the inner
+one, so this does not concern bodies near a disc of radius $R>1$.
+\item \textbf{Constant sections in $\R^4$ and $\R^3$.} Haddad--Ryabogin \cite{HR26}: a symmetric convex body of revolution in $\R^4$
 containing $B^4$ whose sections by hyperplanes tangent to $B^4$ have constant area $A$ is a ball, provided
 $\frac1\pi\arctan((3A/(4\pi))^{1/3})$ satisfies certain continued-fraction conditions; the set of such $A$ has positive
 Hausdorff dimension. Haddad \cite{Had26} gives an approximate counterexample in $\R^4$: for $\lambda_0=4\sqrt3\,\pi$ there
 are convex bodies $K_{\lambda,N}$ whose tangent sections have area within $c|\lambda-\lambda_0|^{N+1}$ of $\lambda$ while
 outradius minus inradius exceeds $C|\lambda-\lambda_0|$; for instance a body with outradius and inradius differing by more
 than $0.176$ whose section areas oscillate by less than $3\times10^{-7}$. Convergence as $N\to\infty$ is left open.
+An exact counterexample in $\R^4$ is the subject of Haddad's preprint \cite[Theorem~1.1]{Had26b} (19~December 2026; unrefereed;
+computer-assisted proof by a KAM scheme in interval arithmetic; automated assistance disclosed by the author): there is a convex body of
+revolution $K\subset\R^4$, symmetric about the origin, with $B^4\subset\operatorname{int}K$ and a real-analytic meridian curve of positive
+curvature, which is not a ball, while all its sections by hyperplanes tangent to $B^4$ have the same volume. So Barker--Larman's
+question has a negative answer in dimension $4$ if this proof is correct. An analogous statement in $\R^3$ is claimed in
+\cite{Che26} (unrefereed; automated assistance disclosed by the author). These bodies are compared with a ball. In the plane a body with
+constant tangent chords is a disc (first item), so they say nothing about the planar problem for two bodies.
 \item \textbf{Linearization at a disc} (catalogue remark): for bodies close to the disc of radius $R>1$, the linearized
 operator is $f\mapsto f(\theta+\beta)+f(\theta-\beta)$ with $\cos\beta=1/R$; its multiplier on frequency $m$ is
 $2\cos(m\beta)$. It is invertible if $\beta/\pi=p/q$ with $q$ odd, has an infinite kernel if $q$ is even, and has small
@@ -199,8 +213,8 @@ most three components is known in substance. The linearization at discs is the c
 versus irrational dichotomies are classical in neighbouring characterizations of the disc, e.g.\ by isoptics. New as far as we can tell
 (searches of both hostile audits, December 2026): the kernel statement (3) for general bodies, the rigidity (2), and the rigorous planar
 near-counterexamples (4) with their consequence for stability. The nearest constructions compare one body with a ball in higher
-dimensions: Haddad's approximate counterexample in $\R^4$ \cite{Had26}, and an unrefereed 2026 preprint that claims an exact
-counterexample in $\R^3$. Item (4) replaces the numerical near-counterexamples of our first pass (defects of about $10^{-13}$ to $10^{-15}$
+dimensions: Haddad's approximate and exact counterexamples in $\R^4$ \cite{Had26,Had26b}, and an unrefereed 2026 preprint that claims an
+exact counterexample in $\R^3$ \cite{Che26}. Item (4) replaces the numerical near-counterexamples of our first pass (defects of about $10^{-13}$ to $10^{-15}$
 in double precision) by certified ones.
 
 \noindent\emph{Still open:} the question itself. An exact counterexample near the certified bodies, i.e.\ a centrally symmetric $K\neq
@@ -215,6 +229,8 @@ on the number of boundary intersections, uniqueness near the discs $\sec\beta\,B
 certification of the numerical candidates $(K,-K)$ near $\frac2{\sqrt3}B$.
 \end{quote}
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 {\raggedright
 Audit record: \texttt{targets/barker-larman-planar/AUDIT.md} (first pass, and ``Phase~2'').\\
 Paper: Curated by Paata Ivanisvili, \emph{The planar Barker--Larman problem: rigidity near odd discs and rigorous near-counterexamples} (\texttt{paper/barker-larman-planar/main.pdf}, 14~pp.; final, passed two independent paper audits).\par}
@@ -225,16 +241,24 @@ ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Co
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 \bibitem[BL01]{BL01} J.~A.~Barker, D.~G.~Larman, \emph{Determination of convex bodies by certain sets of sectional volumes},
 Discrete Math. \textbf{241} (2001), 79--96, DOI 10.1016/S0012-365X(01)00111-X.
+\bibitem[Che26]{Che26} S.~Chen, \emph{A counterexample to the Barker--Larman problem in dimension three}, Hexagon 2611.00442v1
+(15~November 2026), \url{https://hexagonmath.org/2611.00442v1}.
 \bibitem[FRSY26]{FRSY26} A.~Fish, D.~Ryabogin, W.~R.~Sun, V.~Yaskin, \emph{On determination of convex bodies by their
 section functions}, arXiv:2610.10229 (2026).
 \bibitem[Had26]{Had26} J.~Haddad, \emph{An approximate counterexample to the Barker--Larman problem in dimension $4$},
 arXiv:2609.10257 (2026).
+\bibitem[Had26b]{Had26b} J.~Haddad, \emph{A convex counterexample to the Barker--Larman problem in dimension $4$},
+arXiv:2612.32525v1 (19~December 2026).
 \bibitem[HR26]{HR26} J.~Haddad, D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, arXiv:2605.00299
 (2026).
+\bibitem[MM16]{MM16} E.~Makai,~Jr., H.~Martini, \emph{Unique local determination of convex bodies}, Acta Math. Hungar.
+\textbf{150} (2016), 176--193, DOI 10.1007/s10474-016-0640-z; arXiv:1602.00959.
 \bibitem[Mat26]{Mat26} B.~Matthews, \emph{Hedgehog reconstruction of polygons: non-central sections and slabs}, Canad.
 Math. Bull. (2026), DOI 10.4153/S0008439526102355.
 \bibitem[San51]{San51} L.~A.~Santal\'o, \emph{Dos propiedades caracter\'isticas de los c\'irculos sobre la superficie
 esf\'erica}, Math. Notae \textbf{11} (1951), 73--78.
+\bibitem[XMC08]{XMC08} G.~Xiong, Y.-w.~Ma, W.-s.~Cheung, \emph{Determination of convex bodies from $\Gamma$-section functions},
+J.~Shanghai Univ. \textbf{12} (2008), no.~3, 200--203.
 \bibitem[Yas11]{Yas11} V.~Yaskin, \emph{Unique determination of convex polytopes by non-central sections}, Math. Ann.
 \textbf{349} (2011), 647--655, DOI 10.1007/s00208-010-0538-y.
 \bibitem[YY15]{YY15} V.~Yaskin, M.~Yaskina, \emph{Thick sections of convex bodies}, Adv. in Appl. Math. \textbf{71}

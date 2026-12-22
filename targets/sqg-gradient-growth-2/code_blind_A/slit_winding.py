@@ -6,11 +6,11 @@ u = grad^perp psi, psi = Lambda^{-1} Theta, with the datum
         Theta_0 = cos(x2) * (1 - sum_j chi((x1 - pi*j)/W)).
 Printed at several times:
   grad   max |grad Theta|
-  stab   ||Theta - A cos x2||^2 / (2 ||Theta_0^perp||^2)      (section 3.2: must be <= 1)
+  stab   ||Theta - A cos x2||^2 / (2 ||Theta_0^perp||^2)      (bound (3.3): must be <= 1)
   A      coefficient of cos x2
   psi0   psi(O,t), O = (0,0)
   ident  -(1/2pi) * int_S u . grad(alpha) dx, S = {|x2| <= pi/2}, alpha = arg sin((x1+i x2)/2)
-         (identity (3.6): must be equal to psi0)
+         (Lemma 3.1: must be equal to psi0)
   u(O), u2 on {x2 = pi/2}: must vanish (symmetries)
 Usage: python3 slit_winding.py N W kappa T
 """
