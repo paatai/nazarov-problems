@@ -1,0 +1,39 @@
+Curated by Paata Ivanisvili
+
+Lemma 2: max of (sup_J/sup_E)^(1/2n) / (8|J|/|E|) = 0.1824 (must be <= 1)
+kappa=0.5: levels with q=1/2 needed 33930;  excess over kappa=1/2 grows like loglog: loglog(1/kappa)=0.53
+kappa=0.001: levels with q=1/2 needed 33935;  excess over kappa=1/2 grows like loglog: loglog(1/kappa)=2.07
+kappa=1e-10: levels with q=1/2 needed 33939;  excess over kappa=1/2 grows like loglog: loglog(1/kappa)=3.18
+kappa=1e-50: levels with q=1/2 needed 33944;  excess over kappa=1/2 grows like loglog: loglog(1/kappa)=4.75
+kappa=1e-150: levels with q=1/2 needed 33948;  excess over kappa=1/2 grows like loglog: loglog(1/kappa)=5.85
+lambda=n^0.5: n_0=567, S=0.0840, sum a_j = 0.5645  (needed <= pi/2 = 1.5708)
+lambda=n/log^2 n: n_0=1912, S=0.0975, sum a_j = 0.5670  (needed <= pi/2 = 1.5708)
+lambda=5: n_0=75, S=0.0667, sum a_j = 0.9587  (needed <= pi/2 = 1.5708)
+
+== constants.py
+ok   16/pi*sqrt2<8
+ok   log2<=0.14*5
+ok   9e^{-2.5}<1
+ok   9e^{-5}<=1 (ii)
+ok   5sqrt2+e^{-2.5}<=9
+ok   432e/3<400
+ok   66*81<5400
+ok   log(4R)<=0.83R at R=3 and decreasing ratio
+ok   16e*0.83<=37
+ok   16e*27*log12<2920
+ok   log(5400/132)>3.7
+ok   (400/66)log(y)y^2/144<=y^3, y>=12
+ok   1/log(4/3)<=3.48, 3/3.7<1
+ok   1+5400pi+4<=17000
+ok   8/0.86<=10
+ok   log4+.2<1.6<=7.5*.215
+ok   25/12<=2.1
+ok   2.1+17.5*17000<=3e5, 122.5<=123
+ok   24pi<=76, 256pi<=805
+ok   log(2/0.99)<=0.71<=log128
+ok   1-e^{-5}>0.99
+ok   e(0.2+(3log49+4)/49)<1.42<pi/2
+ok   2log13>=5
+ok   4/(2pi*50^2)<=1
+ok   1/pi-1e-6>=1/4
+max of S/(2.1+17.5 sum qb_k) on random sequences: 0.227 (must be <=1)
