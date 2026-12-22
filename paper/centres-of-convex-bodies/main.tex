@@ -136,6 +136,8 @@ For the diameter let $\Delta_d$ be the supremum of $|g-o|/\diam K$ over all conv
 
 The three sizes lead to three kinds of extremal bodies. For the circumradius they are thin neighbourhoods of a planar figure with two antipodal contact points, for the mean width they are thin cones, close to a segment, and for the diameter in high dimensions they have at least about $\frac d2$ contact points and $\diam K\approx\sqrt2\,R$.
 
+\emph{Remark on dimension three.} We have $|g-o|<\frac12c_3\diam K$ for every convex body $K\subset\R^3$. By Theorem~\ref{t:diam}(a) this means $\Delta_3=\frac12c_3=0.29854\ldots$, in analogy with Eggleston's theorem $\Delta_2=\frac12c_2$. So for $d=3$ the dash in this entry of Table~\ref{tab} can be replaced by $\frac12c_3$. The proof, which contains a rigorous computation, is not part of this paper; it is in \cite{N121}.
+
 \subsection{Two more inequalities}
 The proofs give two statements that are more precise than the table.
 
@@ -1118,9 +1120,9 @@ d(1-|g|)=d\,\E y\ge\E\,\omega+\tfrac d2\,\E|q|^2\ge\E[\omega+a\xi]-\tfrac12a^2T\
 Let $a=1+u$ with $u=\frac{2-T}{60}\in[-\frac12,\frac1{60}]$. As $\sqrt{1+u}-1\ge\frac u2-\frac{u^2}2$ and $T\le30$, the left side is at least $(2-T)u-17u^2=\frac{43}{3600}(2-T)^2$. So $T=2+o(1)$. This means $D=\sqrt2\,(1+\frac Td)^{1/2}=\sqrt2\,(1+\frac{1+o(1)}d)$. If a finite set of $N$ contact points has $o$ in its convex hull, then $N\ge1+\frac1\delta=1+\frac dT=(\frac12-o(1))d$ by Lemma~\ref{l:eig}(c).\qed
 
 \section{Open questions}\label{s:open}
-The dashes in Table~\ref{tab} are open. In detail:
+The dashes in Table~\ref{tab} are open, except for the diameter in the row $g$, $o$ if $d=3$ (see the remark after Theorem~\ref{t:diam}). In detail:
 \begin{itemize}
-\item \emph{The centroid and the circumcentre.} The value of $\Delta_d$ for every fixed $d\ge3$; for $d\ge5$ it is not $\frac12c_d$. The sharp constant for the mean width is not known for $d=2$, where it is larger than $\frac\pi{12}$, and for $d=3$. In the latter case it is at least $\frac12$ and at most $c_3=0.5970\ldots$, by Theorem~\ref{t:radius} and $\wb(K)\ge R$.
+\item \emph{The centroid and the circumcentre.} The value of $\Delta_d$ for every fixed $d\ge4$; for $d\ge5$ it is not $\frac12c_d$. The sharp constant for the mean width is not known for $d=2$, where it is larger than $\frac\pi{12}$, and for $d=3$. In the latter case it is at least $\frac12$ and at most $c_3=0.5970\ldots$, by Theorem~\ref{t:radius} and $\wb(K)\ge R$.
 \item \emph{The boundary centroid and the circumcentre}, relative to the diameter, the mean width and the circumradius. For the circumradius the best constant is at most $1-\frac1{2d}$: if $o=0$ and $R=1$, then $2d\,\ip bu<(2d-1)\hp-\hm\le2d-1$ by the end of Section~\ref{ss:MR}. For $d\ge3$ it is at least $c_{d-1}$; consider thin cylinders over $(d-1)$-dimensional bodies.
 \item \emph{The Steiner point}: relative to the diameter, the mean width and the circumradius against the two centroids; relative to the diameter and the circumradius against an incentre and the circumcentre for $d\ge3$; and relative to the mean width against the circumcentre. For the mean width Theorem~\ref{t:more}(b) gives the upper bound $\frac1{2\gamma_d}$ in all cases. For the pair $s$, $i$ and $R$ the best constant is at least $1.1153\ldots$ if $d\ge3$, and not $1$ as in the plane. Indeed, let $L\subset\R^{d-1}$ be a convex body, $x\in L$, and let $K_\eps$ be the convex hull of $L\times\{0\}$ and $B((x,0),\eps)$. As $K_\eps$ lies in a slab of width $2\eps$, $(x,0)$ is an incentre. By \eqref{e:sx} $s(K_\eps)\to(s(L),0)$ for $\eps\to0$, because the projection of $\theta$ to $\R^{d-1}$ has a uniformly distributed direction. So the best constant is at least the supremum of $|s(L)-x|/R(L)$. For $d=3$ this is the number of \cite{DK}; for $d\ge4$ let $L$ tend to a planar body.
 \end{itemize}
@@ -1159,6 +1161,9 @@ B. Gonz\'alez Merino, B. Mar\'in Gimeno and M. Runge, \emph{On the Perelman--Puk
 
 \bibitem{Iva}
 Curated by Paata Ivanisvili, \emph{The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds}, companion preprint, 2026.
+
+\bibitem{N121}
+Curated by Paata Ivanisvili, \emph{Other size functionals and other pairs of centres (Croft--Falconer--Guy A25 in general)}, problem sheet N121 of a collection of open problems found in the papers of F.~Nazarov, December 2026. The proof for $d=3$ is in the folder \texttt{targets/centroid-circumcentre-diameter} of the collection.
 
 \bibitem{Joh}
 F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292, DOI 10.1109/TC.2017.2690633.

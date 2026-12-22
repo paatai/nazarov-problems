@@ -4,8 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-22 December 2026, 14:09 PT. 26 pages.
-`main.tex` md5 20904f098013551c1e0e2a39de36e9e0; `main.pdf` md5 f9c603f9739e034a16a043e102d86e62.
+22 December 2026, 14:32 PT. 26 pages.
+`main.tex` md5 a17707275490ab1e39f966c4a76a98ae; `main.pdf` md5 6908b55078d51d85c7ce61e6a827f4d1.
 Compiled three times without errors, warnings, undefined references or overfull boxes.
 Older paper on this problem: `paper/centers-mean-width` (cited, not repeated).
 
@@ -23,6 +23,7 @@ The audited version was draft 1 (13:12 PT, `main.tex` md5 cbcfca89246f3fc5b3ab90
 * Audit 1, M2, asks to delete "Lemma 1.3" in the citation of Dekster, because no source for the number was known. Audit 2 found one: arXiv:2509.05028, Section 1, cites the inequality as "Lem. 1.3 (5)". The number stays, and both sources are cited.
 * Audit 1, M3, and audit 2, fixes 3 and 6: instead of the short sentences the full text of the first optional addition of audit 1 is used (complete proof and sharpness). Both auditors had found the proof independently.
 * Second optional addition of audit 1: included in a shorter form. Second check by auditor 2: proof read line by line; the number 1.1153 computed again; one example in R^3 computed.
+* The remark on d = 3 after Theorem 4 and the change of the first item of Section 9 are not in the audits; they follow the order for the merge. Exact text: the paragraph "Remark on dimension three" after Theorem 4; in Section 9 the first sentence and "for every fixed d >= 4"; reference [11].
 
 ## Contents
 * Theorem 1: table of the ten pairs of the five centres (width, diameter, mean width, circumradius).
@@ -32,7 +33,7 @@ The audited version was draft 1 (13:12 PT, `main.tex` md5 cbcfca89246f3fc5b3ab90
 * Theorem 5: two more precise inequalities (boundary centroid; Steiner point against every point of K).
 * End of Section 3.3 (added at the merge): Sz.-Nagy's bound for the boundary centroid in every dimension, with sharpness.
 * Section 9, third item (added at the merge): for s, i and R the best constant is at least 1.1153... if d >= 3.
-* The case d = 3 relative to the diameter (`targets/centroid-circumcentre-diameter`) is not mentioned; it was not confirmed when the audits were merged. If it is confirmed later, one remark after Theorem 4 is enough, and the first item of Section 9 changes.
+* The case d = 3 relative to the diameter (`targets/centroid-circumcentre-diameter`) is mentioned in one remark after Theorem 4, with a reference to the target and without a proof. It was not part of the paper audits. At 14:31 PT both check reports of the target were final and positive (hostile audit e5696448545c72f94445f1d81db59535: VALID WITH FIXES, both minor, the statement does not change; blind reconstruction f10c6df3c25201a81e7a3a660535b462: VALID, complete proof with an own program); its `AUDIT.md` was not written yet.
 
 ## Sources (md5 of the versions used)
 | section | source |

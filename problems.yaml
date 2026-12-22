@@ -4069,7 +4069,7 @@ problems:
   - local rigidity
   - bodies of revolution
   recorded: '2026-12-09 05:14 PT'
-  recorded_commit: '78051ddf'
+  recorded_commit: '95d16db2'
   paper: bonnesen-sections
 - id: N111
   slug: gr-nbaum-s-inequality-for-sections-fradelizi-mey
@@ -4162,7 +4162,7 @@ problems:
   - projection bodies
   - counterexample in dimension three
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '941d2912'
+  recorded_commit: '95d16db2'
 - id: N113
   slug: the-eighth-busemann-petty-problem
   title: the eighth Busemann–Petty problem
@@ -4214,7 +4214,7 @@ problems:
   - bodies of revolution
   - computer-assisted proof
   recorded: '2026-12-21 16:12 PT'
-  recorded_commit: '941d2912'
+  recorded_commit: '95d16db2'
 - id: N114
   slug: gardner-s-problem-7-6-existence-constant-perimet
   title: 'Gardner''s Problem 7.6 (existence): constant perimeters of central sections'
@@ -5036,7 +5036,7 @@ problems:
   - pseudocontinuation
   - prediction theory
   recorded: '2026-12-21 22:56 PT'
-  recorded_commit: '78051ddf'
+  recorded_commit: '95d16db2'
 - id: N135
   slug: can-l-log-converge-for-a-polygon-with-an-irratio
   title: Can L_λ/log²λ converge for a polygon with an irrational slope?
@@ -7823,7 +7823,7 @@ problems:
   - finite clusters
   - surface-order bound
   recorded: '2026-12-21 22:49 PT'
-  recorded_commit: '43ca016c'
+  recorded_commit: '95d16db2'
 - id: N211
   slug: countable-value-sets-and-unbounded-weights
   title: Countable value sets and unbounded weights
