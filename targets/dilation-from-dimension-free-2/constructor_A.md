@@ -201,8 +201,10 @@ No violation of $\nu(A)\ge\nu(D)^\delta$ was found.
 
 ## 12. Proposed sheet text (LaTeX), to be placed first in "Our progress"
 
+The preamble of the sheet needs the line `\newtheorem{theorem}{Theorem}` (it is not there now). With it and the bibliography entry below, the text was compiled inside a copy of the sheet without errors.
+
 ```latex
-\textbf{The dimension-free inequality does not give more than itself in a fixed dimension.} Fix $\delta\in(0,1)$. Write (LC) for the inequality $\nu(A)\ge\nu(A_\delta)^\delta$ for all log-concave
+\textbf{From (1.1) to (1.3): one property of $A_\delta$ decides.} Fix $\delta\in(0,1)$. Write (LC) for the inequality $\nu(A)\ge\nu(A_\delta)^\delta$ for all log-concave
 probability measures $\nu$ on open convex sets, in all dimensions.
 \begin{theorem}\label{t:pairs}
 Let $n\ge1$. \textup{(a)} For all $u\in(0,1)$ and $\varepsilon>0$ there are Borel sets $D\subset A\subset(0,1)^n$ with $|D|=u$ and $|A|\le u^\delta+\varepsilon$ such that $\nu(A)\ge\nu(D)^\delta$ for
@@ -217,16 +219,24 @@ and all log-concave probability measures $\nu$ on $[y,z]$. Then $A_\delta\subset
 convex subsets and with liftings $\tilde K\cap P^{-1}(A)$, as $A\mapsto A_\delta$ is; and $\nu(A)\ge\nu(A^\sharp)^\delta$ for every log-concave probability measure $\nu$ on $K$, in all dimensions. But the sets of
 Theorem~\ref{t:pairs} satisfy $D\subset A^\sharp$.
 \end{theorem}
-Hence (1.3) cannot be derived from (1.1) or (LC) by an argument that uses about $A_\delta$ only these properties, whatever bodies, sets and measures it uses and however it combines the inequalities: the same argument would
-apply to $A^\sharp$. The analogy with the Brunn--Minkowski inequality, where the multiplicative form for all sets and the homogeneity of volume suffice, breaks down here. The same holds for the inequality (1.5) with any
-$\kappa\in(0,1]$. A property of $A_\delta$ that $A^\sharp$ does not have is that the condition at a point $x$ does not depend on $K$ beyond $x$; together with (1.1) for intervals it is equivalent to the definition of $A_\delta$.
+Hence (1.3) cannot be derived from (1.1) or (LC) by an argument that uses about $A\mapsto A_\delta$ only these properties, whatever bodies, sets and measures it uses and however it combines the inequalities: the same argument would
+apply to $A^\sharp$. The same holds for the inequality (1.5) with any $\kappa\in(0,1]$.
 
-\emph{Idea of the proof.} Let $n=1$, $D=(0,u)$. If $T$ has the law Beta$(\delta,1-\delta)$, then $\E[(Ta+(1-T)b)^{-1}]=a^{-\delta}b^{-(1-\delta)}$ for $a,b>0$. For a log-concave function $f$ on $(0,1)$ the function
+The operation $A\mapsto A_\delta$ has one more property, the \emph{extension property} (E): if $K=(y,z)$ is an interval, $x\in A_\delta$ and $[x,z)\subset A$, then for every $z'>z$ all points of $[x,z')$ belong to $(A\cup[z,z'))_\delta$,
+computed in $(y,z')$; and the mirror image. The operation $A\mapsto A^\sharp$ does not have it. With (E) the answer changes.
+\begin{theorem}\label{t:ext}
+Let $A\mapsto A^\flat\subset A$ be an operation in all dimensions that is monotone and compatible with restrictions and liftings, and suppose that on bounded intervals it has the property \textup{(E)} and satisfies \textup{(1.1)}.
+Then $A^\flat\subset A_\delta$, and hence \textup{(1.3)} holds for $A^\flat$ in all dimensions.
+\end{theorem}
+So (1.1) for intervals, together with (E), contains the definition of $A_\delta$. For $n=1$ there is a direct derivation of (1.3): prolong the interval beyond a point $x\in A^\flat$ and let its length tend to infinity in (1.1); this change of scale gives
+$|(y,x)\setminus A|\le\delta|x-y|$, and the sum over the gaps of the closure of $A^\flat$ is $|K\setminus A|\le\delta|K\setminus A^\flat|$. For $n\ge2$ the theorem uses the known proof of (1.3), and we know no direct derivation.
+
+\emph{Idea of the proof of Theorems~\ref{t:pairs} and~\ref{t:sharp}.} Let $n=1$, $D=(0,u)$. If $T$ has the law Beta$(\delta,1-\delta)$, then $\E[(Ta+(1-T)b)^{-1}]=a^{-\delta}b^{-(1-\delta)}$ for $a,b>0$. For a log-concave function $f$ on $(0,1)$ the function
 $h(x)=x/\int_0^xf$ is convex. Therefore the function $\alpha(r)=u^\delta\,\E[X^{-1}\mathbf 1_{\{X>r\}}]$, $X=Tu+1-T$, which equals $1$ on $(0,u)$ and has the integral $u^\delta$, satisfies
 $\int\alpha f=u^\delta\,\E[1/h(X)]\ge u^\delta h(u)^{-\delta}h(1)^{-(1-\delta)}=(\int_0^uf)^\delta(\int_0^1f)^{1-\delta}$. A set $A$ is obtained from $\alpha$ (for a slightly smaller $\delta$) by cutting $(u,1)$ into intervals that
 accumulate at $u$. The case of $\R^n$ follows by projection to a line. For $A^\sharp$ one treats the components of the complement one by one and uses the localization theorem of Fradelizi and Gu\'edon \cite{FG04}.
 ```
 Bibliography entry: M. Fradelizi, O. Guédon, *The extreme points of subsets of s-concave probabilities and a geometric localization theorem*, Discrete Comput. Geom. **31** (2004), no. 2, 327--335.
-Open paragraph: delete "derivations outside these classes ... which is what the Brunn--Minkowski argument uses"; keep the conjecture for $\kappa<0$.
+Open paragraph: replace "derivations outside these classes ... which is what the Brunn--Minkowski argument uses" by "for $n\ge2$, a direct derivation of (1.3) from (1.1) with the help of (E), one that does not repeat the known proof"; keep the conjecture for $\kappa<0$. Whether the status of the sheet changes is for the auditors to say: the question asks for a method, and the answer depends on what one admits as a derivation.
 
 Report complete: 22 December 2026, 04:53 PT.

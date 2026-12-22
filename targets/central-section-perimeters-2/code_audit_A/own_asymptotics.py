@@ -170,18 +170,23 @@ def part_B():
     print(f"(B) c = 9: R_c = {b.R:.5f}, v_c = {b.vc:.5f}, B = {b.B:.5f}; continuity of G, G' at v_c: "
           f"{[float((x - y)[0]) for x, y in zip(b.side(np.array([b.vc]))[:2], b.cap(np.array([b.vc]))[:2])]}")
     for vs in (b.vc, b.vc + 1.5):
-        for name, a in (("exp", lambda v: np.exp(-(v - vs) / 3)), ("cos", lambda v: np.cos(v)), ("lin", lambda v: 1 + v)):
-            x, wx = panels(np.r_[0, (b.B / vs) * (1 - np.geomspace(1, 1e-9, 24))[1:], b.B / vs], 16)
+        fun = (("exp(-(v-v#)/3)", lambda v: np.exp(-(v - vs) / 3)), ("cos(v)exp(-(v-v#)/5)", lambda v: np.cos(v) * np.exp(-(v - vs) / 5)),
+               ("1+v", lambda v: 1 + v), ("1/(v-9)", lambda v: 1 / (v - 9)))
+        for name, a in fun:
+            top = b.B / vs
+            x, wx = panels(np.unique(np.r_[0, top * np.geomspace(1e-7, 0.5, 30), top * (1 - np.geomspace(0.5, 1e-9, 26)), top]), 12)
             T = np.zeros_like(x)
             for i, xx in enumerate(x):
                 P = b.B / xx
                 f0 = np.arcsin(min(1.0, vs / P))
-                ph, w = panels(np.linspace(f0, np.pi / 2, 5), 24)
+                br = [f0] + [np.arcsin(v / P) for v in vs + np.r_[np.arange(0.5, 30, 1.0), np.geomspace(30, 1e10, 60)] if v < 0.8 * P]
+                br = np.unique(np.r_[br, np.pi / 2 - (np.pi / 2 - br[-1]) * np.r_[np.geomspace(1, 1e-3, 8)[1:] , 0]])
+                ph, w = panels(br, 12)
                 v = P * np.sin(ph)
                 T[i] = (1 + P * P) * np.sum(w * kG(b.cap, (P * np.cos(ph)) ** 2, v) * np.cos(4 * ph) * a(v))
             wi = [x ** (2 * i) * np.sqrt(1 - x * x) * b.B ** 2 / (x * x + b.B ** 2) for i in range(3)]
             print(f"     v_# = {vs:.3f}, a = {name}: relations i=0,1,2 relative to the absolute integral: "
-                  + " ".join(f"{(wx * w * T).sum() / (wx * w * np.abs(T)).sum():+.1e}" for w in wi))
+                  + " ".join(f"{(wx * w * T).sum() / (wx * w * np.abs(T)).sum():+.1e}" for w in wi), flush=True)
 
 
 def part_C(pw0, S0):

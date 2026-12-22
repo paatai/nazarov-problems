@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# Statements to be proved or refuted (level 1): what the dimension-free dilation inequality can give in a fixed dimension
+# Statements to be proved or refuted (level 1): from the dimension-free dilation inequality to the sharp one in a fixed dimension
 
 This file contains statements only. A reader should be able to prove or refute them from this file alone.
 
@@ -45,6 +45,10 @@ Then, for all $n$, $K$, $A$:
 
 If $|A|\ge|A^\flat|^\delta|K|^{1-\delta}$ for all bounded open intervals $K$ and all Borel $A\subset K$, then $A^\flat\subset A_\delta$ for all $K$ and $A$. (The operation $A\mapsto A_\delta$ has the property (E).)
 
+**Corollary 5.** (The numbering follows the constructor's report; there is no Statement 4 here.) Let $A\mapsto A^\flat$ be an operation defined for all $n\ge1$, all open convex $K\subset\mathbb R^n$ and all Borel sets $A\subset K$, with universally measurable values $A^\flat\subset A$, that has the properties 3, 4 and 5 of Theorem 2 (with $\flat$ in place of $\sharp$). Suppose that for bounded open intervals it has the property (E) and satisfies $|A|\ge|A^\flat|^\delta|K|^{1-\delta}$. Then it satisfies (LC) and (SD), with $A^\flat$ in place of $A_\delta$, in all dimensions. (Here (LC) and (SD) for $A_\delta$ may be used.)
+
+**Proposition 6.** Let $A\mapsto A^\flat$ be as in Proposition 3. If $A^\flat\ne\emptyset$, then $|K\setminus A|\le\delta\,|K\setminus A^\flat|$, which is (SD) for $n=1$ with $A^\flat$ in place of $A_\delta$. (Here neither (LC) nor (SD) may be used.)
+
 ## 3. Remarks on the statements
 
 - By (LC) every triple $(K,A,A_\delta)$ satisfies the condition "$\nu(A)\ge\nu(D)^\delta$ for every log-concave $\nu$ on $K$" with $D=A_\delta$, and with $\nu$ = normalized volume this condition gives $|A|\ge|D|^\delta|K|^{1-\delta}$; so the bound $u^\delta$ in Theorem 1(a) cannot be lowered.
@@ -53,4 +57,5 @@ If $|A|\ge|A^\flat|^\delta|K|^{1-\delta}$ for all bounded open intervals $K$ and
 ## 4. What is not claimed
 
 - It is not claimed that $D\subset A_\delta$ in Theorem 1; by (SD) this is impossible for small $\varepsilon$ and $\eta$.
-- Nothing is claimed about operations that have the property (E).
+- It is not claimed that (SD) cannot be derived from (LC) in every sense. Theorem 2 concerns arguments that use about $A\mapsto A_\delta$ only the properties 2--6; Corollary 5 and Proposition 6 show that (SD) does follow if (E) may be used as well.
+- The proof of Corollary 5 may go through the known theorem (SD). A direct derivation for $n\ge2$ is not claimed.
