@@ -31,11 +31,11 @@ if and only if sum_{n>=1} n^{-2} log(1/e_n) < infinity.
 
 **Corollary 5 (Bernstein classes).** Let 0 < beta <= 1, n_1 < n_2 < ..., n_{i+1} >= 2n_i, beta n_1 >= 5, ||f|| = 1 and E_{n_i}(f) <= e^{-beta n_i} for all i. Then |{|f| <= e^{-beta n_j}}| <= C exp(-exp(c beta j)) for all j, with absolute C, c > 0.
 
-**Status: PROVED** (all items). This answers the request of the source: (a) of the sheet completely; (b) in the form (1.1)-(1.2) with Theorem 2.
+**Status: PROVED** (all items). The first request of the source (a proof of Beurling's theorem by constructive methods) is answered. The second request (a quantitative version in a sharp form) is answered in part: (1.1), (1.2) hold for every nondecreasing lambda, are sharp for level sets of measure pi for every lambda, and their dependence on |E| is best possible among bounds that hold for all lambda; but for a given sequence and |E| -> 0 they are weaker than Theorem A of the source (very lacunary sequences) and than Theorem B of part I (regular sequences). (Corrected after the audit, F1.)
 
 **In which sense it is sharp, and what is NOT claimed.**
-- For sets of measure >= pi (or bounded below) the result is sharp for *every* lambda: the largest possible Lambda is given, up to the value of an absolute constant, by S(Lambda) = const (Theorems 1 and 2(a)).
-- For |E| -> 0, (1.1) and (1.2) are the best bounds that hold *uniformly in lambda* (Theorem 2(b),(c)). They are **not** sharp for each individual lambda: for regular lambda (Denjoy-Carleman classes) Theorem B of Nazarov-Sodin-Volberg, part I, is much stronger for very small sets,
+- For level sets of measure pi the result is sharp for every lambda: if S(Lambda) <= 1/10, then |f| <= e^{-Lambda} is possible on a set of measure pi, and if S(Lambda) > C'' it is impossible. (F2)
+- As functions of |E| the right-hand sides of (1.1) and (1.2) are best possible, up to the value of C, among bounds for S(Lambda), respectively min(lambda_n, Lambda)/n, that depend on |E| only (Theorem 2(b),(c)). In Theorem 2(b) the sequence lambda depends on delta. (F3) They are **not** sharp for each individual lambda: for regular lambda (Denjoy-Carleman classes) Theorem B of Nazarov-Sodin-Volberg, part I, is much stronger for very small sets,
   and for very lacunary sequences Theorem A of the source is stronger than Corollary 5 as j -> infinity.
 - The constants are not optimized. Only the special case of Beurling's theorem that is quoted in the source is treated (two-sided approximation; not his one-sided spectral theorem).
 
@@ -149,6 +149,7 @@ E_n(f) <= delta^{2j} for n >= j. Let n_0 = j, lambda_n = log(1/E_n(f)): nondecre
 
 **Transfer.** For f in C[-1,1] let g(x) = f(cos x). If P is an algebraic polynomial of degree <= n then P(cos x) is in T_n, so E_n(g) is at most the algebraic best approximation of f. For E in [-1,1] the set {x in T : cos x in E} has measure >= 2|E|. This gives Corollary 4 (the bounds (1.1), (1.2) decrease with |E|).
 Conversely, for even f in C(T) let F(t) = f(arccos t); a best approximant of an even function can be chosen even, i.e. as an algebraic polynomial in cos x, so the algebraic best approximation of F of degree n is E_n(f).
+The functions of Theorem 2 are even. So F(t) = f(arccos t) has the same approximation errors; |F| <= e^{-Lambda} on [-1,0] in (a), F = 0 in (b) and |F| <= (delta/2)^{2n} in (c) on [-1, -cos delta], a set of measure d = 1 - cos delta in [delta^2/3, delta^2/2]; and loglog(1/delta) >= loglog(1/d) - log 3. (F4)
 
 **Corollary 3.** Let l_n = log(1/e_n) in [0,infinity], nondecreasing.
 *Suppose sum l_n/n^2 = infinity*, f in F, f = 0 on E, |E| > 0. Then l_n -> infinity (a bounded l_n gives a convergent sum). Let h = log(1/||f||), choose n_0 with l_n >= max(2h,10) for n >= n_0, and let lambda_n = l_n - h >= l_n/2 >= 5 for n >= n_0 (if h < 0 this is trivial). The function f/||f|| satisfies the hypotheses of Corollary 4 with this lambda and Lambda = infinity, so
@@ -181,7 +182,7 @@ Heuristically, a spreading over a distance of order log(1/e_n)/n is what the two
 **Searched (21 December 2026).** Four web searches (quantitative or constructive versions of Beurling's theorem; the Jaye-Mitkovski paper; elementary proofs without log-convexity; the Plesniak paper). Works citing the source in OpenAlex: part II (4 works) and part I (39 works), all titles checked; none announces a new proof or a quantitative form of Beurling's theorem.
 The sheet's openness check of 6 December 2026 found no constructive proof either. Beurling's lectures themselves were not available.
 
-**Verdict.** Constructive proof of Beurling's theorem (special case of the source) without regularity assumptions; (1.1), (1.2) for general lambda; Theorem 2(a),(b): NEW AS FAR AS WE CAN TELL. Known ingredients: Remez, Bernstein, the spreading idea (source, after Nadirashvili), boxes (standard in non-quasianalytic constructions). Theorem 2(c) and (1.2) are Remez's inequality and its standard extremal example in disguise.
+**Verdict.** The constructive proof of the "if" part for arbitrary sequences, (1.1) and Theorem 2(a),(b): new as far as we can tell. For sequences with a regularity condition the "if" part had constructive or real-variable proofs before (Bernstein 1924; Mandelbrojt 1935; Bang's method after passing to a Denjoy-Carleman class). Bang's proof of the Denjoy-Carleman theorem, reproduced in part I, Section 2, is the model for "the lengths of the steps add up"; Beurling's proof and the truncation min(r, M(r)) are in Koosis, The logarithmic integral I, Section VII.B. (F7, F8) Known ingredients: Remez, Bernstein, the spreading idea (source, after Nadirashvili), boxes (standard in non-quasianalytic constructions). Theorem 2(c) and (1.2) are Remez's inequality and its standard extremal example in disguise.
 The proof is short; a specialist may know it as folklore. This is the main risk for the novelty claim.
 
 ---

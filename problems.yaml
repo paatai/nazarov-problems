@@ -3696,8 +3696,20 @@ problems:
   year: 2003
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial result: a proof of Beurling''s theorem by constructive function theory for arbitrary sequences (the first request of the source), with a quantitative version: if the best approximations satisfy E_n(f) ≤ exp(−λ_n) for n ≥ n_0 and ‖f‖ = 1, then |{|f| ≤ exp(−Λ)}| ≤ C exp(−exp(c S(Λ))), S(Λ) = Σ min(λ_n, Λ, n)/n². It is sharp for level sets of measure π for every sequence, and for small level sets among bounds in terms of S(Λ) alone. Open: a form that is sharp for each sequence and for level sets of all sizes.'
   openness_file: catalog/openness/E1_uncertainty.md
+  target: beurling-constructive
+  progress: partial
+  result: partial
+  short_title: 'Constructive proof and a quantitative form of Beurling''s theorem'
+  keywords:
+  - quasianalytic functions
+  - Beurling theorem
+  - Bernstein classes
+  - polynomial approximation
+  - Remez inequality
+  - level sets
+  recorded: '2026-12-21 16:55 PT'
 - id: N149
   slug: jacobi-counterpart-of-simon-s-higher-order-szeg
   title: Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩
