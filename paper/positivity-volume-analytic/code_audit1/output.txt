@@ -1,0 +1,18 @@
+$ python3 check_paper.py
+1. lift (8.3): 60 cases, all harmonic and homogeneous: True
+2. Lemma 8.1, (integral)/(printed bound), horizontal and vertical side, must be <= 1: {3: (0.997, 0.474), 4: (0.488, 1.0), 5: (0.121, 0.477), 6: (0.04, 0.228), 7: (0.015, 0.109), 8: (0.006, 0.052), 9: (0.003, 0.025)}
+3. independence of the contour: 1.1e-16  |E-exp exp| inside: [0.237 0.265 0.369]  |E| outside: [0.274 0.169 0.34  0.212]
+   max over n = 3..6, x1 <= 3, 2 <= |x'| <= 9 of |U|: 8.691, of |U|/(1+|x|): 1.887;  exp(exp(3)) = 5.3e+08
+   for comparison |U| at |x'| = 1, x1 = 3:  [9174, 386, 912]
+4. inequality (4.2): 10000 tests, 0 violations
+5. (5.2): transversal term/delta <= 0.0035; exponent -0.49/3+0.02 = -0.1433 < -1/8; (5.3): 3*3.9+0.04 = 11.74; log(2+sqrt3) = 1.3170 <= 4/3; max (1-1/m)^(-m) = 4.000
+
+$ python3 check_frequency.py
+n=3 curvature + k=0.02  inf (log N)_t/(k^2 r) for m=1,3,10,1e2,1e3,1e4: [0.027, 0.023, 0.019, 0.017, 0.017, 0.017]
+n=3 curvature + k=0.05  inf (log N)_t/(k^2 r) for m=1,3,10,1e2,1e3,1e4: [0.027, 0.023, 0.019, 0.017, 0.017, 0.017]
+n=3 curvature - k=0.02  inf (log N)_t/(k^2 r) for m=1,3,10,1e2,1e3,1e4: [-2.132, -1.776, -1.506, -1.352, -1.334, -1.332]
+n=3 curvature - k=0.05  inf (log N)_t/(k^2 r) for m=1,3,10,1e2,1e3,1e4: [-2.129, -1.775, -1.504, -1.349, -1.331, -1.329]
+n=5 curvature + k=0.02  inf (log N)_t/(k^2 r) for m=1,3,10,1e2,1e3,1e4: [0.039, 0.031, 0.023, 0.018, 0.017, 0.017]
+n=5 curvature + k=0.05  inf (log N)_t/(k^2 r) for m=1,3,10,1e2,1e3,1e4: [0.039, 0.031, 0.023, 0.018, 0.017, 0.017]
+n=5 curvature - k=0.02  inf (log N)_t/(k^2 r) for m=1,3,10,1e2,1e3,1e4: [-3.045, -2.423, -1.812, -1.391, -1.338, -1.333]
+n=5 curvature - k=0.05  inf (log N)_t/(k^2 r) for m=1,3,10,1e2,1e3,1e4: [-3.041, -2.422, -1.811, -1.388, -1.335, -1.33]

@@ -1,0 +1,120 @@
+--- a/main.tex
++++ b/main.tex
+@@ -45,7 +45,7 @@
+ \keywords{Laplace eigenfunctions, harmonic functions, positivity set, local asymmetry, doubling exponent, frequency function, harmonic polynomials}
+ 
+ \begin{abstract}
+-Let $(M,g)$ be a compact connected real-analytic Riemannian manifold of dimension $n\ge3$ without boundary. We prove that there is a constant $a>0$, depending only on $(M,g)$, with the following property. Let $f$ be a real Laplace eigenfunction with eigenvalue $\lambda\ge3$, and let $D$ be a geodesic ball of radius less than the injectivity radius. If the concentric ball of half the radius meets $\{f>0\}$, then $\{f>0\}$ fills at least the fraction $a(\log\lambda)^{1-n}$ of $D$. The order is best possible for this class of manifolds: on round spheres there are eigenfunctions, and very small balls centred at their zeros, for which the fraction is at most $C_n(\log\lambda)^{1-n}$. We also prove the corresponding sharp bound, of order $(\log\beta)^{1-n}$, for the volume of the positivity set of a harmonic function in the unit ball of $\mathbb R^n$ that vanishes at the origin and has doubling exponent at most $\beta$; this answers a question of Nazarov, Polterovich and Sodin. The bound for harmonic functions and its sharpness were first claimed in an unrefereed preprint of Wang; our proofs follow the same scheme, but they are complete and do not depend on it. For harmonic polynomials of degree $N$ in $\mathbb R^3$ that are positive at the origin, the smallest possible volume of the positivity set in the unit ball has the exact order $(\log N)^{-2}$, which answers a question of Nazarov. For metrics that are smooth but not real-analytic the problem remains open.
++Let $(M,g)$ be a compact connected real-analytic Riemannian manifold of dimension $n\ge3$ without boundary. We prove that there is a constant $a>0$, depending only on $(M,g)$, with the following property. Let $f$ be a real Laplace eigenfunction with eigenvalue $\lambda\ge3$, and let $D$ be a geodesic ball of radius less than the injectivity radius. If the concentric ball of half the radius meets $\{f>0\}$, then $\{f>0\}$ fills at least the fraction $a(\log\lambda)^{1-n}$ of $D$. The order is best possible for this class of manifolds: on round spheres there are eigenfunctions, and very small balls centred at their zeros, for which the fraction is at most $C(\log\lambda)^{1-n}$, where $C$ depends only on $n$. We also prove the corresponding sharp bound, of order $(\log\beta)^{1-n}$, for the volume of the positivity set of a harmonic function in the unit ball of $\mathbb R^n$ that vanishes at the origin and has doubling exponent at most $\beta$; this answers a question of Nazarov, Polterovich and Sodin. The bound for harmonic functions and its sharpness were first claimed in an unrefereed preprint of Wang; our proofs follow the same scheme, but they do not use its results. For harmonic polynomials of degree $N$ in $\mathbb R^3$ that are positive at the origin, the smallest possible volume of the positivity set in the unit ball has the exact order $(\log N)^{-2}$, which answers a question of Nazarov. For metrics that are smooth but not real-analytic the problem remains open.
+ \end{abstract}
+ 
+ \maketitle
+@@ -59,7 +59,7 @@
+ \]
+ be, if $\{f>0\}$ meets $\frac12D$?
+ 
+-For real-analytic metrics Donnelly and Fefferman \cite[p.~182]{DF} proved that this fraction is bounded from below by a positive constant depending only on the metric, if $D$ is fixed and $\lambda$ is large enough; see \cite[(1.3)]{NPS}. Nazarov, Polterovich and Sodin \cite{NPS} asked what remains of this property, called quasi-symmetry, on all scales and for all $\lambda$. On surfaces with a smooth metric they proved the lower bound $a/(\log\lambda\sqrt{\log\log\lambda})$, $a=a(g)>0$, for the fraction \cite[Theorem~1.4]{NPS}, and they showed that on the round sphere it can be as small as $C/\log\lambda$ \cite[Theorem~1.5]{NPS}. In the companion paper \cite{Iv} the lower bound $a/\log\lambda$ is proved for all closed surfaces with a smooth metric. About higher dimensions the authors of \cite{NPS} write in \cite[\S7.4]{NPS}:
++For real-analytic metrics Donnelly and Fefferman \cite[p.~182]{DF} proved that this fraction is bounded from below by a positive constant depending only on the metric, if $D$ is fixed and $\lambda$ is large enough; see \cite[(1.3)]{NPS}. Nazarov, Polterovich and Sodin \cite{NPS} asked what remains of this property, called quasi-symmetry, on all scales and for all $\lambda$. On surfaces with a smooth metric they proved, for $\lambda\ge3$, the lower bound $a/(\log\lambda\sqrt{\log\log\lambda})$, $a=a(g)>0$, for the fraction \cite[Theorem~1.4]{NPS}, and they showed that on the round sphere it can be as small as $C/\log\lambda$ \cite[Theorem~1.5]{NPS}. In the companion paper \cite{Iv} the lower bound $a/\log\lambda$ is proved for all closed surfaces with a smooth metric. About higher dimensions the authors of \cite{NPS} write in \cite[\S7.4]{NPS}:
+ \begin{quote}
+ It would be interesting to extend Theorem~1.4 and to explore the local asymmetry of the sign distribution for eigenfunctions on higher-dimensional manifolds. This problem has the following counterpart for harmonic functions on the unit ball $\B\subset\R^n$, $n\ge3$. Let $u$ be a non-zero harmonic function on $\B$ vanishing at the origin. What is the optimal bound for $\Vol(\{u>0\})$ in terms of its doubling exponent $\beta(\B,u)$? Using Carleman's method \textup{\cite{Ca}} or otherwise, one can easily show that
+ \[
+@@ -67,9 +67,9 @@
+ \]
+ However, we believe that this estimate is very far from being sharp.
+ \end{quote}
+-Here the doubling exponent of a continuous function $u$ on a closed ball $D$ is
++Here the doubling exponent of a function $u$ that is continuous on the closure of a ball $D$ is
+ \[
+-\beta(D,u)=\log\frac{\max_D|u|}{\max_{\frac12D}|u|} .
++\beta(D,u)=\log\frac{\sup_D|u|}{\sup_{\frac12D}|u|} .
+ \]
+ The question about harmonic functions is repeated in the survey of Logunov and Malinnikova \cite[\S3.7]{LM}. A related question is the first problem on a list of Nazarov \cite{Na}:
+ \begin{quote}
+@@ -131,19 +131,19 @@
+ \subsection{Earlier work and credits}\label{ss:credits}
+ \emph{Eigenfunctions.} For smooth metrics and $n\ge3$ the best bound that we know is due to Mangoubi \cite[Theorem~1.2]{Ma}: the fraction is at least $a\lambda^{-(n-1)/2}$ for all geodesic balls $D$ such that $f$ has a zero in $\frac12D$, with $a>0$ depending only on the metric. He adapts Carleman's method to elliptic equations and combines it with the doubling estimate of Donnelly and Fefferman \cite{DF}. Our reduction to small balls centred at zeros is the one of \cite[\S5]{NPS} and \cite[\S5]{Ma}. Georgiev and Mukherjee \cite[\S4.3.3]{GM} mention the belief that the volumes of $\{f>0\}$ and $\{f<0\}$ in such a ball are comparable up to a factor $\lambda^{-\epsilon}$, for small $\epsilon>0$. For real-analytic metrics this follows from Theorem~\ref{thm:main}, applied to $f$ and $-f$.
+ 
+-There are related results on single nodal domains. Let $D$ be a ball of radius less than $\lambda^{-1/2}$, and let $\Omega$ be a connected component of $\{f\ne0\}\cap D$ that meets $\frac12D$. Then $\Vol(\Omega)\ge a(\sqrt\lambda\log\lambda)^{1-n}\Vol(D)$. This was proved by Mangoubi \cite[Theorem~1.3]{Ma2} for real-analytic metrics and by Chanillo, Logunov, Malinnikova and Mangoubi \cite[Theorem~1.2]{CLMM} for $C^1$ metrics, and for single components the power of $\lambda$ cannot be improved \cite[Theorem~1.7]{Ma2}. Charron and Mangoubi \cite[Theorem~1.1]{CM} proved that for smooth metrics and $n\ge3$ every nodal domain contains a ball of radius $a\lambda^{-1/2}(\log\lambda)^{-(n-2)/2}$ whose centre is a point at which $|f|$ attains its maximum in this domain. These results do not imply Theorem~\ref{thm:main}.
++There are related results on single nodal domains. Let $D$ be a ball of radius less than $\lambda^{-1/2}$, and let $\Omega$ be a connected component of $\{f\ne0\}\cap D$ that meets $\frac12D$. Then $\Vol(\Omega)\ge a(\sqrt\lambda\log\lambda)^{1-n}\Vol(D)$. This was proved by Mangoubi \cite[Theorem~1.3]{Ma2} for real-analytic metrics and by Chanillo, Logunov, Malinnikova and Mangoubi \cite[Theorem~1.2]{CLMM} for $C^1$ metrics, and for single components the power of $\lambda$ cannot be improved \cite[Theorem~1.7]{Ma2}. Charron and Mangoubi \cite[Theorem~1.1]{CM} proved that for smooth metrics and $n\ge3$ every nodal domain contains a ball of radius $a\lambda^{-1/2}(\log\lambda)^{-(n-2)/2}$ whose centre is a point at which $|f|$ attains its maximum in this domain; an unrefereed preprint of Charron (arXiv:2608.01345) claims a larger radius. These results do not imply Theorem~\ref{thm:main}.
+ 
+ \emph{Harmonic functions.} An unrefereed preprint of Wang \cite{Wa} claims the following \cite[Theorem~1.6]{Wa}. Let $n\ge3$, and let $B\subset\R^n$ be a ball of radius $1$. There is $c_n>0$ such that every nonzero harmonic function $u$ in $B$ that vanishes at the centre of $B$ satisfies
+ \begin{equation}\label{eq:wang}
+ \Vol\bigl(\{u>0\}\cap\tfrac12B\bigr)\ \ge\ c_n\bigl(\log(1+N_u)\bigr)^{1-n},\qquad N_u=\log_2\frac{\sup_B|u|}{\sup_{\frac12B}|u|} .
+ \end{equation}
+-It also claims \cite[Proposition~6.6]{Wa} that there are nonzero harmonic functions $u_R$ in $\R^n$, for all large $R$, such that $u_R(0)=0$ and, with $B=\B$, $N_{u_R}\to\infty$ as $R\to\infty$ and $\Vol(\{u_R>0\}\cap\frac12\B)\le C_n(\log(1+N_{u_R}))^{1-n}$. These statements correspond to the two parts of Theorem~\ref{thm:harmonic}, and for them the priority is Wang's. They appear in version~2 of the preprint (22~September 2026); version~1 (10~September 2026) treats only the volume of nodal sets. Wang credits the observation that his method applies to positivity sets to Greilhuber, Logunov and Sodin.
++It also claims \cite[Proposition~6.6]{Wa} that there are nonzero harmonic functions $u_R$ in $\R^n$, for all large $R$, such that $u_R(0)=0$ and, with $B=\B$, $N_{u_R}\to\infty$ as $R\to\infty$ and $\Vol(\{u_R>0\}\cap\frac12\B)\le C_n(\log(1+N_{u_R}))^{1-n}$. Since $N_u=\beta(B,u)/\log2$, these statements correspond to the two parts of Theorem~\ref{thm:harmonic}, and for them the priority is Wang's. They appear in version~2 of the preprint (22~September 2026), with detailed proofs, which we have not checked; version~1 (10~September 2026) treats only the volume of nodal sets. Wang credits the observation that his method applies to positivity sets to Greilhuber, Logunov and Sodin.
+ 
+ The question about polynomials is not mentioned in \cite{Wa}, but Theorem~\ref{thm:poly} follows from \eqref{eq:wang} and from the examples by short arguments (Sections~\ref{ss:harmonic} and~\ref{ss:polynomials}). The preprint has no results on eigenfunctions, and it says: ``No result for general variable-coefficient equations is asserted here'' \cite[\S1]{Wa}. So Theorems~\ref{thm:main} and~\ref{thm:sphere} are not covered by it. They are new as far as we know. Theorem~\ref{thm:sphere} is an immediate consequence of the Euclidean examples, by the transplantation argument of \cite[\S6.2]{NPS}.
+ 
+-\emph{The method.} Our proof of the lower bound is complete and does not use any statement of \cite{Wa}, but it follows the same scheme. The decomposition of a ball into spherical layers on which the frequency changes at most by a constant factor, and the choice of a ball with controlled growth (``stable growth'') in each layer, are due to Logunov, Lakshmi Priya and Sartori \cite[Definition~6.1, Lemma~6.5 and Section~7]{LPS}, who used them for the volume of nodal sets. The compactness argument for logarithmic derivatives of holomorphic functions, with reflection of the zeros into a half-plane, is that of \cite[Lemma~2.1]{Wa}. The principle that a function of growth exponent $K$ has bounded doubling on most cubes of size $1/K$ is due to Donnelly and Fefferman \cite[Proposition~5.11]{DF}; see also \cite[Proposition~4.2 and Appendix~C]{LPS}.
++\emph{The method.} Our proof of the lower bound does not use any statement of \cite{Wa}, but it follows the same scheme. The decomposition of a ball into spherical layers on which the frequency changes at most by a constant factor, and the choice of a ball with controlled growth (``stable growth'') in each layer, are due to Logunov, Lakshmi Priya and Sartori \cite[Definition~6.1, Lemma~6.5 and Section~7]{LPS}, who used them for the volume of nodal sets. For $n=2$ a decomposition of the disc into annuli between which the variation of the argument of the analytic function with real part $u$ doubles, with a contribution of at least $c\delta^2$ to the area of $\{u>0\}$ from an annulus of width $\delta$, is already used in \cite[\S2]{NPS}. The compactness argument for logarithmic derivatives of holomorphic functions, with reflection of the zeros into a half-plane, is that of \cite[Lemma~2.1]{Wa}. The principle that a function of growth exponent $K$ has bounded doubling on most cubes of size $1/K$ is due to Donnelly and Fefferman \cite[Proposition~5.11]{DF}; see also \cite[Proposition~4.2 and Appendix~C]{LPS}.
+ 
+-The differences are the following. All steps are carried out for harmonic functions of a real-analytic metric, with constants that depend only on $n$. The lower bound for the logarithmic derivative on a set of positive proportion follows directly from the compactness argument; \cite{Wa} uses for this step the uniform lower bound of Logunov \cite[Theorem~1.2]{Lo} and a classical upper bound for the volume of the nodal set. Bounded doubling at scale $1/K$ is proved by an argument on lines (Lemmas~\ref{lem:line} and~\ref{lem:doubling}). The passage from a zero to a set of positivity uses Harnack's inequality in place of the mean value property, which is not available for variable coefficients. The frequency function is due to Almgren \cite{Al}, and its use for equations with variable coefficients to Garofalo and Lin \cite{GL}. The division of an eigenfunction by a positive solution of the same equation is used in \cite[Lemmas~3.3 and~3.4]{NPS}; for $n\ge3$ the quotient is harmonic for a conformal metric.
++The differences are the following. All steps are carried out for harmonic functions of a real-analytic metric, with constants that depend only on $n$. The lower bound for the logarithmic derivative on a set of positive proportion follows directly from the compactness argument; \cite{Wa} uses for this step the uniform lower bound of Logunov \cite[Theorem~1.2]{Lo}, for which \cite[Appendix~A]{Wa} contains a new proof in $\R^n$, and a classical upper bound for the volume of the nodal set. Bounded doubling at scale $1/K$ is proved by an argument on lines (Lemmas~\ref{lem:line} and~\ref{lem:doubling}); the case of one variable is a variant of \cite[Proposition~5.1]{DF}. The passage from a zero to a set of positivity uses Harnack's inequality in place of the mean value property, which is not available for variable coefficients. The frequency function is due to Almgren \cite{Al}, and its use for equations with variable coefficients to Garofalo and Lin \cite{GL}. The division of an eigenfunction by a positive solution of the same equation is used in \cite[Lemmas~3.3 and~3.4]{NPS}; for $n\ge3$ the quotient is harmonic for a conformal metric.
+ 
+ The examples start from the entire function of \cite[\S6.1]{NPS}. The average over rotations and the deformation of the contour in Section~\ref{ss:average} are the construction of \cite[Proposition~6.6]{Wa}. The passage to polynomials is that of \cite[\S6.1]{NPS}.
+ 
+@@ -157,7 +157,7 @@
+ \subsection{What remains open}\label{ss:open}
+ \emph{Smooth metrics.} For metrics that are smooth but not real-analytic we have no result, and the best bound known to us is that of \cite{Ma}. The holomorphic extension of $w$ is used in Lemma~\ref{lem:doubling}, in Proposition~\ref{prop:layer} and in Section~\ref{ss:reduction}. The proof in \cite{Iv} for smooth surfaces uses generalized analytic functions and is restricted to dimension two.
+ 
+-\emph{Manifolds and scales.} Let $n\ge3$. We do not know whether the order $(\log\lambda)^{1-n}$ is attained on every real-analytic manifold, and for which radii it can be attained, for instance whether it is attained on balls of radius comparable to $\lambda^{-1/2}$. For the round sphere $\Sn^2$ the last question is answered in \cite[Corollary~D]{Iv}.
++\emph{Manifolds and scales.} Let $n\ge3$. We do not know whether the order $(\log\lambda)^{1-n}$ is attained on every real-analytic manifold, and for which radii it can be attained, for instance whether it is attained on balls of radius comparable to $\lambda^{-1/2}$. For the round sphere $\Sn^2$ the last question was asked in \cite[\S7.2]{NPS}, and it is answered in \cite[Corollary~D]{Iv}.
+ 
+ \section{Preliminaries}\label{s:prelim}
+ 
+@@ -435,7 +435,7 @@
+ \subsection{The local theorem}\label{ss:local}
+ 
+ \begin{theorem}\label{thm:local}
+-Let $n\ge3$. There are $\eps_0>0$ and $c>0$, depending only on $n$, such that
++Let $n\ge3$, and let $\eps_0=\eps_0(n)$ be the number fixed in Section~\ref{ss:class}. There is $c>0$, depending only on $n$, such that
+ \[
+ \bigl|\{w>0\}\cap B(0,2)\bigr|\ \ge\ c\,\bigl(\log(3+\cN(2))\bigr)^{1-n}
+ \]
+@@ -475,11 +475,11 @@
+ \subsection{Harmonic functions and polynomials: the lower bounds}\label{ss:harmonic}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:harmonic}\textup{(a)}]
+-We apply Theorem~\ref{thm:local} with the Euclidean metric to $w(x)=u(\frac x8)$, which is harmonic in $B(0,8)$. Let $\cN_u$, $H_u$ and $M_u$ be the growth functions of $u$. By Lemma~\ref{lem:frequency}, in the Euclidean case and rescaled, $\cN_u$ is nondecreasing on $(0,1)$ and $r(\frac12\log H_u)'=\cN_u$. So
++We apply Theorem~\ref{thm:local} with the Euclidean metric to $w(x)=u(\frac x8)$, which is harmonic in $B(0,8)$. Let $\cN_u$, $H_u$ and $M_u$ be the growth functions of $u$. By Lemma~\ref{lem:frequency} for the Euclidean metric, applied to the functions $u(\frac\varrho6x)$ with $\varrho<1$, the function $\cN_u$ is nondecreasing on $(0,\frac23)$, and $r(\frac12\log H_u)'=\cN_u$ there. So
+ \[
+-\cN_w(2)=\cN_u(\tfrac14)\le\cN_u(0.6)\le C\log\frac{H_u(0.9)}{H_u(0.6)}\le C(1+\beta(\B,u)) ,
++\cN_w(2)=\cN_u(\tfrac14)\le\cN_u(0.55)\le C\log\frac{H_u(0.65)}{H_u(0.55)}\le C(1+\beta(\B,u)) ,
+ \]
+-because $H_u(0.9)\le C\max_{\overline\B}|u|^2$ and $H_u(0.6)\ge cM_u(\frac12)^2$, as in \eqref{eq:HM}. The set $\{w>0\}\cap B(0,2)$ is the image of $\{u>0\}\cap B(0,\frac14)$ under the dilation $x\mapsto8x$. Hence $\Vol(\{u>0\}\cap\frac12\B)\ge c(\log(3+C(1+\beta(\B,u))))^{1-n}\ge c_n(\log(3+\beta(\B,u)))^{1-n}$.
++because $H_u(0.65)\le C\max_{\overline\B}|u|^2$ and $H_u(0.55)\ge cM_u(\frac12)^2$, as in \eqref{eq:HM}. The set $\{w>0\}\cap B(0,2)$ is the image of $\{u>0\}\cap B(0,\frac14)$ under the dilation $x\mapsto8x$. Hence $\Vol(\{u>0\}\cap\frac12\B)\ge c(\log(3+C(1+\beta(\B,u))))^{1-n}\ge c_n(\log(3+\beta(\B,u)))^{1-n}$.
+ \end{proof}
+ 
+ A polynomial $Q\not\equiv0$ of degree at most $N$ on $\R^n$ satisfies
+@@ -510,7 +510,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-Let $g^{(p)}$ be the matrix of $g$ in geodesic normal coordinates at $p$, with respect to some orthonormal basis of $T_pM$. By analyticity and compactness there are $R_g\in(0,\inj(M))$ and $C_g$ such that, for all $p$ and all bases, the entries of $g^{(p)}$ extend holomorphically to $\BC(0,R_g)$ and satisfy $|g^{(p)}_{ij}(z)-\delta_{ij}|\le C_g|z|$ there. Put $g_r(y)=g^{(p)}(ry)$ and $F(y)=f(\exp_p(ry))$. Then
++Let $g^{(p)}$ be the matrix of $g$ in geodesic normal coordinates at $p$, with respect to some orthonormal basis of $T_pM$. Its entries are real-analytic functions of the coordinates and of the basis, and the set of all orthonormal bases of the tangent spaces of $M$ is compact. So there are $R_g\in(0,\inj(M))$ and $C_g$ such that, for all $p$ and all bases, the entries of $g^{(p)}$ extend holomorphically to $\BC(0,R_g)$ and satisfy $|g^{(p)}_{ij}(z)-\delta_{ij}|\le C_g|z|$ there. Put $g_r(y)=g^{(p)}(ry)$ and $F(y)=f(\exp_p(ry))$. Then
+ \[
+ \Delta_{g_r}F+r^2\lambda F=0,\qquad r^2\lambda\le\eta_g^2 .
+ \]
+@@ -540,7 +540,7 @@
+ There are $a_g,r_g>0$ such that $\max_{\overline{B_g(p,2r)}}|f|\le e^{a_g\sqrt\lambda}\max_{\overline{B_g(p,r)}}|f|$ for every eigenfunction $f$ with eigenvalue $\lambda\ge3$, every $p\in M$ and every $r\in(0,r_g]$.
+ \end{minipage}
+ \end{equation}
+-This is \cite[Theorem~4.2(ii)]{DF}, which holds for all smooth metrics and in every dimension; it is also quoted in \cite[(1.6)]{NPS}. Lemma~\ref{lem:reduction} remains true if $\eta_g$ is replaced by a smaller number, so we may assume that $\eta_g\le r_g$.
++This is \cite[Theorem~4.2(ii)]{DF}, which holds for all smooth metrics and in every dimension; the exponent there is $C_g\sqrt\lambda+C_g'$, and $C_g'$ can be absorbed because $\lambda\ge3$. The estimate is also quoted in \cite[(1.6)]{NPS}. Lemma~\ref{lem:reduction} remains true if $\eta_g$ is replaced by a smaller number, so we may assume that $\eta_g\le r_g$.
+ 
+ \begin{proposition}\label{prop:zeros}
+ There is $a_1=a_1(M,g)>0$ such that
+@@ -747,10 +747,10 @@
+ D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic partial differential equations of second order}, Classics in Mathematics, Springer-Verlag, Berlin, 2001, reprint of the 1998 edition, \href{https://doi.org/10.1007/978-3-642-61798-0}{doi:10.1007/978-3-642-61798-0}.
+ 
+ \bibitem{Iv}
+-Curated by Paata Ivanisvili, \emph{The sharp local asymmetry bound for {L}aplace eigenfunctions on smooth surfaces}, companion paper, 2026, in this repository (\texttt{paper/local-asymmetry-sharp}).
++Curated by Paata Ivanisvili, \emph{The sharp local asymmetry bound for {L}aplace eigenfunctions on smooth surfaces}, companion paper, 2026 (\path{paper/local-asymmetry-sharp/main.pdf} in the same repository).
+ 
+ \bibitem{Lo}
+-A.~Logunov, \emph{Nodal sets of {L}aplace eigenfunctions: proof of {N}adirashvili's conjecture and of the lower bound in {Y}au's conjecture}, Ann. of Math. (2) \textbf{187} (2018), no.~1, 241--262, \href{https://doi.org/10.4007/annals.2018.187.1.5}{doi:10.4007/annals.2018.187.1.5}; arXiv:1605.02589.
++A.~Logunov, \emph{Nodal sets of {L}aplace eigenfunctions: proof of {N}adirashvili's conjecture and of the lower bound in {Y}au's conjecture}, Ann. of Math. (2) \textbf{187} (2018), no.~1, 241--262, \href{https://doi.org/10.4007/annals.2018.187.1.5}{doi:10.4007/annals.2018.187.1.5}; arXiv:1605.02589v3.
+ 
+ \bibitem{LM}
+ A.~Logunov and E.~Malinnikova, \emph{Review of {Y}au's conjecture on zero sets of {L}aplace eigenfunctions}, Current Developments in Mathematics 2018, International Press, 179--212, \href{https://doi.org/10.4310/CDM.2018.v2018.n1.a4}{doi:10.4310/CDM.2018.v2018.n1.a4}; arXiv:1908.01639v1.
