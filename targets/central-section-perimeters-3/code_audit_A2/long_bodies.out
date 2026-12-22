@@ -1,0 +1,23 @@
+a=   1.200: D=0.0168  avg(1/rho)avg(per)/(2pi)=1.00709  1+D/2=1.00842  gap/D=+0.0789
+a=   2.000: D=0.2108  avg(1/rho)avg(per)/(2pi)=1.09156  1+D/2=1.10539  gap/D=+0.0656
+a=   3.000: D=0.4735  avg(1/rho)avg(per)/(2pi)=1.21053  1+D/2=1.23677  gap/D=+0.0554
+a=   6.000: D=1.0479  avg(1/rho)avg(per)/(2pi)=1.48131  1+D/2=1.52397  gap/D=+0.0407
+a=  10.000: D=1.5233  avg(1/rho)avg(per)/(2pi)=1.71209  1+D/2=1.76167  gap/D=+0.0326
+a=  20.000: D=2.1975  avg(1/rho)avg(per)/(2pi)=2.04457  1+D/2=2.09874  gap/D=+0.0247
+a=  50.000: D=3.1069  avg(1/rho)avg(per)/(2pi)=2.49725  1+D/2=2.55346  gap/D=+0.0181
+a= 100.000: D=3.7988  avg(1/rho)avg(per)/(2pi)=2.84277  1+D/2=2.89941  gap/D=+0.0149
+a=1000.000: D=6.1009  avg(1/rho)avg(per)/(2pi)=3.99361  1+D/2=4.05045  gap/D=+0.0093
+a=   0.167: D=3.0070  avg(1/rho)avg(per)/(2pi)=2.18944  1+D/2=2.50349  gap/D=+0.1044
+a=   0.050: D=13.8029  avg(1/rho)avg(per)/(2pi)=6.50426  1+D/2=7.90147  gap/D=+0.1012
+a=   0.010: D=76.5593  avg(1/rho)avg(per)/(2pi)=31.87734  1+D/2=39.27966  gap/D=+0.0967
+double pyramids conv(+-e1,+-e2,+-a e3):
+a=   0.05: D=14.1081 A=5.58973 1+D/2=8.05403 gap/D=+0.1747 ; range of rho after normalization: 0.098 to 1.968 (check avg p: 11.000000 = 11.000000)
+a=   0.20: D=2.5946 A=1.86546 1+D/2=2.29731 gap/D=+0.1664 ; range of rho after normalization: 0.361 to 1.876 (check avg p: 3.500000 = 3.500000)
+a=   0.50: D=0.6831 A=1.21477 1+D/2=1.34153 gap/D=+0.1856 ; range of rho after normalization: 0.672 to 1.646 (check avg p: 2.000000 = 2.000000)
+a=   1.00: D=0.3805 A=1.10625 1+D/2=1.19027 gap/D=+0.2208 ; range of rho after normalization: 0.783 to 1.356 (check avg p: 1.500000 = 1.500000)
+a=   2.00: D=0.5888 A=1.18478 1+D/2=1.29441 gap/D=+0.1862 ; range of rho after normalization: 0.703 to 2.110 (check avg p: 1.250000 = 1.250000)
+a=   3.00: D=0.8565 A=1.28800 1+D/2=1.42827 gap/D=+0.1638 ; range of rho after normalization: 0.623 to 2.717 (check avg p: 1.166667 = 1.166667)
+a=   6.00: D=1.4701 A=1.53152 1+D/2=1.73504 gap/D=+0.1384 ; range of rho after normalization: 0.497 to 4.244 (check avg p: 1.083333 = 1.083333)
+a=  10.00: D=2.0043 A=1.75012 1+D/2=2.00217 gap/D=+0.1258 ; range of rho after normalization: 0.423 to 6.000 (check avg p: 1.050000 = 1.050000)
+a=  30.00: D=3.2794 A=2.29014 1+D/2=2.63970 gap/D=+0.1066 ; range of rho after normalization: 0.314 to 13.318 (check avg p: 1.016667 = 1.016667)
+a= 100.00: D=4.7664 A=2.94049 1+D/2=3.38319 gap/D=+0.0929 ; range of rho after normalization: 0.242 to 34.178 (check avg p: 1.005000 = 1.005000)

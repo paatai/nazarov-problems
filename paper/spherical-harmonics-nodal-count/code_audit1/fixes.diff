@@ -1,0 +1,130 @@
+--- a/main.tex
++++ b/main.tex
+@@ -47,7 +47,7 @@
+ \keywords{Spherical harmonics, nodal set, nodal domains, nodal length, Faber--Krahn inequality, isoperimetric inequality, Pleijel's theorem, Leydold's conjecture}
+ 
+ \begin{abstract}
+-Let $N(f)$ be the number of connected components of the nodal set of a real spherical harmonic $f\not\equiv0$ of degree $n$ on the two-dimensional sphere. Nazarov and Sodin asked for the sharp asymptotic upper bound for $N(f)$. We prove that $N(f)\le n/\sin\theta_n$, where $\theta_n$ is the smallest zero of $\theta\mapsto P_n(\cos\theta)$. Hence $\kN=\limsup_{n\to\infty}n^{-2}\max_fN(f)$ is at most $1/\jz=0.4158\ldots$, where $\jz$ is the first zero of the Bessel function $J_0$, and we show that $\kN<1/\jz$. For large $n$ only the bound for the number of nodal domains was known, about $0.69\,n^2$. The proof compares the length of the nodal set with the length of one component. It follows that nodal components and nodal domains have different constants, since the constant for nodal domains is at least $\frac12$, and that a spherical harmonic of degree $n\ge2$ with the maximal number of nodal domains always has singular zeros. In the other direction we prove that $\kN>\frac14$. For all large $n=2m$ divisible by $28$ there are nonsingular spherical harmonics of degree $n$ with more than $m^2+m+1$ nodal domains; this disproves a conjecture in Leydold's thesis of 1993. On the other hand, all spherical harmonics in a neighbourhood of $P_n^m(\cos\theta)\cos m\varphi$ have at most $m(n-m+1)$ nodal components. Similar upper bounds hold on spheres of higher dimension and on flat tori. The value of $\kN$ remains unknown.
++Let $N(f)$ be the number of connected components of the nodal set of a real spherical harmonic $f\not\equiv0$ of degree $n$ on the two-dimensional sphere. Nazarov and Sodin noted that the sharp asymptotic upper bound for $N(f)$ is unknown. We prove that $N(f)\le n/\sin\theta_n$, where $\theta_n$ is the smallest zero of $\theta\mapsto P_n(\cos\theta)$. Hence $\kN=\limsup_{n\to\infty}n^{-2}\max_fN(f)$ is at most $1/\jz=0.4158\ldots$, where $\jz$ is the first zero of the Bessel function $J_0$, and we show that $\kN<1/\jz$. For large $n$ only the bound for the number of nodal domains was known, about $0.69\,n^2$. The proof compares the length of the nodal set with the length of one component. It follows that nodal components and nodal domains have different constants, since the constant for nodal domains is at least $\frac12$, and that a spherical harmonic of degree $n\ge2$ with the maximal number of nodal domains always has singular zeros. Similar bounds hold on spheres of higher dimension and on flat tori. We also give a short proof that $\kN>\frac14$, a result of a companion paper. For all large $n=2m$ divisible by $28$ there are nonsingular spherical harmonics of degree $n$ with more than $m^2+m+1$ nodal domains; this disproves a conjecture in Leydold's thesis of 1993. But all spherical harmonics in a neighbourhood of $P_n^m(\cos\theta)\cos m\varphi$ have at most $m(n-m+1)$ nodal components. The value of $\kN$ is still open.
+ \end{abstract}
+ 
+ \maketitle
+@@ -67,7 +67,7 @@
+ \[
+ \kN=\limsup_{n\to\infty}\frac1{n^2}\max_{0\ne f\in\Hn}N(f).
+ \]
+-We also consider the corresponding number $\kD=\limsup_{n\to\infty}n^{-2}\max_{0\ne f\in\Hn}D(f)$ for nodal domains. If $f$ is nonsingular, then $D(f)=N(f)+1$, but singular harmonics can have many more nodal domains than nodal components. The simple examples in the quotation are the separable harmonics $P_n^m(\cos\theta)\cos m\varphi$ with $m\approx n/2$. They have about $\frac12n^2$ nodal domains, but their nodal sets are connected.
++We also consider the corresponding number $\kD=\limsup_{n\to\infty}n^{-2}\max_{0\ne f\in\Hn}D(f)$ for nodal domains. If $f$ is nonsingular, then $D(f)=N(f)+1$, but singular harmonics can have many more nodal domains than nodal components. The simple examples in the quotation are presumably the separable harmonics $P_n^m(\cos\theta)\cos m\varphi$ with $m\approx n/2$. They have about $\frac12n^2$ nodal domains, but their nodal sets are connected.
+ 
+ We show that $\kN$ and $\kD$ are different: $\frac14<\kN<0.416$, while $\kD\ge\frac12$. The question of Nazarov and Sodin, the value of $\kN$, remains open.
+ 
+@@ -104,6 +104,8 @@
+ \textup{(c)} The maximum of $N$ on $\Hn\setminus\{0\}$ is $1,2,3,6$ for $n=1,2,3,4$.
+ \end{theorem}
+ 
++Part (c) is due to Leydold \cite[p.~68]{Ley93}; we include a short proof, which uses Theorem~\ref{t:length}.
++
+ Thus the lower bound $(\frac12+o(1))n^2$ in the quotation above is true for the maximal number of nodal domains, but not for the maximal number of nodal components.
+ 
+ The argument of Theorem~\ref{t:length} is not restricted to $\Sph$. For $d\ge2$ let $\theta_{n,d}$ be the radius of the geodesic ball in $\mathbb S^d$ whose first Dirichlet eigenvalue is $n(n+d-1)$, and let $j_{\nu,1}$ be the first positive zero of the Bessel function $J_\nu$.
+@@ -117,6 +119,8 @@
+ \]
+ \end{theorem}
+ 
++On $\mathbb S^d$, too, the number of nodal components is smaller than the number of nodal domains. The upper bound for the latter by Pleijel's method \cite{BM82} is, as $n\to\infty$, larger than the bound in (a) if $d\le12$, but smaller if $d$ is large.
++
+ The next result gives an explicit bound below $1/\jz$ for spherical harmonics that have about the same size at most points. For $0\ne f\in\Hn$ let $q(f)\in[1,\infty)$ be the quotient of the quadratic mean and the geometric mean of $|f|$,
+ \[
+ \log q(f)=\frac12\log\Bigl(\frac1{4\pi}\int_{\Sph}f^2\Bigr)-\frac1{4\pi}\int_{\Sph}\log|f|.
+@@ -164,15 +168,15 @@
+ The largest value of $m(n-m+1)$ is the integral part of $\frac14(n+1)^2$, and for $n=2m$ the bound is $m^2+m$, the number in \cite{Ley93}. The neighbourhood $U$ is not quantified, and by Theorem~\ref{t:lower} it cannot be large; see Remark~\ref{r:U}.
+ 
+ \subsection{What was known}\label{ss:known}
+-\emph{Upper bounds.} The maximum of $N$ on $\Hn\setminus\{0\}$ is attained by a nonsingular harmonic (Proposition~\ref{p:nonsing}; this is folklore). So every bound for $D(f)$ gives a bound for $N(f)$. Courant's theorem gives $D(f)\le n^2+1$. Karpushkin \cite{Kar89,Kar02} improved this to $n^2-2n+4$ for even $n$ and to $(n-1)^2+4$ for odd $n\ge3$; see \cite[Theorem~4]{BH16} and, for the corresponding bounds for $N(f)$, \cite[Remark~1.2]{EJN07}. The nodal set is a double cover of a real projective curve of degree $n$, and Harnack's theorem \cite{Har76} gives $N(f)\le n^2-3n+4$ for even $n$ and $N(f)\le n^2-3n+3$ for odd $n$; see \cite[Section~2]{Ley96} for irreducible curves and \cite[Remark~2.2]{EJN07}. (This holds for all $f\ne0$, because a generic $f\in\Hn$ defines a smooth complex curve and $N$ does not decrease under small perturbations.) For large $n$ the best bound came from the method of Pleijel \cite{Ple56}, which extends to closed surfaces \cite{Pee57,BM82}: $D(f)\le(4/\jz^2+o(1))n^2$ with $4/\jz^2=0.69\ldots$ Bourgain \cite{Bou15}, Steinerberger \cite{Ste14} and Donnelly \cite{Don14} lowered this constant by a tiny amount. Eremenko, Jakobson and Nadirashvili \cite{EJN07} wrote: ``It seems difficult to determine the largest possible number of components of the nodal set of a spherical harmonic of given degree.''
++\emph{Upper bounds.} The maximum of $N$ on $\Hn\setminus\{0\}$ is attained by a nonsingular harmonic (Proposition~\ref{p:nonsing}; this is folklore). So every bound for $D(f)$ gives a bound for $N(f)$. Courant's theorem gives $D(f)\le n^2+1$. Karpushkin \cite{Kar89,Kar02} improved this to $n^2-2n+4$ for even $n$ and to $(n-1)^2+4$ for odd $n\ge3$; see \cite[Theorem~4]{BH16} and, for the corresponding bounds for $N(f)$, \cite[Remark~1.2]{EJN07}. The nodal set is a double cover of a real projective curve of degree $n$, and Harnack's theorem \cite{Har76} gives $N(f)\le n^2-3n+4$ for even $n$ and $N(f)\le n^2-3n+3$ for odd $n$; see \cite[Section~2]{Ley96} for irreducible curves and \cite[Remark~2.2]{EJN07}. (This holds for all $f\ne0$, because a generic $f\in\Hn$ defines a smooth complex curve and $N$ does not decrease under small perturbations.) Leydold \cite[Theorem~2a, p.~68]{Ley93} stated the bound $D(f)\le(n-1)(n-3)+4$ for nonsingular $f\in\Hn$, $n\ge2$, which gives $N(f)\le(n-1)(n-3)+3$ for all $f\ne0$. For $n\ge5$ Theorem~\ref{t:length} is better. For large $n$ the best bound came from the method of Pleijel \cite{Ple56}, which extends to closed surfaces \cite{Pee57,BM82}: $D(f)\le(4/\jz^2+o(1))n^2$ with $4/\jz^2=0.69\ldots$ Bourgain \cite{Bou15} and Steinerberger \cite{Ste14} lowered this constant by a tiny amount for plane domains, and Donnelly \cite{Don14} for relatively compact domains in complete Riemannian manifolds, which includes $\Sph$. Eremenko, Jakobson and Nadirashvili \cite{EJN07} wrote: ``It seems difficult to determine the largest possible number of components of the nodal set of a spherical harmonic of given degree.''
+ 
+-\emph{Length, and components.} The bound $\len(Z(f))\le2\pi n$ and its analogue on $\mathbb S^d$ are in \cite[Theorem~3]{Gic09}. For nodal domains of plane domains, the lower bound for the perimeter that follows from the Faber--Krahn and the isoperimetric inequality was used by Br\"uning and Gromes \cite{BG72} and by B\'erard and Helffer \cite[(3.3)]{BH14} to bound the length of nodal sets from below. An argument of Sodin in \cite[Section~10.3]{JM09} compares such a bound with the total length, without constants. Jung \cite{Jun20} bounded the number of nodal components, and not of nodal domains, by counting zeros on a mesh of lines. He proved that the $j$-th Dirichlet eigenfunction of the unit square has at most $(\frac2\pi+O(j^{-1/2}))\,j$ nodal domains if it has no singular zeros in the open square, and he obtained a similar bound for eigenfunctions of $\R^2/\Z^2$ without singular zeros whose frequencies avoid a sector. In Theorem~\ref{t:other}(b) nothing is assumed about singular zeros or frequencies, and with Weyl's law the bound is $(\frac1{\jz}+o(1))\,j$ for the $j$-th eigenvalue.
++\emph{Length, and components.} The bound $\len(Z(f))\le2\pi n$ and its analogue on $\mathbb S^d$ are in \cite[Theorem~3]{Gic09}. For the Dirichlet problem in plane domains, the lower bound for the perimeter of a nodal domain that follows from the Faber--Krahn and the isoperimetric inequality was used by Br\"uning and Gromes \cite{BG72} and by B\'erard and Helffer \cite[(3.3)]{BH14} to bound the length of nodal sets from below. An argument of Sodin in \cite[Section~10.3]{JM09} compares such a bound with the total length, without constants. Jung \cite{Jun20} bounded the number of nodal components, and not of nodal domains, by counting zeros on a mesh of lines. He proved that the $j$-th Dirichlet eigenfunction of the unit square has at most $(\frac2\pi+O(j^{-1/2}))\,j$ nodal domains if it has no singular zeros in the open square, and he obtained a similar bound for eigenfunctions of $\R^2/\Z^2$ without singular zeros whose frequencies avoid a sector. In Theorem~\ref{t:other}(b) nothing is assumed about singular zeros or frequencies, and with Weyl's law the bound for the number of nodal components is $(\frac1{\jz}+o(1))\,k$ for the $k$-th eigenvalue.
+ 
+-\emph{Lower bounds.} Besides \cite{Ley93}, the bound $\kN\ge\frac14$ follows from \cite[Theorem~2.1]{EJN07}, where separable harmonics are perturbed by rotated ones, for all degrees. Lewy \cite{Lew77} constructed spherical harmonics of every degree $n$ whose nodal sets have one component ($n$ odd) or two components ($n$ even).
++\emph{Lower bounds.} For odd $n=2m-1$, \cite[Theorem~1]{Ley93} gives nonsingular harmonics with more than $(m-1)^2$ nodal components. The bound $\kN\ge\frac14$ also follows from \cite[Theorem~2.1]{EJN07}, where separable harmonics of all large degrees are perturbed by rotated ones. Lewy \cite{Lew77} constructed spherical harmonics of every degree $n$ whose nodal sets have one component ($n$ odd) or two components ($n$ even).
+ 
+-\emph{Nodal domains.} How many domains the zeros of a spherical harmonic can cut out of the sphere is a question of Arnold \cite[Problem~1]{Arn89}. Leydold \cite{Ley96} proved $\max_{\Hn}D=M_n$ for $n\le6$ and conjectured it for all $n$. The asymptotic form $\kD=\frac12$ is also open; see \cite{BH16,BJ26}. The equality in \eqref{e:euler} is \cite[Lemma~8]{Ley96}, and the existence of a unique nodal component that is invariant under the antipodal map, for odd $n$, is stated in \cite[Section~2]{Ley96}; see also \cite[Introduction]{EJN07}. Harnack's bound implies the first statement in Theorem~\ref{t:domains}(b) for $n\le6$ and the values in (c) for $n\le3$. A harmonic of degree $4$ with six nodal components is in \cite{Ley93}.
++\emph{Nodal domains.} How many domains the zeros of a spherical harmonic can cut out of the sphere is a question of Arnold \cite[Problem~1]{Arn89}. Leydold \cite{Ley96} proved $\max_{\Hn}D=M_n$ for $n\le6$ and conjectured it for all $n$. The asymptotic form $\kD=\frac12$ is also open; see \cite{BH16,BJ26}. The equality in \eqref{e:euler} is \cite[Lemma~8]{Ley96}, and the existence of a unique nodal component that is invariant under the antipodal map, for odd $n$, is stated in \cite[Section~2]{Ley96}; see also \cite[Introduction]{EJN07}, where it is noted that $N(f)-n$ is even for nonsingular $f$. The first statement in Theorem~\ref{t:domains}(b) follows from Harnack's bound for $n\le6$ and from the bound stated in \cite{Ley93} for $n\le8$. The values in Theorem~\ref{t:domains}(c) are \cite[Corollary~1, p.~68]{Ley93} (with a misprint for $n=2$). The inequalities $M_n\le\max_{\Hn}D$ and $\kD\ge\frac12$ are classical.
+ 
+-As far as we know, all other statements in Theorems~\ref{t:length}--\ref{t:local} are new. The ingredients of the proof of Theorem~\ref{t:length} are classical. A computer is used only for the numerical value of $c_0$ in Theorem~\ref{t:lower}.
++As far as we know, all other statements in Theorems~\ref{t:length}--\ref{t:local} are new; Theorems~\ref{t:lower} and~\ref{t:local} are also in \cite{SH}. The ingredients of the proof of Theorem~\ref{t:length} are classical. In the theorems, a computer is used only for the numerical value of $c_0$.
+ 
+ \subsection{Ideas of the proofs}
+ \emph{Length.} Pleijel's method counts area: by the Faber--Krahn inequality every nodal domain has at least the area of a disc of radius $\theta_n$. If one counts the length of the nodal set instead, then every nodal arc is used by the two nodal domains on its sides, and the result is worse. But the arc belongs to only one nodal component. This is why length is the right quantity for components.
+@@ -197,7 +201,7 @@
+ 
+ (F4) \emph{Signs.} Every $0\ne f\in\Hn$ takes both signs in every neighbourhood of each of its zeros. Indeed, if $f\ge0$ in a disc about a zero, then $-\Delta f=n(n+1)f\ge0$ there, and $f$ has an interior minimum; so $f=0$ in this disc by the strong maximum principle, and $f=0$ everywhere because $f$ is real-analytic.
+ 
+-(F5) \emph{Nodal sets.} $Z(f)$ is a compact real algebraic set with empty interior. So it has finitely many components \cite{Whi57}, is rectifiable and has finite length. If $f$ vanishes at $x$ to the order $m\ge1$, then near $x$ the set $Z(f)$ consists of $m$ smooth arcs that cross at $x$ at equal angles \cite{Ber55,Che76}. In particular the singular zeros ($m\ge2$) are isolated, and there are only finitely many of them. Moreover $\log|f|$ is integrable, because near $x$ the leading term of $f$ is of the form $ar^m\cos(m\varphi-\beta)$, $a\ne0$, in suitable polar coordinates $(r,\varphi)$.
++(F5) \emph{Nodal sets.} $Z(f)$ is a compact real algebraic set with empty interior. So it has finitely many components \cite{Whi57}, is rectifiable and has finite length. If $f$ vanishes at $x$ to the order $m\ge1$, then near $x$ the set $Z(f)$ consists of $m$ smooth arcs that cross at $x$ at equal angles \cite{Ber55,Che76}. In particular the singular zeros ($m\ge2$) are isolated, and there are only finitely many of them. Moreover $\log|f|$ is integrable, because near $x$ we have $f=ar^m\bigl(\cos(m\varphi-\beta)+O(r)\bigr)$, $a\ne0$, in suitable polar coordinates $(r,\varphi)$, also after differentiation in $\varphi$.
+ 
+ The function $P_n(\cos\theta)$ is positive on $[0,\theta_n)$ and vanishes at $\theta_n$. So it is the first Dirichlet eigenfunction of the disc of radius $\theta_n$, and $\lambda_1(B(\theta_n))=n(n+1)$. We have $\theta_n\le\frac\pi2$ and $n\theta_n\to\jz$ \cite[Theorem~8.1.2]{Sze75}. Put
+ \begin{equation}\label{e:An}
+@@ -227,7 +231,7 @@
+ the first and the last term are zero, and $\tilde H_0(V)=0$. So the inclusion induces an isomorphism $H_0(V\setminus K)\to H_0(\Sph\setminus K)$, which means that it induces a bijection of the components.
+ \end{proof}
+ 
+-Let $\Gamma(f)$ be the bipartite graph whose vertices are the components of $Z(f)$ and the nodal domains of $f$; a component $K$ and a nodal domain $\Omega$ are joined by an edge if $\overline\Omega\cap K\ne\emptyset$.
++Let $\Gamma(f)$ be the bipartite graph whose vertices are the components of $Z(f)$ and the nodal domains of $f$; a component $K$ and a nodal domain $\Omega$ are joined by an edge if $\overline\Omega\cap K\ne\emptyset$. For nonsingular $f$, the tree with the nodal domains as vertices and the components of $Z(f)$ as edges is in \cite[p.~73]{Ley93}.
+ 
+ \begin{lemma}\label{l:tree}
+ $\Gamma(f)$ is a finite tree. The neighbours of a component $K$ of $Z(f)$ correspond one to one to the components $U$ of $\Sph\setminus K$: the neighbour that belongs to $U$ is contained in $U$.
+@@ -438,11 +442,11 @@
+ Divide by $2\tau$ and let $\tau\to\infty$: $\len_\omega\le\lambda|\T|/\pi$. The mean of $|\mathbf n\cdot\omega|$ over all $\omega$ is $\frac2\pi$. So $\frac2\pi\len(Z(f))\le\lambda|\T|/\pi$.
+ 
+ \subsection{Flat tori: the length of one component}
+-Let $K$ be a component of $Z(f)$. By (F5) and (F4), $K$ is a finite connected graph in which every vertex has an even degree $\ge2$, or a closed curve; so it contains a simple closed curve. Let $\pi:\R^2\to\T$ be the covering map and $\tilde f=f\circ\pi$. The inclusion $K\to\T$ induces a homomorphism of the fundamental group of $K$ to that of $\T$, which is $\Lambda$.
++Let $K$ be a component of $Z(f)$. By (F5) and (F4), $K$ is a finite connected graph in which every vertex has an even degree $\ge2$, or a closed curve; so it contains a simple closed curve. Let $\varpi:\R^2\to\T$ be the covering map and $\tilde f=f\circ\varpi$. The inclusion $K\to\T$ induces a homomorphism of the fundamental group of $K$ to that of $\T$, which is $\Lambda$.
+ 
+ \emph{Case 1: the homomorphism is not trivial.} Since $\Lambda$ is abelian, it factors through $H_1(K;\Z)$, which is generated by simple closed curves of the graph $K$. So $K$ contains a simple closed curve that lifts to a curve from a point $x\in\R^2$ to $x+v$ with $0\ne v\in\Lambda$. Its length is at least $|v|\ge s$.
+ 
+-\emph{Case 2: it is trivial.} Then the restriction of $\pi$ to a component $\tilde K$ of $\pi^{-1}(K)$ is a homeomorphism onto $K$ that preserves the length. The set $\tilde K$ is compact, it is a component of $Z(\tilde f)$ and contains a simple closed curve. So $\R^2\setminus\tilde K$ has a bounded component $U$, and $\partial U\subset\tilde K$. As in Lemma~\ref{l:area}, $U$ contains a nodal domain of $\tilde f$, and by the Faber--Krahn inequality in the plane $|U|\ge\pi\jz^2/\lambda^2$. By the isoperimetric inequality in the plane $\len(K)=\len(\tilde K)\ge P(U)\ge(4\pi|U|)^{1/2}\ge2\pi\jz/\lambda$.
++\emph{Case 2: it is trivial.} Then the restriction of $\varpi$ to a component $\tilde K$ of $\varpi^{-1}(K)$ is a homeomorphism onto $K$ that preserves the length. The set $\tilde K$ is compact, it is a component of $Z(\tilde f)$ and contains a simple closed curve. So $\R^2\setminus\tilde K$ has a bounded component $U$, and $\partial U\subset\tilde K$. As in Lemma~\ref{l:area}, $U$ contains a nodal domain of $\tilde f$, and by the Faber--Krahn inequality in the plane $|U|\ge\pi\jz^2/\lambda^2$. By the isoperimetric inequality in the plane $\len(K)=\len(\tilde K)\ge P(U)\ge(4\pi|U|)^{1/2}\ge2\pi\jz/\lambda$.
+ 
+ So every component has length at least $\min\{2\pi\jz/\lambda,s\}$. Division of $\frac12\lambda|\T|$ by this number gives (b).\qed
+ 
+@@ -666,7 +670,7 @@
+ \[
+ \frac14+\frac1{2\pi s}\int_{\arcsin\frac1{4s}}^{\theta_*}\Bigl(1-\frac1{16s^2\sin^2t}\Bigr)^{1/2}dt
+ \]
+-for the degrees divisible by $4s$. Numerically, $s=7$ is the best choice.
++for the degrees divisible by $4s$. Section~\ref{ss:constant} gives $\theta_*>0.0970>\arcsin\frac1{12}$, so the integral is positive for all odd $s\ge3$. Numerically, $s=7$ is the best choice.
+ \end{remark}
+ 
+ \subsection{The constant}\label{ss:constant}
+@@ -680,7 +684,7 @@
+ \[
+ \frac1{14\pi}\int_{0.0358}^{0.0970}\Bigl(1-\frac1{784\sin^2t}\Bigr)^{1/2}dt>0.00108,\qquad\frac1{14\pi}\int_{0.0357}^{0.0972}\Bigl(1-\frac1{784\sin^2t}\Bigr)_+^{1/2}dt<0.00109 .
+ \]
+-This completes the proof of Theorem~\ref{t:lower}. No other statement in this paper depends on a computation.\qed
++This completes the proof of Theorem~\ref{t:lower}. No other theorem in this paper depends on a computation.\qed
+ 
+ \section{Separable harmonics are locally optimal: proof of Theorem \ref{t:local}}\label{s:local}
+ 
+@@ -732,9 +736,9 @@
+ 
+ (2) \emph{An explicit upper bound below $1/\jz$.} The proof of Theorem~\ref{t:strict} gives none. By Theorem~\ref{t:flat}, harmonics for which $q(f)$ is bounded satisfy a better bound.
+ 
+-(3) \emph{Nodal domains.} We know that $\frac12\le\kD\le4/\jz^2-\delta$ with a tiny $\delta>0$. Leydold's conjecture $\max_{\Hn}D=M_n$ is open for $n\ge7$. By Theorem~\ref{t:domains}(b) only singular harmonics have to be considered.
++(3) \emph{Nodal domains.} We know that $\frac12\le\kD\le4/\jz^2-\delta$ with a tiny $\delta>0$ \cite{Don14}. Leydold's conjecture $\max_{\Hn}D=M_n$ is open for $n\ge7$. By Theorem~\ref{t:domains}(b) only singular harmonics have to be considered.
+ 
+-(4) \emph{Nonsingular harmonics of even degree.} The maximal number of nodal domains of nonsingular harmonics of degree $n=2m$ is $m^2+m+1$ for $n=2$ and $n=4$, by Theorem~\ref{t:domains}(c), and it is larger for all large multiples of $28$. We do not know it for any other even degree.
++(4) \emph{Nonsingular harmonics of even degree.} The maximal number of nodal domains of nonsingular harmonics of degree $n=2m$ is $m^2+m+1$ for $n=2$ and $n=4$ (\cite[p.~68]{Ley93}, Theorem~\ref{t:domains}(c)), and it is larger for all large multiples of $28$. We do not know it for any other even degree.
+ 
+ (5) \emph{The neighbourhood in Theorem~\ref{t:local}.} How large can it be? By Remark~\ref{r:U} its radius in the maximum norm is less than $C/n$ if $n=2m$ is a large multiple of $28$ and $Y_{n,m}$ is normalized by $\max|Y_{n,m}|=1$.
+ 
+@@ -788,7 +792,7 @@
+ \bibitem[Har76]{Har76}
+ A.~Harnack, \emph{Ueber die Vieltheiligkeit der ebenen algebraischen Curven}, Math. Ann. \textbf{10} (1876), 189--198.
+ 
+-\bibitem[SH]{SH}
++\bibitem[Iva26]{SH}
+ Curated by Paata Ivanisvili, \emph{Spherical harmonics with more than $n^2/4$ nodal components, and a conjecture of Leydold}, companion paper, version~1.1, 2026.
+ 
+ \bibitem[JM09]{JM09}

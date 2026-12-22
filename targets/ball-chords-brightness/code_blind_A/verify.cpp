@@ -17,6 +17,7 @@ static inline I operator-(I a, I b) { return raw(a.n+b.h, a.h+b.n); }
 static inline I operator-(I a) { return raw(a.h, a.n); }
 static inline double mx(double a, double b) { return a > b ? a : b; }
 static inline I operator*(I a, I b) {
+    if (!(std::fabs(a.n) < INFINITY && std::fabs(a.h) < INFINITY && std::fabs(b.n) < INFINITY && std::fabs(b.h) < INFINITY)) return raw(INFINITY, INFINITY);   // no NaN can be lost
     double al = -a.n, bl = -b.n;                       // al<=x<=a.h
     double h = mx(mx(al*bl, al*b.h), mx(a.h*bl, a.h*b.h));
     double n = mx(mx(a.n*bl, a.n*b.h), mx((-a.h)*bl, (-a.h)*b.h));
@@ -154,7 +155,7 @@ static bool check_M2(double m, double c) {                // (sqrt2 - sqrt(1-m))
     double best = 0, bu = 0, bl = 0, umin = std::sqrt(1-m);
     auto val = [&](double u1, double l) { double w0 = 1-(1-m)/(u1*u1), S = 0; int n = 60; for (int i = 0; i < n; i++) { double u = u1*(i+.5)/n, s2 = 1-u*u; S += 1-std::sqrt(std::max(0.0, 1-4*l*l/s2)); } return l*w0-S*u1/n; };
     for (int i = 1; i < 200; i++) { double u1 = umin+(1-umin)*i/200, lm = .5*std::sqrt(1-u1*u1); for (int j = 0; j <= 120; j++) { double l = lm*std::exp(-0.1*j), v = val(u1, l); if (v > best) { best = v; bu = u1; bl = l; } } }
-    if (best <= 0) return false; const int n = 4000; I S(0.0), u1(bu), l2 = I(4.0)*sq(I(bl)); // integrand increasing in u: upper sum
+    if (best <= 0) return false; const int n = 400000; I S(0.0), u1(bu), l2 = I(4.0)*sq(I(bl)); // integrand increasing in u: upper sum
     for (int i = 1; i <= n; i++) { I u = u1*I((double)i)/I((double)n), y = l2/(one-sq(u)); if (y.hi() > 1) return false; S = S+y/(one+sqrtI(one-y)); }
     I w0 = one-(one-I(m))/sq(u1); return (I(bl)*w0-S*u1/I((double)n)-(I(c)-one)).lo() > 0;
 }

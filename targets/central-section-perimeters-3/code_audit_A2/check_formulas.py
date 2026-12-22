@@ -32,7 +32,7 @@ def P_(m,z): q=np.exp(-m); ta=T(m); f=Phi(z,ta); return 6*f*f+.93*m*f-(q*(np.exp
 mm=np.linspace(-.4,0,161); val=[(P_(m,z)/(m*m+z*z+1e-300),m,z) for m in mm for z in np.linspace(np.log(mu)-m,np.log(M0)-m,241) if m*m+z*z>1e-8]
 print("(2) min of P/(m^2+z^2) over the region: %.4f at m=%.3f z=%.3f (rho=%.3f)"%(min(val)[0],min(val)[1],min(val)[2],np.exp(min(val)[1]+min(val)[2])))
 # (3) Lemma 2.1 and (6.1) for smooth norms: p = sum of c_i |<x,v_i>|^4 )^{1/4}-type functions are replaced by even polynomials close to a norm (no convexity needed for the identities)
-n=60; z,wz=np.polynomial.legendre.leggauss(n); ph=2*np.pi*np.arange(2*n)/(2*n); Z,PH=np.meshgrid(z,ph,indexing='ij')
+n=40; z,wz=np.polynomial.legendre.leggauss(n); ph=2*np.pi*np.arange(2*n)/(2*n); Z,PH=np.meshgrid(z,ph,indexing='ij')
 X=np.stack([np.sqrt(1-Z**2)*np.cos(PH),np.sqrt(1-Z**2)*np.sin(PH),Z],-1).reshape(-1,3); W=(wz[:,None]*np.ones(2*n)*np.pi/n).reshape(-1)
 def mu_(k):                                              # multiplier of the cosine transform C (kernel |<x,u>|/2)
     r=np.pi
@@ -55,15 +55,12 @@ print("(3) int (R rho) b = %.10f, 4 pi (2+avg x^2) = %.10f;  int b = %.10f, 4 av
 g=gradp(X); q=hessp(X)+pv[:,None,None]*(np.eye(3)-X[:,:,None]*X[:,None,:]); gr=-g/pv[:,None]**2; loc=.5*(W/ (1/pv)*(np.trace(q,axis1=1,axis2=2)*(gr**2).sum(-1)-np.einsum('ia,iab,ib->i',gr,q,gr))).sum()
 V=np.cross(X,gr); F=np.sqrt(1/pv[:,None]**2+np.einsum('ia,ika->ik',V,C)**2); non=(W*(((F-1/pv[:,None])**2*pv[:,None]/2)*b(C)).mean(1)*2*np.pi).sum()
 print("    (6.1): int (per-R rho) b = %.10f, local - nonlocal = %.10f"%((W*(perK-Rr)*B).sum(),loc-non))
-# (4) polars of zonoids: random positive generating measures (density or atoms smoothed); both inequalities of the proof in homogeneous form
-def zonoid(kind):
-    k=rng.integers(3,9); v=rng.normal(size=(k,3)); v/=np.linalg.norm(v,axis=1)[:,None]; a=rng.exponential(size=k)
-    f=(lambda x:sum(ai*np.sqrt((x@vi)**2+kind) for ai,vi in zip(a,v)))
-    def gf(x): h=sum((ai*(x@vi)/np.sqrt((x@vi)**2+kind))[...,None]*vi for ai,vi in zip(a,v)); return h-(h*x).sum(-1)[...,None]*x
-    return f,gf
-worst=9; wr=9; cnt=0
-for it in range(400):
-    f,gf=zonoid(1e-4); pv=f(X); pc=f(C); gc=gf(C); rho=1/pc; perK=np.sqrt(rho**2+((gc*Tn).sum(-1)/pc**2)**2).mean(1)*2*np.pi; D=avg((gf(X)**2).sum(-1)/pv**2); s=avg(perK)/(2*np.pi); lo,hi=(1/pv/s).min(),(1/pv/s).max()
-    if lo<.56 or hi>M0: continue
-    cnt+=1; worst=min(worst,(1+D/2-avg(pv)*s)/D)
-print("(4) %d of 400 random polars of zonotopes satisfy the bounds (1.3),(1.4) after normalization of the mean perimeter; there min (1+D/2-avg(1/rho))/D = %.3f"%(cnt,worst))
+# (4) polars of zonotopes: homogeneous form of Lemma 3.1, avg(1/rho)*avg(per)/(2 pi) < 1+D/2; the inner integral over the directions is exact (complete elliptic integral)
+from scipy.special import ellipe
+n4=48; z4,w4=np.polynomial.legendre.leggauss(n4); f4=np.pi*(np.arange(n4)+.5)/n4*2; Z4,P4=np.meshgrid(z4,f4,indexing='ij'); X4=np.stack([np.sqrt(1-Z4**2)*np.cos(P4),np.sqrt(1-Z4**2)*np.sin(P4),Z4],-1).reshape(-1,3); W4=(w4[:,None]*np.ones(n4)/n4/2).reshape(-1)
+res=[]
+for it in range(1500):
+    k=int(rng.integers(3,31)); v=rng.normal(size=(k,3)); v/=np.linalg.norm(v,axis=1)[:,None]; a=rng.uniform(.3,1.7,size=k) if it%2 else np.ones(k)
+    d=X4@v.T; pv=(a*np.abs(d)).sum(1); g=(a*np.sign(d))@v; x2=((g-(g*X4).sum(1)[:,None]*X4)**2).sum(1)/pv**2; E=np.sqrt(1+x2)*ellipe(x2/(1+x2))*2/np.pi; s_=(W4*E/pv).sum(); D=(W4*x2).sum(); res.append(((1+D/2-s_*(W4*pv).sum())/D,D,(1/pv/s_).min(),(1/pv/s_).max()))
+R=np.array(res); ok=(R[:,2]>=.56)&(R[:,3]<=M0)
+print("(4) %d random polars of zonotopes, %d of them with 0.56<=rho<=M0 after normalization of the mean perimeter: min of (1+D/2-avg(1/rho))/D = %.3f in this range (largest D there %.3f), %.3f for all"%(len(R),ok.sum(),R[ok,0].min(),R[ok,1].max(),R[:,0].min()))

@@ -12,3 +12,22 @@ a=12 d= 7  F=0.1941 G=0.1941 delta=1.01e-03  L1^2/(N L2)=1.22e-04  |F-G|<=sqrt(d
 unmatched slopes (a,d)=(9,7):
   slope*L1/L2=0.250  F=0.0000 G=0.0000
   slope*L1/L2=0.500  F=0.0154 G=0.0154
+  slope*L1/L2=0.833  F=0.1616 G=0.1616
+  slope*L1/L2=1.000  F=0.1941 G=0.1941
+  slope*L1/L2=1.200  F=0.1616 G=0.1616
+  slope*L1/L2=2.000  F=0.0154 G=0.0154
+  slope*L1/L2=3.000  F=0.0000 G=0.0000
+  slope*L1/L2=4.000  F=0.0000 G=0.0000
+Part 2: dense family of cusps, adapted lattice; ratio = count/(N^2 x h)
+m=20 x=2^-10.0 Nh=2^0.0: count=1725, count/(N x)=1.68, ratio=1.6846
+m=20 x=2^-8.0 Nh=2^4.0: count=10064, count/(N x)=2.46, ratio=0.1536
+m=20 x=2^-8.0 Nh=2^4.0: count=10064, count/(N x)=2.46, ratio=0.1536
+m=24 x=2^-8.0 Nh=2^6.0: count=193729, count/(N x)=2.96, ratio=0.0462
+m=24 x=2^-12.0 Nh=2^0.0: count=6887, count/(N x)=1.68, ratio=1.6814
+m=24 x=2^-10.0 Nh=2^4.0: count=40244, count/(N x)=2.46, ratio=0.1535
+m=24 x=2^-8.0 Nh=2^8.0: count=226177, count/(N x)=3.45, ratio=0.0135
+m=26 x=2^-8.0 Nh=2^6.0: count=774225, count/(N x)=2.95, ratio=0.0461
+m=26 x=2^-8.0 Nh=2^10.0: count=1033233, count/(N x)=3.94, ratio=0.0038
+m=26 x=2^-13.0 Nh=2^0.0: count=13767, count/(N x)=1.68, ratio=1.6805
+m=26 x=2^-11.0 Nh=2^4.0: count=80469, count/(N x)=2.46, ratio=0.1535
+m=26 x=2^-8.0 Nh=2^10.0: count=1033233, count/(N x)=3.94, ratio=0.0038

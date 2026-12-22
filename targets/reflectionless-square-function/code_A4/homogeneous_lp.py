@@ -2,9 +2,11 @@
 """constructor_A4.md, Section 4.3: homogeneous forms in R^3 with W'(r)=r^{-s-k} and
 Psi(p,u)=p^{-2sigma}h(u/p), sigma=s+k/2, h(x)=x^{1-s-k}psi(log x), psi piecewise linear on a grid.
 The form is int M_l(xi)|rho^(sigma+i xi)|^2 dxi in degree l; we ask for M_l>=0 on the real line and
-M_l(i(sigma-2))=0 (for all l, or for even l only). M_l is computed by graded Gauss-Legendre quadrature
-(checked against the closed form of [A, Theorem 4(b)] for the canonical psi=(1-k/2)/(s+k-1)).
-Usage: python3 homogeneous_lp.py s k L zeros   (zeros = all | even)"""
+M_l(i(sigma-2))=0 (for all l, or for even l only), the latter up to 1% of the size (sigma-2)^2(1+l^2)^{(s+k-6)/2},
+because psi is only piecewise linear. M_l is computed by graded Gauss-Legendre quadrature with panels aligned with the
+kinks of psi (checked against the closed form of [A, Theorem 4(b)] for the canonical psi=(1-k/2)/(s+k-1), and against
+the equation (4.2) by ray_equation_check.py).
+Usage: python3 homogeneous_lp.py s k L [--zeros all|even --V 8 --D2max 3 --dv 0.4 --slack 0.01 --save file.npy]"""
 import sys, time
 
 import numpy as np
@@ -74,7 +76,7 @@ def _leg(self, c):
     return P
 HP.leg = _leg
 
-def solve(s, k, L, V=8., dv=0.4, D2max=3., xmax=30., step=1):
+def solve(s, k, L, V=8., dv=0.4, D2max=3., xmax=30., step=1, slack=1e-2):
     H = HP(s, k, L, V=V, dv=dv); n = H.n; tau = H.sig-2; ls = np.arange(L+1); psic = (1-k/2)/(s+k-1); ex = (s+k-4)/2
     xis = np.unique(np.concatenate([np.arange(0, 6.001, 0.06), np.exp(np.arange(np.log(6), np.log(xmax), 0.02))]))
     g = lambda l, xi: (1+l*l+xi*xi)**(ex-1)*(xi*xi+tau*tau)
@@ -86,16 +88,20 @@ def solve(s, k, L, V=8., dv=0.4, D2max=3., xmax=30., step=1):
     D2 = np.diff(np.eye(n), 2, axis=0); A = np.vstack([A, np.c_[D2, np.zeros(n-2)], np.c_[-D2, np.zeros(n-2)]]); b = np.concatenate([b, D2max*psic*np.ones(2*(n-2))])
     Rp, bp = H.mult_plane(); ev = ls[::step]; gs = g(ev, 0.)*1.0; gs = np.maximum(gs, 1e-3*(1.+ev*ev)**(ex-1)); Aeq = np.c_[Rp[ev]/gs[:, None], np.zeros(len(ev))]; beq = -bp[ev]/gs
     # psi(-V) = psi_can (exact leading local structure)
-    Aeq = np.vstack([Aeq, np.r_[1., np.zeros(n)]]); beq = np.append(beq, psic)
+    A = np.vstack([A, Aeq, -Aeq]); b = np.concatenate([b, beq+slack, -beq+slack]); Aeq = np.r_[1., np.zeros(n)][None]; beq = np.array([psic])
     for meth in ('highs-ds', 'highs-ipm'):
         r = linprog(np.r_[np.zeros(n), -1.], A_ub=A, b_ub=b, A_eq=Aeq, b_eq=beq, bounds=[(None, None)]*n+[(None, 100)], method=meth)
         if r.status == 0: break
     return H, r, (r.x if r.status == 0 else None), psic, tau
 
 if __name__ == '__main__':
-    s, k, L = float(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3]); step = 1 if sys.argv[4] == 'all' else 2; t0 = time.time()
-    H, r, x, psic, tau = solve(s, k, L, step=step)
-    chk = max(abs((R[l]@(psic*np.ones(H.n))+b[l])/H.beta(l, xi)-1) for xi in (0.5, 4.0) for R, b in [H.mult(xi)] for l in range(L+1))
-    print('s=%.2f k=%.2f k_c=%.2f tau=%.3f L=%d zeros:%s  quadrature check (rel.) %.1e  largest t with M_l(xi)>=t(xi^2+tau^2)(1+l^2+xi^2)^{(s+k-6)/2}: %s  (%.0fs)'
-          % (s, k, 4-2*s, tau, L, sys.argv[4], chk, '%.3f' % x[-1] if x is not None else 'no solution: '+r.message, time.time()-t0))
-    if x is not None: print('  psi/psi_can on [e^-2,e^2]:', ' '.join('%.1f:%.4f' % (v, y/psic) for v, y in zip(H.vg, x[:-1]) if abs(v) <= 2.01))
+    import argparse
+    p = argparse.ArgumentParser(); p.add_argument('s', type=float); p.add_argument('k', type=float); p.add_argument('L', type=int); p.add_argument('--zeros', default='all', choices=['all', 'even'])
+    p.add_argument('--V', type=float, default=8.); p.add_argument('--D2max', type=float, default=3.); p.add_argument('--dv', type=float, default=0.4); p.add_argument('--slack', type=float, default=1e-2); p.add_argument('--save')
+    o = p.parse_args(); t0 = time.time(); H, r, x, psic, tau = solve(o.s, o.k, o.L, V=o.V, dv=o.dv, D2max=o.D2max, step=1 if o.zeros == 'all' else 2, slack=o.slack)
+    chk = max(abs((R[l]@(psic*np.ones(H.n))+b[l])/H.beta(l, xi)-1) for xi in (0.5, 4.0) for R, b in [H.mult(xi)] for l in range(o.L+1))
+    print('s=%.2f k=%.2f k_c=%.2f 3-s=%.2f L=%d zeros for %s l (slack %g) window e^{+-%g} step %.2f |D2 psi|<=%g psi_can: closed-form check %.0e, c = %s  (%.0fs)'
+          % (o.s, o.k, 4-2*o.s, 3-o.s, o.L, o.zeros, o.slack, o.V, o.dv, o.D2max, chk, '%.3f' % x[-1] if x is not None else 'none ('+r.message[:30]+')', time.time()-t0))
+    if x is not None:
+        print('   psi/psi_can near 1:', ' '.join('%.1f:%.4f' % (v, y/psic) for v, y in zip(H.vg, x[:-1]) if abs(v) <= 1.01))
+        if o.save: np.save(o.save, np.c_[H.vg, x[:-1]])

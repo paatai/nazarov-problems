@@ -287,6 +287,27 @@ if __name__ == '__main__':
         print(' families:')
         for part, basis, al, G in fam:
             print('  dim', len(basis), 'sample', [str(60 * x) for x in al], 'relations', [(m, 60 * t) for m, t in G][:12])
+        CLAIM = {3: [(30, 45, 105), (12, 72, 96), (30, 40, 110)],
+                 4: [(30, 90, 120, 120), (60, 60, 90, 150), (15, 90, 120, 135), (30, 45, 120, 165), (45, 60, 105, 150),
+                     (60, 75, 90, 135), (20, 80, 120, 140), (40, 60, 100, 160), (60, 72, 96, 132)],
+                 5: [(30, 90, 120, 135, 165), (60, 90, 105, 135, 150)]}[k]
+        # every family found must force the claimed form identically: relations in G (valid on the whole family) giving
+        # k=3: a corner of 60, or two corners with sum 60 (then the third is 120);
+        # k=4,5: a corner i of 60 and a corner j with 60 + alpha_j = 180, i.e. alpha_j = 120 (the rest has sum (k-3)*180);
+        # for k=4 the remaining two corners then have sum 180, for k=5 the remaining three have sum 360.
+        allok = True
+        for part, basis, al, G in fam:
+            Gs = set(G)
+            ok = False
+            e = lambda *idx: tuple(sum(1 for j in idx if j == q) for q in range(k))
+            for i in range(k):
+                if k == 3 and ((e(i), 1) in Gs or any((e(i, j), 1) in Gs for j in range(k) if j != i)):
+                    ok = True
+                if k > 3 and (e(i), 1) in Gs and any((e(i, j), 3) in Gs for j in range(k) if j != i):
+                    ok = True
+            allok &= ok
+        print(' all families have the claimed form:', allok, '(number of families', len(fam), ')')
+        iso = sorted(tuple(60 * x for x in a) for a in pts)
         print(' isolated angle sets passing (C):')
 
         def infam(a):
@@ -295,5 +316,10 @@ if __name__ == '__main__':
                     if all(sum(mi * p for mi, p in zip(m, perm)) == t for m, t in G):
                         return True
             return False
+        rest = []
         for a in sorted(pts):
-            print('  ', [str(60 * x) for x in a], 'in family' if infam(a) else 'ISOLATED')
+            f = infam(a)
+            if not f:
+                rest.append(tuple(int(60 * x) if (60 * x).denominator == 1 else 60 * x for x in a))
+            print('  ', [str(60 * x) for x in a], 'in family' if f else 'ISOLATED')
+        print(' isolated sets outside the families equal the claimed exceptional sets:', sorted(rest) == sorted(CLAIM))

@@ -34,5 +34,6 @@ def main(d,s0,lam0,fc,ns,nr):
             r,ya,he,Wc,f,Yc,y=M3c(q,sb,rb,arb(fc),True)          # y = second iterate Y2, ya = eta+(Wc vs/(d f))(he/Y2)^d
             ok&=bool(f<Wc) and bool(ya<Yc) and bool(Wc*(he/y)**d>f)   # the last one is ya > he, divided by vs/(d f)
     print('d=%d near region s0=%s lam0=%s: %s'%(d,float(s0),lam0,'VERIFIED' if ok else 'FAILED'),{k:round(v,4) for k,v in mn.items()},flush=True); return ok
-if __name__=="__main__":
-    for d in map(int,sys.argv[1].split(',')): main(d,sys.argv[2],sys.argv[3],sys.argv[4],int(sys.argv[5]),int(sys.argv[6]))
+if __name__=="__main__":      # usage: python3 oc_near.py 3,4,5,6,7,8
+    a=sys.argv[2:]+['0.05','0.02','0.6','1000','4'][len(sys.argv)-2:]
+    for d in map(int,sys.argv[1].split(',')): main(d,a[0],a[1],a[2],int(a[3]),int(a[4]))

@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: draft 1, before the paper audits
 
-07:57 PT, 22 December 2026.
+07:59 PT, 22 December 2026.
 
 - Title: "A Jacobi counterpart of Simon's higher-order Szegő conjecture". 23 pages, `amsart`, 21 references. It is longer than usual, because it has six theorems with complete proofs.
 - Problem: N149 (stays partial). Targets: `jacobi-simon-counterpart`, `-2`, `-3`. Nothing is taken from `jacobi-higher-order-criterion`: that folder has statements for a blind check, but no audit and no reconstruction.
@@ -12,12 +12,22 @@ Status: draft 1, before the paper audits
 
 | File | md5 |
 |---|---|
-| `main.tex` (1157 lines) | d9a9f387e66a7ae9215b0e3ab4a3de09 |
-| `main.pdf` (23 pages) | 401cadfeb9ba41c6f807c963695395fa |
+| `main.tex` (1157 lines) | 155dfc95156e87b18ca1ab3b9e3814f7 |
+| `main.pdf` (23 pages) | b7f2161971780026f17fb90621df4da3 |
 | `code/kdv_certificate.py` (exact; part of the proof of Lemma 4.3), output in `.txt` | d27bd7788b77fb71cc647883ef16abff |
 | `code/check_formulas.py` (numerical evidence only), output in `.txt` | be6d7ba2178ef48730ced67594cd4b66 |
 
 Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed.
+
+## Versions of the text
+
+Earlier versions of the draft were in this folder; from 07:44 to 07:57 PT it was `main.tex` 8921fe9f5256b7a3716352ece6083cfa. The first paper audit (folder `code_audit1/`, there since 07:54 PT) has probably started from that one. The version in the table above is in the folder since 07:58 PT and stays unchanged until the audits are done. No proof changed. All differences between the two:
+
+1. Theorem 6: the zeros of A are now bounded as in Theorem 5 (μ(x_0) = 6 in (a), μ(2) = 2 in (b)). The form without upper bounds, which was the theorem before, is now Remark 1.1; the first sentence of Section 9 says that it is what is proved there.
+2. After Theorem 6: "up to a sequence in ℓ²" added to the sentence on the correction α' − α (for general angles in (b) the cubic term also has parts at ±3θ_0 of size O(r̃_n³)).
+3. Section 1.4: credits added for Laptev–Naboko–Safronov (Theorem 1.1), Kupin 2003 and the test sequences of Lukic 2016; Safronov's theorem stated for squares A = W².
+4. Section 10, item 4: Theorem 5 removed from the list (it needs multiplicity at most 2 at ±2), Proposition 7.3 and the example (2−x)⁴(2+x)² added.
+5. One new reference (Kupin 2003), so the numbers from [7] on are larger by 1.
 
 ## Sources
 
@@ -86,8 +96,8 @@ The condition for all J of the class when A has a zero of multiplicity at least 
 
 ## Bibliography
 
-Data of all journal papers checked against Crossref on 22 December 2026 (Crossref dates Teschl's book 1999; the paper has 2000, the year of publication on the title page as far as known).
+Data of all journal papers checked against Crossref on 22 December 2026 (one difference: Crossref has 1999 for Teschl's book, the paper has 2000).
 
-- *Opened at the statements used* (journal version, or the arXiv version named in the paper): Nazarov–Peherstorfer–Volberg–Yuditskii (version 3: Theorem 1.4, formulas (9)–(11), Corollary 2.3, Theorem 6.4, Lemma 6.8, Section 6.3), Laptev–Naboko–Safronov (Theorems 1.1, 1.2), Safronov 2004 (Theorem 0.1, Remarks 1, 2), Golinskii–Zlatoš (Theorem 1.4), Simon–Zlatoš (Theorems 1.2–1.4, with Simon's theorem for one point), Lukic 2011 (Theorem 1.2), 2013, 2016 (Theorem 1.1 and Section 1), Yan 2018 (Theorem 4), Yan 2026, Breuer–Simon–Zeitouni (Theorem 9.1), Denisov–Kupin (introduction, Theorem 2.3), Gamboa–Nagel–Rouault (introduction).
+- *Opened at the statements used* (journal version, arXiv version or preprint of the authors): Nazarov–Peherstorfer–Volberg–Yuditskii (version 3: Theorem 1.4, formulas (9)–(11), Corollary 2.3, Theorem 6.4, Lemma 6.8, Section 6.3), Laptev–Naboko–Safronov (Theorems 1.1, 1.2), Safronov 2004 (Theorem 0.1, Remarks 1, 2), Golinskii–Zlatoš (Theorem 1.4), Simon–Zlatoš (Theorems 1.2–1.4, with Simon's theorem for one point), Lukic 2011 (Theorem 1.2), 2013, 2016 (Theorem 1.1 and Section 1), Yan 2018 (Theorem 4), Yan 2026, Breuer–Simon–Zeitouni (Theorem 9.1), Denisov–Kupin (introduction, Theorem 2.3), Gamboa–Nagel–Rouault (introduction).
 - *Not opened by the writer; statements as in the hostile audits, whose authors opened them:* Kupin 2003, 2004 (Theorem 0.1), 2005 (Theorem 3, Corollary 4), Denisov 2004.
 - *Not opened:* Simon's two books (Section 2.8; Theorem 13.1.7, as on the sheet), Teschl's book (standard facts on periodic matrices), Killip–Simon (the well-known main theorem).

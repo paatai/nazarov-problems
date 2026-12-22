@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+zeros of A (point, multiplicity) [('2', 2)] : (s is Laurent, s in ideal, ideal is trivial) for +,-: [(True, True, False), (True, True, True)]
+zeros of A (point, multiplicity) [('2', 4)] : (s is Laurent, s in ideal, ideal is trivial) for +,-: [(True, True, False), (True, True, True)]
+zeros of A (point, multiplicity) [('2', 2), ('-2', 2)] : (s is Laurent, s in ideal, ideal is trivial) for +,-: [(True, True, False), (True, True, False)]
+zeros of A (point, multiplicity) [('2', 2), ('1', 2)] : (s is Laurent, s in ideal, ideal is trivial) for +,-: [(True, True, False), (True, True, False)]
+zeros of A (point, multiplicity) [('2', 2), ('1', 4)] : (s is Laurent, s in ideal, ideal is trivial) for +,-: [(True, True, False), (True, True, False)]
+zeros of A (point, multiplicity) [('2', 4), ('-2', 2), ('0', 2)] : (s is Laurent, s in ideal, ideal is trivial) for +,-: [(True, True, False), (True, True, False)]
+zeros of A (point, multiplicity) [('1', 2), ('-1', 2)] : (s is Laurent, s in ideal, ideal is trivial) for +,-: [(True, True, False), (True, True, False)]
+zeros of A (point, multiplicity) [('1/2', 2), ('-7/4', 2)] : (s is Laurent, s in ideal, ideal is trivial) for +,-: [(True, True, False), (True, True, True)]
+zeros of A (point, multiplicity) [('0', 6), ('2', 2)] : (s is Laurent, s in ideal, ideal is trivial) for +,-: [(True, True, False), (True, True, False)]

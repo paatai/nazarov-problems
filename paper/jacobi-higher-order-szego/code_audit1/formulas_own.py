@@ -80,7 +80,7 @@ def geronimus(v):
 kap = lambda z: (z + 1) / (z - 1)
 n10 = lambda y, k=8: mp.nstr(y, k)
 
-# (1) identity (2.13), symbolically
+# (1) identity (2.11), symbolically
 z, F, Fs, e, v2, v3, v1 = sp.symbols('z Phi Phis e v2 v3 v1')     # e = v_{2m-1}, v2 = v_{2m}, v3 = v_{2m+1}, v1 = v_{2m-2}
 step = lambda f, g, v: (z * f - v * g, g - v * z * f)
 f1, g1 = step(F, Fs, v2)
@@ -91,7 +91,7 @@ b2, h2 = back(b1, h1, v1)
 sig = F + Fs
 lhs = (z + 1/z) * sig
 rhs = (1 - e) / (1 - v3) * (f2 + g2) / z + ((1 - e) * v2 - (1 + e) * v1) * sig + (1 - e**2) * (1 - v1**2) * z * (b2 + h2)
-print("(1) (2.13) holds identically:", sp.simplify(lhs - rhs) == 0)
+print("(1) (2.11) holds identically:", sp.simplify(lhs - rhs) == 0)
 
 # (2) Lemma 2.6 directly from the energies: odd part of E_A(J_{lam y}) = 2 lam^3 <T_3(y)>
 for N, ls in ((6, (1, 2, 3)), (7, (1, 2, 4)), (5, (2, 4, 1))):
@@ -116,7 +116,7 @@ for N, ls in ((6, (1, 2, 3)), (7, (1, 2, 4)), (5, (2, 4, 1))):
                     k = [kap(sg * q) for q in zz]
                     s = (a(zz[0]) * k[1] * k[2] + a(zz[1]) * k[0] * k[2] + a(zz[2]) * k[0] * k[1]) / 4
                     pred += s * xi[l1] * xi[l2] * xi[l3] / 6
-    print("(2) N=%d, l=%s: <T_3(y)> from energies %s, from (2.18), (2.22): %s" % (N, ls, n10(odd), n10(pred.real)))
+    print("(2) N=%d, l=%s: <T_3(y)> from energies %s, from (2.14), (2.17): %s" % (N, ls, n10(odd), n10(pred.real)))
 
 # (3) Lemma 2.7 with zeros of a at 1 and at exp(+-i theta): only the frequencies +-1 and products can contribute
 N = 8

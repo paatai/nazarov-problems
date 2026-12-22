@@ -61,7 +61,7 @@ class Far:
             a=ua+xl.union(xh)*(ub-ua); u=u0+a; Y=rho*a.cos(); ah=ua+xh*(ub-ua); al=ua+xl*(ub-ua)
             I=pos(q.dd/he*s.dL(sg,tau,rho,u0,u0+ua,u0+ah)); w=f-(f-w0)*(-I).exp(); Wu=low0(q.W(sg,rho*al.cos(),u0+al),sg)
             if le(w,Wu): return True
-            if left:
+            if left and a.upper()<=0:      # Y increases on [ua,a]: I <= dd/he (Y-eta)(u-ua)/min cos
                 du=pos(a-ua); cm=(u0+ua).cos().min(u.cos())
                 if le(f*du*Kp,cm*Y*(f-w)): return True
             return le((w-Wu)*Kp,(f-w)*pos(Y-q.eta)*q.dd/he*Y)
@@ -69,7 +69,7 @@ class Far:
     def boxNE(s,vs,yb):      # rho<=he : th = yb*thh, cos thh = eta/min(he,1)
         q=s.q; d=s.d; he=q.eta+vs/d; thm=acs(q.eta/he).min(q.th0); th=yb*thm; rho=q.eta/th.cos(); sg,tau,u0,he=s.geoN(vs,rho,th); f=1+q.g*vs; Kp=q.Kpart(he)
         I=pos(q.dd/he*s.dL(sg,tau,rho,u0,u0-th,u0+th))
-        if not le(f*(1-(-I).exp()),q.W(sg,q.eta,u0+th)): return False
+        if not bool(f*(1-(-I).exp())<q.W(sg,q.eta,u0+th)): return False
         return cells(s.edge(sg,tau,rho,u0,he,f,-th,th,arb(0),Kp,True),256)
     def boxNI(s,vs,zb,plain=False,near=False):
         q=s.q; d=s.d; he=q.eta+vs/d
@@ -80,7 +80,7 @@ class Far:
             return (tau+sg*(u0+al).tan())**(d-1)*(e0+fac*f*pos(s.dP(sg,tau,rho,u0,u1p,u0+ah)))
         def fi(xl,xh):
             al=-thh+xl*(thh+amax); ah=-thh+xh*(thh+amax); w=win(al,ah)
-            if plain: return le(w,arb(1))
+            if plain: return bool(w<1)
             a=al.union(ah); u=u0+a; Y=rho*a.cos()
             Wu=low0(q.W(sg,rho*al.cos(),u0+al),sg); xi=fac*Y**(d-1)*f*(Y-q.eta)-(d-1)*vs*w/Y
             if le(w,Wu) or le(w*Kp,xi*Y): return True
@@ -94,7 +94,7 @@ class Far:
         if near: return True
         if le(f,q.W(sg,he,u0+thh)): return True
         w2=win(thh,thh).min(f); I=pos(q.dd/he*s.dL(sg,tau,rho,u0,u0+thh,u0+th))
-        if not le(f-(f-w2)*(-I).exp(),q.W(sg,q.eta,u0+th)): return False
+        if not bool(f-(f-w2)*(-I).exp()<q.W(sg,q.eta,u0+th)): return False
         return cells(s.edge(sg,tau,rho,u0,he,f,thh,th,w2,Kp,False),256)
     def run(s,name,fn,x0,x1,y0,y1,nx,ny,skip=None,minw=1e-5,tmax=1e9):
         st=[(x0+(x1-x0)*i/nx,x0+(x1-x0)*(i+1)/nx,y0+(y1-y0)*j/ny,y0+(y1-y0)*(j+1)/ny) for i in range(nx) for j in range(ny)]; n=0; t0=time.time(); sm=1.
@@ -106,10 +106,10 @@ class Far:
             if (b-a)/(x1-x0)>=(e-c)/(y1-y0): m=(a+b)/2; st+=[(a,m,c,e),(m,b,c,e)]
             else: m=(c+e)/2; st+=[(a,b,c,m),(a,b,m,e)]
         print('   %s verified: %d boxes, smallest relative side %.1e, %.0fs'%(name,n,sm,time.time()-t0),flush=True); return True
-def main(d,s1='0.36',s0='0.02',lam0='0.02',fc='0.6',parts='P,NE,NI,PL,NP'):
-    F=Far(d,s1,s0,lam0,fc); q=F.q; F.Yc=(q.th0*F.fc).cos(); f=float; ok=True; e=1e-15
-    smax=f((1/q.g).upper()); th0=f(q.th0.upper()); thn=f(F.thn.lower()); S0=f(F.s0); S1=f(F.s1); dl=f(q.delta.upper()); r0=f(F.r0.upper())
-    # boxes have float corners; ranges are slightly enlarged. th is cut at th0 (rho<=1).
+def main(d,s1='0.36',s0='0.05',lam0='0.02',fc='0.6',parts='P,NE,NI,PL,NP'):
+    F=Far(d,s1,s0,lam0,fc); q=F.q; F.Yc=(q.th0*F.fc).cos(); f=float; ok=True
+    # boxes have float corners. The ranges overlap by t=1e-12: they are enlarged, and the near region is used only strictly inside its verified range. th is cut at th0 (rho<=1).
+    t=1e-12; smax=f((1/q.g).upper())+t; th0=f(q.th0.upper())+t; thn=f(F.thn.upper())+t; S0=f(F.s0)-t; S1=f(F.s1); dl=f(q.delta.upper())+t; r1=f(F.r0.lower())-t
     clip=lambda tb: tb.min(q.th0)
     print('d=%d'%d,flush=True)
     for p in parts.split(','):
@@ -120,10 +120,10 @@ def main(d,s1='0.36',s0='0.02',lam0='0.02',fc='0.6',parts='P,NE,NI,PL,NP'):
                 if b>S0: return False
                 he=q.eta+arb(b)/d; he0=q.eta+arb(a)/d; return bool(he0+(1-he0)*arb(c)>=F.r0)
             ok&=F.run('NI (-s1<=sigma<0, rho>=he)',lambda v,z:F.boxNI(v,z),0.,S1,0.,1.,16,8,skip=sk)
-        if p=='PL': ok&=F.run('PL (-delta<=sigma<=-s1, unweighted)',lambda v,z:F.boxNI(v,z,plain=True),S1,min(dl,1.),0.,1.,16,8)
+        if p=='PL': ok&=F.run('PL (-delta<=sigma<=-s1, unweighted)',lambda v,z:F.boxNI(v,z,plain=True),S1,dl,0.,1.,16,8)
         if p=='NP':
-            ok&=F.run('NP+ (near region, 0<=sigma<=s0)',lambda s,r:F.boxP(s,r.min(arb(1)),near=True),0.,S0,f(F.r0.lower()),1.,2,2)
-            ok&=F.run('NP- (near region, -s0<=sigma<=0)',lambda v,r:F.boxNI(v,r.min(arb(1)),near=True),0.,S0,f(F.r0.lower()),1.,2,2)
+            ok&=F.run('NP+ (near region, 0<=sigma<=s0)',lambda s,r:F.boxP(s,r.min(arb(1)),near=True),0.,S0+2*t,r1,1.,2,2)
+            ok&=F.run('NP- (near region, -s0<=sigma<=0)',lambda v,r:F.boxNI(v,r.min(arb(1)),near=True),0.,S0+2*t,r1,1.,2,2)
     print('d=%d far region: %s'%(d,'VERIFIED' if ok else 'FAILED'),flush=True); return ok
 if __name__=="__main__":
     for d in map(int,sys.argv[1].split(',')): main(d,*(sys.argv[2:]))

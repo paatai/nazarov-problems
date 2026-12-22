@@ -47,37 +47,38 @@ def coeffs(x):
     return 1 + x[0:2 * n:2] / 2, x[1:2 * n:2]
 
 
-M = 2**20
-j = np.arange(2 * M, dtype=float)
-rho = (j + 1)**-0.25
-for x0, tau, extra in ((1.2, 0.0, []), (0.0, np.pi / 4, []), (-0.7, 0.0, [2.0, 2.0])):
-    A = np.poly1d([1.0])
-    for r in [x0] * 4 + extra:
-        A = A * np.poly1d([1.0, -r])
-    A = A.c[::-1]
-    ev = lambda y: np.polyval(A[::-1], y)
-    th = np.arccos(x0 / 2)
-    ct, tt = 1 / np.tan(th / 2)**2, np.tan(th / 2)**2
-    per = np.arange(200000, dtype=float)
-    osc = lambda k: (ct + (-1.0)**k * tt) * (1 - np.cos(2 * th * k + 2 * tau)) / 16
-    f = np.array([np.mean(osc(per) * np.exp(-1j * w * per)) for w in (0, np.pi, 2 * th, -2 * th, np.pi + 2 * th, np.pi - 2 * th)])
-    fr = np.array([0, np.pi, 2 * th, -2 * th, np.pi + 2 * th, np.pi - 2 * th])
-    keep = [i for i in range(6) if all(abs(np.exp(1j * fr[i]) - np.exp(1j * fr[k])) > 1e-9 for k in range(i))]
-    kappa0 = sum(ev(2 * np.cos(fr[i])) * abs(f[i])**2 for i in keep)
-    x = rho * np.cos(th * j + tau)
-    x[0] = 0
-    al = rho * np.sin(th * (j + 2) + tau) / (2 * np.sin(th))
-    al[:8] = 0
-    a = lambda s: np.concatenate([np.zeros(-s), al[:s]]) if s < 0 else (al if s == 0 else None)
-    xp = np.zeros(2 * M)
-    e, o = np.arange(4, 2 * M, 2), np.arange(5, 2 * M, 2)
-    xp[e] = 2 * np.sqrt((1 - al[e - 3]) * (1 - al[e - 2]**2) * (1 + al[e - 1])) - 2
-    xp[o] = (1 - al[o - 2]) * al[o - 1] - (1 + al[o - 2]) * al[o - 3]
-    res = []
-    for y in (x, xp):
-        p, q = coeffs(y)
-        S = np.cumsum(local_terms(p, q, A)[20:-20])
-        mean = [S[n:int(1.2 * n)].mean() for n in (2**12, 2**14, 2**16, 2**18, 2**19)]
-        res.append([(b - a_) / np.log(r) for a_, b, r in zip(mean, mean[1:], (4, 4, 4, 2))])
-    print("x0=%g, other zeros %s: kappa_0/2 = %.5f; slopes for J: %s; slopes for J': %s" % (
-        x0, extra, kappa0 / 2, np.round(res[0], 5), np.round(res[1], 5)))
+if __name__ == "__main__":
+    M = 2**20
+    j = np.arange(2 * M, dtype=float)
+    rho = (j + 1)**-0.25
+    for x0, tau, extra in ((1.2, 0.0, []), (0.0, np.pi / 4, []), (-0.7, 0.0, [2.0, 2.0])):
+        A = np.poly1d([1.0])
+        for r in [x0] * 4 + extra:
+            A = A * np.poly1d([1.0, -r])
+        A = A.c[::-1]
+        ev = lambda y: np.polyval(A[::-1], y)
+        th = np.arccos(x0 / 2)
+        ct, tt = 1 / np.tan(th / 2)**2, np.tan(th / 2)**2
+        per = np.arange(200000, dtype=float)
+        osc = lambda k: (ct + (-1.0)**k * tt) * (1 - np.cos(2 * th * k + 2 * tau)) / 16
+        f = np.array([np.mean(osc(per) * np.exp(-1j * w * per)) for w in (0, np.pi, 2 * th, -2 * th, np.pi + 2 * th, np.pi - 2 * th)])
+        fr = np.array([0, np.pi, 2 * th, -2 * th, np.pi + 2 * th, np.pi - 2 * th])
+        keep = [i for i in range(6) if all(abs(np.exp(1j * fr[i]) - np.exp(1j * fr[k])) > 1e-9 for k in range(i))]
+        kappa0 = sum(ev(2 * np.cos(fr[i])) * abs(f[i])**2 for i in keep)
+        x = rho * np.cos(th * j + tau)
+        x[0] = 0
+        al = rho * np.sin(th * (j + 2) + tau) / (2 * np.sin(th))
+        al[:8] = 0
+        a = lambda s: np.concatenate([np.zeros(-s), al[:s]]) if s < 0 else (al if s == 0 else None)
+        xp = np.zeros(2 * M)
+        e, o = np.arange(4, 2 * M, 2), np.arange(5, 2 * M, 2)
+        xp[e] = 2 * np.sqrt((1 - al[e - 3]) * (1 - al[e - 2]**2) * (1 + al[e - 1])) - 2
+        xp[o] = (1 - al[o - 2]) * al[o - 1] - (1 + al[o - 2]) * al[o - 3]
+        res = []
+        for y in (x, xp):
+            p, q = coeffs(y)
+            S = np.cumsum(local_terms(p, q, A)[20:-20])
+            mean = [S[n:int(1.2 * n)].mean() for n in (2**12, 2**14, 2**16, 2**18, 2**19)]
+            res.append([(b - a_) / np.log(r) for a_, b, r in zip(mean, mean[1:], (4, 4, 4, 2))])
+        print("x0=%g, other zeros %s: kappa_0/2 = %.5f; slopes for J: %s; slopes for J': %s" % (
+            x0, extra, kappa0 / 2, np.round(res[0], 5), np.round(res[1], 5)))

@@ -1,0 +1,3 @@
+n=560 eta=0.02 (A3) True; band: rows, tested, failures, min ratio = (277, 277, 0, 2.817624025842037e-09) ; cap: (4, 4, 0, 0.020122645504433198)
+n=1120 eta=0.01 (A3) True; band: rows, tested, failures, min ratio = (559, 559, 0, 1.497933940341198e-14) ; cap: (12, 12, 0, 0.020411459041210077)
+n=1148 eta=0.01 (A3) True; band: rows, tested, failures, min ratio = (573, 573, 0, 1.1065889330669466e-14) ; cap: (12, 12, 0, 0.020419559520912785)

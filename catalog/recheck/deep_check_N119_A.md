@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, "The sharp bound on the distance between the centers of mass of a convex body and its boundary".
 
-22 December 2026, 07:25 to @@END@@ Pacific time. Statement, formula and page numbers are those of the PDF of version 1.
+22 December 2026, 07:25 to 07:56 Pacific time. Statement, formula and page numbers are those of the PDF of version 1.
 
 ## 1. Verdict
 
@@ -33,7 +33,7 @@ S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, "The sharp bound on the d
 | Claim | supremum = D_n | upper bound (3) and sharpness (Section 4 of the paper) |
 | Dimension | all n | all n ≥ 2 |
 
-[MTY] states its inequality only for θ parallel to c(P_HK) − P_H c(K); 4.15 shows that the constant for all θ in H is the same. Nothing in the question is left uncovered. The bound by the diameter is an addition of the paper. The paper does not say whether the supremum is attained, and the question does not ask it.
+[MTY] states its inequality only for θ parallel to c(P_HK) − P_H c(K); 4.15 shows that the constant for all θ in H is the same. Nothing in the question is left uncovered. Polytopes, non-smooth bodies and arbitrarily thin bodies are included: the proof uses no smoothness, no approximation of K and no compactness of a class of bodies. Convex sets without interior are not convex bodies and are not considered, neither in the question nor in the paper. The bound by the diameter is an addition of the paper. The paper does not say whether the supremum is attained, and the question does not ask it.
 
 ## 4. The proof, item by item
 

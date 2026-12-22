@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# SKETCH, target union-two-spectra-2 (N132); 22 December 2026, started 06:40 PT, first version 07:45 PT, final version 08:05 PT
+# SKETCH, target union-two-spectra-2 (N132); 22 December 2026, started 06:40 PT, first version 07:45 PT, final version 08:00 PT
 
 Problem: is C(E,Λ_1∪Λ_2) bounded by a function of μ(E) and of R(Λ_1), R(Λ_2), for μ(E) ≤ 1/2? Known: yes for μ(E) > 1/2, for translates, anchored
 unions, two lacunary sequences, sets of few arcs; weak and strong forms are equivalent (paper `zygmund-union`, target `zygmund-union-2`). The missing
@@ -30,8 +30,8 @@ although no clustering exists (Corollary 5). If log(N_{j+1}/N_j) ≥ κ_0j^{d+κ
 ## Idea 3 (compactness and a structure theorem for almost-failures) — stops
 Take f_n with spectra in unions with R ≤ R, ‖f_n‖ = 1, |f_n| ≤ 1/n on sets of measure ≥ m. Pass to an ultralimit of the joint laws of the characters
 e_λ, λ ∈ Λ^{(n)}: the limits are Haar measures of closed connected subgroups of tori (all integer relations between the frequencies, of bounded height, that hold for
-almost all n, and their saturation). For functions f_n with a fixed number of large coefficients the limit is a function with the same zero set of measure
-≥ m, a contradiction by Turán's lemma. But if the coefficients of f_n are spread out, the limit of f_n is 0 weakly and the information sits in
+almost all n, and their saturation). If the f_n have a fixed number of coefficients, the limit is a non-zero trigonometric polynomial on a torus that vanishes
+on a set of measure ≥ m, a contradiction. But if the coefficients of f_n are spread out, the limit of f_n is 0 weakly and the information sits in
 the joint law of f_n itself, about which the limit subgroup says nothing: only the relations of bounded length are seen. That is where the argument stops.
 A structure theorem would have to control sums with many small coefficients, i.e. the small-ball problem itself. For Σ_{d,D}(N) this is Theorem 2.
 

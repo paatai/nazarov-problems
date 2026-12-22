@@ -1,8 +1,9 @@
 # Curated by Paata Ivanisvili
-"""Exact verification of the certificates of the paper: positive kernels (Proposition 4.2) and dual certificates (Proposition 5.6).
+"""Exact verification of the certificates of the paper: positive kernels (Proposition 4.2) and dual certificates (Proposition 5.5).
 Standard library only; integers and fractions, no floating point numbers.
+The entries l0, k, w of certificates.json are the numbers l_0, n, w in the proof of Proposition 4.2; l0 of a dual certificate is l_0 in the proof of Proposition 5.5.
 
-Everything concerns the polynomial (2.9).  Let sigma be the order, d the dimension, and let a kernel be given by a list of terms [a, b, c, x]
+Everything concerns the polynomial (2.11).  Let sigma be the order, d the dimension, and let a kernel be given by a list of terms [a, b, c, x]
 (a <= b and c integers, a+b+c = -sigma, x rational):   B = sum of x (P^a Q^b + P^b Q^a) R^c / 2.   Let -K be the smallest exponent.  Then
    Pol(Lam,T) = sum over the terms with c < 0 of  x/(-c-1)! * prod_{0<=i<K+c} (d/2-K+i) * Re( prod_{-K<=i<a} A_i * conj prod_{-K<=i<b} A_i ),
    A_i = Lam + T + (sigma/2+i)((d-sigma)/2-i-1) + i t (d/2-sigma-2i-1),     T = t^2,     Lam = Lam_l = l(l+d-2)/4.
@@ -21,7 +22,7 @@ Part 2 (certificates["dual"]).  A pair (s,d), delta = d-s, and a list [a1, a2, a
  (D1) all Pol_a(Lam_1,0) > 0 and the sum of the w is 0 (so Pol(Lam_1,0) = 0);
  (D2) Pol(Lam_l,T) > 0 for 0 <= l < l0, l != 1, T >= 0, and Pol(Lam_1,T)/T > 0 for T >= 0 (Sturm's theorem);
  (D3) for l = l0+u the polynomial Pol in u, T has only coefficients >= 0 and a positive constant term.
-usage: python3 verify.py            (about two minutes)
+usage: python3 verify.py            (a few minutes)
 """
 import json
 import os
@@ -56,7 +57,7 @@ TT = {(0, 0, 1): Fr(1)}
 
 
 def pol(sigma, terms, lam, dd, K):
-    """the polynomial (2.9); lam and dd are polynomials that stand for Lam and d"""
+    """the polynomial (2.11); lam and dd are polynomials that stand for Lam and d"""
     top = max(max(t[0], t[1]) for t in terms)
     hd = {k: v / 2 for k, v in dd.items()}
     base = add(lam, TT)

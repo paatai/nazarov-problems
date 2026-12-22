@@ -1,0 +1,4 @@
+r1 = 0.7071  left 4.50987559  right 4.50988199  (part with D alone 4.50987559)
+r1 = 0.6000  left 3.64930364  right 3.64931058  (part with D alone 4.34778658)
+r1 = 0.8000  left 3.64930364  right 3.64931058  (part with D alone 4.34778658)
+r1 = 0.3500  left -1.39085440  right -1.39083952  (part with D alone 3.06681782)

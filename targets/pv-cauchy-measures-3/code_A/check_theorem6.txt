@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of check_theorem6.py, 22 December 2026
+r=0.9, J=40: core distance / core mass = 0.2019, lattice value = 0.1993, mass outside the core = 0.4981, max|arg(Q/m)| = 0.0100
+r=0.9, J=80: core distance / core mass = 0.2005, lattice value = 0.1993, mass outside the core = 0.3495, max|arg(Q/m)| = 0.0049
+r=0.9, J=160: core distance / core mass = 0.2001, lattice value = 0.1993, mass outside the core = 0.2462, max|arg(Q/m)| = 0.0024
+r=0.9, J=320: core distance / core mass = 0.2001, lattice value = 0.1993, mass outside the core = 0.1738, max|arg(Q/m)| = 0.0012
+r=0.98, J=40: core distance / core mass = 0.0541, lattice value = 0.0397, mass outside the core = 0.4981, max|arg(Q/m)| = 0.0278
+r=0.98, J=80: core distance / core mass = 0.0476, lattice value = 0.0397, mass outside the core = 0.3495, max|arg(Q/m)| = 0.0132
+r=0.98, J=160: core distance / core mass = 0.0447, lattice value = 0.0397, mass outside the core = 0.2462, max|arg(Q/m)| = 0.0064
+r=0.98, J=320: core distance / core mass = 0.0436, lattice value = 0.0397, mass outside the core = 0.1738, max|arg(Q/m)| = 0.0032

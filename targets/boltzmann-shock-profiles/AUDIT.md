@@ -9,7 +9,7 @@ Curated by Paata Ivanisvili
 | file | audited version | with "Errata after the audit" |
 |---|---|---|
 | `constructor_A.md` (BGK, finite systems) | b511e44d9949eb1b91339e7752fcdb05 | 64828a200904bbf791d64a00c727ae0e |
-| `constructor_A2.md` (part 2: hard spheres, existence) | c901abeb73a17991e7e731b71d69dcaa | cfbce4b7cc152f64c2ed17209ba4254c |
+| `constructor_A2.md` (part 2: hard spheres, existence) | c901abeb73a17991e7e731b71d69dcaa | 4282ec49ebe131ef9577d7495038e12d |
 | `constructor_A3.md` (part 3: cut-off hard potentials, Maxwell molecules) | 7f5aa000f9332ac1f1e448bb27e1e33e | 3f89320e316f4e086b8511000e00ca0e |
 | `constructor_A4.md` (part 4: density, strong convergence) | 7f2f00c56f6e506a2bceca98f9e74e59 | 36d89fcf06254f335fdc2baf06c2f3cd |
 | `constructor_A5.md` (part 5: smoothness, exponential rate) | a647a4b5f42e72ae7c30cf7bf1473820 | 5c3d53c6babda92bb02176d4b6f75529 |
@@ -28,6 +28,7 @@ Curated by Paata Ivanisvili
 | `../boltzmann-shock-profiles-2/blind_statements_A.md` | 71662f47c9f2f824bc5416cbae4ce222 |
 | `blind_hints_A.md`, `blind_hints_A2.md` (not opened by the blind reconstructions listed below) | 7668552b281d73a9af1a2b5c9223177f, f9239c1ac03929c0d2f627d18bc1e5aa |
 | `blind_reconstruction_A.md` | c8678e6638b5522f4fbabbc526375a02 |
+| `blind_reconstruction_B2.md` (part 2) | 8b9bd71ed0e541c118eed3aab784cba8 |
 | `blind_reconstruction_A3.md` | 939e946c9ad95563a250df9e2744817f |
 | `blind_reconstruction_A4.md` | 01d99bccbec72d1d37024a6fbb21e623 |
 | `blind_reconstruction_A5.md` | aaadf5a3c9906c159165e032856d2648 |
@@ -59,6 +60,7 @@ The folders `code_*` are evidence only; no proof uses a computation. `SKETCH.md`
 | 2 | hostile audit A2 | 05:07–05:38 | Theorem 5 VALID; W1–W5, wording only |
 | 2 | hostile audit B2 | 05:08–05:35 | Theorem 5 VALID; F1–F3 (sense of convergence, open points, reference in Lemma 6.4) |
 | 2 | blind reconstruction, level 1: complete proof in `blind_reconstruction_A3.md`, Section 12.2 (case γ = 1, b ≡ 1 of its Sections 1–11, with Lemma 13 for the energy) | 05:38–06:35 | Theorem 5, S1, S2 VALID |
+| 2 | blind reconstruction B2, level 1 | 05:08–08:02 | Theorem 5, S1, S2 VALID, complete proof of its own (velocity lattice in the variables (ξ,\|v_⊥\|²) with exact conservation laws, Conley index by raising E at fixed j, P, limit for fixed s), no correction |
 | 3 | hostile audit A3 | 05:38–06:19 | Theorem 7 VALID; W1–W5, wording only |
 | 3 | blind reconstruction A3, level 1 | 05:38–06:35 | Theorem 7 VALID, own complete proof |
 | 4 | hostile audit A4 | 05:39–05:58 | Theorem 6 VALID; W1–W5, wording only |
@@ -69,7 +71,7 @@ The folders `code_*` are evidence only; no proof uses a computation. `SKETCH.md`
 | second folder | blind reconstruction A, level 1 | 06:59–07:27 | Theorems 6, 7 and Proposition A PROVED, partly for every solution of Theorem 5 |
 | second folder | paper audits 1 and 2 of draft 1 of `paper/boltzmann-shock-profiles` (same existence proof) | until 06:50 | proofs complete and correct as printed |
 
-The condition in the audit of part 5 is removed: (g) has passed an audit and a blind reconstruction. Two more blind reconstructions of part 2 (level 1) were not finished when this record was written. `blind_reconstruction_B2.md`, first version of 07:44 PT (md5 e069dd0650da7e3c59ce82e02d9186bf): S1, S2, the truncated existence and Theorem 5 are called VALID, with a route of its own (lattice in the variables (ξ,|v_⊥|²), Conley index by raising E, limit); this version is an outline, the detailed proofs are being written. `blind_reconstruction_A2.md` did not exist at 07:45 PT. This record does not count them as checks and does not depend on them.
+The condition in the audit of part 5 is removed: (g) has passed an audit and a blind reconstruction. The dedicated blind reconstruction B2 of part 2 was finished while this record was written (final version 08:02 PT; I read it once, not line by line). A further one, `blind_reconstruction_A2.md`, did not exist at 08:09 PT; this record does not depend on it.
 
 **The two proofs of Theorem 1 (part A).** Both pass from finite systems (Theorem 2) to continuous velocities and use the maximum principle for the transverse temperature. The bound for the density is different: `constructor_A.md` excludes a dense layer by the entropy production per particle; `blind_reconstruction_A.md` replaces ξ by ξ + σ sgn ξ and uses the identity ∫ξ f log f = ∫ξMℓ(f/M) + α·J.
 

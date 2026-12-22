@@ -1,0 +1,10 @@
+B: R=6 lambda=2 points=5: E avg^2=0.0027  lambda*E avg^2=0.005  P(|avg|=1)=0.0000  E avg=-0.000
+B: R=6 lambda=4 points=13: E avg^2=0.0014  lambda*E avg^2=0.006  P(|avg|=1)=0.0000  E avg=-0.001
+B: R=6 lambda=6 points=29: E avg^2=0.0008  lambda*E avg^2=0.005  P(|avg|=1)=0.0000  E avg=-0.001
+B: R=6 lambda=8 points=49: E avg^2=0.0005  lambda*E avg^2=0.004  P(|avg|=1)=0.0000  E avg=-0.001
+B: R=6 lambda=12 points=113: E avg^2=0.0002  lambda*E avg^2=0.003  P(|avg|=1)=0.0000  E avg=-0.001
+B: R=6 lambda=16 points=197: E avg^2=0.0001  lambda*E avg^2=0.002  P(|avg|=1)=0.0000  E avg=-0.001
+B: R=12 lambda=2 points=5: E avg^2=0.0017  lambda*E avg^2=0.003  P(|avg|=1)=0.0000  E avg=-0.000
+B: R=12 lambda=4 points=13: E avg^2=0.0007  lambda*E avg^2=0.003  P(|avg|=1)=0.0000  E avg=-0.001
+B: R=12 lambda=6 points=29: E avg^2=0.0003  lambda*E avg^2=0.002  P(|avg|=1)=0.0000  E avg=-0.001
+B: R=12 lambda=8 points=49: E avg^2=0.0002  lambda*E avg^2=0.002  P(|avg|=1)=0.0000  E avg=-0.001

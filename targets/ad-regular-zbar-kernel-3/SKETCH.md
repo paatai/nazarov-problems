@@ -121,3 +121,14 @@ Status: k = 0,1,2 for EVERY AD-regular nu (by continuation from small parameters
 gamma = 0: all kappa vanish; same method with X_t.
 STILL OPEN: (iii) uniformly non-flat, gamma not constant, at most one pole; (iv) all k for general E of line type.
 Periodic rows of line type: only (J_1) and k = 1 are needed: int over a period of (1 - cos 2 Im C) dA = 0 => line. Rigorous and short.
+
+## POLE THEOREM (rigorous, short, every AD-regular nu, no geometric assumption)  [supersedes the moment algebra above; the recursion (R)+(E) there had a gap for k >= 2]
+
+Hyp.: dbar((u-gamma(t))e^{tC}) + (1/t) d e^{tC} = 0 for small t. Let N != 0 be a pole of gamma (order m).
+(1) GOOD CIRCLES. For every n there is C_n: for all x in E, sigma > 0, most r in [sigma,1.4 sigma]: int_{bd B(x,r)} e^{n|C-V(x,sigma)|}|dz| <= C_n sigma. (Means of C over dyadic cubes = martingale with bounded increments; Azuma; the stopping cubes have small total length; a circle that avoids them has |C-V| <= K + kappa log(sigma/d).) Circles may cross E.
+(2) dPhi_t = e^{tC} d conj z - t(u-gamma(t))e^{tC}dz has zero periods on closed curves made of good arcs, for small t, hence for all t (meromorphic). At t -> N: int F_N dz = 0, F_N = e^{NC}.
+(3) Induction: if int z^{k-1}F_N dz = 0 on all good closed curves, G = int z^{k-1}F_N dz is single valued and G dPhi_s - (z^k/k) dPhi_{s+N} is closed. Its period D(s) is O(sigma^2 |e^{(s+N)V}|) on a cell of size sigma, C/sigma cells => D(s) = 0 for s near -N => D = 0 for all s. At s -> 0: Phi_s is regular, Phi_{s+N} has a pole with coefficient ~ int F_N dz => int z^k F_N dz = 0.
+(4) So F_N = e^{NC} is entire; C = (log F_N + 2 pi i n)/N, n integer valued, dbar n = (N/2i) nu, so n depends on one variable only: supp nu = parallel segments off a discrete set; Theorem D => nu = D H^1|_L.
+CONSEQUENCE: a non-flat nu with all densities constant has gamma ENTIRE, so no flat limit at any point/scale: nu is UNIFORMLY NON-FLAT.
+MAIN THEOREM (target): T_K bounded, mu AD-regular, not UR => mu has a uniformly non-flat blow-up limit.
+Remaining: uniformly non-flat nu with gamma entire. gamma = 0 excluded (positivity + deep points). gamma entire, not 0: OPEN; excluded if critical values of C are simple.

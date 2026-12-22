@@ -1,0 +1,36 @@
+Curated by Paata Ivanisvili
+d=3
+   P  (0<=sigma<=1/g) verified: 566 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 70 boxes, smallest relative side 6.2e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 26716 boxes, smallest relative side 1.2e-04, 9s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 3682 boxes, smallest relative side 3.9e-03, 1s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+d=3 far region: VERIFIED
+d=4
+   P  (0<=sigma<=1/g) verified: 432 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 78 boxes, smallest relative side 6.2e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 26026 boxes, smallest relative side 1.2e-04, 11s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 2728 boxes, smallest relative side 7.8e-03, 0s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+d=4 far region: VERIFIED
+d=5
+   P  (0<=sigma<=1/g) verified: 464 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 106 boxes, smallest relative side 3.1e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 28594 boxes, smallest relative side 2.4e-04, 15s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 2556 boxes, smallest relative side 7.8e-03, 0s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+d=5 far region: VERIFIED
+d=6
+   P  (0<=sigma<=1/g) verified: 472 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 138 boxes, smallest relative side 3.1e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 32862 boxes, smallest relative side 2.4e-04, 18s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 1838 boxes, smallest relative side 7.8e-03, 0s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+d=6 far region: VERIFIED
+d=7
+   P  (0<=sigma<=1/g) verified: 524 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 170 boxes, smallest relative side 3.1e-02, 0s

@@ -33,7 +33,7 @@
 \keywords{Averaged wave operators, singular spectral measure, commutators of finite rank, Clark measures, Cantor measures, renewal theorem}
 
 \begin{abstract}
-Let $\mu$ be a measure on the unit circle that is singular with respect to the Lebesgue measure, let $U$ be the operator of multiplication by the independent variable on $L^2(\mu)$, and let $X$ be a bounded operator on $L^2(\mu)$ such that $XU-UX$ has finite rank. Kapustin conjectured that the Ces\`aro means of $U^nXU^{-n}$ and of $U^{-n}XU^n$, $n\ge1$, are asymptotically equal in the weak operator topology. Bessonov proved this for commutators of rank at most two, and it is known that for every rank $r\ge3$ the conjecture is false for some $\mu$. We determine the measures for which it is true: this is the case if and only if $\mu(B(x,2r))/\mu(B(x,r))$ tends to $1$ in $\mu$-measure as $r\to0$. Under this condition the two means are asymptotically equal for all bounded operators $X$. If the condition fails and $\mu$ has no atoms, then there are counterexamples of every rank $r\ge3$. They are obtained from operators that commute up to rank one with a rank-one perturbation of $U$. We also show that both means can converge to different limits: there is a singular measure $\mu$ such that for every $r\ge3$ the means of the past tend to the identity and those of the future to zero for some $X$ with a commutator of rank $r$. This cannot happen for every measure for which the conjecture fails; for example, it does not happen for the classical Cantor measure. Finally we show that every bounded operator whose commutator with $U$ has finite rank is a finite sum of products of a function of $U$ and a function of one fixed rank-one perturbation of $U$.
+Let $\mu$ be a measure on the unit circle that is singular with respect to the Lebesgue measure, let $U$ be the operator of multiplication by the independent variable on $L^2(\mu)$, and let $X$ be a bounded operator on $L^2(\mu)$ such that $XU-UX$ has finite rank. Kapustin conjectured that the Ces\`aro means of $U^nXU^{-n}$ and of $U^{-n}XU^n$, $n\ge1$, are asymptotically equal in the weak operator topology. Bessonov proved this for commutators of rank at most two, and it is known that for every rank $r\ge3$ the conjecture is false for some $\mu$. We determine the measures for which it is true: this is the case if and only if $\mu(B(x,2r))/\mu(B(x,r))$ tends to $1$ in $\mu$-measure as $r\to0$. Under this condition the two means are asymptotically equal for all bounded operators $X$. If the condition fails and $\mu$ has no atoms, then there are counterexamples of every rank $r\ge3$. They are obtained from operators that commute up to rank one with a rank-one perturbation of $U$. We also show that both means can converge to different limits: there is a singular measure $\mu$ such that for every $r\ge3$ the means of the past tend to the identity and those of the future to zero for some $X$ with a commutator of rank $r$. Not every measure for which the conjecture fails has this property; for example, the classical Cantor measure does not have it. Finally we show that every bounded operator whose commutator with $U$ has finite rank is a finite sum of products of a function of $U$ and a function of one fixed rank-one perturbation of $U$.
 \end{abstract}
 
 \maketitle
@@ -41,7 +41,7 @@ Let $\mu$ be a measure on the unit circle that is singular with respect to the L
 \section{Introduction}
 
 \subsection{The question}
-In the concluding remarks of their paper on the two-weight Hilbert transform, Nazarov and Volberg \cite[Section~7, item~1]{NV} wrote:
+In the concluding remarks of their paper on the two-weight Hilbert transform, Nazarov and Volberg \cite[Section~7, item~1]{NV} wrote (we quote the authors' preprint):
 \begin{quote}
 Scattering theory treats the case when two unitary operators are intertwined by a certain operator $Z$, but only almost---meaning that they are intertwined up to a compact operator. Then the scattering theory builds another operator $\tilde Z$ that intertwines (and not almost but exactly) the absolutely continuous parts of those unitary operators. For singular unitary operators this classical scheme gives just $\tilde Z=0$. However, it is an interesting and important question, what can be said about $Z$ if it almost intertwines two singular unitary operators? Even if ``almost'' means ``up to rank-one operator'' the question is quite interesting.
 \end{quote}
@@ -51,16 +51,16 @@ W_N^-(X)=\frac1N\sum_{n=1}^NU_2^nXU_1^{-n},\qquad W_N^+(X)=\frac1N\sum_{n=1}^NU_
 \end{equation}
 In this paper all limits of operators are taken in the weak operator topology, unless we say otherwise. The limits of $W_N^-(X)$ and of $W_N^+(X)$, if they exist, are called the averaged wave operators of the past and of the future. Since $\|U_2W_N^\pm(X)U_1^{-1}-W_N^\pm(X)\|\le2\|X\|/N$, every limit point $W$ of the averages satisfies $WU_1=U_2W$; so the averaged wave operators are exact intertwiners. A unitary operator is called \emph{singular} if its spectral measure is singular with respect to the Lebesgue measure on the unit circle.
 
-The averaged wave operators of singular unitary operators were studied by Kapustin and Bessonov. Let $U_1$, $U_2$ be singular and let $K=XU_1-U_2X$. If $\rank K\le1$, then both averaged wave operators exist and coincide (Kapustin \cite{K05}, \cite[Theorem~7.1]{K11}). If $\rank K=2$, they need not exist \cite{K12}, but the past and the future still have the same behaviour.
+The averaged wave operators of singular unitary operators were studied by Kapustin and Bessonov. Let $U_1$, $U_2$ be singular and let $K=XU_1-U_2X$. If $\rank K\le1$, then both averaged wave operators exist (Kapustin \cite{K05}, \cite[Theorem~7.1]{K11}), and they coincide by the theorem below. If $\rank K=2$, they need not exist: for every singular measure $\mu$ without atoms there is an example in which $U_1=U_2$ is the multiplication by the independent variable on $L^2(\mu)$ \cite[Theorem~4.3 and its proof]{K12}. But the past and the future still have the same behaviour.
 
 \begin{quoted}[Bessonov {\cite[Theorem~1]{Be}}]\label{thm:Be}
 If $U_1$, $U_2$ are singular and $\rank(XU_1-U_2X)\le2$, then $D_N(X)\to0$.
 \end{quoted}
 
-Kapustin conjectured that $D_N(X)\to0$ whenever $U_1$, $U_2$ are singular and $K$ has finite rank \cite[Conjecture~1.2]{K11}; see \cite{BK} for this version of the conjecture and for a sufficient condition. In \cite{PI} it was shown that the conjecture is false for every rank $r\ge3$, already for $U_1=U_2=U$, where $U$ is the multiplication by the independent variable on $L^2(\mu)$ with a certain singular measure $\mu$ without atoms, and that one of the two averaged wave operators can exist without the other. Two questions were left open there.
+Kapustin conjectured that $D_N(X)\to0$ whenever $U_1$, $U_2$ are singular and $K$ has finite rank. (In \cite[Conjecture~1.2]{K11} the conjecture is stated for $U_1=U_2$, for commutators of finite rank or of trace class, and for the Abel means, which for bounded sequences are equivalent to the Ces\`aro means; for the version above and for sufficient conditions see \cite{BK}.) In \cite{PI} it was shown that the conjecture is false for every rank $r\ge3$, already for $U_1=U_2=U$, where $U$ is the multiplication by the independent variable on $L^2(\mu)$ with a certain singular measure $\mu$ without atoms, and that one of the two averaged wave operators can exist without the other. Two questions were left open there.
 \begin{enumerate}
 \item[(1)] Does every singular measure $\mu$ without atoms admit such a counterexample, with a commutator of rank three?
-\item[(2)] Can both averaged wave operators exist and be different, if $U_1$, $U_2$ are singular and $K$ has finite rank? Kapustin \cite[p.~50]{K11} expected that they are equal whenever both exist.
+\item[(2)] Can both averaged wave operators exist and be different, if $U_1$, $U_2$ are singular and $K$ has finite rank? Kapustin \cite[p.~50 of the Russian original]{K11} expected that they are equal whenever both exist.
 \end{enumerate}
 We answer both questions. The answer to (1) is negative, and we characterize the measures for which the conjecture is true. The answer to (2) is affirmative.
 
@@ -78,7 +78,7 @@ For a finite Borel measure $\mu\ne0$ on $\T$ the following are equivalent.
 If $\mu$ is singular, has no atoms and does not satisfy \textup{(c)}, then for every integer $r\ge3$ there is a bounded operator $X$ on $L^2(\mu)$ with $\rank(XU-UX)=r$ for which $D_N(X)$ does not tend to $0$.
 \end{theorem}
 
-By Theorem~\ref{thm:Be} the number three in (b) is optimal for every singular measure. Condition (c) says that at most places and at all small scales the measure looks like a point mass: it consists, up to a small part, of clusters which are much shorter than the scale and very far from each other compared with the scale. If this is the case, the past and the future agree for all bounded operators, and no condition on the commutator is needed. If it is not, they already disagree for some commutator of rank three. The general case of two unitary operators follows. By a scalar spectral measure of a unitary operator we mean one of maximal spectral type.
+For singular $\mu$ the assertion (b) with $2$ in place of $3$ is always true, by Theorem~\ref{thm:Be}; so the number three is optimal. Condition (c) says that at most places and at all small scales the measure looks like a point mass: it consists, up to a small part, of clusters which are much shorter than the scale and very far from each other compared with the scale. If this is the case, the past and the future agree for all bounded operators, and no condition on the commutator is needed. If it is not, they already disagree for some commutator of rank three. So (c) also characterizes the measures $\mu$ for which $D_N(X)\to0$ for all $X$ with a commutator of trace class, or with a compact commutator. The convergence in measure is essential: the quotient in (c) tends to $1$ $\mu$-almost everywhere only if $\mu$ is discrete (Remark~\ref{rem:ae}). The general case of two unitary operators follows. By a scalar spectral measure of a unitary operator we mean one of maximal spectral type.
 
 \begin{corollary}\label{cor:pairs}
 Let $U_1$, $U_2$ be unitary operators on separable Hilbert spaces with scalar spectral measures $\mu_1$, $\mu_2$, and let $\mu_{12}$ be the restriction of $\mu_1+\mu_2$ to the set where both densities $d\mu_i/d(\mu_1+\mu_2)$ are positive. The following are equivalent: $D_N(X)\to0$ for every bounded $X$; $D_N(X)\to0$ for every bounded $X$ with $\rank(XU_1-U_2X)\le3$; $\mu_{12}=0$ or $\mu_{12}$ satisfies \textup{(c)}.
@@ -97,7 +97,7 @@ So a measure $\mu$ with $\liminf_{r\to0}\log\mu(B(x,r))/\log r>0$ on a set of po
 So Kapustin's conjecture is true for some singular continuous spectral types and false for others. It is false for every singular measure that has a positive dimension in the sense of (ii), for example for the usual Cantor measures.
 
 \subsection{Two different limits}
-For the Lebesgue measure and the Riesz projection $P_+$ we have $\rank(P_+U-UP_+)=1$, $W_N^-(P_+)\to0$ and $W_N^+(P_+)\to I$. The same can happen on the singular spectrum.
+For the Lebesgue measure and the Riesz projection $P_+$ we have $\rank(P_+U-UP_+)=1$, $W_N^-(P_+)\to0$ and $W_N^+(P_+)\to I$. So for $I-P_+$ the limit of the past is $I$ and the limit of the future is $0$. The same can happen on the singular spectrum.
 
 \begin{theorem}\label{thm:two}
 There is a singular probability measure $\mu$ on $\T$ without atoms such that for every integer $r\ge3$ there is a bounded operator $X$ on $L^2(\mu)$ with $\rank(XU-UX)=r$ and
@@ -106,7 +106,7 @@ W_N^-(X)\to I,\qquad W_N^+(X)\to0\qquad(N\to\infty).
 \]
 \end{theorem}
 
-By Theorem~\ref{thm:Be} this is impossible for $r\le2$ and singular $\mu$. The measure is the image of the uniform measure under an explicit self-similar map; two contraction ratios $\lambda_0$, $\lambda_1$ alternate at random in every second step, and it is important that the logarithms of $\lambda\lambda_0$ and $\lambda\lambda_1$ are incommensurable, where $\lambda$ is the ratio of the other steps. Something of this kind is necessary: the measures for which both limits can exist and be different have neighbours at \emph{all} small scales.
+By Theorem~\ref{thm:Be} this is impossible for $r\le2$ and singular $\mu$. The measure lives on a Cantor set. In every second step of its construction one of two contraction ratios $\lambda_0$, $\lambda_1$ is taken at random, and it is important that the logarithms of $\lambda\lambda_0$ and $\lambda\lambda_1$ are incommensurable, where $\lambda$ is the ratio of the other steps. Not every measure that violates (c) has this property: if both limits exist and are different, then $\mu$ must have neighbours at \emph{all} small scales, in the following sense.
 
 \begin{theorem}\label{thm:window}
 Let $\mu$ be a finite Borel measure on $\T$ and let $X$ be a bounded operator on $L^2(\mu)$ for which $D_N(X)$ converges to an operator $Y$ as $N\to\infty$; for example, both averaged wave operators exist and $Y$ is their difference. Let $A\subset\T$ be a Borel set and let $K>1$ be such that for every $\varepsilon>0$
@@ -126,33 +126,35 @@ Let $0<\lambda\le\frac13$ and let $\mu_\lambda$ be the law of $\sum_{i\ge1}\omeg
 \end{enumerate}
 \end{theorem}
 
-For $\lambda<\frac13$ part (ii) follows from Theorem~\ref{thm:window}, since there are gaps between the possible distances of two points. For the classical Cantor measure, $\lambda=\frac13$, there are no such gaps, and a different argument is needed.
+For $\lambda<\frac13$ part (ii) follows from Theorem~\ref{thm:window}, since there are gaps between the possible distances of two points. For the classical Cantor measure, $\lambda=\frac13$, there are no such gaps, and a different argument is needed. In fact no set $A$ of positive measure satisfies \eqref{eq:C1} for this measure (Remark~\ref{rem:notsuff}). So the necessary condition for two different limits that is contained in Theorem~\ref{thm:window} is not sufficient.
 
 \subsection{Operators with a commutator of finite rank}
 We return to the question what can be said about the operator itself. Let $\mu$ be a singular probability measure on $\T$, let $(\cdot,\cdot)$ be the scalar product of $L^2(\mu)$, linear in the first variable, and let
 \begin{equation}\label{eq:V}
 V=\bigl(I-2(\cdot,1)1\bigr)U .
 \end{equation}
-This is a unitary operator, and $V-U$ has rank one. Let $\nu$ be the spectral measure of $V$ and the vector $1$. For $\alpha\in L^2(\nu)$ the operator $\alpha(V)$ is defined on the space $\mathcal P$ of trigonometric polynomials (Section~\ref{s:struct}).
+This is a unitary operator, and $V-U$ has rank one. Let $\nu$ be the spectral measure of $V$ and the vector $1$, and let $\Phi\colon L^2(\nu)\to L^2(\mu)$ be the unitary operator that maps $1$ to $1$ and transforms the multiplication by the variable $e^{iw}$ into $V$. We shall see that $\Phi$ and $\Phi^*$ map trigonometric polynomials to trigonometric polynomials. So for $\alpha\in L^2(\nu)$ the operator $\alpha(V)=\Phi\,\alpha\,\Phi^*$ is defined on the space $\mathcal P\subset L^2(\mu)$ of trigonometric polynomials.
 
 \begin{theorem}\label{thm:struct}
-Let $\mu$ be singular and let $X$ be a bounded operator on $L^2(\mu)$ with $XU-UX=\sum_{j=1}^r(\cdot,a_j)b_j$, $a_j,b_j\in L^2(\mu)$. Then there are $\alpha_1,\dots,\alpha_r\in L^2(\nu)$, given by \eqref{eq:alphaj} below, such that
+Let $\mu$ be singular and let $X$ be a bounded operator on $L^2(\mu)$ with $XU-UX=\sum_{j=1}^r(\cdot,a_j)b_j$, $a_j,b_j\in L^2(\mu)$. Then
 \begin{equation}\label{eq:D1}
-Xp=m\,p+\sum_{j=1}^rb_j\cdot\alpha_j(V)p\qquad(p\in\mathcal P),\qquad m=X1\in L^2(\mu).
+Xp=m\,p+\sum_{j=1}^rb_j\cdot\alpha_j(V)p\quad(p\in\mathcal P),\qquad m=X1\in L^2(\mu),\qquad\alpha_j=\tfrac12\,\overline{\Phi^*Va_j}\in L^2(\nu).
 \end{equation}
-Conversely, if a bounded operator $X$ has the form \eqref{eq:D1} with $m,b_j\in L^2(\mu)$ and $\alpha_j\in L^2(\nu)$, then $\rank(XU-UX)\le r+1$.
+Conversely, if a bounded operator $X$ has the form $Xp=m\,p+\sum_{j=1}^rb_j\cdot\alpha_j(V)p$ on $\mathcal P$ with some $m,b_j\in L^2(\mu)$ and $\alpha_j\in L^2(\nu)$, then $\rank(XU-UX)\le r+1$.
 \end{theorem}
 
-So the operators that commute with $U$ up to an operator of finite rank are exactly the bounded operators among the finite sums of products of a function of $U$ and a function of one fixed unitary operator $V$, which differs from $U$ by an operator of rank one. The functions $b_j$ and $\alpha_j$ are determined by the commutator, and only the function $m$ is free. For two singular operators $U_1$, $U_2$ the theorem applies to matrix entries (Remark~\ref{rem:pairs}). The following corollary shows where the counterexamples of Theorem~\ref{thm:crit} come from.
+So the operators that commute with $U$ up to an operator of finite rank are exactly the bounded operators among the finite sums of products of a function of $U$ and a function of one fixed unitary operator $V$, which differs from $U$ by an operator of rank one. The functions $b_j$ and $\alpha_j$ are determined by the commutator, and only the function $m$ is free. For two singular operators $U_1$, $U_2$ the theorem applies to matrix entries (Remark~\ref{rem:pairs}).
+
+A special case is known. If $XU-UX=(\cdot,e_{-1})f-(\cdot,e_{-1}\bar f)1$ with $e_{-1}(x)=e^{-ix}$ and $f\in L^2(\mu)$, then \eqref{eq:D1} has the form $X=g(U)+h(V)$. These operators correspond to the truncated Toeplitz operators on a model space for which $\mu$ is a Clark measure \cite[Theorem~3.1]{K13}. For them the decomposition was found by Cima, Ross and Wogen \cite[Theorem~1.18]{CRW} if the space has finite dimension, and by Kapustin \cite[proof of Corollary~4.2]{K13} if $h$ is continuous; compare also \cite[Section~12]{Sa}. The following corollary shows where the counterexamples of Theorem~\ref{thm:crit} come from.
 
 \begin{corollary}\label{cor:bounded}
 Let $\mu$ be singular, $m,b_j\in L^\infty(\mu)$ and $\alpha_j\in L^\infty(\nu)$, $1\le j\le r$. Then $D_N(X)\to0$ for $X=m(U)+\sum_{j=1}^rb_j(U)\alpha_j(V)$.
 \end{corollary}
 
-So the conjecture is true for every singular $\mu$ and every rank as long as the functions in \eqref{eq:D1} are bounded; in a counterexample singularities of the single terms have to cancel. In Section~\ref{s:struct} we also give a short proof of Theorem~\ref{thm:Be}, so that the paper is self-contained.
+So the conjecture is true for every singular $\mu$ and every rank as long as the functions $m$, $b_j$, $\alpha_j$ are bounded, and in every counterexample at least one of them is unbounded. The proof does not use that $\mu$ is singular. For one term the corollary is also contained in \cite[Theorem, part~1]{BK}. In Section~\ref{s:struct} we also give a short proof of Theorem~\ref{thm:Be} by the method of \cite{BK}, so that the paper is self-contained.
 
 \subsection{The idea of the proofs}
-\emph{Theorem~\ref{thm:crit}.} The kernel of $D_N(X)$ is, up to a unimodular factor, the kernel of $XU-UX$ multiplied by a function that lives at the distances $|x-y|\approx1/N$ (Section~\ref{s:prelim}). If (c) holds, there are almost no such pairs: inside a cluster $U^n$, $n\le N$, is almost a scalar, so both averages reproduce the block diagonal part of $X$, and between the clusters both averages are small, by a Schur multiplier argument. Let (c) fail. The main point is the algebraic remark that \emph{if $T$ is bounded and $\rank(TV-VT)\le1$, then $\rank(TU-UT)\le3$}, because $V-U$ has rank one. In the spectral representation of $V$, on $L^2(\nu)$, we take a one-sided Cauchy operator $T$ with the kernel $i\beta(z)\alpha(w)(1-e^{i(z-w)})^{-1}$, where $\alpha,\beta\ge0$ have disjoint supports. Three facts make this work. First, the places where $\mu$ is concentrated are negligible for $\nu$, because the Herglotz functions $G_\mu$ and $G_\nu$ of the two measures satisfy $G_\mu G_\nu=1$. So operators which live near such places tend strongly to zero, and infinitely many of them, on a sparse sequence of scales, can be added; no cancellation conditions are needed. Second, there is an exact formula in which nothing cancels: up to $O(1/N)$, $-\operatorname{Im}(D_N(T)1,1)$ is the integral of
+\emph{Theorem~\ref{thm:crit}.} The kernel of $D_N(X)$ is, up to a unimodular factor, the kernel of $XU-UX$ multiplied by a function that lives at the distances $|x-y|\approx1/N$ (Section~\ref{s:prelim}). If (c) holds, there are almost no such pairs: inside a cluster $U^n$, $n\le N$, is almost a scalar, so both averages reproduce the block diagonal part of $X$, and between the clusters both averages are small, by a Schur multiplier argument. Let (c) fail. The main point is the algebraic remark that \emph{if $T$ is bounded and $\rank(TV-VT)\le1$, then $\rank(TU-UT)\le3$}, because $V-U$ has rank one. (Kapustin \cite[Section~4]{K12}, \cite[Section~2]{K13} used bounded functions of $V$ in place of $T$; they commute with $V$, and their commutators with $U$ have rank at most two.) In the spectral representation of $V$, on $L^2(\nu)$, we take a one-sided Cauchy operator $T$ with the kernel $i\beta(z)\alpha(w)(1-e^{i(z-w)})^{-1}$, where $\alpha,\beta\ge0$ have disjoint supports. Three facts make this work. First, the places where $\mu$ is concentrated are negligible for $\nu$, because the Herglotz functions $G_\mu$ and $G_\nu$ of the two measures satisfy $G_\mu G_\nu=1$. So operators which live near such places tend strongly to zero, and infinitely many of them, on a sparse sequence of scales, can be added; no cancellation conditions are needed. Second, there is an exact formula in which nothing cancels: up to $O(1/N)$, $-\operatorname{Im}(D_N(T)1,1)$ is the integral of
 \[
 \tfrac2N\,\beta(z)\alpha(w)\bigl(|P_N(w,z)|^2+|P_{N+1}(w,z)|^2\bigr)
 \]
@@ -164,12 +166,13 @@ with respect to $\nu\times\nu$, where $4P_N$ is, up to a unimodular factor, the 
 
 \subsection{What stays open}
 \begin{enumerate}
-\item[(1)] For which $a_j$, $b_j$ is there a bounded $X$ with $XU_1-U_2X=\sum_{j=1}^r(\cdot,a_j)b_j$? For $r=1$ this is the two-weight problem for the Hilbert transform, which was solved by testing conditions \cite{LSSU,L,Hy}. For $r\ge2$ it is a two-weight problem with matrix measures. By Theorem~\ref{thm:struct} the question is when a function $m$ exists for which the right-hand side of \eqref{eq:D1} is bounded. For well localized dyadic operators testing conditions are sufficient also for matrix measures \cite{BCTW}. A criterion of Kapustin \cite[Theorem~1.1]{K15} characterizes the commutators by the uniform boundedness of regularized integral operators.
-\item[(2)] For which measures can both averaged wave operators exist and be different? Is this possible for the measures $\mu_\lambda$ of Theorem~\ref{thm:cantor} with $\frac13<\lambda<\frac12$? For these $\lambda$ a distance can belong to two different levels of the Cantor set, and neither of our two obstructions applies.
+\item[(1)] For which $a_j$, $b_j$ is there a bounded $X$ with $XU_1-U_2X=\sum_{j=1}^r(\cdot,a_j)b_j$? For $r=1$ this is the two-weight problem for the Hilbert transform, which was solved by testing conditions \cite{LSSU,L,Hy}. For $r\ge2$ it is a two-weight problem with matrix measures. For $U_1=U_2=U$ the question is, by Theorem~\ref{thm:struct}, when a function $m$ exists for which the right-hand side of \eqref{eq:D1} defines a bounded operator (Remark~\ref{rem:exist}). For well localized dyadic operators testing conditions are sufficient also for matrix measures \cite{BCTW}. A criterion of Kapustin \cite[Theorem~1.1]{K15} characterizes the commutators by the uniform boundedness of regularized integral operators; for a criterion in terms of an analytic matrix function see the note in \cite[Section~1.5]{PI}.
+\item[(2)] For which measures can both averaged wave operators exist and be different? Is this possible, for example, for the measures $\mu_\lambda$ of Theorem~\ref{thm:cantor} with $\frac13<\lambda<\frac12$? For these $\lambda$ a distance can belong to two different levels of the Cantor set, and our two arguments do not apply.
+\item[(3)] Bessonov and Kapustin \cite[p.~4 of the arXiv version]{BK} asked whether the commutators whose kernels are symmetric up to a multiplier span all commutators for which the averaged wave operators exist.
 \end{enumerate}
 
 \subsection{Organization and notation}
-Section~\ref{s:prelim} contains the kernel of $D_N$. Theorem~\ref{thm:crit} and its corollaries are proved in Sections~\ref{s:slow}--\ref{s:cor}, Theorem~\ref{thm:two} in Sections~\ref{s:tree}--\ref{s:end}, Theorem~\ref{thm:window} in Section~\ref{s:window}, Theorem~\ref{thm:cantor} in Section~\ref{s:cantor}, and Theorem~\ref{thm:struct}, Corollary~\ref{cor:bounded} and Theorem~\ref{thm:Be} in Section~\ref{s:struct}. Sections~\ref{s:tree}--\ref{s:struct} do not depend on Sections~\ref{s:slow}--\ref{s:cor}, except that Theorem~\ref{thm:cantor}(i) is a special case of Theorem~\ref{thm:crit}. As far as we know, all numbered theorems and corollaries except Theorem~\ref{thm:Be} are new.
+Section~\ref{s:prelim} contains the kernel of $D_N$ and remarks on compact and on transposed operators. Theorem~\ref{thm:crit} and its corollaries are proved in Sections~\ref{s:slow}--\ref{s:cor}, Theorem~\ref{thm:two} in Sections~\ref{s:tree}--\ref{s:end}, Theorem~\ref{thm:window} in Section~\ref{s:window}, Theorem~\ref{thm:cantor} in Section~\ref{s:cantor}, and Theorem~\ref{thm:struct}, Corollary~\ref{cor:bounded} and Theorem~\ref{thm:Be} in Section~\ref{s:struct}. Sections~\ref{s:tree}--\ref{s:struct} do not depend on Sections~\ref{s:slow}--\ref{s:cor}, except that Theorem~\ref{thm:cantor}(i) is a special case of Theorem~\ref{thm:crit}. As far as we know, all theorems and corollaries except Theorem~\ref{thm:Be} are new, up to the special cases mentioned above.
 
 Scalar products are linear in the first variable. The first variable of a kernel is the variable of the image: the integral operator with the kernel $k$ maps $f$ to $\int k(\cdot,y)f(y)\,d\mu(y)$. $X^{\mathsf t}$ is the transposed operator, $\int(Xf)g\,d\mu=\int f\,X^{\mathsf t}g\,d\mu$. For a function $u$ we denote the multiplication by $u$ again by $u$. We write $e_n(x)=e^{inx}$. $C$ denotes positive constants whose value may change.
 
@@ -208,6 +211,23 @@ Let $\mu\ne0$ be without atoms, and let $X$ be a bounded operator on $L^2(\mu)$ 
 The commutator of $X$ has a kernel $\sum_{i=1}^qb^i(x)a^i(y)$, where $b^1,\dots,b^q\in L^2(\mu)$ are linearly independent, and so are $a^1,\dots,a^q\in L^2(\mu)$. Let $F_1$, $F_2$ be disjoint compact sets of positive measure. The spaces $L^2(F_i,\mu)$ have infinite dimension. So there are bounded functions $g_\nu$, $h_\nu$, $1\le\nu\le r-q$, supported in $F_1$ and $F_2$, such that $b^1,\dots,b^q,g_1,\dots,g_{r-q}$ are linearly independent, and the same is true for $a^1,\dots,a^q,h_1,\dots,h_{r-q}$. Let $Z$ be the operator with the kernel $\sum_\nu g_\nu(x)h_\nu(y)(e^{iy}-e^{ix})^{-1}$, which is bounded. Then $ZU-UZ$ has the kernel $\sum_\nu g_\nu(x)h_\nu(y)$. The rest follows from Lemma~\ref{lem:compact}.
 \end{proof}
 
+\subsection{Transposition}\label{ss:transp}
+Let $\mu$ be a finite measure on $\T$. We have $(XY)^{\mathsf t}=Y^{\mathsf t}X^{\mathsf t}$, and a multiplication operator is equal to its transpose. So $(U^nXU^{-n})^{\mathsf t}=U^{-n}X^{\mathsf t}U^n$ and
+\begin{equation}\label{eq:transp}
+W_N^{\mp}(X^{\mathsf t})=W_N^{\pm}(X)^{\mathsf t},\qquad D_N(X^{\mathsf t})=-D_N(X)^{\mathsf t}.
+\end{equation}
+Let $Y$ be a limit point of one of the sequences $W_N^-(X)$, $W_N^+(X)$, $D_N(X)$. Then $YU=UY$. Since the trigonometric polynomials are dense in $L^2(\mu)$, $Y$ is the multiplication by a function from $L^\infty(\mu)$, and in particular $Y^{\mathsf t}=Y$. The closed balls of the space of bounded operators on $L^2(\mu)$ are compact and metrizable in the weak operator topology. So each of the three sequences converges if it has only one limit point.
+
+\begin{lemma}\label{lem:sym}
+Let $X$ be a bounded operator on $L^2(\mu)$ such that $X^{\mathsf t}=\theta X\theta^{-1}$ with a function $\theta$ for which $\theta$ and $\theta^{-1}$ belong to $L^\infty(\mu)$. Then $D_N(X)\to0$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:transp} $D_N(X)^{\mathsf t}=-D_N(\theta X\theta^{-1})=-\theta D_N(X)\theta^{-1}$. For a limit point $Y$ of $D_N(X)$ this gives $Y=Y^{\mathsf t}=-\theta Y\theta^{-1}=-Y$.
+\end{proof}
+
+Bessonov and Kapustin \cite{BK} studied the averages of operators that are symmetric with respect to a conjugation; the lemma is a version of their argument.
+
 \section{Slowly varying measures}\label{s:slow}
 
 In this section we prove the implications (c) $\Rightarrow$ (d) $\Rightarrow$ (a) of Theorem~\ref{thm:crit}.
@@ -227,7 +247,7 @@ Let $r=\varepsilon/(2N)$, $K=5+2c/\varepsilon$, $F=\{x\in\supp\mu:\mu(B(x,Kr))\l
 \end{proof}
 
 \begin{lemma}\label{lem:4.2}
-There is an absolute constant $C$ with the following property. Let $N\ge1$, $c\ge1$, let $V=\sum_je^{it_j}Q_j$ be a unitary operator with finitely many eigenvalues, $|t_j-t_k|\ge c/N$ for $j\ne k$, and let $Y$ be bounded with $Q_jYQ_j=0$ for all $j$. Then $\|\frac1N\sum_{n=1}^NV^{n}YV^{-n}\|\le\frac Cc\|Y\|$, and the same holds with $V^{-1}$ in place of $V$.
+There is an absolute constant $C$ with the following property. Let $N\ge1$, $c\ge1$, let $\tilde U=\sum_je^{it_j}Q_j$ be a unitary operator with finitely many eigenvalues, $|t_j-t_k|\ge c/N$ for $j\ne k$, and let $Y$ be bounded with $Q_jYQ_j=0$ for all $j$. Then $\|\frac1N\sum_{n=1}^N\tilde U^{n}Y\tilde U^{-n}\|\le\frac Cc\|Y\|$, and the same holds with $\tilde U^{-1}$ in place of $\tilde U$.
 \end{lemma}
 
 \begin{proof}
@@ -235,18 +255,22 @@ We may assume that there are at least two eigenvalues, so $c/N\le\pi$. Let $\psi
 \[
 \frac1N\sum_{n=1}^Ne^{int}=\frac1N\bigl(e^{i(N+1)t}-e^{it}\bigr)\beta(t)=\frac1N\sum_l\hat\beta(l)\bigl(e^{i(N+1+l)t}-e^{i(1+l)t}\bigr).
 \]
-Hence $\frac1N\sum_{n=1}^NV^nYV^{-n}=\frac1N\sum_l\hat\beta(l)\bigl(V^{N+1+l}YV^{-N-1-l}-V^{1+l}YV^{-1-l}\bigr)$, and the norm is at most $\frac2N\sum_l|\hat\beta(l)|\,\|Y\|$.
+Hence
+\[
+\frac1N\sum_{n=1}^N\tilde U^nY\tilde U^{-n}=\frac1N\sum_l\hat\beta(l)\bigl(\tilde U^{N+1+l}Y\tilde U^{-N-1-l}-\tilde U^{1+l}Y\tilde U^{-1-l}\bigr),
+\]
+and the norm is at most $\frac2N\sum_l|\hat\beta(l)|\,\|Y\|$.
 \end{proof}
 
 \begin{proof}[Proof of \textup{(c)} $\Rightarrow$ \textup{(a)}]
-Let $\|X\|\le1$, $0<\varepsilon<1$, $c\ge1$; take the sets $I_j$ of Lemma~\ref{lem:4.1} for a large $N$, points $t_j\in I_j$, the projections $P_j$ (multiplication by $\mathbf 1_{I_j}$), $P=\sum P_j$, and $V=\sum_je^{it_j}P_j$ on $\operatorname{ran}P$. For $1\le n\le N$ we have $\|(U^{\pm n}-V^{\pm n})P\|\le n\varepsilon/N\le\varepsilon$. So for $Z=PZP$, $\|U^{\pm n}ZU^{\mp n}-V^{\pm n}ZV^{\mp n}\|\le2\varepsilon\|Z\|$. Let $PXP=Z_0+Z_1$, $Z_0=\sum_jP_jXP_j$. Since $V^nZ_0V^{-n}=Z_0$ and $\|Z_0\|\le1$, $\|D_N(Z_0)\|\le4\varepsilon$. Since $\|Z_1\|\le2$, Lemma~\ref{lem:4.2} gives $\|D_N(Z_1)\|\le8\varepsilon+4C/c$. As $P$ commutes with $U$, $D_N(PXP)=PD_N(X)P$. So for bounded $f,g$
+Let $\|X\|\le1$, $0<\varepsilon<1$, $c\ge1$; take the sets $I_j$ of Lemma~\ref{lem:4.1} for a large $N$, points $t_j\in I_j$, the projections $P_j$ (multiplication by $\mathbf 1_{I_j}$), $P=\sum P_j$, and $\tilde U=\sum_je^{it_j}P_j$ on $\operatorname{ran}P$. For $1\le n\le N$ we have $\|(U^{\pm n}-\tilde U^{\pm n})P\|\le n\varepsilon/N\le\varepsilon$. So for $Z=PZP$, $\|U^{\pm n}ZU^{\mp n}-\tilde U^{\pm n}Z\tilde U^{\mp n}\|\le2\varepsilon\|Z\|$. Let $PXP=Z_0+Z_1$, $Z_0=\sum_jP_jXP_j$. Since $\tilde U^nZ_0\tilde U^{-n}=Z_0$ and $\|Z_0\|\le1$, $\|D_N(Z_0)\|\le4\varepsilon$. Since $\|Z_1\|\le2$, Lemma~\ref{lem:4.2} gives $\|D_N(Z_1)\|\le8\varepsilon+4C/c$. As $P$ commutes with $U$, $D_N(PXP)=PD_N(X)P$. So for bounded $f,g$
 \[
 |(D_N(X)f,g)|\le(12\varepsilon+4C/c)\|f\|\|g\|+2\|f-Pf\|\|g\|+2\|f\|\|g-Pg\|,
 \]
 and $\|f-Pf\|\le\varepsilon^{1/2}\|f\|_\infty$. Let $N\to\infty$, then $\varepsilon\to0$, $c\to\infty$. Bounded functions are dense and $\|D_N(X)\|\le2$.
 \end{proof}
 
-So (c) $\Rightarrow$ (d) $\Rightarrow$ (a): the first implication is Lemma~\ref{lem:4.1}, and the proof just given uses only (d). It uses nothing about the commutator, and the measure may have atoms.
+So (c) $\Rightarrow$ (d) $\Rightarrow$ (a): the first implication is Lemma~\ref{lem:4.1}, and the proof just given uses only (d). It uses nothing about the commutator, and the measure may have atoms. It also shows that for fixed $f,g\in L^2(\mu)$ the convergence $(D_N(X)f,g)\to0$ is uniform on the set of all $X$ with $\|X\|\le1$.
 
 \section{The failure of (c)}\label{s:split}
 
@@ -294,6 +318,7 @@ So $(\mu,U,\Phi)$ and $(\nu,M,\Phi^*)$ play symmetric roles. The measures $\mu$ 
 \[
 C_u(w)=\int\bigl(u(x)-u(w)\bigr)\cot\frac{x-w}2\,d\mu(x),\qquad C_n=C_{e_n}.
 \]
+For $x=w$ the integrand is understood as its continuous extension, with the value $2u'(w)$. This matters when the roles of $\mu$ and $\nu$ are exchanged, because $\nu$ may have atoms.
 
 \begin{lemma}\label{lem:6.1}
 \begin{enumerate}
@@ -572,7 +597,7 @@ Let $\mathcal J$ be a finite family of arcs as in Lemma~\ref{lem:6.5} for which 
 \end{lemma}
 
 \begin{proof}
-Let $B_J=\bar B(x_J,r_J)$ and $f,g\in L^2(\nu)$. We write $f_J=\|f\mathbf 1_{B_J}\|$, $g_J=\|g\mathbf 1_{B_J}\|$, $F_J=\int\alpha_Jf\,d\nu$ and $G_J=\int\beta_J\bar g\,d\nu$. By Lemma~\ref{lem:6.5}(i)
+Let $\bar B_J=\bar B(x_J,r_J)$ and $f,g\in L^2(\nu)$. We write $f_J=\|f\mathbf 1_{\bar B_J}\|$, $g_J=\|g\mathbf 1_{\bar B_J}\|$, $F_J=\int\alpha_Jf\,d\nu$ and $G_J=\int\beta_J\bar g\,d\nu$. By Lemma~\ref{lem:6.5}(i)
 \[
 \int\alpha_J|f|\,d\nu\le Cr_J^{1/2}f_J,\qquad\int\beta_J|g|\,d\nu\le Cr_J^{1/2}g_J,\qquad\|\alpha\|^2+\|\beta\|^2\le C\sum_Jr_J\le C .
 \]
@@ -580,17 +605,17 @@ The kernel of $T_{\alpha,\beta}$ is $\frac12\beta(z)\alpha(w)(\cot\frac{w-z}2+i)
 \[
 \Sigma=\sum_{J\ne J'}\iint\beta_J(z)\,\overline{g(z)}\,\alpha_{J'}(w)f(w)\,\tfrac12\cot\tfrac{w-z}2\,d\nu(w)\,d\nu(z).
 \]
-We compare $\Sigma$ with the conjugation operator on $L^2(\T,dx)$. Let $\tilde f=\sum_JF_J(2r_J)^{-1}\mathbf 1_{B_J}$ and $\tilde g=\sum_JG_J(2r_J)^{-1}\mathbf 1_{B_J}$; these functions satisfy $\|\tilde f\|_{L^2(dx)}\le C\|f\|$ and $\|\tilde g\|_{L^2(dx)}\le C\|g\|$. The principal value of $\iint\tilde g(z)\tilde f(w)\frac12\cot\frac{w-z}2\,dw\,dz$ is at most $\pi\|\tilde f\|\|\tilde g\|$, since the conjugation operator has norm one, and by antisymmetry the contribution of $B_J\times B_J$ to it is $0$. If $J\ne J'$, then $|x_J-x_{J'}|\ge10(r_J+r_{J'})$, and the oscillation of $\cot\frac{w-z}2$ on $B_{J'}\times B_J$ is at most $C\,(r_J+r_{J'})|x_J-x_{J'}|^{-2}$. So
+We compare $\Sigma$ with the conjugation operator on $L^2(\T,dx)$. Let $\tilde f=\sum_JF_J(2r_J)^{-1}\mathbf 1_{\bar B_J}$ and $\tilde g=\sum_JG_J(2r_J)^{-1}\mathbf 1_{\bar B_J}$; these functions satisfy $\|\tilde f\|_{L^2(dx)}\le C\|f\|$ and $\|\tilde g\|_{L^2(dx)}\le C\|g\|$. The principal value of $\iint\tilde g(z)\tilde f(w)\frac12\cot\frac{w-z}2\,dw\,dz$ is at most $\pi\|\tilde f\|\|\tilde g\|$, since the conjugation operator has norm one, and by antisymmetry the contribution of $\bar B_J\times\bar B_J$ to it is $0$. If $J\ne J'$, then $|x_J-x_{J'}|\ge10(r_J+r_{J'})$, and the oscillation of $\cot\frac{w-z}2$ on $\bar B_{J'}\times\bar B_J$ is at most $C\,(r_J+r_{J'})|x_J-x_{J'}|^{-2}$. So
 \[
 |\Sigma|\le C\|f\|\|g\|+C\sum_{J\ne J'}\frac{(r_J+r_{J'})\,r_J^{1/2}r_{J'}^{1/2}}{|x_J-x_{J'}|^2}\,g_J\,f_{J'} .
 \]
-We consider the terms with $r_J\le r_{J'}$; the others are treated in the same way. Let $g^\sharp=\sum_Jr_J^{-1/2}g_J\mathbf 1_{B_J}$, so that $\|g^\sharp\|^2_{L^2(dx)}=2\sum_Jg_J^2$, and let $\mathcal M$ be the maximal operator of Hardy and Littlewood. For fixed $J'$
+We consider the terms with $r_J\le r_{J'}$; the others are treated in the same way. Let $g^\sharp=\sum_Jr_J^{-1/2}g_J\mathbf 1_{\bar B_J}$, so that $\|g^\sharp\|^2_{L^2(dx)}=2\sum_Jg_J^2$, and let $\mathcal M$ be the maximal operator of Hardy and Littlewood. For fixed $J'$
 \[
-\sum_{J\ne J',\ r_J\le r_{J'}}\frac{r_J^{1/2}g_J}{|x_J-x_{J'}|^2}\le C\int_{|x-x_{J'}|\ge5r_{J'}}\frac{g^\sharp(x)}{|x-x_{J'}|^2}\,dx\le\frac C{r_{J'}}\inf_{B_{J'}}\mathcal Mg^\sharp .
+\sum_{J\ne J',\ r_J\le r_{J'}}\frac{r_J^{1/2}g_J}{|x_J-x_{J'}|^2}\le C\int_{|x-x_{J'}|\ge5r_{J'}}\frac{g^\sharp(x)}{|x-x_{J'}|^2}\,dx\le\frac C{r_{J'}}\inf_{\bar B_{J'}}\mathcal Mg^\sharp .
 \]
 Hence these terms contribute at most
 \[
-C\sum_{J'}f_{J'}\,r_{J'}^{1/2}\inf_{B_{J'}}\mathcal Mg^\sharp\le C\sum_{J'}f_{J'}\Bigl(\int_{B_{J'}}(\mathcal Mg^\sharp)^2\,dx\Bigr)^{1/2}\le C\|f\|\|g^\sharp\|_{L^2(dx)}\le C\|f\|\|g\| .\qedhere
+C\sum_{J'}f_{J'}\,r_{J'}^{1/2}\inf_{\bar B_{J'}}\mathcal Mg^\sharp\le C\sum_{J'}f_{J'}\Bigl(\int_{\bar B_{J'}}(\mathcal Mg^\sharp)^2\,dx\Bigr)^{1/2}\le C\|f\|\|g^\sharp\|_{L^2(dx)}\le C\|f\|\|g\| .\qedhere
 \]
 \end{proof}
 
@@ -669,6 +694,10 @@ We may assume that $H_i$ is a reducing subspace of the multiplication by $e_1$ o
 
 (ii) Let $R_r(x)=\mu(B(x,2r))/\mu(B(x,r))$ for $x\in\supp\mu$, $0<r\le1$. We claim that $\mu\{R_r>t\}\le\frac{11}t\mu(\T)$ for $t\ge1$. Let $\mathcal D_r$ be the partition of $\T$ into half-open arcs of length $\frac{2\pi}M$, $M=\lceil4\pi/r\rceil$; their length is between $\frac25r$ and $\frac12r$. If $x\in I\in\mathcal D_r$, then $I\subset B(x,r)$ and $B(x,2r)\subset I^*$, the union of $I$ and the five neighbouring arcs on each side. If $R_r(x)>t$, then $\mu(I)\le\mu(B(x,r))<\frac1t\mu(I^*)$. So $\mu\{R_r>t\}\le\frac1t\sum_I\mu(I^*)\le\frac{11}t\mu(\T)$. Hence $\int\log R_r\,d\mu=\int_0^\infty\mu\{\log R_r>s\}\,ds$ with $\mu\{\log R_r>s\}\le11e^{-s}\mu(\T)$, and by (c) the integrand tends to $0$ for every $s>0$. So $\int\log R_r\,d\mu\to0$ as $r\to0$. For $r=2^{-n}$ we have $\log\frac{\mu(B(x,1))}{\mu(B(x,2^{-n}))}=\sum_{i=1}^n\log R_{2^{-i}}(x)$; we integrate and divide by $n$. (The integral of $\log\frac1{\mu(B(x,1))}$ is finite, since $\mu(B(x,1))$ is bounded from below on $\supp\mu$.) If the lower limit in (ii) is larger than $a>0$ on a set of positive measure, then by Fatou's lemma $\liminf_n\frac1n\int\log\frac1{\mu(B(x,2^{-n}))}\,d\mu>0$, since the functions are bounded from below by $-\frac1n\log^+\mu(\T)$. So (c) fails.
 \end{proof}
+
+\begin{remark}\label{rem:ae}
+In (c) the convergence in measure cannot be replaced by the convergence almost everywhere: \emph{if $\mu(B(x,2r))/\mu(B(x,r))\to1$ as $r\to0$ for $\mu$-almost all $x$, then $\mu$ is discrete.} Otherwise there are, by Egorov's theorem, $r_0>0$ and a compact set $F\subset\supp\mu$ with $\mu(F)>0$ that contains no atoms, such that $\mu(B(x,4r))\le\frac32\mu(B(x,r))$ for $x\in F$ and $r\le r_0$. Let $x\ne y$ be points of $F$ with $|x-y|\le2r_0$, and let $r=\frac12|x-y|$. Then $B(x,r)$ and $B(y,r)$ are disjoint and contained in $B(x,4r)\cap B(y,4r)$, and we get a contradiction as in the proof of Lemma~\ref{lem:4.1}. So different points of $F$ have distances larger than $2r_0$. Hence $F$ is finite and $\mu(F)=0$, a contradiction.
+\end{remark}
 
 \section{\texorpdfstring{The measure of Theorem~\ref{thm:two} and the form of the operator}{The measure of Theorem and the form of the operator}}\label{s:tree}
 
@@ -998,7 +1027,7 @@ For $\ell-1\in\{2i,2i+1\}$ the word $u$ consists of the first $2(i-\frac L2)$ di
 \[
 I_N(\varphi)=\sum_{q\ge q_1}\mathbb E\bigl[\varphi(\omega)\,\Phi_L(\log N-S_q)\bigr]+O\bigl(C_\delta\,\delta^{L/2}\sup|\varphi|\bigr)+o(1).
 \]
-We condition on the first $2q_1$ digits and use the renewal theorem \cite[Section~XI.1]{Fe}: if the distribution of the independent steps $\xi_n>0$ is non-arithmetic and has a finite mean, then $\sum_{q\ge0}\mathbb E\,\Phi(y-S_q)\to\frac1{\mathbb E\xi_1}\int\Phi$ as $y\to\infty$ for every directly Riemann integrable function $\Phi$. We get
+We condition on the first $2q_1$ digits and use the renewal theorem \cite[Section~XI.1]{Fe}: if the distribution of the independent steps $\xi_n>0$ is non-arithmetic and has a finite mean, then $\sum_{q\ge0}\mathbb E\,\Phi(y-S_q)\to\frac1{\mathbb E\xi_1}\int\Phi$ as $y\to\infty$ for every directly Riemann integrable function $\Phi$. (In \cite{Fe} $\Phi$ is a function on $[0,\infty)$. For functions on $\R$ the theorem follows from Blackwell's theorem in the same way, by approximation with step functions.) We get
 \[
 \limsup_{N\to\infty}\Bigl|I_N(\varphi)-c_L\int\varphi\,dP\Bigr|\le C_\delta\,\delta^{L/2}\sup|\varphi|,\qquad c_L=\frac1{\mathbb E\xi_1}\int_{\R}\Phi_L(y)\,dy .
 \]
@@ -1017,7 +1046,7 @@ c_s=\frac\pi{\mathbb E\xi_1}\Bigl(-\frac14+O(\delta)\Bigr)<0\qquad\text{for smal
 \subsection{The averages}\label{ss:concl}
 Let $f,h$ be functions of the first $m_0$ digits. If $\ell(\omega,\omega')>m_0$, then $f(\omega')\overline{h(\omega)}=f(\omega)\overline{h(\omega)}$, and by \eqref{eq:10.2} the pairs with $\ell(\omega,\omega')\le m_0$ do not matter in the limit. So Proposition~\ref{prop:cs} gives $(D_N(X_s)f,h)\to ic_s\,(f,h)$. Since $\|D_N(X_s)\|\le2\|X_s\|$, we have $D_N(X_s)\to ic_s\,I$.
 
-Let $N_\nu\to\infty$ be a sequence for which $W^-_{N_\nu}(X_s)$ converges, to $Y$. As in the introduction, $Y$ commutes with $U$; so $Y$ is a multiplication operator and $Y^{\mathsf t}=Y$. From $(U^nXU^{-n})^{\mathsf t}=U^{-n}X^{\mathsf t}U^n$ we get $W_N^+(X_s)=-W_N^-(X_s)^{\mathsf t}$. So $W_{N_\nu}^+(X_s)\to-Y$, $D_{N_\nu}(X_s)\to2Y$ and $Y=\frac{ic_s}2I$. Every sequence has a subsequence of this kind. Hence
+Since $X_s^{\mathsf t}=-X_s$, we have $W_N^+(X_s)=-W_N^-(X_s)^{\mathsf t}$ by \eqref{eq:transp}. If $W^-_{N_\nu}(X_s)\to Y$ for a sequence $N_\nu\to\infty$, then $Y^{\mathsf t}=Y$ (Section~\ref{ss:transp}), so $W_{N_\nu}^+(X_s)\to-Y$ and $D_{N_\nu}(X_s)\to2Y$. Thus $Y=\frac{ic_s}2I$ is the only limit point, and
 \begin{equation}\label{eq:10.5}
 W_N^-(X_s)\to\frac{ic_s}2\,I,\qquad W_N^+(X_s)\to-\frac{ic_s}2\,I .
 \end{equation}
@@ -1110,7 +1139,7 @@ There is a real number $c_a$ such that $W_N^-(X_a)\to\frac{c_a}2\,I$ and $W_N^+(
 \end{proposition}
 
 \begin{proof}
-Let $\Sigma_N=W_N^-(X_a)+W_N^+(X_a)$. It is enough to show that $\Sigma_N\to c_aI$. Indeed, let $W_{N_\nu}^-(X_a)\to Y$ for a sequence $N_\nu\to\infty$. Then $Y$ is a multiplication operator, and $W_N^+(X_a)=W_N^-(X_a)^{\mathsf t}$ because $X_a^{\mathsf t}=X_a$. So $W_{N_\nu}^+(X_a)\to Y^{\mathsf t}=Y$, and $2Y=c_aI$.
+Let $\Sigma_N=W_N^-(X_a)+W_N^+(X_a)$. It is enough to show that $\Sigma_N\to c_aI$. Indeed, let $W_{N_\nu}^-(X_a)\to Y$ for a sequence $N_\nu\to\infty$. By Section~\ref{ss:transp} $Y^{\mathsf t}=Y$, and $W_N^+(X_a)=W_N^-(X_a)^{\mathsf t}$ because $X_a^{\mathsf t}=X_a$. So $W_{N_\nu}^+(X_a)\to Y$, and $2Y=c_aI$.
 
 \emph{A formula for $\Sigma_N$.} From $U^{j+1}X_aU^{-j-1}-U^jX_aU^{-j}=-U^j(X_aU-UX_a)U^{-j-1}$ and \eqref{eq:9.4} we see that for $n\in\Z$ the operator $U^nX_aU^{-n}-X_a$ is the integral operator with the kernel $\mathcal K_a(\omega,\omega')(e^{int}-1)$, $t=x(\omega)-x(\omega')$. So $\Sigma_N-2X_a$ has the kernel
 \[
@@ -1188,10 +1217,10 @@ As $r\hat\Theta(rn)=\sgn(n)\,r\Psi(r|n|)$ for $n\ne0$ and $\hat\Theta(0)=0$, the
 \]
 \end{proof}
 
-For example, for the Lebesgue measure and $X=P_+$ we have $D_N(X)\to-I$, and $\Theta_r[P_+]$ is the convolution with $\frac i{4\pi}\Theta(\frac tr)\cot\frac t2$, whose integral tends to $\frac i\pi\int_0^\infty\Theta\frac{ds}s$.
+For example, for the Lebesgue measure and $X=P_+$ we have $D_N(X)\to-I$, and $\Theta_r[P_+]$ is the convolution with the function $\frac1{2\pi}\Theta(\frac tr)(\frac12+\frac i2\cot\frac t2)$. Since $\Theta$ is odd, its integral tends to $\frac i\pi\int_0^\infty\Theta(s)\frac{ds}s$, as it should.
 
 \begin{proof}[Proof of Theorem~\ref{thm:window}]
-$Y$ commutes with $U$, because $\|UD_N(X)U^{-1}-D_N(X)\|\le\frac4N\|X\|$. So $Y$ is the multiplication by a function $y\in L^\infty(\mu)$. Let $0<\tau<\frac14(K-1)$, and let $\Theta\in C_c^\infty(\R)$ be odd, $\Theta\ge0$ on $(0,\infty)$, not identically $0$, and $\Theta(s)=0$ unless $1+2\tau<|s|<K-2\tau$. By \eqref{eq:C1}, used with $\varepsilon=\frac1j$, there are $r_j\to0$ such that the sets
+By Section~\ref{ss:transp} $Y$ is the multiplication by a function $y\in L^\infty(\mu)$. Let $0<\tau<\frac14(K-1)$, and let $\Theta\in C_c^\infty(\R)$ be odd, $\Theta\ge0$ on $(0,\infty)$, not identically $0$, and $\Theta(s)=0$ unless $1+2\tau<|s|<K-2\tau$. By \eqref{eq:C1}, used with $\varepsilon=\frac1j$, there are $r_j\to0$ such that the sets
 \[
 A_j=\{x\in A\cap\supp\mu\colon\mu(B(x,Kr_j))\le(1+\tfrac1j)\,\mu(B(x,r_j))\}
 \]
@@ -1223,18 +1252,18 @@ Let $\lambda=\frac13$, $\mu=\mu_{1/3}$, and let $D_N(X)\to Y$ for a bounded oper
 3^\ell(x-y)=1+\sum_{i\ge1}d_i3^{-i}\in[\tfrac12,\tfrac32],\qquad d_i=\omega_{\ell+i}(x)-\omega_{\ell+i}(y)\in\{-1,0,1\}.
 \end{equation}
 
-\emph{Step 0.} We have $D_N(X^{\mathsf t})=-D_N(X)^{\mathsf t}$, and $Y$ is the multiplication by a function $y\in L^\infty(\mu)$, so $Y^{\mathsf t}=Y$. Hence $D_N(\frac12(X-X^{\mathsf t}))\to Y$, and we may assume that $X^{\mathsf t}=-X$. Let $\varphi$ be a real function of the first $j$ digits. We have to show that $\int y\varphi\,d\mu=0$.
+\emph{Step 0.} By Section~\ref{ss:transp} $Y$ is the multiplication by a function $y\in L^\infty(\mu)$, $Y^{\mathsf t}=Y$ and $D_N(X^{\mathsf t})=-D_N(X)^{\mathsf t}\to-Y$. Hence $D_N(\frac12(X-X^{\mathsf t}))\to Y$, and we may assume that $X^{\mathsf t}=-X$. Let $\varphi$ be a real function of the first $j$ digits. We have to show that $\int y\varphi\,d\mu=0$.
 
 \emph{Step 1: levels.} Let $E_k(X)=\sum_{|v|=k}P_vXP_v$, $X^{(\ell)}=E_{\ell-1}(X)-E_\ell(X)$ and $Q_\ell=\sum_{|v|=\ell-1}P_{v1}XP_{v0}$. Then $E_0(X)=X$, $\|E_k(X)\|\le\|X\|$, $\|Q_\ell\|\le\|X\|$ and $X^{(\ell)}=Q_\ell-Q_\ell^{\mathsf t}$. Let $\tilde\omega_n=\omega_n-\frac12$. If $\ell>j$, then $\varphi$ is constant on the cells of level $\ell-1$, so for $n=\ell+i\ge\ell$
 \begin{equation}\label{eq:E2}
 \int(X^{(\ell)}1)\,\varphi\tilde\omega_n\,d\mu=\int(Q_\ell1)\,\varphi\tilde\omega_n\,d\mu-\int Q_\ell(\varphi\tilde\omega_n)\,d\mu=\int\bigl((\omega_nQ_\ell-Q_\ell\omega_n)1\bigr)\varphi\,d\mu=:b_{\ell,i}.
 \end{equation}
 
-\emph{Step 2: one level.} For $u>0$ let $D(u)\in\{-1,0,1\}$ be congruent modulo $3$ to the integer next to $u$, and let $\varrho_i=\int_{3^i/2}^{3^{i+1}/2}D(u)\frac{du}u$ for $i\ge0$. We claim that for every $i\ge0$
+\emph{Step 2: one level.} For $u>0$, $u\notin\Z+\frac12$, let $D(u)\in\{-1,0,1\}$ be congruent modulo $3$ to the integer next to $u$, and let $\varrho_i=\int_{3^i/2}^{3^{i+1}/2}D(u)\frac{du}u$ for $i\ge0$. We claim that for every $i\ge0$
 \begin{equation}\label{eq:E3}
 \lim_{\ell\to\infty}b_{\ell,i}=\frac{\varrho_i}{2\pi\sqrt{-1}}\int y\varphi\,d\mu .
 \end{equation}
-Let $q(t)=D(3^it)$ for $\frac12<t<\frac32$. By \eqref{eq:E1}, $q(t)=d_i$ for $t=3^\ell(x-y)$, where $d_0=1$. The function $q$ has at most $3^i+1$ jumps, all at points of $3^{-i}(\Z+\frac12)$; we count the end points $\frac12,\frac32$ as jumps. Let $n>i$ and $\varepsilon=3^{-n}$. There is an odd smooth function $\Theta$ with support in $[-\frac32,-\frac12]\cup[\frac12,\frac32]$, $|\Theta|\le1$ and $|\Theta'|\le C/\varepsilon$ that is equal to $q$ on $(\frac12,\frac32)$ outside the $\varepsilon$-neighbourhoods of the jumps. Let $r=3^{-\ell}$. If the first difference of $x$ and $y$ is at a place $\ell'\ne\ell$, then $3^\ell|x-y|\notin(\frac12,\frac32)$ by \eqref{eq:E1}. So by \eqref{eq:C2} $\Theta_r[X]=\Theta_r[Q_\ell]-\Theta_r[Q_\ell^{\mathsf t}]$. Since $\Theta$ is odd, $-\Theta_r[Q_\ell^{\mathsf t}]=(\Theta_r[Q_\ell])^{\mathsf t}$. So for $\ell>j$ $\int(\Theta_r[X]1)\varphi\,d\mu=2\int(\Theta_r[Q_\ell]1)\varphi\,d\mu$, and Lemma~\ref{lem:C} gives
+Let $q(t)=D(3^it)$ for $\frac12<t<\frac32$. By \eqref{eq:E1}, $q(t)=d_i$ for $t=3^\ell(x-y)$ if $3^it\notin\Z+\frac12$, where $d_0=1$. The function $q$ has at most $3^i+1$ jumps, all at points of $3^{-i}(\Z+\frac12)$; we count the end points $\frac12,\frac32$ as jumps. Let $n>i$ and $\varepsilon=3^{-n}$. There is an odd smooth function $\Theta$ with support in $[-\frac32,-\frac12]\cup[\frac12,\frac32]$, $|\Theta|\le1$ and $|\Theta'|\le C/\varepsilon$ that is equal to $q$ on $(\frac12,\frac32)$ outside the $\varepsilon$-neighbourhoods of the jumps. Let $r=3^{-\ell}$. If the first difference of $x$ and $y$ is at a place $\ell'\ne\ell$, then $3^\ell|x-y|\notin(\frac12,\frac32)$ by \eqref{eq:E1}. So by \eqref{eq:C2} $\Theta_r[X]=\Theta_r[Q_\ell]-\Theta_r[Q_\ell^{\mathsf t}]$. Since $\Theta$ is odd, $-\Theta_r[Q_\ell^{\mathsf t}]=(\Theta_r[Q_\ell])^{\mathsf t}$. So for $\ell>j$ $\int(\Theta_r[X]1)\varphi\,d\mu=2\int(\Theta_r[Q_\ell]1)\varphi\,d\mu$, and Lemma~\ref{lem:C} gives
 \[
 \int(\Theta_r[Q_\ell]1)\,\varphi\,d\mu\longrightarrow\frac1{2\pi\sqrt{-1}}\int_0^\infty\Theta(s)\frac{ds}s\int y\varphi\,d\mu\qquad(\ell\to\infty).
 \]
@@ -1259,6 +1288,14 @@ By \eqref{eq:E3} $|T_m(n)|\to\frac1{2\pi}|S_m|\,|\int y\varphi\,d\mu|$ as $n\to\
 \]
 As $S_m\to\log2\ne0$, this is possible only if $\int y\varphi\,d\mu=0$. Functions of finitely many digits are dense in $L^2(\mu)$, so $y=0$. This completes the proof of Theorem~\ref{thm:cantor}. \qed
 
+\begin{remark}\label{rem:notsuff}
+\emph{For the classical Cantor measure $\mu$ and every $K>1$ there are $\varepsilon,\theta>0$ such that for every Borel set $A$}
+\[
+\liminf_{r\to0}\mu(A\cap E_r)\ge\theta\,\mu(A),\qquad E_r=\{x\in\supp\mu\colon\mu(B(x,Kr))>(1+\varepsilon)\,\mu(B(x,r))\}.
+\]
+So \eqref{eq:C1} does not hold for any $A$ of positive measure, although $Y=0$ in all cases. For the proof we may assume that $K\le3$. Let $r$ be small and choose $\ell$ such that $t=3^\ell r\in[\frac12,\frac32)$. Since $(t,Kt)\subset[\frac12,\frac92]$, one of the intervals $[\frac12,\frac32]$ and $[\frac32,\frac92]$ contains a part of $(t,Kt)$ of length at least $\frac{K-1}4$. In \eqref{eq:E1} all points of $[\frac12,\frac32]$ occur. So there is a number $n$, which depends only on $K$, with the following property. In the first case every cell $C_v$ of level $\ell-1$, and in the second case every cell $C_v$ of level $\ell-2$, contains two cells $C_w$, $C_{w'}$ of measure $2^{-n}\mu(C_v)$ such that $r<|x-y|<Kr$ for all $x\in C_w$ and $y\in C_{w'}$. For $x\in C_w$ we have $\mu(B(x,r))\le C\mu(C_v)$ and $\mu(B(x,Kr))\ge\mu(B(x,r))+2^{-n}\mu(C_v)$, so $C_w\subset E_r$ if $\varepsilon$ is small, depending on $K$. Hence $\mu(E_r\cap C_v)\ge2^{-n}\mu(C_v)$ for every cell $C_v$ of level $\ell-2$. The claim follows, with $\theta=2^{-n}$, if we approximate $A$ by finite unions of cells.
+\end{remark}
+
 \section{The structure of operators with a commutator of finite rank}\label{s:struct}
 
 In this section $\mu$ is a singular probability measure on $\T$; atoms are allowed.
@@ -1282,38 +1319,45 @@ so $\|(1-|\zeta|^2)RKR\|\le2\|X\|$. Let $\omega(x)=\frac{1-\bar\zeta e^{ix}}{1-\
 So the Poisson integral of the measure $q\mu$ is bounded in the unit disc. Hence $q\mu$ is absolutely continuous with respect to the Lebesgue measure. As $\mu$ is singular, $q\mu=0$.
 \end{proof}
 
-\subsection{Functions of \texorpdfstring{$V$}{V}}
-Let $V=(I-2(\cdot,1)1)U=U-2(\cdot,e_{-1})1$ as in \eqref{eq:V}, let $\nu$ be the spectral measure of $V$ and $1$, and let $\Phi\colon L^2(\nu)\to L^2(\mu)$ be the unitary operator with $\Phi1=1$ and $\Phi M=V\Phi$, where $M$ is the multiplication by $e^{iw}$ on $L^2(\nu)$. (The closed span of $\{V^n1\}_{n\in\Z}$ is invariant for $V^{\pm1}$ and contains $1$; since $U=(I-2(\cdot,1)1)V$, it is invariant for $U^{\pm1}$, so it is $L^2(\mu)$, and $\Phi$ is onto.) Let $c_n=\int e_n\,d\mu$ and $q_n=\Phi^*e_n$. From $U=V+2(\cdot,e_{-1})1$ we get
+\subsection{Functions of \texorpdfstring{$V$}{V}}\label{ss:V}
+Let $V$, $\nu$ and $\Phi$ be as in \eqref{eq:V} and in the text after it, and let $M$ be the multiplication by $e^{iw}$ on $L^2(\nu)$, so that $V=U-2(\cdot,e_{-1})1$, $\Phi1=1$ and $\Phi M=V\Phi$. (The closed span of $\{V^n1\}_{n\in\Z}$ is invariant for $V^{\pm1}$ and contains $1$; since $U=(I-2(\cdot,1)1)V$, it is invariant for $U^{\pm1}$, so it is $L^2(\mu)$, and $\Phi$ is onto.) Let $c_n=\int e_n\,d\mu$ and $q_n=\Phi^*e_n$. From $U=V+2(\cdot,e_{-1})1$ we get
 \begin{equation}\label{eq:qn}
 q_0=1,\qquad q_{n+1}=e^{iw}q_n+2c_{n+1}\qquad(n\in\Z).
 \end{equation}
-So $\Phi^*$ maps $\mathcal P$ into the trigonometric polynomials in $w$, and for $\alpha\in L^2(\nu)$ the operator $\alpha(V)=\Phi\,\alpha\,\Phi^*$ is defined on $\mathcal P$. By \eqref{eq:qn} $q_{-1}=-e^{-iw}$. By induction $q_{-n}=2\overline{c_n}-\overline{q_n}$ for $n\ge0$: if this holds for $n$, then $q_{-n-1}=e^{-iw}(q_{-n}-2\overline{c_n})=-e^{-iw}\overline{q_n}=2\overline{c_{n+1}}-\overline{q_{n+1}}$. The same is true with $(\mu,U,\Phi^*)$ and $(\nu,M,\Phi)$ exchanged. So $\Phi\bar f+\overline{\Phi f}=2\int\bar f\,d\nu$ for $f=e^{inw}$, and by linearity and continuity for all $f\in L^2(\nu)$.
+So $\Phi^*$ maps trigonometric polynomials to trigonometric polynomials. By \eqref{eq:qn} $q_{-1}=-e^{-iw}$. By induction $q_{-n}=2\overline{c_n}-\overline{q_n}$ for $n\ge0$: if this holds for $n$, then $q_{-n-1}=e^{-iw}(q_{-n}-2\overline{c_n})=-e^{-iw}\overline{q_n}=2\overline{c_{n+1}}-\overline{q_{n+1}}$. So $\Phi^*\bar f+\overline{\Phi^*f}=2\int\bar f\,d\mu$ for $f=e_n$. The triples $(\mu,U,\Phi)$ and $(\nu,M,\Phi^*)$ play symmetric roles. So $\Phi$ also maps trigonometric polynomials to trigonometric polynomials, and by linearity and continuity
+\begin{equation}\label{eq:conj}
+\Phi\bar f+\overline{\Phi f}=2\int\bar f\,d\nu\qquad(f\in L^2(\nu)).
+\end{equation}
+All this holds for every probability measure $\mu$ on $\T$, singular or not.
 
 \subsection{\texorpdfstring{Proof of Theorem~\ref{thm:struct}}{Proof of Theorem}}
-Let $X$ be bounded and $XU-UX=\sum_{j=1}^r(\cdot,a_j)b_j$. Put
-\begin{equation}\label{eq:alphaj}
-A_j=\tfrac12e_1a_j-(e_1a_j,1)1,\qquad\alpha_j=\overline{\Phi^*A_j}\in L^2(\nu).
-\end{equation}
-Since $\int\Phi^*A_j\,d\nu=(A_j,1)=-\frac12(e_1a_j,1)$, the last formula with $f=\Phi^*A_j$ gives
+Let $a\in L^2(\mu)$ and $\alpha=\frac12\overline{\Phi^*Va}\in L^2(\nu)$. Since $Va=e_1a-2(e_1a,1)1$, we have $(Va,1)=-(e_1a,1)$, and \eqref{eq:conj} with $f=\frac12\Phi^*Va$ gives
 \begin{equation}\label{eq:D2}
-\Phi\alpha_j=2\overline{(A_j,1)}-\overline{A_j}=-\tfrac12e_{-1}\overline{a_j}.
+\Phi\alpha=\overline{(Va,1)}-\tfrac12\overline{Va}=-\tfrac12\,e_{-1}\bar a .
 \end{equation}
-
-\emph{One term.} Let $p\in\mathcal P$. By $U=V+2(\cdot,e_{-1})1$
+Let $p\in\mathcal P$. Since $\alpha(V)Vp=V\alpha(V)p$ and $U=V+2(\cdot,e_{-1})1$,
 \[
-\alpha_j(V)Up-U\alpha_j(V)p=2(p,e_{-1})\,\Phi\alpha_j-2(\alpha_j(V)p,e_{-1})\,1 .
+\alpha(V)Up-U\alpha(V)p=2(p,e_{-1})\,\Phi\alpha-2(\alpha(V)p,e_{-1})\,1 .
 \]
-Here $(\alpha_j(V)p,e_{-1})=(\alpha_j\Phi^*p,q_{-1})=-\int e^{iw}\alpha_j\,\Phi^*p\,d\nu=-(\Phi^*Vp,\Phi^*A_j)=-(Vp,A_j)$, and $(Vp,A_j)=(Up,A_j-2(A_j,1)1)=\frac12(Up,e_1a_j)=\frac12(p,a_j)$. So
+Here $(\alpha(V)p,e_{-1})=(\alpha\,\Phi^*p,q_{-1})=-\int e^{iw}\alpha\,\Phi^*p\,d\nu=-\frac12(\Phi^*Vp,\Phi^*Va)=-\frac12(p,a)$. So
 \begin{equation}\label{eq:D3}
-\alpha_j(V)Up-U\alpha_j(V)p=2(p,e_{-1})\,\Phi\alpha_j+(p,a_j)\,1 .
+\alpha(V)Up-U\alpha(V)p=2(p,e_{-1})\,\Phi\alpha+(p,a)\,1\qquad(p\in\mathcal P).
 \end{equation}
 
-\emph{The sum.} Let $Lp=\sum_jb_j\cdot\alpha_j(V)p\in L^1(\mu)$. By \eqref{eq:D2} and Lemma~\ref{lem:diag} $\sum_jb_j\Phi\alpha_j=-\frac12e_{-1}\sum_j\bar a_jb_j=0$. So \eqref{eq:D3} gives $L(Up)-U(Lp)=\sum_j(p,a_j)b_j=XUp-UXp$. Hence $\Delta p=Xp-Lp\in L^1(\mu)$ satisfies $\Delta(Up)=U\Delta p$ for all $p\in\mathcal P$, and therefore $\Delta e_n=e_n\Delta1$ for all $n\in\Z$. Finally $\Delta1=X1-\sum_jb_j\Phi\alpha_j=X1$. This is \eqref{eq:D1}.
+Now let $X$ be bounded, $XU-UX=\sum_{j=1}^r(\cdot,a_j)b_j$ and $\alpha_j=\frac12\overline{\Phi^*Va_j}$. Put $Lp=\sum_jb_j\cdot\alpha_j(V)p\in L^1(\mu)$ for $p\in\mathcal P$. By \eqref{eq:D2} and Lemma~\ref{lem:diag}
+\[
+\sum_jb_j\,\Phi\alpha_j=-\tfrac12\,e_{-1}\sum_j\overline{a_j}\,b_j=0 .
+\]
+So \eqref{eq:D3} gives $L(Up)-e_1Lp=\sum_j(p,a_j)b_j=XUp-UXp$. Hence $\Delta p=Xp-Lp\in L^1(\mu)$ satisfies $\Delta(e_1p)=e_1\Delta p$ for all $p\in\mathcal P$, and therefore $\Delta p=p\,\Delta1$. Finally $\Delta1=X1-\sum_jb_j\,\Phi\alpha_j=X1$. This is \eqref{eq:D1}.
 
-\emph{The converse.} For an arbitrary $\alpha\in L^2(\nu)$ put $A=\Phi\bar\alpha$. The computation that led to \eqref{eq:D3} gives $\alpha(V)Up-U\alpha(V)p=2(p,e_{-1})\Phi\alpha+2(Up,A-2(A,1)1)1$. So on $\mathcal P$ the commutator $XU-UX$ is $2(\cdot,e_{-1})\sum_jb_j\Phi\alpha_j+\sum_j(\cdot,a_j')b_j$ with some $a_j'\in L^2(\mu)$. Its range on $\mathcal P$ has dimension at most $r+1$, and $\mathcal P$ is dense. \qed
+Conversely, let $X$ be bounded and $Xp=mp+\sum_jb_j\cdot\alpha_j(V)p$ on $\mathcal P$ with $m,b_j\in L^2(\mu)$ and $\alpha_j\in L^2(\nu)$. Let $a_j=2V^*\Phi\overline{\alpha_j}$, so that $\alpha_j=\frac12\overline{\Phi^*Va_j}$. By \eqref{eq:D3}
+\[
+XUp-UXp=\sum_j(p,a_j)\,b_j+2(p,e_{-1})\sum_jb_j\,\Phi\alpha_j\qquad(p\in\mathcal P).
+\]
+So the range of the bounded operator $XU-UX$ on the dense subspace $\mathcal P$ has dimension at most $r+1$, and $\rank(XU-UX)\le r+1$. \qed
 
 \begin{remark}\label{rem:exist}
-Conversely, let $a_j,b_j\in L^2(\mu)$ with $\sum_j\bar a_jb_j=0$ $\mu$-almost everywhere, and define $\alpha_j$ by \eqref{eq:alphaj}. If for some $m\in L^2(\mu)$ the operator $p\mapsto mp+\sum_jb_j\cdot\alpha_j(V)p$ is bounded on $\mathcal P$, then its extension $X$ satisfies $XU-UX=\sum_j(\cdot,a_j)b_j$, by \eqref{eq:D3}. So in the existence problem for a given commutator only one scalar function is free. In terms of the kernel $k(x,y)=\sum_jb_j(x)\overline{a_j(y)}$ of the commutator, \eqref{eq:D1} reads
+Conversely, let $a_j,b_j\in L^2(\mu)$ with $\sum_j\overline{a_j}b_j=0$ $\mu$-almost everywhere, and let $\alpha_j=\frac12\overline{\Phi^*Va_j}$. If for some $m\in L^2(\mu)$ the operator $p\mapsto mp+\sum_jb_j\cdot\alpha_j(V)p$ is bounded on $\mathcal P$, then its extension $X$ satisfies $XU-UX=\sum_j(\cdot,a_j)b_j$, by \eqref{eq:D2} and \eqref{eq:D3}. So in the existence problem for a given commutator only one scalar function is free. In terms of the kernel $k(x,y)=\sum_jb_j(x)\overline{a_j(y)}$ of the commutator \eqref{eq:D1} reads
 \[
 Xp(x)=(X1)(x)\,p(x)+\int\frac{p(y)-p(x)}{e^{iy}-e^{ix}}\,k(x,y)\,d\mu(y).
 \]
@@ -1323,21 +1367,21 @@ Xp(x)=(X1)(x)\,p(x)+\int\frac{p(y)-p(x)}{e^{iy}-e^{ix}}\,k(x,y)\,d\mu(y).
 Let $U_1$, $U_2$ be singular unitary operators on separable Hilbert spaces, and let $\mu$ be a singular probability measure that dominates their spectral measures. We may regard $U_i$ as the restriction of the multiplication by $e_1$ on $L^2(\mu;\ell^2)$ to a reducing subspace and extend $X\colon H_1\to H_2$ by zero. If $XU_1-U_2X$ has rank $r$, then each entry of the infinite matrix of $X$ is a bounded operator on $L^2(\mu)$ whose commutator with $U$ has rank at most $r$, and Theorem~\ref{thm:struct} applies to each entry, with the same $V$.
 \end{remark}
 
-\subsection{\texorpdfstring{Rank at most two: a short proof of Theorem~\ref{thm:Be}}{Rank at most two: a short proof of Theorem}}
-By Remark~\ref{rem:pairs} it is enough to consider $U_1=U_2=U$ on $L^2(\mu)$ and $K=XU-UX=(\cdot,a_1)b_1+(\cdot,a_2)b_2$. By Lemma~\ref{lem:diag} the kernel $k(x,y)=b_1(x)\overline{a_1(y)}+b_2(x)\overline{a_2(y)}$ vanishes for $x=y$, for $\mu$-almost all $x$. So the kernel of $D_N(X)$ is given by \eqref{eq:kernelDN}. Let $Y$ be a limit point of $D_N(X)$. As in Section~\ref{s:window}, $Y$ is the multiplication by a function $\eta\in L^\infty(\mu)$. Let $a=(a_1,a_2)$, $b=(b_1,b_2)$. If $f\in L^2(\mu)$ vanishes outside $\{a=0\}$, then $KU^nf=0$ for all $n$, so $D_N(X)f=0$ by \eqref{eq:DNK}, and $\eta f=0$. In the same way $D_N(X)^*g=0$ if $g$ vanishes outside $\{b=0\}$. So $\eta=0$ outside $S=\{a\ne0,\ b\ne0\}$. By Lemma~\ref{lem:diag} $\bar a_1b_1+\bar a_2b_2=0$. So on $S$ we have $b=\gamma\,(\bar a_2,-\bar a_1)$ with a measurable function $\gamma\ne0$, and
-\[
-k(x,y)=\gamma(x)\,\kappa(x,y),\qquad\kappa(x,y)=\overline{a_2(x)a_1(y)}-\overline{a_1(x)a_2(y)}=-\kappa(y,x)\qquad(x\in S).
-\]
-Let $E\subset S$ be a Borel set on which $a$ and $\frac1\gamma$ are bounded, and let $\varphi,\psi\in C^1(\T)$. For $f(y)=e^{iy/2}\varphi(y)\mathbf 1_E(y)$ and $\overline{h(x)}=e^{ix/2}\gamma(x)^{-1}\psi(x)\mathbf 1_E(x)$, $x,y\in(-\pi,\pi]$, we get from \eqref{eq:kernelDN}, since $G_N$ is even,
-\[
-(D_N(X)f,h)=-\frac12\iint_{E\times E}\kappa(x,y)\,G_N(x-y)\bigl(\varphi(y)\psi(x)-\varphi(x)\psi(y)\bigr)\,d\mu(x)\,d\mu(y).
-\]
-The integrand is bounded uniformly in $N$, because $|\varphi(y)\psi(x)-\varphi(x)\psi(y)|\le C|x-y|$ and $|x-y||G_N(x-y)|\le C$; it vanishes for $x=y$ and tends to $0$ for $x\ne y$. So the integral tends to $0$, and $\int\eta f\bar h\,d\mu=0$. The functions $f$ are dense in $L^2(E)$, and so are the functions $h$, since the multiplication by $\frac1\gamma$ has dense range. So $\eta=0$ on $E$. As $S$ is a countable union of such sets, $Y=0$. \qed
-
-This argument shows where rank three is different: the kernel $k$ is then in general not antisymmetric up to a multiplier. For kernels which are, the conclusion holds for all commutators in the Hilbert--Schmidt class \cite{BK}.
-
 \subsection{\texorpdfstring{Proof of Corollary~\ref{cor:bounded}}{Proof of Corollary}}
-The operator $\alpha_j(V)$ is bounded, and $\alpha_j(V)U-U\alpha_j(V)=\alpha_j(V)(U-V)-(U-V)\alpha_j(V)$ has rank at most two. By Theorem~\ref{thm:Be} $D_N(\alpha_j(V))\to0$. Since $b_j(U)$ and $m(U)$ commute with $U$, $D_N(X)=\sum_jb_j(U)D_N(\alpha_j(V))\to0$. \qed
+The operator $R=I-2(\cdot,1)1$ is equal to its transpose, so $V^{\mathsf t}=(RU)^{\mathsf t}=UR=UVU^{-1}$, and $(V^n)^{\mathsf t}=UV^nU^{-1}$ for all $n\in\Z$. Let $\alpha\in L^\infty(\nu)$. There are uniformly bounded trigonometric polynomials that converge to $\alpha$ $\nu$-almost everywhere. The corresponding functions of $V$ converge strongly to $\alpha(V)$. So $\alpha(V)^{\mathsf t}=U\alpha(V)U^{-1}$, and Lemma~\ref{lem:sym} with $\theta=e_1$ gives $D_N(\alpha(V))\to0$. As $m(U)$ and $b_j(U)$ commute with $U$, we get $D_N(X)=\sum_jb_j(U)\,D_N(\alpha_j(V))\to0$. We did not use that $\mu$ is singular. \qed
+
+\subsection{\texorpdfstring{Rank at most two: a short proof of Theorem~\ref{thm:Be}}{Rank at most two: a short proof of Theorem}}\label{ss:Be}
+By Remark~\ref{rem:pairs} it is enough to consider $U_1=U_2=U$ on $L^2(\mu)$ and $K=XU-UX=(\cdot,a_1)b_1+(\cdot,a_2)b_2$. Let $Y$ be a limit point of $D_N(X)$. By Section~\ref{ss:transp} it is the multiplication by a function $\eta\in L^\infty(\mu)$. We have to show that $\eta=0$.
+
+Let $F=\{a_1=a_2=0\}$. Then $K\mathbf 1_F=0$, so $X\mathbf 1_F$ commutes with $U$, $D_N(X)\mathbf 1_F=D_N(X\mathbf 1_F)=0$, and $\eta=0$ on $F$. In the same way $\eta=0$ on $\{b_1=b_2=0\}$, because $\mathbf 1_{\{b_1=b_2=0\}}K=0$. Let $S$ be the complement of these two sets. By Lemma~\ref{lem:diag} $\overline{a_1}b_1+\overline{a_2}b_2=0$. So on $S$ we have $b_1=\gamma\,\overline{a_2}$ and $b_2=-\gamma\,\overline{a_1}$ with a measurable function $\gamma\ne0$.
+
+Let $E\subset S$ be a Borel set on which $\frac1\gamma$ is bounded, and let $T=\mathbf 1_E\gamma^{-1}X\mathbf 1_E$. The commutator $TU-UT=\mathbf 1_E\gamma^{-1}K\mathbf 1_E$ has the kernel
+\[
+\mathbf 1_E(x)\,\bigl(\overline{a_2(x)}\,\overline{a_1(y)}-\overline{a_1(x)}\,\overline{a_2(y)}\bigr)\,\mathbf 1_E(y),
+\]
+which is antisymmetric. So $T^{\mathsf t}U-UT^{\mathsf t}=-(TU-UT)^{\mathsf t}=TU-UT$, and $T-T^{\mathsf t}$ commutes with $U$. Hence $T-T^{\mathsf t}$ is a multiplication operator, and it is equal to its transpose $T^{\mathsf t}-T$. So $T=T^{\mathsf t}$, and $D_N(T)\to0$ by Lemma~\ref{lem:sym} with $\theta=1$. But $D_N(T)=\mathbf 1_E\gamma^{-1}D_N(X)\mathbf 1_E$. So $\eta=0$ on $E$. As $S$ is a countable union of such sets, $\eta=0$. \qed
+
+This argument shows where rank three is different: the kernel of the commutator is then in general not antisymmetric up to a multiplier. For kernels which are, the conclusion holds for all commutators in the Hilbert--Schmidt class, if $\mu$ has no atoms \cite[Theorem, part~1]{BK}.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -1352,6 +1396,9 @@ R.~Bessonov and V.~Kapustin, \emph{Averaged wave operators and complex-symmetric
 
 \bibitem{BCTW}
 K.~Bickel, A.~Culiuc, S.~Treil and B.~D.~Wick, \emph{Two weight estimates with matrix measures for well localized operators}, Trans. Amer. Math. Soc. \textbf{371} (2019), no.~9, 6213--6240.
+
+\bibitem{CRW}
+J.~A.~Cima, W.~T.~Ross and W.~R.~Wogen, \emph{Truncated Toeplitz operators on finite dimensional spaces}, Oper. Matrices \textbf{2} (2008), no.~3, 357--369.
 
 \bibitem{Cl}
 D.~N.~Clark, \emph{One dimensional perturbations of restricted shifts}, J. Analyse Math. \textbf{25} (1972), 169--191.
@@ -1377,6 +1424,9 @@ V.~V.~Kapustin, \emph{On wave operators on the singular spectrum}, Zap. Nauchn. 
 \bibitem{K12}
 V.~V.~Kapustin, \emph{Averaged wave operators on singular spectrum}, Funktsional. Anal. i Prilozhen. \textbf{46} (2012), no.~2, 24--36 (Russian); English transl., Funct. Anal. Appl. \textbf{46} (2012), no.~2, 100--109.
 
+\bibitem{K13}
+V.~V.~Kapustin, \emph{Cauchy-type integrals and singular measures}, Algebra i Analiz \textbf{24} (2012), no.~5, 72--93 (Russian); English transl., St. Petersburg Math. J. \textbf{24} (2013), no.~5, 743--757.
+
 \bibitem{K15}
 V.~Kapustin, \emph{Commutators on $L^2$-spaces}, Publ. Inst. Math. (Beograd) (N.S.) \textbf{97(111)} (2015), 125--137.
 
@@ -1397,6 +1447,9 @@ Curated by Paata Ivanisvili, \emph{Almost intertwiners of singular unitary opera
 
 \bibitem{PS}
 A.~Poltoratski and D.~Sarason, \emph{Aleksandrov--Clark measures}, Recent Advances in Operator-Related Function Theory, Contemp. Math. \textbf{393}, Amer. Math. Soc., Providence, RI, 2006, 1--14.
+
+\bibitem{Sa}
+D.~Sarason, \emph{Algebraic properties of truncated Toeplitz operators}, Oper. Matrices \textbf{1} (2007), no.~4, 491--526.
 
 \bibitem{St}
 E.~M.~Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}, Princeton Univ. Press, Princeton, NJ, 1993.

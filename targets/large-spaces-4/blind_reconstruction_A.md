@@ -8,8 +8,8 @@ Version 1 (22 December 2026, about 07:55 PT). Level 1.
 
 | Claim | Verdict | Where |
 |---|---|---|
-| Theorem 1 (a) | open (in progress) | Section 3 |
-| Theorem 1 (b) | open (in progress) | Section 3 |
+| Theorem 1 (a) | proved only if ln(em/eps) <= c/sqrt(eps) (in progress) | Section 3 |
+| Theorem 1 (b) | proved only if ln(em) <= c eps^{-1/4} (in progress) | Section 3 |
 | Theorem 2 | VALID, complete proof | Section 1 |
 | Proposition 3 | VALID, complete proof | Section 2 |
 
@@ -77,9 +77,25 @@ Summing over k < nu and using (5), sum_k E N(W_{k+1} - W_k)^2 >= c^2 E sum_{k<nu
 
 Remark. The factor N(Z_k) <= 1 uses only N <= |.|_2; the bound N(e_j) >= c is used only for the lower bound of the increments. The proof does not use d(K).
 
-## 3. Theorem 1 (in progress)
+## 3. Theorem 1: what is proved at level 1
 
-Working notes will be added here. First observations:
+Throughout this section d(K) >= 1 - eps. For g >= 0 and a set B of coordinates, write mass(B) = sum_{j in B} a_j^2.
 
-- d(K) >= 1 - eps means: for every b in S_+ there is v in K with sum_j b_j |v_j| >= 1 - eps, and then | |v| - b |_2^2 <= 2 eps, because |v|_2 <= 1. So every b in S_+ is attained by a vector of absolute values from K up to an l_2 error sqrt(2 eps).
-- The exponents suggest a two-stage scheme: a crude bound of the form L(K) <= C (ln(em))^kappa for d(K) >= 1 - c_0, and a reduction, using the l_2 approximation, that brings the a-mass of the uncovered coordinates down to about exp(-c/sqrt(eps)) at bounded cost (a), or down to exp(-c eps^{-1/4}) at cost 1 + O(eps^{1/8}) (b), after which the crude bound is applied to the rest.
+**Lemma 1 (almost exact values).** For every g >= 0 in R^m there is w in |g|_2 K with | |w| - g |_2^2 <= 2 eps |g|_2^2.
+
+Proof. Let g != 0 and b = g/|g|_2. Take v in K with <b, |v|> = max_{v' in K} sum_j b_j |v'_j| >= d(K) >= 1 - eps. Since |v|_2 <= 1, | |v| - b |_2^2 = |v|_2^2 + 1 - 2 <b, |v|> <= 2 eps. Put w = |g|_2 v. QED
+
+**Lemma 2 (reduction of the uncovered mass).** Let a in S_+, 0 < rho <= 1/8, q = 33 eps/rho^2 <= 1/4, and let R >= 0 be an integer. There are lambda <= 1 + 8 sqrt(q) and u in lambda K such that the set B = {j : |u_j| < (1 - (R+1) rho) a_j} satisfies mass(B) <= q^{R+1}.
+
+Proof. Let u_0 be the vector w of Lemma 1 for g = a, so u_0 in K. For k >= 0 let B_k = {j : |u_{k,j}| < (1 - (k+1) rho) a_j} and mu_k = mass(B_k). On B_0 we have | |u_{0,j}| - a_j | > rho a_j, so mu_0 <= 2 eps/rho^2 <= q. Given u_k, let w be the vector of Lemma 1 for g = 4 a 1_{B_k}; then w in 4 sqrt(mu_k) K and sum_j (|w_j| - g_j)^2 <= 32 eps mu_k. Put u_{k+1} = u_k + w. Let j in B_{k+1}.
+- If j in B_k, then |u_{k,j}| < a_j. If |w_j| >= 3 a_j, then |u_{k+1,j}| >= 2 a_j, which is impossible for j in B_{k+1}. So | |w_j| - 4 a_j | > a_j; such j have mass at most 32 eps mu_k.
+- If j is not in B_k, then |u_{k,j}| >= (1 - (k+1) rho) a_j, so |w_j| > rho a_j, while g_j = 0. Such j have mass at most 32 eps mu_k/rho^2.
+Since rho <= 1/8, mu_{k+1} <= 32 eps mu_k (1 + 1/rho^2) <= 33 eps mu_k/rho^2 = q mu_k. Hence mu_k <= q^{k+1} for all k. The vector u = u_R lies in lambda K with lambda <= 1 + 4 sum_{k>=0} q^{(k+1)/2} = 1 + 4 sqrt(q)/(1 - sqrt(q)) <= 1 + 8 sqrt(q), and B = B_R. QED
+
+**Proposition 1 (Theorem 1 in the range ln(em/eps) <= c/sqrt(eps)).** There are absolute constants c_1 > 0 and C_1 such that, if d(K) >= 1 - eps, 0 < eps <= c_1 and x := sqrt(eps) ln(em/eps) <= c_1, then L(K) <= 1 + C_1 x^{1/2}.
+
+Proof. Let a in S_+ and eta = eps^{1/4}. Put a'_j = max(a_j, eta/sqrt(m)); then |a'|_2^2 <= 1 + eta^2. Let a'' = a'/|a'|_2; its coordinates are at least alpha := eta/sqrt(2m). Let A = x^{-1/2} and rho = A sqrt(eps). If c_1 is small, then A >= 12, so q = 33/A^2 <= 1/4 and ln(1/q) >= 1; also rho <= 1/8. Apply Lemma 2 to a'' with R + 1 = floor(ln(1/alpha^2)) + 1. Then mass(B) <= q^{R+1} < alpha^2, and since every coordinate of a'' has a''_j^2 >= alpha^2, B is empty. So |u| >= (1 - (R+1) rho) a''. Here (R+1) rho <= (ln(2m/eta^2) + 1) A sqrt(eps) <= 2 A sqrt(eps) ln(em/eps) = 2 x^{1/2} for small c_1, since ln(2m/eta^2) = ln(2m) + (1/2) ln(1/eps). Hence u/(1 - 2 x^{1/2}) dominates a'' and |a'|_2 u/(1 - 2 x^{1/2}) dominates a' >= a. The cost is at most (1 + eps^{1/2})(1 + 8 sqrt(33) x^{1/2})/(1 - 2 x^{1/2}) <= 1 + C_1 x^{1/2}. QED
+
+Consequences. (i) Theorem 1 (a) holds if ln(em/eps) <= c/sqrt(eps). (ii) Theorem 1 (b) holds if ln(em) <= c eps^{-1/4}, because then x <= C eps^{1/4}. The full range of (b), ln(em) <= exp(c_0 eps^{-1/4}), and (a) for larger m are not proved at this point.
+
+**What is missing (level 1).** In the scheme of Lemma 2 every correction erodes all covered coordinates, and with constant total erosion only about 1/sqrt(eps) corrections are possible, so the uncovered mass can be brought down to exp(-c/sqrt(eps)) but not further. To reach (a) and (b) one needs, on top of this, a completion step: a vector y in C (ln(em))^kappa sqrt(mu) K that covers a set of mass mu completely, without destroying the coordinates that are already covered. With such a step, (a) and (b) would follow from Lemma 2 (with rho of order sqrt(eps) for (a) and rho = C eps^{3/8} for (b)); the exponents in the statement match exactly this combination.

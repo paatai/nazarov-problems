@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+(A) random sets: max over v of the dual bound / true norm (must be <= 1)
+    worst ratio over 60 sets: 0.2637
+    square n=16: norm=4.4018 dual=1.1156  H_{n-1}^2/pi^2=1.1156
+    square n=64: norm=7.0363 dual=2.2652  H_{n-1}^2/pi^2=2.2652
+    square n=256: norm=10.2862 dual=3.7955  H_{n-1}^2/pi^2=3.7955
+(B) square [0,n)^2 in the box [-n,n)^2 with random junk of density eps in the other three quadrants
+    n=128 eps=0.00: norm=8.584  dual=2.991  (ln n)^2/pi^2=2.385
+    n=128 eps=0.05: norm=47.538  dual=3.035  (ln n)^2/pi^2=2.385
+    n=128 eps=0.20: norm=82.496  dual=3.142  (ln n)^2/pi^2=2.385
+    n=512 eps=0.00: norm=12.142  dual=4.708  (ln n)^2/pi^2=3.943
+    n=512 eps=0.05: norm=177.940  dual=4.756  (ln n)^2/pi^2=3.943
+    n=512 eps=0.20: norm=320.997  dual=4.910  (ln n)^2/pi^2=3.943
+(C) disc of radius N=2^m, z=0, with outward cusps at x=r 2^{-n} (|x|<1/4, r odd, n>=3) of height 2^{-n}/16 on the upper arc
+    N=  64: disc 15.918 (/sqrt N = 1.990), with cusps 16.167 (/sqrt N = 2.021), junk points 8
+    N= 128: disc 22.797 (/sqrt N = 2.015), with cusps 23.107 (/sqrt N = 2.042), junk points 16
+    N= 256: disc 32.502 (/sqrt N = 2.031), with cusps 32.920 (/sqrt N = 2.058), junk points 32
+    N= 512: disc 46.206 (/sqrt N = 2.042), with cusps 46.827 (/sqrt N = 2.069), junk points 62
+    N=1024: disc 65.607 (/sqrt N = 2.050), with cusps 66.656 (/sqrt N = 2.083), junk points 144

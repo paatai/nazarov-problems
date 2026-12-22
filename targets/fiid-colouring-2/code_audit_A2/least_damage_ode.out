@@ -1,0 +1,26 @@
+d=14 k=6 Lmax=2 step=1e-04: FAILS, forced chains critical at coloured fraction 0.7194, where comp = 4.943
+d=14 k=6 Lmax=3 step=1e-04: largest branching number of the forced chains 0.8876 (at coloured fraction 0.729); uncoloured components finite from coloured fraction 0.9063 on; chosen vertices 0.5749
+d=14 k=6 Lmax=4 step=2e-04: largest branching number of the forced chains 0.8553 (at coloured fraction 0.725); uncoloured components finite from coloured fraction 0.9037 on; chosen vertices 0.5863
+d=7 k=4 Lmax=2 step=1e-04: largest branching number of the forced chains 0.8782 (at coloured fraction 0.709); uncoloured components finite from coloured fraction 0.8870 on; chosen vertices 0.4689
+d=7 k=4 Lmax=2 step=5e-05: largest branching number of the forced chains 0.8777 (at coloured fraction 0.710); uncoloured components finite from coloured fraction 0.8870 on; chosen vertices 0.4690
+d=7 k=4 Lmax=4 step=1e-04: largest branching number of the forced chains 0.8692 (at coloured fraction 0.707); uncoloured components finite from coloured fraction 0.8848 on; chosen vertices 0.4702
+d=10 k=5 Lmax=3 step=1e-04: largest branching number of the forced chains 0.6646 (at coloured fraction 0.700); uncoloured components finite from coloured fraction 0.8765 on; chosen vertices 0.6080
+d=14 k=6 Lmax=3 step=2e-04: largest branching number of the forced chains 0.8886 (at coloured fraction 0.728); uncoloured components finite from coloured fraction 0.9063 on; chosen vertices 0.5747
+d=8 k=4 Lmax=4 step=1e-04: FAILS, forced chains critical at coloured fraction 0.4504, where comp = 4.844
+d=5 k=3 Lmax=3 step=1e-04: FAILS, forced chains critical at coloured fraction 0.2935, where comp = 3.373
+d=11 k=5 Lmax=4 step=2e-04: FAILS, forced chains critical at coloured fraction 0.5760, where comp = 5.408
+d=15 k=6 Lmax=4 step=2e-04: FAILS, forced chains critical at coloured fraction 0.5822, where comp = 7.147
+d=17 k=7 Lmax=3 step=2e-04: largest branching number of the forced chains 0.5755 (at coloured fraction 0.729); uncoloured components finite from coloured fraction 0.9090 on; chosen vertices 0.7204
+d=18 k=7 Lmax=3 step=2e-04: FAILS, forced chains critical at coloured fraction 0.7326, where comp = 5.828
+d=18 k=7 Lmax=4 step=5e-04: largest branching number of the forced chains 0.9274 (at coloured fraction 0.735); uncoloured components finite from coloured fraction 0.9160 on; chosen vertices 0.5964
+d=19 k=7 Lmax=4 step=5e-04: FAILS, forced chains critical at coloured fraction 0.5853, where comp = 8.809
+d=21 k=8 Lmax=3 step=5e-04: largest branching number of the forced chains 0.6407 (at coloured fraction 0.735); uncoloured components finite from coloured fraction 0.9219 on; chosen vertices 0.7232
+d=4 k=3 Lmax=0 step=1e-04: largest branching number of the forced chains 0.8911 (at coloured fraction 0.751); uncoloured components finite from coloured fraction 0.9192 on; chosen vertices 0.2904
+d=5 k=3 Lmax=0 step=1e-04: FAILS, forced chains critical at coloured fraction 0.2771, where comp = 2.591
+d=6 k=4 Lmax=0 step=1e-04: largest branching number of the forced chains 0.6014 (at coloured fraction 0.738); uncoloured components finite from coloured fraction 0.8890 on; chosen vertices 0.5512
+d=7 k=4 Lmax=0 step=1e-04: FAILS, forced chains critical at coloured fraction 0.6119, where comp = 3.598
+d=9 k=5 Lmax=0 step=1e-04: largest branching number of the forced chains 0.6611 (at coloured fraction 0.737); uncoloured components finite from coloured fraction 0.9018 on; chosen vertices 0.5759
+d=10 k=5 Lmax=0 step=1e-04: FAILS, forced chains critical at coloured fraction 0.6452, where comp = 4.624
+d=13 k=6 Lmax=0 step=1e-04: largest branching number of the forced chains 0.9764 (at coloured fraction 0.734); uncoloured components finite from coloured fraction 0.9256 on; chosen vertices 0.5027
+d=10 k=5 Lmax=2 step=1e-04: largest branching number of the forced chains 0.7354 (at coloured fraction 0.709); uncoloured components finite from coloured fraction 0.8842 on; chosen vertices 0.5832
+d=14 k=6 Lmax=0 step=1e-04: FAILS, forced chains critical at coloured fraction 0.5484, where comp = 7.348

@@ -9,3 +9,5 @@
 (S3) ellipse 1.8: mean (h'/h)^2 0.177778, mean (N'/N)^2 0.177778; (mean h)(mean N)=1.13402=1.13402 <= 1+D=1.17778; (mean h)^2 mean h^-2=1.13402
 (S3) ellipse 3: mean (h'/h)^2 0.666667, mean (N'/N)^2 0.666667; (mean h)(mean N)=1.50817=1.50817 <= 1+D=1.66667; (mean h)^2 mean h^-2=1.50817
 (S3) ellipse 10: mean (h'/h)^2 4.050000, mean (N'/N)^2 4.050000; (mean h)(mean N)=4.18352=4.18352 <= 1+D=5.05000; (mean h)^2 mean h^-2=4.18352
+(S5) 40 bodies: smallest p+ - parallelogram bound = 1.5208 (>=0)
+(S6) 40 polar zonoids: min of p+ - Q = 0.12206 (>=0); min of Q - p- over the 32 bodies with sections not thin = 0.13291 (>=0); over all = 0.13291; Q=(8pi+int|grad w|^2)pi/int N

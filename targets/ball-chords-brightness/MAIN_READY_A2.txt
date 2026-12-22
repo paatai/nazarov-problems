@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/ball-chords-brightness, file constructor_A2.md (supplement; constructor_A.md is unchanged). 22 December 2026, 08:06 PT.
+
+1. Theorem 2'. K convex body in R^d, 3 <= d <= 6, o in its interior, all central hyperplane sections of equal volume, all projections on hyperplanes of equal volume: K is a ball centred at o.
+   For d >= 7 the same, if K contains a ball with centre o whose central sections have at least 2/d times the volume of those of K.
+2. A proof of Theorem 1 (chords, R^3; Gardner's question) and of Theorem 2 without interval arithmetic: closed formulas and a table with 8 lines.
+
+md5 of constructor_A2.md: ebd00511b03651d5325271b089ac713a

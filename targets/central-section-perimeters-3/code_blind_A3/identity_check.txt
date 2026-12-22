@@ -1,0 +1,4 @@
+Laplace(zeta~)=R g is used as a definition; check of trace: max|tr A-Rg| = 5.551115123125783e-16
+eps=0.6: sup|grad z|=0.211; left -0.0562636878; right -0.0562636878; parts lin -0.065880, quad 0.009682 (second form 0.009682), Q4 -6.49e-05
+eps=0.3: sup|grad z|=0.105; left -0.0318128382; right -0.0318128382; parts lin -0.034347, quad 0.002539 (second form 0.002539), Q4 -4.28e-06
+eps=0.15: sup|grad z|=0.053; left -0.0168883244; right -0.0168883244; parts lin -0.017538, quad 0.000650 (second form 0.000650), Q4 -2.74e-07

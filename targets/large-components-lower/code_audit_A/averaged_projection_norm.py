@@ -18,14 +18,16 @@ def norm(n,M,l,w,V,q):
         d=(V[lo:hi]*np.exp(-1j*a*w))@V.conj().T
         t+=b*np.sum(np.abs(d)**2,axis=0)
     return t/(1-np.cos(l))
-worst=0
-for n in (60,150,300):
-    w,V=wigner_setup(n)
-    for l in (1/20,1/40,1/80):
-        if n*l<1: continue
-        for M in (1,2,4,8,16,32):
-            if M>n*l*2 or M>n: continue
-            q=max(24,int(n*l)+16)
-            t=norm(n,M,l,w,V,q); r=t.max()*n*l/M; worst=max(worst,r)
-            print("n=%d l=%.4f n*l=%.2f M=%d  norm=%.4f  norm*n*l/M=%.3f  argmax m=%d  trace/(2M+1)=%.6f"%(n,l,n*l,M,t.max(),r,abs(int(np.argmax(t))-n),t.sum()/(2*M+1)))
-print("largest value of norm*n*l/M:",worst)
+def main():
+    worst=0
+    for n in (60,150,300):
+        w,V=wigner_setup(n)
+        for l in (1/20,1/40,1/80):
+            if n*l<1: continue
+            for M in (1,2,4,8,16,32):
+                if M>n*l*2 or M>n: continue
+                q=max(24,int(n*l)+16)
+                t=norm(n,M,l,w,V,q); r=t.max()*n*l/M; worst=max(worst,r)
+                print("n=%d l=%.4f n*l=%.2f M=%d  norm=%.4f  norm*n*l/M=%.3f  argmax m=%d  trace/(2M+1)=%.6f"%(n,l,n*l,M,t.max(),r,abs(int(np.argmax(t))-n),t.sum()/(2*M+1)))
+    print("largest value of norm*n*l/M:",worst)
+if __name__=="__main__": main()

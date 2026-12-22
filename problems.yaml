@@ -6487,32 +6487,45 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the BGK model of the Boltzmann equation shock profiles exist at every Mach number. Let d ≥ 1, let ν(ρ, u, T) > 0 be continuous, and let M₋, M₊ be two Maxwellians on ℝᵈ that satisfy the Rankine–Hugoniot relations, the upstream state with Mach number larger than 1. Then ξ₁∂ₓf = ν(ρ, u, T)(M[f] − f) has a solution f > 0 on ℝ × ℝᵈ with f(x, ·) → M± as x → ±∞ (with a Gaussian weight). The entropy flux is nonincreasing, and with a = u₋ + T₋/u₋ one has ρ ≥ ρ₋u₋/a, 0 < u ≤ a and T ≤ a²/4 for all x. Finite velocity models with the BGK collision term have shock profiles of every amplitude whenever the flux is a positive combination of the vectors of invariants, exactly two Maxwellians have this flux, and one of them is nondegenerate. The discrete Boltzmann equation has them under the additional condition that no equilibrium with a zero component has the same flux and an entropy flux between those of the two Maxwellians. Method: for fixed fluxes the nonnegative states form a polytope, the flow leaves it exactly through the facets that are visible from one point, and an index argument joins the two Maxwellians; for continuous velocities one adds bounds for ρ, u, T that do not depend on the discretization. New as far as we can tell. Known before: weak shocks (Caflisch–Nicolaenko 1982 and others for the Boltzmann equation; Bose–Illner–Ukai 1998 and Bernhoff–Bobylev 2007 for discrete models; Cuesta–Hittmeir–Schmeiser 2009 for the BGK model), and every amplitude only for models with few velocities, for scalar conservation laws, and for a time-discrete kinetic scheme of isentropic gas dynamics with γ = 3 (Vasseur 2001). Open: the problem itself, i.e. the Boltzmann equation (hard spheres, hard cutoff potentials) at large Mach number; for the BGK model uniqueness, monotonicity and stability of the profiles.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the Boltzmann equation has shock profiles at every Mach number larger than 1. Let M₋, M₊ be Maxwellians on ℝ³ that satisfy the Rankine–Hugoniot relations, the upstream state with Mach number larger than 1 (u₋ > 0, u₋² > (5/3)T₋); there is no smallness condition. (1) Hard spheres, the equation of the source: ξ₁∂ₓf = Q(f, f) has a solution f > 0, f ∈ C^∞(ℝ × ℝ³), with constant fluxes of mass, momentum and energy, bounded density and finite entropy production, and there are b, δ > 0 with |∂ₓ^i ∂_ξ^β (f − M±)| ≤ C_{i,β} e^(−δ|x| − b|ξ|²) for ±x ≥ 0 and all i, β; in particular f(x, ·) → M± exponentially in L¹((1 + |ξ|²)dξ) as x → ±∞. With P the momentum flux and a = u₋ + T₋/u₋ one has ∫|ξ|^s f dξ ≤ C_s P a^(s−2) for all s ≥ 2, with C_s independent of the Mach number. (2) Every axially symmetric mild solution for hard spheres with these fluxes, locally integrable density, finite entropy production, ∫|ξ|² f dξ ≤ C₂P, and convergence to M± in L¹ in measure with respect to x and weakly on {ξ₁ ≠ 0}, satisfies the same moment bounds and has Gaussian tails; if its density is in L²_loc, it has all properties in (1) (this statement has one proof and one line-by-line reading). (3) Hard potentials and Maxwell molecules with Grad''s cut-off, that is, kernels |ξ − ξ_*|^γ b(cos θ) with 0 ≤ γ ≤ 1 and b ≥ 0 bounded, not zero almost everywhere: there is a mild solution f > 0 almost everywhere with constant fluxes, finite entropy production and bounded moments of every order > 2, which tends to M± in the weaker sense of (2). Method: truncated equations have profiles by an index argument for finite systems, without continuation from weak shocks; a collision of hard spheres gives only a small part of the energy to particles with small |ξ₁|/|ξ|, which bounds the energy by the momentum flux; the entropy production gives compactness. This also answers entry 378 of the list AIM — Open Applied Problems (2026). New as far as we can tell. Known before: weak shocks (Nicolaenko–Thurber 1975, Caflisch–Nicolaenko 1982, Liu–Yu 2004, Métivier–Zumbrun 2009, Pogan–Zumbrun 2018 and others), every amplitude only for simpler kinetic models; for the stationary equation on bounded intervals with large data Arkeryd–Nouri use the same space variable and compactness from the entropy production. Earlier result of this project: the BGK model has positive shock profiles at every Mach number in every dimension, and finite velocity models have them at every amplitude under explicit conditions. Not proved: uniqueness up to translation, monotonicity, temperature overshoot, stability, a value for the rate δ; for the other kernels in (3) a uniform bound of the density, strong convergence for every x and smoothness; anything for unbounded b, kernels without cut-off or soft potentials at large amplitude.'
   openness_file: catalog/openness/F_operators_pde.md
   status_refs:
-  - label: C. Cuesta, S. Hittmeir, C. Schmeiser, Riv. Mat. Univ. Parma (8) 1 (2009), 139–198; weak shocks for the BGK model, survey of kinetic shock profiles
-    url: https://homepage.univie.ac.at/christian.schmeiser/review.pdf
-    locator: §§4, 6
   - label: R. E. Caflisch, B. Nicolaenko, Comm. Math. Phys. 86 (1982); weak shocks for the Boltzmann equation
     url: https://doi.org/10.1007/BF01206009
+  - label: T.-P. Liu, S.-H. Yu, Comm. Math. Phys. 246 (2004); positivity of weak shock profiles for hard spheres
+    url: https://doi.org/10.1007/s00220-003-1030-2
+  - label: G. Métivier, K. Zumbrun, Kinet. Relat. Models 2 (2009); weak shocks, exponential convergence with all x-derivatives
+    url: https://doi.org/10.3934/krm.2009.2.667
+    locator: Theorem 1.1
+  - label: R. Duan, Z. Li, Z. Zhang, arXiv:2608.23056 (2026); weak shocks for cut-off kernels, −3 < γ ≤ 1
+    url: https://arxiv.org/abs/2608.23056
+  - label: L. Arkeryd, A. Nouri, Ann. Fac. Sci. Toulouse Math. (6) 9 (2000); stationary Boltzmann equation on a bounded interval with large data
+    url: https://doi.org/10.5802/afst.963
+  - label: American Institute of Mathematics, problem list on many-particle interacting systems; asks for travelling waves of large amplitude
+    url: http://aimpl.org/manyparticle/4/
+    locator: Problem 4.3
+  - label: C. Cuesta, S. Hittmeir, C. Schmeiser, Riv. Mat. Univ. Parma (8) 1 (2009), 139–198; survey of kinetic shock profiles, weak shocks for the BGK model
+    url: https://homepage.univie.ac.at/christian.schmeiser/review.pdf
+    locator: §§4, 6
   - label: N. Bernhoff, A. Bobylev, Commun. Math. Sci. 5 (2007); weak shocks for general discrete velocity models
     url: https://doi.org/10.4310/CMS.2007.v5.n4.a4
   target: boltzmann-shock-profiles
-  progress: partial
-  result: partial
-  short_title: 'Boltzmann shock profiles of large amplitude: proved for the BGK model at every Mach number, and for finite velocity models under explicit conditions; open for the Boltzmann equation'
+  progress: full
+  result: solved
+  short_title: 'Boltzmann shock profiles exist at every Mach number: smooth and exponentially convergent for hard spheres; existence also for hard potentials and Maxwell molecules with bounded cut-off'
   keywords:
   - Boltzmann equation
-  - BGK model
   - shock profiles
   - shock structure problem
   - large amplitude
-  - discrete velocity models
+  - hard spheres
+  - hard potentials
+  - Maxwell molecules
+  - BGK model
+  - entropy production
+  - exponential convergence
   - Conley index
-  - entropy flux
-  - heteroclinic orbits
-  recorded: '2026-12-22 05:49 PT'
-  recorded_commit: '8e2396c5'
+  recorded: '2026-12-22 08:11 PT'
 - id: N184
   slug: busemann-petty-problem-in-4
   title: Busemann–Petty problem in ℝ^4

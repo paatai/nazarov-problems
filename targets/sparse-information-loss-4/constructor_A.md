@@ -4,57 +4,60 @@ Curated by Paata Ivanisvili
 
 Problem: N028 (what information is lost when Calderón–Zygmund operators are replaced by sparse operators; Lerner and Nazarov ask it for the operators A_{𝒮,m}, m ≥ 1). Role: constructor A, folder `targets/sparse-information-loss-4`. Started 22 December 2026, 06:32 PT; times of the versions in `MAIN_READY.txt`.
 
-**Status: PROVED** (Theorems 1–4). Theorem 1 is self-contained. Theorem 2(b) and Theorem 4 use the weights and the gluing lemma of `targets/sparse-information-loss/constructor_A.md` (called **[SL1]**, audited). Exact exponents in Theorem 3 are open.
+**Status: PROVED** (Theorems 1–4). Theorems 1, 2(a), 3 and 4(c) are proved here from standard facts. Theorem 2(b) and Theorem 4(a), (b) use the weights and the gluing lemma of `targets/sparse-information-loss/constructor_A.md` (called **[SL1]**, audited). The exact exponent in Theorem 3 is open.
 
-**What is proved, in words.** Let one of the m functions carry a weight. The other m−1 functions can be chosen freely, and this changes the answer. For m ≥ 3 nothing is lost: one m-linear operator, a difference of two m-linear Riesz transforms, controls all sparse operators, for every pair of weights. For m = 2 exactly the factor (log[w])^{1/2} is lost against the two bilinear Riesz transforms with derivatives in x_1 (n ≥ 2). For m = 1 a power of [w] is lost. If all m functions carry weights (multiple weights, diagonal case), a power is lost for every m, and its exponent is of the order 1/m.
+**What is proved, in words.** Let one of the m functions carry a weight. The other m−1 functions can be chosen freely, and this changes the answer. For m ≥ 3 nothing is lost: one m-linear operator, a difference of two m-linear Riesz transforms, controls all sparse operators, for every pair of weights. For m = 2 the factor (log[w])^{1/2} is lost against the two bilinear Riesz transforms with derivatives in x_1, and not more (n ≥ 2). For m = 1 a power of [w] is lost. If all m functions carry weights (multiple weights, diagonal case), a power is lost for every m; for p = 2 its exponent lies between 1/(2m+1) and 1/(2m−1).
 
-    10|---
+---
 
 ## Claims
 
-**Definitions.** n, m ≥ 1. Cubes have sides parallel to the axes, ℓ(Q) is the side, ⟨f⟩_Q the Lebesgue mean. A weight is a locally integrable function ≥ 0. A family 𝒮 of cubes of a dyadic lattice 𝒟 ([LN, Definition 2.1]) is Λ-Carleson if Σ_{R∈𝒮,R⊂Q}|R| ≤ Λ|Q| for all Q ∈ 𝒟.
+**Definitions.** n, m ≥ 1. Cubes have sides parallel to the axes, ℓ(Q) is the side, ⟨f⟩_Q the Lebesgue mean, M the maximal function over cubes. A weight is a locally integrable function ≥ 0. A family 𝒮 of cubes of a dyadic lattice 𝒟 ([LN, Definition 2.1]) is Λ-Carleson if Σ_{R∈𝒮,R⊂Q}|R| ≤ Λ|Q| for all Q ∈ 𝒟.
  A_{𝒮,m}(f_1,…,f_m) = Σ_{R∈𝒮}⟨|f_1|⟩_R…⟨|f_m|⟩_R1_R, A_𝒮 = A_{𝒮,1}.
-The m-linear Riesz transforms are, up to a constant factor,
+The m-linear Riesz transforms ([GT, p. 162]) are, up to a constant factor,
  R_j^{(i)}(f_1,…,f_m)(x) = p.v.∫ (x−y_i)_j |(x−y_1,…,x−y_m)|^{−mn−1} f_1(y_1)…f_m(y_m) dy_1…dy_m, 1 ≤ i ≤ m, 1 ≤ j ≤ n
-(Euclidean norm in ℝ^{mn}; for m = 1 these are the Riesz transforms). D^{(i,k)} = R_1^{(k)}−R_1^{(i)}; its kernel is (y_i−y_k)_1|(x−y_1,…,x−y_m)|^{−mn−1}. Norms of operators are taken over functions f_1,…,f_m (in (1) below: f_1 = φσ) that are bounded with bounded support; by monotone convergence this does not change the norms of sparse operators. C, c > 0 depend only on n, m, the exponents and Λ.
+(Euclidean norm in ℝ^{mn}; for m = 1 these are the Riesz transforms). D^{(i,k)} = R_1^{(k)}−R_1^{(i)}; its kernel is (y_i−y_k)_1|(x−y_1,…,x−y_m)|^{−mn−1}. Norms of operators are taken over functions f_1,…,f_m (in (1) below: f_1 = φσ) that are bounded with bounded support; by monotone convergence this does not change the norms of sparse operators. C, c > 0 depend only on n, m, the exponents, Λ, and on the kernels in Theorem 3(b).
 
 **Setting I: one weighted function.** For weights σ, w and exponents p_1,…,p_m, p let ‖T‖_{σ→w} be the best N in
  ‖T(φσ,f_2,…,f_m)‖_{L^p(w)} ≤ N‖φ‖_{L^{p_1}(σ)}‖f_2‖_{p_2}…‖f_m‖_{p_m}. (1)
-    20|If p_2 = … = p_m = ∞, then p = p_1 is the natural choice, and ‖A_{𝒮,m}‖_{σ→w} = ‖A_𝒮‖_{L^p(σ)→L^p(w)}, f ↦ A_𝒮(fσ): the sparse side does not see m. One weight w ∈ A_p: σ = w^{1−p′}, and (1) is the norm L^p(w)×L^∞×…×L^∞ → L^p(w).
+If p_2 = … = p_m = ∞, then p = p_1 is the natural choice, and ‖A_{𝒮,m}‖_{σ→w} = ‖A_𝒮‖_{L^p(σ)→L^p(w)}, f ↦ A_𝒮(fσ): the sparse side does not see m. One weight w ∈ A_p: σ = w^{1−p′}, and (1) is the norm L^p(w)×L^∞×…×L^∞ → L^p(w).
 
 > **Theorem 1 (m ≥ 3: nothing is lost).** Let m ≥ 3, 0 < p < ∞, 1 < p_2, p_3 ≤ ∞, 1 ≤ p_i ≤ ∞ for i ≠ 2, 3. For all weights σ, w and all Λ-Carleson families 𝒮
 > ‖A_{𝒮,m}‖_{σ→w} ≤ C‖D^{(2,3)}‖_{σ→w}.
-> The same holds if f_4,…,f_m also carry arbitrary weights. If f_2, f_3 carry weights u_2, u_3, it holds with the additional factor ‖M‖_{L^{p_2}(u_2)}‖M‖_{L^{p_3}(u_3)}, M the maximal function over cubes.
+> The same holds if f_4,…,f_m also carry arbitrary weights. If f_2, f_3 carry weights u_2, u_3, it holds with the additional factor ‖M‖_{L^{p_2}(u_2)}‖M‖_{L^{p_3}(u_3)}.
 
-Pointwise sparse domination ([CR, LN]) gives the converse ‖T‖_{σ→w} ≤ C_T sup_𝒮‖A_{𝒮,m}‖_{σ→w} for every m-linear Calderón–Zygmund operator T. So here sup_𝒮‖A_{𝒮,m}‖, the norm of the single operator D^{(2,3)} and the maximum of the norms of all m-linear Riesz transforms are comparable, with constants that do not depend on the weights.
+Pointwise sparse domination ([CR, LN]) gives the converse ‖T‖_{σ→w} ≤ C_T sup_𝒮‖A_{𝒮,m}‖_{σ→w} for every m-linear Calderón–Zygmund operator T. So here sup_𝒮‖A_{𝒮,m}‖, the norm of the single operator D^{(2,3)} and the maximum of the norms of all R_j^{(i)} are comparable, with constants that do not depend on the weights.
 
 > **Theorem 2 (m = 2: the root of a logarithm).** (a) Let 1 < p_1 < ∞, 1 < p_2 ≤ ∞, 1/p = 1/p_1+1/p_2 < 1. For a weight w > 0 let σ = w^{1−p_1′}, ν = w^{p/p_1}, [w]_* = sup_Q⟨ν⟩_Q⟨σ⟩_Q^{p/p_1′} < ∞ (the characteristic of the multiple weight (w,1); [w]_* = [w]_{A_p} for p_2 = ∞). Let N(w) be the larger of the norms of R_1^{(1)}, R_1^{(2)}: L^{p_1}(w)×L^{p_2} → L^p(ν). Then [w]_* ≤ CN(w)^p, and for all Λ-Carleson 𝒮
 > ‖A_{𝒮,2}‖_{L^{p_1}(w)×L^{p_2}→L^p(ν)} ≤ C(log(e+[w]_*))^{1/2}N(w).
 > (b) Let n ≥ 2, p_1 = p = 2, p_2 = ∞. There are w_i ∈ A_2, bounded and bounded away from 0, [w_i]_{A_2} → ∞, and 8/3-Carleson families 𝒮_i with
-    30|> ‖A_{𝒮_i}‖_{L²(w_i)} ≥ c(log[w_i]_{A_2})^{1/2}N(w_i).
+> ‖A_{𝒮_i}‖_{L²(w_i)} ≥ c(log[w_i]_{A_2})^{1/2}N(w_i).
 
-| Setting I, p = 2, p_2 = … = p_m = ∞, n ≥ 2, family R_1^{(1)},…,R_1^{(m)} | m = 1 | m = 2 | m ≥ 3 |
+| p = 2, n ≥ 2, operators R_1^{(1)},…,R_1^{(m)}: largest loss for characteristic ≤ K | m = 1 | m = 2 | m ≥ 3 |
 |---|---|---|---|
-| largest loss for [w]_{A_2} ≤ K | K^{1/2} ([SL2]) | (log K)^{1/2} | 1 |
+| Setting I, p_2 = … = p_m = ∞ | K^{1/2} ([SL2]) | (log K)^{1/2} | 1 |
+| Setting II (below), exponent of K | 1/2 ([SL2]) | between 1/5 and 1/3 | between 1/(2m+1) and 1/(2m−1) |
 
-**Setting II: all functions carry the weight** (multiple weights, diagonal case). p = 2, p_1 = … = p_m = 2m, w ∈ A_{2m}, norms L^{2m}(w)×…×L^{2m}(w) → L²(w). The characteristic of the multiple weight (w,…,w) is K = [w]_{A_{2m}} = sup⟨w⟩_Q⟨σ⟩_Q^{2m−1}, σ = w^{−1/(2m−1)}. The trivial bound is ‖A_{𝒮,m}‖ ≤ CK [LMS].
+**Setting II: all functions carry the weight** (multiple weights, diagonal case). 1 < p < ∞, p_1 = … = p_m = mp, w ∈ A_{mp}, norms L^{mp}(w)×…×L^{mp}(w) → L^p(w). The characteristic of the multiple weight (w,…,w) is [w]_{A_{mp}}.
 
-> **Theorem 3 (a power is lost).** Let N(w) be the maximum of the norms of R_1^{(1)},…,R_1^{(m)}.
-> (a) ‖A_{𝒮,m}‖ ≤ CK^{γ_m}N(w) for all w ∈ A_{2m} and Λ-Carleson 𝒮, with γ_2 = 1/3, γ_3 = 5/16, γ_m = 2/(2m−1) for m ≥ 4.
-> (b) If n ≥ 2, there are w_ε ∈ A_{2m}, [w_ε]_{A_{2m}} → ∞, and 2-Carleson 𝒮 with ‖A_{𝒮,m}‖ ≥ cK^{1/(2(2m−1))}N(w_ε).
+> **Theorem 3 (a power is lost).** Let m ≥ 2. (a) Let N(w) be the larger of the norms of R_1^{(1)}, R_1^{(2)}. For all w ∈ A_{mp} and all Λ-Carleson 𝒮
+> ‖A_{𝒮,m}‖ ≤ C(log(e+[w]_{A_{mp}}))^{1/2}‖M‖_{L^{mp}(w)}N(w) ≤ C(log(e+[w]_{A_{mp}}))^{1/2}[w]_{A_{mp}}^{1/(mp−1)}N(w).
+> (b) Let T_1,…,T_M be m-linear Calderón–Zygmund operators whose kernels K_i ∈ C¹(ℝ^{mn}∖{0}) are homogeneous of degree −mn, and let K_i(u,…,u) = 0 for all i and some u ∈ ℝⁿ∖{0}. There are w_J ∈ A_{mp}, [w_J]_{A_{mp}} → ∞, and 2-Carleson 𝒮_J with
+> ‖A_{𝒮_J,m}‖ ≥ c[w_J]_{A_{mp}}^{1/((m+1)p−1)}max_i‖T_i‖ and ‖A_{𝒮_J,m}‖ ≥ c(max_i‖T_i‖)^{1+1/m}.
+> (c) With N(w) as in (a), [w]_{A_{mp}} ≤ CN(w)^{p(m+1)/m} for all w ∈ A_{mp}; so ‖A_{𝒮,m}‖ ≤ C(log(e+N(w)))^{1/2}N(w)^β, β = 1+p(m+1)/(m(mp−1)).
 
-So the best exponent for this family lies in [1/6, 1/3] for m = 2, and in [1/(4m−2), 4/(4m−2)] for m ≥ 4; for m = 1 it is 1/2 [SL2].
+For n ≥ 2 the operators R_1^{(1)},…,R_1^{(m)} satisfy (b) with u = e_2, and contain the two operators of (a). So for this family the infimum of the γ with ‖A_{𝒮,m}‖ ≤ C[w]^γmax_i‖R_1^{(i)}‖ lies in [1/((m+1)p−1), 1/(mp−1)], and the best power of the norm lies in [1+1/m, β].
 
 > **Theorem 4 (two weights).** Setting I with p_1 = p = 2, p_2 = … = p_m = ∞.
-    40|> (a) For every m ≥ 1 there are strictly positive, locally bounded weights σ, w and a 8/3-Carleson family 𝒮 with ‖A_{𝒮,m}‖_{σ→w} = ∞ such that ‖T‖_{σ→w} < ∞ for all m-linear Calderón–Zygmund operators T for which T(1,f_2,…,f_m) is bounded modulo constants by C_TΠ‖f_i‖_∞; for example for all R_j^{(1)}, 1 ≤ j ≤ n, simultaneously.
-> (b) Let m = 2, n ≥ 2. There are such σ, w, 𝒮 with ‖A_{𝒮,2}‖_{σ→w} = ∞, ‖R_1^{(1)}‖_{σ→w} < ∞ and ‖R_1^{(2)}‖_{σ→w} < ∞.
+> (a) For every m ≥ 1 there are strictly positive, locally bounded weights σ, w and an 8/3-Carleson family 𝒮 with ‖A_{𝒮,m}‖_{σ→w} = ∞ such that ‖T‖_{σ→w} < ∞ for all m-linear Calderón–Zygmund operators T for which T(1,f_2,…,f_m) is bounded modulo constants by C_TΠ‖f_i‖_∞; for example for all R_j^{(1)}, 1 ≤ j ≤ n, simultaneously. For the pair (w,σ) the same is true with T^{*1}(1,f_2,…,f_m) in place of T(1,f_2,…,f_m), T^{*1} the adjoint in the first function; for example for all sums S_j = Σ_{i=1}^mR_j^{(i)}, 1 ≤ j ≤ n.
+> (b) Let m = 2, n ≥ 2. There are strictly positive, locally bounded σ, w and an 8/3-Carleson 𝒮 with ‖A_{𝒮,2}‖_{σ→w} = ∞, ‖R_1^{(1)}‖_{σ→w} < ∞ and ‖R_1^{(2)}‖_{σ→w} < ∞.
 > (c) Let m = 2, A = sup_{R∈𝒮}⟨σ⟩_R⟨w⟩_R, a = inf_{R∈𝒮}⟨σ⟩_R⟨w⟩_R > 0. Then ‖A_{𝒮,2}‖_{σ→w} ≤ C(1+log(A/a))^{1/2}max(‖R_1^{(1)}‖_{σ→w},‖R_1^{(2)}‖_{σ→w}).
 
-By Theorem 1 the operators D^{(2,3)} are unbounded for the weights of (a) if m ≥ 3. So the answer depends on the family: T(1,f_2,…,f_m) must not be bounded.
+So also for m ≥ 3 the choice of the family matters: by Theorem 1 the operator D^{(2,3)} is unbounded for the weights of (a), although all R_j^{(1)} (for the other pair: all sums S_j) are bounded.
 
 **The whole class** (known, [SL1, Theorem 1]). For every m ≥ 1 a monotone inequality holds uniformly for all normalized m-linear Calderón–Zygmund operators if and only if it holds uniformly for all A_{𝒮,m}.
 
-**Ledger.** Theorem 1 [proved, self-contained]. Theorem 2(a), Theorem 3, Theorem 4(c) [proved]. Theorem 2(b), Theorem 4(a), (b) [proved, using Theorem 3, Theorem 5(b), Theorem 6 and Lemma 5 of [SL1]]. The entry m = 1 of the table [SL2]. The class [SL1]. Numerical check in Section 8 [numerical, not used]. Exact exponent in Theorem 3; m = 2 and all bilinear Riesz transforms together (or n = 1) in Theorem 2(b) [open].
+**Ledger.** Theorems 1, 2(a), 3, 4(c) [proved]. Theorem 2(b), Theorem 4(a), (b) [proved, using Theorem 3, Theorem 5(b), Theorem 6 and Lemma 5 of [SL1]]. The entries m = 1 of the table [SL2]. The class [SL1]. Numerical check in Section 9 [numerical, not used]. The exact exponents in Theorem 3; m = 2 and all bilinear Riesz transforms together (or n = 1) in Theorem 2(b) [open].
 
 ---
 
@@ -178,101 +181,129 @@ Let 𝒮 be the set of the cubes {x: x_2 ∈ P, x′ ∈ J}, P ∈ 𝒮_N, J ⊂
 
 *Why m = 2 and m ≥ 3 differ.* For m ≥ 3 there is a fourth type: two of the bounded functions have the high frequency 2^k, and f_1 a lower one. For it Σ_k is neither orthogonal nor controlled by the frequencies of f_1, and Σ_kE_{k,0}|Δ_kf_2|·E_{k,0}|Δ_kf_3|·E_{k,0}f_1 can be a full sparse operator. This is what the proof of Theorem 1 uses.
 
-**4.4 Lemma D.** *Let m ≥ 2, r = 2m, 0 < ε ≤ ½, σ = |t|^{−1+ε}, w = |t|^{(1−ε)(r−1)} on ℝ. For k ∈ ℤ and l ≥ 0 let e_{k,l} be as in 4.1. For measurable g_{i,k} ≥ 0 on ℝ (1 ≤ i ≤ m, k ∈ ℤ) let Γ_1 = (Σ_kg_{1,k}²)^{1/2}, Γ_i = sup_kg_{i,k} for i ≥ 2, and Γ_2^+ = (Σ_kg_{2,k}²)^{1/2}. Then, with constants that do not depend on ε and l,*
- (a) ∫Σ_kΠ_{i=1}^m(e_{k,l}∗g_{i,k})²w dt ≤ Cε^{−(r−1)}Π_{i=1}^m‖Γ_i‖²_{L^r(w)};
- (b) ∫(Σ_kΠ_{i=1}^me_{k,l}∗g_{i,k})²w dt ≤ Cε^{−(r−1)}‖Γ_1‖²_{L^r(w)}‖Γ_2^+‖²_{L^r(w)}Π_{i≥3}‖Γ_i‖²_{L^r(w)}.
-Proof. Let E_kg(t) = 2^k∫_{|s−t|≤2^{−k}}g ds. For l ≥ 1, e_{k,l}∗g = E_{k+l}g, and a shift of the index k does not change the right sides. For l = 0, e_{k,0}∗g ≤ CΣ_{h≥0}2^{−h(M−1)}E_{k−h}g; a product of m such sums is at most Σ_{h_1,…,h_m}CΠ_i2^{−h_i(M−1)}2^{h−h_i}E_{k−h}g_{i,k} with h = max h_i ≤ CΣ_h2^{−h(M−m−2)}Π_iE_{k−h}g_{i,k}. So it is enough to prove (a), (b) with E_k in place of e_{k,l}∗.
-Write g_{i,k} = γ_{i,k}σ, Γ_i = Γ̃_iσ; then ‖Γ_i‖_{L^r(w)} = ‖Γ̃_i‖_{L^r(σ)}, because σ^rw = σ. Let D_j = {2^{−j} ≤ |t| < 2^{1−j}}, j ∈ ℤ.
-*Coarse scales, 2^{−k} ≥ |t|/4.* Then {|s−t| ≤ 2^{−k}} ⊂ B_k := {|s| ≤ 5·2^{−k}}, so E_kg_{i,k}(t) ≤ b_{i,k} := 2^k∫_{B_k}γ_{i,k}dσ. Put β_k = Π_ib_{i,k}, and w_k = 2^{−k(1+(1−ε)(r−1))} ≈ w({|t| ≤ 4·2^{−k}}) (constants depend only on m). So the coarse part of (a) is ≤ CΣ_kβ_k²w_k. For (b): if t ∈ D_j, coarse means k ≤ j+2, and (Σ_{k≤j+2}β_k)² ≤ CΣ_{k≤j+2}2^{(j−k)/2}β_k² by the Cauchy–Schwarz inequality; since w(D_j) ≤ Cw_j ≤ C2^{−(j−k)}w_k for j ≥ k, the sum over j shows that the coarse part of (b) is also ≤ CΣ_kβ_k²w_k. As r = 2m,
- β_k²w_k = 2^{2mk}w_kΠ_i(∫_{B_k}γ_{i,k}dσ)² = 2^{kε(r−1)}Π_i(∫_{B_k}γ_{i,k}dσ)². (4.6)
-We collect the k in blocks: for b ∈ ℤ let 𝒦_b = {k: b ≤ εk < b+1} and B^{(b)} = {|s| ≤ 5·2^{−b/ε}}; so B_k ⊂ B^{(b)} and 2^{kε(r−1)} ≤ C2^{b(r−1)} for k ∈ 𝒦_b. By Minkowski's inequality in ℓ², (Σ_{k∈𝒦_b}(∫_{B^{(b)}}γ_{1,k}dσ)²)^{1/2} ≤ ∫_{B^{(b)}}Γ̃_1dσ =: X_{1,b}, and for i ≥ 2 and k ∈ 𝒦_b the integral in (4.6) is ≤ X_{i,b} := ∫_{B^{(b)}}Γ̃_idσ. So Σ_kβ_k²w_k ≤ CΣ_b2^{b(r−1)}Π_iX_{i,b}². The sets A_b = B^{(b)}∖B^{(b+1)} have σ(A_b) ≤ σ(B^{(b)}) = 2(5·2^{−b/ε})^ε/ε ≤ C2^{−b}/ε. With u_{i,b} = ‖Γ̃_i1_{A_b}‖_{L^r(σ)} and Hölder's inequality
- X_{i,b} ≤ Σ_{b′≥b}σ(A_{b′})^{1/r′}u_{i,b′} ≤ Cε^{−1/r′}2^{−b/r′}U_{i,b}, U_{i,b} = Σ_{b′≥b}2^{−(b′−b)/r′}u_{i,b′}, ‖U_i‖_{ℓ^r} ≤ C‖u_i‖_{ℓ^r} ≤ C‖Γ_i‖_{L^r(w)}.
-Since 2m/r′ = r/r′ = r−1, the powers of 2^b cancel, and Hölder's inequality with m factors gives
- Σ_b2^{b(r−1)}Π_iX_{i,b}² ≤ Cε^{−(r−1)}Σ_bΠ_iU_{i,b}² ≤ Cε^{−(r−1)}Π_i(Σ_bU_{i,b}^{2m})^{1/m} ≤ Cε^{−(r−1)}Π_i‖Γ_i‖²_{L^r(w)}.
-In (b), Γ_2 ≤ Γ_2^+.
-*Fine scales, 2^{−k} < |t|/4.* If t ∈ D_j, then |s−t| ≤ 2^{−k} implies s ∈ D_j^* := {2^{−j−1} ≤ |s| ≤ 2^{2−j}}, so E_kg(t) ≤ CM(g1_{D_j^*})(t). On D_j^* the weight w is comparable to a constant w^{(j)}, with constants depending only on m. The fine part of (a) over D_j is at most
- Cw^{(j)}∫Σ_kM(g_{1,k}1_{D_j^*})²Π_{i≥2}M(Γ_i1_{D_j^*})²dt ≤ Cw^{(j)}Π_i‖Γ_i1_{D_j^*}‖²_{L^{2m}(dt)} ≤ CΠ_i‖Γ_i1_{D_j^*}‖²_{L^r(w)},
-by Hölder's inequality and the vector-valued maximal theorem of Fefferman and Stein in L^{2m}(ℓ²). In (b) use Σ_kM(g_{1,k}·)M(g_{2,k}·) ≤ (Σ_kM(g_{1,k}·)²)^{1/2}(Σ_kM(g_{2,k}·)²)^{1/2}. The sum over j is ≤ CΠ_i(Σ_j‖Γ_i1_{D_j^*}‖^{2m}_{L^r(w)})^{1/m} ≤ CΠ_i‖Γ_i‖²_{L^r(w)}. ∎
+## 5. Proof of Theorem 3(a), (c)
 
-## 5. Proof of Theorem 3
+Setting II: 1 < p < ∞, m ≥ 2, r = mp, w ∈ A_r, σ = w^{−1/(r−1)}, K = [w]_{A_r} = sup_Q⟨w⟩_Q⟨σ⟩_Q^{r−1}, L = log(e+K), 𝔪 = ‖M‖_{L^r(w)}, N = N(w). By [Buc], 1 ≤ 𝔪 ≤ CK^{1/(r−1)}. If f = φσ, then ‖f‖_{L^r(w)} = ‖φ‖_{L^r(σ)}, because σ^rw = σ. 𝒮 is finite, Λ-Carleson and ½-thin. From |E|^r ≤ w(E)σ(E)^{r−1} for E = E_R in (S2) we get w(R) ≤ CKw(E_R) and σ(R) ≤ CKσ(E_R).
 
-Setting II: r = 2m, w ∈ A_r, σ = w^{−1/(r−1)}, K = [w]_{A_r}; f_i = φ_iσ, ‖f_i‖_{L^r(w)} = ‖φ_i‖_{L^r(σ)}.
+**5.1 Two square functions.** *For f_1,…,f_m, ψ ≥ 0*
+ (B1′) ‖(Σ_{R∈𝒮}Π_{j=1}^m⟨f_j⟩_R²1_R)^{1/2}‖_{L^p(w)} ≤ CN𝔪Π_{j=1}^m‖f_j‖_{L^r(w)},
+ (B2′) ‖(Σ_{R∈𝒮}⟨ψw⟩_R²Π_{j=2}^m⟨f_j⟩_R²1_R)^{1/2}‖_{L^{r′}(σ)} ≤ CN𝔪‖ψ‖_{L^{p′}(w)}Π_{j=2}^m‖f_j‖_{L^r(w)}.
+Proof. As in 3.1, with v_ε = Σ_Rε_R⟨f_2⟩_R1_{G_R} in the second place and f_3,…,f_m in the other places; now ‖v_ε‖_{L^r(w)} ≤ 5ⁿ‖Mf_2‖_{L^r(w)} ≤ C𝔪‖f_2‖_{L^r(w)}. The numerators (x−y_2)_1 of R_1^{(2)} and (y_1−y_2)_1 of D^{(1,2)} do not contain y_3,…,y_m; restricting the integrals to y_3,…,y_m ∈ R we get the factors ⟨f_j⟩_R, j ≥ 3. The dual spaces of L^r(w) and L^p(w) are L^{r′}(σ) and L^{p′}(w^{1−p′}). ∎
+(B1′) for one arbitrary cube R and f_j = σ1_R reads ⟨σ⟩_R^mw(R)^{1/p} ≤ CN𝔪σ(R)^{1/p}. So K ≤ C(N𝔪)^p, and N𝔪 ≥ c. (5.1)
 
-**5.1 Part (b).** Let 0 < ε ≤ ½, t = x_2, σ = |t|^{−1+ε}, w = |t|^{(1−ε)(r−1)} on ℝⁿ. Averages over cubes are averages over intervals, and c ε^{−(r−1)} ≤ K ≤ Cε^{−(r−1)} (power weights).
-*Sparse operator.* Q_0 = {0 ≤ x_i < 1}; 𝒮 is the set of the cubes {0 ≤ t < 2^{−j}, x′ ∈ J}, J ⊂ [0,1)^{n−1} dyadic, ℓ(J) = 2^{−j}, j ≥ 0; 𝒮 is 2-Carleson. For 2^{−j−1} ≤ t < 2^{−j}, x ∈ Q_0, one of these cubes, R ∋ x, has side 2^{−j}, and ⟨σ⟩_R = 2^{j(1−ε)}/ε. So for f_1 = … = f_m = σ1_{Q_0}
- ∫A_{𝒮,m}(f⃗)²w ≥ cΣ_{j≥0}ε^{−2m}2^{2mj(1−ε)}·2^{−j−j(1−ε)(2m−1)} = cε^{−2m}Σ_{j≥0}2^{−jε} ≥ cε^{−2m−1},
-and Π_i‖f_i‖²_{L^r(w)} = σ(Q_0)^{2m/r} = 1/ε. Hence ‖A_{𝒮,m}‖ ≥ cε^{−m}.
-*Riesz transforms.* Let T = R_1^{(i_0)}; we use Lemma B. Let M′ be the maximal function in x′. Then E_{k,l}g(x′,t) ≤ C(e_{k,l}∗(M′g)(x′,·))(t). Let A = {i} or A = {i,i′}; after a permutation of the functions A = {1} or A = {1,2}. Put g_{i,k} = M′|Δ_kf_i| for i ∈ A and g_{i,k} = M′|S_kf_i| ≤ CM′M′f_i for i ∉ A. For A = {1}, by Plancherel's theorem in x′ (w depends only on t), (4.1) and Lemma D(a) for fixed x′,
- ‖Σ_kT_{k,A}(f⃗)‖²_{L²(w)} ≤ CΣ_k‖T_{k,A}(f⃗)‖²_{L²(w)} ≤ CΣ_l2^{−l}∫dx′∫Σ_kΠ_i(e_{k,l}∗g_{i,k})²w dt ≤ Cε^{−(r−1)}∫Π_i‖Γ_i(x′,·)‖²_{L^r(w)}dx′,
-and by Hölder's inequality in x′ (m factors, 2m = r) the last integral is ≤ Π_i‖Γ_i‖²_{L^r(w;ℝⁿ)}. For A = {1,2} the same bound follows directly from (4.1) and Lemma D(b), with Γ_2^+ in place of Γ_2. For fixed t, the Fefferman–Stein and Littlewood–Paley inequalities in L^r(ℝ^{n−1}) give ‖(Σ_k|M′Δ_kf_i|²)^{1/2}‖_{L^r(w)} ≤ C‖f_i‖_{L^r(w)}, and ‖M′M′f_i‖_{L^r(w)} ≤ C‖f_i‖_{L^r(w)}. So N(w) ≤ Cε^{−(r−1)/2} = Cε^{−m+1/2}, and
- ‖A_{𝒮,m}‖ ≥ cε^{−m} ≥ cε^{−1/2}N(w) ≥ cK^{1/(2(2m−1))}N(w). ∎
+**5.2 Lemma D.** *Let F ∈ 𝒟, let 𝒮_0 be a subfamily of 𝒮, all cubes of 𝒮_0 in F, and f ≥ 0. Then*
+ (i) ‖Σ_{R∈𝒮_0}⟨σ⟩_R^m1_R‖_{L^p(w)} ≤ CL^{1/2}N𝔪σ(F)^{1/p}; (ii) ‖Σ_{R∈𝒮_0}⟨w⟩_R⟨f⟩_R^{m−1}1_R‖_{L^{r′}(σ)} ≤ CL^{1/2}N𝔪w(F)^{1/p′}‖f‖^{m−1}_{L^r(w)}.
+Proof. We use 3.2 with c_R = ⟨σ⟩_R^m and with c_R = ⟨w⟩_R⟨f⟩_R^{m−1}; H = ⌈C_1L⌉. The cubes with g(R) < H are treated with (3.4) and with (B1′) for f_j = σ1_F, and (B2′) for ψ = 1_F, f_2 = … = f_m = f; note Π_j‖σ1_F‖_{L^r(w)} = σ(F)^{m/r} = σ(F)^{1/p}. Let γ ≥ H, Y_γ = Σ_{g(R)=γ}c_R1_R. As in 3.3, Y_γ ≤ 4max{c_R: R ∋ x, g(R) = γ}; R_0 denotes the maximal cubes of a level set 𝒮_{[l]}; the cubes R ∈ 𝒮_{[l]}, R ⊂ R_0, g(R) = γ are disjoint and cover at most 2^{−γ}|R_0|.
+(i) ∫Y_γ^pw ≤ 4^pΣ_{g(R)=γ}⟨σ⟩_R^{mp}w(R) ≤ 4^pKΣ_{g(R)=γ}⟨σ⟩_R|R|. In a level set ⟨σ⟩_R ≤ 2⟨σ⟩_{R_0}, so this is ≤ CK2^{−γ}Σ_{R_0}σ(R_0) ≤ CK2^{−γ}Σ_{R∈𝒮_0}σ(R) ≤ CK²2^{−γ}σ(F).
+(ii) Let κ = (m−1)/(r−1) ∈ (0,1); then (m−1)r′ = κr. As ⟨σ⟩_R ≤ (K/⟨w⟩_R)^{1/(r−1)} and r′−1/(r−1) = 1,
+ ∫Y_γ^{r′}dσ ≤ 4^{r′}Σ_{g(R)=γ}c_R^{r′}⟨σ⟩_R|R| ≤ CK^{1/(r−1)}Σ_{g(R)=γ}⟨w⟩_R⟨f⟩_R^{κr}|R|.
+Since κr−(m−1) = κ, we have ⟨w⟩_R⟨f⟩_R^{κr} = c_R⟨f⟩_R^κ ≤ 2c_{R_0}⟨f⟩_R^κ in a level set, and by Hölder's inequality Σ⟨f⟩_R^κ|R| ≤ (∫_{R_0}f)^κ(2^{−γ}|R_0|)^{1−κ} for the sum over the R ∈ 𝒮_{[l]}, R ⊂ R_0, g(R) = γ. So
+ Σ_{g(R)=γ}⟨w⟩_R⟨f⟩_R^{κr}|R| ≤ 2·2^{−γ(1−κ)}Σ_{R_0}c_{R_0}⟨f⟩_{R_0}^κ|R_0| ≤ 2·2^{−γ(1−κ)}Σ_{R∈𝒮_0}w(R)⟨f⟩_R^{κr} ≤ 2·2^{−γ(1−κ)}(Σ_{R∈𝒮_0}w(R))^{1−κ}(Σ_{R∈𝒮_0}w(R)⟨f⟩_R^r)^κ.
+By w(R) ≤ CKw(E_R) the last two sums are ≤ CKw(F) and ≤ CK∫(Mf)^rw ≤ CK𝔪^r‖f‖^r_{L^r(w)}. Since (1−κ)/r′ = 1−m/r = 1/p′ and κr/r′ = m−1, we get ‖Y_γ‖_{L^{r′}(σ)} ≤ CK^C2^{−γ(1−κ)/r′}w(F)^{1/p′}‖f‖^{m−1}_{L^r(w)}.
+In both cases the sum over γ ≥ H is, for a large C_1, at most C times the right side without L^{1/2}N𝔪; use (5.1). ∎
 
-**5.2 Part (a).** N = N(w). By 1.1 let 𝒮 be finite and ⅛-thin.
-*Step 1: K ≤ CN^{2(m+1)/m}, and N ≥ c.* Let q be a cube and q^* = q−2ℓ(q)e_1. For x ∈ q^* and y_1,…,y_m ∈ q the numerator (x−y_1)_1 of the kernel of R_1^{(1)} is < −ℓ(q), so |R_1^{(1)}(σ1_q,…,σ1_q)| ≥ c⟨σ⟩_q^m on q^*. For x ∈ q, y_2 ∈ q^* and y_i ∈ q (i ≠ 2), (x−y_2)_1 > ℓ(q); so with 1_{q^*} in the second place and σ1_q in the others R_1^{(2)}(σ1_q,1_{q^*},σ1_q,…) ≥ c⟨σ⟩_q^{m−1} on q. (If σ is not bounded, use min(σ,h) and let h → ∞.) As r = 2m, the bounds for the norms give
- ⟨σ⟩_q^{2m}w(q^*) ≤ CN²σ(q), ⟨σ⟩_q^{2(m−1)}w(q) ≤ CN²σ(q)^{(m−1)/m}w(q^*)^{1/m},
-that is ⟨σ⟩_q^{2m−1}⟨w⟩_{q^*} ≤ CN² and ⟨σ⟩_q^{(2m−1)(m−1)/m}⟨w⟩_q ≤ CN²⟨w⟩_{q^*}^{1/m}. Together ⟨σ⟩_q^{2m−1}⟨w⟩_q ≤ CN^{2+2/m}. Since K ≥ 1, N ≥ c.
-*Step 2: m ≥ 4.* Theorem 1 with all weights equal to w gives ‖A_{𝒮,m}‖ ≤ C‖M‖²_{L^{2m}(w)}‖D^{(2,3)}‖ ≤ CK^{2/(2m−1)}N, because ‖M‖_{L^r(w)} ≤ C[w]_{A_r}^{1/(r−1)} [Buc].
-*Step 3: m = 2, 3* (the argument holds for all m ≥ 2). Let m_σ = max(1,sup_{Q∈𝒟}σ(Q)^{−1}Σ_{R∈𝒮,R⊂Q}σ(R)), and m_w in the same way. We show
- (i) ‖A_{𝒮,m}‖ ≤ CK^{1/2}(m_σ^{1/2}+m_w^{1/2}); (ii) m_w ≤ CN; (iii) m_σ ≤ CK^{1/(2m−1)}.
-Then K^{1/2}m_w^{1/2} ≤ CK^{1/2}N^{−1/2}N ≤ CK^{1/2−m/(4(m+1))}N = CK^{(m+2)/(4(m+1))}N, and K^{1/2}m_σ^{1/2} ≤ CK^{m/(2m−1)} ≤ CK^{m/(2m−1)−m/(2(m+1))}N = CK^{3m/(2(2m−1)(m+1))}N by Step 1. The larger exponent is 1/3 for m = 2 and 5/16 for m = 3.
-(iii) With E_R from (S2), |R|^{2m} ≤ C|E_R|^{2m} ≤ Cσ(E_R)^{2m−1}w(R) ≤ CK|R|^{2m}(σ(E_R)/σ(R))^{2m−1}.
-(ii) Let E_R = R∖∪{R′ ∈ 𝒮: R′ ⊊ R}; |R∖E_R| ≤ |R|/8. Let G_R, G_R^♭ be the parts of E_R in the right and in the left quarter of R in the direction e_1; they have measure ≥ |R|/8, and (y_1−y_2)_1 ≥ ℓ(R)/2 for y_1 ∈ G_R, y_2 ∈ G_R^♭. For Q ∈ 𝒟 let v_ε = Σ_{R∈𝒮,R⊂Q}ε_R1_{G_R}, u_ε = Σ_{R∈𝒮,R⊂Q}ε_R1_{G_R^♭}. As in Section 2, D^{(1,2)} has the kernel (y_1−y_2)_1/B, hence 𝔼D^{(1,2)}(v_ε,u_ε,1_Q,…,1_Q) = Σ_{R⊂Q}D^{(1,2)}(1_{G_R},1_{G_R^♭},1_Q,…) ≥ cΣ_{R∈𝒮,R⊂Q}1_R. All functions are bounded by 1_Q; so ‖Σ_{R⊂Q}1_R‖_{L²(w)} ≤ CNw(Q)^{m/r} = CNw(Q)^{1/2}, and Σ_{R⊂Q}w(R) ≤ ‖Σ_{R⊂Q}1_R‖_{L²(w)}w(Q)^{1/2} ≤ CNw(Q).
-(i) By duality and Hölder's inequality for sums, Σ_RΠ_i⟨φ_iσ⟩_R⟨ψw⟩_R|R| ≤ Π_i(Σ_R⟨φ_iσ⟩_R^m⟨ψw⟩_R|R|)^{1/m}, it is enough to bound Σ_R⟨φσ⟩_R^m⟨ψw⟩_R|R| for φ, ψ ≥ 0 by C(𝔱_1+𝔱_2)‖φ‖^m_{L^{2m}(σ)}‖ψ‖_{L²(w)}, where
- 𝔱_1 = sup_Qσ(Q)^{−1/2}‖Σ_{R⊂Q}⟨σ⟩_R^m1_R‖_{L²(w)}, 𝔱_2 = sup_Qw(Q)^{−1/2}‖Σ_{R⊂Q}⟨σ⟩_R^{m−1}⟨w⟩_R1_R‖_{L²(σ)} (R ∈ 𝒮, Q ∈ 𝒟),
-and to show 𝔱_1² ≤ CKm_σ, 𝔱_2² ≤ CKm_w.
-*Testing.* Let ℱ, π, ⟨·⟩^σ and 𝒢, ϖ, ⟨·⟩^w be the principal cubes of (φ,σ) and (ψ,w) as in 3.4. The cubes with ϖ(R) ⊂ π(R) = F: with ψ_F as in 3.4 their sum is ≤ CΣ_F(⟨φ⟩_F^σ)^m∫(Σ_{R⊂F}⟨σ⟩_R^m1_R)ψ_Fdw ≤ C𝔱_1Σ_F(⟨φ⟩_F^σ)^mσ(F)^{1/2}‖ψ_F‖_{L²(w)} ≤ C𝔱_1‖φ‖^m_{L^{2m}(σ)}‖ψ‖_{L²(w)}. The cubes with π(R) ⊊ ϖ(R) = G: let φ_G = sup{⟨φ⟩_F^σ1_F: F ∈ ℱ, ϖ(F) = G}; then ⟨φσ⟩_R ≤ 2⟨σ⟩_Rφ_G on R, and their sum is ≤ CΣ_G⟨ψ⟩_G^w∫(Σ_{R⊂G}⟨σ⟩_R^{m−1}⟨w⟩_R1_R)φ_G^mdσ ≤ C𝔱_2Σ_G⟨ψ⟩_G^ww(G)^{1/2}‖φ_G‖^m_{L^{2m}(σ)} ≤ C𝔱_2‖ψ‖_{L²(w)}‖φ‖^m_{L^{2m}(σ)}.
-*The testing constants.* For a, b > 0, a+b < 1 and R ∈ 𝒟, Σ_{R′∈𝒮,R′⊂R}⟨w⟩_{R′}^a⟨σ⟩_{R′}^b|R′| ≤ C∫_RM(w1_R)^aM(σ1_R)^bdx ≤ C⟨w⟩_R^a⟨σ⟩_R^b|R| (Hölder and Kolmogorov). Choose ½ < θ < m/(2m−1), a = 1−θ, b = m−θ(2m−1); then a+b = m+1−2mθ < 1. Since ⟨w⟩⟨σ⟩^{2m−1} ≤ K,
- Σ_{R′⊂R}⟨σ⟩_{R′}^m⟨w⟩_{R′}|R′| ≤ K^θΣ_{R′⊂R}⟨w⟩_{R′}^a⟨σ⟩_{R′}^b|R′| ≤ CK^θ⟨w⟩_R^{1−θ}⟨σ⟩_R^{m−θ(2m−1)}|R|. (5.1)
-Now ‖Σ_Rc_R1_R‖²_{L²(ρ)} ≤ 2Σ_Rc_RΣ_{R′⊂R}c_{R′}ρ(R′). For 𝔱_1 (c_R = ⟨σ⟩_R^m, ρ = w) and for 𝔱_2 (c_R = ⟨σ⟩_R^{m−1}⟨w⟩_R, ρ = σ) the inner sum is the left side of (5.1). So
- ‖Σ_{R⊂Q}⟨σ⟩_R^m1_R‖²_{L²(w)} ≤ CK^θΣ_{R⊂Q}(⟨w⟩_R⟨σ⟩_R^{2m−1})^{1−θ}⟨σ⟩_R|R| ≤ CKΣ_{R⊂Q}σ(R) ≤ CKm_σσ(Q),
- ‖Σ_{R⊂Q}⟨σ⟩_R^{m−1}⟨w⟩_R1_R‖²_{L²(σ)} ≤ CK^θΣ_{R⊂Q}(⟨w⟩_R⟨σ⟩_R^{2m−1})^{1−θ}⟨w⟩_R|R| ≤ CKm_ww(Q). ∎
+**5.3 End of the proof.** By duality, and since Σ_RΠ_j⟨φ_jσ⟩_R⟨ψw⟩_R|R| ≤ Π_j(Σ_R⟨φ_jσ⟩_R^m⟨ψw⟩_R|R|)^{1/m}, it is enough to show for φ, ψ ≥ 0
+ Σ_{R∈𝒮}⟨φσ⟩_R^m⟨ψw⟩_R|R| ≤ CL^{1/2}N𝔪‖φ‖^m_{L^r(σ)}‖ψ‖_{L^{p′}(w)}. (5.2)
+Let ℱ, π be the principal cubes of (φ,σ) and 𝒢, ϖ those of (ψ,w), as in 3.4: Σ_F(⟨φ⟩_F^σ)^rσ(F) ≤ C‖φ‖^r_{L^r(σ)}, Σ_G(⟨ψ⟩_G^w)^{p′}w(G) ≤ C‖ψ‖^{p′}_{L^{p′}(w)}.
+*Cubes with ϖ(R) ⊂ π(R) = F.* With ψ_F as in 3.4, Σ_F‖ψ_F‖^{p′}_{L^{p′}(w)} ≤ C‖ψ‖^{p′}_{L^{p′}(w)}, and by Lemma D(i) their part of (5.2) is at most
+ CΣ_F(⟨φ⟩_F^σ)^m∫(Σ_{π(R)=F}⟨σ⟩_R^m1_R)ψ_Fdw ≤ CL^{1/2}N𝔪Σ_F(⟨φ⟩_F^σ)^mσ(F)^{1/p}‖ψ_F‖_{L^{p′}(w)} ≤ CL^{1/2}N𝔪‖φ‖^m_{L^r(σ)}‖ψ‖_{L^{p′}(w)}, since mp = r.
+*Cubes with π(R) = F ⊊ ϖ(R) = G.* Then ϖ(F) = G. Let φ_G = sup{⟨φ⟩_F^σ1_F: F ∈ ℱ, ϖ(F) = G} and f_G = φ_Gσ. We have ⟨φσ⟩_R ≤ 2⟨φ⟩_F^σ⟨σ⟩_R ≤ 2⟨f_G⟩_R, and Σ_G‖φ_G‖^r_{L^r(σ)} ≤ Σ_F(⟨φ⟩_F^σ)^rσ(F) ≤ C‖φ‖^r_{L^r(σ)}. By Lemma D(ii) their part of (5.2) is at most
+ CΣ_G⟨ψ⟩_G^w∫φ_G(Σ_{ϖ(R)=G}⟨w⟩_R⟨f_G⟩_R^{m−1}1_R)dσ ≤ CL^{1/2}N𝔪Σ_G⟨ψ⟩_G^ww(G)^{1/p′}‖φ_G‖^m_{L^r(σ)} ≤ CL^{1/2}N𝔪‖ψ‖_{L^{p′}(w)}‖φ‖^m_{L^r(σ)}
+by Hölder's inequality with p′ and p. This is (5.2). ∎
 
-## 6. Two weights: proof of Theorem 4
+**5.4 Part (c): the characteristic against the norm.** Let q be a cube and q^* = q−2ℓ(q)e_1. For x ∈ q^* and y_1,…,y_m ∈ q the numerator (x−y_1)_1 of the kernel of R_1^{(1)} is < −ℓ(q); so |R_1^{(1)}(σ1_q,…,σ1_q)| ≥ c⟨σ⟩_q^m on q^*. For x ∈ q, y_2 ∈ q^* and y_i ∈ q (i ≠ 2) we have (x−y_2)_1 > ℓ(q); so R_1^{(2)}(σ1_q,1_{q^*},σ1_q,…,σ1_q) ≥ c⟨σ⟩_q^{m−1} on q. (If σ is not bounded, use min(σ,h) and let h → ∞.) As p/r = 1/m, the norm inequalities give
+ ⟨σ⟩_q^{mp}w(q^*) ≤ CN^pσ(q), ⟨σ⟩_q^{(m−1)p}w(q) ≤ CN^pσ(q)^{(m−1)/m}w(q^*)^{1/m},
+that is ⟨σ⟩_q^{mp−1}⟨w⟩_{q^*} ≤ CN^p and ⟨σ⟩_q^{(m−1)(mp−1)/m}⟨w⟩_q ≤ CN^p⟨w⟩_{q^*}^{1/m}. We insert the first inequality into the second one and get ⟨σ⟩_q^{mp−1}⟨w⟩_q ≤ CN^{p+p/m}. The second statement in (c) follows from (a). ∎
+
+## 6. Proof of Theorem 3(b)
+
+1 < p < ∞, m ≥ 2, r = mp. T_1,…,T_M have the kernels K_i ∈ C¹(ℝ^{mn}∖{0}), homogeneous of degree −mn, and K_i(u,…,u) = 0 for all i, |u| = 1. We construct for all large integers J a weight w and a 2-Carleson family 𝒮 with
+ [w]_{A_r} ≤ CJ^{(m+1)p−1}, max_i‖T_i‖_{L^r(w)^m→L^p(w)} ≤ CJ^m, ‖A_{𝒮,m}‖_{L^r(w)^m→L^p(w)} ≥ cJ^{m+1}, [w]_{A_r} → ∞ (J → ∞). (6.1)
+Then ‖A_{𝒮,m}‖ ≥ cJ max_i‖T_i‖ ≥ c[w]^{1/((m+1)p−1)}max_i‖T_i‖, and ‖A_{𝒮,m}‖ ≥ cJ^{m+1} ≥ c(max_i‖T_i‖)^{1+1/m}. For m = 1 and p ≤ 2 this is the example of [SL3, Section 3].
+
+**6.1 The weight.** |·| is the Euclidean norm. Let L_0 = ⌈C_2log₂J⌉ (C_2 = C_2(n,m,p) large), ρ = 1/100, α = n+p/2, δ = J^{−2}, and
+ σ_0 = 2^{Jn} for |x| ≤ 2^{−J}; σ_0 = max(J^{−1}|x|^{−n}, 2^{−Jn}|x|^{−2n}) for 2^{−J} < |x| ≤ 1; σ_0 = J^{−1} for |x| > 1; w_0 = σ_0^{1−r};
+ p_i = 2^{−i}u, B_i = B(p_i,ρ2^{−i}), i ∈ I = {2,…,J−L_0}; g(v) = (max(|v|,δ)/ρ)^{−α} for |v| ≤ ρ, g = 1 for |v| > ρ;
+ w = w_0(x)g(2^i(x−p_i)) on B_i (i ∈ I), w = w_0 elsewhere; σ = w^{−1/(r−1)} ≤ σ_0.
+So σ has a core of mass ≈ 1 at 0 and mass ≈ 1/J on each of J dyadic annuli, and w has peaks at the points p_i; from there the core is seen in the direction u.
+Let A_l = {2^{−l−1} < |x| ≤ 2^{−l}} for 0 ≤ l < J, A_J = B(0,2^{−J}), A_{−1} = {|x| > 1}. The radial functions σ_0, w_0 are monotone and are comparable to constants on {2^{−l−4} ≤ |x| ≤ 2^{−l+3}}. For 0 ≤ l ≤ J let s_l = σ_0(A_l). Then
+ s_l ≈ J^{−1}+2^{−(J−l)n}, Σ_{l=0}^Js_l ≤ C, w_0(A_l) ≈ s_l^{1−r}2^{−lnr}, and s_l ≤ C/J for l ≤ J−L_0+5. (6.2)
+∫_{|v|≤ρ}g ≈ δ^{n−α} = J^p and ∫_{|v|≤ρ}|v|^pg ≤ C, because n < α < n+p. On B(p_i,2^{−i−1}), i ∈ I, w_0 ≈ J^{r−1}2^{−in(r−1)}. So
+ w(B_i) ≈ J^{p+r−1}2^{−inr}, ∫_{B_i}(2^i|x−p_i|)^pw ≤ CJ^{r−1}2^{−inr}. (6.3)
+
+**6.2 The characteristic.** (a) [w_0]_{A_r} ≤ CJ^{r−1}: let Q have side s. If dist(0,Q) ≥ s or s ≤ 2^{−J}, σ_0 is comparable to a constant on Q. Otherwise Q ⊂ B(0,Cs), ⟨σ_0⟩_Q ≤ C min(s,1)^{−n} and, since σ_0 ≥ J^{−1}max(1,|x|^{−n}) for |x| ≥ 2^{−J}, ⟨w_0⟩_Q ≤ CJ^{r−1}min(s,1)^{n(r−1)}. (b) [g]_{A_r} ≤ CJ^p: if Q has side s and dist(0,Q) ≥ s or s ≤ δ, then g is comparable to a constant on Q; otherwise ⟨g⟩_Q ≤ C(1+J^ps^{−n}) and ⟨g^{−1/(r−1)}⟩_Q^{r−1} ≤ C min(1,s^α), and α > n. (c) [w]_{A_r} ≤ CJ^{p+r−1}: if Q meets no B_i, use (a). If Q meets a B_i with s ≤ ρ2^{−i}/√n, then w is on Q ⊂ B(p_i,2^{−i−1}) comparable to a constant times g(2^i(·−p_i)); use (b). Otherwise let i_1 be the smallest i with Q∩B_i ≠ ∅; then 2^{−i_1} ≤ Cs and Q ⊂ B(0,Cs), and by (6.3)
+ w(Q) ≤ w_0(B(0,Cs))+Σ_{i≥i_1}w(B_i) ≤ CJ^{p+r−1}min(s,1)^{n(r−1)}s^n, ⟨σ⟩_Q ≤ ⟨σ_0⟩_Q ≤ C min(s,1)^{−n}.
+Since p+r−1 = (m+1)p−1, this is the first claim in (6.1). For the cube Q = [−1,1]^n, w(B_2)σ(A_J)^{r−1} ≥ cJ^{p+r−1}, so [w]_{A_r} → ∞.
+
+**6.3 The sparse operator.** As in [SL3, 3.4], there are cubes R_i of one dyadic lattice, 0 ∈ R_i, ℓ(R_i) = 2^{3−i}, i ∈ I, such that the distance of 0 from ∂R_i is at least ℓ(R_i)/3; so B_i ⊂ B(0,2·2^{−i}) ⊂ R_i. 𝒮 = {R_i} is 2-Carleson. Let f = σ1_{B(0,1)}: ‖f‖^r_{L^r(w)} = σ(B(0,1)) ≤ C, and ⟨f⟩_{R_i} ≥ |R_i|^{−1}σ(A_J) ≥ c2^{in}. So A_{𝒮,m}(f,…,f) ≥ c2^{imn} on B_i, and by (6.3), with mnp = nr, ∫A_{𝒮,m}(f,…,f)^pw ≥ cΣ_{i∈I}2^{inr}J^{p+r−1}2^{−inr} ≥ cJ^{p+r} = cJ^{(m+1)p}.
+
+**6.4 The operators.** Let T be one of the T_i with the kernel K, and ‖f_j‖_{L^r(w)} = 1 for j = 1,…,m; a_l^{(j)} = ‖f_j1_{A_l}‖_{L^r(w)}. As σ ≤ σ_0, Hölder's inequality gives
+ ∫_{A_l}|f_j| ≤ Cs_l^{1/r′}a_l^{(j)} (0 ≤ l ≤ J), ∫_{B(0,1)}|f_j| ≤ C, ∫_{|y|>1}|f_j||y|^{−n}dy ≤ CJ^{−1/r′}a_{−1}^{(j)}. (6.4)
+*A. Output off the peaks.* There w = w_0, and ‖f_j‖_{L^r(w_0)} ≤ 1.
+Let x ∈ A_k, 0 ≤ k ≤ J, and let A_k^* = {2^{−k−3} ≤ |y| ≤ 2^{−k+2}} for k < J, A_J^* = B(0,2^{−J+2}). For the functions f_j1_{A_k^*} we use the boundedness of T: L^r×…×L^r → L^p without weights; w_0 is comparable to a constant on A_k^*, so their contribution to ∫_{A_k}|T(f⃗)|^pw_0 is ≤ CΠ_j‖f_j1_{A_k^*}‖^p_{L^r(w_0)}, and the sum over k is ≤ C by Hölder's inequality (m factors in ℓ^m). In the other terms at least one y_j lies off A_k^*, so |(x−y_1,…,x−y_m)| ≥ c max(2^{−k},|y_1|,…,|y_m|), |K| ≤ CΠ_jmax(2^{−k},|y_j|)^{−n}, and they are at most CΠ_jU_k^{(j)},
+ U_k^{(j)} = 2^{kn}∫_{|y|≤2^{−k+2}}|f_j|+∫_{|y|>2^{−k+2}}|f_j||y|^{−n}dy ≤ C2^{kn},
+by (6.4), since |y|^{−n} ≤ 2^{kn} for |y| ≥ 2^{−k}. By (6.2) their contribution to ∫|T(f⃗)|^pw_0 is ≤ CΣ_{k=0}^Jw_0(A_k)2^{knmp} ≤ CΣ_{k=0}^Js_k^{1−r} ≤ CJ·J^{r−1} = CJ^{mp}.
+Let |x| > 1; w_0 = J^{r−1} there. For the functions f_j1_{|y|>1/2} we argue as before (w_0 ≈ J^{r−1} for |y| > ½). In the other terms the functions with indices j ∈ 𝒜, 𝒜 ≠ ∅, are restricted to |y| ≤ ½; then |K| ≤ C(|x|+Σ|y_j|)^{−mn}, and the term is ≤ CΠ_{j∈𝒜}|x|^{−n}·Π_{j∉𝒜}V_j(x), V_j(x) = ∫_{|y|>1/2}|f_j(y)|(|x|+|y|)^{−n}dy. By Hardy's inequality ‖V_j‖_{L^r(dx)} ≤ C‖f_j1_{|y|>1/2}‖_{L^r(dy)} ≤ CJ^{−(r−1)/r} ≤ C. By Hölder's inequality, and since |x|^{−nr} is integrable on |x| > 1, the contribution is ≤ CJ^{r−1} ≤ CJ^{mp}.
+*B. Output on B_i, i ∈ I.* Let B_i^* = B(p_i,2^{−i−2}); these balls are disjoint, and B_i^* meets no other B_{i′}. We split f_j = f_j′+f_j″+f_j‴, f_j′ = f_j1_{B_i^*}, f_j″ = f_j1_{|y|≤2^{−i−4}}.
+*B1. All functions f_j′.* On B_i^*, w is comparable to a constant times g(2^i(·−p_i)). We claim ∫_{B_i}|T(f_1′,…,f_m′)|^pw ≤ CJ^pΠ_j‖f_j′‖^p_{L^r(w)}. By dilation and translation we may replace w by g and B_i^*, B_i by B(0,¼), B(0,ρ). Let E_l = {2^{−l−1} < |v| ≤ 2^{−l}} for 2 ≤ l < l_0, E_{l_0} = B(0,2^{−l_0}), 2^{−l_0} ≈ δ. By Hölder's inequality ∫_{E_l}|h| ≤ C2^{−l(n(r−1)+α)/r}‖h1_{E_l}‖_{L^r(g)}. As in A, on E_k the terms in which not all functions are restricted to neighbouring annuli are ≤ CΠ_jU_k(h_j), and U_k(h) ≤ C(2^{−k(α−n)/r}+Σ_{l≥2}2^{−l(α−n)/r})‖h‖_{L^r(g)} ≤ C‖h‖_{L^r(g)} because α > n; and ∫_{|v|≤ρ}g ≤ CJ^p. The remaining terms are bounded by C as in A. This proves the claim. The sum over i is ≤ CJ^p ≤ CJ^{mp}.
+*B2. Terms with f_j′ or f_j‴ for j ∈ 𝒜 ≠ ∅, f_j″ for j ∉ 𝒜, not all of them f_j′.* For x ∈ B_i at least one y_j satisfies |x−y_j| ≥ c2^{−i}; so |K| ≤ CΠ_jmax(2^{−i},|y_j|)^{−n}. For j ∈ 𝒜 only |y_j| > 2^{−i−4} matters. By (6.4) and s_l ≤ C/J for l ≤ i+4 the j-th factor is ≤ C2^{in}J^{−1/r′}ã_i^{(j)}, ã_i^{(j)} = Σ_{−1≤l≤i+4}2^{−n(i−max(l,0))}a_l^{(j)}, ‖ã^{(j)}‖_{ℓ^r} ≤ C; for j ∉ 𝒜 it is ≤ C2^{in}. So by (6.3) and Hölder's inequality ((ã^{(j)})^p ∈ ℓ^m) the sum over i of the p-th powers of the norms is at most
+ CJ^{p+r−1}J^{−|𝒜|p/r′}Σ_{i∈I}Π_{j∈𝒜}(ã_i^{(j)})^p ≤ CJ^{p+r−1−|𝒜|p/r′+1−|𝒜|/m} = CJ^{p+r−|𝒜|p} ≤ CJ^{mp}, because p/r′ = p−1/m.
+*B3. All functions f_j″.* Here K(p_i,…,p_i) = 0 is used: for x ∈ B_i and |y_j| ≤ 2^{−i−4}, |K(x−y_1,…,x−y_m)| ≤ C2^{i(mn+1)}(|x−p_i|+Σ_j|y_j|). So
+ |T(f_1″,…,f_m″)(x)| ≤ C2^{imn}(2^i|x−p_i|+Σ_kG_{k,i}), G_{k,i} = 2^i∫_{|y|≤2^{−i−4}}|y||f_k|dy ≤ CΣ_{l≥i+4}2^{−(l−i)}s_l^{1/r′}a_l^{(k)}.
+First term: by (6.3) Σ_{i∈I}∫_{B_i}2^{imnp}(2^i|x−p_i|)^pw ≤ CJ·J^{r−1} = CJ^{mp}. Second term: s_l^{1/r′} ≤ C(J^{−1/r′}+2^{−(J−l)/2}) since n/r′ ≥ ½; so G_{k,i} ≤ CJ^{−1/r′}â_i+C2^{−(J−i)/2} with â_i = Σ_{l≥i}2^{−(l−i)}a_l^{(k)}, ‖â‖_{ℓ^r} ≤ C, and
+ Σ_{i∈I}w(B_i)2^{imnp}G_{k,i}^p ≤ CJ^{p+r−1}(J^{−p/r′}Σ_{i∈I}â_i^p+Σ_{i≤J−L_0}2^{−(J−i)p/2}) ≤ CJ^{p+r−1−(p−1/m)+1−1/m}+CJ^{p+r−1}2^{−L_0p/2} ≤ CJ^{mp}, if C_2 ≥ 2.
+A and B prove the second claim in (6.1), first for bounded f_j with bounded support. ∎
+
+*Application.* For n ≥ 2 the kernels of R_1^{(1)},…,R_1^{(m)} vanish at (e_2,…,e_2). The kernels of the differences D^{(i,k)} vanish at (u,…,u) for every u, also for n = 1.
+
+## 7. Two weights: proof of Theorem 4
 
 p = 2, p_2 = … = p_m = ∞. For bounded f_2,…,f_m with bounded support, ‖f_i‖_∞ ≤ 1, and an m-linear Calderón–Zygmund operator T with kernel K(x,y,y_2,…,y_m) let T_v h = T(h,f_2,…,f_m), v = (f_2,…,f_m). T_v is a linear operator with the kernel k_v(x,y) = ∫K(x,y,y_2,…,y_m)Πf_i(y_i)dy_2…dy_m. By [GT] ‖T_v‖_{L²→L²} ≤ C_T. Integrating the size and smoothness estimates of K over y_2,…,y_m we get |k_v(x,y)| ≤ C_T|x−y|^{−n} and the corresponding Hölder (Dini) estimates in x and in y. So the T_v are linear Calderón–Zygmund operators with uniformly bounded constants, and ‖T‖_{σ→w} = sup_v‖T_v‖_{L²(σ)→L²(w)}, h = φσ.
 
-**6.1 (a).** [SL1, Theorem 3(a), (b)]: there are strictly positive, locally bounded σ, w and a 3/8-sparse 𝒮 such that A_𝒮(fσ) ∉ L²(w) for some f ∈ L²(σ), while ‖T‖_{σ→w} ≤ C_n(‖T‖_{CZ}+‖T1‖_*) for every linear Calderón–Zygmund operator T; ‖·‖_* is the norm of L^∞ modulo constants. Apply this to T_v; ‖T_v1‖_* ≤ C_T by assumption.
-*T = R_j^{(1)}:* T_v1 = 0 modulo constants. Indeed for fixed x and y_2,…,y_m the (truncated) kernel (x−y)_j|(x−y,x−y_2,…,x−y_m)|^{−mn−1} is odd in x−y, so the principal value of ∫_{B(x,ρ)}k_v(x,y)dy is 0 for all ρ. For a cube P with centre c and x ∈ P, T_v1(x) = T_v1_{2P}(x)+∫_{(2P)^c}(k_v(x,y)−k_v(c,y))dy = lim_{ρ→∞}[p.v.∫_{B(x,ρ)}k_v(x,y)dy−∫_{B(c,ρ)∖2P}k_v(c,y)dy] = 0, because |B(x,ρ)ΔB(c,ρ)|ρ^{−n} → 0 and 2P is symmetric about c. ∎
+**7.1 (a).** [SL1, Theorem 3(a), (b)]: there are strictly positive, locally bounded σ, w and a 3/8-sparse (so 8/3-Carleson) 𝒮 such that A_𝒮(fσ) ∉ L²(w) for some f ∈ L²(σ), while ‖T‖_{σ→w} ≤ C_n(‖T‖_{CZ}+‖T1‖_*) for every linear Calderón–Zygmund operator T; ‖·‖_* is the norm of L^∞ modulo constants. Apply this to T_v; ‖T_v1‖_* ≤ C_T by assumption.
+*T = R_j^{(1)}:* T_v1 = 0 modulo constants. Indeed for fixed x and y_2,…,y_m the (truncated) kernel (x−y)_j|(x−y,x−y_2,…,x−y_m)|^{−mn−1} is odd in x−y, so the principal value of ∫_{B(x,ρ)}k_v(x,y)dy is 0 for all ρ. For a cube P with centre c and x ∈ P, T_v1(x) = T_v1_{2P}(x)+∫_{(2P)^c}(k_v(x,y)−k_v(c,y))dy = lim_{ρ→∞}[p.v.∫_{B(x,ρ)}k_v(x,y)dy−∫_{B(c,ρ)∖2P}k_v(c,y)dy] = 0, because |B(x,ρ)ΔB(c,ρ)|ρ^{−n} → 0 and 2P is symmetric about c.
+*The pair (w,σ).* If ‖T_v^*1‖_* ≤ C_T for all v, then ‖T_v‖_{w→σ} = ‖T_v^*‖_{σ→w} ≤ C_n(‖T_v^*‖_{CZ}+‖T_v^*1‖_*) ≤ C, while ‖A_𝒮‖_{w→σ} = ‖A_𝒮‖_{σ→w} = ∞.
+*T = S_j:* the kernel of S_j is −(mn−1)^{−1}∂_{x_j}|(x−y_1,…,x−y_m)|^{−mn+1}. So k_v = ∂_{x_j}q_v with |∇_yq_v(x,y)| ≤ C|x−y|^{−n}. For a smooth cut-off χ_ρ = χ(·/ρ), χ = 1 near 0, T_v^*χ_ρ(y)−T_v^*χ_ρ(y′) = −∫(q_v(x,y)−q_v(x,y′))∂_jχ_ρ(x)dx = O(|y−y′|/ρ) → 0 (ρ → ∞). So T_v^*1 = 0 modulo constants. ∎
 
-**6.2 (b).** Let N ≥ 3 and w_0, 𝒮_N, w(x) = w_0(x_2), 𝒮 be as in 4.3, σ = 1/w, Q_0 = [0,1)ⁿ. We know: ‖(R_1^{(i)})_v‖_{σ→w} ≤ CN^{1/2}2^N (i = 1, 2); all cubes of 𝒮 lie in Q_0, and ∫_{Q_0}(A_𝒮(σ1_{Q_0}))²w ≥ cN²4^Nσ(Q_0) (this is the test function used in [SL1, 8.3]); σ(Q_0)w(Q_0) ≤ [w]_{A_2} ≤ C4^N. Let σ^* = aσ1_{Q_0}, w^* = bw1_{Q_0} with ab = N^{−1}4^{−N}. Norms are monotone in both weights and are multiplied by (ab)^{1/2} if (σ,w) is replaced by (aσ,bw). So ‖(R_1^{(i)})_v‖_{σ^*→w^*} ≤ C, ‖A_𝒮‖_{σ^*→w^*} ≥ cN^{1/2}, and σ^*(Q_0)w^*(Q_0) ≤ C/N. For N ≥ N_0 we can choose a, b such that σ^*(Q_0) ≤ 1 and w^*(Q_0) ≤ 1.
+**7.2 (b).** Let N ≥ 3 and w_0, 𝒮_N, w(x) = w_0(x_2), 𝒮 be as in 4.3, σ = 1/w, Q_0 = [0,1)ⁿ. We know: ‖(R_1^{(i)})_v‖_{σ→w} ≤ CN^{1/2}2^N (i = 1, 2); all cubes of 𝒮 lie in Q_0, and ∫_{Q_0}(A_𝒮(σ1_{Q_0}))²w ≥ cN²4^Nσ(Q_0) (this is the test function used in [SL1, 8.3]); σ(Q_0)w(Q_0) ≤ [w]_{A_2} ≤ C4^N. Let σ^* = aσ1_{Q_0}, w^* = bw1_{Q_0} with ab = N^{−1}4^{−N}. Norms are monotone in both weights and are multiplied by (ab)^{1/2} if (σ,w) is replaced by (aσ,bw). So ‖(R_1^{(i)})_v‖_{σ^*→w^*} ≤ C, ‖A_𝒮‖_{σ^*→w^*} ≥ cN^{1/2}, and σ^*(Q_0)w^*(Q_0) ≤ C/N. For N ≥ N_0 we can choose a, b such that σ^*(Q_0) ≤ 1 and w^*(Q_0) ≤ 1.
 *Gluing.* Let σ^{(k)}, w^{(k)} be the translates of these weights for N = N_0+k to the cubes β_k = 16^ke_1+Q_0, k ≥ 1. [SL1, Lemma 5] (p = 2) gives τ > 0, bounded, such that for all linear operators T with ‖T‖_{L²→L²} ≤ B and |Th(x)|, |T^*h(x)| ≤ B dist(x,β)^{−n}‖h‖_1 for h supported in a cube β,
  ‖T‖_{Σσ^{(k)}+τ→Σw^{(k)}+τ} ≤ C(1+sup_k‖T‖_{σ^{(k)}→w^{(k)}}).
 The operators (R_1^{(i)})_v satisfy the assumption with one constant B, and their class is invariant under translations. So R_1^{(1)}, R_1^{(2)} are bounded for the pair (Σσ^{(k)}+τ,Σw^{(k)}+τ) of strictly positive, locally bounded weights. The union 𝒮 of the translated families is 8/3-Carleson, and ‖A_𝒮‖ ≥ c(N_0+k)^{1/2} for every k. ∎
 
-**6.3 (c).** Let N be the larger of the two norms. The proof of (B1), (B2) in 3.1 does not use the relation between the weights; for p_1 = p = 2, q = ∞, h = 1 it gives
- ‖(Σ_{R∈𝒮}⟨φσ⟩_R²1_R)^{1/2}‖_{L²(w)} ≤ CN‖φ‖_{L²(σ)}, ‖(Σ_{R∈𝒮}⟨ψw⟩_R²1_R)^{1/2}‖_{L²(σ)} ≤ CN‖ψ‖_{L²(w)}. (6.1)
-Let 𝒮 be finite and ½-thin. By the testing theorem for positive dyadic operators ([Tre]; [SL1, (8.2)]) and symmetry it is enough to show ‖Σ_{R∈𝒮,R⊂Q}⟨σ⟩_R1_R‖_{L²(w)} ≤ C(1+log₂(A/a))^{1/2}Nσ(Q)^{1/2} for Q ∈ 𝒟. Use 3.2 with c_R = ⟨σ⟩_R, H = 1+⌈log₂(A/a)⌉. By (3.4) and (6.1), φ = 1_Q, the cubes with g(R) < H give ≤ CH^{1/2}Nσ(Q)^{1/2}. For γ ≥ H and Y_γ = Σ_{g(R)=γ}⟨σ⟩_R1_R, as in 3.3,
+**7.3 (c).** Let N be the larger of the two norms. The proof of (B1), (B2) in 3.1 does not use the relation between the weights; for p_1 = p = 2, q = ∞, h = 1 it gives
+ ‖(Σ_{R∈𝒮}⟨φσ⟩_R²1_R)^{1/2}‖_{L²(w)} ≤ CN‖φ‖_{L²(σ)}, ‖(Σ_{R∈𝒮}⟨ψw⟩_R²1_R)^{1/2}‖_{L²(σ)} ≤ CN‖ψ‖_{L²(w)}. (7.1)
+Let 𝒮 be finite and ½-thin. By the testing theorem for positive dyadic operators ([Tre]; [SL1, (8.2)]) and symmetry it is enough to show ‖Σ_{R∈𝒮,R⊂Q}⟨σ⟩_R1_R‖_{L²(w)} ≤ C(1+log₂(A/a))^{1/2}Nσ(Q)^{1/2} for Q ∈ 𝒟. Use 3.2 with c_R = ⟨σ⟩_R, H = 1+⌈log₂(A/a)⌉. By (3.4) and (7.1), φ = 1_Q, the cubes with g(R) < H give ≤ CH^{1/2}Nσ(Q)^{1/2}. For γ ≥ H and Y_γ = Σ_{g(R)=γ}⟨σ⟩_R1_R, as in 3.3,
  ∫Y_γ²w ≤ 16Σ_{g(R)=γ}⟨σ⟩_R²w(R) ≤ 16AΣ_{g(R)=γ}σ(R) ≤ 32A2^{−γ}Σ_{R⊂Q}σ(R) ≤ 32(A/a)2^{−γ}Σ_{R⊂Q}⟨σ⟩_R²w(R) ≤ C(A/a)2^{−γ}N²σ(Q),
-the last step by (6.1). The sum of the square roots over γ ≥ H is ≤ CNσ(Q)^{1/2}. ∎
+the last step by (7.1). The sum of the square roots over γ ≥ H is ≤ CNσ(Q)^{1/2}. ∎
 
-## 7. Bearing on the question, and what stays open
+## 8. Bearing on the question, and what stays open
 
-The question of Lerner and Nazarov (Section 14 of [LN]: how much information is lost if operators are replaced by A_{𝒮,m}) has, for m ≥ 2, these answers. (1) For the whole class nothing is lost [SL1]. (2) For individual families the answer depends on the number of functions that carry no weight: with two such functions nothing is lost, for all pairs of weights, already for one operator; with one such function and f_1 weighted the loss is exactly the root of a logarithm in the one-weight case and unbounded for two weights; with none a power is lost, also in the class of multiple weights. (3) If the operators are cancellative in the weighted function (T(1,f_2,…,f_m) bounded), the two-weight loss is unbounded for every m, as in the linear case.
+The question of Lerner and Nazarov (Section 14 of [LN]: how much information is lost if operators are replaced by A_{𝒮,m}) has, for m ≥ 2, these answers. (1) For the whole class nothing is lost [SL1]. (2) For individual families the answer depends on the number of functions that carry no weight. *Two such functions* (m ≥ 3): nothing is lost, for all pairs of weights, already for one suitable operator. *One such function* (m = 2; R_1^{(1)}, R_1^{(2)}): exactly the root of a logarithm is lost in the one-weight case (n ≥ 2), and the loss is unbounded for two weights. *None* (multiple weights, diagonal case): a power is lost, with an exponent between 1/((m+1)p−1) and 1/(mp−1). (3) If the operators are cancellative in the weighted function (T(1,f_2,…,f_m) bounded), the two-weight loss is unbounded for every m, as in the linear case.
 
 **Open.** (O1) m = 2 and *all* bilinear Riesz transforms R_j^{(i)} (or n = 1): is the root of the logarithm needed? For f, g ≥ 0 let M(f,g) = sup_{Q∋x}⟨f⟩_Q⟨g⟩_Q. It is easy to see that sup_𝒮Σ_{R∈𝒮}⟨f⟩_R⟨g⟩_R|R| ≈ ‖M(f,g)‖_{L¹}, and for p_2 = ∞ the norm ‖T‖_{σ→w} is the supremum of ‖T^{*2}(φσ,ψw)‖_{L¹(dx)} over the unit balls of L^p(σ), L^{p′}(w), T^{*2} the adjoint in the second function. So nothing would be lost, for all pairs of weights, if
  ‖M(f,g)‖_{L¹(ℝⁿ)} ≤ CΣ_{i,j}‖(R_j^{(i)})^{*2}(f,g)‖_{L¹(ℝⁿ)} for all f, g ≥ 0.
-By Theorem 2(b) this is false if only j = 1 is used and n ≥ 2. (O2) The exact exponent in Theorem 3, and Setting II for all R_j^{(i)} together. (O3) Sharpness of the root in Theorem 2 for p_1 ≠ 2 or p_2 < ∞. (O4) Which finite families of m-linear homogeneous operators have the property of Theorem 1.
+By Theorem 2(b) this is false if only j = 1 is used and n ≥ 2. (O2) The exact exponents in Theorem 3, and Setting II for all R_j^{(i)} together: their kernels have no common zero (u,…,u), so (b) does not apply. (O3) Sharpness of the root in Theorem 2 for p_1 ≠ 2 or p_2 < ∞. (O4) Which finite families of m-linear homogeneous operators have the property of Theorem 1.
 
-## 8. Numerical check (not used)
+## 9. Numerical check (not used)
 
 `code_A/one_slot_check.py` (n = 1, m = 2, p = 2, p_2 = ∞, power weights w = |x|^{−1+ε} and the dual weight, ε = 0.4, 0.2, 0.1): the norm of R^{(2)}(·,v) for v = 1 is 1.45, 1.44, 1.46 (the linear operator does not see the weight), for v = −sgn x it is 14.8, 28.1, 54.8, that is, of the order [w]_{A_2} ≈ 1/ε; for the dual weight 12.0, 21.4, 40.1. This agrees with Theorem 2(a).
 
-## 9. Literature
+## 10. Literature
 
-[SL1] `targets/sparse-information-loss/constructor_A.md`: Theorem 1 (whole class), Theorem 3 (two weights, linear), Theorem 5(b) and Section 8.3 (the weight w_0), Theorem 6 (maximal function), Lemma 5 (gluing). [SL2] `targets/sparse-information-loss-2/constructor_A.md`: Lemma 1 (thinning), Corollary 3 (for R_1, n ≥ 2, the loss in L²(w) is exactly [w]^{1/2}).
-[LN] A. K. Lerner, F. Nazarov, *Intuitive dyadic calculus: the basics*, Expo. Math. 37 (2019), 225–265 (Lemma 6.3; Section 14 for the question). [CR] J. M. Conde-Alonso, G. Rey, Math. Ann. 365 (2016), 1111–1135 (pointwise sparse domination, also m-linear). [GT] L. Grafakos, R. H. Torres, *Multilinear Calderón–Zygmund theory*, Adv. Math. 165 (2002), 124–164. [LOPTT] A. K. Lerner, S. Ombrosi, C. Pérez, R. H. Torres, R. Trujillo-González, Adv. Math. 220 (2009), 1222–1264 (multiple weights). [DLP] W. Damián, A. K. Lerner, C. Pérez, J. Fourier Anal. Appl. 21 (2015), 161–181. [LMS] K. Li, K. Moen, W. Sun, J. Fourier Anal. Appl. 20 (2014), 751–765 (the bound max(1,p_i′/p) for multiple weights; here 1). [HL] T. Hytönen, K. Li, Proc. Amer. Math. Soc. 146 (2018), 2497–2507 (mixed bounds; (i) in 5.2 is of this type, with packing constants). [Buc] S. M. Buckley, Trans. Amer. Math. Soc. 340 (1993), 253–272. [Tre] S. Treil, *A remark on two weight estimates for positive dyadic operators*, Abel Symp. 9, Springer 2015, 185–195. [FS] C. Fefferman, E. M. Stein, Amer. J. Math. 93 (1971), 107–115.
+[SL1] `targets/sparse-information-loss/constructor_A.md`: Theorem 1 (whole class), Theorem 3 (two weights, linear), Theorem 5(b) and Section 8.3 (the weight w_0), Theorem 6 (maximal function), Lemma 5 (gluing). [SL2] `targets/sparse-information-loss-2/constructor_A.md`: Lemma 1 (thinning), Theorem 2(a), Corollary 3(b) (for R_1, n ≥ 2, the loss in L²(w) is exactly [w]^{1/2}). [SL3] `targets/sparse-information-loss-3/constructor_A.md`: Section 3 (the example for m = 1).
+[LN] A. K. Lerner, F. Nazarov, *Intuitive dyadic calculus: the basics*, Expo. Math. 37 (2019), 225–265 (Lemma 6.3; Section 14 for the question). [CR] J. M. Conde-Alonso, G. Rey, Math. Ann. 365 (2016), 1111–1135 (pointwise sparse domination, also m-linear). [GT] L. Grafakos, R. H. Torres, *Multilinear Calderón–Zygmund theory*, Adv. Math. 165 (2002), 124–164. [LOPTT] A. K. Lerner, S. Ombrosi, C. Pérez, R. H. Torres, R. Trujillo-González, Adv. Math. 220 (2009), 1222–1264 (multiple weights). [DLP] W. Damián, A. K. Lerner, C. Pérez, J. Fourier Anal. Appl. 21 (2015), 161–181. [LMS] K. Li, K. Moen, W. Sun, J. Fourier Anal. Appl. 20 (2014), 751–765 (the sharp power max(1,p_i′/p) of the characteristic for multiple weights). [Buc] S. M. Buckley, Trans. Amer. Math. Soc. 340 (1993), 253–272. [Tre] S. Treil, *A remark on two weight estimates for positive dyadic operators*, Abel Symp. 9, Springer 2015, 185–195.
 
 | Statement | Verdict |
 |---|---|
 | Theorem 1 | NEW AS FAR AS WE CAN TELL. We found no paper that bounds m-linear sparse operators by one or finitely many given m-linear operators. Domination of sparse operators by averages of *variable* Calderón–Zygmund operators is in [SL1]; the point here is one fixed convolution type operator and free functions. |
 | Theorem 2(a) | NEW AS FAR AS WE CAN TELL; principal cubes, level sets of averages and random signs are standard tools. |
 | Theorem 2(b) | NEW AS FAR AS WE CAN TELL, a consequence of the example in [SL1]. |
-| Theorem 3 | NEW AS FAR AS WE CAN TELL; the weights are the usual power weights, the bound by K is [LMS]. |
+| Theorem 3 | NEW AS FAR AS WE CAN TELL. (b) extends the example of [SL3, Section 3] to m ≥ 2. The bound of A_{𝒮,m} by a power of the characteristic alone is [LMS] (also [DLP]). |
 | Theorem 4 | (a) is a corollary of [SL1, Theorem 3]; (b), (c) NEW AS FAR AS WE CAN TELL. |
 
 Search (22 December 2026, arXiv abstracts and Crossref): "multilinear" with "sparse operators"/"lower bound"/"converse"/"necessary", "bilinear Riesz transforms", "multilinear Riesz transforms", "multilinear Muckenhoupt", "sharp weighted" multilinear, "two-weight" bilinear. No paper on this question was found; the search does not cover full texts.
 
-## 10. The steps an auditor should attack first
+## 11. The steps an auditor should attack first
 
 1. Section 2: that every term in (2.3) is ≥ 0 for *all* x and all y_1, y_4,…; formula (2.3) (the same signs in v_ε and u_ε); (2.4) for p < 1.
 2. 3.1: (B2), the adjoint D^t, the sign of (y_1−y_2)_1, the dual norms.
@@ -281,11 +312,13 @@ Search (22 December 2026, arXiv abstracts and Crossref): "multilinear" with "spa
 5. Lemma B: the kernel bound near s⃗ = 0; the partition with one or two dominating frequencies; that for |A| = 1 the output has x′-frequency ≈ 2^k.
 6. Proposition C: (4.3)–(4.5), especially the passage from boxes to intervals (a_I) and the count of the 𝒥_h; the type A = {1,2}.
 7. 4.3: that [SL1, 8.3, Theorem 6] give ‖M‖ ≤ C2^N for w_0 and for 1/w_0, and the lower bound cN2^N for the sparse operator.
-8. Lemma D: (4.6), the blocks 𝒦_b, the uniformity in ε; the fine scales.
-9. 5.2: Step 1 (which operator, which functions), (ii) (supports of G_R, G_R^♭), (5.1) and the exponents.
-10. 6.2: the normalization of the masses and the use of the gluing lemma for all v at once.
+8. 5.2: the tail in Lemma D(ii), the exponents κ, κr, 1/p′; that (5.1) needs only one cube.
+9. 5.3: ⟨φσ⟩_R ≤ 2⟨f_G⟩_R and ϖ(F) = G for π(R) = F ⊊ ϖ(R) = G; the sum of ‖φ_G‖^r.
+10. 6.1–6.2: (6.2), (6.3), the three cases for [w]_{A_r}.
+11. 6.4: the kernel bound when at least one variable is separated; the exponent of J in B2 for |𝒜| = 1; the use of K(u,…,u) = 0 in B3; the local claim B1.
+12. 7.2: the normalization of the masses and the use of the gluing lemma for all v at once. 7.1: T_v^*1 = 0 for the sums S_j.
 
-## 11. Proposed text for the sheet
+## 12. Proposed text for the sheet
 
 ```latex
 \begin{theorem}[$m$-linear sparse operators]\label{t:mlin}
@@ -295,21 +328,21 @@ $($a$)$ Let $m\ge3$, $0<p<\infty$, $1<p_2,p_3\le\infty$. For all pairs of weight
 
 $($b$)$ Let $m=2$, $1<p<\infty$, $w\in A_p$, and let $N(w)$ be the larger of the norms of $R_1^{(1)}$, $R_1^{(2)}$ from $L^p(w)\times L^\infty$ to $L^p(w)$. Then $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C(\log(e+[w]_{A_p}))^{1/2}N(w)$. For $n\ge2$, $p=2$ the power $\frac12$ of the logarithm is sharp. For two weights the loss is unbounded.
 
-$($c$)$ Let all functions carry the weight: $w\in A_{2m}$, norms $L^{2m}(w)\times\dots\times L^{2m}(w)\to L^2(w)$, $N(w)=\max_i\|R_1^{(i)}\|$. The best $\gamma$ in $\|\mathcal A_{\mathcal S,m}\|\le C[w]_{A_{2m}}^{\gamma}N(w)$ satisfies $\frac1{2(2m-1)}\le\gamma\le\gamma_m$ for $n\ge2$, where $\gamma_2=\frac13$, $\gamma_3=\frac5{16}$, $\gamma_m=\frac2{2m-1}$ for $m\ge4$.
+$($c$)$ Let all functions carry the weight: $m\ge2$, $1<p<\infty$, $w\in A_{mp}$, norms $L^{mp}(w)\times\dots\times L^{mp}(w)\to L^p(w)$. Then $\|\mathcal A_{\mathcal S,m}\|\le C(\log(e+[w]_{A_{mp}}))^{1/2}[w]_{A_{mp}}^{1/(mp-1)}\max(\|R_1^{(1)}\|,\|R_1^{(2)}\|)$. If the kernels of finitely many $m$-linear homogeneous Calder\'on--Zygmund operators $T_i$ have a common zero of the form $(u,\dots,u)$, $u\ne0$ $($for $R_1^{(1)},\dots,R_1^{(m)}$, $n\ge2$: $u=e_2)$, then at least the factor $[w]_{A_{mp}}^{1/((m+1)p-1)}$ can be lost against $\max_i\|T_i\|$.
 
 $($d$)$ For every $m\ge1$ there are $\sigma,w$ and $\mathcal S$ such that $\mathcal A_{\mathcal S,m}$ is unbounded from $L^2(\sigma)\times L^\infty\times\dots\times L^\infty$ to $L^2(w)$, but all $m$-linear Calder\'on--Zygmund operators $T$ with $T(1,f_2,\dots,f_m)$ bounded modulo constants by $C\prod\|f_i\|_\infty$ are bounded, for instance all $R_j^{(1)}$.
 \end{theorem}
 
-\noindent So for one weighted function and the operators $R_1^{(i)}$, $n\ge2$, $p=2$, the largest loss is $[w]_{A_2}^{1/2}$ for $m=1$, $(\log[w]_{A_2})^{1/2}$ for $m=2$, and a constant for $m\ge3$.
+\noindent So for one weighted function and the operators $R_1^{(i)}$, $n\ge2$, $p=2$, the largest loss is $[w]_{A_2}^{1/2}$ for $m=1$, $(\log[w]_{A_2})^{1/2}$ for $m=2$, and a constant for $m\ge3$. If all functions carry the weight and $p=2$, the best exponent of $[w]_{A_{2m}}$ is between $\frac1{2m+1}$ and $\frac1{2m-1}$ for $m\ge2$.
 
 \medskip\noindent\emph{Ideas of the proof.} \emph{$($a$)$.} The kernel of $D=R_1^{(3)}-R_1^{(2)}$ is $(y_2-y_3)_1\,|(x-y_1,\dots,x-y_m)|^{-mn-1}$; its sign does not depend on $x$ and $y_1$. Take disjoint sets $E_R\subset R$ and $G_R\subset R-2\ell(R)e_1$ of measure at least $c|R|$, independent signs $\varepsilon_R$, and
 $v=\sum\varepsilon_R\langle f_2\rangle_R1_{E_R}$, $u=\sum\varepsilon_R\langle f_3\rangle_R1_{G_R}$. The mean value of $D(\varphi\sigma,v,u,f_4,\dots)$ over the signs is $\sum_R\langle f_2\rangle_R\langle f_3\rangle_RD(\varphi\sigma,1_{E_R},1_{G_R},f_4,\dots)\ge c\,\mathcal A_{\mathcal S,m}(\varphi\sigma,f_2,\dots,f_m)$ at every point, and $|v|\le Mf_2$, $|u|\le CMf_3$.
 \emph{$($b$)$.} One free function gives with random signs the square function $(\sum\langle f\rangle_R^21_R)^{1/2}$ instead of the sum, on $L^p(w)$ and on the dual space. In a level set of the averages the cubes that are contained in more than $C\log[w]_{A_p}$ larger ones are negligible; for the others the Cauchy--Schwarz inequality costs the root of the logarithm. For sharpness let $w$ depend on $x_2$ only.
-At frequency $2^k$ in the other variables the operators are averages at the scale $2^{-k}$ in $x_2$, and a bounded function gives only Carleson sequences in $\ell^2$; then the one-dimensional weight of Theorem~\ref{t:one} is an example. \emph{$($c$)$.} $w^{-1/(2m-1)}=|x_2|^{-1+\varepsilon}$; the norms are $\varepsilon^{-m}$ for the sparse operator and at most $C\varepsilon^{-m+1/2}$ for $R_1^{(i)}$.
+At frequency $2^k$ in the other variables the operators are averages at the scale $2^{-k}$ in $x_2$, and a bounded function gives only Carleson sequences in $\ell^2$; then the one-dimensional weight of Theorem~\ref{t:one} is an example. \emph{$($c$)$.} The upper bound is proved in the same way; the free function costs the norm of the maximal function on $L^{mp}(w)$. For the lower bound $\sigma=w^{-1/(mp-1)}$ has a core of mass one and mass $1/J$ on each of $J$ dyadic annuli, and $w$ has peaks at the points $2^{-i}u$, which do not see the core. The norms are at most $CJ^m$ for the $T_i$ and at least $cJ^{m+1}$ for the sparse operator, and $[w]_{A_{mp}}\approx J^{(m+1)p-1}$.
 \emph{$($d$)$.} For fixed bounded $f_2,\dots,f_m$ the operator $T(\cdot,f_2,\dots,f_m)$ is linear, and Theorem~\ref{t:two} applies. $\square$
 
-\noindent\emph{Credit.} Multilinear Calder\'on--Zygmund operators: Grafakos and Torres \cite{GT02}; multiple weights: Lerner, Ombrosi, P\'erez, Torres and Trujillo-Gonz\'alez \cite{LOPTT}; the bound $[w]_{A_{2m}}$ in (c) without $N(w)$: Li, Moen and Sun \cite{LMS14}. New as far as we can tell: the theorem.
-\emph{Open:} the exponent in (c); whether the logarithm in (b) is needed for all bilinear Riesz transforms together. The last question has a positive answer to ``nothing is lost'' if $\|\sup_{Q\ni x}\langle f\rangle_Q\langle g\rangle_Q\|_{L^1}\le C\sum_{i,j}\|(R_j^{(i)})^{*2}(f,g)\|_{L^1}$ for all $f,g\ge0$, where $*2$ is the adjoint in the second function.
+\noindent\emph{Credit.} Multilinear Calder\'on--Zygmund operators: Grafakos and Torres \cite{GT02}; multiple weights: Lerner, Ombrosi, P\'erez, Torres and Trujillo-Gonz\'alez \cite{LOPTT}; the sharp bounds of $\mathcal A_{\mathcal S,m}$ by the characteristic alone: Li, Moen and Sun \cite{LMS14}. New as far as we can tell: the theorem.
+\emph{Open:} the exponent in (c); whether the logarithm in (b) is needed for all bilinear Riesz transforms together. It is not needed if $\|\sup_{Q\ni x}\langle f\rangle_Q\langle g\rangle_Q\|_{L^1}\le C\sum_{i,j}\|(R_j^{(i)})^{*2}(f,g)\|_{L^1}$ for all $f,g\ge0$, where $*2$ is the adjoint in the second function.
 
 \bibitem{GT02} L.~Grafakos, R.~H. Torres, \emph{Multilinear Calder\'on--Zygmund theory}, Adv.\ Math.\ \textbf{165} (2002), 124--164; DOI 10.1006/aima.2001.2028.
 \bibitem{LOPTT} A.~K. Lerner, S.~Ombrosi, C.~P\'erez, R.~H. Torres, R.~Trujillo-Gonz\'alez, \emph{New maximal functions and multiple weights for the multilinear Calder\'on--Zygmund theory}, Adv.\ Math.\ \textbf{220} (2009), 1222--1264; DOI 10.1016/j.aim.2008.10.014.

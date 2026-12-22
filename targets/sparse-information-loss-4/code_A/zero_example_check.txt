@@ -1,0 +1,5 @@
+/agent/repos/nazarov-problems/targets/sparse-information-loss-4/code_A/zero_example_check.py:23: RuntimeWarning: divide by zero encountered in power
+  s0=np.where(a<=2.0**-J,2.0**J,np.where(a<=1,np.maximum(1/(J*np.maximum(a,1e-300)),2.0**-J*a**-2.0),1.0/J))
+J=6 n=139 norm>= 74  /J^2=2.05 | sparse>= 87 /J^3=0.403 | ratio/J=0.196  (2s)
+J=8 n=227 norm>= 147  /J^2=2.29 | sparse>= 265 /J^3=0.517 | ratio/J=0.226  (10s)
+J=12 n=451 norm>= 359  /J^2=2.5 | sparse>= 1.08e+03 /J^3=0.626 | ratio/J=0.251  (187s)

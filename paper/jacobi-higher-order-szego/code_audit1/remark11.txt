@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(a) theta_0=2 pi/7, mu(x_0)=8, A(2cos 3theta_0)=11.49: (E/t^6 for alpha, E/t^8 for alpha') = [('2.895', '6.806'), ('2.895', '1.701')]
+(a) theta_0=2 pi/5, mu(x_0)=8, A(2cos 3theta_0)=8181.0: (E/t^6 for alpha, E/t^8 for alpha') = [('1728.0', '1.993'), ('1728.0', '0.4984')]
+(b) theta_0=2 pi/5, mu(2)=4, mu(x_0)=6: (E/(t^2 s^4) for alpha, E/(t^8+s^6) for alpha') = [('1.369e+5', '4228.0'), ('1.348e+5', '4308.0')]
+(b) theta_0=3 pi/7, mu(2)=6, mu(x_0)=4: (E/(t^2 s^4) for alpha, E/(t^8+s^6) for alpha') = [('1.923e+5', '5946.0'), ('1.921e+5', '6057.0')]

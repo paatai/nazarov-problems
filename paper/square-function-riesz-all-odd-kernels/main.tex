@@ -88,7 +88,7 @@ Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that the following cond
 \end{equation}
 If $s\in\Z$: the measures of balls satisfy $\mu(B(x,r))\le Cr^s$, and a similar condition holds for the \emph{Jones energy}, in which the integrand of \eqref{eq:wolff} is multiplied by the squares of the $\beta$-numbers of $\mu|_Q$; see \eqref{eq:jones} for an equivalent form.
 \end{itemize}
-The left side of \eqref{eq:wolff} is the \emph{Wolff energy} of $\mu|_Q$. Clearly (i) implies (ii), and (ii) implies (iii) by a direct argument with random signs. That (iii) implies (iv) is proved in \cite[Theorems~1.1 and~1.2]{JNT18} by compactness. That (iv) implies (i) is due to Mateu, Prat and Verdera \cite{MPV05} for $s\notin\Z$ (see \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on \cite{GS19} for $s\in\Z$. The authors of \cite{JNT18} write (p.~6 of the arXiv version): ``Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)''
+The left side of \eqref{eq:wolff} is the \emph{Wolff energy} of $\mu|_Q$. Clearly (i) implies (ii), and (ii) implies (iii) by a direct argument with random signs \cite[Section~1.4]{JNT18}. That (iii) implies (iv) is proved in \cite[Theorems~1.1 and~1.2]{JNT18} by compactness. That (iv) implies (i) is due to Mateu, Prat and Verdera \cite{MPV05} for $s\notin\Z$ (see \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on \cite{GS19} for $s\in\Z$. The authors of \cite{JNT18} write (p.~6 of the arXiv version): ``Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)''
 
 Such proofs were given for $0<s\le1$ in \cite{SFD}. Here we treat $1<s<d$. For $s>1$ the method of \cite{SFD} does not work, because the symmetrization of the Riesz kernel changes sign. We replace it by the quadratic forms that were introduced in \cite{RSF}.
 
@@ -120,7 +120,7 @@ Let $1<s<d$. The pair $(s,d)$ is \emph{positive} if there is a kernel $B$ of ord
 \end{enumerate}
 \end{definition}
 
-The kernel $T_s$ itself satisfies (A1), but not (A2); its form is $|\Kf_s*\nu(x)|^2$, and it gives nothing new. In \cite[Theorem~1.1]{RSF} there is an explicit kernel $B^\sharp$ with (A1) and (A2) for all $1<s<d$. Its multipliers are non-negative if and only if $\min(s,d-s)\le s_d$, where $s_d=\infty$ for $d\le11$ and $s_d\in(3,6)$ decreases to $3$ for $d\ge12$ \cite[Theorem~1.2 and Corollary~1.3]{RSF}. The first theorem gives more pairs. Let $\Sigma$ be the set of the $26$ pairs
+The kernel $T_s$ itself satisfies (A1), but not (A2); its form is $|\Kf_s*\nu(x)|^2$, and it gives nothing new. The explicit kernel in \cite[(1.2)]{RSF}, divided by $2(s-1)$, is a kernel $B^\sharp$ that satisfies (A1) and (A2) for all $1<s<d$. Its multipliers are non-negative if and only if $\min(s,d-s)\le s_d$, where $s_d=\infty$ for $d\le11$ and $s_d\in(3,6)$ decreases to $3$ for $d\ge12$ \cite[Theorem~1.2 and Corollary~1.3]{RSF}; these pairs are called \emph{good}. If $\min(s,d-s)<s_d$, then $B^\sharp$ satisfies (A3) \cite[proof of Lemma~4.5]{RSF}, so $(s,d)$ is positive. The first theorem gives more pairs. Let $\Sigma$ be the set of the $26$ pairs
 \begin{equation}\label{eq:Sigma}
 \begin{gathered}
 (15,56),\ (17,56),\ (19,56),\ (21,53),\ (23,53),\ \dots,\ (35,53),\ (37,53),\ (43,57),\\
@@ -158,7 +158,7 @@ Let $s\ge62$ and $d-s\ge36$, or $s\ge32$ and $d-s\ge60$ \textup($s$ real, $d$ an
 So there is no sequence of positive pairs for which $s$ and $d-s$ both tend to infinity. Theorem~\ref{thm:limit} is a statement about the method; it is no evidence against the results below for the pairs that it excludes.
 
 \subsection{From the square function and from the Riesz transform to all odd kernels}\label{ss:odd}
-A measure $\nu$ has \emph{growth} $\Lambda$ if $\nu(B(x,r))\le\Lambda r^s$ for all $x\in\R^d$ and $r>0$. For an integer $M\ge1$ let $\cK(s,M)$ be the class of all odd functions $K\in C^M(\R^d\setminus\{0\})$ with $|\partial^\alpha K(x)|\le|x|^{-s-|\alpha|}$ for $|\alpha|\le M$. The letter $C$ denotes positive constants that depend only on $d$, $s$ and $\ph$ and may change from line to line; other dependences are indicated. (For every positive pair we fix one kernel $B$ as in Definition~\ref{def:positive}, so constants that depend on $B$ depend on $d$ and $s$.)
+A measure $\nu$ has \emph{growth} $\Lambda$ if $\nu(B(x,r))\le\Lambda r^s$ for all $x\in\R^d$ and $r>0$. For an integer $M\ge1$ let $\cK(s,M)$ be the class of all real-valued odd functions $K\in C^M(\R^d\setminus\{0\})$ with $|\partial^\alpha K(x)|\le|x|^{-s-|\alpha|}$ for $|\alpha|\le M$. The letter $C$ denotes positive constants that depend only on $d$, $s$ and $\ph$ and may change from line to line; other dependences are indicated. (For every positive pair we fix one kernel $B$ as in Definition~\ref{def:positive}, so constants that depend on $B$ depend on $d$ and $s$.)
 
 \begin{theorem}\label{thm:ineq}
 Let $1<s<d$ and let $(s,d)$ be positive. There is an integer $M=M(d,s)$ such that for every finite measure $\nu$ with growth $\Lambda$, every $\delta>0$ and every $K\in\cK(s,M)$
@@ -186,10 +186,10 @@ Let $s\in(0,d)$ be non-integer, and let $\ph\in C^\infty([0,\infty))$ be non-inc
 and \eqref{eq:mainS} holds for every $K\in\cK(s,1)$ and $\delta>0$.
 \end{theorem}
 
-Let $\mu$ be a measure without atoms such that $\cS_\mu$ is bounded on $L^2(\mu)$ with norm $N$. As in the proof of Corollary~\ref{cor:odd} we obtain \eqref{eq:wolff} with the constant $CN^2$ and the boundedness of all singular integrals with kernels in $\cK(s,1)$. The estimate \eqref{eq:nonint} is not new: even without the last term it is contained in \cite[Theorem~3.1]{JNT18}, where it is proved by contradiction, with weak limits of measures. We give a short proof without compactness.
+Let $\mu$ be a measure without atoms such that $\cS_\mu$ is bounded on $L^2(\mu)$ with norm $N$. As in the proof of Corollary~\ref{cor:odd} we obtain \eqref{eq:wolff} with the constant $CN^2$ and the boundedness of all singular integrals with kernels in $\cK(s,1)$. The estimate \eqref{eq:nonint} is not new: even without the last term it is contained in \cite[Theorem~3.1 and~(2.3)]{JNT18}, where it is proved by contradiction, with weak limits of measures. We give a short proof without compactness.
 
 \subsection{Consequences for measures with bounded Riesz transform}\label{ss:conseq}
-For good pairs, that is, those for which the kernel $B^\sharp$ has non-negative multipliers, several questions on measures with bounded $s$-Riesz transform are answered in \cite{RSF}. The proofs there use only the properties (A1)--(A3). So they hold for all positive pairs. We state the results in detail, because the hypotheses differ. Let $W^\mu(x)=\int_0^\infty(\mu(B(x,r))r^{-s})^2\frac{dr}r$; the condition \eqref{eq:wolff} says that $\int_QW^{\mu|_Q}\,d\mu\le C\mu(Q)$. For a compact set $E$ let $\gamma_{s,+}(E)=\sup\mu(E)$, where the supremum is taken over the measures $\mu$ with $\supp\mu\subset E$ and $\|\Kf_s*\mu\|_{L^\infty(\R^d)}\le1$, and let $C_{\alpha,p}$ be the Riesz capacity, defined as in \cite[Section~1.1]{RSF}. For a kernel $B$ with (A2), a finite measure $\nu$ with growth and $\delta>0$ let
+For good pairs several questions on measures with bounded $s$-Riesz transform are answered in \cite{RSF}. Of the kernel $B^\sharp$ the proofs there use only (A1), (A2) and lower bounds for the multipliers that follow from (A3). So they hold for all positive pairs. We state the results in detail, because the hypotheses differ. Let $W^\mu(x)=\int_0^\infty(\mu(B(x,r))r^{-s})^2\frac{dr}r$; the condition \eqref{eq:wolff} says that $\int_QW^{\mu|_Q}\,d\mu\le C\mu(Q)$. For a compact set $E$ let $\gamma_{s,+}(E)=\sup\mu(E)$, where the supremum is taken over the measures $\mu$ with $\supp\mu\subset E$ and $\|\Kf_s*\mu\|_{L^\infty(\R^d)}\le1$, and let $C_{\alpha,p}$ be the Riesz capacity, defined as in \cite[Section~1.1]{RSF}. For a kernel $B$ with (A2), a finite measure $\nu$ with growth and $\delta>0$ let
 \begin{equation}\label{eq:Q}
 \cQ_{x,\delta}(\nu)=\iint_{|x-y|>\delta,\,|x-z|>\delta}B_x(y,z)\,d\nu(y)\,d\nu(z).
 \end{equation}
@@ -202,10 +202,9 @@ Let $1<s<d$ and let $(s,d)$ be positive with the kernel $B$. The constants $C$ d
 \item[(c)] Let $s=n$ be an integer, let $E\subset\R^d$ be $\cH^n$-measurable with $\cH^n(E)<\infty$, and let $R^n_\mu$ be bounded on $L^2(\mu)$ for $\mu=\cH^n|_E$. Then $E$ is $n$-rectifiable.
 \item[(d)] Let $s=n$ be an integer and let $\mu$ be a measure without atoms. Then $R^n_\mu$ is bounded on $L^2(\mu)$ if and only if there is a constant $C'$ such that $\mu(B(x,r))\le C'r^n$ for all balls and for every cube $Q$
 \begin{equation}\label{eq:jones}
-\int_Q\int_0^\infty\beta_{\mu|_Q}(x,r)^2\,\frac{\mu(Q\cap B(x,r))}{r^n}\,\frac{dr}r\,d\mu(x)\le C'\mu(Q),\quad
-\beta_\mu(x,r)^2=\inf_L\frac1{r^n}\int_{B(x,r)}\Bigl(\frac{\operatorname{dist}(y,L)}r\Bigr)^2d\mu(y),
+\int_Q\int_0^\infty\beta_{\mu|_Q}(x,r)^2\,\frac{\mu(Q\cap B(x,r))}{r^n}\,\frac{dr}r\,d\mu(x)\le C'\mu(Q);
 \end{equation}
-where $L$ runs through the affine $n$-planes.
+here $\beta_\nu(x,r)^2=\inf_Lr^{-n-2}\int_{B(x,r)}\dist(y,L)^2\,d\nu(y)$, where $L$ runs through the affine $n$-planes.
 \item[(e)] Let $s$ be an integer or not. For every finite measure $\nu$ with growth $\Lambda$, every $\delta>0$ and $x\in\R^d$ we have $\cQ_{x,\delta}(\nu)\ge0$, and $\bigl|\int\cQ_{x,\delta}(\nu)\,d\nu(x)-\int|R^s_\delta\nu|^2\,d\nu\bigr|\le C\Lambda^2\nu(\R^d)$. For a measure $\mu$ without atoms $R^s_\mu$ is bounded on $L^2(\mu)$ if and only if there is a constant $C'$ such that $\mu(B(x,r))\le C'r^s$ for all balls and $\sup_{\delta>0}\int_Q\cQ_{x,\delta}(\mu|_Q)\,d\mu(x)\le C'\mu(Q)$ for every cube $Q$.
 \end{enumerate}
 \end{theorem}
@@ -213,7 +212,7 @@ where $L$ runs through the affine $n$-planes.
 For good pairs these are Theorems~1.4, 1.6(b),(c) and~1.7 of \cite{RSF}. We recall the questions behind them; for the history see \cite[Sections~1.1, 1.6 and~1.7]{RSF}. Part (a) is, for positive pairs, the conjecture of Mateu, Prat and Verdera \cite{MPV05,JNT18} and the question of Eiderman, Nazarov and Volberg \cite[end of Section~11]{ENV10} on capacities; it also answers the question of Jaye and Nazarov \cite[p.~3]{JN16} whether the boundedness of all homogeneous odd kernels implies \eqref{eq:wolff}. Part (b) is the qualitative form of the conjecture, asked for in \cite{ENV14,JN19}. Part (c) concerns the question of Nazarov, Tolsa and Volberg \cite[p.~3]{NToV14b} whether their theorem in codimension one extends to higher codimension. Parts (d) and (e) are two answers, for positive pairs, to the remark of Nazarov and Volberg \cite[p.~281]{NV08} that no higher dimensional analogue is known of the criterion with the Menger curvature for the Cauchy transform.
 
 \subsection{In which sense the proofs are direct}\label{ss:direct}
-The proof of Theorem~\ref{thm:ineq} uses the quadratic form of a positive kernel, Plancherel's theorem in the variable $\log|x-y|$, and an algebraic identity for vector fields on the space of triangles. No energy, no plane or surface that approximates the measure, no stopping time and no compactness argument occurs. The only quantity between $S_\nu$ and $T_{K,\delta}\nu$ is $\int|R^s_\delta\nu|^2\,d\nu$. For Corollary~\ref{cor:odd} the $T1$ theorem is used. For the pairs that are not good the existence of the positive kernel rests on finite exact computations. By Theorem~\ref{thm:conseq} and \cite{GS19,MPV05} the boundedness of $R^s_\mu$ is, for positive pairs, equivalent to (iv); this is not used for Theorem~\ref{thm:ineq}. The proof of Theorem~\ref{thm:nonint} is of another kind: it goes through the Wolff energy, so it does not answer the question of \cite{JNT18}.
+The proof of Theorem~\ref{thm:ineq} uses the quadratic form of a positive kernel, Plancherel's theorem in the variable $\log|x-y|$, and an algebraic identity for vector fields on the space of triangles. No energy, no plane or surface that approximates the measure, no stopping time and no compactness argument occurs. The only quantity between $S_\nu$ and $T_{K,\delta}\nu$ is $\int|R^s_\delta\nu|^2\,d\nu$. For Corollary~\ref{cor:odd} the $T1$ theorem is used. If $\min(s,d-s)<s_d$, in particular if $d\le11$ or $\min(s,d-s)\le3$, then one can take $B=B^\sharp$, and no computer is needed; for the other pairs the existence of the positive kernel rests on finite exact computations. By Theorem~\ref{thm:conseq} and \cite{GS19,MPV05} the boundedness of $R^s_\mu$ is, for positive pairs, equivalent to (iv); this is not used for Theorem~\ref{thm:ineq}. The proof of Theorem~\ref{thm:nonint} is of another kind: it goes through the Wolff energy, so it does not answer the question of \cite{JNT18}.
 
 \subsection{What was known}\label{ss:known}
 The implications between (i), (ii) and (iii) are known for all $s$ through (iv), as explained above. In some cases it was also known that the Riesz transform alone implies (i), again through (iv): for $0<s<1$ \cite{MPV05}, for $d-1<s<d$ \cite{JNRT20} and for $s=d-1$ \cite[Corollary~1.4]{DT26}; for good pairs it follows from \cite{RSF} and \cite{GS19,MPV05}. For Ahlfors--David regular measures and integers $s$ it follows from uniform rectifiability, by \cite{DS91} and, for $1<s<d-1$, the unrefereed preprint \cite{UR26}. For $0<s\le1$ direct proofs are in \cite{SFD}.
@@ -222,7 +221,7 @@ For $s>1$ the function $\Cyc T_s$ changes sign \cite{MPV05}, and Farag \cite{Far
 
 The use of symmetric functions as dual certificates against three-point kernels is modelled on the three-point bounds for spherical codes and energies of Bachoc and Vallentin \cite{BV08} and Cohn and Woo \cite{CW12}.
 
-As far as we know, the following is new: Theorems~\ref{thm:range}, \ref{thm:duality}, \ref{thm:limit} and~\ref{thm:ineq}, the direct proofs of (iii)$\Rightarrow$(i) and (ii)$\Rightarrow$(i) for $s>1$; Theorem~\ref{thm:conseq} for the pairs that are not good; and the proof of Theorem~\ref{thm:nonint}, in which all scales are compared through the number of the eigenvalues of $B_t(x)$ near $1$ (see below), without a condition on the density.
+As far as we know, the following is new: Theorems~\ref{thm:range} and~\ref{thm:conseq} for the pairs that are not good; Theorems~\ref{thm:duality}, \ref{thm:limit} and~\ref{thm:ineq}, and with the last one the direct proofs of (iii)$\Rightarrow$(i) and (ii)$\Rightarrow$(i) for $s>1$; and the proof of Theorem~\ref{thm:nonint}, in which all scales are compared through the number of the eigenvalues of $\Xi_t(x)$ near $1$ (see below), without a condition on the density.
 
 \subsection{Idea of the proofs}\label{ss:idea}
 \emph{Positive kernels.} If a kernel $B$ is a finite sum of monomials $P^aQ^bR^c$, then its multipliers are finite sums of products of Gamma functions, and for integer exponents they are a common positive factor times a polynomial in $l(l+d-2)$ and $\tau^2$. Integration over additional variables, $B(P,Q,R)\mapsto\iint B(P+|a|^2,Q+|b|^2,R+|a-b|^2)$ with a suitable measure on the pairs $(a,b)$, lowers the order and the dimension by a real number $j\ge1$ and an integer $\ge j$. With the duality, one kernel of order $13$ that is positive in all high dimensions gives all pairs with $\min(s,d-s)\le13$.
@@ -235,17 +234,17 @@ As far as we know, the following is new: Theorems~\ref{thm:range}, \ref{thm:dual
 \]
 for central $\lambda$. It follows that a smooth form $F$ at one scale is harmless if the integrals of $F$ and of $F\log\area$ against $\area^{s-3}\,dP\,dQ\,dR$ vanish. For integer $s$ the first integral is the integral over triangles in an $s$-plane, the second one its derivative in $s$. (3) For odd kernels both integrals vanish by symmetry, also after the reduction of two scales to one. This gives \eqref{eq:mainR}. (4) For \eqref{eq:mainS} the square function controls the low frequencies in $\log\frac pq$ of the Riesz form, and the rest is absorbed.
 
-\emph{Non-integer $s$.} Let $\alpha(x,t)$ be a smooth version of $\nu(B(x,t))t^{-s}$. Its logarithmic derivative is $\tr B_t(x)-s$ with a matrix $B_t(x)\ge0$, and $I-B_t$ is, up to a factor, the derivative of $R_t\nu$. If $R_t\nu$ is small near $x$, then every direction that $\nu$ has near $x$ at much smaller scales is an eigenvector of $B_t(x)$ with eigenvalue close to $1$. So $\nu$ has an integer dimension near $x$, and if $s$ is not an integer, then the density increases or decreases geometrically and can be absorbed.
+\emph{Non-integer $s$.} Let $\alpha(x,t)$ be a smooth version of $\nu(B(x,t))t^{-s}$. Its logarithmic derivative is $\tr \Xi_t(x)-s$ with a matrix $\Xi_t(x)\ge0$, and $I-\Xi_t$ is, up to a factor, the derivative of $R_t\nu$. If $R_t\nu$ is small near $x$, then every direction that $\nu$ has near $x$ at much smaller scales is an eigenvector of $\Xi_t(x)$ with eigenvalue close to $1$. So $\nu$ has an integer dimension near $x$, and if $s$ is not an integer, then the density increases or decreases geometrically and can be absorbed.
 
 \subsection{What stays open}\label{ss:open}
-Pairs that are not listed in Theorem~\ref{thm:range} satisfy $s>13$, $d-s>13$ and $d\ge52$. For those in Theorem~\ref{thm:limit} there is no positive kernel; for the others we do not know. For all these pairs proofs of (iii)$\Rightarrow$(ii) or (ii)$\Rightarrow$(i) that avoid the energies are open, and for integers $s$ we also know no proof without compactness. For these pairs the statements of Theorem~\ref{thm:conseq} are open as well, with the exceptions named in \cite[Section~1.8]{RSF}. Theorem~\ref{thm:limit} does not exclude kernels whose form is non-negative only for (positive) measures, nor arguments with more than three points.
+Pairs that are not listed in Theorem~\ref{thm:range} satisfy $s>13$, $d-s>13$ and $d\ge52$; the first integer pairs among them are $d=54$, $20\le s\le34$. The numbers in Theorem~\ref{thm:range} reflect the computations that we have made; we do not claim that they are optimal. For the pairs in Theorem~\ref{thm:limit} there is no positive kernel; for the others we do not know. For all pairs that are not listed, integer or not, proofs of (iii)$\Rightarrow$(ii) or (ii)$\Rightarrow$(i) that avoid the energies are open. For integers $s$ and general measures we also know no proof without compactness. The statements of Theorem~\ref{thm:conseq} are open for these pairs, too; for integers $s$ special cases of (c) and (d) are known, see \cite[Sections~1.7 and~1.8]{RSF}. Theorem~\ref{thm:limit} does not exclude kernels whose form is non-negative only for (positive) measures, nor arguments with more than three points.
 
 \subsection{Plan of the paper}
 Sections~\ref{s:kernels}--\ref{s:cert} contain the kernels, the change of dimension, the duality and the proof of Theorem~\ref{thm:range}. Theorem~\ref{thm:limit} is proved in Section~\ref{s:limit} and Theorem~\ref{thm:conseq} in Section~\ref{s:conseq}. Sections~\ref{s:averages}--\ref{s:scales} contain the proof of Theorem~\ref{thm:ineq}, which uses only Definition~\ref{def:positive} and Section~\ref{ss:mult}. Section~\ref{s:nonint} is independent of the other sections. Sections and theorems of \cite{RSF,SFD} are quoted from these papers; for papers with an arXiv number, theorems, sections and pages are quoted from the arXiv version.
 
 \section{Kernels of three points}\label{s:kernels}
 
-$S=S^{d-1}$ is the unit sphere with its surface measure $\sigma$, $e\in S$ is a fixed vector, and $\hat u=u/|u|$. Let $P_l$ be the zonal polynomial of degree $l$ for $\R^d$ with $P_l(1)=1$ (Gegenbauer polynomial; $P_l(\cos\theta)=\cos l\theta$ for $d=2$); so $|P_l|\le1$ on $[-1,1]$. For a kernel $B$ of order $s$ let
+In Sections~\ref{s:kernels}--\ref{s:limit} there are no measures with growth, and the letter $\Lambda$ stands for the variable of the polynomials in Corollary~\ref{cor:pol}. $S=S^{d-1}$ is the unit sphere with its surface measure $\sigma$, $e\in S$ is a fixed vector, and $\hat u=u/|u|$. Let $P_l$ be the zonal polynomial of degree $l$ for $\R^d$ with $P_l(1)=1$ (Gegenbauer polynomial; $P_l(\cos\theta)=\cos l\theta$ for $d=2$); so $|P_l|\le1$ on $[-1,1]$. For a kernel $B$ of order $s$ let
 \begin{equation}\label{eq:cyl}
 k_B(t,\gamma)=B(e^t,e^{-t},2\cosh t-2\gamma)\qquad\bigl((t,\gamma)\in\R\times[-1,1],\ (t,\gamma)\ne(0,1)\bigr).
 \end{equation}
@@ -433,7 +432,7 @@ Let $A>j$ and $E>j$. For $(P,Q,R)\in\cT$ and $a,b\in\R^k$ let $\MM'$ and $\mm'$ 
 \begin{proof}
 We have $\MM'^2\ge c(\MM^2+|a|^2+|b|^2)$ and $\mm'^{-E}\le(\mm^2+|a|^2)^{-E/2}+(\mm^2+|b|^2)^{-E/2}+(\mm^2+|a-b|^2)^{-E/2}$. The maps $(a,b)\mapsto(b,a)$ and $(a,b)\mapsto(a-b,-b)$ preserve $G_j$ and change $|a|^2+|b|^2$ at most by a bounded factor. So the integral is at most a constant times
 \[
-\int_0^\infty\!\!\int_0^\infty(\MM^2+\varrho^2+\varrho'^2)^{-\frac A2}(\mm^2+\varrho^2)^{-\frac E2}(\varrho\varrho')^{j-1}\,d\varrho'\,d\varrho\le C\int_0^\infty(\MM^2+\varrho^2)^{\frac{j-A}2}(\mm^2+\varrho^2)^{-\frac E2}\varrho^{j-1}\,d\varrho\le C\MM^{j-A}\mm^{j-E}.\qedhere
+\int_0^\infty\!\!\int_0^\infty\frac{(\varrho\varrho')^{j-1}\,d\varrho'\,d\varrho}{(\MM^2+\varrho^2+\varrho'^2)^{A/2}\,(\mm^2+\varrho^2)^{E/2}}\le C\int_0^\infty\frac{\varrho^{j-1}\,d\varrho}{(\MM^2+\varrho^2)^{(A-j)/2}\,(\mm^2+\varrho^2)^{E/2}}\le C\,\MM^{j-A}\,\mm^{j-E}.\qedhere
 \]
 \end{proof}
 
@@ -444,8 +443,9 @@ Let $B$ be a kernel for $(s,d')$ and $k=d'-d$. Only (A3) in $\R^d$ has to be sho
 \begin{proof}[Proof of \textup{(R3)}]
 Let $B'$ be a kernel for $(s',d')$, $k=d'-d$ and $s=s'-j$. If $j=1$, we may assume $k=1$, by (R2), since $s'=s+1<d+1$. So $j=k$ or $1<j<k$. Let
 \begin{equation}\label{eq:descent}
-B(P,Q,R)=\frac1\kappa\iint B'\bigl(P+|a|^2,Q+|b|^2,R+|a-b|^2\bigr)\,dG_j(a,b),\qquad\kappa=C_{jk}\Bigl(\int_0^\infty(1+\varrho^2)^{-\frac{s'+1}2}\varrho^{j-1}\,d\varrho\Bigr)^2 .
+B(P,Q,R)=\frac1\kappa\iint B'\bigl(P+|a|^2,Q+|b|^2,R+|a-b|^2\bigr)\,dG_j(a,b),
 \end{equation}
+where $\kappa=C_{jk}\bigl(\int_0^\infty(1+\varrho^2)^{-(s'+1)/2}\varrho^{j-1}\,d\varrho\bigr)^2$.
 
 \emph{Regularity.} If $P,Q,R$ belong to the points $x_1,x_2,x_3\in\R^d$, then the arguments of $B'$ belong to $X_1=(x_1,0)$, $X_2=(x_2,a)$, $X_3=(x_3,b)\in\R^{d'}$, and $|X_i-X_{i'}|\ge|x_i-x_{i'}|$. So \eqref{eq:regular} for $B'$ holds with the numbers $\ell_i$ of the points $x_i$, and with $\MM'$, $\mm'$, $s'$ in the last two factors. By Lemma~\ref{lem:size} with $A=s'+1$ and $E=s'-1>j$ we may differentiate under the integral, and \eqref{eq:regular} holds for $B$ with $-s'-1+j=-s-1$ and $1-s'+j=1-s$. The symmetry in $P$ and $Q$ and the homogeneity of degree $-s'+j=-s$ are clear.
 
@@ -461,10 +461,11 @@ T_{s'}(\dots)=\bigl(\tfrac12(P+Q-R)+a\cdot b\bigr)\bigl((P+|a|^2)(Q+|b|^2)\bigr)
 The part with $a\cdot b$ is odd under $(a,b)\mapsto(-a,b)$ and has the integral $0$. By \eqref{eq:Gpolar} and scaling the rest gives $\frac12(P+Q-R)\,\kappa\,(PQ)^{\frac{j-s'-1}2}=\kappa T_s$. So $\Cyc B=\Cyc T_s$.
 
 \emph{\textup{(A3)}.} Let $Y$, $H$, $g$ be as in the proof of (R2) and $f(y)=|y|^{s-d}g(\log|y|)Y(\hat y)$, so $\iint B_0ff=\int b_l|\hat g|^2\,d\tau$. We insert \eqref{eq:descent} and \eqref{eq:Gpos}, and we write $(\hat a\cdot\hat b)^{2i}$ as a sum of products $\hat a^I\hat b^I$ of equal monomials with positive coefficients. As all terms of \eqref{eq:Gpos} are non-negative and $\iint\iint|B'|\,|f||f|\,dG_j\,dy\,dz<\infty$ by Lemma~\ref{lem:size}, we may integrate term by term:
-\[
-\kappa\iint B_0ff=\sum_{i,I}c_{i,I}\,F(f_I),\quad f_I(y,a)=f(y)|a|^{j-k}\hat a^I,\quad F(u)=\iint B'_0(Y',Z')u(Y')u(Z')\,dY'\,dZ',\quad c_{i,I}>0 .
-\]
-Each $F(f_I)$ is the limit of $F(f_I\one_{\{1/n<|a|<n\}})\ge0$. So $\kappa\iint B_0ff\ge F(f_0)$ with $f_0=f(y)|a|^{j-k}$. For $F(f_0\one_{\{1/n<|a|<n\}})$ we keep only the term with the harmonic $c_1H(y)|Y'|^{-l}$, as before, and let $n\to\infty$. By Fatou's lemma $F(f_0)\ge\int b'_l(\tau)|M(\tau)|^2\,d\tau$ with
+\begin{gather*}
+\kappa\iint B_0ff=\sum_{i,I}c_{i,I}\,F(f_I),\qquad c_{i,I}\ge0,\qquad f_I(y,a)=f(y)\,|a|^{j-k}\,\hat a^I,\\
+F(u)=\iint B'_0(Y',Z')\,u(Y')\,u(Z')\,dY'\,dZ' .
+\end{gather*}
+Each $F(f_I)$ is the limit of $F(f_I\one_{\{1/n<|a|<n\}})\ge0$. So $\kappa\iint B_0ff\ge F(f_0)$ with $f_0=f(y)|a|^{j-k}$, because $c_0=1$ in \eqref{eq:Gpos}. For $F(f_0\one_{\{1/n<|a|<n\}})$ we keep only the term with the harmonic $c_1H(y)|Y'|^{-l}$, as before, and let $n\to\infty$. By Fatou's lemma $F(f_0)\ge\int b'_l(\tau)|M(\tau)|^2\,d\tau$ with
 \[
 M(\tau)=c_1\iint(|y|^2+|a|^2)^{-\frac{s'+l+i\tau}2}H(y)f(y)|a|^{j-k}\,da\,dy=c\,I(\tau)\int|y|^{-s-i\tau}Y(\hat y)f(y)\,dy=c\,I(\tau)\,\hat g(\tau),
 \]
@@ -492,12 +493,12 @@ Let $1<\kappa<d-1$ and $s=d-\kappa$. Let $f$ be a $C^\infty$ function on $\{(y,z
 \end{lemma}
 
 \begin{proof}
-As $\kappa-1<d$ and $2\kappa<2d$, $\int_{|z|<\Lambda}\int_{|y|<|z|}|y|^{1-\kappa}|z|^{-\kappa-1}\,dy\,dz=C\Lambda^{2d-2\kappa}$, so $f$ is locally integrable and tempered. Let $0\le\chi\in C_c^\infty((\frac12,2))$ with $\sum_{k\in\Z}\chi(2^{-k}\varrho)=1$ for $\varrho>0$, and $f_{jk}=\chi(2^{-j}|y|)\chi(2^{-k}|z|)f$. If $f_{jk}\ne0$, then $j\le k$. The series $f=\sum_{j\le k}f_{jk}$ converges in the sense of tempered distributions. The functions $2^{j(\kappa-1)+k(\kappa+1)}f_{jk}(2^jy,2^kz)$ have their supports in a fixed compact set and are bounded in $C^N$ uniformly in $j,k$, for every $N$. So their Fourier transforms $h_{jk}$ satisfy $|\partial^\alpha_\eta\partial^\beta_\zeta h_{jk}|\le C_N(1+|\eta|)^{-N}(1+|\zeta|)^{-N}$, and $\wh{f_{jk}}(\eta,\zeta)=2^{j(s+1)+k(s-1)}h_{jk}(2^j\eta,2^k\zeta)$, because $d-\kappa=s$. We use $\sum_{k\in\Z}2^{k\theta}(1+2^k\varrho)^{-N}\le C\varrho^{-\theta}$ for $0<\theta<N$. As $s>1$,
+As $\kappa-1<d$ and $2\kappa<2d$, $\int_{|z|<L}\int_{|y|<|z|}|y|^{1-\kappa}|z|^{-\kappa-1}\,dy\,dz=CL^{2d-2\kappa}$, so $f$ is locally integrable and tempered. Let $0\le\chi\in C_c^\infty((\frac12,2))$ with $\sum_{k\in\Z}\chi(2^{-k}\varrho)=1$ for $\varrho>0$, and $f_{jk}=\chi(2^{-j}|y|)\chi(2^{-k}|z|)f$. If $f_{jk}\ne0$, then $j\le k$. The series $f=\sum_{j\le k}f_{jk}$ converges in the sense of tempered distributions. The functions $2^{j(\kappa-1)+k(\kappa+1)}f_{jk}(2^jy,2^kz)$ have their supports in a fixed compact set and are bounded in $C^N$ uniformly in $j,k$, for every $N$. So their Fourier transforms $h_{jk}$ satisfy $|\partial^\alpha_\eta\partial^\beta_\zeta h_{jk}|\le C_N(1+|\eta|)^{-N}(1+|\zeta|)^{-N}$, and $\wh{f_{jk}}(\eta,\zeta)=2^{j(s+1)+k(s-1)}h_{jk}(2^j\eta,2^k\zeta)$, because $d-\kappa=s$. We use $\sum_{k\in\Z}2^{k\theta}(1+2^k\varrho)^{-N}\le C\varrho^{-\theta}$ for $0<\theta<N$. As $s>1$,
 \begin{align*}
 \sum_{j\le k}|\partial_\eta^\alpha\partial_\zeta^\beta\wh{f_{jk}}|&\le C\sum_j\frac{2^{j(s+1+|\alpha|)}}{(1+2^j|\eta|)^N}\sum_k\frac{2^{k(s-1+|\beta|)}}{(1+2^k|\zeta|)^N}\le C|\eta|^{-s-1-|\alpha|}|\zeta|^{1-s-|\beta|},\\
 \sum_{j\le k}|\partial_\eta^\alpha\partial_\zeta^\beta\wh{f_{jk}}|&\le C\sum_k\frac{2^{k(s-1+|\beta|)}}{(1+2^k|\zeta|)^N}\sum_{j\le k}2^{j(s+1+|\alpha|)}\le C|\zeta|^{-2s-|\alpha|-|\beta|}.
 \end{align*}
-By the second estimate the series and all its derivatives converge uniformly on $\{|\zeta|\ge\eps\}$. The right side of \eqref{eq:FTpiece} for $\alpha=\beta=0$ is locally integrable on $\R^{2d}$, since $s-1<d$ and $2s<2d$, and its integral over a ball of radius $\Lambda$ is $C\Lambda^{2d-2s}$. So the series converges in the sense of tempered distributions to the function that is its pointwise sum, and this function is $\wh f$.
+By the second estimate the series and all its derivatives converge uniformly on $\{|\zeta|\ge\eps\}$. The right side of \eqref{eq:FTpiece} for $\alpha=\beta=0$ is locally integrable on $\R^{2d}$, since $s-1<d$ and $2s<2d$, and its integral over a ball of radius $L$ is $CL^{2d-2s}$. So the series converges in the sense of tempered distributions to the function that is its pointwise sum, and this function is $\wh f$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:duality}]
@@ -512,7 +513,7 @@ By \eqref{eq:regular} with $x_1=0$, $x_2=y$, $x_3=z$ the function $F_1$ satisfie
 \[
 \wh{F_1}(\eta,-\zeta),\qquad\wh{F_2}(\eta,-\zeta)=\wh{F_1}(-\zeta,\eta),\qquad\wh{F_3}(\eta,-\zeta)=\wh{f_3}(\eta,\eta-\zeta)
 \]
-are functions $\wh f(u,v)$ with $f$ as in the lemma, where, up to signs, $u$ and $v$ are two of the three differences of the points $0,\eta,\zeta$. Let $x_c$ be the common point of these two differences, $|u|=|x_a-x_c|$ and $|v|=|x_b-x_c|$. Then $\partial_{x_a}=\pm\partial_u$, $\partial_{x_b}=\pm\partial_v$, and $\partial_{x_c}$ is a combination of $\partial_u$ and $\partial_v$. If $|v|\le|u|$, then by \eqref{eq:FTpiece} every derivative in $u$ costs a factor $|u|^{-1}$ and every derivative in $v$ a factor $|v|^{-1}$; if $|v|>|u|$, then every derivative costs a factor $|v|^{-1}$. As $\ell_a\le|u|$, $\ell_b\le|v|$ and $\ell_c=\min(|u|,|v|)$, a derivative in $x_i$ costs at most $C\ell_i^{-1}$ in all cases. Without derivatives the bound is $|u|^{-s-1}|v|^{1-s}$ if $|v|\le|u|$, and $|v|^{-2s}$ if $|v|>|u|$. Since $\MM\le2\max(|u|,|v|)$, $\mm\le\min(|u|,|v|)$ and $s>1$, both are at most $C\MM^{-s-1}\mm^{1-s}$. Finally $F_0$ is $C^\infty$ on $\R^{2d}\setminus\{0\}$ and homogeneous of degree $-2\kappa\in(-2d,0)$. So $\wh{F_0}$ is $C^\infty$ on $\R^{2d}\setminus\{0\}$ and homogeneous of degree $-2s$; its derivatives of order $n$ are at most $C\MM^{-2s-n}$, and $\ell_i\le\MM$. This proves the claim.
+are functions $\wh f(u,v)$ with $f$ as in the lemma, where, up to signs, $u$ and $v$ are two of the three differences of the points $0,\eta,\zeta$. Let $x_c$ be the common point of these two differences, $|u|=|x_a-x_c|$ and $|v|=|x_b-x_c|$. Then $\partial_{x_a}=\pm\partial_u$, $\partial_{x_b}=\pm\partial_v$, and $\partial_{x_c}$ is a combination of $\partial_u$ and $\partial_v$. If $|v|\le|u|$, then by \eqref{eq:FTpiece} every derivative in $u$ costs a factor $|u|^{-1}$ and every derivative in $v$ a factor $|v|^{-1}$; if $|v|>|u|$, then every derivative costs a factor $|v|^{-1}$. As $\ell_a\le|u|$, $\ell_b\le|v|$ and $\ell_c=\min(|u|,|v|)$, a derivative in $x_i$ costs at most $C\ell_i^{-1}$ in all cases. Without derivatives the bound is $|u|^{-s-1}|v|^{1-s}$ if $|v|\le|u|$, and $|v|^{-2s}$ if $|v|>|u|$. Since $\MM\le2\max(|u|,|v|)$, $\mm\le\min(|u|,|v|)$ and $s>1$, both are at most $C\MM^{-s-1}\mm^{1-s}$. Finally $F_0$ is $C^\infty$ on $\R^{2d}\setminus\{0\}$ and homogeneous of degree $-2\kappa\in(-2d,0)$. So $\wh{F_0}$ is homogeneous of degree $-2s>-2d$ and $C^\infty$ on $\R^{2d}\setminus\{0\}$, and it has no part that is supported at the origin; its derivatives of order $n$ are at most $C\MM^{-2s-n}$, and $\ell_i\le\MM$. This proves the claim.
 
 \emph{Step 2: $F^*(\eta,\zeta)=B^*(|\eta|^2,|\zeta|^2,|\eta-\zeta|^2)$ with a kernel $B^*$ of order $s$.} $F$ is invariant under $O(d)$, so $F^*$ is; two pairs of vectors with the same lengths and the same distance are related by an element of $O(d)$. $F$ is real and $F(-y,-z)=F(y,z)=F(z,y)$. So $F^*$ is real, and $F^*(\zeta,\eta)=c_0^{-2}\wh F(\zeta,-\eta)=c_0^{-2}\wh F(-\eta,\zeta)=F^*(\eta,\zeta)$. The degree of $\wh F$ is $-2d+2\kappa=-2s$.
 
@@ -533,7 +534,7 @@ c_0^2\iint B_0^*(\eta,\zeta)\rho(\eta)\rho(\zeta)\,d\eta\,d\zeta=\iint F(y,z)\,\
 by Lemma~\ref{lem:mult}(b); the Schwartz function $\wh\rho$ satisfies the conditions there, since $d-2\kappa>-d$ and $\kappa<d$. By \eqref{eq:FT} with $\alpha=s-i\tau$ the inner integral is $\gamma_l(\tau)\int|\xi|^{-s+i\tau}Y_{lm}(\hat\xi)\rho(\xi)\,d\xi$ with $|\gamma_l(\tau)|=\pi^{\frac d2-s}\bigl|\Gamma(\frac{l+s+i\tau}2)/\Gamma(\frac{l+\kappa+i\tau}2)\bigr|$, and as $\rho$ and $Y_{lm}$ are real, the absolute value of the last integral does not change if $i\tau$ is replaced by $-i\tau$. We take $\rho(\xi)=|\xi|^{s-d}g(\log|\xi|)Y(\hat\xi)$ and get $\int b_l^*|\hat g|^2\,d\tau=c_0^{-2}\int|\gamma_l|^2b_l|\hat g|^2\,d\tau$ for all real $g\in C_c^\infty(\R)$. Lemma~\ref{lem:mult}(c), applied twice, gives $b^*_l=c_0^{-2}|\gamma_l|^2b_l$, which is \eqref{eq:dualmult}. Since $l+s>0$ and $l+\kappa>0$, the factor in \eqref{eq:dualmult} is continuous and positive, and by Stirling's formula it is at least $c_l(1+|\tau|)^{-|s-\kappa|}$. So (A3) for $B$ implies (A3) for $B^*$.
 \end{proof}
 
-This proves (R1). For the explicit kernels $B^\sharp$ of \cite{RSF} the dual of the kernel of order $\kappa$ is the kernel of order $d-\kappa$: by \cite[(1.3)]{RSF} the quotient of their multipliers is the factor in \eqref{eq:dualmult}. This explains why the condition for good pairs is symmetric in $s$ and $d-s$.
+This proves (R1). The explicit kernels $B^\sharp$ of the orders $\kappa$ and $d-\kappa$ are related in the same way: by \cite[(1.3)]{RSF} the quotient of their multipliers is the factor in \eqref{eq:dualmult}. This explains why the condition for good pairs is symmetric in $s$ and $d-s$.
 
 \section{The certificates, and the proof of Theorem \texorpdfstring{\ref{thm:range}}{1.2}}\label{s:cert}
 
@@ -556,7 +557,7 @@ Then $(s,d)\in\cR$.
 \begin{proof}
 The kernels are listed in the ancillary file \texttt{anc/certificates.json}. The program \texttt{anc/verify.py} (standard library only, exact arithmetic with integers and fractions) reads them, checks the finitely many equations in (C1) and (C2), computes $\cP$ from \eqref{eq:Aj} and \eqref{eq:pol}, checks that it is divisible by $T=t^2$, and proves the positivity in (C3) as follows.
 
-(b) Let $D=\frac14d^2$. With integers $l_0\le6$, $n\le40$ and a rational number $w>0$ from the file, all coefficients of the polynomials
+(b) Let $D=\frac14d^2$ and $w=\frac1{20}$. With the integers $l_0$ and $n$ in Table~\ref{tab:cert}, all coefficients of the polynomials
 \[
 (\Lambda'+T'+w)^n\,\cP_1(\Lambda_{l_0}+D\Lambda',DT')\qquad\text{and}\qquad(T'+w)^n\,\cP_1(\Lambda_l,DT')\quad(0\le l<l_0)
 \]
@@ -565,7 +566,22 @@ in $\Lambda',T'$ and in $T'$ are non-negative, and the constant terms are positi
 (a) The coefficients of $\cP_1$ are polynomials in $l$ and $d$. We insert $l=20+u$ and $d=19+v$ and write $\cP_1=\sum_{i,j}u^iv^j\,p_{ij}(T)$. By Sturm's theorem all $p_{ij}$ are non-negative on $[0,\infty)$, and $p_{00}$ is positive there. For each $l=0,\dots,19$ we insert $d=19+v$ and argue in the same way with $\cP_1=\sum_jv^jp_j(T)$.
 \end{proof}
 
-The kernels were found by linear programming in floating point arithmetic and rounded to rational numbers; this plays no role in the proof. The output of the program is \texttt{anc/verify.txt}.
+\begin{table}[ht]
+\begin{tabular}{l|ccccccccccccc}
+$s_1$ & 15 & 17 & 19 & 21 & 23 & 25 & 27 & 29 & 31 & 33 & 35 & 37 & 43\\
+$d_1$ & 56 & 56 & 56 & 53 & 53 & 53 & 53 & 53 & 53 & 53 & 53 & 53 & 57\\
+terms & 26 & 33 & 39 & 45 & 53 & 61 & 68 & 78 & 87 & 96 & 107 & 118 & 153\\
+$l_0$ & 4 & 5 & 6 & 6 & 6 & 6 & 5 & 5 & 4 & 4 & 3 & 3 & 3\\
+$n$ & 12 & 24 & 40 & 40 & 40 & 40 & 32 & 24 & 18 & 12 & 4 & 0 & 0
+\end{tabular}
+\caption{The kernels in Proposition~\ref{prop:cert}(b): number of terms, and the numbers $l_0$ and $n$ in the proof of positivity.}\label{tab:cert}
+\end{table}
+
+The kernels were found by linear programming in floating point arithmetic and rounded to rational numbers; this plays no role in the proof. The output of the program is \texttt{anc/verify.txt}. As an example we print the shortest kernel, the one for $(15,56)$, a pair that is not good. Its terms $\langle a,b;c\rangle$ have the following coefficients:
+
+\smallskip
+{\small\raggedright\noindent$\langle-8,-7;0\rangle\colon523/1400$, $\langle-8,-6;-1\rangle\colon{-}7/4$, $\langle-8,-5;-2\rangle\colon773/700$, $\langle-8,-4;-3\rangle\colon357/100$, $\langle-8,-3;-4\rangle\colon{-}5459/1400$, $\langle-8,-2;-5\rangle\colon{-}1339/700$, $\langle-8,-1;-6\rangle\colon87/28$, $\langle-8,0;-7\rangle\colon{-}13/140$, $\langle-8,1;-8\rangle\colon{-}1/2$, $\langle-7,-6;-2\rangle\colon943/1400$, $\langle-7,-5;-3\rangle\colon{-}2041/700$, $\langle-7,-4;-4\rangle\colon{-}4989/1400$, $\langle-7,-3;-5\rangle\colon28361/2450$, $\langle-7,-2;-6\rangle\colon{-}6851/980$, $\langle-7,0;-8\rangle\colon1007/1400$, $\langle-6,-6;-3\rangle\colon542/175$, $\langle-6,-5;-4\rangle\colon3/70$, $\langle-6,-4;-5\rangle\colon{-}60703/9800$, $\langle-6,-3;-6\rangle\colon{-}542/175$, $\langle-6,-2;-7\rangle\colon61909/9800$, $\langle-6,-1;-8\rangle\colon{-}19/14$, $\langle-5,-4;-6\rangle\colon60283/9800$, $\langle-5,-3;-7\rangle\colon{-}8487/980$, $\langle-5,-2;-8\rangle\colon283/350$, $\langle-4,-4;-7\rangle\colon4989/1400$, $\langle-4,-3;-8\rangle\colon461/1400$.\par}
+\smallskip
 
 \begin{proof}[Proof of Theorem~\ref{thm:range}]
 By Propositions~\ref{prop:criterion} and~\ref{prop:cert} we have $(13,d')\in\cR$ for all integers $d'\ge19$, and the pairs in the first row of \eqref{eq:Sigma} belong to $\cR$. By (R1) $(d'-13,d')\in\cR$ for $d'\ge19$, and the pairs in the second row of \eqref{eq:Sigma} belong to $\cR$. Now (d) follows from (R2) and (R3). (In (R3) with $j=s_1-s\ge1$ the condition $j\le d_1-d$ says $d-s\le d_1-s_1$.)
@@ -678,8 +694,8 @@ for all $\tau\in\R$, where $\cP_a$ is the polynomial \eqref{eq:pol} of $S_a$, wr
 \begin{proposition}[computer-assisted]\label{prop:dual}
 With the following numbers $w_a$, written as $a_1.a_2.a_3\colon w_a$, the function \eqref{eq:Phi} is a strict dual certificate for $(s,d)$.
 \begin{itemize}
-\item[] $(s,d)=(61,97)$, $\delta=36$, $K=17$:\quad {\small\raggedright$17.16.3\colon535804$, $17.15.4\colon-1663379$, $17.13.6\colon6599644$, $17.12.7\colon-10000000$, $17.11.8\colon4542273$, $16.16.4\colon-1153763$, $16.15.5\colon4021845$, $16.14.6\colon-1800603$, $16.13.7\colon-4350119$, $16.12.8\colon8252286$, $16.11.9\colon-7081840$, $16.10.10\colon2750723$, $15.15.6\colon-2291947$, $15.14.7\colon2087400$, $15.13.8\colon1029735$, $15.12.9\colon-2031434$, $15.11.10\colon917257$, $14.14.8\colon-448895$, $14.12.10\colon85013$\par}
-\item[] $(s,d)=(31,91)$, $\delta=60$, $K=29$:\quad {\small\raggedright$29.29.2\colon-879382$, $29.28.3\colon3313523$, $29.26.5\colon-4512736$, $29.23.8\colon6334802$, $29.20.11\colon-6575236$, $29.16.15\colon2811133$, $28.27.5\colon-2153008$, $28.23.9\colon2136959$, $28.19.13\colon-3397635$, $28.16.16\colon2158783$, $27.27.6\colon-4923661$, $27.26.7\colon9999998$, $27.25.8\colon1190069$, $27.20.13\colon-7010822$, $27.17.16\colon4790248$, $26.24.10\colon-9085462$, $26.21.13\colon7085598$, $26.17.17\colon-2677339$, $25.25.10\colon-135314$, $25.18.17\colon56734$, $24.23.13\colon4319547$, $24.21.15\colon-2758560$, $24.18.18\colon697375$, $23.19.18\colon19365$, $22.22.16\colon-2304436$, $21.21.18\colon2819013$, $20.20.20\colon-1319556$\par}
+\item[] $(s,d)=(61,97)$, $\delta=36$, $K=17$:\quad {\small\raggedright$17.16.3\colon535804$, $17.15.4\colon{-}1663379$, $17.13.6\colon6599644$, $17.12.7\colon{-}10000000$, $17.11.8\colon4542273$, $16.16.4\colon{-}1153763$, $16.15.5\colon4021845$, $16.14.6\colon{-}1800603$, $16.13.7\colon{-}4350119$, $16.12.8\colon8252286$, $16.11.9\colon{-}7081840$, $16.10.10\colon2750723$, $15.15.6\colon{-}2291947$, $15.14.7\colon2087400$, $15.13.8\colon1029735$, $15.12.9\colon{-}2031434$, $15.11.10\colon917257$, $14.14.8\colon{-}448895$, $14.12.10\colon85013$\par}
+\item[] $(s,d)=(31,91)$, $\delta=60$, $K=29$:\quad {\small\raggedright$29.29.2\colon{-}879382$, $29.28.3\colon3313523$, $29.26.5\colon{-}4512736$, $29.23.8\colon6334802$, $29.20.11\colon{-}6575236$, $29.16.15\colon2811133$, $28.27.5\colon{-}2153008$, $28.23.9\colon2136959$, $28.19.13\colon{-}3397635$, $28.16.16\colon2158783$, $27.27.6\colon{-}4923661$, $27.26.7\colon9999998$, $27.25.8\colon1190069$, $27.20.13\colon{-}7010822$, $27.17.16\colon4790248$, $26.24.10\colon{-}9085462$, $26.21.13\colon7085598$, $26.17.17\colon{-}2677339$, $25.25.10\colon{-}135314$, $25.18.17\colon56734$, $24.23.13\colon4319547$, $24.21.15\colon{-}2758560$, $24.18.18\colon697375$, $23.19.18\colon19365$, $22.22.16\colon{-}2304436$, $21.21.18\colon2819013$, $20.20.20\colon{-}1319556$\par}
 \end{itemize}
 \end{proposition}
 
@@ -701,7 +717,7 @@ Let $(s,d)$ be positive with the kernel $B$. We use $U_\delta=\{p,q,r>\delta\}$ 
 \begin{proposition}\label{prop:trunc}
 Let $\nu$ be a finite measure with growth $\Lambda$ and $\delta>0$. For every $x\in\R^d$ the integral $\cQ_{x,\delta}(\nu)$ in \eqref{eq:Q} converges absolutely, and
 \begin{gather}
-\cQ_{x,\delta}(\nu)=\sum_{l,m}\int_\R b_l(\tau)\,|M_{lm}(\tau;x)|^2\,d\tau\ge0,\qquad M_{lm}(\tau;x)=\int_{|y-x|>\delta}|y-x|^{-s-i\tau}\,Y_{lm}\Bigl(\frac{y-x}{|y-x|}\Bigr)d\nu(y),\label{eq:sumsq}\\
+M_{lm}(\tau;x)=\int_{|y-x|>\delta}|y-x|^{-s-i\tau}\,Y_{lm}\Bigl(\frac{y-x}{|y-x|}\Bigr)d\nu(y),\qquad\cQ_{x,\delta}(\nu)=\sum_{l,m}\int_\R b_l|M_{lm}|^2\,d\tau\ge0,\label{eq:sumsq}\\
 \Bigl|\int\cQ_{x,\delta}(\nu)\,d\nu(x)-\int|R^s_\delta\nu|^2\,d\nu\Bigr|\le C\Lambda^2\nu(\R^d).\label{eq:trunc}
 \end{gather}
 \end{proposition}
@@ -744,16 +760,16 @@ b_l(\tau)\ge c\,\min(1,\tau^2)\,(1+l+|\tau|)^{-N}\qquad(l\ge0,\ \tau\in\R),\qqua
 \end{lemma}
 
 \begin{proof}
-Let $B^\sharp$ be the kernel of \cite[(1.2)]{RSF}, divided by $2(s-1)$. By \cite[Theorem~1.1 and Lemma~2.1]{RSF} it satisfies (A1) and (A2) for all $1<s<d$, and its multipliers are $b_l^\sharp(\tau)=c\,\tau\im k_l(\tau)$ with $c>0$ and
+Let $B^\sharp$ be the kernel of \cite[(1.2)]{RSF}, divided by $2(s-1)$, as in Section~\ref{ss:positive}. For all $1<s<d$ it satisfies (A1), because the two fractions in \cite[(1.2)]{RSF} cancel in the sum over the three points, and (A2) by \cite[Lemma~2.1]{RSF}. By \cite[(1.3) and Theorem~1.1]{RSF} its multipliers are $b_l^\sharp(\tau)=c\,\tau\im k_l(\tau)$ with $c>0$ and
 \[
 k_l(\tau)=\frac{\Gamma(\beta+\frac s2)}{\Gamma(\beta+\frac{d+1}2)}\cdot\frac{\Gamma(\bar\beta-\frac12)}{\Gamma(\bar\beta+\frac{d-s}2)},\qquad\beta=\frac{l+i\tau}2 .
 \]
 \emph{There are $A_0,c>0$ such that $b_l^\sharp(\tau)\ge c\,\tau^2(1+l+|\tau|)^{-N}$ if $l+|\tau|\ge A_0$.} Let $\tau>0$. By Stirling's formula $\log\frac{\Gamma(\beta+a)}{\Gamma(\beta+b)}=(a-b)\log\beta+\frac{(a-b)(a+b-1)}{2\beta}+O(|\beta|^{-2})$ for $\re\beta\ge0$, $|\beta|\to\infty$. For both quotients $a-b=-\frac{d+1-s}2$, so the logarithms add up to a real number, and
-\[
-\log k_l=-(d+1-s)\log|\beta|-\frac{d+1-s}8\Bigl(\frac{s+d-1}\beta+\frac{d-s-3}{\bar\beta}\Bigr)+\epsilon,\qquad
+\begin{gather*}
+\log k_l=-(d+1-s)\log|\beta|-\frac{d+1-s}8\Bigl(\frac{s+d-1}\beta+\frac{d-s-3}{\bar\beta}\Bigr)+\epsilon,\\
 \im\log k_l=\frac{(d+1-s)(s+1)}8\cdot\frac\tau{|\beta|^2}+\im\epsilon,
-\]
-with $\epsilon=O(|\beta|^{-2})$. If $\tau\ge\frac l4$ and $|\beta|$ is large, then $\tau$ is large, and $|\im\epsilon|\le C|\beta|^{-2}$ is small compared with $\tau|\beta|^{-2}$. If $0<\tau\le\frac l4$, we note that $\epsilon$ is an analytic function of $\tau$ in the disc $|\tau|<\frac l2$ of $\mathbb C$, with $\beta$ and $\bar\beta$ replaced by $\frac{l\pm i\tau}2$; there it is at most $Cl^{-2}$, and $\epsilon(-\tau)=\overline{\epsilon(\tau)}$ for real $\tau$. So $\im\epsilon$ is odd in $\tau$, and $|\im\epsilon|\le C\tau l^{-3}$. Hence in both cases $\im\log k_l$ lies between $c\tau|\beta|^{-2}$ and $C|\beta|^{-1}\leq\frac\pi2$ if $|\beta|$ is large, and since $|k_l|\ge c|\beta|^{-(d+1-s)}$, the claim follows.
+\end{gather*}
+with $\epsilon=O(|\beta|^{-2})$. If $\tau\ge\frac l4$ and $|\beta|$ is large, then $\tau$ is large, and $|\im\epsilon|\le C|\beta|^{-2}$ is small compared with $\tau|\beta|^{-2}$. If $0<\tau\le\frac l4$, we note that $\epsilon$ is an analytic function of $\tau$ in the disc $|\tau|<\frac l2$ of $\mathbb C$, with $\beta$ and $\bar\beta$ replaced by $\frac{l\pm i\tau}2$; there it is at most $Cl^{-2}$, and $\epsilon(-\tau)=\overline{\epsilon(\tau)}$ for real $\tau$. So $\im\epsilon$ is odd in $\tau$, and $|\im\epsilon|\le C\tau l^{-3}$. Hence in both cases $\im\log k_l$ lies between $c\tau|\beta|^{-2}$ and $C|\beta|^{-1}\le\frac\pi2$ if $|\beta|$ is large, and since $|k_l|\ge c|\beta|^{-(d+1-s)}$, the claim follows.
 
 Now let $B$ be the kernel in Definition~\ref{def:positive} and $B^\vartheta=(1-\vartheta)B+\vartheta B^\sharp$, $0<\vartheta<1$. It satisfies (A1) and (A2). For $l+|\tau|\ge A_0$ its multipliers are at least $\vartheta b_l^\sharp$, because $b_l\ge0$. There remain finitely many $l$ and $|\tau|\le A_0$. For them $b_l\ge c'\tau^2$ and $b_l^\sharp\ge-C\tau^2$ if $l\ne1$, because $b_l^\sharp$ is then smooth and even and vanishes at $0$; and $b_1\ge c'$, $b_1^\sharp\ge-C$. So \eqref{eq:uniform} holds for $B^\vartheta$ if $\vartheta$ is small.
 \end{proof}
@@ -761,29 +777,31 @@ Now let $B$ be the kernel in Definition~\ref{def:positive} and $B^\vartheta=(1-\
 From now on $B$ is the kernel of Lemma~\ref{lem:uniform}.
 
 \subsection{Averages with cancellation}
-Let $A_1\ge4$ and $N_1\ge\frac N2+2$ be integers; $A_1$ will be fixed depending on $d$ and $s$ only. For $\zeta\in C_c^{N_1}((-A_1,A_1))$ and $t>0$ let
+Let $A_1\ge4$ and $N_1\ge\frac N2+2$ be integers that depend only on $d$ and $s$; $A_1$ will be fixed in the proof of Proposition~\ref{prop:onescale}. Let $C_0=e^{A_1}$. For complex-valued $\zeta\in C_c^{N_1}((-A_1,A_1))$ and $t>0$ let
 \begin{equation}\label{eq:D}
 D^{\zeta,lm}_t(x)=\int|x-y|^{-s}\,\zeta'\Bigl(\log\frac{|x-y|}t\Bigr)Y_{lm}\Bigl(\frac{y-x}{|y-x|}\Bigr)d\nu(y).
 \end{equation}
 These are averages of $\nu$ over a shell about $x$ at the scale $t$; they have cancellation in $|x-y|$, because $\int\zeta'=0$.
 
 \begin{lemma}\label{lem:averages}
-For all $\vartheta\in[1,2)$, $l\ge0$ and $\zeta$ as above
+Let $\vartheta\in[1,2)$, $l\ge0$ and $t_i=2^{-i}\vartheta$, and let $\zeta_i\in C_c^{N_1+2}((-A_1+1,A_1-1))$ for $i\in\Z$. Then
 \[
-\sum_{i\in\Z:\,2^{-i}\vartheta\ge e^{A_1}\delta}\ \sum_m\int\bigl|D^{\zeta,lm}_{2^{-i}\vartheta}\bigr|^2\,d\nu\le C(1+l)^N\,\|\zeta\|_{C^{N_1}}^2\,\cE .
+\sum_{i:\,t_i\ge C_0\delta}\ \sum_m\int\bigl|D^{\zeta_i,lm}_{t_i}\bigr|^2\,d\nu\le C(1+l)^N\,\sup_i\|\zeta_i\|_{C^{N_1+2}}^2\ \cE .
 \]
 \end{lemma}
 
 \begin{proof}
-By Proposition~\ref{prop:trunc} and \eqref{eq:uniform}, with $M_{lm}(\tau;x)$ as in \eqref{eq:sumsq},
+By Proposition~\ref{prop:trunc} and \eqref{eq:uniform}, with $M_{lm}(\tau;x)$ as in \eqref{eq:sumsq} (the other normalization of the $Y_{lm}$ only changes the constant),
 \begin{equation}\label{eq:M}
 \sum_{l,m}\int\int_\R\min(1,\tau^2)(1+l+|\tau|)^{-N}\,|M_{lm}(\tau;x)|^2\,d\tau\,d\nu(x)\le C\int\cQ_{x,\delta}(\nu)\,d\nu(x)\le C\cE .
 \end{equation}
-Fix $x$ and let $g(a)=\int_{|x-y|>\delta}|x-y|^{-s}\zeta'(\log|x-y|-a)Y_{lm}(\frac{y-x}{|y-x|})\,d\nu(y)$. If $t\ge e^{A_1}\delta$, then $D_t^{\zeta,lm}(x)=g(\log t)$. Moreover $\hat g(\tau)=M_{lm}(\tau;x)\,\wh{\zeta'}(-\tau)$ and $|\wh{\zeta'}(-\tau)|\le C|\tau|(1+|\tau|)^{-N_1}\|\zeta\|_{C^{N_1}}$. By Sobolev's inequality on intervals of length $\frac12\log2$ and Plancherel's theorem
+\emph{All $\zeta_i$ are equal to one function $\zeta\in C_c^{N_1}((-A_1,A_1))$.} Fix $x$ and let $g(a)=\int_{|x-y|>\delta}|x-y|^{-s}\zeta'(\log|x-y|-a)Y_{lm}(\frac{y-x}{|y-x|})\,d\nu(y)$. If $t\ge C_0\delta$, then $D_t^{\zeta,lm}(x)=g(\log t)$. Moreover $\hat g(\tau)=M_{lm}(\tau;x)\,\wh{\zeta'}(-\tau)$ and $|\wh{\zeta'}(-\tau)|\le C|\tau|(1+|\tau|)^{-N_1}\|\zeta\|_{C^{N_1}}$. By Sobolev's inequality on intervals of length $\frac12\log2$ and Plancherel's theorem
 \[
 \sum_i|g(\log\vartheta-i\log2)|^2\le C\int(1+\tau^2)|\hat g|^2\,d\tau\le C\|\zeta\|_{C^{N_1}}^2\int\tau^2(1+|\tau|)^{2-2N_1}|M_{lm}|^2\,d\tau ,
 \]
-and $\tau^2(1+|\tau|)^{2-2N_1}\le\min(1,\tau^2)(1+|\tau|)^{4-2N_1}\le(1+l)^N\min(1,\tau^2)(1+l+|\tau|)^{-N}$. We sum over $m$, integrate over $x$ and use \eqref{eq:M}.
+and $\tau^2(1+|\tau|)^{2-2N_1}\le\min(1,\tau^2)(1+|\tau|)^{4-2N_1}\le(1+l)^N\min(1,\tau^2)(1+l+|\tau|)^{-N}$. We sum over $m$, integrate over $x$ and use \eqref{eq:M}. This gives the assertion with $\|\zeta\|_{C^{N_1}}$.
+
+\emph{The general case.} Let $\psi\in C_c^\infty((-A_1,A_1))$ with $\psi=1$ on $[-A_1+1,A_1-1]$, and $e_\alpha(a)=e^{\pi i\alpha a/A_1}$. A Fourier series on $(-A_1,A_1)$ gives $\zeta_i=\sum_{\alpha\in\Z}c_{i\alpha}\,\psi e_\alpha$ with $|c_{i\alpha}|\le C(1+|\alpha|)^{-N_1-2}\|\zeta_i\|_{C^{N_1+2}}$, and $\|\psi e_\alpha\|_{C^{N_1}}\le C(1+|\alpha|)^{N_1}$. By the first case and the triangle inequality in the Hilbert space with the square of the norm $\sum_i\sum_m\int|\cdot|^2\,d\nu$ the square root of the left side is at most $C(1+l)^{N/2}\sum_\alpha(1+|\alpha|)^{-2}\sup_i\|\zeta_i\|_{C^{N_1+2}}\,\cE^{1/2}$.
 \end{proof}
 
 \section{Forms at one scale}\label{s:onescale}
@@ -896,25 +914,26 @@ F=\mathcal A(1-4E_s^2)\bigl(E_s^2F_1+H_xF_2+H_yF_3\bigr)=\mathcal A\sum_v(E_s^2-
 
 \subsection{The estimate}
 \begin{proposition}\label{prop:onescale}
-Let $I\Subset(0,\infty)$ be an interval. There are $k_0$, $C_I$ and $C$, depending on $d,s,I$, such that for all $\vartheta\in[1,2)$, $t_j=2^{-j}\vartheta$, and all $F_j\in\cC(I)$ with $\|F_j\|_{C^{k_0}}\le1$ and $I_0(F_j)=I_1(F_j)=0$
+Let $I=(2^{-6},2^3)$. There are $k_0$ and $C$, depending only on $d$ and $s$, such that for all $\vartheta\in[1,2)$, $t_j=2^{-j}\vartheta$, and all $F_j\in\cC(I)$ with $\|F_j\|_{C^{k_0}}\le1$ and $I_0(F_j)=I_1(F_j)=0$
 \[
-\sum_{j:\,t_j\ge C_I\delta}\Bigl|\iiint t_j^{-2s}\,F_j\Bigl(\frac p{t_j},\frac q{t_j},\cos\theta_x\Bigr)d\nu^3\Bigr|\le C\,\cE .
+\sum_{j:\,t_j\ge C_0\delta}\Bigl|\iiint t_j^{-2s}\,F_j\Bigl(\frac p{t_j},\frac q{t_j},\cos\theta_x\Bigr)d\nu^3\Bigr|\le C\,\cE .
 \]
 \end{proposition}
 
 \begin{proof}
-Let $I'\subset(\frac1{A_2},A_2)$ be the interval of Lemma~\ref{lem:decomp}, $A_2\ge4$, let $A_1>\log A_2+2$ and $C_I=e^{A_1}$. (We shall use the proposition for finitely many intervals $I$ that depend on nothing; so $A_1$ can be fixed.) We often use the following trivial bound: \emph{if $|G|\le1$ and $G=0$ unless two sides with a common vertex are at most $A_2t$ and at most $\beta t$, then $|\iiint t^{-2s}G\,d\nu^3|\le C\beta^s\Lambda^2\nu(\R^d)$}; this is clear by growth.
+Let $I'\subset(\frac1{A_2},A_2)$ be the interval that belongs to $I$ in Lemma~\ref{lem:decomp}, $A_2\ge4$. We fix an integer $A_1>\log A_2+2$. We often use the following trivial bound: \emph{if $|G|\le1$, and if $G=0$ unless two sides with a common vertex are at most $A_2t$ and at most $\beta t$, respectively, then $|\iiint t^{-2s}G\,d\nu^3|\le C\beta^s\Lambda^2\nu(\R^d)$}; this is clear by growth.
 
-\emph{Reduction.} We insert \eqref{eq:decomp} for $F_j$, with $\wh G_j$ in place of $\wh G$. With $t=t_je^{-\eta}$ we have $t_j^{-2s}e^{2s\eta}\wh G_j(e^\eta T/t_j)=t^{-2s}\wh G_j(T/t)$. The scales $t=t_je^{-\eta}<C_I\delta$ contribute at most $C\Lambda^2\nu(\R^d)\sum_{t_j\ge C_I\delta}\int_{e^\eta>t_j/(C_I\delta)}e^{-|\eta|}\,d\eta\le C\Lambda^2\nu(\R^d)$. For fixed $\eta$ the numbers $t_je^{-\eta}$ form again a geometric progression with ratio $2$. So it suffices to show for each vertex $v$ and all $G_j\in\cC(I')$ with $\|G_j\|_{C^{k_1}}\le1$, for arbitrary $\vartheta$,
+\emph{Reduction.} We insert \eqref{eq:decomp} for $F_j$, with $\wh G_j$ in place of $\wh G$. With $t=t_je^{-\eta}$ we have $t_j^{-2s}e^{2s\eta}\wh G_j(e^\eta T/t_j)=t^{-2s}\wh G_j(T/t)$. The scales $t=t_je^{-\eta}<C_0\delta$ contribute at most $C\Lambda^2\nu(\R^d)\sum_{t_j\ge C_0\delta}\int_{e^\eta>t_j/(C_0\delta)}e^{-|\eta|}\,d\eta\le C\Lambda^2\nu(\R^d)$. For fixed $\eta$ the numbers $t_je^{-\eta}$ form again a geometric progression with ratio $2$. So it suffices to show for each vertex $v$ and all $G_j\in\cC(I')$ with $\|G_j\|_{C^{k_1}}\le1$, for arbitrary $\vartheta$,
 \begin{equation}\label{eq:vertex}
-\sum_{j:\,t_j\ge C_I\delta}\Bigl|\iiint t_j^{-2s}\,\bigl[(E_s^2-H_v^2)G_j\bigr](T/t_j)\,d\nu^3\Bigr|\le C\,\cE .
+\sum_{j:\,t_j\ge C_0\delta}\Bigl|\iiint t_j^{-2s}\,\bigl[(E_s^2-H_v^2)G_j\bigr](T/t_j)\,d\nu^3\Bigr|\le C\,\cE .
 \end{equation}
 
 \emph{The vertex $y$.} The sides at $y$ are $p$ and $r$; let $\gamma_y=\cos\theta_y$. On the support of $G_j$ we have $p,q\in I'$ and $0\le r\le2A_2$, and $q^2=p^2+r^2-2pr\gamma_y$, $q\cos\theta_x=p-r\gamma_y$. So $G_j$ is a smooth function of $(p,r,\gamma_y)$ with bounded derivatives; $r$ may be arbitrarily small. Let $\chi_0\in C_c^\infty((\frac12,2))$, $\chi_0\ge0$, with $\sum_{i\in\Z}\chi_0(2^i\varrho)=1$ for $\varrho>0$. Then $G_j=\sum_{i\ge-i_0}G_j\,\chi_0(2^ir)$, and by \eqref{eq:double} at the vertex $y$
-\[
-(E_s^2-H_y^2)\bigl[G_j\chi_0(2^ir)\bigr]=2^{-is}(pr)^{-s}\,\bigl[\partial_a\partial_bg_{ij}\bigr](\log p,\log(2^ir),\gamma_y),\quad g_{ij}(a,b,\gamma_y)=e^{s(a+b)}\chi_0(e^b)\,G_j\big|_{p=e^a,\,r=2^{-i}e^b}.
-\]
-The functions $g_{ij}$ are bounded in $C^{k_1}$ and have their supports in $[-\log A_2,\log A_2]\times[-\log2,\log2]\times[-1,1]$. We expand $g_{ij}=\sum_lg_{ijl}(a,b)P_l(\gamma_y)$. As $\omega'\mapsto g_{ij}(a,b,\omega\cdot\omega')$ is a smooth function on the sphere, $\|g_{ijl}\|_{C^{k_2}}\le C(1+l)^{-k_3}$, where $k_2$ and $k_3$ are as large as we like if $k_1$ is large. Let $\psi\in C_c^\infty((-A_1,A_1))$ with $\psi=1$ on $[-\log A_2-1,\log A_2+1]$, and $e_\alpha(a)=e^{\pi i\alpha a/A_1}$. Fourier series on $(-A_1,A_1)^2$ give
+\begin{gather*}
+(E_s^2-H_y^2)\bigl[G_j\chi_0(2^ir)\bigr]=2^{-is}(pr)^{-s}\,\bigl[\partial_a\partial_bg_{ij}\bigr](\log p,\log(2^ir),\gamma_y),\\
+g_{ij}(a,b,\gamma_y)=e^{s(a+b)}\chi_0(e^b)\,G_j\big|_{p=e^a,\,r=2^{-i}e^b}.
+\end{gather*}
+The functions $g_{ij}$ are bounded in $C^{k_1}$ and have their supports in $[-\log A_2,\log A_2]\times[-\log2,\log2]\times[-1,1]$. We expand $g_{ij}=\sum_lg_{ijl}(a,b)P_l(\gamma_y)$. As $\omega'\mapsto g_{ij}(a,b,\omega\cdot\omega')$ is a smooth function on the sphere, $\|g_{ijl}\|_{C^{k_2}}\le C(1+l)^{-k_3}$, where $k_2$ and $k_3$ are as large as we like if $k_1$ is large. Let $\psi\in C_c^\infty((-A_1+1,A_1-1))$ with $\psi=1$ on $[-\log A_2-\frac12,\log A_2+\frac12]$, and $e_\alpha(a)=e^{\pi i\alpha a/A_1}$. A double Fourier series on $(-A_1,A_1)^2$ gives
 \[
 g_{ijl}(a,b)=\sum_{\alpha,\beta\in\Z}c_{\alpha\beta}^{ijl}\,(\psi e_\alpha)(a)\,(\psi e_\beta)(b),\qquad|c_{\alpha\beta}^{ijl}|\le C(1+l)^{-k_3}(1+|\alpha|+|\beta|)^{-k_2}.
 \]
@@ -922,7 +941,7 @@ Since $t_j^{-2s}(\frac p{t_j})^{-s}(\frac r{t_j})^{-s}=(pr)^{-s}$, the $i$-th pa
 \[
 2^{-is}\sum_{l,\alpha,\beta}c_{\alpha\beta}^{ijl}\,D_l^{-1}\sum_m\int D^{\psi e_\alpha,lm}_{t_j}\,D^{\psi e_\beta,lm}_{2^{-i}t_j}\,d\nu .
 \]
-\emph{Both} factors are averages with cancellation. For the $i$ with $2^{-i}t_j\ge C_I\delta$ we use the Cauchy--Schwarz inequality for the sum over $j,m$ and the integral, and Lemma~\ref{lem:averages}. For fixed $i,l,\alpha,\beta$ the sum over $j$ is at most $C2^{-is}(1+l)^{N-k_3}(1+|\alpha|)^{N_1}(1+|\beta|)^{N_1}(1+|\alpha|+|\beta|)^{-k_2}\,\cE$, which can be summed over $i\ge-i_0$, $l$, $\alpha$ and $\beta$. For the $i$ with $2^{-i}t_j<C_I\delta$ the trivial bound with $\beta=2^{1-i}$ gives $C2^{-is}\Lambda^2\nu(\R^d)$; the sum over these $i$ is at most $C(\delta/t_j)^s\Lambda^2\nu(\R^d)$, and the sum over $j$ at most $C\Lambda^2\nu(\R^d)$. The same trivial bound shows that the sum over $i$ converges.
+\emph{Both} factors are averages with cancellation. For the $i$ with $2^{-i}t_j\ge C_0\delta$ we use the Cauchy--Schwarz inequality for the sum over $j,m$ and the integral, and Lemma~\ref{lem:averages}. For fixed $i,l,\alpha,\beta$ the sum over $j$ is at most $C2^{-is}(1+l)^{N-k_3}(1+|\alpha|+|\beta|)^{2N_1+4-k_2}\,\cE$, which can be summed over $i\ge-i_0$, $l$, $\alpha$ and $\beta$. For the $i$ with $2^{-i}t_j<C_0\delta$ the trivial bound with $\beta=2^{1-i}$ gives $C2^{-is}\Lambda^2\nu(\R^d)$; the sum over these $i$ is at most $C(\delta/t_j)^s\Lambda^2\nu(\R^d)$, and the sum over $j$ at most $C\Lambda^2\nu(\R^d)$. The same trivial bound shows that the sum over $i$ converges.
 
 The vertex $z$ is treated in the same way with $q$ in place of $p$. At the vertex $x$ both sides $p,q$ lie in $I'$; no partition is needed, and the rest of the argument is the same.
 \end{proof}
@@ -935,7 +954,7 @@ W^{(n)}_{jk}[\varkappa,\varkappa']=\iiint(pq)^{-s}\,\varkappa\Bigl(\frac p{t_j}\
 \]
 
 \begin{proposition}\label{prop:twoscales}
-There are $k_4$, $\mathsf A$, $C_0\ge2$ and $C$, depending only on $d$ and $s$, such that for all odd $n$, all integers $m\ge0$ and all $\varkappa_j,\varkappa_j'$ with $C^{k_4}$ norms at most $1$
+There are $k_4$, $\mathsf A$ and $C$, depending only on $d$ and $s$, such that for all odd $n$, all integers $m\ge0$ and all $\varkappa_j,\varkappa_j'$ with $C^{k_4}$ norms at most $1$
 \[
 \sum_{j:\,t_{j+m}\ge C_0\delta}\bigl|W^{(n)}_{j,j+m}[\varkappa_j,\varkappa'_j]\bigr|\le C\,n^{\mathsf A}\,(1+m)^2\,2^{-m}\,\cE .
 \]
@@ -973,7 +992,7 @@ where the integrals of $G_l^{cc}$ in $a$ and in $b$ vanish. We call
 \[
 \iiint(pq)^{-s}\,\zeta'\Bigl(\log\frac p{t_i}\Bigr)\xi'\Bigl(\log\frac q{t_{i'}}\Bigr)P_l(\gamma)\,d\nu^3=D_l^{-1}\sum_{m'}\int D^{\zeta,lm'}_{t_i}\,D^{\xi,lm'}_{t_{i'}}\,d\nu\qquad(j\le i,i'\le k)
 \]
-an \emph{admissible term}. For fixed differences $i-j$ and $i'-j$ the sum of its absolute values over $j$ is at most $C(1+l)^N\sup\|\zeta\|_{C^{N_1}}\sup\|\xi\|_{C^{N_1}}\,\cE$ by Lemma~\ref{lem:averages}, also if $\zeta$ and $\xi$ depend on $j$, because all scales are at least $t_k\ge C_0\delta$. The four parts of $G_l$ are treated as follows; each time we multiply by $(pq)^{-s}P_l(\gamma)$ and, where indicated, sum over $l$.
+an \emph{admissible term}. For fixed differences $i-j$ and $i'-j$ the sum of its absolute values over $j$ is at most $C(1+l)^N\sup\|\zeta\|_{C^{N_1+2}}\sup\|\xi\|_{C^{N_1+2}}\,\cE$ by Lemma~\ref{lem:averages}, also if $\zeta,\xi\in C_c^\infty((-2,2))$ depend on $j$, because all scales are at least $t_k\ge C_0\delta$. The four parts of $G_l$ are treated as follows; each time we multiply by $(pq)^{-s}P_l(\gamma)$ and, where indicated, sum over $l$.
 
 (1) $G_l^{cc}=\partial_a\partial_bg_l$ with $g_l$ of compact support. A double Fourier series of $g_l$, as in the proof of Proposition~\ref{prop:onescale}, gives admissible terms.
 
@@ -985,7 +1004,11 @@ an \emph{admissible term}. For fixed differences $i-j$ and $i'-j$ the sum of its
 \[
 \beta_j(p)\beta_k(q)=\beta_j(p)\beta_j(q)-\sum_{i=j}^{k-1}\beta_i(p)(\beta_i-\beta_{i+1})(q)-\sum_{j\le i'<i<k}(\beta_{i'}-\beta_{i'+1})(p)\,(\beta_i-\beta_{i+1})(q).
 \]
-The terms of the double sum are admissible. Let $\Upsilon(\gamma)=\sum_l\Omega_lP_l(\gamma)$, a smooth function with $\int\Upsilon(1-\gamma^2)^{(s-3)/2}\,d\gamma=\sum_l\alpha_l\Omega_l=0$. The terms of the simple sum, summed over $l$, give the forms $(pq)^{-s}\beta(\log p)\,\zeta_0'(\log q)\,\Upsilon(\gamma)$ at the single scale $t_i$. For them $I_0=I_1=0$, because $\int\Upsilon(1-\gamma^2)^{(s-3)/2}\,d\gamma=0$ and $\int\zeta_0'=0$. Proposition~\ref{prop:onescale} applies.
+The terms of the double sum are admissible. Let $\Upsilon(\gamma)=\sum_l\Omega_lP_l(\gamma)$. This function is smooth, and by \eqref{eq:mom} $\int\Upsilon(\gamma)(1-\gamma^2)^{(s-3)/2}\,d\gamma=\sum_l\alpha_l\Omega_l=0$. The terms of the simple sum, summed over $l$, give at the single scale $t_i$ the forms
+\[
+-(pq)^{-s}\,\beta(\log p)\,\zeta_0'(\log q)\,\Upsilon(\gamma).
+\]
+For them $I_0=I_1=0$, because the integral of $\Upsilon$ above and $\int\zeta_0'$ vanish. Proposition~\ref{prop:onescale} applies.
 
 (5) From (3) and (4) there remains the form
 \[
@@ -999,7 +1022,7 @@ All norms are at most $Cn^{\mathsf A}$ with a suitable $\mathsf A$, the sums ove
 The second identity in \eqref{eq:three} is needed because the profiles $\varkappa_j,\varkappa'_j$ at different scales are not related to each other: the forms that remain in (2) and in (5) live at different scales, and each of them must satisfy $I_1=0$.
 
 \begin{proof}[Proof of \eqref{eq:mainR}]
-Let $\chi_0$ be as in the proof of Proposition~\ref{prop:onescale} and $\phi(v)=\sum_{j:\,t_j\ge C_0\delta}\chi_0(v/t_j)$. Then $0\le\phi\le1$, $\phi=0$ on $(0,\frac12C_0\delta]\supset(0,\delta]$, $\phi=1$ on $[2C_0\delta,\infty)$, and for $|K(u)|\le|u|^{-s}$
+Let $\chi_0$ be as in the proof of Proposition~\ref{prop:onescale} and $\phi(v)=\sum_{j:\,t_j\ge C_0\delta}\chi_0(v/t_j)$. As $C_0\ge2$, we have $0\le\phi\le1$, $\phi=0$ on $(0,\frac12C_0\delta]\supset(0,\delta]$, $\phi=1$ on $[2C_0\delta,\infty)$, and for $|K(u)|\le|u|^{-s}$
 \begin{equation}\label{eq:smooth}
 \Bigl|\int_{p>\delta}K(y-x)\,d\nu(y)-\int\phi(p)K(y-x)\,d\nu(y)\Bigr|\le\int_{\delta<p<2C_0\delta}p^{-s}\,d\nu(y)\le C\Lambda .
 \end{equation}
@@ -1021,9 +1044,9 @@ By \eqref{eq:mainR} it suffices to show $\cE\le C\bigl(\int S_\nu^2\,d\nu+\Lambd
 \]
 where $J_1$ is the integral of the double integral in \eqref{eq:low} over $x$, and
 \[
-J_2=\iiint\phi(p)\phi(q)(pq)^{-s}\cos\theta_x\Bigl[1-h\Bigl(\eps\log\frac pq\Bigr)\Bigr]d\nu^3=\sum_{t_j,t_k\ge C_0\delta}\iiint(pq)^{-s}\,\Gamma_{k-j}\Bigl(\frac p{t_j},\frac q{t_k}\Bigr)\cos\theta_x\,d\nu^3
+J_2=\iiint\phi(p)\phi(q)(pq)^{-s}\cos\theta_x\Bigl[1-h\Bigl(\eps\log\frac pq\Bigr)\Bigr]d\nu^3=\sum_{t_j,t_k\ge C_0\delta}\iiint(pq)^{-s}\,w_{k-j}\Bigl(\frac p{t_j},\frac q{t_k}\Bigr)\cos\theta_x\,d\nu^3
 \]
-with $\Gamma_m(u,v)=\chi_0(u)\chi_0(v)\bigl[1-h(\eps(m\log2+\log\frac uv))\bigr]$. All $C^{k'}$ norms of $\Gamma_m$ are at most $C(k')\eps^2(1+|m|)^2$. A double Fourier series gives $\Gamma_m(u,v)=\sum_{\alpha,\beta}c_{\alpha\beta}\varkappa_\alpha(u)\varkappa_\beta(v)$ with $\varkappa_\alpha\in C_c^\infty((\frac12,2))$ and $\sum|c_{\alpha\beta}|\|\varkappa_\alpha\|_{C^{k_4}}\|\varkappa_\beta\|_{C^{k_4}}\le C\eps^2(1+|m|)^2$. By Proposition~\ref{prop:twoscales} with $n=1$
+with $w_m(u,v)=\chi_0(u)\chi_0(v)\bigl[1-h(\eps(m\log2+\log\frac uv))\bigr]$. All $C^{k'}$ norms of $w_m$ are at most $C(k')\eps^2(1+|m|)^2$. A double Fourier series gives $w_m(u,v)=\sum_{\alpha,\beta}c_{\alpha\beta}\varkappa_\alpha(u)\varkappa_\beta(v)$ with $\varkappa_\alpha\in C_c^\infty((\frac12,2))$ and $\sum|c_{\alpha\beta}|\|\varkappa_\alpha\|_{C^{k_4}}\|\varkappa_\beta\|_{C^{k_4}}\le C\eps^2(1+|m|)^2$. By Proposition~\ref{prop:twoscales} with $n=1$
 \[
 |J_2|\le\sum_{m\in\Z}C\eps^2(1+|m|)^4\,2^{-|m|}\,\cE\le C_2\,\eps^2\,\cE,
 \]
@@ -1037,15 +1060,15 @@ In this section $s\in(0,d)$ is not an integer, $\ph$ is the smooth function in T
 \subsection{Notation}
 Let $\psi(v)=-v\ph'(v)\ge0$; its support is contained in $[1,2]$. With $e=\frac{x-y}{|x-y|}$ let
 \[
-m_t(x)=\int\ph\Bigl(\frac{|x-y|}t\Bigr)d\nu(y)>0,\quad\alpha(x,t)=t^{-s}m_t(x),\quad B_t(x)=\frac1{m_t(x)}\int\psi\Bigl(\frac{|x-y|}t\Bigr)e\otimes e\,d\nu(y).
+m_t(x)=\int\ph\Bigl(\frac{|x-y|}t\Bigr)d\nu(y)>0,\quad\alpha(x,t)=t^{-s}m_t(x),\quad \Xi_t(x)=\frac1{m_t(x)}\int\psi\Bigl(\frac{|x-y|}t\Bigr)e\otimes e\,d\nu(y).
 \]
-$B_t(x)$ is a symmetric $d\times d$ matrix, $B_t(x)\ge0$. As $\ph$ is non-increasing, $m_t(x)$ increases with $t$, and
+$\Xi_t(x)$ is a symmetric $d\times d$ matrix, $\Xi_t(x)\ge0$, and $\tr\Xi_t(x)=m_t(x)^{-1}\int\psi(\frac{|x-y|}t)\,d\nu(y)$. As $\ph$ is non-increasing, $m_t(x)$ increases with $t$, and
 \begin{equation}\label{eq:alpha}
 \nu(B(x,t))\le m_t(x)\le\nu(B(x,2t)),\qquad\alpha(x,t)\le2^s\Lambda,\qquad\alpha(x,t')\ge\Bigl(\frac t{t'}\Bigr)^s\alpha(x,t)\quad(t'\ge t).
 \end{equation}
 From $t\partial_t[\ph(\frac{|u|}t)]=\psi(\frac{|u|}t)$ and $\partial_{u_j}[u_i\ph(\frac{|u|}t)]=\delta_{ij}\ph(\frac{|u|}t)-\psi(\frac{|u|}t)\frac{u_iu_j}{|u|^2}$ we get
 \begin{equation}\label{eq:trace}
-t\,\partial_t\log\alpha(x,t)=\tr B_t(x)-s,\qquad DR_t\nu(x)=\frac{\alpha(x,t)}t\,\bigl(I-B_t(x)\bigr).
+t\,\partial_t\log\alpha(x,t)=\tr \Xi_t(x)-s,\qquad DR_t\nu(x)=\frac{\alpha(x,t)}t\,\bigl(I-\Xi_t(x)\bigr).
 \end{equation}
 We write $R_t=R_t\nu$. By \eqref{eq:alpha} it suffices to prove \eqref{eq:nonint} with $\alpha(x,t)$ in place of $\nu(B(x,t))t^{-s}$. For $\varrho>0$ let $\cW_\varrho=\int\int_\varrho^\infty\alpha(x,t)^2\,\frac{dt}t\,d\nu(x)$. As $\alpha\le t^{-s}\nu(\R^d)$, $\cW_\varrho<\infty$. We show that $\cW_\varrho\le C(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d))$ with $C$ independent of $\varrho$. We shall use that for $g\ge0$ and $\varrho'>0$
 \begin{equation}\label{eq:avg}
@@ -1053,7 +1076,7 @@ We write $R_t=R_t\nu$. By \eqref{eq:alpha} it suffices to prove \eqref{eq:nonint
 \end{equation}
 Indeed the left side is $\int g(z)\int_{B(z,\varrho')}\nu(B(x,\varrho'))^{-1}\,d\nu(x)\,d\nu(z)$; if we cover $B(z,\varrho')$ by $C$ balls $B_i$ of radius $\frac12\varrho'$, then $B_i\subset B(x,\varrho')$ for $x\in B_i$, and the inner integral is at most $C$.
 
-\emph{Doubling scales.} Let $C_0=10^{s+1}$, and let $\mathcal D(x)$ be the closed set of all $t>0$ with $m_{10t}(x)\le C_0m_t(x)$. If $t\in\mathcal D(x)$, then $\nu(B(x,10t))\le C_0m_t(x)$. If $t\notin\mathcal D(x)$, then $\alpha(x,10t)>10\,\alpha(x,t)$.
+\emph{Doubling scales.} Let $\mathcal D(x)$ be the closed set of all $t>0$ with $m_{10t}(x)\le10^{s+1}m_t(x)$. If $t\in\mathcal D(x)$, then $\nu(B(x,10t))\le10^{s+1}m_t(x)$. If $t\notin\mathcal D(x)$, then $\alpha(x,10t)>10\,\alpha(x,t)$.
 
 \emph{Parameters.} Let $N_+$ be the smallest integer larger than $s$, $N_-=N_+-1$, and $\theta=s-N_->0$; here it is used that $s$ is not an integer. Let $c_1=\min\bigl(\frac14,\frac{N_+-s}{2N_+}\bigr)$, $c_2=\frac12(N_+-s)\le\frac12$ and $j=2N_++5$, and let $J>j+1$ be an integer with $\frac12(J-j-1)c_2\ge s(j+1)+2$. The numbers $\lambda,\kappa,\eps\in(0,1)$ will be chosen in this order, depending only on $d,s,\ph$: $\lambda$ is small, $\kappa$ is small depending on $\lambda$, and $\eps$ is small depending on $\kappa$.
 
@@ -1063,19 +1086,19 @@ Let $\tau\in\mathcal D(x)$, $0<\varrho\le\tau$ and
 \begin{equation}\label{eq:small}
 \bigl\langle|R_\tau|^2\bigr\rangle_{B(x,\varrho)}+|R_\tau(x)|^2\le\eps^2\alpha(x,\tau)^2 .
 \end{equation}
-Let $M_\varrho=\bigl\langle\frac{\cdot-x}\varrho\otimes\frac{\cdot-x}\varrho\bigr\rangle_{B(x,\varrho)}$, and let $V'$ be the span of the eigenvectors of $B_\tau(x)$ whose eigenvalues $b$ satisfy $|1-b|\ge c_1$. Then $\langle M_\varrho w,w\rangle\le C\bigl(\eps^2(\frac\tau\varrho)^2+(\frac\varrho\tau)^2\bigr)|w|^2$ for all $w\in V'$.
+Let $M_\varrho=\bigl\langle\frac{\cdot-x}\varrho\otimes\frac{\cdot-x}\varrho\bigr\rangle_{B(x,\varrho)}$, and let $V'$ be the span of the eigenvectors of $\Xi_\tau(x)$ whose eigenvalues $b$ satisfy $|1-b|\ge c_1$. Then $\langle M_\varrho w,w\rangle\le C\bigl(\eps^2(\frac\tau\varrho)^2+(\frac\varrho\tau)^2\bigr)|w|^2$ for all $w\in V'$.
 \end{lemma}
 
 \begin{proof}
 The second derivatives of $u\tau^{-s-1}\ph(\frac{|u|}\tau)$ are at most $C\tau^{-s-2}\one_{\{|u|\le2\tau\}}$. So by Taylor's formula and \eqref{eq:trace}, for $|z-x|<\varrho$,
 \[
-\Bigl|R_\tau(z)-R_\tau(x)-\frac{\alpha(x,\tau)}\tau\bigl(I-B_\tau(x)\bigr)(z-x)\Bigr|\le C\Bigl(\frac\varrho\tau\Bigr)^2\tau^{-s}\nu(B(x,4\tau))\le C\Bigl(\frac\varrho\tau\Bigr)^2\alpha(x,\tau).
+\Bigl|R_\tau(z)-R_\tau(x)-\frac{\alpha(x,\tau)}\tau\bigl(I-\Xi_\tau(x)\bigr)(z-x)\Bigr|\le C\Bigl(\frac\varrho\tau\Bigr)^2\tau^{-s}\nu(B(x,4\tau))\le C\Bigl(\frac\varrho\tau\Bigr)^2\alpha(x,\tau).
 \]
-With \eqref{eq:small} we get $\bigl\langle|(I-B_\tau(x))(\cdot-x)|^2\bigr\rangle_{B(x,\varrho)}\le C\tau^2\bigl(\eps^2+(\frac\varrho\tau)^4\bigr)$, that is,
+With \eqref{eq:small} we get $\bigl\langle|(I-\Xi_\tau(x))(\cdot-x)|^2\bigr\rangle_{B(x,\varrho)}\le C\tau^2\bigl(\eps^2+(\frac\varrho\tau)^4\bigr)$, that is,
 \[
-\tr\bigl[(I-B_\tau)M_\varrho(I-B_\tau)\bigr]\le C\Bigl(\eps^2\Bigl(\frac\tau\varrho\Bigr)^2+\Bigl(\frac\varrho\tau\Bigr)^2\Bigr).
+\tr\bigl[(I-\Xi_\tau)M_\varrho(I-\Xi_\tau)\bigr]\le C\Bigl(\eps^2\Bigl(\frac\tau\varrho\Bigr)^2+\Bigl(\frac\varrho\tau\Bigr)^2\Bigr).
 \]
-If $w\in V'$, then $w=(I-B_\tau)w'$ with $w'\in V'$, $|w'|\le c_1^{-1}|w|$, and $\langle M_\varrho w,w\rangle=\langle(I-B_\tau)M_\varrho(I-B_\tau)w',w'\rangle$.
+If $w\in V'$, then $w=(I-\Xi_\tau)w'$ with $w'\in V'$, $|w'|\le c_1^{-1}|w|$, and $\langle M_\varrho w,w\rangle=\langle(I-\Xi_\tau)M_\varrho(I-\Xi_\tau)w',w'\rangle$.
 \end{proof}
 
 \begin{lemma}\label{lem:growth}
@@ -1102,43 +1125,43 @@ Indeed, $|\tau'\partial_{\tau'}R_{\tau'}(z)|\le C\tau'^{-s}\nu(B(z,2\tau'))$. Fo
 \alpha(x,t)\le10^{s+1}\kappa^2\,\alpha(x,\kappa^{-j}t).
 \end{equation}
 
-If $\tau_*\le\kappa^{-j}t$, let $n$ be the number of the eigenvalues of $B_{\tau_*}(x)$ in $(1-c_1,1+c_1)$.
+If $\tau_*\le\kappa^{-j}t$, let $n$ be the number of the eigenvalues of $\Xi_{\tau_*}(x)$ in $(1-c_1,1+c_1)$.
 
 \emph{Case 3: $\tau_*\le\kappa^{-j}t$ and $n\ge N_+$.} We claim that
 \begin{equation}\label{eq:case3}
 \alpha(x,t)\le10^{s+1}\kappa^2\,\alpha(x,\kappa^{-J}t).
 \end{equation}
-We apply Lemma~\ref{lem:growth} on $[\kappa^{-1}\tau_*,\kappa^{-J}t]$ with $c=c_2$; this interval is not empty, since $\kappa^{-1}\tau_*\le\kappa^{-j-1}t$. Let $\tau$ belong to it. If $\tau\notin\mathcal D(x)$, then $\alpha(x,10\tau)\ge10\,\alpha(x,\tau)$. Let $\tau\in\mathcal D(x)$. Choose $i\ge1$ with $\varrho=2^it\in[2\tau_*,4\tau_*)$. Then $\varrho\le4\kappa\tau\le\tau$ and $\varrho\ge\kappa^J\tau$. The function $\psi(\frac{|x-y|}{\tau_*})$ vanishes unless $\tau_*\le|x-y|<2\tau_*$, and there $e\otimes e\le\tau_*^{-2}(x-y)\otimes(x-y)$. Since $\nu(B(x,\varrho))\le\nu(B(x,10\tau_*))\le C_0m_{\tau_*}(x)$, it follows that
+We apply Lemma~\ref{lem:growth} on $[\kappa^{-1}\tau_*,\kappa^{-J}t]$ with $c=c_2$; this interval is not empty, since $\kappa^{-1}\tau_*\le\kappa^{-j-1}t$. Let $\tau$ belong to it. If $\tau\notin\mathcal D(x)$, then $\alpha(x,10\tau)\ge10\,\alpha(x,\tau)$. Let $\tau\in\mathcal D(x)$. Choose $i\ge1$ with $\varrho=2^it\in[2\tau_*,4\tau_*)$. Then $\varrho\le4\kappa\tau\le\tau$ and $\varrho\ge\kappa^J\tau$. The function $\psi(\frac{|x-y|}{\tau_*})$ vanishes unless $\tau_*\le|x-y|<2\tau_*$, and there $e\otimes e\le\tau_*^{-2}(x-y)\otimes(x-y)$. Since $\nu(B(x,\varrho))\le\nu(B(x,10\tau_*))\le Cm_{\tau_*}(x)$, it follows that
 \begin{equation}\label{eq:compare}
-B_{\tau_*}(x)\le\frac{\|\psi\|_\infty}{m_{\tau_*}(x)}\Bigl(\frac\varrho{\tau_*}\Bigr)^2\nu(B(x,\varrho))\,M_\varrho\le C\,M_\varrho .
+\Xi_{\tau_*}(x)\le\frac{\|\psi\|_\infty}{m_{\tau_*}(x)}\Bigl(\frac\varrho{\tau_*}\Bigr)^2\nu(B(x,\varrho))\,M_\varrho\le C\,M_\varrho .
 \end{equation}
-By Lemma~\ref{lem:flat} for $\tau$ and $\varrho$ we have $\langle B_{\tau_*}w,w\rangle\le C(\eps^2\kappa^{-2J}+\kappa^2)|w|^2\le\frac12|w|^2$ for $w\in V'$, if $\kappa$ is small and $\eps\le\kappa^{J+1}$. On the span of the eigenvectors of $B_{\tau_*}(x)$ with eigenvalues in $(1-c_1,1+c_1)$, which has the dimension $n\ge N_+$, this form is at least $\frac34|w|^2$. So $\dim V'\le d-N_+$, that is, at least $N_+$ eigenvalues of $B_\tau(x)$ are larger than $1-c_1$. By \eqref{eq:trace} $\tau\partial_\tau\log\alpha(x,\tau)\ge N_+(1-c_1)-s\ge c_2$. Hence Lemma~\ref{lem:growth} applies, and with \eqref{eq:alpha}
+By Lemma~\ref{lem:flat} for $\tau$ and $\varrho$ we have $\langle \Xi_{\tau_*}w,w\rangle\le C(\eps^2\kappa^{-2J}+\kappa^2)|w|^2\le\frac12|w|^2$ for $w\in V'$, if $\kappa$ is small and $\eps\le\kappa^{J+1}$. On the span of the eigenvectors of $\Xi_{\tau_*}(x)$ with eigenvalues in $(1-c_1,1+c_1)$, which has the dimension $n\ge N_+$, this form is at least $\frac34|w|^2$. So $\dim V'\le d-N_+$, that is, at least $N_+$ eigenvalues of $\Xi_\tau(x)$ are larger than $1-c_1$. By \eqref{eq:trace} $\tau\partial_\tau\log\alpha(x,\tau)\ge N_+(1-c_1)-s\ge c_2$. Hence Lemma~\ref{lem:growth} applies, and with \eqref{eq:alpha}
 \[
 \alpha(x,\kappa^{-J}t)\ge10^{-s-1}\kappa^{-\frac12(J-j-1)c_2}\,\alpha(x,\kappa^{-1}\tau_*)\ge10^{-s-1}\kappa^{-\frac12(J-j-1)c_2+s(j+1)}\,\alpha(x,t).
 \]
 The choice of $J$ gives \eqref{eq:case3}.
 
-\emph{Case 4: $\tau_*\le\kappa^{-j}t$ and $n\le N_-$.} Let $\Gamma_t$ be the set of the $x\in\supp\nu$ for which $(x,t)$ is in this case.
+\emph{Case 4: $\tau_*\le\kappa^{-j}t$ and $n\le N_-$.} Let $F_t$ be the set of the $x\in\supp\nu$ for which $(x,t)$ is in this case.
 
 \begin{lemma}\label{lem:cover}
-There is $\lambda'=\lambda'(\lambda,d,s,\ph)>0$, which does not depend on $\kappa$, such that for every $x\in\Gamma_t$ there is a set $X\subset B(x,2t)$ with $\nu(X)\le2\lambda\,\nu(B(x,2t))$ and
+There is $\lambda'=\lambda'(\lambda,d,s,\ph)>0$, which does not depend on $\kappa$, such that for every $x\in F_t$ there is a set $X\subset B(x,2t)$ with $\nu(X)\le2\lambda\,\nu(B(x,2t))$ and
 \[
 \alpha(z,\kappa t)\ge\lambda'\kappa^{-\theta}\,t^{-s}\,\nu(B(x,2t))\qquad\text{for all }z\in B(x,2t)\setminus X .
 \]
 \end{lemma}
 
 \begin{proof}
-We apply Lemma~\ref{lem:flat} with $\tau=\tau_*$ and $\varrho=2t$. As $\kappa^j\le t/\tau_*\le\kappa$ and $\eps\le\kappa^{J+1}$, the bound is $C\kappa^2|w|^2$. Let $V$ be the span of the eigenvectors of $B_{\tau_*}(x)$ with eigenvalues in $(1-c_1,1+c_1)$; so $\dim V=n\le N_-$ and $V'=V^\perp$. Let $\Pi$ be the orthogonal projection onto $V'$. Then $\int_{B(x,2t)}|\Pi(z-x)|^2\,d\nu(z)\le C\kappa^2t^2\nu(B(x,2t))$. So outside a set of measure at most $\lambda\nu(B(x,2t))$ we have $|\Pi(z-x)|\le C\lambda^{-1/2}\kappa t$. The points $z\in B(x,2t)$ with this property are covered by $N'\le C_\lambda\kappa^{-n}$ balls $B_i$ of radius $\frac12\kappa t$, where $C_\lambda$ does not depend on $\kappa$. Let $\lambda'=\lambda/C_\lambda$, and let $X_2$ be the set of those of these points $z$ for which $\nu(B(z,\kappa t))\le\lambda'\kappa^n\nu(B(x,2t))$. If $z\in X_2\cap B_i$, then $B_i\subset B(z,\kappa t)$, so $\nu(B_i)\le\lambda'\kappa^n\nu(B(x,2t))$; hence $\nu(X_2)\le\lambda\nu(B(x,2t))$. For all other $z$ we have $\alpha(z,\kappa t)\ge(\kappa t)^{-s}\nu(B(z,\kappa t))\ge\lambda'\kappa^{n-s}t^{-s}\nu(B(x,2t))$, and $n-s\le-\theta$.
+We apply Lemma~\ref{lem:flat} with $\tau=\tau_*$ and $\varrho=2t$. As $\kappa^j\le t/\tau_*\le\kappa$ and $\eps\le\kappa^{J+1}$, the bound is $C\kappa^2|w|^2$. Let $V$ be the span of the eigenvectors of $\Xi_{\tau_*}(x)$ with eigenvalues in $(1-c_1,1+c_1)$; so $\dim V=n\le N_-$ and $V'=V^\perp$. Let $\Pi$ be the orthogonal projection onto $V'$. Then $\int_{B(x,2t)}|\Pi(z-x)|^2\,d\nu(z)\le C\kappa^2t^2\nu(B(x,2t))$. So outside a set of measure at most $\lambda\nu(B(x,2t))$ we have $|\Pi(z-x)|\le C\lambda^{-1/2}\kappa t$. The points $z\in B(x,2t)$ with this property are covered by $N'\le C_\lambda\kappa^{-n}$ balls $B_i$ of radius $\frac12\kappa t$, where $C_\lambda$ does not depend on $\kappa$. Let $\lambda'=\lambda/C_\lambda$, and let $X_2$ be the set of those of these points $z$ for which $\nu(B(z,\kappa t))\le\lambda'\kappa^n\nu(B(x,2t))$. If $z\in X_2\cap B_i$, then $B_i\subset B(z,\kappa t)$, so $\nu(B_i)\le\lambda'\kappa^n\nu(B(x,2t))$; hence $\nu(X_2)\le\lambda\nu(B(x,2t))$. For all other $z$ we have $\alpha(z,\kappa t)\ge(\kappa t)^{-s}\nu(B(z,\kappa t))\ge\lambda'\kappa^{n-s}t^{-s}\nu(B(x,2t))$, and $n-s\le-\theta$.
 \end{proof}
 
 \begin{lemma}\label{lem:case4}
-$\displaystyle\int_{\Gamma_t}\alpha(x,t)^2\,d\nu(x)\le4\lambda'^{-2}\kappa^{2\theta}\int\alpha(z,\kappa t)^2\,d\nu(z)+C\lambda\int\alpha(z,4t)^2\,d\nu(z)$, where $C$ does not depend on $\lambda$ and $\kappa$.
+$\displaystyle\int_{F_t}\alpha(x,t)^2\,d\nu(x)\le4\lambda'^{-2}\kappa^{2\theta}\int\alpha(z,\kappa t)^2\,d\nu(z)+C\lambda\int\alpha(z,4t)^2\,d\nu(z)$, where $C$ does not depend on $\lambda$ and $\kappa$.
 \end{lemma}
 
 \begin{proof}
-We divide $\R^d$ into cubes $Q$ of diameter $t$. For each $Q$ that meets $\Gamma_t$ we choose $x_Q\in Q\cap\Gamma_t$ with $\nu(B(x_Q,2t))\ge\frac12\sup_{x\in Q\cap\Gamma_t}\nu(B(x,2t))$, and let $X_Q$ be the set $X$ of Lemma~\ref{lem:cover} for $x_Q$. Every $z\in Q\cap\Gamma_t$ lies in $B(x_Q,2t)$, and $\alpha(z,t)\le t^{-s}\nu(B(z,2t))\le2t^{-s}\nu(B(x_Q,2t))$. If $z\notin X_Q$, then $\alpha(z,t)\le2\lambda'^{-1}\kappa^\theta\alpha(z,\kappa t)$; this gives the first term. Moreover
+We divide $\R^d$ into cubes $Q$ of diameter $t$. For each $Q$ that meets $F_t$ we choose $x_Q\in Q\cap F_t$ with $\nu(B(x_Q,2t))\ge\frac12\sup_{x\in Q\cap F_t}\nu(B(x,2t))$, and let $X_Q$ be the set $X$ of Lemma~\ref{lem:cover} for $x_Q$. Every $z\in Q\cap F_t$ lies in $B(x_Q,2t)$, and $\alpha(z,t)\le t^{-s}\nu(B(z,2t))\le2t^{-s}\nu(B(x_Q,2t))$. If $z\notin X_Q$, then $\alpha(z,t)\le2\lambda'^{-1}\kappa^\theta\alpha(z,\kappa t)$; this gives the first term. Moreover
 \[
-\int_{X_Q\cap Q\cap\Gamma_t}\alpha(z,t)^2\,d\nu(z)\le8\lambda\,t^{-2s}\,\nu(B(x_Q,2t))^3\le C\lambda\int_{B(x_Q,2t)}\alpha(z,4t)^2\,d\nu(z),
+\int_{X_Q\cap Q\cap F_t}\alpha(z,t)^2\,d\nu(z)\le8\lambda\,t^{-2s}\,\nu(B(x_Q,2t))^3\le C\lambda\int_{B(x_Q,2t)}\alpha(z,4t)^2\,d\nu(z),
 \]
 since $\alpha(z,4t)\ge(4t)^{-s}\nu(B(z,4t))\ge(4t)^{-s}\nu(B(x_Q,2t))$ for $z\in B(x_Q,2t)$. The balls $B(x_Q,2t)$ have bounded overlap.
 \end{proof}

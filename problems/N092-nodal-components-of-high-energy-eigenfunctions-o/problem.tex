@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection, problem N092 (catalog id P067-Q19).
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
 %   verified (passed hostile audit and blind reconstruction)
@@ -40,7 +41,7 @@ below), for metrics and for potentials. For every $\delta>0$ there is a non-empt
 with the round metric in its closure, such that for generic $g\in\mathcal W$ (all $g$ in a dense $G_\delta$ subset) and for arbitrarily large $X$ at
 least a portion $1-\delta$ of the eigenfunctions with $\lambda_j\le X$ have at most $\delta\lambda_j$ nodal domains. For almost every metric of
 certain one-parameter families $e^{2\varepsilon f}g_0$ this holds for all large $X$. So the count $N(\varphi_j)=(a+o(1))\lambda_j$ fails for
-generic metrics arbitrarily close to the round one, and also for an open cone of small smooth potentials. Open: generic metrics
+generic metrics arbitrarily close to the round one, and also for all smooth potentials in an open cone, which contains arbitrarily small ones. Open: generic metrics
 outside $\mathcal W$; whether some portion of the eigenfunctions behaves like random spherical harmonics; lower bounds for $N(\varphi_j)$. Earlier: reading~(i),
 random combinations of eigenfunctions, for windows of growing width and for the eigenvalue clusters of $-\Delta+V$ on the round sphere,
 with an exponential lower tail. See the section \emph{Our progress}.
@@ -140,7 +141,9 @@ results: Ingremeau \cite{Ing21} (local weak limits of eigenfunctions) and Romani
 counts for monochromatic waves that satisfy the random wave model). Unconditional asymptotics for individual eigenfunctions are known, as
 far as we can tell, only for certain eigenfunctions of the flat torus (Bourgain \cite{Bou14}, Buckley--Wigman \cite{BuW16}). For metrics of
 revolution and zonal potentials without accidental multiplicities reading (ii) fails trivially, because the nodal sets of most
-eigenfunctions are connected; so a genericity assumption is needed. For $-\Delta+V$ on the round sphere the averaging method
+eigenfunctions are connected; so a genericity assumption is needed. In dimension three and higher there are manifolds with a free circle action such that for generic
+invariant metrics every real eigenfunction that is not invariant has exactly two nodal domains (Jung--Zelditch \cite{JZ20}, Cianci--Judge--Lin--Sutton
+\cite[Theorem~1.2]{CJLS24}); the mechanism is different from ours. For $-\Delta+V$ on the round sphere the averaging method
 \cite{Wei77,Gui81} shows: if the mean of $V$ over great circles is not constant, every semiclassical measure of a sequence of
 eigenfunctions is carried by a level set of this mean, so no sequence of eigenfunctions is equidistributed in phase space (see also
 Maci\`a--Rivi\`ere \cite{MR16}). This alone says nothing about $N(\varphi_j)$. For perturbations of the round metric
@@ -168,7 +171,7 @@ nothing more specific than the works cited above.
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- reading (ii) is disproved: it fails for generic metrics in open sets that come
-arbitrarily close to the round metric, and for an open cone of small potentials. In addition there are partial results on reading (i): for
+arbitrarily close to the round metric, and for all potentials in an open cone, which contains arbitrarily small ones. In addition there are partial results on reading (i): for
 windows of growing width, recorded from problem N095 (item (19)), and for single eigenvalue clusters of $-\Delta+V$ on the round sphere (items
 (1)--(4) below; N095, item (21)).
 
@@ -256,7 +259,7 @@ eigenvalues $\lambda_1\le\lambda_2\le\dots$,
 Hence $N(\varphi_j)=(a+o(1))\lambda_j$ fails along every subsequence of density one.
 \end{corollary*}
 \noindent Since $t\mathcal V\subset\mathcal V$, the set $\mathcal V$ contains potentials that are arbitrarily small with all derivatives. So
-reading (ii) has a negative answer for an open cone of small smooth potentials; it cannot hold for generic small $V$, and for a random smooth
+reading (ii) has a negative answer for all smooth potentials in an open cone, also for arbitrarily small ones; it cannot hold for generic small $V$, and for a random smooth
 $V$ whose law gives positive probability to every non-empty open set it fails with positive probability. Reading (i) is not affected: a
 Gaussian combination of the eigenfunctions of a cluster has $(a+o(1))\lambda$ nodal components for every smooth $V$ (item (2) below), but the
 eigenfunctions themselves form a special basis.
@@ -449,6 +452,10 @@ Adv.\ Math.\ \textbf{330} (2018), 516--552; arXiv:1707.00766.
 (2016), no.~11, 3027--3062; arXiv:1511.04382.
 \bibitem{BGS02} G.~Blum, S.~Gnutzmann, U.~Smilansky, \emph{Nodal domains statistics: a criterion for quantum chaos}, Phys.\ Rev.\ Lett.\
 \textbf{88} (2002), 114101; arXiv:nlin/0109029.
+\bibitem{JZ20} J.~Jung, S.~Zelditch, \emph{Boundedness of the number of nodal domains for eigenfunctions of generic Kaluza--Klein $3$-folds},
+Ann.\ Inst.\ Fourier (Grenoble) \textbf{70} (2020), no.~3, 971--1027; arXiv:1806.04712.
+\bibitem{CJLS24} D.~Cianci, C.~Judge, S.~Lin, C.~Sutton, \emph{Spectral multiplicity and nodal domains of torus-invariant metrics},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2024}, no.~3, 2192--2218; arXiv:2207.14405.
 \bibitem{AS05} H.~Aiba, T.~Suzuki, \emph{Nodal domain distribution for a nonintegrable two-dimensional anharmonic oscillator}, Phys.\ Rev.\
 E \textbf{72} (2005), 066214; arXiv:nlin/0508019.
 \bibitem{EK22} S.~Eswarathasan, T.~Kolokolnikov, \emph{Laplace--Beltrami spectrum of ellipsoids that are close to spheres and analytic

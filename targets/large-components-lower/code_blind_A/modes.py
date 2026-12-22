@@ -22,5 +22,6 @@ for n in [1,2,3,5,10,25,60,120,240,400]:
         if sel.any(): worst_b=min(worst_b,(mu/th)[sel].min())
         if k>=1:
             s2=th<=k/(150*N)
-            if s2.any(): worst_c=max(worst_c,(2*np.pi/N*u*u*k*np.exp(3*k))[s2].max())
-print('max mu_k(R)/R  =',round(worst_a,3),'(Lemma: <= 600)'); print('min mu_k(R)/R for 20(k+1)/N<=R<=1 :',round(worst_b,3),'(Lemma: >= 1/16)'); print('max (2pi/N) u_k^2 k e^{3k} for theta<=k/(150N):',worst_c,'(Lemma: <= 46)')
+            if s2.any():
+                with np.errstate(divide='ignore'): worst_c=max(worst_c,np.exp((np.log(u*u*k/N)+3*k)[s2].max()))
+print('max mu_k(R)/R  =',round(worst_a,3),'(Lemma: <= 600)'); print('min mu_k(R)/R for 20(k+1)/N<=R<=1 :',round(worst_b,3),'(Lemma: >= 1/16)'); print('max (1/N) u_k^2 k e^{3k} for theta<=k/(150N):',worst_c,'(Lemma: <= 4)')

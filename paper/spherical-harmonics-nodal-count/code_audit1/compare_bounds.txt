@@ -1,0 +1,30 @@
+2 0.60120639 components better
+3 0.66666667 components better
+4 0.71844487 components better
+5 0.76282488 components better
+6 0.80244098 components better
+7 0.83865876 components better
+8 0.87228776 components better
+9 0.90385385 components better
+10 0.93372182 components better
+11 0.96215742 components better
+12 0.9893617 components better
+13 1.0154914 domains better
+14 1.0406716 domains better
+15 1.0650044 domains better
+16 1.0885741 domains better
+20 1.1764942 domains better
+40 1.5256515 domains better
+100 2.2313998 domains better
+lower bound (d/2-1)/(2 sqrt(pi) sqrt(d/2+1/2)) > 1 from d = 30
+n=2: components: Harnack 2, Leydold 2, Theorem 1 with parity 2; domains, nonsingular: Leydold 3 < M_n = 4
+n=3: components: Harnack 3, Leydold 3, Theorem 1 with parity 3; domains, nonsingular: Leydold 4 < M_n = 8
+n=4: components: Harnack 8, Leydold 6, Theorem 1 with parity 6; domains, nonsingular: Leydold 7 < M_n = 12
+n=5: components: Harnack 13, Leydold 11, Theorem 1 with parity 9; domains, nonsingular: Leydold 12 < M_n = 18
+n=6: components: Harnack 22, Leydold 18, Theorem 1 with parity 16; domains, nonsingular: Leydold 19 < M_n = 24
+n=7: components: Harnack 31, Leydold 27, Theorem 1 with parity 19; domains, nonsingular: Leydold 28 < M_n = 32
+n=8: components: Harnack 44, Leydold 38, Theorem 1 with parity 28; domains, nonsingular: Leydold 39 < M_n = 40
+n=9: components: Harnack 57, Leydold 51, Theorem 1 with parity 31; domains, nonsingular: Leydold 52 >= M_n = 50
+n=10: components: Harnack 74, Leydold 66, Theorem 1 with parity 44; domains, nonsingular: Leydold 67 >= M_n = 60
+n=11: components: Harnack 91, Leydold 83, Theorem 1 with parity 49; domains, nonsingular: Leydold 84 >= M_n = 72
+n=12: components: Harnack 112, Leydold 102, Theorem 1 with parity 62; domains, nonsingular: Leydold 103 >= M_n = 84

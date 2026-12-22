@@ -662,3 +662,13 @@ of the size of the reproducing kernels that is fixed in advance. Not excluded: c
 ## 8. Record
 
 Computations (`code_A/`; evidence only, no statement depends on them): the block matrices of Section 3.3 for L = 4 and d = 4, 8, …, 256 give C(μ) = 1.65, 3.46, 6.11, 9.66, 14.1, 19.6, 26.0 as lower bounds and C(μ̄) between 1.5 and 4.7; the matrices of Section 3.9 for d ≤ 1024 give corner norms below 3 and ‖(b_{l−j})‖² ≈ 2 log d; for the map γ ↦ h of (13) with n = 2^P, P = 3,…,8, the square of the norm is 2.4, 3.3, 4.2, 5.2, 6.2, 7.2, and under the support condition (14) with a fixed k it is 2.4, 2.9, 3.4, 3.8, 4.1, 4.4.
+
+## Errata after the audit (22 December 2026)
+
+Status: see `AUDIT.md`. Verified by both checks: Theorems 1, 2, 3, 4(i), 5(ii), Corollaries 2A, 2B. Theorem 4(ii), Theorem 5(i), Corollary 5A and Section 3.9 have passed the hostile audit only. The text above is unchanged. Corrections:
+
+- **W1 (Corollary 2A; Section 7, item (T2)).** (a) and (d) satisfy the hypothesis of Theorem 2(i). For (b) and (c) it is the families {Θx} and {z^{N_1}⋯z^{N_k}x}, without the scalar factor h, that satisfy the hypothesis of Theorem 2(ii) with N = 1. The set of all functions hΘx is not covered by so few balls, because h runs over the whole unit ball of the scalar H². The conclusion is unchanged: a scalar factor costs nothing, by Carleson's theorem.
+- **W2 (credit; Theorem 4(i), Section 3.9, Theorem 5(ii)).** For a measure μ on {|z| ≤ 1−h}, K = C(μ), ι = Int(μ) > 0, t = (Kι)^{1/2} and μ^♯ = μ+t·1dm on the circle |z| = 1−h one has C(μ^♯) ≥ K and A(μ^♯) ≤ 4(Kι)^{1/2} (for |I| ≥ h: ‖J_{μ^♯}^*(1_{Q_I}x)‖² ≤ 2K(μ(Q_I)x,x)+2t²|I||x|² ≤ 4t²|I||x|² ≤ 4t(μ^♯(Q_I)x,x)). So the sharpness of the factor log(d+1) in Theorem 4(i) follows from the known sharpness of log² d in (★), or from Theorem 3, and Section 3.9 is not needed. In the same way Theorem 5(ii) follows from any measure that satisfies the rectangle condition with an absolute constant and has C₂ ≥ c log D. In Section 5 the word "NEW" does not apply to these two points.
+- **W3 (literature).** Add: Y. Ma, arXiv:2609.01116 (unrefereed preprint, 2026), where finitely many Poisson kernels suffice as test functions for another embedding, but no fixed number of them does; T. S. Hänninen, Israel J. Math. 219 (2017), 71–114, arXiv:1404.6933, and the work of J. Scurry cited there: testing on all functions bounded by 1, the analogue of Theorem 1 for positive dyadic operators.
+- **W4 (Theorem 3).** "Depends only on the family of scalar measures {(μ(·)e,e)}" means: on the set of these measures, without the labels e.
+- **W5 (Section 7).** "Up to constants" → "up to constants that may depend on ε".

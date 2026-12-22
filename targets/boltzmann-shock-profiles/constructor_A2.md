@@ -369,9 +369,9 @@ $M_-$ to $M_+$.
 
 ## Errata after the audit
 
-*Added on 22 December 2026, 07:39 PT. The version that was audited and is quoted in the reports has the md5 c901abeb73a17991e7e731b71d69dcaa; nothing above this line was changed.*
+*Added on 22 December 2026, 07:39 PT, last change 08:09 PT. The version that was audited and is quoted in the reports has the md5 c901abeb73a17991e7e731b71d69dcaa; nothing above this line was changed.*
 
-Two hostile audits (`audit_hostile_A2.md`, 05:38 PT; `audit_hostile_B2.md`, 05:35 PT) and a complete independent proof (`blind_reconstruction_A3.md`, Section 12.2: the case $\gamma=1$, $b\equiv1$, with Lemma 13 for the energy; 06:35 PT) confirm Theorem 5. No step of the proof changes. The status line at the top ("audit and blind reconstruction pending") is superseded: Theorem 5 is **verified**. A2-W1, ..., B2-F1, ... are the numbers of the two audits.
+Two hostile audits (`audit_hostile_A2.md`, 05:38 PT; `audit_hostile_B2.md`, 05:35 PT) and two complete independent proofs (`blind_reconstruction_A3.md`, Section 12.2: the case $\gamma=1$, $b\equiv1$, with Lemma 13 for the energy, 06:35 PT; `blind_reconstruction_B2.md`, 08:02 PT) confirm Theorem 5. No step of the proof changes. The status line at the top ("audit and blind reconstruction pending") is superseded: Theorem 5 is **verified**. A2-W1, ..., B2-F1, ... are the numbers of the two audits.
 
 1. **Meaning of the convergence (B2-F1, A2-W1; Sections 9 and 12).** "$f(x,\cdot)\to M_\pm$ as $x\to\pm\infty$" stands for Theorem 5(c): $\int\psi f\,dv\to\int\psi M_\pm dv$ for $\psi\in C_c(\{\xi\ne0\})$, and convergence in $L^1(\mathbb R^3)$ in measure with respect to $x$. In Section 12 read "for almost every $x$" instead of "$\sup_x$". (With `constructor_A4.md`, Theorem 6, the convergence holds in $L^1((1+|v|^2)dv)$ for every $x\to\pm\infty$, and the bound for every $x$.)
 2. **Positivity and parameters (A2-W2).** Read "$f>0$ almost everywhere". The transverse mean velocity of $M_\pm$ is zero; this is no restriction, because for $j\ne0$ the jump conditions force equal transverse velocities, and a Galilean transformation removes them.

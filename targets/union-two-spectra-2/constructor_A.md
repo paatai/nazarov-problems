@@ -1,7 +1,7 @@
 Curated by Paata Ivanisvili
 
 # N132 (union of two Zygmund spectra), target union-two-spectra-2: constructor report A
-22 December 2026, started 06:40 PT; first version 08:25 PT.
+22 December 2026, started 06:40 PT; first version 07:45 PT; final version 08:00 PT.
 
 **Status: PARTIAL.** The question of N132 for μ(E) ≤ 1/2 stays open. Proved here:
 (1) the clustering that would settle it by the method of the earlier targets does not exist in general, and the obstruction already occurs for pairs
@@ -308,6 +308,7 @@ gives Theorem 2. Dimension-free Remez inequalities on the polytorus of Slote, Vo
 product sets, a different statement. The cube estimate in sheet N127 (6b) requires pairwise Hamming distance ≥ κr and does not cover Theorem 2.
 - Theorems 3, 4, Proposition 7: NEW AS FAR AS WE CAN TELL. Replacing e(N_jx) by independent phases is classical; it is used in sheet N127 (6a). The finiteness of C(E,Λ) for
 each fixed E is covered by Mikheev's theorem when Λ is a Λ(4)-set; the new point is a bound that depends on E only through μ(E), without a hypothesis on R(Λ).
+For d = 1 much more is known: Hadamard sequences of any ratio satisfy Nazarov's bounds (1993, 1995; Sartori, Theorem 4.3), which need R(Λ) < ∞.
 - Corollaries 5, 6: NEW AS FAR AS WE CAN TELL.
 References: [N93] F. L. Nazarov, Local estimates for exponential polynomials…, Algebra i Analiz 5 (1993), no. 4, 3–66; English transl. St. Petersburg Math. J. 5
 (1994), 663–717. `paper/zygmund-union/main.tex` (Theorems 1.1–1.3, Lemma 5.1), `targets/zygmund-union-2/NOTE_below_half.md`.
@@ -317,7 +318,7 @@ References: [N93] F. L. Nazarov, Local estimates for exponential polynomials…,
 2. Lemma D: the vector Ψ has values in the larger space H′, and the constant of Lemma C must not depend on H′ (it does not, by the Gaussian argument).
 3. Lemma E with 2^d copies, and the claim that Δ keeps only the frequencies meeting every block, each with exactly one coordinate per block.
 4. Lemma F: the joint independence, for arbitrary N_j; the growth is used only in Lemma G.
-5. Theorem 4, Step 3: that J is chosen before ε and that ε does not depend on n or Λ.
+5. Theorem 4, Step 3: that J is chosen before ε and that ε does not depend on n or Λ; in Proposition 7, that J = J(t) is admissible for every t.
 6. Theorem 1(a): both pairs internal implies one common cluster; the count of external pairs is per difference r_v.
 
 ## 14. Proposed sheet text (LaTeX), for the section "Our progress" of N132

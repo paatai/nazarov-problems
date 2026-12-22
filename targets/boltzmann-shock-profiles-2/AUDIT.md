@@ -18,6 +18,6 @@ The record of N183 is in `../boltzmann-shock-profiles/AUDIT.md`; it covers this 
 | blind reconstruction A, level 1 | 06:59–07:27 | Theorems 6, 7 and Proposition A PROVED; (d), (g), the lower bound of ν(f) for a.e. x and (e) for every solution as in Theorem 5(a)–(c); all of (d)–(j) if in addition ρ ∈ L²_loc(ℝ) |
 | reading of the blind proof by the recorder, for the statements on every solution (`code_record/`: numerical tests of three steps, evidence only) | 07:31–07:49 | no gap |
 
-The existence proof of this folder (Theorem 5, lattice) has no blind reconstruction of its own; it was read completely in the hostile audit and in both audits of draft 1 of `paper/boltzmann-shock-profiles`. The existence theorem itself has two other complete proofs (`../boltzmann-shock-profiles/constructor_A2.md`, two audits; `../boltzmann-shock-profiles/blind_reconstruction_A3.md`, Section 12.2).
+The existence proof of this folder (Theorem 5, lattice) has no blind reconstruction of its own; it was read completely in the hostile audit and in both audits of draft 1 of `paper/boltzmann-shock-profiles`. The existence theorem itself has three other complete proofs (`../boltzmann-shock-profiles/constructor_A2.md`, two audits; `../boltzmann-shock-profiles/blind_reconstruction_A3.md`, Section 12.2; `../boltzmann-shock-profiles/blind_reconstruction_B2.md`).
 
 `optional_lower_bound_and_entropy.tex` has not been audited and is not recorded.

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A.md` (N230: no prime number p ≥ 5 of congruent convex pieces of an equilateral triangle)
 
-Audited file: `constructor_A.md`, md5 c4c5ce80d097a78f03227f585fcfa7e2 (checked). Tuesday 22 December 2026, 07:33–@@END@@ PT.
+Audited file: `constructor_A.md`, md5 c4c5ce80d097a78f03227f585fcfa7e2 (checked). Tuesday 22 December 2026, 07:33–08:05 PT.
 Read: `constructor_A.md` (complete), `MAIN_READY.txt`, the sheet N230. Not opened: every `blind_*` file, `SKETCH.md`, the constructor's programs. After my own programs had finished I looked at `code_A/README.txt` and the first 60 lines of `code_A/output_enumeration.txt`.
 
 ## 1. Verdicts
@@ -26,7 +26,7 @@ I found no gap. The required fixes (Section 6) concern credits and one sentence 
 
 **Section 4.** Lemmas 4.1–4.3: all vertex types listed there were derived again. In Lemma 4.3 the exclusion of the orders (a,b,c,d,e) and (a,b,c,e,d) of 30, 90, 120, 135, 165 is correct (projections on the side ab, and d, e only at full vertices).
 
-**Section 5 (triangles).** Self-contained: no result of Beeson is used. (T0), the two sign arguments N₁N₋₁ = ±3p, and all exceptional angles were derived again.
+**Section 5 (triangles).** Self-contained: no result of Beeson is used. (T0), the two sign arguments N₁N₋₁ = ±3p, and all exceptional angles were derived again. One of the two equations in (T1), N₋₁(a+b+c') = 3L, is Beeson's "coloring equation" M(a+b+c) = 3X (arXiv:1812.07014v4, Theorem 1); his proof uses the parity of the directions, which is Example A of the file with values ±1. The file mentions the equation in its Section 11. See R4.
 
 **Sections 6, 7.** 6.1–6.4 and 7.1: every relation (1.2) was split again into its rational and irrational parts; the contradictions with (1.3) or with Lemma 1.2 are right, also in the boundary case x+y = p for θ = 30. In 6.2 the replacement of Q by its mirror image is harmless, because the value of κ_T refers to a side with η = 1 before and after. 7.2, 7.3: the reduction modulo primes over p is right: p is unramified in both fields, the coefficients are integral, and the reduced basis stays a basis.
 
@@ -76,15 +76,16 @@ These are the constructor's numbers. For every surviving system the angles are d
 
 *Required (credits and wording on the sheet and in Section 11; no proof changes).*
 **R1.** Credit the author of question 3922559 (RavenclawPrefect, 2020): convex pieces are polygons, pieces have at most five sides when n = 5, and no triangle is the union of five convex pentagons. (In a comment on MathOverflow 491729 the same author states that pentagons need at least nine pieces, which agrees with Section 9.)
-**R2.** Cite He's manuscript correctly: Z. He, *No equilateral triangle splits into five congruent convex pieces*, 10 December 2026, unrefereed; now paper WRS-P006018, version 1, in the series of "World Research State" (this is what WRS stands for on the page); moved there from Zenodo, DOI 10.5281/zenodo.25035492 kept for lookup. The full text is available. He settles quadrilaterals by enumeration, takes triangles from Beeson–Roşu, and pentagons from the answer of 2020.
+**R2.** Cite He's manuscript correctly: Zixuan He, *No equilateral triangle splits into five congruent convex pieces*, 10 December 2026, unrefereed; now paper WRS-P006018, version 1, in the series of "World Research State" (this is what WRS stands for on the page); moved there from Zenodo, DOI 10.5281/zenodo.25035492 kept for lookup. The full text is available. He settles quadrilaterals by enumeration, takes triangles from Beeson–Roşu, and pentagons from the answer of 2020.
 **R3.** In the proposed sheet text, "every nontrivial integer relation between the side lengths has more than p terms, or … all signs are equal" is not exact: for θ = 30 a relation with exactly p terms has to be excluded separately, and case (P2) uses a different estimate. See the wording in Section 8.
+**R4.** The sheet text must credit the sign argument: for triangular pieces with an angle 60 and values ±1 the identity is the coloring equation of Beeson, and his proof is the same argument in this case. Section 11 of the file mentions this, the proposed sheet text does not. Included in Section 8.
 
-*Optional.* **O1.** State Claim 1 for arbitrary convex pieces (A1). **O2.** Section 5 of the file: say in the first line that nothing of Beeson's proof is used.
+*Optional.* **O1.** State Claim 1 for arbitrary convex pieces (A1). **O2.** Section 5 of the file: say in the first line that no result of Beeson is used. **O3.** For n ≤ 3 one can cite B. Basit and Z. Lángi, *On monohedral tilings of a regular polygon*, Aequationes Math. (2023), arXiv:2109.14264, Remark 5: their description of the tilings of a regular polygon by at most three congruent topological discs also holds for the equilateral triangle (stated there without a written proof).
 
 ## 7. Literature and novelty
 
-*Searched* (07:47–07:55 PT): arXiv API (four queries: the papers of Beeson and coauthors; "congruent", "convex", "equilateral triangle"; dissections and tilings of the equilateral triangle by congruent pieces; "congruent convex"); three web searches; questions 3922559 and 1838617 on Mathematics Stack Exchange with all answers; He's manuscript, complete. In Beeson's paper and in Beeson–Roşu I read only the abstract and the statements of the theorems on prime N. The papers on squares that the file cites (Rao–Ren–Wang; Maldonado–Roldán-Pensado; Yuan–Zamfirescu–Zamfirescu) I did not read.
-*Known:* triangles, all primes (Beeson); n = 5 (He, unrefereed); at most five sides; the method of Section 9 (He; before him Maldonado and Roldán-Pensado for squares, as He states). *Not found anywhere:* any exclusion of a number n ≥ 7 of congruent convex pieces with at least four sides, or the angle lists for k = 4, 5.
+*Searched* (07:47–08:04 PT): arXiv API (five queries: the papers of Beeson and coauthors; "congruent", "convex", "equilateral triangle"; dissections and tilings of the equilateral triangle by congruent pieces; "congruent convex"; "monohedral"); six web searches; Crossref; questions 3922559 and 1838617 on Mathematics Stack Exchange with all answers; He's manuscript, complete; the complete index of the series that contains He's manuscript (12195 papers of the same author up to 22 December 2026; titles and questions searched by key words, the six closest abstracts read): no later paper on 7 pieces, on prime numbers of pieces, or on congruent convex pieces of the equilateral triangle. WRS-P003997 there ("balancing obstruction") concerns the numbers of sides only; its identity is the count of Lemma 1.1. The lists of works that cite Beeson's paper could not be obtained (request limits). In Beeson's paper I read the introduction, Section 2 and the statements of the theorems on prime N, in Beeson–Roşu the abstract and Theorem 3. The papers on squares that the file cites (Rao–Ren–Wang; Maldonado–Roldán-Pensado; Yuan–Zamfirescu–Zamfirescu) I did not read.
+*Known:* triangles, all primes (Beeson); n = 5 (He, unrefereed); at most five sides; the method of Section 9 (He; before him Maldonado and Roldán-Pensado for squares, as He states). For k = 3 a sharper list of angles is known (Laczkovich 1995, 2012, as the file says). *Not found anywhere:* any exclusion of a number n ≥ 7 of congruent convex pieces with at least four sides, or the angle lists for k = 4, 5. This agrees with the last public statements that I found: MathOverflow 424893 (question of 2022, answer of August 2025: no partition of any triangle into 7 congruent polygons is known) and the comment of May 2025 at 491729 (no dissection of a triangle into congruent convex m-gons with m > 4 has been described, and none has been proven impossible).
 *Verdict:* Claim 1 for k ≥ 4 and p ≥ 7, Claim 2 for k = 4, 5, and Claim 3 for n = 7: **new as far as I can tell**.
 
 The remark that 10, 14, 15 are the smallest open numbers for convex pieces is consistent with the known dissections: the pieces of the known dissection into 15 parts (P. Guzenko, 2020) are far from convex (figure checked).
@@ -97,17 +98,18 @@ Let $p\ge5$ be a prime number. An equilateral triangle cannot be divided into $p
 meet edge to edge). In particular $7,11,13,17,19$ are impossible with convex pieces. The prime numbers that occur for convex pieces are $2$ and $3$.
 \end{theorem*}
 \noindent Finitely many convex pieces are automatically polygons, because any two of them are separated by a line \cite{QA5,He5}. For triangular pieces the theorem is
-due to Beeson \cite{Bee2}, and for $p=5$ to Z.~He \cite{He5} (both unrefereed). For pieces with at least four sides and $p\ge7$ it is new as far as we can tell.
+due to Beeson \cite{Bee2}, and for $p=5$ to Z.~He \cite{He5} (both are preprints). For pieces with at least four sides and $p\ge7$ it is new as far as we can tell.
 
 \smallskip
 \noindent\emph{Idea of the proof.} Counting angles shows, for every number $n\ge2$ of pieces, that the pieces have at most five sides, and that their angles in degrees are
 $\{60,120,\theta,180-\theta\}$ or one of nine other sets for quadrilaterals, and $\{60,120,x,y,z\}$ with $x+y+z=360$ or one of two other sets for pentagons. Let $\chi$ be a
 homomorphism from the group of directions to the roots of unity with $\chi(-1)=-1$ and $\chi(e^{2\pi i/3})=1$. If we add $\chi(\text{direction})\cdot\text{length}$ over the
-boundaries of all pieces, everything inside cancels, and the sides of the triangle give $3L$. For the angles $60,\theta,120,180-\theta$ in this order,
+boundaries of all pieces, everything inside cancels, and the sides of the triangle give $3L$, where $L$ is the side of the triangle. (For triangular pieces with an angle $60$ and
+values $\pm1$ this is the coloring equation of Beeson \cite{Bee2}.) For the angles $60,\theta,120,180-\theta$ in this order,
 $\theta\le90$ and $\theta\ne30,60,80,90$, this gives two integers $N_1,N_{-1}$, sums of $n$ signs, with $N_1N_{-1}=3n$. If $n=p$ is a prime, one of them is $p$, so all its signs
 are equal; then three angles $120$ meet at one inner vertex, all other vertices except the corners of the triangle are of two kinds, and the lengths along the segments of the
 dissection contradict the shape of the pieces. For the remaining special angles the equation
-$L^2=p\cdot\text{area}$ is used modulo $p$. In most cases it shows that all signs are equal, which is impossible, or that a non-trivial integer relation between the side lengths
+$L^2=pA$ is used modulo $p$, where $A$ is the area of a piece in units of the equilateral triangle with side $1$. In most cases it shows that all signs are equal, which is impossible, or that a non-trivial integer relation between the side lengths
 has too many terms to occur along a segment of the dissection. In the second case only trivial relations occur, so the shape of the pieces could be varied, and this is
 impossible by the equality case of Minkowski's inequality for mixed areas. Some orders of the angles need separate arguments. Three finite steps were done by exact computation, twice and independently. For $n=5$ and $n=7$ a
 complete enumeration of the combinatorial types gives a second proof.

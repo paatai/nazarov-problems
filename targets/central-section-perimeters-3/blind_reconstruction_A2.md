@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction, level 1, of `blind_statements_A2.md` (N114): Theorems 4 and 5
 
-Statements file: md5 d3c1938ee084281f0371f64464ad101f. Tuesday 22 December 2026, started 07:40 PT, first version 07:56 PT.
-Opened: the statements file and `/tmp/work/RULES_BLIND2.md`, nothing else in the target folder. The proofs below were written before any search in the literature.
+Statements file: md5 d3c1938ee084281f0371f64464ad101f. Tuesday 22 December 2026, started 07:40 PT, first version 07:56 PT, final version 08:01 PT.
+Opened: the statements file and `/tmp/work/RULES_BLIND2.md`, nothing else in the target folder. The proofs below were written before any search in the literature (Section 9).
 
 ## 1. Verdicts
 
@@ -12,7 +12,7 @@ Opened: the statements file and `/tmp/work/RULES_BLIND2.md`, nothing else in the
 | **Theorem 4** (K° a zonoid, per_K constant ⇒ K is a ball) | **VALID.** Complete proof, Sections 2–6 |
 | **Theorem 5** (the same for K near some L with L° a zonoid) | **VALID.** Complete proof from Theorem 4 and the permitted local theorem, Section 7 |
 
-No correction of the statements is needed. The only numerical fact is an inequality for one real variable (Lemma 2, (2.3)), proved with own interval arithmetic in integers (`code_blind_A2/rigorous.py`).
+No correction of the statements is needed. The only numerical facts are one inequality for a real variable on a compact interval ((2.4) in Lemma 2) and two values of elementary functions in Lemma 1; both are proved with own interval arithmetic in integers (`code_blind_A2/rigorous.py`).
 
 **Route.** Let N = ‖·‖_K = h_{K°} and w = log N on S², and let per_K ≡ 2π. Two opposite inequalities are proved:
 
@@ -33,7 +33,7 @@ For a planar origin-symmetric convex body M, with h = h_M(θ), ρ = ρ_M(φ), N 
 * (F3) per(M) = ∮(ρ²+ρ′²)^{1/2}dφ ≥ ∮ρ dφ. Applied to M°, whose radial function is 1/h: per(M°) = ∮N dφ = ∮(h²+h′²)^{1/2}h^{−2}dθ.
 * (F4) ∮(N′/N)²dφ = ∮(h′/h)²dθ. *Proof.* ρ is Lipschitz and positive. At a point φ of differentiability the curve x(φ) = ρe (e the radial unit vector, e^⊥ its rotation) has the velocity x′ = ρ′e+ρe^⊥ ≠ 0. A supporting line at x(φ) has a normal orthogonal to x′, so it is unique, its outer normal is n = (ρe−ρ′e^⊥)(ρ²+ρ′²)^{−1/2}, and h(n) = ⟨x,n⟩ = ρ²(ρ²+ρ′²)^{−1/2}. Therefore
   ∫_{∂M}h(n(x))^{−1}dH¹(x) = ∮(ρ²+ρ′²)ρ^{−2}dφ = 2π+∮(ρ′/ρ)²dφ = 2π+∮(N′/N)²dφ.
-  The image of H¹ on ∂M under n is the surface area measure of M, which on S¹ is the measure h+h″ (in the sense of distributions). With the Lipschitz test function 1/h the same integral is ∮1 dθ − ∮h′(1/h)′dθ = 2π+∮(h′/h)²dθ. ∎
+  The image of H¹ on ∂M under n is the surface area measure of M, and this is the distribution h+h″ on S¹: for smooth M with positive curvature h+h″ is the radius of curvature, and both sides are weakly continuous when M is approximated by such bodies. With the Lipschitz test function 1/h the same integral is ∮1 dθ − ∮h′(1/h)′dθ = 2π+∮(h′/h)²dθ. ∎
 * (F5) (Wirtinger) If v is Lipschitz and π-periodic, then 4⨍(v−⨍v)² ≤ ⨍v′² (only the frequencies 0, 2, 4, … occur).
 
 By scaling we may assume per_K ≡ 2π: K° is a zonoid if and only if (tK)° = t^{−1}K° is one.
@@ -66,7 +66,7 @@ with equality only if M is the unit disc.
 
 (In a form without normalization: per(M)·per(M°) ≤ 2π∫_{∂M}ds/h.)
 
-*Proof.* Let v = log h. It is Lipschitz and π-periodic, and ⨍e^v = 1 by (F2). By (F2) also h ≤ π/2. So
+*Proof.* Let v = log h. It is Lipschitz and π-periodic, and ⨍e^v = 1 by (F2). By (F2) also h ≤ max_M|x| ≤ π/2. So
 (2.2) −0.5622 < log 0.57 ≤ v ≤ log(π/2) < 0.4516.
 Let μ = −⨍v ∈ ℝ.
 
@@ -113,7 +113,7 @@ After scaling, per_K ≡ 2π. (A) and (B) give equality in (A). By Proposition 3
 
 ## 7. Proof of Theorem 5
 
-Suppose that no ε₁ exists. Then there are origin-symmetric convex bodies K_j ≠ B with per_{K_j} ≡ 2π and L_j with L_j° a zonoid and Hausdorff distance δ(K_j,L_j) ≤ 1/j. By Lemma 1, 0.57B ⊂ K_j ⊂ (π/2)B. By Blaschke's theorem we may assume K_j → K; then 0.57B ⊂ K ⊂ (π/2)B, K is an origin-symmetric convex body, and L_j → K.
+Suppose that no ε₁ exists. Then there are origin-symmetric convex bodies K_j ≠ B with per_{K_j} ≡ 2π and L_j with L_j° a zonoid and Hausdorff distance δ(K_j,L_j) ≤ 1/j. By Lemma 1, 0.57B ⊂ K_j ⊂ (π/2)B. By Blaschke's selection theorem we may assume, after passing to a subsequence, that K_j → K; then 0.57B ⊂ K ⊂ (π/2)B, K is an origin-symmetric convex body, and L_j → K.
 
 *Perimeters.* The bodies contain a fixed ball, so ρ_{K_j} → ρ_K uniformly on S². Hence K_j∩u^⊥ → K∩u^⊥ in the Hausdorff metric, the support functions of these sections converge uniformly, and by (F2) per_K(u) = lim per_{K_j}(u) = 2π for every u.
 
@@ -123,16 +123,23 @@ By Theorem 4, K is a ball; its radius is 1, since per_K ≡ 2π. So K_j → B, a
 
 ## 8. Remarks and tests
 
-1. *Where the hypotheses enter.* The zonoid hypothesis is used only in (B), and there only through ν ≥ 0. Evenness of N gives the constant 4 in (F5); with the constant 1 of general functions (2.5) would be false near the disc (3·variance against 1·variance). The lower bound per_K ≥ 2π is needed in (A) and the upper bound per_K ≤ 2π in (B).
-2. *Consequence for all bodies.* Let per_K ≡ 2π and let N be smooth, so that N = ½∫|⟨x,v⟩|dν(v) with a signed ν. Lemma 4 does not use the sign, so (A) says ∫e dν ≤ 0, with equality only for the ball, where e(u) = per_K(u)−∮_{u^⊥}ρ_K dℓ ≥ 0. A body with constant perimeters that is not a ball would need ν < 0 on a set where e > 0. Theorem 4 therefore holds under the weaker hypothesis ∫e dν ≥ 0.
-3. *The planar inequality has room.* For M near the disc the quotient of per(M°)−2π and ∮(h′/h)² tends to at most ¾ (attained in the limit by ellipses); in the limit of thin bodies its supremum is e/π = 0.865…. In 60000 random symmetric polygons it was at most 0.85, and at most 0.74 under the hypothesis of Lemma 2 (`sanity.py`). The hypothesis h ≥ 0.57 is used only for (2.4).
-4. *The statement is not empty or trivial.* The class {K° a zonoid} contains all ellipsoids and all origin-symmetric K for which N is close to 1 in a high C^k norm.
-5. *Floating-point tests* (`sanity.py`): (4.1) and (4.2) for discrete measures ν with 4, 7 and 12 directions (agreement to about 10⁻⁵ relative); (F4) and (2.1) for ellipses.
+1. *Where the hypotheses enter.* The zonoid hypothesis is used only in (B), and there only through ν ≥ 0. Evenness of N gives the constant 4 in (F5). With the constant 1 of general functions (2.5) would be false near the disc, because there the left side minus 1 is about 3 times the variance of v. The bound per_K ≤ 2π is used in (B), the bound per_K ≥ 2π in (A), and both in Lemma 1.
+2. *Consequence for all bodies.* Let per_K ≡ 2π and let N be smooth, so that N = ½∫|⟨x,v⟩|dν(v) with a signed ν. Lemma 4 does not use the sign of ν. So (A) says ∫e dν ≤ 0, with equality only for the ball, where e(u) = per_K(u)−∮_{u^⊥}ρ_K dℓ ≥ 0. Hence Theorem 4 holds under the weaker hypothesis ∫e dν ≥ 0, and a body with constant perimeters that is not a ball would need ν < 0 somewhere on {e > 0}.
+3. *Perimeters that are not constant.* The same proof gives more. Let K° be a zonoid and let every section satisfy h_{M_u} ≥ 0.57·per(M_u)/(2π). Put Q = π(8π+∫|∇w|²dσ)/∫N dσ. Then min per_K ≤ Q ≤ max per_K. (Lemma 2 in the form per(M)per(M°) ≤ 2π(2π+∮(h′/h)²), integrated over u, gives the first inequality; integration of ∮_{u^⊥}N^{−1} ≤ per_K(u) with respect to ν gives the second.)
+4. *The planar inequality has room.* For M near the disc the quotient of per(M°)−2π and ∮(h′/h)² is at most ¾ in the limit (reached by ellipses). For thin bodies a formal computation gives the supremum e/π = 0.865…. In 60000 random symmetric polygons it was at most 0.85, and at most 0.74 under the hypothesis of Lemma 2. The hypothesis h ≥ 0.57 is used only for (2.4).
+5. *The statement is not empty.* The class {K° a zonoid} contains all ellipsoids and all origin-symmetric K for which N is close to 1 in a high C^k norm.
+6. *Floating-point tests* (`sanity.py`; evidence only). (4.1) and (4.2) for discrete measures ν with 4, 7 and 12 directions: agreement to about 10⁻⁵ (relative). (F4) and (2.1) for ellipses. The parallelogram bound of Lemma 1, in the form for perimeters between p₋ and p₊, for 40 bodies. Remark 3 for 20 ellipsoids and 20 polars of random zonotopes: p₋ < Q < p₊ in all cases.
 
-## 9. Literature
+## 9. Literature (searched after the proofs were written down, 07:57–08:00 PT)
 
-(To be added after the proofs; see the next version.)
+arXiv, OpenAlex and the web. The question whether an origin-symmetric convex body in ℝ³ with constant perimeters of central sections is a ball is part of Problem 7.6 in R. J. Gardner, *Geometric Tomography* (2nd ed., 2006, p. 289). Gardner's "Corrections and update", version 3.0 of 14 September 2026, says: "The problem as stated, in all its versions, is still open." It is also Problem 3 in the survey of M. A. Alfonseca, F. Nazarov, D. Ryabogin and V. Yaskin, *Analysis and geometry near the unit ball*, which says that the answer is not known even in a small neighbourhood of the unit ball. Partial results that I found:
+- R. Howard, F. Nazarov, D. Ryabogin, A. Zvavitch (preprint): star bodies of revolution with C¹ radial function.
+- A. Rusu (thesis): analytic one-parameter deformations of the ball.
+- V. Yaskin, J. Math. Anal. Appl. (2010), DOI 10.1016/j.jmaa.2010.05.050: two origin-symmetric polytopes.
+- D. Ryabogin, V. Yaskin, arXiv:1201.0544: counterexamples without symmetry.
+
+No result for polars of zonoids (unit balls of three-dimensional subspaces of L₁) was found. A preprint of December 2026 (DOI 10.5281/zenodo.24913750, seen as an abstract only) treats maximal sections, a different question. So Theorems 4 and 5 are new as far as this short search can tell. No result from a copy of this repository was opened, and none appeared.
 
 ## 10. Files
 
-`code_blind_A2/rigorous.py`, `rigorous.txt` (interval arithmetic with integers, no floating point), `sanity.py`, `sanity.txt` (floating point, evidence only).
+`code_blind_A2/rigorous.py`, output `rigorous.txt`: interval arithmetic with integers, no floating point in any decision; this is the only computation that the proofs use. `code_blind_A2/sanity.py`, output `sanity.txt`: floating point, evidence only.

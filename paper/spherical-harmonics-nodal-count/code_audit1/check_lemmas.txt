@@ -1,0 +1,13 @@
+--- sin(theta_n) > 2/(n+1); n/sin(theta_n) < n(n+1)/2; bounds for N
+violations 0
+1 n/sin 1.0 1+(n-1)/sin 1.0 Harnack 1
+2 n/sin 2.4495 1+(n-1)/sin 2.2247 Harnack 2
+3 n/sin 4.7434 1+(n-1)/sin 4.1623 Harnack 3
+4 n/sin 7.8682 1+(n-1)/sin 6.9012 Harnack 8
+5 n/sin 11.8233 1+(n-1)/sin 10.4587 Harnack 13
+6 n/sin 16.6091 1+(n-1)/sin 14.8409 Harnack 22
+7 n/sin 22.2257 1+(n-1)/sin 20.0506 Harnack 31
+8 n/sin 28.6734 1+(n-1)/sin 26.0892 Harnack 44
+--- Lemma 8.1 (decay) and Lemma 8.2 (amplitude): worst ratios
+max of log p_j - log bound on (0,tau_j]: -0.36321683444407027 (must be <= 0)
+min of (pi/2) nu R(pi/2)/sqrt(mu): 4.461923018200931 (must be >= 1)

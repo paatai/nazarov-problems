@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+SUPPLEMENT READY, 07:58 PT, Tuesday 22 December 2026. Problem N054, target pv-cauchy-measures-3.
+supplement_A.md md5 0289f7f866f57a5403bc4d1391465b81; blind_statements_supplement_A.md md5 4a62ebd17b0ae6d18b7f2b7b90f22526. constructor_A.md is unchanged (md5 ee91454daf0ba98d5265ca7f1de45c26).
+
+Theorem 5. A finite positive measure without atoms in the plane has C(nu)=0 nu-a.e. if and only if it is a limit of positive explicit solutions (finitely many analytic arcs, (Cnu')^2 rational), in norm after small Lipschitz motions of the plane. The same for real measures.
+Theorem 6. Constructive form of Theorem 1(a): the approximating solution is the unique one on finitely many short arcs with the masses nu(I_j).
+Open: which rectifiable sets carry positive solutions.

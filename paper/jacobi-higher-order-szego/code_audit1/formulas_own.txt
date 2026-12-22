@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
-(1) (2.13) holds identically: True
-(2) N=6, l=(1, 2, 3): <T_3(y)> from energies 0.45355377, from (2.18), (2.22): 0.45355377
-(2) N=7, l=(1, 2, 4): <T_3(y)> from energies 0.0089884588, from (2.18), (2.22): 0.0089884588
-(2) N=5, l=(2, 4, 1): <T_3(y)> from energies -11.976828, from (2.18), (2.22): -11.976828
+(1) (2.11) holds identically: True
+(2) N=6, l=(1, 2, 3): <T_3(y)> from energies 0.45355377, from (2.14), (2.17): 0.45355377
+(2) N=7, l=(1, 2, 4): <T_3(y)> from energies 0.0089884588, from (2.14), (2.17): 0.0089884588
+(2) N=5, l=(2, 4, 1): <T_3(y)> from energies -11.976828, from (2.14), (2.17): -11.976828
 (3) Lemma 2.7: <T_3(y)> = 4.25e-16 (must be 0); linear part in V 0.33081153, <K(y) a(S)V> = 0.33081153
 (4) discriminant - trace: 5.35e-51;  energy(v)-energy(-v): 1.07e-50
 (5) t=1/40: max_h |q_h/Pi - P|v_h-N_h||/t^5 = 1532.0

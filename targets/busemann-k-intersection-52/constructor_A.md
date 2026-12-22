@@ -3,13 +3,13 @@ Curated by Paata Ivanisvili
 # Busemann's inequality for k-intersection bodies, all k < n/2: a sharp Hausdorff-Young inequality for homogeneous functions
 
 Problem N118 (Koldobsky-Paouris-Zymonopoulou; Alfonseca-Nazarov-Ryabogin-Yaskin, inequality (5); Yaskin, real parameter).
-Folder `targets/busemann-k-intersection-52/`. Role: constructor A. Started 06:58 PT, main proof found 07:43 PT, this version @@TIME@@ PT, 22 December 2026.
+Folder `targets/busemann-k-intersection-52/`. Role: constructor A. Started 06:58 PT, main proof found 07:43 PT, this version 08:04 PT, 22 December 2026.
 
 **Status: PROVED.** The conjecture is proved in full: for all $n\ge2$, all real $0<k<n/2$ (in particular all integers $1\le k<n/2$, whether or not $k$ divides $n$;
 the first open case was $(5,2)$) and all origin-symmetric star bodies, with equality only for centred ellipsoids. For $n/2<k<n$ the reversed inequality follows by duality, so Yaskin's Question 1 has the answer yes in
 both ranges. The statement is proved in a stronger form, for all complex functions on the sphere (Theorem 1): it is the Hausdorff-Young inequality for homogeneous functions of Gressman and Stein with the sharp constant.
 The proof of the inequality is one page long and uses one theorem from the literature, the sharp Hausdorff-Young inequality of Babenko and Beckner; the equality cases use in addition Lieb's theorem that its extremizers are Gaussians.
-Sections 4.8-4.10 contain consequences that are not needed for the question of the sheet (Corollaries 6, 7, Theorem 8, and Theorem 9, which is conditional on a theorem in a preprint of Christ).
+Further consequences that are not needed for the question of the sheet are in a separate file, `constructor_A2.md`; nothing here depends on it.
 Not claimed: anything about existence or regularity of $I_kK$; any inequality for $k>n/2$ other than the reversed one.
 
 ---
@@ -36,23 +36,7 @@ $\|x\|_K=|x|/\rho_K(x/|x|)$, $\rho_K:S\to(0,\infty)$ continuous. $B_K$ is the ce
 > In both cases equality holds if and only if $K$ is a centred ellipsoid. No sign condition on $\widehat{F_K}$ is needed. (In the notation of the sheet, (a) says $V_k(K)\le V_k(B_K)$, $V_k(K)=|\{\xi:|\widehat{F_K}(\xi)|>1\}|$.)
 
 > **Corollary 5 (norm of the spherical Radon transform between the dual exponents).** For integers $1\le k<n/2$ let $R_k$ be the operator on even functions on $S$ with $\int_{S\cap H}R_kf\,d\sigma_{k-1}=\int_{S\cap H^\perp}f\,d\sigma_{n-k-1}$ for all
-> $k$-dimensional subspaces $H$ (normalized measures). Then $\|R_kf\|_{L^{n/k}(\sigma_{n-1})}\le\|f\|_{L^{n/(n-k)}(\sigma_{n-1})}$ for all even complex $f\in L^{n/(n-k)}$; so the norm is $1$, as asked in the survey, formula (6).
-
-Further consequences (not needed for the question of the sheet).
-
-> **Corollary 6 (the $L^p$ Blaschke-Santal\'o inequality for $-1<p<0$).** Let $n\ge2$, $0<q<1$, let $M\subset\mathbb R^n$ be a star body, not necessarily symmetric, and $\rho_{\Gamma M}(\theta)=\bigl(\frac1{|M|}\int_M|x\cdot\theta|^{-q}dx\bigr)^{1/q}$ (the
-> polar centroid body $\Gamma_p^\circ M$ with $p=-q$). Then $|M|\,|\Gamma M|\le|B|\,|\Gamma B|$, with equality if and only if $M$ is a centred ellipsoid. (Known if $n/q$ is an integer.)
-
-> **Corollary 7 (Fourier mean bodies).** Let $n\ge2$, $0<p\le n/2$, let $E\subset\mathbb R^n$ be measurable, $0<|E|<\infty$, and $E^*$ a ball with $|E^*|=|E|$. Then
-> $$\int_S\Bigl(\int_0^\infty r^{p-1}|\widehat{1_E}(r\theta)|^2dr\Bigr)^{n/p}d\theta\ \le\ \int_S\Bigl(\int_0^\infty r^{p-1}|\widehat{1_{E^*}}(r\theta)|^2dr\Bigr)^{n/p}d\theta ,$$
-> with equality if and only if $E$ is an ellipsoid up to a null set. For convex bodies this is the affine inequality for the Fourier mean bodies $F_pE$, which was known for $p\le1$ and integer $n/p$; it was not known whether it can hold for any $p>1$.
-
-> **Theorem 8 (negative parameters).** Let $n\ge1$, $0<p<2$, let $K\subset\mathbb R^n$ be a star body, not necessarily symmetric. Then $\int_S\bigl(\int_K|x\cdot\theta|^pdx\bigr)^{-n/p}d\theta\le\int_S\bigl(\int_{B_K}|x\cdot\theta|^pdx\bigr)^{-n/p}d\theta$, with equality if and
-> only if $K$ is a centred ellipsoid. (The inequality is known: Lutwak and Zhang for $p\ge1$, Adamczak, Paouris, Pivovarov and Simanjuntak for $0<p<1$. New are the proof, which is the proof of Theorem 1 with $k=-p$, and the equality cases for $p<1$.)
-
-> **Theorem 9 (stability; conditional on the theorem of Christ quoted in 4.10).** Let $0<k<n/2$ and let $\mathcal E$ be the set of all functions $c\langle Mx,x\rangle^{-(n-k)/2}$, $c\in\mathbb C$, $M$ positive definite. There is $\gamma=\gamma(n,k)>0$ such that for all $F\ne0$ as in Theorem 1
-> $$\|\hat F\|_{L^q(S)}\le A_{n,k}\bigl(1-\gamma\,d(F)^2\bigr)\|F\|_{L^p(S)},\qquad d(F)=\inf_{E\in\mathcal E}\|F-E\|_{L^p(S)}/\|F\|_{L^p(S)} .$$
-> In particular $|I_kK|\le(1-\gamma'\,d(K)^2)|I_kB_K|$ for all $K$ for which $I_kK$ exists, with $d(K)=\inf_E|K\triangle E|/|K|$, $E$ centred ellipsoids. (Item (5) of the sheet is the same for small $d(K)$, unconditionally.)
+> $k$-dimensional subspaces $H$ (normalized measures). Then $\|R_kf\|_{L^{n/k}(\sigma_{n-1})}\le\|f\|_{L^{n/(n-k)}(\sigma_{n-1})}$ for all even complex $f\in L^{n/(n-k)}$; so the norm is $1$ (compare formula (6) in Section 4 of the survey).
 
 ## 2. Claim ledger
 
@@ -65,9 +49,6 @@ Further consequences (not needed for the question of the sheet).
 | Theorem 1, equality cases | [proved]; cites Lieb's theorem on extremizers of the Hausdorff-Young inequality |
 | Lemma D (Fourier form of the definition of $I_kK$) | [proved] (known; proof included) |
 | Corollaries 2-5 (the question of the sheet) | [proved] |
-| Corollaries 6, 7 | [proved]; 7 uses the Riesz inequality and Burchard's theorem |
-| Theorem 8 | [proved]; cites the same two theorems as Theorem 1 |
-| Theorem 9 | [conditional on the main theorem of Christ, arXiv:1406.1210, an unrefereed preprint] |
 | test on the sphere by multipliers, 12 pairs $(n,k)$, `code_A/check_sphere.py` | [numerical], not used |
 | first approach with a polynomial instead of $J$, only $n-k\le4$ | [superseded], see `SKETCH.md` |
 
@@ -181,7 +162,7 @@ $\int_Sh(T\theta)d\theta=|\det T|^{-1}\int_Sh\,d\theta$. The functions $|F|^p$ a
 for $F=|x|^{-n+k}$ it is $A_{n,k}$. $\square$
 
 *Remark (equality for star bodies without Lieb's theorem).* Let $F=F_K\ge0$ and suppose equality in (1). The function $Q\mapsto\int|g|^Q$ is continuous on $[2,\infty)$ (dominated convergence, $|g|\le1$). So (6) is an equality for all $Q\ge2$, in particular for $Q=4$:
-$\int(f*f)^2=\int(f_B*f_B)^2$ with $f_B=e^{-\pi|x|^2}$. The superlevel sets of $f$ are the dilates of $K$, and those of $f_B$ are the balls of the same volumes. So Riesz's inequality is an equality for almost all dilates of $K$, and Burchard's theorem shows that $K$ is a centred ellipsoid, as in the paper on the case $k\mid n$.
+$\int(f*f)^2=\int(f_B*f_B)^2$ with $f_B=e^{-\pi|x|^2}$. The superlevel sets of $f$ are the dilates of $K$, and those of $f_B$ are the balls of the same volumes. Hence for almost all $a,b,c>0$ Riesz's inequality is an equality for $aK$, $bK$ and the superlevel set $\{f*f>c\}$, and Burchard's theorem shows that $K$ is a centred ellipsoid, as in the paper on the case $k\mid n$. (This remark is not used.)
 
 ### 4.6 Finiteness of $J[G]$, and a check of the constant
 
@@ -203,7 +184,7 @@ $\frac1k\int_{S\cap H}(\rho_L^k)_\eta=\frac1{n-k}\int_{S\cap H}\widehat{(F_K)_\e
 $\|x\|_K^2=\mathrm{const}\cdot\langle Mx,x\rangle$, first a.e. and then, by continuity, everywhere. $\square$
 
 *Proof of Corollary 3.* If $L=I_kK$, then $K=I_{n-k}L$, by the definition with $H^\perp$ in place of $H$. Since $n-k<n/2$, Corollary 2 gives $|K|^{n-k}\le C_{n,n-k}|L|^k$, with equality only if $L$ is a centred ellipsoid; then $K=I_{n-k}L$ is one too, because $I_{n-k}$ commutes with linear maps up to the usual factor (or by Lemma D). For balls
-there is equality, so $C_{n,n-k}^{-1}|K|^{n-k}=|I_kB_K|^k$. $\square$
+there is equality, so $C_{n,n-k}^{-1}|K|^{n-k}=|I_kB_K|^k$. Conversely, if $K$ is a centred ellipsoid, then so is $L$ by Lemma D, and there is equality in Corollary 2 for $L$. $\square$
 
 *Proof of Corollary 4.* (a) is Theorem 1 for $F=F_K$, because $\int_S|F_K|^{n/(n-k)}d\theta=\int_S\rho_K^nd\theta=n|K|$; for equality see the proof of Corollary 2. (Since $|\widehat{F_K}(r\theta)|>1$ if and only if $r<|\widehat{F_K}(\theta)|^{1/k}$, we have
 $V_k(K)=\frac1n\int_S|\widehat{F_K}|^{n/k}d\theta$.)
@@ -214,62 +195,93 @@ with equality for balls. This is (b). If equality holds, then $H=c\langle Mx,x\r
 
 *Proof of Corollary 5.* For smooth even $f$ and $F(x)=|x|^{-n+k}f(x/|x|)$ part (a) of the proof of Lemma D gives $R_kf=\hat F|_S/A_0$ with the constant $A_0$ for which $R_k1=1$. So (1) says $\|R_kf\|_q\le\|f\|_p$. By density $R_k$ extends to $L^p_{\rm even}$. $\square$
 
-### 4.8 Corollaries 6 and 7
-
-*Proof of Corollary 6.* Let $k=q\in(0,1)$; since $n\ge2$ we have $k<n/2$. Put $F(u)=\rho_M(u)^{n-q}$ and $F_e(u)=\frac12(F(u)+F(-u))$ on $S$. In polar coordinates $\int_M|x\cdot\theta|^{-q}dx=\frac1{n-q}\int_SF(u)|u\cdot\theta|^{-q}du=\frac1{n-q}\int_SF_e(u)|u\cdot\theta|^{-q}du$.
-For even $F_e$ and $0<q<1$ we have $\widehat{F_e}(\theta)=c_q\int_SF_e(u)|u\cdot\theta|^{-q}du$ with $c_q=(2\pi)^{-q}\Gamma(q)\cos\frac{\pi q}2>0$, because $\int_0^\infty r^{q-1}\cos(2\pi rt)dr=c_q|t|^{-q}$. So by Theorem 1
-$$n|\Gamma M|=|M|^{-n/q}\int_S\Bigl(\int_M|x\cdot\theta|^{-q}dx\Bigr)^{n/q}d\theta=C|M|^{-n/q}\|\widehat{F_e}\|_{L^{n/q}(S)}^{n/q}\le C'|M|^{-n/q}\|F_e\|_{L^{n/(n-q)}(S)}^{n/q}\le C'|M|^{-n/q}\bigl(n|M|\bigr)^{\frac{n-q}q}=\frac{C''}{|M|},$$
-where $C,C',C''$ depend only on $n,q$. All steps are equalities for balls. If equality holds, then $\|F_e\|=\|F\|$ in the strictly convex space $L^{n/(n-q)}(S)$, so $F$ is even, and $M$ is a centred ellipsoid by Theorem 1. $\square$
-
-(The formula for $\widehat{F_e}$ is classical (Koldobsky). It also follows from Lemma B: for the function $f$ of 4.1 one computes $\int_0^\infty r^{q-1}\hat f(r\theta)dr=c_q\int f(x)|x\cdot\theta|^{-q}dx$ as an Abel mean.)
-
-*Proof of Corollary 7.* Let $\alpha=n-p\in[\frac n2,n)$, $g_E(x)=|E\cap(E+x)|$ and $F(x)=\int_0^\infty t^{\alpha-1}g_E(tx)dt$, homogeneous of degree $-\alpha=-n+p$. *Step 1* (Haddad and Ludwig): $\int_SF^{n/\alpha}d\theta$ is at most its value for $E^*$, with equality only for ellipsoids. Let $\rho=F^{1/\alpha}$ on $S$,
-$\rho_R=\min\{\rho,R\}$, and let $L_R$ be the star-shaped set with radial function $\rho_R$. Then
-$$n|L_R|\le\int_S\rho_R^{n-\alpha}\rho^\alpha d\theta=\int_{\mathbb R^n}g_E(x)\|x\|_{L_R}^{-(n-\alpha)}dx=\int\!\!\int1_E(y)1_E(y-x)\|x\|_{L_R}^{-(n-\alpha)}dy\,dx\le\Bigl(\frac{|L_R|}{|B|}\Bigr)^{\frac{n-\alpha}n}\int g_{E^*}(x)|x|^{-(n-\alpha)}dx$$
-by Riesz's inequality, since the superlevel sets of $\|x\|_{L_R}^{-(n-\alpha)}$ are dilates of $L_R$. So $|L_R|$ is bounded, and with $R\to\infty$ we get $|L|^{\alpha/n}\le C\int g_{E^*}|x|^{-(n-\alpha)}dx$, with equality for $E=E^*$, when $L$ is a ball. Equality forces equality in Riesz's inequality for $E$, $E$ and
-almost all dilates of $L$; by Burchard's theorem $E$ is an ellipsoid. *Step 2.* $g_E$ is bounded and integrable and $\widehat{g_E}=|\widehat{1_E}|^2$ is bounded and integrable. So $F$ is locally integrable, and as in the proof of Lemma B $\hat F(\xi)=\int_0^\infty r^{p-1}|\widehat{1_E}(r\xi)|^2dr$. For
-$p<\frac n2$ Theorem 1 with $k=p$ and Step 1 give $\|\hat F\|_{L^{n/p}(S)}\le A_{n,p}\|F\|_{L^{n/\alpha}(S)}\le A_{n,p}\|F_{E^*}\|_{L^{n/\alpha}(S)}=\|\widehat{F_{E^*}}\|_{L^{n/p}(S)}$; the last equality holds because $F_{E^*}$ is constant on $S$. For $p=\frac n2$ use the spherical Parseval formula
-$\int_S|\hat F|^2=\int_S|F|^2$ for homogeneous functions of degree $-\frac n2$ in place of Theorem 1. Conversely, both sides of the claim are the same for $E$ and $TE+x_0$, $\det T=1$. $\square$
-
-For convex $K$ the body $F_pK$ is defined by $\rho_{F_pK}(\theta)^p=\frac p{|K|}\int_0^\infty|\widehat{1_K}(r\theta)|^2r^{p-1}dr$ (up to the normalization of the Fourier transform, which gives a dilation by an absolute constant). So Corollary 7 says $|K|^{\frac{p-n}p}|F_pK|\le|B|^{\frac{p-n}p}|F_pB|$ for $0<p\le\frac n2$.
-
-### 4.9 Proof of Theorem 8
-
-Let $k=-p\in(-2,0)$, and $\kappa=\frac{n-k}2>\frac n2$, $c$, $G$, $w$, $B$, $J$ as in 4.0 and 4.3. Again $w>0$ on $(1,\infty)$, because $\kappa>0>\frac k2$, and $\beta=\frac{n-2k}4>0$. The integral for $J[G]$ in 4.6 is finite, because $-\frac k2-2<-1$.
-
-*Reduction to symmetric bodies.* Let $K_e$ be the star body with $\rho_{K_e}^{n+p}(u)=\frac12(\rho_K^{n+p}(u)+\rho_K^{n+p}(-u))$. Then $\int_{K_e}|x\cdot\theta|^pdx=\int_K|x\cdot\theta|^pdx$, and $|K_e|\ge|K|$ by concavity of $t\mapsto t^{n/(n+p)}$, with equality only if $K=-K$. The right side of the claim is a
-negative power of $|K|$ times a constant, so the claim for $K_e$ implies the one for $K$. So let $K=-K$, and by scaling $|K|=|B|$.
-
-*The ray inequality.* Let $a\in\mathcal H$ be real with $\int_0^\infty r^{k-1}|a-G|dr<\infty$. Put $A[a]=\int_0^\infty r^{k-1}(a(r)-1)dr\in(-\infty,\infty]$. For $a=G$ this is $A[G]=\frac12\pi^{-k/2}\Gamma(\frac k2)<0$, by analytic continuation or by one integration by parts. Step 1 and Step 2 of the proof of Lemma C hold word for word: all integrals with $h=a-G$
-converge absolutely, since $\int_0^\infty r^{k-1}|h|dr<\infty$. So $J[a]\ge J[G]+\int_0^\infty r^{k-1}(a-G)dr=J[G]+A[a]-A[G]$. The hypothesis on $a$ is satisfied by $a_\lambda(r)=a(\lambda r)$ too, if $\int_0^\infty r^{k-1}|G-G(\lambda\,\cdot)|dr<\infty$, which is true. As in Step 3, $nJ[G]=kA[G]$ (both factors on the right are negative), and
-$$J[a]\ge\lambda^{n}\bigl(1+\tfrac pn\bigr)|A[G]|-\lambda^{n+p}|A[a]|\qquad(\lambda>0)$$
-if $A[a]<0$; with $\lambda^p=|A[G]|/|A[a]|$ this gives $J[a]\ge J[G]\bigl(|A[a]|/|A[G]|\bigr)^{-n/p}$.
-
-*Integration.* Let $f=e^{-\pi\|x\|_K^2}$ and $g=\hat f$, real and even, $g(0)=\int f=1$. For all $\theta$ we have $0\le1-g(r\theta)=\int f(x)(1-\cos2\pi rx\cdot\theta)dx\le Cr^2$. So $a_\theta(r)=g(r\theta)$ satisfies the hypotheses for a.e. $\theta$, and
-$A[a_\theta]=-\int f(x)\int_0^\infty r^{-p-1}(1-\cos2\pi rx\cdot\theta)dr\,dx=-C_p\int f(x)|x\cdot\theta|^pdx=-C_{n,p}\int_K|x\cdot\theta|^pdx$ with positive constants. Lemma A and the estimates of the two terms of (5) in 4.4 do not depend on the sign of $k$. So $\int_SJ[a_\theta]d\theta\le\omega J[G]$, and
-$$\int_S\Bigl(\int_K|x\cdot\theta|^pdx\Bigr)^{-n/p}d\theta\le\omega\,\bigl(|A[G]|/C_{n,p}\bigr)^{-n/p},$$
-with equality for $K=B$. If equality holds, then as in 4.5 $f$ is a Gaussian, and $K$ is a centred ellipsoid. $\square$
-
 ## 5. What this means for the question on the sheet
 
-* The question of Koldobsky, Paouris and Zymonopoulou and the conjecture (5) of the survey are settled for all $1\le k<n/2$: yes, with equality only for centred ellipsoids. For $k>n/2$ the reversed inequality holds. Nothing remains open in the statement of the sheet.
-* The version with a real parameter $k$ (Yaskin, Question 1) is settled too: all real $0<k<n/2$, all origin-symmetric star bodies.
-* Items (1), (3), (4), (9) of the section "Our progress" are special cases or weaker forms, except for the additional information in (2), (5), (8), (10). The inequality (7) of the sheet is also independent (its right side is not a constant).
-* The case $k\mid n$ was proved in the project by the Brascamp-Lieb-Luttinger inequality. The new proof does not use rearrangements; it uses the sharp Hausdorff-Young inequality on $\mathbb R^n$ for all exponents $Q\ge2$ at the same time.
+* The question of Koldobsky, Paouris and Zymonopoulou and the conjecture (5) of the survey are settled: yes for all $1\le k<n/2$ and all origin-symmetric star bodies for which $I_kK$ exists, with equality only for centred ellipsoids. The first open case $(5,2)$ is included. For $k>n/2$ the reversed inequality holds.
+* Yaskin's Question 1 (real parameter, no sign condition, both ranges, equality cases) is settled with the answer yes.
+* Nothing remains open in the statement of the sheet. Items (1), (3), (4), (6), (7) of the section "Our progress" and the inequality $V_k(K)\le V_k(B_K)$ in item (9) are now special cases or weaker forms. Additional information, which does not follow from Theorem 1, is in items (2) (several bodies), (5) and (9) (a quadratic remainder term), (8) for $k<n/4$ and (10) (iterates). (For $k\ge n/4$ item (8) follows from Corollary 2, applied to $K$ and to $I_kK$, and from Parseval's formula if $k=n/4$.)
+* The proof does not use rearrangements. The known case $k\mid n$ gets a new proof. The case $k=1$ is a proof of Busemann's intersection inequality from the sharp Hausdorff-Young inequality.
 
 ## 6. Literature
 
-(To be completed after the search; see the final version of this section.)
+Read (sources in /tmp, not in the repository): Yaskin arXiv:2208.03882 (introduction, preliminaries, the theorems on general star bodies; of the local theorem only the statement); Gressman and Stein, author's preprint of 2005 (complete); Langharst, Manui, Zvavitch arXiv:2601.20117v3 (introduction and the statements on volume inequalities); Haddad and Ludwig
+arXiv:2212.12194 (statements); Adamczak, Paouris, Pivovarov, Simanjuntak arXiv:2211.16263 (statements for negative exponents); Christ arXiv:1406.1210 (introduction); the sheet; the papers of the project on this problem in part. Searches on 22 December 2026 (web and arXiv): Busemann inequality for $k$-intersection bodies; works citing Yaskin; sharp Hausdorff-Young
+inequality for homogeneous functions or distributions; sharp $L^p$-$L^q$ bounds for the cosine transform with negative exponent; $L^p$ Blaschke-Santal\'o inequality for negative $p$. No solution of the problem and no sharp form of Theorem 1 was found.
+
+| claim | verdict |
+|---|---|
+| (1) with some constant instead of $A_{n,k}$ | KNOWN: Gressman and Stein, J. Anal. Math. 100 (2006), Theorem 1, "a la Hausdorff-Young", for regular homogeneous distributions, also for non-isotropic dilations and complex degree; they derive it from the Hausdorff-Young inequality by interpolation, since $F$ is in weak $L^p$. For even functions with the factor $(n/2k)^{k/2}$: Yaskin 2024, Theorem 2 |
+| (1) with the sharp constant, equality cases | NEW AS FAR AS WE CAN TELL. Known before for $F=F_K$: $k=1$ (Busemann 1953); $k\mid n$, and real $k$ near $n/m$ with $m$ even (this project); $0<k<1$ with integer $n/k$ (Adamczak et al., Theorem 2.3), and all $0<k<1$ if $n$ is a power of $2$ (for $n=2$ Lieb 1983; see item (9) of the sheet); $k=n/2$ (Plancherel); near ellipsoids (Yaskin; this project) |
+| Corollaries 2-5 | NEW AS FAR AS WE CAN TELL, except for the cases just listed |
+
+Credit for the ideas: that a homogeneous function is a Mellin average of the dilates of $e^{-\pi\|x\|_K^2}$ and its Fourier transform a ray integral is standard (Koldobsky's book). The deep input is the theorem of Babenko and Beckner, and Lieb's theorem for equality. The use of a convex functional with the prescribed derivative at the optimizer is a standard duality argument; what seems to be new is the functional
+$J$: the exponents $x+1<2$, for which the Hausdorff-Young inequality goes in the wrong direction, are replaced by the quadratic forms $\langle\hat f,\hat f(\sqrt s\,\cdot)\rangle$, which depend only on the volume.
+
+References used in the proofs: K. I. Babenko, Izv. Akad. Nauk SSSR Ser. Mat. 25 (1961), 531-542 (English: Amer. Math. Soc. Transl. (2) 44 (1965), 115-128). W. Beckner, Ann. of Math. 102 (1975), 159-182, DOI 10.2307/1970980. E. H. Lieb, Invent. Math. 102 (1990), 179-208, DOI 10.1007/BF01233426. The exact form of (HY) and of Lieb's theorem
+($M$ real, $b$ complex) was checked in the introduction of Christ's paper, with the same normalization of the Fourier transform; the original papers were not at hand.
 
 ## 7. Steps that an auditor should attack
 
-1. Lemma C, Step 2: the mirror term and the exponent bookkeeping $\kappa-1-\frac n2\to\frac k2-1$; the sign of $w$; the convexity inequality for complex $a$.
+1. Lemma C, Step 2: the mirror term $B(G,h)$ and the exponents ($s^{\kappa-1-n/2}ds\to x^{k/2-1}dx$); the sign of $w$; convexity for complex $a$; absolute convergence for functions $a$ with $J[a]=\infty$.
 2. Lemma C, Step 1: positivity needs $\beta=(n-2k)/4>0$.
-3. Lemma B: the identification of the distribution $\hat F$ with the ray integral, for $F$ only in $L^p(S)$.
-4. The use of (HY) in (6): exponents and normalization of the Fourier transform; the constant is exactly $Q^{-n/2}$.
-5. Equality: the exact form of Lieb's theorem ($M$ real, $b$ complex).
-6. Lemma D for bodies whose radial functions are only continuous.
+3. Lemma B: the distribution $\hat F$ is the ray integral, for $F$ only in $L^p(S)$ (so for bodies with $\rho_K$ only continuous).
+4. (6): exponents and normalization in (HY); the result is exactly $Q^{-n/2}$, and it must be used for all $Q\ge2$, not only near $n/k$.
+5. The first term of (5): it does not depend on $F$ (Lemma A(b)); this uses that $u$ is homogeneous of degree $0$.
+6. Equality: the exact form of Lieb's theorem, and the comparison on rays.
+7. Lemma D for bodies whose radial functions are only continuous.
+8. Corollary 4(b): the identification $\widehat{F_K}=H$ and the use of Theorem 1 for a function $H$ that may change sign.
+
+Independent numerical test (not used): `code_A/check_sphere.py`, output `check_sphere.txt`. Zonal functions (real, complex, positive with thin spikes) on $S^{n-1}$, multipliers of spherical harmonics, 12 pairs $(n,k)$ including $(5,2)$: the quotient of the two sides of (1) stays below $1$ up to rounding, also along the monotone iteration $F\mapsto|\hat F|^{q-2}\hat F$, and ellipsoids give $1$ to nine digits. It does not use any
+formula of the proof.
 
 ## 8. Proposed text for the sheet
 
-(To be completed with the literature section.)
+*Literature status* (replace): "SOLVED in this project for all $1\le k<n/2$ (item (0) below); for every $n/2<k<n$ the question as printed in \cite{KPZ11} has a negative answer, by \cite[Theorem~5]{Yas24} and duality, and the reversed inequality holds (item (0))."
+
+*Our progress* (new first item; the label "verified" only after audit and blind reconstruction; until then "claimed, audit pending"):
+
+```latex
+\begin{enumerate}
+\item[(0)] \textbf{The conjecture holds for all $1\le k<n/2$ and all star bodies}, with equality only for centred ellipsoids; for $n/2<k<n$ the reversed inequality holds, with the same
+equality cases. More generally, let $0<k<n/2$ be real, $p=\frac n{n-k}$, $q=\frac nk$, and let $F\in L^p(S^{n-1})$ be a complex function, extended to $\R^n\setminus\{0\}$ as a homogeneous
+function of degree $-n+k$. Then
+\[
+\|\widehat F\|_{L^q(S^{n-1})}\le A_{n,k}\|F\|_{L^p(S^{n-1})},
+\]
+where $A_{n,k}$ is the constant that gives equality for $F=|x|^{-n+k}$; equality holds only for $F(x)=c\,\langle Mx,x\rangle^{-(n-k)/2}$ with $c\in\C$ and a positive definite matrix $M$. This is the
+Hausdorff--Young inequality for homogeneous functions of Gressman and Stein \cite[Theorem~1]{GS06} with the sharp constant. It answers Yaskin's question for a real parameter
+\cite[Question~1]{Yas24} for all origin-symmetric star bodies and all real $0<k<n$, $k\ne n/2$. Items (1), (3), (4), (6), (7) and the inequality in (9) without the remainder term are now special cases or weaker forms.
+\end{enumerate}
+
+\smallskip\noindent\textbf{Proof of (0).} Let $\|F\|_p^p=|S^{n-1}|$, $N=|F|^{-1/(n-k)}$, $u=F/|F|$, $f=u\,e^{-\pi N^2}$ and $g=\widehat f$. Then $\int|f|^P=P^{-n/2}$ for all $P>0$, and
+\[
+\int g(\xi)\overline{g(\sqrt s\,\xi)}\,d\xi=\int f(x)\,\overline{s^{-n/2}f(x/\sqrt s)}\,dx=(1+s)^{-n/2}\qquad(s>0),
+\]
+because $u$ is homogeneous of degree $0$. By the sharp Hausdorff--Young inequality \cite{Bec75}, $\int|g|^{Q}\le Q^{-n/2}$ for all $Q\ge2$. For $F=|x|^{-n+k}$ we have $g=e^{-\pi|\xi|^2}$ and equality. Since
+$F$ is a multiple of $\int_0^\infty t^{n-k-1}f(t\,\cdot)\,dt$, $\widehat F(\theta)$ is the same multiple of $A[a_\theta]=\int_0^\infty r^{k-1}a_\theta(r)\,dr$, where $a_\theta(r)=g(r\theta)$. Let $\kappa=\frac{n-k}2$, $c=\pi^\kappa/\Gamma(\kappa)$, $G(r)=e^{-\pi r^2}$, and for functions $a$ on $(0,\infty)$
+\[
+J[a]=c\,\mathrm{Re}\int_0^1s^{\kappa-1}\!\int_0^\infty r^{n-1}a(r)\overline{a(\sqrt s\,r)}\,dr\,ds
++c\int_1^\infty\frac{x^{\kappa-1}-x^{k/2-1}}{x+1}\int_0^\infty r^{n-1}|a(r)|^{x+1}\,dr\,dx .
+\]
+The first term is a nonnegative quadratic form: after the substitution $r=e^v$ it is a convolution form with the kernel $e^{-(n-2k)|t|/2}$. The weight in the second term is nonnegative because $\kappa>k/2$. So $J$ is convex. Its derivative
+at $G$ in the direction $h$ is
+\[
+c\,\mathrm{Re}\int_0^\infty r^{n-1}h\Bigl[\int_0^1x^{\kappa-1}G^x\,dx+\int_1^\infty x^{\frac k2-1}G^x\,dx+\int_1^\infty(x^{\kappa-1}-x^{\frac k2-1})G^x\,dx\Bigr]dr=\mathrm{Re}\int_0^\infty r^{k-1}h\,dr,
+\]
+since $c\int_0^\infty x^{\kappa-1}e^{-\pi xr^2}dx=r^{-(n-k)}$; the second integral comes from the factor $a(\sqrt s\,r)$, with $x=1/s$. Hence $J[a]\ge J[G]+\mathrm{Re}A[a]-A[G]$. Replace $a(r)$ by $\zeta a(\lambda r)$, $|\zeta|=1$, and optimize over
+$\lambda>0$: $J[a]\ge J[G]\,(|A[a]|/A[G])^{n/k}$. Integrate this for $a=a_\theta$ over $\theta\in S^{n-1}$. By the two facts above $\int_{S^{n-1}}J[a_\theta]\,d\theta\le|S^{n-1}|\,J[G]$. This is the claim. If equality holds, then the Hausdorff--Young inequality is an equality for $f$ and almost all $Q>2$, so $f$ is a Gaussian by
+Lieb's theorem \cite{Lie90}. For $F=\|\cdot\|_K^{-n+k}$ we get the conjecture, since $\rho_{I_kK}^k=\frac k{n-k}\widehat F$ on $S^{n-1}$. For $k>n/2$ apply the result to $\widehat F$ and $n-k$. $\square$
+```
+
+*What remains* (replace): "Nothing in the statement of the problem." (A sentence on neighbouring inequalities can be added after the audit of `constructor_A2.md`.)
+
+*Credit* (add): "(0): The inequality with a constant that is not sharp is due to Gressman and Stein \cite{GS06}, and for even functions, with the constant $(n/2k)^{k/2}$, to Yaskin \cite{Yas24}. The proof uses the theorems of Babenko \cite{Bab61}, Beckner \cite{Bec75} and Lieb \cite{Lie90}. The sharp constant and the equality cases are new as far as we can tell."
+
+*Bibliography* (add):
+
+```latex
+\bibitem[Bab61]{Bab61} K.~I.~Babenko, \emph{An inequality in the theory of Fourier integrals}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{25} (1961), 531--542 (Russian); English transl.: Amer. Math. Soc. Transl. (2)
+\textbf{44} (1965), 115--128.
+\bibitem[GS06]{GS06} P.~T.~Gressman, E.~M.~Stein, \emph{Regularity of the Fourier transform on spaces of homogeneous distributions}, J. Anal. Math. \textbf{100} (2006), 211--222, DOI 10.1007/BF02916761.
+\bibitem[Lie90]{Lie90} E.~H.~Lieb, \emph{Gaussian kernels have only Gaussian maximizers}, Invent. Math. \textbf{102} (1990), no.~1, 179--208, DOI 10.1007/BF01233426.
+```

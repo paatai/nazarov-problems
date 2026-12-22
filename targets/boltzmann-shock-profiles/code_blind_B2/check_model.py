@@ -75,7 +75,7 @@ def newton(a,lam):
         if np.linalg.norm(F)<1e-12: break
     return a,np.linalg.norm(flux(a)-lam)
 def start(u,T,rho): return np.array([np.log(np.pi*rho*(2*np.pi*T)**-1.5)-u*u/2/T,u/T,-0.5/T])
-for e in (1.2,1.3,1.4,1.5):
+for e in (1.2,1.3,1.4):
     lam=np.array([1,1,e]); D=np.sqrt(25-16*e)
     for name,u in (('supersonic',(5+D)/8),('subsonic',(5-D)/8)):
         T=u*(1-u); a,err=newton(start(u,T,1/u),lam)

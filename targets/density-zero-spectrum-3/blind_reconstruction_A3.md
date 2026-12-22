@@ -125,7 +125,7 @@ where b vanishes off a set of measure at most η and |b| ≤ C₀η^{−2}|ψ|. 
 
 > **Theorem MR.** Let f = Σ_{r∈𝓡}c_re^{iμ_rt}ψ(t−j_r), 𝓡 countable, c_r ≠ 0, μ_r ∈ ℝ, j_r ∈ ℤ, A := Σ_r|c_r|^{1/3} < ∞. Let 0 < δ ≤ 1, a > 0, ω(R) → ∞. There is F ∈ C₀ ∩ L¹ with
 > 1. |{F ≠ f}| ≤ δ;
-> 2. ‖F − f‖_{L¹} + ‖F − f‖_∞ ≤ C_*A³/δ²;
+> 2. ‖F − f‖_{L¹} + ‖F − f‖_∞ ≤ C₆A³/δ², with an absolute constant C₆;
 > 3. spec F ⊂ Q, Q closed, Q ∩ (−a,a) = ∅, and |Q ∩ (x−R,x+R)| ≤ ω(R) for all x ∈ ℝ, R ≥ R₀.
 
 *Proof.* Σ_r|c_r| ≤ A³, so the series of f converges absolutely in L¹ and in L^∞. Write ‖·‖ = ‖·‖_{L¹} + ‖·‖_∞.
@@ -140,7 +140,7 @@ All these numbers are fixed before any frequency is chosen.
 λ_v = |μ_v| + a + 3π + ρ_i + y*, X_i = {μ_v + kλ_v : 0 < |k| ≤ K_v}.
 Then |x| ≥ a + π for x ∈ X_i, and x is at distance ≥ 2π + ρ_i from all other points of X₁ ∪ … ∪ X_i. For q = (j,m,n) put j_{vq} = j_v + j, μ_{vq} = μ_v + m + nλ_v, c_{vq} = c_vγ_q(η_v)e^{−i(m+nλ_v)j_v}. So |c_v| = α_v. With g_v = c_ve^{iμ_vt}ψ(t−j_v) and B_v = c_ve^{iμ_vt}b_{η_v,λ_v}(t−j_v), Lemma 3.1 at t−j_v gives
  (4.2) g_v(t)V_v(λ_v(t−j_v)) = B_v(t) + Σ_qg_{vq}(t).
-Here ‖g_v‖ = α_v‖ψ‖, ‖B_v‖ ≤ C₀α_vη_v^{−2}‖ψ‖. By (4.1) both series converge, with sums ≤ C_*A³/δ².
+Here ‖g_v‖ = α_v‖ψ‖, ‖B_v‖ ≤ C₀α_vη_v^{−2}‖ψ‖. By (4.1) both series converge, with sums ≤ C₆A³/δ².
 
 *The function.* **F = f − Σ_vB_v** ∈ C₀ ∩ L¹. (1) and (2) are clear. Let h_v(t) = g_v(t)(V_v(λ_v(t−j_v)) − 1) = B_v + Σ_qg_{vq} − g_v. In Σ_{i≤N}h_{v_i} every g_v with v = v_l not a root, l ≤ N, cancels against the sum of its parent. So
  Σ_{i≤N}h_{v_i} = Σ_{i≤N}B_{v_i} + Σ_{v∈C_N}g_v − Σ_{roots v_i, i≤N}g_{v_i},
@@ -152,9 +152,9 @@ where C_N is the set of children of v₁,…,v_N outside {v₁,…,v_N}. As N �
 
 ## 5. Item C
 
-**(a) In B.** Let f be a Schwartz function, δ ≤ 1. Choose a finite H ⊂ ℤ² with C_*(Σ_{(j,m)∉H}|c_{j,m}(f)|^{1/3})³ ≤ δ³. Let f_H be the part of the expansion over H, and apply Theorem MR to f′ = f − f_H with δ and ω/2. We get F′ with |F′ − f′| ≤ δ on ℝ. Put F = f_H + F′. Then F ∈ C₀ ∩ L¹, F − f = F′ − f′, so |F − f| ≤ δ on ℝ and F = f off a set of measure ≤ δ. And |spec F ∩ (x−R,x+R)| ≤ 2π#H + ω(R)/2 ≤ ω(R) for large R.
+**(a) In B.** Let f be a Schwartz function, δ ≤ 1. Choose a finite H ⊂ ℤ² with C₆(Σ_{(j,m)∉H}|c_{j,m}(f)|^{1/3})³ ≤ δ³. Let f_H be the part of the expansion over H, and apply Theorem MR to f′ = f − f_H with δ and ω/2. We get F′ with |F′ − f′| ≤ δ on ℝ. Put F = f_H + F′. Then F ∈ C₀ ∩ L¹, F − f = F′ − f′, so |F − f| ≤ δ on ℝ and F = f off a set of measure ≤ δ. And |spec F ∩ (x−R,x+R)| ≤ 2π#H + ω(R)/2 ≤ ω(R) for large R.
 
-**(b) In A, for f ∈ C_c(ℝ)** (or f ∈ C_*). By §3.1(a) choose p ∈ C_* with spec p ⊂ [−N,N] and ‖f − p‖_* ≤ δ^{2.1}/C₄. Theorem A′ for f − p gives F′ with |F′ − (f−p)| ≤ δ. Put F = p + F′. Then |F − f| ≤ δ on ℝ, F = f off a set of measure ≤ δ, and spec F ⊂ [−N,N] ∪ Q with D* = 0.
+**(b) In A, for f ∈ C_c(ℝ)** (or f in the space C_* of §3). We may assume δ ≤ 1. By §3.1(a) choose p ∈ C_* with spec p ⊂ [−N,N] and ‖f − p‖_* ≤ δ^{2.1}/C₄. Theorem A′ for f − p gives F′ with |F′ − (f−p)| ≤ δ. Put F = p + F′. Then |F − f| ≤ δ on ℝ, F = f off a set of measure ≤ δ, and spec F ⊂ [−N,N] ∪ Q with D* = 0.
 
 **(c) Indicator functions.** Let |S| < ∞, 0 < δ ≤ 1. By regularity of the measure there are a compact K and an open U ⊃ K with |S ∖ K| + |U ∖ S| ≤ δ/2 and K ⊂ S ⊂ U. Let φ ∈ C_c(ℝ) with 0 ≤ φ ≤ 1, φ = 1 on K, φ = 0 outside U. Then φ = 1_S off a set of measure ≤ δ/2. Apply (b) to φ with δ/2; this gives F₁ with |F₁ − φ| ≤ δ/2 and F₁ = φ off a set of measure ≤ δ/2. Let F = Re F₁. As φ is real, |F − φ| ≤ δ/2 and F = φ where F₁ = φ. So F has values in [−δ,1+δ] and F = 1_S off a set of measure ≤ δ. And spec F ⊂ spec F₁ ∪ (−spec F₁) has D* = 0. ∎
 
@@ -239,10 +239,24 @@ For a Schwartz function ∫_{|ξ|≥R}|F̂|² ≤ C_NR^{−2N} for every N, so l
 
 ## 8. Numerical checks
 
-Not done in this version.
+`code_blind_A3/checks_A3.py`, output `checks_A3.txt`. Evidence only; no proof depends on it.
+
+- *(3.2).* The weighted sum Σ_j|β_j|(1+2π|j|/R)⁴ is 3438, 3469, 3470 for R = 10, 50, 300: it levels off, as the proof says.
+- *Classes against pieces of unit bandwidth.* Chirps e^{iNt²/6} on |t| < 3 have modulus ≤ 1 and frequencies up to N. For N = 32, 128, 512, 1024 and R = 2, 5, 20 every class has sup norm at most 0.50, with no systematic growth in N. The sum of the sup norms of the pieces of unit bandwidth is about 0.7·√N.
+- *Lemma S, η = 0.5.* sup|r| ≤ 1.5·10⁻², 1.2·10⁻⁴, 1.6·10⁻⁷, 3.1·10⁻¹¹ for T = 50, 100, 200, 400. The measure of the set in §2.2, counted exactly for four values of λ, is at most 0.17.
+- *One stage of Theorem A′* (3 classes, 75 terms). The telescoping identity holds up to 2.3·10⁻¹², and nothing changes off the exceptional set. This tests the algebra only: T = 12 is much too small for a small remainder (its sup norm is 7.2 here); the size of r is tested in the previous item.
+- *Lemma Q, c₀ = 1/2, M ≤ 10, η = 1 and 0.1.* The constants in the bounds for |G_n| and |H_n| are at most 0.22 and 3·10⁻⁶ and decrease in M.
+- *Not tested:* the counting N(s) ≤ s^{18} and the choice of frequencies in §6 (they need a huge S), and Theorem MR.
 
 ## 9. Literature
 
-Not searched in this version (rules: only after the proofs are written down).
+Search on 22 December 2026, 07:52–07:56 PT, after the proofs were on file (07:46 PT): 14 queries to the arXiv interface; statements and introductions of four papers read. No result came from a copy of this repository. The search was short.
 
-*Version of 07:46 PT, 22 December 2026.*
+- F. Nazarov, A. Olevskii, *A function with support of finite measure and "small" spectrum* (arXiv:1701.09114). They construct F = 1_S, |S| < ∞, with |spec F ∩ (−R,R)| = o(R), and ask whether the spectrum can have uniform density 0. A, B and D go beyond the answer of the base theorem: the function is prescribed off a small set. They say nothing about indicator functions; C gives only F = 1_S off a small set.
+- Correction theorems with thin spectrum: F. G. Arutyunyan (Dokl. AN Arm. SSR 64 (1977); Mat. Zametki 35 (1984)), S. V. Kislyakov (Izv. AN SSSR 48 (1984)), P. Ivanishvili and S. V. Kislyakov (Zap. Nauchn. Sem. POMI 376 (2010)), S. V. Kislyakov and P. S. Perstneva (arXiv:2006.02561, Theorem 1.8). I know the first three only from the survey in the last one. There the spectrum of the corrected function lies in R ∪ S (or K ∪ R ∪ S, K compact), where (R,S) is a "sufficient pair". Such a pair contains translates of every compact set, so it contains arbitrarily long intervals and its uniform density is 1. These theorems prescribe the set and control the partial Fourier integrals, which A does not; but they do not give D* = 0.
+- G. Kozma, A. Olevskii, *Menshov representation spectra* (arXiv:math/0510616) and *Random Menshov spectra* (arXiv:math/0510423): every measurable function is the sum of an a.e. convergent trigonometric series with frequencies in one set Λ, and for functions on the circle the gaps of Λ can tend to ∞. The series are in general not Fourier series of integrable functions, so this does not give A.
+- For E the only tool is Nazarov's inequality. I did not find the bound c·log R stated.
+
+**Verdict.** I found no paper that contains A, B, C or D. As far as I can tell they are new; the tools are standard.
+
+*Final version: 08:00 PT, 22 December 2026.*

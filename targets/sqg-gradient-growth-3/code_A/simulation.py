@@ -1,8 +1,8 @@
 # Curated by Paata Ivanisvili
 # Small simulation of the scenario of constructor_A.md at moderate viscosity (illustration only, not part of the proof):
-# background theta_b + plateau of height b=0.03 with a front of width h0=0.15 on y=0, kappa=0.002, grid 640^2.
+# background theta_b (s = 0.05) + plateau of height b = 0.03 with a front of width h0 = 0.3 on y = 0, kappa = 0.001, grid 720^2.
 import numpy as np, time
-n=640; h=2*np.pi/n; x=np.arange(n)*h; X,Y=np.meshgrid(x,x,indexing='ij')
+n=720; h=2*np.pi/n; x=np.arange(n)*h; X,Y=np.meshgrid(x,x,indexing='ij')
 kx=np.fft.fftfreq(n,1/n)[:,None]; ky=np.arange(n//2+1)[None,:]; K=np.sqrt(kx**2+ky**2); Ki=np.where(K>0,1/np.where(K>0,K,1),0)
 F=np.fft.rfft2; iF=lambda a: np.fft.irfft2(a,s=(n,n)); mask=(np.abs(kx)<n/3)&(ky<n/3)
 s=0.05; e=np.sin(X)*np.sin(Y); f=lambda r: np.maximum(np.abs(r)-s,0)*np.sign(r); g=lambda r:r-f(r); I=lambda a:a.sum()*h*h; phi=0*e
@@ -11,8 +11,8 @@ for it in range(200):
     new=-np.sqrt(2)*mu*iF(F(gp)/den); d=np.abs(new-phi).max(); phi=new
     if d<1e-12: break
 psi=e+phi; thb=-np.sqrt(2)*mu*f(psi); lam=iF(-kx*ky*F(psi))[0,0]
-b,h0,kap=0.03,0.15,0.002
-step=lambda r: np.clip(1-(np.abs(r)-0.02)/0.02,0,1); j=step(psi); j=j*j*(3-2*j)
+b,h0,kap=0.03,0.3,0.001
+step=lambda r: np.clip(1-(np.abs(r)-0.05)/0.15,0,1); j=step(psi); j=j*j*(3-2*j)
 q=np.tanh(np.sin(Y)/h0*1.5)
 th=thb+b*q*j; tf=F(th)*mask
 def rhs(tf):

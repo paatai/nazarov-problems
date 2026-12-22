@@ -47,4 +47,5 @@ all s ∈ ℤ and all f with spec f ⊂ s + Σ_{d,D}(N) and ‖f‖ = 1:
 (i) μ{|f| ≤ e^{−t}} ≤ C exp(−c t^{κ/(d+κ)}) for all t ≥ 0;
 (ii) C(E,Λ) ≤ (2/μ(E))exp(C log^{(d+κ)/κ}(C/μ(E))) for every Λ ⊂ s + Σ_{d,D}(N) and every E with μ(E) > 0 (with a possibly larger C);
 (iii) sup_f∫log^p(1+1/|f|)dμ < ∞ for every p > 0, the supremum over the functions f above.
-In the pair of S5 one can add: for every κ > 0 there is C_κ with C(E,Λ_1 ∪ Λ_2) ≤ (2/μ(E))exp(C_κlog^{1+2/κ}(C_κ/μ(E))) for all E with μ(E) > 0.
+S5 holds with the following addition to (ii): for every κ > 0 there is C_κ with C(E,Λ_1 ∪ Λ_2) ≤ (2/μ(E))exp(C_κlog^{1+2/κ}(C_κ/μ(E))) for all E
+with μ(E) > 0.

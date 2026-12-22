@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+(a) A = (x-2)^2: H/lam^(7/2) = [0.44131 0.44187 0.44212], predicted 0.44206
+(a) A = (4-x^2)^2: H/lam^(7/2) = [6.95001 7.04174 7.06535], predicted 7.07300
+(a) A = (x-2)^2(x-1/2)^2: H/lam^(7/2) = [0.95221 0.98369 0.99185], predicted 0.99464
+(b) U0=0.7, W0=0: H/lam^3 = [20.14506 19.96072 19.87145], predicted 19.78410 (with the opposite sign of the cross term 51.42086)
+(b) U0=0, W0=0.6: H/lam^3 = [50.44916 49.79781 49.47185], predicted 49.14580 (with the opposite sign of the cross term 39.41857)
+(b) U0=0.5, W0=-0.7: H/lam^3 = [65.65424 66.14041 66.38281], predicted 66.62470 (with the opposite sign of the cross term 100.57082)

@@ -16,20 +16,20 @@ class Ray:
     def H(self, u):
         lx = np.log(u); m = len(self.v); t = np.clip((lx-self.v[0])/self.dv, 0, m-1-1e-12); j = np.floor(t).astype(int); f = t-j; M = np.zeros((len(u), m)); ar = np.arange(len(u))
         M[ar, j] = 1-f; M[ar, np.minimum(j+1, m-1)] += f; return M*(u**self.e)[:, None]
-    def row(self, c):
+    def row(self, c, sn=None):
         """A(c).psi = rhs(c) is (4.2) at c"""
-        s, e, tau = self.s, self.e, self.tau; sn = np.sqrt(max(1-c*c, 0.)); br = np.concatenate([[0.], np.exp(np.linspace(np.log(1e-14), np.log(1e8), 120))])
+        s, e, tau = self.s, self.e, self.tau; sn = np.sqrt(max(1-c*c, 0.)) if sn is None else sn; br = np.concatenate([[0.], np.exp(np.linspace(np.log(1e-14), np.log(1e14), 160))])
         if c > 0:
-            d = max(sn, 1e-6); g = d*np.concatenate([[0], np.exp(np.linspace(np.log(1e-3), np.log(2/d+1), 40))]); br = np.concatenate([br, c-g[g < c], c+g])
-        d0 = 1e-14; br = np.unique(br[br >= d0]); r, w = pan(br); u = np.sqrt(np.maximum(r*r-2*c*r+1, 1e-300)); W = lambda x: x**e/e
+            d = max(sn, 1e-12); g = d*np.concatenate([[0], np.exp(np.linspace(np.log(1e-3), np.log(2/d+1), 40))]); br = np.concatenate([br, c-g[g < c], c+g])
+        ek = np.exp(self.v); q2 = ek**2-1+c*c; rt = np.sqrt(q2[q2 >= 0]); d0 = 1e-14; br = np.concatenate([br, [d0], ek, c+rt, c-rt]); br = np.unique(br[(br >= d0) & (br <= 1e14)]); r, w = pan(br); u = np.hypot(r-c, sn); W = lambda x: x**e/e
         A = ((r+r**(1+2*tau))*w)@(self.H(u)-self.H(r)); A[0] -= d0**(2+e)/(2+e)+d0**(2+2*tau+e)/(2+2*tau+e)      # exact part r<d0 (h(r)=psi_0 r^e)
-        rhs = -np.sum(w*((s-1)*r**(-s)*(W(u)-W(1.))+(1-r*c)*r*u**(e-2)))+(1/e)*(1e8)**(1-s)
+        rhs = -np.sum(w*((s-1)*r**(-s)*(W(u)-W(1.))+(1-r*c)*r*u**(e-2)))+(1/e)*(1e14)**(1-s)
         return A, rhs
 if __name__ == '__main__':
     s = 1.4; k = 4-2*s; g = np.linspace(-8, 8, 41); R = Ray(s, k, g); psic = (1-k/2)/(s+k-1)*np.ones(41)
     print('check 1 (k=k_c): relative defects', ' '.join('%.1e' % ((A@psic-b)/b) for c in (-0.9, -0.3, 0.3, 0.9) for A, b in [R.row(c)]))
     if len(sys.argv) > 1:
-        k = float(sys.argv[1]); d = np.load(sys.argv[2]); R = Ray(s, k, d[:, 0]); th, wt = pan(np.concatenate([np.exp(np.linspace(np.log(1e-4), 0, 24)), np.linspace(1.5, np.pi, 5)])); x, w = np.cos(th), wt*np.sin(th); rows = [R.row(c) for c in x]
+        k = float(sys.argv[1]); d = np.load(sys.argv[2]); R = Ray(s, k, d[:, 0]); e0 = np.exp(d[:, 0]); th, wt = pan(np.unique(np.concatenate([np.exp(np.linspace(np.log(1e-7), 0, 40)), np.linspace(1.5, np.pi, 5), np.arcsin(e0[(e0 > 1e-7) & (e0 < 1)])]))); x, w = np.cos(th), wt*np.sin(th); rows = [R.row(np.cos(a), np.sin(a)) for a in th]
         A = np.array([r[0] for r in rows]); b = np.array([r[1] for r in rows]); psican = (1-k/2)/(s+k-1)*np.ones(A.shape[1])
         for name, psi in (('correction of [A]', psican), ('solution', d[:, 1])):
             res = A@psi-b; print('check 2, k=%.2f, %s: Legendre coefficients of the defect:' % (k, name), ' '.join('%d:%.1e' % (l, (2*l+1)/2*np.sum(w*res*eval_legendre(l, x))) for l in (0, 1, 2, 3, 5, 8, 12, 16, 18, 20)))

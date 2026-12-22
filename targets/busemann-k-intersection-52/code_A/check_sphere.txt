@@ -1,3 +1,5 @@
+# Curated by Paata Ivanisvili
+# Output of check_sphere.py
 n=5 k=2: largest quotient 1.000000000, limits of the iteration in [0.995501, 1.000000], monotone True, ellipsoid 1.000000000
 n=7 k=2: largest quotient 1.000000000, limits of the iteration in [0.999834, 1.000000], monotone True, ellipsoid 1.000000000
 n=7 k=3: largest quotient 1.000000000, limits of the iteration in [0.992431, 1.000000], monotone True, ellipsoid 1.000000000

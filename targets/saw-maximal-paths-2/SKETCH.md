@@ -70,3 +70,17 @@ Decision: write d = 2 completely first (all finite laws with P(top value) < p_c^
 - X counts ALL translates of the box (weight h = eps/(100 K^2)), so no path can hide in the corridors between boxes of one partition.
 - Boxes that force a visit: W_Q(s) - mu |s cap Q| <= beta K^2 and s visits D; there are >= c n of them by averaging.
 - d >= 3: only the re-linking lemma is missing (convex edges of the cube).
+
+## After the first result (07:42 PT): two continuations
+(A) (R_d), d >= 3. Tried: ring scheme in 2-dimensional slices (fails on the faces x_3 = 0, K-1), spindle-shaped regions (tips), keeping the strands with ports
+   near edges (they can fill the layers near a face, "parallel" case), lines perpendicular to the edges with linked corner pairs (works along straight edges; the points where
+   three faces meet stay open). No proof yet.
+(B) (Sat) in the plane for p close to 1. NEW ROUTE:
+   1. "Robustly flexible" box: for every way in which the pieces outside are joined there is a second filling with the same number of open sites. Then modifications in
+      disjoint boxes can be made one after the other, so N_n >= 2^{number of disjoint robustly flexible boxes}, also when the order of the pieces changes.
+   2. If an open path s with n sites leaves slack >= C K in a K-box that has a circuit of fully open blocks near its boundary, the re-linking lemma along this circuit gives robust
+      flexibility (choose the length of the inserted path). So a path with few flexible boxes is nearly as long as possible in the union R of the boxes that it visits.
+   3. For nearly longest paths in R (value +1 for an open site, -(A-1) for a closed one, no length constraint) the resampling argument of constructor_A.md works, because a box
+      made of large open rooms has a higher density than the typical maximal density lambda_p < 1. So all nearly longest paths have linearly many flexible boxes.
+   4. Union bound over R at scale K (e^{C|R|/K^2} regions), errors C/K + eps(K) smaller than the constant of step 3.
+   With the verified equivalence (conjecture <=> (Sat) if the top value percolates) this would give the conjecture for all planar laws with P(max) >= p_0.

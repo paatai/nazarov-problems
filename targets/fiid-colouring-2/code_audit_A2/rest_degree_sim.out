@@ -39,3 +39,20 @@ d=11 q=5 N=400000 rho=-1.00: density 0.0000, average degree of the rest 11.000, 
 d=5 q=3 N=400000 rho=-1.00: density 0.0000, average degree of the rest 5.000, conflicts 19672 (4.92e-02 of N), longest forced chain 349437
 d=4 q=3 N=400000 rho=-1.00: density 0.0000, average degree of the rest 4.000, conflicts 0 (0.00e+00 of N), longest forced chain 985
 d=6 q=4 N=400000 rho=-1.00: density 0.0000, average degree of the rest 6.000, conflicts 0 (0.00e+00 of N), longest forced chain 140
+priorities: d=7 q=3 N=200000 rho=0.00: density 0.3070, average degree of the rest 3.899, conflicts 0 (0.00e+00 of N), longest forced chain 61
+priorities: d=7 q=3 N=200000 rho=0.20: density 0.2949, average degree of the rest 4.073, conflicts 0 (0.00e+00 of N), longest forced chain 97
+priorities: d=7 q=3 N=200000 rho=0.30: density 0.2883, average degree of the rest 4.164, conflicts 1 (5.00e-06 of N), longest forced chain 251
+priorities: d=7 q=3 N=200000 rho=0.40: density 0.2809, average degree of the rest 4.266, conflicts 1 (5.00e-06 of N), longest forced chain 428
+priorities: d=7 q=3 N=200000 rho=0.50: density 0.2752, average degree of the rest 4.343, conflicts 3 (1.50e-05 of N), longest forced chain 2150
+priorities: d=7 q=3 N=200000 rho=0.60: density 0.2687, average degree of the rest 4.428, conflicts 180 (9.00e-04 of N), longest forced chain 45735
+priorities: d=7 q=3 N=200000 rho=0.80: density 0.2596, average degree of the rest 4.546, conflicts 1054 (5.27e-03 of N), longest forced chain 72133
+priorities: d=7 q=3 N=200000 rho=1.00: density 0.2559, average degree of the rest 4.593, conflicts 1316 (6.58e-03 of N), longest forced chain 85088
+priorities: d=8 q=3 N=200000 rho=0.00: density 0.2879, average degree of the rest 4.765, conflicts 2952 (1.48e-02 of N), longest forced chain 97193
+priorities: d=9 q=3 N=200000 rho=0.00: density 0.2712, average degree of the rest 5.650, conflicts 12901 (6.45e-02 of N), longest forced chain 160156
+priorities: d=10 q=4 N=200000 rho=0.00: density 0.2575, average degree of the rest 6.532, conflicts 0 (0.00e+00 of N), longest forced chain 29
+priorities: d=10 q=4 N=200000 rho=0.20: density 0.2459, average degree of the rest 6.739, conflicts 1 (5.00e-06 of N), longest forced chain 36
+priorities: d=10 q=4 N=200000 rho=0.40: density 0.2344, average degree of the rest 6.938, conflicts 0 (0.00e+00 of N), longest forced chain 84
+priorities: d=10 q=4 N=200000 rho=0.60: density 0.2235, average degree of the rest 7.122, conflicts 0 (0.00e+00 of N), longest forced chain 122
+priorities: d=10 q=4 N=200000 rho=1.00: density 0.2110, average degree of the rest 7.325, conflicts 7 (3.50e-05 of N), longest forced chain 3245
+priorities: d=11 q=4 N=200000 rho=0.00: density 0.2448, average degree of the rest 7.435, conflicts 20 (1.00e-04 of N), longest forced chain 12038
+priorities: d=11 q=4 N=200000 rho=0.20: density 0.2336, average degree of the rest 7.648, conflicts 791 (3.96e-03 of N), longest forced chain 57695

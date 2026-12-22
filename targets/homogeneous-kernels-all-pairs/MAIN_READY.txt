@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/homogeneous-kernels-all-pairs (problem N056). Main proof complete and re-read line by line: Tuesday 22 December 2026, 08:09 PT. Files frozen.
+
+1. Theorem 1 (N056, all pairs). For every d and every non-integer s in (1,d): if mu is non-atomic and all homogeneous odd Calderon-Zygmund operators of dimension s are bounded on L^2(mu)
+   (one constant A for the normalized kernels), then W_2(mu,Q) <= C A^2 mu(Q) for all cubes Q, C = C(d,s). Known before for min(s,d-s) <= 13 or d <= 51.
+2. Theorem 2. Finitely many kernels Y(u/|u|)|u|^{-s}, Y spherical harmonics of odd degree <= D(d,s), are enough; with the known converse this is an equivalence.
+3. Proposition 3. One explicit kernel for all s: (twice the area of the triangle)^{sigma-s} times the kernel B^(sigma) of order sigma = min(s,3); positive semi-definite about every vertex in every
+   dimension; vertex sum = sum over v of (sides at v)^{-s} G(cos theta_v), G(c) = 2(sigma-1) c (1-c^2)^{-(s-sigma)/2}.
+4. Proposition 4 (opposite question). No dual certificate of the type of targets/riesz-null-forms-integer exists for the class of all homogeneous odd kernels, for any pair (s,d).
+
+Imports (verified files of the repository): (I1)-(I5) from targets/riesz-square-function/constructor_A.md, two lemmas from targets/riesz-null-forms-integer/constructor_A2.md (Proposition 4 only);
+[JN16, Theorem 1.1] for the converse in Theorem 2. They are stated exactly in blind_statements_A.md, Section 3.
+Not claimed: the Riesz kernel alone (N041); integer s; a value of D(d,s).
+
+md5 of constructor_A.md: c558f84e46bb3db41dce3f78f6366614
+md5 of blind_statements_A.md: 08162e0979b84ae3813785b5e02f1840
+md5 of blind_hints_A.md: 6cca5c561c2d497a94890106d8ffe64b
