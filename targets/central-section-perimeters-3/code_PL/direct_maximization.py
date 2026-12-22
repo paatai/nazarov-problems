@@ -1,9 +1,9 @@
 # Curated by Paata Ivanisvili
 # PLANAR_LOWER.md, Section 7: direct maximization of F_lambda over convex arcs with free vertices (class K of Section 3), compared with the upper bound of lower.cpp for the same (rho0,R,r*)
-# usage: g++ -O3 -march=native -ffp-contract=off -DNLAM=32 -o lowerT lower_test.cpp; python3 direct_maximization.py seed number
+# usage: g++ -O3 -march=native -ffp-contract=off -DNLAM=32 -DMUSTAR=0.56 -o lowerT lower_test.cpp; python3 direct_maximization.py seed number 0.56
 import numpy as np, subprocess, sys
 from scipy.spatial import ConvexHull
-rng=np.random.default_rng(int(sys.argv[1])); NS=int(sys.argv[2]); MU=.62; M=np.sqrt(np.pi**2/4-1); lam=.4+4*np.arange(32)/31
+rng=np.random.default_rng(int(sys.argv[1])); NS=int(sys.argv[2]); MU=float(sys.argv[3]); M=np.sqrt(np.pi**2/4-1); lam=.4+4*np.arange(32)/31
 def beta(v):
     b=np.sqrt(max(np.pi**2/4-v*v,1)); K=np.pi/2*(1-1/b)
     if K>=np.pi/2-1: return MU

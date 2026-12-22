@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+N210, second attack, PART 3, FINAL (11:53 PT, 22 December 2026). Hostile audit A3: VALID (fixes F1-F4, now in the errata section of the file). Blind reconstruction A3: all statements VALID.
+Claim E: (Sat) in the plane for site percolation with every p in (p_c,1): P(1 <= N_n <= 2^{delta n}) <= e^{-delta n}.
+Claim E': the full conjecture in the plane for every finite law with P(max) != p_c^site(Z^2) (with part 1 and the verified equivalence S14').
+Open in the plane: P(max) = p_c^site(Z^2) only.
+md5 of constructor_A_part3.md (final, audited text plus errata): 78e5ed59f0cf9d0e59658721f1c10f87
+md5 of the audited text without the errata: d37a75f825cb8996bda0bbcc7fd25eaa
+md5 of blind_statements_A3.md: e2018ee30f287f0a61dc3b220e584f02
+md5 of blind_hints_A3.md: 08b1b34243147c6948a224f678023b57

@@ -1,0 +1,54 @@
+Curated by Paata Ivanisvili
+
+== python3 verify_own.py ../code/certificates.json
+Lemma 3.2: 1699 cases with l <= 8, mismatches 0
+window (1, 3) lambda 0.92 matrices 12 largest 4 longest entry 6 | positive definite True | all 143 equations True | classes 18
+window (1, 5) lambda 0.89 matrices 31 largest 8 longest entry 15 | positive definite True | all 1377 equations True | classes 108
+window (2, 4) lambda 1.76 matrices 21 largest 4 longest entry 7 | positive definite True | all 271 equations True | classes 30
+window (2, 6) lambda 1.68 matrices 43 largest 9 longest entry 15 | positive definite True | all 2426 equations True | classes 176
+window (3, 5) lambda 2.57 matrices 31 largest 4 longest entry 13 | positive definite True | all 440 equations True | classes 44
+window (3, 7) lambda 2.43 matrices 57 largest 9 longest entry 16 | positive definite True | all 3788 equations True | classes 256
+window (4, 6) lambda 3.36 matrices 43 largest 4 longest entry 15 | positive definite True | all 650 equations True | classes 62
+window (5, 7) lambda 4.1 matrices 57 largest 4 longest entry 18 | positive definite True | all 901 equations True | classes 81
+ALL OK
+
+== python3 printed.py
+A^{1,0} [(2, 1, 1), (3, 2, 2)] positive definite True minors [1.17, 0.7835]
+A^{2,0} [(1, 1, 0), (2, 2, 1), (3, 1, 1), (3, 3, 2)] positive definite True minors [0.12, 0.1044, 0.0022752, 4.83256e-06]
+A^{3,0} [(2, 1, 0), (3, 2, 1)] positive definite True minors [0.47, 0.3145]
+A^{3,1} [(2, 1, 0), (3, 2, 1)] positive definite True minors [0.2, 0.02]
+A^{4,0} [(2, 2, 0), (3, 1, 0), (3, 3, 1)] positive definite True minors [0.4, 0.066, 0.0001559]
+A^{0,0} [(2, 2, 2)] positive definite True minors [0.84]
+A^{4,1} [(3, 1, 0)] positive definite True minors [0.485]
+A^{4,2} [(2, 2, 0)] positive definite True minors [0.4]
+A^{5,0} [(3, 2, 0)] positive definite True minors [0.27]
+A^{5,1} [(3, 2, 0)] positive definite True minors [0.25]
+A^{5,2} [(3, 2, 0)] positive definite True minors [0.1]
+A^{6,2} [(3, 3, 0)] positive definite True minors [0.17333333333333334]
+matrices read: 12
+rows read: 18
+table correct: True | 18 different classes: True | all classes of G_{1,3}: True 18
+(1, 3) {1: '1', 3: '-0.041'} quotient 0.9222591 printed 0.922259 ok
+(3, 5) {3: '1', 5: '-0.0464'} quotient 2.5910141 printed 2.591014 ok
+(1, 5) {1: '1', 3: '-0.049', 5: '0.0029'} quotient 0.8940309 printed 0.894031 ok
+(3, 7) {3: '1', 5: '-0.0632', 7: '0.0019'} quotient 2.4559414 printed 2.455941 ok
+(2, 4) {2: '1', 4: '-0.048'} quotient 1.7662498 printed 1.766250 ok
+(4, 6) {4: '1', 6: '-0.042'} quotient 3.4203953 printed 3.420395 ok
+(2, 6) {2: '1', 4: '-0.0611', 6: '0.0024'} quotient 1.6892383 printed 1.689238 ok
+(5, 7) {5: '1', 7: '-0.0376'} quotient 4.2600558 printed 4.260056 ok
+identity (5.1): True
+plane quotient 8728812/2564777 3.4033414990854953 printed 8728812/2564777: True
+f in V_{4,6}:  True True
+projection = 25He4-He6: True  its quotient 3.422540034908047
+
+== python3 endtoend.py
+m = 2: direct 216.24208229   sum over graphs 216.24208229   sum of squares 216.24208229
+m = 3: direct 8961.04263759   sum over graphs 8961.04263759   sum of squares 8961.04263759
+
+== python3 laguerre.py
+limits: theta=0: 0.93060  theta=0.1: 0.92231  theta=0.3: 0.90788 | e(0) = 0.5 = 1/(p-2)
+e'(0) numerically -0.0937500000, formula -0.0937500000
+n =  10  sqrt(n)*delta: alpha=-1/2 0.92555   floor(0.1n) 0.91453   floor(0.3n) 0.90200
+n =  20  sqrt(n)*delta: alpha=-1/2 0.92906   floor(0.1n) 0.91932   floor(0.3n) 0.90590
+n =  40  sqrt(n)*delta: alpha=-1/2 0.93012   floor(0.1n) 0.92108   floor(0.3n) 0.90717
+n =  80  sqrt(n)*delta: alpha=-1/2 0.93044   floor(0.1n) 0.92176   floor(0.3n) 0.90760

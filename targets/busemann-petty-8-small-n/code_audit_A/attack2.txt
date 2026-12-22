@@ -1,0 +1,15 @@
+O(2)xO(2), n = 4, 150 bodies, lambda in [1.0037,1.0713], min L/J 12.028
+  smallest slack: E a - 1: -3.2e-05, h - r: 1.1e-01, R - rho: 3.0e-01, (e): 3.3e-01, (d)1: 6.7e-02, (d)4: 4.3e-01, (d)12: 9.0e+00, (d)40: 9.0e+00, Lemma 3: 4.6e-03, Lemma 4: 2.0e-02, Lemma 5: 5.0e-06, Theorem B: 2.5e-02
+  minimisation 0 (4 points): L/J = 22.8119
+  minimisation 1 (3 points): L/J = 11.6932
+  minimisation 2 (2 points): L/J = 22.8119
+  minimisation 3 (2 points): L/J = 22.8119
+  minimisation 4 (4 points): L/J = 16.4459
+  minimisation 5 (4 points): L/J = 22.8119
+  minimisation 6 (3 points): L/J = 11.6932
+  minimisation 7 (4 points): L/J = 16.4459
+  smallest quotient: 11.6932
+
+real	0m59.992s
+user	0m9.931s
+sys	0m0.043s

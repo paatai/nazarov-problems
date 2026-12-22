@@ -1,0 +1,5 @@
+cube                   L=0.2941 J=0.01144 ratio=25.72 R=0.5651 rmin_over_r=1 rmax_over=0.8947 grad=0.9998 spec=2.108 x62=5.577e-06 t2=0.7977 tmax=0.134 V=0.9993 e=0.01771
+cross-polytope         L=0.1927 J=0.01365 ratio=14.12 R=0.5511 rmin_over_r=1.118 rmax_over=1 grad=0.937 spec=1.888 x62=1.49e-06 t2=0.8711 tmax=0.3543 V=0.9998 e=0.01139
+24-cell                L=0.1208 J=0.001526 ratio=79.15 R=0.5123 rmin_over_r=1.24 rmax_over=0.7843 grad=0.8855 spec=3.524 x62=1.593e-05 t2=0.4731 tmax=0.08667 V=1 e=0.003374
+double cone/cube       L=0.2292 J=0.01302 ratio=17.61 R=0.5559 rmin_over_r=1.074 rmax_over=1 grad=0.9588 spec=1.984 x62=5.077e-06 t2=0.8446 tmax=0.329 V=0.9997 e=0.01349
+double cone/ball       L=0.07747 J=0.005456 ratio=14.2 R=0.5189 rmin_over_r=1.272 rmax_over=1 grad=0.8661 spec=1.705 x62=2.559e-06 t2=0.9227 tmax=0.3463 V=0.9999 e=0.004467

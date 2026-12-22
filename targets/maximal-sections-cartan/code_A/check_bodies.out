@@ -1,0 +1,13 @@
+m=1: relative error of (E1) 5.2e-26, (E2) 2.6e-26
+m=2: relative error of (E1) 0, (E2) 7.8e-26
+m=4: relative error of (E1) 3.9e-26, (E2) 2.6e-26
+m=8: relative error of (E1) 2.6e-26, (E2) 2.6e-26
+body h = 1 + 0.05 F - 0.01 (2F^2-1): radii of curvature in [0.711, 1.575]
+m=1: int f1 dS_K = 0.9576042243, (1/n) int rho^n (Delta+n) f1 = 0.9576042243;  l_m(P_K-A_K) = 4.6e-11, while P_K-A_K runs from 0.0292 to 0.0596
+m=2: int f1 dS_K = 0.9552222076, (1/n) int rho^n (Delta+n) f1 = 0.9552222076;  l_m(P_K-A_K) = 2.2e-11, while P_K-A_K runs from 0.0374 to 0.0565
+m=4: int f1 dS_K = 0.9428836950, (1/n) int rho^n (Delta+n) f1 = 0.9428836950;  l_m(P_K-A_K) = 2.4e-12, while P_K-A_K runs from 0.0086 to 0.0108
+body h = 1 + 0.10 F - 0.02 (2F^2-1): radii of curvature in [0.186, 2.500]
+m=1: int f1 dS_K = 0.8976551769, (1/n) int rho^n (Delta+n) f1 = 0.8976551769;  l_m(P_K-A_K) = -4.4e-05, while P_K-A_K runs from 0.1282 to 0.2657
+m=2: int f1 dS_K = 0.8529116206, (1/n) int rho^n (Delta+n) f1 = 0.8529116205;  l_m(P_K-A_K) = -2.0e-05, while P_K-A_K runs from 0.1600 to 0.2406
+m=4: int f1 dS_K = 0.7619104672, (1/n) int rho^n (Delta+n) f1 = 0.7619104671;  l_m(P_K-A_K) = -9.0e-06, while P_K-A_K runs from 0.0340 to 0.0421
+done

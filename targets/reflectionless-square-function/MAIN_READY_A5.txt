@@ -1,5 +1,5 @@
 Curated by Paata Ivanisvili
-Target reflectionless-square-function, fifth part (an explicit example for N052(a), s >= 4/3). FROZEN: 11:40 PT, 22 December 2026.
+Target reflectionless-square-function, fifth part (an explicit example for N052(a), s >= 4/3). FROZEN: 11:52 PT, 22 December 2026.
 constructor_A5.md      md5 a67490f27527c3dee01c391e91d8ebab
 blind_statements_A5.md md5 2de69016c5782bc0f6a6e5dbb95550a3
 code_A5/: check_explicit.py, multipliers.py (results.txt)

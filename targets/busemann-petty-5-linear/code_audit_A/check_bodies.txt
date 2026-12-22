@@ -1,0 +1,23 @@
+1. Proposition 2 by finite differences: linear images of l_p balls, also translated (0 in the interior, not symmetric)
+   1200 points, smallest value of (<grad h,grad rho> - rho(h-rho))/h^2: 1.86e-09
+2. Lemma 3.1: product of a cube and an l_1 ball (isotropic), T = diag(t,..,t,s,..,s), det T = 1, maximum of E|TZ|^{-1}
+   n= 10: t/s=1.000, sqrt(n)|Sigma-s^2 I|/s^2 = 0.00, sqrt(n) phi(T)=1.0347 >= sqrt(n) phi(I)=1.0347, balance of E|X|^-3 X_i^2: 0.994
+   n= 20: t/s=1.000, sqrt(n)|Sigma-s^2 I|/s^2 = 0.00, sqrt(n) phi(T)=1.0161 >= sqrt(n) phi(I)=1.0161, balance of E|X|^-3 X_i^2: 0.998
+   n= 40: t/s=1.000, sqrt(n)|Sigma-s^2 I|/s^2 = 0.00, sqrt(n) phi(T)=1.0078 >= sqrt(n) phi(I)=1.0078, balance of E|X|^-3 X_i^2: 1.002
+   n= 80: t/s=1.000, sqrt(n)|Sigma-s^2 I|/s^2 = 0.00, sqrt(n) phi(T)=1.0042 >= sqrt(n) phi(I)=1.0042, balance of E|X|^-3 X_i^2: 1.001
+   n=160: t/s=1.000, sqrt(n)|Sigma-s^2 I|/s^2 = 0.00, sqrt(n) phi(T)=1.0021 >= sqrt(n) phi(I)=1.0021, balance of E|X|^-3 X_i^2: 1.001
+3. Lemma 4.1: B = traceless part of n^{-1/2} sum e_i^4 (norm normalized), X uniform in the cube and in the l_1 ball
+   n= 10: |EF|/sqrt n, ||F||_2/sqrt n, ||F||_8/sqrt n:  cube 1.043 1.388 2.962   l_1 ball 1.890 4.842 31.529
+   n= 20: |EF|/sqrt n, ||F||_2/sqrt n, ||F||_8/sqrt n:  cube 1.115 1.302 2.223   l_1 ball 2.334 5.378 75.286
+   n= 40: |EF|/sqrt n, ||F||_2/sqrt n, ||F||_8/sqrt n:  cube 1.156 1.254 1.768   l_1 ball 2.627 5.190 45.029
+   n= 80: |EF|/sqrt n, ||F||_2/sqrt n, ||F||_8/sqrt n:  cube 1.177 1.227 1.502   l_1 ball 2.800 4.593 31.645
+   n=160: |EF|/sqrt n, ||F||_2/sqrt n, ||F||_8/sqrt n:  cube 1.188 1.214 1.362   l_1 ball 2.904 4.045 40.851
+   random traceless B, n=6,8,10 (full tensors), cube: ||F||_2 (no factor sqrt n expected)
+   n= 6: largest trace 1e-15, |EF|=0.110, ||F||_2=3.073
+   n= 8: largest trace 9e-15, |EF|=0.243, ||F||_2=3.415
+   n=10: largest trace 3e-15, |EF|=0.116, ||F||_2=3.687
+4. Lemma 5.1 for bodies in the position (not solutions): eps^2 = E_{p x p} Theta, K = cube, l_1 ball, both cut by a ball of radius 1.15 sqrt n
+   n=12: n*eps^2 = 14.64 +- 0.59 (cube), 10.49 +- 0.58 (l_1 ball)
+   n=20: n*eps^2 = 11.96 +- 0.55 (cube), 15.77 +- 0.54 (l_1 ball)
+   n=40: n*eps^2 = 9.49 +- 1.57 (cube), 28.51 +- 1.68 (l_1 ball)
+   n=80: n*eps^2 = 16.11 +- 5.56 (cube), 36.30 +- 5.22 (l_1 ball)

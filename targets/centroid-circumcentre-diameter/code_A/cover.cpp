@@ -13,8 +13,8 @@
 #include <ctime>
 using namespace std;
 const double PI = M_PI, C3LO = 0.597082517, C3HI = 0.597082518, COSF = 1.0000381; // 1/cos(0.5 deg) = 1.00003808
-const int NK = 2201; static double U[91][NK], MS[NK];
-const double B0 = 0.15, BMAX = 1.55;
+const int NK = 3601; static double U[91][NK], MS[NK];
+const double B0 = 0.15, BMAX = 2.95;
 
 struct I { double lo, hi; };
 inline double dn(double x) { return nextafter(x, -INFINITY); }
@@ -97,11 +97,13 @@ bool boxB(const Box &x) {
   I C12 = meet(y[0] * y[1] + r[0] * r[1] * c12, -1, 1), C23 = meet(y[1] * y[2] + r[1] * r[2] * c23, -1, 1), C31 = meet(y[2] * y[0] + r[2] * r[0] * c31, -1, 1);
   // distances: |p_i-p_j|^2 = 2-2C
   double D = sqrt(8.0 / 3) - 1e-15; D = max(D, dn(sqrt(max(0.0, 2 - 2 * C12.hi - 1e-15)))); D = max(D, dn(sqrt(max(0.0, 2 - 2 * C23.hi - 1e-15)))); D = max(D, dn(sqrt(max(0.0, 2 - 2 * C31.hi - 1e-15))));
+  if (y[2].hi < 0) D = max(D, -4 * y[2].hi / (3 - 2 * C3LO) * (1 - 1e-14));                      // otherwise 4<g,v> <= 3(D-s)-s < 2 c_3 D, s=-y3
   if (2 * C3LO * D >= 3 + y[2].hi + 1e-12) { cnt[1]++; return true; }                            // Minkowski-Radon
   // Lemma A
   I *C[3][3]; C[0][1] = C[1][0] = &C12; C[1][2] = C[2][1] = &C23; C[0][2] = C[2][0] = &C31; I *SS[3][3]; SS[0][1] = SS[1][0] = &S12; SS[1][2] = SS[2][1] = &S23; SS[0][2] = SS[2][0] = &S31;
   double cb = -(1 - B0 * B0) / (1 + B0 * B0) - 1e-14; bool sm[3][3];                              // b<=B0  <=>  C <= -(1-B0^2)/(1+B0^2)
   for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) sm[i][j] = i != j && C[i][j]->hi <= cb;
+  if (sm[1][2]) { cnt[2]++; return true; }                                                       // y3 <= C23 y2 holds because y2+y3<=0, y3<=0, C23<0
   for (int i = 0; i < 3; i++) { int j = (i + 1) % 3, k = (i + 2) % 3; if (sm[i][j] && sm[i][k]) { cnt[2]++; return true; } }
   for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) if (sm[i][j]) { I q = y[j] - (*C[i][j]) * y[i]; if (q.hi <= 0) { cnt[2]++; return true; } }
   I S = S12 + S23 + S31;

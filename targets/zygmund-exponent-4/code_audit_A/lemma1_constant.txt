@@ -1,0 +1,24 @@
+n=1 N=1: worst constant 1.25 (consecutive, one pole order n); (constant)^(1/2N)/(n+1) = 0.559; bound 110.8
+n=1 N=2: worst constant 2.5 (consecutive, one pole order n); (constant)^(1/2N)/(n+1) = 0.6287; bound 1.359e+6
+n=1 N=3: worst constant 4.147 (consecutive, one pole order n); (constant)^(1/2N)/(n+1) = 0.6338; bound 1.666e+10
+n=1 N=4: worst constant 6.193 (consecutive, one pole order n); (constant)^(1/2N)/(n+1) = 0.628; bound 2.044e+14
+n=1 N=5: worst constant 8.638 (consecutive, one pole order n); (constant)^(1/2N)/(n+1) = 0.6203; bound 2.507e+18
+n=2 N=1: worst constant 1.368 (consecutive, all but one root of unity); (constant)^(1/2N)/(n+1) = 0.3898; bound 166.1
+n=2 N=2: worst constant 3.809 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.4657; bound 4.585e+6
+n=2 N=3: worst constant 8.89 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.4798; bound 1.265e+11
+n=2 N=4: worst constant 17.95 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.4782; bound 3.492e+15
+n=2 N=5: worst constant 32.7 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.4724; bound 9.639e+19
+n=3 N=1: worst constant 1.434 (consecutive, all but one root of unity); (constant)^(1/2N)/(n+1) = 0.2994; bound 221.5
+n=3 N=2: worst constant 5.017 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.3742; bound 1.087e+7
+n=3 N=3: worst constant 15.19 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.3934; bound 5.332e+11
+n=3 N=4: worst constant 38.83 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.395; bound 2.616e+16
+n=3 N=5: worst constant 87.55 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.391; bound 1.284e+21
+n=5 N=1: worst constant 1.505 (consecutive, all but one root of unity); (constant)^(1/2N)/(n+1) = 0.2044; bound 332.3
+n=5 N=2: worst constant 7.329 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.2742; bound 3.668e+7
+n=5 N=3: worst constant 32.58 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.2979; bound 4.049e+12
+n=5 N=4: worst constant 118.9 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.3029; bound 4.47e+17
+n=5 N=5: worst constant 371.4 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.3012; bound 4.935e+22
+n=8 N=1: worst constant 1.555 (consecutive, all but one root of unity); (constant)^(1/2N)/(n+1) = 0.1385; bound 498.4
+n=8 N=2: worst constant 10.69 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.2009; bound 1.238e+8
+n=8 N=3: worst constant 70.7 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.2259; bound 3.075e+13
+n=8 N=4: worst constant 374.4 (consecutive, cluster); (constant)^(1/2N)/(n+1) = 0.233; bound 7.638e+18

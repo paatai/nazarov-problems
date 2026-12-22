@@ -1,1 +1,4 @@
-n=  10: n^2 e = 0.0960, n^2 <|grad a|^2>/2 = 1.8070, n^3 Var a = 0.6702, n D = -0.6522 (direct exponentials -0.7098), min(b-a) = -2.4e-01
+n=  20: n^2 e = 0.8990, n^2 <|grad a|^2>/2 = 1.4444, n^3 Var a = 0.5890, n D = 0.4732 (direct exponentials 0.5025), min(b-a) = 1.4e-04
+n=  40: n^2 e = 0.9918, n^2 <|grad a|^2>/2 = 1.2742, n^3 Var a = 0.5844, n D = 0.5095 (direct exponentials 0.5198), min(b-a) = 6.0e-05
+n=  80: n^2 e = 1.0016, n^2 <|grad a|^2>/2 = 1.1353, n^3 Var a = 0.5233, n D = 0.5318 (direct exponentials 0.5348), min(b-a) = 2.5e-05
+n= 160: n^2 e = 1.0612, n^2 <|grad a|^2>/2 = 1.1353, n^3 Var a = 0.6282, n D = 0.4714 (direct exponentials 0.4730), min(b-a) = 1.0e-05

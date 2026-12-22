@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: the fifth Busemann–Petty problem in high dimensions (target volume-product-global)
 
-**Audited file:** `constructor_A.md`, md5 cfd4a173b74eff0e8b6d00b7e181d94a. **State of this report: first version, 22 December 2026, in progress.** Audit started 11:27 PT.
+**Audited file:** `constructor_A.md`, md5 cfd4a173b74eff0e8b6d00b7e181d94a. **State of this report: final, 22 December 2026, 11:53 PT.** Audit started 11:27 PT.
 
 | Claim | Verdict |
 |---|---|
@@ -47,3 +47,36 @@ No. It is one inequality for one number δ, not an iteration.
 - **Klartag** (arXiv:2303.14938 = Ars Inveniendi Analytica 2023, Paper No. 4): Theorem 1.2 is ψ_n ≤ C√(log n), where ψ_n is the supremum of the isoperimetric constants over all isotropic log-concave measures in ℝⁿ. With (1.4) of that paper, C_P(μ) ≤ 4ψ_μ². So C_P ≤ C log n, as used. The uniform measure on K is log-concave; the change to covariance Σ costs the factor ‖Σ‖ ≤ C.
 - **Carbery–Wright** (Math. Res. Lett. 8 (2001), 233–248), Theorem 8, p. 244: (∫|p|^{q/d}dμ)^{1/q}·α^{−1/d}μ{|p| ≤ α} ≤ Cq for polynomials of degree ≤ d and log-concave probability measures μ. With μ{|p| ≤ α} ≥ ½ this is the form used, with the constant (2C·kp)^k. Correct.
 - **Borell's lemma**: used for one-dimensional marginals only. **Busemann, Blaschke–Santaló, Brunn–Minkowski**: used in their standard form for origin-symmetric convex bodies.
+
+## 4. Numerical tests (evidence only; programs in `code_audit_A/`)
+1. *Kernels* (`t1_kernels.py`, independent of `code_A/`). Multipliers of 𝒦₁, 𝒦₂ equal E_kλ_k², E_k²λ_k² to 20 digits (n = 12, 20, 50; k ≤ 10); γ_{m,k} ≥ 0 and the signs of the Taylor coefficients in exact arithmetic (n ≤ 400); E_{k+2}λ_{k+2}² < E_kλ_k² exactly for 4 ≤ k ≤ 4000 and n = 8,…,59, 100, 1000.
+2. *45 bodies invariant under O(p)×O(q), n = 20, 50, 200* (`t2_twoblock.py`): products of balls, double cones and ℓ₁-, ℓ₄-sums, balls with two caps cut off, convex hulls of a ball and two points, in the position (P). G and ∇G directly from the section integrals; S from them agrees with Σ E_kλ_k²‖r_k‖² (to 3 digits or better, except where S is below 10^{−5}). The covariances in the position (P) lie between 0.995 and 1.046 (scale E|X|² = n). Maxima for n = 20 / 50 / 200:
+
+| quantity (bounded according to the file) | 20 | 50 | 200 |
+|---|---|---|---|
+| ‖r₄‖²/n (Lemma 4) | 0.020 | 0.009 | 0.002 |
+| n²Σ_{k≥6}E_kλ_k²‖r_k‖² (Lemma 3) | 0.014 | 0.002 | < 0.001 |
+| Σ_{k≥4}E_k²λ_k²‖r_k‖² (Lemma 3) | 0.175 | 0.029 | 0.002 |
+| n²S (4.1) | 0.79 | 0.35 | 0.09 |
+| b/(S+(nS)²) (Lemma 5(c)) | 0.80 | 0.62 | 0.53 |
+| n²b (Theorem 2) | 0.34 | 0.16 | 0.04 |
+
+ G lies in [0.72, 1.76] (Lemma 2(d)); ⟨∇ψ,∇φ⟩ ≥ 1−e^{−d} at all grid points (Lemma 5(a)).
+3. *Cube, cross-polytope, cube × ball* (`t3_lp.py`, random directions). n = 20: n²S = 2.74, 5.43, 1.76; n²b = 0.85, 4.26, 0.60. Cube, n = 50: n²S = 2.41, n²b = 1.00. ‖r₄‖²/n from (4.2): 0.066 (n = 20), 0.063 (n = 50) for the cube, 0.133 for the cross-polytope; with these values E₄λ₄²‖r₄‖² gives 96–98 % of S. So the powers of n in Lemma 4 and (4.1) are right and cannot be improved. Lemma 5(a) holds at all sampled points.
+4. *The mechanism of Section 6* (`t4_iteration.py`, `t4b_direct.py`): iteration of K ↦ (IK)° from bodies far from ellipsoids, n = 10, 20, 50, 200, each time in the position (P). In 59 steps δ/√(nb) ∈ [0.31, 0.51], ‖r₄‖/δ ∈ [0.8, 1.8], S·n³/δ² ∈ [26, 118], with no growth in n; after the first step S decreases by the factor (3/(n+1))².
+5. *Two apparent contradictions, both explained.* (a) G up to 43 for the double cone, n = 50, and (b) ‖r₄‖/δ = 678 for the double cone, n = 200. In both cases my program had used a truncated expansion of G near the pole, where the expansion is useless (weight e^{−cn}). Direct integration gives G ≤ 1.73 and ‖r₄‖/δ = 1.75.
+
+## 5. Required changes (none concerns the proofs)
+1. **Sheet text, last paragraph.** "δ² ≤ C(n^{−2}δ^{2−2/q}+n^{−q})" gives only δ ≤ Cn^{−q/2} from the second term. Write n^{−2q} (possible: the exponent is 2−k₀/4, and k₀ is free). In Section 6 itself the exponents are right.
+2. **Credits.** Add M. A. Alfonseca, J. Kim, *On the local convexity of intersection bodies of revolution*, Canad. J. Math. 67 (2015), 3–27, Theorem 4.1 (arXiv:1304.3359, Theorem 2): for bodies of revolution I²K is close to an ellipsoid in the Banach–Mazur distance if n ≥ N(ε). By their Remark 4.2 this fails for IK; there is no contradiction, because Theorem 2 is about volumes only. Add D. Hensley (1980) for the fact behind Lemma 2(d): IK is within an absolute constant of an ellipsoid.
+3. **Klartag's theorem.** Quote Theorem 1.2 together with (1.4) of his paper; the statement on C_P is a consequence of the two.
+
+*Remark (not required).* Theorem 1 needs only P⁴/n → 0. So it does not depend on the last improvement of the bound for P; a bound n^{o(1)} is enough.
+
+## 6. Novelty and wording
+**Search** (22 December 2026, 11:46–11:52 PT; web, arXiv listings of 2026 for "Busemann-Petty", "intersection body", "isoperimetrix"). No result for n ≥ n₀ and no global result on Problem 5 for general bodies was found; Milman, Shabelman and Yehudayoff (Invent. Math. 2025, Section 9.2) state that it is open. **Theorem 1: NEW as far as I can tell. Theorem 2: NEW as far as I can tell.** The ingredients (Funk–Hecke formula, Stein kernels, Klartag's bound, Carbery–Wright, hypercontractivity) are known.
+
+**Accepted wording.** "There is an absolute constant n₀, not computed, such that for n ≥ n₀ every origin-symmetric convex body K ⊂ ℝⁿ with h_K(u)|K∩u^⊥| = C for all u is an ellipsoid. No smoothness and no closeness to an ellipsoid is assumed. The problem stays open for 3 ≤ n < n₀." The word "solved" without the restriction n ≥ n₀ is not acceptable. For Theorem 2: "for n ≥ n₀ and every origin-symmetric convex body, |IK||(IK)°| ≥ (1−C(log n)⁴/n)κ_n²; so |IK||(IK)°| ≥ |K||K°| unless the volume product of K is almost maximal."
+
+## 7. Limits of this audit
+No file `blind_*` of the target was read except `blind_statements_A.md`, which was named in the task. `constructor_A2.md` was not audited. The auditor had written, earlier on the same day, the blind reconstruction A2 of the local theorem in `targets/volume-product-intersection-body`; nothing from there is used in the audited file. No value of n₀ was estimated. The proofs of the cited theorems were not checked, only their statements.

@@ -1,0 +1,7 @@
+0.5 0.7 row correct True exact difference 0.75606 min psi on the interval (grid) 2.3402
+0.7 0.9 row correct True exact difference 0.34280 min psi on the interval (grid) 2.3406
+0.9 1.1 row correct True exact difference 0.62862 min psi on the interval (grid) 2.7300
+1.1 1.35 row correct True exact difference 1.17263 min psi on the interval (grid) 3.8974
+1.35 1.85 row correct True exact difference 0.35810 min psi on the interval (grid) 1.4842
+psi > 2 on [0.547, 1.826]: proved with 23 intervals;  0.547^2 < 3/10 and 1.826^2 > 10/3: True True
+1/(1+Q)=0.35389 >= 0.35; (10/27)^.5=0.60858 > 2-sqrt2=0.58579; (Q-1)^2/(4Q)=0.09337

@@ -38,6 +38,6 @@ for rep in range(T):
     for i in idx[np.argsort(-(m2 - m1)[idx])][:25]:
         if s2[i] > 1e-9:      # tail beyond V2 is common to both chains: compare chains ending at V2 by the same optimization with E replaced by V2 only if V2=E
             continue
-        surv += 1; par = (r0[i], re[i], t0[i], te[i], R[i]); bb = best_boundary(par, lam[i], np.array([P0[i], P1[i]]), rng, starts=12); ex = m2[i] - bb[0]
+        surv += 1; par = (r0[i], re[i], t0[i], te[i], R[i]); bb = best_boundary(par, lam[i], np.array([P0[i], P1[i]]), rng, starts=int(sys.argv[4]) if len(sys.argv) > 4 else 12); ex = m2[i] - bb[0]
         if ex > worst: worst = ex; print('excess %.6f  rho0 %.4f rho_e %.4f slope bound %.3f tilt %.3f R %.4f lam %.3f P (%.4f,%.4f) V (%.4f,%.4f)' % (ex, *par[:4], R[i], lam[i], P0[i], P1[i], zV[i], sV[i]), flush=True)
 print('mode', mode, ': exceptional critical chains', tot, ', not beaten by simple chains (V2=E)', surv, ', largest excess over all chains on dR+{P}: %.6f' % worst)

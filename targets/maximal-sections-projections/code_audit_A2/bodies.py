@@ -47,7 +47,9 @@ def jac(n, a, b_):
 
 def comp(lo, hi, al_lo, al_hi):
     """nodes and weights for int_lo^hi (y-lo)^al_lo (hi-y)^al_hi F(y) dy, F smooth: panels of the grid, Gauss-Jacobi on the two end panels"""
-    E = np.concatenate([-edges[:0:-1], edges]); k = E[(E > lo + 1 / 256) & (E < hi - 1 / 256)]; a, b_ = k[0], k[-1]
+    E = np.concatenate([-edges[:0:-1], edges]); k = E[(E > lo + 1 / 256) & (E < hi - 1 / 256)]
+    if len(k) == 0: x, w = jac(40, al_hi, al_lo); return (lo + hi) / 2 + (hi - lo) / 2 * x, ((hi - lo) / 2) ** (al_lo + al_hi + 1) * w
+    a, b_ = k[0], k[-1]
     x, w = jac(24, 0.0, al_lo); y1 = lo + (a - lo) * (1 + x) / 2; w1 = ((a - lo) / 2) ** (al_lo + 1) * w * (hi - y1) ** al_hi
     x, w = jac(24, al_hi, 0.0); y3 = hi - (hi - b_) * (1 - x) / 2; w3 = ((hi - b_) / 2) ** (al_hi + 1) * w * (y3 - lo) ** al_lo
     h = np.diff(k)[:, None]; y2 = ((k[:-1] + k[1:]) / 2)[:, None] + h / 2 * gx[None]; w2 = h / 2 * gw[None] * (y2 - lo) ** al_lo * (hi - y2) ** al_hi
@@ -113,7 +115,6 @@ class Body:
         i = int(v.argmax()); f1 = lambda c: float(N(np.array([c]))[0])
         root = lambda a, b: b if f1(b) >= 0 else brentq(f1, a, b, xtol=1e-15, rtol=1e-15)        # N(a) > 0 >= N(b)
         lo = np.nonzero(v[:i] <= 0)[0]; hi = np.nonzero(v[i:] <= 0)[0]; ym = root(yy[i], yy[lo[-1]] if len(lo) else -1.0); yp = root(yy[i], yy[i + hi[0]] if len(hi) else 1.0)
-        if yp - ym < 0.1: return 0.0                                  # very small sections (only in the scan over all translates)
         al = self.m - 1 if der else self.m; y, w = comp(ym, yp, al, al); Q = N(y) / ((yp - y) * (y - ym))
         val = w @ (Q ** al * self.get("q", y) * ((tau - self.get("X", y)) if der else 1.0))
         return val if der else self.pb.kap2 * x ** ((1 - self.d) / 2) * val

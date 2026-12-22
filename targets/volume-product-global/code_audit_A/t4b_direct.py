@@ -30,4 +30,4 @@ def go(name, n, F, steps=3, N=3000):
         if dold: line += f" | S/S_prev={S/Sold:.2e} S n^3/delta_prev^2={S*n**3/dold**2:.2f} ||r_4||/delta_prev={abs(r4)/dold:.2f}"
         print(line, flush=True); dold, Sold = delta, S; sp = CubicSpline(np.r_[-th[:40][::-1], th, np.pi-th[-40:][::-1]], np.r_[phi[:40][::-1], phi, phi[-40:][::-1]]); lr = lambda x, sp=sp: sp(x)
 if __name__ == "__main__":
-    for n in (50, 200): go("double cone", n, lambda s, t: s+t); go("cylinder", n, lambda s, t: np.maximum(s, t))
+    for n in (20, 50, 200): go("double cone", n, lambda s, t: s+t); go("l_{1.2}-sum", n, lambda s, t: (s**1.2+t**1.2)**(1/1.2))

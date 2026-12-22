@@ -1,0 +1,9 @@
+Runs of 22 December 2026, stopped by a time limit of 280 s after three starts each (machine under load).
+python3 search_ratio.py 1
+start 0: quotient 0.692
+start 1: quotient 0.711
+start 2: quotient 0.666
+python3 search_ratio.py 2
+start 0: quotient 0.526
+start 1: quotient 0.616
+start 2: quotient 0.579

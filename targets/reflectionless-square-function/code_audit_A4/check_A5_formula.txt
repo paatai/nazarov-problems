@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+(1) I(c) for c=-0.95,-0.3,0.2,0.6,0.95 against Delta(kappa); last column: relative spread of I(c) for the null part of [A] alone
+s=1.40 kappa=1.50 tau=+0.150  Delta=-0.59308574  max rel. deviation 7.9e-08   | [A] alone: I from -0.6883 to -0.5233
+s=1.40 kappa=1.25 tau=+0.025  Delta=-0.00541701  max rel. deviation 3.0e-13   | [A] alone: I from -0.0089 to -0.0027
+s=1.40 kappa=0.80 tau=-0.200  Delta=-0.20304440  max rel. deviation 3.9e-06   | [A] alone: I from -0.8586 to 0.4087
+s=1.45 kappa=1.50 tau=+0.200  Delta=-1.82556385  max rel. deviation 3.5e-04   | [A] alone: I from -2.0013 to -1.6966
+s=1.20 kappa=1.70 tau=+0.050  Delta=-0.13161744  max rel. deviation 8.7e-08   | [A] alone: I from -0.1396 to -0.1259
+s=1.10 kappa=1.20 tau=-0.300  Delta=-1.96100844  max rel. deviation 1.3e-09   | [A] alone: I from -2.6241 to -1.3652
+s=1.35 kappa=1.45 tau=+0.075  Delta=-0.08942152  max rel. deviation 2.3e-13   | [A] alone: I from -0.1136 to -0.0712
+(2) trace rule: integrals of S, null part of [A], extra null part of A5, a random null part; integrals of the absolute values in brackets
+s=1.40 kappa=1.50 exps (1.62,1.26,1.42): -5.8e-16 [6.2], 4.8e-17 [2.8], 9.0e-18 [0.067], -9.1e-17 [3.3]

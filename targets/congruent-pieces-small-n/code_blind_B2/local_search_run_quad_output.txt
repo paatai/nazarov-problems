@@ -3,3 +3,7 @@ quadrilaterals of 3.3
 (60, 40, 100, 160)         budget  9: ALL BRANCHES DIE (nodes 2) 
 (60, 100, 40, 160)         budget  9: ALL BRANCHES DIE (nodes 2) 
 (60, 90, 60, 150)          budget  9: ALL BRANCHES DIE (nodes 4) 
+(45, 60, 105, 150)         budget  9: ALL BRANCHES DIE (nodes 2) 
+(60, 75, 90, 135)          budget  9: ALL BRANCHES DIE (nodes 2) 
+(60, 72, 96, 132)          budget  9: ALL BRANCHES DIE (nodes 2) 
+(60, 60, 150, 90)          budget  9: alive (nodes 63) expected: the proof uses three corners at one vertex that come from different rays

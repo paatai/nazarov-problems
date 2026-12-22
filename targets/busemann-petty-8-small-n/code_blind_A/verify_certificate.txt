@@ -1,0 +1,27 @@
+lambda_max = [1.83921961005 +/- 1.98e-12]  R_max = [0.919609805024 +/- 1.44e-14]
+the 20 cells cover [1/2, R_max]
+[0.5, 0.53] ok boxes 2183
+[0.53, 0.539] ok boxes 2554
+[0.539, 0.55] ok boxes 2556
+[0.55, 0.564] ok boxes 2552
+[0.564, 0.582] ok boxes 2554
+[0.582, 0.6] ok boxes 2610
+[0.6, 0.618] ok boxes 2698
+[0.618, 0.636] ok boxes 2760
+[0.636, 0.66] ok boxes 2800
+[0.66, 0.684] ok boxes 2852
+[0.684, 0.708] ok boxes 2886
+[0.708, 0.732] ok boxes 2900
+[0.732, 0.756] ok boxes 2942
+[0.756, 0.78] ok boxes 2954
+[0.78, 0.804] ok boxes 2970
+[0.804, 0.828] ok boxes 2974
+[0.828, 0.852] ok boxes 3000
+[0.852, 0.876] ok boxes 3002
+[0.876, 0.9] ok boxes 3034
+[0.9, 0.9197] ok boxes 3042
+ALL CELLS VERIFIED ; boxes 55823
+
+real	0m4.208s
+user	0m0.576s
+sys	0m0.012s

@@ -11,11 +11,13 @@ Curated by Paata Ivanisvili
 
 *Corrections to the statements:* none is needed. The proof gives (log n)² in place of (log n)⁴ in Theorem 2. More exactly the error is CΛ²/n, where Λ is the largest Poincaré constant of isotropic log-concave measures on ℝⁿ, and Theorem 1 needs only Λ = o(n^{1/14}).
 
+**The idea in one paragraph.** Put K in isotropic position. The function f(u) = |K∩u^⊥|/|K| is a smoothing of a power of the radial function of K; its harmonics of degree k are damped by a factor of the order n^{−k/2}. With the bound of Klartag for the Poincaré constant one gets ⟨(Δf)²⟩ ≤ C(log n)²/n on the sphere (Section 2). For a convex body L with a = log ρ_L such a bound controls both the volume product and ⟨log h_L−log ρ_L⟩, with constants that do not depend on n (Section 3): one transports the measure of the sphere by the normal map of L, uses Jensen's inequality, and the terms of order n|∇a|² cancel. This is Theorem 2. If h_KA_K is constant, then IK is a dilate of K°, so e = ⟨log h_K−log ρ_K⟩ is the same number for K and for IK. The Blaschke–Santaló inequality bounds the oscillation of ρ_K^n by ne; the smoothing gives back ⟨(Δf)²⟩ ≤ o(1)·e, and Section 3 gives e ≤ C⟨(Δf)²⟩. So e = 0 (Section 5).
+
 ## 0. What was read, and what I knew before
 
 Read for this task: `RULES_BLIND2.md` and `blind_statements_A.md`; nothing else. The hints file was not opened. The proofs were found between 11:28 and 11:41 PT.
 
-*Disclosure.* Earlier today (10:23–10:57 PT) I was the hostile auditor of the file `constructor_A2.md` in `targets/volume-product-intersection-body`, a folder that is on the forbidden list of this task; I also saw the first lines of `constructor_A.md` there and the sheets N112 and N113. I did not open that folder again. From that audit I knew: the notation φ = log ρ_K, ψ = log h_K and the quantity ⟨ψ−φ⟩; that (n−1)R has the eigenvalues −1, 3/(n+1), … on harmonics of degree 2, 4, …; and that the inequality |IK||(IK)°| ≥ |K||K°| holds near ellipsoids for fixed n, by a compactness argument with constants like 7^{−n}. That argument says nothing about large n, and none of its steps is used below. The statements of the present file, the use of log-concave measures, the Jacobian inequality of Section 3 and the closing argument of Section 5 were not in the material that I had seen.
+*Disclosure.* Earlier today (10:23–10:57 PT) I was the hostile auditor of the file `constructor_A2.md` in `targets/volume-product-intersection-body`, a folder that is on the forbidden list of this task; I also saw the first lines of `constructor_A.md` there and the sheets N112 and N113. I did not open that folder again. From that audit I knew: the notation φ = log ρ_K, ψ = log h_K and the quantity ⟨ψ−φ⟩; that (n−1)R has the eigenvalues −1, 3/(n+1), … on harmonics of degree 2, 4, …; and that the inequality |IK||(IK)°| ≥ |K||K°| holds near ellipsoids for fixed n, by a compactness argument with constants like 7^{−n}. That argument says nothing about large n. Apart from elementary facts (|∇log ρ_K| = tan α as in 2.1, the polar formulas for |K| and |K°|) none of its steps is used below. The statements of the present file, the use of log-concave measures, the Jacobian inequality of Section 3 and the closing argument of Section 5 were not in the material that I had seen.
 
 ## 1. Conventions and tools
 
@@ -49,7 +51,7 @@ and for even w, since μ_k ≥ 2n for k ≥ 2,
 
 **1.3 Isotropic bodies.** Both theorems are invariant under K ↦ TK, T ∈ GL(n), since I(TK) = |det T|T^{−T}IK and h_{TK}(u)A_{TK}(u) at the normal T^{−T}u/|T^{−T}u| is |det T| times the value of h_KA_K at u. So let K be *isotropic*: the random vector X, uniform in K, has the covariance matrix I. X' is an independent copy, θ = X/|X|, θ' = X'/|X'|, t = ⟨θ,θ'⟩. Expectation and L^q norms with respect to X, X' are denoted by E and ‖·‖_{L^q}. Facts that are used:
 
-* **(P)** Var F(X) ≤ ΛE|∇F(X)|², 1 ≤ Λ ≤ C log n (Klartag 2023; F linear shows Λ ≥ 1).
+* **(P)** Var F(X) ≤ ΛE|∇F(X)|², 1 ≤ Λ ≤ C log n (B. Klartag, *Logarithmic bounds for isoperimetry and slices of convex sets*, Ars Inveniendi Analytica 2023, Paper 4, Theorem 1.2 with (1.4); F linear shows Λ ≥ 1).
 * **(CW)** ‖p(X)‖_{L^q} ≤ C_{d,q}‖p(X)‖_{L²} for polynomials p of degree ≤ d (Carbery–Wright).
 * **(D)** A marginal of X in a subspace of fixed dimension d has a density ≤ C_d; for d = 1 the density at 0 of ⟨X,u⟩, u ∈ S, is between two absolute constants c₁, c₂ > 0 (it is symmetric, log-concave and has variance 1).
 * **(N)** E|X|^{−j} ≤ C_jn^{−j/2} for n ≥ n(j). *Proof:* split ⌊n/(j+1)⌋(j+1) coordinates into blocks of length j+1, with projections P_i. By convexity of s ↦ s^{−j/2}, |X|^{−j} ≤ (C_j/n)^{j/2} times the average of |P_iX|^{−j}, and E|P_iX|^{−j} ≤ C_j by (D). The same holds for the projection of X to a hyperplane.
@@ -187,4 +189,15 @@ Since |μ₂λ₂| ≤ 3, the degree 2 contributes at most C(δ/n² + Λ²δ^{3/
 * *Convexity of K:* (P), (CW), (D) for X; the Blaschke–Santaló inequality; convexity of IK in Proposition 2.
 * *Large n:* the contraction of the degree 4 (|μ₄λ₄| ≤ 20/n), and 5.1. For n = 2 the statement of Theorem 1 is false (Radon curves); there the multipliers of R have absolute value 1 and there is no gain.
 * *The equation* is used twice: h_L = κ'/ρ_K turns ⟨b−a⟩ into the quantity that controls ρ_K^n in L¹ by (5.2), and ρ_L = f is a smoothing of ρ_K^{n−1}.
-* The logarithm of the dimension enters only through Λ. Theorem 1 follows from Λ ≤ n^{1/14−ε}, for instance from Λ = n^{o(1)}.
+* The logarithm of the dimension enters only through Λ. Theorem 1 follows from Λ ≤ n^{1/14−ε}, for instance from Λ = n^{o(1)}, which was known before the logarithmic bound (Chen 2021, quoted in the paper of Klartag).
+* *The order 1/n in Theorem 2 is right up to the power of the logarithm.* For the cube a = const − (3/20)Σu_i⁴ + smaller terms, and the second order term of −log(|IK||(IK)°|/κ_n²) is (n/2)(μ₄−2n)Var a₄ ≈ 0.54/n (formal computation; numerically confirmed in Section 7).
+
+## 7. Tests (evidence only; programs in `code_blind_A/`)
+
+* `check_formulas.py`: the Jacobian (3.1) agrees with finite differences for random functions in dimension 3, 4, 6, 9 (six digits); the formula for 𝒦 (symbolically); ∫𝒦P_kdϖ = μ_k²λ_k² for k = 2, …, 8; the quotient in Lemma 1 stays bounded for n = 20, 50, 100, 200; (1.1).
+* `check_prop2.py`: 48 bodies of revolution in dimension 5, 20, 80, 300, up to the boundary of convexity. With D = −log(|L||L°|/κ_n²): D/η ≤ 0.15 and n⟨b−a⟩/η ≤ 1.1, with no growth in n; ⟨J⟩ = 1.
+* `check_cube.py`: K a cube, Monte Carlo over directions u (RESULTCUBE).
+
+## 8. Literature (searched 11:50–11:54 PT, after the proofs were on file)
+
+Eight arXiv queries (Busemann–Petty problems in high or large dimension, fifth problem, intersection bodies of isotropic bodies and of log-concave measures, volume product in high dimension), two OpenAlex searches (a third one failed), two web searches. No result came from a copy of this repository. *Verdict:* no earlier proof of Theorem 1 or Theorem 2 found; new as far as I can tell. Known are the local theorem (Alfonseca, Nazarov, Ryabogin, Yaskin, Adv. Math. 390 (2021), 107920: for fixed n ≥ 3 ellipsoids are the only solutions in a Banach–Mazur neighbourhood of the ball) and L² estimates near the ball in C² (Zenodo, DOI 10.5281/zenodo.24842078, December 2026, which calls the global problem open). That |K∩u^⊥| is almost constant for most directions u, if K is isotropic, is known in principle (central limit theorem for convex bodies); I found no estimate of its Laplacian and no use for the volume product.

@@ -23,3 +23,15 @@ Known before (paper `reflectionless-products`, version 17): for periodic configu
 - Idea 2 is complete for half-lines (Theorem 1(b)). First attempts that failed or were not needed: (i) energy (displacement convexity) with cut-offs: the boundary term is of the size of the main term, since the jump kernel |x|^{-1-beta}, beta < 1, is transient; (ii) a barrier for the gap chain with a smooth cut-off in space: the drift of the chain at a microscopic gap is not controlled without density bounds. What works: squeeze a finite block; the chain on the gaps is stochastically monotone, so the relative response is monotone and the extremal ratio sits at the first gap. A numerical test (code_A/test_monotone.py) suggested the monotonicity.
 - Two-sided uniqueness: open at this point, see the addendum if there is one.
 - Literature: two unrefereed notes of 2026 on equal particles with a summable force on the whole line; see Section 8 of the report.
+
+## State at 11:55 PT (final)
+Three reports: `constructor_A.md` (discrete half-line: existence and uniqueness for arbitrary weights; existence on the line), `constructor_A2.md` (light weights: blow-downs, uniqueness on the line, unweighted hyperplanes), `constructor_A3.md` (arbitrary mass structures on a half-line).
+
+How the ideas ended:
+- Two-sided uniqueness. Comparing two arbitrary solutions gives no monotonicity. Comparing an arbitrary solution with the limit of half-line solutions does: dilate the left exterior of a finite block. The ratio of gaps is then monotone on Z, and it remains to exclude different limits at the two ends. For light weights the blow-down (Lebesgue measure on both sides) does it.
+- Without lightness: a direct force comparison shows that, if the ratio has a positive limit alpha < r at -infinity, the influence of the right side on the far left particles is negligible compared with the influence of the left side, and symmetrically if it has a finite limit at +infinity. These two statements contradict each other when the ratio is bounded above and below. Missing: a proof that the ratio of the gaps of the two extremal solutions is bounded (a Harnack inequality for the gap chain across the origin). Not written up, nothing is claimed.
+- General mass structures: the first gap between two atoms gives both the compactness and the final equality. Without two leading atoms existence survives with another normalization (Theorem 3 of the third report); for uniqueness one gets from the squeezing argument that every solution is a concave function of one fixed solution, and what is missing is the equality case.
+
+Exact missing statements:
+(M1) For every two-sided sequence of weights with infinite mass on both sides the extremal solutions P^+ and P^- (limits of half-line solutions from the two sides) have comparable gaps.
+(M2) If X and phi(X), phi concave and increasing, are the position functions of two k-reflectionless measures on a half-line with the same mass structure, then phi is affine.

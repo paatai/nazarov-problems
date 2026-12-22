@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Output of gamma_quadrature.py (evidence only)
+n =  3: gamma_n by quadrature 0.0122428846597, formula 0.0122428846597, relative difference -1.7e-15;  coefficient of t^2: relative difference -1.4e-17
+n =  4: gamma_n by quadrature 0.0153375, formula 0.0153375, relative difference -7.6e-16;  coefficient of t^2: relative difference 1.8e-17
+n =  5: gamma_n by quadrature 0.0137672866482, formula 0.0137672866482, relative difference -5.6e-16;  coefficient of t^2: relative difference -5.9e-17
+n =  7: gamma_n by quadrature 0.00844932377959, formula 0.00844932377959, relative difference -8.6e-16;  coefficient of t^2: relative difference -2.9e-16
+n = 12: gamma_n by quadrature 0.0020637218127, formula 0.0020637218127, relative difference -3.4e-15;  coefficient of t^2: relative difference -6.9e-16
+n = 45: gamma_n by quadrature 7.05103362792e-6, formula 7.05103362792e-6, relative difference -7.1e-15;  coefficient of t^2: relative difference -4.4e-16
+n = 100: gamma_n by quadrature 9.5519637589e-8, formula 9.5519637589e-8, relative difference -3.3e-15;  coefficient of t^2: relative difference -1.5e-16

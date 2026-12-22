@@ -68,40 +68,46 @@ Optional: in Lemma 7 the constant after "we get" is 3C, not C (harmless); in The
 
 ## 6. Novelty
 
-* The two conditions together on a part of the sphere: I found nothing in the literature (22 December 2026: two web searches, four arXiv searches, the texts of [NRZ13], [NRZ14], arXiv:1101.3364, arXiv:2610.10229, abstracts of arXiv:2605.00299 and 2612.32525, Gardner's update of September 2026). Bodies with M_K constant are known for all d ≥ 3 ([NRZ14]); their projections are not constant.
-* *Openness of N110.* The report of the workshop 26w5574 in Banff (April/May 2026) names "the Klee and Bonnesen problems" in a list of resolved problems. This is a general remark on the theorems of Nazarov, Ryabogin and Zvavitch. Gardner's update, which is later (14 September 2026), says on his Problem 8.9, whose part (ii) is our question: "Parts (ii) and (iii) appear to be open."
+* The two conditions together on a part of the sphere: I found nothing in the literature (22 December 2026: web searches, four arXiv searches, a search for works that cite [NRZ13], [NRZ14] and the survey of 2023, which lists none since 2023; [NRZ13], [NRZ14], arXiv:1101.3364 and 2610.10229, abstracts of arXiv:2605.00299 and 2612.32525, Gardner's update of September 2026). Bodies with M_K constant are known for all d ≥ 3 ([NRZ14]); their projections are not constant.
+* *Openness of N110.* The report of the workshop 26w5574 in Banff (April/May 2026) names "the Klee and Bonnesen problems" in a list of resolved problems. As far as I can tell this refers to the theorems of Nazarov, Ryabogin and Zvavitch (Klee's question, and the uniqueness question of Bonnesen in even dimensions); the report gives no reference. Gardner's update, which is later (14 September 2026), says on his Problem 8.9, whose part (ii) is our question: "Parts (ii) and (iii) appear to be open." So the status STILL OPEN stays.
 * The statement is not trivial: for d = 3 the position of the largest section depends on the whole arc of the meridian between its end points, and constant M_K near the ball is a second-order condition with a loss of derivatives.
 
 ## 7. Accepted text for the sheet N110
 
+The text below was compiled in the present sheet: no overfull box, no undefined reference, 8 pages.
+
 *Head, sentence (4):*
 
 ```latex
-(4)~In $\R^d$, $3\le d\le6$, in particular in $\R^3$, there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions outside a set of
-arbitrarily small measure. They are bodies of revolution, so by (2) this cannot hold for all directions, and they are not counterexamples.
+(4)~In $\R^d$, $3\le d\le6$, in particular in $\R^3$, there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions
+outside a set of arbitrarily small measure. They are bodies of revolution, so by (2) this cannot hold for all directions, and they are not counterexamples.
 ```
 
 *Item (iv) of Part B:*
 
 ```latex
 \item[(iv)] \emph{All directions outside a set of small measure.} Let $3\le d\le6$, $e\in S^{d-1}$, $0<a_0<a_1<1$, let $c_2$ be the volume of the unit ball of $\R^{d-1}$, and let $\mathcal W$ be a neighbourhood
-of $1$ in $C^\infty(S^{d-1})$. For every $c_1<c_2$ that is close enough to $c_2$ there is a convex body of revolution $K\subset\R^d$ with the axis $\R e$ and a $C^\infty$ boundary of positive curvature, not a ball, whose
-support function belongs to $\mathcal W$, such that
+of $1$ in $C^\infty(S^{d-1})$. For every $c_1<c_2$ that is close enough to $c_2$ there is a convex body of revolution $K\subset\R^d$ with the axis $\R e$ and a $C^\infty$ boundary of positive curvature, not a ball,
+whose support function belongs to $\mathcal W$, such that
 \[P_K(u)=c_2\ \text{ for all }u\in S^{d-1},\qquad M_K(u)=c_1\ \text{ for all }u\in S^{d-1}\text{ with }a_0\le|\langle u,e\rangle|\le a_1 .\]
 The measure of the set of the other directions tends to $0$ if $a_0\to0$ and $a_1\to1$. The set cannot be empty: for every body of revolution $M_K(u)=P_K(u)$ if $u=\pm e$ or $u\perp e$. So these bodies are not counterexamples,
-and by (i) no body of revolution is one. The same holds for sections and projections of dimension $k$, $2\le k\le5$, in $\R^n$, $n>k$: there are bodies of revolution, not balls, and constants $c_1<c_2$ such that all projections
-on $k$-dimensional subspaces $H$ have the volume $c_2$, and the largest section parallel to $H$ has the volume $c_1$ if $a_0\le\sin\angle(e,H)\le a_1$. For hyperplane sections in $\R^d$, $d\ge7$, we have no such result.
+and by (i) no body of revolution is one. For sections and projections of dimension $k$, $2\le k\le5$, the same holds in $\R^n$ for every $n>k$: there are bodies of revolution, not balls, and constants $c_1<c_2$ such that
+all projections on $k$-dimensional subspaces $H$ have the volume $c_2$, and the largest section parallel to $H$ has the volume $c_1$ if $a_0\le\sin\angle(e,H)\le a_1$. For hyperplane sections in $\R^d$, $d\ge7$, we have no such result.
 
-\emph{Idea of the proof.} Let $y$ be the latitude of the outer normal, and let $\Theta(y)$ be the $(d-1)$-st power of the principal radius of curvature along the parallels. $P_K$ is constant if $\Theta(y)+\Theta(-y)=2$; the odd
-part $\varepsilon w$ of $\Theta$ is free. Then $M_K=c_2-\varepsilon^2(\dots)$, and the coefficient of $\varepsilon^2$ is constant if $\operatorname{Var}g(St)=(1-S^2)^{-1}$, $S=\sqrt{1-\langle u,e\rangle^2}$, where
-$g'(y)=-w'(y)/((d-1)y)$ and $t\in[0,1]$ is random with a density proportional to $(1-t^2)^{(d-4)/2}$. This nonlinear Volterra equation can be continued as long as $W(S)=g(S)-\mathbb E\,g(St)$ is not zero. For $d=3$ it has the form
-$W(S)\cdot Sg'(S)=$ a sum of positive terms, and for $d=4,5,6$ the form $W^2=$ a sum of positive terms; so there is a solution for $0<S<1$. The normals at the two ends of the largest section have the latitudes $y_+$ and $-y_-$ with
-$y_--y_+=2\varepsilon(1-S^2)W(S)+O(\varepsilon^2)$. Since $W\ne0$, the linearization of the exact equation is a difference equation with steps of the order $\varepsilon$ in one direction. It has a right inverse with estimates that are uniform in
-$\varepsilon$, and a Nash--Moser theorem \cite{SR89} gives exact solutions for small $\varepsilon$. (For $d=4$ there are two other proofs: there $M_K=c_1$ and $P_K=c_2$ say that an arc of the meridian is invariant under an explicit map of
-the plane close to the identity. Section problems for bodies of revolution in $\R^4$ were turned into dynamical systems before by Haddad and Ryabogin \cite{HR26}.)
+\emph{Idea of the proof.} Let $\Theta(y)$ be the $(d-1)$-st power of the principal radius of curvature along the parallels at the points whose outer normal $v$ satisfies $\langle v,e\rangle=y$. $P_K$ is constant if
+$\Theta(y)+\Theta(-y)=2$; the odd part $\varepsilon w$ of $\Theta$ is free. Then $M_K=c_2-\varepsilon^2(\dots)$, and, with a suitable normalization, the coefficient of $\varepsilon^2$ is constant if
+\[\operatorname{Var}g(St)=\frac1{1-S^2},\qquad S=\sqrt{1-\langle u,e\rangle^2},\quad g'(y)=-\frac{w'(y)}{(d-1)\,y},\]
+where $t\in[0,1]$ is random with a density proportional to $(1-t^2)^{(d-4)/2}$. This nonlinear Volterra equation can be continued to larger $S$ as long as $W(S)=g(S)-\E g(St)$ is not zero. For $d=3$ it can be written as
+$W(S)\,Sg'(S)=(\text{a sum of terms that are positive as long as }g'>0)$, for $d=4,5,6$ as $W^2=(\text{a sum of positive terms})$; so there is a solution with $W>0$ for $0<S<1$, and its singularity at $S=0$ can be removed
+without a change of the equation on a given range $S_0\le S\le S_1$. The largest section meets the plane of $e$ and $u$ in a chord; the outer normals $v_\pm$ at its end points satisfy $\langle v_+,e\rangle=y_+$, $\langle v_-,e\rangle=-y_-$ with
+$y_--y_+=2\varepsilon(1-S^2)W(S)+O(\varepsilon^2)$. Since $W\ne0$, the linearization of the exact equation $M_K=c_1$ is a difference
+equation with steps of the order $\varepsilon$ in one direction. It has a right inverse with estimates that are uniform in $\varepsilon$, and a Nash--Moser theorem \cite{SR89} gives exact solutions for small $\varepsilon$.
+
+For $d=4$ there are two other complete proofs. In $\R^4$ the largest sections join boundary points at the same distance from the axis \cite[Theorem~3]{NRZ13}, and $M_K=c_1$ and $P_K=c_2$ together say that an arc of the meridian is
+invariant under an explicit map of the plane, which is close to the identity. (Section problems for bodies of revolution in $\R^4$ were turned into dynamical systems before by Haddad and Ryabogin \cite{HR26}.)
 ```
 
-*What remains open:* replace the last sentence of the first paragraph by "It is also open whether (iv) holds for hyperplane sections in $\R^d$, $d\ge7$." *New reference:* X. Saint Raymond, *A simple Nash–Moser implicit function theorem*, Enseign. Math. (2) 35 (1989), 217–226, DOI 10.5169/seals-57374. If the blind reconstruction uses another route, one sentence on it is added.
+*What remains open:* replace the last sentence of the first paragraph by "It is also open whether (iv) holds for hyperplane sections in $\R^d$, $d\ge7$." *New reference:* X. Saint Raymond, *A simple Nash–Moser implicit function theorem*, Enseign. Math. (2) 35 (1989), 217–226, DOI 10.5169/seals-57374. In the line of audit records "two complete proofs" becomes "the complete proofs". If the blind reconstruction uses another route, one sentence on it is added. The last sentence of the statement ("For hyperplane sections in ℝ^d, d ≥ 7, we have no such result") is true for the files audited here.
 
 ## 8. Files read, limits
 

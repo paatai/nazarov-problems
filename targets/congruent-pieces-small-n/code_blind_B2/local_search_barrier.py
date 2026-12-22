@@ -159,8 +159,9 @@ class Barrier(Search):
             self.rec(eqs + b[0], ins + b[1], events[:i] + events[i + 1:] + b[2], used + 1, log + [b[4]], bd | set(b[3]))
 
 
-def go(name, ang, budget, extra=(), maxnodes=6000):
+def go(name, ang, budget, extra=(), maxnodes=6000, limit=3000):
     S = Barrier(ang, budget, maxnodes)
+    S.limit = limit
     dead = S.run(extra)
     print('%-52s %-26s budget %2d: %s (nodes %d)' % (name, tuple(ang), budget, 'ALL BRANCHES DIE' if dead else S.alive[0][0], S.nodes), flush=True)
     return dead, S
@@ -182,3 +183,4 @@ if __name__ == '__main__':
         go('(30,45,120,165) with |ae| > |ec|', (30, 45, 120, 165), 8, extra=[(0, 0, -1, 1)], maxnodes=3000)
         go('(30,45,120,165) with |ae| < |ec|', (30, 45, 120, 165), 8, extra=[(0, 0, 1, -1)], maxnodes=3000)
         go('(30,45,120,165) without condition', (30, 45, 120, 165), 8, maxnodes=3000)
+        go('(30,45,165,120)', (30, 45, 165, 120), 9, maxnodes=3000, limit=300)

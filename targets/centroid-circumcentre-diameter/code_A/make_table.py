@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""Certified upper bounds (ball arithmetic) for the planar maximum M(kappa; sin th, cos th) at the nodes kappa_j=(j-600)/1000, 0<=j<=2200,
+"""Certified upper bounds (ball arithmetic) for the planar maximum M(kappa; sin th, cos th) at the nodes kappa_j=(j-600)/1000, 0<=j<=3600,
 th_i=i degrees, 0<=i<=90, and for the mass m(kappa)=int_{D(kappa)} r ds dr; the slope inequality (S).  Output: table.bin (doubles, row by row), table_log.txt.
 
 (1) enclosure of c_3;  (2) M(kappa_j;th_i)<=U_ij for all nodes except (0,0), where U=c_3 is Theorem D (|c_mu(Q)|<=c_3 for Q in D(0));
@@ -8,7 +8,7 @@ import sys, time
 import numpy as np
 from flint import arb, ctx
 from planar import ends, Vfan, slope_minus, is_bound
-NK, K0, HK = 2201, 600, 1000
+NK, K0, HK = 3601, 600, 1000
 t0 = time.time(); log = open("table_log.txt", "w")
 
 

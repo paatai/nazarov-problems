@@ -1,7 +1,7 @@
+# Curated by Paata Ivanisvili
 """Sanity check (no proof uses it): gap ratios of equilibria of the first n and the first n+1 particles
 (same ordered weights, harmonic confinement), as a function of the index of the gap.
 Equilibrium: sum_{j != i} w_j k(p_i-p_j) = theta p_i + c.  Damped Newton on the convex energy."""
-# Curated by Paata Ivanisvili
 import numpy as np
 rng = np.random.default_rng(1)
 

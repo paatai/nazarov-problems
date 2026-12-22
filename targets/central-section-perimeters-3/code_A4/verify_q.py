@@ -1,7 +1,8 @@
 # Curated by Paata Ivanisvili
 # N114, constructor_A4.md: rigorous verification of the inequalities (Q0), (Q1), (Q2) on the whole region.
 # Midpoint-radius interval arithmetic in double precision: every number is an array (m,r) with |x-m|<=r, and r contains the rounding errors.
-# usage: python3 verify_q.py certificate_file table_file [h_rho h_X [EU EO]]     (U = table + EU, L = table - EO)
+# usage: python3 verify_q.py certificate_file table_file [h_rho h_X [EU EO [lo:hi:h_rho:h_X ...]]]     (U = table + EU, L = table - EO; the last
+#        arguments divide the range of rho into parts with different grids)
 import numpy as np, sys, time
 u=2.0**-53; UP=1+16*u; TINY=1e-290
 class R:
@@ -199,13 +200,14 @@ def beta_lower(v):
 def upint(p,q,d):
     """upper bound of the integral of a product of two nonnegative functions that lie below the linear interpolants of p,q (last axis: nodes)"""
     s=((p[...,:-1]*q[...,:-1]+p[...,1:]*q[...,1:])/3+(p[...,:-1]*q[...,1:]+p[...,1:]*q[...,:-1])/6).sum(-1); return s*d*(1+1e-11)
-def verify(certfile,tabfile,h_rho=.005,h_X=.01,N=128,NF=1024,NB=90,verbose=True,rng=None):
+def verify(certfile,tabfile,h_rho=.005,h_X=.01,N=128,NF=1024,NB=90,verbose=True,part=None):
     global MU
     t0=time.time(); ce=Cert(certfile); TX,RN,LN,UN=tables(tabfile); MU=float(RN[0]); z,l=terms(ce)
     # nodes
     rn=[]
     for a,b in zip(RN[:-1],RN[1:]): k=int(np.ceil((b-a)/h_rho-1e-9)); rn+=[a+(b-a)*i/k for i in range(k)]
-    rn=np.array(rn+[RN[-1]]); assert rn[0]<=MU and rn[-1]>=np.sqrt(np.pi**2/4-1)-1e-6*0-1e-9
+    rn=np.array(rn+[RN[-1]]); assert rn[0]<=MU and rn[-1]>=np.sqrt(np.pi**2/4-1)+1e-9
+    if part: rn=np.unique(np.concatenate([[part[0],part[1]],rn[(rn>part[0]+1e-9)&(rn<part[1]-1e-9)]]))
     def Xm(a,b):
         x=b*b/MU**2-1
         if a>=1: x=min(x,b*b/beta_lower(a)**2)
@@ -279,8 +281,7 @@ def verify(certfile,tabfile,h_rho=.005,h_X=.01,N=128,NF=1024,NB=90,verbose=True,
         return R0,Rb.min(1)-dbe**2/8*2*(Dab+Dc)*(1+1e-12),Rd,Bh,cf
     worst=[9.,9.,9.]; wh=[None]*3; prev=None; ncell=0; mm_=mm.astype(float); errmax=0
     nrm=lambda A:np.sqrt(((A*mm_)**2).sum(-1))*np.pi/np.sqrt(2)*(1+1e-10)+1e-10
-    I_=range(len(rn)-1) if rng is None else range(*rng)
-    for i in I_:
+    for i in range(len(rn)-1):
         jm=int(np.searchsorted(XN,XM[i])); jm=min(max(jm,1),len(XN)-1)
         A=node(i,jm) if prev is None or prev[1]<jm else prev[0]; C_=node(i+1,max(jm,min(int(np.searchsorted(XN,XM[i+1])) if i+1<len(XM) else jm,len(XN)-1))); prev=(C_,C_[0].shape[0]-1); j=np.arange(jm); hr=(rn[i+1]-rn[i])*(1+1e-14)
         rc=R((rn[i]+rn[i+1])/2,hr/2*(1+1e-12)); Zrr=np.zeros((5,jm));Zxx=np.zeros((5,jm));Lrr=np.zeros((5,jm));Lxx=np.zeros((5,jm))
@@ -312,6 +313,11 @@ def verify(certfile,tabfile,h_rho=.005,h_X=.01,N=128,NF=1024,NB=90,verbose=True,
     for k,nm in enumerate(('Q0 (t)','Q1','Q2')): print(nm,'lower bound %.6f'%worst[k],'at',wh[k])
     ok=worst[0]>0 and worst[1]>=0 and worst[2]>=0 and ce.mu>=-1; print('VERIFIED' if ok else 'NOT VERIFIED','  time %.0fs'%(time.time()-t0)); return ok,worst
 if __name__=="__main__":
-    a=sys.argv
+    a=sys.argv; tab=a[2] if len(a)>2 else 'planar_tables.txt'
     if len(a)>6: EU,EO=float(a[5]),float(a[6])      # safety terms: U_table+EU, L_table-EO
-    verify(a[1],a[2] if len(a)>2 else 'planar_tables.txt',float(a[3]) if len(a)>3 else .005,float(a[4]) if len(a)>4 else .01)
+    if len(a)>7:
+        P=[[float(t) for t in x.split(':')] for x in a[7:]]; rt=tables(tab)[1]; assert P[0][0]<=rt[0] and P[-1][1]>=rt[-1] and all(p[1]==q[0] for p,q in zip(P,P[1:])); P[-1][1]=float(rt[-1])
+        V=[]
+        for p in P: print('part %.4f <= rho <= %.4f, h_rho %g, h_X %g'%tuple(p)); V.append(verify(a[1],tab,p[2],p[3],part=p[:2]))
+        w=np.min([v[1] for v in V],axis=0); print('all parts: Q0 %.6f  Q1 %.6f  Q2 %.6f '%tuple(w),'VERIFIED' if all(v[0] for v in V) else 'NOT VERIFIED')
+    else: verify(a[1],tab,float(a[3]) if len(a)>3 else .005,float(a[4]) if len(a)>4 else .01)

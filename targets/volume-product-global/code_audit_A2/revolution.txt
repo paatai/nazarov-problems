@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 Lemma 6: n, M=(p,a): D_K, n log E_mu e^w, log E_mu e^{-nw}, sum, D_M, check of V1 = |K| e^{-gbar}/E_mu e^w against V1^n >= |K|^{n-1}|M|
 n=  3 p= 2.00 a=1.0 | D_K -0.00000  0.00000  0.00000  sum 0.00000 <= D_M -0.00000 | volume formula error 3e-10 | Lemma 7(iii): |K-B| 0.0000 <= 0.0000
 n=  3 p= 2.00 a=1.7 | D_K -0.00000  -0.00000  0.00000  sum -0.00000 <= D_M -0.00000 | volume formula error 7e-11 | Lemma 7(iii): |K-B| 0.2058 <= 0.7121

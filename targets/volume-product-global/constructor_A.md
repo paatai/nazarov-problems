@@ -229,3 +229,13 @@ problem is linear, and $S\le Cn^{-2}S$ gives $S=0$.
 ```
 
 New bibliography entries: B. Klartag, *Logarithmic bounds for isoperimetry and slices of convex sets*, Ars Inveniendi Analytica (2023), Paper No. 4, arXiv:2303.14938; A. Carbery, J. Wright, *Distributional and L^q norm inequalities for polynomials over convex bodies in ℝⁿ*, Math. Res. Lett. 8 (2001), 233–248, DOI 10.4310/MRL.2001.v8.n3.a1.
+
+---
+
+# Errata after the audit (22 December 2026; appended by the recorder, nothing above was changed)
+
+- **E1 (Theorem 2, better error).** (log n)⁴ can be replaced by (log n)²: |IK||(IK)°| ≥ (1−C(log n)²/n)κ_n². In Lemma 5(c) treat the low part L of ΔG as follows. Let B ≥ 2, k₀ = 4B+6, q = 4B, and let b > n^{−B} (otherwise there is nothing to prove). By hypercontractivity and (4.1), (E|L|^q)^{1/q} ≤ C_B(nS)^{1/2} ≤ C_Bn^{−1/2}log n. By Hölder's inequality, 0 ≤ d ≤ C and b^{−1/q} ≤ n^{1/4}, E[d|L|] ≤ C_Bb^{1−1/q}n^{−1/2}log n ≤ C_Bn^{−1/4}(log n)·b, which is absorbed for n ≥ n(B). So b ≤ C_B(S+n^{−B}), and nb ≤ C(log n)²/n. (Blind reconstruction B, Proposition 7(b); blind reconstruction A has another proof of the same exponent. Checked by the auditor.)
+- **E2 (Section 10, sheet text, last paragraph).** In "δ² ≤ C(n^{−2}δ^{2−2/q}+n^{−q})" read n^{−2q} for n^{−q}. Section 6 itself is right.
+- **E3 (Section 8, credits).** Add M. A. Alfonseca, J. Kim, Canad. J. Math. 67 (2015), 3–27, Theorem 4.1 and Remark 4.2 (for bodies of revolution I²K is close to an ellipsoid in the Banach–Mazur distance if n is large; for IK this is false), and D. Hensley, Proc. Amer. Math. Soc. 79 (1980), 619–625 (IK is within an absolute constant of an ellipsoid).
+- **E4 (black box KLS).** The bound for the Poincaré constant is Theorem 1.2 of Klartag's paper together with its formula (1.4).
+- **E5 (Lemma 4(ii), a simpler proof).** The fields F_i are not needed: E T(X) = E⟨X,T(X,X,X,·)⟩ ≤ (E|X|²)^{1/2}(E|T(X,X,X,·)|²)^{1/2} ≤ CPn^{1/2}‖T‖, by the first step of (iii). (Both blind reconstructions.)

@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+s=1.40 k1=0.90 k2=1.70 A=0.650 theta=1.950
+   lam=0.5  t(w,w) direct -368400.807669   4c_A lam^-A s(lam) 648.151287   rel. diff. -5.7e+02
+   lam=1.0  t(w,w) direct -319356.355582   4c_A lam^-A s(lam) 640.836106   rel. diff. -5.0e+02
+   lam=2.0  t(w,w) direct -263557.177635   4c_A lam^-A s(lam) 592.253338   rel. diff. -4.5e+02
+   x(1,1)x(2,2)-x(1,2)^2 = -67847.9725,  x(.5,.5)x(1,1)-x(.5,1)^2 = -87771.6411  (must be >= 0 for a non-negative form)
+s=1.40 k1=0.40 k2=1.90 A=0.550 theta=2.050
+   lam=0.5  t(w,w) direct -3597870.684729   4c_A lam^-A s(lam) 417.109677   rel. diff. -8.6e+03
+   lam=1.0  t(w,w) direct -3057599.542472   4c_A lam^-A s(lam) 443.503558   rel. diff. -6.9e+03
+   lam=2.0  t(w,w) direct -2353484.160195   4c_A lam^-A s(lam) 420.500358   rel. diff. -5.6e+03
+   x(1,1)x(2,2)-x(1,2)^2 = -24449.4975,  x(.5,.5)x(1,1)-x(.5,1)^2 = -33202.8366  (must be >= 0 for a non-negative form)

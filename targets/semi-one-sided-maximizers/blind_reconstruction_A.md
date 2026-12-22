@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1) of the statements of semi-one-sided-maximizers (N134)
 
-Started Tuesday 22 December 2026, 11:44 PT. @@TIMES@@
+Started Tuesday 22 December 2026, 11:44 PT. Proofs written by 11:49 PT, numerical checks 11:49–11:56 PT, literature search 11:52–11:53 PT, final version 11:56 PT. Level 1 throughout.
 
 **Sources used.** Only `blind_statements_A.md` (md5 b7a68af954c3d9a0072fd20a6dda79c5) and the common rules. (F1)–(F4) are used as the statements file allows; Section 8 contains short proofs of (F1)–(F3), so only (F4), the link to N134, remains a black box. No other file of the target folder was opened, and no hints. Disclosure: in earlier tasks I made editorial corrections in the paper `paper/semi-one-sided` and wrote the blind reconstruction of the second set of statements of `semi-one-sided-5`; the algebra of Section 1 is the one that I used there.
 
@@ -58,7 +58,7 @@ By (1.4) the left side is ≥ 0, so m_K is nondecreasing; and the right side is 
 **(ii)** With n = |K| Theorem 1(b) gives for μ(𝕋) = M
  cost_μ(K)² ≤ e^{−2M}+2c_1²e^{2Bn}e^{−2M}∫_0^Me^{(2+2A)t}dt ≤ 1+c_1²e^{2Bn+2AM}/(1+A) ≤ (1+c_1²)e^{2Bn+2AM}.
 For K = ∅ the cost is 1. So the hypothesis of (F4) holds with c_0 = (1+c_1²)^{1/2} and β = 1/(2(1+A)) ∈ (0,½]: Aβ < ½ ≤ 1−β. ∎
-**(iii)** By Theorem 1(b), for M = μ(𝕋) > 0, n = |K|
+**(iii)** For μ = 0 or K = ∅ the cost is 1. By Theorem 1(b), for M = μ(𝕋) > 0, n = |K|
  log cost_μ(K) ≤ ∫_0^M(C−1+C(n/t)^{1−ε})dt = (C−1)M+(C/ε)n^{1−ε}M^ε ≤ (C−1)M+(C/ε)((1−ε)n+εM) ≤ (C/ε)n+(2C−1)M,
 by the weighted inequality between the arithmetic and the geometric mean. (F4) applies with c_0 = 1, B = C/ε, A = 2C−1 and β = 1/(2(1+A)). ∎
 
@@ -96,8 +96,8 @@ If U ≤ 2, there is nothing to prove. Let U > 2 and x = π/(2U) < π/4. The fun
 
 ## 7. Special cases (is something trivial, false or not sharp?)
 
-(a) *M = 0 and K = {1,…,n}.* m_K′(0+) = 2 = 2e^0V_K^+(0)². For K = {1,…,n} the admissible v have (δ_μv)^(k) = 1_{k=0} for all k ≤ n, so v is the n-th partial sum of φ = 1/δ_μ, and |φ̂(q)| ≤ E_q(M) with equality for all q if μ = Mδ_ζ. So m_K(M) = e^{2M}D(M,n)², and for μ = Mδ_1 V(μ) = Λ(M,n) = max: Theorem 1(a) is then the same as (F3), and the inequalities in Corollary 3(i) are equalities.
-(b) *K = {2}.* With c_q = μ̂(q)/M and x = |c_1|² one has δ̂_μ(1) = −2Mc_1, |δ̂_μ(2)| = 2M|c_2−Mc_1²| ≤ 2M(1−x+|1−M|x), because |c_2−c_1²| ≤ 1−|c_1|² (positive definite 3×3 Toeplitz matrix), and cost_μ({2})² = 1+|δ̂_μ(2)|²/(1+|δ̂_μ(1)|²) ≤ 1+4M²(1−x+|1−M|x)²/(1+4M²x). For x > 0 this is < 1+4M²: if M ≤ 2 the bracket is ≤ 1; if M > 2, (1+x(M−2))² ≤ 1+x(2M+M²) ≤ 1+2M²x. So 𝓜_{{2}}(M) consists exactly of the measures (M/2)(δ_ζ+δ_{−ζ}). *Hence the number N of atoms in Proposition 2 is attained for N = 2, and the lower bound 1+4M² is attained.* Here v = 1+2Mη z², |η| = 1, V = 1+2M, and all formulas can be checked by hand: m_K = e^{2M}(1+4M²), m_K′ = 2e^{2M}(1+2M)²; for ζ = 1: V²−|v|² = 8M sin²t, W_μ = M/sin²t, ∫(V²−|v|²)W_μdm = 8M² = 2·|2M|².
+(a) *M = 0 and K = {1,…,n}.* m_K′(0+) = 2 = 2e^0V_K^+(0)². For K = {1,…,n} the admissible v have (δ_μv)^(k) = 1_{k=0} for all k ≤ n, so v is the n-th partial sum of φ = 1/δ_μ, and |φ̂(q)| ≤ E_q(M) by |μ̂(q)| ≤ M, with equality for all q if μ = Mδ_ζ. Equality for q = 1 means |μ̂(1)| = M and forces μ = Mδ_ζ. So m_K(M) = e^{2M}D(M,n)², 𝓜_K(M) = {Mδ_ζ: ζ ∈ 𝕋}, V = Λ(M,n) on 𝓜_K(M), Theorem 1(a) is the same as (F3), and there is equality in Corollary 3(i).
+(b) *K = {2}.* With c_q = μ̂(q)/M and x = |c_1|² one has δ̂_μ(1) = −2Mc_1, |δ̂_μ(2)| = 2M|c_2−Mc_1²| ≤ 2M(1−x+|1−M|x), because |c_2−c_1²| ≤ 1−|c_1|² (the 3×3 Toeplitz matrix of the moments is positive semidefinite), and cost_μ({2})² = 1+|δ̂_μ(2)|²/(1+|δ̂_μ(1)|²) ≤ 1+4M²(1−x+|1−M|x)²/(1+4M²x). For x > 0 this is < 1+4M²: if M ≤ 2 the bracket is ≤ 1; if M > 2, (1+x(M−2))² ≤ 1+x(2M+M²) ≤ 1+2M²x. For x = 0 the cost² is 1+4M²|c_2|², and |c_2| = 1, c_1 = 0 mean that μ = (M/2)(δ_ζ+δ_{−ζ}). So for M > 0 the set 𝓜_{{2}}(M) consists exactly of these measures. *Hence the number N of atoms in Proposition 2 is attained for N = 2, and the lower bound 1+4M² is attained.* Here v = 1+2Mη z², |η| = 1, V = 1+2M, and all formulas can be checked by hand: m_K = e^{2M}(1+4M²), m_K′ = 2e^{2M}(1+2M)²; for ζ = 1: V²−|v|² = 8M sin²t, W_μ = M/sin²t, ∫(V²−|v|²)W_μdm = 8M² = 2·|2M|².
 (c) *Size of the final bound.* It depends on N = max K, not on |K|; so it gives nothing for N134, in agreement with the statements file, which does not claim this.
 
 ## 8. Short proofs of (F1)–(F3) (not required; they make the reconstruction independent of the earlier target)
@@ -106,3 +106,16 @@ If U ≤ 2, there is nothing to prove. Let U > 2 and x = π/(2U) < π/4. The fun
  ċ = 4Re⟨T_{conj(h_ν)}v,v⟩ = 4ReΣ_{j≥1}conj(ν̂(j))(|v|²)^(j) = 2(∫|v|²dν−ν(𝕋)‖v‖²). ∎
 **(F2)** The maximum is attained, because 𝒫 is compact and g(M,·) is continuous. Let μ ∈ 𝓜_K(M), M > 0, |v(η)| = V, and suppose |v(ζ)| < V for some ζ ∈ supp μ. There are a closed arc B with centre ζ and s > 0 with |v|² ≤ V²−s on B; μ(B) > 0. Let ν = μ(B)δ_η−1_Bμ. Then μ+εν ≥ 0 has mass M for 0 ≤ ε ≤ 1, and by (F1) the right derivative of log cost_{μ+εν}(K)² at 0 is 2∫|v|²dν/‖v‖² ≥ 2sμ(B)/‖v‖² > 0, a contradiction. ∎
 **(F3)** ∂_Mexp(2Mz/(1−z)) = 2(z+z²+…)exp(2Mz/(1−z)), so E_i′ = 2Σ_{q<i}E_q, and d′ = 2Σ_{i≤n}E_iE_i′ = 4Σ_{q<i≤n}E_qE_i = 2(Λ²−d); d(0) = 1. ∎
+
+## 9. Numerical checks (not used)
+
+`code_blind_A/check_maximizers.py`, output in `check_maximizers.txt`; double precision.
+*Proposition 4:* 200 random cases (1–5 atoms, K ⊂ {1,…,8}, |K| ≤ 4), largest relative error 10^{−14}.
+*Theorem 1, Proposition 2, Corollary 5:* for K = {2}, {2,3}, {1,3}, {3,4}, {2,5} and M = 0.5, 1.5, 3 the cost was maximized over sums of N+1 atoms (random starts; so these are candidates for maximizers, not certified ones). In all 15 cases: central differences of log m_K agree with 2U to 5 digits; |v| = V at all atoms; at most N atoms (1, 2 or 3 in these examples, although N+1 were allowed); cost² ≥ 1+4M²; the integral in (i) agrees with Σq|v̂(q)|²; both bounds for U, (6.2) and the final bound hold. (In the first run a plain grid sum for the integral in (i) was wrong by up to 15 %, because an atom was very close to a node of the grid; with a quadrature that is symmetric about each atom the two sides agree to all printed digits.)
+*The one-sided derivatives seem to differ for some M [numerical, `check_kink.py`]:* for K = {2,5} the best measure found has three atoms and V ≈ 2.108 at M = 0.627, but two atoms of equal mass at the angle ≈ 3.01 and V ≈ 2.242 at M = 0.628; the costs of these two branches cross in between. If these measures are the maximizers, then V_K^− < V_K^+ at the crossing. So one should not expect ordinary derivatives in Theorem 1(a).
+
+## 10. Literature (searched only after the proofs were written, 11:52 PT)
+
+arXiv abstracts ("singular inner" with "extremal" and "atoms", "Krzyż conjecture", "extremal measures" with "unit circle" and "point masses", "Danskin" with "Hardy space", and others) and one web search. No result came from a copy of this repository.
+*Known principles:* the one-sided derivatives of a maximum of a family of functions (Danskin's theorem, the envelope theorem), used in Theorem 1(a); formula (6.1). *Known phenomenon:* maximizers of functionals of measures on the circle are finite sums of point masses: L. Brickman, *Extremal problems for certain classes of analytic functions*, Proc. Amer. Math. Soc. 35 (1972), 67–73 (functionals Re F(∫φdμ) with F analytic); for the coefficient problem of Krzyż, where exp of a Herglotz integral occurs as here, J. A. Hummel, S. Scheinberg, L. Zalcman, J. Analyse Math. 31 (1977), 169–190 (quoted from the next paper), and recently S. F. MacDonald, arXiv:2605.08411, and X. Xie, arXiv:2611.00397, Section 2 (at most n atoms for the n-th coefficient, by the same count of zeros of a nonnegative trigonometric polynomial, and also a variation of the total mass). The cost of the present problem is not of the form treated there.
+*Not found:* the formulas of Theorem 1 for the cost, Proposition 4, the two bounds of Corollary 5 and the resulting bound exp(2M+4(2πNM)^{1/2}). They are new as far as this short search can tell.

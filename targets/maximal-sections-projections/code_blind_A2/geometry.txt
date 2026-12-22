@@ -1,0 +1,16 @@
+d=3 S=0.60 eps=0.04: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0012; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 0.9989; dM: 9.143935e-04, variation formula 9.130594e-04; oddness of p^(d-1)-1: 6.7e-16
+d=3 S=0.60 eps=0.02: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0004; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 0.9997; dM: 2.278352e-04, variation formula 2.282162e-04; oddness of p^(d-1)-1: 5.6e-16
+d=3 S=0.85 eps=0.04: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0012; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 1.0035; dM: 5.096181e-04, variation formula 4.952537e-04; oddness of p^(d-1)-1: 6.7e-16
+d=3 S=0.85 eps=0.02: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0007; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 1.0004; dM: 1.279763e-04, variation formula 1.234207e-04; oddness of p^(d-1)-1: 5.6e-16
+d=4 S=0.60 eps=0.04: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0013; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 0.9966; dM: 1.000328e-03, variation formula 9.998902e-04; oddness of p^(d-1)-1: 8.9e-16
+d=4 S=0.60 eps=0.02: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0004; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 0.9991; dM: 2.495981e-04, variation formula 2.496822e-04; oddness of p^(d-1)-1: 7.8e-16
+d=4 S=0.85 eps=0.04: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0010; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 1.0064; dM: 1.105698e-03, variation formula 1.088453e-03; oddness of p^(d-1)-1: 8.9e-16
+d=4 S=0.85 eps=0.02: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0007; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 1.0019; dM: 2.806972e-04, variation formula 2.715436e-04; oddness of p^(d-1)-1: 7.8e-16
+d=5 S=0.60 eps=0.04: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0013; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 0.9952; dM: 8.279701e-04, variation formula 8.261371e-04; oddness of p^(d-1)-1: 1.0e-15
+d=5 S=0.60 eps=0.02: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0005; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 0.9986; dM: 2.063717e-04, variation formula 2.058751e-04; oddness of p^(d-1)-1: 8.9e-16
+d=5 S=0.85 eps=0.04: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0009; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 1.0089; dM: 1.485770e-03, variation formula 1.475895e-03; oddness of p^(d-1)-1: 1.0e-15
+d=5 S=0.85 eps=0.02: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0007; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 1.0023; dM: 3.781333e-04, variation formula 3.683598e-04; oddness of p^(d-1)-1: 8.9e-16
+d=6 S=0.60 eps=0.04: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0014; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 0.9939; dM: 5.954239e-04, variation formula 5.937401e-04; oddness of p^(d-1)-1: 1.3e-15
+d=6 S=0.60 eps=0.02: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0005; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 0.9985; dM: 1.477206e-04, variation formula 1.478020e-04; oddness of p^(d-1)-1: 1.2e-15
+d=6 S=0.85 eps=0.04: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0007; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 1.0123; dM: 1.585794e-03, variation formula 1.585431e-03; oddness of p^(d-1)-1: 1.3e-15
+d=6 S=0.85 eps=0.02: (kappa-M)/(eps^2 |S^{d-2}| C^2 Var/2) = 1.0007; (xi_+ - xi_-)/(2 eps C^2 (E g - g)) = 1.0029; dM: 4.008031e-04, variation formula 3.956224e-04; oddness of p^(d-1)-1: 1.2e-15

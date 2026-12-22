@@ -2,7 +2,8 @@
 Audit test 4: the self-improving mechanism of Section 6, on the map K -> M = const*(IK)^o (a solution of Problem 5 is a fixed point up to dilation and linear maps).
 Two-block bodies, O(p) x O(q); K_0 far from an ellipsoid; before each step the body is put into position (P).  With E log h_M = 0:
   delta = E|rho_M^n - 1|  <= C sqrt(n b)  (Step 1, needs only Blaschke-Santalo, so it holds for every M);
-  ||r_4(M)|| <= C delta^{1-1/q}  (Step 2);   S(next) <= C n^{-3} delta^{2-2/q}  (Step 3);  contraction of S in the linear regime: (3/(n+1))^2 for degree 4."""
+  ||r_4(M)|| <= C delta^{1-1/q}  (Step 2);   S(next) <= C n^{-3} delta^{2-2/q}  (Step 3);  contraction of S in the linear regime: (3/(n+1))^2 for degree 4.
+NOTE: the row "l1-sum n=200, step 1" is wrong: the truncated expansion of G is not accurate near the pole (weight e^{-cn}) and spoils rho_M there; correct values in t4b_direct.txt."""
 import numpy as np
 from scipy.optimize import brentq
 from scipy.interpolate import CubicSpline

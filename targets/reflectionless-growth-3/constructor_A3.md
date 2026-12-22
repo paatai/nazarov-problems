@@ -1,10 +1,10 @@
 Curated by Paata Ivanisvili
 
-# Ordered masses as complete parameters, III: arbitrary mass structures behind two atoms (N060)
+# Ordered masses as complete parameters, III: arbitrary mass structures on a half-line (N060)
 
-Problem N060. Constructor A, third report, 22 December 2026, 11:50 - 12:30 PT. It continues `constructor_A.md` (md5 ff431ed535d889378e0f8965f7a5d575), cited as [A]. Notation: 0 < beta < 1, k(t) = sign(t)|t|^{-beta}, k(0) = 0, a(t) = beta|t|^{-1-beta}, theta-equilibria, F_i - F_{i'}, gap identity (1) of [A]. "The paper" is `paper/reflectionless-products/main.tex`, version 17.
+Problem N060. Constructor A, third report, 22 December 2026, 11:45 - 12:15 PT. It continues `constructor_A.md` (md5 ff431ed535d889378e0f8965f7a5d575), cited as [A]. Notation: 0 < beta < 1, k(t) = sign(t)|t|^{-beta}, k(0) = 0, a(t) = beta|t|^{-1-beta}, theta-equilibria, F_i - F_{i'}, gap identity (1) of [A]. "The paper" is `paper/reflectionless-products/main.tex`, version 17.
 
-**Status: PARTIAL (a complete description of a large class, with accumulation points of atoms and non-atomic parts allowed).** Proved: let nu be a k-reflectionless measure on the line whose support has a first point p_0 and a second point p_1, both isolated (two leading atoms), the rest being arbitrary: atoms accumulating anywhere, non-atomic parts, nowhere dense supports. Such measures are parametrized one-to-one by the masses a_0, a_1 > 0 of the two atoms, an ARBITRARY family of pairwise disjoint bounded intervals (s,s'] of the half-axis (0,infinity) of masses (each interval is an atom of mass s'-s; the complement is the non-atomic part), a translation and a dilation. In other words: every locally finite measure of infinite mass on a half-line becomes, after two extra atoms are placed in front of it, reflectionless by exactly one increasing rearrangement that does not merge masses. This answers the question of the source in the negative direction as far as finite parameter descriptions are concerned, and gives the full description for this class. NOT claimed: half-line measures whose support does not begin with two isolated points, measures unbounded on both sides, measures that are not product measures.
+**Status: PARTIAL (a complete description of a large class, with accumulation points of atoms and non-atomic parts allowed).** Proved: let nu be a k-reflectionless measure on the line whose support has a first point p_0 and a second point p_1, both isolated (two leading atoms), the rest being arbitrary: atoms accumulating anywhere, non-atomic parts, nowhere dense supports. Such measures are parametrized one-to-one by the masses a_0, a_1 > 0 of the two atoms, an ARBITRARY family of pairwise disjoint bounded intervals (s,s'] of the half-axis (0,infinity) of masses (each interval is an atom of mass s'-s; the complement is the non-atomic part), a translation and a dilation. In other words: every locally finite measure of infinite mass on a half-line becomes, after two extra atoms are placed in front of it, reflectionless by exactly one increasing rearrangement that does not merge masses. Moreover (Theorem 3) every mass structure occurs on a half-line, without any condition at the left end: every locally finite measure of infinite mass on a half-line has an increasing rearrangement, merging no masses, that is k-reflectionless. This answers the question of the source in the negative direction as far as finite parameter descriptions are concerned, and gives the full description for the class with two leading atoms. NOT claimed: uniqueness for half-line measures whose support does not begin with two isolated points (it is known for locally finite supports, [A]), general mass structures on the whole line, measures that are not product measures.
 
 ## 1. Claims
 
@@ -12,10 +12,12 @@ Problem N060. Constructor A, third report, 22 December 2026, 11:50 - 12:30 PT. I
 
 (Every such family S occurs: take the image of Lebesgue measure on (0,infinity) under the map that sends (s,s'] to s for (s,s'] in S and is the identity elsewhere. Two measures have the same mass structure if and only if one is the image of the other under a nondecreasing map that merges no masses.)
 
-**Theorem 1.** Let a_0, a_1 > 0 and let S be a family of pairwise disjoint bounded intervals (s,s'] of (0,infinity). There is exactly one locally finite measure nu' of infinite mass on (1,infinity) with mass structure S such that
+**Theorem 1.** Let a_0, a_1 > 0 and let S be a family of pairwise disjoint bounded intervals (s,s'] of (0,infinity). There is exactly one positive measure nu' on R, finite on bounded sets, of infinite mass, carried by (1,infinity) and with mass structure S, such that
 nu = a_0 delta_0 + a_1 delta_1 + nu' is k-reflectionless.
 
 **Corollary 2.** The map (a_0,a_1,S,p,b) -> image of the measure nu of Theorem 1 under x -> p + bx is a bijection from (0,infinity)^2 x {families S} x R x (0,infinity) onto the set of the k-reflectionless measures nu for which supp nu has a smallest element p_0, supp nu \ {p_0} has a smallest element p_1, and p_1 is an atom, p_0 < p_1 (nu is then not finite, and both points are isolated in supp nu). In R^d, d >= 2, s in (d-1,d), beta = s-d+1, the measures m_{d-1} (x) nu with these nu are reflectionless for the s-Riesz transform.
+
+**Theorem 3 (every mass structure occurs).** For every family S of pairwise disjoint bounded intervals (s,s'] of (0,infinity) there is a k-reflectionless measure nu of infinite mass with supp nu contained in [0,infinity) and mass structure S. Equivalently: for every locally finite positive measure mu of infinite mass on [0,infinity) there is a nondecreasing function T such that T_#mu is k-reflectionless and T merges no masses (the masses of the atoms of T_#mu are those of mu, in the same order).
 
 ## 2. Claim ledger
 
@@ -25,6 +27,8 @@ nu = a_0 delta_0 + a_1 delta_1 + nu' is k-reflectionless.
 | Theorem 1, existence | [proved]; uses [A], Theorem 1(a), and from the paper Theorem F, Lemmas lem:pointwise and lem:vague |
 | Theorem 1, uniqueness | [proved]; uses moreover from the paper Proposition prop:windowdiscrete, Theorems thm:IPs (atoms are isolated), thm:noSC (no singular continuous part) and Corollary cor:H1all ((H1) holds for every k-reflectionless measure) |
 | Corollary 2 | [proved]; uses Theorem A of the paper |
+| Theorem 3 | [proved]; uses the same facts as the existence part of Theorem 1 |
+| Uniqueness up to affine maps for a general mass structure S | open; known if the intervals of S form a locally finite partition ([A]) and if S begins with two adjacent intervals (0,a_0], (a_0,a_0+a_1] (Theorem 1) |
 
 ## 3. Partitions and a compactness lemma
 
@@ -90,13 +94,33 @@ The functions Gamma_{n_k,M_k} are the position functions of theta_k-equilibria o
 
 *Proof of Corollary 2.* For every S and a_0, a_1 the measure nu of Theorem 1 has the stated form: 0 is an isolated point of supp nu, 1 is an atom, hence an isolated point of supp nu (paper, Theorem thm:IPs). Conversely, let nu be as in the corollary. It is not finite (Theorem F), p_0 is an isolated point of the support, hence an atom, and after an affine map p_0 = 0 and p_1 = 1; the rest nu' of nu is carried by (1,infinity), is locally finite and has infinite mass; with its mass structure S, Theorem 1 says that nu' is the measure of Theorem 1. The parameters are determined by nu. Affine maps preserve k-reflectionlessness (paper, Remark rem:dilation), and the statement in R^d is Theorem A of the paper. QED
 
-## 6. Remarks
+## 6. Every mass structure occurs: proof of Theorem 3
+
+Let S = {J_1, J_2, ...}, let P_n be the partitions of Section 3, and let a_S be the length of the interval of S that begins at 0, a_S = 0 if there is none. By [A], Theorem 1(a), the lengths of the cells of P_n, in their order, are the weights of a 0-equilibrium with first point 0; let X_n(m) be its position function (X_n = 0 on the first cell) and nu_n = (X_n)_#m_1. We dilate it so that
+int (1+t)^{-1-beta} dnu_n = kappa_0 := a_S + 1.   (5)
+This is possible for large n: as a function of the dilation factor the left side decreases continuously from infinity to the length of the first cell, which is a_S or at most 1/n. C denotes constants independent of n. By (5), nu_n([0,A]) <= C(1+A)^{1+beta}. After passing to a subsequence, X_n -> X in [0,infinity] outside a countable set, X nondecreasing and left-continuous, and nu_n -> nu := X_#(m_1 on {X < infinity}) vaguely. We write W_{nu_n} = c_n on the particles; c_n = W_{nu_n}(0) = -int_{(0,1]} t^{-beta} dnu_n <= 0.
+
+**(a) X(m) < infinity for some m > 0.** Suppose X = infinity on (0,infinity); then a_S = 0. Let G be the set of the particles that belong to the cells up to the one containing the mass 1; its mass M_n is between 1 and C. Let e(x) = int_{outside G} [(t-x)^{-beta} - t^{-beta}] dnu_n(t) for x at most the largest position in G; e is convex and increasing, e(0) = 0, e(x) >= beta x T_n, T_n = int_{outside G} t^{-1-beta} dnu_n. The equations F_i - F_0 = 0 for i in G read sum_{j in G} w_j k(x_i-x_j) = e(x_i) + C_n with a constant C_n, and multiplying by w_i and summing over G gives C_n = -e_G, e_G the mean of e over G. So the push R_i on the particle i in G from the particles of G to its right satisfies R_i >= e_G - e(x_i). Let b_n = X_n(1/2) -> infinity. The masses in (1/2,1) are at positions >= b_n, so e_G >= e(b_n)/(2M_n). By convexity e(x) <= (x/b_n) e(b_n) for x <= b_n. With q = 1/(4M_n), therefore, R_i >= e(b_n)/(4M_n) >= c b_n T_n whenever x_i <= q b_n, where c > 0 does not depend on n. If x in (0,q b_n) is not a particle and x_i < x < x_{i+1} (there is a particle at 0), then int_{G, t>x} (t-x)^{-beta} dnu_n >= R_i. Integrating over x in (0,q b_n),
+q b_n c b_n T_n <= int_G dnu_n(t) int_{0<x<min(t,q b_n)} (t-x)^{-beta} dx <= C b_n^{1-beta}, so T_n <= C b_n^{-1-beta} -> 0.
+For every delta > 0 the masses between delta and the end of G are at positions >= X_n(delta) -> infinity. So the left side of (5) is at most delta + o(1), a contradiction.
+
+**(b) c_n is bounded.** By (a) there are A_1 >= 1 and eta_0 > 0 with nu_n([0,A_1]) >= eta_0 for large n. As in Lemma 1(v), there is D in (A_1,2A_1), depending on n, for which the integral of (t-x)^{-beta} over x <= D < t <= 6A_1 with respect to nu_n x nu_n is at most C. Integrate W_{nu_n} = c_n over [0,D]: the interactions inside cancel, the terms t^{-beta} 1_{t>1} are >= 0, the particles in (D,6A_1] contribute at least -C, and so do those beyond 6A_1. So c_n nu_n([0,D]) >= -C, and c_n >= -C. Hence int_{(0,1]} t^{-beta} dnu_n = -c_n <= C.
+
+**(c) X < infinity on (0,infinity).** Let M_* = sup{m : X(m) < infinity} > 0 and suppose M_* < infinity. The inequality (3) holds with theta = 0 and Phi_m <= int_{(0,1]} t^{-beta} dnu_n + M_m <= C + M_m. So the argument of Lemma 1(iii) applies: the tails of nu_n are uniformly small, nu is k-reflectionless and finite, and int (1+t)^{-1-beta} dnu = kappa_0 > 0. By Theorem F of the paper, nu = M_* delta_y, and M_* >= kappa_0 > a_S. So X = y on (0,M_*), and (0,M_*) is contained in no interval of S. This contradicts (e) below, whose proof does not use (c).
+
+**(d) nu is k-reflectionless.** As in Lemma 1(iv), with Phi(A) replaced by C + int_{[1,A]} t^{-beta} dnu, which bounds limsup_n int_{(0,A]} t^{-beta} dnu_n; the right side still tends to 0, because M(A)/A_1(A) -> 0.
+
+**(e) No merging.** If X = y on (u,v), 0 <= u < v, y in [0,infinity), then (u,v) is contained in an interval of S. The proof of Lemma 1(v) applies: it uses only that nu_n([0,y+6]) <= C, int t^{-1-beta} 1_{t>y+6} dnu_n <= C, and that c_n is bounded above; here c_n <= 0.
+
+As in Lemma 1(vi), the mass structure of nu = X_#m_1 is S. The equivalent formulation follows by taking for S the mass structure of mu and T(x) = X(N(x)), N(x) = mu([0,x]) (T = X(0+) where N = 0): if Q is the left-continuous quantile function of mu, then N(Q(m)) is the right end point of J if m lies in an interval J of S, and N(Q(m)) = m for all other m, with countably many exceptions (left end points of intervals of S); so T(Q(m)) = X(m) for all but countably many m > 0, and T_#mu = X_#m_1. QED
+
+## 7. Remarks
 
 1. (Size of the class.) The parameter S is an arbitrary family of disjoint intervals: for instance the atoms may have the order type of the rational numbers, with arbitrary summable masses in every bounded mass interval, together with a non-atomic part of arbitrary amount between them. By the paper the resulting support is then nowhere dense where atoms are dense in the order, every atom is isolated, and the non-atomic part is absolutely continuous, whatever measure one starts from.
-2. (Relation with [A].) If the cells of S cover (0,infinity) and are locally finite, Theorem 1 is [A], Theorem 1.
-3. (What the two atoms are for.) They fix the scale: the identity (2) at the first gap gives compactness, and (4) gives uniqueness. For a half-line measure whose support begins differently, for example with a non-atomic part as for t_+^{beta/2} dt, existence and uniqueness for a given mass structure should hold as well, but another normalization is needed.
+2. (Relation with [A].) If the intervals of S form a locally finite partition of (0,infinity), the measures are those of [A], Theorem 1.
+3. (What the two atoms are for.) They fix the scale: the identity (2) at the first gap gives compactness, and (4) gives uniqueness. For a half-line measure whose support begins differently, for example with a non-atomic part as for t_+^{beta/2} dt (S empty), existence is Theorem 3. Uniqueness up to affine maps should hold as well, but (4) is not available; for S empty it is Corollary V* of the paper.
 
-## 7. Steps an auditor should attack
+## 8. Steps an auditor should attack
 
 1. Lemma 1 (iii): the case M_* = 0, and the use of (3) with Phi_m <= M_m.
 2. Lemma 1 (ii): the modification of Lemma lem:vague.
@@ -104,11 +128,12 @@ The functions Gamma_{n_k,M_k} are the position functions of theta_k-equilibria o
 4. Section 5, Step 1: in Case 2 the good levels have full measure; this uses that nu^r is absolutely continuous beyond its last atom.
 5. Section 5, Step 2: only the last particle may sit at the wall b_r; it is put into the exterior, so all force differences used are zero. The confined equilibrium does not depend on r.
 6. Step 3: L_k -> infinity in both cases.
+7. Section 6 (a): the direction of the inequality R_i >= e_G - e(x_i), and that every x in (0,q b_n) has a particle on its left (the one at 0); (c) uses (e), and (e) does not use (c).
 
-## 8. Literature
+## 9. Literature
 
 As in [A], Section 8. The periodic analogue (minimizers over monotone rearrangements of a reference measure) is in the paper, Sections 16 - 18; existence and uniqueness for prescribed ordered masses in a non-periodic setting are new as far as I can tell.
 
-## 9. Proposed sheet text (LaTeX)
+## 10. Proposed sheet text (LaTeX)
 
-\item[(32)] \emph{Arbitrary mass structures behind two atoms} (twentieth pass). The mass structure of a measure on a half-line is the family of the intervals of the mass axis that are atoms. For all $a_0,a_1>0$ and every family $S$ of pairwise disjoint bounded intervals of $(0,\infty)$ there is exactly one locally finite measure $\nu'$ of infinite mass on $(1,\infty)$ with mass structure $S$ such that $a_0\delta_0+a_1\delta_1+\nu'$ is $k$-reflectionless. So the $k$-reflectionless measures whose support begins with two isolated points are parametrized one-to-one by $(a_0,a_1,S)$, a translation and a dilation: every locally finite measure of infinite mass on a half-line, preceded by two atoms, becomes reflectionless by exactly one increasing rearrangement that merges no masses. The proof passes to the limit in the discrete case, using the discrete window problems and the structure theorems above. New as far as we can tell.
+\item[(32)] \emph{Arbitrary mass structures behind two atoms} (twentieth pass). The mass structure of a measure on a half-line is the family of the intervals of the mass axis that are atoms. For all $a_0,a_1>0$ and every family $S$ of pairwise disjoint bounded intervals of $(0,\infty)$ there is exactly one locally finite measure $\nu'$ of infinite mass on $(1,\infty)$ with mass structure $S$ such that $a_0\delta_0+a_1\delta_1+\nu'$ is $k$-reflectionless. So the $k$-reflectionless measures whose support begins with two isolated points are parametrized one-to-one by $(a_0,a_1,S)$, a translation and a dilation: every locally finite measure of infinite mass on a half-line, preceded by two atoms, becomes reflectionless by exactly one increasing rearrangement that merges no masses. Moreover every mass structure occurs: every locally finite measure of infinite mass on a half-line has an increasing rearrangement, merging no masses, that is $k$-reflectionless. The proof passes to the limit in the discrete case, using the discrete window problems and the structure theorems above. New as far as we can tell.

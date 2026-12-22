@@ -1,0 +1,17 @@
+1. formula (4): largest relative error of 200 tests 8.4e-09
+2. violations: Lemma 6(i) 0, Lemma 7 0, [A2] Lemma 1 0
+3. (field at x) - (field at 1) = (x^(sigma-beta)-1) C(sigma), C = Gamma(-beta)[Gamma(sigma+1)/Gamma(sigma+1-beta)-Gamma(beta-sigma)/Gamma(-sigma)]
+   beta=0.3 sigma=0.55  numerical +0.43344   formula +0.43344
+   beta=0.3 sigma=0.65  numerical +0.00000   formula -0.00000
+   beta=0.3 sigma=0.75  numerical -0.65090   formula -0.65094
+   beta=0.6 sigma=0.70  numerical +0.54823   formula +0.54823
+   beta=0.6 sigma=0.80  numerical +0.00000   formula -0.00000
+   beta=0.6 sigma=0.90  numerical -0.77467   formula -0.77467
+4. w_j=2^(2^j): N(R)/R^(1+beta/2) at R=p_(j+1)/2, j=0..5 (first two points at 0 and 1)
+   beta=0.3   4.44e+00 2.89e+00 1.01e+00 8.98e-02 9.42e-04 1.47e-07   residual 2e-15
+   beta=0.6   4.92e+00 2.99e+00 1.11e+00 1.32e-01 2.70e-03 1.80e-06   residual 3e-12
+   beta=0.9   5.46e+00 3.10e+00 1.18e+00 1.75e-01 5.73e-03 1.02e-05   residual 4e-16
+
+real	0m2.364s
+user	0m0.347s
+sys	0m0.134s

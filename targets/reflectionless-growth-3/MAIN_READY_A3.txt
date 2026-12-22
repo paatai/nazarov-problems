@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+Target reflectionless-growth-3 (problem N060), constructor A, third result. Ready 2026-12-22 11:54 PT.
+constructor_A3.md md5: a616f5410109547501a382a33063e69f (continues constructor_A.md, md5 ff431ed535d889378e0f8965f7a5d575)
+Statements: blind_statements_A3.md; hints: blind_hints_A3.md.
+
+Claims (the mass structure of a measure on a half-line is the family S of the intervals of the mass axis that are atoms):
+1. (Theorem 1, Corollary 2) For all a_0, a_1 > 0 and every family S of pairwise disjoint bounded intervals of (0,infinity) there is exactly one nu' on (1,infinity) of infinite mass with mass structure S such that a_0 delta_0 + a_1 delta_1 + nu' is k-reflectionless. So the k-reflectionless measures whose support begins with two isolated points are parametrized one-to-one by (a_0, a_1, S), a translation and a dilation; accumulating atoms and non-atomic parts are allowed.
+2. (Theorem 3) Every mass structure S occurs on a half-line: every locally finite measure of infinite mass on a half-line has an increasing rearrangement, merging no masses, that is k-reflectionless.
+Not claimed: uniqueness for general S without the two leading atoms; general mass structures on the whole line; measures that are not product measures.

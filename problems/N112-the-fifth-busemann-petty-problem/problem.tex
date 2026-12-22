@@ -39,11 +39,13 @@ counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Ko
 Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; \S5, p.~15 of the authors' preprint,
 \url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf} \cite{ANRY23}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- in every dimension $n\ge3$ every body of revolution
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- \emph{the answer is yes in all sufficiently high dimensions}: there is an
+absolute constant $n_0$, which is not computed, such that for $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ satisfying (1) is an ellipsoid; no smoothness and no
+closeness to an ellipsoid is assumed. The problem stays open for $3\le n<n_0$. In every dimension $n\ge3$ every body of revolution
 solving (1), and every solution that is invariant under $O(p)\times O(q)$, $p+q=n$, is an ellipsoid; faces of arbitrary solutions are points or strictly convex facets.
 An explicit polytope $K\subset\R^3$ with $h_K(u)\,\mathrm{vol}_2(K\cap u^\perp)>\frac34\mathrm{vol}_3(K)$ for all unit vectors $u$ answers, for dimension $3$, a question of
 Mustafaev (2006) and of Martini and Mustafaev (2010), who guessed that no such body exists; it closes a natural way to settle the problem in $\R^3$. The inequality
-$\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, which would settle the problem if it held for all $K$, is proved near ellipsoids.
+$\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, which would settle the problem if it held for all $K$, is proved near ellipsoids and, for $n\ge n_0$, for all $K$ whose volume product $\mathrm{vol}(K)\mathrm{vol}(K^\circ)$ is not almost maximal.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -92,7 +94,7 @@ arbitrarily close to the unit disc; their boundaries are Radon curves \cite{Day4
 \item \textbf{Local result} \cite[Theorem~1]{ANRY21}: for $n\ge3$, if an origin-symmetric convex body satisfies (1) and is
 sufficiently close to the Euclidean ball in the Banach--Mazur metric, then it is an ellipsoid. A simplified version of
 the argument is given in \cite[\S5]{ANRY23}.
-\item \textbf{No global result.} Milman--Shabelman--Yehudayoff \cite{MSY25}, who classified the solutions of
+\item \textbf{No global result in the literature.} Milman--Shabelman--Yehudayoff \cite{MSY25}, who classified the solutions of
 $I^2K=cK$, state that their method does not extend to Problem~5 (quotation below). According to the openness check, the
 works citing \cite{ANRY21} contain no global result. A related planar reformulation: by Zawalski \cite{Zaw25}, for
 origin-symmetric planar bodies at density $1/2$, the homothety question for bodies of flotation is equivalent to the
@@ -116,7 +118,7 @@ which the boundary is $C^2$ with positive curvatures; if a solution is an $\ell_
 subspaces, then $p=2$ and both are ellipsoids; if $u\mapsto\mathrm{vol}_{n-1}(K\cap u^\perp)$ is a finite sum of spherical harmonics for a solution $K$, then $K$ is a ball. Their
 case of strictly convex $C^2$ bodies of revolution in $\R^4$ is contained in item (viii) of \emph{Our progress}.
 \item \textbf{Best known now:} ellipsoids are the only solutions in a Banach--Mazur neighbourhood of the ball
-\cite{ANRY21}; for solutions with symmetries see the section \emph{Our progress}.
+\cite{ANRY21}; for all solutions in high dimensions, and for solutions with symmetries in every dimension, see the section \emph{Our progress}.
 \item \textbf{Most recent confirmation of openness:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``Problem 5 of
 Busemann and Petty [16], whose equivalent formulation (see [47, Open Problem 12.6]) asks whether the only
 (origin-symmetric) convex bodies satisfying $(IK)^*=cK$ for some $c>0$ are centered ellipsoids; this is known to be false
@@ -126,10 +128,77 @@ in dimension $n=2$ but remains open for $n\ge3$. We do not see how to extend our
 \end{itemize}
 
 \section{Our progress}
+\subsection*{All sufficiently high dimensions}
+Write $|\cdot|$ for the volume in the respective dimension and $\kappa_n$ for the volume of the unit ball of $\R^n$.
+
+\smallskip\noindent\textbf{Theorem.} \emph{There are absolute constants $n_0$ and $C_0$ with the following properties. Let $n\ge n_0$ and let $K\subset\R^n$ be an
+origin-symmetric convex body.}
+
+\noindent(a) \emph{If $h_K(u)\,|K\cap u^\perp|$ does not depend on the unit vector $u$, then $K$ is an ellipsoid.}
+
+\noindent(b) $\displaystyle|IK|\,|(IK)^\circ|\ge\Bigl(1-C_0\,\frac{(\log n)^2}n\Bigr)\kappa_n^2$ \emph{for the intersection body $IK$ and its polar body, whether or not $K$ satisfies \textup{(1)}.}
+
+\smallskip
+So Problem~5 has a positive answer in all dimensions $n\ge n_0$. No smoothness and no closeness to an ellipsoid is assumed. The number $n_0$ is not computed; it depends on the
+constants in the theorems of Klartag and of Carbery and Wright quoted below, and it is large. By (b) the inequality $|IK||(IK)^\circ|\ge|K||K^\circ|$ of item~(iii) below holds for
+$n\ge n_0$ unless $|K||K^\circ|>\bigl(1-C_0\frac{(\log n)^2}n\bigr)\kappa_n^2$, that is, unless $K$ is almost extremal in the Blaschke--Santal\'o inequality.
+The power of $n$ in (b) seems to be right: for the cube a formal computation of second order gives $|IK||(IK)^\circ|\approx(1-\frac{0.54}n)\kappa_n^2$ (not proved).
+
+\smallskip\noindent\emph{Outline of the proof.} Let $\sigma$ be the rotation invariant probability measure on $S^{n-1}$, let $\mathcal R$ be normalized by $\mathcal R1=1$, and put
+$r=\varrho_K^{n-1}/\int\varrho_K^{n-1}d\sigma$ and $G=\mathcal Rr$; so $|K\cap u^\perp|$ is a constant times $G(u)$. Let $f_k$ be the part of degree $k$ in the expansion of $f$ in
+spherical harmonics and $\|\cdot\|$ the norm of $L^2(\sigma)$. For even $k$, $\mathcal Rf_k=\lambda_kf_k$ with $|\lambda_k|=\frac{1\cdot3\cdots(k-1)}{(n-1)(n+1)\cdots(n+k-3)}$. The
+letters $C,c>0$ denote absolute constants; $C_p$, $C_q$, \dots{} depend only on the indices, which are fixed numbers.
+
+\emph{Step 1: the position.} (1) and the left side of (b) do not change under volume preserving linear maps. Among the images of $K$ under these maps take the one for which the mean of $|x|^{-1}$
+over the body is largest. Then $r_2=0$, and this position is equivalent to the isotropic one: after a dilation the covariance matrix of the uniform distribution on $K$ lies between $c\,\mathrm{Id}$ and $C\,\mathrm{Id}$. The function $r$ may vary by a factor that is exponential in $n$. But $r\,d\sigma$ is the
+distribution of $x/|x|$ for $x\in K$ with the weight $|x|^{-1}$, so the moments of the linear functionals $\langle x,u\rangle$ on $K$ give
+$\int r(w)|\langle w,u\rangle|^p\,d\sigma(w)\le C_pn^{-p/2}$ for every unit vector $u$. Moreover $c\le G\le C$.
+
+\emph{Step 2: $G$ is almost constant, for every $K$.} Let $\mathcal S=\int|\nabla G|^2d\sigma=\sum_{k\ge4}k(k+n-2)\lambda_k^2\|r_k\|^2$. This is the double integral of
+$r(w)r(w')F(\langle w,w'\rangle)$ with $F(t)=c_n(1-t^2)^{-3/2}\bigl((n-3)t^2-1\bigr)$, $0<c_n<1$. All Taylor coefficients of $F$ except the constant one are positive, and the kernel
+$\langle w,w'\rangle^{2m}$ is positive definite and contains only harmonics of degree at most $2m$. So for every even $k_0\ge4$ the part of the sum with $k\ge k_0$ is at most
+\[
+C_{k_0}\,n\iint r(w)r(w')\,t^{k_0}(1-t^2)^{-3/2}\,d\sigma(w)d\sigma(w')\le C_{k_0}'\,n^{1-k_0/2},\qquad t=\langle w,w'\rangle ,
+\]
+and in the same way $\sum_{k\ge k_0}k^2(k+n-2)^2\lambda_k^2\|r_k\|^2\le C_{k_0}n^{2-k_0/2}$. For the degree $4$, repeated use of the Poincar\'e inequality on $K$ with Klartag's constant
+$C\log n$ \cite[Theorem~1.2 and (1.4)]{Kla23} gives $\|r_4\|^2\le C(\log n)^2\,n$. As $k(k+n-2)\lambda_k^2\le Cn^{-3}$ for all even $k\ge4$, we get $\mathcal S\le C(\log n)^2n^{-2}$.
+
+\emph{Step 3: an energy inequality.} By Busemann's theorem there is a convex body $M$ with $h_M=1/G$; it is a multiple of $(IK)^\circ$. Put $\psi=\log h_M$,
+$\varphi=\log\varrho_M$, $d=\psi-\varphi\ge0$ and $b=\int d\,d\sigma$. For almost every $w\in S^{n-1}$ the gradient of $h_M$ at $w$ is a point of $M$, and the gradient of $\|\cdot\|_M$ at $w$
+is a point of $M^\circ$. Their scalar product is at most $1$, and this says $1-e^{-d}\le\langle\nabla\psi,\nabla\varphi\rangle$. Integration by parts gives
+$b\le C\bigl(\mathcal S+\int d\,|\Delta G|\,d\sigma\bigr)$. The last integral is estimated by Step~2 for high degrees and by hypercontractivity for low degrees; the result is
+$b\le C_B(\mathcal S+n^{-B})$ for every fixed $B$. With the convexity of $\|\cdot\|_M$ one also gets $b\le Cn\,\mathcal S$. By Jensen's inequality $|M||M^\circ|\ge\kappa_n^2e^{-nb}$. This proves (b).
+
+\emph{Step 4: a solution is close to a ball in volume.} Let $K$ satisfy (1). Then $h_K$ is a constant times $1/G$, so $K$ is a multiple of $M$, and after a dilation $K$ has the functions $\psi$, $\varphi$ with
+$\int\psi\,d\sigma=0$. The inequalities of Blaschke--Santal\'o and Jensen give $\int e^{n\varphi}d\sigma\le1$, while $\int n\varphi\,d\sigma=-nb$. Hence
+$\delta=\int|r-1|\,d\sigma\le C(nb)^{1/2}$, which is small by Step~3. For fixed $k\ge4$ and $q\ge2$, H\"older's inequality and the inequality of Carbery and Wright for polynomials on convex bodies
+\cite[Theorem~8]{CW01} give $\|r_k\|\le C_{k,q}\,\delta^{1-1/q}$. With Steps~2 and~3 we obtain
+\[
+\delta^2\le C\,nb\le C_q\bigl(n^{-2}\,\delta^{2-2/q}+n^{-2q}\bigr),\qquad\text{so}\quad\delta\le C_q'\,n^{-q}\quad\text{for every fixed }q .
+\]
+
+\emph{Step 5: the end.} By Step~4 with $q=20$ and the Brunn--Minkowski theorem all central sections of $K$ have the same volume up to a factor $1+O(n^{-8})$, so $\varphi$ and $\psi$ are
+$O(n^{-8})$. In this range the problem is linear. Since the first positive eigenvalue of $-\Delta$ on even functions is $2n$, and $b\le Cn\,\mathcal S$, we have
+$\|r-1\|^2\le Cn^2\|\varphi\|^2\le Cn\,\mathcal S$. On the other hand $\mathcal S\le Cn^{-3}\|r-1\|^2$ by Step~2. So $\mathcal S\le Cn^{-2}\mathcal S$. For $n\ge n_0$ this gives $\mathcal S=0$;
+then $G$ and $h_K$ are constant, and $K$ is a ball. $\square$
+
+\smallskip
+In the plane $|\lambda_k|=1$ for all even $k$, so nothing is gained, and Radon curves are solutions.
+
+\smallskip\noindent\emph{How it was checked.} An audit of the complete proof, line by line, found no gap. Two further complete proofs were written independently. The first was written from the statement
+alone; from Step~3 on it is different: it estimates the volume of $(IK)^\circ$ by the Jacobian of the normal map of $IK$. The second was written from the statement and
+six short hints, and follows the outline. Both prove (b) with the exponent $2$ of the logarithm; the audited proof had the exponent $4$ and gives $2$ after a small change, which was checked as well. The orders of magnitude of $\|r_4\|$, $\mathcal S$, $b$ and $\delta$ agree with numerical values for the cube, the cross-polytope
+and bodies invariant under $O(p)\times O(q)$ in dimensions up to $200$.
+
+\smallskip\noindent\emph{Credits.} The theorem is new as far as we can tell. Before, for bodies without symmetries, only solutions near the ball were known to be ellipsoids \cite{ANRY21}, in a neighbourhood that
+is not explicit in $n$. Alfonseca and Kim \cite[Theorem~4.1]{AK15} proved for bodies of revolution that $I(IK)$ is close to an ellipsoid in the Banach--Mazur distance if $n$ is large; for $IK$ itself this is false
+\cite[Remark~4.2]{AK15}, so in (b) the volume product cannot be replaced by this distance. That $IK$ is within an absolute constant of an ellipsoid is a theorem of Hensley \cite{Hen80}.
+
+\subsection*{Results that do not need $n\ge n_0$}
 \begin{itemize}
 \item[(i)] \emph{Faces of solutions.} If $K$ satisfies (1), then every face of $K$ is either a point or an $(n-1)$-dimensional strictly convex body (a translate of an explicit zonoid with absolutely continuous generating measure, obtained from the one-sided derivatives of the section function $\theta\mapsto\mathrm{vol}_{n-1}(K\cap\theta^\perp)$). In particular no solution has faces of dimension $1,\dots,n-2$ or a facet that is not strictly convex, and a solution with $C^1$ boundary is strictly convex. (That no polytope, double cone or cylinder solves (1) was known: Campi 1999 and Zhang 1999; Martini--Mustafaev 2012; Brunn's theorem.)
 \item[(ii)] \emph{Bodies of revolution.} Solutions that are bodies of revolution are strictly convex for every $n\ge4$ (by (i) and Alfonseca--Kim 2015). In $\R^4$, a solution of revolution with equatorial radius $R$ and polar height $Z$ has curvature radii $Z^2/R$ at the equator and $R^2/Z$ at the pole (when these exist), the values of the ellipse with the same axes; if the meridian is smooth near the pole and the equator, it has contact of infinite order with that ellipse there; hence \emph{real-analytic bodies of revolution solving (1) in $\R^4$ are ellipsoids}. A solution of revolution in $\R^4$ whose meridian is a Radon curve is an ellipsoid.
-\item[(iii)] \emph{A monotone functional?} Near the ball, the Santal\'o functional $\mathrm{vol}(K)\mathrm{vol}(K^\circ)$ increases under $K\mapsto IK$ to second order unless $K$ is an ellipsoid to first order (formal computation). The global inequality $\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, with equality only for ellipsoids, is stated as a conjecture; it holds in all numerical tests (271 cases). It would imply a positive answer, because every solution of (1) gives equality ($IK=C\,K^\circ$). Near ellipsoids it is true: see item (xi).
+\item[(iii)] \emph{A monotone functional?} Near the ball, the Santal\'o functional $\mathrm{vol}(K)\mathrm{vol}(K^\circ)$ increases under $K\mapsto IK$ to second order unless $K$ is an ellipsoid to first order (formal computation). The global inequality $\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, with equality only for ellipsoids, is stated as a conjecture; it holds in all numerical tests (271 cases). It would imply a positive answer, because every solution of (1) gives equality ($IK=C\,K^\circ$). Near ellipsoids it is true: see item (xi). For $n\ge n_0$ it is true unless the volume product of $K$ is almost maximal: see part (b) of the theorem above.
 \item[(iv)] \emph{Higher dimensions (second pass).} For bodies of revolution in $\R^n$, $n\ge3$, whose meridian is a Radon curve (a planar solution) and is twice differentiable at the equator, (1) forces an ellipsoid; in even dimensions $n\le122$ no regularity is needed (stable manifold theorem for $n\le24$, Perron's theorem and convexity beyond; for $124\le n\le130$ this was checked by one verification pass). The curvature radii at the equator and the pole always satisfy $r_er_p=RZ$. In even dimensions $n=2k+2\ge6$ the Taylor data at the pole and the equator leave exactly $k-1$ free parameters (global moments), so the $\R^4$ jet argument cannot close; a real-analytic solution is an ellipsoid if and only if $k-1$ moment identities hold (for $n=6$: $\int_0^1g=\frac23ZR^4+\frac13Z^3R^2$).
 \item[(v)] \emph{Finitely many crossings (third pass).} For planar convex bodies $M,N$ with $0$ in their interiors, $h_M-h_N$ and $\rho_M-\rho_N$ change sign equally often on the circle (a crossing lemma, proved by the monotonicity of normals and polarity). In every even dimension $n=2k+2\ge4$ the integrated form of (1) for a body of revolution is a $k$-fold iterated integral, and Rolle's theorem together with the crossing lemma shows: a solution of revolution whose radial function crosses that of the ellipsoid with the same axes only finitely often is that ellipsoid (no smoothness assumed). In particular every solution of revolution in even dimensions with a real-analytic meridian is an ellipsoid; for $n\ge6$ the moment identities in (iv) therefore hold automatically.
 \item[(vi)] \emph{Even dimensions $n\ge6$ (fourth pass).} Every origin-symmetric convex body of revolution in $\R^n$, $n\ge6$ even, that satisfies (1) is an ellipsoid; no smoothness is assumed. The sign changes of the radial function relative to the ellipsoid with the same axes cannot accumulate: a same-arc version of the crossing lemma in (v) bounds the difference of the sign-change counts of the support and radial functions on every arc by $2$; at an accumulation point inside the meridian all jets vanish, and an absorption estimate for the $k$-fold iterated-integral form of (1) then forces local agreement with the ellipsoid (this is where $n\ge6$ is used); at the pole and the equator the same estimate gains a power of the window size. Then (v) applies.
@@ -238,8 +307,9 @@ in the Banach--Mazur distance for $K$ near the ball are due to Fish, Nazarov, Ry
 theorem for solutions is in \cite{ANRY21}, and so is, implicitly (Lemma~3 there), an $L^2$ stability estimate for Problem~5; such an estimate for bodies near the ball in $C^2$ is stated in
 the unrefereed deposit \cite{dM26}. The inequality for $\mathcal D$ and its consequences (a) for $C_1<C_2$, (b) and (c) are new as far as we can tell.
 \end{itemize}
-\noindent\emph{Still open:} the problem itself, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$. In $\R^3$ it is equivalent to
-$C\le\frac34|K|$ for all solutions of (1). Also open: the inequality of item (iii) for all bodies. Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$.
+\noindent\emph{Still open:} the problem itself in the dimensions $3\le n<n_0$, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$; no value of $n_0$ is
+known. In $\R^3$ the problem is equivalent to $C\le\frac34|K|$ for all solutions of (1). Also open: the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
+inequality are left. Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$.
 
 \noindent\emph{Credits.} (i) (the face theorem) and the $\R^4$ results in (ii) are new as far as we can tell; strict convexity of bodies of revolution for $n\ge4$ combines (i) with Alfonseca--Kim (for $n\ge5$ also their Theorem~5.4); in (iv) the Radon results, $r_er_p=RZ$ and the jet count are new as far as we can tell, while the equatorial curvature formula for $n\ge5$ is in Alfonseca--Kim (Lemma~5.2) and the even-dimensional inversion formula is classical; (v)--(viii) are new as far as we can tell (the crossing lemmas are elementary and may be folklore; the planar facts about normals used in (vii) are classical); the exclusions of polytopes, double cones and cylinders are known (cited above).
 In (ix) the example is new as far as we can tell; the rhombic dodecahedron, of which $K_0$ is a slightly flattened version, satisfies the inequality with $\ge$ in
@@ -248,7 +318,8 @@ $1.3$ in (c) are new as far as we can tell, with short proofs; (d) rests on Fei'
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
+Audit records: \texttt{targets/volume-product-global/AUDIT.md} (the theorem for $n\ge n_0$; not contained in the papers);\\
+\texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii));\\
 \texttt{targets/busemann-petty-5-reductions/AUDIT.md} (items (ix) and (x); not contained in the papers);\\
 \texttt{targets/volume-product-intersection-body/AUDIT.md} (item (xi); not contained in the papers).\\
@@ -256,6 +327,8 @@ Papers: Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: fa
 revolution} (\texttt{paper/busemann-petty-revolution/main.pdf}, 14~pp.; contains item (viii)).
 
 \begin{thebibliography}{ANRY21}
+\bibitem[AK15]{AK15} M.~A.~Alfonseca, J.~Kim, \emph{On the local convexity of intersection bodies of revolution}, Canad. J. Math. \textbf{67} (2015), no.~1, 3--27, DOI
+10.4153/CJM-2013-039-4; arXiv:1304.3359.
 \bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth
 Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
 10.1016/j.aim.2021.107920; arXiv:2101.08384.
@@ -265,6 +338,8 @@ Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 \bibitem[Bad26]{Bad26} E.~Badalov, \emph{Busemann self-area below the Euclidean value in dimension three}, figshare preprint (2~December 2026),
 DOI 10.6084/m9.figshare.35184340.
 \bibitem[BP56]{BP56} H.~Busemann, C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
+\bibitem[CW01]{CW01} A.~Carbery, J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math. Res. Lett. \textbf{8} (2001), no.~3,
+233--248, DOI 10.4310/MRL.2001.v8.n3.a1.
 \bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc.
 \textbf{62} (1947), 320--337.
 \bibitem[dM26]{dM26} F.~D.~S.~de~Melo, \emph{Signatures of centroid sections of convex bodies: polar duality, local rigidity and spectral stability}, Zenodo preprint
@@ -277,6 +352,7 @@ DOI 10.6084/m9.figshare.35184340.
 \textbf{79} (1980), 619--625, DOI 10.1090/S0002-9939-1980-0572315-5.
 \bibitem[IS20]{IS20} H.~Iriyeh, M.~Shibata, \emph{Symmetric Mahler's conjecture for the volume product in the $3$-dimensional case}, Duke Math. J.
 \textbf{169} (2020), 1077--1134, DOI 10.1215/00127094-2019-0072.
+\bibitem[Kla23]{Kla23} B.~Klartag, \emph{Logarithmic bounds for isoperimetry and slices of convex sets}, Ars Inveniendi Analytica (2023), Paper No.~4; arXiv:2303.14938.
 \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer.
 Math. Soc., Providence, RI, 2005.
 \bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry,

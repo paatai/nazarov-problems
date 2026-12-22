@@ -27,7 +27,7 @@ for a, r0 in ((0, 2), (0.4 + 0.3j, 1.9)):
         print("  s=%s tau=%s  (1) |period| %.1e   (2) left %.8f%+.8fi  right %.8f%+.8fi" % (s, tau, abs(per), L.real, L.imag, R.real, R.imag))
     th = np.linspace(0, 2*np.pi, 20001); cs = C(a + r0*np.exp(1j*th)); c0 = cs[0]; M = abs(cs - c0).max(); B = np.sqrt(np.sum(w*abs(u)**2)/np.pi)
     # bump R = (1 - |zeta-q|^2/h^2)_+^6 with |q - c0| > M + h
-    q = c0 + (M + 0.65)*(-c0)/abs(c0) if abs(c0) > 0 else 0; h = 0.6
+    h = 0.6
     for q in [c0 + (M + .62)*np.exp(1j*t) for t in (2.2, 2.8, 3.1, 3.6, 4.1)]:
         x = abs(c - q)**2/h**2; p = np.maximum(1 - x, 0); RR = p**6; LR = (30*x*p**4 - 6*p**5)/h**2
         a1, a2 = np.sum(w*RR), np.sum(w*abs(u)**2*LR); print("  (3) bump at %.2f%+.2fi : int R(C) = %.6f   int |u|^2 (d dbar R)(C) = %.6f" % (q.real, q.imag, a1, a2))

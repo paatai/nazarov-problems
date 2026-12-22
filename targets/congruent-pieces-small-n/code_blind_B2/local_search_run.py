@@ -36,8 +36,8 @@ if __name__ == '__main__':
             run(ang, 8, chain)
     if part == 'quad':
         print('quadrilaterals of 3.3')
-        for ang in ((60, 40, 160, 100), (60, 40, 100, 160), (60, 100, 40, 160), (60, 90, 60, 150), (30, 45, 165, 120), (45, 60, 105, 150),
+        for ang in ((60, 40, 160, 100), (60, 40, 100, 160), (60, 100, 40, 160), (60, 90, 60, 150), (45, 60, 105, 150),
                     (60, 75, 90, 135), (60, 72, 96, 132)):
             run(ang, 9)
         run((60, 60, 150, 90), 9, 'expected: the proof uses three corners at one vertex that come from different rays')
-        run((30, 45, 120, 165), 9, 'expected: |ae| = |ec| survives (local_search_barrier.py)')
+        # (30,45,120,165) and (30,45,165,120): local_search_barrier.py Q

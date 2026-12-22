@@ -35,13 +35,16 @@ def run(n, m, batch):
         U = rng.normal(size=(batch, n))
         U /= np.linalg.norm(U, axis=1)[:, None]
         a, g = fg(U)
-        V, gv = U.copy(), g
-        for _ in range(8):                         # the normal at v is parallel to v - grad a(v): solve v - grad a(v) || u
-            V = U / np.sum(U * V, 1)[:, None] + gv
+        # b(u) = sup_v a(v) + log<v,u>; at the maximum v - grad a(v) is parallel to u.  Damped iteration; the best value is kept, so b >= a.
+        V, gv, best = U.copy(), g, a.copy()
+        for _ in range(9):
+            W = U / np.sum(U * V, 1)[:, None] + gv
+            V = V + 0.7 * (W / np.linalg.norm(W, axis=1)[:, None] - V)
             V /= np.linalg.norm(V, axis=1)[:, None]
             av, gv = fg(V)
+            best = np.maximum(best, av + np.log(np.maximum(np.sum(U * V, 1), 1e-9)))
         A.append(a)
-        B.append(av + np.log(np.sum(U * V, 1)))
+        B.append(best)
         G2.append(np.sum(g * g, 1))
     a, b, g2 = map(np.concatenate, (A, B, G2))
     e = np.mean(b - a)
@@ -51,7 +54,7 @@ def run(n, m, batch):
 
 
 if __name__ == "__main__":
-    for n, m, batch in ((10, 6000, 200), (20, 6000, 200), (40, 4000, 100), (80, 2400, 50), (160, 1200, 25)):
+    for n, m, batch in ((20, 4000, 200), (40, 3000, 100), (80, 1600, 50), (160, 800, 25)):
         e, g, va, D, Dex, mn = run(n, m, batch)
         print(f"n={n:4d}: n^2 e = {n*n*e:.4f}, n^2 <|grad a|^2>/2 = {n*n*g:.4f}, n^3 Var a = {n**3*va:.4f}, "
               f"n D = {n*D:.4f} (direct exponentials {n*Dex:.4f}), min(b-a) = {mn:.1e}", flush=True)

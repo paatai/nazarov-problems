@@ -8,8 +8,8 @@ NTH,NSS=4001,1201
 def setup(n,N=None):
     N=N or NTH
     th=np.linspace(0,np.pi,N); lw=(n-2)*np.log(np.maximum(np.sin(th),1e-300)); w=np.exp(lw-lw.max()); w/=w.sum(); return th,w
-def body(p,A,th,n):
-    c,s=abs(np.cos(th))/A,abs(np.sin(th))
+def body(p,A,th,n): return bodycs(p,abs(np.cos(th))/A,abs(np.sin(th)))
+def bodycs(p,c,s):                              # log of the radial function from c=|cos|/A, s=|sin|
     lr=-np.log(np.maximum(c,s)) if p==np.inf else -np.log(c**p+s**p)/p
     return lr
 def run(n,p):
@@ -20,7 +20,9 @@ def run(n,p):
     L=(n+2)*body(p,A,th,n); q=np.exp(L-L.max())*w; ratio=(q*t*t).sum()/((q*(1-t*t)).sum()/(n-1))
     be=np.linspace(-1,1,NSS)*min(np.pi/2,10/np.sqrt(n)); ss=np.sin(be); lw=(n-3)*np.log(np.maximum(np.cos(be),1e-300)); ws=np.exp(lw-lw.max()); ws/=ws.sum()
     logr=(n-1)*body(p,A,th,n); m=np.log((np.exp(logr-logr.max())*w).sum())+logr.max()
-    def G_(v): return np.array([np.dot(np.exp((n-1)*body(p,A,np.arccos(np.clip(np.sin(x)*ss,-1,1)),n)-m),ws) for x in v])
+    h=NSS//2; sp=ss[h:]; wp=ws[h:].copy(); wp[1:]*=2                 # even integrand: half range
+    def G_(v): return np.array([np.dot(np.exp((n-1)*bodycs(p,np.sin(x)*sp/A,np.sqrt(np.maximum(1-(np.sin(x)*sp)**2,0)))-m),wp) for x in v])
+    G_=(lambda g: lambda v: np.r_[g(v[:len(v)//2+1]),g(v[:len(v)//2+1])[-2::-1]])(G_)      # symmetry theta -> pi-theta
     G=G_(th); psi=-np.log(G); dG=np.gradient(G,th); S=(dG**2*w).sum()
     Sk=0
     for k in range(4,41,2):

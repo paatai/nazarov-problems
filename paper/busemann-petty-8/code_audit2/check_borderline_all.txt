@@ -1,0 +1,1 @@
+formulas for a, gamma_n and gamma_n > 0 confirmed for 3 <= n <= 90: True

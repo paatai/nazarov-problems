@@ -1,8 +1,9 @@
 Curated by Paata Ivanisvili
-Target reflectionless-square-function, fourth part (N052(a) for s >= 4/3; also relevant for N047). FROZEN: 11:40 PT, 22 December 2026.
+Target reflectionless-square-function, fourth part (N052(a) for s >= 4/3; also relevant for N047). FROZEN: 11:52 PT, 22 December 2026.
 constructor_A4.md      md5 956ed415a93798baf34228778c3875a1
 blind_statements_A4.md md5 6e65ce292c529840e8a1334a00f0f953
 errata_A.md            md5 62acb2355d11f026045f468f52fb24e8  (remarks on constructor_A.md, Section 10.4; no statement or proof of constructor_A.md changes)
+NOTE_integrated_positivity.md md5 6f24b9d9861a93fb6c7fd553cfd2ac8d  (short note on the question that is left, with one small proved remark and experiments in code_A6/; no audit needed)
 code_A4/: check_sum_rule.py, check_one_dim.py, check_reduction.py (results_obstruction.txt); earlier experiments: homogeneous_lp.py, ray_equation_check.py, stacks_sdp.py (results.txt)
 
 NEGATIVE results about the method, not about the problem. Setting: d >= 3, s > 1, K_W(z) = W'(|z|)z/|z| with |W'(r)| <= Cr^{-s-k1} (r <= 1), <= Cr^{-s-k2} (r >= 1), 0 < k1 < k2 <= 2, s+k2/2 < d; forms Q_x with

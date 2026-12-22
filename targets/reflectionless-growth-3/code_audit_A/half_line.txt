@@ -1,2 +1,20 @@
-beta weights    n | harmonic G1, G2, G5 | relative differences of G_1..G_5: convex, concave, push | theta_n (g_0=1) | decreasing in n | residual
-0.30 equal       40 | 0.92011 0.87701 0.81156 | 2.2e-01 1.4e-01 5.5e-01 | 1.2e+00 | True | 3e-12
+beta weights    n | harmonic G1, G2, G5 | relative differences of G_1..G_5: convex, concave | theta_n (g_0=1) | decreasing in n | residual
+0.50 equal       30 | 0.88588 0.82623 0.74011 | 2.0e-01 1.7e-01 | 9.5e-01 | True | 3e-14
+0.50 equal      120 | 0.88019 0.81584 0.71711 | 8.5e-02 5.3e-02 | 7.1e-01 | True | 1e-10
+0.50 random      30 | 1.47748 1.32789 5.83216 | 1.8e-01 1.4e-01 | 3.7e-01 | True | 2e-12
+0.50 random     120 | 1.47541 1.32307 5.70639 | 9.0e-02 5.5e-02 | 3.0e-01 | True | 4e-11
+0.50 spiky       30 | 0.66206 0.97943 0.98014 | 3.7e-02 2.0e-02 | 1.1e+00 | True | 2e-11
+0.50 spiky      120 | 0.66176 0.97850 0.97729 | 1.3e-02 6.9e-03 | 8.8e-01 | True | 3e-11
+0.50 growing     10 | 1.33423 1.86787 5.60824 | 1.7e-01 1.4e-01 | 9.0e-01 | True | 4e-11
+0.50 growing     40 | 1.33138 1.85836 5.46833 | 3.1e-06 1.8e-06 | 6.0e-02 | True | 5e-11
+0.85 equal       30 | 0.84542 0.76640 0.65531 | 1.4e-01 1.4e-01 | 6.1e-01 | True | 2e-11
+0.85 equal      120 | 0.83668 0.75113 0.62404 | 6.0e-02 5.1e-02 | 4.0e-01 | True | 1e-14
+0.85 random      30 | 5.37903 3.98853 0.48479 | 1.7e-01 1.7e-01 | 3.1e-01 | True | 4e-12
+0.85 random     120 | 5.32213 3.81651 0.45907 | 7.1e-02 6.0e-02 | 2.0e-01 | True | 9e-14
+0.85 spiky       30 | 0.73979 0.03736 0.02984 | 9.8e-02 8.8e-02 | 5.8e+01 | True | 6e-13
+0.85 spiky      120 | 0.72425 0.03641 0.02902 | 3.3e-02 2.6e-02 | 3.5e+01 | True | 7e-11
+0.85 growing     10 | 1.22883 1.61442 4.16582 | 1.3e-01 1.3e-01 | 5.3e-01 | True | 3e-12
+0.85 growing     40 | 1.22366 1.59883 3.99018 | 8.4e-06 7.3e-06 | 1.0e-02 | True | 1e-14
+equal weights: exponent of p_j between j=10 and 40, n=400; expected 1/(1+b/2)
+  b=0.50  0.8328  expected 0.8000
+  b=0.85  0.7599  expected 0.7018
