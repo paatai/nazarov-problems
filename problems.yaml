@@ -1865,7 +1865,7 @@ problems:
   - critical measures
   - finite Hilbert transform
   recorded: '2026-12-21 16:38 PT'
-  recorded_commit: 'ecec618f'
+  recorded_commit: 'd11176b9'
 - id: N055
   slug: growth-at-infinity-of-nonzero-reflectionless-mea
   title: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
@@ -3980,7 +3980,7 @@ problems:
   - bodies of revolution
   - Petty projection inequality
   recorded: '2026-12-22 04:02 PT'
-  recorded_commit: 'c776a331'
+  recorded_commit: 'd11176b9'
 - id: N109
   slug: bonnesen-klee-uniqueness-from-maximal-sections-a
   title: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions
@@ -4233,7 +4233,7 @@ problems:
   - bodies of revolution
   - computer-assisted proof
   recorded: '2026-12-21 16:12 PT'
-  recorded_commit: '9ce48f5a'
+  recorded_commit: 'd11176b9'
 - id: N114
   slug: gardner-s-problem-7-6-existence-constant-perimet
   title: 'Gardner''s Problem 7.6 (existence): constant perimeters of central sections'
