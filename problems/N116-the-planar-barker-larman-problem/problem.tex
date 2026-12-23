@@ -41,10 +41,10 @@ proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexit
 Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version (authors' preprint:
 \url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf}); \S7, Problem~5, p.~22 of the preprint \cite{ANRY23}. The problem is from J.~A.~Barker, D.~G.~Larman,
 Discrete Math. \textbf{241} (2001), 79--96 \cite{BL01}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): no answer for the plane was found in the literature.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): no answer for a disc in the plane was found in the literature.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: two convex bodies with equal tangent chords need
 \emph{not} coincide, not even if their boundaries are real-analytic. So the answer to the question of the source, whether two such bodies with $K_1\ne K_2$ exist, is \emph{yes}, and Conjecture~2 of Barker and
-Larman is false in the plane. For every even $N\ge4$ and every $p<N/2$ coprime to $N$ there are convex bodies whose boundaries are real-analytic curves of positive curvature, as close as we like in $C^k$ to
+Larman is false in the plane also when the inner body is a disc. (For other inner bodies this was shown before, in an unrefereed text, see Section~\ref{sec:prev}.) For every even $N\ge4$ and every $p<N/2$ coprime to $N$ there are convex bodies whose boundaries are real-analytic curves of positive curvature, as close as we like in $C^k$ to
 the disc of radius $\sec(\pi p/N)$, that differ from their rotation by $2\pi/N$ but have chords of the same length on every tangent line of the unit circle; for $N=4$ these are centrally
 symmetric bodies near the disc of radius $\sqrt2$ and their quarter turns. Hence such pairs exist near every disc of radius $r\ge1$, also near the unit disc itself, the case
 mentioned in the last sentence of the source. Open: a description of all such pairs. The same question in $\R^n$, $n\ge3$, is not treated here (unrefereed preprints give counterexamples for $n=3$ and $n=4$, see Section~\ref{sec:prev}). Older results, kept below: rigidity
@@ -104,6 +104,9 @@ sections by lines supporting a piecewise-analytic hedgehog in its interior (Matt
 the origin in their interiors, $a=\min_{u\in S^{n-1}}\min\{\rho_K(u),\rho_L(u)\}$, and $A_{K,\theta}(t)=A_{L,\theta}(t)$
 for all $\theta$ and all $t$ in an infinite set $T\subset(-a,a)$ with an accumulation point in $(-a,a)$, then $K=L$.
 For even $n$ this answers a second question of Barker and Larman, on infinitely many distances $t$; for odd $n$ they had answered it themselves.
+\item \textbf{Other inner bodies in place of the disc.} A.~V\'azquez Velasco \cite{Vaz26a} (17~December 2026, 12:11~PT; not refereed) shows that Conjecture~2 is false in every dimension $n\ge2$ for a suitable inner body $L$, which has a real-analytic boundary and is not a ball; there $K_1$ is a ball and $K_2$ an ellipsoid with the same centre and the same volume. We have checked only
+the plane, where a short computation is enough: let $a(u)$, $b(u)$ be the squares of the support functions of two different ellipses with centre $0$ and area $\pi\Delta$. Then both ellipses have a chord of length $2\Delta(a+b)^{-1/2}$ on the line $\langle x,u\rangle=(ab/(a+b))^{1/2}$, and if they are close to each other, these are the supporting lines of a convex body $L$. In \cite{Vaz26b} (18~December, 15:56~PT;
+not refereed, not checked by us) the sections agree for finitely many nested inner bodies at the same time. Both texts say that they do not settle the case of a disc, which is the question of this sheet.
 \item \textbf{An infinitesimal version.} Makai and Martini \cite[Theorem~1]{MM16}: let $K$ be a convex body with $C^2_+$ boundary and
 $K^t\supset K$, $K^0=K$, a $C^2$ family of bodies. The first-order behaviour, as $t\to0$, of the volumes of the sections of $K^t$ by the
 tangent hyperplanes of $K$ determines the derivative of the radial function of $K^t$ at $t=0$. Here the outer body shrinks to the inner
@@ -129,7 +132,7 @@ $2\cos(m\beta)$. It is invertible if $\beta/\pi=p/q$ with $q$ odd, has an infini
 divisors if $\beta/\pi$ is irrational.
 \item \textbf{Most recent confirmation of openness:} Fish--Ryabogin--Sun--Yaskin \cite[\S1]{FRSY26} (October 2026): ``The
 following problem, posed by Barker and Larman [7], remains open even in the plane.'' Haddad--Ryabogin \cite[\S1]{HR26}
-(May 2026): ``Despite its simple formulation this problem remains open in general.'' No later answer for the plane was found (searches of
+(May 2026): ``Despite its simple formulation this problem remains open in general.'' No later answer for a disc in the plane was found (searches of
 21 and 22~December 2026).
 \end{itemize}
 
@@ -139,7 +142,7 @@ verified (passed hostile audit and blind reconstruction) --- disproved: uniquene
 \begin{quote}
 \textbf{Answer.} No, two convex bodies with equal tangent chords need not coincide. In the words of Problem~5 of \cite{ANRY23}: yes, there are two convex bodies
 $K_1\neq K_2$ that contain the disc of radius $1$ in their interiors and satisfy $\mathrm{length}(K_1\cap(e^\perp+e))=\mathrm{length}(K_2\cap(e^\perp+e))$ for
-every $e\in S^1$, and there are such pairs with real-analytic boundaries in every $C^k$ neighbourhood of the unit disc. Conjecture~2 of \cite{BL01} is false for $n=2$, already if the inner body is a disc.
+every $e\in S^1$, and there are such pairs with real-analytic boundaries in every $C^k$ neighbourhood of the unit disc. So Conjecture~2 of \cite{BL01} is false for $n=2$ also if the inner body is a disc; for other inner bodies this was shown earlier in \cite{Vaz26a}.
 \end{quote}
 
 \noindent\emph{Notation.} $R_\alpha$ is the rotation of the plane by the angle $\alpha$ about the origin, $\rho_K(\varphi)=\max\{t\ge0:t(\cos\varphi,\sin\varphi)\in K\}$
@@ -306,7 +309,7 @@ two ends of the chord $K\cap L_\theta$, so $\ell_K=r_K+\tilde r_K$. The second e
 $\sigma_K(\theta)=\theta+2\arctan\tilde r_K(\theta)$. This \emph{Poncelet map} $\sigma_K$ is an orientation-preserving homeomorphism of the circle with rotation number in $(0,\frac12)$; for the disc $\sec\beta\,B$ it is the rotation by
 $2\beta$, with rotation number $\beta/\pi$.
 \begin{itemize}
-\item[(1)] \emph{Two bodies with equal tangent chords} (this reproves and slightly extends \cite[Lemma~2]{BL01}). If $K_1\neq K_2$ in $\mathcal K$ and $\ell_{K_1}=\ell_{K_2}$, then the Poncelet maps of $K_1$ and $K_2$ have the same rotation number $p/N$
+\item[(1)] \emph{Two bodies with equal tangent chords} (this reproves and slightly extends \cite[Lemma~2]{BL01}; the statement on the rotation numbers was proved in the same way by A.~Kravatskiy \cite{Kra26}, 7~December 2026, 21:03~PT, 16~hours before our proof, and again by A.~V\'azquez Velasco \cite{Vaz26c}, 17~December 2026, 12:05~PT; both texts are not refereed and not checked by us). If $K_1\neq K_2$ in $\mathcal K$ and $\ell_{K_1}=\ell_{K_2}$, then the Poncelet maps of $K_1$ and $K_2$ have the same rotation number $p/N$
 (lowest terms) with $N$ even and $N\ge4$, the sign of $r_{K_1}-r_{K_2}$ alternates along the orbits, and $\partial K_1\cap\partial K_2$ has at least $N$ components. In particular, two bodies in $\mathcal K$ with equal
 tangent chords whose boundaries meet in at most three components coincide.
 \item[(2)] \emph{Rigidity near the discs $\sec(\pi p/q)B$ with $q$ odd.} Let $\beta/\pi=p/q$ in lowest terms with $q$ odd. If $K_1\neq K_2$, $\ell_{K_1}=\ell_{K_2}$ and $\|r_{K_1}-\tan\beta\|_\infty\le\eta$, then $\partial K_1\cap\partial K_2$ has at least
@@ -331,9 +334,9 @@ theorem the two radial functions differ by a quantity of the order $\delta$, whe
 
 {\raggedright
 \smallskip\noindent Audit records: \texttt{targets/barker-larman-analytic/AUDIT.md} (the theorem), \texttt{targets/barker-larman-planar-2/AUDIT.md} (the theorem with $C^\infty$ boundaries) and \texttt{targets/barker-larman-planar/AUDIT.md} (older results).\\
-Papers: Curated by Paata Ivanisvili, \emph{Planar convex bodies are not determined by the lengths of their chords tangent to a disc} (\texttt{paper/barker-larman-counterexample/main.pdf}, version~2, 28~pp.; complete proofs for $C^\infty$ boundaries and, in
+Papers: Curated by Paata Ivanisvili, \emph{Planar convex bodies are not determined by the lengths of their chords tangent to a disc} (\texttt{paper/barker-larman-counterexample/main.pdf}, version~2.1, 28~pp.; complete proofs for $C^\infty$ boundaries and, in
 Section~11, for real-analytic boundaries; paper final, passed two independent paper audits); \emph{The planar Barker--Larman problem: rigidity near odd discs and rigorous near-counterexamples} (older results;
-\texttt{paper/barker-larman-planar/main.pdf}, version~1.2, 15~pp., final, passed two independent paper audits before its status sentences were updated).\par}
+\texttt{paper/barker-larman-planar/main.pdf}, version~1.3, 15~pp., final, passed two independent paper audits before its status sentences and credits were updated).\par}
 
 
 \begin{thebibliography}{FRSY26}
@@ -356,6 +359,7 @@ arXiv:2609.10257 (2026).
 arXiv:2612.32525v1 (19~December 2026).
 \bibitem[HR26]{HR26} J.~Haddad, D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, arXiv:2605.00299
 (2026).
+\bibitem[Kra26]{Kra26} A.~Kravatskiy, \emph{Even-period reduction for the planar Barker--Larman problem}, note (not refereed; automated assistance disclosed by the author), dated 8~December 2026, posted 7~December 2026, 21:03~PT, \url{https://github.com/alexlegeartis/MathNotSlop/blob/b85eef11a2/results/geometry/barker-larman-even-period/solution.md}.
 \bibitem[MM16]{MM16} E.~Makai,~Jr., H.~Martini, \emph{Unique local determination of convex bodies}, Acta Math. Hungar.
 \textbf{150} (2016), 176--193, DOI 10.1007/s10474-016-0640-z; arXiv:1602.00959.
 \bibitem[Mat26]{Mat26} B.~Matthews, \emph{Hedgehog reconstruction of polygons: non-central sections and slabs}, Canad.
@@ -364,6 +368,9 @@ Math. Bull. (2026), DOI 10.4153/S0008439526102355.
 esf\'erica}, Math. Notae \textbf{11} (1951), 73--78.
 \bibitem[Sur89]{Sur89} Yu.~B.~Suris, \emph{Integrable mappings of the standard type}, Funct.\ Anal.\ Appl.\ \textbf{23} (1989), no.~1, 74--76.
 \bibitem[Ush80]{Ush80} S.~Ushiki, \emph{Sur les liaisons-cols des syst\`emes dynamiques analytiques}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{291} (1980), no.~7, A447--A449.
+\bibitem[Vaz26a]{Vaz26a} {\raggedright A.~V\'azquez Velasco, \emph{Equal-volume ellipsoid counterexamples to Barker--Larman with a general inner body}, research draft (not refereed; automated assistance disclosed by the author), 17~December 2026, 12:11~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fa1c026113/research/major-open-problems-2026-12-16/geometry/barker-larman-ellipsoid-general-inner.md}.\par}
+\bibitem[Vaz26b]{Vaz26b} A.~V\'azquez Velasco, \emph{Arbitrarily many nested inner bodies do not determine an outer body}, research draft (not refereed; automated assistance disclosed by the author), 18~December 2026, 15:56~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/0bd248d11e/research/major-open-problems-2026-12-16/geometry/yaskin-zhang-many-nested-tangent-section-counterexamples.md}.
+\bibitem[Vaz26c]{Vaz26c} A.~V\'azquez Velasco, \emph{Planar Barker--Larman uniqueness outside even Poncelet resonances}, research draft (not refereed; automated assistance disclosed by the author), 17~December 2026, 12:05~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/16ceb71f92/research/major-open-problems-2026-12-16/geometry/barker-larman-poncelet-parity.md}.
 \bibitem[XMC08]{XMC08} G.~Xiong, Y.-w.~Ma, W.-s.~Cheung, \emph{Determination of convex bodies from $\Gamma$-section functions},
 J.~Shanghai Univ. \textbf{12} (2008), no.~3, 200--203.
 \bibitem[Yas11]{Yas11} V.~Yaskin, \emph{Unique determination of convex polytopes by non-central sections}, Math. Ann.

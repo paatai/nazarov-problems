@@ -86,9 +86,17 @@ All 904 arXiv numbers in the bibliographies of the sheets were looked up. Every 
 
 **N108 (stage 1), exact comparison.** [V], `weil-second-projection-body-smooth-factor-reduction.md`, 18 December, 09:37 PT (found by sweep C) [F]. It proves for *every* solution of Π²K = cK in ℝ^d: K is a linear image of a product of intervals, symmetric planar bodies and C¹ solutions of dimension ≥ 3 whose generating measure has full support. So in ℝ³ every solution that is not C¹ is a prism. Our theorem in ℝ³ without a condition on the atoms (every solution that is not *strictly convex* is a prism) was recorded on 22 December, 02:51 PT; our results of 8–11 December assume finitely many atoms. So the part "not C¹ ⇒ prism, otherwise full support" is **older in [V]**; the exclusion of C¹ solutions that are not strictly convex is only in ours. *Check of its proof (Sections 1 and 2, line by line, one reader):* complete. (The supports S, S′ of the generating measures of K and ΠK satisfy S″ = S, so intersections of subspaces spanned by directions in S are spanned by directions in S; four points in general position then generate, by joining, intersecting and closing, the whole projective plane; so S is a union of full subspaces of dimension ≥ 3 and of sets in complementary lines and planes, K splits accordingly, and full support gives smoothness.) Strict convexity of K means that the generating measure of K, a multiple of S_ΠK, vanishes on all great circles; this is not in [V]. *Done:* the credit on the sheet and in `paper/projection-body-fixed-points-3d` was made at 16:53 PT by the reader in charge of N108, with the same comparison. For N134: nothing in [V] or [M].
 
-## 6. Stage 2
+## 6. Stage 2: N002–N061
 
-To follow after the listing of 23 December. Preparation: the local collection was searched from 19 December on with 15 patterns for N002–N061; everything relevant (for example arXiv:2612.35448 on N015/N016, 2612.32079 on N017, 2612.32143 on N028, 2612.32861 on N040) is on the sheets or in the reports of sweeps 3 and 4. Citing works of the source papers of N002–N061 since September (OpenAlex, 38 sources): nothing that is new and relevant.
+**6.1 arXiv listing of 23 December.** LISTING_TEXT
+
+**6.2 Repositories (records since 21 December): nothing for N002–N061.**
+
+- *Zenodo* (through DataCite; every record created from 22 December, 09:30 PT, to 17:17 PT, about 7,800; the days before are in the local collection). 48 titles match the 15 patterns; I read their abstracts. Relevant is only D. Serikov, Zenodo 25544769 (22 December) [A]: how the constant in the *cancellative* sparse domination of Haar shifts depends on the complexity, an answer to a question of Conde-Alonso, Lorist and Rey (arXiv:2603.08446), a paper that sheet N028 cites. *Optional* line on N028; it does not touch the open part. Seen, without consequence: Serikov 25546535 (local matrix weights, p ≠ 2), 25546698, 25547960 (strong maximal operator, weights with large characteristic).
+- *Hexagon* (since 22 December, 11:00 PT, 180 works, all titles): nothing. *figshare, OSF, Crossref posted content* (10 queries): nothing.
+- *[V] and [M]*, pushes up to 16:57 PT: titles of all new texts read; nothing for N002–N061.
+- *Citing works* of the source papers since September (OpenAlex, 38 sources). Not recorded before, but not on the open parts: arXiv:2609.39919 (stochastic Carleson embedding with the constant e), 2610.29118, 2609.17054, 2611.01687, 2610.34099 (C_p conjecture).
+- *Local collection* from 19 December on, 15 patterns: everything relevant (arXiv:2612.35448 on N015/N016, 2612.32079 on N017, 2612.32143 on N028, 2612.32861 on N040) is on the sheets or in the reports of sweeps 3 and 4.
 
 ## 7. Queries and limits (stage 1)
 

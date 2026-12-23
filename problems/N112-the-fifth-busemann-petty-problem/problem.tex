@@ -23,8 +23,8 @@
 \renewcommand{\P}{\mathbb{P}}
 % The dimensions below n_0 in which the problem is settled, and those in which it is open. The text uses only these two lines
 % (and, in the outline of the proof of the computer-assisted theorem, the table of the computations).
-\newcommand{\settled}{5\le n\le12}
-\newcommand{\unsettled}{n=3,4\text{ and }13\le n<n_0}
+\newcommand{\settled}{5\le n\le13}
+\newcommand{\unsettled}{n=3,4\text{ and }14\le n<n_0}
 
 \title{N112. The fifth Busemann--Petty problem}
 \author{Curated by Paata Ivanisvili}
@@ -201,6 +201,16 @@ this function is negative for all $\varrho,h$ that are allowed by Step~2, there 
 conditions hold. The unit ball is a solution, with $c=1$ and $\Psi\ge0$. So for $c$ close to $1$ one takes coefficients for which the upper bound of $\Psi$ is $0$ at $\varrho=h=c=1$ and negative at all other points. Then a solution
 has $\varrho=h=1$ almost everywhere, and it is the unit ball.
 
+\emph{Two more facts for $n=13$.} With the functions in Step~3 alone the search for certificates failed for $n=13$ and $c$ between about $1.18$ and $1.4$, at least for parameter intervals of the size used for $n\le12$. Two facts are added. First, the numbers $v$ and $w$ are kept as
+parameters: $\int(\gamma-\mu\varrho^n-\mu'\varrho^{n+2})\,d\sigma\ge0$ for all numbers $\gamma,\mu,\mu'$ with $\mu v+\mu'w\le\gamma$. Secondly, for $0<\theta<\pi$ let $T_\theta f(x)$ be the mean of $f$ over all $u\in S^{n-1}$ with
+$\langle u,x\rangle=\cos\theta$. On the harmonics of degree $k$ the operator $T_\theta$ is the multiplication by $P_k(\cos\theta)$, where $P_k$ is the Gegenbauer polynomial of $S^{n-1}$ with $P_k(1)=1$. As means of nonnegative functions
+are nonnegative, for all $a>0$ and $0<r\le\min\varrho$
+\[
+0\le\int(\varrho^a-r^a)\,T_\theta(p-r^{n-1})\,d\sigma=(1-r^{n-1})\int(\varrho^a-r^a)\,d\sigma+\sum_{k\ge2}P_k(\cos\theta)\int(\varrho^a)_k\,p_k\,d\sigma .
+\]
+Nonnegative multiples of the integrand $(1-r^{n-1})(\varrho^a-r^a)$ can therefore be added to $\Psi$, if $M_k$ is changed by the corresponding multiple of $P_k(\cos\theta)$. The gradients do not occur, so Step~2 is used as before. This excludes
+functions $p$ that are concentrated in small spikes but have only parts of low degree. Since $|P_k(\cos\theta)|$ has an explicit decreasing majorant in $k$, the matrices can again be tested for all degrees.
+
 \emph{Step 4: the computation.} It is verified in interval arithmetic that the matrices $M_k$ are positive definite, for all even $k$ at once from some degree on, that the upper bounds for $\Psi$ are negative (adaptive division of the
 domain of $(\varrho,\varrho/h,c)$ into boxes), and that every possible triple $(c,v,w)$ belongs to a certificate (division into cells; some cells contain no triple of a solution for elementary reasons).
 \begin{center}
@@ -213,17 +223,19 @@ $8$&$7,\,10,\,-6,\,20$&$204$&$102\,073$&$295\,964$&$1.717$&$905$ \\
 $9$&$8,\,11,\,-7,\,22$&$226$&$192\,830$&$396\,316$&$1.770$&$243$ \\
 $10$&$9,\,12,\,5,\,16$&$113$&$94\,613$&$431\,748$&$1.816$&$253$ \\
 $11$&$10,\,13,\,5,\,18$&$114$&$159\,430$&$507\,982$&$1.858$&$268$ \\
-$12$&$11,\,14,\,6,\,20$&$128$&$303\,366$&$586\,863$&$1.895$&$352$
+$12$&$11,\,14,\,6,\,20$&$128$&$303\,366$&$586\,863$&$1.895$&$352$ \\
+$13$&$12,\,15,\,6,\,21$&$237$&$682\,684$&$789\,609$&$1.928$&$194$
 \end{tabular}
 \end{center}
 How the coefficients were found (by semidefinite programming) is irrelevant for the proof. (The last column has the number of certificates of a second proof, see below.) $\square$
 
 \smallskip
-The complete proof, the programs and the certificates are in the first folder under \emph{Audit records} below. In the plane Radon curves are solutions, so there are no certificates for them; there $|\nu_k|=1$ for all even $k$. For $n=4$ and for $n\ge13$ numerical experiments suggest that further inequalities are needed.
+The complete proof, the programs and the certificates are in the first folder under \emph{Audit records} below. In the plane Radon curves are solutions, so there are no certificates for them; there $|\nu_k|=1$ for all even $k$. For $n=4$, $15$ and $16$ numerical experiments suggest that further inequalities are needed.
 
 \smallskip\noindent\emph{How it was checked.} An audit derived every step of the part that is done by hand again and found no gap. It confirmed all certificates and the covering of the triples $(c,v,w)$ with programs that were written
 independently (exact rational and ball arithmetic, another way to bound $\Psi$, another division of the set of triples). A second proof was written by a reader who knew the statements of the Theorem and of the Proposition and some hints on
-the method. It has the same structure, but other certificates, found and verified with other programs.
+the method. It has the same structure, but other certificates, found and verified with other programs. For $n=13$ it does not use the means over spheres. Instead it has a sharper upper bound for $w$: if $0<x<R$ and the function
+$F(t)=\alpha+\beta t^{n-1}+\gamma t^n-t^{n+2}$ has a double zero at $x$ and a zero at $R$, then $F\ge0$ on $(0,R]$ by Descartes' rule of signs, so $w\le\alpha+\beta+\gamma v$ for all solutions with $\varrho\le R$.
 
 \smallskip\noindent\emph{Credits.} The theorem and the method are new as far as we can tell; the Proposition is a short consequence of convexity and may be known. The local theorem of \cite{ANRY21} is not used.
 
@@ -604,7 +616,7 @@ $\log\varrho_K$ are the potentials of an optimal transport problem on the sphere
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/busemann-petty-5-linear/AUDIT.md} (the computer-assisted theorem);\\
+Audit records: \texttt{targets/busemann-petty-5-linear/AUDIT.md} (the computer-assisted theorem; $n=13$ is not contained in the papers);\\
 \texttt{targets/volume-product-global/AUDIT.md} (the two theorems for $n\ge n_0$; item (xiii), not contained in the papers);\\
 \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii));\\
@@ -612,7 +624,7 @@ Audit records: \texttt{targets/busemann-petty-5-linear/AUDIT.md} (the computer-a
 \texttt{targets/volume-product-intersection-body/AUDIT.md} (item (xi); not contained in the papers);\\
 \texttt{targets/busemann-petty-5-r3/AUDIT.md} (items (xii) and (xiv); not contained in the papers).\\
 Papers: Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem in dimensions five to twelve} (\texttt{paper/\allowbreak busemann-petty-5-certificates/\allowbreak main.pdf}, 12~pp.; paper final, passed two independent paper audits). It contains the computer-assisted
-theorem for $\settled$ with complete proofs, the certificates and the programs.\\
+theorem for $5\le n\le12$ with complete proofs, the certificates and the programs.\\
 Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems in high dimensions} (\texttt{paper/busemann-petty-high-dimensions/main.pdf}, 17~pp.; paper final, two independent paper
 audits). It contains the two theorems for $n\ge n_0$ with complete proofs, the second one with $(\log n)^3$ in place of $(\log n)^5$ in (2), but not the stronger forms.\\
 Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions} (\texttt{paper/busemann-petty-5/main.pdf}, version~5.1, 45~pp.; paper final, passed two independent paper audits for each of versions~1--5; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, item (vi), and version~5 the fifth pass, item (vii); version~5.1 adds a note on item (viii)); Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of

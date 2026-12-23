@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-dimensions in the preamble: [5, 6, 7, 8, 9, 10, 11, 12] ; rows of the table: [5, 6, 7, 8, 9, 10, 11, 12]
+dimensions in the preamble: [5, 6, 7, 8, 9, 10, 11, 12, 13] ; rows of the table: [5, 6, 7, 8, 9, 10, 11, 12, 13]
 n=5: exponents ['4', '7', '-3', '12'], certificates 150, boxes 585271, cells 124518, R/r 1.507119, second proof 567 : agrees
 n=6: exponents ['5', '8', '-3', '12'], certificates 124, boxes 57695, cells 156062, R/r 1.587560, second proof 293 : agrees
 n=7: exponents ['6', '9', '-5', '17'], certificates 152, boxes 72222, cells 220071, R/r 1.656758, second proof 406 : agrees
@@ -8,4 +8,5 @@ n=9: exponents ['8', '11', '-7', '22'], certificates 226, boxes 192830, cells 39
 n=10: exponents ['9', '12', '5', '16'], certificates 113, boxes 94613, cells 431748, R/r 1.815932, second proof 253 : agrees
 n=11: exponents ['10', '13', '5', '18'], certificates 114, boxes 159430, cells 507982, R/r 1.857171, second proof 268 : agrees
 n=12: exponents ['11', '14', '6', '20'], certificates 128, boxes 303366, cells 586863, R/r 1.894007, second proof 352 : agrees
+n=13: exponents ['12', '15', '6', '21'], certificates 237, boxes 682684, cells 789609, R/r 1.927084, second proof 194 : agrees
 RESULT: the table agrees with the files

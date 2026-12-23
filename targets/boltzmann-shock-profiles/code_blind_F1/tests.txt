@@ -24,3 +24,11 @@
    rho=1e+04   4.4163
    rho=1e+06   4.4902
    rho=1e+08   4.5215
+8. (1.3) as an inequality for measures: 20000 random discrete measures with rho >= 1, m_2 = C_2, n >= 8 C_2
+   max of (left - right)/m_3: 0.00e+00 (must be <= 0 up to rounding)
+9. (8.2): spheres of radius 1 (|g| = 2), centre at distance c, |c-1| <= s, caps |v'| <= s (quadrature; s^(1/3) is the claimed rate)
+   s=0.200   |g|E[1/|v'|; cap]/s = 1.000    |g|E[|xi'|^(-1/2)|v'|^(-1/2); cap]/s^(1/3) = 2.153
+   s=0.100   |g|E[1/|v'|; cap]/s = 1.000    |g|E[|xi'|^(-1/2)|v'|^(-1/2); cap]/s^(1/3) = 1.918
+   s=0.030   |g|E[1/|v'|; cap]/s = 1.000    |g|E[|xi'|^(-1/2)|v'|^(-1/2); cap]/s^(1/3) = 1.569
+   s=0.010   |g|E[1/|v'|; cap]/s = 1.000    |g|E[|xi'|^(-1/2)|v'|^(-1/2); cap]/s^(1/3) = 1.307
+   s=0.003   |g|E[1/|v'|; cap]/s = 1.000    |g|E[|xi'|^(-1/2)|v'|^(-1/2); cap]/s^(1/3) = 1.069

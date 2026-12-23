@@ -98,3 +98,42 @@ for rho in (1e1, 1e2, 1e3, 1e4, 1e6, 1e8):
         a1 = (a + b) / 2 + gg[:, None] * s / 2; b1 = (a + b) / 2 - gg[:, None] * s / 2
         tot += wgt * np.mean(gg * (logf(a) + logf(b) - logf(a1) - logf(b1))) / 2
     print("   rho=%.0e   %.4f" % (rho, tot / (rho * np.log(rho))))
+
+print("8. (1.3) as an inequality for measures: 20000 random discrete measures with rho >= 1, m_2 = C_2, n >= 8 C_2")
+worst = -np.inf
+for _ in range(20000):
+    k = rng.integers(2, 25)
+    y = rng.normal(size=(k, 3)) * 10 ** rng.uniform(-1.5, 1.5, (k, 1))
+    wt = 10 ** rng.uniform(-3, 0, k)
+    m2 = (wt * (y ** 2).sum(1)).sum()
+    C2 = 10 ** rng.uniform(0, 1); y *= (C2 / m2) ** .5                       # now m_2 = C_2
+    rho = wt.sum()
+    if rho < 1:                                                              # add particles at rest
+        y = np.vstack([y, np.zeros(3)]); wt = np.append(wt, 1 - rho + rng.uniform(0, 1)); rho = wt.sum()
+    n = 8 * C2 * 10 ** rng.uniform(0, 1.5)
+    i, j = np.triu_indices(len(wt), 1)
+    g, c, r, rs, S, W = geometry(y[i], y[j]); W = np.maximum(W, 1e-14 * (S + 1e-300))
+    B = (pos(S / 2 + W - n) ** 2 - pos(S / 2 - W - n) ** 2) / (2 * W) - pos(r - n) - pos(rs - n)
+    lhs = (wt[i] * wt[j] * g * B).sum()                                      # = (1/2) sum over ordered pairs
+    R = (y ** 2).sum(1); s = np.sqrt(R)
+    dn = np.where(R > n, n * (1 - n / np.maximum(R, n)), 0)
+    rhs = -rho / 4 * (wt * s * dn).sum() + 2 * C2 * (wt * s)[R >= n / 2].sum()
+    worst = max(worst, (lhs - rhs) / (1e-12 + (wt * s * np.maximum(R, 1)).sum()))
+print("   max of (left - right)/m_3: %.2e (must be <= 0 up to rounding)" % worst)
+
+print("9. (8.2): spheres of radius 1 (|g| = 2), centre at distance c, |c-1| <= s, caps |v'| <= s (quadrature; s^(1/3) is the claimed rate)")
+z = (np.arange(4000) + .5) / 4000
+ph = (np.arange(720) + .5) / 720 * 2 * np.pi
+for s in (.2, .1, .03, .01, .003):
+    b1 = b2 = 0
+    for c in 1 + s * np.array([-1, -.7, -.3, -.1, 0, .1, .3, .7, 1]) * .999:
+        lo2, hi2 = (c - 1) ** 2, s ** 2
+        q = np.sqrt(lo2 + (hi2 - lo2) * z ** 2)                              # |v'|, quadrature in the uniform variable |v'|^2
+        wq = (hi2 - lo2) * 2 * z / 4000 / (4 * c)
+        b1 = max(b1, 2 * (wq / q).sum())
+        ax = (q ** 2 + c ** 2 - 1) / (2 * c)                                 # component of v' along the direction of the centre
+        tr = np.sqrt(np.maximum(q ** 2 - ax ** 2, 0))
+        for th in np.linspace(0, np.pi / 2, 9):
+            x1 = np.cos(th) * ax[:, None] + np.sin(th) * tr[:, None] * np.cos(ph)[None, :]
+            b2 = max(b2, 2 * (wq / np.sqrt(q) * (abs(x1) ** -.5).mean(1)).sum())
+    print("   s=%.3f   |g|E[1/|v'|; cap]/s = %.3f    |g|E[|xi'|^(-1/2)|v'|^(-1/2); cap]/s^(1/3) = %.3f" % (s, b1 / s, b2 / s ** (1 / 3)))

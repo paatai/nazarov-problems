@@ -2,22 +2,20 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A6: target `busemann-petty-5-linear`, part A6 (Problem 5 of Busemann and Petty in dimension 13)
 
-**First version. The computation for n = 13 is still running; the verdict for Theorem 1⁗ is entered only when it is complete.**
-
-**Log (Pacific time, 22 December 2026).** 16:40 `blind_statements_A6.md` read (md5 915e97f34ba54f984a48b6c61e95ee53). 16:41 corner and strip for n = 13 verified. 16:42 first search for bands with the programs of `code_blind_A3/` without changes: it became slow at c = 1.09, and I stopped it. 16:45 the inequality (2.1) below. 16:53 two technical bounds in the search program (for σ and θ) turned out to be too small; with larger ones a few bands per interval in c are enough. `blind_hints_A6.md`, `constructor_A6.md`, `code_A6/` and the audits were not opened. The hints `blind_hints_A3.md` had been opened at 15:39 for n = 5.
+**Log (Pacific time, 22 December 2026).** 16:40 `blind_statements_A6.md` read (md5 915e97f34ba54f984a48b6c61e95ee53). 16:41 corner and strip for n = 13 verified. 16:42 first search for bands with the programs of `code_blind_A3/` without changes: it became slow at c = 1.09, and I stopped it. 16:45 the inequality (2.1) below. 16:53 two technical bounds in the search program (for σ and θ) turned out to be too small; with larger ones far fewer bands are needed. 17:03 search finished, 17:04 n = 13 complete. `blind_hints_A6.md`, `constructor_A6.md`, `code_A6/` and the audits were not opened. The hints `blind_hints_A3.md` had been opened at 15:39 for n = 5.
 
 ## 0. Verdicts
 
 | Statement | Verdict | Level |
 |---|---|---|
 | **Lemma 2** | **VALID: proved** (Section 1) | 1 |
-| **Theorem 1⁗** (n = 13) | VERDICT13 | LEVEL13 |
+| **Theorem 1⁗** (n = 13) | **VALID: proved**, computer-assisted, with my own certificates, my own verification and my own covering | 2 (because of the hints of part A3; the hints of part A6 were not opened) |
 
 | Dimension | Own certificates | Own verification | Covering | Complete at (PT) |
 |---|---|---|---|---|
-| 13 | ROW13 |
+| 13 | yes: 1 corner, 1 strip, 192 bands | yes, no failure | exact, no uncovered cell | 17:04 |
 
-Lemma 2 is not used in my proof of Theorem 1⁗.
+No correction of the statements. No given number is used. Lemma 2 is not used in my proof of Theorem 1⁗.
 
 ## 1. Lemma 2
 
@@ -30,7 +28,7 @@ Convexity is not used; ρ only has to be continuous, even and ≥ r > 0. For a <
 
 ## 2. The criterion for n = 13
 
-Everything in Section 3 of `blind_reconstruction_A3.md` and Section 1 of `blind_reconstruction_A4.md` holds for every n ≥ 5 and is used here with n = 13: the integrand with the terms of Lemma 1, the bound (1.1) of A4 with the numbers σ, θ ≥ 0, bands, strips, the corner near the ball, the matrices for all k. The new part is the covering.
+The criterion of Section 3 of `blind_reconstruction_A3.md` and Section 1 of `blind_reconstruction_A4.md` applies to n = 13 without changes: the integrand with the terms of Lemma 1, the bound (1.1) of A4 with the numbers σ, θ ≥ 0, bands, strips, the corner near the ball, the matrices for all k. The new part is the covering.
 
 **2.1. A sharper upper bound for w₀.** Let m = n−1, 0 < x < R, and let F(t) = α+βt^m+γt^{m+1}−t^{m+3} be the function with F(x) = F′(x) = 0 and F(R) = 0. *Then for every normalized solution with ρ ≤ R*
  (2.1) w₀ ≤ α+β+γv₀.
@@ -43,9 +41,23 @@ The best x is the one for which a function ρ with the two values x and R has th
 
 ## 3. The computation
 
-*Programs* (`code_blind_A6/`): copies of the programs of `code_blind_A3/`, with three changes: (2.1) in `bands.py` (function `mend`), larger bounds for the free numbers σ and θ, stored in each certificate, and the a priori ranges for n = 13. They use `verify.py` and `cover.py` of `code_blind_A2/`.
+*Programs* (`code_blind_A6/`): copies of the programs of `code_blind_A3/`, with these changes: (2.1) in `bands.py` (function `mend`); larger bounds for the free numbers σ and θ (every choice of σ, θ ≥ 0 is allowed in (1.1) of A4, so this is only a matter of the search); in the verification of a band the interval of c is halved only for those cells where this is needed (`cells_ad` in `verify3.py`); the ranges for n = 13; and small changes in the search (order and size of the trial bands). They use `verify.py` and `cover.py` of `code_blind_A2/`.
 
-COMPUTATION13
+| | |
+|---|---|
+| A priori ranges | c < 1.54, w₀ < 6.95 (proved as in the report on part A2) |
+| Corner | 1 ≤ c ≤ 1.01, w₀ ≤ 1.08; powers 12, 15, −11, 32; verified, 24 587 cells and the interval Hessian near the ball |
+| Strip | 1.01 ≤ c ≤ 1.02, w₀ ≤ 1.10; powers 12, 15, −11, 32; verified, 24 787 cells |
+| Bands | 192, for 1 ≤ c ≤ 1.54; powers 12, 15, −4, 6, 30: 155; 12, 15, −8, 4, 20: 36; 12, 15, −4, 6: 1; all verified, 2 144 133 cells |
+| Covering | 1587 cells in (c,v₀); in each of them the certificates contain all o ≥ 1 that satisfy r ≤ 1, (1.2) of A4 and (2.1); no gap |
+
+Every certificate is verified with a margin of 10⁻⁹ in the parameters. The verification takes 48 s on two processes, the covering 17 s.
+
+*Tests* (evidence only). `test_direct.py`: the integrand, written down without the elimination and without the other programs, at 364 140 random admissible points: largest value −3.1·10⁻³. `test_identity.py`: the identity for the mean of the integrand for n = 13 agrees to 12 digits. `test_moment.py`: (2.1) for 6000 random measures with up to four values, no violation, equality for two values; Lemma 2 for 18 000 cases (n = 3, 4, 5, 8, 13), always positive. `negative_controls.py`: changed certificates are rejected (10 of 10 for each of five kinds of change), unchanged ones are accepted, and without the corner and the strip, or without the bands at c = 1.2, the covering program reports gaps.
+
+*To repeat* (in `code_blind_A6/`): `python3 bands.py verify 13 n13 2` and `python3 bands.py cover 13 n13 1.54 6.95`. Outputs: `verify_n13.txt`, `cover_n13.txt`.
+
+md5: `n13/bands_n13.txt` 3f30131a4e17b9d5fcbe25c8bc30a6a1, `n13/corner_n13_1.01_1.08.json` 656ba1780e027a642b9523e583c7f85b, `n13/strips_n13.txt` f9c6548449d972077e15bd49214dd0aa.
 
 ## 4. Proof of Theorem 1⁗
 
@@ -57,3 +69,4 @@ As in Section 5 of the report on part A3. Let K ⊂ ℝ¹³ satisfy the hypothes
 2. *What comes from the hints of part A3 or from the statements:* the pairs (a,κ) in Lemma 1 and the bound for |∇log h|. *Own:* bands and strips, the covering, (2.1), all numbers.
 3. *Is the statement trivial?* No: the ball satisfies all conditions with equality, so there is no strict certificate at c = v₀ = w₀ = 1, and the corner needs its own argument. In the plane the statement is false (Radon curves).
 4. *Literature:* the search of 16:21 PT (arXiv interface; see the report on part A3) found nothing on Problem 5 in a fixed dimension. No new search was made.
+5. *Larger dimensions* (numerical evidence only, nothing is claimed, no run was made). At about a dozen points (c,v₀), with the largest admissible o and with the powers n−1, n+2, −4, 6, 30, the best margin in the search was at least 0.05 for n = 13. For n = 14 it was positive but as small as 0.001, for n = 16 negative at most of the points, for n = 20 negative at all of them. So with these powers, and without additional terms such as Lemma 2, the method seems to end near n = 14.

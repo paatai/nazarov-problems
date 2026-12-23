@@ -18,6 +18,7 @@ This table is the only place in this file with the list of the settled dimension
 | 10 | A4 | 113 | VALID | VALID (level 2) | yes, 16:36 PT |
 | 11 | A4 | 114 | VALID | VALID (level 2) | yes, 16:36 PT |
 | 12 | A5 | 128 | VALID | VALID (level 2) | yes, 16:36 PT |
+| 13 | A6 | 237 | VALID | VALID (level 2) | yes, 17:15 PT |
 
 *Other parts of the target.*
 - Part A (`constructor_A.md`): a second proof of the theorem for n ≥ n₀, with Propositions 2 and 3. Audit: VALID, text fixes (`audit_hostile_A.md`, 11:59 PT). Blind reconstruction, level 1: Propositions 2 and 3 VALID; Theorem 1 was optional there and was not reconstructed (`blind_reconstruction_A.md`, 12:22 PT). So this second proof is audited, but not verified in the sense of the project. The sheet does not use it; the theorem for n ≥ n₀ is on record from the other target.
@@ -152,6 +153,34 @@ This table is the only place in this file with the list of the settled dimension
 
 *Third reading of the blind report:* see part A4; the report on part A4 contains n = 12 as well.
 
+## 4d. Part A6 (n = 13)
+
+| file | md5 |
+|---|---|
+| `constructor_A6.md` | audited 95985a7c76dc94fd19f52dfe8077a87a; with errata c4155fac0df2fdce14d15c45a5296aef |
+| `audit_hostile_A6.md` | 0eaf68135740306fbe669dc8bbd50cd8 |
+| `blind_statements_A6.md` | 915e97f34ba54f984a48b6c61e95ee53; `blind_hints_A6.md` 05656b9aba3e3f4c7484e83caf631a79 (as in `MAIN_READY_A6.txt`) |
+| `blind_reconstruction_A6.md` | fb9934dd7bfc6ddd04e4f82fb84295f2 |
+| `code_A6/verify6.cpp`, `check_cover6.py`, `certs_n13.txt` | 1372347507c5a7a3d33e549c98f04bf7, d5f5e55710341200dff120dd989ea746, 21f9b73122d277e51bb97901e922826a |
+| `code_audit_A6/verify_certs6.py`, `verify_cover6.py` | 51ed3755aba507f7732f8ca93c30dcb8, 504b2b1e8d3e948a32869df8cc55aabb |
+
+| Check | Time (PT) | Theorem 1⁗ (n = 13) | Lemma 2 | Proposition 2′ |
+|---|---|---|---|---|
+| hostile audit | 16:40–16:51 | VALID | VALID | VALID |
+| blind reconstruction | 16:40–17:04 | VALID, level 2 (the hints of part A3 had been opened, those of part A6 not) | VALID, level 1 | not used there (own criterion, as for part A4) |
+
+*What is new against part A5:* the means of ρⁿ and ρ^{n+2} are kept as parameters, and Lemma 2: means of ρ^{n−1}−r^{n−1} over spheres of every radius are nonnegative. Without the 111 certificates that use Lemma 2 the covering fails. Section 4 of `constructor_A6.md` (n ≥ 14) is evidence and is not on record.
+
+| n | author: certificates, boxes, cells | audit, same certificates: boxes, boxes in the covering | blind reconstruction: own certificates |
+|---|---|---|---|
+| 13 | 237, 682 684, 789 609 | 96 586, 75 516 | 194 |
+
+*Fixes:* errata of `constructor_A6.md`. One of them concerns a program: eight numbers were not read back exactly; with the exact numbers the output of the covering is the same.
+
+*Third reading of the blind report:* The statements that the blind reader received agree with `constructor_A6.md` (Theorem 1⁗ and Lemma 2: the same class of bodies, the same normalization, the same conclusion). The recorder read Sections 1–4 line by line, derived the bound (2.1) for the mean of ρ^{n+2} again, and compared it with `bands.py` (functions `wmax_up`, `mend`) and the new function `cells_ad` of `verify3.py` with the text. The verification and the covering were run again in a copy, with the same results: 1 corner, 1 strip and 192 bands verified (2 144 133 cells for the bands), 1587 cells in the covering, none uncovered. No gap was found.
+1. The two proofs for n = 13 differ more than those for n ≤ 12. The second one does not use Lemma 2 and does not use the numbers m₃, m₅, κ₀; it uses the sharper bound (2.1) in the covering. So the theorem for n = 13 does not depend on Lemma 2.
+2. In 4 of 429 cases `mend` returns the upper end of the range of w₀/v₀³ rounded to a floating-point number. With the exact number the covering is complete as well (tested by the recorder).
+
 ## 5. Known and new
 
 - *Known:* the local theorem (Alfonseca, Nazarov, Ryabogin and Yaskin 2021; not used); bounds of the section function in isotropic position (Hensley 1980 in substance); the multipliers of the spherical Radon transform. The inequality ⟨∇log ρ,∇log h⟩ ≥ 1−ρ/h is a direct consequence of polarity.
@@ -165,3 +194,4 @@ Problem 5 for the n with 3 ≤ n < n₀ that are not in the table, for bodies wi
 
 - 22 December 2026, 15:36 PT: n = 6 on the sheet N112 (first subsection of "Our progress", 19 pages); `our_status`, `short_title`, `keywords` in the index; literature status (STILL OPEN), progress and result (partial) unchanged. On the sheet the list of the settled dimensions is defined by two LaTeX commands in the preamble; the table in the outline of the proof has one line for each dimension.
 - 22 December 2026, 16:36 PT: n = 5, 7, 8, 9, 10, 11, 12 added on the sheet N112 (two commands in the preamble, table, one more inequality in the outline of the proof) and in the index; status unchanged (partial). The table on the sheet was compared with the outputs of the programs and with both sets of certificate files (`code_record/check_sheet_table.py`, output `check_sheet_table.txt`: all entries agree). The sentence on Problem 8 in item (viii) of the sheet was brought up to date (3 ≤ n ≤ 6).
+- 22 December 2026, 17:15 PT: n = 13 added on the sheet N112 (two commands in the preamble, one line of the table, a paragraph "Two more facts for n = 13", two sentences on the second proof) and in the index; status unchanged (partial). The table on the sheet was compared again with the outputs and the certificate files (`code_record/check_sheet_table.txt`: all entries agree). The papers `busemann-petty-5`, `busemann-petty-8`, `busemann-petty-revolution`, `busemann-petty-high-dimensions` and `busemann-petty-5-certificates` now say that n = 13 is settled and refer to the sheet; none of them contains the proof for n = 13.

@@ -1,10 +1,10 @@
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
-% The dimensions are used only through the next three macros, in \title, in Tables 1 and 2, and in the first sentences on large n in Remark 5.4.
+% The dimensions are used only through the next three macros, in \title, in Tables 1 and 2, and in the sentences on n = 13 and on large n in Section 1.5 and Remark 5.4.
 \newcommand{\dimcond}{5\le n\le12}
 \newcommand{\dimwords}{five to twelve}
-\newcommand{\nextdim}{13}
+\newcommand{\nextdim}{14}
 \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={The fifth Busemann-Petty problem in dimensions \dimwords},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
@@ -92,7 +92,7 @@ in the sense of distributions. We test this inequality with the functions $(t-\r
 For bodies close to the ball facts of this kind can be combined by hand; see Proposition~\ref{prop:exist} and, for an explicit neighbourhood, \cite[item~(xiii)]{N112}. For all bodies in a fixed dimension all constants matter. We take a linear combination of all identities and inequalities with multipliers. It defines a function $\Psi$ on the sphere, which depends only on $\rho$, $h$, their gradients and the constant $c$. The multipliers are chosen such that the mean of $\Psi$ is nonnegative whenever \eqref{P5} holds, while $\Psi$ is negative at every point. The first property is a condition on one $4\times4$ matrix for every degree $l$. The second one follows from inequalities between explicit functions of $\rho$, $h$ and $c$, which have to be satisfied only in the range that is allowed by a priori bounds. These bounds follow from the Brunn--Minkowski theorem (Lemma~\ref{lem:apriori}). For given bounds the search for multipliers is a problem of semidefinite programming. How the multipliers were found plays no role in the proof. For the ball itself we have $\Psi=0$, so near the ball the certificates have a slightly different form (Section~\ref{ss:near}).
 
 \subsection{What remains open}\label{ss:open}
-Problem~5 is open for $n=3$, for $n=4$, and for $\nextdim\le n<n_0$, where $n_0$ is the constant of \cite{Iv4}, except for bodies near the ellipsoids and for bodies with the symmetries described in Section~\ref{ss:known}. Sections~\ref{s:norm}--\ref{s:cert} hold for all $n\ge3$. For every $n\ge3$ there are certificates near the ball (Proposition~\ref{prop:exist}); this gives another proof of the local theorem of \cite{ANRY21} for Problem~5. For $n=3$ and $n=4$ we do not have certificates for the whole range of $\rho$ and $h$ that is allowed by the a priori bounds, and numerical experiments for $n=13$, $14$, $17$ and $24$ suggest that the method in its present form also fails for $n\ge13$; see Remark~\ref{rem:small}.
+For $n=13$ the answer to Problem~5 is positive as well \cite{N112}; the proof, which is also computer-assisted, uses the method of this paper and further inequalities. Problem~5 is open for $n=3$, for $n=4$, and for $\nextdim\le n<n_0$, where $n_0$ is the constant of \cite{Iv4}, except for bodies near the ellipsoids and for bodies with the symmetries described in Section~\ref{ss:known}. Sections~\ref{s:norm}--\ref{s:cert} hold for all $n\ge3$. For every $n\ge3$ there are certificates near the ball (Proposition~\ref{prop:exist}); this gives another proof of the local theorem of \cite{ANRY21} for Problem~5. For $n=3$ and $n=4$ we do not have certificates for the whole range of $\rho$ and $h$ that is allowed by the a priori bounds, and numerical experiments for $n=13$, $14$, $17$ and $24$ suggest that the method in its present form also fails for $n\ge13$; see Remark~\ref{rem:small}.
 
 \section{Normalization and a priori bounds}\label{s:norm}
 
@@ -517,7 +517,7 @@ In a certificate many multipliers can be $0$. The terms with $\zeta_j$ are absen
 \begin{remark}[Other dimensions]\label{rem:small}
 The dimension enters only through the existence of certificates. By Proposition~\ref{prop:exist} there are certificates near the ball for every $n\ge3$ if $r$ and $R$ are close enough to $1$. But the a priori bounds \eqref{eq:apriori} require fixed numbers $r$ and $R$. In numerical experiments for $n=4$, which are not a proof, the semidefinite problem with the terms of Section~\ref{ss:def} has solutions for $c$ close to $1$ only if the interval $[r,R]$ is less than half as long as the one that is given by \eqref{eq:apriori}. So further inequalities for convex bodies seem to be necessary. For $n=3$ the numbers $|\nu_l|$ are larger, and we expect the same difficulty.
 
-Also for large $n$ the method seems to stop. In the numerical experiments for $n=13$ and $n=14$ the semidefinite problem has solutions for $c\approx1.1$, but not for some parameters with $c$ between $1.15$ and $1.55$. For $n=17$ it has no solutions for $c=1.08$, and for $n=24$ it has no solutions even for $c$ close to $1$. The reason seems to be that the interval $[r,R]$ becomes too long; the number $\bar c_n$ in Table~\ref{tab:one}, which bounds $R/r$ in \eqref{eq:apriori}, increases with $n$. All this is numerical evidence for a failure of the method. It says nothing about bodies with \eqref{P5}.
+Also for large $n$ the method seems to stop. In the numerical experiments for $n=13$ and $n=14$ the semidefinite problem has solutions for $c\approx1.1$, but not for some parameters with $c$ between $1.15$ and $1.55$. For $n=17$ it has no solutions for $c=1.08$, and for $n=24$ it has no solutions even for $c$ close to $1$. The reason seems to be that the interval $[r,R]$ becomes too long; the number $\bar c_n$ in Table~\ref{tab:one}, which bounds $R/r$ in \eqref{eq:apriori}, increases with $n$. All this is numerical evidence for a failure of the method in its present form; for $n=13$ further inequalities are sufficient \cite{N112}. The experiments say nothing about bodies with \eqref{P5}.
 \end{remark}
 
 \subsection*{Acknowledgments}

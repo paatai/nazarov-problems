@@ -68,3 +68,10 @@ Further exact relations that were tried at a few of these points, with little or
 
 **4.3. For a successor.** (i) n = 14 seems to be within reach of the present programs with much smaller pieces (width in v₀ about 0.02), i.e. with some thousand certificates: if there is a strict certificate at every parameter point, then finitely many are enough by compactness. (ii) For n ≥ 15 one more relation is needed. (iii) The statement in A4, 3.1, that the search fails for n = 13 refers to wide pieces; at single parameter points with v₀, w known the old relations were sufficient at nearly all points tested, but with margins that would need thousands of pieces.
 
+# Errata after the audit (22 December 2026, 17:15 PT)
+
+The text above is unchanged (md5 95985a7c76dc94fd19f52dfe8077a87a). No step of the proof changes.
+
+1. The theorem is computer-assisted; read "Theorem 1⁗ (computer-assisted)".
+2. `code_A6/verify6.cpp` prints m₃, m₅, κ₀ while the rounding mode is "upward". So 8 of these 711 numbers are read by `check_cover6.py` with an error of one unit in the last place. The covering has to use the numbers of `certs_n13.txt`. With these numbers its output is the same (`audit_hostile_A6.md`, Section 3).
+3. Section 3, table: 112 certificates have m₃, m₅ ≠ 0.

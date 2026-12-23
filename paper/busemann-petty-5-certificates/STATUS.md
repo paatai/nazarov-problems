@@ -4,20 +4,21 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: *The fifth Busemann–Petty problem in dimensions five to twelve*. Problem N112. 12 pages, 22 references. Version of 22 December 2026, 16:44 PT.
+- Title: *The fifth Busemann–Petty problem in dimensions five to twelve*. Problem N112. 12 pages, 22 references. Version of 22 December 2026, 17:16 PT. It differs from the final version of 16:44 PT only by the sentences on n = 13 in Section 1.5 and Remark 5.4 and by two lines of the preamble (REVISIONS.md, changes 29–32). No theorem, proof or number of a statement changed; these sentences were not read by the paper auditors.
 - Target: `targets/busemann-petty-5-linear/`, parts A2 (n = 6), A3 (n = 5, 7, 8), A4 (n = 9, 10, 11) and A5 (n = 12).
-- **State of the problem with this paper:** the answer is yes for 5 ≤ n ≤ 12 and for all n ≥ n₀ (n₀ is not computed; paper `busemann-petty-high-dimensions`). Open: n = 3, n = 4 and 13 ≤ n < n₀.
+- **State of the problem:** the answer is yes for 5 ≤ n ≤ 12 (this paper), for n = 13 (sheet N112; `targets/busemann-petty-5-linear/AUDIT.md`, part A6; not proved in this paper) and for all n ≥ n₀ (n₀ is not computed; paper `busemann-petty-high-dimensions`). Open: n = 3, n = 4 and 14 ≤ n < n₀.
 - Changes against draft 1: `REVISIONS.md` (exact text). No theorem and no step of a proof was changed; the programs, the certificates and all outputs are those of draft 1.
 - Compilation: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. No git command that writes was run.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 38bf75d91134b197d313f8eaf9c51071 |
-| `main.pdf` | 09e86027650311cde06edbc4058af77d (changes with every build) |
+| `main.tex` | bfbeb94ab146b7a8e9baf81328be0963 |
+| `main.pdf` | 4b27962c33fe590fc48a6ca0c5a7226a (changes with every build) |
+| final version of 16:44 PT, `main.tex` | 38bf75d91134b197d313f8eaf9c51071 |
 | draft 1, `main.tex` (read by both auditors) | 7a879324af5a36b1ac83247a089d0d07 |
 | `audit1.md` (ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 5 MINOR, 2 optional) | 219c53020e26d1337e196da9a5701189 |
 | `audit2.md` (ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 9 MINOR) | 3fa5809687e4db806922f90a8ec7a0ec |
-| `REVISIONS.md` | 7e3f71045f65ad1869f9ac72bc84f9ab |
+| `REVISIONS.md` | 38b1501355e2a38f0c5667757605701a |
 | `code/verify.cpp`, `code/cover.py` | 97c951ca0a56e0fa3bea2d24f29199b0, c52d54bb3dbf867202a8cd801993ef09 |
 | `code/second_verify.py`, `code/second_cover.py` | 2e2dcf1d20ae63a69d165c437e9d4577, d0a8cf6fd7a38bd3d633a9e21c9045b7 |
 | `code/search.py`, `code/README.txt` | 04881f135bd5a8a94591293278a3eef3, 2cbf440edb4e8daf5d30f07e3c158c28 |
@@ -98,4 +99,4 @@ Taken from the companion papers `busemann-petty-8` and `busemann-petty-high-dime
 
 ## Links to other texts
 
-The theorem is on the sheet N112 (recorded 22 December 2026, 5 ≤ n ≤ 12; `targets/busemann-petty-5-linear/AUDIT.md`, Section 1). Sentences in the companion papers `busemann-petty-high-dimensions`, `busemann-petty-8`, `busemann-petty-revolution` and `busemann-petty-5` that call Problem 5 open for 3 ≤ n < n₀ are corrected separately. The present paper cites the sheet N113 for Problem 8 in dimensions 5 and 6; when the paper `busemann-petty-8-dimensions-five-six` is final, it can be cited instead.
+The theorem is on the sheet N112 (recorded 22 December 2026, 5 ≤ n ≤ 12; `targets/busemann-petty-5-linear/AUDIT.md`, Section 1). The sheet also has n = 13 (recorded 22 December 2026, 17:15 PT), with further inequalities; the paper refers to the sheet for it. Sentences in the companion papers `busemann-petty-high-dimensions`, `busemann-petty-8`, `busemann-petty-revolution` and `busemann-petty-5` that call Problem 5 open for 3 ≤ n < n₀ are corrected separately. The present paper cites the sheet N113 for Problem 8 in dimensions 5 and 6; when the paper `busemann-petty-8-dimensions-five-six` is final, it can be cited instead.

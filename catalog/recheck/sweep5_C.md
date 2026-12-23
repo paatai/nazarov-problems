@@ -98,7 +98,8 @@ All texts of both collections were searched by content, not only by title: 12,36
 - **N112, N113:** arXiv since July 2026 (nine queries); citing works of Alfonseca, Nazarov, Ryabogin and Yaskin (2021): nothing new after arXiv:2605.25666; DataCite (Zenodo and others) since 1 October; Hexagon, 128 new texts since noon; full-text index of a public preprint server; web search; a public notes repository with an earlier text on N112: no change since 18 December.
 - **N148:** same sources; nearest texts A. Rainer, arXiv:2606.08183, and A. Kiro, arXiv:2601.06812 (other theorems).
 - **N108, N134:** arXiv and DataCite: nothing. (N108 in [V]: Section 2.)
-- **All problems of the catalogue:** the titles of [V] and [M] were compared with key words for all problems, not only for my list; no further match.
+- **Other lists:** for the problems outside my list I compared only the titles of [V] and [M] with key words. That was not enough: letter B found by content an older proof of the main results on N062, and letter A an older answer to a side question of N054 (see `sweep5_B.md` and `sweep5_A.md`). For my own list the search by content of Section 4 counts.
+- **Further public collections** (29 of them, file names only; also three public indexes of results with together about 2,500 entries, and a content search over all public code repositories with 26 queries): nothing for my list.
 
 ## 6. Status of the preprints used (about 16:14 PT)
 
@@ -110,6 +111,8 @@ All texts of both collections were searched by content, not only by title: 12,36
 | arXiv:2611.05154v1 | (survey by L. Roncal; named in the rules, not cited on these sheets) | unchanged |
 | arXiv:2610.12681v1; Hexagon 2612.04130v2, 2612.02023v1; DOI 10.83295/ty8r-9mmj | N157–N160, N219 | unchanged |
 | manuscript of 25 October 2026 behind N158 | N158 and what follows from it | still unrefereed; no criticism, error or withdrawal found. Its Theorem A.1 was proved independently by Ma and Zhu (arXiv:2611.03214). |
+
+**A second source for one input of N157, N159 and N160 (new, optional).** D. Goel, *Critical reverse square functions and Knapp-boundary Fourier restriction proven for positively curved hypersurfaces and cones*, version 3 of 22 December 2026 (first version 20 December), DOI 10.5281/zenodo.25523307, 18 pages, not refereed, automated assistance disclosed by the author. Theorem 1.1 (read in the source file, not checked): the reverse square function estimate with an arbitrarily small power loss, for all exponents up to 2n/(n−1), for every smooth cone over ℝⁿ with positive transverse curvature, n ≥ 2. For the round cone this is the estimate that our sheets take from F. Temur, arXiv:2611.07085, Theorem 1. The new text also uses Theorem A.1 of the manuscript behind N158, so it removes the dependence on Temur's text only, not the dependence on that manuscript. No bound at the critical index for the cone multiplier, so N159(b) and N219 are not touched.
 
 ## 7. Stage 2
 

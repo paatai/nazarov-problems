@@ -107,7 +107,7 @@ I am the recorder and the author of the audits A2 and A4. I compared Section 2 o
 2. If ρ ∈ L²_loc(ℝ), equivalently if ρ is bounded: all of (d)–(j) with constants that depend only on (j,P,E) (and absolute ones where stated); the total entropy production is at most ∫ξM₋log M₋ − ∫ξM₊log M₊. The solutions constructed in part 2 and in the second folder have bounded density. (The hypothesis on ρ is not needed; see "Correction" at the end.)
 3. In case 2 the hypotheses (1.1), (1.2) of part 5 hold, so Theorem 8 holds for f (audit A5, W2; the blind reconstruction A5 also starts from these hypotheses only).
 
-*Status of 1 and 2.* One proof (the blind reconstruction), no separate hostile audit. I read its Sections 1–6 line by line as second reader (07:31–07:45 PT) and derived every estimate again, in particular 1.2(iii), 1.3, 1.4; the concave weights in 3.1; (3.2)–(3.7) and the argument with D ≥ 0 at both ends; 3.4; the recursion (4.1), (4.2) and the induction; 5.2, 5.3; the open set {ρ > K} in 6.1; 6.5. I found no gap. Numerical tests of (3.2), (3.5), (3.6) with random pairs, evidence only: `../boltzmann-shock-profiles-2/code_record/` (no violation; the constant in (3.6) is about 3). The sheet says that this theorem has one proof and one reader. (Remark, mine, not on the sheet: it is enough to assume that ∫|v|²f is bounded in x; Section 2 there then gives the bound C₀P with an absolute C₀.)
+*(Outdated since 22 December 2026, 17:21 PT: see "Statement F" at the end.)* *Status of 1 and 2.* One proof (the blind reconstruction), no separate hostile audit. I read its Sections 1–6 line by line as second reader (07:31–07:45 PT) and derived every estimate again, in particular 1.2(iii), 1.3, 1.4; the concave weights in 3.1; (3.2)–(3.7) and the argument with D ≥ 0 at both ends; 3.4; the recursion (4.1), (4.2) and the induction; 5.2, 5.3; the open set {ρ > K} in 6.1; 6.5. I found no gap. Numerical tests of (3.2), (3.5), (3.6) with random pairs, evidence only: `../boltzmann-shock-profiles-2/code_record/` (no violation; the constant in (3.6) is about 3). The sheet says that this theorem has one proof and one reader. (Remark, mine, not on the sheet: it is enough to assume that ∫|v|²f is bounded in x; Section 2 there then gives the bound C₀P with an absolute C₀.)
 
 ## Fixes
 
@@ -143,3 +143,41 @@ Hard spheres: uniqueness up to translation, monotonicity, temperature overshoot,
 - The table of files gave the md5 of the final version of `blind_reconstruction_A.md` of the second folder for the version of 07:27 PT, which is the one that I had read. Both are listed now.
 - The final version proves in 6.1(b) that ρ is bounded for **every** solution with (a)–(c) of Theorem 5, without the hypothesis ρ ∈ L²_loc: on a short interval the solution is equal to the minimal solution of the linear equation, because the flux of particles is the same at both ends. I read this step line by line on 22 December 2026, 09:33–09:40 PT (and its version for the paper, `../boltzmann-shock-profiles-2/every_profile_without_L2.diff`): complete and correct. So item 2 of "Statements for every solution" holds without its hypothesis, and item 3 for every solution. Status: one proof, two readers.
 - The sheet N183 (Theorem 2(b) there) and `our_status` still have the hypothesis. They are correct, but weaker than what is proved. In the idea of the proof on the sheet, item (vii), "whose derivative is this flux" must be "whose derivative is minus this flux" (a sign in the description; the proof is not concerned).
+
+## Statement F: every profile for hard spheres (added 22 December 2026, 17:21 PT)
+
+This is Theorem 2 of the sheet N183 = Theorem 5 of `paper/boltzmann-shock-profiles` (`thm:every`; proof in Appendix A, `s:every`; `main.tex` md5 35ac5ed83a4d203fe4a6a0a50ecfb7c5), that is, items 1 and 2 of "Statements for every solution" above. Until today it had one proof and readings only.
+
+| Check | Time (PT) | Verdict |
+|---|---|---|
+| hostile audit F | 16:21–16:35 | Theorem 5(a), 5(b) and Lemma A.1 VALID; no gap, no repair; C1–C3, wording only |
+| blind reconstruction F1, level 1 (hints not opened) | 16:20–17:14 | F1–F5 VALID, own complete proofs, no correction; addition: Theorem 14, ρ is bounded without the hypothesis ρ ∈ L²_loc |
+| blind reconstruction F2, level 1 (hints not opened) | until 17:02 (approach fixed in writing at 16:43) | F1–F5 VALID, own complete proofs, no correction |
+
+**Status: proved; hostile audit and two independent blind reconstructions passed.**
+
+| file | md5 |
+|---|---|
+| `audit_hostile_F.md` | 6eed70490da3a1cc9b82c084e5594c04 |
+| `blind_statements_F.md`, `blind_hints_F.md` (not opened) | 155e0d97f6aedf95437cec119e8be710, 9f6d822dd467f3278dab96ea44f8a2d9 |
+| `blind_reconstruction_F1.md` | 40c72e9476ec98d7cba40177354fddd8 |
+| `blind_reconstruction_F2.md` | 6f1e2b9b89a316fc847c99453c03396b |
+
+*Independence.* According to their reports neither reader opened the hints, the sheet, the paper or another file of the two target folders. F1 discloses that its reader had printed, at about 10:51 PT and for another task, the first 14 lines of `STATUS.md` of the paper (title, status, list of targets; no formulas, no proofs), and reported this at 16:23 PT, before the work on the proofs. I see no trace of it in the proofs.
+
+**How the two blind proofs differ from ours.** Ours takes first the moment of order 5/2 and treats the critical order 3 with a truncation level that moves with the position and a functional ∫ξ²χf dv ≥ 0 whose derivative is minus the energy flux of the fast particles. F1 and F2 use neither: they follow the energy flux above fixed levels over long intervals (F1: by contradiction, then comparison of the levels n and 2n; F2: averages over intervals of length R_n², R_n = 4^(n−1)R_1) and get a decay faster than every power, hence all moments. The Gaussian bound comes from partial sums of the exponential series and continuity in the exponent, not from a recursion for the moments; ρ is bounded at a point of maximal weighted density, not by iteration in the variable y.
+
+**Comparison of the statements.** The hypotheses H1–H4 of `blind_statements_F.md` are those of the sheet and of the paper, with C₂ absolute. On the sheet one phrase was missing and is added: the weak convergence is meant for the representative of f(·,ξ) that is continuous in x. F1–F3 are part (a). F4 and F5 are, in part (b), the bound of ρ by a constant that depends only on (j,P,E), the bound of the marginal in ξ, the Hölder continuity in x with values in L¹, and the convergence with the weight e^(b|v|²). F5 also bounds the total entropy production by the difference of the entropy fluxes of M_− and M_+; this is in the proof in the paper, not on the sheet.
+
+**Not covered by F1 and F2.** (Items 1 and 3 are marked on the sheet, items 1 and 2 in `STATUS.md` of the paper.)
+1. *Smoothness, the exponential rate of all derivatives and f > 0 for f in (b).* The statements file gives them as input (K). (K) is Theorem 8 above = Theorem 3 of the paper in the form of Remark 10.8(i), for every symmetric mild solution with these fluxes and bounds. It has its own checks: hostile audit A5 (W2: the construction of f is not used) and blind reconstruction A5, which starts from these bounds only. A5 takes f > 0 as given; that f > 0 everywhere is the short argument after Theorem 1 of the sheet and in Section 10.6 of the paper.
+2. *Theorem 2(d) of the paper for f* (local entropy, gain and loss bounded in L¹, equation in the sense of distributions): the paper deduces it from 1. Read in audit F and in the paper audits.
+3. *That ρ ∈ L²_loc is not needed* (see "Correction"): `blind_statements_F.md` lists it as not claimed. It has two independent proofs now: 6.1(b) of the final version of `../boltzmann-shock-profiles-2/blind_reconstruction_A.md` (the minimal solution on a short interval has the same particle flux at both ends; three readers: recorder, writer of draft 3, paper auditor 2), and Theorem 14 in Section 8 of `blind_reconstruction_F1.md` (written 17:13 PT; the density is split according to the speed, |v| ~ 2^(−k/2); each part is bounded by the energy, and the gain term moves mass to small speeds only with a factor 2^(−(k−i)/6)). I read both line by line today and found them correct. There is no hostile audit of this statement. So the sheet keeps the hypothesis in Theorem 2(b) and names both proofs below the theorem; the text for the paper without the hypothesis exists (`final_to_stronger_1.diff`). The other stronger forms in the paper folder keep their status; they are not on the sheet.
+
+**A remark that is not on the sheet (C3 of audit F).** The hypothesis on the energy flux of f is redundant: our proof uses for f only the fluxes of mass and momentum, and E enters as the energy flux of M_±; that ∫ξ|v|²f dv = E for every x follows from Lemma A.1 and the bound of m_(13/4). Remark 2 of F2 ends with "The constancy of E is needed as well". That remark is heuristic, and this sentence does not apply here: the truncated flux is nondecreasing in x up to small errors and has the same limits at −∞ and +∞, because M_− and M_+ have the same energy flux; so no energy can enter at a finite x. C3 has one proof and no second check.
+
+**Literature.** The searches of audit F, F1 and F2 (22 December 2026) found no result of this kind for every profile; closest is Pogan–Zumbrun (arXiv:1607.03028), where boundedness of the profile in a weighted L² space is assumed. "New as far as we can tell" stays.
+
+**Recorder.** I am the author of audit F. I read both blind reports from beginning to end (F1 in the version listed above) and derived again: in F1 Lemmas 2–4, Proposition 5 and Step B of Section 6; in F2 Lemmas 1 and 2 and Proposition 5. I found no gap. I also read 6.1(a), (b) of `../boltzmann-shock-profiles-2/blind_reconstruction_A.md` and Section 8 of F1 (item 3 above): both correct.
+
+Changed for this record: this file, one line in `../boltzmann-shock-profiles-2/AUDIT.md`, sheet N183 (one paragraph and one phrase in Theorem 2), `STATUS.md` of the paper. No theorem, no status and no page of the paper changed.

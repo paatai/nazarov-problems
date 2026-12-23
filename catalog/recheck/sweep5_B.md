@@ -6,7 +6,7 @@ Second version, 16:45 PT: stage 1 and the new source (Section 3). Stage 2 (arXiv
 
 ## 0. Result so far
 
-- **One serious hit: N062.** Theorems 1 and 2 of our sheet, and with them the conjecture of Ortel and Smith, were proved in the new source on 18 December 2026, three days before our proof (Section 3.1). Text proposals: Section 3.4.
+- **One serious hit: N062.** Theorems 1 and 2 of our sheet, and with them the conjecture of Ortel and Smith, were proved by A. Vázquez Velasco on 18 December 2026, three days before our proof (Section 3.1). Sheet, index and papers are changed.
 - **N210: no hit.** No earlier or simultaneous proof of our theorem (exponentially many maximal self-avoiding paths, every d ≥ 2, every law with finite support), and no proof of Corollary 2 (the number of open self-avoiding paths with n sites is 0 or exponentially large).
 - N107: later texts in the new source sharpen our result on the dynamics; optional credit lines. New for the sheet: the point that we list as open is a question of the authors of the source (slides of 2010).
 - No text for the other problems of the list needs a change of a sheet.
@@ -102,25 +102,9 @@ Copies on the main branch since 22 December, 07:56 PT (number S0449). No text in
 
 *For the coordinator.* The paper of Eldan, Nazarov and Peres (`catalog/papers/P106.md`, no open problem) is extended in two texts of 19 December (unequal and singular ranks). They also remark that the proof of its Theorem 4 in the arXiv version uses a lemma with 2+β moments, while the theorem assumes second moments only, and they give a proof under second moments. Not checked.
 
-### 3.4 Text proposals
+### 3.4 Changes of the sheets
 
-**Sheet N062, Section "Previous results", last item.**
-- Old: `The section \emph{Our progress} answers all these questions. In the literature we found no answer (works that cite \cite{MS99} and \cite{OS88}, arXiv, zbMATH and web searches, 6 and 21 December 2026).`
-- New: `A.~V\'azquez answered all these questions on 18~December 2026 \cite{Va1,Va2} (unrefereed). The section \emph{Our progress} contains an independent proof of 21~December 2026.`
-
-**Sheet N062, paragraph "Credits and novelty".**
-- Old: `New, as far as we can tell: Theorem~1, Theorem~2(a) and Corollary~3, except for the special cases listed in Section~\ref{sec:prev} (univalent functions with $p\le1$, $\beta\ge0$ or $p\ge1$, $\beta>2p-1$; wide sectors for $p=1$; functions with $|f'(0)|\ge c\|f\|_1$).`
-- New: `Theorems~1 and~2 and the conjecture of Ortel and Smith were proved before us by A.~V\'azquez \cite{Va1,Va2}: two texts in a public repository, uploaded on 18~December 2026 at 05:47 and 05:48 Pacific Time, unrefereed, with disclosed automated assistance. Our proof is of 21~December 2026; we learned of his texts on 22~December. Both proofs use a power of $-f$ with positive real part and normal families; he sums over dyadic rows of boxes at the circle, we average over all points and scales. Earlier special cases are listed in Section~\ref{sec:prev}. New, as far as we can tell: the strong form of Corollary~3 (the essential range contains the whole circle) and the bound $\delta(\eps)\le24\eps^2$ below.`
-- New entries: `\bibitem{Va1} A.~V\'azquez, \emph{The Ortel--Smith angular mass conjecture for the Bergman space}, 18~December 2026; \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, branch \texttt{dot-research}, commit \texttt{28440f42b0}.` and `\bibitem{Va2} A.~V\'azquez, \emph{The sharp angular threshold in every power-weighted Bergman space}, 18~December 2026; same repository, commit \texttt{c87e2f54e3}.`
-
-**`problems.yaml`, N062, `our_status`.**
-- Old: `New as far as we can tell, except for special cases: univalent f (Marshall and Smith; Ramos Fernández and Pérez-González), wide sectors.`
-- New: `Both theorems and the conjecture were proved three days earlier by A. Vázquez (public repository, 18 December 2026, unrefereed); our proof is independent. Special cases were known: univalent f (Marshall and Smith; Ramos Fernández and Pérez-González), wide sectors. New as far as we can tell: the strong form for extremal dilatations (the whole circle).`
-- Also: a reference to the two texts in `status_refs`; `literature_status` is no longer "STILL OPEN".
-
-**Paper `bergman-angular-mass-sectors`, `main.tex`, line 119** (and one sentence in the abstract, `AUDIT.md`, Section "What is known and what is new", and `STATUS.md`).
-- Old: `As far as we know, Theorem~\ref{t:main}, Theorem~\ref{t:weights}(a) and Corollary~\ref{c:extremal} are new, except for the special cases of Theorem~\ref{t:main} and Theorem~\ref{t:weights}(a) listed above.`
-- New: `After this paper was finished we learned that A.~V\'azquez \cite{Va1,Va2} had proved Theorem~\ref{t:main} and Theorem~\ref{t:weights}, including the failure at equality, three days before us (18 and 21~December 2026), and had derived the conjecture of Ortel and Smith. The two proofs were found independently. As far as we know, the statement of Corollary~\ref{c:extremal} on the whole circle is new.`
+**N062: done.** The sheet, the index and the papers were changed at about 17:00 PT (commit 026dbf3eb), in more detail than I had proposed. I compared the new text of the sheet with the two texts of A. Vázquez Velasco: statements, times, commit numbers and the list of what is not in his texts are correct.
 
 **Sheet N107, optional.** After "tends either to $1$ or to $\infty$": `For convex bodies A.~V\'azquez proved more (18~December 2026, unrefereed): the iterates, normalized by volume, converge in fixed coordinates, for even $j$ to an ellipsoid $E$ and for odd $j$ to $E^\circ$, with the exact rate; for the operators $\mathcal I_i$, $1\le i\le d-2$, he proves convergence to the ball for every star body.`
 

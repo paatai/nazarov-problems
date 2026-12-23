@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction F1 (N183, statement F: every shock profile for hard spheres)
 
-Statements file: `blind_statements_F.md`, md5 155e0d97f6aedf95437cec119e8be710. Tuesday, 22 December 2026, started 16:20 PT. **Level 1 for all claims**: the hints file was not opened. FIRST VERSION with complete proofs (17:00 PT); tests and literature follow.
+Statements file: `blind_statements_F.md`, md5 155e0d97f6aedf95437cec119e8be710. Tuesday, 22 December 2026, started 16:20 PT. **Level 1 for all claims**: the hints file was not opened. All proofs are complete and self-contained; (K) is used only in F5. No correction of the statements is necessary. Section 8 contains an addition: under (H) alone $\rho$ is bounded, so F4 and F5 hold without the hypothesis $\rho\in L^2_{loc}$.
 
 ## 0. Verdicts
 
@@ -11,8 +11,8 @@ Statements file: `blind_statements_F.md`, md5 155e0d97f6aedf95437cec119e8be710. 
 | F1 (moments) | **VALID**, own proof | 1 |
 | F2 (Gaussian bound) | **VALID**, own proof | 1 |
 | F3 (collision frequency) | **VALID**, own proof | 1 |
-| F4 (density) | **VALID**, own proof | 1 |
-| F5 (constants) | **VALID**, own proof, with (K) | 1 |
+| F4 (density) | **VALID**, own proof; the hypothesis $\rho\in L^2_{loc}$ is not necessary (Theorem 14) | 1 |
+| F5 (constants) | **VALID**, own proof, with (K); also under (H) alone | 1 |
 
 ## Route (fixed in writing before any hint could be opened)
 
@@ -243,3 +243,59 @@ $$\int_{-L}^LD(f(x,\cdot))dx\le\int\xi f\log f\,dv\Big|_{x=-L}-\int\xi f\log f\,
 and for $L\to\infty$
 $$\mathcal D\le\int\xi M_-\log M_-dv-\int\xi M_+\log M_+dv=:\Delta .\tag{7.1}$$
 $\Delta$ depends only on $(j,P,E)$, because $u_\pm$, $T_\pm$, $\rho_\pm$ are determined by $(j,P,E)$ (in our units $u_\pm$ are the two solutions of $5u-4u^2=E$). Now all constants in Section 6 (in Corollary 12, $w_0$, $\rho_{\max}$, $R$, $C'$) depend only on $C_2$, $E$ and $\mathcal D\le\Delta$. $\square$
+
+## 8. Addition: the hypothesis $\rho\in L^2_{loc}$ in F4 is not necessary
+
+The statements file does not claim that $\rho\in L^2_{loc}$ follows from (H). It does follow:
+
+**Theorem 14.** Assume only (H), in the units $a=P=j=1$. Then $\rho(x)\le\rho_{\max}$ for every $x$, where $\rho_{\max}$ depends only on $C_2$, $E$ and $\mathcal D=\int_{\mathbb R}D\,dx$. So F4 and F5 hold without the hypothesis $\rho\in L^2_{loc}$.
+
+Idea: Step A in Section 6 was necessary only because the supremum in Step B has to be finite. If we split the density according to the speed, hypothesis 2 makes every piece bounded, and the gain term moves mass to small speeds only with a small factor.
+
+*Proof.* Let $s_k=2^{-k/2}$, $V_k=\{s_{k+1}\le|v|<s_k\}$ for $k\ge0$, $V_{-1}=\{|v|\ge1\}$, $\rho_k(x)=\int_{V_k}f(x,v)dv$ and $a_k=\sup_x\rho_k(x)$. By hypothesis 2 (for every $x$)
+$$a_{-1}\le C_2,\qquad a_k\le2^{k+1}C_2<\infty .\tag{8.1}$$
+
+*(a) Pairs.* For $\tau>0$ let $h_\tau(v)=|v|^{-1}+\tau^{-1/2}|\xi|^{-1/2}|v|^{-1/2}$. Let $R=\max(|v|,|v_*|)$ and $k\ge0$. Then
+$$|g|\int\mathbf 1\{v'\in V_k\}\,h_\tau(v')\,d\sigma\le C(1+\tau^{-1/2})\Bigl(\frac{s_k}R\Bigr)^{1/3},\qquad\text{and the left side is }0\text{ if }R<s_{k+2}.\tag{8.2}$$
+The second statement holds because $|v'|^2\le S\le2R^2$. If $R\le4s_k$, (8.2) follows from the proof of Lemma 13. Let $R>4s$, $s=s_k$, and suppose that $|v'|\le s$ is possible. Let $c=\frac{|v+v_*|}2$, $\varrho=\frac{|g|}2$. Then $c^2+\varrho^2=\frac S2\ge\frac{R^2}2$ and $|c-\varrho|\le s$, so $\max(c,\varrho)\ge\frac R2$ and $\min(c,\varrho)\ge\frac R2-s\ge\frac R4$. As $|v'|^2$ is uniformly distributed on an interval of length $4c\varrho=2c|g|$, and $\xi'$ on an interval of length $|g|$,
+$$\int_{|v'|\le s}\frac{d\sigma}{|v'|}\le\frac s{c|g|},\qquad\int_{|v'|\le s}\frac{d\sigma}{|v'|^{3/2}}\le\frac{2s^{1/2}}{c|g|},\qquad\int_{|\xi'|\le s}\frac{d\sigma}{|\xi'|^{3/4}}\le\frac{8s^{1/4}}{|g|}.$$
+By Hölder's inequality with the exponents $\frac32,3$, $\int_{|v'|\le s}|\xi'|^{-\frac12}|v'|^{-\frac12}d\sigma\le C\bigl(\frac{s^{1/4}}{|g|}\bigr)^{\frac23}\bigl(\frac{s^{1/2}}{c|g|}\bigr)^{\frac13}=\frac C{|g|}\bigl(\frac sc\bigr)^{\frac13}$. With $c\ge\frac R4$ this proves (8.2).
+
+*(b) Recursion.* Let $0<t\le\frac12$, $k\ge0$ and $v\in V_k$, $\xi>0$. We use (3.2) with the starting point $x'\in[x-2t,x-t]$ and take the mean over $x'$. In the first term $\nu\ge c_\nu$ and $\xi<s_k$. In the second one $\nu(z,v)\ge\rho(z)|v_\perp|$; as in Lemma 13, $\frac1\xi e^{-\frac1\xi\int_y^x\nu dz}\le C\,h_\tau(v)$ with $\tau=\int_y^x\rho$. So for every $x$
+$$f(x,v)\le e^{-c_\nu t/s_k}\,\frac1t\int_{x-2t}^{x-t}f(x',v)dx'+C\int_{x-2t}^xQ^+(y,v)\,h_\tau(v)\,dy .$$
+We integrate over $V_k$. By (8.2), and by symmetry with $|v_*|\le|v|=R$, $v\in V_i$, $s_k/R\le s_k/s_{i+1}$,
+$$\int_{V_k}Q^+(y,v)h_\tau(v)dv\le C(1+\tau^{-1/2})\,\rho(y)\sum_{i=-1}^{k+1}2^{-(k-i)/6}\rho_i(y).$$
+Here $\rho_i(y)\le a_i$, and $\int\rho(y)(1+\tau^{-1/2})dy=\int(1+\tau^{-1/2})d\tau\le\omega(2t)+2\omega(2t)^{1/2}$. With the same estimate for $\xi<0$ we get
+$$a_k\le r_k+\epsilon_t\sum_{i=-1}^{k+1}2^{-(k-i)/6}a_i\quad(k\ge0),\qquad r_k=\tfrac2t\,\omega(2t)\,e^{-c_\nu t2^{k/2}},\quad\epsilon_t=C\bigl(\omega(2t)+\omega(2t)^{1/2}\bigr).\tag{8.3}$$
+
+*(c) Conclusion.* Let $r_{-1}=C_2$, $(Ta)_{-1}=0$, and let $(Ta)_k$ be the second term in (8.3). So $a\le r+Ta$. On the space of sequences with the norm $\|a\|_\theta=\sup_{k\ge-1}2^{\theta k}|a_k|$, $T$ has a norm of at most $\epsilon_t\sum_{m\ge-1}2^{-m(1/6-\theta)}$. By Corollary 12 we can fix $t$, depending only on $C_2,E,\mathcal D$, such that this is at most $\frac12$ for $\theta=-1$ and for $\theta=\frac1{12}$. The coefficients of $T$ are non-negative, so $a\le\sum_{m<M}T^mr+T^Ma$ for every $M$. By (8.1) $\|a\|_{-1}<\infty$, so $T^Ma\to0$ in every component. Hence $a\le\sum_{m\ge0}T^mr$ and
+$$a_k\le2\,\|r\|_{1/12}\,2^{-k/12}\le C\,2^{-k/12},\qquad\rho(x)\le\sum_{k\ge-1}a_k\le C .\qquad\square$$
+
+In Step C of Section 6 and in Section 7 only the bound (6.5) was used. So they apply under (H) alone. In particular Theorem 14 can replace Steps A and B.
+
+## 9. Where the hypotheses are used
+
+- *F1, F2* use: the fluxes, the bound $m_2\le C_2$, $\rho\in L^1_{loc}$, hypothesis 4, and the symmetry (only for $\nu\ge\rho|v_\perp|$ in Lemma 7(b), for the step from the mean to every $x$). The bound of $\int D$ is **not** used.
+- Hypothesis 4 is used only in Lemma 4 (F1–F3) and at the end of Step C (F4), and only its second part (convergence in measure of $\|f-M_\pm\|_{L^1}$); the weak convergence is not used.
+- *F3* uses F1, Lemma 7(b) (symmetry) and $E>1$ (in our units), that is, $M_-\ne M_+$ in quantitative form.
+- *F4, F5* use $\int D<\infty$ in Lemma 11 / Corollary 12, and $\rho\in L^2_{loc}$ only in Step A (qualitatively); by Theorem 14 this hypothesis is not necessary. (K) is used only in F5, and only for the entropy inequality (7.1).
+- No theorem from the literature is used. (K) is used as stated in the statements file.
+
+## 10. Tests
+
+`code_blind_F1/tests.py`, output `tests.txt` (random tests, evidence only; one process): the uniform laws of $|v'|^2$ and $\xi'$; (1.4) for $2\cdot10^6$ pairs; (1.3) as an inequality for 20000 random discrete measures; (4.1) and (4.2) for $n=2,3,5,10,25$; $\int|v'|^{-1}d\sigma=1/\max(\frac{|v+v_*|}2,\frac{|g|}2)$; the two bounds with $|v'|^{-3/2}$ and $|\xi'|^{-1/2}|v'|^{-1/2}$; the measure of the cap in Lemma 11; $D(f)/(\rho\log\rho)$ for concentrated examples up to $\rho=10^8$ (it tends to a positive constant, so the rate in Lemma 11 is right); the pair estimate (8.2) for small caps (the true rate is about $s^{1/2}$, the claimed one is $s^{1/3}$). No violation.
+
+## 11. Literature (searched after the proofs were on file, from 17:04 PT)
+
+- *Existence.* Caflisch and Nicolaenko, Commun. Math. Phys. 86 (1982), and Métivier and Zumbrun, Kinet. Relat. Models 2 (2009): weak shocks only; there the Gaussian localization in $v$ is part of the construction. Albritton, Bedrossian and Novack, "Kinetic shock profiles for the Landau equation" (arXiv 2402.01581), say that existence of large kinetic shock profiles is a long-term goal and that all constructions for the Boltzmann and Landau equations concern small shocks.
+- *Closest result for arbitrary amplitude.* Pogan and Zumbrun, Kinet. Relat. Models 12 (2019), arXiv 1607.03028, Corollary 1.4: a profile of arbitrary amplitude with $u^*-u_\pm\in H^1(\mathbb R_\pm,\mathbb H)$ converges exponentially. Here $\mathbb H$ is a weighted $L^2$ space in $v$ in which the rescaled collision operator is a bounded bilinear map and the linearized operator has a spectral gap; so boundedness of the profile and its decay in $v$ are **assumed**. F1, F2 and F4 supply information of this type from the weak hypotheses (H). There is no overlap with the claims F1–F5.
+- *Stationary problems with large data.* Arkeryd and Nouri, Ann. Sc. Norm. Super. Pisa 27 (1998) and Ann. Fac. Sci. Toulouse 9 (2000), and the survey of Arkeryd, Banach Center Publ. 66 (2004): existence in a slab. The survey states the principle behind Lemma 11 (if $f_*$ is bounded from below and $f'f'_*$ from above on large sets, the entropy dissipation prevents concentrations of mass). I did not find the inequality $D\ge c\,\rho\log\rho$ or a uniform bound of the density on the whole line there. The two papers prescribe a weighted mass of the solution; Theorem 14 is an a priori bound for given solutions.
+- *Moments.* The law of $|v'|^2$ and the constant $\frac2{k+1}$ in Lemma 8 are the well-known sharp Povzner inequality for hard spheres (Bobylev, J. Stat. Phys. 88 (1997); Bobylev, Gamba and Panferov, J. Stat. Phys. 116 (2004), Corollary 3 with $\gamma_p=\frac2{p+1}$). Partial sums of the exponential, with a continuity argument in time, appear for the homogeneous equation in Alonso, Cañizo, Gamba and Mouhot (arXiv 1203.2364). All these results are for the time-dependent homogeneous equation, where the weighted integral $\int|v|^sf$ itself is differentiated. Here only the flux $\int\xi|v|^sf$ has an equation; Lemma 3, Lemma 4 and Duhamel's formula replace this.
+
+**Verdict: F1–F5 not found in the literature** (tools partly known, as listed). No search result came from the old public copy of this repository.
+
+## 12. Rules, times, disclosure
+
+- 16:20 PT start; route fixed in writing and first version with the verdict table on file 16:54 PT; complete proofs on file 17:02 PT; tests 17:03–17:06 PT; literature after that. Section 8 was written at 17:13 PT, after the literature search; it uses only Sections 1–6 and nothing from the papers found.
+- The hints file was **not** opened (level 1 for all five claims). No other file of the target folders was opened, no contact with the second reader, no git command.
+- *Disclosure.* In the morning of the same day (about 10:51 PT), for another task, I had printed the first 14 lines of `paper/boltzmann-shock-profiles/STATUS.md` (title, status, list of targets, one line on who checked which theorem; no formulas and no proofs). I had not read the sheet N183 or the paper. I reported this at 16:23 PT, before the work on the proofs.

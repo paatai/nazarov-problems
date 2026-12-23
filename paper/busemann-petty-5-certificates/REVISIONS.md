@@ -5,7 +5,8 @@ Curated by Paata Ivanisvili
 | Version | `main.tex` | Remark |
 |---|---|---|
 | draft 1 (22 December 2026, 16:02 PT) | 7a879324af5a36b1ac83247a089d0d07 | read completely by both paper auditors (0 FATAL, 0 MAJOR in both audits) |
-| **final** (22 December 2026, 16:44 PT) | 38bf75d91134b197d313f8eaf9c51071 | this version |
+| **final** (22 December 2026, 16:44 PT) | 38bf75d91134b197d313f8eaf9c51071 | all fixes of both audits |
+| **final, state of the problem for n = 13** (22 December 2026, 17:16 PT) | bfbeb94ab146b7a8e9baf81328be0963 | this version; changes 29–32, not read by the paper auditors |
 
 A1 = `audit1.md` (list in `code_audit1/changes.md`), A2 = `audit2.md` (list in `code_audit2/changes.md`). No theorem, lemma or proposition and no step of a proof was changed, except the wording of Proposition 4.2 (A2 m4). The programs, the certificates and all outputs in `code/` are unchanged.
 
@@ -27,6 +28,7 @@ A1 = `audit1.md` (list in `code_audit1/changes.md`), A2 = `audit2.md` (list in `
 | A1 7 (optional) | 5.6, (P) | Taylor polynomial of degree 4 instead of "expansion of order 5" |
 | A1 1, A2 m1 | 5.6, (P') | the second verifier does not use the cube 𝒩, but a box that can have another length in the direction of c; the proof of Proposition 4.2 is the same |
 | A2 m3 | Remark 5.4 | n = 4: the quotient of the lengths in the source is 0.39 |
+| n = 13 (after the audits) | preamble; 1.5; Remark 5.4 | the answer for n = 13 is positive as well (sheet N112; `targets/busemann-petty-5-linear/AUDIT.md`, part A6). The paper says so, refers to the sheet and does not prove it. Open are n = 3, 4 and 14 ≤ n < n₀ |
 
 Both audits found A1 1 = A2 m1, A1 2 = A2 m2 and the rounding (A1 3 = A2 m5) independently. For A1 1 = A2 m1 the text of A2 is used, because there δ is introduced before it is used; for A1 2 = A2 m2 and A1 3 the text of A1.
 
@@ -356,4 +358,48 @@ new:
 \bibitem[Vaz2]{Vaz2} A.~V\'azquez, \emph{The fifth Busemann--Petty problem for two orthogonal blocks} and \emph{The fifth Busemann--Petty problem with many orthogonal blocks}, unrefereed public texts, 14~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/d39f729cd70b771c36449b9f4e0cc835c5d0fbb6/research/busemann-petty-fifth-two-blocks/PROOF.md}{commit d39f729cd} and \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/d24e990543aa0d107d8629f7b95373f836561aa6/research/busemann-petty-fifth-two-blocks/MANY-BLOCKS.md}{commit d24e99054}.
 
 \bibitem[Vaz3]{Vaz3} A.~V\'azquez, \emph{The eighth Busemann--Petty problem in sufficiently large dimension}, unrefereed public text, 14~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/1c738215a398a22b2143d136022be0b91ca1c473/research/busemann-petty-eighth/HIGH.md}{commit 1c738215a}.
+```
+
+### 29. preamble, comment, n = 13
+
+old:
+```
+in Tables 1 and 2, and in the first sentences on large n in Remark 5.4.
+```
+new:
+```
+in Tables 1 and 2, and in the sentences on n = 13 and on large n in Section 1.5 and Remark 5.4.
+```
+
+### 30. preamble, n = 13
+
+old:
+```
+\newcommand{\nextdim}{13}
+```
+new:
+```
+\newcommand{\nextdim}{14}
+```
+
+### 31. 1.5, n = 13
+
+old:
+```
+Problem~5 is open for $n=3$, for $n=4$, and for $\nextdim\le n<n_0$,
+```
+new:
+```
+For $n=13$ the answer to Problem~5 is positive as well \cite{N112}; the proof, which is also computer-assisted, uses the method of this paper and further inequalities. Problem~5 is open for $n=3$, for $n=4$, and for $\nextdim\le n<n_0$,
+```
+
+### 32. Remark 5.4, n = 13
+
+old:
+```
+All this is numerical evidence for a failure of the method. It says nothing about bodies with \eqref{P5}.
+```
+new:
+```
+All this is numerical evidence for a failure of the method in its present form; for $n=13$ further inequalities are sufficient \cite{N112}. The experiments say nothing about bodies with \eqref{P5}.
 ```

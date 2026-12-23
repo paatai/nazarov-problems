@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 17:16 PT: dimension 13.** Preamble (macros `\settledfive`, `\openfive`); Section 1.6; new reference [N112]. Problem 5 is settled for 5 ≤ n ≤ 13 and for n ≥ n₀, open for n = 3, 4 and 14 ≤ n < n₀; for n = 13 the paper refers to the sheet N112 (`targets/busemann-petty-5-linear/AUDIT.md`, part A6). No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 e2d8c41275749608eacfc823b76259ee, `main.pdf` md5 3a51ab9611e1444ad29845636ff089d3, 20 pages (other md5 sums in this file are older).
+
 **22 December 2026, 16:51 PT: credits to earlier texts, and the present dimensions.** Abstract (one sentence); Section 1.4 (both paragraphs on the problems); Section 1.6. The answers for all sufficiently large n and the results on bodies with symmetries, which this paper quotes from its companion papers, had been stated before in unrefereed texts of A. Vázquez (14 December 2026; not checked by this project). Problem 8 is settled for 3 ≤ n ≤ 6 and open for 7 ≤ n < n₀; Problem 5 is settled for 5 ≤ n ≤ 12 and open for n = 3, 4 and 13 ≤ n < n₀ (macros in the preamble). New references [Iv4], [Iv5], [Vaz1]–[Vaz5]; [N113] is no longer cited. The theorems of this paper (n = 3, n = 4 and the inequality near the ellipsoids) are not touched. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 ed1a2eae34c22715477cf2d6f09486ef, `main.pdf` md5 97e34b06a0ccbf19dd94fc4f2624dc26, 20 pages (other md5 sums in this file belong to earlier versions).
 
 **22 December 2026, 15:15 PT: outdated status sentences corrected.** Sections 1.4 and 1.6 (Problem 8 is settled for n = 5 and open for 6 ≤ n < n₀, also in the list "Open" of this file); reference [N113]. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 249c3cb604490790ecef0b73d5bd3153, `main.pdf` md5 945acffa89bc8055d82b84b30dc569a5, 20 pages (other md5 sums in this file are older).
@@ -13,7 +15,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 - Paper audits: `AUDIT_paper_1.md` be947333246801cd2d579482da1dffec (0 fatal, 1 major, 3 minor), `AUDIT_paper_2.md` 92c8ed77a7e53017e2309b1db2d68f81 (0 fatal, 1 major, 6 minor). The major point is the same: one sentence of the abstract.
 - Changes against draft 1: `REVISIONS.md` 29d70146307fc18c59cd88036f0b04bf.
 - Compilation: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
-- Open: Problem 8 for 7 ≤ n < n₀, Problem 5 for n = 3, 4 and 13 ≤ n < n₀, both except near the ellipsoids and for bodies with symmetries; the number n₀ of the companion paper is not computed. The paper says so in Section 1.6.
+- Open: Problem 8 for 7 ≤ n < n₀, Problem 5 for n = 3, 4 and 14 ≤ n < n₀, both except near the ellipsoids and for bodies with symmetries; the number n₀ of the companion paper is not computed. The paper says so in Section 1.6.
 
 | File | md5 |
 |---|---|

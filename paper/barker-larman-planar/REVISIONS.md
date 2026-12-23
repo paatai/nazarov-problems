@@ -405,3 +405,61 @@ Reason: the planar conjecture of Barker and Larman is disproved (sheet N116, `ta
 No theorem, proof or number changed. Items (2) and (6) of Section 8, Problems L*₁ and L*₂ and the remarks of Section 7 are unchanged: they concern analytic bodies near those of Theorem D, about which the companion paper says nothing. The new sentences were not read by the paper auditors.
 
 md5: `main.tex` bc20bfc69ac3612ada62d9b01348b3b8, `main.pdf` 3c45ddccb26b85d28b0509c8dda08d10. 15 pages (three references moved to a new page). Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+
+## Version 1.3 (17:15 PT, 22 December 2026): credits added; the paper stays FINAL
+
+Reason: A. Vázquez Velasco (17 and 18 December 2026) and A. Kravatskiy (7 December 2026, 21:03 PT); all texts are public drafts, not refereed. Checked by us: only the planar example with two ellipses, by hand and numerically.
+
+1. Version line
+   - Old:
+```
+\date{Version 1.2, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.3, 22 December 2026}
+```
+2. Section 1.2, new item before "Many distances"
+   - Old:
+```
+\item \emph{Many distances.}
+```
+   - New:
+```
+\item \emph{Other inner bodies.} Barker and Larman posed the question for every convex body in place of the disc \cite[Conjecture~2]{BL01}. For suitable other inner bodies the answer is negative in every dimension $n\ge2$: in an unrefereed text of 17~December 2026 V\'azquez Velasco \cite{Vaz26a} gives a ball and an ellipsoid and a real-analytic inner body, not a ball, whose supporting hyperplanes cut sections of equal volume from both; \cite{Vaz26b} treats finitely many nested inner bodies. The disc is not settled there. We have checked only the planar example in \cite{Vaz26a}.
+\item \emph{Many distances.}
+```
+3. Section 1.5, first paragraph
+   - Old:
+```
+and that its points alternate between $K_1\setminus K_2$ and $K_2\setminus K_1$.
+```
+   - New:
+```
+and that its points alternate between $K_1\setminus K_2$ and $K_2\setminus K_1$. By the same conservation of area the equality of the rotation numbers and the parity of their denominator were proved by Kravatskiy \cite{Kra26}, 16~hours before our proof of 8~December 2026, and again by V\'azquez Velasco \cite{Vaz26c}; both texts are unrefereed, and we have not checked them.
+```
+4. Bibliography, new entry
+   - Old:
+```
+\bibitem[Mat26]{Mat26}
+```
+   - New:
+```
+\bibitem[Kra26]{Kra26} A.~Kravatskiy, \emph{Even-period reduction for the planar Barker--Larman problem}, note (not refereed; automated assistance disclosed by the author), dated 8~December 2026, posted 7~December 2026, 21:03~PT, \url{https://github.com/alexlegeartis/MathNotSlop/blob/b85eef11a2/results/geometry/barker-larman-even-period/solution.md}.
+\bibitem[Mat26]{Mat26}
+```
+5. Bibliography, three new entries
+   - Old:
+```
+\bibitem[Yas11]{Yas11}
+```
+   - New:
+```
+\bibitem[Vaz26a]{Vaz26a} A.~V\'azquez Velasco, \emph{Equal-volume ellipsoid counterexamples to Barker--Larman with a general inner body}, research draft (not refereed; automated assistance disclosed by the author), 17~December 2026, 12:11~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fa1c026113/research/major-open-problems-2026-12-16/geometry/barker-larman-ellipsoid-general-inner.md}.
+\bibitem[Vaz26b]{Vaz26b} A.~V\'azquez Velasco, \emph{Arbitrarily many nested inner bodies do not determine an outer body}, research draft (not refereed; automated assistance disclosed by the author), 18~December 2026, 15:56~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/0bd248d11e/research/major-open-problems-2026-12-16/geometry/yaskin-zhang-many-nested-tangent-section-counterexamples.md}.
+\bibitem[Vaz26c]{Vaz26c} A.~V\'azquez Velasco, \emph{Planar Barker--Larman uniqueness outside even Poncelet resonances}, research draft (not refereed; automated assistance disclosed by the author), 17~December 2026, 12:05~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/16ceb71f92/research/major-open-problems-2026-12-16/geometry/barker-larman-poncelet-parity.md}.
+\bibitem[Yas11]{Yas11}
+```
+
+No theorem, proof or number changed. md5: `main.tex` d1c136c4618aa0715fd1e4622f1a1cc9, `main.pdf` 80e194fc7f2c6fec6aa5e38faf708b61. 15 pages.

@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 17:16 PT: dimension 13.** Preamble (macros `\settledfive`, `\openfive`; they are used in the abstract and in Sections 1.3 and 1.5); Section 1.3. Problem 5 is settled for 5 ≤ n ≤ 13 and for n ≥ n₀, open for n = 3, 4 and 14 ≤ n < n₀; for n = 13 the paper refers to the sheet N112 (`targets/busemann-petty-5-linear/AUDIT.md`, part A6). No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 8d228c599771b9c4751ce9b7ee246bb8, `main.pdf` md5 76173801d746869eda54d9eb59d3bc98, 17 pages (other md5 sums in this file are older).
+
 **22 December 2026, 16:50 PT: credits to earlier texts, and the present dimensions.** Abstract; Section 1.3 (new paragraph "Earlier texts on high dimensions"); Section 1.5. The statements of Theorems 1 and 2, and Theorem 3 with the larger error term C n^(−1/16) log n, had been given before in unrefereed texts of A. Vázquez (14 December 2026; not checked by this project); "new as far as we can tell" stays only for Theorem 4 and for the error term in Theorem 3. Problem 5 is settled for 5 ≤ n ≤ 12 and open for n = 3, 4 and 13 ≤ n < n₀; Problem 8 is open for 7 ≤ n < n₀. These ranges are macros in the preamble (`\settledfive`, `\openfive`, `\openeight`). New references [Iv4], [Iv5], [Vaz1]–[Vaz5]; [N113] changed. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 e299d75d11bd41e2b6ab8d1e82901c04, `main.pdf` md5 c0bde514360c99f768ebfb368742e3b4, 17 pages (other md5 sums in this file belong to earlier versions).
 
 **22 December 2026, 15:15 PT: outdated status sentences corrected.** Abstract, Sections 1.3 and 1.5 (Problem 8 is settled for n = 5 and open for 6 ≤ n < n₀; explicit neighbourhoods); references [N112], [N113]; this settles the two points of the last section of this file, and "5 ≤ n < n₀" above is now 6 ≤ n < n₀. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 7ce94df7435befac2685d279038b08d7, `main.pdf` md5 c7009123e0984ceccf7bddb8a863e990, 17 pages (other md5 sums in this file are older).
@@ -10,7 +12,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 - **Title:** The fifth and eighth Busemann–Petty problems in high dimensions
 - **Pages:** 17 (38 references)
-- **Problems:** N112 (Problem 5), N113 (Problem 8). Both stay partial. The paper says so in the abstract, after Theorem 2 and in Section 1.5: Problem 5 is open for n = 3, 4 and 13 ≤ n < n₀, Problem 8 for 7 ≤ n < n₀; n₀ is an absolute constant that is not computed.
+- **Problems:** N112 (Problem 5), N113 (Problem 8). Both stay partial. The paper says so in the abstract, after Theorem 2 and in Section 1.5: Problem 5 is open for n = 3, 4 and 14 ≤ n < n₀, Problem 8 for 7 ≤ n < n₀; n₀ is an absolute constant that is not computed.
 - **Targets:** `targets/volume-product-global/` (parts A, A2, A3), `targets/busemann-petty-5-linear/` (only its two general statements)
 - **Final version:** 22 December 2026, 13:57 PT
 

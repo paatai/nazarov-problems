@@ -2,6 +2,64 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/barker-larman-counterexample
 
+## Version 2.1 (22 December 2026, 17:15 PT): credits added
+
+From `main.tex` md5 c4f6e0486e4d948efa7866b476868b05 to md5 f2982065861e3481fae7e0c5c59632d5; 28 pages as before. Reason: A. Vázquez Velasco (17 and 18 December 2026) and A. Kravatskiy (7 December 2026, 21:03 PT); all texts are public drafts, not refereed. Checked by us: only the planar example with two ellipses, by hand and numerically.
+
+1. Version line
+   - Old:
+```
+\date{Version 2, 22 December 2026}
+```
+   - New:
+```
+\date{Version 2.1, 22 December 2026}
+```
+2. Abstract, second sentence
+   - Old:
+```
+We show that in the plane this is false, already if the inner body is a disc.
+```
+   - New:
+```
+We show that in the plane this is false also if the inner body is a disc.
+```
+3. Section 1.1, after Corollary 1
+   - Old:
+```
+and Conjecture~2 of \cite{BL01} is false for $n=2$.
+```
+   - New:
+```
+and Conjecture~2 of \cite{BL01} is false for $n=2$ also if the inner body is a disc.
+```
+4. Section 1.3, before the paragraph on higher dimensions
+   - Old:
+```
+In higher dimensions one compares a body of revolution with a ball.
+```
+   - New:
+```
+If the inner body may be chosen, Conjecture~2 of \cite{BL01} fails already for ellipsoids, in every dimension $n\ge2$. This was shown in an unrefereed text of V\'azquez Velasco \cite{Vaz26a} of 17~December 2026: there $K_1$ is a ball, $K_2$ is an ellipsoid with the same centre and the same volume, and the inner body has a real-analytic boundary and is not a ball. In \cite{Vaz26b} he treats finitely many nested inner bodies. The case of a disc is not settled in these texts. We have checked only the planar example in \cite{Vaz26a}, which is a short computation.
+
+In higher dimensions one compares a body of revolution with a ball.
+```
+5. Bibliography, two new entries
+   - Old:
+```
+\bibitem[XMC08]{XMC08}
+```
+   - New:
+```
+\bibitem[Vaz26a]{Vaz26a} A.~V\'azquez Velasco, \emph{Equal-volume ellipsoid counterexamples to Barker--Larman with a general inner body}, research draft (not refereed; automated assistance disclosed by the author), 17~December 2026, 12:11~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fa1c026113/research/major-open-problems-2026-12-16/geometry/barker-larman-ellipsoid-general-inner.md}.
+
+\bibitem[Vaz26b]{Vaz26b} A.~V\'azquez Velasco, \emph{Arbitrarily many nested inner bodies do not determine an outer body}, research draft (not refereed; automated assistance disclosed by the author), 18~December 2026, 15:56~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/0bd248d11e/research/major-open-problems-2026-12-16/geometry/yaskin-zhang-many-nested-tangent-section-counterexamples.md}.
+
+\bibitem[XMC08]{XMC08}
+```
+
+No theorem, proof or number changed.
+
 ## Version 2, final (22 December 2026, 05:24 PT): fixes of the two paper audits
 
 From the draft of version 2 (`main.tex` md5 f2a4716ca0840132d61f1596fdb6ad52, 1289 lines) to the final text (md5 c4f6e0486e4d948efa7866b476868b05, 1293 lines). `code_audit2_v2/fixes.diff` and `code_audit1_v2/fixes.diff` were applied without changes, except for one word (see M5). They do not overlap.
