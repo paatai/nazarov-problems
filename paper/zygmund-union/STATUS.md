@@ -1,3 +1,5 @@
+**22 December 2026, 22:48 PT: outdated status sentences corrected.** Section "What remains open": dated note, the answer is positive for sets of measure larger than 1/2 (`paper/zygmund-union-large-sets`, Theorem 1); one reference. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 9140fedf0397af773070545e33c0d11a, `main.pdf` md5 bb537fafcec97d90f1b5c5b81b3d4b02, 22 pages. Old and new text: `REVISIONS.md`.
+
 # Status — paper/zygmund-union
 
 **FINAL (version 2; 2026-12-09 03:58 PT). Version 2, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1_v2.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2_v2.md`) PASS WITH FIXES → confirmation PASS (the same single fix in §11). `main.tex` md5 0b970c85efea48986cb32ca8106703ac, `main.pdf` md5 c4e430969a983b4ad85a528102bd7c74, 22 pp. History: Version 2: draft (awaiting two paper audits).** Version 1 (16 pp.; `main.tex` md5 5e65a451…, `main.pdf` md5 db063645…) is FINAL;

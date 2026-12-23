@@ -29,3 +29,12 @@ Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck
 No theorem, proof or number changed.
 
 md5: `main.tex` d9dcbc7230cb5cc8b6f72803004cb328, `main.pdf` e3bf0682412872b2c174098c316c5438. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## 22 December 2026, 22:48 PT: outdated status sentences corrected; the paper stays FINAL
+
+1. Section 1.2, last item. Old: "Besides the results for triangular pieces and for pieces made of grid cells one impossibility result is known: according to an unrefereed manuscript of He \cite{He26} (10~December 2026), $\Delta$ cannot be cut into $5$ congruent convex pieces." New: "Besides the results for triangular pieces and for pieces made of grid cells, impossibility results are known for convex pieces: if $p\ge5$ is a prime number, then $\Delta$ cannot be cut into $p$ or into $2p$ congruent convex pieces \cite[Theorem~2]{CCP}; for $5$ pieces this is due to He \cite{He26} (unrefereed manuscript, 10~December 2026). So $7,11,13,14,17,19$ are impossible with convex pieces."
+2. Bibliography, new entry. New: "\bibitem[CCP]{CCP} Curated by Paata Ivanisvili, \emph{Dividing an equilateral triangle into congruent convex pieces}, companion preprint, 2026."
+
+No theorem, proof or number of a statement changed. The numbers 7, 11, 13, 14, 17, 19 stay undecided for the question of the paper, in which the pieces need not be convex. The new sentences were not read by the paper auditors.
+
+md5: `main.tex` 4c02451175831faf79ce2b1b25658430 (before: 7744ab67955ba885e2668c7befa7606c), `main.pdf` 508ea764ba16c7b77301265c186b58b3 (before: 2fbc027948bad3d91568f1d4f004d60b), 10 pages. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The texts of the old and the new PDF were compared word by word.

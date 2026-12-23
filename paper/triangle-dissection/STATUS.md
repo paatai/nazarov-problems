@@ -1,3 +1,5 @@
+**22 December 2026, 22:48 PT: outdated status sentences corrected.** Section 1.2, last item: congruent convex pieces are now excluded for p and 2p with a prime p ≥ 5 (`paper/congruent-convex-pieces`, Theorem 2), not only for 5; one reference. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 4c02451175831faf79ce2b1b25658430, `main.pdf` md5 508ea764ba16c7b77301265c186b58b3, 10 pages. Old and new text: `REVISIONS.md`.
+
 ## Version 1.2 (03:09 PT, 22 December 2026): five congruent convex pieces are impossible (He, unrefereed); a withdrawn reference; the paper stays FINAL
 
 Section 1.2 no longer says that no impossibility result is known for polygonal pieces: by an unrefereed manuscript of Z. He (10 December 2026) an equilateral triangle cannot be cut into 5 congruent convex pieces. It also says that the paper [Bee26] on isosceles triangles was withdrawn, and names Bonfioli's proof. Two references added.

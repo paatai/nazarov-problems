@@ -219,3 +219,11 @@ Both paper audits (`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`) required the sa
 - §11: "By Lemma~\ref{lem:padding} it is not a special case:" → "By Lemma~\ref{lem:padding} it is not a simplification:" (Question 9.1 is a special case of (S) for R = 2).
 No other change. Clean build, 22 pp.
 
+## 22 December 2026, 22:48 PT: outdated status sentences corrected; the paper stays FINAL
+
+1. Section "What remains open", new last paragraph. New: "\emph{Note added in December 2026.} For sets $E$ with $\mu(E)>\frac12$ the answer is positive in both forms: if $R(\Lambda_1),R(\Lambda_2)\le R$, then $C(E,\Lambda_1\cup\Lambda_2)$ is bounded by a number that depends only on $R$ and $\mu(E)$ \cite[Theorem~1]{Iv}. For sets $E$ with $\mu(E)\le\frac12$ the question is still open."
+2. Bibliography, new entry. New: "\bibitem[Iv]{Iv} Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}, companion preprint, 2026."
+
+No theorem, proof or number of a statement changed. The sentences of the paper that call the question open stay true. The new sentences were not read by the paper auditors.
+
+md5: `main.tex` 9140fedf0397af773070545e33c0d11a (before: ca1a1b4552fe7c54c3c288b9cafb2659), `main.pdf` bb537fafcec97d90f1b5c5b81b3d4b02 (before: ae5313cf37d7d98d84b0513189e03e48), 22 pages. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The texts of the old and the new PDF were compared word by word.

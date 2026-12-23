@@ -1541,3 +1541,12 @@ On request of the owner: every problem that others have solved has a yellow disk
 - **Disks on `main`:** 78 yellow (before: 46), 42 green, 70 half, 47 red. The 78 problems are the same as here. The green, half and red disks on `main` are older than those of this branch, because the later results of this project are only here.
 - **This branch:** `main` was merged into it afterwards. The merge changed no file here: the 32 entries came from this branch, and what `main` has beyond them are its own counts and pointers to this pull request.
 - **Catalogue, entry P110 (N058, N059):** four wrong locators corrected to those of the arXiv version (Section 4 with Lemma 4.3 and Proposition 4.7 for P110-Q4; Section 1.4 for P110-Q3; Section 1.5 for the remark on the bump function). The sheets already had the right ones.
+
+## Outdated sentences in our own papers, last pass (22 December 2026, 22:51 PT)
+
+All remarks "outdated, not changed" in this log, in the `AUDIT.md` files of the targets and in the `STATUS.md` files of the papers were checked against the present papers, most of them in the text and the others by the version record of the paper. They were already settled, except the following. No theorem, proof or number of a statement changed; the page counts are the same. Old and new text: `REVISIONS.md` in the four folders.
+
+- `paper/triangle-dissection` (N230), Section 1.2: it said that among convex pieces only the number 5 is known to be impossible. Now: no division into p or 2p congruent convex pieces for a prime p ≥ 5 (`paper/congruent-convex-pieces`, Theorem 2).
+- `paper/centers-mean-width` (N121), bibliography: "It contains a proof of (1)" is deleted. The sheet has only the ideas of the proofs; the complete ones are in `targets/centroid-circumcentre-2`.
+- `paper/zygmund-union` and `paper/random-sparse-zygmund` (N132): the question on unions of two spectra is answered for sets of measure larger than 1/2 (`paper/zygmund-union-large-sets`, Theorem 1). The older sentences were true but incomplete.
+- **Combined volume:** `paper.pdf` was built again (203 papers, 4300 pages). Compared page by page with the build of 22:00 PT: only nine pages differ, all in these four papers.

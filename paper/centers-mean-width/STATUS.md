@@ -1,3 +1,5 @@
+**22 December 2026, 22:48 PT: outdated status sentences corrected.** Bibliography item [N121]: the sheet has only the ideas of the proofs of (1) and (2); the complete proofs are in `targets/centroid-circumcentre-2`, as the next sentence of the item says. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 0b02b39e02923c4d57594c425f0795bf, `main.pdf` md5 ac5cbb91c3b2b6edc7ed6bd139dab556, 19 pages. Old and new text: `REVISIONS.md`.
+
 **22 December 2026, 15:15 PT: outdated status sentences corrected.** Section "Open problems", item 4 (answered in part); one reference. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 993c16e728221694e1e6c924ecca4d75, `main.pdf` md5 88dbead7c4c8732dbfd448d8ed8828fc, 19 pages (other md5 sums in this file are older).
 
 ## Version 1.2 (06:04 PT, 22 December 2026): dated note, two open questions of the paper are answered; the paper stays FINAL

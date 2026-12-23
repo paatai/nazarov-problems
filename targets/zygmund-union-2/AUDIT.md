@@ -64,7 +64,7 @@ Nazarov's question for μ(E) ≤ 1/2, in both forms; the smallest case is that o
 ## Paper
 The result does not belong to `paper/zygmund-exponent`, which treats one spectrum and the power of 1/μ(E). Recommended: a new short paper with the self-contained proof, the second proof with its bound, the small-ball form and the example on 𝕋 × ℤ/J. The alternative is a version 3 of `paper/zygmund-union`, the paper on this question; it is final (22 pages) and would need new paper audits.
 
-No sentence of an earlier paper is false now. Incomplete, for a later dated note: `paper/zygmund-union/main.tex`, lines 51, 75, 158, 637 and 750 (the question is called open without "for μ(E) ≤ 1/2"); `paper/random-sparse-zygmund/main.tex`, line 108.
+No sentence of an earlier paper is false now. Incomplete, for a later dated note: `paper/zygmund-union/main.tex`, lines 51, 75, 158, 637 and 750 (the question is called open without "for μ(E) ≤ 1/2"); `paper/random-sparse-zygmund/main.tex`, line 108. *(Done on 22 December 2026, 22:48 PT: a dated note in the first paper, one changed sentence in the second.)*
 
 ## Record
 06:20 PT. Sheet N132 (7 pages): progress partial (before and after), literature status STILL OPEN (unchanged). New: the theorem with a complete proof, the small-ball form, the threshold, the cube model, credits, "What remains open"; in "Previous results" the range of measure close to 1, Kovrizhkin's theorem on the line, and the openness statement. Openness file `catalog/openness/E1_uncertainty.md` (P005-Q3), index entry N132.

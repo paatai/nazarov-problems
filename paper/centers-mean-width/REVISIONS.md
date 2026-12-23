@@ -89,3 +89,11 @@ Curated by Paata Ivanisvili, \emph{Other size functionals and other pairs of cen
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 3fcf66e0acf59e961b29fe901839564f, `main.pdf` d4d4e24175d14926f37f7c6363c55f6f. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## 22 December 2026, 22:48 PT: outdated status sentences corrected; the paper stays FINAL
+
+1. Bibliography, item [N121]. Old: "December 2026. It contains a proof of~(1). Complete proofs of (1) and (2) are in the folder" New: "December 2026. Complete proofs of (1) and (2) are in the folder"
+
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors.
+
+md5: `main.tex` 0b02b39e02923c4d57594c425f0795bf (before: 993c16e728221694e1e6c924ecca4d75), `main.pdf` ac5cbb91c3b2b6edc7ed6bd139dab556 (before: 88dbead7c4c8732dbfd448d8ed8828fc), 19 pages. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The texts of the old and the new PDF were compared word by word.
