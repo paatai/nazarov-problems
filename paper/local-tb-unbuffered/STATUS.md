@@ -47,7 +47,7 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 | Theorem 5 ((s,s)-systems, s < 2) | B: checked as a by-product | correct, correct | B, Corollary in Section 2: VALID, own proof, all cubes |
 | The sentences O1 and O3 (all (s,s)-systems are buffered; stronger testing conditions on Q) | - | proposed by audit 1, checked by the merger | - |
 
-Reader C also gives a proof of Theorem 2 with test functions on all cubes for all p, q (his Theorem C, Section 10). For p, q < 2 this is the second part of Theorem 2, which is printed and has all checks. For max(p,q) >= 2 it is case (iii) of Section 1.5 ("What we do not treat"), so it is stronger than the paper. This part has been read once, by the author of the hostile audits, without finding an error; it needs a second check before it is used. If it is confirmed, it can be added in a later version; no statement of the present version changes.
+Reader C also gives a proof of Theorem 2 with test functions on all cubes for all p, q (his Theorem C, Section 10). For p, q < 2 this is the second part of Theorem 2, which is printed and has all checks. For max(p,q) >= 2 it is case (iii) of Section 1.5 ("What we do not treat"), so it is stronger than the paper. This part has been read once, by the author of the hostile audits, without finding an error; it needs a second check before it is used. (Second reading, VALID, no correction: `catalog/recheck/status_audit_3.md`, N049, 06:26 PT. There is still no independent reconstruction. Added 21:50 PT.) If it is confirmed, it can be added in a later version; no statement of the present version changes.
 
 ## Sources (md5)
 
