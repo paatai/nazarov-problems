@@ -76,3 +76,5 @@ All files are < 1 MB; every output is `.txt`. Nothing in `code/` is used in the 
   (audit 2 + blind). Awaiting audit 1's re-review.
 - 2026-12-06 14:58 PT: audit 1 re-review: **PASS** (R1–R4 resolved; Proposition 3.4 correct and complete). **FINAL**: both paper audits PASS on the
   current version (13 pp.).
+
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 cb07277c65082157956390a3d1152a2f (before: 5e0b5fdbafb3eb4fb9f28ac37eac21a2), `main.pdf` 13 pages, md5 2543909c58e83387e274e3b55ddac488 (before: 979a8a1055ef9696ff72a1ac99d89d16); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

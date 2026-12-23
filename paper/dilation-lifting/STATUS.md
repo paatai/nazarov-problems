@@ -159,3 +159,5 @@ The numerics of §9.2–9.3 (cutting-plane duals, LP tests, scans) are reported 
 abstract range 0<κ<1 it asked for; main.tex md5 cdf69155…, main.pdf md5 2f09aecb…, 21 pp.). All required changes of both audits are applied
 (see `REVISIONS.md`). Not inspected by the audits (hosting sites block automated access): [BM] published numbering, [Bor74] Thm 2.2,
 [Bob07] Thm 4.1. Marked final 2026-12-07 12:35 PT.
+
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 838774cf64ebb7af4cbdac877506632a (before: cdf69155c2b34a497ac3c6a865dbeadd), `main.pdf` 21 pages, md5 e09d2ba3096dd17192e0d016ae4f6c8b (before: 2f09aecbbaf9b194b729a0ad4c303c1d); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

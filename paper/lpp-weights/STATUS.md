@@ -263,3 +263,5 @@ Eleven items, as in version 1; none is new.
   d6f6046ef005c941335ff42a36d96f8c, 29 pp.
 - Version 1 (FINAL) = commit 724d6d11: `main.tex` md5 a5e1db004bfacedaca184ed9fbf4efac, `main.pdf` md5
   c5cb17c011be7647bf805846a5a333cc, 21 pp.
+
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 47a9f6ad0230b05821a6a03a5197a163 (before: 39ba4b9f73f7f3e5a964c354cc27fd31), `main.pdf` 29 pages, md5 3e798777964a8d97c333324ddcfcb609 (before: 8fff42deae9971d8d78b3a49327c06d4); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

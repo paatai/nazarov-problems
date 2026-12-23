@@ -203,3 +203,4 @@ constant 0.60 → 0.45. The reviser also corrected the translation pages of [Yu7
   both reports applied correctly ([LPS] sentence matches the article; Podkorytov's bound with a ≥ b, λb ≥ 1; [CoS], [Gu], [Yu75] accurate);
   clean build, PDF bit-identical to a rebuild, metadata fine, `constants.py` reproduces. Status: **FINAL** (passed two independent paper audits).
 
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 4160fa1ca8362491f2788b01761a62fc (before: 000ea833fd9f7934056fb1c0faf75301), `main.pdf` 19 pages, md5 718476ae40cf4556b16fb467221d25b6 (before: eabbffc6cd6d582d819e1cd70a422479); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

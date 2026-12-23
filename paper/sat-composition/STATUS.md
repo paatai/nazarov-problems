@@ -263,3 +263,5 @@ Rerun for this paper with outputs identical to the stored ones: `sat_check.py`, 
 Credit as recorded in `targets/sat-composition/AUDIT.md`: Theorems A and B new as far as we can tell (hedged with respect to Lindström et al. 2023,
 closed access); Nazarov–Shapiro and Salehi Sarvestani credited for the special cases; N167 SOLVED; rates open. Marked final 2026-12-07 21:19 PT. Nothing in the verified list was weakened; the only hedges are
 the novelty sentence on [LMMN] (abstract only, kept unchanged) and the R4 wording of the numerics. The paper is not final.
+
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 f761d5f86c88cff0f88071919690016f (before: b915598a2a34448d87d7437b828d565f), `main.pdf` 13 pages, md5 129d597a1ae58d4bbccb27c25affde9f (before: ae3de05d31f734c07575ce03a264667a); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.

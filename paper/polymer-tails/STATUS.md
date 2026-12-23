@@ -136,3 +136,5 @@ no proof depends on it.
 **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 b0efa6cd…, main.pdf md5 c53398fd…,
 16 pp.). The required changes of both audits (R1, R2, identical in both) are applied, with five optional ones (see `REVISIONS.md`). The
 seven citations marked "not re-read" above were checked by both paper audits. Marked final 2026-12-07 10:59 PT.
+
+**Acknowledgments (22 December 2026, 21:59 PT).** The earlier acknowledgment sentence is replaced by the standard one. Nothing else changed: the texts of the old and the new PDF were compared word by word. `main.tex` md5 cd0a85c79a5569b8e560beefd20f79d2 (before: b0efa6cd8d493dcb0d84bb5a74190dd0), `main.pdf` 16 pages, md5 bc5e5fad29983ef2b25956dd388e7628 (before: c53398fd180bec042ff5278feba535e1); four runs, clean log. Checksums further up belong to earlier versions. The paper stays FINAL.
